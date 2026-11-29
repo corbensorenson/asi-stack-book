@@ -340,8 +340,10 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                              for row in authored_passages if "record_version" in row}
         authored_contexts = {"evidence_passage:" + row["id"]: row["compact_context"]
                              for row in authored_passages if row.get("compact_context")}
+        related_packets = agent_reading.linked_packets(discovery["records"], authored_passages)
         study_directories = agent_reading.run_sections(discovery["records"])
         runs_by_id = {run["id"]: run for run in manifest["runs"]}
+        rendered_runs = {run["id"]: run for study in studies for run in study["runs"]}
         for row in discovery["records"]:
             for destination in [row, *row.get("locators", []), *row.get("compact_context", [])]:
                 direct = destination.get("section_url", "")
@@ -375,7 +377,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                                        for locator in locators]
                             contexts = [agent_reading.selected_context(source, locator["section_url"], locator)
                                         for source, locator in zip(sources, locators, strict=True)]
-                            expected_packet = agent_reading.focused_evidence(sources[0], contexts, locators[0]["section_url"])
+                            expected_packet = agent_reading.focused_evidence(
+                                sources[0], contexts, locators[0]["section_url"], related_packets[row["id"]])
                             if (passage != expected_packet or passage_file.stat().st_size > agent_reading.COMPACT_READ_BYTES
                                     or any(source["source_commit"] != source_commit for source in sources)):
                                 errors.append("Focused packet loses an exact source or exceeds its reading budget: " + row["id"])
@@ -437,6 +440,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                         if evidence and any(evidence.get(field) != run[field]
                                             for field in ("unmeasured", "outside_question") if field in run):
                             errors.append("Study run export lost an authored measurement limit: " + row["id"])
+                        if evidence and evidence.get("summary") != rendered_runs[run_id]["summary"]:
+                            errors.append("Study run export differs from the authored measurement summary: " + row["id"])
                     if row["kind"] == "study" and evidence:
                         if (reading.get("run_sections") != study_directories[path]
                                 or (path == agent_reading.RECEIVER_PAGE

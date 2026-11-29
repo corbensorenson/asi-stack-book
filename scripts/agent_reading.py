@@ -20,7 +20,8 @@ STUDY_PROOF_LOOKUP = "agent/topics/studies-and-proofs.json"
 PROOF_LOOKUP = "agent/topics/proofs.json"
 ATLAS_LOOKUP = "agent/topics/atlas.json"
 RECEIVER_LOOKUP = "agent/topics/receiver.json"
-ATLAS_RECORDS = {"evidence_passage:atlas-corrected-decision", "evidence_passage:atlas-original-proceed-decision"}
+ATLAS_RECORDS = {"evidence_passage:atlas-corrected-decision", "evidence_passage:atlas-original-proceed-decision",
+                 "evidence_passage:atlas-headroom-methods"}
 RECEIVER_PAGE = "products/evidence-registry/study-crossed-receiver.html"
 COMPACT_READ_BYTES = 5500
 TOPIC_READING = {
@@ -335,7 +336,16 @@ def selected_context(passage, section_url, locator):
     return context
 
 
-def focused_evidence(passage, contexts, full_section_url):
+def linked_packets(records, passages):
+    """Resolve explanation edges between records that have compact packets."""
+    focused = {row["id"]: row for row in records if row.get("compact_context")}
+    return {"evidence_passage:" + passage["id"]: [
+        dict(title=focused[link["target"]]["title"], section_url=focused[link["target"]]["section_url"])
+        for link in passage["links"] if link["predicate"] == "explained_by" and link["target"] in focused
+    ] for passage in passages if "evidence_passage:" + passage["id"] in focused}
+
+
+def focused_evidence(passage, contexts, full_section_url, related=()):
     """Lead with the reviewed excerpt and keep all of its exact source routes."""
     primary, *more = contexts
     if primary["url"] != passage["url"] or primary["section_url"] != full_section_url:
@@ -343,6 +353,8 @@ def focused_evidence(passage, contexts, full_section_url):
     evidence = [{key: value for key, value in row.items() if key not in {"locators", "disposition", "method"}}
                 for row in passage["evidence"]]
     reading = dict(passage["reading"], full_section_url=full_section_url)
+    if related:
+        reading["related_packets"] = related
     return dict(reading=reading, source_commit=passage["source_commit"], url=passage["url"],
                 text=primary["text"], context=more, evidence=evidence, links=[],
                 tables=[], footnotes={})
@@ -518,7 +530,9 @@ def publish(site, files, commit, read):
         if record.get("compact_context"):
             kind, _, identity = record["id"].partition(":")
             record["section_url"] = f"{BOOK}agent/compact/evidence/{kind}/{artifact_anchor(identity)}.json"
-    attach_corrections(records, json.loads(read(PASSAGES)))
+    authored_passages = json.loads(read(PASSAGES))
+    attach_corrections(records, authored_passages)
+    related_packets = linked_packets(records, authored_passages)
     # Alternate locators carry their own canonical URL and text. Add the
     # evidence only to each record's deciding passage.
     enriched = [dict(source_by_id[record["id"]], **{field: record[field] for field in
@@ -530,7 +544,7 @@ def publish(site, files, commit, read):
         contexts = [selected_context(json.loads(files.text(site / unquote(locator["section_url"].removeprefix(BOOK)))),
                                      locator["section_url"], locator) for locator in record["compact_context"]]
         original = json.loads(files.text(primary[record["id"]]))
-        packet = focused_evidence(original, contexts, contexts[0]["section_url"])
+        packet = focused_evidence(original, contexts, contexts[0]["section_url"], related_packets[record["id"]])
         files.write(site / unquote(record["section_url"].removeprefix(BOOK)), serialize(packet))
     files.write(site / "agent/discovery.json", serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"], records=records)))
     files.write(site / "agent/lookup.json", serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"],
@@ -568,7 +582,7 @@ def publish(site, files, commit, read):
 > Corben Sorenson’s living technical book on governed AI systems and the evidence behind its comparisons.
 
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
-- [Read the Atlas correction](agent/topics/atlas.json) for the rule, Table 5, affordability guidance, and historical E16 decision.
+- [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
 - [Read the receiver runs](agent/topics/receiver.json). Open the entire list once and keep the exact run links.
 - [Look up several evidence topics in one read](agent/lookup.json). Keep the returned section URLs and open those passages together.
 - [Find Lean declarations in one pass](agent/topics/proofs.json). Keep the matching section links. Each proof export includes the exact statement, pinned source line, and a cited passage on applying the result.

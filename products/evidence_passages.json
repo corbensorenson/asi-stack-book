@@ -14,6 +14,7 @@
     "aliases": ["buy all baseline", "Atlas comparator correction", "0.035299", "headroom threshold", "buying more context", "paid oracle headroom", "Atlas E18"],
     "links": [
       {"predicate": "supersedes_decision", "target": "evidence_passage:atlas-original-proceed-decision"},
+      {"predicate": "explained_by", "target": "evidence_passage:atlas-headroom-methods"},
       {"predicate": "discusses_claim", "target": "claim:benchmark-ratchets-and-anti-goodhart-evidence.core"},
       {"predicate": "cites_source", "target": "source:answerability_atlas_synthesis"}
     ],
@@ -28,7 +29,7 @@
       },
       {
         "url": "papers/answerability_atlas_synthesis.html#a-policy-headroom-screen-not-a-theorem",
-        "paragraphs": ["The final exploratory question", "The prewritten rule"]
+        "paragraphs": ["The prewritten rule"]
       },
       {
         "url": "papers/answerability_atlas_synthesis.html#completing-the-comparator-pool",
@@ -37,10 +38,39 @@
       },
       {
         "url": "papers/answerability_atlas_synthesis.html#availability-construction-and-selection",
-        "paragraphs": ["At budgets 32, 64 and 128"]
+        "paragraphs": ["Figure 2. Expand-all deployment funnel", "At budgets 32, 64 and 128"]
       }
     ],
     "outside_question": "What advantage would the paid oracle have on new worlds?"
+  },
+  {
+    "id": "atlas-headroom-methods",
+    "title": "Answerability Atlas inference units and headroom estimator",
+    "url": "papers/answerability_atlas_synthesis.html#independent-units-and-inference-status",
+    "question": "What gets averaged within a world, how does the Atlas bootstrap choose the comparator, and what does the oracle charge represent?",
+    "summary": "The world is the inference unit. Average fixed optimizer seeds within each world, resample worlds jointly across conditions, and select the largest comparator mean within each draw. The charged reference reduces the key-oracle policy's available budget.",
+    "limit": "The reported percentile intervals condition on the generator and fixed optimizer seeds. A hypothetical key oracle does not supply an actual probe's later observations or bound every possible diagnostic policy.",
+    "measurement": "Exploratory estimator and scope",
+    "source_section": "Answerability Atlas, Sections 2.2 and 8.1 and Appendix B.",
+    "aliases": ["Atlas inference unit", "Atlas headroom methods", "Atlas bootstrap seed", "paired-world resampling", "Appendix B estimator", "hypothetical information charge", "oracle limitations"],
+    "links": [
+      {"predicate": "cites_source", "target": "source:answerability_atlas_synthesis"}
+    ],
+    "compact_context": [
+      {
+        "url": "papers/answerability_atlas_synthesis.html#independent-units-and-inference-status",
+        "paragraphs": ["The principal inference unit"]
+      },
+      {
+        "url": "papers/answerability_atlas_synthesis.html#a-policy-headroom-screen-not-a-theorem",
+        "paragraphs": ["The final exploratory question", "Two qualifications prevent an overclaim"]
+      },
+      {
+        "url": "papers/answerability_atlas_synthesis.html#appendix-b.-estimator-and-operational-decision",
+        "paragraphs": ["Let Y(w,m,B)", "H_c(B)", "For each bootstrap draw", "The final operational rule"]
+      }
+    ],
+    "outside_question": "How much would a real diagnostic probe improve results on independent worlds or new optimizer seeds?"
   },
   {
     "id": "atlas-original-proceed-decision",
