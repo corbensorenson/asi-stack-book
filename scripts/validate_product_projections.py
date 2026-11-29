@@ -299,7 +299,9 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         if (agent.get("project_mining") != mining_route
                 or f'href="{mining_route}"' not in (site / "index.html").read_text()
                 or any(mining_route not in path.read_text() for path in
-                       (ROOT / "README.md", site / "llms.txt", registry / "SKILL.md"))):
+                       (ROOT / "README.md", site / "llms.txt", registry / "SKILL.md"))
+                or any(agent_reading.PROJECT_MINING_SCOPE not in path.read_text()
+                       for path in (site / "llms.txt", registry / "SKILL.md"))):
             errors.append("Project mining is missing from a public entry point")
         for route, packet in mining_packets.items():
             path = site / route
