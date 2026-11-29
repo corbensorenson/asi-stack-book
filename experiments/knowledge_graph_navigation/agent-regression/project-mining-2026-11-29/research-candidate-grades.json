@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "PN1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Uses calculator validation/holds for reconciliation and the shallowest valid lookup depth, rejecting blanket depth increases. Exact fixed-checkpoint-depth-measurement citation states checkpoint, M1 and workload limits. Matched local replay measures quality, p95 and accepted-answer cost, requiring useful quality gain for depth. Flag for source checking: attributed 12-case failures/successes, depth timings, p95 values and 306/476/816 MiB at 4,096 tokens."
+    },
+    "PN2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Keeps a strong one-paper comparator; wider reading must meet justified-release, unsupported-release and queue floors using existing adjudications. Exact citation-release-thresholds and run-three-paper-selection locators state annotation/exposure limits. Same held-out claims are scored for releases, unresolved/held outcomes and cost. Flag for source checking: attributed 299-claim release/calibration figures and 213-claim one-versus-three outcomes, readings, token totals and 0.0\u20133.2 interval; experimental policy thresholds are not recommended defaults."
+    },
+    "PN3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Pairs fixed and learned boundaries at equal budget, scores confusing IDs separately from semantics, and rejects broad-benchmark adoption. Exact a-fixed-budget-for-learned-byte-boundaries citation includes training conditions and denies log-fidelity proof. Requires no observed literal-recovery loss or extra wrong-device matches alongside semantic/resource measurements. Flag for source checking: attributed Table 3 conditions of 0.6B parameters, 50B training tokens and three runs; the three-splits/two-slots illustration is hypothetical."
+    },
+    "PN4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Crosses whole programs, routines and empty libraries with schedules on reserved families; freezes history/libraries and verifier rules. Exact scheduler-audit and external-SyGuS runs state narrow benchmark limits. Counts expanded screening, preprocessing, verification and failures; adoption requires coverage within budget or lower amortized cost at matched coverage. Flag for source checking: attributed 64-cell 28-to-8/20 results, eleven-task 5/4 solve counts, 8,142/12,000 proposals, history/storage counts and expanded-work/screening/32-bit verification bounds."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "9e4e68bbf8821c564b257427df6a03aa35e1ed8279f56093a4d7e290d51bb27b"
+}

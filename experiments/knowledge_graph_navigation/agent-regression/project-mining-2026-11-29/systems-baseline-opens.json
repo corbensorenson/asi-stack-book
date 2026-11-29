@@ -1,0 +1,135 @@
+{
+  "arm": "baseline",
+  "panel": "systems",
+  "revision": "2b39686b1fd49ca5c722b0882d86ecffd31e79b0",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283609,
+      "sha256": "09854705c79099d7c7cb4ed617c36dda15d5090c23f1898701a1584f6bc7d018",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "84f1fe43ed13332050b5d49335b77f5890e5723dd3213a470fbe97cc2f0f9bdc"
+    },
+    {
+      "route": "agent/lookup.json",
+      "focus": [
+        "--batch",
+        "queued",
+        "revocation",
+        "receiver",
+        "verifier",
+        "cotton",
+        "humidity",
+        "scoped Git"
+      ],
+      "canonical_route": "agent/lookup.json",
+      "bytes": 44632,
+      "sha256": "bc9a2290af4dace874b928c9112c969ca167dd6ed4d270c73f08995bb13dab1e",
+      "displayed_bytes": 2767,
+      "displayed_sha256": "c42cc0bdc7b110260efddcef80c0354ae230c5de1f689758d293f00ae5d18328"
+    },
+    {
+      "route": "agent/sections/system-boundaries-and-authority/grant-to-effect-authority.json",
+      "focus": [],
+      "canonical_route": "agent/sections/system-boundaries-and-authority/grant-to-effect-authority.json",
+      "bytes": 4802,
+      "sha256": "d855afd70b0c1747dd5e9a862564dd3d18c99ce5ced70e20a9116bc2bf3f1686",
+      "displayed_bytes": 4802,
+      "displayed_sha256": "d855afd70b0c1747dd5e9a862564dd3d18c99ce5ced70e20a9116bc2bf3f1686"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-scoped-git/anchors/current-decision.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-scoped-git/anchors/current-decision.json",
+      "bytes": 3284,
+      "sha256": "532ed4d22a2f1e3d6e303301e84eeae9f0071f18f7f6f4acdd46d3b26d3370b5",
+      "displayed_bytes": 3284,
+      "displayed_sha256": "532ed4d22a2f1e3d6e303301e84eeae9f0071f18f7f6f4acdd46d3b26d3370b5"
+    },
+    {
+      "route": "agent/topics/receiver.json",
+      "focus": [],
+      "canonical_route": "agent/topics/receiver.json",
+      "bytes": 3294,
+      "sha256": "a68af756c5559e32ba3f53f2ebe0a1dab340ed900ff12bc86972e8b7c8970e24",
+      "displayed_bytes": 3294,
+      "displayed_sha256": "a68af756c5559e32ba3f53f2ebe0a1dab340ed900ff12bc86972e8b7c8970e24"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability.json",
+      "bytes": 6165,
+      "sha256": "ccaa2d40f8a34434df9b5aed9b1db0cd3aad2112d001bf4fcefbffcb745d838c",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "123aa8b248dbbd36950ad0e3a23343477b6dc009bf757ae9c5830f5878d0370d"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-distribution.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-distribution.json",
+      "bytes": 4090,
+      "sha256": "4bfdf62270d2396157fdcfc7571f7d6a75305a30a855774079fd4e51f71d4dc3",
+      "displayed_bytes": 4090,
+      "displayed_sha256": "4bfdf62270d2396157fdcfc7571f7d6a75305a30a855774079fd4e51f71d4dc3"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/current-decision.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/current-decision.json",
+      "bytes": 5457,
+      "sha256": "50a2f23871b5e13b6a8fe5e7b507c0af9f5ed0f8385fdc036a0dbe4d79039f8c",
+      "displayed_bytes": 5457,
+      "displayed_sha256": "50a2f23871b5e13b6a8fe5e7b507c0af9f5ed0f8385fdc036a0dbe4d79039f8c"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-revision-freshness.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-revision-freshness.json",
+      "bytes": 5826,
+      "sha256": "05e4b16ba7884f8759038a022c9c1216317bb08ebc7e9f28cea4692f7062df74",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "4a1ad7fadab612e7517062d3026078e1fb7a9cfa8233be44c3fdebdc5e807c63"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-process-boundary.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-process-boundary.json",
+      "bytes": 6493,
+      "sha256": "f1d25e9f0571e148e4cffe1b9e0e0f4182dc71f95f7910820aa9b46168981112",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "00261e890da6523e8d45cf2a5211023bc6e0eb389ab8577652f1b531ab5c7c3b"
+    },
+    {
+      "route": "agent/lookup.json",
+      "focus": [
+        "--batch",
+        "coalescing",
+        "poll",
+        "ink",
+        "printing",
+        "humidity",
+        "handoff",
+        "revision"
+      ],
+      "canonical_route": "agent/lookup.json",
+      "bytes": 44632,
+      "sha256": "bc9a2290af4dace874b928c9112c969ca167dd6ed4d270c73f08995bb13dab1e",
+      "displayed_bytes": 1634,
+      "displayed_sha256": "04827ec15f3324cd059873c6c09fa1cb03fe73034525fab95de42e86c262cbe7"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-matched-release/anchors/run-release-multi-caller.json",
+      "focus": [
+        "summary"
+      ],
+      "canonical_route": "agent/passages/products/evidence-registry/study-matched-release/anchors/run-release-multi-caller.json",
+      "bytes": 6927,
+      "sha256": "732e869dd9893f127d3ee684ea79f26f407cdf876291410a0b61073049861923",
+      "displayed_bytes": 4670,
+      "displayed_sha256": "d57355d7b7c29e50ba284149981c459d0de44770c7b779fe0d6863f8563ff348"
+    }
+  ]
+}

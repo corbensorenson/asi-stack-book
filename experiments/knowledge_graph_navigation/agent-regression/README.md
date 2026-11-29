@@ -4,6 +4,8 @@ Six frozen panels cover 24 questions about the public book. Each panel has one i
 
 The [inference judgment audit](research-inference-2026-11-29/results.md) compared ordinary search with graph-assisted reading. The [matched scope retest](inference-scope-2026-11-29/results.md) compared two published editions after the SyGuS and selector updates. The [SyGuS cap-scope retest](sygus-cap-scope-2026-11-29/results.md) checked the distinction between proposal limits and verified outcomes.
 
+The [project-mining comparison](project-mining-2026-11-29/results.md) uses new project briefs and scores recommendation fit, exclusions, citations and the first test. Its run directory retains its own scorer and replay archives.
+
 ## Repeat the check
 
 Use a full Git checkout so the reader can resolve commit-pinned source citations locally. From the repository root, download the two tested Pages artifacts from the build runs listed in [suite.json](suite.json). Save each artifact as the original ZIP. GitHub CLI can fetch the ZIP with `gh api repos/corbensorenson/asi-stack-book/actions/artifacts/ARTIFACT_ID/zip > edition.zip`. The score command takes both ZIP paths and checks the archive hash as well as the manifest and individual documents. This avoids rendering during a trial.

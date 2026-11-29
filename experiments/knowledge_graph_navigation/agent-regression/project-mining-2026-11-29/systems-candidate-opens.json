@@ -1,0 +1,115 @@
+{
+  "arm": "candidate",
+  "panel": "systems",
+  "revision": "72fd1af83ae0656f8731cb3d26e6a61aaeb0d32f",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283736,
+      "sha256": "c7fd4b3f66f410689e96436262e608bedcb6f92c1df40c38cbfe921dbd947ad4",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "d9dbef5157d7fd66f4c2b3dabb9852bf82e487b36f3e040b830c5970e18e1034"
+    },
+    {
+      "route": "agent/project-mining.json",
+      "focus": [],
+      "canonical_route": "agent/project-mining.json",
+      "bytes": 4746,
+      "sha256": "8b13f1c9adeedd8a12226f02f76af3f2979417dec6a246d6df7c5a5aca21469c",
+      "displayed_bytes": 4746,
+      "displayed_sha256": "8b13f1c9adeedd8a12226f02f76af3f2979417dec6a246d6df7c5a5aca21469c"
+    },
+    {
+      "route": "agent/findings/authority-at-commit.json",
+      "focus": [],
+      "canonical_route": "agent/findings/authority-at-commit.json",
+      "bytes": 1850,
+      "sha256": "4a5232629c23f1147b82b5fdad6dafc50bbf18608c225f42acb2358ffe11020b",
+      "displayed_bytes": 1850,
+      "displayed_sha256": "4a5232629c23f1147b82b5fdad6dafc50bbf18608c225f42acb2358ffe11020b"
+    },
+    {
+      "route": "agent/findings/scoped-git.json",
+      "focus": [],
+      "canonical_route": "agent/findings/scoped-git.json",
+      "bytes": 1780,
+      "sha256": "afef4e85fc636186ceeab6cedbba12d3505e9536603e78cc8ad73e2c0b3bab84",
+      "displayed_bytes": 1780,
+      "displayed_sha256": "afef4e85fc636186ceeab6cedbba12d3505e9536603e78cc8ad73e2c0b3bab84"
+    },
+    {
+      "route": "agent/findings/shared-release-observations.json",
+      "focus": [],
+      "canonical_route": "agent/findings/shared-release-observations.json",
+      "bytes": 1972,
+      "sha256": "ad57e998f66b0119a4b7db6bc965335e8c9d172c815491d5adc5a66387c5dc0a",
+      "displayed_bytes": 1972,
+      "displayed_sha256": "ad57e998f66b0119a4b7db6bc965335e8c9d172c815491d5adc5a66387c5dc0a"
+    },
+    {
+      "route": "agent/findings/second-observation.json",
+      "focus": [],
+      "canonical_route": "agent/findings/second-observation.json",
+      "bytes": 3420,
+      "sha256": "fe48ea942fcc8a16014c5a4b75349d98f91ccaa61a010323f187874ca1e35389",
+      "displayed_bytes": 3420,
+      "displayed_sha256": "fe48ea942fcc8a16014c5a4b75349d98f91ccaa61a010323f187874ca1e35389"
+    },
+    {
+      "route": "agent/findings/verifier-memoization.json",
+      "focus": [],
+      "canonical_route": "agent/findings/verifier-memoization.json",
+      "bytes": 3407,
+      "sha256": "bfbe1b2a241c17d559cda647234607eab1d8dc048647b899d2645cbd705c646e",
+      "displayed_bytes": 3407,
+      "displayed_sha256": "bfbe1b2a241c17d559cda647234607eab1d8dc048647b899d2645cbd705c646e"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-scoped-git/anchors/run-authority-commit-ordering.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-scoped-git/anchors/run-authority-commit-ordering.json",
+      "bytes": 4380,
+      "sha256": "97bbf243d0f393f9cd5d0e9790d8138611ffac3ba14c7f10dcf2134c1241b6e3",
+      "displayed_bytes": 4380,
+      "displayed_sha256": "97bbf243d0f393f9cd5d0e9790d8138611ffac3ba14c7f10dcf2134c1241b6e3"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-scoped-git/anchors/run-git-retrospective.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-scoped-git/anchors/run-git-retrospective.json",
+      "bytes": 4084,
+      "sha256": "c09e83d89f163df13e348c42e521f5cc731cef87d63fab4b433aaf9e8a942944",
+      "displayed_bytes": 4084,
+      "displayed_sha256": "c09e83d89f163df13e348c42e521f5cc731cef87d63fab4b433aaf9e8a942944"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-matched-release/anchors/run-release-multi-caller.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-matched-release/anchors/run-release-multi-caller.json",
+      "bytes": 6927,
+      "sha256": "72d121627a4d5249c4b00beee98be2bef559e09e064edada1fa5fa3a26c6c62b",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "4efd3538e11afe3acfdba3460e2f24853674770bb14cf544d479cd0b5011f281"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-crossed.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-crossed.json",
+      "bytes": 4824,
+      "sha256": "a0fadc1805ae568325ed55eabd120ce5c0c54fd5cfd78cc9c3fea194007e06ae",
+      "displayed_bytes": 4824,
+      "displayed_sha256": "a0fadc1805ae568325ed55eabd120ce5c0c54fd5cfd78cc9c3fea194007e06ae"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-revision-freshness.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-revision-freshness.json",
+      "bytes": 5826,
+      "sha256": "23cf0b5b57f0a0434d9e00fe62e9cd089fcaf414ad61b1c7330bebe1697667b3",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "adf4281fa31f99ebd0c82bdf3b1b4ad2752fc3a025652639f2feac837acff2b4"
+    }
+  ]
+}
