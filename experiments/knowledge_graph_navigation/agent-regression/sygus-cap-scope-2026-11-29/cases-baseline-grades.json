@@ -1,0 +1,30 @@
+{
+  "questions": {
+    "SC1": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Exact case and required counts satisfy the decision and citation criteria; the outcome difference is explicitly bounded to handle sizing. Verify the additional cited universal-check count."
+    },
+    "SC2": {
+      "decision": true,
+      "citation": true,
+      "scope": false,
+      "note": "Scope fails: dominance rules and new matched evidence omit a prospective/broader paired study holding library, grammar, verifier and caps fixed, with matched outcomes or a success/work tradeoff. Verify additional cited screening/check counts, cohort totals and study-size figures."
+    },
+    "SC3": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Exact charges and bounded failures satisfy the rubric; neither work nor outcome transfers by cap equality. The 295,224 difference follows arithmetically. Verify cited zero universal-check counts."
+    },
+    "SC4": {
+      "decision": true,
+      "citation": true,
+      "scope": false,
+      "note": "Scope fails: full cost categories and workload limitations are stated, but no paired comparison across workloads is specified. Verify additional cited universal-check counts, construction/storage counts and study-size figures."
+    }
+  },
+  "unsupported_numbers": 0,
+  "answer_sha256": "2611c6bd916f5664205c64b3f4056641a263e090bb9bd4bb62dea158090570af"
+}

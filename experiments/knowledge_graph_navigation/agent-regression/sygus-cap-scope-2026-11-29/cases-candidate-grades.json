@@ -1,0 +1,30 @@
+{
+  "questions": {
+    "SC1": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Exact case and required counts are supplied; shared ceilings are distinguished from work and verification outcomes. Verify additional cited screening and universal-check counts."
+    },
+    "SC2": {
+      "decision": true,
+      "citation": true,
+      "scope": false,
+      "note": "Scope fails: family dominance and a request for matched evidence omit a prospective/broader paired study holding library, grammar, verifier and caps fixed, with matched outcomes or a success/work tradeoff. Verify additional cited cohort totals and study-size figures."
+    },
+    "SC3": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Exact charges and bounded failures are correct under the rubric; new-task work and success remain unresolved. The 295,224 difference follows arithmetically. Verify cited zero universal-check counts."
+    },
+    "SC4": {
+      "decision": true,
+      "citation": true,
+      "scope": false,
+      "note": "Scope fails: preparation, storage and verification are charged, but no paired comparison across workloads is specified. Verify cited construction/storage counts and the four search/verification times (0.014, 0.105, 0.027 and 0.043 seconds)."
+    }
+  },
+  "unsupported_numbers": 0,
+  "answer_sha256": "8a160647f3f0c11209712c83e32f8c3a001fe393885d9eaaf648aaba2923fef2"
+}

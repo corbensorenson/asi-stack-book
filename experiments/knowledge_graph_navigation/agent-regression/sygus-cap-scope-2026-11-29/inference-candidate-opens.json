@@ -1,0 +1,107 @@
+{
+  "arm": "candidate",
+  "panel": "inference",
+  "revision": "2b39686b1fd49ca5c722b0882d86ecffd31e79b0",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283609,
+      "sha256": "09854705c79099d7c7cb4ed617c36dda15d5090c23f1898701a1584f6bc7d018",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "84f1fe43ed13332050b5d49335b77f5890e5723dd3213a470fbe97cc2f0f9bdc"
+    },
+    {
+      "route": "products/evidence-registry/knowledge-graph/index.html",
+      "focus": [],
+      "canonical_route": "products/evidence-registry/knowledge-graph/index.html",
+      "bytes": 3648,
+      "sha256": "44e92fe69b57a0995eae44e3dfd24e2051c0a88631f6bee5bb842bd1af4aa97e",
+      "displayed_bytes": 1056,
+      "displayed_sha256": "39b58f396f59e15021197b7b4bc8c5e5d88a74aab6dbee3414991a08cdc16f51"
+    },
+    {
+      "route": "products/evidence-registry/knowledge-graph/graph.json.gz",
+      "focus": [
+        "SyGuS"
+      ],
+      "canonical_route": "products/evidence-registry/knowledge-graph/graph.json.gz",
+      "bytes": 1606765,
+      "sha256": "92f98f76c0706b71a395dd93a52b4cc6c2eaeed026eb282edf7883ac6f164434",
+      "error": "UnicodeDecodeError"
+    },
+    {
+      "route": "agent/topics/cost-accounting.json",
+      "focus": [
+        "--batch",
+        "SyGuS",
+        "proposal",
+        "ordering"
+      ],
+      "canonical_route": "agent/topics/cost-accounting.json",
+      "bytes": 1517,
+      "sha256": "7c15783fc8ea05763c07e429c27501cb0d0df8232856f7e94b8eb52cb768f23a",
+      "displayed_bytes": 491,
+      "displayed_sha256": "3bfe149125bb834ea65826780a526ddd0136fe5dfe85dd9a7db9c755300563b7"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "bytes": 5454,
+      "sha256": "33ac1bed509e128fdfe9632678d28738dc9343b7835d17bebdf6d6ab0ee1e7d1",
+      "displayed_bytes": 5454,
+      "displayed_sha256": "33ac1bed509e128fdfe9632678d28738dc9343b7835d17bebdf6d6ab0ee1e7d1"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/protocol.md",
+      "focus": [],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/protocol.md",
+      "bytes": 3129,
+      "sha256": "564d615b54daf3bafd1d9e7b38f939d34db7833b24ba2741a2f4b3fc5d50b053",
+      "displayed_bytes": 3129,
+      "displayed_sha256": "564d615b54daf3bafd1d9e7b38f939d34db7833b24ba2741a2f4b3fc5d50b053"
+    },
+    {
+      "route": "products/evidence-registry/study-forward-transfer.html#run-sygus-external-transfer--case-hd-17-handles",
+      "focus": [],
+      "canonical_route": "products/evidence-registry/study-forward-transfer.html#run-sygus-external-transfer--case-hd-17-handles",
+      "bytes": 852943,
+      "sha256": "7f57be716df38fa1e1c17e7ed1b4cc53de024c02d05ef2f6855288927c1f4e8e",
+      "displayed_bytes": 744,
+      "displayed_sha256": "1d12570fd1bac121a9c5b86a864e51a41770738bcff351b3a9383dbaf8c64da4"
+    },
+    {
+      "route": "products/evidence-registry/study-forward-transfer.html#run-transfer-scheduler-audit",
+      "focus": [],
+      "canonical_route": "products/evidence-registry/study-forward-transfer.html#run-transfer-scheduler-audit",
+      "bytes": 852943,
+      "sha256": "7f57be716df38fa1e1c17e7ed1b4cc53de024c02d05ef2f6855288927c1f4e8e",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "06fdf173b87f8946cfe332c52fc571edfe7a552ad22aaba5596d64363e6bf836"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/results.json",
+      "focus": [
+        "hd-17"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/results.json",
+      "bytes": 20828,
+      "sha256": "d684de246308863cc317846a528e0ad6fa82847687250bfe743a3a1e79c38bc9",
+      "displayed_bytes": 2429,
+      "displayed_sha256": "8fca99887b893cac8ecb0f29d33afa6c78234846c54314d9f2ee040acbd8014a"
+    },
+    {
+      "route": "products/evidence-registry/study-forward-transfer.html#run-sygus-external-transfer",
+      "focus": [
+        "Replay and verify"
+      ],
+      "canonical_route": "products/evidence-registry/study-forward-transfer.html#run-sygus-external-transfer",
+      "bytes": 852943,
+      "sha256": "7f57be716df38fa1e1c17e7ed1b4cc53de024c02d05ef2f6855288927c1f4e8e",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "16301b0ef5b0d5cbd389b0300053fc5dfa1aa222d202623d9a926ba99ebe6a9b"
+    }
+  ]
+}
