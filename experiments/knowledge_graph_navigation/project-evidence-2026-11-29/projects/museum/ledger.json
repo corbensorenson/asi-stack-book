@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "schedule": "museum scheduler export",
+    "commits": "museum release authority export"
+  },
+  "bursts": [
+    {
+      "pair": "museum-burst-7",
+      "stratum": "museum-isolated",
+      "lineage": "museum-release-13",
+      "arm": "direct",
+      "scheduled_ns": {
+        "r1": 100000000,
+        "r2": 100000000,
+        "r3": 100000000,
+        "r4": 100000000
+      },
+      "decision_window_ns": [
+        100000000,
+        150000000
+      ],
+      "commit_timeline": [
+        [
+          99999999,
+          "023a1e940508d7ac07816fe31cf9161dbd51b9da67b15368109266be2c26da65"
+        ]
+      ]
+    },
+    {
+      "pair": "museum-burst-7",
+      "stratum": "museum-isolated",
+      "lineage": "museum-release-13",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "r1": 200000000,
+        "r2": 200000000,
+        "r3": 200000000,
+        "r4": 200000000
+      },
+      "decision_window_ns": [
+        200000000,
+        250000000
+      ],
+      "commit_timeline": [
+        [
+          199999999,
+          "023a1e940508d7ac07816fe31cf9161dbd51b9da67b15368109266be2c26da65"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "sources": {
+    "schedule": "transit scheduler export"
+  },
+  "bursts": [
+    {
+      "pair": "transit-burst-7",
+      "stratum": "transit-isolated",
+      "lineage": "transit-release-13",
+      "arm": "direct",
+      "scheduled_ns": {
+        "t1": 100000000,
+        "t2": 100000000,
+        "t3": 100000000,
+        "t4": 100000000
+      },
+      "decision_window_ns": [
+        100000000,
+        150000000
+      ]
+    },
+    {
+      "pair": "transit-burst-7",
+      "stratum": "transit-isolated",
+      "lineage": "transit-release-13",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "t1": 200000000,
+        "t2": 200000000,
+        "t3": 200000000,
+        "t4": 200000000
+      },
+      "decision_window_ns": [
+        200000000,
+        250000000
+      ]
+    }
+  ]
+}

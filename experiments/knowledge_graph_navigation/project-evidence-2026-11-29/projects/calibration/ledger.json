@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "schedule": "calibration scheduler export",
+    "commits": "calibration release authority export"
+  },
+  "bursts": [
+    {
+      "pair": "calibration-burst-7",
+      "stratum": "calibration-isolated",
+      "lineage": "calibration-release-13",
+      "arm": "direct",
+      "scheduled_ns": {
+        "w1": 100000000,
+        "w2": 100000000,
+        "w3": 100000000,
+        "w4": 100000000
+      },
+      "decision_window_ns": [
+        100000000,
+        150000000
+      ],
+      "commit_timeline": [
+        [
+          99999999,
+          "64747e611ec2fc68953c20180d4c8603b965b057155ba298a1d11585238481f8"
+        ]
+      ]
+    },
+    {
+      "pair": "calibration-burst-7",
+      "stratum": "calibration-isolated",
+      "lineage": "calibration-release-13",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "w1": 200000000,
+        "w2": 200000000,
+        "w3": 200000000,
+        "w4": 200000000
+      },
+      "decision_window_ns": [
+        200000000,
+        250000000
+      ],
+      "commit_timeline": [
+        [
+          199999999,
+          "64747e611ec2fc68953c20180d4c8603b965b057155ba298a1d11585238481f8"
+        ]
+      ]
+    }
+  ]
+}
