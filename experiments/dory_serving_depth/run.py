@@ -72,6 +72,7 @@ def serve(binary, model, depth, block, cases, temp):
         "--batch-size", "512", "--ubatch-size", "512", "--cache-type-k", "f16",
         "--cache-type-v", "f16", "--flash-attn", "off", "--no-context-shift",
         "--jinja", "--reasoning", "off", "--no-cache-prompt",
+        "--log-verbosity", "4",
         "--override-kv", f"dory.num_loops=int:{depth},dory.recurrent_kv_cache_mode=str:per_loop",
     ]
     log_path = temp / f"block-{block}-depth-{depth}.log"
