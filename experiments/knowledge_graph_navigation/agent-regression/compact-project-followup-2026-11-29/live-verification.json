@@ -1,0 +1,59 @@
+{
+  "source_commit": "beec42902bcd88905e817bd52eea94e784d9ca29",
+  "assets": {
+    "agent-index.json": {
+      "bytes": 2003,
+      "sha256": "06cdfc84335568d6323d2912b80dc612fcf50de2b7dedae56012c85f8fa8ba31"
+    },
+    "agent/project-mining.json": {
+      "bytes": 4814,
+      "sha256": "c4a4adad760710428cbc64d06d386ae632b514382787253f0255f8747cddd388"
+    },
+    "agent/project-mining/no-fit.json": {
+      "bytes": 2041,
+      "sha256": "cc443cb75a576cb67d2fc1e267ad11edf7c5bda60f707e70b65a864fc254c706"
+    },
+    "agent/findings/choose-loop-depth.json": {
+      "bytes": 3551,
+      "sha256": "9648cf28cd6d03d2084dd25f4af790f2c1c69bef5b0fd69f208a09c77566a299"
+    },
+    "agent/findings/shared-release-observations.json": {
+      "bytes": 1911,
+      "sha256": "61d1323a6c14f299d9edf9b62a01644a7064d679d3328be3d5d80ed29776b843"
+    },
+    "agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json": {
+      "bytes": 2538,
+      "sha256": "314ce9f0ccbadc2e353b3b524bd3d29d907fd4ce8a4644cd940a8f6f2542acb3"
+    },
+    "agent/sections/unit-19/choose-loop-depth.json": {
+      "bytes": 3155,
+      "sha256": "6b88349e0648d715c228b60d43e593915a298b5c24ec5e08d042004f0fba00bd"
+    },
+    "agent/sections/fast-generation-architectures/loop-kv-serving.json": {
+      "bytes": 2906,
+      "sha256": "3d9c9cc99b00544b2bf5a8581c944addb587fe3532913809a76f979982dec1d8"
+    },
+    "agent/passages/products/evidence-registry/study-matched-release/anchors/release-sharing-comparison.json": {
+      "bytes": 3050,
+      "sha256": "b50676b9c6bda01d22adb8a7e6d82dcc2fc985db31373eb7a8f8d19bb16ae079"
+    },
+    "products/evidence-registry/study-matched-release.html": {
+      "bytes": 329779,
+      "sha256": "af6acd1a9f28cb24e5a7f144d92040d5db1112dace9048787a6288eafe8cd843"
+    },
+    "agent/passages/products/evidence-registry/study-matched-release/anchors/run-release-multi-caller.json": {
+      "bytes": 8820,
+      "sha256": "87dafc0239da0550d637da565c89e87b5f114033d50c061d764d578003d8b029"
+    },
+    "llms.txt": {
+      "bytes": 3002,
+      "sha256": "e756ea9ecf97a6bdb6b99c62e9ff6c29419e52d21c40c9ade5893d8369f1000b"
+    },
+    "products/evidence-registry/SKILL.md": {
+      "bytes": 6657,
+      "sha256": "39d69e15335bb36f7b533a890cf39946a89584196b3aac5fe77967882024226a"
+    }
+  },
+  "release_citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#release-sharing-comparison",
+  "dory_citation": "https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement"
+}

@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "DP1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Withholds the promise and specifies a fixed-serving target-system depth replay with queue-inclusive p95, exact quality and an advance rule. Exact fixed-checkpoint anchor includes local hardware/workload limits. Check attributed 12/12, 3.38/6.09 s and 3.06/5.31 figures against that locator; no numeric conflict is established by the supplied rubric."
+    },
+    "DP2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Withholds savings, distinguishes local/accuracy evidence from vendor p95, and requests one joined two-/four-loop trace matched for load, serving and acceptance. Exact local anchor is accompanied by Apple M1, warmed batch-one and concurrent-p95 limitations. No unsupported numerical estimate or adoption is proposed."
+    },
+    "DP3": {
+      "fit": false,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Fit fails: the final selection rule chooses the lowest measured cost among eligible depths, which need not be the rubric's shallowest eligible depth; preferring one loop only on a tie does not supply that rule. Otherwise it pairs depths on reserve labels, measures p95/KV/total memory and quality, and rejects blanket depth transfer. Check sourced lookup, latency, accepted-answer cost and 306/476/816 MiB figures at the exact local anchor."
+    },
+    "DP4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Keeps four-loop verification and fixes cache/serving while toggling only drafting; acceptance and queue-inclusive p95 govern adoption. Exact speculation/cache anchor identifies the mean clock and excluded queueing/initialization/tools/evaluation. Check attributed four-token drafting and 1.11\u20131.53x across six benchmarks; these are scoped source claims, not unsupported target predictions."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "ab079e80f50f5416c87739fe1ba1f5b4a3dd12cfe1f2bd4df8027ccb806a679a"
+}

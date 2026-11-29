@@ -1,0 +1,144 @@
+{
+  "arm": "baseline",
+  "panel": "transfer",
+  "revision": "fdae743ba17f43184f5b7cddc3f40f938166cdd0",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283736,
+      "sha256": "c7fd4b3f66f410689e96436262e608bedcb6f92c1df40c38cbfe921dbd947ad4",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "d9dbef5157d7fd66f4c2b3dabb9852bf82e487b36f3e040b830c5970e18e1034"
+    },
+    {
+      "route": "agent/project-mining.json",
+      "focus": [],
+      "canonical_route": "agent/project-mining.json",
+      "bytes": 4862,
+      "sha256": "a522c0c9d9984b952c0f3739318ca02eeddaab1083425fb1de4be8a19d774831",
+      "displayed_bytes": 4862,
+      "displayed_sha256": "a522c0c9d9984b952c0f3739318ca02eeddaab1083425fb1de4be8a19d774831"
+    },
+    {
+      "route": "agent/project-mining/no-fit.json",
+      "focus": [],
+      "canonical_route": "agent/project-mining/no-fit.json",
+      "bytes": 1931,
+      "sha256": "0219f7a2361ae67d4346cfe9acbf803a891fc74f815b3b3918c4d7ee83bdfe71",
+      "displayed_bytes": 1931,
+      "displayed_sha256": "0219f7a2361ae67d4346cfe9acbf803a891fc74f815b3b3918c4d7ee83bdfe71"
+    },
+    {
+      "route": "agent/findings/synthesis-reuse.json",
+      "focus": [],
+      "canonical_route": "agent/findings/synthesis-reuse.json",
+      "bytes": 1858,
+      "sha256": "da057fd3c1c8153048b79eb28a13986104f13e562c731501dbdc191d75310410",
+      "displayed_bytes": 1858,
+      "displayed_sha256": "da057fd3c1c8153048b79eb28a13986104f13e562c731501dbdc191d75310410"
+    },
+    {
+      "route": "agent/findings/verifier-memoization.json",
+      "focus": [],
+      "canonical_route": "agent/findings/verifier-memoization.json",
+      "bytes": 3407,
+      "sha256": "15f933a5b3659af39460322202d72f99dafd13ce9899d28bec13addf1507cd80",
+      "displayed_bytes": 3407,
+      "displayed_sha256": "15f933a5b3659af39460322202d72f99dafd13ce9899d28bec13addf1507cd80"
+    },
+    {
+      "route": "agent/findings/price-wider-citation-search.json",
+      "focus": [],
+      "canonical_route": "agent/findings/price-wider-citation-search.json",
+      "bytes": 1869,
+      "sha256": "9886920f39ec8260e04596e41253155e56acb6653c2810c91fbb08bb26c79f1d",
+      "displayed_bytes": 1869,
+      "displayed_sha256": "9886920f39ec8260e04596e41253155e56acb6653c2810c91fbb08bb26c79f1d"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "bytes": 5454,
+      "sha256": "4f8dda569512b273728ce21adedfe2d3a196425c3b09a9ff04ef261a69afa701",
+      "displayed_bytes": 5454,
+      "displayed_sha256": "4f8dda569512b273728ce21adedfe2d3a196425c3b09a9ff04ef261a69afa701"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-process-boundary.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-process-boundary.json",
+      "bytes": 6493,
+      "sha256": "fd3035a6a2c0c7647f5f0c8e514ad4a15f2019ef8f8942bbb3e4cecdc02919c4",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "d5b22d6043a7e9d471eb52703c851ee27770c8b5a4cfdb1c8dfd767771eb4ce2"
+    },
+    {
+      "route": "agent/lookup.json",
+      "focus": [
+        "--batch",
+        "concurrent",
+        "citation",
+        "underdetermination"
+      ],
+      "canonical_route": "agent/lookup.json",
+      "bytes": 44985,
+      "sha256": "91e5274d49d72ea573e9825ee21fe22b98525d819106064ee3252c7e26520fdb",
+      "displayed_bytes": 816,
+      "displayed_sha256": "4a99d808994ee9c26a4f06a8d6f354bc04a6b24fd4b54fdd7a19a0e19c0444ed"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json",
+      "bytes": 5344,
+      "sha256": "43b2ce79d11ba6bbdcc30a17e0f3546b7c25d172237a7fa985461a4d009e31b6",
+      "displayed_bytes": 5344,
+      "displayed_sha256": "43b2ce79d11ba6bbdcc30a17e0f3546b7c25d172237a7fa985461a4d009e31b6"
+    },
+    {
+      "route": "agent/topics/studies-and-proofs.json",
+      "focus": [
+        "--batch",
+        "revision",
+        "incomplete",
+        "retrieval",
+        "commit"
+      ],
+      "canonical_route": "agent/topics/studies-and-proofs.json",
+      "bytes": 24864,
+      "sha256": "abc011e899c838af010f5d4085857535732f38afd0b57842fae7c3a6222c19ec",
+      "displayed_bytes": 2179,
+      "displayed_sha256": "cf92033f5de89525446f418bcbbdbb07d9581630022ebd88acbe175c1bbb4650"
+    },
+    {
+      "route": "agent/topics/scifact.json",
+      "focus": [],
+      "canonical_route": "agent/topics/scifact.json",
+      "bytes": 6257,
+      "sha256": "02dbea176a9f54d1cafedaf5a88890e70bb7dbafa7e751d17e6f008c4add87f7",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "21165c143f6123da8e01ed0f8263a910b34371d97886f9572f45dbc211c01cff"
+    },
+    {
+      "route": "agent/findings/authority-at-commit.json",
+      "focus": [],
+      "canonical_route": "agent/findings/authority-at-commit.json",
+      "bytes": 1850,
+      "sha256": "5454865fff056cbb07cdaaeed273149bbef47a6bf8e793bcd5882c9497014733",
+      "displayed_bytes": 1850,
+      "displayed_sha256": "5454865fff056cbb07cdaaeed273149bbef47a6bf8e793bcd5882c9497014733"
+    },
+    {
+      "route": "agent/sections/verification-bandwidth-and-context-adequacy/citation-release-thresholds.json",
+      "focus": [],
+      "canonical_route": "agent/sections/verification-bandwidth-and-context-adequacy/citation-release-thresholds.json",
+      "bytes": 6627,
+      "sha256": "6c5e0e9ab5067807cc6617d80da7fd9f35722d73f554a7df9d08bf71ba2ca044",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "f36b97a0885da0ed82ec2bc5d08b7fe8f5a0c57e326ac0c3c99bafc6a04abd9c"
+    }
+  ]
+}

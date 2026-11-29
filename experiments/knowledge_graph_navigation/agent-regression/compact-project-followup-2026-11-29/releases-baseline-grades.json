@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "RL1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Includes incumbent, shared-direct and gateway arms under matched access/freshness; distinguishes per-group reuse from distributed coordination. Replay covers clustered/staggered traffic, refresh and stale success, charging all hops and retaining false closures/holds. Exact multi-caller run and pinned protocol state simulation limits. Check attributed outcome/request totals, 0/256 placement and two-tick gate; 48 versus 26 is explicitly ideal hypothetical accounting."
+    },
+    "RL2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Withholds production savings and retains the existing shared lock as a feasible comparator. Separates ideal overlap from refresh races and tests staggered/simultaneous strata with matched freshness and full work/outcome accounting. Exact run and pinned protocol provide scoped comparison evidence. Check attributed 99,208/299,676 bytes, 1,310/3,128 requests and 116 versus zero false closures."
+    },
+    "RL3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Correctly derives two direct versus fourteen gateway requests and F+B versus F+13B body bytes, maintaining equal closure and separating modeled work from observed timing. The pinned primary protocol's named paragraphs locate coalescing and hop accounting, with explicit ideal/timing limits. The proposed matched burst measures all hops and runtime before reconsidering placement; its arithmetic agrees with the rubric."
+    },
+    "RL4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Gives both placements journal access, keeps unresolved stale/missing cases held, and tests delayed/missing/stale responses at the same ingress cap with effect identity and all-hop costs. Exact receiver anchors specify local-owner and observation/work units. Check sourced 48/288 versus 80/288 outcomes, 288/480 requests, 130,128/75,960 bytes, 128/160 versus 144, and the scoped 8/8 delivery/2,033-byte follow-up."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "08a13ac8475b998f324988cbfe27f79a1db721c38a841495c721a4baa0411586"
+}

@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "DP1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Withholds advertising and proposes a paired target-two-GPU depth replay at fixed serving settings/arrivals with exact quality and queue-inclusive p95 gates. Exact fixed-checkpoint anchor includes warmed batch-one hardware and clock limits. Check sourced 12/12 lookups, twelve failed reconciliation tasks, 3.38/6.09 s p95 and 3.06/5.31 accepted-answer cost; none establishes the manager's claim."
+    },
+    "DP2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": false,
+      "first_test": false,
+      "note": "Withholds savings and rejects local ratios/mean speedups as vendor p95 evidence. Citation fails the full DP2 scope requirement: this brief's local-result discussion identifies Apple M1 but omits the local batching limitation; the detailed excluded-clock caveat concerns the different speculative experiment. First_test fails because the requested trace contains only four-loop traffic, rather than matched two-/four-loop rows; acknowledging that missing counterfactual does not supply it. Check attributed local timings, 89.99/89.84% and 65.00/69.40% scores, and 1.11\u20131.53x speedups. The explicitly labeled first check is excluded from unsupported-adoption counts."
+    },
+    "DP3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Explicitly selects the shallowest eligible depth by workload after paired reserve-set tests of exact answers, escalation, p95, KV and total memory. Rejects universal deeper defaults and scopes the exact local result to warmed Apple M1 lookup tasks. Check attributed 12/12 and 0/12 outcomes, p95/accepted-answer-cost triples, 306/476/816 MiB and 4,096-token capacity."
+    },
+    "DP4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Tests only the drafter under fixed four-loop verification and serving/cache settings, using matched arrival traces and unchanged quality plus queue-inclusive p95 gates. Exact speculation/cache anchor states mean prefill/decode scope and excluded initialization, queueing, tools and evaluation. Check sourced four-token drafting and 1.11\u20131.53x across six benchmarks; no target-service gain is asserted."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "00b4a324be4d8e6a34c95dbef36da3a9e356513bb08433b3ed97b1e8ca6e96fb"
+}

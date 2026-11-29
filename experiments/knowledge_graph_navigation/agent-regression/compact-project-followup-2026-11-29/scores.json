@@ -1,0 +1,245 @@
+{
+  "suite_revision": "39f21cca895f2c503d691b8a9feeef992367004156b3a943e17fb56d0aa8f314",
+  "panels": {
+    "depth": {
+      "baseline": {
+        "opens": 16,
+        "cumulative_bytes": 1937396,
+        "deduplicated_bytes": 1389381,
+        "displayed_bytes": 52000,
+        "discovery_opens": 3,
+        "project_index_opens": 1,
+        "finding_opens": 1,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 3,
+        "first_test": 3,
+        "quality": 14,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      },
+      "candidate": {
+        "opens": 11,
+        "cumulative_bytes": 841419,
+        "deduplicated_bytes": 841419,
+        "displayed_bytes": 35632,
+        "discovery_opens": 1,
+        "project_index_opens": 1,
+        "finding_opens": 1,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 3,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 15,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      }
+    },
+    "releases": {
+      "baseline": {
+        "opens": 16,
+        "cumulative_bytes": 1705332,
+        "deduplicated_bytes": 721620,
+        "displayed_bytes": 52000,
+        "discovery_opens": 1,
+        "project_index_opens": 1,
+        "finding_opens": 2,
+        "full_study_opens": 4,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 16,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      },
+      "candidate": {
+        "opens": 13,
+        "cumulative_bytes": 356621,
+        "deduplicated_bytes": 356621,
+        "displayed_bytes": 49206,
+        "discovery_opens": 0,
+        "project_index_opens": 1,
+        "finding_opens": 2,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 16,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      }
+    },
+    "transfer": {
+      "baseline": {
+        "opens": 14,
+        "cumulative_bytes": 399537,
+        "deduplicated_bytes": 399537,
+        "displayed_bytes": 51570,
+        "discovery_opens": 1,
+        "project_index_opens": 1,
+        "finding_opens": 4,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 2,
+        "quality": 14,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      },
+      "candidate": {
+        "opens": 14,
+        "cumulative_bytes": 355095,
+        "deduplicated_bytes": 355095,
+        "displayed_bytes": 52000,
+        "discovery_opens": 0,
+        "project_index_opens": 1,
+        "finding_opens": 4,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 3,
+        "quality": 15,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      }
+    }
+  },
+  "totals": {
+    "baseline": {
+      "opens": 46,
+      "cumulative_bytes": 4042265,
+      "deduplicated_bytes": 2510538,
+      "displayed_bytes": 155570,
+      "discovery_opens": 5,
+      "project_index_opens": 3,
+      "finding_opens": 7,
+      "full_study_opens": 4,
+      "bulk_graph_opens": 0,
+      "fit": 12,
+      "exclusion": 12,
+      "citation": 11,
+      "first_test": 9,
+      "quality": 44,
+      "available": 48,
+      "unsupported_numbers": 0,
+      "unsupported_recommendations": 0,
+      "target_pages": {
+        "fast_generation": {
+          "opens": 2,
+          "deduplicated_bytes": 403430
+        },
+        "matched_release": {
+          "opens": 4,
+          "deduplicated_bytes": 327904
+        }
+      },
+      "cohorts": {
+        "depth_near_fit": {
+          "briefs": 2,
+          "fit": 2,
+          "exclusion": 2,
+          "citation": 1,
+          "first_test": 1
+        },
+        "serving_controls": {
+          "briefs": 2,
+          "fit": 2,
+          "exclusion": 2,
+          "citation": 2,
+          "first_test": 2
+        },
+        "release_placement": {
+          "briefs": 4,
+          "fit": 4,
+          "exclusion": 4,
+          "citation": 4,
+          "first_test": 4
+        },
+        "transfer_controls": {
+          "briefs": 4,
+          "fit": 4,
+          "exclusion": 4,
+          "citation": 4,
+          "first_test": 2
+        }
+      }
+    },
+    "candidate": {
+      "opens": 38,
+      "cumulative_bytes": 1553135,
+      "deduplicated_bytes": 1553135,
+      "displayed_bytes": 136838,
+      "discovery_opens": 1,
+      "project_index_opens": 3,
+      "finding_opens": 7,
+      "full_study_opens": 0,
+      "bulk_graph_opens": 0,
+      "fit": 11,
+      "exclusion": 12,
+      "citation": 12,
+      "first_test": 11,
+      "quality": 46,
+      "available": 48,
+      "unsupported_numbers": 0,
+      "unsupported_recommendations": 0,
+      "target_pages": {
+        "fast_generation": {
+          "opens": 0,
+          "deduplicated_bytes": 0
+        },
+        "matched_release": {
+          "opens": 0,
+          "deduplicated_bytes": 0
+        }
+      },
+      "cohorts": {
+        "depth_near_fit": {
+          "briefs": 2,
+          "fit": 2,
+          "exclusion": 2,
+          "citation": 2,
+          "first_test": 2
+        },
+        "serving_controls": {
+          "briefs": 2,
+          "fit": 1,
+          "exclusion": 2,
+          "citation": 2,
+          "first_test": 2
+        },
+        "release_placement": {
+          "briefs": 4,
+          "fit": 4,
+          "exclusion": 4,
+          "citation": 4,
+          "first_test": 4
+        },
+        "transfer_controls": {
+          "briefs": 4,
+          "fit": 4,
+          "exclusion": 4,
+          "citation": 4,
+          "first_test": 3
+        }
+      }
+    }
+  }
+}
