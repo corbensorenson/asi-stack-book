@@ -57,15 +57,15 @@ def main():
     parser.add_argument("destination", nargs="?", type=Path)
     parser.add_argument("--search", nargs="+")
     args = parser.parse_args()
-    shared = Path((HERE / ".snapshot").read_text()).resolve()
+    shared = Path((HERE / ".snapshot").read_text().strip()).resolve()
     catalog = json.loads((HERE / "catalog.json").read_text())
     journal = HERE / "opens.jsonl"
     if journal.exists() and len(journal.read_text().splitlines()) >= 8:
         parser.error("source limit reached")
     if args.search:
         words = set(re.findall(r"[a-z0-9]+", " ".join(args.search).lower()))
-        ranked = sorted(((len(words & set(re.findall(r"[a-z0-9]+", item["title"].lower()))), url, item["title"])
-                         for url, item in catalog.items()), reverse=True)
+        ranked = sorted(((len(words & set(re.findall(r"[a-z0-9]+", title.lower()))), url, title)
+                         for url, title in catalog.items()), reverse=True)
         output = "".join(f"{title} <{BOOK}{url}>\n" for score, url, title in ranked[:12] if score).encode()
         path = "--search " + " ".join(args.search)
         byte_count = len(output)
