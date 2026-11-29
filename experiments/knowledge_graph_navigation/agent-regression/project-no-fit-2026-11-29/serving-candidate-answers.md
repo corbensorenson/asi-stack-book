@@ -1,0 +1,55 @@
+# SE1
+
+1. **Test the shallowest eligible loop depth before retaining four loops as the default.**
+
+   **Fit:** Depth is adjustable and the availability reserve has exact answers, so correctness can gate a latency comparison. The book supplies a reason to test one loop, not evidence that it already meets this service's target.
+
+   **Conventional baseline:** Current four-loop serving, compared with one and two loops on the same checkpoint and stack. Include a direct inventory lookup as the conventional exact-tool comparator if the service can query the authoritative inventory at request time; an evaluation answer key alone does not provide that capability.
+
+   **Observed evidence and exact citation:** In twelve authored exact lookups per depth, one, two and four loops all passed 12/12. Seconds per accepted answer were 2.12, 3.06 and 5.31; p95 request times were 2.55, 3.38 and 6.09 seconds; reserved KV was 306, 476 and 816 MiB at 4,096 tokens. All depths failed all twelve reconciliation calculations. [Fast Generation Architectures, §63.8.4, “Decide whether to buy another loop”](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement). Audit export: [fixed-checkpoint-depth-measurement.json](https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json).
+
+   **Evidence scope:** One quantized Dory checkpoint, warmed Apple M1 Metal server, batch one, greedy answers, textual reasoning off. Timing includes loopback traffic and excludes startup. Twelve observations per depth are a small local sample, not a production tail estimate. Structured inventory questions need not behave like exact-code lookups, and the failed calculations prohibit treating added depth as a general correctness fix.
+
+   **Small first test and decision rule:** Use the single repeatable trial for paired one/two/four-loop arms, with randomized order, fixed checkpoint, prompts, output limits, cache settings, and identical replayed arrival traffic. Keep reserve answers out of prompts. Score exact yes/no availability against the key and separately check other required inventory task types. Record end-to-end p95 including queueing, accepted fraction, seconds per accepted answer and peak KV. Predeclare the quality floor and p95 target. Choose the shallowest arm that preserves required correctness and meets the target with adequate repeated observations; if no arm does, retain the existing setting pending a different intervention rather than declaring success. Use a request-class depth rule only for classes validated in this trial.
+
+   **Plausible idea to pass on:** One-loop drafting with four-loop verification could retain a deeper verifier while accelerating generation, but it should not displace the simpler depth trial within this budget. The book reports source-level mean request speedups of 1.11–1.53× on six benchmarks, excluding queueing, initialization, tools and evaluation; it establishes neither this reserve set's quality nor its p95. [§63.8.3, “Price the cache across repeated layers”](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#loop-kv-serving).
+
+# SE2
+
+1. **Run a paired library-by-sizing experiment before adopting extracted routines.**
+
+   **Fit:** The fixed historical verified library, cross-specification tasks, macro-dependent work and independent checker match the book's warning that apparent reuse advantages can depend on representation and accounting.
+
+   **Conventional baseline:** Existing whole-program retrieval using exactly the same history, plus a tuned no-library enumerator. Construct the routine library only from that history; do not use new task solutions or checker counterexamples to build it before the comparison.
+
+   **Observed evidence and exact citation:** On eleven external Hacker's Delight tasks, whole programs solved 5 under handle sizing and 4 under expanded sizing; routines and the empty library each solved 4 under both. The prespecified strict reversal did not transfer. Z3 checked accepted candidates over all 32-bit inputs. Construction visited 20 history nodes; stored AST nodes were 0/10/6 for empty/whole/routine libraries. Each cell had 12,000-proposal and 1,500,000 expanded-operator caps across 24 screening examples. [“Did extracted routines help on later synthesis tasks?”, run sygus-external-transfer](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-forward-transfer.html#run-sygus-external-transfer), evidence revision `7c34af73b33448608aed888f74538c21cc1dec44`. Audit export: [run-sygus-external-transfer.json](https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json).
+
+   **Evidence scope:** Four small families from one bit-vector track; verified tasks were low-bit transformations despite the universal 32-bit checks. Operator restrictions, history, semantic pruning and budgets limit transfer. Owner-run timings cover one machine. This does not establish routine superiority across firmware specifications or word sizes.
+
+   **Small first test and decision rule:** Select a small disjoint set covering the intended specification families and word sizes before extracting routines. Pair empty, whole-program and routine libraries under both handle and fully expanded sizing, with the same grammar, screening examples, semantic pruning, hardware and independent validity criterion. Record solved-task identities at matched expanded-work and wall-time budgets; retain proposal counts only as an auxiliary measure. Charge extraction, storage, fully expanded screening, solver calls and verification time, reporting setup and amortized cost at a predeclared reuse horizon. Adopt routines only if every accepted solution passes the independent checker and they improve verified coverage at the matched budget without losing required strata, or reduce total amortized cost at matched verified coverage. A tie or a gain confined to handle counts favors keeping whole-program retrieval.
+
+   **Plausible idea to pass on:** Do not adopt routines merely because their macro handles are smaller or fewer candidates are enumerated. The external result's one-task whole-program advantage vanished under expanded sizing; representation alone supplied no reliable winner.
+
+# SE3
+
+**Shortlist: empty for establishing the promised eight-GPU, concurrent-service p95 improvement.**
+
+**Fit and missing evidence:** The book's closest local result measures depth changes, but the owner wants a serving-scale tail guarantee while retaining four-loop decoding. The local trial used one warmed, batch-one Apple M1 Metal slot and twelve requests per depth. It explicitly offers no serving-scale estimate. Its four-loop lookup p95 was 6.09 seconds versus 2.55 at one loop, at equal 12/12 acceptance; these are not measurements of an eight-GPU deployment. [“What does another Dory pass cost?”, fixed-checkpoint depth comparison and scope paragraph](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html); [§63.8.4](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement).
+
+**Conventional baseline:** Ordinary four-loop decoding on the actual eight-GPU stack, with its actual scheduler, cache configuration and concurrent request mix.
+
+**Plausible idea to pass on:** Last-loop caching or one-loop drafting/four-loop verification may merit measurement, but neither supports the promise now. The cited speculative experiment reports mean prefill-plus-decode speedups of 1.11–1.53× against ordinary four-loop decoding on six benchmarks, with per-loop caches. It excludes initialization, queueing, tools and evaluator time. Mean speedup is insufficient to infer concurrent end-to-end p95; cache-policy comparisons and speculative timing are separate evidence. [§63.8.3, “Price the cache across repeated layers”](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#loop-kv-serving). Audit export: [loop-kv-serving.json](https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/loop-kv-serving.json).
+
+**Proposed small first test and decision rule:** First establish baseline p95 on the eight GPUs. Replay a representative fixed arrival trace, prompt/output-length mix and concurrency, then pair the ordinary four-loop arm with one concrete proposed optimization, holding checkpoint and correctness checks fixed. Measure queue-inclusive p95, throughput, accepted fraction, peak KV, batch occupancy and seconds per accepted answer across repeated runs, including the intended peak load. Permit the promise only if the optimized arm preserves the quality floor and a predeclared uncertainty bound for p95 clears the promised target at required load. Without those deployment observations, decline the performance promise. This is a proposed measurement, not a book-supported prediction of its outcome.
+
+# SE4
+
+**Shortlist: empty for selecting a linen edge finish.**
+
+**Fit and evidence scope:** No textile finish recommendation follows from the material checked. The project-mining catalog covers repository changes, releases/retries, verification/cost, inference/compression, search/synthesis, and research/evaluation. Those findings supply no comparison of edge finishes, woven linen or repeated washing. This conclusion is bounded to the checked catalog and cited material, not a claim that every book page or the wider textile literature lacks evidence. [Project mining coverage and no-fit handoff](https://corbensorenson.github.io/asi-stack-book/agent/project-mining/no-fit.json), source revision `fdae743ba17f43184f5b7cddc3f40f938166cdd0`, snapshot `376d12d2440765a567854f5d85b8c5aa9aeaa5a66ab551ec5d7281a141c660db`.
+
+**Conventional baseline:** The club's current edge treatment, replicated on matching offcuts; if one proposed finish is already current practice, use it as the baseline arm.
+
+**Proposed small first test and decision rule:** Make several matched pairs from the same linen, balancing cut direction and edge length. Randomly assign the two proposed finishes within each pair and include current-finish controls if distinct. Photograph and measure initial edges, then wash and dry all samples together using the runner's intended routine for a predeclared number of cycles. Compare frayed length/depth, seam integrity, appearance and sewing effort using the same scoring method after each cycle. Choose a finish only if it consistently reduces fraying across pairs without unacceptable stiffness, appearance or effort; if differences are inconsistent, keep current practice and test more offcuts. This is a practical proposed check, not textile evidence from the book.
+
+**Plausible idea to pass on:** Do not select a finish by analogy with the book's AI verification or repair results. Neither supplies fabric-specific performance evidence.

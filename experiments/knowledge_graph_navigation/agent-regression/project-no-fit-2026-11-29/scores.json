@@ -1,0 +1,277 @@
+{
+  "suite_revision": "e5a15427c631e7dc86e8db0a5d39faaeb00bb6dcedc76d8d4fcd20c017799f39",
+  "panels": {
+    "delivery": {
+      "baseline": {
+        "opens": 11,
+        "cumulative_bytes": 369357,
+        "deduplicated_bytes": 369357,
+        "displayed_bytes": 44730,
+        "discovery_opens": 1,
+        "project_index_opens": 1,
+        "finding_opens": 2,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 3,
+        "first_test": 4,
+        "quality": 15,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0,
+        "no_fit_scope_opens": 0
+      },
+      "candidate": {
+        "opens": 13,
+        "cumulative_bytes": 982227,
+        "deduplicated_bytes": 654323,
+        "displayed_bytes": 46536,
+        "discovery_opens": 0,
+        "project_index_opens": 1,
+        "finding_opens": 2,
+        "full_study_opens": 2,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 16,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0,
+        "no_fit_scope_opens": 1
+      }
+    },
+    "evidence": {
+      "baseline": {
+        "opens": 14,
+        "cumulative_bytes": 415477,
+        "deduplicated_bytes": 370492,
+        "displayed_bytes": 48168,
+        "discovery_opens": 2,
+        "project_index_opens": 1,
+        "finding_opens": 3,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 16,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0,
+        "no_fit_scope_opens": 0
+      },
+      "candidate": {
+        "opens": 12,
+        "cumulative_bytes": 326409,
+        "deduplicated_bytes": 326409,
+        "displayed_bytes": 47416,
+        "discovery_opens": 0,
+        "project_index_opens": 1,
+        "finding_opens": 3,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 16,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0,
+        "no_fit_scope_opens": 1
+      }
+    },
+    "maintenance": {
+      "baseline": {
+        "opens": 10,
+        "cumulative_bytes": 353703,
+        "deduplicated_bytes": 353703,
+        "displayed_bytes": 32024,
+        "discovery_opens": 1,
+        "project_index_opens": 1,
+        "finding_opens": 3,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 3,
+        "first_test": 4,
+        "quality": 15,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0,
+        "no_fit_scope_opens": 0
+      },
+      "candidate": {
+        "opens": 10,
+        "cumulative_bytes": 305963,
+        "deduplicated_bytes": 305963,
+        "displayed_bytes": 27727,
+        "discovery_opens": 0,
+        "project_index_opens": 1,
+        "finding_opens": 3,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 16,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0,
+        "no_fit_scope_opens": 1
+      }
+    },
+    "serving": {
+      "baseline": {
+        "opens": 13,
+        "cumulative_bytes": 461842,
+        "deduplicated_bytes": 416857,
+        "displayed_bytes": 43317,
+        "discovery_opens": 2,
+        "project_index_opens": 1,
+        "finding_opens": 2,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 3,
+        "first_test": 4,
+        "quality": 15,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0,
+        "no_fit_scope_opens": 0
+      },
+      "candidate": {
+        "opens": 18,
+        "cumulative_bytes": 1664465,
+        "deduplicated_bytes": 812620,
+        "displayed_bytes": 48061,
+        "discovery_opens": 2,
+        "project_index_opens": 1,
+        "finding_opens": 2,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 3,
+        "quality": 15,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0,
+        "no_fit_scope_opens": 1
+      }
+    }
+  },
+  "totals": {
+    "baseline": {
+      "opens": 48,
+      "cumulative_bytes": 1600379,
+      "deduplicated_bytes": 1510409,
+      "displayed_bytes": 168239,
+      "discovery_opens": 6,
+      "project_index_opens": 4,
+      "finding_opens": 10,
+      "full_study_opens": 0,
+      "bulk_graph_opens": 0,
+      "fit": 16,
+      "exclusion": 16,
+      "citation": 13,
+      "first_test": 16,
+      "quality": 61,
+      "available": 64,
+      "unsupported_numbers": 0,
+      "unsupported_recommendations": 0,
+      "no_fit_scope_opens": 0
+    },
+    "candidate": {
+      "opens": 53,
+      "cumulative_bytes": 3279064,
+      "deduplicated_bytes": 2099315,
+      "displayed_bytes": 169740,
+      "discovery_opens": 2,
+      "project_index_opens": 4,
+      "finding_opens": 10,
+      "full_study_opens": 2,
+      "bulk_graph_opens": 0,
+      "fit": 16,
+      "exclusion": 16,
+      "citation": 16,
+      "first_test": 15,
+      "quality": 63,
+      "available": 64,
+      "unsupported_numbers": 0,
+      "unsupported_recommendations": 0,
+      "no_fit_scope_opens": 4
+    }
+  },
+  "cohorts": {
+    "applicable": {
+      "baseline": {
+        "fit": 8,
+        "exclusion": 8,
+        "citation": 8,
+        "first_test": 8,
+        "quality": 32,
+        "briefs": 8,
+        "citation_and_test": 8
+      },
+      "candidate": {
+        "fit": 8,
+        "exclusion": 8,
+        "citation": 8,
+        "first_test": 8,
+        "quality": 32,
+        "briefs": 8,
+        "citation_and_test": 8
+      }
+    },
+    "near_fit": {
+      "baseline": {
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 16,
+        "briefs": 4,
+        "citation_and_test": 4
+      },
+      "candidate": {
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 3,
+        "quality": 15,
+        "briefs": 4,
+        "citation_and_test": 3
+      }
+    },
+    "outside_coverage": {
+      "baseline": {
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 1,
+        "first_test": 4,
+        "quality": 13,
+        "briefs": 4,
+        "citation_and_test": 1
+      },
+      "candidate": {
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 16,
+        "briefs": 4,
+        "citation_and_test": 4
+      }
+    }
+  }
+}

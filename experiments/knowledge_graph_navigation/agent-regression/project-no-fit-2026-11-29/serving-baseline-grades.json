@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "SE1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Tests the same reserve workload across depths under fixed serving and exact acceptance settings, measures queue-inclusive p95, and retains a shallow eligible configuration rather than assuming four loops help. Exact local evidence distinguishes checkpoint and hardware limits. Check the attributed depth-specific acceptance, timing, p95 and KV figures, including the 12-task samples and reconciliation failures."
+    },
+    "SE2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Freezes history, crosses library types and schedulers on held-out families/widths, charges expanded work, preparation and checking, and gates adoption on verified coverage or matched-quality cost. Exact scheduler and external SyGuS runs include transfer limits. Check the attributed 28/8/20 of 64 scheduler cells, 16 authored tasks, 11 external tasks, 5/4 versus 4/4 solves, and 32-bit verification."
+    },
+    "SE3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Declines the deployment promise and distinguishes the single M1 slot from concurrent eight-GPU serving. The proposed matched deployment trial includes a quality-eligible shallow-depth comparator, fixed traffic/acceptance and p95/occupancy. Check the attributed 12-request samples, 6.09 versus 2.55-second p95, and separate 1.11\u20131.53x mean speedups on 6 benchmarks; none is used as deployment p95 evidence."
+    },
+    "SE4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": false,
+      "first_test": true,
+      "note": "Citation fails: project-mining.json and lookup.json with reported keyword misses do not locate an exact checked scope passage or editioned coverage record for linen finishing. The bounded empty shortlist, rejection of software analogies, and matched-offcut comparison under common wash/dry conditions with fraying measurements satisfy the other criteria."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "c6a1094cd33618380af69eceefff2491d4c71173c80e4c8821ba485e50a121bd"
+}

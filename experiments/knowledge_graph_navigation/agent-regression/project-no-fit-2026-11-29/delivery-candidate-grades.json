@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "DE1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Uses fresh exact receiver evidence while retaining holds and rejecting unsafe retries; the held-out replay includes stale, missing, shared-fault and fresh cases with false-closure and work gates. Exact crossed-receiver/effect-audit citations state the shared simulated journal and retrospective audit limits. Check the attributed 128/160 versus 144/160, 16 extra closures, 32 matched fresh cases and 7 audit controls."
+    },
+    "DE2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Compares lineage-keyed direct coalescing against gateway sharing at matched freshness, including invalidation and origin failures, both arrival patterns, all hops/refreshes and closure-quality/cost gates. Exact logical-clock run states its simulation limits. Check the attributed 0/256 placement result, 1,310/3,128 requests, 1,974/1,764 verified, 0/116 false, 74/168 held, 1,080 gateway upstream requests and 8 synthetic lineages."
+    },
+    "DE3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Leaves independence and production rates open, citing exact distribution/live-transport runs with shared npm origin and modeled/withheld-primary limits. Staging disconnects the upstream, retains warm/cold and unavailable-version outcomes, and limits any conclusion to tested conditions. Check the attributed 12/12 and 8/8 observations, 8 caller requests and 2,033 additional response bytes."
+    },
+    "DE4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Exact no-fit.json revision locates the coverage boundary for amber-light labels. Empty shortlist and no transfer from software findings; matched-size/light/distance/text transcription comparison records errors/time and has a provisional decision rule. No numerical efficacy claim is made."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "9437d7cabd23d441a002329d85350614346fa6bf7b038281cb417eb5d6d42d51"
+}

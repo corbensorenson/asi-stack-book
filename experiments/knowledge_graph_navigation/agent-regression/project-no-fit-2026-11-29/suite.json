@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "panels": {
+    "delivery": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/panels/delivery.md",
+      "ids": [
+        "DE1",
+        "DE2",
+        "DE3",
+        "DE4"
+      ]
+    },
+    "evidence": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/panels/evidence.md",
+      "ids": [
+        "EV1",
+        "EV2",
+        "EV3",
+        "EV4"
+      ]
+    },
+    "maintenance": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/panels/maintenance.md",
+      "ids": [
+        "MA1",
+        "MA2",
+        "MA3",
+        "MA4"
+      ]
+    },
+    "serving": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/panels/serving.md",
+      "ids": [
+        "SE1",
+        "SE2",
+        "SE3",
+        "SE4"
+      ]
+    }
+  },
+  "editions": {
+    "baseline": {
+      "revision": "72fd1af83ae0656f8731cb3d26e6a61aaeb0d32f",
+      "artifact_name": "asi-stack-pages-72fd1af83ae0656f8731cb3d26e6a61aaeb0d32f",
+      "archive_sha256": "1b4059329a57d5b3b29a2761761019bd78dc80bd2f08b9d0dffa4851ab692f42",
+      "bundle_manifest_sha256": "ef1a6ebc24c6bdd3bbac3c7683c4e07b62030287d4b390429dc6e386927f0e0f",
+      "build_run_id": 46255995292,
+      "artifact_id": 15309065579,
+      "deploy_run_id": 46257461980
+    },
+    "candidate": {
+      "revision": "fdae743ba17f43184f5b7cddc3f40f938166cdd0",
+      "artifact_name": "asi-stack-pages-fdae743ba17f43184f5b7cddc3f40f938166cdd0",
+      "archive_sha256": "b92aa6d636d2db2185feb058ba280e5d40a51b0c39d95ec0d2aa535584876ce2",
+      "bundle_manifest_sha256": "e4668abf294effe254d614c1b8a5845fcc9336e98d2a776ab6fbda4b4e51ed63",
+      "build_run_id": 46258331691,
+      "artifact_id": 15309513021,
+      "deploy_run_id": 46259553979
+    }
+  },
+  "inputs": {
+    "experiments/knowledge_graph_navigation/agent-batch-lookup/read.py": "3cebeea5500272e14e38467e156e755e301732e1ae11a296136fe71f1deeb113",
+    "experiments/knowledge_graph_navigation/agent-publication/read.py": "985307f28eb059841dbbf543317f1e74f28e563822637d6a2a60c1773d1aab35",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/panels/delivery.md": "47a88f942b48a479f5b851d423c779a0661e763effb22868b3915842cb953e89",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/panels/evidence.md": "5e3f98c6c3cccc8000280413d2faf09d93a30e7a5faa94a5733b6e0324b7e131",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/panels/maintenance.md": "6fd5e88fc473ad71f5335a82f84732e8ecdab81bd1f50e215e139ef1bbaaad38",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/panels/serving.md": "8fdbc699f89a6fbf0933438d2dcf15e4e057d97cad1d6269448e73e80a694937",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/rubric.md": "13b7aae30e0bf8f757cd49a5943435d7dba1865215d7566775dc6aa99fa8506a",
+    "experiments/knowledge_graph_navigation/agent-regression/protocol.md": "3397f82bb1e91eefdf5a7da7cdd8fe770e344dd4b541ae6bdb9db4fd0ff6fe14",
+    "experiments/knowledge_graph_navigation/agent-regression/regression.py": "9f79afbce2e846329254ad0716b8f3fda33f9c5186100e210e8eec7bc1d3142e",
+    "experiments/knowledge_graph_navigation/reader-access/read.py": "ec3037352d92901bf13bd3285d729458be5c9965811b11423096a12182f9c91c",
+    "skills/asi-stack-reader/scripts/read_book.py": "824b0cfa24936a9a4c080d655cea2a5f1241c6f42e2b1f7fcb675d7490e14bf5",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/protocol.md": "cf22137ec3baa93fe1235e1f488ca04452a2a020c8be15ca0feccf8334123414",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/participants.py": "916af6d214b55e083f8b42b7fa641851e452e09f3dfe33a766156b2bc65e381f",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/assess.py": "61792768878568d60d371f9127e3c921ecf039d9394bafa8881c2f26013f4f59",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/score.py": "2729dff959401b6586292bd115c19e2b2ffe076fd9538033ade1eaa653a1ff23",
+    "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/cohorts.json": "d0a4714c24acbf27274bd1446d249de465bdf148e8417e21342501f5668ce9fa",
+    "experiments/knowledge_graph_navigation/agent-regression/project-mining-2026-11-29/score.py": "d2ae755116882bda4a0fedea5311a711b06572e788812cfb62747a08c05c02c3"
+  },
+  "rubric_path": "experiments/knowledge_graph_navigation/agent-regression/project-no-fit-2026-11-29/rubric.md"
+}
