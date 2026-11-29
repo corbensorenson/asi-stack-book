@@ -8,7 +8,6 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-from urllib.request import urlopen
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
@@ -29,8 +28,8 @@ def sha(data):
 
 
 def fetch(url):
-    with urlopen(url, timeout=30) as response:
-        return response.read()
+    return subprocess.check_output(["curl", "--fail", "--silent", "--show-error",
+                                    "--location", "--max-time", "30", url])
 
 
 def archive_members(verification, archive):
@@ -59,19 +58,20 @@ def main():
     args = parser.parse_args()
     verification = json.loads(args.verified_live.read_text())
     assert verification["downloaded_kit_replay"] == "exact"
-    assert verification["revision"] == json.loads(fetch(BOOK+"agent-index.json"))["source_commit"]
+    query = "?downstream=" + verification["revision"]
+    assert verification["revision"] == json.loads(fetch(BOOK+"agent-index.json"+query))["source_commit"]
     args.output.mkdir()
     shutil.copy2(args.verified_live, args.output / "live-verification.json")
     package = args.output / "release-crossover-replay.zip"
-    package.write_bytes(fetch(BOOK + REGISTRY + package.name))
+    package.write_bytes(fetch(BOOK + REGISTRY + package.name + query))
     sources = archive_members(verification, package)
-    finding = fetch(BOOK+FINDING)
+    finding = fetch(BOOK+FINDING+query)
     assert sha(finding) == verification["routes"][FINDING]
     sources["finding.json"] = ("book", BOOK+FINDING, finding)
     for ref in json.loads(finding)["evidence"]:
         if ref["id"] in {"evidence_passage:release-crossover-decision", "evidence_passage:compare-your-release-trace"}:
             path = ref["section_url"].removeprefix(BOOK)
-            body = fetch(ref["section_url"])
+            body = fetch(ref["section_url"]+query)
             assert sha(body) == verification["routes"][path]
             sources[path.rsplit("/", 1)[-1]] = ("book", ref["url"], body)
 
