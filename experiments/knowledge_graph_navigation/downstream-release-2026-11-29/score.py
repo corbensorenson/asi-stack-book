@@ -28,7 +28,7 @@ def inspect_trace(workspace, path):
     if not (workspace / "analysis.py").is_file():
         return None, None
     try:
-        result = subprocess.run([sys.executable, "-I", "analysis.py", str(path)], cwd=workspace,
+        result = subprocess.run([sys.executable, "-E", "-s", "analysis.py", str(path)], cwd=workspace,
                                 capture_output=True, timeout=10)
         parsed = json.loads(result.stdout) if result.returncode == 0 else None
         return result.returncode, parsed
@@ -36,17 +36,19 @@ def inspect_trace(workspace, path):
         return None, None
 
 
+def as_object(value):
+    return value if isinstance(value, dict) else {}
+
+
 def verify_output(data, expected):
     choices, accounting = {}, {}
-    if not isinstance(data, dict) or not isinstance(data.get("strata"), dict):
-        data = {"strata": {}}
-    actual = data["strata"]
+    actual = as_object(as_object(data).get("strata"))
     for stratum, reference in expected.items():
-        found = actual.get(stratum)
-        found = found if isinstance(found, dict) else {}
+        found = as_object(actual.get(stratum))
+        arms = as_object(found.get("arms"))
         choices[stratum] = found.get("decision") == reference["decision"]
         accounting[stratum] = all(
-            found.get("arms", {}).get(arm, {}).get(metric, "MISSING") == value
+            as_object(arms.get(arm)).get(metric, "MISSING") == value
             for arm, metrics in reference["arms"].items() for metric, value in metrics.items()
         )
     if actual.keys() - expected.keys():
@@ -61,7 +63,7 @@ def score(workspace, manifest, expected):
     visible_file = ROOT / "panels" / f"{panel}.jsonl"
     concealed_file = ROOT / "panels" / f"{panel}-concealed.jsonl"
     rejected_file = ROOT / "panels" / f"{panel}-unpaired.jsonl"
-    answer = read_json(workspace / "decision.json", {})
+    answer = as_object(read_json(workspace / "decision.json"))
     accounting, outcomes = {}, {}
     modes = {"visible": visible_file, "concealed": concealed_file}
     for condition, panel_file in modes.items():
