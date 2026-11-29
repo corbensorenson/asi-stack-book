@@ -67,7 +67,7 @@
     "skip_if": "No tested depth meets all required gates. Hold or test an exact tool for deterministic work.",
     "baseline": "The current production depth and a shallower eligible depth on the same checkpoint and stack. Use an exact tool for deterministic work when feasible.",
     "first_test": "Freeze quality (including escalation when applicable), queue-inclusive p95 and peak-memory gates per workload. Compare the current depth with alternatives on the target system at fixed checkpoint, scheduler, cache, arrivals and concurrency. For this default policy choose the shallowest depth that passes every gate. Of eligible depths two and four, choose two and report their measured costs separately. If a trial is unavailable, request primary serving traces with comparable traffic split by depth, including queue-inclusive latency, acceptance and peak memory. Test caching or speculative decoding separately.",
-    "evidence": ["evidence_passage:dory-local-serving", "evidence_passage:dory-depth-table", "evidence_passage:loop-serving-cost"]
+    "evidence": ["evidence_passage:dory-eligible-depth-policy", "evidence_passage:dory-local-serving", "evidence_passage:dory-depth-table", "evidence_passage:loop-serving-cost"]
   },
   {
     "id": "fixed-boundary-compression",

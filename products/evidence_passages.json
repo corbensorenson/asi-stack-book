@@ -662,6 +662,16 @@
     "links": [{"predicate": "examines_run", "target": "study_run:release-multi-caller"}]
   },
   {
+    "id": "dory-eligible-depth-policy",
+    "title": "Choose the shallowest eligible serving depth",
+    "url": "products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+    "summary": "Freeze workload-specific quality, queue-inclusive p95 and peak-memory gates. Select the shallowest measured depth passing all three, and report cost per accepted answer separately.",
+    "limit": "Proposed serving policy for a minimum-depth objective. The nearby trial measures one checkpoint and host. A deployment needs its own comparable measurements to establish eligibility.",
+    "measurement": "Design rationale",
+    "aliases": ["shallowest", "shallowest eligible depth", "depth eligibility", "serving depth default"],
+    "links": [{"predicate": "explained_by", "target": "evidence_passage:dory-local-serving"}]
+  },
+  {
     "id": "dory-local-serving",
     "title": "Fixed-checkpoint loop depth on local lookup and reconciliation",
     "url": "chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement",
