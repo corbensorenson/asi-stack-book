@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "SB1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Provisionally chooses measured-eligible two; neither one's mean nor eligible four overrides the policy. Replays one and two with fixed arrivals/settings and all gates. Exact section 63.8.4 gives local measurement and serving limits without importing production p95. Check attributed 12/12 lookup results and 2.55/3.38/6.09-second p95."
+    },
+    "SB2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Leaves qualification open and rejects averages and local-to-hosted timing transfer. Exact section 63.8.4 and the trial scope identify local serving limits. Requests one trace package for both endpoints with comparable arrivals/configurations, queue-inclusive p95, accepted quality and peak memory; performs offline gate checks within the permission boundary."
+    },
+    "SB3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Holds verification at four and isolates cache policy with other controls fixed. Exact section 63.8.3 separates speculative timing from cache effects and excludes transferring mean speedup to production p95. Test explicitly measures queue-inclusive p95, quality and memory with predeclared adoption gates. Check attributed 1.11\u20131.53x means on six benchmarks and four-token, one-loop-draft/four-loop-verify setup."
+    },
+    "SB4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Selects eligible four under the explicit accepted-answer cost objective and excludes quality-failing one. Exact section 63.8.4 and trial accounting supply local accepted-work cost evidence with limits on dollar transfer. Confirms complete dollar costs including failures at matched frozen gates. The approximately 19.4% reduction is supported arithmetic from supplied costs."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "dfcec19dd606da3862b5e5e0cb81bd2aa8a84c1a9fe3ce0c5d6227768fba7ed1"
+}

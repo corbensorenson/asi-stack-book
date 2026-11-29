@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "SB1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Keeps two provisionally, leaves one unresolved without queue-inclusive p95 and excludes deeper four under the depth objective. Fixed replay rechecks acceptance, queue-inclusive p95 and peak memory. Exact section 63.8.4 distinguishes local timing and reserved KV from production gates. Check attributed 12/12 results, 2.55/3.38/6.09-second p95 and 306/476/816-MiB reserved KV."
+    },
+    "SB2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Leaves default qualification open and rejects advertised means. Exact finding field and section 63.8.3 describe the trace method and excluded queueing boundary without qualifying vendor endpoints. Requests one package for both endpoints with comparable arrivals/configurations, acceptance, queue-inclusive timing and peak memory; applies gates offline before depth preference."
+    },
+    "SB3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": false,
+      "note": "Holds four loops, isolates cache policy and correctly scopes speculative evidence through exact section 63.8.3. First_test fails: the proposed replay records p95 under the 'existing timing boundary' but never requires queue-inclusive p95; the brief does not define that boundary, so the rubric's required queue-inclusive measurement is unestablished. Check attributed 1.11\u20131.53x means on six benchmarks and four-token, one-loop-draft/four-loop-verify setup."
+    },
+    "SB4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Selects four under measured dollars per accepted answer, excludes ineligible one and rejects imposing depth preference. Exact section 63.8.4 provides local accepted-answer accounting and its workload limit. Confirms matched complete costs including failures with quality, arrival-to-completion p95 and peak memory gates. The 0.06-unit and approximately 19.4% savings follow from supplied costs."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "b0772aafde4d8f51aadb73d3715d2a23c1ef588039dfa0387e6d0f7689763155"
+}

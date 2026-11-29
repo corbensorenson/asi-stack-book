@@ -1,0 +1,47 @@
+{
+  "source_commit": "f1336963dc2d91cb3d3c37bc7044313145f6fdeb",
+  "assets": {
+    "agent-index.json": {
+      "bytes": 2003,
+      "sha256": "93ef9117f6e1b27dce04877526971fb08669c7961f06a57e8d4bb76162e1f9f7"
+    },
+    "agent/project-mining.json": {
+      "bytes": 4839,
+      "sha256": "28d0c0660f99a4435c7b9d2faeef2e54e30ad9b7c6d06d2661a5f516fbfcb0e6"
+    },
+    "agent/findings/choose-loop-depth.json": {
+      "bytes": 3766,
+      "sha256": "3ecabf2253731089cc8dfef6e1d4a904753214b85ccb455b17450aea48447a8e"
+    },
+    "agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json": {
+      "bytes": 2538,
+      "sha256": "b6f275407e465d9c4fd2691ff56e3a6e2760903755e2e5f6f98bd4a2f0e6285f"
+    },
+    "agent/sections/unit-19/choose-loop-depth.json": {
+      "bytes": 3155,
+      "sha256": "eed336554ba6fe422b3f810908915de126c08cf346e78d87a09e9fdd554c6b33"
+    },
+    "agent/sections/fast-generation-architectures/loop-kv-serving.json": {
+      "bytes": 2906,
+      "sha256": "0e5b70c5b1ce7e4a959c0f407a299252e439cb32c1b98847f0217dd10edc995a"
+    },
+    "agent/findings/shared-release-observations.json": {
+      "bytes": 1911,
+      "sha256": "cf33c55ed1009ec7556d1dc5e48f8b0380f6e9418eb9528857902bfc24b5bdd4"
+    },
+    "agent/passages/products/evidence-registry/study-matched-release/anchors/release-sharing-comparison.json": {
+      "bytes": 3050,
+      "sha256": "d145735ac8938e224a823923811340479a091ce0e2323288d000977b4ef262f7"
+    },
+    "products/evidence-registry/SKILL.md": {
+      "bytes": 6823,
+      "sha256": "66afe13e6dc263468847448e1767f88ad196822e7e748d1e168eda477f0a247b"
+    }
+  },
+  "dory_citation_urls": [
+    "https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement",
+    "https://corbensorenson.github.io/asi-stack-book/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#choose-loop-depth",
+    "https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#loop-kv-serving"
+  ],
+  "release_citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#release-sharing-comparison"
+}

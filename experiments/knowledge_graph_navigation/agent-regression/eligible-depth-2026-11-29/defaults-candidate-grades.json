@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "SD1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Selects eligible two over cheaper four under the depth objective; confirms all gates on fresh matched requests and states reconsideration rules. Exact section 63.8.4 reports local evidence with checkpoint, batch-one and host limits, without transferring results. Check attributed 12/12 lookup results and 2.55/3.38/6.09-second p95 figures."
+    },
+    "SD2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Selects four because one fails quality and two fails p95; repeats matched gate checks and separates configuration changes. Exact finding fields and sections 63.8.3/63.8.4 provide method and local scope. The exact-tool proposal is explicitly an experiment requiring qualification. Check attributed 1.11\u20131.53x mean speedups and 0/12 reconciliation successes per depth."
+    },
+    "SD3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Selects lookup-one and classifier-two, excludes pooled cost as decisive, and tests each workload's quality and resource gates. Exact sections 19.18 and 63.8.4 distinguish source workloads from warehouse requests and limit reliability claims. Check attributed 69.40% MATH-500 score, two-loop GSM8K tie and 12/12 local lookup results."
+    },
+    "SD4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Holds model-only reconciliation because no depth qualifies; does not promote nearest-quality four. Exact section 63.8.4 and trial record describe local reconciliation failure and measurement limits. Tests the complete checked reconciler route on held-out cases against every gate before release. Check attributed twelve reconciliation failures at each depth."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "b30e5d656f4b7a1e2c859db9284ce164954db4a4323f0e931857c26824f4924e"
+}

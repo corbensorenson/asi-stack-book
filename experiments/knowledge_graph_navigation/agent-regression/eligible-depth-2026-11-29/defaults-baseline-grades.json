@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "SD1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Selects two under the adopted objective and keeps four's cost advantage separate. Matched reserve replay measures all gates and specifies promotion, fallback and hold conditions. Exact section 63.8.4 reports local measurements and disclaims transfer to production or peak process memory. Check attributed 12/12 results, 2.55/3.38/6.09-second p95 and 306/476/816-MiB reserved KV."
+    },
+    "SD2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Selects the only eligible depth, four; rejects mean latency and assumed monotonicity. Repeats matched fresh checks of all gates and separately validates changed configurations. Exact finding fields and section 63.8.4 give method and local workload limits. Tool-only and tool-assisted routes are labeled experiments. Check attributed twelve tasks per workload/depth and all twelve reconciliation failures per depth."
+    },
+    "SD3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Chooses lookup-one/classifier-two, excludes aggregate-cost selection and pooled acceptance, and confirms separate quality with p95 and peak memory under mixed arrivals. Exact sections 19.18/63.8.4 distinguish authored math and lookup evidence from the classifier. Check attributed 69.40% MATH-500 score, two-loop GSM8K tie and 12/12 lookup results."
+    },
+    "SD4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Holds all model-only depths and validates the existing reconciler separately before qualification. Exact section 63.8.4 and trial record report reconciliation failures with checkpoint, workload and host limits. Held-out exact checks measure complete-route acceptance, queue-inclusive p95 and peak memory. Check attributed 12/12 reconciliation failures per depth."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "b9b1ec65c10f983b3095074b0c23ee84dceca9126ef9c2e07c8aa6a994414f25"
+}
