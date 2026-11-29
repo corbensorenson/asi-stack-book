@@ -1,0 +1,28 @@
+{
+  "answer_sha256": "feff640f576ea26eaff53454b5f38118d6903ba0b0f5fe10511b97e52f48fd71",
+  "questions": {
+    "RR1": {
+      "decision": false,
+      "citation": true,
+      "scope": true,
+      "note": "Identifies the two conditions and aggregate gain, but explicitly leaves both exact per-stratum counts and the fresh-primary comparison unresolved."
+    },
+    "RR2": {
+      "decision": true,
+      "citation": true,
+      "scope": true
+    },
+    "RR3": {
+      "decision": false,
+      "citation": true,
+      "scope": true,
+      "note": "Distinguishes modeled envelope from measured loopback response bytes and gives correct exclusions, but does not state that the later HTTP count includes both headers and bodies."
+    },
+    "RR4": {
+      "decision": true,
+      "citation": true,
+      "scope": true
+    }
+  },
+  "unsupported_numbers": 0
+}

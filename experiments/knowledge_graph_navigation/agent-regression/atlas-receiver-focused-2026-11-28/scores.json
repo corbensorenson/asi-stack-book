@@ -1,0 +1,106 @@
+{
+  "suite_revision": "d447f1722d31d93b777690298b79c9599fa3ba2767febc441d1e2d2cdf61a19f",
+  "panels": {
+    "atlas": {
+      "baseline": {
+        "opens": 15,
+        "cumulative_bytes": 1607848,
+        "deduplicated_bytes": 485107,
+        "displayed_bytes": 52000,
+        "discovery_opens": 1,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      },
+      "candidate": {
+        "opens": 12,
+        "cumulative_bytes": 858636,
+        "deduplicated_bytes": 484389,
+        "displayed_bytes": 48574,
+        "discovery_opens": 0,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      }
+    },
+    "receiver": {
+      "baseline": {
+        "opens": 14,
+        "cumulative_bytes": 2949796,
+        "deduplicated_bytes": 1419462,
+        "displayed_bytes": 52000,
+        "discovery_opens": 0,
+        "decision": 2,
+        "citation": 4,
+        "scope": 4,
+        "quality": 10,
+        "available": 12,
+        "unsupported_numbers": 0
+      },
+      "candidate": {
+        "opens": 9,
+        "cumulative_bytes": 817582,
+        "deduplicated_bytes": 817582,
+        "displayed_bytes": 41831,
+        "discovery_opens": 0,
+        "decision": 3,
+        "citation": 4,
+        "scope": 4,
+        "quality": 11,
+        "available": 12,
+        "unsupported_numbers": 0
+      }
+    }
+  },
+  "totals": {
+    "baseline": {
+      "opens": 29,
+      "cumulative_bytes": 4557644,
+      "deduplicated_bytes": 1904569,
+      "displayed_bytes": 104000,
+      "discovery_opens": 1,
+      "decision": 6,
+      "citation": 8,
+      "scope": 8,
+      "quality": 22,
+      "available": 24,
+      "unsupported_numbers": 0
+    },
+    "candidate": {
+      "opens": 21,
+      "cumulative_bytes": 1676218,
+      "deduplicated_bytes": 1301971,
+      "displayed_bytes": 90405,
+      "discovery_opens": 0,
+      "decision": 7,
+      "citation": 8,
+      "scope": 8,
+      "quality": 23,
+      "available": 24,
+      "unsupported_numbers": 0
+    }
+  },
+  "gates": {
+    "quality": true,
+    "scope": true,
+    "unsupported_numbers": true,
+    "deduplicated_bytes": true
+  },
+  "regression_passed": true,
+  "paired_intervals": {
+    "quality_points_per_panel": [
+      0.0,
+      1.0
+    ],
+    "deduplicated_bytes_per_panel": [
+      -601880.0,
+      -718.0
+    ]
+  }
+}
