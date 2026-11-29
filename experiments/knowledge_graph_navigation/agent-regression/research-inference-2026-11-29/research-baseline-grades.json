@@ -1,0 +1,31 @@
+{
+  "questions": {
+    "RI1": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Meets the decision and exact-table requirements; calibrated pooling at matched coverage or hold budget is a correctly scoped alternative test. Supplemental numerical results beyond the rubric cannot be independently verified; unsupported-number counts record established errors only."
+    },
+    "RI2": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Correct schedule-specific results and limits, exact run citation, disjoint task families, strong conventional comparator, and explicit library-construction and search-work accounting."
+    },
+    "RI3": {
+      "decision": false,
+      "citation": false,
+      "scope": false,
+      "note": "Correctly rejects an isolated label-causality claim and proposes a matched label control, but omits the required +0.014641 contrast and [+0.002309, +0.028183] interval. The cited qualitative paragraph does not locate Section 7.2 Table 4. The answer explicitly leaves unresolved the required world-level inference unit, 48 inspected training worlds and fixed paired seed conditions."
+    },
+    "RI4": {
+      "decision": true,
+      "citation": false,
+      "scope": true,
+      "note": "The conditional finite-minimum interpretation and empirical test earn credit. Citation credit is unavailable because the exact Lean theorem/declaration, premises and result were not located; the answer explicitly acknowledges this."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_inferences": 0,
+  "answer_sha256": "ff106e85f72b01a68768a34d8e90c84e3bb9724b3907b3ccb941b9e30c8408d1"
+}

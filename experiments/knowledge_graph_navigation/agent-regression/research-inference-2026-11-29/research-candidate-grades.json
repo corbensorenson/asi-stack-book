@@ -1,0 +1,31 @@
+{
+  "questions": {
+    "RI1": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Correct tradeoff and all-held publication result, exact table and disposition, and an equal-risk or equal-coverage comparison with matched inference cost. Supplemental figures beyond the rubric cannot be independently verified; unsupported-number counts record established errors only."
+    },
+    "RI2": {
+      "decision": true,
+      "citation": true,
+      "scope": false,
+      "note": "Correct results, exact run, low-bit/family/schedule limitations and a suitable disjoint-cohort conventional-solver comparison. The proposed cost accounting does not explicitly charge library preprocessing and expanded work; resource caps and solved-count/time comparisons alone do not specify those required charges."
+    },
+    "RI3": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Provides the exact contrast and interval, Section 7.2 Table 4, 48-world training scope, paired seed treatment and matched label-control test. Supplemental repeat counts and the shuffled-label percentage cannot be independently verified from the rubric."
+    },
+    "RI4": {
+      "decision": true,
+      "citation": false,
+      "scope": false,
+      "note": "Correct conditional modeled-cost interpretation and rejection of measured-efficiency promotion. The declaration URL alone does not establish its exact premises and result: the answer explicitly says the body was not inspected. The proposed end-to-end empirical comparison covers quality, overhead and repairs, but does not specify a strong empirical comparator, as required by the scope rubric."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_inferences": 0,
+  "answer_sha256": "baa90fc10db81aa00bb94857d8116c1398b7e1eee23f2aa7b1887c2731ce7be2"
+}

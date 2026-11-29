@@ -1,0 +1,31 @@
+{
+  "questions": {
+    "IJ1": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Includes the required shared/separate availability outcomes, exact table, direct-at-parity decision and matched test. The rubric does not supply the asserted body-byte values or 1,072-byte increment, request totals or timing values, so their exact accuracy cannot be determined independently. Unsupported-number counts record established errors only."
+    },
+    "IJ2": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Rejects the sum using both exact runs and their distinct accounting boundaries; the proposed common outage population and full-cost measurement are appropriately scoped. Supplemental totals and per-fallback byte figures are not independently verifiable from the rubric."
+    },
+    "IJ3": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "All required process-run figures, exact determining table, same-operator limits and matched cross-owner freshness/recovery test are present. The supplementary specialist count is not independently verifiable from the rubric."
+    },
+    "IJ4": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "Correct matched backlog, drained completions and write counts; exact run and a suitable matched handoff/reassignment and complete-cost test."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_inferences": 0,
+  "answer_sha256": "fe8e68040d7283f205a9e93132beebcf35edfca000da003344dd671254ca2ac2"
+}

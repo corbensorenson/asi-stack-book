@@ -1,0 +1,141 @@
+{
+  "arm": "candidate",
+  "panel": "research",
+  "revision": "65c79c1f3e17f264ae4a0d1916f5494ac3f98996",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283374,
+      "sha256": "3130d31d63bd27a8bc1246161baa214cd7263bbb187a5a75dc74141f841cf6a8",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "c967911eef3e8b11bfe1866c9d2948c299735ad42e9c3b782d18023c2667e339"
+    },
+    {
+      "route": "agent/topics/studies-and-proofs.json",
+      "focus": [
+        "--batch",
+        "SciFact",
+        "SyGuS",
+        "Atlas",
+        "minimum-cost"
+      ],
+      "canonical_route": "agent/topics/studies-and-proofs.json",
+      "bytes": 24205,
+      "sha256": "4df86f1a6f15bf1e0328f6818c83dd4d1b97bd48a0332ef9e4ad98d156d765b9",
+      "displayed_bytes": 2164,
+      "displayed_sha256": "e3b4c6162e9a5ee187459faff6a27807d158eb8e08b24d20a9d327c1bd27f306"
+    },
+    {
+      "route": "agent/topics/scifact.json",
+      "focus": [],
+      "canonical_route": "agent/topics/scifact.json",
+      "bytes": 6257,
+      "sha256": "35bbbb4ab0402f4c86e405f5daddbdf6371818074eeb80c5b70155513ca12bcf",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "657a572ae10776632fe6d250356742aa65743e285659a93aacaf698a79245c0c"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-scientific-citation/anchors/current-decision.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-scientific-citation/anchors/current-decision.json",
+      "bytes": 2849,
+      "sha256": "9d79074c37411edf6294dbb1421fb81fbc83e1051297c675bdd7e4d440434279",
+      "displayed_bytes": 2849,
+      "displayed_sha256": "9d79074c37411edf6294dbb1421fb81fbc83e1051297c675bdd7e4d440434279"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-scientific-citation/anchors/run-scifact-release.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-scientific-citation/anchors/run-scifact-release.json",
+      "bytes": 6601,
+      "sha256": "a3bc7fc22e6b6e9fa6f86d532a26a67ad74f0c2d1a850df2da32bb7ee43f1a14",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "73749ee2bb427e387f7515dac233ff04f158ee6182cb3d843baa68f9c2f3516e"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "bytes": 4588,
+      "sha256": "7f8447c2e372ecf909528c002db92e7740bd902ec3456e8cdf4a2bb57567f810",
+      "displayed_bytes": 4588,
+      "displayed_sha256": "7f8447c2e372ecf909528c002db92e7740bd902ec3456e8cdf4a2bb57567f810"
+    },
+    {
+      "route": "agent/topics/atlas.json",
+      "focus": [],
+      "canonical_route": "agent/topics/atlas.json",
+      "bytes": 2312,
+      "sha256": "43a587379b8e6179f2f7cbe2eecdc93c1753aa476aefd0665b37ed1a255ad5d2",
+      "displayed_bytes": 2312,
+      "displayed_sha256": "43a587379b8e6179f2f7cbe2eecdc93c1753aa476aefd0665b37ed1a255ad5d2"
+    },
+    {
+      "route": "agent/compact/evidence/evidence_passage/atlas-headroom-methods.json",
+      "focus": [],
+      "canonical_route": "agent/compact/evidence/evidence_passage/atlas-headroom-methods.json",
+      "bytes": 5380,
+      "sha256": "9c490d24931c39595c58f0c26f109d6006fd2dbaa5bd36bbbb264dba5850ee23",
+      "displayed_bytes": 5380,
+      "displayed_sha256": "9c490d24931c39595c58f0c26f109d6006fd2dbaa5bd36bbbb264dba5850ee23"
+    },
+    {
+      "route": "agent/lookup.json",
+      "focus": [
+        "--batch",
+        "training",
+        "forward transfer",
+        "minimum"
+      ],
+      "canonical_route": "agent/lookup.json",
+      "bytes": 43973,
+      "sha256": "9b1b95f57f98f91874513120eaadc679c62cd4d5559a506a7372d53cd2242d29",
+      "displayed_bytes": 1540,
+      "displayed_sha256": "218bed69d6f4f4f8b670cd159af29bef3da88baa41e79d5bfc4486adff14d964"
+    },
+    {
+      "route": "papers/answerability_atlas_synthesis.html",
+      "focus": [
+        "training"
+      ],
+      "canonical_route": "papers/answerability_atlas_synthesis.html",
+      "bytes": 124749,
+      "sha256": "4d04a472527e0ccb7f24bf0af2dd48d15d72e42ff1823203a024fe2b34b4fdc9",
+      "displayed_bytes": 3370,
+      "displayed_sha256": "0261538628553dcc4607a84375080792f4147984dcb9d6094324f631a2d270d0"
+    },
+    {
+      "route": "papers/answerability_atlas_synthesis.html",
+      "focus": [
+        "64"
+      ],
+      "canonical_route": "papers/answerability_atlas_synthesis.html",
+      "bytes": 124749,
+      "sha256": "4d04a472527e0ccb7f24bf0af2dd48d15d72e42ff1823203a024fe2b34b4fdc9",
+      "displayed_bytes": 4903,
+      "displayed_sha256": "8080734366e198b6e5cbe49d3a4e68ab9f70be4a34a28e0907b6f67d0be4c2f8"
+    },
+    {
+      "route": "papers/answerability_atlas_synthesis.html",
+      "focus": [],
+      "canonical_route": "papers/answerability_atlas_synthesis.html",
+      "bytes": 124749,
+      "sha256": "4d04a472527e0ccb7f24bf0af2dd48d15d72e42ff1823203a024fe2b34b4fdc9",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "0a6b2ab48543ac4bb0c299ddd8a11877ee0bf74079c4199a923ed07d94bc8d33"
+    },
+    {
+      "route": "papers/source/answerability_atlas_synthesis.md",
+      "focus": [
+        "transport"
+      ],
+      "canonical_route": "papers/source/answerability_atlas_synthesis.md",
+      "bytes": 55386,
+      "sha256": "ac2abad5a5f426665281f91905c9e1255809305b92be38e66703b326449d9bdd",
+      "displayed_bytes": 2496,
+      "displayed_sha256": "79dd6aae4af3a31ee38575570baafc78d52b8478ad053e2518c66dac1084390a"
+    }
+  ]
+}

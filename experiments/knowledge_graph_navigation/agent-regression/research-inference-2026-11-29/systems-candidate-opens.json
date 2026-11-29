@@ -1,0 +1,118 @@
+{
+  "arm": "candidate",
+  "panel": "systems",
+  "revision": "65c79c1f3e17f264ae4a0d1916f5494ac3f98996",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283374,
+      "sha256": "3130d31d63bd27a8bc1246161baa214cd7263bbb187a5a75dc74141f841cf6a8",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "c967911eef3e8b11bfe1866c9d2948c299735ad42e9c3b782d18023c2667e339"
+    },
+    {
+      "route": "agent/topics/receiver.json",
+      "focus": [],
+      "canonical_route": "agent/topics/receiver.json",
+      "bytes": 3294,
+      "sha256": "965c237e07399183e131f33f9b2dcc875223bc48bcb351692b784c0b2fd36da8",
+      "displayed_bytes": 3294,
+      "displayed_sha256": "965c237e07399183e131f33f9b2dcc875223bc48bcb351692b784c0b2fd36da8"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability.json",
+      "bytes": 6165,
+      "sha256": "c96a55d30046cc713ac815cde7a9e12d55f7aba111bcfac5968529fe1df4c2e5",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "6d952364ad4fa6270b863c8253f2aed35f3e111ad602ea622bfb9b5b9514ed02"
+    },
+    {
+      "route": "agent/lookup.json",
+      "focus": [
+        "--batch",
+        "96",
+        "verifier",
+        "four",
+        "queue"
+      ],
+      "canonical_route": "agent/lookup.json",
+      "bytes": 43973,
+      "sha256": "9b1b95f57f98f91874513120eaadc679c62cd4d5559a506a7372d53cd2242d29",
+      "displayed_bytes": 2393,
+      "displayed_sha256": "839dc38a3465ffff1a4811ce75093f45472dfe60781119a75f9c577c5f8dc2b2"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-matched-release/anchors/run-paired-release-observers.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-matched-release/anchors/run-paired-release-observers.json",
+      "bytes": 10592,
+      "sha256": "14c7bba96d1d7ed4ca56449613e31b65ce06e4fe3ab293631fb25af694912175",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "8554aa0cfbc2c7df85b4a71b57366a5586dd801a78ae2cea30ef56016292be4d"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-live-transport.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-live-transport.json",
+      "bytes": 5006,
+      "sha256": "64f259482248aec3c3e04131fd83b22dc9907fdee96221101f96c9534f75449e",
+      "displayed_bytes": 5006,
+      "displayed_sha256": "64f259482248aec3c3e04131fd83b22dc9907fdee96221101f96c9534f75449e"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-crossed.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-crossed.json",
+      "bytes": 4824,
+      "sha256": "8ee3c3f300c648522ecfcabf14564f6f34a28a60e5576f2cf2e11a3bd79c39b4",
+      "displayed_bytes": 4824,
+      "displayed_sha256": "8ee3c3f300c648522ecfcabf14564f6f34a28a60e5576f2cf2e11a3bd79c39b4"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-paired.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-paired.json",
+      "bytes": 4345,
+      "sha256": "306263f0fbc0023df2f22d7657a2bc9f186e4050f59e493ec4b43386c8b99c3f",
+      "displayed_bytes": 4345,
+      "displayed_sha256": "306263f0fbc0023df2f22d7657a2bc9f186e4050f59e493ec4b43386c8b99c3f"
+    },
+    {
+      "route": "agent/lookup.json",
+      "focus": [
+        "--batch",
+        "process",
+        "obligation",
+        "cursor",
+        "freshness"
+      ],
+      "canonical_route": "agent/lookup.json",
+      "bytes": 43973,
+      "sha256": "9b1b95f57f98f91874513120eaadc679c62cd4d5559a506a7372d53cd2242d29",
+      "displayed_bytes": 2531,
+      "displayed_sha256": "51979dd56684c063ed332ccd06f2254761880f62f45ec5f190232b8201f5c280"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-process-boundary.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-verifier-rollout/anchors/run-verifier-process-boundary.json",
+      "bytes": 6493,
+      "sha256": "e2d4fd0eac0afc5e6576391b5b11c063c0c9bd4e0f93fcc47ff5b6c782381ef7",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "ff54e745e1e3b788570c9e170349d03d17d889d8814c7e696c7bc6683c97c510"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-verification-load/anchors/run-verification-arrivals.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-verification-load/anchors/run-verification-arrivals.json",
+      "bytes": 4399,
+      "sha256": "ef273f0814566d91aa7ed1ad5a745f355b6bd320898bcc118e5bc9190c805f2d",
+      "displayed_bytes": 4399,
+      "displayed_sha256": "ef273f0814566d91aa7ed1ad5a745f355b6bd320898bcc118e5bc9190c805f2d"
+    }
+  ]
+}
