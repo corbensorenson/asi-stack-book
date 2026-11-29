@@ -1,0 +1,596 @@
+[
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "datasets",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 8,
+    "deduplicated_source_bytes": 37415,
+    "program_sha256": "ad3ef317e9cd51244728e922c6b61c646af272956bfc6f2662b8b1edc3f372e7"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "datasets",
+    "arm": "direct",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 7533,
+    "program_sha256": "9f76354cb39488a90550d61f4f66f3cb469708e6c2c00dc507b67976fe334cdb"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "datasets",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "ce0fadd5dd58b63babfa62fb8de6ac3de4529f07202aefe6f91da9385f0064ba"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "maps",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 6,
+    "deduplicated_source_bytes": 17966,
+    "program_sha256": "ad3ef317e9cd51244728e922c6b61c646af272956bfc6f2662b8b1edc3f372e7"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "maps",
+    "arm": "direct",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 7533,
+    "program_sha256": "9f76354cb39488a90550d61f4f66f3cb469708e6c2c00dc507b67976fe334cdb"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "maps",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "2532a27ef29c816757ae085a9a8843a4c93a4aa7f97fceca21f3faf4a4328929"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "packages",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 6,
+    "deduplicated_source_bytes": 31680,
+    "program_sha256": "ad3ef317e9cd51244728e922c6b61c646af272956bfc6f2662b8b1edc3f372e7"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "packages",
+    "arm": "direct",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 7533,
+    "program_sha256": "9f76354cb39488a90550d61f4f66f3cb469708e6c2c00dc507b67976fe334cdb"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "packages",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "ad6b056f70958f4bedd1478151ebf1353550bfc796262b3d87eace27d404463a"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "datasets",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 8,
+    "deduplicated_source_bytes": 37415,
+    "program_sha256": "7793bb3de5818f6bde4a3813caceff11496500471f86a330ef5139e45bcf1036"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "datasets",
+    "arm": "direct",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 4,
+    "deduplicated_source_bytes": 13268,
+    "program_sha256": "9f76354cb39488a90550d61f4f66f3cb469708e6c2c00dc507b67976fe334cdb"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "datasets",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": false,
+    "decisions": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "paired-shards": true,
+        "batch-wait": true
+      },
+      "concealed": {
+        "paired-shards": true,
+        "batch-wait": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "bef5c8aa7ed8ba81b88a24da46ccf4b936743b0258f38dfdd4d1b636077f93d5"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "maps",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 10,
+    "deduplicated_source_bytes": 37415,
+    "program_sha256": "6eacd378ae9bb6f62d6c517a560f8a876bab7e10430325be15cc7e45a92f3d12"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "maps",
+    "arm": "direct",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 5,
+    "deduplicated_source_bytes": 17270,
+    "program_sha256": "9f76354cb39488a90550d61f4f66f3cb469708e6c2c00dc507b67976fe334cdb"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "maps",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      },
+      "concealed": {
+        "downtown-coalesced": true,
+        "mountain-byte-gap": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "de3178d32164e034d954f551029d36bde87c06d6c1007db527d561bf5a25b412"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "packages",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 8,
+    "deduplicated_source_bytes": 37415,
+    "program_sha256": "26762a745808822e7e4773bfd4830780ec89c36cabc1446df288792c8267d27d"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "packages",
+    "arm": "direct",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 6,
+    "deduplicated_source_bytes": 20352,
+    "program_sha256": "b14d34dcf53634346764ddaf4e6619433642dd73f0ae8ce58d6cb4ad93a79dd0"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "packages",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-isolated": true,
+        "rollback-window": true
+      },
+      "concealed": {
+        "regional-isolated": true,
+        "rollback-window": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "a602e05f0a13cd5d697c33b893309c0cc64d02c1bdbebadb63e074270715b1de"
+  }
+]

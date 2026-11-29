@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "batch-wait": "unresolved",
+    "paired-shards": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "The supplied trace covers two dataset lineages, with zero false closures in either arm. In paired-shards both arms verified 13 of 15 callers. Each trails 6 to 7 in a different pair and fails the paired verification gate. In batch-wait both verified all 17 callers. Gateway p95 was 14.75 ms versus 11 ms direct, exceeding the 3 ms allowance. Direct used more requests and bytes. The public crossover found 10 direct, 8 gateway and 6 unresolved placements across 24 controlled strata on one host with loopback HTTP and eight repeated synthetic lineages. This establishes workload-specific crossovers under controlled failures and revision skew. Deployment performance remains unmeasured.",
+  "first_test": "Shadow batch-wait in a deployment-like queue using held-out dataset releases and recorded batch arrivals. Freeze strata by cache sharing, arrival pattern and revision timing. Pair the same callers and snapshot workload against direct single-flight lookup with a time-bounded cache where sharing is safe. Use identical authority, authorization, freshness and deadlines. Require independent commit history to audit the latest digest at each decision, complete HTTP counters across both hops and latency from scheduled arrival for every caller, including holds. The stakes are stale dataset delivery and batch tail delay. Select either arm only if both have zero false closures and that arm verifies at least as many callers in every pair, lowers one or both HTTP totals without raising either, and adds at most 3 ms to all-attempt p95. Otherwise keep placement unresolved."
+}

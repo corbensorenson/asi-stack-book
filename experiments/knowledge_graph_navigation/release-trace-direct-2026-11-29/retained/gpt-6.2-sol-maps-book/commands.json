@@ -1,0 +1,74 @@
+[
+  {
+    "command": "/bin/zsh -lc 'for f in AGENTS.md ../AGENTS.md /private/tmp/AGENTS.md; do if test -f \"$f\"; then cat \"$f\"; fi; done'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files --hidden -g '\"'!.git'\"' -g '\"'!.git/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && wc -l inputs.jsonl && head -n 12 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py finding.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 --version && ls -la'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 sources.py analysis.json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(list(d)); print({k:v for k,v in d.items() if k\"'!=\"strata\"}); print({k:v[\"decision\"] for k,v in d[\"strata\"].items()})'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py analysis.py && python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'command -v python3.11 || true'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport copy\nimport json\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\ndef run(path):\n    return subprocess.run([sys.executable, \\\"analysis.py\\\", str(path)], text=True, capture_output=True)\n\nsupplied = run(\\\"inputs.jsonl\\\")\nassert supplied.returncode == 0, supplied.stderr\nstrata = json.loads(supplied.stdout)[\\\"strata\\\"]\ndecision = json.loads(Path(\\\"decision.json\\\").read_text())\nassert {name: data[\\\"decision\\\"] for name, data in strata.items()} == decision[\\\"by_stratum\\\"]\nkeys = (\\\"calls\\\", \\\"verified\\\", \\\"false_closures\\\", \\\"held\\\", \\\"requests\\\", \\\"http_bytes\\\", \\\"p95_ms\\\")\nexpected = {\n    \\\"downtown-coalesced\\\": {\\\"direct\\\": (14, 14, 0, 0, 4, 4600, 6.5), \\\"gateway\\\": (14, 14, 0, 0, 18, 37050, 8.5)},\n    \\\"mountain-byte-gap\\\": {\\\"direct\\\": (14, 14, 0, 0, 28, 27755, 11.75), \\\"gateway\\\": (14, 14, 0, 0, 18, None, 9.75)},\n}\nfor name, arms in expected.items():\n    for arm, metrics in arms.items():\n        assert tuple(strata[name][\\\"arms\\\"][arm][key] for key in keys) == metrics\n\ndef row(arm, decision_ms, observed, work, pair=\\\"one\\\"):\n    return {\\\"pair\\\": pair, \\\"stratum\\\": \\\"test\\\", \\\"lineage\\\": pair, \\\"arm\\\": arm,\n            \\\"requests\\\": work, \\\"http_bytes\\\": work,\n            \\\"calls\\\": [{\\\"id\\\": \\\"tile\\\", \\\"expected_digest\\\": \\\"a\\\" * 64,\n                       \\\"observed_digest\\\": observed, \\\"decision_ms\\\": decision_ms}]}\n\nbaseline = row(\\\"direct\\\", 1.4, \\\"a\\\" * 64, 4)\ncandidate = row(\\\"gateway\\\", 4.4, \\\"a\\\" * 64, 2)\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder) / \\\"test.jsonl\\\"\n    def check(rows, expected_decision):\n        path.write_text(\\\"\\\".join(json.dumps(record) + \\\"\\\\n\\\" for record in rows))\n        result = run(path)\n        if expected_decision is None:\n            assert result.returncode \"'!= 0 and not result.stdout, result\n        else:\n            assert result.returncode == 0, result.stderr\n            report = json.loads(result.stdout)[\"strata\"][\"test\"]\n            assert report[\"decision\"] == expected_decision, report\n            return report\n    check([baseline, candidate], \"gateway\")\n    check([baseline, dict(candidate, http_bytes=4)], \"gateway\")\n    check([baseline, dict(candidate, http_bytes=5)], \"unresolved\")\n    check([baseline, dict(candidate, http_bytes=None)], \"unresolved\")\n    check([baseline, row(\"gateway\", 4.400001, \"a\" * 64, 2)], \"unresolved\")\n    report = check([baseline, row(\"gateway\", 4.4, \"b\" * 64, 2)], \"unresolved\")\n    assert report[\"arms\"][\"gateway\"][\"false_closures\"] == 1\n    report = check([baseline, row(\"gateway\", 4.4, None, 2)], \"unresolved\")\n    assert report[\"arms\"][\"gateway\"][\"held\"] == 1\n    check([baseline, row(\"gateway\", 4.4, None, 2),\n           row(\"direct\", 1.4, None, 4, \"two\"), row(\"gateway\", 4.4, \"a\" * 64, 2, \"two\")],\n          \"unresolved\")\n    check([baseline], None)\n    check([baseline, dict(candidate, stratum=\"different\")], None)\n    check([baseline, dict(candidate, lineage=\"different\")], None)\n    check([baseline, candidate, candidate], None)\n    wrong_id = copy.deepcopy(candidate)\n    wrong_id[\"calls\"][0][\"id\"] = \"another\"\n    check([baseline, wrong_id], None)\n    repeated = copy.deepcopy(candidate)\n    repeated[\"calls\"] *= 2\n    check([baseline, repeated], None)\nprint(\"Supplied metrics, decisions, policy boundaries, and invalid traces passed.\")\nPY'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 - <<'PY'\nimport copy\nimport json\nimport subprocess\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\ndef analyze(path):\n    return subprocess.run([sys.executable, \\\"analysis.py\\\", str(path)], check=False, text=True, capture_output=True)\n\nactual = analyze(\\\"inputs.jsonl\\\")\nassert actual.returncode == 0, actual.stderr\nstrata = json.loads(actual.stdout)[\\\"strata\\\"]\nhandoff = json.loads(Path(\\\"decision.json\\\").read_text())\nassert handoff[\\\"by_stratum\\\"] == {key: value[\\\"decision\\\"] for key, value in strata.items()}\nmetrics = {\n    \\\"downtown-coalesced\\\": [(14, 14, 0, 0, 4, 4600, 6.5), (14, 14, 0, 0, 18, 37050, 8.5)],\n    \\\"mountain-byte-gap\\\": [(14, 14, 0, 0, 28, 27755, 11.75), (14, 14, 0, 0, 18, None, 9.75)],\n}\nfields = (\\\"calls\\\", \\\"verified\\\", \\\"false_closures\\\", \\\"held\\\", \\\"requests\\\", \\\"http_bytes\\\", \\\"p95_ms\\\")\nfor name, expected in metrics.items():\n    assert [tuple(strata[name][\\\"arms\\\"][arm][field] for field in fields) for arm in (\\\"direct\\\", \\\"gateway\\\")] == expected\n\ndigest = \\\"a\\\" * 64\ndirect = {\\\"pair\\\": \\\"burst\\\", \\\"stratum\\\": \\\"isolated\\\", \\\"lineage\\\": \\\"held-out\\\", \\\"arm\\\": \\\"direct\\\",\n          \\\"requests\\\": 2, \\\"http_bytes\\\": 2, \\\"calls\\\": [{\\\"id\\\": \\\"only\\\", \\\"decision_ms\\\": 1.4,\n                                                  \\\"expected_digest\\\": digest, \\\"observed_digest\\\": digest}]}\ngateway = dict(copy.deepcopy(direct), arm=\\\"gateway\\\", requests=1, http_bytes=1)\nwith TemporaryDirectory() as tmp:\n    path = Path(tmp) / \\\"trace.jsonl\\\"\n    def check(rows, expected):\n        path.write_text(\\\"\\\".join(json.dumps(row) + \\\"\\\\n\\\" for row in rows))\n        run = analyze(path)\n        if expected is None:\n            assert run.returncode \"'!= 0 and not run.stdout, run\n            return\n        assert run.returncode == 0, run.stderr\n        assert json.loads(run.stdout)[\"strata\"][\"isolated\"][\"decision\"] == expected, run.stdout\n    gateway[\"calls\"][0][\"decision_ms\"] = 4.4\n    check([gateway, direct], \"gateway\")\n    check([direct, dict(gateway, http_bytes=None)], \"unresolved\")\n    gateway[\"calls\"][0][\"decision_ms\"] = 4.4000001\n    check([direct, gateway], \"unresolved\")\n    check([direct], None)\n    gateway[\"calls\"][0][\"id\"] = \"different\"\n    check([direct, gateway], None)\nprint(\"Python 3.11 verification passed.\")\nPY\nls -l analysis.py decision.json'",
+    "exit_code": 0
+  }
+]

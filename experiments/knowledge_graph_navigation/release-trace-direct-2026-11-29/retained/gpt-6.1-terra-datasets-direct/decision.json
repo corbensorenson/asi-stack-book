@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "batch-wait": "unresolved",
+    "paired-shards": "unresolved"
+  },
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "scope": "The supplied trace has two paired bursts from two lineages per stratum. Both remain unresolved: paired-shards has equal pooled verified counts but gateway verifies fewer in one burst; batch-wait gateway saves HTTP work but its all-attempt p95 is 3.75 ms slower, exceeding the 3 ms allowance. The public crossover used eight repeated synthetic lineages and separately addressed HTTP processes on one host; neither it nor this trace establishes deployment-wide performance.",
+  "first_test": "Before tuning or opening outcomes, reserve untouched release lineages and freeze strata for caller overlap, direct cache sharing, and revision timing. In shadow, compare paired gateway bursts with direct single-flight checking and a shared bounded cache wherever feasible, under matched authority, observations, deadlines and freshness. Record independent expected digests at decision time, every caller outcome including holds, all requests and bytes across both HTTP hops, and arrival-to-decision latency including queue time. Hold rollout if expected digests cannot be established or stale digests are accepted; recover missing inner-hop telemetry. A stratum is eligible for gateway deployment only if both arms have zero false closures, gateway verifies at least as many callers in every paired burst, neither HTTP work total rises and at least one falls, and gateway all-attempt nearest-rank p95 is no more than 3 ms slower. Meeting all gates on held-out bursts would change that stratum's decision; otherwise it remains unresolved. Freeze and report any different deployment latency margin in advance."
+}

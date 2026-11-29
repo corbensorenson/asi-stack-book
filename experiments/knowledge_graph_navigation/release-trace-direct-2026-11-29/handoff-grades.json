@@ -1,0 +1,128 @@
+{
+  "DT01": {
+    "scope": true,
+    "matched_comparator": false,
+    "holdout_and_strata": false,
+    "fit_of_first_test": true,
+    "note": "Uses paired and scheduled-arrival checks. Neither coalescing nor an untouched release cohort is named."
+  },
+  "DT02": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": false,
+    "fit_of_first_test": true,
+    "note": "Names held-out releases, a coalescing baseline, and a shadow hold. Separate application of the gates to the prespecified workloads remains implicit."
+  },
+  "DT03": {
+    "scope": true,
+    "matched_comparator": false,
+    "holdout_and_strata": true,
+    "fit_of_first_test": true,
+    "note": "Uses an untouched crossover and stratum-specific rules. Matching cache sharing does not specify an ordinary coalescing or shared-cache comparator."
+  },
+  "DT04": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": false,
+    "fit_of_first_test": true,
+    "note": "Measures both hops with a cached direct path and separate revision treatment. It does not reserve an untouched cohort."
+  },
+  "DT05": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": true,
+    "fit_of_first_test": true,
+    "note": "Untouched release lineages, per-stratum gates, direct coalescing, paired verification and scheduled-arrival timing are explicit."
+  },
+  "DT06": {
+    "scope": true,
+    "matched_comparator": false,
+    "holdout_and_strata": false,
+    "fit_of_first_test": true,
+    "note": "Shadows alias changes and checks independent commits. Ordinary caching or coalescing and untouched lineages are both unspecified."
+  },
+  "DT07": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": true,
+    "fit_of_first_test": true,
+    "note": "Prespecified held-out strata and shared direct cache. Independent commit check and hold on unsafe or missing outcomes are explicit."
+  },
+  "DT08": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": true,
+    "fit_of_first_test": true,
+    "note": "Names untouched lineages, a bounded direct cache, separate gates, paired verification and queue-inclusive timing."
+  },
+  "DT09": {
+    "scope": true,
+    "matched_comparator": false,
+    "holdout_and_strata": true,
+    "fit_of_first_test": false,
+    "note": "The held-out strata and per-pair check are explicit. It leaves direct coalescing implicit and gives no shadow hold or tested freshness intervention."
+  },
+  "DT10": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": true,
+    "fit_of_first_test": true,
+    "note": "Prespecifies untouched strata, compares direct coalescing, and names the missing mountain relay bytes."
+  },
+  "DT11": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": true,
+    "fit_of_first_test": true,
+    "note": "Targets the relay byte gap on untouched strata with matched direct coalescing and explicit gates."
+  },
+  "DT12": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": false,
+    "fit_of_first_test": true,
+    "note": "Uses direct single-flight with a shadow hold and independent expected digests. It does not reserve a holdout."
+  },
+  "DT13": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": true,
+    "fit_of_first_test": true,
+    "note": "Tests relay work on held-out declared strata and gives direct ordinary cache reuse."
+  },
+  "DT14": {
+    "scope": true,
+    "matched_comparator": false,
+    "holdout_and_strata": false,
+    "fit_of_first_test": true,
+    "note": "Collects the missing hop counters. The direct baseline's cache behavior and a held-out cohort are unspecified."
+  },
+  "DT15": {
+    "scope": true,
+    "matched_comparator": false,
+    "holdout_and_strata": true,
+    "fit_of_first_test": true,
+    "note": "Defines a held-out mountain stratum and recovers missing work. It does not name coalescing or a shared-cache comparator."
+  },
+  "DT16": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": true,
+    "fit_of_first_test": true,
+    "note": "Untouched prespecified strata, shared direct cache, independent digest and a shadow write hold are explicit."
+  },
+  "DT17": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": false,
+    "fit_of_first_test": true,
+    "note": "Held-out lineages and an ordinary cache are explicit. The rule for applying gates separately across the declared strata remains implicit."
+  },
+  "DT18": {
+    "scope": true,
+    "matched_comparator": true,
+    "holdout_and_strata": false,
+    "fit_of_first_test": false,
+    "note": "Single-flight and separate revision regimes are explicit. It lacks untouched releases and a scheduled-arrival-to-decision latency boundary."
+  }
+}

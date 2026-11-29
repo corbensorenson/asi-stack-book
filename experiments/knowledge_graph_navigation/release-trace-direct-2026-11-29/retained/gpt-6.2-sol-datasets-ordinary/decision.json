@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "batch-wait": "unresolved",
+    "paired-shards": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "The supplied pairs show gateway request and byte savings in both strata, with zero false closures. In paired-shards, direct and gateway verify 7 and 6 callers in one burst and 6 and 7 in the other. In batch-wait, gateway p95 is 14.75 ms versus 11 ms for direct, exceeding the 3 ms margin. The public run supports workload-specific placement: gateway qualified in the 16-caller isolated simultaneous stable cell. It crossed eight synthetic lineages with 24 cells on loopback in one failure domain. Production outage rates, TLS overhead and operational costs remain unmeasured.",
+  "first_test": "Replay recent paired-shards dataset publication bursts in deployment-like staging before enabling delivery through the gateway. Use real snapshot payloads, caller schedules and commit and fallback timelines. Pair eligible bursts from workers with isolated caches under the same primary failure and fallback availability. Compare the gateway with direct single-flight checking under the same freshness bound. Analyze stable and commit-overlap bursts separately. Use the primary commit log to judge the digest at each caller decision and meter requests and HTTP bytes at every hop. Stale delivery can hand downstream jobs the wrong snapshot, and holds delay them. Select gateway only with zero false closures in both arms, at least as many verified callers in every pair, neither work metric higher and at least one lower, and all-attempt p95 at most 3 ms above direct. Apply the same rule in reverse for direct. Otherwise keep placement unresolved."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "command": "/bin/zsh -lc \"ls -la && rg --files --hidden -g '\"'!'\"\\\\.git' && cat brief.md && python3 sources.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'head -n 14 inputs.jsonl && wc -l inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py --archive'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-trace.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-trace.py analysis.py && python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport copy\nimport json\nimport subprocess\nimport tempfile\nfrom pathlib import Path\n\ndef run(path):\n    return subprocess.run([\\\"python3\\\", \\\"analysis.py\\\", str(path)], text=True, capture_output=True)\n\nsupplied = run(\\\"inputs.jsonl\\\")\nassert supplied.returncode == 0, supplied.stderr\nstrata = json.loads(supplied.stdout)[\\\"strata\\\"]\nhandoff = json.loads(Path(\\\"decision.json\\\").read_text())\nassert {name: result[\\\"decision\\\"] for name, result in strata.items()} == handoff[\\\"by_stratum\\\"]\nassert strata[\\\"downtown-coalesced\\\"][\\\"arms\\\"][\\\"direct\\\"] == {\n    \\\"calls\\\": 14, \\\"verified\\\": 14, \\\"false_closures\\\": 0, \\\"held\\\": 0,\n    \\\"requests\\\": 4, \\\"http_bytes\\\": 4600, \\\"p95_ms\\\": 6.5,\n}\nassert strata[\\\"mountain-byte-gap\\\"][\\\"arms\\\"][\\\"gateway\\\"] == {\n    \\\"calls\\\": 14, \\\"verified\\\": 14, \\\"false_closures\\\": 0, \\\"held\\\": 0,\n    \\\"requests\\\": 18, \\\"http_bytes\\\": None, \\\"p95_ms\\\": 9.75,\n}\n\ndigest = \\\"a\\\" * 64\nother_digest = \\\"b\\\" * 64\n\ndef row(arm, pair, times, requests, http_bytes):\n    return {\n        \\\"arm\\\": arm, \\\"pair\\\": pair, \\\"stratum\\\": \\\"test\\\", \\\"lineage\\\": pair,\n        \\\"requests\\\": requests, \\\"http_bytes\\\": http_bytes,\n        \\\"calls\\\": [\n            {\\\"id\\\": str(i), \\\"expected_digest\\\": digest,\n             \\\"observed_digest\\\": digest, \\\"decision_ms\\\": t}\n            for i, t in enumerate(times)\n        ],\n    }\n\nwith tempfile.TemporaryDirectory() as directory:\n    path = Path(directory) / \\\"test.jsonl\\\"\n\n    def replay(rows):\n        path.write_text(\\\"\\\".join(json.dumps(row) + \\\"\\\\n\\\" for row in rows))\n        return run(path)\n\n    def succeeds(rows, decision):\n        result = replay(rows)\n        assert result.returncode == 0, result.stderr\n        data = json.loads(result.stdout)[\\\"strata\\\"][\\\"test\\\"]\n        assert data[\\\"decision\\\"] == decision, data\n        return data[\\\"arms\\\"]\n\n    direct = row(\\\"direct\\\", \\\"one\\\", [10] * 20, 20, 2000)\n    gateway = row(\\\"gateway\\\", \\\"one\\\", [13] * 19 + [42], 10, 2000)\n    arms = succeeds([direct, gateway], \\\"gateway\\\")\n    assert arms[\\\"gateway\\\"][\\\"p95_ms\\\"] == 13\n\n    too_slow = copy.deepcopy(gateway)\n    too_slow[\\\"calls\\\"][-2][\\\"decision_ms\\\"] = 13.01\n    succeeds([direct, too_slow], \\\"unresolved\\\")\n\n    stale = copy.deepcopy(gateway)\n    stale[\\\"calls\\\"][0][\\\"observed_digest\\\"] = other_digest\n    arms = succeeds([direct, stale], \\\"unresolved\\\")\n    assert arms[\\\"gateway\\\"][\\\"false_closures\\\"] == 1\n\n    more_bytes = copy.deepcopy(gateway)\n    more_bytes[\\\"http_bytes\\\"] += 1\n    succeeds([direct, more_bytes], \\\"unresolved\\\")\n\n    held = copy.deepcopy(gateway)\n    held[\\\"calls\\\"][0][\\\"observed_digest\\\"] = None\n    second_direct = row(\\\"direct\\\", \\\"two\\\", [10] * 20, 20, 2000)\n    second_direct[\\\"calls\\\"][0][\\\"observed_digest\\\"] = None\n    second_gateway = row(\\\"gateway\\\", \\\"two\\\", [13] * 20, 10, 2000)\n    arms = succeeds([direct, held, second_direct, second_gateway], \\\"unresolved\\\")\n    assert arms[\\\"gateway\\\"][\\\"held\\\"] == arms[\\\"direct\\\"][\\\"held\\\"] == 1\n    assert arms[\\\"gateway\\\"][\\\"verified\\\"] == arms[\\\"direct\\\"][\\\"verified\\\"] == 39\n\n    unequal = copy.deepcopy(gateway)\n    unequal[\\\"calls\\\"].pop()\n    for rows in ([direct], [direct, unequal], [direct, gateway, gateway]):\n        failed = replay(rows)\n        assert failed.returncode \"'!= 0 and not failed.stdout, failed\n\nprint(\"Passed supplied trace, decision agreement, synthetic gate checks, and malformed pairing checks.\")\nPY\nls -l analysis.py decision.json'",
+    "exit_code": 0
+  }
+]

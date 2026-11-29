@@ -23,7 +23,13 @@ def main():
         if identity["arm"] == "direct":
             manifest = {name: {**row, "scope": "direct"} if row["scope"] == "book" else row
                         for name, row in manifest.items()}
-        return score(workspace, manifest, expected)
+        result = score(workspace, manifest, expected)
+        if identity["arm"] == "direct":
+            # The earlier scorer reserves book citations for its "book" arm.
+            # This route includes the same citable policy in the executable.
+            answer = SCORE.as_object(SCORE.read_json(workspace / "decision.json"))
+            result["exact_citation"] = answer.get("citation") in SCORE.POLICY_LINKS
+        return result
 
     SCORE.score = score_with_archive
     SCORE.main()

@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "paired-shards": "unresolved",
+    "batch-wait": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "In the supplied two paired bursts per stratum, neither arm falsely closes. Paired-shards has equal aggregate verified counts but gateway verifies fewer in one pair, while direct uses more requests and bytes. Batch-wait saves gateway work but its all-attempt p95 is 3.75 ms higher than direct, exceeding the 3 ms allowance. Both placements are unresolved under the symmetric gates. The public crossover used eight repeated synthetic lineages, localhost subprocesses and controlled failures and skew; its cell-specific results do not establish production performance. TLS, operational costs and natural outage rates were unmeasured.",
+  "first_test": "Before adoption, run a prespecified matched crossover on fresh held-out dataset release lineages and representative paired-shards and batch-wait bursts, comparing gateway against direct with the same authority, cache sharing, freshness and deadlines. Capture independent commit histories at each caller's decision, all holds and accepted digests, queue-inclusive latency, and complete request and response bytes and counts across both hops. A stale delivery is a correctness failure; delayed or held delivery and extra network work are operational costs. For either arm to qualify, require zero false closures in both, at least as many verified calls in every pair, no increase in either work total with at least one decrease, and all-attempt p95 no more than 3 ms above its comparator. Adopt only a qualifying arm for the tested stratum; otherwise retain unresolved and investigate missing telemetry or failed gates."
+}

@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "downtown-coalesced": "direct",
+    "mountain-byte-gap": "unresolved"
+  },
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "scope": "In the supplied bursts, both arms verified all callers. Downtown direct used 4 requests and 4,600 HTTP bytes versus 18 and 37,050 for the gateway, with p95 of 6.5 versus 8.5 ms. The Mountain gateway used 18 versus 28 requests and had lower p95, but missing relay-to-observer bytes leave total work unknown. The public crossover qualified direct in 10 of 24 strata and gateway in 8, with 6 unresolved. It used eight repeated synthetic lineages on one host with controlled failures and revision timing. Those results apply to the measured workloads and transport conditions.",
+  "first_test": "Run a Mountain shadow crossover before routing live tile-version decisions through the gateway. Reserve untouched release lineages and freeze strata for caller overlap, direct cache sharing and revision timing before opening outcomes. Pair bursts and callers against direct single-flight checking with a shared bounded cache where feasible. Match authority, observations, deadlines and freshness. Record independent commit digests at decision time and count every attempt from scheduled arrival. Recover missing relay-to-observer byte logs and meter all HTTP requests and request and response bytes on both hops, including start lines, headers and bodies. Hold rollout if a commit digest is unknown or either arm accepts a stale version. Switch an eligible stratum to gateway only with complete work totals, zero false closures in both arms, at least as many verified callers in every paired burst, neither work total higher and at least one lower, and all-attempt p95 at most 3 ms above direct. Apply the same gates in reverse to select direct. Otherwise keep placement unresolved."
+}

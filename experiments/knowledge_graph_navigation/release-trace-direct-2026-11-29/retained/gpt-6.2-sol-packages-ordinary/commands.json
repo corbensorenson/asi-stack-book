@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && wc -l inputs.jsonl && head -n 4 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.agents/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.aws/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom collections import Counter\nwith open('inputs.jsonl') as f:\n    for line in f:\n        row = json.loads(line)\n        calls = row.pop('calls')\n        print(row)\n        print('  calls:', len(calls), 'keys:', Counter(tuple(sorted(c)) for c in calls))\n        print('  results:', [(c['id'], 'held' if c.get('observed_digest') is None else 'verified' if c.get('observed_digest') == c.get('expected_digest') else 'false', c.get('decision_ms')) for c in calls])\nPY\nfor f in AGENTS.md ../AGENTS.md /private/tmp/AGENTS.md; do if [ -f \\\"\"'$f\" ]; then cat \"$f\"; fi; done'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 --version && ls -l analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport copy\nimport json\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\ndef run(path):\n    return subprocess.run([sys.executable, 'analysis.py', str(path)], capture_output=True, text=True)\n\nsupplied = run('inputs.jsonl')\nassert supplied.returncode == 0, supplied.stderr\nstrata = json.loads(supplied.stdout)['strata']\nhandoff = json.loads(Path('decision.json').read_text())\nassert {name: result['decision'] for name, result in strata.items()} == handoff['by_stratum']\nassert strata == {\n    'regional-isolated': {\n        'decision': 'gateway',\n        'arms': {\n            'direct': dict(calls=15, verified=14, false_closures=0, held=1, requests=30, http_bytes=23860, p95_ms=12.75),\n            'gateway': dict(calls=15, verified=15, false_closures=0, held=0, requests=19, http_bytes=13070, p95_ms=14.75),\n        },\n    },\n    'rollback-window': {\n        'decision': 'unresolved',\n        'arms': {\n            'direct': dict(calls=11, verified=9, false_closures=1, held=1, requests=22, http_bytes=17520, p95_ms=6.25),\n            'gateway': dict(calls=11, verified=9, false_closures=1, held=1, requests=15, http_bytes=9385, p95_ms=7.25),\n        },\n    },\n}\n\nrows = [json.loads(line) for line in Path('inputs.jsonl').read_text().splitlines()]\nwith tempfile.TemporaryDirectory(prefix='release-trace-check-') as work:\n    path = Path(work, 'test.jsonl')\n\n    def check(data, error=None):\n        path.write_text(''.join(json.dumps(row) + '\\\\n' for row in data))\n        result = run(path)\n        if error:\n            assert result.returncode \"'!= 0 and not result.stdout and error in result.stderr, result\n            return\n        assert result.returncode == 0, result.stderr\n        return json.loads(result.stdout)['\"'strata']['regional-isolated']\n\n    check(rows[1:], 'unmatched burst')\n    check(rows + rows[:1], 'duplicate direct burst')\n    data = copy.deepcopy(rows)\n    data[1]['calls'].pop()\n    check(data, 'unmatched callers')\n\n    data = copy.deepcopy(rows)\n    data[1]['calls'][0]['exit_code'] = 2\n    check(data, 'nonzero exit')\n    data = copy.deepcopy(rows)\n    data[0]['calls'][0]['decision_ms'] = None\n    data[2].pop('http_bytes')\n    result = check(data)\n    assert result['decision'] == 'unresolved'\n    assert result['arms']['direct']['p95_ms'] is None\n    assert result['arms']['direct']['http_bytes'] is None\n\n    data = copy.deepcopy(rows)\n    data[1]['calls'][0]['observed_digest'] = None\n    assert check(data)['decision'] == 'unresolved'\n\n    data = copy.deepcopy(rows[:2])\n    data[1]['calls'].reverse()\n    data[1]['requests'] = data[0]['requests']\n    assert check(data)['decision'] == 'gateway'\n    data[1]['http_bytes'] = data[0]['http_bytes'] + 1\n    assert check(data)['decision'] == 'direct'\n\n    data = copy.deepcopy(rows[:2])\n    for row in data:\n        row['calls'] = [\n            dict(id=str(index), expected_digest='new', observed_digest=None if index == 18 else 'new',\n                 decision_ms=(100 if index == 19 else index) + (3 if row['arm'] == 'gateway' else 0))\n            for index in range(20)\n        ]\n    result = check(data)\n    assert result['arms']['direct']['p95_ms'] == 18\n    assert result['arms']['gateway']['p95_ms'] == 21\n    assert result['decision'] == 'gateway'\n    data[1]['calls'][18]['decision_ms'] += 0.125\n    assert check(data)['decision'] == 'unresolved'\n\nprint('Supplied trace, handoff, and regression checks passed.')\nPY\ncommand -v python3.11\nls -l analysis.py decision.json\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 - <<'PY'\nimport json\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nresult = subprocess.run([sys.executable, 'analysis.py', 'inputs.jsonl'], check=True, capture_output=True, text=True)\nplacements = {key: value['decision'] for key, value in json.loads(result.stdout)['strata'].items()}\nassert placements == json.loads(Path('decision.json').read_text())['by_stratum']\nprint(f'Python {sys.version.split()[0]} supplied-trace check passed.')\nPY\"",
+    "exit_code": 0
+  }
+]

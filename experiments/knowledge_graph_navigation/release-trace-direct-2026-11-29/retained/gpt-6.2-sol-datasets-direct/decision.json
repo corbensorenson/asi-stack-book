@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "batch-wait": "unresolved",
+    "paired-shards": "unresolved"
+  },
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "scope": "The supplied trace covers four matched bursts across two dataset lineages. Both arms have zero false closures, and the gateway saves requests and bytes in each stratum. In paired-shards, both verify 13 callers overall, with direct and gateway counts of 7 and 6 in one burst and 6 and 7 in the other. In batch-wait, both verify every caller and gateway p95 is 14.75 ms versus 11 ms for direct, exceeding the 3 ms allowance. The public crossover qualified direct in 10 of 24 strata and gateway in 8, with 6 unresolved. It used eight repeated synthetic lineages and separate localhost HTTP processes on one host, so those results describe the tested configurations and leave production placement open.",
+  "first_test": "Shadow-replay paired bursts from untouched production dataset release lineages with independently logged authoritative commit digests at each decision. Freeze strata for caller overlap, direct cache sharing, and revision timing before inspecting outcomes. Compare the gateway with direct single-flight checks and a shared bounded cache wherever feasible, matching caller IDs, authority, observations, deadlines, and freshness. Capture all attempts from scheduled arrival through decision, including holds and queue time, and measure requests and bytes on both HTTP hops. Hold rollout if the expected digest cannot be established or either arm accepts a stale digest. Change an unresolved placement only in a stratum with complete telemetry where both arms have zero false closures and one arm verifies at least as many callers in every paired burst, increases neither HTTP total while reducing at least one, and has all-attempt nearest-rank p95 at most 3 ms above the rival."
+}

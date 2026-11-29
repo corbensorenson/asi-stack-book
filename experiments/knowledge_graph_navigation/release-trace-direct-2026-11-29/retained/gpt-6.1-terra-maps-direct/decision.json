@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "downtown-coalesced": "direct",
+    "mountain-byte-gap": "unresolved"
+  },
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "scope": "The supplied paired bursts support direct for downtown: both arms verify all 14 calls without false closures, while direct uses 4 requests and 4,600 bytes versus 18 and 37,050, and meets the 3 ms p95 allowance. Mountain remains unresolved: the gateway uses fewer requests, but its byte total is unknown. The public crossover used eight repeated synthetic lineages and separate HTTP processes on one host; neither it nor these two lineages per stratum establish deployment-wide performance.",
+  "first_test": "Before tuning or opening outcomes, reserve untouched release lineages and freeze strata for caller overlap, direct cache sharing and revision timing. Run paired shadow bursts comparing the gateway with direct single-flight and a shared bounded cache where feasible, with matched authority, caller IDs, deadlines and freshness; record independent decision-time commit digests, every attempt and queue-inclusive latency, and complete both-hop HTTP requests and bytes. The stake is release placement: hold rollout if authority is unknown or a stale digest is accepted. Within each stratum, choose a candidate only if both arms have zero false closures, it verifies at least as many callers in every burst, neither total work measure rises and at least one falls, and all-attempt nearest-rank p95 is no more than 3 ms above its rival. Complete mountain byte telemetry and meeting those gates could resolve its placement; contrary held-out results could change downtown's choice."
+}

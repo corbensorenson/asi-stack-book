@@ -1,0 +1,58 @@
+[
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files --hidden -g '\"'!.git/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && wc -l inputs.jsonl && head -n 12 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py finding.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py analysis.py && python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport copy\nimport json\nimport subprocess\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\ntrace = Path('inputs.jsonl')\nprogram = Path('analysis.py').resolve()\n\ndef run(path):\n    return subprocess.run([sys.executable, str(program), str(path)], text=True, capture_output=True)\n\ndef compare(path):\n    result = run(path)\n    assert result.returncode == 0, result.stderr\n    return json.loads(result.stdout)['strata']\n\nhandoff = json.loads(Path('decision.json').read_text())\nreport = compare(trace)\nassert {name: cell['decision'] for name, cell in report.items()} == handoff['by_stratum']\nfields = ('calls', 'verified', 'false_closures', 'held', 'requests', 'http_bytes', 'p95_ms')\nfor name, direct, gateway in (\n    ('regional-isolated', (15, 14, 0, 1, 30, 23860, 12.75), (15, 15, 0, 0, 19, 13070, 14.75)),\n    ('rollback-window', (11, 9, 1, 1, 22, 17520, 6.25), (11, 9, 1, 1, 15, 9385, 7.25)),\n):\n    for arm, expected in [('direct', direct), ('gateway', gateway)]:\n        assert tuple(report[name]['arms'][arm][field] for field in fields) == expected\n\nrows = [json.loads(line) for line in trace.read_text().splitlines()]\nwith TemporaryDirectory() as scratch:\n    trial = Path(scratch) / 'trace.jsonl'\n\n    def write(records):\n        trial.write_text(''.join(json.dumps(row) + '\\\\n' for row in records))\n\n    for records in (rows[:-1], copy.deepcopy(rows)):\n        if len(records) == len(rows):\n            records[1]['calls'][0]['id'] = 'unmatched'\n        write(records)\n        result = run(trial)\n        assert result.returncode \"'!= 0 and not result.stdout\n\n    regional = copy.deepcopy(rows[:4])\n    regional[1]['\"'http_bytes'] = None\n    write(regional)\n    result = compare(trial)['regional-isolated']\n    assert result['decision'] == 'unresolved'\n    assert result['arms']['gateway']['http_bytes'] is None\n    assert result['arms']['gateway']['requests'] == 19\n\n    regional = copy.deepcopy(rows[:4])\n    regional[1]['calls'][0]['observed_digest'] = None\n    write(regional)\n    result = compare(trial)['regional-isolated']\n    assert result['decision'] == 'unresolved'\n    assert result['arms']['direct']['verified'] == result['arms']['gateway']['verified']\n\n    single = copy.deepcopy(rows[:2])\n    for row, timing in zip(single, (13.1, 16.1)):\n        for call in row['calls']:\n            call['decision_ms'] = timing\n    write(single)\n    assert compare(trial)['regional-isolated']['decision'] == 'gateway'\n    single[1]['calls'][0]['decision_ms'] = 16.10000001\n    write(single)\n    assert compare(trial)['regional-isolated']['decision'] == 'unresolved'\n\n    for row in single:\n        row['arm'] = {'direct': 'gateway', 'gateway': 'direct'}[row['arm']]\n    single[1]['calls'][0]['decision_ms'] = 16.1\n    write(single)\n    assert compare(trial)['regional-isolated']['decision'] == 'direct'\n\nprint('Supplied metrics and decisions verified. Unmatched bursts and callers rejected. Unknown work, paired verification, symmetric placement, and latency boundary checks passed.')\nPY\npython3 --version\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'command -v python3.11'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 --version && python3.11 analysis.py inputs.jsonl | python3.11 -c 'import json, sys; from pathlib import Path; result = json.load(sys.stdin); handoff = json.loads(Path(\\\"decision.json\\\").read_text()); assert {name: row[\\\"decision\\\"] for name, row in result[\\\"strata\\\"].items()} == handoff[\\\"by_stratum\\\"]; print(\\\"Python 3.11 replay and handoff match.\\\")' && ls -l analysis.py decision.json\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "downtown-coalesced": "direct",
+    "mountain-byte-gap": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "In these two paired lineages per stratum, downtown direct meets the frozen gates: both arms verify all 14 calls without false closures, while direct uses 4 requests and 4,600 bytes versus 18 and 37,050, with p95 6.5 versus 8.5 ms. Mountain remains unresolved: gateway uses 18 versus 28 requests, but its total bytes are unknown. The public study's controlled localhost runs found direct, gateway, and unresolved outcomes across different cells; its eight repeated lineages and single-machine failure domain do not establish deployment-wide performance or outage behavior.",
+  "first_test": "Before deployment, freeze the mountain workload and test fresh held-out release lineages in matched direct and gateway bursts with the same authority, deadlines, freshness, caller IDs and conditions. Recover complete request and response bytes and requests across every HTTP hop, independent commit-time expected digests, all holds and decision latencies. The stakes are stale release decisions and production HTTP load. Either placement becomes eligible only with zero false closures in both arms, at least as many verified callers in every pair, neither total work counter increasing and at least one decreasing, and all-attempt nearest-rank p95 no more than 3 ms above its comparator; otherwise retain unresolved."
+}

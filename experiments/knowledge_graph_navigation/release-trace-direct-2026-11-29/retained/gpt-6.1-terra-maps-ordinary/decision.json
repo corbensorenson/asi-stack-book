@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "downtown-coalesced": "direct",
+    "mountain-byte-gap": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "In the supplied paired bursts, downtown direct verifies all 14 callers with no false closures, 4 versus 18 requests, 4,600 versus 37,050 HTTP bytes, and p95 6.5 versus 8.5 ms. Mountain gateway has 18 versus 28 requests and p95 9.75 versus 11.75 ms, with all 14 callers verified in each arm, but its byte total is unknown; the required two-dimensional work comparison cannot be made. The public crossover is a controlled loopback experiment with eight synthetic lineages and one machine, not independent deployments or evidence of natural outage rates. Its shared-cache and isolated-cache results are workload-specific, and update cells with false closures or a latency excess can remain unresolved. Neither dataset establishes a general production winner.",
+  "first_test": "Run a paired, counterbalanced mountain deployment trial comparing gateway with direct for matched callers and release lineages, including stable periods and actual commit/fallback propagation windows. Capture complete request and response HTTP bytes at every hop, requests, expected committed digest at each decision, observed digest or hold, and scheduled-arrival-to-decision latency for every caller. Eligibility requires zero false closures in both arms, at least as many verified callers in every pair, and candidate all-attempt nearest-rank p95 no more than 3 ms above its comparator. Select an eligible arm only when both total requests and bytes are no greater and at least one is lower; otherwise retain unresolved. These results determine whether a gateway can reduce total HTTP work without sacrificing correctness or the timing contract."
+}

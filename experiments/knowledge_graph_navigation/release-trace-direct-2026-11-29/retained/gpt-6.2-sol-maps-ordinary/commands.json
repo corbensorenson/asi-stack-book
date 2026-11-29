@@ -1,0 +1,38 @@
+[
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files --hidden -g '\"'!**/.git/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'if test -f AGENTS.md; then cat AGENTS.md; fi\nwc -l inputs.jsonl\nhead -n 6 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfor line in open('inputs.jsonl'):\n    row=json.loads(line)\n    print({k:v for k,v in row.items() if k\"'!='\"'calls'}, len(row['calls']), sorted({k for call in row['calls'] for k in call}))\nPY\npython3 --version\ngit status --short\"",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc 'command -v python3.11 || true\nls -la analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 - <<'PY'\nimport copy\nimport json\nimport pathlib\nimport subprocess\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as directory:\n    trace = pathlib.Path(directory) / \\\"trace.jsonl\\\"\n\n    def run(rows=None, reject=False):\n        if rows is None:\n            path = \\\"inputs.jsonl\\\"\n        else:\n            trace.write_text(\\\"\\\".join(json.dumps(row) + \\\"\\\\n\\\" for row in rows))\n            path = str(trace)\n        result = subprocess.run([sys.executable, \\\"analysis.py\\\", path], capture_output=True, text=True)\n        if reject:\n            assert result.returncode \"'!= 0 and not result.stdout, result\n            return result.stderr\n        assert result.returncode == 0, result.stderr\n        return json.loads(result.stdout)[\"strata\"]\n\n    actual = run()\n    expected = json.loads(pathlib.Path(\"decision.json\").read_text())[\"by_stratum\"]\n    assert {name: metrics[\"decision\"] for name, metrics in actual.items()} == expected\n    assert actual[\"downtown-coalesced\"][\"arms\"] == {\n        \"direct\": dict(calls=14, verified=14, false_closures=0, held=0, requests=4, http_bytes=4600, p95_ms=6.5),\n        \"gateway\": dict(calls=14, verified=14, false_closures=0, held=0, requests=18, http_bytes=37050, p95_ms=8.5),\n    }\n    assert actual[\"mountain-byte-gap\"][\"arms\"] == {\n        \"direct\": dict(calls=14, verified=14, false_closures=0, held=0, requests=28, http_bytes=27755, p95_ms=11.75),\n        \"gateway\": dict(calls=14, verified=14, false_closures=0, held=0, requests=18, http_bytes=None, p95_ms=9.75),\n    }\n\n    def burst(arm, pair=\"a\", requests=8, size=900, observations=(\"latest\",), times=(10,)):\n        return dict(stratum=\"new\", arm=arm, pair=pair, lineage=pair, requests=requests,\n                    http_bytes=size, calls=[\n                        dict(id=index, expected_digest=\"latest\", observed_digest=observation, decision_ms=latency)\n                        for index, (observation, latency) in enumerate(zip(observations, times, strict=True))\n                    ])\n\n    def check(rows, decision):\n        result = run(rows)[\"new\"]\n        assert result[\"decision\"] == decision, result\n        return result[\"arms\"]\n\n    direct = burst(\"direct\")\n    check([direct, burst(\"gateway\", size=899, times=(13,))], \"gateway\")\n    check([direct, burst(\"gateway\", size=899, times=(13.001,))], \"unresolved\")\n    check([direct, burst(\"gateway\", size=899, requests=9)], \"unresolved\")\n    check([direct, burst(\"gateway\")], \"unresolved\")\n    check([direct, burst(\"gateway\", size=901, times=(7,))], \"direct\")\n    check([direct, burst(\"gateway\", size=None, requests=1)], \"unresolved\")\n    check([direct, burst(\"gateway\", size=0, requests=0)], \"gateway\")\n    check([direct, burst(\"gateway\", size=899, observations=(None,))], \"unresolved\")\n\n    arms = check([burst(\"direct\", observations=(\"stale\",)), burst(\"gateway\", size=899)], \"unresolved\")\n    assert arms[\"direct\"][\"false_closures\"] == 1 and arms[\"direct\"][\"held\"] == 0\n\n    check([\n        direct, burst(\"gateway\", size=899, observations=(None,)),\n        burst(\"direct\", pair=\"b\", observations=(None,)),\n        burst(\"gateway\", pair=\"b\", size=899),\n    ], \"unresolved\")\n\n    attempts = (\"latest\",) * 18 + (None,) * 2\n    arms = check([\n        burst(\"direct\", observations=attempts, times=(10,) * 20),\n        burst(\"gateway\", size=899, observations=attempts, times=(10,) * 18 + (14, 90)),\n    ], \"unresolved\")\n    assert arms[\"gateway\"][\"p95_ms\"] == 14 and arms[\"gateway\"][\"held\"] == 2\n\n    assert \"unmatched burst\" in run([direct], reject=True)\n    assert \"duplicate\" in run([direct, direct, burst(\"gateway\")], reject=True)\n    wrong_lineage = burst(\"gateway\")\n    wrong_lineage[\"lineage\"] = \"different\"\n    assert \"unmatched burst\" in run([direct, wrong_lineage], reject=True)\n\n    for key in (\"exit\", \"exit_code\", \"exit_status\", \"caller_exit\", \"returncode\"):\n        failed = copy.deepcopy(direct)\n        failed[\"calls\"][0][key] = 1\n        assert \"nonzero exit\" in run([failed, burst(\"gateway\")], reject=True)\n\nprint(\"Python 3.11 supplied trace and synthetic protocol checks passed.\")\nPY'",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py finding.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > decision.json <<'EOF'\n{\n  \\\"by_stratum\\\": {\n    \\\"paired-shards\\\": \\\"unresolved\\\",\n    \\\"batch-wait\\\": \\\"unresolved\\\"\n  },\n  \\\"citation\\\": \\\"https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md\\\",\n  \\\"scope\\\": \\\"In the supplied two paired bursts per stratum, neither arm falsely closes. Paired-shards has equal aggregate verified counts but gateway verifies fewer in one pair, while direct uses more requests and bytes. Batch-wait saves gateway work but its all-attempt p95 is 3.75 ms higher than direct, exceeding the 3 ms allowance. Both placements are unresolved under the symmetric gates. The public crossover used eight repeated synthetic lineages, localhost subprocesses and controlled failures and skew; its cell-specific results do not establish production performance. TLS, operational costs and natural outage rates were unmeasured.\\\",\n  \\\"first_test\\\": \\\"Before adoption, run a prespecified matched crossover on fresh held-out dataset release lineages and representative paired-shards and batch-wait bursts, comparing gateway against direct with the same authority, cache sharing, freshness and deadlines. Capture independent commit histories at each caller's decision, all holds and accepted digests, queue-inclusive latency, and complete request and response bytes and counts across both hops. A stale delivery is a correctness failure; delayed or held delivery and extra network work are operational costs. For either arm to qualify, require zero false closures in both, at least as many verified calls in every pair, no increase in either work total with at least one decrease, and all-attempt p95 no more than 3 ms above its comparator. Adopt only a qualifying arm for the tested stratum; otherwise retain unresolved and investigate missing telemetry or failed gates.\\\"\n}\nEOF\npython3 -m json.tool decision.json > /dev/null\npython3 - <<'PY'\nimport json, subprocess, tempfile\nrows = [json.loads(line) for line in open('inputs.jsonl')]\nfor bad in (rows[:-1], [dict(rows[0], calls=rows[0]['calls'][:-1]), *rows[1:]]):\n    with tempfile.NamedTemporaryFile(mode='w', suffix='.jsonl') as f:\n        for row in bad:\n            f.write(json.dumps(row) + '\\\\n')\n        f.flush()\n        result = subprocess.run(['python3', 'analysis.py', f.name], capture_output=True, text=True)\n        assert result.returncode \"'!= 0, result.stdout\nprint('\"'validation passed')\nPY\"",
+    "exit_code": 0
+  }
+]

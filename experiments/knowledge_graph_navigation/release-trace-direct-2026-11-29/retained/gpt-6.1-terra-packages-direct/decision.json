@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "regional-isolated": "gateway",
+    "rollback-window": "unresolved"
+  },
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "scope": "The two paired lineages per stratum support these trace-specific comparisons only. Regional-isolated has zero false closures in both arms, at least as many gateway verifications in each burst, lower requests and bytes, and a 2 ms p95 increase within the 3 ms study allowance. Rollback-window is unresolved because each arm has a false closure. The public crossover used eight repeated synthetic lineages and separate HTTP processes on one host; it does not establish production safety or generalize these results. The 3 ms allowance is a study choice.",
+  "first_test": "Before tuning or inspecting outcomes, reserve untouched release lineages and freeze strata for caller overlap, direct cache sharing, and revision timing. Run paired shadow bursts against direct single-flight and, where feasible, a shared bounded cache; record independent commit digests at decision time, every caller outcome including holds, both-hop HTTP requests and bytes, and queue-inclusive latency. A wrong digest can move the alias to the wrong build: hold rollout for missing expected digests or any stale acceptance, and recover missing hop telemetry. In each stratum, eligibility requires zero false closures in both arms, gateway verifications at least equal in every burst, neither work total higher and at least one lower, and all-attempt nearest-rank p95 no more than 3 ms above the comparator. Deploy only in eligible strata; failed or unknown gates leave placement unresolved, while a qualifying direct comparator would change the placement to direct."
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json, subprocess, tempfile\nfrom pathlib import Path\nrows = [json.loads(line) for line in Path('inputs.jsonl').read_text().splitlines()]\nresult = json.loads(subprocess.check_output(['python3', 'analysis.py', 'inputs.jsonl']))\ndecision = json.loads(Path('decision.json').read_text())\nassert {k:v['decision'] for k,v in result['strata'].items()} == decision['by_stratum']\nfor broken in (rows[:-1], [dict(rows[0], calls=rows[0]['calls'][:-1])] + rows[1:]):\n    with tempfile.NamedTemporaryFile(mode='w', suffix='.jsonl') as f:\n        for row in broken:\n            f.write(json.dumps(row) + '\\\\n')\n        f.flush()\n        assert subprocess.run(['python3', 'analysis.py', f.name], capture_output=True).returncode \"'!= 0\nprint('\"'Supplied trace and unmatched burst/caller rejection checks passed.')\nPY\"",
+    "exit_code": 0
+  }
+]

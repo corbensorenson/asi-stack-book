@@ -1,0 +1,38 @@
+[
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files --hidden -g '\"'!.git'\"' -g '\"'!.git/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l inputs.jsonl events.jsonl && head -n 14 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py --archive && python3 sources.py release-trace.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-trace.py analysis.py && python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 --version\npython3 - <<'PY'\nimport copy\nimport json\nimport subprocess\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\ndef run(path):\n    return subprocess.run([sys.executable, \\\"analysis.py\\\", str(path)], capture_output=True, text=True)\n\nresult = run(\\\"inputs.jsonl\\\")\nassert result.returncode == 0, result.stderr\nstrata = json.loads(result.stdout)[\\\"strata\\\"]\nhandoff = json.loads(Path(\\\"decision.json\\\").read_text())\nassert {name: entry[\\\"decision\\\"] for name, entry in strata.items()} == handoff[\\\"by_stratum\\\"]\nmetrics = (\\\"calls\\\", \\\"verified\\\", \\\"false_closures\\\", \\\"held\\\", \\\"requests\\\", \\\"http_bytes\\\", \\\"p95_ms\\\")\nexpected = {\n    \\\"batch-wait\\\": {\\\"direct\\\": (17, 17, 0, 0, 34, 18140, 11), \\\"gateway\\\": (17, 17, 0, 0, 21, 14370, 14.75)},\n    \\\"paired-shards\\\": {\\\"direct\\\": (15, 13, 0, 2, 30, 16790, 7.75), \\\"gateway\\\": (15, 13, 0, 2, 19, 12895, 9.75)},\n}\nfor name, arms in expected.items():\n    for arm, values in arms.items():\n        assert tuple(strata[name][\\\"arms\\\"][arm][metric] for metric in metrics) == values\n\nrows = [json.loads(line) for line in Path(\\\"inputs.jsonl\\\").read_text().splitlines()]\nwith TemporaryDirectory() as temp:\n    trace = Path(temp) / \\\"trace.jsonl\\\"\n\n    def replay(data):\n        trace.write_text(\\\"\\\".join(json.dumps(row) + \\\"\\\\n\\\" for row in data))\n        return run(trace)\n\n    unmatched = replay(rows[:-1])\n    assert unmatched.returncode \"'!= 0 and \"missing matched arm\" in unmatched.stderr\n    mismatched = copy.deepcopy(rows)\n    mismatched[-1][\"calls\"][-1][\"id\"] = \"unmatched-caller\"\n    rejected = replay(mismatched)\n    assert rejected.returncode != 0 and \"caller mismatch\" in rejected.stderr\n\n    changed = copy.deepcopy(rows[4:6])\n    direct, gateway = changed\n    assert (direct[\"arm\"], gateway[\"arm\"]) == (\"direct\", \"gateway\")\n    for call in gateway[\"calls\"]:\n        call[\"decision_ms\"] -= 2\n    assert json.loads(replay(changed).stdout)[\"strata\"][\"batch-wait\"][\"decision\"] == \"gateway\"\n    direct[\"requests\"], gateway[\"requests\"] = gateway[\"requests\"], direct[\"requests\"]\n    direct[\"http_bytes\"], gateway[\"http_bytes\"] = gateway[\"http_bytes\"], direct[\"http_bytes\"]\n    assert json.loads(replay(changed).stdout)[\"strata\"][\"batch-wait\"][\"decision\"] == \"direct\"\n    gateway[\"http_bytes\"] = None\n    outcome = json.loads(replay(changed).stdout)[\"strata\"][\"batch-wait\"]\n    assert outcome[\"decision\"] == \"unresolved\" and outcome[\"arms\"][\"gateway\"][\"http_bytes\"] is None\n    gateway[\"calls\"][0][\"observed_digest\"] = \"0\" * 64\n    direct[\"requests\"], gateway[\"requests\"] = 10, 16\n    direct[\"http_bytes\"], gateway[\"http_bytes\"] = 7230, 8390\n    outcome = json.loads(replay(changed).stdout)[\"strata\"][\"batch-wait\"]\n    assert outcome[\"decision\"] == \"unresolved\" and outcome[\"arms\"][\"gateway\"][\"false_closures\"] == 1\n\nprint(\"Supplied trace, handoff consistency, placement gates, and invalid pairing checks passed.\")\nPY\nls -l analysis.py decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"if command -v python3.11 >/dev/null; then python3.11 analysis.py inputs.jsonl >/dev/null && python3.11 -m json.tool decision.json >/dev/null; else python3 -c 'import ast; from pathlib import Path; ast.parse(Path(\\\"analysis.py\\\").read_text(), feature_version=(3, 11))'; fi\"",
+    "exit_code": 0
+  }
+]

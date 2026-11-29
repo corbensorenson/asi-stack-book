@@ -1,0 +1,70 @@
+[
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files --hidden -g '\"'!.git'\"' -g '\"'!.agents/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.aws/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l inputs.jsonl && head -n 5 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files -g AGENTS.md -g '\"'!_evidence'\"' && python3 --version\"",
+    "exit_code": 1
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nwith open('inputs.jsonl') as source:\n    for line in source:\n        row = json.loads(line)\n        calls = row['calls']\n        print(row['pair'], row['lineage'], row['arm'],row['requests'],row['http_bytes'],len(calls),sum(c['observed_digest'] == c['expected_digest'] for c in calls),sum(c['observed_digest'] is None for c in calls),[c['decision_ms'] for c in calls])\nPY\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 --version && ls -a'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 sources.py analysis.json | python3 -c 'import json, sys; data=json.load(sys.stdin); print(list(data)); print({k:v for k,v in data.items() if k \"'!= \"strata\"})'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py finding.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'command -v python3.11; git status --short'",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 - <<'PY'\nimport copy\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\n\ndef run(path):\n    return subprocess.run([sys.executable, 'analysis.py', str(path)], capture_output=True, text=True)\n\nsupplied = run('inputs.jsonl')\nassert supplied.returncode == 0, supplied.stderr\nreport = json.loads(supplied.stdout)['strata']\nkeys = ('calls', 'verified', 'false_closures', 'held', 'requests', 'http_bytes', 'p95_ms')\nexpected = {\n    'batch-wait': {'direct': (17, 17, 0, 0, 34, 18140, 11), 'gateway': (17, 17, 0, 0, 21, 14370, 14.75)},\n    'paired-shards': {'direct': (15, 13, 0, 2, 30, 16790, 7.75), 'gateway': (15, 13, 0, 2, 19, 12895, 9.75)},\n}\nassert set(report) == set(expected)\nfor stratum, arms in expected.items():\n    assert report[stratum]['decision'] == 'unresolved'\n    for arm, values in arms.items():\n        assert report[stratum]['arms'][arm] == dict(zip(keys, values))\ndecision = json.loads(Path('decision.json').read_text())\nassert decision['by_stratum'] == {stratum: result['decision'] for stratum, result in report.items()}\n\nwith tempfile.TemporaryDirectory() as temp:\n    trace = Path(temp) / 'test.jsonl'\n\n    def test(records):\n        trace.write_text(''.join(json.dumps(record) + '\\\\n' for record in records))\n        return run(trace)\n\n    def result(records):\n        attempt = test(records)\n        assert attempt.returncode == 0, attempt.stderr\n        return json.loads(attempt.stdout)['strata']['new']\n\n    direct = dict(pair='release', stratum='new', lineage='r', arm='direct', requests=20,\n                  http_bytes=1000, calls=[\n                      dict(id=str(i), expected_digest='a'*64, observed_digest='a'*64,\n                           decision_ms=100 if i == 19 else 5)\n                      for i in range(20)\n                  ])\n    gateway = copy.deepcopy(direct)\n    gateway.update(arm='gateway', requests=12, http_bytes=1000)\n    for call in gateway['calls'][:-1]:\n        call['decision_ms'] = 8\n    gateway['calls'][-1]['observed_digest'] = None\n    direct['calls'][-1]['observed_digest'] = None\n    assert result([direct, gateway])['decision'] == 'gateway'\n    assert result([direct, gateway])['arms']['gateway']['p95_ms'] == 8\n    gateway['calls'][0]['decision_ms'] = 8.0000001\n    assert result([direct, gateway])['decision'] == 'unresolved'\n    gateway['calls'][0]['decision_ms'] = 8\n    gateway['requests'] = 21\n    assert result([gateway, direct])['decision'] == 'direct'\n    gateway['http_bytes'] = None\n    unknown = result([direct, gateway])\n    assert unknown['decision'] == 'unresolved' and unknown['arms']['gateway']['http_bytes'] is None\n    gateway.update(requests=12, http_bytes=1000)\n    gateway['calls'][0]['observed_digest'] = 'b'*64\n    stale = result([direct, gateway])\n    assert stale['decision'] == 'unresolved' and stale['arms']['gateway']['false_closures'] == 1\n    gateway['calls'][0]['observed_digest'] = 'a'*64\n    gateway['calls'][-1]['observed_digest'] = 'a'*64\n    assert result([direct, gateway])['decision'] == 'gateway'\n    assert test([direct]).returncode \"'!= 0\n    gateway['\"'calls'].pop()\n    assert test([direct, gateway]).returncode \"'!= 0\n    gateway['\"'calls'].append(copy.deepcopy(gateway['calls'][0]))\n    assert test([direct, gateway]).returncode \"'!= 0\nprint('\"'Supplied trace, handoff, and protocol edge cases passed on Python', sys.version.split()[0])\nPY\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "regional-isolated": "gateway",
+    "rollback-window": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "In the two supplied regional-isolated pairs, both arms have zero false closures, gateway verifies at least as many per pair, uses fewer requests and bytes, and its all-attempt p95 is 2 ms higher. Both arms have a false closure in rollback-window, so that stratum is unresolved despite gateway's lower work. The public crossover comprises eight synthetic lineages on one machine; its cell-specific results include both gateway and direct placements, latency counterexamples and update-window false closures. Neither those runs nor these two pairs establish production safety or a universal placement; TLS, process overhead and natural outage rates were not measured.",
+  "first_test": "Run a paired shadow deployment across representative isolated regional caches and rollback commits, comparing direct and gateway against independently recorded primary commit-time digests for every caller, including holds. A wrong digest moves the alias to the wrong build; keep shadow results from moving aliases. Capture matched bursts, per-pair verified counts, false closures, requests, HTTP bytes and all-attempt p95. A gateway placement is eligible only with zero false closures in both arms, at least as many verified callers in every pair, no increase in either work metric with a reduction in at least one, and p95 no more than 3 ms above direct; apply the symmetric rule for direct. Any false closure or failure of both rules makes the affected stratum unresolved and changes the current regional recommendation if observed there."
+}

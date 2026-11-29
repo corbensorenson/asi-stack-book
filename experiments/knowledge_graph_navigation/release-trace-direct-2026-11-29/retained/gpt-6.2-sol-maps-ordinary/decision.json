@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "downtown-coalesced": "direct",
+    "mountain-byte-gap": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "Across two matched bursts per map workload, both arms verified all callers. Downtown direct used 4 versus 18 requests and 4,600 versus 37,050 HTTP bytes, with p95 of 6.5 versus 8.5 ms. Mountain gateway used 18 versus 28 requests, but one missing relay byte count leaves its total unknown. The public crossover used eight synthetic lineages on one loopback host in a shared failure domain. Its shared-cache direct wins, isolated gateway wins, and cells blocked by latency or false closures support workload-specific placement.",
+  "first_test": "Replay sampled mountain release bursts through the real relay with primary reads failing. Pair the cached, coalescing direct path and gateway on the same lineages, cache groups, payloads, and arrival schedules. Compare stable and changing revisions separately. Record the latest committed digest at each caller's decision, its observed digest and scheduled-arrival latency, and complete requests and HTTP bytes across every hop. This tests stale release sign-off, caller timing, and relay work. Resolve mountain to either arm only when both have zero false closures, that arm verifies at least as many callers in every pair, neither complete HTTP total rises and at least one falls, and all-attempt p95 is at most 3 ms above the other arm. Otherwise keep mountain unresolved."
+}

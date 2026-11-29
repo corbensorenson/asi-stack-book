@@ -8,6 +8,8 @@ The [project-mining comparison](project-mining-2026-11-29/results.md) uses new p
 
 The [downstream release-observer comparison](../downstream-release-2026-11-29/results.md) checks what agents can do with the evidence after discovery. It scores executable analyses on concealed trace variants, exact citations, and the design of a follow-up test.
 
+The [direct release-trace analyzer retest](../release-trace-direct-2026-11-29/results.md) compares the ordinary sources, previous book bundle, and a single live executable with its citation and follow-up recipe on the same fresh briefs.
+
 ## Repeat the check
 
 Use a full Git checkout so the reader can resolve commit-pinned source citations locally. From the repository root, download the two tested Pages artifacts from the build runs listed in [suite.json](suite.json). Save each artifact as the original ZIP. GitHub CLI can fetch the ZIP with `gh api repos/corbensorenson/asi-stack-book/actions/artifacts/ARTIFACT_ID/zip > edition.zip`. The score command takes both ZIP paths and checks the archive hash as well as the manifest and individual documents. This avoids rendering during a trial.

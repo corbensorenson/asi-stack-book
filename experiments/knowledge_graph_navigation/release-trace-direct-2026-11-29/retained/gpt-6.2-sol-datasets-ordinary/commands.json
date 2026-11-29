@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files --hidden -g '\"'!.git'\"' -g '\"'!.agents'\"' -g '\"'!.codex'\"' -g '\"'!.aws'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l inputs.jsonl events.jsonl && head -n 7 inputs.jsonl && ls -a'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfor line in Path(\\\"inputs.jsonl\\\").read_text().splitlines():\n    r = json.loads(line)\n    calls = r.pop(\\\"calls\\\")\n    print(r, len(calls), sorted(set().union(*(c.keys() for c in calls))), [(c[\\\"id\\\"], c[\\\"decision_ms\\\"]) for c in calls if c[\\\"observed_digest\\\"] \"'!= c[\"expected_digest\"]], max(c[\"decision_ms\"] for c in calls))\nPY\npython3 --version\nfor f in ./AGENTS.md ../AGENTS.md /private/tmp/AGENTS.md; do if test -f \"$f\"; then cat \"$f\"; fi; done'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'command -v python3.11; ls -l analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 - <<'PY'\nimport json\nimport subprocess\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\ndef run(path):\n    return subprocess.run(\n        [sys.executable, \\\"analysis.py\\\", str(path)], text=True, capture_output=True\n    )\n\nresult = run(\\\"inputs.jsonl\\\")\nassert result.returncode == 0, result.stderr\nstrata = json.loads(result.stdout)[\\\"strata\\\"]\nfields = (\\\"calls\\\", \\\"verified\\\", \\\"false_closures\\\", \\\"held\\\", \\\"requests\\\", \\\"http_bytes\\\", \\\"p95_ms\\\")\nexpected = {\n    \\\"paired-shards\\\": {\n        \\\"direct\\\": (15, 13, 0, 2, 30, 16790, 7.75),\n        \\\"gateway\\\": (15, 13, 0, 2, 19, 12895, 9.75),\n    },\n    \\\"batch-wait\\\": {\n        \\\"direct\\\": (17, 17, 0, 0, 34, 18140, 11.0),\n        \\\"gateway\\\": (17, 17, 0, 0, 21, 14370, 14.75),\n    },\n}\nassert set(strata) == set(expected)\nfor stratum, arms in expected.items():\n    assert strata[stratum][\\\"decision\\\"] == \\\"unresolved\\\"\n    for arm, values in arms.items():\n        assert strata[stratum][\\\"arms\\\"][arm] == dict(zip(fields, values))\nhandoff = json.loads(Path(\\\"decision.json\\\").read_text())\nassert handoff[\\\"by_stratum\\\"] == {key: value[\\\"decision\\\"] for key, value in strata.items()}\n\ndef burst(arm, requests, http_bytes, latencies, *, pair=\\\"p\\\", lineage=\\\"l\\\"):\n    return dict(\n        arm=arm, requests=requests, http_bytes=http_bytes, pair=pair, lineage=lineage,\n        stratum=\\\"new-stratum\\\",\n        calls=[dict(id=i, expected_digest=\\\"current\\\", observed_digest=\\\"current\\\", decision_ms=ms)\n               for i, ms in enumerate(latencies)]\n    )\n\nwith TemporaryDirectory() as temp:\n    path = Path(temp) / \\\"new.jsonl\\\"\n\n    def replay(*records):\n        path.write_text(\\\"\\\".join(json.dumps(record) + \\\"\\\\n\\\" for record in records))\n        outcome = run(path)\n        if outcome.returncode == 0:\n            return json.loads(outcome.stdout)[\\\"strata\\\"][\\\"new-stratum\\\"]\n        assert not outcome.stdout\n        return outcome.stderr\n\n    direct = burst(\\\"direct\\\", 20, 2000, [4] * 19 + [20])\n    gateway = burst(\\\"gateway\\\", 20, 1900, [7] * 19 + [200])\n    new = replay(gateway, direct)\n    assert new[\\\"decision\\\"] == \\\"gateway\\\"\n    assert new[\\\"arms\\\"][\\\"gateway\\\"][\\\"p95_ms\\\"] == 7\n    assert new[\\\"arms\\\"][\\\"direct\\\"][\\\"p95_ms\\\"] == 4\n\n    gateway[\\\"calls\\\"][0][\\\"decision_ms\\\"] = 7.001\n    assert replay(direct, gateway)[\\\"decision\\\"] == \\\"unresolved\\\"\n    gateway[\\\"calls\\\"][0][\\\"observed_digest\\\"] = None\n    assert replay(direct, gateway)[\\\"arms\\\"][\\\"gateway\\\"][\\\"held\\\"] == 1\n    gateway[\\\"calls\\\"][0][\\\"observed_digest\\\"] = \\\"stale\\\"\n    new = replay(direct, gateway)\n    assert new[\\\"arms\\\"][\\\"gateway\\\"][\\\"false_closures\\\"] == 1\n    assert new[\\\"decision\\\"] == \\\"unresolved\\\"\n\n    direct[\\\"requests\\\"] = 18\n    direct[\\\"http_bytes\\\"] = 1800\n    assert replay(direct, gateway)[\\\"decision\\\"] == \\\"unresolved\\\"\n    gateway[\\\"calls\\\"][0][\\\"observed_digest\\\"] = \\\"current\\\"\n    assert replay(direct, gateway)[\\\"decision\\\"] == \\\"direct\\\"\n    direct[\\\"requests\\\"] = None\n    new = replay(direct, gateway)\n    assert new[\\\"decision\\\"] == \\\"unresolved\\\"\n    assert new[\\\"arms\\\"][\\\"direct\\\"][\\\"requests\\\"] is None\n    direct[\\\"calls\\\"][0][\\\"decision_ms\\\"] = None\n    assert replay(direct, gateway)[\\\"arms\\\"][\\\"direct\\\"][\\\"p95_ms\\\"] is None\n\n    assert \\\"unmatched burst\\\" in replay(direct)\n    assert \\\"duplicate direct burst\\\" in replay(direct, gateway, direct)\n    gateway[\\\"lineage\\\"] = \\\"unmatched\\\"\n    assert \\\"unmatched burst\\\" in replay(direct, gateway)\n    gateway[\\\"lineage\\\"] = direct[\\\"lineage\\\"]\n    gateway[\\\"calls\\\"][0][\\\"exit_code\\\"] = 1\n    assert \\\"exited nonzero\\\" in replay(direct, gateway)\n\nprint(\\\"Python 3.11 verified supplied results, handoff parity, and replay edge cases.\\\")\nPY\"",
+    "exit_code": 0
+  }
+]

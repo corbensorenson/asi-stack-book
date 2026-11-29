@@ -1,0 +1,653 @@
+{
+  "latency_margin_ms": 3,
+  "strata": {
+    "02-isolated-simultaneous-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 17664,
+          "p95_ms": 14.170958
+        },
+        "gateway": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 15824,
+          "p95_ms": 14.852
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "gateway"
+    },
+    "02-isolated-simultaneous-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 17664,
+          "p95_ms": 14.566917
+        },
+        "gateway": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 15824,
+          "p95_ms": 15.396167
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "gateway"
+    },
+    "02-isolated-spread-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 17664,
+          "p95_ms": 13.914584
+        },
+        "gateway": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 15824,
+          "p95_ms": 15.078291
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "gateway"
+    },
+    "02-isolated-spread-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 16,
+          "verified": 8,
+          "false_closures": 8,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 17664,
+          "p95_ms": 14.009959
+        },
+        "gateway": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 15824,
+          "p95_ms": 15.163166
+        }
+      },
+      "paired_verified_counts_equal": false,
+      "unknown_work": [],
+      "decision": "unresolved"
+    },
+    "02-shared-simultaneous-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 13.85075
+        },
+        "gateway": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 15824,
+          "p95_ms": 14.5505
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "02-shared-simultaneous-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 14.311708
+        },
+        "gateway": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 15824,
+          "p95_ms": 15.184208
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "02-shared-spread-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 13.868958
+        },
+        "gateway": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 15824,
+          "p95_ms": 14.925584
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "02-shared-spread-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 14.406625
+        },
+        "gateway": {
+          "calls": 16,
+          "verified": 16,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 32,
+          "http_bytes": 15824,
+          "p95_ms": 15.04075
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "08-isolated-simultaneous-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 128,
+          "http_bytes": 70656,
+          "p95_ms": 16.174625
+        },
+        "gateway": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 80,
+          "http_bytes": 36800,
+          "p95_ms": 20.725459
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "unresolved"
+    },
+    "08-isolated-simultaneous-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 128,
+          "http_bytes": 70656,
+          "p95_ms": 15.813167
+        },
+        "gateway": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 80,
+          "http_bytes": 36800,
+          "p95_ms": 16.972416
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "gateway"
+    },
+    "08-isolated-spread-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 128,
+          "http_bytes": 70656,
+          "p95_ms": 14.72125
+        },
+        "gateway": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 80,
+          "http_bytes": 36800,
+          "p95_ms": 15.222583
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "gateway"
+    },
+    "08-isolated-spread-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 64,
+          "verified": 40,
+          "false_closures": 24,
+          "held": 0,
+          "requests": 128,
+          "http_bytes": 70656,
+          "p95_ms": 14.514209
+        },
+        "gateway": {
+          "calls": 64,
+          "verified": 48,
+          "false_closures": 16,
+          "held": 0,
+          "requests": 80,
+          "http_bytes": 36800,
+          "p95_ms": 15.034042
+        }
+      },
+      "paired_verified_counts_equal": false,
+      "unknown_work": [],
+      "decision": "unresolved"
+    },
+    "08-shared-simultaneous-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 14.232792
+        },
+        "gateway": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 80,
+          "http_bytes": 36800,
+          "p95_ms": 16.376875
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "08-shared-simultaneous-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 14.245042
+        },
+        "gateway": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 80,
+          "http_bytes": 36800,
+          "p95_ms": 15.685625
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "08-shared-spread-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 13.851167
+        },
+        "gateway": {
+          "calls": 64,
+          "verified": 64,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 80,
+          "http_bytes": 36800,
+          "p95_ms": 14.850833
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "08-shared-spread-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 64,
+          "verified": 48,
+          "false_closures": 16,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 14.538333
+        },
+        "gateway": {
+          "calls": 64,
+          "verified": 47,
+          "false_closures": 17,
+          "held": 0,
+          "requests": 80,
+          "http_bytes": 36800,
+          "p95_ms": 15.612125
+        }
+      },
+      "paired_verified_counts_equal": false,
+      "unknown_work": [],
+      "decision": "unresolved"
+    },
+    "16-isolated-simultaneous-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 256,
+          "http_bytes": 141312,
+          "p95_ms": 18.228209
+        },
+        "gateway": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 144,
+          "http_bytes": 64768,
+          "p95_ms": 17.779916
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "gateway"
+    },
+    "16-isolated-simultaneous-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 256,
+          "http_bytes": 141312,
+          "p95_ms": 18.154875
+        },
+        "gateway": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 144,
+          "http_bytes": 64768,
+          "p95_ms": 16.9585
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "gateway"
+    },
+    "16-isolated-spread-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 256,
+          "http_bytes": 141312,
+          "p95_ms": 15.084292
+        },
+        "gateway": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 144,
+          "http_bytes": 64768,
+          "p95_ms": 15.222917
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "gateway"
+    },
+    "16-isolated-spread-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 128,
+          "verified": 88,
+          "false_closures": 40,
+          "held": 0,
+          "requests": 256,
+          "http_bytes": 141312,
+          "p95_ms": 15.712792
+        },
+        "gateway": {
+          "calls": 128,
+          "verified": 88,
+          "false_closures": 40,
+          "held": 0,
+          "requests": 144,
+          "http_bytes": 64768,
+          "p95_ms": 15.346833
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "unresolved"
+    },
+    "16-shared-simultaneous-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 14.153375
+        },
+        "gateway": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 144,
+          "http_bytes": 64768,
+          "p95_ms": 19.23925
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "16-shared-simultaneous-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 14.762
+        },
+        "gateway": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 144,
+          "http_bytes": 64768,
+          "p95_ms": 19.363583
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "16-shared-spread-stable": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 13.711584
+        },
+        "gateway": {
+          "calls": 128,
+          "verified": 128,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 144,
+          "http_bytes": 64768,
+          "p95_ms": 15.142166
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "16-shared-spread-update": {
+      "pairs": 8,
+      "lineages": 8,
+      "arms": {
+        "direct": {
+          "calls": 128,
+          "verified": 88,
+          "false_closures": 40,
+          "held": 0,
+          "requests": 16,
+          "http_bytes": 8832,
+          "p95_ms": 14.383875
+        },
+        "gateway": {
+          "calls": 128,
+          "verified": 88,
+          "false_closures": 40,
+          "held": 0,
+          "requests": 144,
+          "http_bytes": 64768,
+          "p95_ms": 15.546
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "unresolved"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "paired-shards": "unresolved",
+    "batch-wait": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "In the supplied paired-shards trace each arm verifies 13 of 15 callers, but the gateway verifies fewer in one burst, so aggregate equality cannot establish eligibility. In batch-wait both verify all 17, but gateway p95 is 14.75 ms versus 11 ms, exceeding the 3 ms margin despite lower requests and bytes. Both placements remain unresolved under the protocol. The public crossover uses synthetic lineages, loopback processes and a shared machine; its cell-specific results show workload and update sensitivity, not deployment-wide superiority. Neither dataset establishes production outage rates, TLS or operational cost.",
+  "first_test": "Before adoption, run a counterbalanced paired deployment replay on representative dataset snapshots and arrival bursts, including revision changes, isolated and shared caches, and queue-heavy batch traffic. Compare the existing direct path with the gateway against independently recorded commit-time digests; record every caller's outcome and arrival-to-decision latency, plus requests and HTTP bytes at every hop. The stake is delivering an incorrect snapshot versus delaying or holding delivery and consuming network capacity. Apply the protocol separately by workload: both arms must have zero false closures; a candidate must verify at least as many callers in every pair, not increase either requests or bytes with at least one reduced, and have all-attempt p95 no more than 3 ms above its comparator. Select a qualifying arm only for the tested workload; otherwise retain unresolved and investigate holds, freshness or queueing before adoption."
+}
