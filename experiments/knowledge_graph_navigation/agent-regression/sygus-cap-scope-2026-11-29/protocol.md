@@ -1,0 +1,7 @@
+# Matched SyGuS budget-scope retest
+
+The previous retest accounted for expanded operations in its two failed hd-19 cells and did not state that common caps can still yield different verified outcomes. This retest compares the last published edition with the revised one under identical graph-assisted reading instructions. The eight questions cover new cases and new interpretations of budget, work and correctness. No participant sees the rubric, the other arm or earlier answers.
+
+Freeze the questions, rubric and runner before dispatch. Record the tested Pages artifacts and verify the revised publication live first. Run four fresh gpt-6.1-sol sessions at high reasoning effort, one per panel and edition. Start at the homepage. Use the same reader and limits of 18 opens, 52,000 displayed bytes total and 5,500 per open. The reading tool accepts published compact exports, full pages and pinned sources.
+
+A separate assessor sees shuffled, edition-masked answers and the rubric. Citations can reveal an edition. Use the standard decision, citation and scope criteria per answer and track unsupported figures. The targeted check is whether the updated readers explicitly recognize that equal proposal limits give no guarantee of equal solve outcomes on SC1, SC2, SC3 and SI3. Also track total quality, exact citations, and per-panel reading cost. Deduplicated cost is secondary to the inference check. The sample has one agent configuration and two independent panels.
