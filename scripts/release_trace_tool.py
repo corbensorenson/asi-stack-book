@@ -12,6 +12,7 @@ TOOL_PATH = "products/evidence-registry/" + FILENAME
 STUDY_PATH = "products/evidence-registry/study-matched-release.html"
 ANCHOR = "compare-your-release-trace"
 CITATION = PUBLIC_ROOT + STUDY_PATH + "#" + ANCHOR
+POLICY_EXPORT = "agent/passages/" + STUDY_PATH.removesuffix(".html") + "/anchors/" + ANCHOR + ".json"
 SOURCE = "experiments/matched_publication_boundary/crossover/analyze.py"
 EXTENSION = "scripts/release_trace_provenance.py"
 RIGHTS = (
@@ -100,6 +101,6 @@ def artifact(read, revision):
 
 def policy_html(metadata) -> str:
     return "".join(f"<p>{escape(paragraph)}</p>" for paragraph in (PROVENANCE, METHOD, RULE, FIRST_TEST, SCOPE, FIELDS)) + (
-        f'<p>{escape(metadata["reuse"])} <a href="{escape(metadata["rights_url"])}">Rights and source revision</a>. '
+        f'<p data-agent-verification>{escape(metadata["reuse"])} <a href="{escape(metadata["rights_url"])}">Rights and source revision</a>. '
         f'SHA-256 <code>{metadata["sha256"]}</code>.</p>'
     )

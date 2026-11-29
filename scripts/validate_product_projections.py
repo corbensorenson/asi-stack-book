@@ -16,6 +16,7 @@ import tempfile
 from urllib.parse import unquote, urlsplit
 
 import release_trace_tool
+import scifact_certification
 import research_studies as research
 import agent_reading
 import book_knowledge_graph as graph
@@ -318,6 +319,31 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 or f'id="{release_trace_tool.ANCHOR}"' not in study
                 or f'href="{release_trace_tool.FILENAME}" download' not in study):
             errors.append("The executable release analyzer or its exact citation is missing from public discovery")
+        for route, canonical, study_path in (
+            (release_trace_tool.POLICY_EXPORT, release_trace_tool.CITATION, release_trace_tool.STUDY_PATH),
+            (scifact_certification.EXPORT,
+             agent_reading.BOOK + scifact_certification.STUDY_PATH + "#" + scifact_certification.ANCHOR,
+             scifact_certification.STUDY_PATH),
+        ):
+            targets = (site / route, registry / "index.html", registry / "research-comparisons.html", site / study_path)
+            if (not all(path.is_file() for path in targets)
+                    or f'href="{route}"' not in homepage
+                    or f"]({route})" not in agent_entry
+                    or any(f'href="../../{route}"' not in path.read_text() for path in targets[1:])):
+                errors.append("A compact research route is missing from public navigation: " + route)
+                continue
+            packet = load(targets[0])
+            if (packet["source_commit"] != source_commit or packet["url"] != canonical
+                    or not canonical.partition("#")[2] or targets[0].stat().st_size > agent_reading.COMPACT_READ_BYTES):
+                errors.append("Compact research route has stale provenance, incorrect citation or oversized payload: " + route)
+            if route == release_trace_tool.POLICY_EXPORT and packet.get("analyzer") != analyzer_metadata:
+                errors.append("Compact policy does not identify the exact analyzer")
+            if route == scifact_certification.EXPORT:
+                record = public_records[scifact_certification.RECORD]
+                diagnostics = next(row for row in packet["evidence"] if row["id"] == record["id"])
+                for field in ("comparison", "certification_failures", "result_sha256", "disposition"):
+                    if diagnostics.get(field) != record[field]:
+                        errors.append("Compact SciFact diagnostics differ from retained run: " + field)
         for route, packet in mining_packets.items():
             path = site / route
             if not path.is_file() or path.read_text() != agent_reading.serialize(packet):

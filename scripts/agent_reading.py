@@ -10,6 +10,7 @@ from research_case_rows import transport_observations
 from research_dictionary import DIRECTORY, CHAPTER_INDEX_DIRECTORY
 from research_studies import FRESH_OBSERVATION_FORMATS
 import release_trace_tool
+import scifact_certification
 
 BOOK = "https://corbensorenson.github.io/asi-stack-book/"
 RAW_REPO = "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/"
@@ -305,7 +306,7 @@ def attach_sections(site, files, commit, records, routes):
 
 EVIDENCE_FIELDS = ("id", "kind", "title", "measurement", "summary", "disposition", "method", "limit",
                    "source_section", "outside_question", "unmeasured", "case_id", "case_sources",
-                   "result_sha256", "protocol_sha256", "featured_run", "record_version", "superseded_by", "certification_failures")
+                   "result_sha256", "protocol_sha256", "featured_run", "record_version", "superseded_by", "certification_failures", "comparison")
 
 
 def attach_corrections(records, passages):
@@ -420,7 +421,7 @@ def transport_exports(run, commit, read):
     return measurement_url, exports
 
 
-def attach_evidence(site, files, records, evidence_routes, section_routes, commit, read):
+def attach_evidence(site, files, records, evidence_routes, section_routes, commit, read, analyzer):
     """Include the evidence and its provenance in the same fetch as the passage."""
     from book_knowledge_graph import declaration_cards
 
@@ -473,12 +474,16 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
         by_file.setdefault(path, []).append(packet)
     for path, packets in by_file.items():
         passage = json.loads(files.text(path))
+        if passage["url"] == release_trace_tool.CITATION:
+            passage["analyzer"] = analyzer
         run_ids = {packet["id"] for packet in packets if packet["kind"] == "study_run"}
         for packet in packets:
             related = packet.get("study_run", {}).get("id") or packet.get("featured_run")
             if related:
                 run_ids.add(related)
         reading = dict(READING)
+        if "analyzer" in passage:
+            reading["replay_url"] = urljoin(passage["url"], "release-crossover-replay.zip")
         if len(run_ids) == 1:
             run = by_id[next(iter(run_ids))]
             reading.update(
@@ -497,6 +502,9 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
                 elif run["format"] == "multicaller_publication":
                     reading["decision_section_url"] = by_id[RELEASE_SHARING_RECORD]["section_url"]
                     reading["decision_section_for"] = "Use this compact section for coalescing, work totals and ideal-overlap assumptions."
+                if run["format"] == "three_papers":
+                    reading["decision_section_url"] = by_id[scifact_certification.RECORD]["section_url"]
+                    reading["decision_section_for"] = "Use the compact diagnostics for the original outcomes and failure categories."
                 reading["recorded_result_url"] = RAW_REPO + f'{run["source_commit"]}/{run["result"]}'
                 reading["case_table_url"] = urljoin(BOOK + run["url"], f"cases-{run_id}.csv")
                 if run["format"] in FRESH_OBSERVATION_FORMATS:
@@ -669,7 +677,8 @@ def publish(site, files, commit, read):
     # evidence only to each record's deciding passage.
     enriched = [dict(source_by_id[record["id"]], **{field: record[field] for field in
                      ("locators", "section_url", "superseded_by") if field in record}) for record in records]
-    attach_evidence(site, files, enriched, primary, routes, commit, read)
+    _, analyzer = release_trace_tool.artifact(lambda path: read(path.as_posix()), commit)
+    attach_evidence(site, files, enriched, primary, routes, commit, read, analyzer)
     for record in records:
         if not record.get("compact_context"):
             continue
@@ -692,7 +701,6 @@ def publish(site, files, commit, read):
         topics[name] = path
         files.write(site / path, serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"],
                                                reading=TOPIC_READING, records=rows)))
-    _, analyzer = release_trace_tool.artifact(lambda path: read(path.as_posix()), commit)
     for path, packet in project_mining(json.loads(read(PROJECT_FINDINGS)),
                                       {row["id"]: row for row in enriched}, commit, manifest["snapshot_id"], analyzer).items():
         files.write(site / path, serialize(packet))
@@ -714,12 +722,13 @@ def publish(site, files, commit, read):
                  cli="products/evidence-registry/read_book.py",
                  example="agent/scifact-claim-7.md")
     files.write(site / "agent-index.json", serialize(index))
-    files.write(site / "llms.txt", """# The ASI Stack
+    files.write(site / "llms.txt", f"""# The ASI Stack
 
 > Corben Sorenson’s living technical book on governed AI systems and the evidence behind its comparisons.
 
 - [Mine this for your project](agent/project-mining.json). Cite a finding's linked evidence and open compact sections for missing detail. If nothing fits, use the [citable coverage and follow-up](agent/project-mining/no-fit.json).
-- [Run the release trace analyzer](products/evidence-registry/release-trace.py) with a separate scheduler and commit ledger. Trace-only placement stays unresolved. The executable contains its [exact citation and follow-up](products/evidence-registry/study-matched-release.html#compare-your-release-trace). Open the replay or protocol for a specific audit.
+- [Compare release observers on your trace]({release_trace_tool.POLICY_EXPORT}). This compact policy includes the analyzer, its exact citation, and the separate scheduler and commit ledger requirements. [Download the analyzer]({release_trace_tool.TOOL_PATH}) to apply the policy. Trace-only placement stays unresolved.
+- [Check the SciFact certification diagnostics]({scifact_certification.EXPORT}) for the one-versus-three-paper decision, the reason counts, and their scope.
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
 - [Find SyGuS work counters and the selector theorem](agent/topics/cost-accounting.json). Open the exact export for each question. Cite the selector export's pinned `declaration.url` for the theorem.

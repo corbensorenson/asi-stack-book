@@ -862,6 +862,13 @@ def release_sharing_section(row: dict, result: dict) -> str:
     )
 
 
+def compact_research_links() -> str:
+    return (
+        f'<p><a href="../../{release_trace_tool.POLICY_EXPORT}">Release trace policy (JSON)</a> · '
+        f'<a href="../../{scifact_certification.EXPORT}">SciFact citation diagnostics (JSON)</a></p>'
+    )
+
+
 def release_crossover_sections(row: dict, result: dict, metadata: dict, sensitivity: dict) -> str:
     strata = result["strata"]
     timings = strata["08-isolated-simultaneous-stable"]["arms"]
@@ -906,7 +913,7 @@ def release_crossover_sections(row: dict, result: dict, metadata: dict, sensitiv
                        "Minimum allowance (ms)", "Changed after omission"], strata_rows)
         + '</details><p><a href="release-crossover-sensitivity.json" download>Download the sensitivity results</a>.</p></section>'
         + f'<section id="{release_trace_tool.ANCHOR}"><h4>Compare release observers on your own trace</h4>'
-        f'<p><a href="{release_trace_tool.FILENAME}" download>Download the executable analyzer</a>. '
+        f'<p data-agent-verification><a href="{release_trace_tool.FILENAME}" download>Download the executable analyzer</a>. '
         'The script includes this exact citation, the decision rule and the first deployment test. '
         'Use it on a JSON Lines trace with Python 3.11 or later.</p>'
         '<pre><code>python3 release-trace.py your-trace.jsonl --ledger ledger.json</code></pre>'
@@ -963,11 +970,12 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
             f'<td>{supplement["totals"]["three"][reason]}</td></tr>' for reason, label in labels.items()
         )
         sharing = (
-            '<section id="citation-certification-failures"><h4>Why a release failed citation certification</h4>'
+            f'<section id="{scifact_certification.ANCHOR}"><h4>Why a release failed citation certification</h4>'
             '<p>The original endpoint counts every non-held release that fails the strict citation rule. '
             'An unjudged paper cannot earn credit. Whether that paper supports the claim is undetermined.</p>'
             + study_table("Diagnostic partition of the original failures", ["Reason", "First paper", "Choose among three"], diagnostics)
-            + '<p><a href="scifact-certification-failures.json" download>Download the reason for each release</a>.</p></section>'
+            + ('<p><a href="#run-three-paper-selection">Full comparison and replay</a> · '
+               '<a href="scifact-certification-failures.json" download>Download the reason for each release</a>.</p></section>')
         )
     return (
         f'<section id="{fragment}"><h3>{escape(row["title"])} <a href="#{fragment}" aria-label="Link to this run">#</a></h3>'
@@ -1356,6 +1364,8 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
         if study["id"] == "claim-review":
             links += '<p><a href="search-transfer.html">Reserved query transfer across two public revisions</a>.</p>'
         if study["id"] == "matched-release":
+            links += (f'<p><a href="../../{release_trace_tool.POLICY_EXPORT}">Compact release trace policy (JSON)</a>. '
+                      'Use the linked analyzer to compare your own traces.</p>')
             links += '<p>The downloadable replay re-derives closure from status and pinned SHA-256 and rejects an inconsistent recorded decision. The original protocol and raw observations retain their evidence revision.</p>'
         if study["id"] == "forward-transfer":
             links += '<p><a href="sygus-external-transfer-replay.zip">Verify all saved programs with Z3</a>. Extract the kit, install Z3 and run <code>python3 experiments/sygus_forward_transfer/verify.py CACHE_DIR</code>. The first check downloads digest-pinned specifications. Subsequent checks can run offline.</p>'
@@ -1377,6 +1387,7 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
                       + study_table("External SyGuS comparison", ["Task family", "Schedule", "Library", "Verified", "Exhausted",
                           "Proposals", "Screening operations", "Universal checks", "Search / check seconds"], rows) + '</section>')
         if study["id"] == "citation-retrieval":
+            links += f'<p><a href="../../{scifact_certification.EXPORT}">Compact SciFact citation diagnostics (JSON)</a>.</p>'
             links += '<p><a href="#run-three-paper-selection">Fresh one-versus-three experiment</a> · <a href="https://github.com/corbensorenson/asi-stack-book/tree/e3bb40a9/experiments/scifact_three_papers">Pre-outcome protocol and selector</a>. The scoring-ceiling groups below belong to the earlier 65-claim cohort.</p>'
             links += ceiling_groups(ceiling, "fresh-citation-retrieval")
             links += (f'<p>Retrospective scoring ceiling: {ceiling["ceiling"]["certifiable"]} of 65 claims '
@@ -1556,7 +1567,7 @@ def research_comparisons(product_dir: Path, catalog: dict, payload: ProductPaylo
     body = ('<p><a href="index.html">Return to the Evidence Registry</a> · '
             '<a href="atlas-estimator-example.html">Run the synthetic Atlas estimator</a> · '
             '<a href="research-inference-judgment.html">Inspect held-out inference judgments</a> · '
-            '<a href="dory-serving-depth.html">Compare local Dory inference depth</a></p>' + "".join(sections)
+            '<a href="dory-serving-depth.html">Compare local Dory inference depth</a></p>' + compact_research_links() + "".join(sections)
             + '<script src="knowledge-graph/evidence-citation.js" defer></script>')
     write_text(product_dir / "research-comparisons.html",
                page("Research comparisons", "Read the conditions that changed each decision and open the exact records.",
@@ -1753,7 +1764,7 @@ def build_evidence(output: Path, status: dict[str, Any], *, inputs: ProductInput
         '<h2>Research studies and replays</h2>'
         '<p><a href="research-agenda.html">Active research agenda</a> · <a href="search-transfer.html">Reserved search results</a> · <a href="bibliographies/index.html">Bibliography downloads</a> · <a href="proof-declarations.html">Cite a Lean declaration</a> · '
         f'<a href="research-studies.json">Study data and citations</a>{comparison_link}</p>'
-        f'<div class="grid">{study_cards}</div>'
+        f'{compact_research_links()}<div class="grid">{study_cards}</div>'
         '<h2>Follow a claim into its evidence</h2>'
         '<p><a href="claim-citations.html">Cite a selected non-core claim</a> with its recorded scope and exact result.</p>'
         '<ul><li><strong>Authority at a write.</strong> Read the '

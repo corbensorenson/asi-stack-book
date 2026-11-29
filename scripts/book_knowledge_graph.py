@@ -515,6 +515,12 @@ def collection_routes(graph):
             path = scifact_certification.OBSERVATIONS
             diagnostics = scifact_certification.certification_failures(result, graph.data(path))
             node["certification_failures"] = {key: diagnostics[key] for key in ("categories", "totals")}
+            graph.nodes[scifact_certification.RECORD].update(
+                certification_failures=node["certification_failures"],
+                comparison={key: result[key] for key in ("n", "interval", "totals")},
+                disposition=run["disposition"],
+                source_commit=run["source_commit"], result_sha256=run["result_sha256"],
+            )
             readings = {str(case["id"]): location("cases", index)
                         for index, case in enumerate(graph.data(path)["cases"])}
         for row in rows_for(run["format"], result):

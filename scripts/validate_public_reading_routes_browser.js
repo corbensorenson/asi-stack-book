@@ -76,6 +76,37 @@ async function search(browser, root, query, expected) {
   }
 }
 
+async function checkCompactResearchLinks(context) {
+  const page = await context.newPage();
+  try {
+    for (const [label, destination, anchor] of [
+      ["Compare release observers on your own trace", "compare-your-release-trace.json", "compare-your-release-trace"],
+      ["Why SciFact releases fail citation certification", "citation-certification-failures.json", "citation-certification-failures"],
+    ]) {
+      await page.goto(root);
+      const link = page.getByRole("link", {name: label, exact: true});
+      assert(await link.isVisible());
+      const [response] = await Promise.all([
+        page.waitForResponse(reply => reply.url().endsWith("/anchors/" + destination)),
+        link.click(),
+      ]);
+      assert(response.ok());
+      const payload = await response.json();
+      assert.equal(new URL(payload.url).hash, "#" + anchor);
+      if (anchor === "compare-your-release-trace") {
+        assert.equal(payload.analyzer.citation, payload.url);
+        assert(payload.analyzer.url.endsWith("/release-trace.py"));
+      } else {
+        const deciding = payload.evidence.find(row => row.id === "evidence_passage:scifact-certification-failures");
+        assert.equal(deciding.certification_failures.totals.three.unjudged_paper, 57);
+        assert.equal(deciding.comparison.totals.three.unsupported, 81);
+      }
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkResearchFacets(context) {
   const page = await context.newPage();
   const registry = root + "products/evidence-registry/";
@@ -407,6 +438,7 @@ async function main() {
     const context = await browser.newContext();
     if (!live) await serveCandidate(context);
     await checkReaderAccess(context);
+    if (!live || process.env.ASI_CHECK_COMPACT_RESEARCH === "1") await checkCompactResearchLinks(context);
     await search(context, root, "SciFact claim 83", /study-citation-retrieval\.html[^#]*#run-fresh-citation-retrieval--case-83$/);
     await search(context, root, "SciFact claim 7", /study-citation-retrieval\.html[^#]*#run-three-paper-selection--case-7$/);
     await search(context, root, "click-exact-down-separate", /study-matched-release\.html[^#]*#run-paired-release-observers--case-click-exact-down-separate$/);

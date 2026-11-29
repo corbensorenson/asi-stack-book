@@ -682,6 +682,16 @@
     ]
   },
   {
+    "id": "scifact-certification-failures",
+    "title": "Why SciFact releases fail citation certification",
+    "url": "products/evidence-registry/study-citation-retrieval.html#citation-certification-failures",
+    "summary": "The one-versus-three-paper comparison partitions failed certification into unjudged selected papers, pooled agreement, incomplete citation highlights, and disagreement with an available label.",
+    "limit": "The cohort contains 213 previously unscored claims from SciFact-Open. Paper exposure can overlap earlier experiments. Evidence quality remains undetermined for unjudged papers. Wall time, energy, and human work were unmeasured.",
+    "measurement": "Diagnostic partition of the original outcome",
+    "aliases": ["SciFact diagnostics", "unjudged paper", "citation certification", "pooled agreement"],
+    "links": [{"predicate": "examines_run", "target": "study_run:three-paper-selection"}]
+  },
+  {
     "id": "release-crossover-sensitivity",
     "title": "Which release placements depend on the latency allowance?",
     "url": "products/evidence-registry/study-matched-release.html#release-crossover-sensitivity",
