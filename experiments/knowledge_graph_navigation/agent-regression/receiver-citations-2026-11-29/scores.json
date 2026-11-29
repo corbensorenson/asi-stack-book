@@ -1,0 +1,106 @@
+{
+  "suite_revision": "d290f26a4062b10428c799fca55bab0927ace07e50ac15439cc20d5a8bddd115",
+  "panels": {
+    "controls": {
+      "baseline": {
+        "opens": 8,
+        "cumulative_bytes": 318099,
+        "deduplicated_bytes": 318099,
+        "displayed_bytes": 40225,
+        "discovery_opens": 0,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      },
+      "candidate": {
+        "opens": 8,
+        "cumulative_bytes": 318669,
+        "deduplicated_bytes": 318669,
+        "displayed_bytes": 40795,
+        "discovery_opens": 0,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      }
+    },
+    "transport": {
+      "baseline": {
+        "opens": 10,
+        "cumulative_bytes": 506251,
+        "deduplicated_bytes": 412230,
+        "displayed_bytes": 47295,
+        "discovery_opens": 0,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      },
+      "candidate": {
+        "opens": 8,
+        "cumulative_bytes": 318789,
+        "deduplicated_bytes": 318789,
+        "displayed_bytes": 40915,
+        "discovery_opens": 0,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      }
+    }
+  },
+  "totals": {
+    "baseline": {
+      "opens": 18,
+      "cumulative_bytes": 824350,
+      "deduplicated_bytes": 730329,
+      "displayed_bytes": 87520,
+      "discovery_opens": 0,
+      "decision": 8,
+      "citation": 8,
+      "scope": 8,
+      "quality": 24,
+      "available": 24,
+      "unsupported_numbers": 0
+    },
+    "candidate": {
+      "opens": 16,
+      "cumulative_bytes": 637458,
+      "deduplicated_bytes": 637458,
+      "displayed_bytes": 81710,
+      "discovery_opens": 0,
+      "decision": 8,
+      "citation": 8,
+      "scope": 8,
+      "quality": 24,
+      "available": 24,
+      "unsupported_numbers": 0
+    }
+  },
+  "gates": {
+    "quality": true,
+    "scope": true,
+    "unsupported_numbers": true,
+    "deduplicated_bytes": true
+  },
+  "regression_passed": true,
+  "paired_intervals": {
+    "quality_points_per_panel": [
+      0.0,
+      0.0
+    ],
+    "deduplicated_bytes_per_panel": [
+      -93441.0,
+      570.0
+    ]
+  }
+}
