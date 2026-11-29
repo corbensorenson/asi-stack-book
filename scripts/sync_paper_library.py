@@ -199,6 +199,9 @@ def expected_page(record: dict, inventory_record: dict, structure: dict, exact_b
         f"- [{study['title']}]({PUBLIC_REGISTRY}/{study_page(study['id'])})\n"
         for study in related
     )
+    if record["source_id"] == "answerability_atlas_synthesis":
+        study_links += (f"- [Run the paired-world estimator on synthetic data]({PUBLIC_REGISTRY}/atlas-estimator-example.html). "
+                        "The invented inputs demonstrate the correction procedure and are separate from the retained study.\n")
     followup = f"\n\n## Follow-up research\n\n{study_links.rstrip()}" if study_links else ""
     date = inventory_record.get("published") or inventory_record.get("updated") or "Date not normalized"
     updated = inventory_record.get("updated") or "Not separately recorded"
