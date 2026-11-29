@@ -1,0 +1,179 @@
+{
+  "verified_at": "2026-11-29T03:43:01.925281+00:00",
+  "revision": "9638855da69d534def1e6b25a5795f7f03a673d4",
+  "build_run_id": 46220211683,
+  "deploy_run_id": 46221533893,
+  "artifact_id": 15294386032,
+  "semantic_base": "5cde0fc1263ea0a0d3898f4c5eba3eacff869f03",
+  "changed_records": 6,
+  "atlas_correction": {
+    "id": "evidence_passage:atlas-corrected-decision",
+    "url": "https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#atlas-baseline-correction",
+    "section_url": "https://corbensorenson.github.io/asi-stack-book/agent/sections/benchmark-ratchets-and-anti-goodhart-evidence/atlas-baseline-correction.json"
+  },
+  "receiver_measurement_limits": {
+    "receiver-crossed": {
+      "unmeasured": [
+        "Production isolation and incident frequency",
+        "Human recovery effort"
+      ],
+      "outside_question": "Would separate ownership or a production failure change how often the receiving-side read resolves a hold?",
+      "evidence_revision": "21a8b4eab72edd9593f5de9c982fecaf51f639d8"
+    },
+    "receiver-availability": {
+      "unmeasured": [
+        "Operator time and human recovery effort",
+        "Production time and incident frequency",
+        "Separately administered outages"
+      ],
+      "outside_question": "Would either placement reduce total work under an independently operated failure?",
+      "evidence_revision": "904201c2a8ff64044996480e7d081ade4e2b2617"
+    },
+    "receiver-distribution": {
+      "unmeasured": [
+        "Independent origin failure",
+        "Production gateway transport cost"
+      ],
+      "outside_question": "Would another administrative or origin failure leave a separately operated fallback reachable?",
+      "evidence_revision": "a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f"
+    },
+    "receiver-live-transport": {
+      "unmeasured": [
+        "TLS transport overhead",
+        "Human labor and recovery effort"
+      ],
+      "outside_question": "Would this placement lower total operating work during a production outage?",
+      "evidence_revision": "a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f"
+    }
+  },
+  "pinned_receiver_result": {
+    "url": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f/experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-results.json",
+    "sha256": "fe178bbf11ddd79b5af3153e59c66e65111731127f7e2cd799790736842874c0"
+  },
+  "first_matches": {
+    "did the Atlas show buying more context reliably helps": "evidence_passage:atlas-corrected-decision",
+    "Atlas E16": "evidence_passage:atlas-original-proceed-decision",
+    "receiver replay original observation": "study_run:receiver-live-transport",
+    "receiver 80 of 288 operator time": "study_run:receiver-availability"
+  },
+  "verified_assets": {
+    "agent-index.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent-index.json",
+      "bytes": 1819,
+      "sha256": "1641d3fa3cc9e6e163dccf206f04b9621ce790f9d336b7ed74f134c93a60bf0b"
+    },
+    "agent/discovery.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/discovery.json",
+      "bytes": 139681,
+      "sha256": "61f691f0b9e4aa35655ae15f777f80621b3ad06a466e4efad913a3c7f65069f8"
+    },
+    "agent/lookup.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/lookup.json",
+      "bytes": 43374,
+      "sha256": "ed6b4d5a445fa168e3f042e860b073598f9680fe2f15e8f4d1d21ff9ce83333a"
+    },
+    "agent/passages/papers/answerability_atlas_synthesis/anchors/appendix-a.-artifact-references-and-historical-reading-order.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/papers/answerability_atlas_synthesis/anchors/appendix-a.-artifact-references-and-historical-reading-order.json",
+      "bytes": 4764,
+      "sha256": "4f980d1e3f7916eb3c0c5457a72bd9e30775e47a7a1903f658ebf8ea7f394c50"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/current-decision.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/current-decision.json",
+      "bytes": 3027,
+      "sha256": "48f31b19df3d4ddd2a6c022213e8383eea84b23881627f59a5c78e5a949685df"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability.json",
+      "bytes": 6070,
+      "sha256": "00f4405438c7188c367b1507fb48182b0d8c3bb7ccd19b3b88e31db37e0dd903"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-crossed.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-crossed.json",
+      "bytes": 4729,
+      "sha256": "71c09630cfb36e6fb1f797dab8b9c5bb62b6725b1f6edacfabbdb35c0a261904"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-distribution.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-distribution.json",
+      "bytes": 3995,
+      "sha256": "e2741ff75db6635855b9970f8959bed5660fd9fcc81af1a0470e8fcf696eda6a"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-live-transport.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-live-transport.json",
+      "bytes": 4428,
+      "sha256": "156065610f606e61270f5fe2dd58d7df1263f81c3d21ff1773f7a010e518bfdd"
+    },
+    "agent/sections/benchmark-ratchets-and-anti-goodhart-evidence/atlas-baseline-correction.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/sections/benchmark-ratchets-and-anti-goodhart-evidence/atlas-baseline-correction.json",
+      "bytes": 5515,
+      "sha256": "1572bbb718af0029fe71bfe1d49f5c0e69701b04007555b09aa19dc3b9edaab3"
+    },
+    "agent/topics/studies-and-proofs.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/topics/studies-and-proofs.json",
+      "bytes": 24142,
+      "sha256": "60f1d8dc89a26a4d85cd43975001d0ef82217a42b7b7d90fe2656d5e80e38f78"
+    },
+    "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html",
+      "bytes": 417404,
+      "sha256": "28ea79b40ebd330d66b315bb66629ddf920e812835c2f2f54da5bb6f9fc0f14d"
+    },
+    "index.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/index.html",
+      "bytes": 282897,
+      "sha256": "07a42855a2303fc5a9f860c9fca845dbff6d5a3dc4698619ec870352fadf4463"
+    },
+    "llms.txt": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/llms.txt",
+      "bytes": 2059,
+      "sha256": "b387550d68634c48e446c288e78ecaf13511e7c4fdfb7323316e7c641a64faef"
+    },
+    "papers/answerability_atlas_synthesis.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/papers/answerability_atlas_synthesis.html",
+      "bytes": 124749,
+      "sha256": "35c0c49af9a5f73f38b2585612b41bb7926d9bac5577a2ad84c13a94b6c250c2"
+    },
+    "products/evidence-registry/SKILL.md": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/SKILL.md",
+      "bytes": 4318,
+      "sha256": "a17154296a9453e0fa582e0ac5d84e7500ae0eafaaf199767f5734ecb8ee38a2"
+    },
+    "products/evidence-registry/index.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/index.html",
+      "bytes": 15727,
+      "sha256": "bf1fce9e033aa1a6c64e6b05d93653a35fa5caabc4ea74f4b881a540dc317c74"
+    },
+    "products/evidence-registry/semantic-review.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/semantic-review.html",
+      "bytes": 10734,
+      "sha256": "dc16ad6773fa090c7c29e804feb25ef440fa3b8765b0df90f6dad50ac4eff27a"
+    },
+    "products/evidence-registry/semantic-review.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/semantic-review.json",
+      "bytes": 8927,
+      "sha256": "f38f830be9d2a9700ca41f29f9225ba6ae5634e2329a7c113c54c8c5b4cfedd3"
+    },
+    "products/evidence-registry/study-crossed-receiver.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-crossed-receiver.html",
+      "bytes": 502064,
+      "sha256": "ffde0abe536b3373c1ab50f1d55bcd26d0687f37a5723740beeb47bc7a5983fe"
+    }
+  },
+  "baseline_lookup_probe": {
+    "did the Atlas show buying more context reliably helps": [
+      "evidence_passage:atlas-original-proceed-decision",
+      "study:citation-retrieval"
+    ],
+    "Atlas E16": [
+      "evidence_passage:atlas-original-proceed-decision",
+      "evidence_passage:atlas-corrected-decision"
+    ],
+    "receiver replay original observation": [
+      "evidence_passage:atlas-original-proceed-decision",
+      "evidence_passage:circle_public_consumer_gate_promotion_overclaim_rejected"
+    ],
+    "receiver 80 of 288 operator time": [
+      "evidence_passage:verifier-measurement-boundary",
+      "evidence_case:claim-review-matched--c3"
+    ]
+  }
+}
