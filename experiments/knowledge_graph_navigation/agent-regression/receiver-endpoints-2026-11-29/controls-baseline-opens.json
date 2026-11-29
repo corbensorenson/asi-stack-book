@@ -1,0 +1,119 @@
+{
+  "arm": "baseline",
+  "panel": "controls",
+  "revision": "ef0fd12da203918c2d579160c8045da739133aec",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283374,
+      "sha256": "48904b734cea8787d4407e9c21b1a0c91ccb1a19520fb9aac5e2607118cdd008",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "c967911eef3e8b11bfe1866c9d2948c299735ad42e9c3b782d18023c2667e339"
+    },
+    {
+      "route": "agent/topics/receiver.json",
+      "focus": [],
+      "canonical_route": "agent/topics/receiver.json",
+      "bytes": 3294,
+      "sha256": "1ee469093ec162bb727cb59e4cc22017fb1a6fb9ba4751917207772c89e2e997",
+      "displayed_bytes": 3294,
+      "displayed_sha256": "1ee469093ec162bb727cb59e4cc22017fb1a6fb9ba4751917207772c89e2e997"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-live-transport.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-live-transport.json",
+      "bytes": 4970,
+      "sha256": "2f33b417ed2a019cad170f8d0fd5275cd0d776237a14423039a2b47e1671a6aa",
+      "displayed_bytes": 4970,
+      "displayed_sha256": "2f33b417ed2a019cad170f8d0fd5275cd0d776237a14423039a2b47e1671a6aa"
+    },
+    {
+      "route": "agent/measurements/receiver-live-transport.json",
+      "focus": [],
+      "canonical_route": "agent/measurements/receiver-live-transport.json",
+      "bytes": 5264,
+      "sha256": "37d87af35f174d2117ec9e9250ab2a888c07c1675da67734dadee8d24f686728",
+      "displayed_bytes": 5264,
+      "displayed_sha256": "37d87af35f174d2117ec9e9250ab2a888c07c1675da67734dadee8d24f686728"
+    },
+    {
+      "route": "agent/measurements/receiver-live-transport/socks-proxy-agent-8.0.4.json",
+      "focus": [],
+      "canonical_route": "agent/measurements/receiver-live-transport/socks-proxy-agent-8.0.4.json",
+      "bytes": 4490,
+      "sha256": "07e7a0d7a393de83710812e78fa32a3de02ab12c7f9b4ba88e448d5c17e07900",
+      "displayed_bytes": 4490,
+      "displayed_sha256": "07e7a0d7a393de83710812e78fa32a3de02ab12c7f9b4ba88e448d5c17e07900"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f/experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-protocol.md",
+      "focus": [],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f/experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-protocol.md",
+      "bytes": 3248,
+      "sha256": "0e21cbeca7d2396c012c7cb66c983d77f20b5d5d61f0f6710fc0502e54644efe",
+      "displayed_bytes": 3248,
+      "displayed_sha256": "0e21cbeca7d2396c012c7cb66c983d77f20b5d5d61f0f6710fc0502e54644efe"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f/experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-results.json",
+      "focus": [
+        "socks-proxy-agent"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f/experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-results.json",
+      "bytes": 94021,
+      "sha256": "fe178bbf11ddd79b5af3153e59c66e65111731127f7e2cd799790736842874c0",
+      "displayed_bytes": 1517,
+      "displayed_sha256": "a037f50ef13bbb7e1ee5f3db67b5f0d2a183939a76b3e6cfdcf6c2778860acab"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f/experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-results.json",
+      "focus": [],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f/experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-results.json",
+      "bytes": 94021,
+      "sha256": "fe178bbf11ddd79b5af3153e59c66e65111731127f7e2cd799790736842874c0",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "97b2a441892d678ed136a48e0f7d18109a5dde4a14fc3885288fa1751ec30436"
+    },
+    {
+      "route": "agent/measurements/receiver-live-transport/uuid-8.3.2.json",
+      "focus": [],
+      "canonical_route": "agent/measurements/receiver-live-transport/uuid-8.3.2.json",
+      "bytes": 4479,
+      "sha256": "75bc6fc799482b9dd26e71ae92daa8c1921ce8d0dec933e13b0e568382a16cfd",
+      "displayed_bytes": 4479,
+      "displayed_sha256": "75bc6fc799482b9dd26e71ae92daa8c1921ce8d0dec933e13b0e568382a16cfd"
+    },
+    {
+      "route": "agent/measurements/receiver-live-transport/kind-of-6.0.3.json",
+      "focus": [],
+      "canonical_route": "agent/measurements/receiver-live-transport/kind-of-6.0.3.json",
+      "bytes": 4477,
+      "sha256": "00b182189db84c22fb76d78e75e98545e9a00846ff1f01b0fefb4c6199627b91",
+      "displayed_bytes": 4477,
+      "displayed_sha256": "00b182189db84c22fb76d78e75e98545e9a00846ff1f01b0fefb4c6199627b91"
+    },
+    {
+      "route": "agent/measurements/receiver-live-transport/remark-14.0.3.json",
+      "focus": [],
+      "canonical_route": "agent/measurements/receiver-live-transport/remark-14.0.3.json",
+      "bytes": 4479,
+      "sha256": "2699c4cfb52cc03ad2df15a13f98e4646990af4fa56588463cd0517eba75f523",
+      "displayed_bytes": 4479,
+      "displayed_sha256": "2699c4cfb52cc03ad2df15a13f98e4646990af4fa56588463cd0517eba75f523"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f/experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-results.json",
+      "focus": [
+        "unpkg.com/delayed-stream"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f/experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-results.json",
+      "bytes": 94021,
+      "sha256": "fe178bbf11ddd79b5af3153e59c66e65111731127f7e2cd799790736842874c0",
+      "displayed_bytes": 4782,
+      "displayed_sha256": "c65aadf30d1f91a70a1522d826a89894a1f17b67c67d5c5557eff9efa857ecd1"
+    }
+  ]
+}

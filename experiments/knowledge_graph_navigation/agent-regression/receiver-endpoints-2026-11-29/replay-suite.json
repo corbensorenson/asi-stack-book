@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "panels": {
+    "controls": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/receiver-endpoints-2026-11-29/panels/controls.md",
+      "ids": [
+        "UC1",
+        "UC2",
+        "UC3",
+        "UC4"
+      ]
+    },
+    "fallback": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/receiver-endpoints-2026-11-29/panels/fallback.md",
+      "ids": [
+        "UF1",
+        "UF2",
+        "UF3",
+        "UF4"
+      ]
+    }
+  },
+  "editions": {
+    "baseline": {
+      "revision": "ef0fd12da203918c2d579160c8045da739133aec",
+      "artifact_name": "asi-stack-pages-ef0fd12da203918c2d579160c8045da739133aec",
+      "archive_sha256": "da153a45dbf62411fe93920b0738b9103d62756adab7552b36e872b14660c9d2",
+      "bundle_manifest_sha256": "5eb86d2b70bd2751216ca842e7b4a734eb8d3e519d116289c6e87483e096d318",
+      "build_run_id": 46229514095,
+      "deploy_run_id": 46230467684,
+      "artifact_id": 15297851193,
+      "original_archive_sha256": "fff40cceac96bce098ed747a6fdb38367780f100e5ac6217ec2cc9abc67ce815",
+      "replay_archive": "baseline-replay.zip"
+    },
+    "candidate": {
+      "revision": "7168742465de8cd28290c7ed3cce697293fcd579",
+      "artifact_name": "asi-stack-pages-7168742465de8cd28290c7ed3cce697293fcd579",
+      "archive_sha256": "41a2e2b774d9d2b825f61bb88878c963472868bec6cef88b0e066ec3b8858b23",
+      "bundle_manifest_sha256": "5c242faa2664b20c6dd570966a3ac75a57b212ddbca05d3efd40adaa0aadaa90",
+      "build_run_id": 46231585219,
+      "deploy_run_id": 46232954899,
+      "artifact_id": 15299170471,
+      "original_archive_sha256": "e5b8d4dd27764a508d6376db7f2eac1c8741be37278b30e5b94921fe40f2df34",
+      "replay_archive": "candidate-replay.zip"
+    }
+  },
+  "inputs": {
+    "experiments/knowledge_graph_navigation/agent-batch-lookup/read.py": "3cebeea5500272e14e38467e156e755e301732e1ae11a296136fe71f1deeb113",
+    "experiments/knowledge_graph_navigation/agent-publication/read.py": "985307f28eb059841dbbf543317f1e74f28e563822637d6a2a60c1773d1aab35",
+    "experiments/knowledge_graph_navigation/agent-regression/atlas-methods-receiver-bytes-2026-11-28/protocol.md": "3d6249896fc2efc99868c8cbf1cc30f7dfe0579dece607427d8ce09f9f35994d",
+    "experiments/knowledge_graph_navigation/agent-regression/atlas-receiver-focused-2026-11-28/protocol.md": "a13a2877384f9cd8766e2efe8b61d374bb7916d4d0c8766c125c0844b2a22ab2",
+    "experiments/knowledge_graph_navigation/agent-regression/book-compact-2026-11-28/protocol.md": "6a52907733607178387aa71b636d909a8e5cd6017c42b723f0633c1bef39911b",
+    "experiments/knowledge_graph_navigation/agent-regression/followup-2026-11-28/confirmation-protocol.md": "9c159685aaf1d2fa37f6f344de34b7ade45cadd96d580319d0b44ce314fc2c88",
+    "experiments/knowledge_graph_navigation/agent-regression/followup-2026-11-28/protocol.md": "02c1d6edec81b7188158ddf18c9af77f5c9d44a9807a8cff13780e1f715ccdf3",
+    "experiments/knowledge_graph_navigation/agent-regression/proof-lookup-2026-11-28/protocol.md": "30f63d54f334c8d2aedf8b8513c95721cee1d74573715e2923cab441f6f56fbb",
+    "experiments/knowledge_graph_navigation/agent-regression/proof-lookup-aliases-2026-11-28/protocol.md": "f99ef45533126bbf94ce3f2aa1621071df3accad1899a4472843182009296c3d",
+    "experiments/knowledge_graph_navigation/agent-regression/protocol.md": "3397f82bb1e91eefdf5a7da7cdd8fe770e344dd4b541ae6bdb9db4fd0ff6fe14",
+    "experiments/knowledge_graph_navigation/agent-regression/receiver-endpoints-2026-11-29/panels/controls.md": "f3660f88067c42557b0bcfe20798b0b24bcd6b92dde475b95089a3d6b81abe05",
+    "experiments/knowledge_graph_navigation/agent-regression/receiver-endpoints-2026-11-29/panels/fallback.md": "86ccda7d69bdc5e1ffa253b55b94ed92daf2c1ed9e8543f3ce67d5b0f20ca65c",
+    "experiments/knowledge_graph_navigation/agent-regression/receiver-endpoints-2026-11-29/rubric.md": "7bf330f7b598037401bea99068940615b70cab7bdfe0c0f5b10f5f3fdd856f20",
+    "experiments/knowledge_graph_navigation/agent-regression/receiver-measurements-2026-11-28/protocol.md": "8f6783bf555df3c087411fda9f4195c3ed63969beafaa292fd7bc7fc0e1bf2c2",
+    "experiments/knowledge_graph_navigation/agent-regression/regression.py": "9f79afbce2e846329254ad0716b8f3fda33f9c5186100e210e8eec7bc1d3142e",
+    "experiments/knowledge_graph_navigation/agent-regression/scifact-compact-2026-11-28/protocol.md": "5f2353cb9f589e19112d02cc70c95ff26aea8cee208c41863c17f982cf85f423",
+    "experiments/knowledge_graph_navigation/agent-regression/semantic-evidence-2026-11-28/protocol.md": "a95fdf15d032c4130175174a901870d7bdf86cc7d21a0ea8d7cef8c9d2380bef",
+    "experiments/knowledge_graph_navigation/agent-regression/study-proof-compact-2026-11-28/protocol.md": "aefa897cbe6ebd33749e6562d98a3418d5f489d30f9265355291a837b2a35456",
+    "experiments/knowledge_graph_navigation/reader-access/read.py": "ec3037352d92901bf13bd3285d729458be5c9965811b11423096a12182f9c91c",
+    "skills/asi-stack-reader/scripts/read_book.py": "824b0cfa24936a9a4c080d655cea2a5f1241c6f42e2b1f7fcb675d7490e14bf5",
+    "experiments/knowledge_graph_navigation/agent-regression/receiver-endpoints-2026-11-29/protocol.md": "b0a5fa46e6c337e0fc45410a5d56d787c4760c7e15080e85bf55aea4ec43c670"
+  },
+  "rubric_path": "experiments/knowledge_graph_navigation/agent-regression/receiver-endpoints-2026-11-29/rubric.md"
+}

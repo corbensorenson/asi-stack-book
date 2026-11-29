@@ -1,0 +1,15 @@
+# Exact receiver endpoints in compact package exports
+
+On eight fresh questions, both editions earned 24/24. Deduplicated reading fell 10.6%, raw-result opens fell from seven to one, and repeated raw-result opens fell from five to zero. The update passed the standard quality, scope, unsupported-number and aggregate cost gates. The predeclared target of zero candidate raw-result opens remained unmet. [Frozen protocol](protocol.md) · [Rubric](rubric.md) · [Scores](scores.json)
+
+| Panel | Previous score | Updated score | Previous opens | Updated opens | Previous deduplicated bytes | Updated deduplicated bytes | Previous raw-result opens | Updated raw-result opens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Control provenance | 12/12 | 12/12 | 12 | 8 | 412,096 | 318,158 | 3 | 0 |
+| Live fallback endpoints | 12/12 | 12/12 | 12 | 10 | 408,821 | 415,428 | 4 | 1 |
+| Total | 24/24 | 24/24 | 24 | 18 | 820,917 | 733,586 | 7 | 1 |
+
+The updated control reader answered all four questions from compact exports, including which exact URL belonged to a reused body and when no request URL existed. The updated fallback reader opened the raw result once with a query for util-deprecate after reading that package's export. Its answer cites the compact package and summary for the URL and byte calculation. Those exports already contained every fact required for the calculation and citation. Cost for that panel rose 1.6% because the 94,021-byte original still counted once and the reader also opened the protocol and larger package exports. No session opened a full study page. The baseline control and updated fallback readers each opened the pinned protocol once. [Control baseline journal](controls-baseline-opens.json) · [Control update journal](controls-candidate-opens.json) · [Fallback baseline journal](fallback-baseline-opens.json) · [Fallback update journal](fallback-candidate-opens.json)
+
+The live check compared 17 public assets with the tested Pages artifact and matched all 32 paired package conditions to the pinned result. Across the eight package exports, it checked 16 live primary URL pairs, 16 live secondary URL pairs, 16 retained other-lineage URL pairs, and 64 withheld traces without URLs. The largest package export was 5,365 bytes, within the 5,500-byte per-open allowance. [Live exports](https://corbensorenson.github.io/asi-stack-book/agent/measurements/receiver-live-transport.json) · [Verification receipt](live-verification.json)
+
+The comparison used the deployed editions at `ef0fd12d` and `71687424`. Four fresh gpt-6.1-sol Codex CLI sessions ran at high reasoning effort, with one matched pair per panel and one unblinded assessor. Both editions earned all decision, citation, and scope points and had zero unsupported numerical claims. The reported costs count uncompressed payloads charged by the harness. The experiment measures evidence access for these questions and this model setting. Offline replay reproduced every score and cost total. [Tested archive identities](suite.json) · [Offline replay manifest](replay-suite.json)
