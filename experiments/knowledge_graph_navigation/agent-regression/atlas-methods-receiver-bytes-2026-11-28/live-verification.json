@@ -1,0 +1,159 @@
+{
+  "verified_at": "2026-11-29T05:06:12.166902+00:00",
+  "revision": "7fc256f79e55d00ef1708d612e37d6c771ad4342",
+  "build_run_id": 46226306917,
+  "deploy_run_id": 46227586894,
+  "artifact_id": 15296234436,
+  "atlas_packet_bytes": 5326,
+  "atlas_catalog_bytes": 2312,
+  "receiver_catalog_bytes": 3294,
+  "receiver_overview_bytes": 5250,
+  "receiver_run_count": 5,
+  "methods_packet_bytes": 5380,
+  "methods_packet": "https://corbensorenson.github.io/asi-stack-book/agent/compact/evidence/evidence_passage/atlas-headroom-methods.json",
+  "receiver_byte_definition": "The count includes HTTP response headers and bodies at each hop.",
+  "retained_receiver_result_sha256": "fe178bbf11ddd79b5af3153e59c66e65111731127f7e2cd799790736842874c0",
+  "atlas_correction": "https://corbensorenson.github.io/asi-stack-book/agent/compact/evidence/evidence_passage/atlas-corrected-decision.json",
+  "verified_assets": {
+    "agent-index.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent-index.json",
+      "bytes": 1904,
+      "sha256": "65a62ad41d1a3b6989ad5477b525ba317216dc39ab07965d12ed046c7b15896f"
+    },
+    "agent/compact/evidence/evidence_passage/atlas-corrected-decision.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/compact/evidence/evidence_passage/atlas-corrected-decision.json",
+      "bytes": 5326,
+      "sha256": "fdb61e59f90a1ee6e7a9bef29c90e7f42857b53509d2fd550bf006a62b7a39a3"
+    },
+    "agent/compact/evidence/evidence_passage/atlas-headroom-methods.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/compact/evidence/evidence_passage/atlas-headroom-methods.json",
+      "bytes": 5380,
+      "sha256": "26f505281cac8028d8e405b590cf27f7afa6e8157212172a8de816e43d57c237"
+    },
+    "agent/discovery.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/discovery.json",
+      "bytes": 142778,
+      "sha256": "cbfc286027a9c496eeb4ef124cbfedfa33f056a9dd2ec483ea8cbcaf4b5f9fc0"
+    },
+    "agent/lookup.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/lookup.json",
+      "bytes": 43973,
+      "sha256": "7706ba79930a2f0cf59cca64b27573538b0b97b1be0c35f5c5349c2677f054f1"
+    },
+    "agent/passages/papers/answerability_atlas_synthesis/anchors/a-policy-headroom-screen-not-a-theorem.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/papers/answerability_atlas_synthesis/anchors/a-policy-headroom-screen-not-a-theorem.json",
+      "bytes": 2142,
+      "sha256": "7217ce1e56f29df04165bc5320bd48e8a648980b96bccb3fdfb462c2d935b318"
+    },
+    "agent/passages/papers/answerability_atlas_synthesis/anchors/appendix-a.-artifact-references-and-historical-reading-order.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/papers/answerability_atlas_synthesis/anchors/appendix-a.-artifact-references-and-historical-reading-order.json",
+      "bytes": 4742,
+      "sha256": "52221cb87c1704b7aff9d17a7bd16d1f5c9b6eccec3fa009f2540d2123e96cf0"
+    },
+    "agent/passages/papers/answerability_atlas_synthesis/anchors/appendix-b.-estimator-and-operational-decision.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/papers/answerability_atlas_synthesis/anchors/appendix-b.-estimator-and-operational-decision.json",
+      "bytes": 2818,
+      "sha256": "606c1e928e5a390445c94503b1934cda2b57dc44f76c6bac6a89f97654a76e99"
+    },
+    "agent/passages/papers/answerability_atlas_synthesis/anchors/availability-construction-and-selection.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/papers/answerability_atlas_synthesis/anchors/availability-construction-and-selection.json",
+      "bytes": 1888,
+      "sha256": "e06700fcfc6eccdc1dfc26b52e8e0c3269ac2f8d5ea4de7e03ad6d4ca101b8cd"
+    },
+    "agent/passages/papers/answerability_atlas_synthesis/anchors/completing-the-comparator-pool.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/papers/answerability_atlas_synthesis/anchors/completing-the-comparator-pool.json",
+      "bytes": 4430,
+      "sha256": "16c0d8107a2d146bdbdcf765a838f75d86f690ee470a69bf2a92b4df4d9700a9"
+    },
+    "agent/passages/papers/answerability_atlas_synthesis/anchors/independent-units-and-inference-status.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/papers/answerability_atlas_synthesis/anchors/independent-units-and-inference-status.json",
+      "bytes": 5234,
+      "sha256": "eaae66a4bd0b0c2fa8e87198ebe540e7c2ec793af08561aaecbf3dcc9dbbd271"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/current-decision.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/current-decision.json",
+      "bytes": 5250,
+      "sha256": "802fed3b0716e77303946198ea5d2c126999c219b1392e5b97580aa0352ccd28"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability.json",
+      "bytes": 6165,
+      "sha256": "da4059108c078a022220e77862a894872a7dfd0aa70810b9092b689fe73b9aae"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-crossed.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-crossed.json",
+      "bytes": 4824,
+      "sha256": "e9b0b21aaa7b07eb1dee50bc1938a76df65b4aa7d8db1705f2b517b26e9e5350"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-distribution.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-distribution.json",
+      "bytes": 4090,
+      "sha256": "5359dd428d303fd606b1c654c0340e7a0ab15849669b50d4b84dc8f74ed800e7"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-effect-audit.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-effect-audit.json",
+      "bytes": 6357,
+      "sha256": "2f0cb35311e902ca0b81af6ed15ee71c454b25283409c1783da78aea5d192ae1"
+    },
+    "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-live-transport.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-live-transport.json",
+      "bytes": 4653,
+      "sha256": "c20eb914ce5afba98f6d918538ebcd9a3e46308e73b794fc8f1e9e996df3c42d"
+    },
+    "agent/sections/benchmark-ratchets-and-anti-goodhart-evidence/atlas-baseline-correction.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/sections/benchmark-ratchets-and-anti-goodhart-evidence/atlas-baseline-correction.json",
+      "bytes": 5515,
+      "sha256": "8928a21bf1408d2d11f2b30aa33a8a1d369cc998d514d55864fc246093201e6e"
+    },
+    "agent/topics/atlas.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/topics/atlas.json",
+      "bytes": 2312,
+      "sha256": "291a7839d9b2618d61ed3f95064d39f0b4a83e34d89759ef7f80537a11cb9f31"
+    },
+    "agent/topics/receiver.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/topics/receiver.json",
+      "bytes": 3294,
+      "sha256": "f9c9d3cc985ecd9e469aa484f8d84cb3b8241f75dc8dd17f8ce981693cbbbc7b"
+    },
+    "agent/topics/studies-and-proofs.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/agent/topics/studies-and-proofs.json",
+      "bytes": 24205,
+      "sha256": "ceab0be17d3b0687d247f7da7075691fc35554eb9e5b1421c4e502c11d05bc21"
+    },
+    "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html",
+      "bytes": 417404,
+      "sha256": "28ea79b40ebd330d66b315bb66629ddf920e812835c2f2f54da5bb6f9fc0f14d"
+    },
+    "index.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/index.html",
+      "bytes": 283293,
+      "sha256": "629cabddd1bf37bce69dbfc83fe81b592a559881dae796833c064fcd6e4cac91"
+    },
+    "llms.txt": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/llms.txt",
+      "bytes": 2378,
+      "sha256": "24c1bf40d3ee9e560ac6fc3c48dd8187adfd828cdfd2241050edba5cf1e75008"
+    },
+    "papers/answerability_atlas_synthesis.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/papers/answerability_atlas_synthesis.html",
+      "bytes": 124749,
+      "sha256": "3e4b38127192b054868a2fa3b41afcc112bf5933fcc7cf4cab943318f005798b"
+    },
+    "products/evidence-registry/SKILL.md": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/SKILL.md",
+      "bytes": 4803,
+      "sha256": "5d6e9a9dd50d89faab4aa503bc5d2d898a39bf3effb5f2cec6623192bbd594d2"
+    },
+    "products/evidence-registry/semantic-review.json": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/semantic-review.json",
+      "bytes": 9354,
+      "sha256": "4369b7bb6a390ec027f6ad8071fc3dade71c3e744fd1cd32d88d2671de4164da"
+    },
+    "products/evidence-registry/study-crossed-receiver.html": {
+      "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-crossed-receiver.html",
+      "bytes": 502194,
+      "sha256": "ec6249c1f4d8a8055956f7c5144a3ebd5c72a5a5e62388fc590040dde5548a01"
+    }
+  }
+}
