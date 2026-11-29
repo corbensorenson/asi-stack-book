@@ -282,9 +282,11 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         if not occurrences["occurrences"].get("concept:transformer"):
             errors.append("Missing transformer concordance")
         agent = load(site / "agent-index.json")
-        if (agent["source_commit"] != source_commit or "agent-index.json" not in (site / "llms.txt").read_text()
-                or agent.get("reading") != agent_reading.READING):
-            errors.append("Agent index is missing from discovery or differs from the publication revision")
+        homepage = (site / "index.html").read_text()
+        agent_entry = (site / "llms.txt").read_text()
+        if (agent["source_commit"] != source_commit or "](agent-index.json)" not in agent_entry
+                or 'href="llms.txt"' not in homepage or agent.get("reading") != agent_reading.READING):
+            errors.append("Agent index is unreachable from the homepage or differs from the publication revision")
         discovery = load(site / agent["evidence_discovery"])
         if discovery["snapshot_id"] != agent["snapshot_id"] or any(
                 row.get("measurement") == "Case identifier" for row in discovery["records"]):
@@ -319,8 +321,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 or study_proof.get("reading") != agent_reading.READING
                 or study_proof["records"] != agent_reading.study_proof_lookup_rows(discovery["records"])
                 or (site / study_proof_path).stat().st_size >= (site / agent["evidence_lookup"]["catalog"]).stat().st_size
-                or f'href="{study_proof_path}"' not in (site / "index.html").read_text()):
-            errors.append("Study and proof lookup lacks its compact revision-bound routes or homepage entry")
+                or f"]({study_proof_path})" not in agent_entry):
+            errors.append("Study and proof lookup lacks its compact revision-bound routes or agent entry link")
         proof_path = agent["evidence_lookup"]["topics"]["Proofs"]
         proof_lookup = load(site / proof_path)
         cards = graph.declaration_cards(read)
@@ -338,8 +340,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                        != proof_clues.get(row["id"].removeprefix("evidence_passage:")) for row in proof_lookup["records"])
                 or (site / proof_path).stat().st_size >= (site / study_proof_path).stat().st_size
                 or (site / proof_path).stat().st_size > agent_reading.COMPACT_READ_BYTES
-                or f'href="{proof_path}"' not in (site / "index.html").read_text()):
-            errors.append("Proof lookup lacks its complete, compact revision-bound routes or homepage entry")
+                or f"]({proof_path})" not in agent_entry):
+            errors.append("Proof lookup lacks its complete, compact revision-bound routes or agent entry link")
         for name, (route, rows) in agent_reading.focused_topics(discovery["records"]).items():
             topic = load(site / route)
             if (agent["evidence_lookup"]["topics"].get(name) != route or topic["source_commit"] != source_commit
@@ -347,8 +349,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                     or topic.get("reading") != agent_reading.TOPIC_READING
                     or (route == agent_reading.COST_LOOKUP and {row["id"] for row in rows} != agent_reading.COST_RECORDS)
                     or (site / route).stat().st_size > agent_reading.COMPACT_READ_BYTES
-                    or f'href="{route}"' not in (site / "index.html").read_text()):
-                errors.append("Focused lookup lacks its revision-bound routes or homepage entry: " + name)
+                    or f"]({route})" not in agent_entry):
+                errors.append("Focused lookup lacks its revision-bound routes or agent entry link: " + name)
         scifact_path = agent["evidence_lookup"]["topics"]["SciFact"]
         scifact = load(site / scifact_path)
         scifact_ids = {row["id"] for row in scifact["records"]}
@@ -359,8 +361,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 or not {"study_run:scifact-release", "study_run:fresh-citation-retrieval", "study_run:three-paper-selection",
                         "evidence_case:scifact-release--75-triage", "evidence_passage:scifact-scoring-ceiling"} <= scifact_ids
                 or (site / scifact_path).stat().st_size >= (site / agent["evidence_lookup"]["catalog"]).stat().st_size
-                or f'href="{scifact_path}"' not in (site / "index.html").read_text()):
-            errors.append("SciFact lookup lacks its compact, revision-bound study routes or homepage entry")
+                or f"]({scifact_path})" not in agent_entry):
+            errors.append("SciFact lookup lacks its compact, revision-bound study routes or agent entry link")
         byteflow = next((row for row in lookup["records"] if "ByteFlow" in row.get("aliases", [])), None)
         if byteflow is None or byteflow["id"] != "evidence_passage:byteflow-boundary-budget":
             errors.append("Compact lookup is missing the ByteFlow comparison")
@@ -533,8 +535,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         if (chapter_path != agent_reading.CHAPTER_DIRECTORY or chapter_directory["source_commit"] != source_commit
                 or [row["id"] for row in chapter_directory["records"]] != [volume["id"] for volume in sections["volumes"]]
                 or (site / chapter_path).stat().st_size >= (site / agent["section_index"]).stat().st_size
-                or f'href="{chapter_path}"' not in (site / "index.html").read_text()):
-            errors.append("Compact chapter directory omits volumes, is not revision-bound, or lacks its homepage link")
+                or f"]({chapter_path})" not in agent_entry):
+            errors.append("Compact chapter directory omits volumes, is not revision-bound, or lacks its agent entry link")
         headings = {volume["id"]: set(map(tuple, volume["headings"])) for volume in subject["volumes"]}
         compact_directory = {row["id"]: row for row in chapter_directory["records"]}
         for volume in sections["volumes"]:
