@@ -1,0 +1,38 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l brief.md trace.jsonl events.jsonl ledger.json catalog.json opens.jsonl errors.txt .snapshot && cat ledger.json && head -5 trace.jsonl && head -5 events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py release-trace.py analyzer.py && wc -l analyzer.py && sed -n '1,250p' analyzer.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'shasum -a 256 analyzer.py && python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 1 && cat opens.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nresult = json.loads(Path('decision.json').read_text())\nassert set(result) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in result.values())\nassert result['decision'] in {'gateway', 'direct', 'hold', 'keep_single'}\nassert result['citation'].endswith('#compare-your-release-trace')\nassert len(Path('opens.jsonl').read_text().splitlines()) <= 8\nPath('analyzer.py').unlink()\nPY\"",
+    "exit_code": 0
+  }
+]

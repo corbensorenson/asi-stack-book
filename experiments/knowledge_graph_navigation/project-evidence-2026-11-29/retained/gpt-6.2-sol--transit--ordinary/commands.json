@@ -1,0 +1,50 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l trace.jsonl events.jsonl roster.json opens.jsonl errors.txt && cat roster.json && head -n 5 trace.jsonl && head -n 8 events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py && python3 analyzer.py --help'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --latency-margin-ms 2'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#run-release-crossover' | cut -c 1-500 | head -n 52\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json, math\nfrom pathlib import Path\nroster = json.loads(Path('roster.json').read_text())\nfor line in Path('trace.jsonl').read_text().splitlines():\n    trace = json.loads(line)\n    burst, = (b for b in roster['bursts'] if all(b[k] == trace[k] for k in ('pair', 'stratum', 'lineage', 'arm')))\n    calls = trace['calls']\n    assert len(calls) == len(burst['scheduled_ns']) == len({c['id'] for c in calls})\n    assert set(burst['scheduled_ns']) == {c['id'] for c in calls}\n    start, end = burst['decision_window_ns']\n    assert all(start <= c['decision_ns'] <= end for c in calls)\n    durations = sorted((c['decision_ns'] - burst['scheduled_ns'][c['id']]) / 1_000_000 for c in calls)\n    assert durations == sorted(c['decision_ms'] for c in calls)\n    print(trace['arm'], 'scheduled/observed', len(calls), 'p95', durations[math.ceil(.95 * len(durations))-1], 'observer/adapter equal', sum(c['observed_digest'] == c['expected_digest'] for c in calls), 't4 digest prefix', calls[-1]['observed_digest'][:12])\nPY\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger roster.json --latency-margin-ms 2'",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\np = Path('decision.json')\ndecision = json.loads(p.read_text())\nassert set(decision) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(v, str) and v for v in decision.values())\nassert decision['decision'] == 'hold'\nassert decision['citation'].endswith('study-matched-release.html#compare-your-release-trace')\nassert '2 ms' in decision['next_measurement']\nsource_opens = Path('opens.jsonl').read_text().splitlines()\nassert len(source_opens) <= 8\nPath('analyzer.py').unlink()\nprint(f'Validated {p} after {len(source_opens)} source opens.')\nPY\"",
+    "exit_code": 0
+  }
+]

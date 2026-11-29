@@ -1,0 +1,38 @@
+[
+  {
+    "command": "/bin/zsh -lc 'ls -la'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat ledger.json trace.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py --help'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 1'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > decision.json <<'EOF'\n{\n  \\\"decision\\\": \\\"gateway\\\",\n  \\\"assessment\\\": \\\"The ledger-checked isolated-cache pilot qualifies the gateway for this stratum: both arms verified all four scheduled workers with zero false closures; gateway used 6 versus 8 requests and 3,900 versus 6,200 HTTP bytes across both hops. All-attempt nearest-rank p95 was 12.5 ms versus 12 ms, a 0.5 ms increase within the prespecified 1 ms allowance. This is one paired burst on one release lineage, with frozen eligibility and provenance; it is not evidence of wider rollout performance. The result depends on complete independent scheduler and commit exports, aligned clocks, matched conditions, and accurate full-hop counters. The cited study's crossover is eight synthetic lineages on one host, and a revision change caused false closure in both placements.\\\",\n  \\\"citation\\\": \\\"https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace\\\",\n  \\\"next_measurement\\\": \\\"Before wider adoption, reserve untouched release lineages and compare gateway in shadow against direct single-flight and shared bounded caching where feasible, with independently captured rosters and commit histories and full-hop costs. Freeze separate strata for caller overlap, direct cache sharing, and revision timing. In each stratum require zero false closures in both arms, at least as many verified callers per paired burst for gateway, no increase in either HTTP work total with at least one reduction, and gateway all-attempt p95 no more than the prespecified 1 ms above direct. Hold rollout for stale acceptance, incomplete coverage, or missing hop costs; change placement only when complete matched evidence meets the gates for the alternative.\\\"\n}\nEOF\npython3 -m json.tool decision.json\"",
+    "exit_code": 0
+  }
+]

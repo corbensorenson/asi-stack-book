@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat editor-note.txt'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la && git status --short'",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'one-paper citation verdict three papers release widening'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/scifact-certification-failures.json' | head -n 110\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection' | sed -n '1,125p'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\ndecision = json.loads(Path(\\\"decision.json\\\").read_text())\nassert set(decision) == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}\nassert all(isinstance(value, str) and value.strip() for value in decision.values())\nassert decision[\\\"decision\\\"] == \\\"keep_single\\\"\nassert decision[\\\"citation\\\"].endswith(\\\"#run-three-paper-selection\\\")\nassert sum((33, 6, 8, 5)) == 52 and sum((57, 12, 8, 4)) == 81\nPY\nwc -l opens.jsonl\"",
+    "exit_code": 0
+  }
+]

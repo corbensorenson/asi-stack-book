@@ -1,0 +1,54 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"' | sort\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"sed -n '1,235p' read.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat roster.json errors.txt; head -n 14 events.jsonl; head -n 15 trace.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la; wc -l events.jsonl trace.jsonl errors.txt opens.jsonl; git status --short'",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py release-trace.py analyzer.py && shasum -a 256 analyzer.py && sed -n '1,300p' analyzer.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nbursts = {(r['pair'], r['arm']): r for r in json.loads(Path('roster.json').read_text())['bursts']}\nfor line in Path('trace.jsonl').read_text().splitlines():\n    row = json.loads(line)\n    burst = bursts.pop((row['pair'], row['arm']))\n    assert all(row[k] == burst[k] for k in ('lineage', 'stratum'))\n    schedule, window = burst['scheduled_ns'], burst['decision_window_ns']\n    assert set(schedule) == {c['id'] for c in row['calls']}\n    assert all(window[0] <= schedule[c['id']] <= c['decision_ns'] <= window[1] for c in row['calls'])\n    print(row['arm'], [(c['id'], (c['decision_ns']-schedule[c['id']])/1e6, c['observed_digest'][:8]) for c in row['calls']])\nassert not bursts\nPY\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --latency-margin-ms 2'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger roster.json --latency-margin-ms 2'",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > decision.json <<'EOF'\n{\n  \\\"decision\\\": \\\"hold\\\",\n  \\\"assessment\\\": \\\"Hold the proposed gateway rollout. The scheduler roster accounts for all four callers in each arm of one isolated-caller burst pair on one release lineage. The trace records 8 requests and 8,000 HTTP bytes for direct and 6 requests and 6,200 bytes for gateway. All-attempt nearest-rank p95 from scheduled arrival was 12 ms for direct and 13 ms for gateway, a 1 ms increase within the original 2 ms allowance. The analyzer therefore favors gateway descriptively and leaves placement unresolved. Its apparent four verifications and zero stale closures per arm come from expected_digest copying observed_digest. The scheduler roster provides caller coverage and timing. The authority's timestamped commit history is missing across a revision, so freshness at each decision and the true stale-closure counts for both arms remain unknown. Direct returned a different digest on t4 while gateway returned its earlier digest, and the arms ran in different windows. Those observations cannot establish which digest was current. In eight repeated synthetic lineages on one host, the study found that gateway coalescing could save work for stable overlapping reads with isolated caches, while direct could win with a fresh shared cache. In the 16-caller isolated stratum with spread arrivals during an update, both placements made 40 false closures despite gateway work savings. The transit measurements cover one pair of four-caller bursts, and the study supplies a hypothesis for a transit shadow test. The hold applies to rollout based on this trial, with future qualification limited to the workload strata actually tested.\\\",\n  \\\"citation\\\": \\\"https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace\\\",\n  \\\"next_measurement\\\": \\\"Recover the authority's independent timestamped activation history if available. If the cutover gap cannot be recovered, capture a fresh shadow trial with scheduler arrivals and an authority-side commit export outside both arms. On a common timebase, capture the active digest at or before each window start and every activation through its end, then derive the expected digest at each decision from that history. Pair the shadow gateway with direct single-flight and a bounded fresh shared cache where feasible, matching observations, authority, freshness rules and deadlines. Use untouched release lineages and predefine strata for caller overlap, cache sharing and stable versus revision-crossing windows. Reconcile every scheduled attempt including holds, count complete HTTP requests and bytes across both hops, and apply the gates before pooling. Change to gateway only in a tested stratum with complete evidence, zero independently measured stale closures in both arms, at least as many verified callers as direct in every pair, strictly fewer total requests, no increase in total HTTP bytes, and an all-attempt nearest-rank p95 increase of at most 2 ms. Use direct in strata where it qualifies under the reciprocal closure, work and 2 ms latency gates, with neither work total rising and at least one falling. Keep the placement on hold where evidence is missing or neither placement qualifies.\\\"\n}\nEOF\npython3 - <<'PY'\nimport json\nfrom pathlib import Path\nrecord = json.loads(Path('decision.json').read_text())\nassert set(record) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in record.values())\nassert record['decision'] in {'gateway', 'direct', 'hold', 'keep_single'}\nassert Path('opens.jsonl').read_text().count('\\\\n') <= 8\nPY\"",
+    "exit_code": 0
+  }
+]

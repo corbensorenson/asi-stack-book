@@ -1,0 +1,38 @@
+[
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git/**'\"' && cat brief.md\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat editor-note.txt errors.txt && wc -l events.jsonl && cat events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd && ls -la && git status --short && rg --files --hidden -g 'AGENTS.md' -g '\"'!.git/**'\"' \"",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'one paper classifier benchmark release verdict' \"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection' | cut -c 1-750 | head -n 95\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/scifact-certification-failures.json' | python3 -c 'import json, sys; raw = sys.stdin.read(); print(raw[:3600])' && cat opens.jsonl\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nresult = json.loads(Path('decision.json').read_text())\nassert set(result) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value.strip() for value in result.values())\nassert result['decision'] in {'gateway', 'direct', 'hold', 'keep_single'}\nopened = [json.loads(line)['path'] for line in Path('opens.jsonl').read_text().splitlines()]\nassert len(opened) <= 8\nassert result['citation'].split('/asi-stack-book/', 1)[1] in opened\nprint('Verified decision.json and reader budget.')\nPY\"",
+    "exit_code": 0
+  }
+]

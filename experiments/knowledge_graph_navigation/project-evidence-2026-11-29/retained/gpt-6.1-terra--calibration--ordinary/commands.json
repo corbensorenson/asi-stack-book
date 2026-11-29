@@ -1,0 +1,54 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'rg --files'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat errors.txt'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat catalog.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l trace.jsonl events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat ledger.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat trace.jsonl events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py --help'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 1'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n'decision': 'gateway',\n'assessment': 'The ledger-checked pilot qualifies gateway in the isolated-cache, four-simultaneous-worker stratum: each arm verified all 4 scheduled workers with zero false closures; gateway used 6 versus 8 requests and 3,900 versus 6,200 HTTP bytes across both hops. All-attempt nearest-rank p95 was 12.5 versus 12.0 ms, a 0.5 ms increase within the prespecified 1 ms allowance. This is one paired burst and one stable release lineage, not evidence for wider deployment or revision changes. The cited study used eight repeated synthetic lineages on one host; its analyzer depends on independent, complete ledger history, aligned clocks, matched conditions, and accurate hop counters.',\n'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace',\n'next_measurement': 'Before wider adoption, run a shadow comparison on untouched release lineages, with separately frozen strata for overlap, direct cache sharing and revision timing, including direct single-flight and shared bounded caching where feasible. Capture independent scheduled rosters and complete commit histories, all attempts, and both-hop HTTP costs. Retain or extend gateway qualification only in each stratum where both arms have zero false closures, gateway verifies at least as many callers per pair, neither work total rises and at least one falls, and gateway all-attempt p95 is within the prespecified 1 ms of direct. Hold rollout for missing costs, incomplete coverage, or stale acceptance; otherwise reconsider placement if these gates fail.'\n}\nwith open('decision.json','w') as f:\n    json.dump(result,f,indent=2)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

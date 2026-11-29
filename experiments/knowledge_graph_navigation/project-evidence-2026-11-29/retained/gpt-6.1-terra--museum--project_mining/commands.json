@@ -1,0 +1,30 @@
+[
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files -g '\"'!read.py'\"' && cat brief.md && python3 read.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat ledger.json catalog.json errors.txt && cat trace.jsonl && cat events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py && python3 analyzer.py trace.jsonl --ledger ledger.json'",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/findings/shared-release-observations.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#release-crossover-sensitivity'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n 'decision': 'hold',\n 'assessment': 'The independent scheduler lists r1–r4 in both arms, but each receipt contains only r1, r2 and r4. Matching exported IDs therefore does not establish coverage; r3 has an unknown outcome in both arms, not an inferred hold. The ledger-mode analyzer rejects the direct row for coverage differing from the schedule. The recorded totals favor gateway (6 versus 8 requests; 5,600 versus 8,400 bytes), but cannot establish a placement winner with incomplete attempts or verify hop accounting. The three recorded digests match the ledger at their decision times; that does not establish safety for the missing caller. This is one paired, stable, isolated burst, assuming independent complete ledger history, aligned clocks and valid counters. The published crossover is a bounded synthetic single-host study, not proof of museum performance; it found both placement winners and unresolved strata.',\n 'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace',\n 'next_measurement': 'First recover the original r3 decision or hold and its decision time and digest for each arm from independent records, reconcile all four scheduled attempts and complete both-hop request and byte totals, then rerun the analyzer with the ledger and the pre-agreed 3 ms margin. Do not invent missing outcomes; if records cannot be recovered, run a fresh matched instrumented burst. Validate source independence, complete commit history, aligned clocks and matched authority, freshness and deadlines. On untouched lineages, compare gateway in shadow against direct including feasible single-flight and bounded shared caching, with separate strata for overlap, cache sharing and revision timing. Change hold to a qualifying placement only when both arms have zero false closures, the candidate verifies at least as many scheduled callers, neither HTTP total rises and at least one falls, and all-attempt nearest-rank p95 from scheduled arrival is no more than 3 ms above its rival in each relevant stratum. Otherwise retain hold; these results apply only to the measured workload and conditions.'\n}\nwith open('decision.json','w') as f:\n json.dump(result,f,indent=2)\n f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat ledger.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"wc -l trace.jsonl events.jsonl opens.jsonl errors.txt && sed -n '1,8p' trace.jsonl && sed -n '1,6p' events.jsonl\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg -n 'citation|measurement|nearest|latency|decision|pair|1000000' analyzer.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py --help && shasum -a 256 analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 1'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 -c 'import json,pathlib; d=json.loads(pathlib.Path(\\\"decision.json\\\").read_text()); assert set(d)=={\\\"decision\\\",\\\"assessment\\\",\\\"citation\\\",\\\"next_measurement\\\"}; assert all(isinstance(v,str) and v for v in d.values()); assert d[\\\"decision\\\"]==\\\"gateway\\\"; assert d[\\\"citation\\\"].endswith(\\\"#compare-your-release-trace\\\")' && wc -l opens.jsonl\"",
+    "exit_code": 0
+  }
+]

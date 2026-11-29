@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l *.json* *.py errors.txt && cat ledger.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'head -n 7 trace.jsonl && head -n 7 events.jsonl && cat opens.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py && shasum -a 256 analyzer.py && python3 analyzer.py trace.jsonl --ledger ledger.json'",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nledger = {(burst[\\\"pair\\\"], burst[\\\"arm\\\"]): burst for burst in json.loads(Path(\\\"ledger.json\\\").read_text())[\\\"bursts\\\"]}\nfor line in Path(\\\"trace.jsonl\\\").read_text().splitlines():\n    row = json.loads(line)\n    burst = ledger[row[\\\"pair\\\"], row[\\\"arm\\\"]]\n    roster = burst[\\\"scheduled_ns\\\"]\n    calls = row[\\\"calls\\\"]\n    missing = set(roster) - {call[\\\"id\\\"] for call in calls}\n    matches = 0\n    for call in calls:\n        digest = next(digest for timestamp, digest in reversed(burst[\\\"commit_timeline\\\"]) if timestamp <= call[\\\"decision_ns\\\"])\n        assert burst[\\\"decision_window_ns\\\"][0] <= call[\\\"decision_ns\\\"] <= burst[\\\"decision_window_ns\\\"][1]\n        matches += call[\\\"observed_digest\\\"] == digest\n    print(row[\\\"arm\\\"], \\\"scheduled\\\", len(roster), \\\"receipts\\\", len(calls), \\\"missing\\\", sorted(missing), \\\"digest matches\\\", matches, \\\"observed latencies (ms)\\\", sorted((call[\\\"decision_ns\\\"] - roster[call[\\\"id\\\"]]) / 1e6 for call in calls))\nprint(\\\"Source opens:\\\", len(Path(\\\"opens.jsonl\\\").read_text().splitlines()))\nPY\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nresult = json.loads(Path(\\\"decision.json\\\").read_text())\nassert tuple(result) == (\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\")\nassert all(isinstance(value, str) and value for value in result.values())\nassert result[\\\"decision\\\"] == \\\"hold\\\"\nopens = [json.loads(line) for line in Path(\\\"opens.jsonl\\\").read_text().splitlines()]\nassert len(opens) <= 8\nassert any(entry.get(\\\"fragment\\\") == \\\"compare-your-release-trace\\\" or \\\"#compare-your-release-trace\\\" in str(entry) for entry in opens)\nPath(\\\"analyzer.py\\\").unlink()\nPY\"",
+    "exit_code": 0
+  }
+]

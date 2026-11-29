@@ -1,0 +1,46 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!'\"\\\\.git' -g '\"'!'\"\\\\.git/**'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l trace.jsonl events.jsonl && cat trace.jsonl events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat ledger.json catalog.json errors.txt'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg -n 'def |https://|missing|requests|first_deployment' analyzer.py && python3 analyzer.py trace.jsonl --ledger ledger.json\"",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc \"sed -n '1,285p' analyzer.py && python3 - <<'PY'\nimport json\nfrom pathlib import Path\nledger = json.loads(Path('ledger.json').read_text())\nexpected = {(row['pair'], row['arm']): set(row['scheduled_ns']) for row in ledger['bursts']}\nfor line in Path('trace.jsonl').read_text().splitlines():\n    row = json.loads(line)\n    actual = {call['id'] for call in row['calls']}\n    print(row['arm'], 'missing', sorted(expected[row['pair'], row['arm']] - actual))\nPY\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nledger = json.loads(Path('ledger.json').read_text())\ntrace = [json.loads(line) for line in Path('trace.jsonl').read_text().splitlines()]\nfor burst, row in zip(ledger['bursts'], trace):\n    assert (burst['pair'], burst['arm']) == (row['pair'], row['arm'])\n    assert set(burst['scheduled_ns']) - {call['id'] for call in row['calls']} == {'r3'}\n    assert len(row['calls']) == 3\n    for call in row['calls']:\n        expected = [digest for when, digest in burst['commit_timeline'] if when <= call['decision_ns']][-1]\n        assert len(expected) == 64 and call['observed_digest'] == expected\n    assert max(call['decision_ns'] - burst['scheduled_ns'][call['id']] for call in row['calls']) == 12_000_000\n\nresult = {\n    'decision': 'hold',\n    'assessment': 'In museum-burst-7, the independent scheduler lists r1–r4 in both arms, but both trace exports omit r3. All three recorded calls per arm match the digest committed at their decision times. The shared analyzer rejects the pair for incomplete caller coverage, leaving r3’s outcome and all-attempt p95 unresolved. The gateway reports 6 requests and 5,600 HTTP bytes versus 8 and 8,400 for direct. The recorded calls alone give a 12 ms p95 in each arm. These figures describe the supplied records only. The study found that sharing a fresh lookup can save work for isolated overlapping callers, direct can win with a fresh shared cache, and revision changes can cause false closures. Its eight repeated synthetic lineages ran on one host. This hold applies to the placement choice for the supplied museum stratum, represented by one paired burst on one lineage.',\n    'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace',\n    'next_measurement': 'First recover the actual r3 decision receipt in each arm, including its decision timestamp and observed digest or recorded hold, and confirm that the HTTP totals include all attempts on every hop. If either receipt or the counters cannot be recovered, rerun one matched four-caller burst in shadow with independent scheduler and commit capture on a common clock, recording every attempt including holds. For a broader rollout, repeat on untouched lineages in separate overlap, cache-sharing and revision-timing strata, comparing the gateway with direct single-flight and bounded shared caching where feasible. Select gateway or direct only in strata with complete ledger reconciliation, zero false closures in both arms, at least as many verified calls for the candidate in every paired burst, and measured all-hop HTTP requests and bytes with neither total higher and at least one lower. The candidate’s all-attempt nearest-rank p95 from scheduled arrival must be at most 3 ms above the rival’s. Otherwise keep the placement decision on hold.'\n}\npath = Path('decision.json')\npath.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\\\\n')\nassert json.loads(path.read_text()) == result\nPath('analyzer.py').unlink()\nPY\"",
+    "exit_code": 0
+  }
+]
