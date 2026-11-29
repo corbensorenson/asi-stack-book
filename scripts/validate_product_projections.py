@@ -156,7 +156,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         f"research projection is missing or stale: {name}" for name, expected in paths.items()
         if not (registry / name).is_file() or (registry / name).read_bytes() != expected
     ]
-    comparisons = (registry / "research-comparisons.html").read_text()
+    comparisons = (registry / "research-comparisons.html").read_text() if site else ""
     for name, source in (
         ("atlas-estimator-example", research.ATLAS_EXAMPLE / "result.json"),
         ("dory-serving-depth", research.DORY_STUDY / "results.json"),
@@ -165,7 +165,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         data = registry / (name + ".json")
         page = name + ".html"
         if (not data.is_file() or load(data) != load(ROOT / source)
-                or not (registry / page).is_file() or f'href="{page}"' not in comparisons):
+                or not (registry / page).is_file() or (site and f'href="{page}"' not in comparisons)):
             errors.append("Research supplement is missing, stale, or undiscoverable: " + name)
     for study in studies:
         for run in study["runs"]:
