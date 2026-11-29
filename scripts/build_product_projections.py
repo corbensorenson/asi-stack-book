@@ -21,7 +21,7 @@ from generated_directory import install as install_directory, ordinary, relative
 from projection_files import ProjectionFiles
 import research_bibliographies as bibliography
 import research_studies as research
-from research_case_rows import ARM_LABELS, anchor as research_anchor, export_csv, rows_for, study_arm_label
+from research_case_rows import ARM_LABELS, anchor as research_anchor, export_csv, publication_measurements, rows_for, study_arm_label
 
 
 STRUCTURE = ROOT / "book_structure.json"
@@ -819,10 +819,15 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
     )
     verification = ('<details data-agent-verification><summary>Replay and verify this run</summary>'
                     + verification + '</details>')
+    measurements = ""
+    if row["format"] == "matched_publication":
+        measurements = (f'<p><a href="measurements-{row["id"]}.json">Download typed case measurements</a>. '
+                        'Join arms by case ID and group repeated conditions by lineage. '
+                        'The export gives request counts, response-body bytes, nanoseconds and exact result pointers.</p>')
     return (
         f'<section id="{fragment}"><h3>{escape(row["title"])} <a href="#{fragment}" aria-label="Link to this run">#</a></h3>'
         f'{follows}<p>{escape(row["method"])}</p><h4>Result</h4><p>{escape(row["summary"])}</p>'
-        f'{study_outcomes(row["format"], result)}'
+        f'{measurements}{study_outcomes(row["format"], result)}'
         f'<h4>Scope and limits</h4><p>{escape(row["limit"])}</p>'
         f'<p>{graph_link("study_run:" + row["id"])}</p>'
         f'<h4>Disposition</h4><p>{escape(row["disposition"])}</p>'
@@ -1043,6 +1048,8 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
         for row in study["runs"]:
             result = json.loads(read(Path(row["result"])))
             cases = rows_for(row["format"], result)
+            if row["format"] == "matched_publication":
+                write_json(product_dir / f'measurements-{row["id"]}.json', publication_measurements(row, result), payload)
             csv_path = product_dir / f'cases-{row["id"]}.csv'
             export = export_csv(row["id"], cases)
             if payload is None:

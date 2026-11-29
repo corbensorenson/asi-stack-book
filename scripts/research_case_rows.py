@@ -372,6 +372,28 @@ def publication_cases(result):
                    arms, pointers=[location("cases", index)],  adverse=any(row["closed"] and not row["truth"] for row in record["arms"].values()))
 
 
+def publication_measurements(run, result):
+    """Expose the recorded release measurements without parsing display strings."""
+    rows = []
+    for index, case_record in enumerate(result["cases"]):
+        for name, trial in case_record["arms"].items():
+            rows.append(dict(run_id=run["id"], case_id=case_record["id"],
+                             fragment=anchor(run["id"], case_record["id"]),
+                             lineage=case_record["task"], effect=case_record["effect"],
+                             primary=case_record["primary"], fallback=case_record["fallback"], arm=name,
+                             closed=trial["closed"], expected_effect_present=trial["truth"],
+                             caller_requests=trial["caller_requests"], total_requests=trial["requests"],
+                             response_body_bytes=trial["body_bytes"], elapsed_to_decision_ns=trial["elapsed_ns"],
+                             source_pointer=location("cases", index, "arms", name)))
+    return dict(schema_version="asi_stack.release_measurements.v1", run_id=run["id"],
+                evidence_revision=run["source_commit"], result_path=run["result"], result_sha256=run["result_sha256"],
+                paired_cases=result["n"], lineages=len({row["lineage"] for row in rows}),
+                design="One row per arm and controlled case. Join arms by case_id. The repeated conditions of one lineage do not supply independent samples.",
+                measurement_boundary="Response bodies count on every status hop. Headers and TLS are excluded. Time starts at the ambiguous acknowledgement and ends at the decision on one host.",
+                outcome="Verified means closed and expected_effect_present. False closure means closed with expected_effect_present false. A row with closed false is unresolved.",
+                rows=rows)
+
+
 def sygus_cases(result):
     groups, pointers = {}, {}
     for index, row in enumerate(result["cases"]):

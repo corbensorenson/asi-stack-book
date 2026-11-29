@@ -21,7 +21,7 @@ import book_knowledge_graph as graph
 import book_semantic_diff
 import build_knowledge_graph_companion as knowledge
 import validate_book_knowledge_graph as graph_checks
-from research_case_rows import anchor as research_anchor, export_csv, rows_for
+from research_case_rows import anchor as research_anchor, export_csv, publication_measurements, rows_for
 from build_canonical_public_status import ROOT, build_status, validate_against_schema
 from build_human_reader_public_site import LinkParser
 from build_product_projections import (
@@ -156,6 +156,16 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         f"research projection is missing or stale: {name}" for name, expected in paths.items()
         if not (registry / name).is_file() or (registry / name).read_bytes() != expected
     ]
+    for study in studies:
+        for run in study["runs"]:
+            if run["format"] != "matched_publication":
+                continue
+            name = f'measurements-{run["id"]}.json'
+            result = load(ROOT / run["result"])
+            target = registry / name
+            if (not target.is_file() or load(target) != publication_measurements(run, result)
+                    or f'href="{name}"' not in (registry / research.study_page(study["id"])).read_text()):
+                errors.append("Typed release measurements differ from the cited result or lack a run link: " + name)
     citations = list(graph.claim_citations(read))
     citation_page = registry / "claim-citations.html"
     citation_data = registry / "claim-citations.json"
