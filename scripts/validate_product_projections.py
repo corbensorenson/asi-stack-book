@@ -470,6 +470,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                         if run["format"] == "sygus_external" and (
                                 passage_file.stat().st_size > agent_reading.COMPACT_READ_BYTES
                                 or any(term not in passage["text"] for term in (
+                                    "Equal proposal caps can yield different solve outcomes",
                                     "library preprocessing", "fully expanded operator applications", "reuse horizon"))):
                             errors.append("SyGuS run exceeds the compact budget or omits cost accounting: " + row["id"])
                         if run["format"] == "package_transport":

@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-29. The external SyGuS run now shows how equal proposal caps can yield different solve outcomes. Under handle sizing on hd-17, whole programs verified a solution while the empty and routine libraries exhausted their proposal budgets.
+
 - 2026-11-29. The SyGuS run pairs solved counts with preprocessing, storage and expanded screening costs. The finite selector declaration links its exact Lean source and gives separate comparisons for selector overhead and measured production efficiency.
 
 - 2026-11-29. Published a held-out inference judgment comparison with masked route labels, and a fixed-checkpoint local Dory measurement with exact answer checks, request latency, and per-loop KV allocation.

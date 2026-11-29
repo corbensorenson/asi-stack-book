@@ -669,14 +669,24 @@ def paired_case_table(run: dict, cases: list[dict], case_details=None) -> str:
 def study_outcomes(format_id: str, result: dict) -> str:
     if format_id == "sygus_external":
         stored = result["stored_nodes"]
+        case_id = "hd-17-handles"
+        example = {case["arm"]: case for case in result["cases"]
+                   if case["task"] == "hd-17" and case["schedule"] == "handles"}
+        whole, empty, routines = (example[arm] for arm in ("whole", "none", "routines"))
+        if (whole["stop"] != "verified" or whole["proposals"] > 12_000
+                or any(case["stop"] != "proposal cap" or case["proposals"] != 12_000 for case in (empty, routines))):
+            raise ValueError(f"SyGuS example no longer shows different solve outcomes: {case_id}")
+        anchor = research_anchor("sygus-external-transfer", case_id)
         return (
             '<h4>Cost accounting</h4>'
-            f'<p>Library construction visited {result["history_nodes"]} history nodes. Stored AST nodes '
-            f'for no library, whole programs and routines were {stored["none"]}, {stored["whole"]} and {stored["routines"]}. '
-            'Each cell stopped by 12,000 proposals or 1,500,000 fully expanded operator applications across 24 screening examples. '
-            'Solver checks, search time and verification time are separate counters. '
-            'A new comparison should match verified outcomes and charge library preprocessing, storage, fully expanded screening work, '
-            'and verification. Report total and amortized cost at a declared reuse horizon.</p>'
+            '<p>Equal proposal caps can yield different solve outcomes. '
+            f'On <a href="#{anchor}">hd-17 under handle sizing</a>, whole programs verified after {whole["proposals"]:,} proposals. '
+            f'The empty and routine libraries reached {empty["proposals"]:,} without a solve.</p>'
+            f'<p>Construction visited {result["history_nodes"]} history nodes. Stored AST nodes were '
+            f'{stored["none"]} for no library, {stored["whole"]} for whole programs and {stored["routines"]} for routines. '
+            'Each cell had caps of 12,000 proposals and 1,500,000 fully expanded operator applications across 24 screening examples. '
+            'Track solver checks, search time and verification time separately. Match verified outcomes for cost comparisons. '
+            'Charge library preprocessing, storage, expanded screening and verification. Report total and amortized cost at a declared reuse horizon.</p>'
         )
     if format_id == "multicaller_publication":
         fields = ("verified", "false_closures", "held", "upstream_requests", "total_requests",
