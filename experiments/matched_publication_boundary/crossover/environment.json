@@ -1,0 +1,11 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.5",
+  "transport": "HTTP/1.1, IPv4 loopback, connection close",
+  "services": [
+    "primary",
+    "observer",
+    "gateway"
+  ],
+  "observer_store": "separate subprocess memory"
+}
