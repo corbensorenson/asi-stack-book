@@ -15,9 +15,10 @@ TOOL = "products/evidence-registry/release-trace.py"
 
 
 class Page(HTMLParser):
-    def __init__(self, fragment):
+    def __init__(self, fragment, url):
         super().__init__()
         self.fragment = fragment
+        self.url = url
         self.stack = []
         self.output = []
         self.href = None
@@ -33,9 +34,11 @@ class Page(HTMLParser):
         active = (prefix or capture) and tag not in {"script", "style", "svg", "template"}
         self.stack.append((tag, active))
         if active and tag == "a" and fields.get("href"):
-            self.href = fields["href"]
+            self.href = urljoin(self.url, fields["href"])
         if active and tag in {"div", "p", "h1", "h2", "h3", "h4", "li", "tr", "section", "details"}:
             self.output.append("\n")
+        if active and tag in {"th", "td"}:
+            self.output.append(" | " if self.output[-1:] != ["\n"] else "")
 
     def handle_endtag(self, tag):
         if tag == "a" and self.href:
@@ -85,7 +88,7 @@ def main():
         raw_sha = hashlib.sha256(body).hexdigest()
         output = body
         if path.endswith(".html"):
-            page = Page(unquote(url.fragment))
+            page = Page(unquote(url.fragment), BOOK + path)
             page.feed(body.decode())
             if not page.found:
                 parser.error("missing section")
