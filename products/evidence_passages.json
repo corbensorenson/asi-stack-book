@@ -652,6 +652,16 @@
     ]
   },
   {
+    "id": "dory-local-serving",
+    "title": "Fixed-checkpoint loop depth on local lookup and reconciliation",
+    "url": "chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement",
+    "summary": "One, two and four loops each passed 12 of 12 exact lookups in 2.12, 3.06 and 5.31 seconds per accepted answer. All three failed all 12 exact reconciliation tasks per depth.",
+    "limit": "One quantized checkpoint, one warmed Apple M1 Metal slot and greedy answers with textual reasoning off. Trial times include loopback traffic and exclude startup.",
+    "measurement": "Measured under stated conditions",
+    "aliases": ["Dory local serving", "exact reconciliation", "seconds per accepted answer"],
+    "links": [{"predicate": "explained_by", "target": "evidence_passage:dory-depth-table"}]
+  },
+  {
     "id": "loop-serving-cost",
     "title": "Last-loop KV caching and measured request time",
     "url": "chapters/fast-generation-architectures.html#loop-kv-serving",

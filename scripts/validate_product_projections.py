@@ -289,6 +289,22 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         if discovery["snapshot_id"] != agent["snapshot_id"] or any(
                 row.get("measurement") == "Case identifier" for row in discovery["records"]):
             errors.append("Compact discovery includes bulk cases or differs from the agent index snapshot")
+        public_records = {row["id"]: row for row in load(dictionary_dir / "evidence-catalog.json")["records"]}
+        mining_packets = agent_reading.project_mining(
+            load(ROOT / agent_reading.PROJECT_FINDINGS),
+            {row["id"]: dict(public_records[row["id"]], **{field: row[field] for field in ("section_url", "superseded_by")
+                                                        if field in row}) for row in discovery["records"]},
+            source_commit, agent["snapshot_id"])
+        mining_route = agent_reading.PROJECT_MINING
+        if (agent.get("project_mining") != mining_route
+                or f'href="{mining_route}"' not in (site / "index.html").read_text()
+                or any(mining_route not in path.read_text() for path in
+                       (ROOT / "README.md", site / "llms.txt", registry / "SKILL.md"))):
+            errors.append("Project mining is missing from a public entry point")
+        for route, packet in mining_packets.items():
+            path = site / route
+            if not path.is_file() or path.read_text() != agent_reading.serialize(packet):
+                errors.append("Project mining route differs from the revision-bound evidence: " + route)
         lookup = load(site / agent["evidence_lookup"]["catalog"])
         if (lookup["snapshot_id"] != agent["snapshot_id"] or lookup["source_commit"] != source_commit
                 or lookup.get("reading") != agent_reading.READING

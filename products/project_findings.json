@@ -1,0 +1,122 @@
+[
+  {
+    "id": "scoped-git",
+    "job": "Repository changes",
+    "title": "Keep scoped Git for small recoverable changes",
+    "fits": "One owner can review, test and revert a bounded repository patch.",
+    "skip_if": "Independent owners or an external effect must reconcile what actually committed.",
+    "baseline": "A capable reviewer checks the diff against the grant, runs targeted tests and uses ordinary Git history and revert.",
+    "first_test": "Run the next representative repair through both workflows. Count unauthorized effects, review minutes, recovery steps and reconciliation errors. Keep Git at parity when it needs less total work.",
+    "evidence": ["study_run:git-retrospective"]
+  },
+  {
+    "id": "authority-at-commit",
+    "job": "Repository changes",
+    "title": "Recheck authority at the effect boundary",
+    "fits": "A queued write can outlive its approval, role or grant revision.",
+    "skip_if": "An existing atomic version check already couples the current grant to the same durable write.",
+    "baseline": "A version-checked transaction at the actual commit, alongside the existing enqueue-time check.",
+    "first_test": "Hold a test write, revoke its grant, then let it execute. Repeat with a valid commit followed by revocation and late observation. Reject any design that permits the stale write or loses the previously valid effect.",
+    "evidence": ["study_run:authority-commit-ordering"]
+  },
+  {
+    "id": "second-observation",
+    "job": "Releases and retries",
+    "title": "Add a second observation when status can be stale",
+    "fits": "A write may have landed despite a timeout, and the first status path can be stale or unavailable.",
+    "skip_if": "Fresh exact status or deduplication already closes the case, or both lookups share the observed failure.",
+    "baseline": "Ordinary exact status plus safe retry or deduplication. If another observation is warranted, let the caller check it directly at matched access.",
+    "first_test": "Inject fresh, stale and missing status for held-out operation lineages. Include a case where both lookups share the fault. Measure false closures, unresolved cases, transport and operator minutes before adding a service.",
+    "evidence": ["study_run:receiver-crossed", "study_run:receiver-live-transport"]
+  },
+  {
+    "id": "shared-release-observations",
+    "job": "Releases and retries",
+    "title": "Price shared release lookups before adding a gateway",
+    "fits": "Many callers ask whether the same version landed and may be able to reuse a fresh observation.",
+    "skip_if": "Callers use different lineage keys or freshness windows, or cannot share the same observation safely.",
+    "baseline": "Direct caller lookup with ordinary reusable results under identical lineage, freshness and retry rules.",
+    "first_test": "Replay clustered caller arrivals with realistic overlap, stale states and refreshes. Compare direct-side coalescing with the gateway. Require equal closure quality and count every hop, refresh, held case and staff minute.",
+    "evidence": ["study_run:release-multi-caller"]
+  },
+  {
+    "id": "verifier-memoization",
+    "job": "Verification and cost",
+    "title": "Compare a verifier handoff with ordinary memoization",
+    "fits": "A separate worker reads a cached verification decision across document revisions.",
+    "skip_if": "The existing cache already checks the current revision and the change would only alter the stored format.",
+    "baseline": "Revision-keyed memoization with the same quality floor, authority and stale-read fallback.",
+    "first_test": "Send both designs current and stale cache hits across a revision change. Score stale accepts and correct fallback first, then count total reads, serialized bytes and elapsed time at the same validity rule.",
+    "evidence": ["study_run:verifier-revision-freshness", "study_run:verifier-process-boundary"]
+  },
+  {
+    "id": "price-repair",
+    "job": "Verification and cost",
+    "title": "Price repair before automating a review queue",
+    "fits": "A faster model route sends a material fraction of jobs through repair or human review.",
+    "skip_if": "The outcomes differ in accepted quality, or unresolved jobs vanish from the accounting.",
+    "baseline": "The existing manual workflow at the same acceptance rule, with unresolved or failed work retained in both arms.",
+    "first_test": "Sample jobs from the real queue. Track repair probability, minutes per repair, verification, holds and accepted outcomes. Sweep local repair prices and compare total cost per accepted job against manual review.",
+    "evidence": ["evidence_passage:repair-cost-threshold"]
+  },
+  {
+    "id": "choose-loop-depth",
+    "job": "Inference and compression",
+    "title": "Buy another inference loop per workload",
+    "fits": "A looped model lets a service change depth under latency or KV-memory limits.",
+    "skip_if": "No depth reaches the required quality for the workload. Test an exact tool for deterministic calculations.",
+    "baseline": "The shallowest eligible depth on the same checkpoint and serving stack, with an exact tool where applicable.",
+    "first_test": "Hold the checkpoint, task inputs, serving settings and acceptance checks fixed. Compare supported depths by quality, p95 latency, allocated KV and seconds per accepted answer. Keep the shallow setting at quality parity.",
+    "evidence": ["evidence_passage:dory-local-serving", "evidence_passage:dory-depth-table"]
+  },
+  {
+    "id": "fixed-boundary-compression",
+    "job": "Inference and compression",
+    "title": "Test learned chunk boundaries at a fixed budget",
+    "fits": "An encoder compresses text or bytes and the application must recover exact identifiers or spans.",
+    "skip_if": "The team can only change the retrieval index, with no ability to change or evaluate the encoder.",
+    "baseline": "Fixed chunking or the currently deployed boundary rule at the same byte or representation budget.",
+    "first_test": "Reserve logs or documents with exact IDs and semantic questions. Compare the two rules at equal budget on literal recovery, supported answers and end-to-end cost. Treat lost identifiers as failures even if aggregate scores rise.",
+    "evidence": ["evidence_passage:byteflow-boundary-budget"]
+  },
+  {
+    "id": "synthesis-reuse",
+    "job": "Search and synthesis",
+    "title": "Compare synthesis libraries under expanded work",
+    "fits": "A symbolic search uses reusable macros, templates or learned subroutines.",
+    "skip_if": "The artifacts use different validity criteria or held-out solutions informed library construction.",
+    "baseline": "A tuned enumerator without a library and ordinary whole-program reuse with the same historical information.",
+    "first_test": "Cross the libraries with handle and expanded sizing on disjoint tasks. Charge preparation, storage, expanded screening and universal checks. Report the cases solved at each budget and amortize setup at the intended reuse horizon.",
+    "evidence": ["study_run:sygus-external-transfer"]
+  },
+  {
+    "id": "price-wider-citation-search",
+    "job": "Search and synthesis",
+    "title": "Widen citation search only at a release-quality floor",
+    "fits": "An evidence agent can read more papers per claim and unsupported releases have a cost.",
+    "skip_if": "The task is exploratory literature collection with no automatic verdict or citation requirement.",
+    "baseline": "A strong single-paper selector at the same claim universe, abstention rule and quality floor.",
+    "first_test": "Freeze a held-out claim cohort and a justified-release rule. Compare one versus more papers on supported and unsupported releases, holds and reading cost. Keep wider reading only if it adds valid releases within the permitted error budget.",
+    "evidence": ["study_run:three-paper-selection"]
+  },
+  {
+    "id": "stable-evidence-ids",
+    "job": "Research and evaluation",
+    "title": "Carry stable IDs for revisiting old evidence",
+    "fits": "Teammates or agents repeatedly revisit a known claim, correction or previously cited decision.",
+    "skip_if": "Users typically have only a vague problem and need ideation before any record is known.",
+    "baseline": "Ordinary text search for wording-only requests and direct versioned lookup for saved record IDs.",
+    "first_test": "Sample revision histories and give readers either old wording or a saved ID. Ask for the current determining citation and whether it supersedes the old one. Score exact citations, stale answers and documents opened.",
+    "evidence": ["study_run:reserved-revision-retrieval"]
+  },
+  {
+    "id": "audit-baseline-set",
+    "job": "Research and evaluation",
+    "title": "Audit cheap comparators before buying more inference",
+    "fits": "A routing or context-buying policy just clears a decision threshold against a hand-picked benchmark pool.",
+    "skip_if": "A competent comparator set and stopping rule were already frozen and confirmed on fresh workloads.",
+    "baseline": "All feasible policies at the same budget, including simple always-buy and random-buy policies where they fit.",
+    "first_test": "Freeze feasible baselines, the inference unit, budget and minimum improvement before running fresh paired workloads. Estimate the contrast and its uncertainty. Revisit a purchase only if the preregistered rule clears.",
+    "evidence": ["evidence_passage:atlas-corrected-decision"]
+  }
+]

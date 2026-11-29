@@ -3,6 +3,7 @@
 **The ASI Stack: A Governed Systems Architecture for Advanced AI, with ASI as the Stress Case** is Corben Sorenson's living technical book about how advanced AI systems can preserve authority, verification, effect observation, and recovery across consequential handoffs.
 
 - [Read the living book](https://corbensorenson.github.io/asi-stack-book/)
+- [Mine this for your project](https://corbensorenson.github.io/asi-stack-book/agent/project-mining.json)
 - [Browse the public repository](https://github.com/corbensorenson/asi-stack-book)
 
 This repository contains the canonical Quarto manuscript, its dynamic structure, public-safe source and evidence metadata, executable validation, and Lean proof workspace.

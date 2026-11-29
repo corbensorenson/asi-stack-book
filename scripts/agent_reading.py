@@ -23,6 +23,8 @@ ATLAS_LOOKUP = "agent/topics/atlas.json"
 RECEIVER_LOOKUP = "agent/topics/receiver.json"
 COST_LOOKUP = "agent/topics/cost-accounting.json"
 COST_RECORDS = {"study_run:sygus-external-transfer", "evidence_passage:selected_route_has_minimum_modeled_cost"}
+PROJECT_FINDINGS = "products/project_findings.json"
+PROJECT_MINING = "agent/project-mining.json"
 ATLAS_RECORDS = {"evidence_passage:atlas-corrected-decision", "evidence_passage:atlas-original-proceed-decision",
                  "evidence_passage:atlas-headroom-methods"}
 RECEIVER_PAGE = "products/evidence-registry/study-crossed-receiver.html"
@@ -554,6 +556,54 @@ def focused_topics(records):
     }
 
 
+def project_mining(findings, records, commit, snapshot_id):
+    """Bind curated application guidance to the current deciding evidence."""
+    common = dict(source_commit=commit, snapshot_id=snapshot_id)
+    menu, packets = [], {}
+    fields = ("job", "title", "fits", "skip_if", "baseline", "first_test")
+    for finding in findings:
+        identity = finding["id"]
+        if not isinstance(identity, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identity):
+            raise ValueError(f"Invalid project finding ID: {identity}")
+        route = f"agent/findings/{identity}.json"
+        refs = finding["evidence"]
+        if (route in packets or set(finding) != {*fields, "id", "evidence"}
+                or any(not isinstance(finding[key], str) or not finding[key].strip() for key in fields)
+                or not isinstance(refs, list) or not refs or any(not isinstance(ref, str) for ref in refs)
+                or len(refs) != len(set(refs))):
+            raise ValueError(f"Invalid or duplicate project finding: {identity}")
+        evidence = []
+        for ref in refs:
+            row = records.get(ref, {})
+            if (row.get("record_version") == "superseded" or row.get("superseded_by")
+                    or not all(row.get(key) for key in ("summary", "limit", "measurement", "section_url", "url"))):
+                raise ValueError(f"Project finding {identity} needs current, scoped evidence: {ref}")
+            citation = dict(id=ref, title=row["title"], measurement=row["measurement"], result=row["summary"],
+                            scope=row["limit"], url=BOOK + row["url"], section_url=row["section_url"])
+            if row.get("source_commit"):
+                citation["evidence_revision"] = row["source_commit"]
+            citation.update({key: row[key] for key in ("unmeasured", "outside_question") if row.get(key)})
+            evidence.append(citation)
+        entry = dict(id=identity, **{key: finding[key] for key in fields[:3]}, section_url=BOOK + route)
+        menu.append(entry)
+        packets[route] = dict(**common, **entry, **{key: finding[key] for key in fields[3:]}, evidence=evidence)
+    if not menu:
+        raise ValueError("Project mining requires a nonempty set of findings")
+    packets[PROJECT_MINING] = dict(
+        schema_version="asi-stack.project-mining.v1", **common,
+        purpose="Find ideas worth testing in a project. Browse by job, constraint or failure mode.",
+        reading=[
+            "Match the project brief, current approach and constraints against fits. With only a URL, pick a few distinct starting directions and state the assumptions behind each.",
+            "Open up to three matching findings. Use skip_if to rule out weak fits. A report with no applicable finding is valid.",
+            "For each recommendation give the fit, conventional baseline, observed result, scope and proposed first test. Cite the evidence URL and keep its compact section URL for audit.",
+            "Use the finding for screening. Open a cited compact section for verification or missing scope, the full page for absent detail, and a replay for reproduction. Reuse prior opens.",
+        ], records=menu)
+    for route, packet in packets.items():
+        if len(serialize(packet).encode()) > COMPACT_READ_BYTES:
+            raise ValueError(f"Project mining route exceeds compact reading budget: {route}")
+    return packets
+
+
 def publish(site, files, commit, read):
     from book_knowledge_graph import PASSAGES
 
@@ -616,8 +666,12 @@ def publish(site, files, commit, read):
         topics[name] = path
         files.write(site / path, serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"],
                                                reading=TOPIC_READING, records=rows)))
+    for path, packet in project_mining(json.loads(read(PROJECT_FINDINGS)),
+                                      {row["id"]: row for row in enriched}, commit, manifest["snapshot_id"]).items():
+        files.write(site / path, serialize(packet))
     index = dict(schema_version="asi-stack.agent-index.v1", book_url=BOOK, source_commit=commit,
-                 snapshot_id=manifest["snapshot_id"], lookup=dict(algorithm="sha256", encoding="UTF-8",
+                 snapshot_id=manifest["snapshot_id"], project_mining=PROJECT_MINING,
+                 lookup=dict(algorithm="sha256", encoding="UTF-8",
                  prefix_length=manifest["shard_prefix_length"], template=DIRECTORY+manifest["shard_template"]),
                  evidence_lookup=dict(catalog="agent/lookup.json", match="id, title, aliases, or question",
                                       topics=topics,
@@ -637,6 +691,7 @@ def publish(site, files, commit, read):
 
 > Corben Sorenson’s living technical book on governed AI systems and the evidence behind its comparisons.
 
+- [Mine this for your project](agent/project-mining.json). Browse by job, screen for fit and open the few findings worth testing.
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
 - [Find SyGuS work counters and the selector theorem](agent/topics/cost-accounting.json). Open the exact export for each question. Cite the selector export's pinned `declaration.url` for the theorem.
