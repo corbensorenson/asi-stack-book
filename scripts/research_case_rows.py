@@ -288,7 +288,7 @@ def transport_observations(result):
                    reference=dict(expected=reference["expected"], error=reference["error"],
                                   trace={key: reference_trace[key] for key in auxiliary_fields if key in reference_trace}),
                    adverse_body_preparation={key: auxiliary[key] for key in auxiliary_fields if key in auxiliary},
-                   columns=arm_fields, conditions=conditions)
+                   columns=list(arm_fields), conditions=conditions)
 
 
 def review_cases(result):
