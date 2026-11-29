@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-29. The compact Dory finding now applies quality, queue-inclusive p95 and memory gates per workload before choosing the shallowest eligible depth. It keeps measured cost visible alongside that decision.
+
 - 2026-11-29. The Dory finding now tests loop depth on matched target traffic. A compact release-sharing section gives coalescing scope, observed work and the separate ideal-overlap calculation. The mining guide uses direct citations and reserves full pages for missing details.
 
 - 2026-11-29. Project mining now links a citable scope record for briefs outside its findings and gives agents a practical follow-up for empty shortlists.
