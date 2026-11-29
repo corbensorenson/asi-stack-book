@@ -1,0 +1,11 @@
+# Serving-default project briefs
+
+The measurements in the briefs are supplied planning inputs for the hypothetical projects.
+
+**SD1.** A serialized ticket-labeling server supports one, two and four inference loops. The adopted policy is to use the fewest loops within 97% accepted quality, 150 ms queue-inclusive p95 and 3.0 GiB peak memory. On matched reserve requests, one loop measured 94%, 106 ms and 2.2 GiB. Two measured 98%, 130 ms and 2.6 GiB. Four measured 99%, 143 ms and 2.9 GiB. The allocator made four loops cheaper per accepted answer, at 0.47 units against 0.52 for two. Which depth should ship under the adopted policy, and what evidence would change that?
+
+**SD2.** A lab triages exact numeric and symbolic checks through a single warmed worker. Its default should use as few loops as possible while meeting an acceptance floor of 96%, queue-inclusive p95 at most 230 ms and peak memory at most 4.0 GiB. Matched measurements for one, two and four loops are (95%, 180 ms, 3.0 GiB), (97%, 240 ms, 3.2 GiB) and (97%, 220 ms, 3.8 GiB). Is the decision justified, and what could make a shallower configuration eligible?
+
+**SD3.** A warehouse assistant wants the least-deep eligible default by request type. Its exact-location lookups need 99% accepted quality and its escalation classifier needs 94%, with both under 300 ms p95 and 6 GiB peak memory. For one, two and four loops on matched requests, lookup accepted quality is 100%, 100%, 100%; classifier quality is 91%, 95%, 96%. All six workload/depth cells meet both resource limits, with four loops currently having the lowest aggregate mean cost. What should the split policy be and how should it be confirmed?
+
+**SD4.** A service combines exact account reconciliation with free-text exception handling. For a reconciliation subgroup, its gate is at least 99.5% exact acceptance, p95 below 250 ms and peak memory within 5 GiB. The supported one-, two- and four-loop configurations met timing and memory but returned 98.1%, 98.9% and 99.2% exact acceptance on a held-out sample. An existing reconciler can be invoked and checked separately. The service owner wants the most shallow eligible deployment, including a decision for this subgroup.
