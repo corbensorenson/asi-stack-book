@@ -81,8 +81,10 @@ def main() -> None:
         README: ("Choose the product you need", "Narrative book", "Architecture reference",
                  "Evidence registry", "docs/product_contracts.md"),
         INDEX: (
-            "[Read the book](reader/index.html)",
-            "[Inspect a result](products/evidence-registry/study-crossed-receiver.html#current-decision)",
+            "[26-unit Human Reader](reader/index.html)",
+            "[Read the argument](reader/quickstart.html#first-sitting)",
+            "[Inspect the experiment](products/evidence-registry/study-scoped-git.html#run-git-retrospective)",
+            "[Mine this for your project](agent/project-mining.json)",
             "[Find a technical contract](products/architecture-reference/index.html)",
             "docs/product_contracts.md",
         ),
