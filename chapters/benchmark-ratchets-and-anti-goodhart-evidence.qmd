@@ -252,6 +252,8 @@ Among 45 pairs selected from the observed SWE-bench Verified top ten, five were 
 
 **Decision at budget 128.** Should the paid-oracle experiment continue? Completing the comparator pool changed estimated headroom from +0.052142 to +0.035299, below the required mean of 0.04. Stop under the declared screen. The same 24 authored worlds were rescored after inspecting the outcomes. The corrected interval still includes 0.04. A new population claim would require fresh worlds and a comparator pool fixed in advance.
 
+[Run the estimator on synthetic worlds](../products/evidence-registry/atlas-estimator-example.html) to see how conditioning on the same world indices and reselecting the strongest rival inside each draw changes the headroom. The accompanying scores are invented for the exercise.
+
 A retained [Answerability Atlas Project working paper](../papers/answerability_atlas_synthesis.html)
 gives a concrete example of a score remaining positive while its decision
 changes. Its final exploratory screen asked whether a policy given the useful

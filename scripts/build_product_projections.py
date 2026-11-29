@@ -667,6 +667,18 @@ def paired_case_table(run: dict, cases: list[dict], case_details=None) -> str:
 
 
 def study_outcomes(format_id: str, result: dict) -> str:
+    if format_id == "multicaller_publication":
+        fields = ("verified", "false_closures", "held", "upstream_requests", "total_requests",
+                  "refresh_requests", "response_body_bytes")
+        summary = result["summary"]
+        rows = "".join(
+            f'<tr><th scope="row">{study_arm_label(arm)}</th>'
+            + "".join(f'<td>{record[key]:,}</td>' for key in fields) + '</tr>'
+            for arm, record in summary["totals"].items()
+        )
+        return study_table("Logical-clock totals across the authored scenarios",
+                           ["Arm", "Verified", "False closures", "Held", "Upstream requests", "Total requests",
+                            "Refresh requests", "Response body bytes"], rows)
     if format_id == "matched_publication":
         cells = []
         for condition, totals in [("All cells", result["totals"]), *result["strata"].items()]:
@@ -922,12 +934,46 @@ def independent_reports(reports: list[dict], study: dict, status: dict) -> str:
     return body
 
 
+def build_atlas_estimator(product_dir: Path, read, payload: ProductPayload | None) -> None:
+    paths = {name: research.ATLAS_EXAMPLE / name for name in research.ATLAS_EXAMPLE_FILES}
+    result = json.loads(read(paths["result.json"]))
+    rows = []
+    for budget in result["rows"]:
+        cells = "".join(f'<td>{budget[pool]["h4"]:+.5f}</td>' for pool in ("original", "completed"))
+        rows.append(f'<tr><th scope="row">{budget["budget"]}</th>{cells}</tr>')
+    members = {(name if name == "README.md" else path.as_posix()): read(path) for name, path in paths.items()}
+    archive = research.replay_zip(members)
+    target = product_dir / "atlas-estimator-example.zip"
+    if payload is None:
+        target.write_bytes(archive)
+    else:
+        payload.write(target, archive)
+    write_json(product_dir / "atlas-estimator-example.json", result, payload)
+    body = (
+        '<p>These scores are synthetic. The example averages fixed seed conditions within each world and '
+        'resamples the same worlds across budgets and methods. Each draw reselects the strongest comparator.</p>'
+        + study_table("Invented H4 results", ["Budget", "Original pool", "Expanded pool"], "".join(rows))
+        + f'<p>Under the illustrative gate the original pool says {escape(result["decision"]["original"])} and '
+        f'the expanded pool says {escape(result["decision"]["completed"])}. '
+        'The sample and its draws are separate from the original Atlas experiment.</p>'
+        '<p><a href="atlas-estimator-example.zip" download>Download the synthetic worlds, code and expected result</a> · '
+        '<a href="atlas-estimator-example.json">Read the numeric output</a> · '
+        '<a href="../../papers/answerability_atlas_synthesis.html#appendix-b.-estimator-and-operational-decision">'
+        'Read the historical estimator</a>.</p>'
+        f'<p>Archive SHA-256 <code>{hashlib.sha256(archive).hexdigest()}</code>.</p>'
+    )
+    write_text(product_dir / "atlas-estimator-example.html",
+               page("Recompute the Atlas estimator on synthetic worlds", "A runnable demonstration of comparator admission.",
+                    body, "manifest.json", show_portfolio=False), payload)
+
+
 def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None,
                    payload: ProductPayload | None) -> tuple[list[dict], str]:
     def read(name):
         return inputs.data[ROOT / name] if inputs else (ROOT / name).read_bytes()
 
     manifest = inputs.research_manifest if inputs else json.loads(read(research.RECORDS))
+    build_atlas_estimator(product_dir, read, payload)
     bib_dir = product_dir / "bibliographies"
     if payload is None:
         bib_dir.mkdir(exist_ok=True)
@@ -1241,6 +1287,8 @@ def research_comparisons(product_dir: Path, catalog: dict, payload: ProductPaylo
          ("study_run:receiver-availability", "evidence_case:receiver-availability--pair-024",
           "evidence_case:receiver-availability--pair-064", "study_run:receiver-distribution",
           "study_run:receiver-live-transport")),
+        ("release-observer-sharing", "Price shared release observations",
+         ("study_run:paired-release-observers", "study_run:release-multi-caller")),
         ("verifier-freshness", "Separate verifier freshness from cache format",
          ("study_run:verifier-floor-cache", "study_run:verifier-revision-freshness",
           "study_run:verifier-process-boundary")),
@@ -1262,7 +1310,8 @@ def research_comparisons(product_dir: Path, catalog: dict, payload: ProductPaylo
                             f'<p>{graph_link(key)} · <button type="button" data-copy-citation="'
                             f'{escape(row["citation_text"])}">Copy citation</button> <span role="status"></span></p>')
         sections.append(f'<section id="{identity}"><h2>{escape(title)}</h2>{"".join(snippets)}</section>')
-    body = ('<p><a href="index.html">Return to the Evidence Registry</a></p>' + "".join(sections)
+    body = ('<p><a href="index.html">Return to the Evidence Registry</a> · '
+            '<a href="atlas-estimator-example.html">Run the synthetic Atlas estimator</a></p>' + "".join(sections)
             + '<script src="knowledge-graph/evidence-citation.js" defer></script>')
     write_text(product_dir / "research-comparisons.html",
                page("Research comparisons", "Read the conditions that changed each decision and open the exact records.",

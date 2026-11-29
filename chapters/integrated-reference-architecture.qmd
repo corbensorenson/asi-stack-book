@@ -4,7 +4,7 @@ chapter_id: "integrated-reference-architecture"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-11-29"
 primary_sources:
   - "viea"
   - "scf"
@@ -46,25 +46,36 @@ open_evidence_gaps:
   - "No independent implementer, operator, evaluator, institution, infrastructure, legal regime, or transfer environment has reproduced the local fixture and repository-slice results or established whole-stack execution, safety, capability, readiness, release, transfer, AGI, ASI, or SOTA."
 ---
 
-The worker repairing the book's source link needs to change two files, but
-its grant names one. Withhold the write. In the matched local replay, both
-the governed workflow and ordinary scoped Git completed the two authorized
-repairs and restored the compensated contents across four planned paths.
-An ordinary revert also kept the effect in branch history. Use scoped Git
-where those observations and recovery are sufficient.
-[Inspect the matched replay](../products/evidence-registry/study-scoped-git.html#run-git-retrospective).
+A release worker receives an ambiguous acknowledgement. Should it check the
+artifact directly or ask a gateway to check on its behalf? Start with direct
+fallback when both placements can reach the same fresh observation.
 
-A remote service changes the decision when a timeout leaves an effect
-unknown. With matched access to a second status projection, gateway and
-caller placement each verified 80 of 288 paired cases, compared with 48
-for primary-only status. The gateway used fewer caller requests and more
-status bytes. These were authored cases on same-owner infrastructure.
-[Inspect the receiver comparison](../products/evidence-registry/study-crossed-receiver.html#run-receiver-availability).
+| Route in the paired release study | Verified releases (of 96) | Caller requests | Total status requests |
+|---|---:|---:|---:|
+| Primary status only | 16 | 96 | 96 |
+| Caller checks the fallback | 24 | 144 | 144 |
+| Gateway checks the same fallback | 24 | 96 | 240 |
 
-Reopen the placement decision when real request histories show where the
-second observation stays available, how long a hold lasts, and how much
-operator work each route takes. The trace below shows where those
-observations would enter and who would have to act on them.
+The extra eight verified releases came from having an observer available when
+the primary was down. Both ways of reaching that observer closed the same
+cases. The gateway saved 48 caller requests and added 96 requests across the
+system. The comparison used controlled failures on one host and measures
+response bodies separately from timing. [Run and paired data](../products/evidence-registry/study-matched-release.html#run-paired-release-observers)
+
+Sharing across callers might repay that extra hop. In the logical-clock
+follow-up the gateway made fewer upstream requests across the authored grid,
+yet passed the safety, verification, delay and total-work gates in zero of
+256 scenarios. Its added hop and repeated response copies still cost work.
+The ideal-overlap calculation identifies a condition worth testing: many
+callers with separate caches, an unavailable primary, and one stable revision
+that a gateway can check once for the whole burst. [Multi-caller comparison](../products/evidence-registry/study-matched-release.html#run-release-multi-caller)
+
+The same comparison discipline applies before the write. In the two-file
+source-link repair, scoped Git and the governed workflow completed the same
+authorized repairs and recovered the file contents. When an ordinary grant,
+configuration test and branch history suffice, use them and assign a recovery
+owner. Follow the repair below to find the first handoff that would require a
+different design. [Scoped Git replay](../products/evidence-registry/study-scoped-git.html#run-git-retrospective)
 
 ## Chapter status
 
@@ -74,21 +85,15 @@ observations would enter and who would have to act on them.
 | Part | Part IV - Evidence, Implementation, and the Living Book |
 | Status | conceptual |
 | Manuscript maturity | v0.3 manuscript draft |
-| Last updated | 2026-08-08 |
 | Primary source records | 36 assigned records with 32 exact passage-reviewed mappings spanning the stack sources, local implementation lineage, external comparators, and a typed relational-complex integration packet |
 | Claim label | Design rationale |
 | Evidence level | argument |
-| Source queue | primary: `viea`, `scf`, `vcm_public`, `planforge`, `talos`, `spinoza`, `octopus_router`, `rmi`, `benchmaxxing`; supporting: `alignment_field`, `cgs`, `cognitive_loop_closure`, `project_theseus_whitepaper`, `theseus_plan_compiler`, `theseus_self_evolution_system`, `theseus_architecture_gate`, `theseus_operator_os`, `theseus_circle_transfer`, `reflexive_router_whitepaper`, `relational_dimension_compiler`; connector/recovery: `moecot`, `vcm_editable` |
-| Source loading state | source notes: `learning_compute_topology`, `viea`, `deterministic_capability_compilation`, `platonic_world_model`, `scf`, `vcm_public`, `planforge`, `talos`, `spinoza`, `octopus_router`, `rmi`, `benchmaxxing`, `alignment_field`, `cgs`, `cognitive_loop_closure`, `moecot`, `vcm_editable`, `project_theseus_whitepaper`, `theseus_plan_compiler`, `theseus_self_evolution_system`, `theseus_architecture_gate`, `theseus_operator_os`, `theseus_circle_transfer`, `cca_project`, `moecot_manifest_project`, `bugbrain_project`, `corbens_trainer_project`, `corbens_best_model_possible_project`, `ext_drexler_cais_2019`, `ext_adas_2024`, `qcsa_whitepaper`, `ext_v_jepa_2_2025`, `ext_embedded_agency_2019`, `reflexive_router_whitepaper`, `kernel_english_residual_compiler`, `ext_swe_rebench_v2_2026`, `relational_dimension_compiler`, `regret_engine`; raw cache: `viea`, `scf`, `vcm_public`, `planforge`, `talos`, `spinoza`, `octopus_router`, `rmi`, `benchmaxxing`, `alignment_field`, `cgs`, `cognitive_loop_closure`; connector/recovery: `moecot`, `vcm_editable` |
-| Test state | Existing finite trace, schema-refinement, and logical-concurrency consumers remain bounded. The first P5 slice runs 8/8 local state/effect cases. Its successor runs 7/7 commit-bound service cases with actual model/Adam state, weights-only rollback rejection, nine-class crash/restart recovery, an owned outbox across a localhost partition, one exactly-once external effect, stale-credential and custody-tamper rejection, and separate-process observation. No deployed multi-service trace, natural workload, distributed partition, open-world effect discovery, external reproduction, or support promotion exists. |
+
+[Detailed source and test history](#implementation-evidence-and-source-custody).
 
 ## Drafting guardrail
 
-This synthesis treats the stack as an end-to-end design target. It does not claim that an integrated runtime exists, that every handoff has been exercised, or that Project Theseus/MoECOT/VCM reports have been reproduced in this repository. The Project Theseus static architecture-gate import is a bounded implementation-reference fixture, not an end-to-end trace.
-
-Artifact stewardship gives projects bounded continuity. Integration zooms back out and asks what a steward, planner, memory system, router, verifier, executor, benchmark ratchet, and SCF gate are all supposed to preserve together: an inspectable trace from authorized intent to artifact and evidence-backed change. Integration is useful only if it makes the handoffs more visible, not if it hides them behind a single system label.
-
-The reference architecture is therefore not an orchestration diagram with more boxes. It is the book's test of compositional honesty. If a layer claims to improve the system, the trace should show what authority it received, what artifact it emitted, what residual it left, and which later layer was allowed to depend on it.
+The architecture is a design target. The comparisons exercise particular handoffs under stated operating conditions.
 
 ::: {.asi-human-only}
 ## Human Reading Path
@@ -1528,6 +1533,22 @@ Across 74 atoms, the terminal ledger records 74 `blocked_after_full_attempt`.
 | Reproduction / next burden | Replay `scripts/validate_p3_integrated_slices.py` and `scripts/validate_claim_family_terminal_program.py`; fill the named atom-specific lanes under a new prospective protocol. |
 :::
 <!-- P7-EVIDENCE-RECONCILIATION:END -->
+
+### Implementation evidence and source custody
+
+| Field | Value |
+|---|---|
+| Source queue | primary: `viea`, `scf`, `vcm_public`, `planforge`, `talos`, `spinoza`, `octopus_router`, `rmi`, `benchmaxxing`; supporting: `alignment_field`, `cgs`, `cognitive_loop_closure`, `project_theseus_whitepaper`, `theseus_plan_compiler`, `theseus_self_evolution_system`, `theseus_architecture_gate`, `theseus_operator_os`, `theseus_circle_transfer`, `reflexive_router_whitepaper`, `relational_dimension_compiler`; connector/recovery: `moecot`, `vcm_editable` |
+| Source loading state | source notes: `learning_compute_topology`, `viea`, `deterministic_capability_compilation`, `platonic_world_model`, `scf`, `vcm_public`, `planforge`, `talos`, `spinoza`, `octopus_router`, `rmi`, `benchmaxxing`, `alignment_field`, `cgs`, `cognitive_loop_closure`, `moecot`, `vcm_editable`, `project_theseus_whitepaper`, `theseus_plan_compiler`, `theseus_self_evolution_system`, `theseus_architecture_gate`, `theseus_operator_os`, `theseus_circle_transfer`, `cca_project`, `moecot_manifest_project`, `bugbrain_project`, `corbens_trainer_project`, `corbens_best_model_possible_project`, `ext_drexler_cais_2019`, `ext_adas_2024`, `qcsa_whitepaper`, `ext_v_jepa_2_2025`, `ext_embedded_agency_2019`, `reflexive_router_whitepaper`, `kernel_english_residual_compiler`, `ext_swe_rebench_v2_2026`, `relational_dimension_compiler`, `regret_engine`; raw cache: `viea`, `scf`, `vcm_public`, `planforge`, `talos`, `spinoza`, `octopus_router`, `rmi`, `benchmaxxing`, `alignment_field`, `cgs`, `cognitive_loop_closure`; connector/recovery: `moecot`, `vcm_editable` |
+| Test state | Existing finite trace, schema-refinement, and logical-concurrency consumers remain bounded. The first P5 slice runs 8/8 local state/effect cases. Its successor runs 7/7 commit-bound service cases with actual model/Adam state, weights-only rollback rejection, nine-class crash/restart recovery, an owned outbox across a localhost partition, one exactly-once external effect, stale-credential and custody-tamper rejection, and separate-process observation. No deployed multi-service trace, natural workload, distributed partition, open-world effect discovery, external reproduction, or support promotion exists. |
+
+
+
+This synthesis treats the stack as an end-to-end design target. It does not claim that an integrated runtime exists, that every handoff has been exercised, or that Project Theseus/MoECOT/VCM reports have been reproduced in this repository. The Project Theseus static architecture-gate import is a bounded implementation-reference fixture, not an end-to-end trace.
+
+Artifact stewardship gives projects bounded continuity. Integration zooms back out and asks what a steward, planner, memory system, router, verifier, executor, benchmark ratchet, and SCF gate are all supposed to preserve together: an inspectable trace from authorized intent to artifact and evidence-backed change. Integration is useful only if it makes the handoffs more visible, not if it hides them behind a single system label.
+
+The reference architecture is therefore not an orchestration diagram with more boxes. It is the book's test of compositional honesty. If a layer claims to improve the system, the trace should show what authority it received, what artifact it emitted, what residual it left, and which later layer was allowed to depend on it.
 
 ## Handoff
 

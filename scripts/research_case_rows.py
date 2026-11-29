@@ -26,6 +26,7 @@ ARM_LABELS = {
     "aware_whole": "Query-aware whole", "aware_routine": "Query-aware routine",
     "blind_whole": "Query-blind whole", "blind_routine": "Query-blind routine",
     "conventional_memoization": "Conventional memoization",
+    "direct_uncached": "Direct without reuse", "gateway_uncached": "Gateway without reuse",
     "retained_qualification": "Serialized handoff",
     "cached_permission_only": "Cached permission",
     "transactional_memo": "Version-checked transaction",
@@ -394,6 +395,21 @@ def publication_measurements(run, result):
                 rows=rows)
 
 
+def multicaller_cases(result):
+    for index, record in enumerate(result["cases"]):
+        arms = {}
+        for name, row in record["arms"].items():
+            outcome = f'{row["verified"]} verified, {row["held"]} held, {row["false_closures"]} false closures'
+            work = (f'{row["upstream_requests"]} upstream and {row["total_requests"]} total requests, '
+                    f'{row["response_body_bytes"]} body bytes, {row["p95_ticks"]} p95 decision ticks')
+            arms[name] = arm(outcome, work, tuple(row[key] for key in ("verified", "held", "false_closures")))
+        condition = (f'Lineage {record["lineage"]} · {record["arrival_pattern"]} · {record["direct_cache_groups"]} direct cache groups · '
+                     f'primary {"down" if record["primary_down"] else "up"} · update {record["update_tick"]} · '
+                     f'periodic refresh {record["periodic_refresh"]}')
+        yield case(record["id"], condition, arms, pointers=[location("cases", index)],
+                   adverse=any(row["false_closures"] for row in record["arms"].values()))
+
+
 def sygus_cases(result):
     groups, pointers = {}, {}
     for index, row in enumerate(result["cases"]):
@@ -420,6 +436,8 @@ def rows_for(format_id, result):
         rows = sygus_cases(result)
     elif format_id == "matched_publication":
         rows = publication_cases(result)
+    elif format_id == "multicaller_publication":
+        rows = multicaller_cases(result)
     elif format_id == "verification_arrivals":
         rows = arrival_cases(result)
     elif format_id == "fresh_retrieval":

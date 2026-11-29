@@ -655,6 +655,35 @@
       "follow_up_to": "transfer-scheduler-audit"
     },
     {
+      "id": "release-multi-caller",
+      "study": "matched-release",
+      "date": "2026-11-29",
+      "format": "multicaller_publication",
+      "title": "When can callers share one fresh release observation?",
+      "aliases": [
+        "multi-caller release observation",
+        "coalescing and periodic refresh",
+        "gateway break-even"
+      ],
+      "method": "Pair direct and gateway placement across caller overlap, caller cache groups, origin availability, update timing and refresh. Keep cache policy and verification rules equal. Use eight synthetic lineages and charge each modeled request and body transfer.",
+      "result_summary": "With reuse enabled, the gateway earned placement in {wins} of {cases} modeled cases. Direct used {direct_total:,} total requests and gateway used {gateway_total:,}. The gateway falsely closed {gateway_false} requests.",
+      "limit": "Prospective logical-clock simulation over authored scenarios. It excludes HTTP headers, real service timings, operator work and distributed direct-side shared caches. Each lineage recurs across conditions. The separately labeled ideal-overlap calculation ignores freshness failures and timing.",
+      "disposition": "Keep direct checking on the tested grid. Consider a gateway experiment where a large burst of independently cached callers would otherwise each pay for both upstream checks.",
+      "command": "python3 experiments/matched_publication_boundary/multi_caller/run.py",
+      "result": "experiments/matched_publication_boundary/multi_caller/results.json",
+      "protocol": "experiments/matched_publication_boundary/multi_caller/protocol.md",
+      "inputs": [
+        "experiments/matched_publication_boundary/multi_caller/run.py",
+        "experiments/matched_publication_boundary/multi_caller/sensitivity.md",
+        "experiments/matched_publication_boundary/multi_caller/sensitivity.py",
+        "experiments/matched_publication_boundary/multi_caller/sensitivity.csv"
+      ],
+      "result_sha256": "39b014878d373a90b179cf01a98fe4917e090b1fb19de656d898b094451a9a25",
+      "protocol_sha256": "052d49e79b4431f5a9f4d7311cdd040eda810255d6dc2e4457602c7cf6c27f88",
+      "source_commit": "ca5cc78a484bf3ad254194c965ed072a40b29116",
+      "follow_up_to": "paired-release-observers"
+    },
+    {
       "id": "three-paper-selection",
       "study": "citation-retrieval",
       "format": "three_papers",
@@ -685,7 +714,7 @@
       "question": "When does sharing a release observation across callers repay its extra hop?",
       "study": "matched-release",
       "rival": "A conventional caller can coalesce overlapping requests and cache results under the same freshness bound.",
-      "test": "Start from the 96 paired releases. Cross caller overlap, update timing and freshness deadlines. Give direct and gateway designs the same cache, coalescing and recovery opportunities. Score stale and verified closures, total requests, bytes and time held.",
+      "test": "The 256-scenario logical-clock study crossed overlap, cache groups, origin failure, updates and refresh. No gateway case passed all gates. The ideal-overlap calculation identifies a wider burst boundary. Test that boundary with separately operated stores and measured service times, a competent shared-cache comparator and fresh release lineages.",
       "decisions": "Retain direct checking at the measured single-caller boundary. Change placement only if reuse reduces total work at the same freshness and safety threshold.",
       "backlog": "research_backlog_records/editorial_depth_sources_2026_11_20.json"
     },

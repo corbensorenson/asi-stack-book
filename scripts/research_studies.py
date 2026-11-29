@@ -48,6 +48,8 @@ GIT_LOCK = GIT_REPLAY / "standalone_inputs/input_lock.json"
 GIT_WRAPPER = GIT_REPLAY / "replay_scoped_git.py"
 HOME_EXCERPT = Path("assets/research-studies.qmd")
 READER_EXCERPT = Path("editions/reader_manuscript/current/generated/research-studies.qmd")
+ATLAS_EXAMPLE = Path("experiments/atlas_public_estimator")
+ATLAS_EXAMPLE_FILES = ("README.md", "estimate.py", "worlds.json", "result.json")
 
 
 REPORT_TEMPLATE = Path("docs/reviews/verifier_reproduction_report.md")
@@ -60,7 +62,7 @@ HOME_STUDIES = {"scoped-git", "crossed-receiver", "verifier-rollout"}
 
 def input_paths(manifest: dict) -> set[Path]:
     return {RECORDS, Path(__file__).relative_to(ROOT), Path("scripts/research_case_rows.py"),
-            REPORT_TEMPLATE, *VERIFIER_PACKAGE.values()} | {
+            REPORT_TEMPLATE, *VERIFIER_PACKAGE.values(), *(ATLAS_EXAMPLE / name for name in ATLAS_EXAMPLE_FILES)} | {
         Path(path) for run in manifest["runs"] for path in [run["result"], run["protocol"], *run["inputs"]]
     } | {Path(item["backlog"]) for item in manifest["agenda"]} | {
         Path(item["artifact"]) for item in manifest["independent_reports"]
@@ -83,7 +85,7 @@ def freshness_work(result: dict) -> dict[str, dict]:
     return totals
 
 
-PORTABLE_RUN_FORMATS = {"verification_arrivals", "revision_retrieval", "scifact_citation", "fresh_retrieval", "matched_publication", "sygus_external", "three_papers"}
+PORTABLE_RUN_FORMATS = {"verification_arrivals", "revision_retrieval", "scifact_citation", "fresh_retrieval", "matched_publication", "multicaller_publication", "sygus_external", "three_papers"}
 FRESH_OBSERVATION_FORMATS = {"package_transport", "package_observation"}
 
 
@@ -223,6 +225,12 @@ def metrics(format_id: str, result: dict) -> dict:
         totals = result["totals"]
         return dict(n=result["n"], primary=totals["primary_only"]["verified"], direct=totals["direct"]["verified"],
                     direct_requests=totals["direct"]["requests"], gateway_requests=totals["gateway"]["requests"])
+    if format_id == "multicaller_publication":
+        summary = result["summary"]
+        direct, gateway = (summary["totals"][arm] for arm in ("direct", "gateway"))
+        return dict(cases=summary["cases"], wins=summary["gateway_earned"],
+                    direct_total=direct["total_requests"], gateway_total=gateway["total_requests"],
+                    gateway_false=gateway["false_closures"])
     if format_id == "fresh_retrieval":
         return {"n": result["n"], **{name: row["justified"] for name, row in result["arms"].items()}}
     if format_id == "scifact_citation":
