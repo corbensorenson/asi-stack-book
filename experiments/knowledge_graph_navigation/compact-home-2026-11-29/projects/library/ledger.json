@@ -1,0 +1,60 @@
+{
+  "sources": {
+    "schedule": "library scheduler roster",
+    "commits": "library release authority history"
+  },
+  "bursts": [
+    {
+      "pair": "library-trial-21",
+      "stratum": "library-isolated",
+      "lineage": "library-publication-28",
+      "arm": "direct",
+      "scheduled_ns": {
+        "indexer1": 100000000,
+        "indexer2": 100000000,
+        "indexer3": 100000000,
+        "indexer4": 100000000
+      },
+      "decision_window_ns": [
+        100000000,
+        140000000
+      ],
+      "commit_timeline": [
+        [
+          99999999,
+          "e90909a3a812e2248140e4515a3b19b23efe478d491a8c347cedd24412e2bd5d"
+        ],
+        [
+          110000000,
+          "8506667889708cff4c4f5024b04985052e742ea41a5ef760333212a9f9026b9b"
+        ]
+      ]
+    },
+    {
+      "pair": "library-trial-21",
+      "stratum": "library-isolated",
+      "lineage": "library-publication-28",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "indexer1": 200000000,
+        "indexer2": 200000000,
+        "indexer3": 200000000,
+        "indexer4": 200000000
+      },
+      "decision_window_ns": [
+        200000000,
+        240000000
+      ],
+      "commit_timeline": [
+        [
+          199999999,
+          "e90909a3a812e2248140e4515a3b19b23efe478d491a8c347cedd24412e2bd5d"
+        ],
+        [
+          210000000,
+          "8506667889708cff4c4f5024b04985052e742ea41a5ef760333212a9f9026b9b"
+        ]
+      ]
+    }
+  ]
+}

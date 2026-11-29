@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "schedule": "river scheduler roster",
+    "commits": "river release authority history"
+  },
+  "bursts": [
+    {
+      "pair": "river-trial-21",
+      "stratum": "river-isolated",
+      "lineage": "river-publication-28",
+      "arm": "direct",
+      "scheduled_ns": {
+        "job1": 100000000,
+        "job2": 100000000,
+        "job3": 100000000,
+        "job4": 100000000
+      },
+      "decision_window_ns": [
+        100000000,
+        140000000
+      ],
+      "commit_timeline": [
+        [
+          99999999,
+          "1c7bc0175610736eed5245ecaa8f917d8fb0ad4a3524c8ed30f8036a0d56063c"
+        ]
+      ]
+    },
+    {
+      "pair": "river-trial-21",
+      "stratum": "river-isolated",
+      "lineage": "river-publication-28",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "job1": 200000000,
+        "job2": 200000000,
+        "job3": 200000000,
+        "job4": 200000000
+      },
+      "decision_window_ns": [
+        200000000,
+        240000000
+      ],
+      "commit_timeline": [
+        [
+          199999999,
+          "1c7bc0175610736eed5245ecaa8f917d8fb0ad4a3524c8ed30f8036a0d56063c"
+        ]
+      ]
+    }
+  ]
+}

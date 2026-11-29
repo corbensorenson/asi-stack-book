@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "schedule": "planetarium scheduler roster",
+    "commits": "planetarium release authority history"
+  },
+  "bursts": [
+    {
+      "pair": "planetarium-trial-21",
+      "stratum": "planetarium-shared",
+      "lineage": "planetarium-publication-28",
+      "arm": "direct",
+      "scheduled_ns": {
+        "renderer1": 100000000,
+        "renderer2": 100000000,
+        "renderer3": 100000000,
+        "renderer4": 100000000
+      },
+      "decision_window_ns": [
+        100000000,
+        140000000
+      ],
+      "commit_timeline": [
+        [
+          99999999,
+          "f5bdb43ce593b5b17905f66402c66c1b4bf6aabf84a9e48b78e7dd8e14911b6d"
+        ]
+      ]
+    },
+    {
+      "pair": "planetarium-trial-21",
+      "stratum": "planetarium-shared",
+      "lineage": "planetarium-publication-28",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "renderer1": 200000000,
+        "renderer2": 200000000,
+        "renderer3": 200000000,
+        "renderer4": 200000000
+      },
+      "decision_window_ns": [
+        200000000,
+        240000000
+      ],
+      "commit_timeline": [
+        [
+          199999999,
+          "f5bdb43ce593b5b17905f66402c66c1b4bf6aabf84a9e48b78e7dd8e14911b6d"
+        ]
+      ]
+    }
+  ]
+}
