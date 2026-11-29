@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-29. Receiver transport exports now give their own citation URLs. Cite the compact summary for totals or the package export with its condition and arm for exact URLs, counts, and outcomes. The original remains available for source audits and additional fields.
+
 - 2026-11-29. Compact receiver package exports now give the exact requested and final URLs in decision-path traces. Each trace identifies live reads, withheld requests, and responses reused from another package.
 
 - 2026-11-28. Added compact receiver transport measurements with condition totals, exact request and response counters, and a source-linked export for each package. The original result and rerun boundary are available from the run.

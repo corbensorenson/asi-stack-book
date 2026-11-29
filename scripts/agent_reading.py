@@ -392,13 +392,16 @@ def transport_exports(run, commit, read):
         path = f"{directory}/{artifact_anchor(package + '-' + version)}.json"
         if path in exports:
             raise ValueError("Duplicate transport observation route: " + path)
-        links.append(dict(package=package, version=version, section_url=BOOK + path))
-        exports[path] = dict(**source, summary_url=measurement_url,
-                             reading="Arm values follow columns. Withheld traces have no request. Retained other-lineage URLs identify the earlier fetch whose body was reused.",
+        section_url = BOOK + path
+        links.append(dict(package=package, version=version, section_url=section_url))
+        exports[path] = dict(section_url=section_url,
+                             reading="Cite section_url with the condition and arm. Values follow columns. Other-lineage URLs identify a reused response.",
+                             **source, summary_url=measurement_url,
                              **observation)
     exports[directory + ".json"] = dict(
+        section_url=measurement_url,
+        reading="Cite this export for condition totals. Cite the package export and its condition and arm for trace URLs and counts. Read the original for missing fields or a source audit.",
         **source,
-        reading="Use summary for condition totals and observations for one package. Cite the run URL and the retained JSON Pointer. Open the retained result for fields outside these exports.",
         source_pointer="/summary",
         condition_labels=dict(observed="Available live reads", primary_unavailable="Primary withheld before dispatch",
                               both_unavailable="Both reads withheld", wrong_body="Primary withheld, next package's successful body substituted"),
@@ -478,10 +481,10 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
                 if run["format"] == "package_transport":
                     url, exports = transport_exports(run, commit, read)
                     reading["measurements_url"] = url
-                    reading["measurements_for"] = "Start here for condition totals, request and response counts, controls, and per-package traces with exact URLs."
+                    reading["measurements_for"] = "Cite the compact summary for totals or the package export for exact URLs, request and response counts, and control outcomes."
                     for route, data in exports.items():
                         files.write(site / route, serialize(data))
-                    reading["recorded_result_for"] = "Complete original trace and verification."
+                    reading["recorded_result_for"] = "Open the original for missing fields or an explicit source audit."
                 reading["recorded_result_url"] = RAW_REPO + f'{run["source_commit"]}/{run["result"]}'
                 reading["case_table_url"] = urljoin(BOOK + run["url"], f"cases-{run_id}.csv")
                 if run["format"] in FRESH_OBSERVATION_FORMATS:
@@ -631,7 +634,7 @@ def publish(site, files, commit, read):
 
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
-- [Read the receiver runs](agent/topics/receiver.json). Open the entire list once and keep the exact run links. Use the transport run's `measurements_url` for condition totals and exact package observations.
+- [Read the receiver runs](agent/topics/receiver.json). Open the entire list once and keep the exact run links. Use the transport run's `measurements_url` for condition totals and exact package observations. Cite the package export's `section_url` with its condition and arm when it answers the question.
 - [Look up several evidence topics in one read](agent/lookup.json). Keep the returned section URLs and open those passages together.
 - [Find Lean declarations in one pass](agent/topics/proofs.json). Keep the matching section links. Each proof export includes the exact statement, pinned source line, and a cited passage on applying the result.
 - [Find studies, cases, and Lean declarations](agent/topics/studies-and-proofs.json) in a smaller catalog. A run export gives the pinned protocol, original result, and exact case links.
