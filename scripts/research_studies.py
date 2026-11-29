@@ -90,7 +90,7 @@ def freshness_work(result: dict) -> dict[str, dict]:
     return totals
 
 
-PORTABLE_RUN_FORMATS = {"verification_arrivals", "revision_retrieval", "scifact_citation", "fresh_retrieval", "matched_publication", "multicaller_publication", "sygus_external", "three_papers"}
+PORTABLE_RUN_FORMATS = {"verification_arrivals", "revision_retrieval", "scifact_citation", "fresh_retrieval", "matched_publication", "multicaller_publication", "release_crossover", "sygus_external", "three_papers"}
 FRESH_OBSERVATION_FORMATS = {"package_transport", "package_observation"}
 
 
@@ -236,6 +236,17 @@ def metrics(format_id: str, result: dict) -> dict:
         return dict(cases=summary["cases"], wins=summary["gateway_earned"],
                     direct_total=direct["total_requests"], gateway_total=gateway["total_requests"],
                     gateway_false=gateway["false_closures"])
+    if format_id == "release_crossover":
+        strata = result["strata"]
+        counts = Counter(row["decision"] for row in strata.values())
+        isolated = strata["16-isolated-simultaneous-stable"]["arms"]
+        return {
+            "cells": len(strata),
+            **{f"{name}_cells": counts[name] for name in ("direct", "gateway", "unresolved")},
+            "isolated_verified": isolated["gateway"]["verified"],
+            **{f"isolated_{arm}_{metric.removeprefix('http_')}": row[metric]
+               for arm, row in isolated.items() for metric in ("requests", "http_bytes")},
+        }
     if format_id == "fresh_retrieval":
         return {"n": result["n"], **{name: row["justified"] for name, row in result["arms"].items()}}
     if format_id == "scifact_citation":

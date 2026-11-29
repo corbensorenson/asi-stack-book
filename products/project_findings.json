@@ -36,8 +36,8 @@
     "fits": "Many callers ask whether the same version landed and may be able to reuse a fresh observation.",
     "skip_if": "Callers use different lineage keys or freshness windows, or cannot share the same observation safely.",
     "baseline": "Direct caller lookup with ordinary reusable results under identical lineage, freshness and retry rules.",
-    "first_test": "Replay clustered caller arrivals with realistic overlap, stale states and refreshes. Compare direct-side coalescing with the gateway. Require equal closure quality and count every hop, refresh, held case and staff minute.",
-    "evidence": ["evidence_passage:release-sharing-comparison"]
+    "first_test": "Freeze gates and hold out fresh releases. Compare matched bursts separately by cache sharing, arrival pattern and revision timing. Audit closure, queue-inclusive p95, total bytes and requests across both hops. Treat missing work as unknown.",
+    "evidence": ["evidence_passage:release-crossover-decision", "evidence_passage:compare-your-release-trace", "evidence_passage:release-sharing-comparison"]
   },
   {
     "id": "verifier-memoization",

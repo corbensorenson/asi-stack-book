@@ -714,6 +714,7 @@ def publish(site, files, commit, read):
 > Corben Sorenson’s living technical book on governed AI systems and the evidence behind its comparisons.
 
 - [Mine this for your project](agent/project-mining.json). Cite a finding's linked evidence and open compact sections for missing detail. If nothing fits, use the [citable coverage and follow-up](agent/project-mining/no-fit.json).
+- [Compare release observers on your own trace](products/evidence-registry/study-matched-release.html#compare-your-release-trace). Use the paired inputs and replay kit for analysis.
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
 - [Find SyGuS work counters and the selector theorem](agent/topics/cost-accounting.json). Open the exact export for each question. Cite the selector export's pinned `declaration.url` for the theorem.

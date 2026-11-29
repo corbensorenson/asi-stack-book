@@ -30,6 +30,13 @@ open_evidence_gaps:
   - "The local ProofEnvelope module has 28 finite declarations and an independent bounded lifecycle consumer. They establish authored lease transitions, custody, rejection, information-loss, and transport properties only; they do not prove artifact or source truth, full semantic adequacy, deployed enforcement, system safety, implementation refinement, empirical truth, support promotion, transfer, or SOTA."
 ---
 
+A policy selects the least costly route among eligible candidates. A reviewer
+must decide what follows from the Lean theorem. Check the exact cost function
+and candidate set before using it. The proof can settle the modeled comparison.
+A deployment still needs measured executions, eligibility checks and a full
+cost account. The decision changes if those observations put the inexpensive
+modeled route outside its assumptions. [Inspect the selector declaration](../products/evidence-registry/proof-declarations.html)
+
 ## Chapter status
 
 | Field | Value |

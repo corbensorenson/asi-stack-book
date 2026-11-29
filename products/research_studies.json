@@ -103,12 +103,12 @@
       "id": "matched-release",
       "title": "Where should a release observer run?",
       "question": "When does a separately available observer recover a release, and does moving the same lookup into a gateway improve the decision?",
-      "change": "Repeat with separately operated storage and natural delays. Prefer the gateway if it adds safe completions or ties with lower total measured work.",
+      "change": "Test independently operated stores under observed update and arrival patterns. Check how cache coordination, realistic latency and freshness affect the crossover, charging both hops and operator work.",
       "claim": {
         "id": "integrated-reference-architecture.core",
-        "scope": "One host, eight pinned project READMEs and controlled failures around an atomic release."
+        "scope": "Controlled release failures on one host, followed by measured bursts across three separately addressed processes with eight new authored lineages."
       },
-      "featured_run": "paired-release-observers"
+      "featured_run": "release-crossover"
     }
   ],
   "runs": [
@@ -685,6 +685,43 @@
       "follow_up_to": "paired-release-observers"
     },
     {
+      "id": "release-crossover",
+      "study": "matched-release",
+      "date": "2026-11-29",
+      "format": "release_crossover",
+      "title": "When do measured release bursts repay a gateway?",
+      "aliases": [
+        "release observer crossover",
+        "real HTTP burst crossover",
+        "shared direct cache",
+        "bring your own trace",
+        "release placement decision"
+      ],
+      "method": "Pair direct and gateway observation across 24 arrival, cache and update strata using eight authored lineages. Measure actual HTTP exchanges and all-attempt latency. Recompute correctness from the commit digest at decision time.",
+      "result_summary": "Direct qualified in {direct_cells} of {cells} strata and the gateway in {gateway_cells}. Placement stayed unresolved in {unresolved_cells}. On stable simultaneous bursts with 16 isolated caller caches, both verified {isolated_verified} requests. The gateway used {isolated_gateway_requests} HTTP requests and {isolated_gateway_bytes:,} HTTP bytes, compared with {isolated_direct_requests} and {isolated_direct_bytes:,} for direct.",
+      "limit": "Separate primary, observer and gateway subprocesses with independent in-memory stores and localhost HTTP. One machine and clock, controlled unavailability and skew, and eight repeatedly measured lineages. Counts include HTTP request and response start lines, headers and bodies across both hops. TLS, setup and operator time are outside the comparison.",
+      "disposition": "Use direct when callers can share a fresh cache. Test a gateway where isolated callers make overlapping reads for the same stable release. Hold the placement decision when freshness, verified closure, work or latency gates fail.",
+      "command": "python3 experiments/matched_publication_boundary/crossover/audit.py",
+      "result": "experiments/matched_publication_boundary/crossover/analysis.json",
+      "result_sha256": "4874ee68d9c7a00490c54e15b0441b6c849a794677cdb162a10a3787762ecc80",
+      "protocol": "experiments/matched_publication_boundary/crossover/protocol.md",
+      "protocol_sha256": "5e4f6ca3ec94c2fcddc15a7435f036fcfc49471267a3f580aaca9cc8fcbd0e21",
+      "inputs": [
+        "experiments/matched_publication_boundary/crossover/run.py",
+        "experiments/matched_publication_boundary/crossover/analyze.py",
+        "experiments/matched_publication_boundary/crossover/audit.py",
+        "experiments/matched_publication_boundary/crossover/observations.jsonl",
+        "experiments/matched_publication_boundary/crossover/environment.json",
+        "experiments/matched_publication_boundary/crossover/trace-guide.md",
+        "experiments/matched_publication_boundary/crossover/example.jsonl",
+        "experiments/matched_publication_boundary/crossover/example-analysis.json",
+        "experiments/matched_publication_boundary/crossover/plot.py",
+        "experiments/matched_publication_boundary/crossover/crossover.png"
+      ],
+      "source_commit": "d76c98b0103f356b1e57960dd51b54fa3e7d683d",
+      "follow_up_to": "release-multi-caller"
+    },
+    {
       "id": "three-paper-selection",
       "study": "citation-retrieval",
       "format": "three_papers",
@@ -715,8 +752,8 @@
       "question": "When does sharing a release observation across callers repay its extra hop?",
       "study": "matched-release",
       "rival": "A conventional caller can coalesce overlapping requests and cache results under the same freshness bound.",
-      "test": "The 256-scenario logical-clock study crossed overlap, cache groups, origin failure, updates and refresh. No gateway case passed all gates. The ideal-overlap calculation identifies a wider burst boundary. Test that boundary with separately operated stores and measured service times, a competent shared-cache comparator and fresh release lineages.",
-      "decisions": "Retain direct checking at the measured single-caller boundary. Change placement only if reuse reduces total work at the same freshness and safety threshold.",
+      "test": "The local HTTP comparison found a measured crossover for stable bursts of isolated callers. Shared direct caches removed the gateway benefit. Staggered revision changes caused false closures in both placements. Test the boundary on fresh lineages with independently operated stores and complete hop telemetry.",
+      "decisions": "Choose direct when callers can share a fresh observation. Consider gateway reuse for stable bursts with isolated caches. Require fresh, verified closure and check total HTTP work and queue-inclusive latency in every workload stratum.",
       "backlog": "research_backlog_records/editorial_depth_sources_2026_11_20.json"
     },
     {

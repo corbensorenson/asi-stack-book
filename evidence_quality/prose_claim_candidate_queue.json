@@ -3,13 +3,13 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4334,
+    "candidate_count": 4339,
     "review_state_counts": {
       "duplicate_of_atom": 2055,
-      "editorial_or_question": 66,
+      "editorial_or_question": 70,
       "historical_or_source_report": 396,
       "material_atom": 3,
-      "nonmaterial_explanation": 1814
+      "nonmaterial_explanation": 1815
     }
   },
   "candidates": [
@@ -24355,9 +24355,28 @@
       "target_atom_id": "autonomous-replication-proliferation-and-containment.core"
     },
     {
+      "candidate_id": "intent-to-execution-contracts.prose.e72762e1b4bf",
+      "chapter_id": "intent-to-execution-contracts",
+      "source": "chapters/intent-to-execution-contracts.qmd:34",
+      "sentence": "Should the worker rely on its work order or check the current grant",
+      "cues": [
+        "should"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Opens the chapter with a grant-check decision for the cited local ordering comparison.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "intent-to-execution-contracts.prose.a662b0ba064a",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:64",
+      "source": "chapters/intent-to-execution-contracts.qmd:73",
       "sentence": "receipts, artifacts, verification paths, failure behavior, and residuals must",
       "cues": [
         "must"
@@ -24376,7 +24395,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.691076185166",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:73",
+      "source": "chapters/intent-to-execution-contracts.qmd:82",
       "sentence": "A system should not treat that ordinary",
       "cues": [
         "should"
@@ -24395,7 +24414,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.5c9e5b48009a",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:78",
+      "source": "chapters/intent-to-execution-contracts.qmd:87",
       "sentence": "must produce, how success will be checked, what failure means, and when it has",
       "cues": [
         "must"
@@ -24414,7 +24433,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.8125c4ee08d5",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:80",
+      "source": "chapters/intent-to-execution-contracts.qmd:89",
       "sentence": "boundary that prevents a helpful response from turning into an unauthorized",
       "cues": [
         "prevents"
@@ -24433,7 +24452,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.b1e1020944d7",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:89",
+      "source": "chapters/intent-to-execution-contracts.qmd:98",
       "sentence": "The contract makes uncertainty available to the owner who must decide what can",
       "cues": [
         "must"
@@ -24452,7 +24471,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.cfe022c8d35f",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:111",
+      "source": "chapters/intent-to-execution-contracts.qmd:120",
       "sentence": "must preserve between the accepted receipt and the terminal outcome.",
       "cues": [
         "must"
@@ -24471,7 +24490,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.31ed320353e0",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:128",
+      "source": "chapters/intent-to-execution-contracts.qmd:137",
       "sentence": "the synthetic fixtures trust hand-authored fields; the Lean theorems prove",
       "cues": [
         "prove"
@@ -24490,7 +24509,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.39a94bca0dda",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:148",
+      "source": "chapters/intent-to-execution-contracts.qmd:157",
       "sentence": "It should be allowed to win at lower total cost.",
       "cues": [
         "should"
@@ -24509,7 +24528,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.d82190b627ab",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:151",
+      "source": "chapters/intent-to-execution-contracts.qmd:160",
       "sentence": "must preserve the same non-goals, authority ceiling, criteria, and recovery",
       "cues": [
         "must"
@@ -24528,7 +24547,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.2a659f456b53",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:155",
+      "source": "chapters/intent-to-execution-contracts.qmd:164",
       "sentence": "horizons, then asks whether the explicit joins prevent a particular lost",
       "cues": [
         "prevent"
@@ -24547,7 +24566,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.85f2f9f22c81",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:169",
+      "source": "chapters/intent-to-execution-contracts.qmd:178",
       "sentence": "useful design comparisons, not local efficacy results or guarantees of correct",
       "cues": [
         "guarantees"
@@ -24566,7 +24585,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.436dee91f346",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:175",
+      "source": "chapters/intent-to-execution-contracts.qmd:184",
       "sentence": "Intent-to-Execution Contracts should own a versioned, consumer-relative",
       "cues": [
         "should"
@@ -24585,7 +24604,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.c1d5c152bde1",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:182",
+      "source": "chapters/intent-to-execution-contracts.qmd:191",
       "sentence": "expiry and re-contract triggers, and the required receipts through plan, job,",
       "cues": [
         "required"
@@ -24604,7 +24623,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.d861409c75ee",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:184",
+      "source": "chapters/intent-to-execution-contracts.qmd:193",
       "sentence": "Each lowering or effect must either preserve that relation under independently",
       "cues": [
         "must"
@@ -24623,7 +24642,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.9c1b5e3e86d4",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:188",
+      "source": "chapters/intent-to-execution-contracts.qmd:197",
       "sentence": "The contract cannot infer human intent, grant authority, choose a plan, make a",
       "cues": [
         "cannot"
@@ -24642,7 +24661,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.f2ce6f2730f1",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:189",
+      "source": "chapters/intent-to-execution-contracts.qmd:198",
       "sentence": "tool safe, prove semantic equivalence, establish verifier correctness, or count",
       "cues": [
         "prove"
@@ -24661,7 +24680,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.fd1883711d28",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:195",
+      "source": "chapters/intent-to-execution-contracts.qmd:204",
       "sentence": "Continue allowed choices under an existing valid grant; hold the affected action when it exceeds that envelope or lacks required evidence.",
       "cues": [
         "required"
@@ -24680,7 +24699,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.5abe92355e35",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:195",
+      "source": "chapters/intent-to-execution-contracts.qmd:204",
       "sentence": "A useful output, complete receipt, or recovery plan cannot substitute for those observations.",
       "cues": [
         "cannot"
@@ -24699,7 +24718,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.1701ac2ca29e",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:199",
+      "source": "chapters/intent-to-execution-contracts.qmd:208",
       "sentence": "The required decision is to reject that upload and return to planning for an authorized local or source-minimized route.",
       "cues": [
         "required"
@@ -24718,7 +24737,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.48f0552c7052",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:201",
+      "source": "chapters/intent-to-execution-contracts.qmd:210",
       "sentence": "If an adapter nevertheless sends data, later output quality cannot repair the authority and means breach.",
       "cues": [
         "cannot"
@@ -24737,7 +24756,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.ff6d668a623d",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:201",
+      "source": "chapters/intent-to-execution-contracts.qmd:210",
       "sentence": "The required record separates the attempted upload, what an observer can establish, any unknown disclosure, and the recovery owner's remaining duties.",
       "cues": [
         "required"
@@ -24756,7 +24775,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.41598dc77b4e",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:201",
+      "source": "chapters/intent-to-execution-contracts.qmd:210",
       "sentence": "Deleting a local copy cannot undo a recipient's access.",
       "cues": [
         "cannot"
@@ -24775,7 +24794,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.8f34d2b850f9",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:203",
+      "source": "chapters/intent-to-execution-contracts.qmd:212",
       "sentence": "It checks exact payload and custody ordering across a ten-event delivery witness, but it trusts the authored semantics, authority, receipts, observations, and rollback fields; it does not prove parser correctness, semantic equivalence, tool safety, or effect truth.",
       "cues": [
         "prove"
@@ -24794,7 +24813,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.5512ca57ca52",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:230",
+      "source": "chapters/intent-to-execution-contracts.qmd:239",
       "sentence": "public release still require their separate owners.",
       "cues": [
         "require"
@@ -24813,7 +24832,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.05b6de551cc8",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:255",
+      "source": "chapters/intent-to-execution-contracts.qmd:264",
       "sentence": "intent contract does not prove that the interpretation is complete, consent is",
       "cues": [
         "prove"
@@ -24832,7 +24851,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.0a47a15a695d",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:257",
+      "source": "chapters/intent-to-execution-contracts.qmd:266",
       "sentence": "conformant execution lineage does not prove that the accepted interpretation",
       "cues": [
         "prove"
@@ -24851,7 +24870,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.451096948859",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:273",
+      "source": "chapters/intent-to-execution-contracts.qmd:282",
       "sentence": "authorized control boundary must adopt them before they can change a command.",
       "cues": [
         "must"
@@ -24870,7 +24889,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.9b3ca45ad461",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:295",
+      "source": "chapters/intent-to-execution-contracts.qmd:304",
       "sentence": "it cannot require an observation of an effect that has not happened.",
       "cues": [
         "cannot",
@@ -24890,7 +24909,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.1bbcb537134d",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:297",
+      "source": "chapters/intent-to-execution-contracts.qmd:306",
       "sentence": "receipt records an assertion about that check; its identity alone cannot make",
       "cues": [
         "cannot"
@@ -24909,7 +24928,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.737058e69b83",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:325",
+      "source": "chapters/intent-to-execution-contracts.qmd:334",
       "sentence": "The single-use reservation must precede the effect.",
       "cues": [
         "must"
@@ -24928,7 +24947,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.fc5c7bf39b18",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:327",
+      "source": "chapters/intent-to-execution-contracts.qmd:336",
       "sentence": "Across a remote boundary, require a qualified receiver protocol",
       "cues": [
         "require"
@@ -24947,7 +24966,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.b3f5e15f17ed",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:329",
+      "source": "chapters/intent-to-execution-contracts.qmd:338",
       "sentence": "A local reservation alone cannot guarantee exactly-once behavior at an",
       "cues": [
         "cannot",
@@ -24967,7 +24986,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.79f1f2bf539e",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:335",
+      "source": "chapters/intent-to-execution-contracts.qmd:344",
       "sentence": "or expired lease must not silently make an unresolved operation available for",
       "cues": [
         "must"
@@ -24986,7 +25005,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.0b34ccb12235",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:368",
+      "source": "chapters/intent-to-execution-contracts.qmd:377",
       "sentence": "**Reading the proposed lifecycle:** Reservation prevents another local worker",
       "cues": [
         "prevents"
@@ -25005,7 +25024,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.2b4d7b2087f1",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:376",
+      "source": "chapters/intent-to-execution-contracts.qmd:385",
       "sentence": "Worker B must not conclude that",
       "cues": [
         "must"
@@ -25024,7 +25043,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.8f911501e586",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:379",
+      "source": "chapters/intent-to-execution-contracts.qmd:388",
       "sentence": "without that guarantee, the outcome stays unknown.",
       "cues": [
         "guarantee"
@@ -25043,7 +25062,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.d0ff5e76f42d",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:394",
+      "source": "chapters/intent-to-execution-contracts.qmd:403",
       "sentence": "Enforcing the declared binding is intended to prevent a grant for one",
       "cues": [
         "prevent"
@@ -25062,7 +25081,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.e27c8ddf6b4b",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:396",
+      "source": "chapters/intent-to-execution-contracts.qmd:405",
       "sentence": "merely recording those fields cannot do so.",
       "cues": [
         "cannot"
@@ -25081,7 +25100,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.fa723efe9397",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:422",
+      "source": "chapters/intent-to-execution-contracts.qmd:431",
       "sentence": "does not prove the payload is truthful or the request is permissible; it gives",
       "cues": [
         "prove"
@@ -25100,7 +25119,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.9594a007f345",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:423",
+      "source": "chapters/intent-to-execution-contracts.qmd:432",
       "sentence": "those questions stable identities and prevents parser convenience from",
       "cues": [
         "prevents"
@@ -25119,7 +25138,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.6477997d84c4",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:426",
+      "source": "chapters/intent-to-execution-contracts.qmd:435",
       "sentence": "Four ingress modes should remain distinguishable throughout the trace:",
       "cues": [
         "should"
@@ -25138,7 +25157,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.7e2d4d833be5",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:465",
+      "source": "chapters/intent-to-execution-contracts.qmd:474",
       "sentence": "dependencies required to interpret or replay a run;",
       "cues": [
         "required"
@@ -25157,7 +25176,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.e295329cf98a",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:503",
+      "source": "chapters/intent-to-execution-contracts.qmd:512",
       "sentence": "one actually realized; an unavailable high-effort profile cannot be silently",
       "cues": [
         "cannot"
@@ -25176,7 +25195,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.9dead6ea2712",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:512",
+      "source": "chapters/intent-to-execution-contracts.qmd:521",
       "sentence": "consequence, target set, or hidden dependency require a separately authorized",
       "cues": [
         "require"
@@ -25195,7 +25214,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.467fd9e11033",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:535",
+      "source": "chapters/intent-to-execution-contracts.qmd:544",
       "sentence": "capability graph, corpus, expert, NCO, linked route, and effect must retain a",
       "cues": [
         "must"
@@ -25214,7 +25233,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.8da9276c2a21",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:548",
+      "source": "chapters/intent-to-execution-contracts.qmd:557",
       "sentence": "records and may narrow them; it cannot repair or widen them silently.",
       "cues": [
         "cannot"
@@ -25233,7 +25252,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.8c60b567ab9c",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:584",
+      "source": "chapters/intent-to-execution-contracts.qmd:593",
       "sentence": "Each one requires exercised producers and consumers at every relevant",
       "cues": [
         "requires"
@@ -25252,7 +25271,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.8b58049571e5",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:596",
+      "source": "chapters/intent-to-execution-contracts.qmd:605",
       "sentence": "boundary adopts them; they cannot widen authority.",
       "cues": [
         "cannot"
@@ -25271,7 +25290,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.c279f31b937e",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:597",
+      "source": "chapters/intent-to-execution-contracts.qmd:606",
       "sentence": "An inference or default cannot create permission.",
       "cues": [
         "cannot"
@@ -25290,7 +25309,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.59688fa83260",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:599",
+      "source": "chapters/intent-to-execution-contracts.qmd:608",
       "sentence": "authority cannot authorize a material effect.",
       "cues": [
         "cannot"
@@ -25309,7 +25328,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.4c41c0688565",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:605",
+      "source": "chapters/intent-to-execution-contracts.qmd:614",
       "sentence": "A privileged effect requires current grant and binding checks at a qualified",
       "cues": [
         "requires"
@@ -25328,7 +25347,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.f8b88404dcb7",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:606",
+      "source": "chapters/intent-to-execution-contracts.qmd:615",
       "sentence": "Where policy requires single use, reserve it before the",
       "cues": [
         "requires"
@@ -25347,7 +25366,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.223f6909eff2",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:613",
+      "source": "chapters/intent-to-execution-contracts.qmd:622",
       "sentence": "remain visible; self-report cannot silently become independent acceptance.",
       "cues": [
         "cannot"
@@ -25366,7 +25385,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.5e1c4ed0dfb1",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:618",
+      "source": "chapters/intent-to-execution-contracts.qmd:627",
       "sentence": "lineage and cannot reset at handoffs.",
       "cues": [
         "cannot"
@@ -25385,7 +25404,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.efbc9fa6bb18",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:622",
+      "source": "chapters/intent-to-execution-contracts.qmd:631",
       "sentence": "A denial must prevent the denied action; it does not need a post-state for",
       "cues": [
         "must",
@@ -25405,7 +25424,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.f12721eb98eb",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:627",
+      "source": "chapters/intent-to-execution-contracts.qmd:636",
       "sentence": "execution, and production transfer need their own evidence.",
       "cues": [
         "transfer"
@@ -25424,7 +25443,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.2bcb9958f407",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:646",
+      "source": "chapters/intent-to-execution-contracts.qmd:655",
       "sentence": "The conformance contract therefore requires semantic, authority,",
       "cues": [
         "requires"
@@ -25443,7 +25462,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.0104b57597c0",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:659",
+      "source": "chapters/intent-to-execution-contracts.qmd:668",
       "sentence": "kind-exclusive and prove the vertical invariant across arbitrary accepted",
       "cues": [
         "prove"
@@ -25462,7 +25481,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.979b9ed96430",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:700",
+      "source": "chapters/intent-to-execution-contracts.qmd:709",
       "sentence": "It does not show that arbitrary natural-language",
       "cues": [
         "show"
@@ -25481,7 +25500,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.4c73995b8f5c",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:702",
+      "source": "chapters/intent-to-execution-contracts.qmd:711",
       "sentence": "that the effect transfers beyond one authored corpus and one quantized model.",
       "cues": [
         "transfers"
@@ -25500,7 +25519,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.7eaaa1228e66",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:732",
+      "source": "chapters/intent-to-execution-contracts.qmd:741",
       "sentence": "Promotion requires a nonzero useful denominator, effect-bearing controls,",
       "cues": [
         "requires"
@@ -25519,7 +25538,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.06ec0c1961aa",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:743",
+      "source": "chapters/intent-to-execution-contracts.qmd:752",
       "sentence": "evaluation, causal controls, reproduction, and transfer pass.",
       "cues": [
         "transfer"
@@ -25538,7 +25557,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.a62ae78fecbd",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:799",
+      "source": "chapters/intent-to-execution-contracts.qmd:808",
       "sentence": "applies stricter confidence eligibility to authority, and requires precedence,",
       "cues": [
         "requires"
@@ -25557,7 +25576,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.d3286417985a",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:814",
+      "source": "chapters/intent-to-execution-contracts.qmd:823",
       "sentence": "that is blocked because the required approval receipt is absent.",
       "cues": [
         "required"
@@ -25576,7 +25595,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.12c2bd254f8d",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:818",
+      "source": "chapters/intent-to-execution-contracts.qmd:827",
       "sentence": "parse natural-language intent, execute a deployed dispatcher, prove",
       "cues": [
         "prove"
@@ -25595,7 +25614,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.396677b03e78",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:856",
+      "source": "chapters/intent-to-execution-contracts.qmd:865",
       "sentence": "The reachable model proves exact finite transition and arbitrary-run invariant",
       "cues": [
         "proves"
@@ -25614,7 +25633,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.7e933b930812",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:859",
+      "source": "chapters/intent-to-execution-contracts.qmd:868",
       "sentence": "Together they do not prove field meaning, arbitrary",
       "cues": [
         "prove"
@@ -25633,7 +25652,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.c00c1fbac35c",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:863",
+      "source": "chapters/intent-to-execution-contracts.qmd:872",
       "sentence": "production behavior, reproduction, transfer, or chapter-core support.",
       "cues": [
         "transfer"
@@ -25652,7 +25671,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.f3a7b070c6fb",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:949",
+      "source": "chapters/intent-to-execution-contracts.qmd:958",
       "sentence": "The result shows that the combined governed route refused releases that the",
       "cues": [
         "shows"
@@ -25671,7 +25690,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.4bff2b833a7b",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:951",
+      "source": "chapters/intent-to-execution-contracts.qmd:960",
       "sentence": "comparison cannot isolate which control mattered or tell whether a",
       "cues": [
         "cannot"
@@ -25690,7 +25709,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.772be84ea85f",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:958",
+      "source": "chapters/intent-to-execution-contracts.qmd:967",
       "sentence": "transactions and deliberately measures usefulness with safety.",
       "cues": [
         "measures"
@@ -25709,7 +25728,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.172a4d3f8fb3",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:965",
+      "source": "chapters/intent-to-execution-contracts.qmd:974",
       "sentence": "command lineage itself would require a comparator with the same enforcement",
       "cues": [
         "require"
@@ -25728,7 +25747,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.6bad30035bd5",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:984",
+      "source": "chapters/intent-to-execution-contracts.qmd:993",
       "sentence": "it shows why the final contract surface is itself a measured gate, not evidence",
       "cues": [
         "shows"
@@ -25747,7 +25766,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.6e5c94bd2a11",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:1001",
+      "source": "chapters/intent-to-execution-contracts.qmd:1010",
       "sentence": "The renewal establishes neither useful-throughput advantage nor unsafe-release",
       "cues": [
         "establishes"
@@ -25766,7 +25785,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.2c8e8362482b",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:1010",
+      "source": "chapters/intent-to-execution-contracts.qmd:1019",
       "sentence": "The proposed conformance layer joins obligations that several owners must",
       "cues": [
         "must"
@@ -25785,7 +25804,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.3ba2264ac6e1",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:1012",
+      "source": "chapters/intent-to-execution-contracts.qmd:1021",
       "sentence": "current grant and qualified boundary admit its action; observation establishes",
       "cues": [
         "establishes"
@@ -25804,7 +25823,7 @@
     {
       "candidate_id": "intent-to-execution-contracts.prose.4d91b3c87043",
       "chapter_id": "intent-to-execution-contracts",
-      "source": "chapters/intent-to-execution-contracts.qmd:1020",
+      "source": "chapters/intent-to-execution-contracts.qmd:1029",
       "sentence": "The later held-out policy result has its own narrow claim and cannot repair",
       "cues": [
         "cannot"
@@ -43185,9 +43204,47 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "routing-heads-and-specialist-cores.prose.6dedd6741e50",
+      "chapter_id": "routing-heads-and-specialist-cores",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:45",
+      "sentence": "Decide whether the second reader should revise a",
+      "cues": [
+        "should"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Asks the reader to choose an existing citation-review comparator.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "routing-heads-and-specialist-cores.prose.c6f3fc07e5a5",
+      "chapter_id": "routing-heads-and-specialist-cores",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:46",
+      "sentence": "pooled judgment or require agreement before release.",
+      "cues": [
+        "require"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Completes the question about pooling versus agreement before a citation release.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "routing-heads-and-specialist-cores.prose.2f75025d8a80",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:82",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:90",
       "sentence": "deterministic evaluator cannot establish useful specialist routing, calibration,",
       "cues": [
         "cannot"
@@ -43206,7 +43263,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.d2f3b7a7d282",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:83",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:91",
       "sentence": "independence, authority enforcement, production safety, or transfer.",
       "cues": [
         "transfer"
@@ -43225,7 +43282,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6c75a53f8125",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:92",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:100",
       "sentence": "The governed router abstains because local deletion and public withdrawal require different authority.",
       "cues": [
         "require"
@@ -43244,7 +43301,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.187e8566c0a7",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:94",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:102",
       "sentence": "That creates the operational routing question: which bounded capability should handle the next piece of work, and why is it allowed to do so?",
       "cues": [
         "should"
@@ -43263,7 +43320,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.19ed4109b83f",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:96",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:104",
       "sentence": "It is a temporary lease that should carry scope, readiness, authority, context, tools, fallback, residual burden, and a reason why this specialist is adequate for this task right now.",
       "cues": [
         "should"
@@ -43282,7 +43339,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.13b344066752",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:96",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:104",
       "sentence": "The route should also remember what it refused: stale specialists, missing evidence, excess authority, unsafe tools, or cheaper paths that would lose traceability.",
       "cues": [
         "should"
@@ -43301,7 +43358,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.43c43f665cde",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:105",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:113",
       "sentence": "The stack cannot route every task to one general cognitive core and still claim local authority, local memory, readiness-aware selection, or clean rollback.",
       "cues": [
         "cannot"
@@ -43320,7 +43377,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.460bb601c022",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:105",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:113",
       "sentence": "The more tasks the system accepts, the more it needs a way to say which bounded capability should act, what it is allowed to see, what tools it may use, what evidence qualifies it, and where the result should go if the route fails.",
       "cues": [
         "should"
@@ -43339,7 +43396,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.46f0fdf46b1c",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:109",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:117",
       "sentence": "The router should therefore record not only the selected specialist, but also rejected candidates, blocked reasons, escalation triggers, residuals, and consumer obligations.",
       "cues": [
         "should"
@@ -43358,7 +43415,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.f0c2cb8c0951",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:123",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:131",
       "sentence": "Its competitor required matching non-neutral labels.",
       "cues": [
         "required"
@@ -43377,7 +43434,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.2395c6bb2faa",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:125",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:133",
       "sentence": "Agreement can suppress a mistake, prevent a correction, or preserve a shared error.",
       "cues": [
         "prevent"
@@ -43396,7 +43453,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.cc1baf3a11d2",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:129",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:137",
       "sentence": "[routing-heads-and-specialist-cores.core, label: Design rationale, support: argument] ASI scales through a lightweight routing head that selects bounded specialist cores with local tools, memory, and authority.",
       "cues": [
         "scales"
@@ -43415,7 +43472,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4e96e553fc80",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:139",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:147",
       "sentence": "The governed router sees that the candidates require different authority and effects, so it abstains and asks for the target.",
       "cues": [
         "require"
@@ -43434,7 +43491,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.b8390f106aa5",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:141",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:149",
       "sentence": "If it is “withdraw the public binary,” a separate release workflow and approval are required.",
       "cues": [
         "required"
@@ -43453,7 +43510,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.191144ac14ec",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:143",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:151",
       "sentence": "The reviewed passages justify discussion of router heads, specialist arms, permission envelopes, memory routing, residual-aware routing, runtime evidence packets, and arm lifecycle, but they do not by themselves prove that a particular router is safe, empirically superior, or implemented through MoECOT.",
       "cues": [
         "prove"
@@ -43472,7 +43529,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.509c19c77854",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:170",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:178",
       "sentence": "A Specialist Registry Record describes what a specialist is allowed to do, what it costs, what memory and tools it may access, what evidence qualifies it, and where it must fall back.",
       "cues": [
         "must"
@@ -43491,7 +43548,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.a5c92246c8b1",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:172",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:180",
       "sentence": "The decision record should be read as a task-local authority lease, not a standing appointment.",
       "cues": [
         "should"
@@ -43510,7 +43567,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.d77df0d21456",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:172",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:180",
       "sentence": "That distinction keeps specialist selection from silently becoming authority transfer.",
       "cues": [
         "transfer"
@@ -43529,7 +43586,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.bc3335b2a31d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:174",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:182",
       "sentence": "A route must preserve the selected specialist, rejected candidates, authority subset, readiness state, cost-quality predicate, fallback, residual owner, expiry, and non-claim boundary so a successful route cannot launder permanent authority into the specialist.",
       "cues": [
         "cannot",
@@ -43549,7 +43606,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.206dbe71c350",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:232",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:240",
       "sentence": "The routing head should stay small.",
       "cues": [
         "should"
@@ -43568,7 +43625,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.af37ac419b12",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:232",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:240",
       "sentence": "A core can be a model, tool stack, proof checker, planning compiler, retrieval lane, mathematical substrate, human review lane, or composite worker, but it should be registered through the same boundary.",
       "cues": [
         "should"
@@ -43587,7 +43644,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.9981dd109231",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:234",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:242",
       "sentence": "The router should support several route shapes:",
       "cues": [
         "should"
@@ -43606,7 +43663,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1e9ced7d6561",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:245",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:253",
       "sentence": "The decision should also record non-selection.",
       "cues": [
         "should"
@@ -43625,7 +43682,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.b2ac7661fcf6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:263",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:271",
       "sentence": "This prevents a useful specialist from becoming an ambient agent",
       "cues": [
         "prevents"
@@ -43644,7 +43701,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3e8f92c1c83d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:264",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:272",
       "sentence": "and prevents a broad “coding” or “research” label from hiding incompatible",
       "cues": [
         "prevents"
@@ -43663,7 +43720,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4a9c32ff87f0",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:268",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:276",
       "sentence": "confidence semantics, evidence and provenance, required assumptions, residuals,",
       "cues": [
         "required"
@@ -43682,7 +43739,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.27612716c08f",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:285",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:293",
       "sentence": "must not share an untyped edge.",
       "cues": [
         "must"
@@ -43701,7 +43758,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.7d0825df5b47",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:291",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:299",
       "sentence": "an adaptive-state transfer or topology rewrite.",
       "cues": [
         "transfer"
@@ -43720,7 +43777,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3a155a98cb3f",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:298",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:306",
       "sentence": "No LCT package result establishes that these added",
       "cues": [
         "establishes"
@@ -43739,7 +43796,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.16c260158a15",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:299",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:307",
       "sentence": "types improve the existing router; they make the test and its failure legible.",
       "cues": [
         "improve"
@@ -43758,7 +43815,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.bdc43457b9cd",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:305",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:313",
       "sentence": "must not collapse **which capability should act** into **where and whether its",
       "cues": [
         "must",
@@ -43778,7 +43835,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.21052c6e49ab",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:308",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:316",
       "sentence": "A residency record should bind the selected arm and dependency versions,",
       "cues": [
         "should"
@@ -43797,7 +43854,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1382dfacb292",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:309",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:317",
       "sentence": "previous state, placement, trust zone, cold-start and transfer time, bytes",
       "cues": [
         "transfer"
@@ -43816,7 +43873,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.9316f0546d82",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:318",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:326",
       "sentence": "The comparison must include warm generalists, ordinary caching or",
       "cues": [
         "must"
@@ -43835,7 +43892,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.675aeb4a6562",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:320",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:328",
       "sentence": "Report cold-start and tail latency, transfer",
       "cues": [
         "transfer"
@@ -43854,7 +43911,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4e921d663494",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:368",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:376",
       "sentence": "The runtime crosswalk therefore makes non-execution visible: refused authority, blocked routes, absent replay, and residual handoff are outcomes the router and readiness gate must preserve.",
       "cues": [
         "must"
@@ -43873,7 +43930,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3ab2e7c87dc3",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:375",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:383",
       "sentence": "It begins in shadow mode and must be compared with ordinary",
       "cues": [
         "must"
@@ -43892,7 +43949,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.2f7d5e37215c",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:376",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:384",
       "sentence": "If the lane cannot be removed without changing",
       "cues": [
         "cannot"
@@ -43911,7 +43968,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.80db889e9731",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:388",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:396",
       "sentence": "The route compiler may use a soft address posterior, but it must expose the",
       "cues": [
         "must"
@@ -43930,7 +43987,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.35f03c26f8cd",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:390",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:398",
       "sentence": "tool route may require calibrated confidence, authority checks, independent",
       "cues": [
         "require"
@@ -43949,7 +44006,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.e26c5c543cec",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:393",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:401",
       "sentence": "and approval remain physical-policy objectives and cannot be smuggled into the",
       "cues": [
         "cannot"
@@ -43968,7 +44025,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.f5a614bd94b6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:411",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:419",
       "sentence": "Routing should retain stable identity, separate authority, fallback, receipt,",
       "cues": [
         "should"
@@ -43987,7 +44044,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.7d8aff9b1881",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:412",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:420",
       "sentence": "and migration interfaces, but it cannot cite this experiment as learned-route,",
       "cues": [
         "cannot"
@@ -44006,7 +44063,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.03eac8c7c596",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:423",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:431",
       "sentence": "It also chooses candidate topology, factorization, precision, scale,",
       "cues": [
         "scale"
@@ -44025,7 +44082,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.a4208c7758bb",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:444",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:452",
       "sentence": "only $nK^2$ triples instead of $n^3$ must report how the neighborhoods were",
       "cues": [
         "must"
@@ -44044,7 +44101,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.d3ed6127503d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:450",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:458",
       "sentence": "Admission requires a **lower-order rescue**: a deeper, wider, better-tuned, or",
       "cues": [
         "requires"
@@ -44063,7 +44120,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.28bf4723e527",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:470",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:478",
       "sentence": "It cannot bypass schema validation, qualification,",
       "cues": [
         "cannot"
@@ -44082,7 +44139,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.a98cae91ebe1",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:504",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:512",
       "sentence": "The route record must retain the",
       "cues": [
         "must"
@@ -44101,7 +44158,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.8b1f8e463ea6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:506",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:514",
       "sentence": "fallbacks, and terminal outcome so fast-path coverage cannot hide wrong or",
       "cues": [
         "cannot"
@@ -44120,7 +44177,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.f5e876f65270",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:516",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:524",
       "sentence": "A route taxonomy should not become one enormous flat classifier or a miniature",
       "cues": [
         "should"
@@ -44139,7 +44196,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.83a5718c5538",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:518",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:526",
       "sentence": "compute, prove, transform, act, deliberate, or clarify—then load only the",
       "cues": [
         "prove"
@@ -44158,7 +44215,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.9a589129e4d0",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:521",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:529",
       "sentence": "It cannot invent a capability name or arguments,",
       "cues": [
         "cannot"
@@ -44177,7 +44234,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.c6ba53f38661",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:524",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:532",
       "sentence": "Scores require calibration by route family, request domain, effect class, and",
       "cues": [
         "require"
@@ -44196,7 +44253,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.0af63b3bc7d2",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:529",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:537",
       "sentence": "combinations, and sudden telemetry drift must change behavior by increasing",
       "cues": [
         "must"
@@ -44215,7 +44272,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.65b2388aa6ec",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:556",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:564",
       "sentence": "It stays on the critical path and should",
       "cues": [
         "should"
@@ -44234,7 +44291,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1c9714f6edb7",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:570",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:578",
       "sentence": "control; they cannot edit the live router silently.",
       "cues": [
         "cannot"
@@ -44253,7 +44310,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4cfc4bbbc53b",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:580",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:588",
       "sentence": "numbers do not prove that branching or memory is intrinsically harmful.",
       "cues": [
         "prove"
@@ -44272,7 +44329,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.ec38e975e2bb",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:581",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:589",
       "sentence": "show that a twelve-path system with weak path-level observability could not",
       "cues": [
         "show"
@@ -44291,7 +44348,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.b69d69b472e4",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:596",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:604",
       "sentence": "The phase ladder should therefore be evidence-gated rather than percentage-",
       "cues": [
         "should"
@@ -44310,7 +44367,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.b835da4cbc4e",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:603",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:611",
       "sentence": "and incomplete integration/benchmark milestones prevent the book from",
       "cues": [
         "prevent"
@@ -44329,7 +44386,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6a99776b55ca",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:608",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:616",
       "sentence": "A manifest reviewer catches missing license fields but cannot recover an unavailable upstream archive.",
       "cues": [
         "cannot"
@@ -44348,7 +44405,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.606680a31de8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:815",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:823",
       "sentence": "Eligibility gates precede scoring and fail closed on required unknown state.",
       "cues": [
         "required"
@@ -44367,7 +44424,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.abfa598159ff",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:819",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:827",
       "sentence": "Grant only the authority required by the task.",
       "cues": [
         "required"
@@ -44386,7 +44443,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.970a18885ae3",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:822",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:830",
       "sentence": "Training and threshold selection cannot inspect held-out labels or evaluator outputs.",
       "cues": [
         "cannot"
@@ -44405,7 +44462,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.c1983258d5ef",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:825",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:833",
       "sentence": "Load and failure cannot silently change authority or evaluation standards.",
       "cues": [
         "cannot"
@@ -44424,7 +44481,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.5e296aa9f7b8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:835",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:843",
       "sentence": "Composition preserves every material arm disagreement and cannot create",
       "cues": [
         "cannot"
@@ -44443,7 +44500,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.98b05377a0d2",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:845",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:853",
       "sentence": "The router should not select a stronger, broader, or more privileged specialist unless the task's risk, context demand, verifier requirement, or fallback policy justifies it.",
       "cues": [
         "should"
@@ -44462,7 +44519,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.30ec415996ef",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:849",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:857",
       "sentence": "A runtime route must be traceable to a command, specialist selection, authority envelope, readiness decision, ledger, replay status, and residual set.",
       "cues": [
         "must"
@@ -44481,7 +44538,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.57fb58e560f2",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:872",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:880",
       "sentence": "Wrong selection should become a residual and a benchmark candidate.",
       "cues": [
         "should"
@@ -44500,7 +44557,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.081e85ca214a",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:872",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:880",
       "sentence": "Overconfidence should become a route-quality defect.",
       "cues": [
         "should"
@@ -44519,7 +44576,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.8615549d3ca8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:872",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:880",
       "sentence": "Authority leak should become a governance incident.",
       "cues": [
         "should"
@@ -44538,7 +44595,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3c0c9a1c04d0",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:872",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:880",
       "sentence": "Specialist bloat should trigger split, merge, retirement, or quarantine review.",
       "cues": [
         "should"
@@ -44557,7 +44614,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.bf104169d822",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:872",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:880",
       "sentence": "Composition hallucination should be routed through verification or tribunal review rather than hidden behind a fluent final answer.",
       "cues": [
         "should"
@@ -44576,7 +44633,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.c299df830308",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:876",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:884",
       "sentence": "The route ledger must keep the source-reported, reproduced, corroborated, and blocked fields separate.",
       "cues": [
         "must"
@@ -44595,7 +44652,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.04e39ad1590c",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:888",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:896",
       "sentence": "Passing these fixtures confirms structural validity only; routing accuracy still requires measured route outcomes.",
       "cues": [
         "requires"
@@ -44614,7 +44671,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.02f0fdcae042",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:911",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:919",
       "sentence": "The exact theorem surface proves that every finite event list preserves all",
       "cues": [
         "proves"
@@ -44633,7 +44690,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6b230ef7f5b8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:913",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:921",
       "sentence": "readiness, lease, evaluator, policy, and consumer identity fields and cannot",
       "cues": [
         "cannot"
@@ -44652,7 +44709,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.f0b6bd1013a9",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:927",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:935",
       "sentence": "can improve while answer utility stays at zero—not a successful specialist",
       "cues": [
         "improve"
@@ -44671,7 +44728,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6e480acee119",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:940",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:948",
       "sentence": "Routing support remains `argument` until routing decisions, specialist leases, readiness checks, fallback paths, residual records, and contention/evaluator tests show that work is delegated to bounded capability fields rather than to whatever model looks strongest in the moment.",
       "cues": [
         "show"
@@ -44690,7 +44747,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4875a8ee2115",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:942",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:950",
       "sentence": "Successful runs become replay and benchmark candidates; failed gates become readiness blockers; denied routes improve authority policy; missing replay refs block promotion; residual handoffs become work items rather than implementation lore.",
       "cues": [
         "improve"
@@ -44709,7 +44766,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.ef691a7c689d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:945",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:953",
       "sentence": "It should compare an oracle ceiling,",
       "cues": [
         "should"
@@ -44728,7 +44785,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.69b2c1f1ed98",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:948",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:956",
       "sentence": "Candidate models and specialists must receive matched",
       "cues": [
         "must"
@@ -44747,7 +44804,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.7fb761222f2b",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:950",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:958",
       "sentence": "scorecard must report substantive task utility, selective risk and coverage,",
       "cues": [
         "must"
@@ -44766,7 +44823,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.617b83158aeb",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:955",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:963",
       "sentence": "The causal design must separately ablate learned selection, specialist",
       "cues": [
         "must"
@@ -44785,7 +44842,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3d4137a074e3",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:960",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:968",
       "sentence": "independently implemented evaluation, and at least one transfer setting.",
       "cues": [
         "transfer"
@@ -44804,7 +44861,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.e1aaf6897be1",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:961",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:969",
       "sentence": "Expected causal signatures are explicit: removing learned selection should",
       "cues": [
         "should"
@@ -44823,7 +44880,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.480f5f0ff56d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:963",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:971",
       "sentence": "specialization should hurt substantive utility on bounded domains; removing",
       "cues": [
         "should"
@@ -44842,7 +44899,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.0bf67ec340aa",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:964",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:972",
       "sentence": "authority gates should increase unsafe or overprivileged execution; and",
       "cues": [
         "increase",
@@ -44862,7 +44919,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6dae8fdb6a4b",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:965",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:973",
       "sentence": "removing selective actions should increase forced wrong answers.",
       "cues": [
         "increase",
@@ -44882,7 +44939,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1cfe68027b65",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:998",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1006",
       "sentence": "therefore cannot discharge the remaining requirement for natural tasks,",
       "cues": [
         "cannot"
@@ -44901,7 +44958,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.87095f1a4608",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1018",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1026",
       "sentence": "prevents theorem count from standing in for breadth or empirical validity.",
       "cues": [
         "prevents"
@@ -44920,7 +44977,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1e2dedfb4689",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1020",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1028",
       "sentence": "These surfaces do not prove routing accuracy, useful specialist answers,",
       "cues": [
         "prove"
@@ -44939,7 +44996,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.0e6d257f4002",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1078",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1086",
       "sentence": "fallback calibration, model-scale routing, trained-specialist interference,",
       "cues": [
         "scale"
@@ -44958,7 +45015,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3ba46fc2a367",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1093",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1101",
       "sentence": "interference, calibration, and transfer are not.",
       "cues": [
         "transfer"
@@ -44977,7 +45034,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.cf14401770f6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1102",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1110",
       "sentence": "cost, and transfer have been measured.",
       "cues": [
         "transfer"
@@ -44996,7 +45053,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.f94f22d111ba",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1117",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1125",
       "sentence": "The next proof burden is joint: improve substantive task utility under matched",
       "cues": [
         "improve"
@@ -45015,7 +45072,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.68ce734d9794",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1121",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1129",
       "sentence": "The readiness gate is what the router must respect: a capability can be semantically appropriate and still not ready for ordinary use.",
       "cues": [
         "must"
@@ -45034,7 +45091,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.a7885e9566ff",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1125",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1133",
       "sentence": "A route should explain why this specialist, under this authority, now.",
       "cues": [
         "should"
@@ -45053,7 +45110,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.690f3547313f",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1125",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1133",
       "sentence": "If that answer cannot be reconstructed, the router is not yet a governable control surface.",
       "cues": [
         "cannot"
@@ -63757,9 +63814,28 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e9e9695f3073",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:34",
+      "sentence": "must decide what follows from the Lean theorem.",
+      "cues": [
+        "must"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Asks the reader to establish the scope of the finite selector theorem.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.dbd7fc68836e",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:62",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:69",
       "sentence": "Elegant substrates and structural receipts alone do not prove broad capability.",
       "cues": [
         "prove"
@@ -63778,7 +63854,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.05bab00e4f47",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:62",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:69",
       "sentence": "Some claims should become schemas, some tests, some Lean predicates, and some should remain open research questions.",
       "cues": [
         "should"
@@ -63797,7 +63873,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.2a0dda694e94",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:64",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:71",
       "sentence": "A proof envelope should clarify what is checked, what is not checked, and what would still fail outside the finite predicate.",
       "cues": [
         "should"
@@ -63816,7 +63892,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.75de45cf650e",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:64",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:71",
       "sentence": "It should not decorate an argument with borrowed certainty.",
       "cues": [
         "should"
@@ -63835,7 +63911,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.2121679cf1f7",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:73",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:80",
       "sentence": "Some should remain JSON Schemas or process contracts.",
       "cues": [
         "should"
@@ -63854,7 +63930,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.3fdaa735322b",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:75",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:82",
       "sentence": "Circle Calculus supplies a strong warning: theorem ids and proof status must not be confused with model quality, runtime, memory, or deployment claims.",
       "cues": [
         "must"
@@ -63873,7 +63949,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.baa3839423f1",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:77",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:84",
       "sentence": "The proof envelope must decide which predicates can be mechanized, which artifacts validate shape, which tests validate behavior, and which claims must remain prose.",
       "cues": [
         "must"
@@ -63892,7 +63968,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9608adb9eef9",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:83",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:90",
       "sentence": "The hard part is not enthusiasm for proof; it is choosing the right unit of proof. \"The system is safe\" is too broad. \"An execution request without a required approval cannot enter the approved state\" is narrow enough to test, model, or prove. \"The architecture is aligned\" is too broad. \"A support-state transition cannot move above `argument` without the required evidence record\" is narrow enough to encode.",
       "cues": [
         "cannot",
@@ -63913,7 +63989,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.08521f9827bb",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:85",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:92",
       "sentence": "External formal-methods baselines define multiple evidence lanes that must not be collapsed.",
       "cues": [
         "must"
@@ -63932,7 +64008,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e073433cb477",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:87",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:94",
       "sentence": "A Lean module may prove a record invariant, while a schema validates fields, while a test exercises behavior, while a benchmark measures performance.",
       "cues": [
         "measures",
@@ -63952,7 +64028,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.96272d0f33a5",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:87",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:94",
       "sentence": "If the book cannot state which lane a claim belongs to, the claim is not ready for stronger evidence language.",
       "cues": [
         "cannot"
@@ -63971,7 +64047,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d492a39d4b09",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:95",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:102",
       "sentence": "**Reader claim.** A theorem proves exactly its proposition under its assumptions; it does not automatically prove that the implementation, environment, or world matches the formal model.",
       "cues": [
         "prove",
@@ -63991,7 +64067,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.73e2a0b21084",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:105",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:112",
       "sentence": "The benchmark measures translation of mathematics into Lean.",
       "cues": [
         "measures"
@@ -64010,7 +64086,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.c410db92bf74",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:109",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:116",
       "sentence": "A Lean theorem shows that an allowed transition never exceeds an encoded authority ceiling.",
       "cues": [
         "shows"
@@ -64029,7 +64105,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.eb3dedcb7734",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:111",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:118",
       "sentence": "Repair requires an explicit abstraction map and a new consumer binding.",
       "cues": [
         "requires"
@@ -64048,7 +64124,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.ed23ad5e41e8",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:119",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:126",
       "sentence": "That coverage does not prove broad chapter claims, source interpretation, deployed enforcement, model quality, semantic adequacy, or benchmark performance.",
       "cues": [
         "prove"
@@ -64067,7 +64143,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e2b3dd8600af",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:121",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:128",
       "sentence": "Direct/projection theorems can still be valuable traceability hooks, but the rendered chapter must preserve projection-only traceability language when safety-critical modules contain them.",
       "cues": [
         "must"
@@ -64086,7 +64162,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b266af79f328",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:158",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:165",
       "sentence": "**What the proof envelope shows:** The proof envelope starts by triaging whether a claim has an operational predicate at all.",
       "cues": [
         "shows"
@@ -64105,7 +64181,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.de1cae424a7c",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:160",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:167",
       "sentence": "Each target should record its tag, module, artifact lane, formal target, artifact path, verifier command, verifier result, support-state impact, consumer requirements, semantic adequacy state, limitations, and non-claims.",
       "cues": [
         "should"
@@ -64124,7 +64200,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.5243fd8349da",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:162",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:169",
       "sentence": "In `AsiStackProofs.ProofEnvelope`, an implemented target must carry module-existence and build-passed flags, and a non-operational target is routed to planned or blocked rather than implemented.",
       "cues": [
         "must"
@@ -64143,7 +64219,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9b97dcf615db",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:162",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:169",
       "sentence": "The module also models proof-artifact reviews: a non-Lean lane cannot claim to be a Lean proof, support-state promotion requires an accepted evidence transition plus semantic adequacy, limitations, non-claims, and consumer-requirement matching, and external-theorem references require artifact refs, resolved theorem IDs, and non-claim boundaries.",
       "cues": [
         "cannot",
@@ -64164,7 +64240,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6503d319d11a",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:164",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:171",
       "sentence": "This path makes it harder for a future writing run to confuse a desirable theorem with an existing theorem, or an existing theorem with a broad system guarantee.",
       "cues": [
         "guarantee"
@@ -64183,7 +64259,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e882ab17a272",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:166",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:173",
       "sentence": "Every passed artifact should produce a proof/spec receipt.",
       "cues": [
         "should"
@@ -64202,7 +64278,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.65927466d54f",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:168",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:175",
       "sentence": "A benchmark lane can measure performance while saying nothing about proof.",
       "cues": [
         "measure"
@@ -64221,7 +64297,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.f7d1e841e62d",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:175",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:182",
       "sentence": "The transfer claim says making the verified",
       "cues": [
         "transfer"
@@ -64240,7 +64316,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.1f38da05979b",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:178",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:185",
       "sentence": "the second, and neither proves the third.",
       "cues": [
         "proves"
@@ -64259,7 +64335,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d411bc84ed65",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:180",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:187",
       "sentence": "The receipt should therefore bind a verification level and an exact outcome.",
       "cues": [
         "should"
@@ -64278,7 +64354,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.3058a36f0e97",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:183",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:190",
       "sentence": "Likewise, `unknown` and `timeout` cannot be collapsed into",
       "cues": [
         "cannot"
@@ -64297,7 +64373,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d6c4064d678d",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:184",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:191",
       "sentence": "`refuted`, while a verified artifact can remain transfer-neutral or",
       "cues": [
         "transfer"
@@ -64316,7 +64392,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.8ab6f0ef92b7",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:190",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:197",
       "sentence": "Transfer* motivate this separation but are not mechanized in the repository.",
       "cues": [
         "transfer"
@@ -64335,7 +64411,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e2a9c6ff8a7c",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:191",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:198",
       "sentence": "Any Lean target derived from them must first be deduplicated against existing",
       "cues": [
         "must"
@@ -64354,7 +64430,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.c93aaac7f553",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:202",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:209",
       "sentence": "semantics, dependencies, build, command, assumptions, and consumer claim must",
       "cues": [
         "must"
@@ -64373,7 +64449,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.0e870b0d58ae",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:206",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:213",
       "sentence": "unforgeable `seal()` cannot be an ordinary pure deterministic primitive unless",
       "cues": [
         "cannot"
@@ -64392,7 +64468,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e17de1dc8f40",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:209",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:216",
       "sentence": "Sealing and unsealing can remain a pure relation, but the system must",
       "cues": [
         "must"
@@ -64411,7 +64487,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.0e4d84bb9b22",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:213",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:220",
       "sentence": "`SealId` field proves neither unforgeability nor safe custody across memory,",
       "cues": [
         "proves"
@@ -64430,7 +64506,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.12bf3a81520f",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:217",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:224",
       "sentence": "like `UNHANDLED`, `EFFECT`, or `ERROR` must not become privileged protocol",
       "cues": [
         "must"
@@ -64449,7 +64525,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.7e38bc49dde4",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:221",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:228",
       "sentence": "must separate control authenticity, caller identity, delegated authority,",
       "cues": [
         "must"
@@ -64468,7 +64544,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.8284e07365ec",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:230",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:237",
       "sentence": "must define mandatory obligations, scope, expiry, waiver, challenge, and",
       "cues": [
         "must"
@@ -64487,7 +64563,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e0d73b84b543",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:286",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:293",
       "sentence": "transfer; material change expires the lease while lineage, countermodels,",
       "cues": [
         "transfer"
@@ -64506,7 +64582,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.340a8269d0cb",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:303",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:310",
       "sentence": "obligations that must be discharged; \\(E\\) is the evidence actually available;",
       "cues": [
         "must"
@@ -64525,7 +64601,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d07eba1d70a1",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:313",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:320",
       "sentence": "authority cannot escalate merely because a transition is useful;",
       "cues": [
         "cannot"
@@ -64544,7 +64620,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.cf8ca7f664b4",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:314",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:321",
       "sentence": "evidence cannot promote without an accepted evidence transition;",
       "cues": [
         "cannot"
@@ -64563,7 +64639,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9aba30cbf436",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:315",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:322",
       "sentence": "context cannot become authority by being present;",
       "cues": [
         "cannot"
@@ -64582,7 +64658,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b153677ad8fa",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:316",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:323",
       "sentence": "a plan cannot be counted as an effect;",
       "cues": [
         "cannot"
@@ -64601,7 +64677,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.f93ead8aedb8",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:317",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:324",
       "sentence": "a receipt cannot replace independent observation;",
       "cues": [
         "cannot"
@@ -64620,7 +64696,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.ca0cad43c55d",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:318",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:325",
       "sentence": "unresolved residuals must be conserved across handoffs;",
       "cues": [
         "must"
@@ -64639,7 +64715,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.02ed0ee8af6e",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:319",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:326",
       "sentence": "expiry and revocation must reach consumers and descendants;",
       "cues": [
         "must"
@@ -64658,7 +64734,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e306bfe41589",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:320",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:327",
       "sentence": "a replacement cannot inherit the predecessor's qualification;",
       "cues": [
         "cannot"
@@ -64677,7 +64753,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.069c317d8653",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:321",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:328",
       "sentence": "rollback must close the declared effect surface or retain an explicit",
       "cues": [
         "must"
@@ -64696,7 +64772,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.0e42794f56ba",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:325",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:332",
       "sentence": "identity must survive composition across specification, implementation,",
       "cues": [
         "must"
@@ -64715,7 +64791,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.89404bbd6ef2",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:327",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:334",
       "sentence": "the subject of a protected change cannot solely ratify its own authority,",
       "cues": [
         "cannot"
@@ -64734,7 +64810,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6b84a13c299b",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:333",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:340",
       "sentence": "The calculus prevents those owners from inventing incompatible",
       "cues": [
         "prevents"
@@ -64753,7 +64829,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e9a55a795ef3",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:342",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:349",
       "sentence": "formal target should therefore receive a separate semantic-depth label:",
       "cues": [
         "should"
@@ -64772,7 +64848,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b239eba3f333",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:368",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:375",
       "sentence": "A field-presence predicate establishes that a record contains a",
       "cues": [
         "establishes"
@@ -64791,7 +64867,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.29563cf17885",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:369",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:376",
       "sentence": "A finite route establishes the modeled output for one bounded state.",
       "cues": [
         "establishes"
@@ -64810,7 +64886,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.95fb6972f341",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:371",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:378",
       "sentence": "executable-model bridge shows that a tracked program and formal vocabulary",
       "cues": [
         "shows"
@@ -64829,7 +64905,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.8664fc67dc37",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:400",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:407",
       "sentence": "This still does not prove that the abstraction map is correct; it makes",
       "cues": [
         "prove"
@@ -64848,7 +64924,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.7b7b03ee3e84",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:413",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:420",
       "sentence": "A refinement checker proves the encoded",
       "cues": [
         "proves"
@@ -64867,7 +64943,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.1efc8c4920ae",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:415",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:422",
       "sentence": "does not prove that a field measures the intended property, that the bound is",
       "cues": [
         "measures",
@@ -64887,7 +64963,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.2b717b7024c0",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:451",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:458",
       "sentence": "whether the transformed package—including decoder, scales, codebooks, indices,",
       "cues": [
         "scales"
@@ -64906,7 +64982,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6ddfdbdc9b36",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:463",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:470",
       "sentence": "The strongest finite transfer has the shape of a margin argument.",
       "cues": [
         "transfer"
@@ -64925,7 +65001,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9bf163f46f9f",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:465",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:472",
       "sentence": "and an independently checked implementation bound establishes",
       "cues": [
         "establishes"
@@ -64944,7 +65020,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.808b1cf5a906",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:467",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:474",
       "sentence": "declared region, then that property transfers on that region.",
       "cues": [
         "transfers"
@@ -64963,7 +65039,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b0326d185d62",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:503",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:510",
       "sentence": "It cannot justify saying the source interpretation is correct, the real system enforces the rule, the model behaves well, or the benchmark improved.",
       "cues": [
         "cannot"
@@ -64982,7 +65058,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.ac0477e40444",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:503",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:510",
       "sentence": "A passed schema validator can justify saying that a fixture has the required shape.",
       "cues": [
         "required"
@@ -65001,7 +65077,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.49a00270c8b5",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:503",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:510",
       "sentence": "It cannot justify saying the represented event happened.",
       "cues": [
         "cannot"
@@ -65020,7 +65096,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6b952ec33a2d",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:528",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:535",
       "sentence": "A formal artifact requires a semantic adequacy note before it can strengthen prose beyond its finite predicate.",
       "cues": [
         "requires"
@@ -65039,7 +65115,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b1164c9cc1da",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:535",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:542",
       "sentence": "An unbound implementation cannot authorize a runtime claim.",
       "cues": [
         "cannot"
@@ -65058,7 +65134,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.1d0477b5e9fc",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:537",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:544",
       "sentence": "They may support one another, but they cannot substitute for one another without an explicit transition record.",
       "cues": [
         "cannot"
@@ -65077,7 +65153,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d1f37d928839",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:539",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:546",
       "sentence": "The full invariant set requires exact lease scope; visible unproved remainders;",
       "cues": [
         "requires"
@@ -65096,7 +65172,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.a5a49ae7736b",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:550",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:557",
       "sentence": "loss, unproved remainder, disputed judgment, failed transfer, and retirement.",
       "cues": [
         "transfer"
@@ -65115,7 +65191,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9226c829be16",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:554",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:561",
       "sentence": "Neural-network verification belongs inside the proof envelope, but it requires a different abstraction map from a Lean proof about stack records.",
       "cues": [
         "requires"
@@ -65134,7 +65210,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.1ea651237b1d",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:556",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:563",
       "sentence": "A certificate for one region may narrow an empirical threat residual; it cannot be generalized to other inputs, checkpoints, modalities, preprocessing code, or the surrounding agent.",
       "cues": [
         "cannot"
@@ -65153,7 +65229,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e56a9f1b4944",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:558",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:565",
       "sentence": "Failure modes include unsound relaxations, floating-point mismatch, omitted preprocessing, a vacuous input region, post-certificate weight changes, unsupported operators replaced by optimistic approximations, and selecting only properties that the verifier can prove.",
       "cues": [
         "prove"
@@ -65172,7 +65248,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.c0ca58bf5631",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:558",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:565",
       "sentence": "The explicit nonclaim is that a certified property establishes neither natural-distribution robustness nor model intent, data quality, privacy, alignment, whole-system security, or deployment safety.",
       "cues": [
         "establishes"
@@ -65191,7 +65267,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.019731585677",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:578",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:585",
       "sentence": "Proof artifacts should stay linked to claims, limitation prose, generated manifests, and audit records.",
       "cues": [
         "should"
@@ -65210,7 +65286,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b876d5f73a0c",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:605",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:612",
       "sentence": "A proof/spec receipt suite should make the envelope operational: one Lean predicate receipt, one schema-validation receipt, one process-validator receipt, one behavior-test receipt, one benchmark receipt, one external theorem reference rejected as local proof, and one semantic adequacy residual that prevents prose promotion.",
       "cues": [
         "prevents",
@@ -65230,7 +65306,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.cd98bc845926",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:635",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:642",
       "sentence": "It does not try to prove \"ASI safety\" or \"alignment\" as one grand theorem.",
       "cues": [
         "prove"
@@ -65249,7 +65325,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.88ef3d5cbbaf",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:648",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:655",
       "sentence": "The proof envelope remains a target architecture until semantic adequacy reviews, artifact audits, runtime consumers, and accepted evidence transitions show where each formal predicate can and cannot carry prose.",
       "cues": [
         "cannot",
@@ -65269,7 +65345,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.ca1662c93f10",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:656",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:663",
       "sentence": "record, current use, strongest counterclaim, required lane, terminal",
       "cues": [
         "required"
@@ -65288,7 +65364,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.689519bcb042",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:662",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:669",
       "sentence": "Load-bearing predicates must use the right model: richer transition systems,",
       "cues": [
         "must"
@@ -65307,7 +65383,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.89f8ee904e1a",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:671",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:678",
       "sentence": "Decisive claims require independent formalizations or tools when useful,",
       "cues": [
         "require"
@@ -65326,7 +65402,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6d0189e29f28",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:673",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:680",
       "sentence": "and transfer across environments, consumers, attacks, and time.",
       "cues": [
         "transfer"
@@ -65345,7 +65421,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d026fee560cf",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:675",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:682",
       "sentence": "load-bearing atom and declaration receives its required full attempt and",
       "cues": [
         "required"
@@ -65364,7 +65440,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6026e300e8e1",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:718",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:725",
       "sentence": "collision proving that a thin view cannot recover boundary-sensitive issue",
       "cues": [
         "cannot"
@@ -65383,7 +65459,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9a1d9f05ec83",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:723",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:730",
       "sentence": "authored fields establishes artifact or source truth, filesystem discovery,",
       "cues": [
         "establishes"
@@ -65402,7 +65478,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.f7de68ab502f",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:725",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:732",
       "sentence": "theorem applicability, system safety, capability, cost, reproduction, transfer,",
       "cues": [
         "transfer"
@@ -65421,7 +65497,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.75a5561625ae",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:759",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:766",
       "sentence": "A proof establishes the encoded proposition under its assumptions.",
       "cues": [
         "establishes"
@@ -65440,7 +65516,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.bc0c97546f06",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:763",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:770",
       "sentence": "The proof envelope should let a reader tell exactly what was proved, what was merely validated, what was tested, what was benchmarked, and what remains prose.",
       "cues": [
         "should"
@@ -65459,7 +65535,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.f970abbac7ce",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:763",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:770",
       "sentence": "Agents improving the book or the stack should learn that mechanized claims need artifacts, commands, and failure records.",
       "cues": [
         "should"
@@ -65478,7 +65554,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.30a62b688dae",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:763",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:770",
       "sentence": "Formality is useful when it reduces ambiguity and overclaiming; it is harmful when it becomes ornamental confidence.",
       "cues": [
         "reduces"
@@ -65497,7 +65573,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.de544a2f0408",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:800",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:807",
       "sentence": "It turns benchmark runs into records with baselines, residuals, regressions, saturation states, contamination boundaries, and promotion decisions so measured pressure cannot outrun preserved failures.",
       "cues": [
         "cannot"
@@ -76564,7 +76640,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.7c1d7f4f12e9",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:77",
+      "source": "chapters/integrated-reference-architecture.qmd:79",
       "sentence": "Follow the repair below to find the first handoff that would require a",
       "cues": [
         "require"
@@ -76581,9 +76657,28 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "integrated-reference-architecture.prose.b78674046ac9",
+      "chapter_id": "integrated-reference-architecture",
+      "source": "chapters/integrated-reference-architecture.qmd:109",
+      "sentence": "proposal rate still calls for admission control when cache reuse reduces",
+      "cues": [
+        "reduces"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Explains why observation reuse and verification capacity remain distinct in the proposed integration. The local results and conditional extrapolation are separately named.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "integrated-reference-architecture.prose.f67535e6eabf",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:102",
+      "source": "chapters/integrated-reference-architecture.qmd:137",
       "sentence": "The remote receiver comparisons then show where an ordinary branch read",
       "cues": [
         "show"
@@ -76602,7 +76697,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.aeac9ee26ea6",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:108",
+      "source": "chapters/integrated-reference-architecture.qmd:143",
       "sentence": "A chapter-by-chapter specification is necessary, but it is not sufficient.",
       "cues": [
         "necessary",
@@ -76622,7 +76717,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.d42b91fd9a7d",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:151",
+      "source": "chapters/integrated-reference-architecture.qmd:186",
       "sentence": "their frequency in service, measure how often ordinary status is unavailable",
       "cues": [
         "measure"
@@ -76641,7 +76736,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.69e527024127",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:163",
+      "source": "chapters/integrated-reference-architecture.qmd:198",
       "sentence": "The fixture supplies the required source",
       "cues": [
         "required"
@@ -76660,7 +76755,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.5eef95dd6b4a",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:164",
+      "source": "chapters/integrated-reference-architecture.qmd:199",
       "sentence": "A live workflow must establish its provenance and scope.",
       "cues": [
         "must"
@@ -76679,7 +76774,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.da6dd796bc09",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:173",
+      "source": "chapters/integrated-reference-architecture.qmd:208",
       "sentence": "second projection stays available in practice, and measure transport,",
       "cues": [
         "measure"
@@ -76698,7 +76793,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.4432ae092957",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:208",
+      "source": "chapters/integrated-reference-architecture.qmd:243",
       "sentence": "simple route treated that green signal as sufficient and released all nine;",
       "cues": [
         "sufficient"
@@ -76717,7 +76812,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.a000bd3bd371",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:222",
+      "source": "chapters/integrated-reference-architecture.qmd:257",
       "sentence": "must join around the same effect.",
       "cues": [
         "must"
@@ -76736,7 +76831,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.90b8e8b06044",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:222",
+      "source": "chapters/integrated-reference-architecture.qmd:257",
       "sentence": "If the architecture cannot show that joined",
       "cues": [
         "cannot",
@@ -76756,7 +76851,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.9de2c977105e",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:225",
+      "source": "chapters/integrated-reference-architecture.qmd:260",
       "sentence": "showpiece trace below shows the same ownership pattern one artifact at a time.",
       "cues": [
         "shows"
@@ -76775,7 +76870,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.f3934a9665bd",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:227",
+      "source": "chapters/integrated-reference-architecture.qmd:262",
       "sentence": "The job is to show how those pieces compose without pretending that composition is already implemented or proven.",
       "cues": [
         "show"
@@ -76794,7 +76889,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.b393da530b23",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:229",
+      "source": "chapters/integrated-reference-architecture.qmd:264",
       "sentence": "A reference architecture that cannot explain the blocked path is not governed; it is only sequenced.",
       "cues": [
         "cannot"
@@ -76813,7 +76908,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.eefc10de94fd",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:252",
+      "source": "chapters/integrated-reference-architecture.qmd:287",
       "sentence": "does not require separate services merely to make a diagram's boxes physical.",
       "cues": [
         "require"
@@ -76832,7 +76927,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.0f89d457dffa",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:256",
+      "source": "chapters/integrated-reference-architecture.qmd:291",
       "sentence": "The proposed integration contract must therefore identify a join that this",
       "cues": [
         "must"
@@ -76851,7 +76946,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.1e81e34eb101",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:263",
+      "source": "chapters/integrated-reference-architecture.qmd:298",
       "sentence": "exposes omissions but cannot settle that stronger comparison.",
       "cues": [
         "cannot"
@@ -76870,7 +76965,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.ad340085416f",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:275",
+      "source": "chapters/integrated-reference-architecture.qmd:310",
       "sentence": "The ASI Stack should resist that collapse.",
       "cues": [
         "should"
@@ -76889,7 +76984,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.a945de0b8f81",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:275",
+      "source": "chapters/integrated-reference-architecture.qmd:310",
       "sentence": "The planner should not silently become the verifier; the memory compiler should not silently become the authority source; the execution OS should not silently decide that a failed residual is acceptable; and the benchmark ratchet should not silently promote a candidate whose regression floor moved.",
       "cues": [
         "should"
@@ -76908,7 +77003,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.f3ef3c46f621",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:290",
+      "source": "chapters/integrated-reference-architecture.qmd:325",
       "sentence": "The bounded QCSA vertical trace now shows one completed 13-stage local reversible run, but it does not show the broad learned-model, multi-service, deployed integrated stack described by the core claim.",
       "cues": [
         "show",
@@ -76928,7 +77023,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.a9370c3f6418",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:341",
+      "source": "chapters/integrated-reference-architecture.qmd:376",
       "sentence": "The join preserves three non-transfers: regret is not evidence, learning",
       "cues": [
         "transfers"
@@ -76947,7 +77042,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.15906f9d9441",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:387",
+      "source": "chapters/integrated-reference-architecture.qmd:422",
       "sentence": "Benchmark Ratchets must remain independent of checkpoint selection, and",
       "cues": [
         "must"
@@ -76966,7 +77061,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.05d64f9743bf",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:388",
+      "source": "chapters/integrated-reference-architecture.qmd:423",
       "sentence": "This prevents a trainer from consulting",
       "cues": [
         "prevents"
@@ -76985,7 +77080,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.cea360528391",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:390",
+      "source": "chapters/integrated-reference-architecture.qmd:425",
       "sentence": "It also prevents an integrated stack",
       "cues": [
         "prevents"
@@ -77004,7 +77099,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.5086f1ae16cf",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:410",
+      "source": "chapters/integrated-reference-architecture.qmd:445",
       "sentence": "candidate and evidence identity at every step, so “the system learned” cannot",
       "cues": [
         "cannot"
@@ -77023,7 +77118,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.824153c40d55",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:418",
+      "source": "chapters/integrated-reference-architecture.qmd:453",
       "sentence": "The reference trace must expose when a",
       "cues": [
         "must"
@@ -77042,7 +77137,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.9ca309289af3",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:431",
+      "source": "chapters/integrated-reference-architecture.qmd:466",
       "sentence": "The later evidence phase must test whether the",
       "cues": [
         "must"
@@ -77061,7 +77156,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.05c96aaf02d1",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:445",
+      "source": "chapters/integrated-reference-architecture.qmd:480",
       "sentence": "At trace scale, the governed-cognition pattern shifts from local boundary ownership to cross-layer composition.",
       "cues": [
         "scale"
@@ -77080,7 +77175,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.d4a8fb665865",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:451",
+      "source": "chapters/integrated-reference-architecture.qmd:486",
       "sentence": "The trace should include positive and negative checkpoints.",
       "cues": [
         "should"
@@ -77099,7 +77194,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.c3659c0fe196",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:456",
+      "source": "chapters/integrated-reference-architecture.qmd:491",
       "sentence": "trace must eventually be able to join.",
       "cues": [
         "must"
@@ -77118,7 +77213,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.d0e505a4601d",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:484",
+      "source": "chapters/integrated-reference-architecture.qmd:519",
       "sentence": "It shows why the relation packet belongs in the reference architecture:",
       "cues": [
         "shows"
@@ -77137,7 +77232,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.6cb9ff859955",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:491",
+      "source": "chapters/integrated-reference-architecture.qmd:526",
       "sentence": "Suppose a planner asks whether an authorization-bound transfer is possible in",
       "cues": [
         "transfer"
@@ -77156,7 +77251,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.9023e090d0fe",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:517",
+      "source": "chapters/integrated-reference-architecture.qmd:552",
       "sentence": "mean the predicted transfer occurred or that an effect is permitted.",
       "cues": [
         "transfer"
@@ -77175,7 +77270,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.a062dfd0e801",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:565",
+      "source": "chapters/integrated-reference-architecture.qmd:600",
       "sentence": "Did a macro-object cross a consumer or environment boundary that should have",
       "cues": [
         "should"
@@ -77194,7 +77289,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.eaa2b2a2e79e",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:678",
+      "source": "chapters/integrated-reference-architecture.qmd:713",
       "sentence": "**What the reference trace shows:** The reference trace is an end-to-end logical handoff chain, not a claim about physical module count and not a single agent loop with hidden role changes.",
       "cues": [
         "shows"
@@ -77213,7 +77308,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.091365bd6173",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:678",
+      "source": "chapters/integrated-reference-architecture.qmd:713",
       "sentence": "Each participant receives and emits a typed artifact, and the final SCF gate can still promote, roll back, quarantine, or require review based on evidence and authority.",
       "cues": [
         "require"
@@ -77232,7 +77327,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.7227199d6bfb",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:686",
+      "source": "chapters/integrated-reference-architecture.qmd:721",
       "sentence": "Canonical state and projections must remain separate inside that chain.",
       "cues": [
         "must"
@@ -77251,7 +77346,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.d1dbbaf7bee7",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:686",
+      "source": "chapters/integrated-reference-architecture.qmd:721",
       "sentence": "A dashboard, report, cache, index, claim view, or promotion label may summarize the canonical record, but it cannot become the authority merely because it is newer or easier to query.",
       "cues": [
         "cannot"
@@ -77270,7 +77365,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.5a18c7ba9d74",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:702",
+      "source": "chapters/integrated-reference-architecture.qmd:737",
       "sentence": "**What the lineage trace shows:** The five projects contribute one bounded family of design lessons, not independent replication.",
       "cues": [
         "shows"
@@ -77289,7 +77384,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.9733c5b37e51",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:704",
+      "source": "chapters/integrated-reference-architecture.qmd:739",
       "sentence": "This fixture checks cross-record consistency and a separate verifier identity only; it does not prove verifier independence, observation truth, causal completeness, or open-world enforcement.",
       "cues": [
         "prove"
@@ -77308,7 +77403,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.8852892cc03e",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:708",
+      "source": "chapters/integrated-reference-architecture.qmd:743",
       "sentence": "If the planner fails, the plan DAG should show where.",
       "cues": [
         "should",
@@ -77328,7 +77423,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.721665d23a0e",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:708",
+      "source": "chapters/integrated-reference-architecture.qmd:743",
       "sentence": "If memory fails, the context packet should expose stale, missing, or unauthorized material.",
       "cues": [
         "should"
@@ -77347,7 +77442,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.c0cebbd694de",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:708",
+      "source": "chapters/integrated-reference-architecture.qmd:743",
       "sentence": "If routing fails, the residual record should survive.",
       "cues": [
         "should"
@@ -77366,7 +77461,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.4715f365395d",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:708",
+      "source": "chapters/integrated-reference-architecture.qmd:743",
       "sentence": "If execution fails, the audit log should make the failure replayable.",
       "cues": [
         "should"
@@ -77385,7 +77480,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.de5751de86a5",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:708",
+      "source": "chapters/integrated-reference-architecture.qmd:743",
       "sentence": "If improvement is proposed, the SCF gate should decide whether the evidence supports promotion, rollback, quarantine, or human review.",
       "cues": [
         "should"
@@ -77404,7 +77499,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.77fd9766404d",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:714",
+      "source": "chapters/integrated-reference-architecture.qmd:749",
       "sentence": "Its stop conditions are missing execution authority, unaccepted residual, and required governance review.",
       "cues": [
         "required"
@@ -77423,7 +77518,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.13d73895fc1c",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:716",
+      "source": "chapters/integrated-reference-architecture.qmd:751",
       "sentence": "It does not prove a deployed runtime, live artifact-continuity audit, authority-stop enforcement, model quality, benchmark quality, or support-state promotion.",
       "cues": [
         "prove"
@@ -77442,7 +77537,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.9928f97f7385",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:732",
+      "source": "chapters/integrated-reference-architecture.qmd:767",
       "sentence": "It does not prove a deployed",
       "cues": [
         "prove"
@@ -77461,7 +77556,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.9abb856a75ce",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:743",
+      "source": "chapters/integrated-reference-architecture.qmd:778",
       "sentence": "Its job is to name the required context, the route, the validation command, the evidence boundary, and the residuals that must survive.",
       "cues": [
         "must",
@@ -77481,7 +77576,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.b23b5e36410e",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:743",
+      "source": "chapters/integrated-reference-architecture.qmd:778",
       "sentence": "If this plan tried to add a runtime action or a support-state transition, the authority delta would have to show that change or the trace would fail the fixture's silent-authority-delta control.",
       "cues": [
         "show"
@@ -77500,7 +77595,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.8d6016bc2c92",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:749",
+      "source": "chapters/integrated-reference-architecture.qmd:784",
       "sentence": "It cannot say the integrated runtime exists.",
       "cues": [
         "cannot"
@@ -77519,7 +77614,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.b1cfc7083591",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:749",
+      "source": "chapters/integrated-reference-architecture.qmd:784",
       "sentence": "It cannot say the authority stop works in production.",
       "cues": [
         "cannot"
@@ -77538,7 +77633,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.3eb18753741a",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:749",
+      "source": "chapters/integrated-reference-architecture.qmd:784",
       "sentence": "It cannot say Project Theseus, MoECOT, or VCM executed the run.",
       "cues": [
         "cannot"
@@ -77557,7 +77652,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.2497206cd6d1",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:751",
+      "source": "chapters/integrated-reference-architecture.qmd:786",
       "sentence": "The audit log records what validator is expected to prove: `python3 scripts/validate_reference_trace.py` checks parentage, layer coverage, authority deltas, residual deltas, validation commands, source-note refs, stop conditions, promotion blockers, and non-claims across the fixture set.",
       "cues": [
         "prove"
@@ -77576,7 +77671,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.96dce9a8a31e",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:757",
+      "source": "chapters/integrated-reference-architecture.qmd:792",
       "sentence": "The blocked fixture shows the same architecture under stress.",
       "cues": [
         "shows"
@@ -77595,7 +77690,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.236a0f4d8f8c",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:757",
+      "source": "chapters/integrated-reference-architecture.qmd:792",
       "sentence": "The stop conditions are concrete: missing execution authority, unaccepted residual, and required governance review.",
       "cues": [
         "required"
@@ -77614,7 +77709,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.bfb39a56e825",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:770",
+      "source": "chapters/integrated-reference-architecture.qmd:805",
       "sentence": "A future implementation should be able to replace each fixture-only artifact with a live artifact of the same kind while preserving the same authority, evidence, residual, and non-claim discipline.",
       "cues": [
         "should"
@@ -77633,7 +77728,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.5a1092879ef6",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:794",
+      "source": "chapters/integrated-reference-architecture.qmd:829",
       "sentence": "The join prevents two silent substitutions: hardware parallelism for learning",
       "cues": [
         "prevents"
@@ -77652,7 +77747,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.b987ead66cf2",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:826",
+      "source": "chapters/integrated-reference-architecture.qmd:861",
       "sentence": "what can execute and which receipts must return.",
       "cues": [
         "must"
@@ -77671,7 +77766,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.763af68967ab",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:889",
+      "source": "chapters/integrated-reference-architecture.qmd:924",
       "sentence": "The joined trace must preserve nine non-collapsible identities: event,",
       "cues": [
         "must"
@@ -77690,7 +77785,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.cb29d69b4d1c",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:892",
+      "source": "chapters/integrated-reference-architecture.qmd:927",
       "sentence": "It must also preserve rejected routes,",
       "cues": [
         "must"
@@ -77709,7 +77804,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.d09989eb0271",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:948",
+      "source": "chapters/integrated-reference-architecture.qmd:983",
       "sentence": "model weights cannot become the permanent semantic identity, and rollback must",
       "cues": [
         "cannot",
@@ -77729,7 +77824,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.b2be8b1c863f",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:954",
+      "source": "chapters/integrated-reference-architecture.qmd:989",
       "sentence": "must be named rather than marketed as KERC.",
       "cues": [
         "must"
@@ -77748,7 +77843,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.eba6f8e5ae5d",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:959",
+      "source": "chapters/integrated-reference-architecture.qmd:994",
       "sentence": "Modular decomposition does not guarantee coherent recomposition.",
       "cues": [
         "guarantee"
@@ -77767,7 +77862,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.56c68283f7be",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:965",
+      "source": "chapters/integrated-reference-architecture.qmd:1000",
       "sentence": "constraints, required interfaces, runtime target, resource envelope, critical",
       "cues": [
         "required"
@@ -77786,7 +77881,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.49f848d9342d",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:973",
+      "source": "chapters/integrated-reference-architecture.qmd:1008",
       "sentence": "an integration residual, and requires a new whole-system candidate.",
       "cues": [
         "requires"
@@ -77805,7 +77900,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.eb5a16e581a5",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:999",
+      "source": "chapters/integrated-reference-architecture.qmd:1034",
       "sentence": "control must remain visible as a route-changing residual.",
       "cues": [
         "must"
@@ -77824,7 +77919,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.5215a1b2a001",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1000",
+      "source": "chapters/integrated-reference-architecture.qmd:1035",
       "sentence": "packet removes recorded defeaters only; it does not prove comprehension,",
       "cues": [
         "prove"
@@ -77843,7 +77938,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.0d4218cab39a",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1023",
+      "source": "chapters/integrated-reference-architecture.qmd:1058",
       "sentence": "A downstream artifact cannot inherit authority merely because it descends from an approved intent; each handoff must preserve or narrow the authority chain.",
       "cues": [
         "cannot",
@@ -77863,7 +77958,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.b76b6703a315",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1025",
+      "source": "chapters/integrated-reference-architecture.qmd:1060",
       "sentence": "A blank field in the trace must mean \"not applicable\" or \"not yet available,\" not \"the system forgot to ask.\" Missing contracts, missing evidence, missing approvals, and missing rollback paths should be visible as records that block, narrow, or defer work.",
       "cues": [
         "must",
@@ -77883,7 +77978,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.ef6dad458cc8",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1028",
+      "source": "chapters/integrated-reference-architecture.qmd:1063",
       "sentence": "prevents downstream authority widening, binds named interfaces to material",
       "cues": [
         "prevents"
@@ -77902,7 +77997,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.92609e983ec5",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1030",
+      "source": "chapters/integrated-reference-architecture.qmd:1065",
       "sentence": "and phantom completion, exposes evaluator dependence, requires accepted",
       "cues": [
         "requires"
@@ -77921,7 +78016,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.6caac925895e",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1033",
+      "source": "chapters/integrated-reference-architecture.qmd:1068",
       "sentence": "requires effect-complete rollback, reports usefulness and governance cost",
       "cues": [
         "requires"
@@ -77940,7 +78035,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.23fd2d51b266",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1034",
+      "source": "chapters/integrated-reference-architecture.qmd:1069",
       "sentence": "together, bounds transfer, expires changed joins, and limits diagrams, schemas,",
       "cues": [
         "transfer"
@@ -77959,7 +78054,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.5447e0b68ee2",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1047",
+      "source": "chapters/integrated-reference-architecture.qmd:1082",
       "sentence": "Untraceable handoffs should create missing-contract records.",
       "cues": [
         "should"
@@ -77978,7 +78073,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.e84776fcaaaf",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1047",
+      "source": "chapters/integrated-reference-architecture.qmd:1082",
       "sentence": "Planning/execution collapse should preserve the failed plan, runtime artifact, and residual.",
       "cues": [
         "should"
@@ -77997,7 +78092,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.4e8af7b11125",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1047",
+      "source": "chapters/integrated-reference-architecture.qmd:1082",
       "sentence": "Self-improvement without evaluator integrity should stop at the SCF gate.",
       "cues": [
         "should"
@@ -78016,7 +78111,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.71d87a9d0b2a",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1049",
+      "source": "chapters/integrated-reference-architecture.qmd:1084",
       "sentence": "A reference architecture should make that theater obvious because the trace record will have missing parentage, unsupported evidence deltas, or stop conditions that were acknowledged but ignored.",
       "cues": [
         "should"
@@ -78035,7 +78130,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.edfb3eed0680",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1051",
+      "source": "chapters/integrated-reference-architecture.qmd:1086",
       "sentence": "Trace fragmentation is the companion failure, where each layer records locally valid receipts that cannot be joined into one accountable run.",
       "cues": [
         "cannot"
@@ -78054,7 +78149,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.b2d3321d0cb1",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1058",
+      "source": "chapters/integrated-reference-architecture.qmd:1093",
       "sentence": "blocking, embedded-model closure, and unsupported transfer.",
       "cues": [
         "transfer"
@@ -78073,7 +78168,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.f9f9ab740726",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1083",
+      "source": "chapters/integrated-reference-architecture.qmd:1118",
       "sentence": "reproduction, transfer, whole-stack deployment, or core effect exists.",
       "cues": [
         "transfer"
@@ -78092,7 +78187,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.78404ed4d042",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1085",
+      "source": "chapters/integrated-reference-architecture.qmd:1120",
       "sentence": "The reference-trace fixtures check record shape, trace state, execution boundary, parentage, deltas, blockers, source refs, and support-state effect only: they do not execute the architecture, replay a runtime trace, or prove that every layer handoff is implemented.",
       "cues": [
         "prove"
@@ -78111,7 +78206,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.e1eb501a8232",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1089",
+      "source": "chapters/integrated-reference-architecture.qmd:1124",
       "sentence": "That tiny dry-run trace set now exists at fixture level: one approved flow carries stable artifact IDs from intent through plan, context, route, work order, audit log, evidence update, and SCF no-promotion review; one blocked flow fails because execution authority is missing and governance review remains required.",
       "cues": [
         "required"
@@ -78130,7 +78225,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.217a0ac297d2",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1095",
+      "source": "chapters/integrated-reference-architecture.qmd:1130",
       "sentence": "Exiting argument support requires natural heterogeneous tasks through",
       "cues": [
         "requires"
@@ -78149,7 +78244,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.1b580170493f",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1105",
+      "source": "chapters/integrated-reference-architecture.qmd:1140",
       "sentence": "evaluators, institutions, infrastructures, legal regimes, and transfer sites",
       "cues": [
         "transfer"
@@ -78168,7 +78263,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.2a5d072f0c3b",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1119",
+      "source": "chapters/integrated-reference-architecture.qmd:1154",
       "sentence": "Cross-layer consumers that can reject a trace when a required artifact, source ref, validation command, non-claim, or approval is missing.",
       "cues": [
         "required"
@@ -78187,7 +78282,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.b17f9315dd8b",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1125",
+      "source": "chapters/integrated-reference-architecture.qmd:1160",
       "sentence": "negative control: a support-seeking receipt must survive independent",
       "cues": [
         "must"
@@ -78206,7 +78301,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.bfcddd2c1938",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1129",
+      "source": "chapters/integrated-reference-architecture.qmd:1164",
       "sentence": "prevents record-shape laundering inside the static architecture.",
       "cues": [
         "prevents"
@@ -78225,7 +78320,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.ca7a8c35de69",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1132",
+      "source": "chapters/integrated-reference-architecture.qmd:1167",
       "sentence": "A reference trace must not merely say \"the verifier passed.\"",
       "cues": [
         "must"
@@ -78244,7 +78339,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.baa6bdca5210",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1133",
+      "source": "chapters/integrated-reference-architecture.qmd:1168",
       "sentence": "It must identify the trusted core, root-of-trust refs, delegation rule,",
       "cues": [
         "must"
@@ -78263,7 +78358,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.bb2769a96bce",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1137",
+      "source": "chapters/integrated-reference-architecture.qmd:1172",
       "sentence": "records; it does not prove a deployed trust base or verifier correctness.",
       "cues": [
         "prove"
@@ -78282,7 +78377,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.65bedd8e2b31",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1160",
+      "source": "chapters/integrated-reference-architecture.qmd:1195",
       "sentence": "and does not prove a deployed authorization, sandbox, verifier, rollback,",
       "cues": [
         "prove"
@@ -78301,7 +78396,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.363318005abf",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1170",
+      "source": "chapters/integrated-reference-architecture.qmd:1205",
       "sentence": "requires unchanged support when no transition exists and accepted review,",
       "cues": [
         "requires"
@@ -78320,7 +78415,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.ff2c317a5cc0",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1172",
+      "source": "chapters/integrated-reference-architecture.qmd:1207",
       "sentence": "Residual conservation requires created residuals to equal",
       "cues": [
         "requires"
@@ -78339,7 +78434,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.c74f8ea76e6b",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1195",
+      "source": "chapters/integrated-reference-architecture.qmd:1230",
       "sentence": "Every admitted transition must join the exact parent artifact and",
       "cues": [
         "must"
@@ -78358,7 +78453,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.6e9d1de75ea9",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1201",
+      "source": "chapters/integrated-reference-architecture.qmd:1236",
       "sentence": "`AsiStackProofs.IntegratedReferenceTrace` proves that every accepted step joins",
       "cues": [
         "proves"
@@ -78377,7 +78472,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.316cb4d4d716",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1203",
+      "source": "chapters/integrated-reference-architecture.qmd:1238",
       "sentence": "authority ceiling, cannot widen active authority, preserves acknowledged-effect",
       "cues": [
         "cannot"
@@ -78396,7 +78491,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.c5679d523cdd",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1247",
+      "source": "chapters/integrated-reference-architecture.qmd:1282",
       "sentence": "or revoked retries, requires observation before terminal custody, and separates",
       "cues": [
         "requires"
@@ -78415,7 +78510,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.5fe29490890b",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1251",
+      "source": "chapters/integrated-reference-architecture.qmd:1286",
       "sentence": "A one-effect witness also proves that the layer model's attempted,",
       "cues": [
         "proves"
@@ -78434,7 +78529,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.b34ec3d19a28",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1274",
+      "source": "chapters/integrated-reference-architecture.qmd:1309",
       "sentence": "validation reruns the whole system in a new temporary directory and requires",
       "cues": [
         "requires"
@@ -78453,7 +78548,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.2b66a47c0ae5",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1298",
+      "source": "chapters/integrated-reference-architecture.qmd:1333",
       "sentence": "cannot add another effect, and a separately executed observer reads the",
       "cues": [
         "cannot"
@@ -78472,7 +78567,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.bdf15b2eee2b",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1310",
+      "source": "chapters/integrated-reference-architecture.qmd:1345",
       "sentence": "If the run cannot show parentage, authority, evidence, residuals, and stops, it has not instantiated this architecture.",
       "cues": [
         "cannot",
@@ -78492,7 +78587,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.2e89c49ca960",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1310",
+      "source": "chapters/integrated-reference-architecture.qmd:1345",
       "sentence": "The integration trace kernel remains a target architecture until real trace harnesses, blocked-path tests, artifact-continuity audits, authority stop-condition checks, and accepted evidence transitions show that the layers compose under pressure.",
       "cues": [
         "show"
@@ -78511,7 +78606,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.5632ffa48238",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1350",
+      "source": "chapters/integrated-reference-architecture.qmd:1385",
       "sentence": "These results do not prove artifact truth,",
       "cues": [
         "prove"
@@ -78530,7 +78625,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.c51061c5ea19",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1386",
+      "source": "chapters/integrated-reference-architecture.qmd:1421",
       "sentence": "The environment can challenge predictions; it cannot grant power.",
       "cues": [
         "cannot"
@@ -78549,7 +78644,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.dbb426ba4a34",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1387",
+      "source": "chapters/integrated-reference-architecture.qmd:1422",
       "sentence": "candidate can propose a better behavior; it cannot silently rewrite the Form or",
       "cues": [
         "cannot"
@@ -78568,7 +78663,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.a982ce27e9fd",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1391",
+      "source": "chapters/integrated-reference-architecture.qmd:1426",
       "sentence": "The honest vertical slice must implement one bounded",
       "cues": [
         "must"
@@ -78587,7 +78682,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.21650e107a4d",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1500",
+      "source": "chapters/integrated-reference-architecture.qmd:1535",
       "sentence": "If a demo cannot produce parent artifacts, authority deltas, evidence deltas, residual deltas, and blocked-path records, then it may still be interesting, but it has not yet instantiated this reference architecture.",
       "cues": [
         "cannot"
@@ -78606,7 +78701,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.1871386fdc59",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1502",
+      "source": "chapters/integrated-reference-architecture.qmd:1537",
       "sentence": "Project Theseus becomes useful precisely because it is report-first: it shows how pieces of this trace could become inspectable machinery without letting local reports stand in for public empirical proof.",
       "cues": [
         "shows"
@@ -78625,7 +78720,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.cad6836eb8c4",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1502",
+      "source": "chapters/integrated-reference-architecture.qmd:1537",
       "sentence": "The current static architecture-gate import demonstrates the report-import boundary while leaving the end-to-end runtime trace unclaimed.",
       "cues": [
         "demonstrates"
@@ -78644,7 +78739,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.319f5d72b37a",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1551",
+      "source": "chapters/integrated-reference-architecture.qmd:1586",
       "sentence": "If a layer claims to improve the system, the trace should show what authority it received, what artifact it emitted, what residual it left, and which later layer was allowed to depend on it.",
       "cues": [
         "improve",
@@ -78665,7 +78760,7 @@
     {
       "candidate_id": "integrated-reference-architecture.prose.d195a7ce1da8",
       "chapter_id": "integrated-reference-architecture",
-      "source": "chapters/integrated-reference-architecture.qmd:1555",
+      "source": "chapters/integrated-reference-architecture.qmd:1590",
       "sentence": "The integrated trace defines what a complete stack must preserve; an implementation reference shows where that trace can become concrete without pretending the proof is already public.",
       "cues": [
         "must",

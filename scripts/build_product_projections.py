@@ -854,6 +854,46 @@ def release_sharing_section(row: dict, result: dict) -> str:
     )
 
 
+def release_crossover_sections(row: dict, result: dict) -> str:
+    strata = result["strata"]
+    timings = strata["08-isolated-simultaneous-stable"]["arms"]
+    stale = strata["16-isolated-spread-update"]["arms"]
+    source = f'{research.REPO}/blob/{row["source_commit"]}/{Path(row["protocol"]).parent.as_posix()}'
+    return (
+        '<section id="release-crossover-decision"><h4>When a measured gateway earns its hop</h4>'
+        f'<p>{escape(row["summary"])}</p>'
+        f'<p>The stable eight-caller isolated burst saved requests and bytes but added '
+        f'{timings["gateway"]["p95_ms"] - timings["direct"]["p95_ms"]:.1f} ms to p95, above the frozen 3 ms allowance. '
+        'Direct used fewer requests and bytes in all shared-cache strata. '
+        f'With 16 staggered isolated callers and an update, each arm falsely closed '
+        f'{stale["direct"]["false_closures"]} of {stale["direct"]["calls"]} attempts. Both were disqualified.</p>'
+        '<p>Placement required zero false closures in both arms, at least as many verified attempts per paired burst, '
+        'no increase in either HTTP work counter with at least one decrease, and p95 within 3 ms of the rival. '
+        'Latency starts at scheduled arrival. Repeated releases retain their lineage labels. '
+        'Per-stratum results describe this instrument. '
+        f'<a href="{source}/protocol.md">Frozen protocol</a> · <a href="#compare-your-release-trace">Analyze your own trace</a>.</p></section>'
+        '<figure><img width="920" src="release-crossover.png" alt="Three plots compare HTTP requests, bytes, and decision p95. '
+        'A gateway reduces traffic with sixteen isolated callers. Direct traffic stays flat with one shared cache.">'
+        '<figcaption>Stable simultaneous bursts. The two gateway traces show separate matched trials. '
+        'Traffic is per burst and p95 includes all attempts in each stratum.</figcaption></figure>'
+        '<section id="compare-your-release-trace"><h4>Compare release observers on your own trace</h4>'
+        '<p>Use the same observation, authorization, deadline and freshness rule in direct and gateway arms. '
+        'Hold out fresh release lineages and prespecify workload strata before scoring. Pair bursts and caller IDs. '
+        'Compare the observed digest with the latest independently recorded commit at decision time. '
+        'Record every caller, including holds, and count HTTP requests and bytes across both hops. '
+        'If an inner hop is unmeasured, use null for the affected total. '
+        'If expected digests are unavailable, recover authoritative history before scoring closure.</p>'
+        '<p>Extract the <a href="release-crossover-replay.zip" download>study and trace kit</a> and run these commands '
+        'from its root. Replace the example path with your JSON Lines trace. The report gives an outcome for each stratum.</p>'
+        '<pre><code>cd experiments/matched_publication_boundary/crossover\n'
+        'python3 analyze.py example.jsonl\npython3 audit.py</code></pre>'
+        '<p>The example admits the gateway for stable isolated callers. Missing inner-hop telemetry and a stale release '
+        'each leave placement unresolved in their respective strata. '
+        f'<a href="{source}/trace-guide.md">Trace field guide</a> · <a href="{source}/analyze.py">Python analyzer</a> · '
+        f'<a href="{source}/example.jsonl">Example input</a> · <a href="{source}/example-analysis.json">Expected example output</a>.</p></section>'
+    )
+
+
 def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: str = "", case_details=None) -> str:
     source = f'{research.REPO}/blob/{row["source_commit"]}'
     artifacts = [("Raw paired result", row["result"]), ("Pinned protocol", row["protocol"]), *(
@@ -884,7 +924,11 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
         measurements = (f'<p><a href="measurements-{row["id"]}.json">Download typed case measurements</a>. '
                         'Join arms by case ID and group repeated conditions by lineage. '
                         'The export gives request counts, response-body bytes, nanoseconds and exact result pointers.</p>')
-    sharing = release_sharing_section(row, result) if row["format"] == "multicaller_publication" else ""
+    sharing = ""
+    if row["format"] == "multicaller_publication":
+        sharing = release_sharing_section(row, result)
+    if row["format"] == "release_crossover":
+        sharing = release_crossover_sections(row, result)
     return (
         f'<section id="{fragment}"><h3>{escape(row["title"])} <a href="#{fragment}" aria-label="Link to this run">#</a></h3>'
         f'{follows}<p>{escape(row["method"])}</p><h4>Result</h4><p>{escape(row["summary"])}</p>'
@@ -1212,6 +1256,13 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
             f'Kit SHA-256 <code>{hashlib.sha256(content).hexdigest()}</code>.</p>'
         )
 
+    figure = read(Path("experiments/matched_publication_boundary/crossover/crossover.png"))
+    image = product_dir / "release-crossover.png"
+    if payload is None:
+        image.write_bytes(figure)
+    else:
+        payload.write(image, figure)
+
     for study in studies:
         sections = []
         run_index = []
@@ -1413,7 +1464,7 @@ def research_comparisons(product_dir: Path, catalog: dict, payload: ProductPaylo
           "evidence_case:receiver-availability--pair-064", "study_run:receiver-distribution",
           "study_run:receiver-live-transport")),
         ("release-observer-sharing", "Price shared release observations",
-         ("study_run:paired-release-observers", "study_run:release-multi-caller")),
+         ("study_run:paired-release-observers", "study_run:release-multi-caller", "study_run:release-crossover")),
         ("verifier-freshness", "Separate verifier freshness from cache format",
          ("study_run:verifier-floor-cache", "study_run:verifier-revision-freshness",
           "study_run:verifier-process-boundary")),

@@ -410,6 +410,23 @@ def multicaller_cases(result):
                    adverse=any(row["false_closures"] for row in record["arms"].values()))
 
 
+def crossover_cases(result):
+    for name, record in result["strata"].items():
+        arms = {}
+        for label, row in record["arms"].items():
+            counts = tuple(row[key] for key in ("verified", "held", "false_closures"))
+            outcome = f"{counts[0]} verified, {counts[1]} held, {counts[2]} false closures"
+            work = f'{row["requests"]:,} requests, {row["http_bytes"]:,} HTTP bytes, {row["p95_ms"]:.1f} ms decision p95'
+            arms[label] = arm(outcome, work, counts)
+        size, cache, arrival, revision = name.split("-")
+        condition = (
+            f'{int(size)} callers · {cache} direct caches · {arrival} arrivals · {revision} · '
+            f'{record["pairs"]} paired bursts · {record["decision"]}'
+        )
+        yield case(name, condition, arms, pointers=[location("strata", name)],
+                   adverse=any(row["false_closures"] for row in record["arms"].values()))
+
+
 def sygus_cases(result):
     groups, pointers = {}, {}
     for index, row in enumerate(result["cases"]):
@@ -438,6 +455,8 @@ def rows_for(format_id, result):
         rows = publication_cases(result)
     elif format_id == "multicaller_publication":
         rows = multicaller_cases(result)
+    elif format_id == "release_crossover":
+        rows = crossover_cases(result)
     elif format_id == "verification_arrivals":
         rows = arrival_cases(result)
     elif format_id == "fresh_retrieval":

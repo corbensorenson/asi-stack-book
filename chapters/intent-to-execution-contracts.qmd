@@ -30,6 +30,15 @@ open_evidence_gaps:
   - "All chapter-core support remains at `argument`; no support-state promotion is implied by this consolidation."
 ---
 
+A queued change passes review. Before the worker executes it, the grant is
+revoked. Should the worker rely on its work order or check the current grant
+at the write? Pair a conventional version-checked transaction with the
+proposed command contract. The conventional check suffices when one commit can
+check authorization and record the effect atomically. Reopen the choice when a
+handoff can separate those actions. The observation that decides the test is
+whether the stale write took effect and whether a valid earlier write stays
+visible after revocation. [Compare the grant-ordering outcomes](../products/evidence-registry/study-scoped-git.html#run-authority-commit-ordering)
+
 ## Chapter status
 
 | Field | Value |

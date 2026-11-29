@@ -662,6 +662,46 @@
     "links": [{"predicate": "examines_run", "target": "study_run:release-multi-caller"}]
   },
   {
+    "id": "release-crossover-decision",
+    "title": "When a measured gateway earns its hop",
+    "url": "products/evidence-registry/study-matched-release.html#release-crossover-decision",
+    "summary": "Direct qualified in 10 of 24 strata and the gateway in 8. Placement stayed unresolved in 6. On stable simultaneous bursts with 16 isolated caller caches, both verified 128 requests. The gateway used 144 HTTP requests and 64,768 HTTP bytes, compared with 256 and 141,312 for direct.",
+    "limit": "Separate primary, observer and gateway subprocesses with independent in-memory stores and localhost HTTP. One machine and clock, controlled unavailability and skew, and eight repeatedly measured lineages. Counts include HTTP request and response start lines, headers and bodies across both hops. TLS, setup and operator time are outside the comparison.",
+    "measurement": "Measured under stated conditions",
+    "aliases": [
+      "observed crossover",
+      "isolated versus shared direct cache",
+      "16 callers",
+      "HTTP crossover"
+    ],
+    "links": [
+      {
+        "predicate": "examines_run",
+        "target": "study_run:release-crossover"
+      }
+    ]
+  },
+  {
+    "id": "compare-your-release-trace",
+    "title": "Compare release observers on your own trace",
+    "url": "products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+    "summary": "Pair release bursts and caller IDs. Freeze strata and hold out fresh lineages, charge both HTTP hops, and compare accepted digests with independently recorded committed digests at decision. Missing HTTP work remains unknown.",
+    "limit": "The analyzer uses a prespecified 3 ms latency allowance and paired closure and work gates. Recover authority history before scoring correctness. The bundled input is synthetic.",
+    "measurement": "Design rationale",
+    "aliases": [
+      "bring your own trace",
+      "release trace analyzer",
+      "paired trace JSON Lines",
+      "unknown inner hop"
+    ],
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:release-crossover-decision"
+      }
+    ]
+  },
+  {
     "id": "dory-eligible-depth-policy",
     "title": "Choose the shallowest eligible serving depth",
     "url": "products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",

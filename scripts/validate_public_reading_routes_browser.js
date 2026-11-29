@@ -326,13 +326,12 @@ async function checkEditorialRoutes(context) {
     await page.setViewportSize({ width: 390, height: 820 });
     await page.goto(root);
     const entry = page.locator("#book-start");
-    const labels = ["Read the book", "Inspect a result", "Find a technical contract"];
+    const labels = ["Read the argument", "Inspect the experiment", "Mine this for your project"];
     const primaryLinks = entry.locator(".book-route strong a");
     assert.deepEqual(await primaryLinks.allTextContents(), labels);
-    const decision = await entry.innerText();
-    assert.match(decision, /verified closures from 48 to 80/);
-    assert.match(decision, /8\/8 fallbacks/);
-    assert.match(decision, /2,033 response bytes per verified fallback/);
+    const intro = (await page.locator("main").innerText()).split("What the current comparisons found")[0];
+    assert.match(intro, /grant covers one/);
+    assert.match(intro, /four local paths/);
     const routes = await primaryLinks.evaluateAll(links => links.map(link => link.href));
     for (const href of routes) {
       const response = await page.goto(href);

@@ -17,17 +17,23 @@ apply only the permitted edit, or hold the change and ask for a grant covering
 both files? Decide before opening the observed result. What evidence would
 change your choice?
 
-[Inspect the observed authority decision](#blocked-authority-result). The
-table shows the test result, the unauthorized effect count, and what each
-workflow actually did. These were local Git replays of a known repair.
+<details><summary>Check your decision</summary>
 
-**Stop here once you can explain what the passing test established and what
-the reviewer still needed.** Then follow [the same repair through the
-architecture](chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.qmd#following-the-repository-change)
-or inspect the stronger [scoped Git baseline](#ordinary-change-control-comparison).
+Hold the two-file patch until the grant covers both files. The local replay
+showed that the exact repair passed its configuration check even when a route
+applied an unauthorized edit. The governed route held the change. A narrower
+edit would need its own check that the resulting configuration still agrees
+with the generator. [Inspect the observed authority decision](#blocked-authority-result)
 
-[Replay commands](#run-it) · [All twelve outcomes](#read-the-twelve-outcomes)
-· [Receiver comparison with competent status checks](#crossed-receiver-comparison)
+</details>
+
+You can stop here once you can explain what the test established and what
+permission the reviewer still needed.
+
+**Continue when you have a question to pursue.** Open the
+[matched scoped Git baseline](#ordinary-change-control-comparison),
+[replay the twelve outcomes](#run-it), or
+[follow the handoff through the architecture](chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.qmd#following-the-repository-change).
 
 ## Three short decisions {#short-decisions}
 

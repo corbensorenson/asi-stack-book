@@ -62,13 +62,15 @@ cases. The gateway saved 48 caller requests and added 96 requests across the
 system. The comparison used controlled failures on one host and measures
 response bodies separately from timing. [Run and paired data](../products/evidence-registry/study-matched-release.html#run-paired-release-observers)
 
-Sharing across callers might repay that extra hop. In the logical-clock
-follow-up the gateway made fewer upstream requests across the authored grid,
-yet passed the safety, verification, delay and total-work gates in zero of
-256 scenarios. Its added hop and repeated response copies still cost work.
-The ideal-overlap calculation identifies a condition worth testing: many
-callers with separate caches, an unavailable primary, and one stable revision
-that a gateway can check once for the whole burst. [Multi-caller comparison](../products/evidence-registry/study-matched-release.html#run-release-multi-caller)
+Sharing across callers can repay that extra hop. The logical-clock follow-up
+found no gateway win on its grid. The local HTTP follow-up found a crossover
+for stable simultaneous bursts of sixteen callers with isolated caches.
+Across eight such bursts, both arms verified 128 requests. The gateway used
+144 HTTP requests and 64,768 HTTP bytes. Direct used 256 requests and 141,312
+bytes. With a shared direct cache, direct traffic stayed lower. When the
+revision changed during staggered arrivals, some age-valid observations
+carried the wrong digest. Check freshness and correctness separately before
+routing on cost. [Measured crossover and decision gates](../products/evidence-registry/study-matched-release.html#release-crossover-decision)
 
 The same comparison discipline applies before the write. In the two-file
 source-link repair, scoped Git and the governed workflow completed the same
@@ -76,6 +78,39 @@ authorized repairs and recovered the file contents. When an ordinary grant,
 configuration test and branch history suffice, use them and assign a recovery
 owner. Follow the repair below to find the first handoff that would require a
 different design. [Scoped Git replay](../products/evidence-registry/study-scoped-git.html#run-git-retrospective)
+
+## What scales first {#what-scales-first}
+
+The book uses ASI as a stress case for a system whose ability to propose and
+act can outrun the people and services that check it. Three changes put
+different interfaces under strain. Each suggests a different architecture.
+
+| What grows | What to hold fixed | First observed failure or cost | Change to test |
+|---|---|---|---|
+| Proposed work per tick | Verification capacity and admission checks | At four arrivals per tick, both local policies had 32 unfinished checks at the last arrival. An obligation record added writes while both queues verified 24 jobs after draining. | Limit admissions or add independent checking capacity. Test explicit obligations if ownership or restart boundaries make work go missing. |
+| Concurrent callers for one release | Observation access, freshness bound and release lineage | In the local HTTP study the extra gateway hop paid in a stable burst of sixteen isolated clients. Direct coalescing with a shared cache cost less traffic. Age-valid results could still be stale after a commit. | Measure overlap and cache-sharing cost before adding a gateway. Cross updates with arrivals and verify against commit history. |
+| Separately operated consumers | Revision authority and freshness rule | A separate local revision process gave both verifier formats the same expected decisions and pipe exchanges. The retained format added serialization work. | Test a versioned handoff where consumers cannot share the same memo and need to verify provenance, expiry or revocation. |
+
+[Verification queue](../chapters/verification-bandwidth-and-context-adequacy.qmd#verification-arrival-study) ·
+[Release crossover](../products/evidence-registry/study-matched-release.html#release-crossover-decision) ·
+[Verifier process comparison](../products/evidence-registry/study-verifier-rollout.html#run-verifier-process-boundary)
+
+The queue workload suggests a capacity hypothesis. With the same service
+discipline and stable verification rate, a sustained excess of admissible
+arrivals accumulates pending work unless the system sheds load. The release
+study suggests a reuse hypothesis. With one stable revision and isolated
+caches, many callers can amortize a shared upstream read. Whether they do so
+depends on measured overlap, payloads and latency. The consumer comparison
+suggests a handoff hypothesis. A transportable qualification can earn its
+cost when independent operators lack a common memo and need to verify the
+same decision. That benefit remains open.
+
+Under the ASI stress case, these conditions can occur together. A rise in
+proposal rate still calls for admission control when cache reuse reduces
+observation traffic. A shared observation can lower traffic while a joining
+consumer still needs evidence of its authority and freshness. Begin with the
+measured ranges above. Enter new rates, traffic distributions and ownership
+boundaries as hypotheses for the target deployment.
 
 ## Chapter status
 
