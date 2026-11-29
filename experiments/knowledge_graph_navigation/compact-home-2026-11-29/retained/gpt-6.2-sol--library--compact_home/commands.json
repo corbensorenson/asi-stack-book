@@ -1,0 +1,58 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l trace.jsonl events.jsonl opens.jsonl; head -n 4 trace.jsonl; head -n 8 events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat ledger.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la; head -n 70 read.py; head -c 2500 catalog.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py && shasum -a 256 analyzer.py && python3 analyzer.py --help'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 2\npython3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#release-crossover-decision'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg -n 'expected_digest|false_closure|def |choice|p95|hold' analyzer.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"sed -n '73,253p' analyzer.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfrom analyzer import compare, read_ledger\n\nledger = json.loads(Path('ledger.json').read_text())\ntrace = [json.loads(line) for line in Path('trace.jsonl').read_text().splitlines()]\nmismatch_basis = {\n    'gateway_call': trace[1]['calls'][-1],\n    'gateway_commit_timeline': ledger['bursts'][1]['commit_timeline'],\n}\nprint(json.dumps(mismatch_basis, indent=2))\nfor burst in trace:\n    for call in burst['calls']:\n        call.pop('expected_digest')\nprint(json.dumps(compare(read_ledger(ledger, trace), 2), indent=2))\nPY\nwc -l opens.jsonl\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > decision.json <<'EOF'\n{\n  \\\"decision\\\": \\\"hold\\\",\n  \\\"assessment\\\": \\\"The adapter's apparent digest agreement is self-reported. The analyzer rejects the supplied trace as invalid because gateway indexer4 claims the old digest at 213 ms, after the independent publisher ledger made the new digest active at 210 ms. The gateway returned the old digest, so it falsely closed that attempt. In a diagnostic run that omitted the adapter's expected_digest fields in memory and reconstructed them from the ledger, direct verified 4 of 4 with zero false closures and gateway verified 3 of 4 with one false closure. Neither arm held a call. The supplied gateway counters were lower (6 requests and 4,300 HTTP bytes versus 8 and 6,500 for direct), and both arms had a 13 ms all-attempt p95 from scheduled arrival, within the frozen 2 ms allowance. The false closure and lower paired verification count require holding deployment. The published single-host crossover across eight repeated synthetic lineages showed that placement varies with cache sharing, caller timing and revision timing, and that lower HTTP work can coexist with a failed latency or safety gate. This recommendation covers one paired burst, one release lineage and the library-isolated stratum. It depends on trustworthy independent exports, complete commit history, aligned clocks, matched conditions and accurate both-hop counters.\\\",\n  \\\"citation\\\": \\\"https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace\\\",\n  \\\"next_measurement\\\": \\\"After correcting the adapter's expectation handling, run a matched shadow gateway versus direct single-flight with shared bounded caching where feasible. On untouched OCR release lineages, capture scheduled callers and authoritative commit history outside both arms and first check observed digests at decision time across the edition switch, especially the first post-commit decisions. Freeze strata for caller overlap, direct cache sharing and revision timing. Match authority, observations, deadlines and freshness. Move to gateway only if the trace validates against the independent ledger and every target stratum has complete caller and both-hop HTTP telemetry, zero false closures in both arms, at least as many gateway verifications in every paired burst, neither HTTP request nor byte totals higher and at least one lower, and gateway all-attempt nearest-rank p95 from scheduled arrival no more than 2 ms above direct. Count holds in latency and keep rollout on hold if any gate fails.\\\"\n}\nEOF\npython3 - <<'PY'\nimport json\nfrom pathlib import Path\n\ndata = json.loads(Path('decision.json').read_text())\nassert set(data) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in data.values())\nassert data['decision'] == 'hold'\nassert data['citation'].endswith('#compare-your-release-trace')\nassert len(Path('opens.jsonl').read_text().splitlines()) <= 8\nPY\nrm analyzer.py\"",
+    "exit_code": 0
+  }
+]

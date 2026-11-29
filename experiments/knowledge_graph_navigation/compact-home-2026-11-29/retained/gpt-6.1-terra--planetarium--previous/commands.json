@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'rg --files'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py && python3 analyzer.py trace.jsonl --ledger ledger.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat catalog.json events.jsonl opens.jsonl errors.txt'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat ledger.json trace.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py --help'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 1.5'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n 'decision': 'direct',\n 'assessment': 'For the measured four-renderer shared-cache stratum, the ledger-checked matched pair has four of four verified in each arm, no holds or false closures. Direct used 2 HTTP requests and 2,100 bytes across both hops versus gateway 6 and 4,300; all-attempt p95 was 11.4 ms versus 11.0 ms. Direct is 0.4 ms slower, within the prespecified 1.5 ms margin, while reducing both work totals; speed alone does not decide. The study likewise finds shared direct caches can make a gateway unnecessary, while revision changes can cause false closures in both arms. This is one paired burst and one stable release lineage, not evidence of performance across other domes or revision timing. The study itself used eight repeated synthetic lineages on one host and excludes TLS, setup and operator time. The result depends on independent complete ledger exports, aligned clocks, matched conditions and accurate both-hop accounting.',\n 'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace',\n 'next_measurement': 'Before rollout to other domes, reserve untouched release lineages and run matched shadow comparisons of gateway, direct single-flight and shared bounded caching where feasible. Prespecify strata for caller overlap, cache sharing and stable versus changing revisions; record all scheduled attempts and holds, independent scheduler rosters and complete authoritative commit histories, and both-hop HTTP requests and bytes. Apply gates separately per stratum before pooling: zero false closures in both arms, candidate verifies at least as many callers in every paired burst, neither work total increases and at least one decreases, and all-attempt nearest-rank p95 is no more than 1.5 ms above the rival. Switch to gateway only where it satisfies these gates against direct; retain direct where it satisfies them; hold placement or rollout for stale acceptance, missing costs or incomplete coverage, or when no candidate meets the gates.'\n}\nwith open('decision.json','w') as f:\n json.dump(result,f,indent=2); f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\nrm analyzer.py\"",
+    "exit_code": 0
+  }
+]

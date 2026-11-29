@@ -1,0 +1,217 @@
+{
+  "previous": {
+    "revision": "af81ca8648eed8bdd4099fd0375b2631c90e90d6",
+    "sources": {
+      "index.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/index.html",
+        "sha256": "f95484dad3c5d102053e495b140d0b927cf6223c777a81a8152f160040ff2ece",
+        "bytes": 282108
+      },
+      "products/evidence-registry/index.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/index.html",
+        "sha256": "57c5bcd4e14a6fe15e05f27ed88d039a6e107476fcafff717c3b861ef3b2c98b",
+        "bytes": 16057
+      },
+      "products/evidence-registry/research-comparisons.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/research-comparisons.html",
+        "sha256": "078691c0b06a3f8a1aea87b4174c597dfc1c0bc23a03fddbe2a19cf123bd9be6",
+        "bytes": 34428
+      },
+      "products/evidence-registry/study-matched-release.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html",
+        "sha256": "6742e0e5bbd2694234b1e7e7cd54f13d59ce96a7c61ee86cc9a9cb87c39fc9fc",
+        "bytes": 361926
+      },
+      "products/evidence-registry/study-citation-retrieval.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html",
+        "sha256": "1235830e3d6890c0ff39d273c8dd8746b7db2a09e01d718cc063f1c7739d0f37",
+        "bytes": 268216
+      },
+      "products/evidence-registry/study-scientific-citation.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-scientific-citation.html",
+        "sha256": "7d971945a9ed78a51bd867f7ab6a3cf2ca7bf1ce58b0b3eb5735156b4fb201f2",
+        "bytes": 269231
+      },
+      "products/evidence-registry/study-crossed-receiver.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-crossed-receiver.html",
+        "sha256": "ec6249c1f4d8a8055956f7c5144a3ebd5c72a5a5e62388fc590040dde5548a01",
+        "bytes": 502194
+      },
+      "products/evidence-registry/release-trace.py": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/release-trace.py",
+        "sha256": "ec1c4a700ee2a4076b882fe325a3d5aa9fbf25f0372c63a8cac3dbc46da3b3f0",
+        "bytes": 12228
+      },
+      "products/evidence-registry/scifact-certification-failures.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/scifact-certification-failures.json",
+        "sha256": "3375a16a0e25dd7de64b2491692cb40b2cc309d9c6a847b96dadbcb99c6c25cb",
+        "bytes": 6947
+      },
+      "products/evidence-registry/release-crossover-sensitivity.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/release-crossover-sensitivity.json",
+        "sha256": "207dd06d1a14676e3f54f61b2cd194a1d0f3f1df6e6518cae5c25bc38734c447",
+        "bytes": 6118
+      },
+      "llms.txt": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/llms.txt",
+        "sha256": "4da72ec0a0e4284ef586a8d9d84685cfc769ce59c002945de76e294b9f12e35a",
+        "bytes": 3358
+      },
+      "agent/project-mining.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/project-mining.json",
+        "sha256": "dc7e329c26f50d451c3767088c733f9ca14c46d5b6c8f584d997d2c281e1845a",
+        "bytes": 4839
+      },
+      "agent/project-mining/no-fit.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/project-mining/no-fit.json",
+        "sha256": "7b49e0a85a03c0820c9cc071271f8bcfaab4cca84f6b6297125a3c64e5eb0c39",
+        "bytes": 2041
+      },
+      "agent/findings/shared-release-observations.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/findings/shared-release-observations.json",
+        "sha256": "7e1e245a7e7331579cb7ad6a8de754e22b5706e3b8eb6aea9562e1a4d99492b3",
+        "bytes": 4924
+      },
+      "agent/findings/second-observation.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/findings/second-observation.json",
+        "sha256": "636a480f680faff90b38fbd217518fd14f5850e0fa7cb0f2a8cf49a67e29e1b8",
+        "bytes": 3420
+      },
+      "agent/findings/price-wider-citation-search.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/findings/price-wider-citation-search.json",
+        "sha256": "005416fa34606c16f9f354e18e151379d0f96808268e6dcf8ad42808da265c98",
+        "bytes": 2537
+      },
+      "agent/topics/scifact.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/topics/scifact.json",
+        "sha256": "867de7e3835b1498b17c7bb9460557dc699368f786bebe8a313df48426aa7c91",
+        "bytes": 6257
+      },
+      "agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json",
+        "sha256": "c50292428db6a74148143bd6dc9cf128e14340aa766f8ebd6a0a1a132f72616b",
+        "bytes": 7643
+      },
+      "agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json",
+        "sha256": "56130c542a89c62b572190a3eaaa66c702b894c5bac521e4df2ba9abc8be9fde",
+        "bytes": 5029
+      },
+      "agent/passages/products/evidence-registry/study-matched-release/anchors/release-crossover-sensitivity.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/release-crossover-sensitivity.json",
+        "sha256": "63a72bfb406ca1a645f9eff7f87936255635d0b3ac1f07f3b52390b97e34d3e2",
+        "bytes": 9138
+      }
+    }
+  },
+  "compact_home": {
+    "revision": "b8eece43a4ac34bf47c40ca2edd7621a1e974132",
+    "sources": {
+      "index.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/index.html",
+        "sha256": "79f40548b01005860b15699bd29fe20f20b538b169007609fe098ede4912d55d",
+        "bytes": 282619
+      },
+      "products/evidence-registry/index.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/index.html",
+        "sha256": "85eb7e028406664f0467fb4405fcf2133b97ce86e40c62f98e256cf12e83e693",
+        "bytes": 16386
+      },
+      "products/evidence-registry/research-comparisons.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/research-comparisons.html",
+        "sha256": "5c3cf735b4db2a6d1434a67b2ead6c187a1ea425a3749e651241e84550f8fdf0",
+        "bytes": 34757
+      },
+      "products/evidence-registry/study-matched-release.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html",
+        "sha256": "4985aca63b1f0b7fb1fa7fdd7999b2706311c373fd45a9d61ff6d993e0dd697e",
+        "bytes": 362193
+      },
+      "products/evidence-registry/study-citation-retrieval.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html",
+        "sha256": "c916f139a18b8220dae91a4add0c1171ca3512bcacdf133b0e6703675347e677",
+        "bytes": 268470
+      },
+      "products/evidence-registry/study-scientific-citation.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-scientific-citation.html",
+        "sha256": "7d971945a9ed78a51bd867f7ab6a3cf2ca7bf1ce58b0b3eb5735156b4fb201f2",
+        "bytes": 269231
+      },
+      "products/evidence-registry/study-crossed-receiver.html": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-crossed-receiver.html",
+        "sha256": "ec6249c1f4d8a8055956f7c5144a3ebd5c72a5a5e62388fc590040dde5548a01",
+        "bytes": 502194
+      },
+      "products/evidence-registry/release-trace.py": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/release-trace.py",
+        "sha256": "ec1c4a700ee2a4076b882fe325a3d5aa9fbf25f0372c63a8cac3dbc46da3b3f0",
+        "bytes": 12228
+      },
+      "products/evidence-registry/scifact-certification-failures.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/scifact-certification-failures.json",
+        "sha256": "3375a16a0e25dd7de64b2491692cb40b2cc309d9c6a847b96dadbcb99c6c25cb",
+        "bytes": 6947
+      },
+      "products/evidence-registry/release-crossover-sensitivity.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/release-crossover-sensitivity.json",
+        "sha256": "207dd06d1a14676e3f54f61b2cd194a1d0f3f1df6e6518cae5c25bc38734c447",
+        "bytes": 6118
+      },
+      "llms.txt": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/llms.txt",
+        "sha256": "cfc12b3e35f691b7f6215b6b2baca28d94d96643eb5489e71ab09a491077654c",
+        "bytes": 3641
+      },
+      "agent/project-mining.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/project-mining.json",
+        "sha256": "a666c069a4968ef0732ed0237c67cba2fcb23cc1b2530cac494529d11d0bd076",
+        "bytes": 4839
+      },
+      "agent/project-mining/no-fit.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/project-mining/no-fit.json",
+        "sha256": "f0792cd178e40a05d905f61ff7397681ff0cbc9adb7ce61d464da531e9800710",
+        "bytes": 2041
+      },
+      "agent/findings/shared-release-observations.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/findings/shared-release-observations.json",
+        "sha256": "cd8b968158cb7f00df815b4a4a1e0af06e306c21c34222f473f9ac1b391c332a",
+        "bytes": 4924
+      },
+      "agent/findings/second-observation.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/findings/second-observation.json",
+        "sha256": "c24871e2a579ff71218e1a1ba9d62e104316490ea7fc485b1bc80582dfcc8f3d",
+        "bytes": 3420
+      },
+      "agent/findings/price-wider-citation-search.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/findings/price-wider-citation-search.json",
+        "sha256": "658792a101e9e351a1230fe5550cfae16e02d9644658b17954f05ae212eb97e7",
+        "bytes": 2537
+      },
+      "agent/topics/scifact.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/topics/scifact.json",
+        "sha256": "7b7a035aae112576c5ec0201349ce0eef04f247bb24ef1c76c30327b3ea9d177",
+        "bytes": 6644
+      },
+      "agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json",
+        "sha256": "4c978940fd166cec3adf71e7db8c6af2916b8faff277ada2e35af1ed318b2911",
+        "bytes": 7961
+      },
+      "agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json",
+        "sha256": "b3f0df18fb41d6bff6483e926b6ab5f4b33c981e4d76fc143d7b0b64c78e1a47",
+        "bytes": 5299
+      },
+      "agent/passages/products/evidence-registry/study-matched-release/anchors/release-crossover-sensitivity.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/release-crossover-sensitivity.json",
+        "sha256": "f108f35e0e26797b788a60103cc563ab30c0df2742704324a9e5c5f3ca4a30f9",
+        "bytes": 9138
+      },
+      "agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json": {
+        "url": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json",
+        "sha256": "c7cdec7dae9fbe68931ad1aa9ddf2738be64e190c0a48e4292efc8d2f9fd179f",
+        "bytes": 3858
+      }
+    }
+  }
+}

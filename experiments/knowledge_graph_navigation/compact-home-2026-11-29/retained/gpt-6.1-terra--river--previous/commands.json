@@ -1,0 +1,26 @@
+[
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files -g '\"'!*.pyc'\"' && cat brief.md && python3 read.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat ledger.json catalog.json trace.jsonl events.jsonl errors.txt'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py && python3 analyzer.py --help && python3 analyzer.py trace.jsonl --ledger ledger.json --p95-margin-ms 2'",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 2'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'hold',\n  'assessment': 'Hold the gateway rollout: the ledger-checked paired burst verifies all four jobs in each arm with zero false closures. Direct used 8 requests and 7,200 HTTP bytes; gateway used 6 requests but its total bytes are unknown because the inner-hop collector was offline. Fewer requests alone do not establish lower total transport work. All-attempt nearest-rank p95 was 13 ms direct and 12.5 ms gateway, within the prespecified 2 ms allowance. This is one burst and one lineage with isolated caches, not evidence for other workloads or revision timing. The cited study covers eight repeated synthetic lineages on one host; its result does not establish this rollout. Ledger checking assumes independent, complete exports, aligned clocks, matched conditions and accurate counters.',\n  'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace',\n  'next_measurement': 'Restore the inner-hop response byte collector and measure complete HTTP bytes, including start lines, headers and bodies on both hops, alongside request counts in matched shadow bursts on untouched lineages, with independent scheduler rosters and complete commit histories. Freeze strata for caller overlap, cache sharing and revision timing; compare direct single-flight and shared bounded caching where feasible. In each stratum choose gateway only if both arms have zero false closures, gateway verifies at least as many callers per paired burst, neither total requests nor bytes rises and at least one falls, and gateway all-attempt p95 is no more than 2 ms above direct. If complete evidence shows gateway fails the work or latency gate while direct remains valid, prefer direct; hold for missing costs, incomplete coverage or stale acceptance.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\nrm analyzer.py\npython3 -m json.tool decision.json > /dev/null\"",
+    "exit_code": 0
+  }
+]

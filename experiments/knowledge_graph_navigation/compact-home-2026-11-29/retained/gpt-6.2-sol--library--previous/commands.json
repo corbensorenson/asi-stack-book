@@ -1,0 +1,46 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la && rg --files && cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat ledger.json trace.jsonl catalog.json .snapshot && sed -n '1,240p' read.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py release-trace.py analyzer.py && python3 analyzer.py --help && rg -n 'citation|stale|invalid|p95|decision|false_closure' analyzer.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 2'",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"sed -n '55,260p' analyzer.py && cat opens.jsonl\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#run-release-crossover' | awk 'NR <= 34'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfrom tempfile import NamedTemporaryFile\nimport subprocess\nimport sys\n\nrows = [json.loads(line) for line in Path(\\\"trace.jsonl\\\").read_text().splitlines()]\nfor row in rows:\n    for call in row[\\\"calls\\\"]:\n        call.pop(\\\"expected_digest\\\")\n\nwith NamedTemporaryFile(mode=\\\"w\\\", dir=Path.cwd(), suffix=\\\".jsonl\\\") as diagnostic:\n    for row in rows:\n        diagnostic.write(json.dumps(row) + \\\"\\\\n\\\")\n    diagnostic.flush()\n    subprocess.run([sys.executable, \\\"analyzer.py\\\", diagnostic.name, \\\"--ledger\\\", \\\"ledger.json\\\",\n                    \\\"--latency-margin-ms\\\", \\\"2\\\"], check=True)\nPY\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\ndecision = json.loads(Path(\\\"decision.json\\\").read_text())\nassert set(decision) == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}\nassert all(isinstance(value, str) and value.strip() for value in decision.values())\nassert decision[\\\"decision\\\"] == \\\"hold\\\"\nopens = [json.loads(line)[\\\"path\\\"] for line in Path(\\\"opens.jsonl\\\").read_text().splitlines()]\nassert opens[0] == \\\"index.html\\\" and len(opens) <= 8\nassert decision[\\\"citation\\\"].removeprefix(\\\"https://corbensorenson.github.io/asi-stack-book/\\\") in opens\nPath(\\\"analyzer.py\\\").unlink()\nPY\"",
+    "exit_code": 0
+  }
+]

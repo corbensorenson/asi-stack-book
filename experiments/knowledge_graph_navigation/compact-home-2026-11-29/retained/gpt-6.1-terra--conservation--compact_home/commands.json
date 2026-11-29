@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files -g '\"'!decision.json'\"' && cat brief.md && python3 read.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat catalog.json && cat errors.txt && wc -l events.jsonl && head -n 5 events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/findings/price-wider-citation-search.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'keep_single',\n  'assessment': 'Keep the first-paper reference for now, with the existing citation certification and hold rule; this is not evidence that its automated releases are safe for the lab. In 213 paired, previously unscored SciFact-Open claims, first versus three papers produced 21 versus 24 justified releases, 52 versus 81 non-held releases failing strict citation certification, and 140 versus 108 holds. Readings were 426 versus 1,278 and input tokens 61,267 versus 185,582. The 52 and 81 are certification failures, not counts of incorrect verdicts. Their respective partitions are 33 and 57 unjudged selected papers, 6 and 12 pooled-annotation agreements, 8 and 8 citation-annotation agreements with incomplete highlights, and 5 and 4 disagreements with an available document label. Subtracting unjudged cases yields 19 and 24 marginal certification failures, still including agreements and incomplete highlights; these are neither incorrect-verdict counts nor paired discordances. Unjudged papers have undetermined evidentiary quality, not established error. The paired interval for the change in justified releases was 0.0 to 3.2 per 100 claims. The finding is bounded to this benchmark, first lexical hit versus best evidence score among three, and the study’s two-sentence, strict provenance rule; papers may have appeared in earlier experiments. Conservation-domain performance, wall time, energy, and human work are unmeasured.',\n  'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#citation-certification-failures',\n  'next_measurement': 'Before changing production policy, freeze a representative held-out conservation claim cohort, the same retrieval pool, abstention rule, citation-provenance quality floor, and an acceptable failure budget. Run first-paper and three-paper selection on each claim in parallel; independently adjudicate selected papers and highlighted evidence, including previously unjudged selections. Record paired claim-level justified releases, certification failures by reason, actual verdict errors where adjudicable, holds, readings, tokens, latency and reviewer effort; report paired differences and uncertainty. Change to three-paper selection only if it yields a credible improvement in adjudicated, citation-supported releases while meeting the prespecified failure budget and acceptable added costs; otherwise keep single. Hold or restrict automated release if either policy fails the lab’s quality floor.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2, ensure_ascii=False)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

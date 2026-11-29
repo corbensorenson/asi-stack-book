@@ -1,0 +1,50 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat catalog.json ledger.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l trace.jsonl events.jsonl opens.jsonl errors.txt && head -n 12 trace.jsonl && head -n 12 events.jsonl && cat errors.txt'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py release-trace.py analyzer.py && rg -n 'argparse|add_argument|import |p95|unmeasured|http_bytes|QUAL|hold' analyzer.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat opens.jsonl && shasum -a 256 analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 2'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nrecord = json.loads(Path('decision.json').read_text())\nassert set(record) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in record.values())\nassert record['decision'] == 'hold'\nsource_path = record['citation'].split('/asi-stack-book/', 1)[1]\nopens = [json.loads(line)['path'] for line in Path('opens.jsonl').read_text().splitlines()]\nassert opens[0] == 'index.html' and source_path in opens and len(opens) <= 8\nPY\"",
+    "exit_code": 0
+  }
+]

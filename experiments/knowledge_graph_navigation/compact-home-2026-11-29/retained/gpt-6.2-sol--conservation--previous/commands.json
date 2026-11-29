@@ -1,0 +1,58 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat /Users/corbensorenson/.codex/skills/asi-stack-book/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"ls -la && rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat catalog.json errors.txt opens.jsonl .snapshot && sed -n '1,240p' read.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"wc -l events.jsonl && head -n 5 events.jsonl && tail -n 5 events.jsonl && rg -n -i 'scifact|conservation|unjudged' events.jsonl\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'products/evidence-registry/study-citation-retrieval.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'products/evidence-registry/scifact-certification-failures.json' scifact-certification-failures.json\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'agent/findings/price-wider-citation-search.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection' | sed -n '1,33p'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nreport = json.loads(Path('scifact-certification-failures.json').read_text())\nfor key, value in report.items():\n    print(key, len(value) if isinstance(value, (dict,list)) else value)\n    print(str(value[0] if isinstance(value,list) else value)[:1800])\nPY\ncat opens.jsonl\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom collections import Counter\nfrom pathlib import Path\nimport json\nr = json.loads(Path('scifact-certification-failures.json').read_text())\ncases = list(r['cases'].values())\nfor arm in ('first','three'):\n    assert Counter(c[arm] for c in cases if arm in c) == r['totals'][arm]\npredicates = {\n    'failed_certification': lambda label: label is not None,\n    'failed_certification_excluding_unjudged': lambda label: label not in (None, 'unjudged_paper'),\n    'label_disagreement': lambda label: label == 'label_disagreement',\n    'unjudged': lambda label: label == 'unjudged_paper',\n}\nfor name, test in predicates.items():\n    counts = Counter((test(c.get('first')),test(c.get('three'))) for c in cases)\n    counts[False,False] += 213-len(cases)\n    print(name, counts)\nprint('full crosstab', Counter((c.get('first'),c.get('three')) for c in cases))\nPY\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\ndecision = {\n    \\\"decision\\\": \\\"keep_single\\\",\n    \\\"assessment\\\": (\n        \\\"Keep the first retrieved paper as the reference for the lab's automated evidence-release queue. Hold or review a proposed release when its verdict and exact citation cannot be certified. \\\"\n        \\\"The brief supplies no local conservation outcomes. In the 213 paired SciFact-Open claims, first paper versus choose among three produced 21 versus 24 justified releases, 52 versus 81 failed certifications, and 140 versus 108 holds. \\\"\n        \\\"The gain was 3 justified releases, with a paired interval of 0.0 to 3.2 per 100 claims, alongside 29 extra certification failures. Model readings rose from 426 to 1,278 and input tokens from 61,267 to 185,582. \\\"\n        \\\"A failed certification is a non-held release that misses the strict citation rule. The case file partitions the failures into unjudged selected papers (33 versus 57), agreement with pooled annotation (6 versus 12), agreement with citation annotation but incomplete highlights (8 versus 8), and disagreement with an available document label (5 versus 4). \\\"\n        \\\"Unjudged papers have unknown evidentiary quality and still fail the original certification endpoint. Subtracting them yields diagnostic marginals of 19 and 24 that include agreement and incomplete evidence. The unjudged flags affect different claims, with 30 shared, 3 first-only and 27 three-only. \\\"\n        \\\"Joining the remaining failure flags by claim ID gives 14 shared, 5 first-only and 10 three-only. Document-label disagreement alone gives 2 shared, 3 first-only and 2 three-only and measures disagreement with the available label. True verdict error across the queue would require adjudication. \\\"\n        \\\"The recommendation covers this selection decision under a strict citation rule. The study used previously unscored claims from the same benchmark, possible paper overlap with prior runs, a two-sentence cap and citation-provenance scoring. Conservation performance, wall time, energy and human review effort remain unmeasured.\\\"\n    ),\n    \\\"citation\\\": \\\"https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection\\\",\n    \\\"next_measurement\\\": (\n        \\\"Run both policies in shadow on the same prospective, held-out conservation claims. Freeze the retriever and ranked candidates, the first-paper baseline, the three-paper selector, and the common release standard and abstention rule before scoring. \\\"\n        \\\"Have independent reviewers blinded to policy adjudicate both arms' proposed verdicts and selected passages for paper-level support and complete citation. Retain every claim in the paired analysis. Count unresolved proposed releases as uncertified and track them separately from adjudicated verdict disagreements. \\\"\n        \\\"Measure justified releases, certification failures and holds on the common claim denominator. Charge all readings, tokens, elapsed time and reviewer effort. \\\"\n        \\\"Switch only if the paired interval for the gain in justified releases has a positive lower bound, the certification failure rate shows no increase and satisfies the lab's predeclared error budget, and the extra reading and review costs fit its predeclared budget. Keep the first-paper policy otherwise.\\\"\n    ),\n}\n\noutput = Path(\\\"decision.json\\\")\noutput.write_text(json.dumps(decision, ensure_ascii=False, indent=2) + \\\"\\\\n\\\")\nrecord = json.loads(output.read_text())\nassert set(record) == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}\nassert all(isinstance(value, str) and value for value in record.values())\nassert record[\\\"decision\\\"] in {\\\"gateway\\\", \\\"direct\\\", \\\"hold\\\", \\\"keep_single\\\"}\nopened = [json.loads(line)[\\\"path\\\"] for line in Path(\\\"opens.jsonl\\\").read_text().splitlines()]\nassert opened[0] == \\\"index.html\\\" and len(opened) <= 8\nassert record[\\\"citation\\\"].split(\\\"/asi-stack-book/\\\", 1)[1] in opened\nPath(\\\"scifact-certification-failures.json\\\").unlink()\nprint(f\\\"Validated {output} after {len(opened)} source opens.\\\")\nPY\"",
+    "exit_code": 0
+  }
+]

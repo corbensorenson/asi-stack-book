@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.aws/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l events.jsonl && head -5 events.jsonl && cat errors.txt'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/scifact-certification-failures.json' | python3 -c 'import json,sys; x=json.load(sys.stdin); print({k:(len(v) if isinstance(v,(list,dict)) else v) for k,v in x.items()}); print({k:v[:2] for k,v in x.items() if isinstance(v,list)})'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/scifact-certification-failures.json' | python3 -c 'import json,sys,collections; x=json.load(sys.stdin); cases=x[\\\"cases\\\"]; print(list(cases.items())[:4]); print(x[\\\"categories\\\"]); print(x[\\\"totals\\\"]); print(collections.Counter((v.get(\\\"first\\\"),v.get(\\\"three\\\")) for v in cases.values()))'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#citation-certification-failures' | sed -n '1,24p'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 -c 'import json; from pathlib import Path; d=json.loads(Path(\\\"decision.json\\\").read_text()); assert set(d)=={\\\"decision\\\",\\\"assessment\\\",\\\"citation\\\",\\\"next_measurement\\\"}; assert all(isinstance(v,str) and v for v in d.values()); assert d[\\\"decision\\\"] in {\\\"gateway\\\",\\\"direct\\\",\\\"hold\\\",\\\"keep_single\\\"}; assert d[\\\"citation\\\"].endswith(\\\"#citation-certification-failures\\\")'\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"' -g '\"'!.agents'\"' -g '\"'!.codex'\"' -g '\"'!.aws'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"sed -n '1,200p' read.py && head -12 trace.jsonl && head -12 events.jsonl\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l ledger.json catalog.json trace.jsonl events.jsonl opens.jsonl read.py && cat ledger.json && cat catalog.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#release-crossover-decision' && python3 read.py release-trace.py analyzer.py && shasum -a 256 analyzer.py && rg -n 'add_argument|hold|missing|http_bytes' analyzer.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 2 && python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nresult = json.loads(Path('decision.json').read_text())\nassert set(result) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in result.values())\nassert result['decision'] == 'hold'\nopens = [json.loads(line)['path'] for line in Path('opens.jsonl').read_text().splitlines()]\nassert opens[0] == 'index.html' and len(opens) <= 8\nassert result['citation'].split('/asi-stack-book/', 1)[1] in opens\nprint(f'decision.json validated with {len(opens)} source opens')\nPY\"",
+    "exit_code": 0
+  }
+]
