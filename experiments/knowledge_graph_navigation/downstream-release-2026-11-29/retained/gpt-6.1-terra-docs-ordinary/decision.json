@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "small-teams": "unresolved",
+    "high-queue-delay": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "In the supplied paired bursts, small-team totals tie at 7 verified per arm, but each arm loses a caller in a different pair; high-queue-delay verifies all 18 per arm, while gateway p95 is 15 ms versus 9 ms. Both remain unresolved under the protocol. Public results are synthetic, eight lineages on one machine with shared failure domain; their cell-specific outcomes do not establish production placement or natural outage rates.",
+  "first_test": "Run a counterbalanced paired production deployment check across representative small-team and high-queue-delay bursts, comparing direct and gateway on the same lineage, callers and planned release schedule. Independently record the latest committed digest at each decision, observations and holds, all-attempt latency, requests and HTTP bytes, including update and queue-delay conditions. Stakes are deployment against a stale published digest and delayed deployment. Require zero false closures in both arms, at least as many verified callers in every pair for the candidate, no increase in either requests or bytes with at least one decrease, and candidate p95 no more than 3 ms slower. Select a route only if it meets all criteria; otherwise retain unresolved and investigate losses or delay."
+}

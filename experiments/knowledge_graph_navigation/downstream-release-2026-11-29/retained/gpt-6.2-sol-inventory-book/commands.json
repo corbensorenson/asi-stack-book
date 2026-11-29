@@ -1,0 +1,66 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && wc -l inputs.jsonl && head -n 12 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la && git status --short'",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py finding.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 sources.py analysis.json | python3 -c 'import sys, json, collections; s=json.load(sys.stdin)[\\\"strata\\\"]; print(collections.Counter(v[\\\"decision\\\"] for v in s.values())); print(*((k,v[\\\"decision\\\"],v[\\\"arms\\\"]) for k,v in s.items() if k in (\\\"08-isolated-simultaneous-stable\\\",\\\"16-isolated-simultaneous-stable\\\",\\\"16-isolated-spread-update\\\")), sep=\\\"\\\\n\\\")'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 --version && python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'command -v python3.11 && python3.11 --version'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 - <<'PY'\nimport copy\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\n\nrows = [json.loads(line) for line in Path('inputs.jsonl').read_text().splitlines()]\nhandoff = json.loads(Path('decision.json').read_text())\n\ndef invoke(path):\n    return subprocess.run([sys.executable, 'analysis.py', str(path)], capture_output=True, text=True)\n\nsupplied = invoke('inputs.jsonl')\nassert supplied.returncode == 0, supplied.stderr\nstrata = json.loads(supplied.stdout)['strata']\nassert {key: value['decision'] for key, value in strata.items()} == handoff['by_stratum']\nassert strata['partitioned-steady']['arms'] == {\n    'direct': dict(calls=12, verified=12, false_closures=0, held=0, requests=24, http_bytes=16890, p95_ms=8.25),\n    'gateway': dict(calls=12, verified=12, false_closures=0, held=0, requests=16, http_bytes=10250, p95_ms=9.25),\n}\nassert strata['inventory-mid-commit']['arms'] == {\n    'direct': dict(calls=14, verified=12, false_closures=0, held=2, requests=28, http_bytes=17530, p95_ms=5.5),\n    'gateway': dict(calls=14, verified=12, false_closures=2, held=0, requests=18, http_bytes=11250, p95_ms=5.5),\n}\n\nwith tempfile.TemporaryDirectory() as temp:\n    path = Path(temp) / 'trace.jsonl'\n\n    def run(trace, *, valid=True):\n        path.write_text(''.join(json.dumps(row) + '\\\\n' for row in trace))\n        result = invoke(path)\n        if valid:\n            assert result.returncode == 0, result.stderr\n            return json.loads(result.stdout)['strata']['partitioned-steady']\n        assert result.returncode \"'!= 0 and result.stdout == '\"'', result\n\n    steady = rows[:4]\n    assert run(list(reversed(steady)))['decision'] == 'gateway'\n    run(rows[:-1], valid=False)\n    run(rows + rows[:1], valid=False)\n\n    changed = copy.deepcopy(steady)\n    changed[1]['calls'].pop()\n    run(changed, valid=False)\n    changed[1]['calls'].append(changed[1]['calls'][0])\n    run(changed, valid=False)\n\n    changed = copy.deepcopy(steady)\n    changed[1]['lineage'] = 'unmatched-lineage'\n    run(changed, valid=False)\n\n    changed = copy.deepcopy(steady)\n    changed[1]['http_bytes'] = None\n    unknown = run(changed)\n    assert unknown['arms']['gateway']['http_bytes'] is None\n    assert unknown['arms']['gateway']['requests'] == 16\n    assert unknown['decision'] == 'unresolved'\n\n    changed = copy.deepcopy(steady)\n    for direct, gateway in zip(changed[::2], changed[1::2]):\n        direct['requests'], gateway['requests'] = gateway['requests'], direct['requests']\n        direct['http_bytes'], gateway['http_bytes'] = gateway['http_bytes'], direct['http_bytes']\n    assert run(changed)['decision'] == 'direct'\n\n    changed = copy.deepcopy(steady)\n    changed[1]['calls'][0]['observed_digest'] = None\n    changed[2]['calls'][0]['observed_digest'] = None\n    result = run(changed)\n    assert result['arms']['direct']['verified'] == result['arms']['gateway']['verified'] == 11\n    assert result['decision'] == 'unresolved'\n\n    changed = copy.deepcopy(steady[:2])\n    for row, delay in zip(changed, (10, 13)):\n        row['calls'] = [\n            dict(row['calls'][0], id=str(i), decision_ms=delay if i < 19 else 100)\n            for i in range(20)\n        ]\n        row['calls'][0]['observed_digest'] = None\n    result = run(changed)\n    assert result['arms']['gateway']['p95_ms'] == 13 and result['decision'] == 'gateway'\n    changed[1]['calls'][0]['decision_ms'] = 13.0000001\n    assert run(changed)['decision'] == 'unresolved'\n\n    changed = copy.deepcopy(steady)\n    changed[1]['calls'][0]['expected_digest'] = '0' * 64\n    changed[1]['calls'][0]['observed_digest'] = '0' * 64\n    assert run(changed)['decision'] == 'gateway'\n\nprint('Passed supplied-trace and replay edge-case checks on Python', sys.version.split()[0])\nPY\nls -l analysis.py decision.json\"",
+    "exit_code": 0
+  }
+]

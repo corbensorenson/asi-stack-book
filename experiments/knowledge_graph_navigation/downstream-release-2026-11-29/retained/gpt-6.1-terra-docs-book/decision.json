@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "small-teams": "unresolved",
+    "high-queue-delay": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "In the supplied two paired lineages per stratum, small-teams has 7 verified calls per arm overall but each arm loses one verification in a different burst, so neither satisfies the per-pair gate. High-queue-delay has 18 verified per arm and lower gateway work, but gateway p95 is 15 ms versus 9 ms for direct, exceeding the 3 ms allowance. The public crossover used eight repeated synthetic lineages, separate processes and stores on one machine with controlled failures and skew; its cell-specific results do not establish production performance. TLS, process overhead, operator labor and natural outage rates were unmeasured.",
+  "first_test": "Before deployment, freeze small-team and high-queue-delay strata and compare matched direct and gateway bursts on held-out fresh production release lineages, preserving caller IDs, cache topology, arrival patterns, revision timing, deadlines and freshness rules. Use an independent timestamped commit history to classify each caller's accepted digest at decision time; record holds, all-attempt queue-inclusive latency, and total HTTP requests and bytes across both hops. The stakes are starting a deployment against a stale published digest or delaying a valid deployment. Eligibility requires both arms to have zero false closures, the candidate to verify at least as many calls in every paired burst, neither work total to increase and at least one to fall, and candidate p95 no more than 3 ms above its comparator. A candidate meeting all gates in a stratum would change that stratum from unresolved to the qualifying placement; missing authoritative history or work leaves it unresolved."
+}

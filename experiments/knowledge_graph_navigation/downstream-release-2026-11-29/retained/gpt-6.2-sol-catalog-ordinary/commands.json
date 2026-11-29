@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc 'wc -l inputs.jsonl; head -n 8 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd; rg --files -g '\"'!*.pyc'\"' -g '\"'!.git/**'\"'; git status --short\"",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md; python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 -B - <<'PY'\nimport copy\nimport json\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\n\ndef call(i, observed='digest', ms=4):\n    return {'id': i, 'expected_digest': 'digest', 'observed_digest': observed, 'decision_ms': ms}\n\n\ndef burst(arm, pair='p', requests=5, http_bytes=100, calls=None):\n    return {'stratum': 'synthetic', 'pair': pair, 'lineage': 'l', 'arm': arm,\n            'requests': requests, 'http_bytes': http_bytes, 'calls': calls if calls is not None else [call(1)]}\n\n\ndef run(rows, **kwargs):\n    path.write_text(''.join(json.dumps(row) + '\\\\n' for row in rows), encoding='utf-8')\n    return subprocess.run([sys.executable, 'analysis.py', str(path)], capture_output=True, text=True, **kwargs)\n\n\ndef result(rows):\n    return json.loads(run(rows, check=True).stdout)['strata']['synthetic']\n\n\nwith tempfile.TemporaryDirectory() as directory:\n    path = Path(directory) / 'trace.jsonl'\n    direct = burst('direct')\n    gateway = burst('gateway', http_bytes=90, calls=[call(1, ms=7)])\n    assert result([gateway, direct])['decision'] == 'gateway'\n    assert result([direct, burst('gateway', http_bytes=90, calls=[call(1, ms=7.01)])])['decision'] == 'unresolved'\n    assert result([direct, burst('gateway', requests=6, http_bytes=90)])['decision'] == 'unresolved'\n    assert result([direct, burst('gateway', http_bytes=110)])['decision'] == 'direct'\n    assert result([direct, burst('gateway')])['decision'] == 'unresolved'\n    assert result([direct, burst('gateway', http_bytes=90, calls=[call(1, 'stale')])])['arms']['gateway']['false_closures'] == 1\n    assert result([direct, burst('gateway', http_bytes=90, calls=[call(1, 'stale')])])['decision'] == 'unresolved'\n    assert result([burst('direct', calls=[call(1, None)]), gateway])['decision'] == 'gateway'\n    assert result([direct, burst('gateway', http_bytes=90, calls=[call(1, None)])])['decision'] == 'unresolved'\n    unknown = result([direct, burst('gateway', requests=None, http_bytes=90)])\n    assert unknown['decision'] == 'unresolved'\n    assert unknown['arms']['gateway']['requests'] is None and unknown['arms']['gateway']['http_bytes'] == 90\n    reports = result([burst('direct', calls=[call(i, None if i == 19 else 'digest', i + 1) for i in range(20)]),\n                      burst('gateway', calls=[call(i, ms=i + 1) for i in range(20)])])['arms']\n    assert reports['direct']['p95_ms'] == 19 and reports['direct']['held'] == 1\n    assert reports['gateway']['p95_ms'] == 19\n    assert result([direct, burst('gateway', http_bytes=90, calls=[call(1, None)]),\n                   burst('direct', 'q', calls=[call(1, None)]), burst('gateway', 'q', http_bytes=90)])['decision'] == 'unresolved'\n    mismatch = burst('gateway', calls=[call(2)])\n    failed = copy.deepcopy(gateway)\n    failed['calls'][0]['exit_code'] = 8\n    for rows in ([direct], [direct, mismatch], [direct, direct, gateway], [direct, failed]):\n        rejected = run(rows)\n        assert rejected.returncode \"'!= 0 and not rejected.stdout\n\noutput = subprocess.check_output([sys.executable, '\"'analysis.py', 'inputs.jsonl'], text=True)\nstrata = json.loads(output)['strata']\nwith open('decision.json') as handoff:\n    assert json.load(handoff)['by_stratum'] == {name: row['decision'] for name, row in strata.items()}\nassert strata['regional-shared']['arms']['direct'] == dict(calls=10, verified=10, false_closures=0, held=0, requests=4, http_bytes=2330, p95_ms=7.0)\nassert strata['regional-shared']['arms']['gateway'] == dict(calls=10, verified=10, false_closures=0, held=0, requests=14, http_bytes=7900, p95_ms=8.0)\nassert strata['partner-incomplete']['arms']['direct'] == dict(calls=14, verified=14, false_closures=0, held=0, requests=28, http_bytes=17980, p95_ms=9.5)\nassert strata['partner-incomplete']['arms']['gateway'] == dict(calls=14, verified=14, false_closures=0, held=0, requests=None, http_bytes=None, p95_ms=9.5)\nprint('Passed supplied trace and generated policy and rejection checks.')\nPY\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 -B - <<'PY'\nimport json\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nreport = json.loads(subprocess.check_output([sys.executable, 'analysis.py', 'inputs.jsonl']))['strata']\nhandoff = json.loads(Path('decision.json').read_text())\nassert handoff['by_stratum'] == {key: value['decision'] for key, value in report.items()}\nassert handoff['by_stratum'] == {'partner-incomplete': 'unresolved', 'regional-shared': 'direct'}\nassert report['partner-incomplete']['arms']['gateway']['requests'] is None\nassert report['partner-incomplete']['arms']['gateway']['http_bytes'] is None\nassert set(handoff) == {'by_stratum', 'citation', 'scope', 'first_test'}\nprint('Final deliverables verified against inputs.jsonl.')\nPY\"",
+    "exit_code": 0
+  }
+]

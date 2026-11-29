@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files -g 'AGENTS.md' -g '\"'!sources.py'\"' -g '\"'!inputs.jsonl'\"'\"",
+    "exit_code": 1
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > analysis.py <<'PY'\n#\"'!/usr/bin/env python3\nimport json\nimport math\nimport sys\nfrom collections import defaultdict\n\nARMS = ('\"'direct', 'gateway')\n\ndef replay(path):\n    groups = defaultdict(dict)\n    with open(path, encoding='utf-8') as f:\n        for line in f:\n            if not line.strip():\n                continue\n            row = json.loads(line)\n            key = (row['stratum'], row['pair'])\n            arm = row['arm']\n            if arm not in ARMS or arm in groups[key]:\n                raise ValueError('invalid or duplicate burst arm')\n            groups[key][arm] = row\n    if not groups:\n        raise ValueError('empty trace')\n    strata = defaultdict(list)\n    for (stratum, pair), arms in groups.items():\n        if set(arms) \"'!= set(ARMS):\n            raise ValueError(f'\"'unmatched burst: {stratum}/{pair}')\n        a, b = (arms[x] for x in ARMS)\n        if a['lineage'] \"'!= b['\"'lineage']:\n            raise ValueError('mismatched lineage')\n        ids = []\n        for row in (a, b):\n            call_ids = [c['id'] for c in row['calls']]\n            if len(call_ids) \"'!= len(set(call_ids)):\n                raise ValueError('\"'duplicate caller')\n            ids.append(set(call_ids))\n        if ids[0] \"'!= ids[1]:\n            raise ValueError(f'\"'unmatched callers: {stratum}/{pair}')\n        strata[stratum].append(arms)\n    output = {}\n    for stratum, pairs in strata.items():\n        stats = {}\n        per_pair = {arm: [] for arm in ARMS}\n        for arm in ARMS:\n            rows = [pair[arm] for pair in pairs]\n            calls = [call for row in rows for call in row['calls']]\n            verified = lambda c: c['observed_digest'] is not None and c['observed_digest'] == c['expected_digest']\n            for row in rows:\n                per_pair[arm].append(sum(verified(c) for c in row['calls']))\n            durations = sorted(c['decision_ms'] for c in calls)\n            def total(field):\n                values = [row.get(field) for row in rows]\n                return None if any(v is None for v in values) else sum(values)\n            stats[arm] = {\n                'calls': len(calls),\n                'verified': sum(verified(c) for c in calls),\n                'false_closures': sum(c['observed_digest'] is not None and c['observed_digest'] \"'!= c['\"'expected_digest'] for c in calls),\n                'held': sum(c['observed_digest'] is None for c in calls),\n                'requests': total('requests'),\n                'http_bytes': total('http_bytes'),\n                'p95_ms': durations[math.ceil(.95 * len(durations)) - 1] if durations else None,\n            }\n        def qualifies(candidate, other):\n            c, o = stats[candidate], stats[other]\n            if c['false_closures'] or o['false_closures']:\n                return False\n            if any(x < y for x, y in zip(per_pair[candidate], per_pair[other])):\n                return False\n            if any(c[k] is None or o[k] is None for k in ('requests', 'http_bytes', 'p95_ms')):\n                return False\n            return (c['requests'] <= o['requests'] and c['http_bytes'] <= o['http_bytes']\n                    and (c['requests'] < o['requests'] or c['http_bytes'] < o['http_bytes'])\n                    and c['p95_ms'] <= o['p95_ms'] + 3)\n        decision = next((a for a, b in (('direct', 'gateway'), ('gateway', 'direct')) if qualifies(a, b)), 'unresolved')\n        output[stratum] = {'decision': decision, 'arms': stats}\n    return {'strata': output}\n\nif __name__ == '__main__':\n    try:\n        if len(sys.argv) \"'!= 2:\n            raise ValueError('\"'usage: analysis.py TRACE.jsonl')\n        print(json.dumps(replay(sys.argv[1]), allow_nan=False))\n    except (ValueError, KeyError, TypeError, OSError, IndexError) as e:\n        print(f'error: {e}', file=sys.stderr)\n        sys.exit(1)\nPY\npython3 analysis.py inputs.jsonl\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > decision.json <<'JSON'\n{\n  \\\"by_stratum\\\": {\n    \\\"regional-shared\\\": \\\"direct\\\",\n    \\\"partner-incomplete\\\": \\\"unresolved\\\"\n  },\n  \\\"citation\\\": \\\"https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md\\\",\n  \\\"scope\\\": \\\"In the supplied paired bursts, regional shared direct verifies all 10 callers with zero false closures in both arms, 4 versus 14 requests, 2,330 versus 7,900 HTTP bytes, and 7 versus 8 ms p95. Partner work is unknown for one gateway burst, so its 14 verified callers and 9.5 ms p95 in each arm do not establish a transport winner. The public run is a synthetic, single-machine crossover with eight lineages, not independent deployments; shared-cache savings and isolated-cache gateway wins are workload-specific, with update false closures and latency counterexamples. Neither establishes production reliability or total operational cost.\\\",\n  \\\"first_test\\\": \\\"Run a paired, counterbalanced deployment pilot in the partner region comparing direct and gateway on the same lineages, caller sets, arrival schedules and release-update periods, including fallback lag. Capture independent committed digests at each caller's decision time, every outcome and latency, and complete requests and HTTP bytes at every hop for both arms. Eligibility requires matched bursts and callers, zero false closures in both arms, at least as many verified callers in every pair for the candidate, and candidate all-attempt p95 no more than 3 ms above its comparator. Change unresolved to a candidate only if complete measurements also show neither transport metric increases and at least one decreases; otherwise retain unresolved. Stakes are avoiding false publication closure while reducing transport at the same deadline.\\\"\n}\nJSON\npython3 -c 'import json; json.load(open(\\\"decision.json\\\")); print(\\\"decision.json valid\\\")'\npython3 -c 'import json; rows=[json.loads(x) for x in open(\\\"inputs.jsonl\\\")]; open(\\\"/tmp/catalog-unmatched.jsonl\\\",\\\"w\\\").write(json.dumps(rows[0])+\\\"\\\\n\\\")'\npython3 analysis.py /tmp/catalog-unmatched.jsonl\"",
+    "exit_code": 1
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "partitioned-steady": "gateway",
+    "inventory-mid-commit": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "The supplied steady bursts favor the gateway with equal verified counts, zero false closures, lower requests and HTTP bytes, and a 1 ms p95 increase. Mid-commit, the gateway returned two stale digests where direct held, which makes both arms ineligible under the protocol. The public crossover shows workload-specific results across eight synthetic lineages on one loopback host. Some isolated cells favor the gateway, shared-cache cells often favor direct, and several spread-update cells have false closures. Production rollout safety and traffic savings remain unmeasured.",
+  "first_test": "In staging, replay matched bursts using representative inventory snapshots, store cache groupings, caller arrival times and measured commit-to-fallback lag, with steady and mid-commit bursts under injected primary 503s. Compare the gateway with direct single-flight and bounded caching wherever stores can share a cache. Score each caller against an independent primary commit timeline at decision time. Shadow loader enablement because a stale digest could load the wrong snapshot. Resolve mid-commit for whichever arm qualifies: zero false closures in both arms, at least as many verifications in every pair, neither all-hop HTTP requests nor bytes higher in total and at least one lower, and all-attempt p95 at most 3 ms higher. Apply the same gate to confirm or revise the steady placement."
+}

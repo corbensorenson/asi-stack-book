@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "partner-incomplete": "unresolved",
+    "regional-shared": "direct"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "Across the two supplied pairs per stratum, both arms verified every caller. In regional-shared, direct used 4 requests and 2,330 HTTP bytes versus 14 and 7,900 for the gateway, with p95 of 7 versus 8 ms. In partner-incomplete, one burst lacks gateway inner-hop counts, so gateway totals are unknown. The public crossover qualified direct in 10 of 24 strata and gateway in 8, with 6 unresolved. Its gateway win for stable, simultaneous bursts with 16 isolated caches supports testing that workload. The public results describe eight repeated synthetic lineages on one machine using loopback HTTP and controlled failures and update timing.",
+  "first_test": "Run a shadow crossover in the contractor region on held-out catalog releases before allowing gateway replies to control publication. Compare the gateway with direct single-flight checking and a time-bounded cache wherever callers can share one. Prespecify burst size, cache sharing, arrival pattern and revision timing under a planned primary failure. Pair the same releases, schedules and caller IDs using identical authority, fallback, freshness and deadline. Require an independent commit timeline, all caller decisions and latencies including holds, and complete HTTP requests and bytes across both hops. Stale acceptance risks publishing the wrong catalog, and slow holds delay release. Select an arm only if both have zero false closures, that arm verifies at least as many callers in every pair, neither total HTTP counter rises and at least one falls, and all-attempt p95 is at most 3 ms above its rival. Otherwise leave placement unresolved."
+}

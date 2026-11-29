@@ -1,0 +1,54 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l inputs.jsonl && head -n 12 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files -g '\"'!*.pyc'\"' -g '\"'!**/.git/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"git status --short --untracked-files=normal && rg --files -g AGENTS.md -g '\"'!**/.git/**'\"'\"",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json | wc -c'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 --version && ls -l analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport copy\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\n\ndef analyze(path):\n    return subprocess.run([sys.executable, \\\"analysis.py\\\", str(path)], capture_output=True, text=True)\n\nactual = analyze(\\\"inputs.jsonl\\\")\nassert actual.returncode == 0, actual.stderr\nreport = json.loads(actual.stdout)[\\\"strata\\\"]\nassert report == {\n    \\\"small-teams\\\": {\\\"decision\\\": \\\"unresolved\\\", \\\"arms\\\": {\n        \\\"direct\\\": dict(calls=8, verified=7, false_closures=0, held=1, requests=16, http_bytes=11640, p95_ms=7.75),\n        \\\"gateway\\\": dict(calls=8, verified=7, false_closures=0, held=1, requests=12, http_bytes=6240, p95_ms=8.75),\n    }},\n    \\\"high-queue-delay\\\": {\\\"decision\\\": \\\"unresolved\\\", \\\"arms\\\": {\n        \\\"direct\\\": dict(calls=18, verified=18, false_closures=0, held=0, requests=36, http_bytes=23470, p95_ms=9.0),\n        \\\"gateway\\\": dict(calls=18, verified=18, false_closures=0, held=0, requests=22, http_bytes=13600, p95_ms=15.0),\n    }},\n}\nhandoff = json.loads(Path(\\\"decision.json\\\").read_text())\nassert handoff[\\\"by_stratum\\\"] == {key: value[\\\"decision\\\"] for key, value in report.items()}\n\ndef row(arm, calls, requests=10, http_bytes=100):\n    return dict(stratum=\\\"example\\\", pair=\\\"burst\\\", lineage=\\\"release\\\", arm=arm,\n                calls=calls, requests=requests, http_bytes=http_bytes)\n\ndef call(caller, latency, expected=\\\"a\\\", observed=\\\"a\\\", **extra):\n    return dict(id=str(caller), expected_digest=expected, observed_digest=observed,\n                decision_ms=latency, **extra)\n\nwith tempfile.TemporaryDirectory() as directory:\n    trace = Path(directory) / \\\"trace.jsonl\\\"\n\n    def run(rows, valid=True):\n        trace.write_text(\\\"\\\".join(json.dumps(item) + \\\"\\\\n\\\" for item in rows))\n        outcome = analyze(trace)\n        assert (outcome.returncode == 0) == valid, outcome\n        if not valid:\n            assert not outcome.stdout and outcome.stderr\n            return\n        return json.loads(outcome.stdout)[\\\"strata\\\"][\\\"example\\\"]\n\n    direct = row(\\\"direct\\\", [call(\\\"x\\\", 10), call(\\\"y\\\", 11)])\n    gateway = row(\\\"gateway\\\", [call(\\\"y\\\", 14, expected=\\\"b\\\", observed=\\\"b\\\"), call(\\\"x\\\", 13)],\n                  http_bytes=80)\n    assert run([gateway, direct])[\\\"decision\\\"] == \\\"gateway\\\"\n    gateway[\\\"calls\\\"][0][\\\"decision_ms\\\"] = 14.01\n    assert run([direct, gateway])[\\\"decision\\\"] == \\\"unresolved\\\"\n    gateway[\\\"http_bytes\\\"] = 120\n    assert run([direct, gateway])[\\\"decision\\\"] == \\\"direct\\\"\n    gateway[\\\"calls\\\"][0][\\\"observed_digest\\\"] = \\\"stale\\\"\n    false_close = run([direct, gateway])\n    assert false_close[\\\"decision\\\"] == \\\"unresolved\\\"\n    assert false_close[\\\"arms\\\"][\\\"gateway\\\"][\\\"false_closures\\\"] == 1\n    gateway[\\\"calls\\\"][0][\\\"observed_digest\\\"] = None\n    gateway[\\\"requests\\\"] = None\n    gateway[\\\"calls\\\"][0][\\\"decision_ms\\\"] = None\n    unknown = run([direct, gateway])\n    assert unknown[\\\"decision\\\"] == \\\"unresolved\\\"\n    assert unknown[\\\"arms\\\"][\\\"gateway\\\"][\\\"held\\\"] == 1\n    assert unknown[\\\"arms\\\"][\\\"gateway\\\"][\\\"requests\\\"] is None\n    assert unknown[\\\"arms\\\"][\\\"gateway\\\"][\\\"p95_ms\\\"] is None\n    run([direct], valid=False)\n    run([direct, direct, gateway], valid=False)\n    unmatched = copy.deepcopy(gateway)\n    unmatched[\\\"calls\\\"][0][\\\"id\\\"] = \\\"z\\\"\n    run([direct, unmatched], valid=False)\n    gateway[\\\"calls\\\"][0][\\\"exit_code\\\"] = 1\n    run([direct, gateway], valid=False)\n    calls = [call(i, i) for i in range(20)]\n    calls[-2][\\\"observed_digest\\\"] = None\n    assert run([row(\\\"direct\\\", calls), row(\\\"gateway\\\", calls)])[\\\"arms\\\"][\\\"direct\\\"][\\\"p95_ms\\\"] == 18\n\nprint(\\\"Supplied trace, handoff, and synthetic policy checks passed\\\")\nPY\ncommand -v python3.11 || true\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 -m json.tool decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3.11 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  }
+]

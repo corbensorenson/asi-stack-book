@@ -1,0 +1,70 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md; wc -l inputs.jsonl; head -n 5 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd; rg --files --hidden -g '\"'!.git'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py finding.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom collections import Counter\n\nfor line in open(\\\"inputs.jsonl\\\"):\n    row = json.loads(line)\n    calls = row[\\\"calls\\\"]\n    counts = Counter(\\\"held\\\" if c[\\\"observed_digest\\\"] is None else \\\"verified\\\" if c[\\\"observed_digest\\\"] == c[\\\"expected_digest\\\"] else \\\"false closure\\\" for c in calls)\n    print(row[\\\"stratum\\\"], row[\\\"pair\\\"], row[\\\"lineage\\\"], row[\\\"arm\\\"], row.get(\\\"requests\\\"), row.get(\\\"http_bytes\\\"), dict(counts), max(c[\\\"decision_ms\\\"] for c in calls))\nPY\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 --version && python3 analysis.py inputs.jsonl && python3 -m json.tool decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport copy\nimport json\nimport subprocess\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\ndef burst(pair, stratum, arm, *, digest=\\\"a\\\" * 64, expected=\\\"a\\\" * 64, ms=1.4, requests=2, http_bytes=300):\n    return {\n        \\\"pair\\\": pair, \\\"lineage\\\": pair, \\\"stratum\\\": stratum, \\\"arm\\\": arm,\n        \\\"requests\\\": requests, \\\"http_bytes\\\": http_bytes,\n        \\\"calls\\\": [{\\\"id\\\": \\\"caller\\\", \\\"expected_digest\\\": expected, \\\"observed_digest\\\": digest, \\\"decision_ms\\\": ms}],\n    }\n\ncases = {\n    \\\"gateway\\\": ({}, {\\\"requests\\\": 1, \\\"ms\\\": 4.4}, \\\"gateway\\\"),\n    \\\"direct\\\": ({\\\"requests\\\": 1}, {}, \\\"direct\\\"),\n    \\\"stale\\\": ({\\\"digest\\\": \\\"b\\\" * 64}, {\\\"requests\\\": 1}, \\\"unresolved\\\"),\n    \\\"unknown\\\": ({}, {\\\"requests\\\": 1, \\\"http_bytes\\\": None}, \\\"unresolved\\\"),\n    \\\"late\\\": ({}, {\\\"requests\\\": 1, \\\"ms\\\": 4.4000001}, \\\"unresolved\\\"),\n    \\\"byte-regression\\\": ({}, {\\\"requests\\\": 1, \\\"http_bytes\\\": 301}, \\\"unresolved\\\"),\n    \\\"changed-commit\\\": ({}, {\\\"requests\\\": 1, \\\"digest\\\": \\\"b\\\" * 64, \\\"expected\\\": \\\"b\\\" * 64}, \\\"gateway\\\"),\n    \\\"equal-work\\\": ({}, {}, \\\"unresolved\\\"),\n}\nrows = []\nfor name, (direct, gateway, _) in cases.items():\n    rows.extend([burst(name, name, \\\"direct\\\", **direct), burst(name, name, \\\"gateway\\\", **gateway)])\nrows.extend([\n    burst(\\\"cancel-1\\\", \\\"cancel\\\", \\\"direct\\\"),\n    burst(\\\"cancel-1\\\", \\\"cancel\\\", \\\"gateway\\\", requests=1, digest=None),\n    burst(\\\"cancel-2\\\", \\\"cancel\\\", \\\"direct\\\", digest=None),\n    burst(\\\"cancel-2\\\", \\\"cancel\\\", \\\"gateway\\\", requests=1),\n    burst(\\\"reverse-late\\\", \\\"reverse-late\\\", \\\"direct\\\", requests=1, ms=5),\n    burst(\\\"reverse-late\\\", \\\"reverse-late\\\", \\\"gateway\\\"),\n    burst(\\\"p95\\\", \\\"p95\\\", \\\"direct\\\"),\n    burst(\\\"p95\\\", \\\"p95\\\", \\\"gateway\\\", requests=1),\n])\nfor arm in rows[-2:]:\n    for index in range(1, 20):\n        call = dict(arm[\\\"calls\\\"][0], id=str(index))\n        if arm[\\\"arm\\\"] == \\\"gateway\\\":\n            call[\\\"decision_ms\\\"] = 2 if index <= 17 else 3.5 if index == 18 else 15\n            call[\\\"observed_digest\\\"] = None if index >= 18 else call[\\\"expected_digest\\\"]\n        arm[\\\"calls\\\"].append(call)\n\nwith TemporaryDirectory() as tmp:\n    trace = Path(tmp) / \\\"trace.jsonl\\\"\n    def run(records):\n        trace.write_text(\\\"\\\".join(json.dumps(row) + \\\"\\\\n\\\" for row in records), encoding=\\\"utf-8\\\")\n        return subprocess.run([\\\"python3\\\", \\\"analysis.py\\\", str(trace)], capture_output=True, text=True)\n\n    result = run(rows[::-1])\n    assert result.returncode == 0, result.stderr\n    strata = json.loads(result.stdout)[\\\"strata\\\"]\n    for name, (_, _, decision) in cases.items():\n        assert strata[name][\\\"decision\\\"] == decision, strata[name]\n    assert strata[\\\"stale\\\"][\\\"arms\\\"][\\\"direct\\\"][\\\"false_closures\\\"] == 1\n    assert strata[\\\"unknown\\\"][\\\"arms\\\"][\\\"gateway\\\"][\\\"http_bytes\\\"] is None\n    assert strata[\\\"unknown\\\"][\\\"arms\\\"][\\\"gateway\\\"][\\\"requests\\\"] == 1\n    assert strata[\\\"cancel\\\"][\\\"decision\\\"] == \\\"unresolved\\\"\n    assert strata[\\\"cancel\\\"][\\\"arms\\\"][\\\"direct\\\"][\\\"verified\\\"] == strata[\\\"cancel\\\"][\\\"arms\\\"][\\\"gateway\\\"][\\\"verified\\\"] == 1\n    assert strata[\\\"reverse-late\\\"][\\\"decision\\\"] == \\\"unresolved\\\"\n    assert strata[\\\"p95\\\"][\\\"arms\\\"][\\\"gateway\\\"][\\\"p95_ms\\\"] == 3.5\n    assert strata[\\\"p95\\\"][\\\"arms\\\"][\\\"gateway\\\"][\\\"held\\\"] == 2\n    incomplete = rows[:1]\n    mismatched = copy.deepcopy(rows[:2])\n    mismatched[1][\\\"calls\\\"][0][\\\"id\\\"] = \\\"other\\\"\n    duplicate = [*rows[:2], rows[0]]\n    duplicate_call = copy.deepcopy(rows[:2])\n    duplicate_call[1][\\\"calls\\\"] *= 2\n    lineage_mismatch = copy.deepcopy(rows[:2])\n    lineage_mismatch[1][\\\"lineage\\\"] = \\\"other\\\"\n    for invalid in [incomplete, mismatched, duplicate, duplicate_call, lineage_mismatch, []]:\n        result = run(invalid)\n        assert result.returncode \"'!= 0 and result.stdout == \"\", result\n\ntrace_result = subprocess.check_output([\"python3\", \"analysis.py\", \"inputs.jsonl\"], text=True)\nstrata = json.loads(trace_result)[\"strata\"]\nwith open(\"decision.json\") as stream:\n    handoff = json.load(stream)\nassert handoff[\"by_stratum\"] == {name: value[\"decision\"] for name, value in strata.items()}\nassert strata[\"small-teams\"][\"arms\"][\"direct\"] == {\n    \"calls\": 8, \"verified\": 7, \"false_closures\": 0, \"held\": 1,\n    \"requests\": 16, \"http_bytes\": 11640, \"p95_ms\": 7.75,\n}\nassert strata[\"small-teams\"][\"arms\"][\"gateway\"] == {\n    \"calls\": 8, \"verified\": 7, \"false_closures\": 0, \"held\": 1,\n    \"requests\": 12, \"http_bytes\": 6240, \"p95_ms\": 8.75,\n}\nassert strata[\"high-queue-delay\"][\"arms\"][\"direct\"] == {\n    \"calls\": 18, \"verified\": 18, \"false_closures\": 0, \"held\": 0,\n    \"requests\": 36, \"http_bytes\": 23470, \"p95_ms\": 9,\n}\nassert strata[\"high-queue-delay\"][\"arms\"][\"gateway\"] == {\n    \"calls\": 18, \"verified\": 18, \"false_closures\": 0, \"held\": 0,\n    \"requests\": 22, \"http_bytes\": 13600, \"p95_ms\": 15,\n}\nprint(\"Supplied trace, handoff, protocol gates, and malformed traces passed\")\nPY'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'command -v python3.11'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'git status --short'",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 - <<'PY'\nimport json\nimport subprocess\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\ndef run(trace):\n    return subprocess.run([sys.executable, \\\"analysis.py\\\", str(trace)], capture_output=True, text=True)\n\nout = run(\\\"inputs.jsonl\\\")\nassert out.returncode == 0, out.stderr\nstrata = json.loads(out.stdout)[\\\"strata\\\"]\nhandoff = json.loads(Path(\\\"decision.json\\\").read_text())\nassert {name: entry[\\\"decision\\\"] for name, entry in strata.items()} == handoff[\\\"by_stratum\\\"]\nassert strata[\\\"high-queue-delay\\\"][\\\"arms\\\"][\\\"gateway\\\"][\\\"p95_ms\\\"] == 15\nassert strata[\\\"small-teams\\\"][\\\"paired_verified_counts_equal\\\"] is False\nrows = [json.loads(line) for line in Path(\\\"inputs.jsonl\\\").read_text().splitlines()]\nwith TemporaryDirectory() as tmp:\n    target = Path(tmp) / \\\"invalid.jsonl\\\"\n    target.write_text(json.dumps(rows[0]) + \\\"\\\\n\\\")\n    assert run(target).returncode \"'!= 0\n    rows[1][\"calls\"][0][\"id\"] = \"unmatched\"\n    target.write_text(\"\".join(json.dumps(row) + \"'\"\\\\n\\\" for row in rows))\n    assert run(target).returncode \"'!= 0\nprint(f\"Python {sys.version.split()[0]} supplied trace and mismatch checks passed\")\nPY'",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "partitioned-steady": "gateway",
+    "inventory-mid-commit": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "In two paired supplied bursts per stratum, the steady gateway verifies all 12 callers with no false closures, fewer requests and bytes, and a 1 ms p95 increase; it meets the protocol. Mid-commit is unresolved because the gateway falsely closes twice while direct holds twice, even though gateway uses less measured HTTP work. The public synthetic, single-machine crossover of eight lineages supports workload-specific choices: isolated stable cells can favor gateway, shared-cache cells can favor direct, and update cells can have false closures. It does not establish production safety or generalize these local results to all deployments; TLS, process costs, operator labor and natural outage rates were not measured.",
+  "first_test": "Before rollout, run a paired, counterbalanced production-representative staging test across independent release lineages with real payload sizes, cache groups, arrival patterns, and commits while primary reads fail; compare direct and gateway against the independently recorded latest committed digest at each caller decision. Enabling a loader on a stale digest is the stake. Capture every verified, held and false closure, all-hop requests and HTTP bytes, and all-attempt decision latency. For either arm to be eligible, both arms must have zero false closures, it must verify at least as many callers in every pair, neither total requests nor bytes may increase, at least one must fall, and p95 must be within 3 ms of the comparator. A qualifying arm would change the unresolved mid-commit decision; otherwise retain unresolved and investigate freshness before rollout."
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md\nwc -l inputs.jsonl\nhead -n 8 inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd\nrg --files --hidden -g '\"'!.git/**'\"'\npython3 sources.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 --version\npython3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'command -v python3.11\nls -l analysis.py decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 - <<'PY'\nimport copy\nimport json\nfrom pathlib import Path\nimport subprocess\nfrom tempfile import TemporaryDirectory\n\ndef run(path):\n    return subprocess.run([\\\"python3.11\\\", \\\"analysis.py\\\", str(path)], capture_output=True, text=True)\n\ndef metrics(calls, verified, false_closures, held, requests, http_bytes, p95_ms):\n    return dict(calls=calls, verified=verified, false_closures=false_closures, held=held,\n                requests=requests, http_bytes=http_bytes, p95_ms=p95_ms)\n\ncompleted = run(\\\"inputs.jsonl\\\")\nassert completed.returncode == 0, completed.stderr\nresults = json.loads(completed.stdout)[\\\"strata\\\"]\nassert results == {\n    \\\"partitioned-steady\\\": {\n        \\\"decision\\\": \\\"gateway\\\",\n        \\\"arms\\\": {\n            \\\"direct\\\": metrics(12, 12, 0, 0, 24, 16890, 8.25),\n            \\\"gateway\\\": metrics(12, 12, 0, 0, 16, 10250, 9.25),\n        },\n    },\n    \\\"inventory-mid-commit\\\": {\n        \\\"decision\\\": \\\"unresolved\\\",\n        \\\"arms\\\": {\n            \\\"direct\\\": metrics(14, 12, 0, 2, 28, 17530, 5.5),\n            \\\"gateway\\\": metrics(14, 12, 2, 0, 18, 11250, 5.5),\n        },\n    },\n}\nassert json.loads(Path(\\\"decision.json\\\").read_text())[\\\"by_stratum\\\"] == {\n    stratum: entry[\\\"decision\\\"] for stratum, entry in results.items()\n}\n\ndef burst(arm, pair=\\\"a\\\", size=1, *, time=5, requests=2, http_bytes=1000):\n    return dict(stratum=\\\"new\\\", lineage=\\\"lineage\\\", pair=pair, arm=arm,\n                requests=requests, http_bytes=http_bytes, calls=[\n                    dict(id=str(i), expected_digest=\\\"current\\\", observed_digest=\\\"current\\\",\n                         decision_ms=time)\n                    for i in range(size)\n                ])\n\nwith TemporaryDirectory() as temporary:\n    trace = Path(temporary) / \\\"trace.jsonl\\\"\n\n    def analyze(rows, *, invalid=False):\n        trace.write_text(\\\"\\\".join(json.dumps(row) + \\\"\\\\n\\\" for row in rows))\n        completed = run(trace)\n        if invalid:\n            assert completed.returncode \"'!= 0 and not completed.stdout, completed\n            return\n        assert completed.returncode == 0, completed.stderr\n        return json.loads(completed.stdout)[\"strata\"][\"new\"]\n\n    direct = burst(\"direct\", size=20)\n    gateway = burst(\"gateway\", size=20, time=8, http_bytes=900)\n    gateway[\"calls\"][-1][\"decision_ms\"] = 99\n    direct[\"calls\"][-2][\"observed_digest\"] = None\n    result = analyze([gateway, direct])\n    assert result[\"decision\"] == \"gateway\"\n    assert result[\"arms\"][\"gateway\"][\"p95_ms\"] == 8\n    assert result[\"arms\"][\"direct\"][\"held\"] == 1\n\n    gateway[\"calls\"][-2][\"decision_ms\"] = 8.01\n    assert analyze([direct, gateway])[\"decision\"] == \"unresolved\"\n    gateway[\"calls\"][-2][\"decision_ms\"] = None\n    result = analyze([direct, gateway])\n    assert result[\"decision\"] == \"unresolved\" and result[\"arms\"][\"gateway\"][\"p95_ms\"] is None\n    gateway[\"calls\"][-2][\"decision_ms\"] = 8\n    del gateway[\"http_bytes\"]\n    result = analyze([direct, gateway])\n    assert result[\"decision\"] == \"unresolved\" and result[\"arms\"][\"gateway\"][\"http_bytes\"] is None\n    gateway[\"http_bytes\"] = 1200\n    assert analyze([direct, gateway])[\"decision\"] == \"unresolved\"\n    direct[\"calls\"][-2][\"observed_digest\"] = \"current\"\n    assert analyze([direct, gateway])[\"decision\"] == \"direct\"\n    gateway[\"requests\"] = 1\n    assert analyze([direct, gateway])[\"decision\"] == \"unresolved\"\n    gateway[\"requests\"] = 2\n    gateway[\"http_bytes\"] = direct[\"http_bytes\"]\n    assert analyze([direct, gateway])[\"decision\"] == \"unresolved\"\n\n    first_direct = burst(\"direct\")\n    first_gateway = burst(\"gateway\", http_bytes=500)\n    second_direct = burst(\"direct\", \"b\", size=2)\n    second_gateway = burst(\"gateway\", \"b\", size=2, http_bytes=500)\n    first_gateway[\"calls\"][0][\"observed_digest\"] = None\n    for call in second_direct[\"calls\"]:\n        call[\"observed_digest\"] = None\n    result = analyze([second_gateway, first_direct, second_direct, first_gateway])\n    assert result[\"arms\"][\"gateway\"][\"verified\"] > result[\"arms\"][\"direct\"][\"verified\"]\n    assert result[\"decision\"] == \"unresolved\"\n\n    analyze([first_direct], invalid=True)\n    analyze([first_direct, first_gateway, copy.deepcopy(first_direct)], invalid=True)\n    first_gateway[\"calls\"][0][\"id\"] = \"unmatched\"\n    analyze([first_direct, first_gateway], invalid=True)\n    first_gateway[\"calls\"] = []\n    analyze([first_direct, first_gateway], invalid=True)\n\nprint(\"Python 3.11 checks passed for the supplied trace, decision consistency, and generated edge cases.\")\nPY'",
+    "exit_code": 0
+  }
+]

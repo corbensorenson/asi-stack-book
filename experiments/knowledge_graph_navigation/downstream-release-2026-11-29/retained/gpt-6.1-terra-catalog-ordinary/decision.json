@@ -1,0 +1,9 @@
+{
+  "by_stratum": {
+    "regional-shared": "direct",
+    "partner-incomplete": "unresolved"
+  },
+  "citation": "https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md",
+  "scope": "In the supplied paired bursts, regional shared direct verifies all 10 callers with zero false closures in both arms, 4 versus 14 requests, 2,330 versus 7,900 HTTP bytes, and 7 versus 8 ms p95. Partner work is unknown for one gateway burst, so its 14 verified callers and 9.5 ms p95 in each arm do not establish a transport winner. The public run is a synthetic, single-machine crossover with eight lineages, not independent deployments; shared-cache savings and isolated-cache gateway wins are workload-specific, with update false closures and latency counterexamples. Neither establishes production reliability or total operational cost.",
+  "first_test": "Run a paired, counterbalanced deployment pilot in the partner region comparing direct and gateway on the same lineages, caller sets, arrival schedules and release-update periods, including fallback lag. Capture independent committed digests at each caller's decision time, every outcome and latency, and complete requests and HTTP bytes at every hop for both arms. Eligibility requires matched bursts and callers, zero false closures in both arms, at least as many verified callers in every pair for the candidate, and candidate all-attempt p95 no more than 3 ms above its comparator. Change unresolved to a candidate only if complete measurements also show neither transport metric increases and at least one decreases; otherwise retain unresolved. Stakes are avoiding false publication closure while reducing transport at the same deadline."
+}

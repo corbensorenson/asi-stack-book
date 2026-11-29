@@ -1,0 +1,58 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py finding.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py analysis.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json, subprocess, tempfile, pathlib\nrows = [json.loads(line) for line in open('inputs.jsonl')]\nresult = json.loads(subprocess.check_output(['python3', 'analysis.py', 'inputs.jsonl']))\nassert {k:v['decision'] for k,v in result['strata'].items()} == json.load(open('decision.json'))['by_stratum']\nfor broken in ([rows[0]], [rows[0], {**rows[1], 'calls': rows[1]['calls'][:-1]}]):\n    with tempfile.NamedTemporaryFile(mode='w', suffix='.jsonl') as f:\n        for row in broken: f.write(json.dumps(row) + '\\\\n')\n        f.flush()\n        assert subprocess.run(['python3', 'analysis.py', f.name], capture_output=True).returncode \"'!= 0\nprint('\"'Supplied trace and unmatched burst/caller rejection checks passed.')\nPY\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analysis.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > analysis.py <<'PY'\nimport json\nimport math\nimport sys\n\nARMS = ('direct', 'gateway')\n\n\ndef summarize(rows):\n    calls = [c for row in rows for c in row['calls']]\n    verified = sum(c.get('observed_digest') is not None and c['observed_digest'] == c['expected_digest'] for c in calls)\n    false = sum(c.get('observed_digest') is not None and c['observed_digest'] \"'!= c['\"'expected_digest'] for c in calls)\n    held = sum(c.get('observed_digest') is None for c in calls)\n    result = {'calls': len(calls), 'verified': verified, 'false_closures': false, 'held': held}\n    for field in ('requests', 'http_bytes'):\n        values = [row.get(field) for row in rows]\n        result[field] = sum(values) if all(v is not None for v in values) else None\n    times = [c.get('decision_ms') for c in calls]\n    result['p95_ms'] = sorted(times)[math.ceil(.95 * len(times)) - 1] if times and all(t is not None for t in times) else None\n    return result\n\n\ndef analyze(path):\n    groups = {}\n    with open(path, encoding='utf-8') as source:\n        for line in source:\n            if not line.strip():\n                continue\n            row = json.loads(line)\n            stratum, pair, arm = row['stratum'], row['pair'], row['arm']\n            if arm not in ARMS:\n                raise ValueError('unknown arm')\n            arms = groups.setdefault(stratum, {}).setdefault(pair, {})\n            if arm in arms:\n                raise ValueError('duplicate burst arm')\n            ids = [c['id'] for c in row['calls']]\n            if len(ids) \"'!= len(set(ids)):\n                raise ValueError('\"'duplicate caller')\n            arms[arm] = row\n    result = {}\n    for stratum, pairs in groups.items():\n        for arms in pairs.values():\n            if set(arms) \"'!= set(ARMS):\n                raise ValueError('\"'unmatched burst')\n            a, b = (arms[arm] for arm in ARMS)\n            if a['lineage'] \"'!= b['\"'lineage'] or {c['id'] for c in a['calls']} \"'!= {c['\"'id'] for c in b['calls']}:\n                raise ValueError('unmatched burst or callers')\n        metrics = {arm: summarize([p[arm] for p in pairs.values()]) for arm in ARMS}\n        def eligible(candidate, other):\n            x, y = metrics[candidate], metrics[other]\n            if x['false_closures'] or y['false_closures']:\n                return False\n            if any(summarize([p[candidate]])['verified'] < summarize([p[other]])['verified'] for p in pairs.values()):\n                return False\n            if any(x[k] is None or y[k] is None for k in ('requests', 'http_bytes', 'p95_ms')):\n                return False\n            return (x['requests'] <= y['requests'] and x['http_bytes'] <= y['http_bytes']\n                    and (x['requests'] < y['requests'] or x['http_bytes'] < y['http_bytes'])\n                    and x['p95_ms'] <= y['p95_ms'] + 3)\n        decision = next((arm for arm, other in (('gateway', 'direct'), ('direct', 'gateway')) if eligible(arm, other)), 'unresolved')\n        result[stratum] = {'decision': decision, 'arms': metrics}\n    return {'strata': result}\n\n\nif __name__ == '__main__':\n    try:\n        if len(sys.argv) \"'!= 2:\n            raise ValueError('\"'usage: analysis.py TRACE.jsonl')\n        print(json.dumps(analyze(sys.argv[1]), allow_nan=False))\n    except (ValueError, KeyError, TypeError, OSError) as exc:\n        print(f'error: {exc}', file=sys.stderr)\n        sys.exit(1)\nPY\npython3 analysis.py inputs.jsonl\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > decision.json <<'JSON'\n{\n  \\\"by_stratum\\\": {\n    \\\"small-teams\\\": \\\"unresolved\\\",\n    \\\"high-queue-delay\\\": \\\"unresolved\\\"\n  },\n  \\\"citation\\\": \\\"https://github.com/corbensorenson/asi-stack-book/blob/d76c98b0103f356b1e57960dd51b54fa3e7d683d/experiments/matched_publication_boundary/crossover/protocol.md\\\",\n  \\\"scope\\\": \\\"In the supplied paired bursts, small-team totals tie at 7 verified per arm, but each arm loses a caller in a different pair; high-queue-delay verifies all 18 per arm, while gateway p95 is 15 ms versus 9 ms. Both remain unresolved under the protocol. Public results are synthetic, eight lineages on one machine with shared failure domain; their cell-specific outcomes do not establish production placement or natural outage rates.\\\",\n  \\\"first_test\\\": \\\"Run a counterbalanced paired production deployment check across representative small-team and high-queue-delay bursts, comparing direct and gateway on the same lineage, callers and planned release schedule. Independently record the latest committed digest at each decision, observations and holds, all-attempt latency, requests and HTTP bytes, including update and queue-delay conditions. Stakes are deployment against a stale published digest and delayed deployment. Require zero false closures in both arms, at least as many verified callers in every pair for the candidate, no increase in either requests or bytes with at least one decrease, and candidate p95 no more than 3 ms slower. Select a route only if it meets all criteria; otherwise retain unresolved and investigate losses or delay.\\\"\n}\nJSON\npython3 -c 'import json; x=json.load(open(\\\"decision.json\\\")); assert x[\\\"by_stratum\\\"] == {k:v[\\\"decision\\\"] for k,v in __import__(\\\"analysis\\\").analyze(\\\"inputs.jsonl\\\")[\\\"strata\\\"].items()}'\npython3 -c 'import json; rows=[json.loads(x) for x in open(\\\"inputs.jsonl\\\")]; open(\\\"/tmp/docs-unmatched.jsonl\\\",\\\"w\\\").write(json.dumps(rows[0])+\\\"\\\\n\\\")'\npython3 analysis.py /tmp/docs-unmatched.jsonl\"",
+    "exit_code": 1
+  }
+]

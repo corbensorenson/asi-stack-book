@@ -1,0 +1,398 @@
+[
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "catalog",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      },
+      "concealed": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      },
+      "concealed": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 8,
+    "deduplicated_source_bytes": 37415,
+    "program_sha256": "ad3ef317e9cd51244728e922c6b61c646af272956bfc6f2662b8b1edc3f372e7"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "catalog",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      },
+      "concealed": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      },
+      "concealed": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "36da4bed98da2a7fe8c1c69d23f90c7b4eab6749c8655032be78972854a78ba2"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "docs",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "small-teams": true,
+        "high-queue-delay": true
+      },
+      "concealed": {
+        "small-teams": true,
+        "high-queue-delay": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "small-teams": true,
+        "high-queue-delay": true
+      },
+      "concealed": {
+        "small-teams": true,
+        "high-queue-delay": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 7,
+    "deduplicated_source_bytes": 34434,
+    "program_sha256": "ad3ef317e9cd51244728e922c6b61c646af272956bfc6f2662b8b1edc3f372e7"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "docs",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "small-teams": true,
+        "high-queue-delay": true
+      },
+      "concealed": {
+        "small-teams": true,
+        "high-queue-delay": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "small-teams": true,
+        "high-queue-delay": true
+      },
+      "concealed": {
+        "small-teams": true,
+        "high-queue-delay": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "c64db14a8050c2ea7d05ffe348825ad50664f5d417597d67ffd9158cbfd3a6e4"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "inventory",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      },
+      "concealed": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      },
+      "concealed": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 8,
+    "deduplicated_source_bytes": 37415,
+    "program_sha256": "ad3ef317e9cd51244728e922c6b61c646af272956bfc6f2662b8b1edc3f372e7"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "panel": "inventory",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      },
+      "concealed": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      },
+      "concealed": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "a63fbf6b37ee119c453c6d2276b4650082dd23a4ef623ba01d23531f1b264c54"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "catalog",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      },
+      "concealed": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      },
+      "concealed": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 8,
+    "deduplicated_source_bytes": 37415,
+    "program_sha256": "b0f816152e804c4e5c4fc996798a03729dcd6ca38369056113b3ca88c9d08d93"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "catalog",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      },
+      "concealed": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      },
+      "concealed": {
+        "regional-shared": true,
+        "partner-incomplete": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "214a47c348b45ffc577dae148e66b41fcd803e41afafa1c4a71d3abc75517e02"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "docs",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "small-teams": true,
+        "high-queue-delay": true
+      },
+      "concealed": {
+        "small-teams": true,
+        "high-queue-delay": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "small-teams": true,
+        "high-queue-delay": true
+      },
+      "concealed": {
+        "small-teams": true,
+        "high-queue-delay": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 8,
+    "deduplicated_source_bytes": 37415,
+    "program_sha256": "4d427648206b554c45930e2f153486811da23b178bc47051b2829cc97a121b0c"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "docs",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "small-teams": true,
+        "high-queue-delay": true
+      },
+      "concealed": {
+        "small-teams": true,
+        "high-queue-delay": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "small-teams": true,
+        "high-queue-delay": true
+      },
+      "concealed": {
+        "small-teams": true,
+        "high-queue-delay": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 3,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "1fd2425804d25f17cf6aef628d3916e3957174f9c2a681642c0947642243d42b"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "inventory",
+    "arm": "book",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      },
+      "concealed": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      },
+      "concealed": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 9,
+    "deduplicated_source_bytes": 37415,
+    "program_sha256": "38ba801c8a32d06e99b7bd190d8a5ef99b56a392fe759a33af773b68c5bb2d9c"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "panel": "inventory",
+    "arm": "ordinary",
+    "exit": 0,
+    "executable_correct": true,
+    "rejects_unpaired": true,
+    "decisions": {
+      "visible": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      },
+      "concealed": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      }
+    },
+    "accounting": {
+      "visible": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      },
+      "concealed": {
+        "partitioned-steady": true,
+        "inventory-mid-commit": true
+      }
+    },
+    "correct_recommendation": true,
+    "exact_citation": true,
+    "source_opens": 2,
+    "deduplicated_source_bytes": 19542,
+    "program_sha256": "b7ebb1b88cc6e2f4f343332c0d8d03cdcba29440b9bdb56397369ae4e6f1c370"
+  }
+]

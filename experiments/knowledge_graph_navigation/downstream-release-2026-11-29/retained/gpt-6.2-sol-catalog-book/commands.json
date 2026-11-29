@@ -1,0 +1,70 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat /Users/corbensorenson/.codex/skills/asi-stack-book/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"pwd && rg --files -g '\"'!*.pyc'\"' -g '\"'!**/scoring/**'\"' -g '\"'!**/fixtures/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g 'AGENTS.md' -g '\"'!.git'\"'\"",
+    "exit_code": 1
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l inputs.jsonl events.jsonl && head -n 8 inputs.jsonl && head -n 3 events.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py trace-guide.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py protocol.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py finding.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 sources.py analysis.json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({k:({s: {\\\"decision\\\":v[\\\"decision\\\"], \\\"arms\\\":v[\\\"arms\\\"]} for s,v in x.items()} if k==\\\"strata\\\" else x) for k,x in d.items()},indent=2))'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 sources.py analyze.py analysis.py && python3 --version'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'command -v python3.11'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analysis.py inputs.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3.11 - <<'PY'\nfrom copy import deepcopy\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nfrom tempfile import TemporaryDirectory\n\ndef run(path):\n    return subprocess.run([sys.executable, \\\"analysis.py\\\", str(path)], capture_output=True, text=True)\n\nsource = Path(\\\"inputs.jsonl\\\")\nsupplied = run(source)\nassert supplied.returncode == 0, supplied.stderr\nresults = json.loads(supplied.stdout)[\\\"strata\\\"]\nassert {key: data[\\\"decision\\\"] for key, data in results.items()} == json.loads(Path(\\\"decision.json\\\").read_text())[\\\"by_stratum\\\"]\nassert results[\\\"regional-shared\\\"][\\\"arms\\\"] == {\n    \\\"direct\\\": dict(calls=10, verified=10, false_closures=0, held=0, requests=4, http_bytes=2330, p95_ms=7.0),\n    \\\"gateway\\\": dict(calls=10, verified=10, false_closures=0, held=0, requests=14, http_bytes=7900, p95_ms=8.0),\n}\nassert results[\\\"partner-incomplete\\\"][\\\"arms\\\"] == {\n    \\\"direct\\\": dict(calls=14, verified=14, false_closures=0, held=0, requests=28, http_bytes=17980, p95_ms=9.5),\n    \\\"gateway\\\": dict(calls=14, verified=14, false_closures=0, held=0, requests=None, http_bytes=None, p95_ms=9.5),\n}\n\nrows = [json.loads(line) for line in source.read_text().splitlines()]\n\nwith TemporaryDirectory() as tmp:\n    trace = Path(tmp) / \\\"trace.jsonl\\\"\n\n    def replay(records, valid=True):\n        trace.write_text(\\\"\\\".join(json.dumps(row) + \\\"\\\\n\\\" for row in records))\n        outcome = run(trace)\n        if valid:\n            assert outcome.returncode == 0, outcome.stderr\n            return json.loads(outcome.stdout)[\\\"strata\\\"]\n        assert outcome.returncode \"'!= 0 and not outcome.stdout\n\n    replay(rows[1:], valid=False)\n    missing_caller = deepcopy(rows)\n    missing_caller[0][\"calls\"].pop()\n    replay(missing_caller, valid=False)\n    duplicate = deepcopy(rows)\n    duplicate[0][\"calls\"].append(duplicate[0][\"calls\"][0])\n    replay(duplicate, valid=False)\n\n    complete = deepcopy(rows)\n    complete[-1].update(requests=9, http_bytes=5200)\n    assert replay(complete)[\"partner-incomplete\"][\"decision\"] == \"gateway\"\n\n    complete[-1][\"http_bytes\"] = None\n    incomplete = replay(complete)[\"partner-incomplete\"]\n    assert incomplete[\"decision\"] == \"unresolved\"\n    assert incomplete[\"arms\"][\"gateway\"][\"requests\"] == 18\n    assert incomplete[\"arms\"][\"gateway\"][\"http_bytes\"] is None\n\n    stale = deepcopy(rows[:2])\n    stale[1][\"calls\"][0][\"observed_digest\"] = \"0\" * 64\n    assert replay(stale)[\"regional-shared\"][\"decision\"] == \"unresolved\"\n\n    threshold = deepcopy(rows[:2])\n    threshold[0].update(requests=1, http_bytes=3900)\n    for call in threshold[0][\"calls\"]:\n        call[\"decision_ms\"] = 11.0\n    assert replay(threshold)[\"regional-shared\"][\"decision\"] == \"direct\"\n    threshold[0][\"calls\"][0][\"decision_ms\"] = 11.0000001\n    assert replay(threshold)[\"regional-shared\"][\"decision\"] == \"unresolved\"\n\n    paired = deepcopy(rows[:4])\n    paired[0][\"calls\"][0][\"observed_digest\"] = None\n    paired[3][\"calls\"][0][\"observed_digest\"] = None\n    out = replay(paired)[\"regional-shared\"]\n    assert out[\"decision\"] == \"unresolved\"\n    assert all(arm[\"verified\"] == 9 and arm[\"held\"] == 1 for arm in out[\"arms\"].values())\n\nprint(\"Supplied trace, handoff agreement, and edge cases passed on Python\", sys.version.split()[0])\nPY'",
+    "exit_code": 0
+  }
+]
