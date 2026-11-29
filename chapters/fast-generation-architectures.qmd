@@ -4,7 +4,7 @@ chapter_id: "fast-generation-architectures"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-27"
+last_updated: "2026-11-29"
 primary_sources:
   - "cgs"
   - "cognitive_loop_closure"
@@ -56,7 +56,8 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "The exact current evidence is one not-run schema fixture; one 18-mode/13-comparison Theseus import with five speed-lift warnings, zero task-passing or promotable comparisons, and six invalid controls; one two-command/ten-digest replay; one four-task deterministic cost-accounting bundle selecting a 264-unit verified template over a 632-unit baseline and rejecting a 176-unit latency proxy; one four-command/sixteen-digest/68-task aggregate with fourteen rejected controls and two no-change decisions; three retained finite countermodels; and a seventeen-declaration, eight-stage, sixty-route refinement whose independent consumer rejects 51/51 non-accepting mutations and digest-binds the exact 2-valid/4-invalid baseline, three-route task, and 1-valid/6-invalid Theseus suites. Thirty-five baseline declarations were retired. It establishes no model-speed, serving, route-selection, deployed-fallback, natural-workload, independent-verifier, or chapter-core support result."
+  - "The retained conformance evidence includes one not-run schema fixture; one 18-mode/13-comparison Theseus import with five speed-lift warnings, zero task-passing or promotable comparisons, and six invalid controls; one two-command/ten-digest replay; one four-task deterministic cost-accounting bundle selecting a 264-unit verified template over a 632-unit baseline and rejecting a 176-unit latency proxy; one four-command/sixteen-digest/68-task aggregate with fourteen rejected controls and two no-change decisions; three retained finite countermodels; and a seventeen-declaration, eight-stage, sixty-route refinement whose independent consumer rejects 51/51 non-accepting mutations and digest-binds the exact 2-valid/4-invalid baseline, three-route task, and 1-valid/6-invalid Theseus suites. Thirty-five baseline declarations were retired. It establishes no model-speed, serving, route-selection, deployed-fallback, natural-workload, independent-verifier, or chapter-core support result."
+  - "One local Dory comparison measures exact answer acceptance, request time, and reserved KV allocation on two authored task sets. It does not establish a general decoding speedup or reproduce the paper’s benchmark workloads."
   - "A full attempt still requires actual autoregressive and accelerated model implementations on natural held-out workloads, matched strong serving and decoding baselines, immutable model/runtime/hardware identities, complete queue-to-delivery clocks, accepted and useful output measurement, full verifier/repair/fallback/resource attribution, failure retention, high-risk and rights gates, and executable recovery."
   - "The causal campaign must compare speculative, multi-token, multi-head, feature, lookahead, early-exit, recurrent/state-space, KV-cache/serving, diffusion, hybrid, conservative-slow, and full governed routes under matched quality, load, cache, hardware, resources, evaluators, retries, and time, with preregistered ablations and joint quality/usefulness/safety/latency/tail/resource/fairness/rights/recovery gates."
   - "Useful, general, verifier-preserving, resource-efficient, serving, or state-of-the-art speed claims remain blocked until independent generator, verifier, evaluator, serving, and measurement implementations reproduce the result and transfer spans models, workloads, languages, contexts, hardware, runtimes, organizations, rights regimes, attacks, load states, failures, updates, and time; all external reports remain comparators only."
@@ -80,7 +81,7 @@ open_evidence_gaps:
 
 ## Drafting guardrail
 
-The missing stack layer is the generation substrate that determines how much planning, verification, tool use, reflection, and routing can fit inside a fixed latency and compute budget. No measured speedups are reported here, no third-party benchmark results are reproduced, and the repository does not claim to contain a fast decoding implementation.
+The missing stack layer is the generation substrate that determines how much planning, verification, tool use, reflection, and routing can fit inside a fixed latency and compute budget. The local Dory study measures request time, cache allocation and exact acceptance for three depths on one host. Its two authored workloads are separate from the paper’s reported benchmarks.
 
 The browser-GPT note that motivated this layer is treated as author-intent and literature-queue context. Selected external primary papers have now been source-noted for the taxonomy, but their reported speedups, model-quality claims, code artifacts, and hardware results remain source-reported. The acceleration taxonomy stays at `argument` support until reproduced tests, stronger external-literature promotion criteria, or accepted evidence transitions justify movement.
 
