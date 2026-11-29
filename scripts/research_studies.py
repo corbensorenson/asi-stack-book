@@ -50,6 +50,9 @@ HOME_EXCERPT = Path("assets/research-studies.qmd")
 READER_EXCERPT = Path("editions/reader_manuscript/current/generated/research-studies.qmd")
 ATLAS_EXAMPLE = Path("experiments/atlas_public_estimator")
 ATLAS_EXAMPLE_FILES = ("README.md", "estimate.py", "worlds.json", "result.json")
+DORY_STUDY = Path("experiments/dory_serving_depth")
+DORY_STUDY_FILES = ("protocol.md", "run.py", "audit.py", "results.json")
+INFERENCE_STUDY = Path("experiments/knowledge_graph_navigation/agent-regression/research-inference-2026-11-29")
 
 
 REPORT_TEMPLATE = Path("docs/reviews/verifier_reproduction_report.md")
@@ -62,7 +65,9 @@ HOME_STUDIES = {"scoped-git", "crossed-receiver", "verifier-rollout"}
 
 def input_paths(manifest: dict) -> set[Path]:
     return {RECORDS, Path(__file__).relative_to(ROOT), Path("scripts/research_case_rows.py"),
-            REPORT_TEMPLATE, *VERIFIER_PACKAGE.values(), *(ATLAS_EXAMPLE / name for name in ATLAS_EXAMPLE_FILES)} | {
+            REPORT_TEMPLATE, *VERIFIER_PACKAGE.values(), INFERENCE_STUDY / "scores.json",
+            *(ATLAS_EXAMPLE / name for name in ATLAS_EXAMPLE_FILES),
+            *(DORY_STUDY / name for name in DORY_STUDY_FILES)} | {
         Path(path) for run in manifest["runs"] for path in [run["result"], run["protocol"], *run["inputs"]]
     } | {Path(item["backlog"]) for item in manifest["agenda"]} | {
         Path(item["artifact"]) for item in manifest["independent_reports"]

@@ -1,0 +1,1581 @@
+{
+  "model_revision": "df53755cb8741843af8e019e088819fbef17e29b",
+  "model_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+  "engine_revision": "8481bd0fde646c3f0423cd09320fe9b85b5fb0a5",
+  "engine_binary_sha256": "99a12379773ddcbd8a6d8e9911f581b0e65b2b53b833df64120c951ad2a30571",
+  "protocol_sha256": "a53688047f5be8ae6e4bb7fe149a5b8bd5347352cb76fe0808b0b207198d169b",
+  "host": "Apple M1",
+  "os": "macOS-26.6.2-arm64-arm-64bit",
+  "allocations": [
+    {
+      "block": 0,
+      "depth": 1,
+      "peak_reserved_kv_mib": 306.0,
+      "offloaded_layers": 73,
+      "kv_log": [
+        "0.00.585.651 I llama_kv_cache:       MTL0 KV buffer size =   144.00 MiB",
+        "0.00.604.148 I llama_kv_cache:       MTL0 KV buffer size =   162.00 MiB"
+      ]
+    },
+    {
+      "block": 0,
+      "depth": 2,
+      "peak_reserved_kv_mib": 476.0,
+      "offloaded_layers": 73,
+      "kv_log": [
+        "0.00.672.605 I llama_kv_cache:       MTL0 KV buffer size =   224.00 MiB",
+        "0.00.703.997 I llama_kv_cache:       MTL0 KV buffer size =   252.00 MiB"
+      ]
+    },
+    {
+      "block": 0,
+      "depth": 4,
+      "peak_reserved_kv_mib": 816.0,
+      "offloaded_layers": 73,
+      "kv_log": [
+        "0.00.905.240 I llama_kv_cache:       MTL0 KV buffer size =   384.00 MiB",
+        "0.00.963.226 I llama_kv_cache:       MTL0 KV buffer size =   432.00 MiB"
+      ]
+    },
+    {
+      "block": 1,
+      "depth": 4,
+      "peak_reserved_kv_mib": 816.0,
+      "offloaded_layers": 73,
+      "kv_log": [
+        "0.01.054.404 I llama_kv_cache:       MTL0 KV buffer size =   384.00 MiB",
+        "0.01.103.675 I llama_kv_cache:       MTL0 KV buffer size =   432.00 MiB"
+      ]
+    },
+    {
+      "block": 1,
+      "depth": 2,
+      "peak_reserved_kv_mib": 476.0,
+      "offloaded_layers": 73,
+      "kv_log": [
+        "0.00.919.647 I llama_kv_cache:       MTL0 KV buffer size =   224.00 MiB",
+        "0.00.950.258 I llama_kv_cache:       MTL0 KV buffer size =   252.00 MiB"
+      ]
+    },
+    {
+      "block": 1,
+      "depth": 1,
+      "peak_reserved_kv_mib": 306.0,
+      "offloaded_layers": 73,
+      "kv_log": [
+        "0.00.589.438 I llama_kv_cache:       MTL0 KV buffer size =   144.00 MiB",
+        "0.00.610.486 I llama_kv_cache:       MTL0 KV buffer size =   162.00 MiB"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "depth": 1,
+      "workload": "lookup",
+      "attempted": 12,
+      "accepted": 12,
+      "median_seconds": 2.0599618119958905,
+      "p95_seconds": 2.5463396669947542,
+      "seconds_per_accepted": 2.116096545164813,
+      "generated_tokens": 84,
+      "peak_reserved_kv_mib": 306.0
+    },
+    {
+      "depth": 1,
+      "workload": "reconciliation",
+      "attempted": 12,
+      "accepted": 0,
+      "median_seconds": 1.983109416505613,
+      "p95_seconds": 2.376121167006204,
+      "seconds_per_accepted": null,
+      "generated_tokens": 64,
+      "peak_reserved_kv_mib": 306.0
+    },
+    {
+      "depth": 2,
+      "workload": "lookup",
+      "attempted": 12,
+      "accepted": 12,
+      "median_seconds": 3.0606666039966512,
+      "p95_seconds": 3.378444458998274,
+      "seconds_per_accepted": 3.0586887915014813,
+      "generated_tokens": 84,
+      "peak_reserved_kv_mib": 476.0
+    },
+    {
+      "depth": 2,
+      "workload": "reconciliation",
+      "attempted": 12,
+      "accepted": 0,
+      "median_seconds": 2.951549020501261,
+      "p95_seconds": 3.3112729169952217,
+      "seconds_per_accepted": null,
+      "generated_tokens": 71,
+      "peak_reserved_kv_mib": 476.0
+    },
+    {
+      "depth": 4,
+      "workload": "lookup",
+      "attempted": 12,
+      "accepted": 12,
+      "median_seconds": 5.271871979501157,
+      "p95_seconds": 6.094340540992562,
+      "seconds_per_accepted": 5.309169180502067,
+      "generated_tokens": 84,
+      "peak_reserved_kv_mib": 816.0
+    },
+    {
+      "depth": 4,
+      "workload": "reconciliation",
+      "attempted": 12,
+      "accepted": 0,
+      "median_seconds": 4.84574050050287,
+      "p95_seconds": 5.846721167006763,
+      "seconds_per_accepted": null,
+      "generated_tokens": 71,
+      "peak_reserved_kv_mib": 816.0
+    }
+  ],
+  "trials": [
+    {
+      "id": "lookup-00",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K788. Return only the six digits.\nKey Code\nK123 252344\nK535 496451\nK788 192125\nK402 744193\nK260 750018\nK975 353355\nK146 106265\nK504 838573\nK413 123995\nK836 982721\nK887 615154\nK949 405400\nK262 731263\nK298 868715\nK740 554955\nK127 124827",
+      "expected": "192125",
+      "depth": 1,
+      "seconds": 2.1624516659940127,
+      "answer": "192125",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-00",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K788's total minus K504's total. Return only the signed integer.\nKey Count Charge\nK123 9 45\nK535 24 80\nK788 33 69\nK402 8 87\nK260 33 21\nK975 27 71\nK146 15 77\nK504 20 22\nK413 26 70\nK836 24 15\nK887 28 85\nK949 26 17\nK262 14 20\nK298 19 75\nK740 15 19\nK127 37 79",
+      "expected": "1837",
+      "depth": 1,
+      "seconds": 1.8628957080072723,
+      "answer": "-112",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 222,
+        "total_tokens": 227,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-02",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K790. Return only the six digits.\nKey Code\nK612 884185\nK425 549769\nK890 221534\nK290 821464\nK293 776537\nK769 850211\nK447 717865\nK726 369833\nK790 422880\nK534 879023\nK939 569641\nK410 773277\nK797 243779\nK956 907611\nK279 577992\nK230 283027",
+      "expected": "422880",
+      "depth": 1,
+      "seconds": 2.2935832920047687,
+      "answer": "422880",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-02",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K790's total minus K939's total. Return only the signed integer.\nKey Count Charge\nK612 20 35\nK425 23 64\nK890 12 21\nK290 33 48\nK293 20 54\nK769 26 74\nK447 33 58\nK726 17 87\nK790 35 52\nK534 27 49\nK939 17 56\nK410 21 87\nK797 8 20\nK956 12 32\nK279 18 74\nK230 16 48",
+      "expected": "868",
+      "depth": 1,
+      "seconds": 1.9811297499982174,
+      "answer": "-1194",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-04",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K933. Return only the six digits.\nKey Code\nK187 647244\nK827 512003\nK644 449524\nK933 128654\nK696 540057\nK789 723598\nK905 477449\nK132 853244\nK971 724465\nK806 323163\nK109 598100\nK188 168016\nK991 352550\nK156 128794\nK208 400568\nK376 467844",
+      "expected": "128654",
+      "depth": 1,
+      "seconds": 2.5463396669947542,
+      "answer": "128654",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-04",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K933's total minus K109's total. Return only the signed integer.\nKey Count Charge\nK187 20 30\nK827 12 56\nK644 18 21\nK933 35 77\nK696 33 55\nK789 30 63\nK905 32 39\nK132 37 60\nK971 15 78\nK806 8 45\nK109 23 32\nK188 10 24\nK991 21 46\nK156 38 79\nK208 11 30\nK376 13 72",
+      "expected": "1959",
+      "depth": 1,
+      "seconds": 2.093451084001572,
+      "answer": "-119",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 223,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-06",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K816. Return only the six digits.\nKey Code\nK751 436693\nK872 935021\nK601 869324\nK996 613639\nK718 483667\nK203 646705\nK427 648713\nK775 209421\nK617 132611\nK994 826469\nK669 322497\nK816 870963\nK374 686091\nK984 369898\nK288 532801\nK347 236311",
+      "expected": "870963",
+      "depth": 1,
+      "seconds": 2.378792582996539,
+      "answer": "870963",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-06",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K816's total minus K617's total. Return only the signed integer.\nKey Count Charge\nK751 17 35\nK872 12 75\nK601 36 47\nK996 32 34\nK718 28 38\nK203 22 52\nK427 28 18\nK775 12 39\nK617 32 70\nK994 22 18\nK669 29 38\nK816 30 60\nK374 21 37\nK984 33 15\nK288 32 73\nK347 13 74",
+      "expected": "-440",
+      "depth": 1,
+      "seconds": 2.025813250002102,
+      "answer": "-120",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 224,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-08",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K321. Return only the six digits.\nKey Code\nK415 903069\nK766 426750\nK813 795527\nK774 840951\nK362 391902\nK277 521599\nK948 101947\nK688 452692\nK779 480723\nK336 524568\nK321 714483\nK234 310728\nK671 654692\nK891 826722\nK810 807619\nK575 791780",
+      "expected": "714483",
+      "depth": 1,
+      "seconds": 2.434694915995351,
+      "answer": "714483",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-08",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K321's total minus K810's total. Return only the signed integer.\nKey Count Charge\nK415 24 22\nK766 17 41\nK813 26 88\nK774 30 65\nK362 15 70\nK277 15 18\nK948 26 68\nK688 28 22\nK779 8 39\nK336 15 57\nK321 25 61\nK234 8 29\nK671 30 65\nK891 18 88\nK810 12 22\nK575 33 29",
+      "expected": "1261",
+      "depth": 1,
+      "seconds": 2.2772245000087423,
+      "answer": "-112",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 222,
+        "total_tokens": 227,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-10",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K438. Return only the six digits.\nKey Code\nK311 996705\nK270 159514\nK438 687194\nK704 313829\nK973 787292\nK665 898025\nK560 826791\nK731 285341\nK456 997973\nK510 666593\nK574 613989\nK180 145635\nK329 676315\nK411 159764\nK870 179198\nK226 296071",
+      "expected": "687194",
+      "depth": 1,
+      "seconds": 2.35615662499913,
+      "answer": "687194",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-10",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K438's total minus K180's total. Return only the signed integer.\nKey Count Charge\nK311 37 59\nK270 10 41\nK438 22 67\nK704 15 83\nK973 23 46\nK665 33 50\nK560 10 67\nK731 30 33\nK456 34 18\nK510 9 33\nK574 37 53\nK180 11 48\nK329 14 74\nK411 26 62\nK870 31 72\nK226 16 50",
+      "expected": "946",
+      "depth": 1,
+      "seconds": 2.376121167006204,
+      "answer": "-1122",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-00",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K788. Return only the six digits.\nKey Code\nK123 252344\nK535 496451\nK788 192125\nK402 744193\nK260 750018\nK975 353355\nK146 106265\nK504 838573\nK413 123995\nK836 982721\nK887 615154\nK949 405400\nK262 731263\nK298 868715\nK740 554955\nK127 124827",
+      "expected": "192125",
+      "depth": 2,
+      "seconds": 2.79231741699914,
+      "answer": "192125",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-00",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K788's total minus K504's total. Return only the signed integer.\nKey Count Charge\nK123 9 45\nK535 24 80\nK788 33 69\nK402 8 87\nK260 33 21\nK975 27 71\nK146 15 77\nK504 20 22\nK413 26 70\nK836 24 15\nK887 28 85\nK949 26 17\nK262 14 20\nK298 19 75\nK740 15 19\nK127 37 79",
+      "expected": "1837",
+      "depth": 2,
+      "seconds": 3.3112729169952217,
+      "answer": "-1038",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-02",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K790. Return only the six digits.\nKey Code\nK612 884185\nK425 549769\nK890 221534\nK290 821464\nK293 776537\nK769 850211\nK447 717865\nK726 369833\nK790 422880\nK534 879023\nK939 569641\nK410 773277\nK797 243779\nK956 907611\nK279 577992\nK230 283027",
+      "expected": "422880",
+      "depth": 2,
+      "seconds": 2.8294151250011055,
+      "answer": "422880",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-02",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K790's total minus K939's total. Return only the signed integer.\nKey Count Charge\nK612 20 35\nK425 23 64\nK890 12 21\nK290 33 48\nK293 20 54\nK769 26 74\nK447 33 58\nK726 17 87\nK790 35 52\nK534 27 49\nK939 17 56\nK410 21 87\nK797 8 20\nK956 12 32\nK279 18 74\nK230 16 48",
+      "expected": "868",
+      "depth": 2,
+      "seconds": 2.898994916002266,
+      "answer": "-1190",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-04",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K933. Return only the six digits.\nKey Code\nK187 647244\nK827 512003\nK644 449524\nK933 128654\nK696 540057\nK789 723598\nK905 477449\nK132 853244\nK971 724465\nK806 323163\nK109 598100\nK188 168016\nK991 352550\nK156 128794\nK208 400568\nK376 467844",
+      "expected": "128654",
+      "depth": 2,
+      "seconds": 3.066635833005421,
+      "answer": "128654",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-04",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K933's total minus K109's total. Return only the signed integer.\nKey Count Charge\nK187 20 30\nK827 12 56\nK644 18 21\nK933 35 77\nK696 33 55\nK789 30 63\nK905 32 39\nK132 37 60\nK971 15 78\nK806 8 45\nK109 23 32\nK188 10 24\nK991 21 46\nK156 38 79\nK208 11 30\nK376 13 72",
+      "expected": "1959",
+      "depth": 2,
+      "seconds": 2.924251667005592,
+      "answer": "-1136",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-06",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K816. Return only the six digits.\nKey Code\nK751 436693\nK872 935021\nK601 869324\nK996 613639\nK718 483667\nK203 646705\nK427 648713\nK775 209421\nK617 132611\nK994 826469\nK669 322497\nK816 870963\nK374 686091\nK984 369898\nK288 532801\nK347 236311",
+      "expected": "870963",
+      "depth": 2,
+      "seconds": 3.053866291011218,
+      "answer": "870963",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-06",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K816's total minus K617's total. Return only the signed integer.\nKey Count Charge\nK751 17 35\nK872 12 75\nK601 36 47\nK996 32 34\nK718 28 38\nK203 22 52\nK427 28 18\nK775 12 39\nK617 32 70\nK994 22 18\nK669 29 38\nK816 30 60\nK374 21 37\nK984 33 15\nK288 32 73\nK347 13 74",
+      "expected": "-440",
+      "depth": 2,
+      "seconds": 3.004834834006033,
+      "answer": "-1200",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 224,
+        "total_tokens": 230,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-08",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K321. Return only the six digits.\nKey Code\nK415 903069\nK766 426750\nK813 795527\nK774 840951\nK362 391902\nK277 521599\nK948 101947\nK688 452692\nK779 480723\nK336 524568\nK321 714483\nK234 310728\nK671 654692\nK891 826722\nK810 807619\nK575 791780",
+      "expected": "714483",
+      "depth": 2,
+      "seconds": 3.055502040995634,
+      "answer": "714483",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-08",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K321's total minus K810's total. Return only the signed integer.\nKey Count Charge\nK415 24 22\nK766 17 41\nK813 26 88\nK774 30 65\nK362 15 70\nK277 15 18\nK948 26 68\nK688 28 22\nK779 8 39\nK336 15 57\nK321 25 61\nK234 8 29\nK671 30 65\nK891 18 88\nK810 12 22\nK575 33 29",
+      "expected": "1261",
+      "depth": 2,
+      "seconds": 3.081619499993394,
+      "answer": "-1122",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-10",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K438. Return only the six digits.\nKey Code\nK311 996705\nK270 159514\nK438 687194\nK704 313829\nK973 787292\nK665 898025\nK560 826791\nK731 285341\nK456 997973\nK510 666593\nK574 613989\nK180 145635\nK329 676315\nK411 159764\nK870 179198\nK226 296071",
+      "expected": "687194",
+      "depth": 2,
+      "seconds": 3.1983767909987364,
+      "answer": "687194",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-10",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K438's total minus K180's total. Return only the signed integer.\nKey Count Charge\nK311 37 59\nK270 10 41\nK438 22 67\nK704 15 83\nK973 23 46\nK665 33 50\nK560 10 67\nK731 30 33\nK456 34 18\nK510 9 33\nK574 37 53\nK180 11 48\nK329 14 74\nK411 26 62\nK870 31 72\nK226 16 50",
+      "expected": "946",
+      "depth": 2,
+      "seconds": 3.1927715839992743,
+      "answer": "-1122",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-00",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K788. Return only the six digits.\nKey Code\nK123 252344\nK535 496451\nK788 192125\nK402 744193\nK260 750018\nK975 353355\nK146 106265\nK504 838573\nK413 123995\nK836 982721\nK887 615154\nK949 405400\nK262 731263\nK298 868715\nK740 554955\nK127 124827",
+      "expected": "192125",
+      "depth": 4,
+      "seconds": 5.257169417003752,
+      "answer": "192125",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-00",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K788's total minus K504's total. Return only the signed integer.\nKey Count Charge\nK123 9 45\nK535 24 80\nK788 33 69\nK402 8 87\nK260 33 21\nK975 27 71\nK146 15 77\nK504 20 22\nK413 26 70\nK836 24 15\nK887 28 85\nK949 26 17\nK262 14 20\nK298 19 75\nK740 15 19\nK127 37 79",
+      "expected": "1837",
+      "depth": 4,
+      "seconds": 4.798388665993116,
+      "answer": "-1038",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-02",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K790. Return only the six digits.\nKey Code\nK612 884185\nK425 549769\nK890 221534\nK290 821464\nK293 776537\nK769 850211\nK447 717865\nK726 369833\nK790 422880\nK534 879023\nK939 569641\nK410 773277\nK797 243779\nK956 907611\nK279 577992\nK230 283027",
+      "expected": "422880",
+      "depth": 4,
+      "seconds": 5.2865745419985615,
+      "answer": "422880",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-02",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K790's total minus K939's total. Return only the signed integer.\nKey Count Charge\nK612 20 35\nK425 23 64\nK890 12 21\nK290 33 48\nK293 20 54\nK769 26 74\nK447 33 58\nK726 17 87\nK790 35 52\nK534 27 49\nK939 17 56\nK410 21 87\nK797 8 20\nK956 12 32\nK279 18 74\nK230 16 48",
+      "expected": "868",
+      "depth": 4,
+      "seconds": 4.970630959011032,
+      "answer": "-1034",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-04",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K933. Return only the six digits.\nKey Code\nK187 647244\nK827 512003\nK644 449524\nK933 128654\nK696 540057\nK789 723598\nK905 477449\nK132 853244\nK971 724465\nK806 323163\nK109 598100\nK188 168016\nK991 352550\nK156 128794\nK208 400568\nK376 467844",
+      "expected": "128654",
+      "depth": 4,
+      "seconds": 5.4569383329944685,
+      "answer": "128654",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-04",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K933's total minus K109's total. Return only the signed integer.\nKey Count Charge\nK187 20 30\nK827 12 56\nK644 18 21\nK933 35 77\nK696 33 55\nK789 30 63\nK905 32 39\nK132 37 60\nK971 15 78\nK806 8 45\nK109 23 32\nK188 10 24\nK991 21 46\nK156 38 79\nK208 11 30\nK376 13 72",
+      "expected": "1959",
+      "depth": 4,
+      "seconds": 5.846721167006763,
+      "answer": "-1034",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-06",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K816. Return only the six digits.\nKey Code\nK751 436693\nK872 935021\nK601 869324\nK996 613639\nK718 483667\nK203 646705\nK427 648713\nK775 209421\nK617 132611\nK994 826469\nK669 322497\nK816 870963\nK374 686091\nK984 369898\nK288 532801\nK347 236311",
+      "expected": "870963",
+      "depth": 4,
+      "seconds": 5.623549083000398,
+      "answer": "870963",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-06",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K816's total minus K617's total. Return only the signed integer.\nKey Count Charge\nK751 17 35\nK872 12 75\nK601 36 47\nK996 32 34\nK718 28 38\nK203 22 52\nK427 28 18\nK775 12 39\nK617 32 70\nK994 22 18\nK669 29 38\nK816 30 60\nK374 21 37\nK984 33 15\nK288 32 73\nK347 13 74",
+      "expected": "-440",
+      "depth": 4,
+      "seconds": 5.579366042002221,
+      "answer": "-1020",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 224,
+        "total_tokens": 230,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-08",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K321. Return only the six digits.\nKey Code\nK415 903069\nK766 426750\nK813 795527\nK774 840951\nK362 391902\nK277 521599\nK948 101947\nK688 452692\nK779 480723\nK336 524568\nK321 714483\nK234 310728\nK671 654692\nK891 826722\nK810 807619\nK575 791780",
+      "expected": "714483",
+      "depth": 4,
+      "seconds": 6.094340540992562,
+      "answer": "714483",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-08",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K321's total minus K810's total. Return only the signed integer.\nKey Count Charge\nK415 24 22\nK766 17 41\nK813 26 88\nK774 30 65\nK362 15 70\nK277 15 18\nK948 26 68\nK688 28 22\nK779 8 39\nK336 15 57\nK321 25 61\nK234 8 29\nK671 30 65\nK891 18 88\nK810 12 22\nK575 33 29",
+      "expected": "1261",
+      "depth": 4,
+      "seconds": 4.9884012500115205,
+      "answer": "-1125",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-10",
+      "block": 0,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K438. Return only the six digits.\nKey Code\nK311 996705\nK270 159514\nK438 687194\nK704 313829\nK973 787292\nK665 898025\nK560 826791\nK731 285341\nK456 997973\nK510 666593\nK574 613989\nK180 145635\nK329 676315\nK411 159764\nK870 179198\nK226 296071",
+      "expected": "687194",
+      "depth": 4,
+      "seconds": 5.067850125007681,
+      "answer": "687194",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-10",
+      "block": 0,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K438's total minus K180's total. Return only the signed integer.\nKey Count Charge\nK311 37 59\nK270 10 41\nK438 22 67\nK704 15 83\nK973 23 46\nK665 33 50\nK560 10 67\nK731 30 33\nK456 34 18\nK510 9 33\nK574 37 53\nK180 11 48\nK329 14 74\nK411 26 62\nK870 31 72\nK226 16 50",
+      "expected": "946",
+      "depth": 4,
+      "seconds": 5.126352833991405,
+      "answer": "-1034",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-01",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K926. Return only the six digits.\nKey Code\nK926 150957\nK262 720986\nK874 119639\nK541 810980\nK443 616299\nK683 320258\nK774 307466\nK886 541647\nK195 317796\nK854 287332\nK504 955215\nK848 630124\nK385 434333\nK387 731223\nK383 409460\nK845 610643",
+      "expected": "150957",
+      "depth": 4,
+      "seconds": 5.3973913340014406,
+      "answer": "150957",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-01",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K926's total minus K504's total. Return only the signed integer.\nKey Count Charge\nK926 16 57\nK262 12 42\nK874 25 72\nK541 29 55\nK443 13 69\nK683 22 43\nK774 17 30\nK886 34 47\nK195 28 15\nK854 19 43\nK504 28 45\nK848 9 73\nK385 25 88\nK387 18 38\nK383 8 61\nK845 24 66",
+      "expected": "-348",
+      "depth": 4,
+      "seconds": 4.818898208002793,
+      "answer": "-1024",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-03",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K520. Return only the six digits.\nKey Code\nK545 103893\nK230 696998\nK452 619701\nK542 702246\nK734 857929\nK765 727181\nK532 477626\nK520 224252\nK558 328771\nK916 355144\nK721 502238\nK515 248201\nK287 513080\nK106 298330\nK715 677832\nK267 233065",
+      "expected": "224252",
+      "depth": 4,
+      "seconds": 4.999172958006966,
+      "answer": "224252",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-03",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K520's total minus K734's total. Return only the signed integer.\nKey Count Charge\nK545 22 43\nK230 8 76\nK452 37 70\nK542 12 71\nK734 8 64\nK765 25 19\nK532 22 44\nK520 16 44\nK558 24 15\nK916 35 83\nK721 13 73\nK515 27 44\nK287 20 20\nK106 25 64\nK715 16 75\nK267 38 73",
+      "expected": "192",
+      "depth": 4,
+      "seconds": 4.833391417007078,
+      "answer": "-1088",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-05",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K810. Return only the six digits.\nKey Code\nK810 953562\nK111 193425\nK653 288993\nK611 685038\nK879 639611\nK221 661662\nK728 707151\nK708 773977\nK572 396540\nK329 956902\nK493 800912\nK381 946701\nK551 104121\nK698 483359\nK242 549212\nK972 101470",
+      "expected": "953562",
+      "depth": 4,
+      "seconds": 5.305453624998336,
+      "answer": "953562",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-05",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K810's total minus K493's total. Return only the signed integer.\nKey Count Charge\nK810 15 22\nK111 33 59\nK653 17 41\nK611 26 62\nK879 18 52\nK221 35 29\nK728 30 20\nK708 23 73\nK572 15 74\nK329 30 58\nK493 16 64\nK381 34 52\nK551 20 55\nK698 9 63\nK242 27 28\nK972 32 63",
+      "expected": "-694",
+      "depth": 4,
+      "seconds": 4.833172124999692,
+      "answer": "-1032",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-07",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K732. Return only the six digits.\nKey Code\nK926 369108\nK364 965284\nK129 279822\nK489 142121\nK732 698427\nK293 301734\nK426 906225\nK725 255083\nK456 473800\nK731 600439\nK380 145114\nK330 973913\nK881 933220\nK592 510779\nK395 242280\nK197 358392",
+      "expected": "698427",
+      "depth": 4,
+      "seconds": 5.004984042010619,
+      "answer": "698427",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-07",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K732's total minus K395's total. Return only the signed integer.\nKey Count Charge\nK926 24 44\nK364 24 66\nK129 8 16\nK489 22 49\nK732 9 51\nK293 18 40\nK426 16 58\nK725 33 74\nK456 36 49\nK731 28 64\nK380 23 84\nK330 25 27\nK881 19 38\nK592 10 48\nK395 12 78\nK197 33 27",
+      "expected": "-477",
+      "depth": 4,
+      "seconds": 4.858089583998662,
+      "answer": "-1176",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-09",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K217. Return only the six digits.\nKey Code\nK840 272824\nK403 570396\nK546 976258\nK916 327822\nK146 980983\nK986 733221\nK782 659067\nK111 275540\nK715 159997\nK217 337490\nK189 214622\nK118 509985\nK970 787317\nK368 572849\nK707 333097\nK989 374705",
+      "expected": "337490",
+      "depth": 4,
+      "seconds": 5.182350250004674,
+      "answer": "337490",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-09",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K217's total minus K368's total. Return only the signed integer.\nKey Count Charge\nK840 16 27\nK403 35 55\nK546 14 86\nK916 13 70\nK146 33 37\nK986 18 79\nK782 27 51\nK111 23 36\nK715 12 84\nK217 25 18\nK189 21 75\nK118 16 39\nK970 16 70\nK368 21 25\nK707 11 53\nK989 19 69",
+      "expected": "-75",
+      "depth": 4,
+      "seconds": 4.6324476250010775,
+      "answer": "-105",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 224,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-11",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K984. Return only the six digits.\nKey Code\nK751 988008\nK244 898011\nK661 840223\nK825 482581\nK314 759333\nK375 238599\nK214 661469\nK831 883418\nK147 425128\nK508 285528\nK867 779358\nK564 843994\nK660 270436\nK984 714015\nK183 487879\nK639 590553",
+      "expected": "714015",
+      "depth": 4,
+      "seconds": 5.03425591600535,
+      "answer": "714015",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-11",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K984's total minus K375's total. Return only the signed integer.\nKey Count Charge\nK751 16 16\nK244 17 70\nK661 23 85\nK825 10 46\nK314 28 42\nK375 29 36\nK214 19 45\nK831 34 57\nK147 27 17\nK508 20 74\nK867 33 84\nK564 19 57\nK660 20 78\nK984 12 82\nK183 38 47\nK639 34 29",
+      "expected": "-60",
+      "depth": 4,
+      "seconds": 4.8286199160065735,
+      "answer": "-1026",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 224,
+        "total_tokens": 230,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-01",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K926. Return only the six digits.\nKey Code\nK926 150957\nK262 720986\nK874 119639\nK541 810980\nK443 616299\nK683 320258\nK774 307466\nK886 541647\nK195 317796\nK854 287332\nK504 955215\nK848 630124\nK385 434333\nK387 731223\nK383 409460\nK845 610643",
+      "expected": "150957",
+      "depth": 2,
+      "seconds": 3.0739707080065273,
+      "answer": "150957",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-01",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K926's total minus K504's total. Return only the signed integer.\nKey Count Charge\nK926 16 57\nK262 12 42\nK874 25 72\nK541 29 55\nK443 13 69\nK683 22 43\nK774 17 30\nK886 34 47\nK195 28 15\nK854 19 43\nK504 28 45\nK848 9 73\nK385 25 88\nK387 18 38\nK383 8 61\nK845 24 66",
+      "expected": "-348",
+      "depth": 2,
+      "seconds": 2.6873772500111954,
+      "answer": "-1024",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-03",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K520. Return only the six digits.\nKey Code\nK545 103893\nK230 696998\nK452 619701\nK542 702246\nK734 857929\nK765 727181\nK532 477626\nK520 224252\nK558 328771\nK916 355144\nK721 502238\nK515 248201\nK287 513080\nK106 298330\nK715 677832\nK267 233065",
+      "expected": "224252",
+      "depth": 2,
+      "seconds": 3.378444458998274,
+      "answer": "224252",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-03",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K520's total minus K734's total. Return only the signed integer.\nKey Count Charge\nK545 22 43\nK230 8 76\nK452 37 70\nK542 12 71\nK734 8 64\nK765 25 19\nK532 22 44\nK520 16 44\nK558 24 15\nK916 35 83\nK721 13 73\nK515 27 44\nK287 20 20\nK106 25 64\nK715 16 75\nK267 38 73",
+      "expected": "192",
+      "depth": 2,
+      "seconds": 2.972218208000413,
+      "answer": "-1088",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-05",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K810. Return only the six digits.\nKey Code\nK810 953562\nK111 193425\nK653 288993\nK611 685038\nK879 639611\nK221 661662\nK728 707151\nK708 773977\nK572 396540\nK329 956902\nK493 800912\nK381 946701\nK551 104121\nK698 483359\nK242 549212\nK972 101470",
+      "expected": "953562",
+      "depth": 2,
+      "seconds": 3.045998708010302,
+      "answer": "953562",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-05",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K810's total minus K493's total. Return only the signed integer.\nKey Count Charge\nK810 15 22\nK111 33 59\nK653 17 41\nK611 26 62\nK879 18 52\nK221 35 29\nK728 30 20\nK708 23 73\nK572 15 74\nK329 30 58\nK493 16 64\nK381 34 52\nK551 20 55\nK698 9 63\nK242 27 28\nK972 32 63",
+      "expected": "-694",
+      "depth": 2,
+      "seconds": 2.930879833002109,
+      "answer": "-1032",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 223,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-07",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K732. Return only the six digits.\nKey Code\nK926 369108\nK364 965284\nK129 279822\nK489 142121\nK732 698427\nK293 301734\nK426 906225\nK725 255083\nK456 473800\nK731 600439\nK380 145114\nK330 973913\nK881 933220\nK592 510779\nK395 242280\nK197 358392",
+      "expected": "698427",
+      "depth": 2,
+      "seconds": 3.0658311669976683,
+      "answer": "698427",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-07",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K732's total minus K395's total. Return only the signed integer.\nKey Count Charge\nK926 24 44\nK364 24 66\nK129 8 16\nK489 22 49\nK732 9 51\nK293 18 40\nK426 16 58\nK725 33 74\nK456 36 49\nK731 28 64\nK380 23 84\nK330 25 27\nK881 19 38\nK592 10 48\nK395 12 78\nK197 33 27",
+      "expected": "-477",
+      "depth": 2,
+      "seconds": 2.8605307920079213,
+      "answer": "-1176",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-09",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K217. Return only the six digits.\nKey Code\nK840 272824\nK403 570396\nK546 976258\nK916 327822\nK146 980983\nK986 733221\nK782 659067\nK111 275540\nK715 159997\nK217 337490\nK189 214622\nK118 509985\nK970 787317\nK368 572849\nK707 333097\nK989 374705",
+      "expected": "337490",
+      "depth": 2,
+      "seconds": 2.9805176249938086,
+      "answer": "337490",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-09",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K217's total minus K368's total. Return only the signed integer.\nKey Count Charge\nK840 16 27\nK403 35 55\nK546 14 86\nK916 13 70\nK146 33 37\nK986 18 79\nK782 27 51\nK111 23 36\nK715 12 84\nK217 25 18\nK189 21 75\nK118 16 39\nK970 16 70\nK368 21 25\nK707 11 53\nK989 19 69",
+      "expected": "-75",
+      "depth": 2,
+      "seconds": 2.8687843330117175,
+      "answer": "-105",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 224,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-11",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K984. Return only the six digits.\nKey Code\nK751 988008\nK244 898011\nK661 840223\nK825 482581\nK314 759333\nK375 238599\nK214 661469\nK831 883418\nK147 425128\nK508 285528\nK867 779358\nK564 843994\nK660 270436\nK984 714015\nK183 487879\nK639 590553",
+      "expected": "714015",
+      "depth": 2,
+      "seconds": 3.163389332999941,
+      "answer": "714015",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-11",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K984's total minus K375's total. Return only the signed integer.\nKey Count Charge\nK751 16 16\nK244 17 70\nK661 23 85\nK825 10 46\nK314 28 42\nK375 29 36\nK214 19 45\nK831 34 57\nK147 27 17\nK508 20 74\nK867 33 84\nK564 19 57\nK660 20 78\nK984 12 82\nK183 38 47\nK639 34 29",
+      "expected": "-60",
+      "depth": 2,
+      "seconds": 3.016331209000782,
+      "answer": "-1032",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 224,
+        "total_tokens": 230,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-01",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K926. Return only the six digits.\nKey Code\nK926 150957\nK262 720986\nK874 119639\nK541 810980\nK443 616299\nK683 320258\nK774 307466\nK886 541647\nK195 317796\nK854 287332\nK504 955215\nK848 630124\nK385 434333\nK387 731223\nK383 409460\nK845 610643",
+      "expected": "150957",
+      "depth": 1,
+      "seconds": 1.8404288339952473,
+      "answer": "150957",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-01",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K926's total minus K504's total. Return only the signed integer.\nKey Count Charge\nK926 16 57\nK262 12 42\nK874 25 72\nK541 29 55\nK443 13 69\nK683 22 43\nK774 17 30\nK886 34 47\nK195 28 15\nK854 19 43\nK504 28 45\nK848 9 73\nK385 25 88\nK387 18 38\nK383 8 61\nK845 24 66",
+      "expected": "-348",
+      "depth": 1,
+      "seconds": 1.9387684999965131,
+      "answer": "-112",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 222,
+        "total_tokens": 227,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-03",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K520. Return only the six digits.\nKey Code\nK545 103893\nK230 696998\nK452 619701\nK542 702246\nK734 857929\nK765 727181\nK532 477626\nK520 224252\nK558 328771\nK916 355144\nK721 502238\nK515 248201\nK287 513080\nK106 298330\nK715 677832\nK267 233065",
+      "expected": "224252",
+      "depth": 1,
+      "seconds": 1.8455607499927282,
+      "answer": "224252",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-03",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K520's total minus K734's total. Return only the signed integer.\nKey Count Charge\nK545 22 43\nK230 8 76\nK452 37 70\nK542 12 71\nK734 8 64\nK765 25 19\nK532 22 44\nK520 16 44\nK558 24 15\nK916 35 83\nK721 13 73\nK515 27 44\nK287 20 20\nK106 25 64\nK715 16 75\nK267 38 73",
+      "expected": "192",
+      "depth": 1,
+      "seconds": 1.9261372909968486,
+      "answer": "-112",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 222,
+        "total_tokens": 227,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-05",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K810. Return only the six digits.\nKey Code\nK810 953562\nK111 193425\nK653 288993\nK611 685038\nK879 639611\nK221 661662\nK728 707151\nK708 773977\nK572 396540\nK329 956902\nK493 800912\nK381 946701\nK551 104121\nK698 483359\nK242 549212\nK972 101470",
+      "expected": "953562",
+      "depth": 1,
+      "seconds": 1.843108792003477,
+      "answer": "953562",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-05",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K810's total minus K493's total. Return only the signed integer.\nKey Count Charge\nK810 15 22\nK111 33 59\nK653 17 41\nK611 26 62\nK879 18 52\nK221 35 29\nK728 30 20\nK708 23 73\nK572 15 74\nK329 30 58\nK493 16 64\nK381 34 52\nK551 20 55\nK698 9 63\nK242 27 28\nK972 32 63",
+      "expected": "-694",
+      "depth": 1,
+      "seconds": 1.9850890830130083,
+      "answer": "-112",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 223,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-07",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K732. Return only the six digits.\nKey Code\nK926 369108\nK364 965284\nK129 279822\nK489 142121\nK732 698427\nK293 301734\nK426 906225\nK725 255083\nK456 473800\nK731 600439\nK380 145114\nK330 973913\nK881 933220\nK592 510779\nK395 242280\nK197 358392",
+      "expected": "698427",
+      "depth": 1,
+      "seconds": 1.868843709002249,
+      "answer": "698427",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-07",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K732's total minus K395's total. Return only the signed integer.\nKey Count Charge\nK926 24 44\nK364 24 66\nK129 8 16\nK489 22 49\nK732 9 51\nK293 18 40\nK426 16 58\nK725 33 74\nK456 36 49\nK731 28 64\nK380 23 84\nK330 25 27\nK881 19 38\nK592 10 48\nK395 12 78\nK197 33 27",
+      "expected": "-477",
+      "depth": 1,
+      "seconds": 2.001931416991283,
+      "answer": "-1176",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 222,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-09",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K217. Return only the six digits.\nKey Code\nK840 272824\nK403 570396\nK546 976258\nK916 327822\nK146 980983\nK986 733221\nK782 659067\nK111 275540\nK715 159997\nK217 337490\nK189 214622\nK118 509985\nK970 787317\nK368 572849\nK707 333097\nK989 374705",
+      "expected": "337490",
+      "depth": 1,
+      "seconds": 1.8657257500017295,
+      "answer": "337490",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-09",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K217's total minus K368's total. Return only the signed integer.\nKey Count Charge\nK840 16 27\nK403 35 55\nK546 14 86\nK916 13 70\nK146 33 37\nK986 18 79\nK782 27 51\nK111 23 36\nK715 12 84\nK217 25 18\nK189 21 75\nK118 16 39\nK970 16 70\nK368 21 25\nK707 11 53\nK989 19 69",
+      "expected": "-75",
+      "depth": 1,
+      "seconds": 1.8480167919915402,
+      "answer": "-123",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 224,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "id": "lookup-11",
+      "block": 1,
+      "workload": "lookup",
+      "prompt": "Find the six digit code for K984. Return only the six digits.\nKey Code\nK751 988008\nK244 898011\nK661 840223\nK825 482581\nK314 759333\nK375 238599\nK214 661469\nK831 883418\nK147 425128\nK508 285528\nK867 779358\nK564 843994\nK660 270436\nK984 714015\nK183 487879\nK639 590553",
+      "expected": "714015",
+      "depth": 1,
+      "seconds": 1.9574719579977682,
+      "answer": "714015",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 227,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": true
+    },
+    {
+      "id": "reconciliation-11",
+      "block": 1,
+      "workload": "reconciliation",
+      "prompt": "For each key multiply count by charge. Return K984's total minus K375's total. Return only the signed integer.\nKey Count Charge\nK751 16 16\nK244 17 70\nK661 23 85\nK825 10 46\nK314 28 42\nK375 29 36\nK214 19 45\nK831 34 57\nK147 27 17\nK508 20 74\nK867 33 84\nK564 19 57\nK660 20 78\nK984 12 82\nK183 38 47\nK639 34 29",
+      "expected": "-60",
+      "depth": 1,
+      "seconds": 1.9201755829999456,
+      "answer": "-1122",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 224,
+        "total_tokens": 230,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "accepted": false
+    }
+  ]
+}

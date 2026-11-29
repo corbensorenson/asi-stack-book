@@ -967,6 +967,71 @@ def build_atlas_estimator(product_dir: Path, read, payload: ProductPayload | Non
                     body, "manifest.json", show_portfolio=False), payload)
 
 
+def build_inference_judgment(product_dir: Path, revision: str, read, payload: ProductPayload | None) -> None:
+    scores = json.loads(read(research.INFERENCE_STUDY / "scores.json"))
+    rows = []
+    for arm, label in (("baseline", "Ordinary text search"), ("candidate", "Graph-derived catalogs")):
+        record = scores["totals"][arm]
+        cells = "".join(f'<td>{record[field]:,}</td>' for field in ("decision", "citation", "scope", "quality", "deduplicated_bytes"))
+        rows.append(f'<tr><th scope="row">{label}</th>{cells}</tr>')
+    source = f'{research.REPO}/tree/{revision}/{research.INFERENCE_STUDY}'
+    body = (
+        '<p>Four fresh readers answered eight questions on the same public corpus. A separate assessor received '
+        'shuffled answers and the frozen rubric without the assigned route labels. The answers could reveal their route.</p>'
+        + study_table("Held-out inference judgment", ["Route", "Decision / 8", "Citation / 8", "Scope / 8", "Total / 24",
+                      "Deduplicated payload bytes"], "".join(rows))
+        + '<p>The graph-derived route improved the overall score and lost a scope point. It failed the scope gate. '
+        'The ordinary search arm loads the full Quarto index in each session, which dominates its payload charge. '
+        'These figures describe the test harness rather than browser transfers.</p>'
+        f'<p><a href="{escape(source)}">Open the frozen questions, assessor judgments, reading logs and offline replay</a> · '
+        '<a href="research-inference-judgment.json">Download the scores</a>.</p>'
+    )
+    write_text(product_dir / "research-inference-judgment.html",
+               page("Can researchers judge what the evidence supports?", "Held-out decisions, citations and scope.",
+                    body, "manifest.json", show_portfolio=False), payload)
+    write_json(product_dir / "research-inference-judgment.json", scores, payload)
+
+
+def build_dory_serving(product_dir: Path, read, payload: ProductPayload | None) -> None:
+    members = {str(research.DORY_STUDY / name): read(research.DORY_STUDY / name) for name in research.DORY_STUDY_FILES}
+    result = json.loads(members[str(research.DORY_STUDY / "results.json")])
+    rows = []
+    for item in result["summary"]:
+        seconds = item["seconds_per_accepted"]
+        cost = f"{seconds:.2f}" if seconds is not None else "No accepted result"
+        rows.append(f'<tr><th scope="row">{escape(item["workload"])}</th><td>{item["depth"]}</td>'
+                    f'<td>{item["accepted"]}/{item["attempted"]}</td><td>{item["median_seconds"]:.2f}</td>'
+                    f'<td>{item["p95_seconds"]:.2f}</td><td>{cost}</td><td>{item["peak_reserved_kv_mib"]:.2f}</td></tr>')
+    members["README.md"] = (
+        '# Replay the Dory serving scores\n\nRun `python3 experiments/dory_serving_depth/audit.py` from the extracted root. '
+        'The archive includes the full retained trials and protocol. A new service run needs the pinned checkpoint and engine.\n'
+    ).encode()
+    archive = research.replay_zip(members)
+    target = product_dir / "dory-serving-depth-replay.zip"
+    if payload is None:
+        target.write_bytes(archive)
+    else:
+        payload.write(target, archive)
+    body = (
+        '<p>One warmed, batch-one Metal server on Apple M1 used the same quantized Dory checkpoint for all depths. '
+        'Each workload had twelve authored exact-answer tasks. Per-loop KV allocation covers the configured 4,096-token '
+        'context. Times include the loopback request and response and exclude loading and warm-up.</p>'
+        + study_table("Fixed-checkpoint depth comparison", ["Workload", "Loops", "Accepted", "Median s", "p95 s",
+                      "Seconds per accepted answer", "Reserved KV MiB"], "".join(rows))
+        + '<p>Seconds per accepted answer charges every attempt, including incorrect answers. Values describe one checkpoint, '
+        'cache mode and host. Workload results are separate and this sample offers no serving-scale estimate.</p>'
+        '<p><a href="dory-serving-depth-replay.zip" download>Download the protocol, code and trial replay</a> · '
+        '<a href="dory-serving-depth.json">Download the trial record</a> · '
+        '<a href="../../chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement">'
+        'Read the chapter comparison</a>.</p>'
+        f'<p>Archive SHA-256 <code>{hashlib.sha256(archive).hexdigest()}</code>.</p>'
+    )
+    write_text(product_dir / "dory-serving-depth.html",
+               page("What does another Dory pass cost?", "Local inference depth with exact answer checks.", body,
+                    "manifest.json", show_portfolio=False), payload)
+    write_json(product_dir / "dory-serving-depth.json", result, payload)
+
+
 def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None,
                    payload: ProductPayload | None) -> tuple[list[dict], str]:
     def read(name):
@@ -974,6 +1039,8 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
 
     manifest = inputs.research_manifest if inputs else json.loads(read(research.RECORDS))
     build_atlas_estimator(product_dir, read, payload)
+    build_inference_judgment(product_dir, status["source_commit"], read, payload)
+    build_dory_serving(product_dir, read, payload)
     bib_dir = product_dir / "bibliographies"
     if payload is None:
         bib_dir.mkdir(exist_ok=True)
@@ -1311,7 +1378,9 @@ def research_comparisons(product_dir: Path, catalog: dict, payload: ProductPaylo
                             f'{escape(row["citation_text"])}">Copy citation</button> <span role="status"></span></p>')
         sections.append(f'<section id="{identity}"><h2>{escape(title)}</h2>{"".join(snippets)}</section>')
     body = ('<p><a href="index.html">Return to the Evidence Registry</a> · '
-            '<a href="atlas-estimator-example.html">Run the synthetic Atlas estimator</a></p>' + "".join(sections)
+            '<a href="atlas-estimator-example.html">Run the synthetic Atlas estimator</a> · '
+            '<a href="research-inference-judgment.html">Inspect held-out inference judgments</a> · '
+            '<a href="dory-serving-depth.html">Compare local Dory inference depth</a></p>' + "".join(sections)
             + '<script src="knowledge-graph/evidence-citation.js" defer></script>')
     write_text(product_dir / "research-comparisons.html",
                page("Research comparisons", "Read the conditions that changed each decision and open the exact records.",

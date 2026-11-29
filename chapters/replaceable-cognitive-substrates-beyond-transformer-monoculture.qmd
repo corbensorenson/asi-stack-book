@@ -831,6 +831,8 @@ A device can hold three learned blocks and afford six block applications before 
 
 Give OneCell three rivals on the same task: an untied model, a strictly shared core, and a shared core with pass-specific adapters. Keep the state inputs and acceptance test comparable. Compare first at matched weight memory and again at matched time per accepted answer. Include KV storage, failed refinements and the readout. The [Dory fixed-checkpoint comparison](https://arxiv.org/html/2611.03998v1#S3.T1) illustrates how to choose a depth for a workload. TRM’s puzzle results and CRAM’s maze traces each retain their own task, verifier and training budget.
 
+The [local depth comparison](fast-generation-architectures.qmd#fixed-checkpoint-depth-measurement) applies that rule to one Dory checkpoint. All depths tied on exact lookup and all failed the arithmetic workload. The serving record lets a reader distinguish a capacity allocation from an improvement in accepted work.
+
 ## OneCell: a candidate designed to lose cleanly
 
 OneCell is the strongest version of the thought experiment, not this account's

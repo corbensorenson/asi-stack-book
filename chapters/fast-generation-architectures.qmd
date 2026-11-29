@@ -295,6 +295,23 @@ Two passes through the same attention weights can produce different keys and val
 
 Time both prefill and decode on the same prompt lengths and request mix. Record peak KV bytes, active tokens at each pass, batch occupancy, tail latency and seconds per accepted answer. Savings from a sparse cache can disappear if deeper workers wait for enough active tokens. A shorter output can still take longer when every token makes another serial pass. [Choose a layer-sharing pattern](replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#shared-depth-choices).
 
+### Decide whether to buy another loop {#fixed-checkpoint-depth-measurement}
+
+For the twelve table lookups in our local trial, choose one loop. One, two,
+and four loops each returned 12 of 12 exact codes. The measured seconds per
+accepted answer were 2.12, 3.06, and 5.31 respectively. The corresponding p95
+request times were 2.55, 3.38, and 6.09 seconds, with twelve requests per depth.
+The server reserved 306, 476, and 816 MiB for its per-loop KV buffers at the
+same 4,096-token capacity.
+
+For exact reconciliation, hold or send the calculation to an exact tool.
+Each depth attempted twelve table-based calculations and every answer failed
+the exact check. Cost per accepted answer is undefined for those attempts.
+This was a preview looped inference engine, one quantized Dory checkpoint,
+greedy answers with textual reasoning off, and one warmed Apple M1 Metal
+slot. The trial times include loopback traffic and exclude model startup.
+[Run record and rescorer](../products/evidence-registry/dory-serving-depth.html)
+
 ## Heterogeneous inference memory: residency, paging, and prediction
 
 A model can be too large for accelerator memory without being too large for the
