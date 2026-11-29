@@ -491,6 +491,19 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                                     "Equal proposal caps can yield different solve outcomes",
                                     "library preprocessing", "fully expanded operator applications", "reuse horizon"))):
                             errors.append("SyGuS run exceeds the compact budget or omits cost accounting: " + row["id"])
+                        if run["format"] == "multicaller_publication":
+                            decision = discovery_by_id[agent_reading.RELEASE_SHARING_RECORD]["section_url"]
+                            compact_path = site / unquote(decision.removeprefix(agent_reading.BOOK))
+                            if (reading.get("decision_section_url") != decision or not compact_path.is_file()
+                                    or compact_path.stat().st_size > agent_reading.COMPACT_READ_BYTES):
+                                errors.append("Multi-caller release run lacks its compact sharing comparison")
+                            else:
+                                compact = load(compact_path)
+                                if (compact["source_commit"] != source_commit
+                                        or not compact["url"].endswith("#release-sharing-comparison")
+                                        or not all(word in compact["text"] for word in (
+                                            "distributed direct-side shared lock", "2g requests", "n+2", "update races"))):
+                                    errors.append("Compact release sharing comparison lost its design and measurement scope")
                         if run["format"] == "package_transport":
                             measurement_url, exports = agent_reading.transport_exports(
                                 dict(run, url=row["url"]), source_commit, lambda name: read(Path(name)))

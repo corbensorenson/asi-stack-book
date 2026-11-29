@@ -26,6 +26,7 @@ COST_RECORDS = {"study_run:sygus-external-transfer", "evidence_passage:selected_
 PROJECT_FINDINGS = "products/project_findings.json"
 PROJECT_MINING = "agent/project-mining.json"
 PROJECT_MINING_SCOPE = "agent/project-mining/no-fit.json"
+RELEASE_SHARING_RECORD = "evidence_passage:release-sharing-comparison"
 ATLAS_RECORDS = {"evidence_passage:atlas-corrected-decision", "evidence_passage:atlas-original-proceed-decision",
                  "evidence_passage:atlas-headroom-methods"}
 RECEIVER_PAGE = "products/evidence-registry/study-crossed-receiver.html"
@@ -492,6 +493,9 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
                     for route, data in exports.items():
                         files.write(site / route, serialize(data))
                     reading["recorded_result_for"] = "Open the original for missing fields or an explicit source audit."
+                elif run["format"] == "multicaller_publication":
+                    reading["decision_section_url"] = by_id[RELEASE_SHARING_RECORD]["section_url"]
+                    reading["decision_section_for"] = "Use this compact section for coalescing, work totals and ideal-overlap assumptions."
                 reading["recorded_result_url"] = RAW_REPO + f'{run["source_commit"]}/{run["result"]}'
                 reading["case_table_url"] = urljoin(BOOK + run["url"], f"cases-{run_id}.csv")
                 if run["format"] in FRESH_OBSERVATION_FORMATS:
@@ -598,8 +602,8 @@ def project_mining(findings, records, commit, snapshot_id):
         reading=[
             "Match the project brief, current approach and constraints against fits. With only a URL, pick a few distinct starting directions and state the assumptions behind each.",
             "Open up to three matching findings and apply skip_if. If nothing fits, open no_fit_url, cite its scope and give one practical next step.",
-            "For each recommendation give the fit, conventional baseline, observed result, scope and proposed first test. Cite the evidence URL and keep its compact section URL for audit.",
-            "Use the finding for screening. Open a cited compact section for verification or missing scope, the full page for absent detail, and a replay for reproduction. Reuse prior opens.",
+            "Give the fit, conventional baseline, observed result, scope and first test. Cite evidence.url directly when the finding settles the point.",
+            "Read a linked compact section only for missing details. Reserve the full page for a named detail absent from the finding and its compact evidence. Reuse prior opens.",
         ], records=menu)
     packets[PROJECT_MINING_SCOPE] = dict(
         schema_version="asi-stack.project-mining-scope.v1", **common, url=scope_url,
@@ -611,7 +615,7 @@ def project_mining(findings, records, commit, snapshot_id):
             "near_fit": "Cite the closest finding's exact evidence URL and name the missing prerequisite, evidence scope or constraint that blocks adoption. Cite this record for the shortlist coverage when relevant.",
         },
         follow_up={
-            "local_check": "If a small check fits the brief, give the current baseline and one feasible change or comparison. Hold relevant conditions fixed, name what to observe, and say what would change the decision. Label it as a proposed check.",
+            "local_check": "Match the comparison to the disputed claim. Vary its named factor against the current or strongest feasible baseline, holding other relevant conditions fixed. Name the outcome and the decision rule. If the factor cannot be varied, ask for a primary record that separates it under comparable conditions. Label the check as proposed.",
             "primary_source": "If a local check needs missing expertise, evidence or permission, name the appropriate primary specification, lab, maintainer or dataset and the exact question it should answer.",
             "missing_constraint": "If one missing detail determines fit, ask for that detail and say which next step depends on it.",
         },
@@ -709,7 +713,7 @@ def publish(site, files, commit, read):
 
 > Corben Sorenson’s living technical book on governed AI systems and the evidence behind its comparisons.
 
-- [Mine this for your project](agent/project-mining.json). Browse by job and open the few findings worth testing. If nothing fits, use the [citable coverage and follow-up](agent/project-mining/no-fit.json).
+- [Mine this for your project](agent/project-mining.json). Cite a finding's linked evidence and open compact sections for missing detail. If nothing fits, use the [citable coverage and follow-up](agent/project-mining/no-fit.json).
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
 - [Find SyGuS work counters and the selector theorem](agent/topics/cost-accounting.json). Open the exact export for each question. Cite the selector export's pinned `declaration.url` for the theorem.

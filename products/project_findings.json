@@ -37,7 +37,7 @@
     "skip_if": "Callers use different lineage keys or freshness windows, or cannot share the same observation safely.",
     "baseline": "Direct caller lookup with ordinary reusable results under identical lineage, freshness and retry rules.",
     "first_test": "Replay clustered caller arrivals with realistic overlap, stale states and refreshes. Compare direct-side coalescing with the gateway. Require equal closure quality and count every hop, refresh, held case and staff minute.",
-    "evidence": ["study_run:release-multi-caller"]
+    "evidence": ["evidence_passage:release-sharing-comparison"]
   },
   {
     "id": "verifier-memoization",
@@ -65,9 +65,9 @@
     "title": "Buy another inference loop per workload",
     "fits": "A looped model lets a service change depth under latency or KV-memory limits.",
     "skip_if": "No depth reaches the required quality for the workload. Test an exact tool for deterministic calculations.",
-    "baseline": "The shallowest eligible depth on the same checkpoint and serving stack, with an exact tool where applicable.",
-    "first_test": "Hold the checkpoint, task inputs, serving settings and acceptance checks fixed. Compare supported depths by quality, p95 latency, allocated KV and seconds per accepted answer. Keep the shallow setting at quality parity.",
-    "evidence": ["evidence_passage:dory-local-serving", "evidence_passage:dory-depth-table"]
+    "baseline": "The current production depth and a shallower eligible depth on the same checkpoint and stack. Use an exact tool for deterministic work when feasible.",
+    "first_test": "To test a depth claim, compare the current depth with one or more alternative depths on the target system. Hold checkpoint, scheduler, cache policy, arrival trace, concurrency and acceptance rule fixed. Measure queue-inclusive p95 and accepted quality. If depth cannot be varied, request a deployment trace with comparable traffic and acceptance split by depth. Test caching or speculative decoding separately.",
+    "evidence": ["evidence_passage:dory-local-serving", "evidence_passage:dory-depth-table", "evidence_passage:loop-serving-cost"]
   },
   {
     "id": "fixed-boundary-compression",

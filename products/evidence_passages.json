@@ -652,11 +652,21 @@
     ]
   },
   {
+    "id": "release-sharing-comparison",
+    "title": "Compare direct caller sharing and gateway reuse",
+    "url": "products/evidence-registry/study-matched-release.html#release-sharing-comparison",
+    "summary": "Direct and gateway reuse verified 1,974 and 1,764, falsely closed 0 and 116, and held 74 and 168, with 1,310 and 3,128 total requests. The gateway earned placement in 0 of 256 modeled scenarios.",
+    "limit": "Logical-clock simulation on eight recurring synthetic lineages. It coalesced within each direct cache group, with no distributed direct-side lock or measured service times. The separate ideal-overlap calculation omits refresh, contention, expiry and update races.",
+    "measurement": "Measured under stated conditions",
+    "aliases": ["grouped release lookup", "shared direct lock", "ideal-overlap gateway break-even", "release-multi-caller comparison"],
+    "links": [{"predicate": "examines_run", "target": "study_run:release-multi-caller"}]
+  },
+  {
     "id": "dory-local-serving",
     "title": "Fixed-checkpoint loop depth on local lookup and reconciliation",
     "url": "chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement",
-    "summary": "One, two and four loops each passed 12 of 12 exact lookups in 2.12, 3.06 and 5.31 seconds per accepted answer. All three failed all 12 exact reconciliation tasks per depth.",
-    "limit": "One quantized checkpoint, one warmed Apple M1 Metal slot and greedy answers with textual reasoning off. Trial times include loopback traffic and exclude startup.",
+    "summary": "One, two and four loops each passed 12 of 12 exact lookups. Lookup p95 was 2.55, 3.38 and 6.09 s; seconds per accepted answer were 2.12, 3.06 and 5.31. Reserved KV was 306, 476 and 816 MiB at 4,096-token capacity. All depths failed all 12 exact reconciliation cases per depth.",
+    "limit": "One quantized checkpoint on one warmed batch-one Apple M1 Metal slot, with greedy answers and textual reasoning off. Times include loopback and exclude startup. Concurrent multi-device p95 remains unmeasured.",
     "measurement": "Measured under stated conditions",
     "aliases": ["Dory local serving", "exact reconciliation", "seconds per accepted answer"],
     "links": [{"predicate": "explained_by", "target": "evidence_passage:dory-depth-table"}]
@@ -670,8 +680,8 @@
       "per-loop KV",
       "Dory Table 7"
     ],
-    "summary": "Dory compares per-loop and last-loop cache policies. A separate speculative experiment timed requests with per-loop caching.",
-    "limit": "The 1.11–1.53× speedups use four-loop decoding as the baseline and exclude initial queueing and tool execution.",
+    "summary": "Dory compares per-loop and last-loop caches. A separate per-loop-cache experiment drafted four tokens at one loop and verified at four, reporting 1.11–1.53× mean prefill-plus-decode speedups against ordinary four-loop decoding on six benchmarks.",
+    "limit": "The speedups exclude initialization, queueing, tools and evaluator time. This comparison varies the decoding strategy; a depth-only effect and concurrent end-to-end p95 need separate measurements.",
     "measurement": "Worked comparison",
     "links": [
       {

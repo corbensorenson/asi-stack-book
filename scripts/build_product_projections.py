@@ -827,6 +827,33 @@ def study_outcomes(format_id: str, result: dict) -> str:
     return ""
 
 
+def release_sharing_section(row: dict, result: dict) -> str:
+    summary = result["summary"]
+    direct, gateway = (summary["totals"][arm] for arm in ("direct", "gateway"))
+    source = f'{research.REPO}/blob/{row["source_commit"]}'
+    sensitivity = Path(row["protocol"]).with_name("sensitivity.md")
+    return (
+        '<section id="release-sharing-comparison"><h4>Price sharing and a gateway at equal freshness</h4>'
+        f'<p>With reuse, direct and gateway verified {direct["verified"]:,} and {gateway["verified"]:,}, '
+        f'falsely closed {direct["false_closures"]:,} and {gateway["false_closures"]:,}, and held {direct["held"]:,} and {gateway["held"]:,}. '
+        f'They used {direct["total_requests"]:,} and {gateway["total_requests"]:,} total requests '
+        f'and {direct["response_body_bytes"]:,} and {gateway["response_body_bytes"]:,} response-body bytes. '
+        f'The gateway earned placement in {summary["gateway_earned"]} of {summary["cases"]} modeled scenarios.</p>'
+        '<p>The simulator coalesced within each direct caller cache group and across callers at the gateway. '
+        'The same lineage, freshness, retry and verification rules applied. The modeled cases reused eight synthetic lineages. '
+        'A distributed direct-side shared lock, real service timing, HTTP headers and operator work were outside the comparison.</p>'
+        '<p>In the separate ideal-overlap calculation, all callers arrive together for one stable revision after a primary failure. '
+        'For n callers across g direct cache groups, direct uses 2g requests and the gateway uses n+2. '
+        'For failure and success body sizes f and s, the body charges are g(f+s) and f+(n+1)s. '
+        'At equal verified closure, lower work requires neither counter to rise and at least one to fall. '
+        'Refresh, contention, expiry and update races are outside this calculation. '
+        'Test those conditions on actual arrivals before choosing a placement.</p>'
+        f'<p><a href="{escape(source + "/" + row["protocol"])}">Pinned simulation protocol</a> · '
+        f'<a href="{escape(source + "/" + sensitivity.as_posix())}">Pinned ideal-overlap derivation</a> · '
+        f'<a href="{escape(source + "/" + row["result"])}">Pinned result and cases</a>.</p></section>'
+    )
+
+
 def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: str = "", case_details=None) -> str:
     source = f'{research.REPO}/blob/{row["source_commit"]}'
     artifacts = [("Raw paired result", row["result"]), ("Pinned protocol", row["protocol"]), *(
@@ -857,10 +884,11 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
         measurements = (f'<p><a href="measurements-{row["id"]}.json">Download typed case measurements</a>. '
                         'Join arms by case ID and group repeated conditions by lineage. '
                         'The export gives request counts, response-body bytes, nanoseconds and exact result pointers.</p>')
+    sharing = release_sharing_section(row, result) if row["format"] == "multicaller_publication" else ""
     return (
         f'<section id="{fragment}"><h3>{escape(row["title"])} <a href="#{fragment}" aria-label="Link to this run">#</a></h3>'
         f'{follows}<p>{escape(row["method"])}</p><h4>Result</h4><p>{escape(row["summary"])}</p>'
-        f'{measurements}{study_outcomes(row["format"], result)}'
+        f'{measurements}{study_outcomes(row["format"], result)}{sharing}'
         f'<h4>Scope and limits</h4><p>{escape(row["limit"])}</p>'
         f'<p>{graph_link("study_run:" + row["id"])}</p>'
         f'<h4>Disposition</h4><p>{escape(row["disposition"])}</p>'
