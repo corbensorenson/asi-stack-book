@@ -1,0 +1,5 @@
+# When can one shared lookup repay copies of its result?
+
+This algebraic sensitivity asks where a gain is possible outside the simulated group sizes. Freeze caller counts 1, 2, 4, 8, 16 and 32, with one shared direct cache, two where feasible, and one per caller. All callers arrive together, the revision stays current and every cache group uses one primary failure followed by one successful fallback. Use exactly the same serialized body sizes as the simulator. Keep the caller response identical to the successful fallback payload. Compare totals at matched successful closure. This calculation assumes ideal coalescing and omits refresh, contention, expiration and update races. It cannot decide whether a real placement satisfies those conditions.
+
+For (n) callers in (g) direct cache groups, direct uses (2g) requests. A gateway uses (n+2). With failure body (f) and success body (s), direct sends (g(f+s)) bytes and gateway sends (f+(n+1)s). Apply the same no-higher-on-either and strictly-lower-on-one work gate. The calculation is a sensitivity check after inspecting the original simulation, not a change to its prospective cohort.
