@@ -13,6 +13,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 import build_knowledge_graph_companion as knowledge
+import book_semantic_diff
 import book_knowledge_graph as graph
 import build_canonical_public_status as status_builder
 from build_canonical_public_status import ROOT, build_status, load_json
@@ -141,7 +142,8 @@ class ProductInputs:
         required.extend(ROOT / name for name in ("scripts/build_product_projections.py", "scripts/generated_directory.py",
                                                 "scripts/build_tested_site_bundle.py",
                                                 "scripts/build_canonical_public_status.py", "scripts/projection_files.py",
-                                                "scripts/validate_product_projections.py", "scripts/schema_validation.py", "scripts/admission_guard.py"))
+                                                "scripts/validate_product_projections.py", "scripts/schema_validation.py",
+                                                "scripts/admission_guard.py", "scripts/book_semantic_diff.py"))
         required.extend(ROOT / name for name in (READER_SKILL, READER_UI, READER_CLI, CITATION_ARCHIVE, CITATION_SCRIPT, "LICENSE.md"))
         for path in required:
             self.capture(path)
@@ -1320,6 +1322,37 @@ def reader_resources(directory, status, inputs, payload):
             '<script src="citation-history.js" defer></script>')
     write_text(directory / "citation-history.html", page("What changed since I cited this?",
                "Compare a saved record with the current book.", form, "citation-current.json", show_portfolio=False), payload)
+    semantic_review(directory, status["source_commit"], read, payload)
+
+
+def semantic_review(directory, revision, read, payload):
+    report = book_semantic_diff.latest_report(ROOT, revision, read)
+    entries = []
+    for row in report["changes"]:
+        title = escape(f'{row["id"]} ({row["change"]})')
+        fields = []
+        for field, values in row["fields"].items():
+            before = escape(book_semantic_diff.value_text(values["before"]))
+            after = escape(book_semantic_diff.value_text(values["after"]))
+            fields.append(f'<dt><code>{escape(field)}</code></dt><dd>Before <code>{before}</code>'
+                          f'<br>After <code>{after}</code></dd>')
+        links = [f'<a href="{escape(origin["url"])}">{side.title()} source'
+                 f' · <code>{escape(origin["path"])}{escape(origin["pointer"])}</code></a>'
+                 for side, origin in row["sources"].items()]
+        if row["public_url"]:
+            links.append(f'<a href="{escape(row["public_url"])}">Open current record</a>')
+        entries.append(f'<details><summary>{title}</summary><dl>{"".join(fields)}</dl><p>{" · ".join(links)}</p></details>')
+    before = report["base_revision"]
+    body = (f'<p>Compare Git revision <code>{before}</code> with <code>{revision}</code>. '
+            'The comparison starts just before the latest change to the authored terminology or evidence registries. '
+            'Use each field’s source link to inspect the definition, scope, or citation before relying on a change.</p>'
+            '<p><a href="semantic-review.json">Download the report</a> · '
+            f'<a href="{research.REPO}/blob/{revision}/docs/living_update_workflow.md#review-changes-to-meaning">Run a comparison on other revisions</a></p>'
+            f'<h2>{len(entries)} changed records</h2>' + "".join(entries))
+    write_json(directory / "semantic-review.json", report, payload)
+    write_text(directory / "semantic-review.html", page("Review changes to terminology and evidence",
+               "Inspect changes to definitions, evidence links and measurement scope.", body,
+               "semantic-review.json", show_portfolio=False), payload)
 
 
 def build_evidence(output: Path, status: dict[str, Any], *, inputs: ProductInputs | None = None,
@@ -1394,7 +1427,8 @@ def build_evidence(output: Path, status: dict[str, Any], *, inputs: ProductInput
         companion_intro = (
             '<h2>Browse the book as a knowledge graph</h2>'
             '<p><a href="knowledge-graph/index.html">Open the knowledge graph</a> to follow concepts, claims, and evidence. '
-            '<a href="knowledge-graph/manifest.json">Agent manifest</a> · <a href="reader-skill.html">Reader skill</a> · <a href="citation-history.html">Check a saved citation</a>.</p>'
+            '<a href="knowledge-graph/manifest.json">Agent manifest</a> · <a href="reader-skill.html">Reader skill</a> · '
+            '<a href="citation-history.html">Check a saved citation</a> · <a href="semantic-review.html">Review changes to terminology and evidence</a>.</p>'
         )
     comparison_link = ""
     if catalog is not None:

@@ -19,6 +19,7 @@ from validation_projection_plan import plan
 from validation_runtime import capability_error, execute, identity
 from build_knowledge_graph_companion import input_paths as knowledge_graph_inputs
 from build_tested_site_bundle import file_rows
+import book_semantic_diff
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +102,7 @@ def html_inputs(root: Path, checks: list[dict]) -> dict:
               "editions/reader_manuscript/current/conclusion_claim_crosswalk.json",
               "scripts/book.py", "scripts/validation_runtime.py", "scripts/schema_validation.py", "scripts/admission_guard.py",
               "scripts/build_product_projections.py", "scripts/generated_directory.py", "scripts/projection_files.py",
+              "scripts/book_semantic_diff.py",
               "scripts/build_tested_site_bundle.py", "scripts/build_release_channels.py",
               "scripts/build_canonical_public_status.py", "schemas/product_projection_manifest.schema.json",
               "schemas/canonical_public_status.schema.json", "schemas/narrative_product_spine.schema.json",
@@ -199,11 +201,26 @@ def main() -> None:
     projections.add_argument("--check", action="store_true", help="Run all named current-projection checks without running rebuild commands")
     history = commands.add_parser("history", help="List reviewed retained-history checks or replay one explicitly selected check")
     history.add_argument("--select", help="Exact reviewed retained-history unit ID or script")
+    semantic = commands.add_parser("semantic-diff", help="Review authored changes to definitions, evidence and measurement scope")
+    semantic.add_argument("--base", required=True, help="Git revision to compare from")
+    semantic.add_argument("--head", help="Git revision to compare to; defaults to the working copy")
+    semantic.add_argument("--format", choices=("markdown", "json"), default="markdown")
     html = commands.add_parser("html", help="Plan or run the canonical workflow's post-render checks against an existing local site")
     html.add_argument("--site", type=Path, default=Path("_site"))
     html.add_argument("--plan", action="store_true", help="Preview existing workflow checks, budgets and output effects without running them")
     html.add_argument("--local", action="store_true", help="Permit diagnostic dirty-worktree status; this cannot certify a deployable tested commit")
     args = parser.parse_args()
+    if args.command == "semantic-diff":
+        try:
+            base = book_semantic_diff.resolve(ROOT, args.base)
+            head = book_semantic_diff.resolve(ROOT, args.head) if args.head else "worktree"
+            current_read = (book_semantic_diff.git_reader(ROOT, head) if args.head
+                            else lambda path: book_semantic_diff.worktree_read(ROOT, path))
+            report = book_semantic_diff.compare(base, book_semantic_diff.git_reader(ROOT, base), head, current_read)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            parser.error(str(error))
+        print(json.dumps(report, ensure_ascii=False, indent=2) if args.format == "json" else book_semantic_diff.markdown(report))
+        return
     if args.command == "html":
         site = args.site if args.site.is_absolute() else ROOT / args.site
         if site.is_symlink() or any(parent.is_symlink() for parent in site.parents):

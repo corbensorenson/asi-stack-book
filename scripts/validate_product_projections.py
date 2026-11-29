@@ -18,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 import research_studies as research
 import agent_reading
 import book_knowledge_graph as graph
+import book_semantic_diff
 import build_knowledge_graph_companion as knowledge
 import validate_book_knowledge_graph as graph_checks
 from research_case_rows import anchor as research_anchor, export_csv, rows_for
@@ -314,6 +315,21 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         if byteflow is None or byteflow["id"] != "evidence_passage:byteflow-boundary-budget":
             errors.append("Compact lookup is missing the ByteFlow comparison")
         discovery_by_id = {row["id"]: row for row in discovery["records"]}
+        semantic_path = agent["semantic_review"]
+        semantic = load(site / semantic_path)
+        if (semantic_path != "products/evidence-registry/semantic-review.json"
+                or semantic != book_semantic_diff.latest_report(ROOT, source_commit, lambda name: read(Path(name)))
+                or 'href="semantic-review.json"' not in (registry / "semantic-review.html").read_text()
+                or 'href="semantic-review.html"' not in (registry / "index.html").read_text()):
+            errors.append("Semantic review differs from its revision-bound sources or loses public discovery")
+        authored_passages = load(ROOT / graph.PASSAGES)
+        corrections = {
+            link["target"]: discovery_by_id["evidence_passage:" + row["id"]]
+            for row in authored_passages for link in row["links"]
+            if link["predicate"] == "supersedes_decision"
+        }
+        expected_versions = {"evidence_passage:" + row["id"]: row["record_version"]
+                             for row in authored_passages if "record_version" in row}
         runs_by_id = {run["id"]: run for run in manifest["runs"]}
         for row in discovery["records"]:
             for destination in [row, *row.get("locators", [])]:
@@ -336,6 +352,14 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                     evidence = next((record for record in passage.get("evidence", []) if record["id"] == row["id"]), None)
                     if evidence is None:
                         errors.append("Primary export lacks its evidence record: " + row["id"])
+                    elif row.get("record_version") or row["id"] in expected_versions:
+                        version = expected_versions.get(row["id"])
+                        current = corrections.get(row["id"])
+                        successor = (dict(id=current["id"], url=agent_reading.BOOK + current["url"],
+                                          section_url=current["section_url"]) if current else None)
+                        if (row.get("record_version") != version or evidence.get("record_version") != version
+                                or row.get("superseded_by") != successor or evidence.get("superseded_by") != successor):
+                            errors.append("Compact evidence lost the authored historical boundary or direct correction: " + row["id"])
                     elif row["kind"] == "evidence_case" and not all(evidence.get(key) for key in
                             ("limit", "case_id", "case_sources", "result_sha256", "evidence_revision")):
                         errors.append("Case export lacks one or more citation fields: " + row["id"])
@@ -380,6 +404,17 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                                 or {case["case_id"]: case["section_url"] for case in reading.get("case_sections", [])} != expected_cases
                                 or bool(reading.get("rerun_scope")) != (run["format"] in research.FRESH_OBSERVATION_FORMATS)):
                             errors.append("Study export lacks the exact result, case routes, or network rerun boundary: " + row["id"])
+                        if evidence and any(evidence.get(field) != run[field]
+                                            for field in ("unmeasured", "outside_question") if field in run):
+                            errors.append("Study run export lost an authored measurement limit: " + row["id"])
+                    if row["kind"] == "study" and evidence:
+                        featured = discovery_by_id[evidence["featured_run"]]
+                        authored = runs_by_id[featured["id"].removeprefix("study_run:")]
+                        scope = {field: authored[field] for field in ("unmeasured", "outside_question") if authored.get(field)}
+                        expected_scope = dict(run=featured["id"], url=agent_reading.BOOK + featured["url"],
+                                              section_url=featured["section_url"], **scope) if scope else None
+                        if evidence.get("featured_scope") != expected_scope:
+                            errors.append("Study overview lost the identity or scope of its featured run: " + row["id"])
         sections = load(site / agent["section_index"])
         chapter_path = agent["chapter_directory"]
         chapter_directory = load(site / chapter_path)

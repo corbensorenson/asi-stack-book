@@ -437,6 +437,8 @@ def evidence_records(graph):
             featured_run="study_run:" + study["featured_run"], summary=study["summary"],
             limit=study["limit"], disposition=study["disposition"], change=study["change"], date=study["date"],
         )
+        if study.get("aliases"):
+            graph.nodes[key]["aliases"] = study["aliases"]
         if study.get("claim"):
             graph.edge(key,"investigates","claim:"+study["claim"]["id"],STUDIES,locator+"/claim",
                        scope=study["claim"]["scope"],evidence_effect="none")
@@ -449,7 +451,7 @@ def evidence_records(graph):
                                   source_commit=run["source_commit"], disposition=run["disposition"],
                                   unmeasured=run.get("unmeasured", []), date=run["date"],
                                   method=run["method"], protocol=run["protocol"], result=run["result"],
-                                  question=study["question"], featured=study["featured_run"] == run["id"],
+                                  question=run.get("question", study["question"]), featured=study["featured_run"] == run["id"],
                                   format=run["format"], aliases=run.get("aliases", []), outside_question=run.get("outside_question", ""))
             graph.edge(key,"retains_run",identity,STUDIES,run_locator,featured=study["featured_run"]==run["id"])
             if run.get("follow_up_to"):

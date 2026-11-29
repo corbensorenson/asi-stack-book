@@ -2,6 +2,7 @@
   {
     "id": "atlas-corrected-decision",
     "title": "Answerability Atlas baseline correction at budget 128",
+    "record_version": "current",
     "url": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#atlas-baseline-correction",
     "question": "Why did the Atlas stop after adding the buy-all baseline?",
     "summary": "Expanding the comparator pool from six to eight by including expand_all (buy all) and random_expand reduced mean paid-oracle headroom from 0.052142 to 0.035299 at budget 128. The mean fell below the 0.04 continuation threshold, changing the decision to stop.",
@@ -10,7 +11,7 @@
     "measurement": "Failed declared threshold",
     "method": "Same-seed rescoring after completing the feasible comparator pool.",
     "source_section": "Answerability Atlas, Section 8.2 and Table 5.",
-    "aliases": ["buy all baseline", "Atlas comparator correction", "0.035299", "headroom threshold"],
+    "aliases": ["buy all baseline", "Atlas comparator correction", "0.035299", "headroom threshold", "buying more context", "paid oracle headroom", "Atlas E18"],
     "links": [
       {"predicate": "supersedes_decision", "target": "evidence_passage:atlas-original-proceed-decision"},
       {"predicate": "discusses_claim", "target": "claim:benchmark-ratchets-and-anti-goodhart-evidence.core"},

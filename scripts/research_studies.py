@@ -314,7 +314,8 @@ def studies_from(manifest: dict, read) -> list[dict]:
             raise ValueError(f"study {entry['id']} does not own its featured run")
         # Retain the earlier public summary and artifact fields as the featured
         # projection. The nested history is authoritative for exact citations.
-        projection = {key: value for key, value in featured.items() if key not in {"id", "study", "title"}}
+        projection = {key: value for key, value in featured.items()
+                      if key not in {"id", "study", "title", "question", "aliases"}}
         studies.append({**entry, **projection, "runs": history})
     if len(manifest["agenda"]) != 3 or any(item["study"] not in questions for item in manifest["agenda"]):
         raise ValueError("active agenda must identify three current studies")

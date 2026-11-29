@@ -606,3 +606,11 @@ The AI dictionary takes plain-language terms, aliases, chapter owners and option
 
 
 The agent index and individual section exports are built from the rendered book. After changing a case normalizer, preserve the JSON Pointers for every observation and every separately stored quantity shown for that case. Use `products/dictionary_evidence_links.json` for reviewed links from a term to a worked example, measured result, or primary source. Use the concordance for lexical occurrences.
+
+### Review changes to meaning
+
+`python3 scripts/book.py semantic-diff --base HEAD` compares the authored definitions, aliases, chapter destinations, typed evidence links, and study scope in your working copy with Git. Add `--head REVISION` to compare two Git revisions or `--format json` to retain the output. The evidence registry publishes a [semantic review](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/semantic-review.html) comparing the public edition with the state immediately before the latest change to those registries.
+
+Inspect the before and after values and their JSON Pointers. For an alias or evidence link, check the exact passage and whether the wording preserves the population, units, comparison, and limits. Treat a change in headword identity as an addition and removal until an editor verifies the relationship. A tool may propose a change with a source excerpt. The authored record carries the reviewed decision.
+
+When a recorded decision is corrected, keep both exact records and attach the typed `supersedes_decision` edge from the correction. Check one current question and one historical question against the compact routes. When a study leaves a dimension unmeasured, list it in the specific run and use `outside_question` for an inference the workload cannot settle. Use one supported question and one outside-scope question to check that readers can cite the measured result and explain the missing evidence from the same export.

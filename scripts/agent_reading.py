@@ -287,7 +287,27 @@ def attach_sections(site, files, commit, records, routes):
 
 EVIDENCE_FIELDS = ("id", "kind", "title", "measurement", "summary", "disposition", "method", "limit",
                    "source_section", "outside_question", "unmeasured", "case_id", "case_sources",
-                   "result_sha256", "protocol_sha256", "featured_run")
+                   "result_sha256", "protocol_sha256", "featured_run", "record_version", "superseded_by")
+
+
+def attach_corrections(records, passages):
+    """Project the authored correction in the direction a saved citation needs."""
+    by_id = {row["id"]: row for row in records}
+    for passage in passages:
+        for link in passage["links"]:
+            if link["predicate"] != "supersedes_decision":
+                continue
+            historical = by_id[link["target"]]
+            current = by_id["evidence_passage:" + passage["id"]]
+            if historical.get("superseded_by"):
+                raise ValueError("Multiple governing corrections for " + historical["id"])
+            if historical.get("record_version") != "superseded" or current.get("record_version") == "superseded":
+                raise ValueError("Invalid correction for " + historical["id"])
+            historical["superseded_by"] = dict(id=current["id"], url=BOOK + current["url"],
+                                               section_url=current["section_url"])
+    for row in records:
+        if row.get("record_version") == "superseded" and not row.get("superseded_by"):
+            raise ValueError("Superseded record has no governing correction: " + row["id"])
 
 
 def proof_context(passage, section_url, locator):
@@ -335,6 +355,11 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
         if path is None:
             continue
         packet = {field: row[field] for field in EVIDENCE_FIELDS if field in row}
+        if row["kind"] == "study" and row.get("featured_run"):
+            run = by_id[row["featured_run"]]
+            scope = {field: run[field] for field in ("unmeasured", "outside_question") if run.get(field)}
+            if scope:
+                packet["featured_scope"] = dict(run=run["id"], url=BOOK + run["url"], section_url=run["section_url"], **scope)
         if row.get("source_commit"):
             packet["evidence_revision"] = row["source_commit"]
         if row.get("locators"):
@@ -371,8 +396,11 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
                     reading["case_sections"] = cases_by_run[run["id"]]
             if any(packet.get("featured_run") == run["id"] for packet in packets):
                 reading["run_url"] = run["section_url"]
-        extras = {field: passage.pop(field) for field in ("links", "tables", "footnotes")}
-        passage.update(reading=reading, evidence=packets, **extras)
+        # Put a governing correction and measured scope before long source excerpts.
+        body = {"text", "links", "tables", "footnotes"}
+        summary = {field: value for field, value in passage.items() if field not in body and field != "reading"}
+        passage = dict(reading=reading, **summary, evidence=packets,
+                       **{field: value for field, value in passage.items() if field in body})
         files.write(path, serialize(passage))
 
 
@@ -388,7 +416,8 @@ def lookup_rows(records):
         if identity.startswith("evidence_passage:bibliography-") or (
                 identity.endswith("-download") and row["title"].endswith("-replay.zip")):
             continue
-        rows.append({key: row[key] for key in ("id", "title", "aliases", "question", "section_url") if key in row})
+        rows.append({key: row[key] for key in ("id", "title", "aliases", "question", "section_url",
+                                               "record_version", "superseded_by") if key in row})
     return rows
 
 
@@ -409,6 +438,8 @@ def proof_lookup_rows(records):
 
 
 def publish(site, files, commit, read):
+    from book_knowledge_graph import PASSAGES
+
     routes = section_exports(site, files, commit)
     graph = site / DIRECTORY
     manifest = json.loads((graph / "manifest.json").read_bytes())
@@ -416,7 +447,7 @@ def publish(site, files, commit, read):
     if catalog["snapshot_id"] != manifest["snapshot_id"] or catalog["source_commit"] != commit:
         raise ValueError("Agent index differs from the graph revision")
     # Keep discovery distinct from exact case lookup and the downloadable bulk graph.
-    fields = ("id", "kind", "title", "aliases", "question", "measurement", "url", "locators")
+    fields = ("id", "kind", "title", "aliases", "question", "measurement", "url", "locators", "record_version")
     records = []
     source_by_id = {}
     for row in catalog["records"]:
@@ -433,10 +464,11 @@ def publish(site, files, commit, read):
         records.append(record)
         source_by_id[row["id"]] = row
     primary = attach_sections(site, files, commit, records, routes)
+    attach_corrections(records, json.loads(read(PASSAGES)))
     # Alternate locators carry their own canonical URL and text. Add the
     # evidence only to each record's deciding passage.
-    enriched = [dict(source_by_id[record["id"]], locators=record.get("locators", []),
-                     section_url=record["section_url"]) for record in records]
+    enriched = [dict(source_by_id[record["id"]], **{field: record[field] for field in
+                     ("locators", "section_url", "superseded_by") if field in record}) for record in records]
     attach_evidence(site, files, enriched, primary, routes, commit, read)
     files.write(site / "agent/discovery.json", serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"], records=records)))
     files.write(site / "agent/lookup.json", serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"],
@@ -460,6 +492,7 @@ def publish(site, files, commit, read):
                  proof_declarations="products/evidence-registry/proof-declarations.html",
                  graph_manifest=DIRECTORY+"manifest.json",
                  citation_history="products/evidence-registry/citation-history.html",
+                 semantic_review="products/evidence-registry/semantic-review.json",
                  reader_skill="products/evidence-registry/SKILL.md",
                  cli="products/evidence-registry/read_book.py",
                  example="agent/scifact-claim-7.md")
@@ -473,7 +506,7 @@ def publish(site, files, commit, read):
 - [Find Lean declarations in one pass](agent/topics/proofs.json). Keep the matching section links. Each proof export includes the exact statement, pinned source line, and a cited passage on applying the result.
 - [Find studies, cases, and Lean declarations](agent/topics/studies-and-proofs.json) in a smaller catalog. A run export gives the pinned protocol, original result, and exact case links.
 - [Look up SciFact studies and cases](agent/topics/scifact.json) when every clue concerns scientific citation. Use the same section links.
-- Cite each compact export's `url` directly once the evidence answers the question. Open a pinned protocol for missing method details, a full page for material outside the exports, and a replay kit to reproduce a run.
+- Cite each compact export's `url` directly once the evidence answers the question. Use `superseded_by.section_url` for the governing decision and the historical export for a historical question. Check `unmeasured` and `outside_question` before using a result for a broader claim. Open a pinned protocol for missing method details, a full page for material outside the exports, and a replay kit to reproduce a run.
 - [Discover evidence](agent/discovery.json) by title, alias, or question. Open a result’s `section_url` to read and cite its exact passage. Use the stable ID for graph relationships or case provenance.
 - [Look up an AI term](products/evidence-registry/knowledge-graph/dictionary.json) by headword or alias.
 - [Find a chapter or Reader unit](agent/chapters.json), then open its section index and a matching section export. Follow a listed subsection when you need its details. The [complete section list](agent/sections.json) is available for bulk use.
