@@ -1,0 +1,122 @@
+{
+  "latency_margin_ms": 0.0,
+  "strata": {
+    "08-isolated-simultaneous-stable": {
+      "pairs": 4,
+      "lineages": 4,
+      "arms": {
+        "direct": {
+          "calls": 32,
+          "verified": 32,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 64,
+          "http_bytes": 750160,
+          "p95_ms": 16.22575
+        },
+        "gateway": {
+          "calls": 32,
+          "verified": 32,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 40,
+          "http_bytes": 822586,
+          "p95_ms": 16.273625
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "unresolved"
+    },
+    "08-isolated-spread-update": {
+      "pairs": 4,
+      "lineages": 4,
+      "arms": {
+        "direct": {
+          "calls": 32,
+          "verified": 20,
+          "false_closures": 12,
+          "held": 0,
+          "requests": 64,
+          "http_bytes": 757760,
+          "p95_ms": 14.762042
+        },
+        "gateway": {
+          "calls": 32,
+          "verified": 24,
+          "false_closures": 8,
+          "held": 0,
+          "requests": 40,
+          "http_bytes": 822586,
+          "p95_ms": 15.315041
+        }
+      },
+      "paired_verified_counts_equal": false,
+      "unknown_work": [],
+      "decision": "unresolved"
+    },
+    "08-shared-simultaneous-stable": {
+      "pairs": 4,
+      "lineages": 4,
+      "arms": {
+        "direct": {
+          "calls": 32,
+          "verified": 32,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 8,
+          "http_bytes": 93770,
+          "p95_ms": 13.791417
+        },
+        "gateway": {
+          "calls": 32,
+          "verified": 32,
+          "false_closures": 0,
+          "held": 0,
+          "requests": 40,
+          "http_bytes": 822586,
+          "p95_ms": 16.979833
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "direct"
+    },
+    "08-shared-spread-update": {
+      "pairs": 4,
+      "lineages": 4,
+      "arms": {
+        "direct": {
+          "calls": 32,
+          "verified": 24,
+          "false_closures": 8,
+          "held": 0,
+          "requests": 8,
+          "http_bytes": 93770,
+          "p95_ms": 13.499541
+        },
+        "gateway": {
+          "calls": 32,
+          "verified": 24,
+          "false_closures": 8,
+          "held": 0,
+          "requests": 40,
+          "http_bytes": 822586,
+          "p95_ms": 15.696208
+        }
+      },
+      "paired_verified_counts_equal": true,
+      "unknown_work": [],
+      "decision": "unresolved"
+    }
+  },
+  "provenance": {
+    "basis": "ledger_checked",
+    "sha256": "e9af1eedc8fbceb741e8a3741be1a4e27074f1f88987997eeb70e831e2258bb8",
+    "ledger_sha256": "f9144583dc2131af55e1ff95154fa4e7a94d2626dbbf2bf80640c48e94a60e41",
+    "ledger_sources": {
+      "schedule": "Local scheduler planned roster",
+      "commits": "Primary service receipts and externally indexed crate checksums"
+    }
+  }
+}

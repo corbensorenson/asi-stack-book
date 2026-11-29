@@ -1,0 +1,82 @@
+{
+  "hex": [
+    {
+      "version": "0.4.2",
+      "index": "https://index.crates.io/3/h/hex",
+      "index_record": "{\"name\":\"hex\",\"vers\":\"0.4.2\",\"deps\":[{\"name\":\"criterion\",\"req\":\"^0.3\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"faster-hex\",\"req\":\"^0.4\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"pretty_assertions\",\"req\":\"^0.6\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"rustc-hex\",\"req\":\"^2.0\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"serde\",\"req\":\"^1.0\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"serde\",\"req\":\"^1.0\",\"features\":[\"derive\"],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"serde_json\",\"req\":\"^1.0\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"version-sync\",\"req\":\"^0.8\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"}],\"cksum\":\"644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35\",\"features\":{\"default\":[\"std\"],\"std\":[]},\"yanked\":false,\"pubtime\":\"2020-02-18T16:41:37Z\"}",
+      "index_record_sha256": "37a4b8a8a7822975f71234d4447b355d44cc30ddb7e1dec14bf1dc3eca53f4af",
+      "archive": "https://static.crates.io/crates/hex/hex-0.4.2.crate",
+      "bytes": 13385,
+      "sha256": "644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35"
+    },
+    {
+      "version": "0.4.3",
+      "index": "https://index.crates.io/3/h/hex",
+      "index_record": "{\"name\":\"hex\",\"vers\":\"0.4.3\",\"deps\":[{\"name\":\"criterion\",\"req\":\"^0.3\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"faster-hex\",\"req\":\"^0.5\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"pretty_assertions\",\"req\":\"^0.6\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"rustc-hex\",\"req\":\"^2.1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"serde\",\"req\":\"^1.0\",\"features\":[],\"optional\":true,\"default_features\":false,\"target\":null,\"kind\":\"normal\"},{\"name\":\"serde\",\"req\":\"^1.0\",\"features\":[\"derive\"],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"serde_json\",\"req\":\"^1.0\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"version-sync\",\"req\":\"^0.9\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"}],\"cksum\":\"7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70\",\"features\":{\"alloc\":[],\"default\":[\"std\"],\"std\":[\"alloc\"]},\"yanked\":false,\"pubtime\":\"2021-03-03T10:48:58Z\"}",
+      "index_record_sha256": "bb9524effd08e3cd50a7685f675f76e95af0a72ea9214f4413312b5c64934e8a",
+      "archive": "https://static.crates.io/crates/hex/hex-0.4.3.crate",
+      "bytes": 13299,
+      "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+    }
+  ],
+  "itoa": [
+    {
+      "version": "1.0.14",
+      "index": "https://index.crates.io/it/oa/itoa",
+      "index_record": "{\"name\":\"itoa\",\"vers\":\"1.0.14\",\"deps\":[{\"name\":\"no-panic\",\"req\":\"^0.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"}],\"cksum\":\"d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674\",\"features\":{},\"yanked\":false,\"rust_version\":\"1.36\",\"pubtime\":\"2024-11-25T19:25:05Z\"}",
+      "index_record_sha256": "ade16351c26e2a58d587e7cdd274cf38a813efd89f0807ae80f6ecb7e72c1c5e",
+      "archive": "https://static.crates.io/crates/itoa/itoa-1.0.14.crate",
+      "bytes": 11210,
+      "sha256": "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+    },
+    {
+      "version": "1.0.15",
+      "index": "https://index.crates.io/it/oa/itoa",
+      "index_record": "{\"name\":\"itoa\",\"vers\":\"1.0.15\",\"deps\":[{\"name\":\"no-panic\",\"req\":\"^0.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"}],\"cksum\":\"4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c\",\"features\":{},\"yanked\":false,\"rust_version\":\"1.36\",\"pubtime\":\"2025-03-03T23:42:45Z\"}",
+      "index_record_sha256": "388f94c1828e86ea8895fdaffc724eb50391ff00ff36d38a5c1e14998c9c31d2",
+      "archive": "https://static.crates.io/crates/itoa/itoa-1.0.15.crate",
+      "bytes": 11231,
+      "sha256": "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
+    }
+  ],
+  "ryu": [
+    {
+      "version": "1.0.19",
+      "index": "https://index.crates.io/3/r/ryu",
+      "index_record": "{\"name\":\"ryu\",\"vers\":\"1.0.19\",\"deps\":[{\"name\":\"no-panic\",\"req\":\"^0.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"num_cpus\",\"req\":\"^1.8\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"rand\",\"req\":\"^0.9\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"rand_xorshift\",\"req\":\"^0.4\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"}],\"cksum\":\"6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd\",\"features\":{\"small\":[]},\"yanked\":false,\"rust_version\":\"1.36\",\"pubtime\":\"2025-01-28T03:20:28Z\"}",
+      "index_record_sha256": "fe092c84bca8e904cd5fc958ba75bb7cc097d4fa75efcd66a9cc2b9294513025",
+      "archive": "https://static.crates.io/crates/ryu/ryu-1.0.19.crate",
+      "bytes": 48770,
+      "sha256": "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
+    },
+    {
+      "version": "1.0.20",
+      "index": "https://index.crates.io/3/r/ryu",
+      "index_record": "{\"name\":\"ryu\",\"vers\":\"1.0.20\",\"deps\":[{\"name\":\"no-panic\",\"req\":\"^0.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"num_cpus\",\"req\":\"^1.8\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"rand\",\"req\":\"^0.9\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"rand_xorshift\",\"req\":\"^0.4\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"}],\"cksum\":\"28d3b2b1366ec20994f1fd18c3c594f05c5dd4bc44d8bb0c1c632c8d6829481f\",\"features\":{\"small\":[]},\"yanked\":false,\"rust_version\":\"1.36\",\"pubtime\":\"2025-03-04T00:13:50Z\"}",
+      "index_record_sha256": "3119ffe8364e12632fad733af28dbdb5bd16989c60da64b07313d845d6c634b4",
+      "archive": "https://static.crates.io/crates/ryu/ryu-1.0.20.crate",
+      "bytes": 48738,
+      "sha256": "28d3b2b1366ec20994f1fd18c3c594f05c5dd4bc44d8bb0c1c632c8d6829481f"
+    }
+  ],
+  "humantime": [
+    {
+      "version": "2.1.0",
+      "index": "https://index.crates.io/hu/ma/humantime",
+      "index_record": "{\"name\":\"humantime\",\"vers\":\"2.1.0\",\"deps\":[{\"name\":\"chrono\",\"req\":\"^0.4\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"rand\",\"req\":\"^0.6\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"time\",\"req\":\"^0.1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"}],\"cksum\":\"9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4\",\"features\":{},\"yanked\":false,\"pubtime\":\"2021-01-13T20:38:22Z\"}",
+      "index_record_sha256": "5c33f9ea3746b3dd5f2136cfbb943a43affe13b3ebd1c8fcf9f69807919401c6",
+      "archive": "https://static.crates.io/crates/humantime/humantime-2.1.0.crate",
+      "bytes": 16749,
+      "sha256": "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+    },
+    {
+      "version": "2.2.0",
+      "index": "https://index.crates.io/hu/ma/humantime",
+      "index_record": "{\"name\":\"humantime\",\"vers\":\"2.2.0\",\"deps\":[{\"name\":\"bencher\",\"req\":\"^0.1.5\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"chrono\",\"req\":\"^0.4\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"rand\",\"req\":\"^0.9\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"time\",\"req\":\"^0.3\",\"features\":[\"formatting\"],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"}],\"cksum\":\"9b112acc8b3adf4b107a8ec20977da0273a8c386765a3ec0229bd500a1443f9f\",\"features\":{},\"yanked\":false,\"pubtime\":\"2025-03-12T22:26:08Z\"}",
+      "index_record_sha256": "27df4f045bf0ce4224702458cacad656950c099d4cf16e6a7b865b0e11d3ddd7",
+      "archive": "https://static.crates.io/crates/humantime/humantime-2.2.0.crate",
+      "bytes": 20646,
+      "sha256": "9b112acc8b3adf4b107a8ec20977da0273a8c386765a3ec0229bd500a1443f9f"
+    }
+  ]
+}

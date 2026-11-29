@@ -1,0 +1,904 @@
+{
+  "sources": {
+    "schedule": "Local scheduler planned roster",
+    "commits": "Primary service receipts and externally indexed crate checksums"
+  },
+  "bursts": [
+    {
+      "pair": "hex/08-shared-simultaneous-stable",
+      "lineage": "hex",
+      "stratum": "08-shared-simultaneous-stable",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337025299333,
+        "caller-1": 90337025299333,
+        "caller-2": 90337025299333,
+        "caller-3": 90337025299333,
+        "caller-4": 90337025299333,
+        "caller-5": 90337025299333,
+        "caller-6": 90337025299333,
+        "caller-7": 90337025299333
+      },
+      "decision_window_ns": [
+        90337025299333,
+        90338025299333
+      ],
+      "commit_timeline": [
+        [
+          90337020047916,
+          "644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35"
+        ]
+      ]
+    },
+    {
+      "pair": "hex/08-shared-simultaneous-stable",
+      "lineage": "hex",
+      "stratum": "08-shared-simultaneous-stable",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337044259666,
+        "caller-1": 90337044259666,
+        "caller-2": 90337044259666,
+        "caller-3": 90337044259666,
+        "caller-4": 90337044259666,
+        "caller-5": 90337044259666,
+        "caller-6": 90337044259666,
+        "caller-7": 90337044259666
+      },
+      "decision_window_ns": [
+        90337044259666,
+        90338044259666
+      ],
+      "commit_timeline": [
+        [
+          90337039207291,
+          "644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35"
+        ]
+      ]
+    },
+    {
+      "pair": "hex/08-shared-spread-update",
+      "lineage": "hex",
+      "stratum": "08-shared-spread-update",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337064142083,
+        "caller-1": 90337080142083,
+        "caller-2": 90337096142083,
+        "caller-3": 90337064142083,
+        "caller-4": 90337080142083,
+        "caller-5": 90337096142083,
+        "caller-6": 90337064142083,
+        "caller-7": 90337080142083
+      },
+      "decision_window_ns": [
+        90337064142083,
+        90338064142083
+      ],
+      "commit_timeline": [
+        [
+          90337059250416,
+          "644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35"
+        ],
+        [
+          90337089453125,
+          "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+        ]
+      ]
+    },
+    {
+      "pair": "hex/08-shared-spread-update",
+      "lineage": "hex",
+      "stratum": "08-shared-spread-update",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337102616791,
+        "caller-1": 90337118616791,
+        "caller-2": 90337134616791,
+        "caller-3": 90337102616791,
+        "caller-4": 90337118616791,
+        "caller-5": 90337134616791,
+        "caller-6": 90337102616791,
+        "caller-7": 90337118616791
+      },
+      "decision_window_ns": [
+        90337102616791,
+        90338102616791
+      ],
+      "commit_timeline": [
+        [
+          90337097731166,
+          "644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35"
+        ],
+        [
+          90337127536916,
+          "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+        ]
+      ]
+    },
+    {
+      "pair": "hex/08-isolated-simultaneous-stable",
+      "lineage": "hex",
+      "stratum": "08-isolated-simultaneous-stable",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337140262375,
+        "caller-1": 90337140262375,
+        "caller-2": 90337140262375,
+        "caller-3": 90337140262375,
+        "caller-4": 90337140262375,
+        "caller-5": 90337140262375,
+        "caller-6": 90337140262375,
+        "caller-7": 90337140262375
+      },
+      "decision_window_ns": [
+        90337140262375,
+        90338140262375
+      ],
+      "commit_timeline": [
+        [
+          90337135258375,
+          "644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35"
+        ]
+      ]
+    },
+    {
+      "pair": "hex/08-isolated-simultaneous-stable",
+      "lineage": "hex",
+      "stratum": "08-isolated-simultaneous-stable",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337160767541,
+        "caller-1": 90337160767541,
+        "caller-2": 90337160767541,
+        "caller-3": 90337160767541,
+        "caller-4": 90337160767541,
+        "caller-5": 90337160767541,
+        "caller-6": 90337160767541,
+        "caller-7": 90337160767541
+      },
+      "decision_window_ns": [
+        90337160767541,
+        90338160767541
+      ],
+      "commit_timeline": [
+        [
+          90337155589708,
+          "644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35"
+        ]
+      ]
+    },
+    {
+      "pair": "hex/08-isolated-spread-update",
+      "lineage": "hex",
+      "stratum": "08-isolated-spread-update",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337180825958,
+        "caller-1": 90337196825958,
+        "caller-2": 90337212825958,
+        "caller-3": 90337180825958,
+        "caller-4": 90337196825958,
+        "caller-5": 90337212825958,
+        "caller-6": 90337180825958,
+        "caller-7": 90337196825958
+      },
+      "decision_window_ns": [
+        90337180825958,
+        90338180825958
+      ],
+      "commit_timeline": [
+        [
+          90337175650875,
+          "644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35"
+        ],
+        [
+          90337206162583,
+          "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+        ]
+      ]
+    },
+    {
+      "pair": "hex/08-isolated-spread-update",
+      "lineage": "hex",
+      "stratum": "08-isolated-spread-update",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337220041458,
+        "caller-1": 90337236041458,
+        "caller-2": 90337252041458,
+        "caller-3": 90337220041458,
+        "caller-4": 90337236041458,
+        "caller-5": 90337252041458,
+        "caller-6": 90337220041458,
+        "caller-7": 90337236041458
+      },
+      "decision_window_ns": [
+        90337220041458,
+        90338220041458
+      ],
+      "commit_timeline": [
+        [
+          90337214860625,
+          "644f9158b2f133fd50f5fb3242878846d9eb792e445c893805ff0e3824006e35"
+        ],
+        [
+          90337244655333,
+          "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+        ]
+      ]
+    },
+    {
+      "pair": "itoa/08-shared-simultaneous-stable",
+      "lineage": "itoa",
+      "stratum": "08-shared-simultaneous-stable",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337271480500,
+        "caller-1": 90337271480500,
+        "caller-2": 90337271480500,
+        "caller-3": 90337271480500,
+        "caller-4": 90337271480500,
+        "caller-5": 90337271480500,
+        "caller-6": 90337271480500,
+        "caller-7": 90337271480500
+      },
+      "decision_window_ns": [
+        90337271480500,
+        90338271480500
+      ],
+      "commit_timeline": [
+        [
+          90337265977000,
+          "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+        ]
+      ]
+    },
+    {
+      "pair": "itoa/08-shared-simultaneous-stable",
+      "lineage": "itoa",
+      "stratum": "08-shared-simultaneous-stable",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337293283708,
+        "caller-1": 90337293283708,
+        "caller-2": 90337293283708,
+        "caller-3": 90337293283708,
+        "caller-4": 90337293283708,
+        "caller-5": 90337293283708,
+        "caller-6": 90337293283708,
+        "caller-7": 90337293283708
+      },
+      "decision_window_ns": [
+        90337293283708,
+        90338293283708
+      ],
+      "commit_timeline": [
+        [
+          90337287884833,
+          "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+        ]
+      ]
+    },
+    {
+      "pair": "itoa/08-shared-spread-update",
+      "lineage": "itoa",
+      "stratum": "08-shared-spread-update",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337313027458,
+        "caller-1": 90337329027458,
+        "caller-2": 90337345027458,
+        "caller-3": 90337313027458,
+        "caller-4": 90337329027458,
+        "caller-5": 90337345027458,
+        "caller-6": 90337313027458,
+        "caller-7": 90337329027458
+      },
+      "decision_window_ns": [
+        90337313027458,
+        90338313027458
+      ],
+      "commit_timeline": [
+        [
+          90337307469333,
+          "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+        ],
+        [
+          90337338558958,
+          "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
+        ]
+      ]
+    },
+    {
+      "pair": "itoa/08-shared-spread-update",
+      "lineage": "itoa",
+      "stratum": "08-shared-spread-update",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337352207291,
+        "caller-1": 90337368207291,
+        "caller-2": 90337384207291,
+        "caller-3": 90337352207291,
+        "caller-4": 90337368207291,
+        "caller-5": 90337384207291,
+        "caller-6": 90337352207291,
+        "caller-7": 90337368207291
+      },
+      "decision_window_ns": [
+        90337352207291,
+        90338352207291
+      ],
+      "commit_timeline": [
+        [
+          90337346652250,
+          "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+        ],
+        [
+          90337377697750,
+          "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
+        ]
+      ]
+    },
+    {
+      "pair": "itoa/08-isolated-simultaneous-stable",
+      "lineage": "itoa",
+      "stratum": "08-isolated-simultaneous-stable",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337393759291,
+        "caller-1": 90337393759291,
+        "caller-2": 90337393759291,
+        "caller-3": 90337393759291,
+        "caller-4": 90337393759291,
+        "caller-5": 90337393759291,
+        "caller-6": 90337393759291,
+        "caller-7": 90337393759291
+      },
+      "decision_window_ns": [
+        90337393759291,
+        90338393759291
+      ],
+      "commit_timeline": [
+        [
+          90337388172833,
+          "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+        ]
+      ]
+    },
+    {
+      "pair": "itoa/08-isolated-simultaneous-stable",
+      "lineage": "itoa",
+      "stratum": "08-isolated-simultaneous-stable",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337415637208,
+        "caller-1": 90337415637208,
+        "caller-2": 90337415637208,
+        "caller-3": 90337415637208,
+        "caller-4": 90337415637208,
+        "caller-5": 90337415637208,
+        "caller-6": 90337415637208,
+        "caller-7": 90337415637208
+      },
+      "decision_window_ns": [
+        90337415637208,
+        90338415637208
+      ],
+      "commit_timeline": [
+        [
+          90337410309916,
+          "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+        ]
+      ]
+    },
+    {
+      "pair": "itoa/08-isolated-spread-update",
+      "lineage": "itoa",
+      "stratum": "08-isolated-spread-update",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337436441333,
+        "caller-1": 90337452441333,
+        "caller-2": 90337468441333,
+        "caller-3": 90337436441333,
+        "caller-4": 90337452441333,
+        "caller-5": 90337468441333,
+        "caller-6": 90337436441333,
+        "caller-7": 90337452441333
+      },
+      "decision_window_ns": [
+        90337436441333,
+        90338436441333
+      ],
+      "commit_timeline": [
+        [
+          90337431227083,
+          "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+        ],
+        [
+          90337461324083,
+          "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
+        ]
+      ]
+    },
+    {
+      "pair": "itoa/08-isolated-spread-update",
+      "lineage": "itoa",
+      "stratum": "08-isolated-spread-update",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337487754875,
+        "caller-1": 90337503754875,
+        "caller-2": 90337519754875,
+        "caller-3": 90337487754875,
+        "caller-4": 90337503754875,
+        "caller-5": 90337519754875,
+        "caller-6": 90337487754875,
+        "caller-7": 90337503754875
+      },
+      "decision_window_ns": [
+        90337487754875,
+        90338487754875
+      ],
+      "commit_timeline": [
+        [
+          90337482316458,
+          "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+        ],
+        [
+          90337513167041,
+          "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
+        ]
+      ]
+    },
+    {
+      "pair": "ryu/08-shared-simultaneous-stable",
+      "lineage": "ryu",
+      "stratum": "08-shared-simultaneous-stable",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337528565458,
+        "caller-1": 90337528565458,
+        "caller-2": 90337528565458,
+        "caller-3": 90337528565458,
+        "caller-4": 90337528565458,
+        "caller-5": 90337528565458,
+        "caller-6": 90337528565458,
+        "caller-7": 90337528565458
+      },
+      "decision_window_ns": [
+        90337528565458,
+        90338528565458
+      ],
+      "commit_timeline": [
+        [
+          90337523062541,
+          "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
+        ]
+      ]
+    },
+    {
+      "pair": "ryu/08-shared-simultaneous-stable",
+      "lineage": "ryu",
+      "stratum": "08-shared-simultaneous-stable",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337548597000,
+        "caller-1": 90337548597000,
+        "caller-2": 90337548597000,
+        "caller-3": 90337548597000,
+        "caller-4": 90337548597000,
+        "caller-5": 90337548597000,
+        "caller-6": 90337548597000,
+        "caller-7": 90337548597000
+      },
+      "decision_window_ns": [
+        90337548597000,
+        90338548597000
+      ],
+      "commit_timeline": [
+        [
+          90337543123208,
+          "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
+        ]
+      ]
+    },
+    {
+      "pair": "ryu/08-shared-spread-update",
+      "lineage": "ryu",
+      "stratum": "08-shared-spread-update",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337572483041,
+        "caller-1": 90337588483041,
+        "caller-2": 90337604483041,
+        "caller-3": 90337572483041,
+        "caller-4": 90337588483041,
+        "caller-5": 90337604483041,
+        "caller-6": 90337572483041,
+        "caller-7": 90337588483041
+      },
+      "decision_window_ns": [
+        90337572483041,
+        90338572483041
+      ],
+      "commit_timeline": [
+        [
+          90337566958583,
+          "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
+        ],
+        [
+          90337598306666,
+          "28d3b2b1366ec20994f1fd18c3c594f05c5dd4bc44d8bb0c1c632c8d6829481f"
+        ]
+      ]
+    },
+    {
+      "pair": "ryu/08-shared-spread-update",
+      "lineage": "ryu",
+      "stratum": "08-shared-spread-update",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337613233000,
+        "caller-1": 90337629233000,
+        "caller-2": 90337645233000,
+        "caller-3": 90337613233000,
+        "caller-4": 90337629233000,
+        "caller-5": 90337645233000,
+        "caller-6": 90337613233000,
+        "caller-7": 90337629233000
+      },
+      "decision_window_ns": [
+        90337613233000,
+        90338613233000
+      ],
+      "commit_timeline": [
+        [
+          90337607571541,
+          "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
+        ],
+        [
+          90337638852666,
+          "28d3b2b1366ec20994f1fd18c3c594f05c5dd4bc44d8bb0c1c632c8d6829481f"
+        ]
+      ]
+    },
+    {
+      "pair": "ryu/08-isolated-simultaneous-stable",
+      "lineage": "ryu",
+      "stratum": "08-isolated-simultaneous-stable",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337653466750,
+        "caller-1": 90337653466750,
+        "caller-2": 90337653466750,
+        "caller-3": 90337653466750,
+        "caller-4": 90337653466750,
+        "caller-5": 90337653466750,
+        "caller-6": 90337653466750,
+        "caller-7": 90337653466750
+      },
+      "decision_window_ns": [
+        90337653466750,
+        90338653466750
+      ],
+      "commit_timeline": [
+        [
+          90337647788166,
+          "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
+        ]
+      ]
+    },
+    {
+      "pair": "ryu/08-isolated-simultaneous-stable",
+      "lineage": "ryu",
+      "stratum": "08-isolated-simultaneous-stable",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337676034416,
+        "caller-1": 90337676034416,
+        "caller-2": 90337676034416,
+        "caller-3": 90337676034416,
+        "caller-4": 90337676034416,
+        "caller-5": 90337676034416,
+        "caller-6": 90337676034416,
+        "caller-7": 90337676034416
+      },
+      "decision_window_ns": [
+        90337676034416,
+        90338676034416
+      ],
+      "commit_timeline": [
+        [
+          90337670512708,
+          "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
+        ]
+      ]
+    },
+    {
+      "pair": "ryu/08-isolated-spread-update",
+      "lineage": "ryu",
+      "stratum": "08-isolated-spread-update",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337699629916,
+        "caller-1": 90337715629916,
+        "caller-2": 90337731629916,
+        "caller-3": 90337699629916,
+        "caller-4": 90337715629916,
+        "caller-5": 90337731629916,
+        "caller-6": 90337699629916,
+        "caller-7": 90337715629916
+      },
+      "decision_window_ns": [
+        90337699629916,
+        90338699629916
+      ],
+      "commit_timeline": [
+        [
+          90337693924625,
+          "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
+        ],
+        [
+          90337725604000,
+          "28d3b2b1366ec20994f1fd18c3c594f05c5dd4bc44d8bb0c1c632c8d6829481f"
+        ]
+      ]
+    },
+    {
+      "pair": "ryu/08-isolated-spread-update",
+      "lineage": "ryu",
+      "stratum": "08-isolated-spread-update",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337740461458,
+        "caller-1": 90337756461458,
+        "caller-2": 90337772461458,
+        "caller-3": 90337740461458,
+        "caller-4": 90337756461458,
+        "caller-5": 90337772461458,
+        "caller-6": 90337740461458,
+        "caller-7": 90337756461458
+      },
+      "decision_window_ns": [
+        90337740461458,
+        90338740461458
+      ],
+      "commit_timeline": [
+        [
+          90337735037958,
+          "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
+        ],
+        [
+          90337765331166,
+          "28d3b2b1366ec20994f1fd18c3c594f05c5dd4bc44d8bb0c1c632c8d6829481f"
+        ]
+      ]
+    },
+    {
+      "pair": "humantime/08-shared-simultaneous-stable",
+      "lineage": "humantime",
+      "stratum": "08-shared-simultaneous-stable",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337793141250,
+        "caller-1": 90337793141250,
+        "caller-2": 90337793141250,
+        "caller-3": 90337793141250,
+        "caller-4": 90337793141250,
+        "caller-5": 90337793141250,
+        "caller-6": 90337793141250,
+        "caller-7": 90337793141250
+      },
+      "decision_window_ns": [
+        90337793141250,
+        90338793141250
+      ],
+      "commit_timeline": [
+        [
+          90337787257666,
+          "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+        ]
+      ]
+    },
+    {
+      "pair": "humantime/08-shared-simultaneous-stable",
+      "lineage": "humantime",
+      "stratum": "08-shared-simultaneous-stable",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337816755583,
+        "caller-1": 90337816755583,
+        "caller-2": 90337816755583,
+        "caller-3": 90337816755583,
+        "caller-4": 90337816755583,
+        "caller-5": 90337816755583,
+        "caller-6": 90337816755583,
+        "caller-7": 90337816755583
+      },
+      "decision_window_ns": [
+        90337816755583,
+        90338816755583
+      ],
+      "commit_timeline": [
+        [
+          90337811402750,
+          "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+        ]
+      ]
+    },
+    {
+      "pair": "humantime/08-shared-spread-update",
+      "lineage": "humantime",
+      "stratum": "08-shared-spread-update",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337837192958,
+        "caller-1": 90337853192958,
+        "caller-2": 90337869192958,
+        "caller-3": 90337837192958,
+        "caller-4": 90337853192958,
+        "caller-5": 90337869192958,
+        "caller-6": 90337837192958,
+        "caller-7": 90337853192958
+      },
+      "decision_window_ns": [
+        90337837192958,
+        90338837192958
+      ],
+      "commit_timeline": [
+        [
+          90337831446208,
+          "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+        ],
+        [
+          90337863403125,
+          "9b112acc8b3adf4b107a8ec20977da0273a8c386765a3ec0229bd500a1443f9f"
+        ]
+      ]
+    },
+    {
+      "pair": "humantime/08-shared-spread-update",
+      "lineage": "humantime",
+      "stratum": "08-shared-spread-update",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337876815708,
+        "caller-1": 90337892815708,
+        "caller-2": 90337908815708,
+        "caller-3": 90337876815708,
+        "caller-4": 90337892815708,
+        "caller-5": 90337908815708,
+        "caller-6": 90337876815708,
+        "caller-7": 90337892815708
+      },
+      "decision_window_ns": [
+        90337876815708,
+        90338876815708
+      ],
+      "commit_timeline": [
+        [
+          90337871358291,
+          "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+        ],
+        [
+          90337901700166,
+          "9b112acc8b3adf4b107a8ec20977da0273a8c386765a3ec0229bd500a1443f9f"
+        ]
+      ]
+    },
+    {
+      "pair": "humantime/08-isolated-simultaneous-stable",
+      "lineage": "humantime",
+      "stratum": "08-isolated-simultaneous-stable",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90337916637041,
+        "caller-1": 90337916637041,
+        "caller-2": 90337916637041,
+        "caller-3": 90337916637041,
+        "caller-4": 90337916637041,
+        "caller-5": 90337916637041,
+        "caller-6": 90337916637041,
+        "caller-7": 90337916637041
+      },
+      "decision_window_ns": [
+        90337916637041,
+        90338916637041
+      ],
+      "commit_timeline": [
+        [
+          90337911275583,
+          "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+        ]
+      ]
+    },
+    {
+      "pair": "humantime/08-isolated-simultaneous-stable",
+      "lineage": "humantime",
+      "stratum": "08-isolated-simultaneous-stable",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337939163625,
+        "caller-1": 90337939163625,
+        "caller-2": 90337939163625,
+        "caller-3": 90337939163625,
+        "caller-4": 90337939163625,
+        "caller-5": 90337939163625,
+        "caller-6": 90337939163625,
+        "caller-7": 90337939163625
+      },
+      "decision_window_ns": [
+        90337939163625,
+        90338939163625
+      ],
+      "commit_timeline": [
+        [
+          90337933751875,
+          "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+        ]
+      ]
+    },
+    {
+      "pair": "humantime/08-isolated-spread-update",
+      "lineage": "humantime",
+      "stratum": "08-isolated-spread-update",
+      "arm": "direct",
+      "scheduled_ns": {
+        "caller-0": 90337960611166,
+        "caller-1": 90337976611166,
+        "caller-2": 90337992611166,
+        "caller-3": 90337960611166,
+        "caller-4": 90337976611166,
+        "caller-5": 90337992611166,
+        "caller-6": 90337960611166,
+        "caller-7": 90337976611166
+      },
+      "decision_window_ns": [
+        90337960611166,
+        90338960611166
+      ],
+      "commit_timeline": [
+        [
+          90337955089291,
+          "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+        ],
+        [
+          90337985396416,
+          "9b112acc8b3adf4b107a8ec20977da0273a8c386765a3ec0229bd500a1443f9f"
+        ]
+      ]
+    },
+    {
+      "pair": "humantime/08-isolated-spread-update",
+      "lineage": "humantime",
+      "stratum": "08-isolated-spread-update",
+      "arm": "gateway",
+      "scheduled_ns": {
+        "caller-0": 90338012882875,
+        "caller-1": 90338028882875,
+        "caller-2": 90338044882875,
+        "caller-3": 90338012882875,
+        "caller-4": 90338028882875,
+        "caller-5": 90338044882875,
+        "caller-6": 90338012882875,
+        "caller-7": 90338028882875
+      },
+      "decision_window_ns": [
+        90338012882875,
+        90339012882875
+      ],
+      "commit_timeline": [
+        [
+          90338006966000,
+          "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+        ],
+        [
+          90338038373375,
+          "9b112acc8b3adf4b107a8ec20977da0273a8c386765a3ec0229bd500a1443f9f"
+        ]
+      ]
+    }
+  ]
+}
