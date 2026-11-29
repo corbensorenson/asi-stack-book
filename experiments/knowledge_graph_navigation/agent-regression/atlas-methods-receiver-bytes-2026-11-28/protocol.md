@@ -1,0 +1,7 @@
+# Atlas methods and receiver byte-accounting holdout
+
+Compare the verified deployed focused Atlas edition with the verified update containing a direct Atlas methods packet and the receiver measurement definition. Freeze eight fresh questions and the rubric before running. Give one independent Codex CLI session per panel and edition the same gpt-6.1-sol model, high reasoning effort, homepage, read harness, wording and allowance. Exclude the rubric, other answers and other journals from participant prompts. Let each reader choose any public route in its assigned tested archive.
+
+The new Atlas questions ask for the independent unit and resampling design, exact bootstrap choices, the policy-oracle boundary and a two-budget threshold application. The receiver questions distinguish the units of the HTTP response count, retransmission across recorded hops, equal caller counts with different upstream work, and an injected wrong-body control. Both editions contain the source observations and quotations.
+
+The targeted measurements are opens of the complete Atlas paper, including anchored HTML and source Markdown, and correct answers about HTTP headers and bodies. Count full-paper attempts and unique raw bytes as separate metrics. Report the standard quality, scope, unsupported-number and cost gates, and per-panel results. An unblinded assessment and one matched pair per panel bound the inference. Verify the live methods packet, exact source text and receiver wording separately from the held-out sessions.
