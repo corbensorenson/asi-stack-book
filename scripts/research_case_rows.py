@@ -265,6 +265,32 @@ def package_cases(result, transport):
                        pointers=[location("observations", index, key, condition)], adverse=condition in {"wrong_body", "both_unavailable"})
 
 
+def transport_observations(result):
+    """Keep the decision-path counters and observation origins beside each package."""
+    arm_fields = ("verified", "unresolved", "false_closure", "elapsed_caller_ms",
+                  "caller_http_requests", "upstream_http_requests", "upstream_body_bytes",
+                  "upstream_header_bytes", "gateway_body_bytes", "gateway_header_bytes",
+                  "http_response_bytes_all_hops")
+    trace_fields = ("role", "origin", "http_requests", "http_status", "received_bytes", "response_header_bytes", "error")
+    auxiliary_fields = ("http_status", "received_bytes", "response_header_bytes", "body_sha256", "error")
+    for index, observation in enumerate(result["observations"]):
+        conditions = {}
+        for condition, arms in observation["conditions"].items():
+            conditions[condition] = {}
+            for arm, trial in arms.items():
+                traces = [{key: trace[key] for key in trace_fields if key in trace} for trace in trial["traces"]]
+                conditions[condition][arm] = dict(values=[trial[key] for key in arm_fields], traces=traces)
+        reference = observation["reference"]
+        reference_trace = reference.get("trace") or {}
+        auxiliary = observation["adverse_body_preparation"] or {}
+        yield dict(package=observation["package"], version=observation["version"],
+                   source_pointer=location("observations", index),
+                   reference=dict(expected=reference["expected"], error=reference["error"],
+                                  trace={key: reference_trace[key] for key in auxiliary_fields if key in reference_trace}),
+                   adverse_body_preparation={key: auxiliary[key] for key in auxiliary_fields if key in auxiliary},
+                   columns=arm_fields, conditions=conditions)
+
+
 def review_cases(result):
     tasks, pointers = {}, {}
     for index, packet in enumerate(result["packets"]):

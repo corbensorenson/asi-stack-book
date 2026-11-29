@@ -6,6 +6,7 @@ import re
 from pathlib import PurePosixPath
 from urllib.parse import quote, unquote, urljoin, urlsplit
 
+from research_case_rows import transport_observations
 from research_dictionary import DIRECTORY, CHAPTER_INDEX_DIRECTORY
 from research_studies import FRESH_OBSERVATION_FORMATS
 
@@ -23,6 +24,7 @@ RECEIVER_LOOKUP = "agent/topics/receiver.json"
 ATLAS_RECORDS = {"evidence_passage:atlas-corrected-decision", "evidence_passage:atlas-original-proceed-decision",
                  "evidence_passage:atlas-headroom-methods"}
 RECEIVER_PAGE = "products/evidence-registry/study-crossed-receiver.html"
+MEASUREMENT_DIRECTORY = "agent/measurements/"
 COMPACT_READ_BYTES = 5500
 TOPIC_READING = {
     "lookup": "Read the complete list once and keep the exact section URLs for your questions.",
@@ -369,6 +371,45 @@ def run_sections(records):
     return by_page
 
 
+def transport_exports(run, commit, read):
+    """Project the exact retained transport counters without loading the full trace."""
+    run_id = run["id"].removeprefix("study_run:")
+    directory = MEASUREMENT_DIRECTORY + artifact_anchor(run_id)
+    raw = read(run["result"])
+    if sha256(raw).hexdigest() != run["result_sha256"]:
+        raise ValueError("Transport projection does not match the retained result: " + run_id)
+    result = json.loads(raw)
+    source = dict(source_commit=commit, evidence_revision=run["source_commit"], url=BOOK + run["url"],
+                  result_sha256=run["result_sha256"],
+                  recorded_result_url=RAW_REPO + f'{run["source_commit"]}/{run["result"]}',
+                  protocol_url=RAW_REPO + f'{run["source_commit"]}/{run["protocol"]}')
+    measurement_url = BOOK + directory + ".json"
+    links = []
+    exports = {}
+    for observation in transport_observations(result):
+        package = observation["package"]
+        version = observation["version"]
+        path = f"{directory}/{artifact_anchor(package + '-' + version)}.json"
+        if path in exports:
+            raise ValueError("Duplicate transport observation route: " + path)
+        links.append(dict(package=package, version=version, section_url=BOOK + path))
+        exports[path] = dict(**source, summary_url=measurement_url,
+                             reading="Each arm's values use the listed columns in order. The JSON Pointer resolves this package's full retained observation.",
+                             **observation)
+    exports[directory + ".json"] = dict(
+        **source,
+        reading="Use summary for condition totals and observations for one package. Cite the run URL and the retained JSON Pointer. Open the retained result for fields outside these exports.",
+        source_pointer="/summary",
+        condition_labels=dict(observed="Available live reads", primary_unavailable="Primary withheld before dispatch",
+                              both_unavailable="Both reads withheld", wrong_body="Primary withheld, next package's successful body substituted"),
+        request_counts="Caller and upstream requests are the same direct exchanges in caller-side fallback. In gateway fallback they count separate hops.",
+        response_bytes="HTTP response headers and bodies count at each hop, including bytes transmitted twice. Reference/onboarding and adverse-control fetches are recorded separately.",
+        limit=run["limit"], unmeasured=run["unmeasured"],
+        rerun_scope="A rerun collects a new network observation. These numbers come from the pinned original.",
+        summary=result["summary"], screen=result["screen"], observations=links)
+    return measurement_url, exports
+
+
 def attach_evidence(site, files, records, evidence_routes, section_routes, commit, read):
     """Include the evidence and its provenance in the same fetch as the passage."""
     from book_knowledge_graph import declaration_cards
@@ -434,6 +475,13 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
             )
             if any(packet["id"] == run["id"] for packet in packets):
                 run_id = run["id"].split(":", 1)[1]
+                if run["format"] == "package_transport":
+                    url, exports = transport_exports(run, commit, read)
+                    reading["measurements_url"] = url
+                    reading["measurements_for"] = "Start here for exact condition totals, request and response counts, controls, and links to per-package readings."
+                    for route, data in exports.items():
+                        files.write(site / route, serialize(data))
+                    reading["recorded_result_for"] = "Complete original trace and verification."
                 reading["recorded_result_url"] = RAW_REPO + f'{run["source_commit"]}/{run["result"]}'
                 reading["case_table_url"] = urljoin(BOOK + run["url"], f"cases-{run_id}.csv")
                 if run["format"] in FRESH_OBSERVATION_FORMATS:
@@ -583,7 +631,7 @@ def publish(site, files, commit, read):
 
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
-- [Read the receiver runs](agent/topics/receiver.json). Open the entire list once and keep the exact run links.
+- [Read the receiver runs](agent/topics/receiver.json). Open the entire list once and keep the exact run links. Use the transport run's `measurements_url` for condition totals and exact package observations.
 - [Look up several evidence topics in one read](agent/lookup.json). Keep the returned section URLs and open those passages together.
 - [Find Lean declarations in one pass](agent/topics/proofs.json). Keep the matching section links. Each proof export includes the exact statement, pinned source line, and a cited passage on applying the result.
 - [Find studies, cases, and Lean declarations](agent/topics/studies-and-proofs.json) in a smaller catalog. A run export gives the pinned protocol, original result, and exact case links.

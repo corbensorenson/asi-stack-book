@@ -442,6 +442,17 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                             errors.append("Study run export lost an authored measurement limit: " + row["id"])
                         if evidence and evidence.get("summary") != rendered_runs[run_id]["summary"]:
                             errors.append("Study run export differs from the authored measurement summary: " + row["id"])
+                        if run["format"] == "package_transport":
+                            measurement_url, exports = agent_reading.transport_exports(
+                                dict(run, url=row["url"]), source_commit, lambda name: read(Path(name)))
+                            if (reading.get("measurements_url") != measurement_url
+                                    or not reading.get("measurements_for") or not reading.get("recorded_result_for")):
+                                errors.append("Transport run does not lead to its exact measurement export: " + row["id"])
+                            for route, expected in exports.items():
+                                projection = site / route
+                                if (not projection.is_file() or load(projection) != expected
+                                        or projection.stat().st_size > agent_reading.COMPACT_READ_BYTES):
+                                    errors.append("Transport export exceeds its reading budget or differs from the pinned result: " + route)
                     if row["kind"] == "study" and evidence:
                         if (reading.get("run_sections") != study_directories[path]
                                 or (path == agent_reading.RECEIVER_PAGE

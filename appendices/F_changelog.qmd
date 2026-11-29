@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-28. Added compact receiver transport measurements with condition totals, exact request and response counters, and a source-linked export for each package. The original result and rerun boundary are available from the run.
+
 - 2026-11-28. Added a compact Atlas methods packet with exact citations for the inference unit, bootstrap estimator, and oracle scope. The receiver transport result now states that the HTTP byte count includes headers and bodies at each hop.
 
 - 2026-11-28. Added focused Atlas and receiver lookup catalogs. The Atlas correction now carries the cited rule, Table 5, and guidance by budget. The receiver overview lists every retained run with its exact export.
