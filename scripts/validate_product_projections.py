@@ -15,6 +15,7 @@ import re
 import tempfile
 from urllib.parse import unquote, urlsplit
 
+import release_trace_tool
 import research_studies as research
 import agent_reading
 import book_knowledge_graph as graph
@@ -147,6 +148,10 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         research.RECEIVER_PACKAGE: research.receiver_replay_archive(manifest, read),
         research.GIT_PACKAGE: research.git_replay_archive(manifest, read),
     }
+    crossover = next(run for run in manifest["runs"] if run["format"] == "release_crossover")
+    source = read(Path(crossover["protocol"]).with_name("analyze.py"))
+    analyzer_script = release_trace_tool.analyzable_script(source)
+    paths[release_trace_tool.FILENAME] = analyzer_script
     case_rows = {
         run["id"]: rows_for(run["format"], json.loads(read(Path(run["result"]))))
         for study in studies for run in study["runs"]
@@ -156,6 +161,9 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         f"research projection is missing or stale: {name}" for name, expected in paths.items()
         if not (registry / name).is_file() or (registry / name).read_bytes() != expected
     ]
+    if len(analyzer_script) > 8000 or release_trace_tool.CITATION.encode() not in analyzer_script:
+        errors.append("The executable release analyzer exceeds its read budget or lacks its exact citation")
+    compile(analyzer_script, release_trace_tool.FILENAME, "exec")
     comparisons = (registry / "research-comparisons.html").read_text() if site else ""
     for name, source in (
         ("atlas-estimator-example", research.ATLAS_EXAMPLE / "result.json"),
@@ -305,6 +313,14 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 or any(agent_reading.PROJECT_MINING_SCOPE not in path.read_text()
                        for path in (site / "llms.txt", registry / "SKILL.md"))):
             errors.append("Project mining is missing from a public entry point")
+        analyzer = mining_packets["agent/findings/shared-release-observations.json"].get("analyzer")
+        study = (site / release_trace_tool.STUDY_PATH).read_text()
+        if (not analyzer or analyzer["url"] != agent_reading.BOOK + release_trace_tool.TOOL_PATH
+                or analyzer["citation"] != release_trace_tool.CITATION
+                or f"]({release_trace_tool.TOOL_PATH})" not in agent_entry
+                or f'id="{release_trace_tool.ANCHOR}"' not in study
+                or f'href="{release_trace_tool.FILENAME}" download' not in study):
+            errors.append("The executable release analyzer or its exact citation is missing from public discovery")
         for route, packet in mining_packets.items():
             path = site / route
             if not path.is_file() or path.read_text() != agent_reading.serialize(packet):

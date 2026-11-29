@@ -20,6 +20,7 @@ from build_canonical_public_status import ROOT, build_status, load_json
 from generated_directory import install as install_directory, ordinary, relative
 from projection_files import ProjectionFiles
 import research_bibliographies as bibliography
+import release_trace_tool
 import research_studies as research
 from research_case_rows import ARM_LABELS, anchor as research_anchor, export_csv, publication_measurements, rows_for, study_arm_label
 
@@ -876,20 +877,18 @@ def release_crossover_sections(row: dict, result: dict) -> str:
         'A gateway reduces traffic with sixteen isolated callers. Direct traffic stays flat with one shared cache.">'
         '<figcaption>Stable simultaneous bursts. The two gateway traces show separate matched trials. '
         'Traffic is per burst and p95 includes all attempts in each stratum.</figcaption></figure>'
-        '<section id="compare-your-release-trace"><h4>Compare release observers on your own trace</h4>'
-        '<p>Use the same observation, authorization, deadline and freshness rule in direct and gateway arms. '
-        'Hold out fresh release lineages and prespecify workload strata before scoring. Pair bursts and caller IDs. '
-        'Compare the observed digest with the latest independently recorded commit at decision time. '
-        'Record every caller, including holds, and count HTTP requests and bytes across both hops. '
-        'If an inner hop is unmeasured, use null for the affected total. '
-        'If expected digests are unavailable, recover authoritative history before scoring closure.</p>'
-        '<p>Extract the <a href="release-crossover-replay.zip" download>study and trace kit</a> and run these commands '
-        'from its root. Replace the example path with your JSON Lines trace. The report gives an outcome for each stratum.</p>'
-        '<pre><code>cd experiments/matched_publication_boundary/crossover\n'
-        'python3 analyze.py example.jsonl\npython3 audit.py</code></pre>'
+        f'<section id="{release_trace_tool.ANCHOR}"><h4>Compare release observers on your own trace</h4>'
+        f'<p><a href="{release_trace_tool.FILENAME}" download>Download the executable analyzer</a>. '
+        'The script includes this exact citation, the decision rule and the first deployment test. '
+        'Use it on a JSON Lines trace with Python 3.11 or later.</p>'
+        '<pre><code>python3 release-trace.py your-trace.jsonl</code></pre>'
+        + release_trace_tool.policy_html()
+        + '<p>For a reproduction or a deeper source audit, download the '
+        '<a href="release-crossover-replay.zip" download>full study and trace kit</a>. '
+        'It includes the pinned protocol, example, frozen input, raw HTTP traces and replay.</p>'
         '<p>The example admits the gateway for stable isolated callers. Missing inner-hop telemetry and a stale release '
         'each leave placement unresolved in their respective strata. '
-        f'<a href="{source}/trace-guide.md">Trace field guide</a> · <a href="{source}/analyze.py">Python analyzer</a> · '
+        f'<a href="{source}/trace-guide.md">Trace field guide</a> · '
         f'<a href="{source}/example.jsonl">Example input</a> · <a href="{source}/example-analysis.json">Expected example output</a>.</p></section>'
     )
 
@@ -1225,6 +1224,14 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
         if run["format"] not in research.PORTABLE_RUN_FORMATS:
             continue
         members = {name: read(Path(name)) for name in (run["protocol"], run["result"], *run["inputs"])}
+        if run["format"] == "release_crossover":
+            source = Path(run["protocol"]).with_name("analyze.py").as_posix()
+            analyzer = release_trace_tool.analyzable_script(members[source])
+            target = product_dir / release_trace_tool.FILENAME
+            if payload is None:
+                target.write_bytes(analyzer)
+            else:
+                payload.write(target, analyzer)
         command = run["command"]
         preparation = ("Scoring requires Python 3.12 with numpy==2.2.6 installed. "
                        "Replaying the saved predictions needs no network. See the protocol to rerun inference.\n\n"
