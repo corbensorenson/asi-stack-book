@@ -372,7 +372,7 @@ def run_sections(records):
 
 
 def transport_exports(run, commit, read):
-    """Project the exact retained transport counters without loading the full trace."""
+    """Project retained counters and endpoints for compact reading."""
     run_id = run["id"].removeprefix("study_run:")
     directory = MEASUREMENT_DIRECTORY + artifact_anchor(run_id)
     raw = read(run["result"])
@@ -394,7 +394,7 @@ def transport_exports(run, commit, read):
             raise ValueError("Duplicate transport observation route: " + path)
         links.append(dict(package=package, version=version, section_url=BOOK + path))
         exports[path] = dict(**source, summary_url=measurement_url,
-                             reading="Each arm's values use the listed columns in order. The JSON Pointer resolves this package's full retained observation.",
+                             reading="Arm values follow columns. Withheld traces have no request. Retained other-lineage URLs identify the earlier fetch whose body was reused.",
                              **observation)
     exports[directory + ".json"] = dict(
         **source,
@@ -478,7 +478,7 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
                 if run["format"] == "package_transport":
                     url, exports = transport_exports(run, commit, read)
                     reading["measurements_url"] = url
-                    reading["measurements_for"] = "Start here for exact condition totals, request and response counts, controls, and links to per-package readings."
+                    reading["measurements_for"] = "Start here for condition totals, request and response counts, controls, and per-package traces with exact URLs."
                     for route, data in exports.items():
                         files.write(site / route, serialize(data))
                     reading["recorded_result_for"] = "Complete original trace and verification."

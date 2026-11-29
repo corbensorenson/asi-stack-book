@@ -266,12 +266,13 @@ def package_cases(result, transport):
 
 
 def transport_observations(result):
-    """Keep the decision-path counters and observation origins beside each package."""
+    """Keep the decision-path counters and recorded endpoints beside each package."""
     arm_fields = ("verified", "unresolved", "false_closure", "elapsed_caller_ms",
                   "caller_http_requests", "upstream_http_requests", "upstream_body_bytes",
                   "upstream_header_bytes", "gateway_body_bytes", "gateway_header_bytes",
                   "http_response_bytes_all_hops")
-    trace_fields = ("role", "origin", "http_requests", "http_status", "received_bytes", "response_header_bytes", "error")
+    trace_fields = ("role", "origin", "requested_url", "final_url", "http_requests", "http_status",
+                    "received_bytes", "response_header_bytes", "error")
     auxiliary_fields = ("http_status", "received_bytes", "response_header_bytes", "body_sha256", "error")
     for index, observation in enumerate(result["observations"]):
         conditions = {}
