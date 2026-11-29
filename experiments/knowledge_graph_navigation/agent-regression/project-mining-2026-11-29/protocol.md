@@ -1,0 +1,9 @@
+# Held-out project-mining comparison
+
+Compare the prior attested publication with the deployed project-mining update. The unit supplied to an agent is a project brief. Eight briefs in two panels involve work outside the book's own experiments. One is an intentional mismatch. Freeze the briefs, rubric, participant instructions and assessor before opening answers. Verify the candidate publication first. Record both tested Pages archives and their deployment identifiers in the suite.
+
+Run one fresh gpt-6.1-sol session at high reasoning effort per panel and edition. Both conditions receive the same briefs and the same request to mine the book. Both start at its public homepage and use the existing offline reader with 18 opens, 52,000 displayed bytes total and 5,500 per open. Either can follow any available public route and cite equivalent evidence. The comparison changes the published edition rather than giving one arm a different search tool or a shortcut in its prompt.
+
+For each brief, return up to two recommendations, with the fit, the strongest feasible conventional comparison, exact evidence and one bounded first experiment. Identify one plausible idea to pass on when warranted. An empty shortlist is valid. Score fit, exclusion, citation and first test separately with the frozen rubric. Track unsupported numerical claims and unscoped recommendations. Use a separate assessor with shuffled, edition-masked answers. URLs can still reveal the workflow.
+
+Compare points and failures per brief. Track full loaded bytes, deduplicated bytes, displayed bytes and catalog, finding and bulk-graph opens. A useful result should preserve citation quality and improve fit, exclusion or testability at a reasonable reading cost. Report any losses. The small, one-model paired comparison estimates performance on these briefs only.
