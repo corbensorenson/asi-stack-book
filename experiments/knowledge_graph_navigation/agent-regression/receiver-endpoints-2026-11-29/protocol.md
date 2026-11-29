@@ -1,0 +1,9 @@
+# Compact receiver endpoint holdout
+
+Compare the previous deployed compact receiver edition to the tested edition with exact endpoint fields. Freeze both panels, the decision rubric, and this protocol before opening participant sessions. Start after verifying the new public package exports against the pinned original. The same retained transport observation supplies evidence in both editions.
+
+Run one fresh gpt-6.1-sol Codex CLI session per panel and edition at high reasoning effort. Each matched pair receives the same questions, evidence tool, homepage entry, up to 18 opens, 52,000 total displayed bytes, and 5,500 displayed bytes per open. Readers choose any publicly discoverable route in their own archive. Keep the rubric and other sessions outside the participant prompt. Record the answers and every attempted evidence open.
+
+The fallback panel tests exact live endpoints alongside verification or byte accounting. The controls panel tests the distinction between URLs retained from a different lineage, live reads in the trial, and absent URLs for locally withheld reads. The questions are new to this harness. They probe the original observation, with no new requests to upstream services.
+
+Report decision, citation, and scope credit with the standard quality and unsupported-numbers gates. Count deduplicated bytes by distinct full payload hash per session. Count opens of the pinned transport-results.json by canonical route, plus repeats within each session. Report both panels separately and require no loss of total quality or scope, no increase in unsupported numerical assertions, and zero candidate raw-result opens for the endpoint target. Report full-page and pinned protocol opens independently. A single unblinded assessor scores each answer. One pair per panel supports a diagnostic comparison for these questions and this model configuration.
