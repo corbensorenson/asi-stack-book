@@ -1,0 +1,122 @@
+{
+  "provenance": "synthetic",
+  "worlds": 8,
+  "draws": 20000,
+  "seed": 2026102532,
+  "rows": [
+    {
+      "budget": 32,
+      "original": {
+        "best": "neutral",
+        "h4": 0.015,
+        "ordinary": [
+          0.0105,
+          0.015
+        ],
+        "bonferroni": [
+          0.0095625,
+          0.015
+        ],
+        "reselected": {
+          "neutral": 10284,
+          "claim_matching": 9716
+        },
+        "passes": false
+      },
+      "completed": {
+        "best": "expand_all",
+        "h4": 0.01,
+        "ordinary": [
+          0.0053125,
+          0.012375
+        ],
+        "bonferroni": [
+          0.004375,
+          0.0124375
+        ],
+        "reselected": {
+          "expand_all": 17131,
+          "claim_matching": 2869
+        },
+        "passes": false
+      }
+    },
+    {
+      "budget": 64,
+      "original": {
+        "best": "neutral",
+        "h4": 0.033,
+        "ordinary": [
+          0.0285,
+          0.033
+        ],
+        "bonferroni": [
+          0.0275625,
+          0.033
+        ],
+        "reselected": {
+          "neutral": 10307,
+          "claim_matching": 9693
+        },
+        "passes": false
+      },
+      "completed": {
+        "best": "expand_all",
+        "h4": 0.031,
+        "ordinary": [
+          0.0263125,
+          0.0319375
+        ],
+        "bonferroni": [
+          0.025375,
+          0.0319375
+        ],
+        "reselected": {
+          "expand_all": 13310,
+          "claim_matching": 6690
+        },
+        "passes": false
+      }
+    },
+    {
+      "budget": 128,
+      "original": {
+        "best": "neutral",
+        "h4": 0.056,
+        "ordinary": [
+          0.0515,
+          0.056
+        ],
+        "bonferroni": [
+          0.0505625,
+          0.056
+        ],
+        "reselected": {
+          "neutral": 10255,
+          "claim_matching": 9745
+        },
+        "passes": true
+      },
+      "completed": {
+        "best": "expand_all",
+        "h4": 0.023,
+        "ordinary": [
+          0.0183125,
+          0.0275
+        ],
+        "bonferroni": [
+          0.017375,
+          0.0284375
+        ],
+        "reselected": {
+          "expand_all": 20000
+        },
+        "passes": false
+      }
+    }
+  ],
+  "decision": {
+    "original": "proceed",
+    "completed": "stop"
+  }
+}
