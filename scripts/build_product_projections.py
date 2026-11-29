@@ -667,6 +667,17 @@ def paired_case_table(run: dict, cases: list[dict], case_details=None) -> str:
 
 
 def study_outcomes(format_id: str, result: dict) -> str:
+    if format_id == "sygus_external":
+        stored = result["stored_nodes"]
+        return (
+            '<h4>Cost accounting</h4>'
+            f'<p>Library construction visited {result["history_nodes"]} history nodes. Stored AST nodes '
+            f'for no library, whole programs and routines were {stored["none"]}, {stored["whole"]} and {stored["routines"]}. '
+            'Each cell stopped by 12,000 proposals or 1,500,000 fully expanded operator applications across 24 screening examples. '
+            'Solver checks, search time and verification time are separate counters. '
+            'A new comparison should match verified outcomes and charge library preprocessing, storage, fully expanded screening work, '
+            'and verification. Report total and amortized cost at a declared reuse horizon.</p>'
+        )
     if format_id == "multicaller_publication":
         fields = ("verified", "false_closures", "held", "upstream_requests", "total_requests",
                   "refresh_requests", "response_body_bytes")
@@ -1298,8 +1309,9 @@ def build_claim_citations(product_dir, inputs, payload, commit):
         for row in card["declarations"]:
             line = row["origin"]["locator"].split(":")[1]
             url = f'{research.REPO}/blob/{commit}/{card["module_path"]}#L{line}'
+            empirical_test = f'<p>{escape(row["empirical_test"])}</p>' if "empirical_test" in row else ""
             body.append(f'<li id="{escape(row["name"])}"><a href="{escape(url)}"><code>{escape(row["name"])}</code></a>'
-                        f'<p>{escape(row["premises"])} {escape(row["conclusion"])}</p>'
+                        f'<p>{escape(row["premises"])} {escape(row["conclusion"])}</p>{empirical_test}'
                         f'{graph_link("evidence_passage:" + row["name"], "Open declaration and copy citation")}</li>' )
         cards.append(f'<section id="{escape(tag)}"><h2>{escape(card["title"])}</h2>'
                      f'<a href="../../{escape(card["passage"])}">Passage using this result</a><ul>{"".join(body)}</ul></section>')

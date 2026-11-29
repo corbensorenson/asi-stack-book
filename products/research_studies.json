@@ -635,6 +635,7 @@
       "format": "sygus_external",
       "date": "2026-11-27",
       "title": "Does the scheduler reversal transfer to external SyGuS problems?",
+      "aliases": ["SyGuS cost accounting", "library construction and storage", "expanded screening work", "handle size versus expanded AST size"],
       "protocol": "experiments/sygus_forward_transfer/protocol.md",
       "protocol_sha256": "564d615b54daf3bafd1d9e7b38f939d34db7833b24ba2741a2f4b3fc5d50b053",
       "method": "Eleven upstream Hacker’s Delight problems, three libraries and two size schedules. Z3 checks accepted candidates on all 32-bit inputs.",

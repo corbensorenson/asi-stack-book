@@ -21,6 +21,8 @@ STUDY_PROOF_LOOKUP = "agent/topics/studies-and-proofs.json"
 PROOF_LOOKUP = "agent/topics/proofs.json"
 ATLAS_LOOKUP = "agent/topics/atlas.json"
 RECEIVER_LOOKUP = "agent/topics/receiver.json"
+COST_LOOKUP = "agent/topics/cost-accounting.json"
+COST_RECORDS = {"study_run:sygus-external-transfer", "evidence_passage:selected_route_has_minimum_modeled_cost"}
 ATLAS_RECORDS = {"evidence_passage:atlas-corrected-decision", "evidence_passage:atlas-original-proceed-decision",
                  "evidence_passage:atlas-headroom-methods"}
 RECEIVER_PAGE = "products/evidence-registry/study-crossed-receiver.html"
@@ -436,6 +438,8 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
                                               conclusion=row["conclusion"],
                                               url=f"https://github.com/corbensorenson/asi-stack-book/blob/{commit}/{path}#L{line}",
                                               context=context)
+            if "empirical_test" in row:
+                declarations[row["name"]]["empirical_test"] = row["empirical_test"]
     by_file = {}
     by_id = {row["id"]: row for row in records}
     study_directories = run_sections(records)
@@ -544,6 +548,7 @@ def proof_lookup_rows(records):
 def focused_topics(records):
     return {
         "Atlas correction": (ATLAS_LOOKUP, lookup_rows(row for row in records if row["id"] in ATLAS_RECORDS)),
+        "Cost accounting": (COST_LOOKUP, lookup_rows(row for row in records if row["id"] in COST_RECORDS)),
         "Receiver": (RECEIVER_LOOKUP, lookup_rows(row for row in records if
                          row["kind"] in {"study", "study_run"} and urlsplit(row["url"]).path == RECEIVER_PAGE)),
     }
@@ -634,6 +639,7 @@ def publish(site, files, commit, read):
 
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
+- [Find SyGuS work counters and the selector theorem](agent/topics/cost-accounting.json). Open the exact export for each question. Cite the selector export's pinned `declaration.url` for the theorem.
 - [Read the receiver runs](agent/topics/receiver.json). Open the entire list once and keep the exact run links. Use the transport run's `measurements_url` for condition totals and exact package observations. Cite the package export's `section_url` with its condition and arm when it answers the question.
 - [Look up several evidence topics in one read](agent/lookup.json). Keep the returned section URLs and open those passages together.
 - [Find Lean declarations in one pass](agent/topics/proofs.json). Keep the matching section links. Each proof export includes the exact statement, pinned source line, and a cited passage on applying the result.

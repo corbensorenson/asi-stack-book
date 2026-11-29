@@ -16,4 +16,6 @@ Start at the [agent index](https://corbensorenson.github.io/asi-stack-book/agent
 
 The [SciFact claim 7 example](https://corbensorenson.github.io/asi-stack-book/agent/scifact-claim-7.md) verifies both outcomes from the pinned readings. The Python client supports --scifact-example and --case-inputs ID. Use Python 3.10 or later.
 
+The [cost accounting lookup](https://corbensorenson.github.io/asi-stack-book/agent/topics/cost-accounting.json) links the SyGuS run's work counters and the finite selector theorem. For the theorem, cite its pinned `declaration.url`. Its `empirical_test` describes the comparisons still needed for measured efficiency.
+
 The [graph manifest](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/knowledge-graph/manifest.json) describes the complete archive and paginated relationships for offline graph analysis.

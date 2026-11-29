@@ -44,10 +44,11 @@
       },
       {
         "name": "selected_route_has_minimum_modeled_cost",
-        "aliases": ["finite selector", "minimum modeled total cost", "cheaper countermodel"],
-        "question": "Does a cheaper failed-quality or unauthorized candidate challenge the minimum modeled cost? What remains to measure about production efficiency?",
+        "aliases": ["finite selector", "minimum modeled total cost", "cheaper countermodel", "optimum over eligible routes", "selector cost calibration"],
+        "question": "Which theorem bounds the cost of eligible listed routes, and what baseline would test measured efficiency?",
         "premises": "The selector returns a route, and the alternative is an eligible member of the same list.",
-        "conclusion": "The selected total cost is at most the alternative’s modeled cost. Measured production cost remains open."
+        "conclusion": "The selected total cost is at most the alternative’s modeled cost. Measured production cost remains open.",
+        "empirical_test": "For selector overhead, compare with an ordinary eligibility filter and minimum over the same list and cost inputs. For production efficiency, compare against a tuned conventional route chosen on development data. Match workloads, validated quality, authority and resource limits. Measure end-to-end cost including candidate generation, selection, verification, repair and failed or held work. These are proposed tests."
       }
     ]
   },

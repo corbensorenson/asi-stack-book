@@ -310,6 +310,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                        for card in cards.values() for row in card["declarations"]}
         proof_clues = {row["name"]: {field: row[field] for field in ("aliases", "question") if field in row}
                        for card in cards.values() for row in card["declarations"]}
+        proof_tests = {row["name"]: row["empirical_test"] for card in cards.values()
+                       for row in card["declarations"] if "empirical_test" in row}
         if (proof_path != agent_reading.PROOF_LOOKUP or proof_lookup["snapshot_id"] != agent["snapshot_id"]
                 or proof_lookup["source_commit"] != source_commit or proof_lookup.get("reading") != agent_reading.PROOF_READING
                 or proof_lookup["records"] != agent_reading.proof_lookup_rows(discovery["records"])
@@ -325,6 +327,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
             if (agent["evidence_lookup"]["topics"].get(name) != route or topic["source_commit"] != source_commit
                     or topic["snapshot_id"] != agent["snapshot_id"] or topic["records"] != rows or not rows
                     or topic.get("reading") != agent_reading.TOPIC_READING
+                    or (route == agent_reading.COST_LOOKUP and {row["id"] for row in rows} != agent_reading.COST_RECORDS)
                     or (site / route).stat().st_size > agent_reading.COMPACT_READ_BYTES
                     or f'href="{route}"' not in (site / "index.html").read_text()):
                 errors.append("Focused lookup lacks its revision-bound routes or homepage entry: " + name)
@@ -430,6 +433,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                         context = declaration.get("context", {})
                         context_route = context.get("section_url", "")
                         if (not declaration.get("statement")
+                                or declaration.get("empirical_test") != proof_tests.get(row["id"].split(":", 1)[1])
                                 or not context_route.startswith(agent_reading.BOOK + "agent/sections/")
                                 or passage_file.stat().st_size > agent_reading.COMPACT_READ_BYTES):
                             errors.append("Formal export lacks its declaration or application passage: " + row["id"])
@@ -463,6 +467,11 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                             errors.append("Study run export lost an authored measurement limit: " + row["id"])
                         if evidence and evidence.get("summary") != rendered_runs[run_id]["summary"]:
                             errors.append("Study run export differs from the authored measurement summary: " + row["id"])
+                        if run["format"] == "sygus_external" and (
+                                passage_file.stat().st_size > agent_reading.COMPACT_READ_BYTES
+                                or any(term not in passage["text"] for term in (
+                                    "library preprocessing", "fully expanded operator applications", "reuse horizon"))):
+                            errors.append("SyGuS run exceeds the compact budget or omits cost accounting: " + row["id"])
                         if run["format"] == "package_transport":
                             measurement_url, exports = agent_reading.transport_exports(
                                 dict(run, url=row["url"]), source_commit, lambda name: read(Path(name)))
