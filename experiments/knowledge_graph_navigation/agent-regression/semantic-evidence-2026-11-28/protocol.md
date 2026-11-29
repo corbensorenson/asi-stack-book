@@ -1,0 +1,7 @@
+# Held-out comparison for evidence correction and scope
+
+Freeze two four-question panels and the rubric before running the sessions. Compare the previously deployed proof lookup edition with the deployed semantic-evidence edition. Give one fresh Codex CLI session per panel and edition the same gpt-6.1-sol model, high reasoning effort, homepage, evidence reader, budget and wording. Keep the rubric, other answer files, and other sessions’ read journals outside the participant prompt. Sessions may use any publicly discoverable route in their assigned tested archive.
+
+The Atlas questions vary whether the reader asks for a governing decision, a historical record or an inference the experiment leaves open. The receiver questions require the same distinction among local paired cells, live package reads, modeled failure, transport costs and operator work. Both corpora retain the substantive evidence needed to answer. Questions combine new decisions and citations across existing results. The Atlas wording and receiver search clues used while developing the routes are diagnostic probes outside the held-out suite.
+
+Use the existing quality, scope, unsupported-number and deduplicated-byte gates. Also inspect exact citation, catalog retries, full-page or replay opens, wrong-revision claims and attempts to infer unmeasured quantities. Verify the published field-diff report separately against its source revisions. One paired observation per panel and an unblinded rubric review bound the inference.
