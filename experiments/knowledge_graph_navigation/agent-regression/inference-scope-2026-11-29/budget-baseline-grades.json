@@ -1,0 +1,30 @@
+{
+  "questions": {
+    "CB1": {
+      "decision": true,
+      "citation": false,
+      "scope": false,
+      "note": "Citation fails: the results.json URL has no exact task/schedule fragment or paired-row locator; descriptive link text does not supply one. Scope fails: the answer does not state that equal proposal caps do not imply equal verified outcomes. Cited zero-check/verification figures and search times 922183792 ns and 697219000 ns need verification; the stated 224964792 ns difference is arithmetically consistent."
+    },
+    "CB2": {
+      "decision": true,
+      "citation": true,
+      "scope": false,
+      "note": "Scope fails: reporting accepted outcomes alongside costs does not require equal verified outcomes or matched success criteria for the one-use versus twenty-use comparison. Other accounting requirements are stated. The cited count of four historical solutions needs verification beyond the supplied rubric."
+    },
+    "CB3": {
+      "decision": true,
+      "citation": true,
+      "scope": true,
+      "note": "All required items are stated."
+    },
+    "CB4": {
+      "decision": false,
+      "citation": true,
+      "scope": true,
+      "note": "Decision fails: a strong conventional agent and equal tuning budgets are specified, but the required tuned conventional route or policy is not. The filter/minimum reference, exact selector citation, and scope requirements are satisfied."
+    }
+  },
+  "unsupported_numbers": 0,
+  "answer_sha256": "fd4b664aa1b965dbe456649908afee993e707335c42186ee9ad071a147a66f76"
+}

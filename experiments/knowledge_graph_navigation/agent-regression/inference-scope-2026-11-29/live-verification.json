@@ -1,0 +1,42 @@
+{
+  "source_commit": "0840781d56c31b7b15c37515afc99ba1df0648f6",
+  "assets": {
+    "index.html": {
+      "bytes": 283609,
+      "sha256": "09854705c79099d7c7cb4ed617c36dda15d5090c23f1898701a1584f6bc7d018"
+    },
+    "llms.txt": {
+      "bytes": 2771,
+      "sha256": "f75b70760f9d87fc5dc73c5cf55c8a5185a0c3866e15c4d4f63b200254f2364f"
+    },
+    "products/evidence-registry/SKILL.md": {
+      "bytes": 5710,
+      "sha256": "d0c5a6ced80cedac7cf7f0de5dd139e5f4f9f4d3e548ffcbfecfdb3393bab50d"
+    },
+    "agent-index.json": {
+      "bytes": 1958,
+      "sha256": "59eaf57864ede0933725df98215bcd7315fc1d755d8904b8501f08ae22c54c05"
+    },
+    "agent/topics/cost-accounting.json": {
+      "bytes": 1517,
+      "sha256": "25fce8f5adc5289ec0732dd839928ced2825e2ff2911b8303db33b9eb89a9dce"
+    },
+    "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json": {
+      "bytes": 5127,
+      "sha256": "f43320635abfcc6576709618fc1c65cb7c93a4fd5cae95f845227d7b83387375"
+    },
+    "agent/passages/products/evidence-registry/proof-declarations/anchors/selected_route_has_minimum_modeled_cost.json": {
+      "bytes": 4149,
+      "sha256": "d69808a58bd3b727b196ee4367c78c848abfc80ac4d18337da37c6e7d4f7cffd"
+    },
+    "products/evidence-registry/study-forward-transfer.html": {
+      "bytes": 852703,
+      "sha256": "6e497cdb78b877a58cfb2b3147c8c9854d634ac2c613a72e76f486c80b708e2e"
+    },
+    "products/evidence-registry/proof-declarations.html": {
+      "bytes": 10363,
+      "sha256": "5d3f741604aea447f43ec497917069e8f4d45a425e2f16ac7806e28580fc13e5"
+    }
+  },
+  "pinned_declaration": "https://github.com/corbensorenson/asi-stack-book/blob/0840781d56c31b7b15c37515afc99ba1df0648f6/lean/AsiStackProofs/Efficiency.lean#L175"
+}

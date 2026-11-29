@@ -1,0 +1,191 @@
+{
+  "arm": "baseline",
+  "panel": "budget",
+  "revision": "6425fc7da1434b8ba8f0a679bc4991fa90686210",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283374,
+      "sha256": "48904b734cea8787d4407e9c21b1a0c91ccb1a19520fb9aac5e2607118cdd008",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "c967911eef3e8b11bfe1866c9d2948c299735ad42e9c3b782d18023c2667e339"
+    },
+    {
+      "route": "products/evidence-registry/knowledge-graph/index.html",
+      "focus": [],
+      "canonical_route": "products/evidence-registry/knowledge-graph/index.html",
+      "bytes": 3648,
+      "sha256": "44e92fe69b57a0995eae44e3dfd24e2051c0a88631f6bee5bb842bd1af4aa97e",
+      "displayed_bytes": 1056,
+      "displayed_sha256": "39b58f396f59e15021197b7b4bc8c5e5d88a74aab6dbee3414991a08cdc16f51"
+    },
+    {
+      "route": "agent/topics/studies-and-proofs.json",
+      "focus": [
+        "--batch",
+        "SyGuS",
+        "selector"
+      ],
+      "canonical_route": "agent/topics/studies-and-proofs.json",
+      "bytes": 24720,
+      "sha256": "5477a1955b3f8db48193fe4b5621e6fcb84b4624f1a31ffd70735818817e3005",
+      "displayed_bytes": 1137,
+      "displayed_sha256": "9f3b9c3151301690fbcf7c4ded97d7be5e6b399a4e3e52b6663e6b0079d9e92d"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "bytes": 4588,
+      "sha256": "a44f3fb89bba714b5da600a87a76b435204cfa3921943daffe8fd89231669b4f",
+      "displayed_bytes": 4588,
+      "displayed_sha256": "a44f3fb89bba714b5da600a87a76b435204cfa3921943daffe8fd89231669b4f"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/proof-declarations/anchors/selected_route_has_minimum_modeled_cost.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/proof-declarations/anchors/selected_route_has_minimum_modeled_cost.json",
+      "bytes": 3289,
+      "sha256": "9c5d219534def5ffa80dd79a5507afc5d54b9fcad3f2879fc33dcd1fed482c60",
+      "displayed_bytes": 3289,
+      "displayed_sha256": "9c5d219534def5ffa80dd79a5507afc5d54b9fcad3f2879fc33dcd1fed482c60"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/results.json",
+      "focus": [
+        "hd-19"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/results.json",
+      "bytes": 20828,
+      "sha256": "d684de246308863cc317846a528e0ad6fa82847687250bfe743a3a1e79c38bc9",
+      "displayed_bytes": 2311,
+      "displayed_sha256": "762ae658e4562897e871e107ed6b9754709723ee4bd0fb85a7d1944230b2cbcf"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/results.json",
+      "focus": [
+        "library"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/results.json",
+      "bytes": 20828,
+      "sha256": "d684de246308863cc317846a528e0ad6fa82847687250bfe743a3a1e79c38bc9",
+      "displayed_bytes": 2437,
+      "displayed_sha256": "008f3cfb6fac6d469dc4b36fe1aa951c46403ba8dac559de496316dbfbaeafd4"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/protocol.md",
+      "focus": [],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/protocol.md",
+      "bytes": 3129,
+      "sha256": "564d615b54daf3bafd1d9e7b38f939d34db7833b24ba2741a2f4b3fc5d50b053",
+      "displayed_bytes": 3129,
+      "displayed_sha256": "564d615b54daf3bafd1d9e7b38f939d34db7833b24ba2741a2f4b3fc5d50b053"
+    },
+    {
+      "route": "agent/sections/unit-02/what-the-current-work-establishes.json",
+      "focus": [],
+      "canonical_route": "agent/sections/unit-02/what-the-current-work-establishes.json",
+      "bytes": 2440,
+      "sha256": "8f4ab4360a6000735f69aed92b3d5e42c0777afba5391892f3d208e28806e8c2",
+      "displayed_bytes": 2440,
+      "displayed_sha256": "8f4ab4360a6000735f69aed92b3d5e42c0777afba5391892f3d208e28806e8c2"
+    },
+    {
+      "route": "agent/lookup.json",
+      "focus": [
+        "--batch",
+        "library",
+        "oracle",
+        "baseline",
+        "construction"
+      ],
+      "canonical_route": "agent/lookup.json",
+      "bytes": 44488,
+      "sha256": "36314fbc6c15c1140c69b4fa8d90101b631b119d3c4ba1d6c39f5f236ffaeb02",
+      "displayed_bytes": 1099,
+      "displayed_sha256": "fd85e33de02235a730c7bf46f79811c6d5b599fa980bfef94b0a5acffc37f696"
+    },
+    {
+      "route": "products/evidence-registry/study-forward-transfer.html",
+      "focus": [
+        "construction"
+      ],
+      "canonical_route": "products/evidence-registry/study-forward-transfer.html",
+      "bytes": 852156,
+      "sha256": "1ed33be872d54af0db29172d23cf87c85ddc62e6ee32e6dabaad688c897c5447",
+      "displayed_bytes": 151,
+      "displayed_sha256": "0e410ae854e3877effbf65e68627369fc2bd718a7c9625a8105ffcc9e09286b7"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/results.json",
+      "focus": [],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/results.json",
+      "bytes": 20828,
+      "sha256": "d684de246308863cc317846a528e0ad6fa82847687250bfe743a3a1e79c38bc9",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "886f314a7852ff17d41e3d73e68ade40221f8246d8897414c312f75f79752781"
+    },
+    {
+      "route": "agent/chapters.json",
+      "focus": [
+        "--batch",
+        "efficient",
+        "baseline",
+        "resource",
+        "cost"
+      ],
+      "canonical_route": "agent/chapters.json",
+      "bytes": 43285,
+      "sha256": "8756e0754378bbc079efd1b563be57372799fabe016e4c9388bd00cd81052d02",
+      "displayed_bytes": 1639,
+      "displayed_sha256": "772f7a3a045c8339fc4c031677a97c45ce423b54c76a0133742b1804205f3287"
+    },
+    {
+      "route": "agent/chapter-index/unit-02.json",
+      "focus": [],
+      "canonical_route": "agent/chapter-index/unit-02.json",
+      "bytes": 7469,
+      "sha256": "41f7962173cbca4f7d3696a636b1674b9efbf214c85a94dfef92c2b3c955d80c",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "ed60307cc20a2745793483d01cf108735719d756e3f4f607bfa575100e89307b"
+    },
+    {
+      "route": "agent/sections/unit-02/three-policies-compete.json",
+      "focus": [],
+      "canonical_route": "agent/sections/unit-02/three-policies-compete.json",
+      "bytes": 2541,
+      "sha256": "71cb3003b44c1f471bbc37d131ba52891f8630c6f80127ad9c33e2f0bd79166c",
+      "displayed_bytes": 2541,
+      "displayed_sha256": "71cb3003b44c1f471bbc37d131ba52891f8630c6f80127ad9c33e2f0bd79166c"
+    },
+    {
+      "route": "agent/sections/unit-02/the-complete-bill.json",
+      "focus": [],
+      "canonical_route": "agent/sections/unit-02/the-complete-bill.json",
+      "bytes": 1525,
+      "sha256": "c593fbe97295f23aee914bfeb51638cf744b5bb12bbb4324fd6778e2c6d0eda3",
+      "displayed_bytes": 1525,
+      "displayed_sha256": "c593fbe97295f23aee914bfeb51638cf744b5bb12bbb4324fd6778e2c6d0eda3"
+    },
+    {
+      "route": "https://github.com/corbensorenson/asi-stack-book/blob/6425fc7da1434b8ba8f0a679bc4991fa90686210/lean/AsiStackProofs/Efficiency.lean#L175",
+      "focus": [],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/6425fc7da1434b8ba8f0a679bc4991fa90686210/lean/AsiStackProofs/Efficiency.lean#L175",
+      "bytes": 10298,
+      "sha256": "eb1c43210adb9fb4dc8f13c5fca1fade6161909c1588b09ac936ea08345b2544",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "efcaac12708216c1fb414e071378ced7cbb73e5f2f56d6f084d54ca9aae3da78"
+    },
+    {
+      "route": "agent/sections/unit-02/freeze-quality-before-comparing-cost.json",
+      "focus": [],
+      "canonical_route": "agent/sections/unit-02/freeze-quality-before-comparing-cost.json",
+      "bytes": 2759,
+      "sha256": "fadbcf63f79ee29d429135ca8a6847f94f16a3a376f38ab1ac8508880ca7f109",
+      "displayed_bytes": 2658,
+      "displayed_sha256": "7a4de136d36c59d076c431943ab9bd9ba9b82d508d1d8907ca8b281fd14c99f3"
+    }
+  ]
+}

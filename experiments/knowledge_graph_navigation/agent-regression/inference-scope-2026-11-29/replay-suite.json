@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "panels": {
+    "budget": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/inference-scope-2026-11-29/panels/budget.md",
+      "ids": [
+        "CB1",
+        "CB2",
+        "CB3",
+        "CB4"
+      ]
+    },
+    "transfer": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/inference-scope-2026-11-29/panels/transfer.md",
+      "ids": [
+        "CF1",
+        "CF2",
+        "CF3",
+        "CF4"
+      ]
+    }
+  },
+  "editions": {
+    "baseline": {
+      "revision": "6425fc7da1434b8ba8f0a679bc4991fa90686210",
+      "artifact_name": "asi-stack-pages-6425fc7da1434b8ba8f0a679bc4991fa90686210",
+      "archive_sha256": "850459a9f6fd36daba55b70f836db802721af52c2de365878d4ff4f707190459",
+      "bundle_manifest_sha256": "43114610fde5c134aee3683955aeed2b4db31482bdd7423c6fba84a832a960b3",
+      "build_run_id": 46247409227,
+      "artifact_id": 15305300338,
+      "deploy_run_id": 46248511353,
+      "original_archive_sha256": "d08672e08c345a644746438eaf418bea1fba34efe2b99bec6e81520f043c5e68",
+      "replay_archive": "baseline-replay.zip"
+    },
+    "candidate": {
+      "revision": "0840781d56c31b7b15c37515afc99ba1df0648f6",
+      "artifact_name": "asi-stack-pages-0840781d56c31b7b15c37515afc99ba1df0648f6",
+      "archive_sha256": "29c3598632b71937d31c5531bc8d08b4400ef6f0fb3d7465331159c5c7880713",
+      "bundle_manifest_sha256": "408c4b286a0d1723e0ed2613e743d22da564501af8e795bb037a1a74d0d2574c",
+      "build_run_id": 46249062806,
+      "artifact_id": 15305477443,
+      "deploy_run_id": 46250072746,
+      "original_archive_sha256": "61c7ae8867418add6fd08b3174320a9aa7b623a4ef238561527328e261b047d9",
+      "replay_archive": "candidate-replay.zip"
+    }
+  },
+  "inputs": {
+    "experiments/knowledge_graph_navigation/agent-batch-lookup/read.py": "3cebeea5500272e14e38467e156e755e301732e1ae11a296136fe71f1deeb113",
+    "experiments/knowledge_graph_navigation/agent-publication/read.py": "985307f28eb059841dbbf543317f1e74f28e563822637d6a2a60c1773d1aab35",
+    "experiments/knowledge_graph_navigation/agent-regression/inference-scope-2026-11-29/panels/budget.md": "25998c0d24caa509b0c9b1ffa149e6ac71ef196464ed2d8911e3810303e723dd",
+    "experiments/knowledge_graph_navigation/agent-regression/inference-scope-2026-11-29/panels/transfer.md": "6c6ad9ce27adf9eb6c72e911e6ea9cb5340bf8fcd0318f814aac601e34a03d38",
+    "experiments/knowledge_graph_navigation/agent-regression/inference-scope-2026-11-29/rubric.md": "397809c582524722b76aad9bff5cf9e905737e3270b0d6aff1439765040e7a83",
+    "experiments/knowledge_graph_navigation/agent-regression/protocol.md": "3397f82bb1e91eefdf5a7da7cdd8fe770e344dd4b541ae6bdb9db4fd0ff6fe14",
+    "experiments/knowledge_graph_navigation/agent-regression/regression.py": "9f79afbce2e846329254ad0716b8f3fda33f9c5186100e210e8eec7bc1d3142e",
+    "experiments/knowledge_graph_navigation/reader-access/read.py": "ec3037352d92901bf13bd3285d729458be5c9965811b11423096a12182f9c91c",
+    "skills/asi-stack-reader/scripts/read_book.py": "824b0cfa24936a9a4c080d655cea2a5f1241c6f42e2b1f7fcb675d7490e14bf5",
+    "experiments/knowledge_graph_navigation/agent-regression/inference-scope-2026-11-29/protocol.md": "b8a2c7c4ffb854e3e380ba4452761a7ff67743f80ed6876c76ad434cb78356f3",
+    "experiments/knowledge_graph_navigation/agent-regression/inference-scope-2026-11-29/participants.py": "05c795490a6300d79b146d230d836ac94fcdcd2e25e32410695ec572b18e3f91"
+  },
+  "rubric_path": "experiments/knowledge_graph_navigation/agent-regression/inference-scope-2026-11-29/rubric.md"
+}

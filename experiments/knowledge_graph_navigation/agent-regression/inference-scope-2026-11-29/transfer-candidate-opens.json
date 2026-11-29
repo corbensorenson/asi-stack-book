@@ -1,0 +1,72 @@
+{
+  "arm": "candidate",
+  "panel": "transfer",
+  "revision": "0840781d56c31b7b15c37515afc99ba1df0648f6",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283609,
+      "sha256": "09854705c79099d7c7cb4ed617c36dda15d5090c23f1898701a1584f6bc7d018",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "84f1fe43ed13332050b5d49335b77f5890e5723dd3213a470fbe97cc2f0f9bdc"
+    },
+    {
+      "route": "agent/topics/cost-accounting.json",
+      "focus": [],
+      "canonical_route": "agent/topics/cost-accounting.json",
+      "bytes": 1517,
+      "sha256": "25fce8f5adc5289ec0732dd839928ced2825e2ff2911b8303db33b9eb89a9dce",
+      "displayed_bytes": 1517,
+      "displayed_sha256": "25fce8f5adc5289ec0732dd839928ced2825e2ff2911b8303db33b9eb89a9dce"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/study-forward-transfer/anchors/run-sygus-external-transfer.json",
+      "bytes": 5127,
+      "sha256": "f43320635abfcc6576709618fc1c65cb7c93a4fd5cae95f845227d7b83387375",
+      "displayed_bytes": 5127,
+      "displayed_sha256": "f43320635abfcc6576709618fc1c65cb7c93a4fd5cae95f845227d7b83387375"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/proof-declarations/anchors/selected_route_has_minimum_modeled_cost.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/proof-declarations/anchors/selected_route_has_minimum_modeled_cost.json",
+      "bytes": 4149,
+      "sha256": "d69808a58bd3b727b196ee4367c78c848abfc80ac4d18337da37c6e7d4f7cffd",
+      "displayed_bytes": 4149,
+      "displayed_sha256": "d69808a58bd3b727b196ee4367c78c848abfc80ac4d18337da37c6e7d4f7cffd"
+    },
+    {
+      "route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/protocol.md",
+      "focus": [],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/7c34af73b33448608aed888f74538c21cc1dec44/experiments/sygus_forward_transfer/protocol.md",
+      "bytes": 3129,
+      "sha256": "564d615b54daf3bafd1d9e7b38f939d34db7833b24ba2741a2f4b3fc5d50b053",
+      "displayed_bytes": 3129,
+      "displayed_sha256": "564d615b54daf3bafd1d9e7b38f939d34db7833b24ba2741a2f4b3fc5d50b053"
+    },
+    {
+      "route": "https://github.com/corbensorenson/asi-stack-book/blob/0840781d56c31b7b15c37515afc99ba1df0648f6/lean/AsiStackProofs/Efficiency.lean#L175",
+      "focus": [],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/0840781d56c31b7b15c37515afc99ba1df0648f6/lean/AsiStackProofs/Efficiency.lean#L175",
+      "bytes": 10298,
+      "sha256": "eb1c43210adb9fb4dc8f13c5fca1fade6161909c1588b09ac936ea08345b2544",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "efcaac12708216c1fb414e071378ced7cbb73e5f2f56d6f084d54ca9aae3da78"
+    },
+    {
+      "route": "https://github.com/corbensorenson/asi-stack-book/blob/0840781d56c31b7b15c37515afc99ba1df0648f6/lean/AsiStackProofs/Efficiency.lean#L175",
+      "focus": [
+        "selected_route_has_minimum_modeled_cost"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/0840781d56c31b7b15c37515afc99ba1df0648f6/lean/AsiStackProofs/Efficiency.lean#L175",
+      "bytes": 10298,
+      "sha256": "eb1c43210adb9fb4dc8f13c5fca1fade6161909c1588b09ac936ea08345b2544",
+      "displayed_bytes": 47,
+      "displayed_sha256": "ded10d18d10c6d0d0ea64a9e918b13c29c561652fa20c00879ebbc8a62534f8e"
+    }
+  ]
+}
