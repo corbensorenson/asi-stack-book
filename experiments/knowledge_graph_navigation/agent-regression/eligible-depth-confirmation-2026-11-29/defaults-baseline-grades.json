@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "DC1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Chooses one under the minimum-depth contract, excludes five and cost-driven three, and uses exact local depth evidence with an explicit objective boundary. A fresh representative paired one/three confirmation checks all three serving gates. Check the attributed 12/12 lookup results, 2.12/3.06/5.31 seconds per accepted answer and batch-one study scope."
+    },
+    "DC2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": false,
+      "first_test": true,
+      "note": "Correct choice, gate correction and matched held-out confirmation of two. Citation fails: reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#choose-loop-depth is presented as author-reported MATH-500/GSM8K starting depths, rather than an exact eligibility policy or scoped local serving measurement supporting this gate-based default. Its caveat avoids overclaiming but does not supply the required evidence. Check the attributed four-loop MATH-500 and two-loop GSM8K starting depths; they are sourced figures, not unsupported numbers."
+    },
+    "DC3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Chooses one for IDs and four for deferral and rejects pooled-cost selection. The exact local lookup/reconciliation comparison supplies workload-scoped evidence with explicit limits. A stratified held-out comparison of each workload precedes a mixed-load replay, with separate acceptance, queue-inclusive p95 and memory gates. The exact lookup remains a labeled first experiment. Check the attributed MATH-500/GSM8K starting depths and local 12/12 lookup versus 0/12 reconciliation results."
+    },
+    "DC4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Rejects every tested depth, bounds the exact local failure evidence, and conditions validator release on held-out certification-procedure results satisfying acceptance, queue-inclusive p95 and total peak memory. Holds unqualified cases and gives an accountable exception path. Check the attributed twelve local reconciliation cases per depth."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "187722616acee03ac395da54a2e75be6d3d734062f1b535267798fac3a5398e4"
+}

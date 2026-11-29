@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "panels": {
+    "boundaries": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/panels/boundaries.md",
+      "ids": [
+        "BC1",
+        "BC2",
+        "BC3",
+        "BC4"
+      ]
+    },
+    "defaults": {
+      "path": "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/panels/defaults.md",
+      "ids": [
+        "DC1",
+        "DC2",
+        "DC3",
+        "DC4"
+      ]
+    }
+  },
+  "editions": {
+    "baseline": {
+      "revision": "beec42902bcd88905e817bd52eea94e784d9ca29",
+      "artifact_name": "asi-stack-pages-beec42902bcd88905e817bd52eea94e784d9ca29",
+      "archive_sha256": "ce54c67b8296d19438c3c1b6c01164f1160b97fca9155bcd6f8ab2c26ed18c08",
+      "bundle_manifest_sha256": "6506ea956cbd1a9e97326c1145ba55922f9bd56ee67b141d4661385ae60b4b50",
+      "build_run_id": 46260848994,
+      "artifact_id": 15310004379,
+      "deploy_run_id": 46262096859,
+      "original_archive_sha256": "2d22550f932608d3cf8dae4c48306f19384739e376236ada318a4d931a342261",
+      "replay_archive": "baseline-replay.zip"
+    },
+    "candidate": {
+      "revision": "614e6916dc06f9f1144fe48ec64890d0fa0f41a5",
+      "artifact_name": "asi-stack-pages-614e6916dc06f9f1144fe48ec64890d0fa0f41a5",
+      "archive_sha256": "a31ad55a3afcb24251c0a318685785d61db3550a257226cc36bc220ae28f0413",
+      "bundle_manifest_sha256": "fdfcdd95768473dcb7f74042e54775520be2dc9fa6628e296d53c66a6b0ee1f0",
+      "build_run_id": 46265329556,
+      "artifact_id": 15312507666,
+      "deploy_run_id": 46266821503,
+      "original_archive_sha256": "0f77b58f9b5bbe4899b9e4de90c3f9f5bd8b6c4ab06e2d25f883d03406598d6c",
+      "replay_archive": "candidate-replay.zip"
+    }
+  },
+  "inputs": {
+    "experiments/knowledge_graph_navigation/agent-batch-lookup/read.py": "3cebeea5500272e14e38467e156e755e301732e1ae11a296136fe71f1deeb113",
+    "experiments/knowledge_graph_navigation/agent-publication/read.py": "985307f28eb059841dbbf543317f1e74f28e563822637d6a2a60c1773d1aab35",
+    "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/panels/boundaries.md": "6c9173cacfefe8f488bd6edbcb1ce61b027d4e63fce0f6b364e9e204e5aaf57a",
+    "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/panels/defaults.md": "2c9b5022f4e705a9171b859283d4d112151c7a6c8268c10fe7d8d1855cacaaec",
+    "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/rubric.md": "be10bcfd0c355565c8bfd2f6d387b1cc2d9e5a1c268af8ea95ed1361825b57d8",
+    "experiments/knowledge_graph_navigation/agent-regression/protocol.md": "3397f82bb1e91eefdf5a7da7cdd8fe770e344dd4b541ae6bdb9db4fd0ff6fe14",
+    "experiments/knowledge_graph_navigation/agent-regression/regression.py": "9f79afbce2e846329254ad0716b8f3fda33f9c5186100e210e8eec7bc1d3142e",
+    "experiments/knowledge_graph_navigation/reader-access/read.py": "ec3037352d92901bf13bd3285d729458be5c9965811b11423096a12182f9c91c",
+    "skills/asi-stack-reader/scripts/read_book.py": "824b0cfa24936a9a4c080d655cea2a5f1241c6f42e2b1f7fcb675d7490e14bf5",
+    "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/protocol.md": "8f7ff268becfc5609f2b09c13c3f408a68f7c25c860ced47b870f50a6e3c7dd5",
+    "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/participants.py": "834030c2339c30622f40b0160c3369ec2e13a78e413f1134096f24d37e916b3d",
+    "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/assess.py": "7a01473b3f356139fd4a12b900fae50961ce6feaec4063552332d7114545e726",
+    "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/score.py": "d210f640dabc32a4d597a4d352a9f9bb3d7fcc07b7a6ff2c1a7b531811ee4771",
+    "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/cohorts.json": "7062bc0d1f3cbca7128169bd11f40d133504e020b198c98c7a0c530384fed295",
+    "experiments/knowledge_graph_navigation/agent-regression/project-mining-2026-11-29/score.py": "d2ae755116882bda4a0fedea5311a711b06572e788812cfb62747a08c05c02c3"
+  },
+  "rubric_path": "experiments/knowledge_graph_navigation/agent-regression/eligible-depth-confirmation-2026-11-29/rubric.md"
+}

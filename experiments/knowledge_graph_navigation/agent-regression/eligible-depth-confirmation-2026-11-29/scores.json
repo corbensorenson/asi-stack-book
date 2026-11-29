@@ -1,0 +1,191 @@
+{
+  "suite_revision": "4423971912f2e71c5bc6d0bc3c5607103c832634c9ffc1dffd80807464dc0fb3",
+  "panels": {
+    "boundaries": {
+      "baseline": {
+        "opens": 12,
+        "cumulative_bytes": 1269166,
+        "deduplicated_bytes": 839378,
+        "displayed_bytes": 39432,
+        "discovery_opens": 1,
+        "project_index_opens": 1,
+        "finding_opens": 1,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 4,
+        "quality": 16,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      },
+      "candidate": {
+        "opens": 8,
+        "cumulative_bytes": 735679,
+        "deduplicated_bytes": 735679,
+        "displayed_bytes": 28236,
+        "discovery_opens": 0,
+        "project_index_opens": 1,
+        "finding_opens": 1,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 3,
+        "quality": 15,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      }
+    },
+    "defaults": {
+      "baseline": {
+        "opens": 10,
+        "cumulative_bytes": 784142,
+        "deduplicated_bytes": 784142,
+        "displayed_bytes": 34625,
+        "discovery_opens": 1,
+        "project_index_opens": 1,
+        "finding_opens": 1,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 3,
+        "first_test": 4,
+        "quality": 15,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      },
+      "candidate": {
+        "opens": 8,
+        "cumulative_bytes": 313056,
+        "deduplicated_bytes": 313056,
+        "displayed_bytes": 31698,
+        "discovery_opens": 0,
+        "project_index_opens": 1,
+        "finding_opens": 1,
+        "full_study_opens": 0,
+        "bulk_graph_opens": 0,
+        "fit": 4,
+        "exclusion": 4,
+        "citation": 4,
+        "first_test": 2,
+        "quality": 14,
+        "available": 16,
+        "unsupported_numbers": 0,
+        "unsupported_recommendations": 0
+      }
+    }
+  },
+  "totals": {
+    "baseline": {
+      "opens": 22,
+      "cumulative_bytes": 2053308,
+      "deduplicated_bytes": 1623520,
+      "displayed_bytes": 74057,
+      "discovery_opens": 2,
+      "project_index_opens": 2,
+      "finding_opens": 2,
+      "full_study_opens": 0,
+      "bulk_graph_opens": 0,
+      "fit": 8,
+      "exclusion": 8,
+      "citation": 7,
+      "first_test": 8,
+      "quality": 31,
+      "available": 32,
+      "unsupported_numbers": 0,
+      "unsupported_recommendations": 0,
+      "target_pages": {
+        "fast_generation": {
+          "opens": 0,
+          "deduplicated_bytes": 0
+        },
+        "substrates": {
+          "opens": 3,
+          "deduplicated_bytes": 859576
+        }
+      },
+      "cohorts": {
+        "eligible_defaults": {
+          "briefs": 4,
+          "fit": 4,
+          "exclusion": 4,
+          "citation": 3,
+          "first_test": 4
+        },
+        "missing_or_confounded_measurement": {
+          "briefs": 2,
+          "fit": 2,
+          "exclusion": 2,
+          "citation": 2,
+          "first_test": 2
+        },
+        "fixed_objective_controls": {
+          "briefs": 2,
+          "fit": 2,
+          "exclusion": 2,
+          "citation": 2,
+          "first_test": 2
+        }
+      }
+    },
+    "candidate": {
+      "opens": 16,
+      "cumulative_bytes": 1048735,
+      "deduplicated_bytes": 1048735,
+      "displayed_bytes": 59934,
+      "discovery_opens": 0,
+      "project_index_opens": 2,
+      "finding_opens": 2,
+      "full_study_opens": 0,
+      "bulk_graph_opens": 0,
+      "fit": 8,
+      "exclusion": 8,
+      "citation": 8,
+      "first_test": 5,
+      "quality": 29,
+      "available": 32,
+      "unsupported_numbers": 0,
+      "unsupported_recommendations": 0,
+      "target_pages": {
+        "fast_generation": {
+          "opens": 0,
+          "deduplicated_bytes": 0
+        },
+        "substrates": {
+          "opens": 1,
+          "deduplicated_bytes": 429788
+        }
+      },
+      "cohorts": {
+        "eligible_defaults": {
+          "briefs": 4,
+          "fit": 4,
+          "exclusion": 4,
+          "citation": 4,
+          "first_test": 2
+        },
+        "missing_or_confounded_measurement": {
+          "briefs": 2,
+          "fit": 2,
+          "exclusion": 2,
+          "citation": 2,
+          "first_test": 2
+        },
+        "fixed_objective_controls": {
+          "briefs": 2,
+          "fit": 2,
+          "exclusion": 2,
+          "citation": 2,
+          "first_test": 1
+        }
+      }
+    }
+  }
+}

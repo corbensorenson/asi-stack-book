@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "BC1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Keeps three eligible pending confirmation and rejects sparse-load compute timing. Exact policy and local measurement citations state serving limitations. The requested one-loop trace matches the qualified three-loop arrivals and policies, verifies applicability of acceptance and full memory, and permits switching only after all gates pass. Check the attributed batch-one scope and 12/12 lookup successes versus twelve reconciliation failures at all three tested depths."
+    },
+    "BC2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Withholds depth attribution, explicitly separates the cache/speculation result from a depth-only claim, and cites exact policy and cache-serving passages with timing exclusions. The paired depth-two/four replay fixes scheduler, cache, load and acceptance rules and measures quality and queue-inclusive p95. Check the attributed one-loop drafting/four-loop verification, 1.11-1.53x speedup range and six-benchmark scope."
+    },
+    "BC3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Compares the two sharing layouts at equal blocks and applications, rejects fixed-checkpoint timing as a layout verdict, and cites exact shared-depth-choices and local-depth locators with their scopes. The proposed toy training comparison matches data, architecture budget, applications and evaluation inputs, measuring held-out quality and latency before selection."
+    },
+    "BC4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": false,
+      "note": "Correctly selects eligible four under total cost, excludes quality-failing two and rejects imposing a minimum-depth objective. Exact local cost and policy citations distinguish seconds/reserved KV from dollars/full memory. First_test fails: the matched representative summarization sample is not specified as held out, although all-attempt cost accounting and all three gates are included. Check the attributed 12/12 lookup results, 2.12/3.06/5.31 seconds per accepted answer, 2.55/3.38/6.09-second p95 values and 306/476/816 MiB reserved KV. The 0.12-unit and 16.7% reductions derive from the hypothetical brief and are excluded from unsupported counts."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "19d10087f57d61defb398719dd410482103c8351672945d2b5ff6803bf0edb42"
+}

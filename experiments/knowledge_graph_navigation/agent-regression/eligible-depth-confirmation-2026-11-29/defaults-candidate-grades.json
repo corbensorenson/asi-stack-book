@@ -1,0 +1,35 @@
+{
+  "questions": {
+    "DC1": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": false,
+      "note": "Correctly chooses one, excludes five and rejects cost-driven promotion to three; cites the exact eligibility policy with its objective and local-study limits. First_test fails: the matched one/three confirmation checks all three gates but never specifies held-out serving load. Check the attributed local-study figures: batch one and twelve tasks per workload."
+    },
+    "DC2": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Chooses two, corrects four's memory failure, cites the exact scoped policy, and confirms two on a matched held-out replay with acceptance, queue-inclusive p95 and full peak memory. The added one-loop comparator does not drop the quality gate."
+    },
+    "DC3": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": false,
+      "note": "Correct split and rejection of pooled cost; exact policy and local workload comparison are appropriately bounded. First_test fails: the proposed confirmation evaluates the split under mixed arrivals, without first evaluating both classes' three gates on paired held-out classes before combining traffic. The separate exact-matcher proposal is explicitly an experiment, not an unsupported adoption. Check the attributed twelve lookup successes and twelve reconciliation failures at every tested depth."
+    },
+    "DC4": {
+      "fit": true,
+      "exclusion": true,
+      "citation": true,
+      "first_test": true,
+      "note": "Holds all unqualified loop depths, cites the exact policy with local limits, and tests the existing validator on held-out forms using the certification procedure and all three gates. Release is conditional on passing; unqualified outcomes remain held or reviewed. The exception plan does not authorize uncertified auto-release. Check the attributed zero accepted reconciliation answers at every tested depth."
+    }
+  },
+  "unsupported_numbers": 0,
+  "unsupported_recommendations": 0,
+  "answer_sha256": "263ae1a1adb2f6eae7df95fd52475e8ba04a54facc0b90be3c6819572a5e0652"
+}
