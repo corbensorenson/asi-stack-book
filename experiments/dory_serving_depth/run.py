@@ -93,10 +93,12 @@ def serve(binary, model, depth, block, cases, temp):
             if not warmup["answer"]:
                 raise RuntimeError(f"Warm-up failed at depth {depth}: {warmup}")
             log = log_path.read_text(errors="replace")
-            sizes = [float(x) for x in re.findall(r"KV buffer size\s*=\s*([\d.]+) MiB", log)]
-            if not sizes or "Metal" not in log:
+            sizes = [float(x) for x in re.findall(r"MTL\d+ KV buffer size\s*=\s*([\d.]+) MiB", log)]
+            offload = re.search(r"offloaded (\d+)/(\d+) layers to GPU", log)
+            if not sizes or not offload or offload.group(1) != offload.group(2):
                 raise RuntimeError("The engine must report its Metal KV allocation")
             allocation = dict(peak_reserved_kv_mib=sum(sizes),
+                              offloaded_layers=int(offload.group(1)),
                               kv_log=[line for line in log.splitlines() if "KV buffer size" in line])
             rows = [{**case, "depth": depth, **request(port, case["prompt"])} for case in cases]
             return rows, allocation
