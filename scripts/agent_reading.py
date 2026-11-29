@@ -18,7 +18,15 @@ BLOCKS = {"p", "li", "dt", "dd", "tr", "pre", "figcaption", "caption"} | HEADING
 SCIFACT_LOOKUP = "agent/topics/scifact.json"
 STUDY_PROOF_LOOKUP = "agent/topics/studies-and-proofs.json"
 PROOF_LOOKUP = "agent/topics/proofs.json"
-PROOF_PACKET_BYTES = 5500
+ATLAS_LOOKUP = "agent/topics/atlas.json"
+RECEIVER_LOOKUP = "agent/topics/receiver.json"
+ATLAS_RECORDS = {"evidence_passage:atlas-corrected-decision", "evidence_passage:atlas-original-proceed-decision"}
+RECEIVER_PAGE = "products/evidence-registry/study-crossed-receiver.html"
+COMPACT_READ_BYTES = 5500
+TOPIC_READING = {
+    "lookup": "Read the complete list once and keep the exact section URLs for your questions.",
+    "evidence": "Cite the matching export or the cited source passages it contains. Follow a full section only for a missing detail.",
+}
 PROOF_READING = {
     "lookup": "Read this complete list once and keep the section URLs. A batched search can also match names or application terms in the aliases.",
     "evidence": "Read each matched export for the exact Lean statement, pinned source, and cited application context.",
@@ -254,7 +262,7 @@ def attach_sections(site, files, commit, records, routes):
     pending = {}
     evidence_paths = {}
     for row in records:
-        for destination in [row, *row.get("locators", [])]:
+        for destination in [row, *row.get("locators", []), *row.get("compact_context", [])]:
             path, anchor = section_target(destination["url"], study=destination.get("kind") == "study")
             key = path, anchor
             if key not in routes:
@@ -310,18 +318,43 @@ def attach_corrections(records, passages):
             raise ValueError("Superseded record has no governing correction: " + row["id"])
 
 
-def proof_context(passage, section_url, locator):
-    """Quote the selected rendered paragraphs separately from the formal result."""
+def selected_context(passage, section_url, locator):
+    """Copy selected paragraphs and a named table from their rendered source."""
     if passage["url"] != BOOK + locator["url"]:
-        raise ValueError("Proof context points to the wrong rendered section: " + locator["url"])
+        raise ValueError("Context points to the wrong rendered section: " + locator["url"])
     paragraphs = passage["text"].split("\n\n")
     selected = []
     for prefix in locator["paragraphs"]:
         matches = [text for text in paragraphs if text.startswith(prefix)]
         if len(matches) != 1:
-            raise ValueError(f"Cannot isolate proof context at {locator['url']} for {prefix!r}")
+            raise ValueError(f"Cannot isolate context at {locator['url']} for {prefix!r}")
         selected.append(matches[0])
-    return dict(url=passage["url"], section_url=section_url, text="\n\n".join(selected))
+    context = dict(url=passage["url"], section_url=section_url, text="\n\n".join(selected))
+    if "table" in locator:
+        context["table"] = [[cell["text"] for cell in row] for row in passage["tables"][locator["table"]]]
+    return context
+
+
+def focused_evidence(passage, contexts, full_section_url):
+    """Lead with the reviewed excerpt and keep all of its exact source routes."""
+    primary, *more = contexts
+    if primary["url"] != passage["url"] or primary["section_url"] != full_section_url:
+        raise ValueError("The first excerpt must use the record's primary passage")
+    evidence = [{key: value for key, value in row.items() if key not in {"locators", "disposition", "method"}}
+                for row in passage["evidence"]]
+    reading = dict(passage["reading"], full_section_url=full_section_url)
+    return dict(reading=reading, source_commit=passage["source_commit"], url=passage["url"],
+                text=primary["text"], context=more, evidence=evidence, links=[],
+                tables=[], footnotes={})
+
+
+def run_sections(records):
+    by_page = {}
+    for row in records:
+        if row["kind"] == "study_run":
+            by_page.setdefault(urlsplit(row["url"]).path, []).append(
+                {key: row[key] for key in ("id", "title", "question", "section_url")})
+    return by_page
 
 
 def attach_evidence(site, files, records, evidence_routes, section_routes, commit, read):
@@ -333,7 +366,7 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
         lines = read(card["module_path"]).decode().splitlines()
         locator = card["reading_context"]
         target = section_routes[section_target(locator["url"])]
-        context = proof_context(json.loads(files.text(site / target)), BOOK + quote(target, safe="/"), locator)
+        context = selected_context(json.loads(files.text(site / target)), BOOK + quote(target, safe="/"), locator)
         for row in card["declarations"]:
             path = row["origin"]["path"]
             line = int(row["origin"]["locator"].removeprefix("line:"))
@@ -349,6 +382,7 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
                                               context=context)
     by_file = {}
     by_id = {row["id"]: row for row in records}
+    study_directories = run_sections(records)
     cases_by_run = {}
     for row in records:
         path = evidence_routes.get(row["id"])
@@ -396,6 +430,13 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
                     reading["case_sections"] = cases_by_run[run["id"]]
             if any(packet.get("featured_run") == run["id"] for packet in packets):
                 reading["run_url"] = run["section_url"]
+        study_page = urlsplit(passage["url"]).path.removeprefix(urlsplit(BOOK).path)
+        if any(packet["kind"] == "study" for packet in packets):
+            directory = study_directories.get(study_page, [])
+            if directory:
+                reading["run_sections"] = directory
+        if study_page == RECEIVER_PAGE:
+            reading["run_catalog_url"] = BOOK + RECEIVER_LOOKUP
         # Put a governing correction and measured scope before long source excerpts.
         body = {"text", "links", "tables", "footnotes"}
         summary = {field: value for field, value in passage.items() if field not in body and field != "reading"}
@@ -437,6 +478,14 @@ def proof_lookup_rows(records):
     return lookup_rows(row for row in records if row.get("measurement") == "Formal declaration")
 
 
+def focused_topics(records):
+    return {
+        "Atlas correction": (ATLAS_LOOKUP, lookup_rows(row for row in records if row["id"] in ATLAS_RECORDS)),
+        "Receiver": (RECEIVER_LOOKUP, lookup_rows(row for row in records if
+                         row["kind"] in {"study", "study_run"} and urlsplit(row["url"]).path == RECEIVER_PAGE)),
+    }
+
+
 def publish(site, files, commit, read):
     from book_knowledge_graph import PASSAGES
 
@@ -447,7 +496,8 @@ def publish(site, files, commit, read):
     if catalog["snapshot_id"] != manifest["snapshot_id"] or catalog["source_commit"] != commit:
         raise ValueError("Agent index differs from the graph revision")
     # Keep discovery distinct from exact case lookup and the downloadable bulk graph.
-    fields = ("id", "kind", "title", "aliases", "question", "measurement", "url", "locators", "record_version")
+    fields = ("id", "kind", "title", "aliases", "question", "measurement", "url", "locators", "record_version",
+              "compact_context")
     records = []
     source_by_id = {}
     for row in catalog["records"]:
@@ -464,12 +514,24 @@ def publish(site, files, commit, read):
         records.append(record)
         source_by_id[row["id"]] = row
     primary = attach_sections(site, files, commit, records, routes)
+    for record in records:
+        if record.get("compact_context"):
+            kind, _, identity = record["id"].partition(":")
+            record["section_url"] = f"{BOOK}agent/compact/evidence/{kind}/{artifact_anchor(identity)}.json"
     attach_corrections(records, json.loads(read(PASSAGES)))
     # Alternate locators carry their own canonical URL and text. Add the
     # evidence only to each record's deciding passage.
     enriched = [dict(source_by_id[record["id"]], **{field: record[field] for field in
                      ("locators", "section_url", "superseded_by") if field in record}) for record in records]
     attach_evidence(site, files, enriched, primary, routes, commit, read)
+    for record in records:
+        if not record.get("compact_context"):
+            continue
+        contexts = [selected_context(json.loads(files.text(site / unquote(locator["section_url"].removeprefix(BOOK)))),
+                                     locator["section_url"], locator) for locator in record["compact_context"]]
+        original = json.loads(files.text(primary[record["id"]]))
+        packet = focused_evidence(original, contexts, contexts[0]["section_url"])
+        files.write(site / unquote(record["section_url"].removeprefix(BOOK)), serialize(packet))
     files.write(site / "agent/discovery.json", serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"], records=records)))
     files.write(site / "agent/lookup.json", serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"],
                                                          reading=READING, records=lookup_rows(records))))
@@ -479,12 +541,16 @@ def publish(site, files, commit, read):
                                                            reading=READING, records=study_proof_lookup_rows(records))))
     files.write(site / PROOF_LOOKUP, serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"],
                                                      reading=PROOF_READING, records=proof_lookup_rows(records))))
+    topics = {"Proofs": PROOF_LOOKUP, "SciFact": SCIFACT_LOOKUP, "Studies and proofs": STUDY_PROOF_LOOKUP}
+    for name, (path, rows) in focused_topics(records).items():
+        topics[name] = path
+        files.write(site / path, serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"],
+                                               reading=TOPIC_READING, records=rows)))
     index = dict(schema_version="asi-stack.agent-index.v1", book_url=BOOK, source_commit=commit,
                  snapshot_id=manifest["snapshot_id"], lookup=dict(algorithm="sha256", encoding="UTF-8",
                  prefix_length=manifest["shard_prefix_length"], template=DIRECTORY+manifest["shard_template"]),
                  evidence_lookup=dict(catalog="agent/lookup.json", match="id, title, aliases, or question",
-                                      topics={"Proofs": PROOF_LOOKUP, "SciFact": SCIFACT_LOOKUP,
-                                              "Studies and proofs": STUDY_PROOF_LOOKUP},
+                                      topics=topics,
                                       read="Open section_url for the passage, evidence scope, and citation. Cite its url."),
                  evidence_discovery="agent/discovery.json", terms=DIRECTORY+"dictionary.json",
                  reading=READING, chapter_directory=CHAPTER_DIRECTORY, chapter_index_template=CHAPTER_INDEX_DIRECTORY + "/{volume_id}.json",
@@ -502,6 +568,8 @@ def publish(site, files, commit, read):
 > Corben Sorenson’s living technical book on governed AI systems and the evidence behind its comparisons.
 
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
+- [Read the Atlas correction](agent/topics/atlas.json) for the rule, Table 5, affordability guidance, and historical E16 decision.
+- [Read the receiver runs](agent/topics/receiver.json). Open the entire list once and keep the exact run links.
 - [Look up several evidence topics in one read](agent/lookup.json). Keep the returned section URLs and open those passages together.
 - [Find Lean declarations in one pass](agent/topics/proofs.json). Keep the matching section links. Each proof export includes the exact statement, pinned source line, and a cited passage on applying the result.
 - [Find studies, cases, and Lean declarations](agent/topics/studies-and-proofs.json) in a smaller catalog. A run export gives the pinned protocol, original result, and exact case links.

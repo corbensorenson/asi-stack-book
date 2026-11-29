@@ -268,7 +268,7 @@
     {
       "id": "receiver-availability",
       "study": "crossed-receiver",
-      "aliases": ["matched receiver access", "80 of 288", "caller requests and status bytes", "receiver operator time"],
+      "aliases": ["matched receiver access", "80 of 288", "caller requests and status bytes", "receiver operator time", "receiver availability", "additional endpoint", "matched access"],
       "question": "With matched access to a second projection, do the caller and gateway differ in verified cells, requests, status bytes or total operator work?",
       "unmeasured": ["Operator time and human recovery effort", "Production time and incident frequency", "Separately administered outages"],
       "outside_question": "Would either placement reduce total work under an independently operated failure?",

@@ -296,9 +296,17 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 or any({key: row[key] for key in ("aliases", "question") if key in row}
                        != proof_clues.get(row["id"].removeprefix("evidence_passage:")) for row in proof_lookup["records"])
                 or (site / proof_path).stat().st_size >= (site / study_proof_path).stat().st_size
-                or (site / proof_path).stat().st_size > agent_reading.PROOF_PACKET_BYTES
+                or (site / proof_path).stat().st_size > agent_reading.COMPACT_READ_BYTES
                 or f'href="{proof_path}"' not in (site / "index.html").read_text()):
             errors.append("Proof lookup lacks its complete, compact revision-bound routes or homepage entry")
+        for name, (route, rows) in agent_reading.focused_topics(discovery["records"]).items():
+            topic = load(site / route)
+            if (agent["evidence_lookup"]["topics"].get(name) != route or topic["source_commit"] != source_commit
+                    or topic["snapshot_id"] != agent["snapshot_id"] or topic["records"] != rows or not rows
+                    or topic.get("reading") != agent_reading.TOPIC_READING
+                    or (site / route).stat().st_size > agent_reading.COMPACT_READ_BYTES
+                    or f'href="{route}"' not in (site / "index.html").read_text()):
+                errors.append("Focused lookup lacks its revision-bound routes or homepage entry: " + name)
         scifact_path = agent["evidence_lookup"]["topics"]["SciFact"]
         scifact = load(site / scifact_path)
         scifact_ids = {row["id"] for row in scifact["records"]}
@@ -330,11 +338,15 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         }
         expected_versions = {"evidence_passage:" + row["id"]: row["record_version"]
                              for row in authored_passages if "record_version" in row}
+        authored_contexts = {"evidence_passage:" + row["id"]: row["compact_context"]
+                             for row in authored_passages if row.get("compact_context")}
+        study_directories = agent_reading.run_sections(discovery["records"])
         runs_by_id = {run["id"]: run for run in manifest["runs"]}
         for row in discovery["records"]:
-            for destination in [row, *row.get("locators", [])]:
+            for destination in [row, *row.get("locators", []), *row.get("compact_context", [])]:
                 direct = destination.get("section_url", "")
-                if not direct.startswith((agent_reading.BOOK + "agent/sections/", agent_reading.BOOK + "agent/passages/")):
+                if not direct.startswith(tuple(agent_reading.BOOK + root for root in
+                                               ("agent/sections/", "agent/passages/", "agent/compact/evidence/"))):
                     errors.append("Discovery result is missing a section export: " + destination["url"])
                     continue
                 path, fragment = agent_reading.section_target(destination["url"], study=destination.get("kind") == "study")
@@ -349,6 +361,24 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                         or any(urlsplit(url).path.endswith(".zip") for url in passage["links"])):
                     errors.append("Passage lacks compact reading guidance or exposes a replay link: " + destination["url"])
                 if destination is row:
+                    if (path == agent_reading.RECEIVER_PAGE
+                            and reading.get("run_catalog_url") != agent_reading.BOOK + agent_reading.RECEIVER_LOOKUP):
+                        errors.append("Receiver passage loses its direct run catalog: " + row["id"])
+                    if row["id"] in authored_contexts:
+                        locators = row.get("compact_context", [])
+                        selection = [{key: value for key, value in locator.items() if key != "section_url"}
+                                     for locator in locators]
+                        if selection != authored_contexts[row["id"]]:
+                            errors.append("Focused packet differs from its authored extract selection: " + row["id"])
+                        else:
+                            sources = [load(site / unquote(locator["section_url"].removeprefix(agent_reading.BOOK)))
+                                       for locator in locators]
+                            contexts = [agent_reading.selected_context(source, locator["section_url"], locator)
+                                        for source, locator in zip(sources, locators, strict=True)]
+                            expected_packet = agent_reading.focused_evidence(sources[0], contexts, locators[0]["section_url"])
+                            if (passage != expected_packet or passage_file.stat().st_size > agent_reading.COMPACT_READ_BYTES
+                                    or any(source["source_commit"] != source_commit for source in sources)):
+                                errors.append("Focused packet loses an exact source or exceeds its reading budget: " + row["id"])
                     evidence = next((record for record in passage.get("evidence", []) if record["id"] == row["id"]), None)
                     if evidence is None:
                         errors.append("Primary export lacks its evidence record: " + row["id"])
@@ -377,11 +407,11 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                         context_route = context.get("section_url", "")
                         if (not declaration.get("statement")
                                 or not context_route.startswith(agent_reading.BOOK + "agent/sections/")
-                                or passage_file.stat().st_size > agent_reading.PROOF_PACKET_BYTES):
+                                or passage_file.stat().st_size > agent_reading.COMPACT_READ_BYTES):
                             errors.append("Formal export lacks its declaration or application passage: " + row["id"])
                         else:
                             application = load(site / unquote(context_route.removeprefix(agent_reading.BOOK)))
-                            if (application["source_commit"] != source_commit or context != agent_reading.proof_context(
+                            if (application["source_commit"] != source_commit or context != agent_reading.selected_context(
                                     application, context_route, proof_cards[row["id"].split(":", 1)[1]])):
                                 errors.append("Formal export quotes the wrong application paragraph: " + row["id"])
                     if row["kind"] == "study_run":
@@ -408,6 +438,10 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                                             for field in ("unmeasured", "outside_question") if field in run):
                             errors.append("Study run export lost an authored measurement limit: " + row["id"])
                     if row["kind"] == "study" and evidence:
+                        if (reading.get("run_sections") != study_directories[path]
+                                or (path == agent_reading.RECEIVER_PAGE
+                                    and passage_file.stat().st_size > agent_reading.COMPACT_READ_BYTES)):
+                            errors.append("Study overview lacks its complete run directory or exceeds the receiver budget: " + row["id"])
                         featured = discovery_by_id[evidence["featured_run"]]
                         authored = runs_by_id[featured["id"].removeprefix("study_run:")]
                         scope = {field: authored[field] for field in ("unmeasured", "outside_question") if authored.get(field)}
