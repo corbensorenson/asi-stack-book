@@ -1,0 +1,140 @@
+{
+  "sources": {
+    "schedule": "Authored training roster",
+    "commits": "Authored training commit record"
+  },
+  "bursts": [
+    {
+      "pair": "stable-isolated-1",
+      "arm": "direct",
+      "stratum": "stable-isolated",
+      "lineage": "stable-isolated",
+      "scheduled_ns": {
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      "commit_timeline": [
+        [
+          0,
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ]
+      ],
+      "decision_window_ns": [
+        0,
+        50000000
+      ]
+    },
+    {
+      "pair": "stable-isolated-1",
+      "arm": "gateway",
+      "stratum": "stable-isolated",
+      "lineage": "stable-isolated",
+      "scheduled_ns": {
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      "commit_timeline": [
+        [
+          0,
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ]
+      ],
+      "decision_window_ns": [
+        0,
+        50000000
+      ]
+    },
+    {
+      "pair": "missing-inner-hop-1",
+      "arm": "direct",
+      "stratum": "missing-inner-hop",
+      "lineage": "missing-inner-hop",
+      "scheduled_ns": {
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      "commit_timeline": [
+        [
+          0,
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ]
+      ],
+      "decision_window_ns": [
+        0,
+        50000000
+      ]
+    },
+    {
+      "pair": "missing-inner-hop-1",
+      "arm": "gateway",
+      "stratum": "missing-inner-hop",
+      "lineage": "missing-inner-hop",
+      "scheduled_ns": {
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      "commit_timeline": [
+        [
+          0,
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ]
+      ],
+      "decision_window_ns": [
+        0,
+        50000000
+      ]
+    },
+    {
+      "pair": "late-revision-1",
+      "arm": "direct",
+      "stratum": "late-revision",
+      "lineage": "late-revision",
+      "scheduled_ns": {
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      "commit_timeline": [
+        [
+          0,
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ]
+      ],
+      "decision_window_ns": [
+        0,
+        50000000
+      ]
+    },
+    {
+      "pair": "late-revision-1",
+      "arm": "gateway",
+      "stratum": "late-revision",
+      "lineage": "late-revision",
+      "scheduled_ns": {
+        "c1": 0,
+        "c2": 0,
+        "c3": 0,
+        "c4": 0
+      },
+      "commit_timeline": [
+        [
+          0,
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ]
+      ],
+      "decision_window_ns": [
+        0,
+        50000000
+      ]
+    }
+  ]
+}

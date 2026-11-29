@@ -740,9 +740,9 @@
         "experiments/scifact_retrieval_followup/score.py"
       ],
       "method": "Compare the first lexical hit with the best evidence score among three papers on 213 fresh SciFact-Open claims. Keep the two-sentence limit and charge all model readings.",
-      "result_summary": "One paper gave {first_justified} justified and {first_unsupported} unsupported releases; three gave {three_justified} justified and {three_unsupported} unsupported. The paired interval on the change per 100 claims was 0.0 to 3.2.",
-      "limit": "Previously unscored claims from the same benchmark. Paper exposure can overlap earlier studies. Only citation-provenance highlights earn justification. Wall time, energy and human work remain unmeasured.",
-      "disposition": "Keep the one-paper reference. Three additional justified releases came with 29 additional unsupported releases and three times as many readings.",
+      "result_summary": "One paper gave {first_justified} justified and {first_unsupported} releases that failed citation certification. Three papers gave {three_justified} justified and {three_unsupported} that failed certification. The paired interval on the change per 100 claims was 0.0 to 3.2.",
+      "limit": "Previously unscored claims from the same benchmark. Paper exposure can overlap earlier studies. Only citation-provenance highlights earn justification. An unjudged selected paper fails certification without a verdict on its evidentiary quality. Wall time, energy and human work remain unmeasured.",
+      "disposition": "Keep the one-paper reference. Three additional justified releases came with 29 additional failures of citation certification and three times as many readings.",
       "command": "python3 experiments/scifact_three_papers/score.py",
       "follow_up_to": "fresh-citation-retrieval"
     }

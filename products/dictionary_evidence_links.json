@@ -7,7 +7,12 @@
   {
     "term": "concept:dory",
     "relation": "measured_in",
-    "target": "evidence_passage:loop-serving-cost"
+    "target": "evidence_passage:loop-serving-cost",
+    "measurement": {
+      "intervention": "Draft four tokens at one loop and verify at four loops with per-loop KV",
+      "comparator": "Ordinary four-loop decoding with per-loop KV",
+      "quantity": "Mean prefill-plus-decode request time"
+    }
   },
   {
     "term": "concept:dory",
@@ -22,17 +27,28 @@
   {
     "term": "concept:looped-transformer",
     "relation": "measured_in",
-    "target": "evidence_passage:loop-serving-cost"
+    "target": "evidence_passage:loop-serving-cost",
+    "measurement": {
+      "intervention": "Draft four tokens at one loop and verify at four loops with per-loop KV",
+      "comparator": "Ordinary four-loop decoding with per-loop KV",
+      "quantity": "Mean prefill-plus-decode request time"
+    }
   },
   {
     "term": "concept:key-value-cache",
     "relation": "measured_in",
-    "target": "evidence_passage:loop-serving-cost"
+    "target": "evidence_passage:loop-serving-cost",
+    "measurement": {
+      "intervention": "Draft four tokens at one loop and verify at four loops with per-loop KV",
+      "comparator": "Ordinary four-loop decoding with per-loop KV",
+      "quantity": "Mean prefill-plus-decode request time"
+    }
   },
   {
     "term": "concept:last-loop-kv-caching",
-    "relation": "measured_in",
-    "target": "evidence_passage:loop-serving-cost"
+    "relation": "illustrated_by",
+    "target": "evidence_passage:loop-serving-cost",
+    "context": "The passage describes last-loop caching. The timing comparison uses per-loop caching in both arms."
   },
   {
     "term": "concept:math-500",
@@ -61,8 +77,9 @@
   },
   {
     "term": "concept:h-net",
-    "relation": "measured_in",
-    "target": "evidence_passage:h-net-serving"
+    "relation": "illustrated_by",
+    "target": "evidence_passage:h-net-serving",
+    "context": "Matched-data and training-FLOP comparisons. Mixed-length serving latency remains an open measurement."
   },
   {
     "term": "concept:joint-embedding-predictive-architecture",
@@ -87,7 +104,12 @@
   {
     "term": "concept:syntax-guided-synthesis",
     "relation": "measured_in",
-    "target": "study_run:sygus-external-transfer"
+    "target": "study_run:sygus-external-transfer",
+    "measurement": {
+      "intervention": "Reuse whole programs or extracted routines under two work schedules",
+      "comparator": "An empty library under the same schedules",
+      "quantity": "Verified solutions and search work on the external SyGuS cohort"
+    }
   },
   {
     "term": "concept:syntax-guided-synthesis",
@@ -102,7 +124,12 @@
   {
     "term": "concept:forward-transfer",
     "relation": "measured_in",
-    "target": "study_run:sygus-external-transfer"
+    "target": "study_run:sygus-external-transfer",
+    "measurement": {
+      "intervention": "Reuse whole programs or extracted routines under two work schedules",
+      "comparator": "An empty library under the same schedules",
+      "quantity": "Verified solutions and search work on the external SyGuS cohort"
+    }
   },
   {
     "term": "concept:cost-per-accepted-answer",
@@ -117,7 +144,12 @@
   {
     "term": "concept:scifact-open",
     "relation": "measured_in",
-    "target": "study_run:three-paper-selection"
+    "target": "study_run:three-paper-selection",
+    "measurement": {
+      "intervention": "Choose a paper by evidence score among the first three lexical hits",
+      "comparator": "Use the first lexical hit",
+      "quantity": "Justified releases, failures of citation certification, holds and reading work"
+    }
   },
   {
     "term": "concept:unjudged-document",

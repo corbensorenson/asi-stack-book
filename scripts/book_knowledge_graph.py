@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 from build_human_reader_current import CONCEPT_ENTRY_POINTS, slugify
 from research_case_rows import anchor as run_anchor, location, rows_for, study_arm_label
 import research_studies
+import scifact_certification
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -511,7 +512,9 @@ def collection_routes(graph):
         result = graph.data(run["result"])
         readings = {}
         if run["format"] == "three_papers":
-            path = "experiments/scifact_three_papers/observations.json"
+            path = scifact_certification.OBSERVATIONS
+            diagnostics = scifact_certification.certification_failures(result, graph.data(path))
+            node["certification_failures"] = {key: diagnostics[key] for key in ("categories", "totals")}
             readings = {str(case["id"]): location("cases", index)
                         for index, case in enumerate(graph.data(path)["cases"])}
         for row in rows_for(run["format"], result):
@@ -531,6 +534,10 @@ def collection_routes(graph):
                 sources.append(dict(role="model_readings", url=prefix+path, pointer=readings[row["id"]],
                                     sha256=graph.inputs[path]))
             graph.nodes[key].update(case_id=row["id"], case_sources=sources)
+            if readings and (failures := diagnostics["cases"].get(row["id"])):
+                graph.nodes[key]["certification_failures"] = {
+                    name: diagnostics["categories"][reason] for name, reason in failures.items()
+                }
         if run["format"] == "sygus_external":
             for task in sorted({r["task"] for r in graph.data(run["result"])["cases"]}):
                 key = graph.node("evidence_passage", task+"-schedules", run["result"], "/cases",
@@ -576,7 +583,7 @@ def collection_routes(graph):
 def compile_graph(read, *, source_commit, worktree):
     graph = Graph(read)
     for path in ("scripts/book_knowledge_graph.py", "scripts/build_human_reader_current.py",
-                 "scripts/research_studies.py", "scripts/research_case_rows.py"):
+                 "scripts/research_studies.py", "scripts/research_case_rows.py", "scripts/scifact_certification.py"):
         graph.text(path)
     graph.text("scripts/research_dictionary.py")
     chapters = chapter_records(graph)

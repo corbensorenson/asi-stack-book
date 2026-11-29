@@ -305,7 +305,7 @@ def attach_sections(site, files, commit, records, routes):
 
 EVIDENCE_FIELDS = ("id", "kind", "title", "measurement", "summary", "disposition", "method", "limit",
                    "source_section", "outside_question", "unmeasured", "case_id", "case_sources",
-                   "result_sha256", "protocol_sha256", "featured_run", "record_version", "superseded_by")
+                   "result_sha256", "protocol_sha256", "featured_run", "record_version", "superseded_by", "certification_failures")
 
 
 def attach_corrections(records, passages):
@@ -562,7 +562,7 @@ def focused_topics(records):
     }
 
 
-def project_mining(findings, records, commit, snapshot_id):
+def project_mining(findings, records, commit, snapshot_id, analyzer):
     """Bind curated application guidance to the current deciding evidence."""
     common = dict(source_commit=commit, snapshot_id=snapshot_id)
     menu, packets = [], {}
@@ -588,18 +588,14 @@ def project_mining(findings, records, commit, snapshot_id):
                             scope=row["limit"], url=BOOK + row["url"], section_url=row["section_url"])
             if row.get("source_commit"):
                 citation["evidence_revision"] = row["source_commit"]
-            citation.update({key: row[key] for key in ("unmeasured", "outside_question") if row.get(key)})
+            citation.update({key: row[key] for key in ("unmeasured", "outside_question", "certification_failures") if row.get(key)})
             evidence.append(citation)
         entry = dict(id=identity, **{key: finding[key] for key in fields[:3]}, section_url=BOOK + route)
         menu.append(entry)
         packets[route] = dict(**common, **entry, **{key: finding[key] for key in fields[3:]}, evidence=evidence)
         analysis_policy = next((row for row in evidence if row["url"] == release_trace_tool.CITATION), None)
         if analysis_policy:
-            packets[route]["analyzer"] = {
-                "url": BOOK + release_trace_tool.TOOL_PATH,
-                "citation": analysis_policy["url"],
-                "use": "Run this first on a supplied trace. Its documentation carries the exact citation and held-out follow-up. Use full sources for a named audit question.",
-            }
+            packets[route]["analyzer"] = analyzer
     if not menu:
         raise ValueError("Project mining requires a nonempty set of findings")
     scope_url = BOOK + PROJECT_MINING_SCOPE
@@ -696,8 +692,9 @@ def publish(site, files, commit, read):
         topics[name] = path
         files.write(site / path, serialize(dict(source_commit=commit, snapshot_id=manifest["snapshot_id"],
                                                reading=TOPIC_READING, records=rows)))
+    _, analyzer = release_trace_tool.artifact(lambda path: read(path.as_posix()), commit)
     for path, packet in project_mining(json.loads(read(PROJECT_FINDINGS)),
-                                      {row["id"]: row for row in enriched}, commit, manifest["snapshot_id"]).items():
+                                      {row["id"]: row for row in enriched}, commit, manifest["snapshot_id"], analyzer).items():
         files.write(site / path, serialize(packet))
     index = dict(schema_version="asi-stack.agent-index.v1", book_url=BOOK, source_commit=commit,
                  snapshot_id=manifest["snapshot_id"], project_mining=PROJECT_MINING,
@@ -722,7 +719,7 @@ def publish(site, files, commit, read):
 > Corben Sorenson’s living technical book on governed AI systems and the evidence behind its comparisons.
 
 - [Mine this for your project](agent/project-mining.json). Cite a finding's linked evidence and open compact sections for missing detail. If nothing fits, use the [citable coverage and follow-up](agent/project-mining/no-fit.json).
-- [Run the release trace analyzer](products/evidence-registry/release-trace.py) when a brief supplies paired trace data. The executable contains its [exact citation and follow-up](products/evidence-registry/study-matched-release.html#compare-your-release-trace). Open the replay or protocol for a specific audit.
+- [Run the release trace analyzer](products/evidence-registry/release-trace.py) with a separate scheduler and commit ledger. Trace-only placement stays unresolved. The executable contains its [exact citation and follow-up](products/evidence-registry/study-matched-release.html#compare-your-release-trace). Open the replay or protocol for a specific audit.
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
 - [Find SyGuS work counters and the selector theorem](agent/topics/cost-accounting.json). Open the exact export for each question. Cite the selector export's pinned `declaration.url` for the theorem.

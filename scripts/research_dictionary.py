@@ -43,7 +43,15 @@ def link_evidence(graph):
         term, relation, target = row["term"], row["relation"], row["target"]
         if not graph.nodes[term].get("dictionary_url") or graph.nodes[target]["kind"] not in allowed[relation]:
             raise ValueError(f"Invalid dictionary evidence link at {position}")
-        graph.edge(term, relation, target, EVIDENCE_LINKS, f"/{position}", evidence_effect="none")
+        metadata = {key: row[key] for key in ("context", "measurement") if key in row}
+        if relation == "measured_in":
+            contrast = metadata.get("measurement", {})
+            if (set(contrast) != {"intervention", "comparator", "quantity"}
+                    or any(not isinstance(value, str) or not value.strip() for value in contrast.values())):
+                raise ValueError(f"Measurement link needs the exact contrast at {position}")
+        elif "measurement" in metadata:
+            raise ValueError(f"Descriptive dictionary link carries a measured contrast at {position}")
+        graph.edge(term, relation, target, EVIDENCE_LINKS, f"/{position}", evidence_effect="none", **metadata)
 
 
 def shell(title, intro, body, *, rendered_index=False):
@@ -74,7 +82,9 @@ def dictionary_files(graph):
             owners[edge["from"]].append(edge["to"])
         if edge["predicate"] in EVIDENCE_LABELS:
             examples[edge["from"]].append(dict(id=edge["to"], role=edge["predicate"], url=nodes[edge["to"]]["url"],
-                                                title=nodes[edge["to"]]["title"]))
+                                                title=nodes[edge["to"]]["title"],
+                                                **{key: edge["qualifiers"][key] for key in ("context", "measurement")
+                                                   if key in edge["qualifiers"]}))
     rows = []
     for node in nodes.values():
         if not node.get("dictionary_url"):
@@ -92,7 +102,15 @@ def dictionary_files(graph):
             links.append(f'<a href="../../../{nodes[owner]["url"]}">{escape(nodes[owner]["title"])}</a>')
         links.append(f'<a href="../../../terminology/concordance.html#uses-{escape(row["id"].partition(":")[2])}">Find passages using this term</a>')
         for example in row["evidence"]:
-            links.append(f'<a href="../../../{escape(example["url"])}">{EVIDENCE_LABELS[example["role"]]} · {escape(example["title"])}</a>')
+            label = f'{EVIDENCE_LABELS[example["role"]]} · {escape(example["title"])}'
+            link = f'<a href="../../../{escape(example["url"])}">{label}</a>'
+            if example.get("context"):
+                link += f' ({escape(example["context"])})'
+            if contrast := example.get("measurement"):
+                link += " (" + escape(
+                    f'{contrast["intervention"]} versus {contrast["comparator"]}. Measured {contrast["quantity"]}.'
+                ) + ")"
+            links.append(link)
         aliases = ', '.join(map(escape,row['aliases']))
         fragment = escape(row["url"].split("#")[1])
         letter = row['term'][0].upper()

@@ -21,6 +21,8 @@ from generated_directory import install as install_directory, ordinary, relative
 from projection_files import ProjectionFiles
 import research_bibliographies as bibliography
 import release_trace_tool
+import release_crossover_sensitivity
+import scifact_certification
 import research_studies as research
 from research_case_rows import ARM_LABELS, anchor as research_anchor, export_csv, publication_measurements, rows_for, study_arm_label
 
@@ -160,6 +162,11 @@ class ProductInputs:
         self.capture(ROOT / "products/worked_source_locators.json")
         self.capture(ROOT / "scripts/research_bibliographies.py")
         self.capture(ROOT / research.RECORDS)
+        for name in (release_trace_tool.EXTENSION, "scripts/release_trace_tool.py",
+                     "scripts/release_crossover_sensitivity.py", "scripts/scifact_certification.py"):
+            self.capture(ROOT / name)
+        for name in ("release-trace-example.jsonl", "release-trace-example-ledger.json"):
+            self.capture(ROOT / "experiments/matched_publication_boundary/provenance" / name)
         self.capture(ROOT / "assets/study-case-browser.js")
         self.research_manifest = self.json(ROOT / research.RECORDS)
         for name in sorted(research.input_paths(self.research_manifest)):
@@ -714,7 +721,7 @@ def study_outcomes(format_id: str, result: dict) -> str:
                            "Median to verification (µs)"], "".join(cells))
     if format_id == "three_papers":
         rows = "".join(f'<tr><th>{study_arm_label(k)}</th>'+ "".join(f'<td>{v[m]:,}</td>' for m in ("justified","unsupported","held","readings","tokens"))+"</tr>" for k,v in result["totals"].items())
-        return study_table("213 paired claims", ["Policy","Justified","Unsupported","Held","Model readings","Input tokens"],rows)
+        return study_table("213 paired claims", ["Policy","Justified","Failed certification","Held","Model readings","Input tokens"],rows)
     if format_id == "fresh_retrieval":
         rows = []
         for name, row in result["arms"].items():
@@ -855,11 +862,22 @@ def release_sharing_section(row: dict, result: dict) -> str:
     )
 
 
-def release_crossover_sections(row: dict, result: dict) -> str:
+def release_crossover_sections(row: dict, result: dict, metadata: dict, sensitivity: dict) -> str:
     strata = result["strata"]
     timings = strata["08-isolated-simultaneous-stable"]["arms"]
     stale = strata["16-isolated-spread-update"]["arms"]
     source = f'{research.REPO}/blob/{row["source_commit"]}/{Path(row["protocol"]).parent.as_posix()}'
+    margin_rows = "".join(
+        f'<tr><th scope="row">{margin} ms</th>' +
+        "".join(f'<td>{counts.get(key, 0)}</td>' for key in ("direct", "gateway", "unresolved")) + "</tr>"
+        for margin, counts in sensitivity["margin_counts"].items()
+    )
+    strata_rows = "".join(
+        f'<tr><th scope="row">{escape(name)}</th><td>{v["gateway_minus_direct_p95_ms"]:+.3f}</td>'
+        f'<td>{v["eligible_without_latency"]}</td><td>{v["minimum_margin_ms"] if v["minimum_margin_ms"] is not None else "—"}</td>'
+        f'<td>{escape(", ".join(f"{k} → {d}" for k, d in v["changed_after_omission"].items()) or "None")}</td></tr>'
+        for name, v in sensitivity["strata"].items()
+    )
     return (
         '<section id="release-crossover-decision"><h4>When a measured gateway earns its hop</h4>'
         f'<p>{escape(row["summary"])}</p>'
@@ -877,23 +895,33 @@ def release_crossover_sections(row: dict, result: dict) -> str:
         'A gateway reduces traffic with sixteen isolated callers. Direct traffic stays flat with one shared cache.">'
         '<figcaption>Stable simultaneous bursts. The two gateway traces show separate matched trials. '
         'Traffic is per burst and p95 includes all attempts in each stratum.</figcaption></figure>'
-        f'<section id="{release_trace_tool.ANCHOR}"><h4>Compare release observers on your own trace</h4>'
+        '<section id="release-crossover-sensitivity"><h4>Which decisions change with the latency allowance?</h4>'
+        '<p>Exploratory recalculation on the same observations. The 3 ms row is the prespecified result. '
+        'Omissions drop one complete lineage across both arms and retain the 3 ms margin. A dash marks a stratum '
+        'where no margin can satisfy the other gates. These checks do not estimate sampling uncertainty.</p>'
+        + study_table("Placement at each p95 allowance", ["Allowance", "Direct", "Gateway", "Unresolved"], margin_rows)
+        + '<details><summary>Per-stratum breakpoints and lineage omissions</summary>'
+        + study_table("Observed p95 differences and decision thresholds",
+                      ["Stratum", "Gateway minus direct p95 (ms)", "Eligible with latency gate lifted",
+                       "Minimum allowance (ms)", "Changed after omission"], strata_rows)
+        + '</details><p><a href="release-crossover-sensitivity.json" download>Download the sensitivity results</a>.</p></section>'
+        + f'<section id="{release_trace_tool.ANCHOR}"><h4>Compare release observers on your own trace</h4>'
         f'<p><a href="{release_trace_tool.FILENAME}" download>Download the executable analyzer</a>. '
         'The script includes this exact citation, the decision rule and the first deployment test. '
         'Use it on a JSON Lines trace with Python 3.11 or later.</p>'
-        '<pre><code>python3 release-trace.py your-trace.jsonl</code></pre>'
-        + release_trace_tool.policy_html()
+        '<pre><code>python3 release-trace.py your-trace.jsonl --ledger ledger.json</code></pre>'
+        + release_trace_tool.policy_html(metadata)
         + '<p>For a reproduction or a deeper source audit, download the '
         '<a href="release-crossover-replay.zip" download>full study and trace kit</a>. '
         'It includes the pinned protocol, example, frozen input, raw HTTP traces and replay.</p>'
-        '<p>The example admits the gateway for stable isolated callers. Missing inner-hop telemetry and a stale release '
-        'each leave placement unresolved in their respective strata. '
-        f'<a href="{source}/trace-guide.md">Trace field guide</a> · '
-        f'<a href="{source}/example.jsonl">Example input</a> · <a href="{source}/example-analysis.json">Expected example output</a>.</p></section>'
+        '<p>Try the synthetic example with its separate training ledger. Stable isolated callers qualify for gateway. '
+        'Missing inner-hop telemetry and a stale release leave their strata unresolved. '
+        '<a href="release-trace-example.jsonl" download>Example trace</a> · '
+        '<a href="release-trace-example-ledger.json" download>Example roster and commit ledger</a>.</p></section>'
     )
 
 
-def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: str = "", case_details=None) -> str:
+def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: str = "", case_details=None, supplement=None) -> str:
     source = f'{research.REPO}/blob/{row["source_commit"]}'
     artifacts = [("Raw paired result", row["result"]), ("Pinned protocol", row["protocol"]), *(
         (Path(target).name, target) for target in row["inputs"] if target != row["protocol"]
@@ -927,7 +955,20 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
     if row["format"] == "multicaller_publication":
         sharing = release_sharing_section(row, result)
     if row["format"] == "release_crossover":
-        sharing = release_crossover_sections(row, result)
+        sharing = release_crossover_sections(row, result, *supplement)
+    if row["format"] == "three_papers":
+        labels = supplement["categories"]
+        diagnostics = "".join(
+            f'<tr><th scope="row">{escape(label)}</th><td>{supplement["totals"]["first"][reason]}</td>'
+            f'<td>{supplement["totals"]["three"][reason]}</td></tr>' for reason, label in labels.items()
+        )
+        sharing = (
+            '<section id="citation-certification-failures"><h4>Why a release failed citation certification</h4>'
+            '<p>The original endpoint counts every non-held release that fails the strict citation rule. '
+            'An unjudged paper cannot earn credit. Whether that paper supports the claim is undetermined.</p>'
+            + study_table("Diagnostic partition of the original failures", ["Reason", "First paper", "Choose among three"], diagnostics)
+            + '<p><a href="scifact-certification-failures.json" download>Download the reason for each release</a>.</p></section>'
+        )
     return (
         f'<section id="{fragment}"><h3>{escape(row["title"])} <a href="#{fragment}" aria-label="Link to this run">#</a></h3>'
         f'{follows}<p>{escape(row["method"])}</p><h4>Result</h4><p>{escape(row["summary"])}</p>'
@@ -1138,6 +1179,14 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
         return inputs.data[ROOT / name] if inputs else (ROOT / name).read_bytes()
 
     manifest = inputs.research_manifest if inputs else json.loads(read(research.RECORDS))
+    analyzer, analyzer_metadata = release_trace_tool.artifact(read, status["source_commit"])
+    for name in ("release-trace-example.jsonl", "release-trace-example-ledger.json"):
+        target = product_dir / name
+        body = read(Path("experiments/matched_publication_boundary/provenance") / name)
+        if payload is None:
+            target.write_bytes(body)
+        else:
+            payload.write(target, body)
     build_atlas_estimator(product_dir, read, payload)
     build_inference_judgment(product_dir, status["source_commit"], read, payload)
     build_dory_serving(product_dir, read, payload)
@@ -1225,8 +1274,6 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
             continue
         members = {name: read(Path(name)) for name in (run["protocol"], run["result"], *run["inputs"])}
         if run["format"] == "release_crossover":
-            source = Path(run["protocol"]).with_name("analyze.py").as_posix()
-            analyzer = release_trace_tool.analyzable_script(members[source])
             target = product_dir / release_trace_tool.FILENAME
             if payload is None:
                 target.write_bytes(analyzer)
@@ -1285,11 +1332,24 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
             else:
                 payload.write(csv_path, export)
             details = None
+            supplement = None
+            if row["format"] == "release_crossover":
+                sensitivity = release_crossover_sensitivity.replay(lambda name: read(Path(name)), result, analyzer)
+                write_json(product_dir / "release-crossover-sensitivity.json", sensitivity, payload)
+                supplement = (analyzer_metadata, sensitivity)
+            if row["format"] == "three_papers":
+                supplement = scifact_certification.certification_failures(
+                    result, json.loads(read(Path(scifact_certification.OBSERVATIONS))))
+                write_json(product_dir / "scifact-certification-failures.json",
+                           dict(evidence_revision=row["source_commit"], result_sha256=row["result_sha256"], **supplement), payload)
+                details = {case["id"]: "".join(
+                    f'<p>{escape(study_arm_label(arm))} · {escape(supplement["categories"][reason])}</p>'
+                    for arm, reason in supplement["cases"].get(case["id"], {}).items()) for case in cases}
             if row["format"] == "fresh_retrieval":
                 audited = {str(c["id"]): c for c in ceiling["cases"]}
                 details = {str(c["id"]): scientific_source_detail(c, case_sources[str(c["id"])], audited[str(c["id"])])
                            for c in result["cases"]}
-            sections.append(render_run(study, row, result, cases, replay_links.get(row["id"], ""), details))
+            sections.append(render_run(study, row, result, cases, replay_links.get(row["id"], ""), details, supplement))
             label = " · featured" if row["id"] == study["featured_run"] else ""
             run_index.append(f'<li><a href="#{research_anchor(row["id"])}">{escape(row["title"])}</a>{label}</li>')
         links = f'<p><a href="bibliographies/index.html#study-{study["id"]}">Export this study bibliography</a></p>'

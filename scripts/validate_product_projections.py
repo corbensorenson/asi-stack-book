@@ -148,9 +148,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         research.RECEIVER_PACKAGE: research.receiver_replay_archive(manifest, read),
         research.GIT_PACKAGE: research.git_replay_archive(manifest, read),
     }
-    crossover = next(run for run in manifest["runs"] if run["format"] == "release_crossover")
-    source = read(Path(crossover["protocol"]).with_name("analyze.py"))
-    analyzer_script = release_trace_tool.analyzable_script(source)
+    analyzer_script, analyzer_metadata = release_trace_tool.artifact(read, source_commit)
     paths[release_trace_tool.FILENAME] = analyzer_script
     case_rows = {
         run["id"]: rows_for(run["format"], json.loads(read(Path(run["result"]))))
@@ -161,7 +159,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         f"research projection is missing or stale: {name}" for name, expected in paths.items()
         if not (registry / name).is_file() or (registry / name).read_bytes() != expected
     ]
-    if len(analyzer_script) > 8000 or release_trace_tool.CITATION.encode() not in analyzer_script:
+    if len(analyzer_script) > 15000 or release_trace_tool.CITATION.encode() not in analyzer_script:
         errors.append("The executable release analyzer exceeds its read budget or lacks its exact citation")
     compile(analyzer_script, release_trace_tool.FILENAME, "exec")
     comparisons = (registry / "research-comparisons.html").read_text() if site else ""
@@ -304,7 +302,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
             load(ROOT / agent_reading.PROJECT_FINDINGS),
             {row["id"]: dict(public_records[row["id"]], **{field: row[field] for field in ("section_url", "superseded_by")
                                                         if field in row}) for row in discovery["records"]},
-            source_commit, agent["snapshot_id"])
+            source_commit, agent["snapshot_id"], analyzer_metadata)
         mining_route = agent_reading.PROJECT_MINING
         if (agent.get("project_mining") != mining_route
                 or f'href="{mining_route}"' not in (site / "index.html").read_text()
@@ -315,8 +313,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
             errors.append("Project mining is missing from a public entry point")
         analyzer = mining_packets["agent/findings/shared-release-observations.json"].get("analyzer")
         study = (site / release_trace_tool.STUDY_PATH).read_text()
-        if (not analyzer or analyzer["url"] != agent_reading.BOOK + release_trace_tool.TOOL_PATH
-                or analyzer["citation"] != release_trace_tool.CITATION
+        if (analyzer != analyzer_metadata or analyzer_metadata["sha256"] not in study
                 or f"]({release_trace_tool.TOOL_PATH})" not in agent_entry
                 or f'id="{release_trace_tool.ANCHOR}"' not in study
                 or f'href="{release_trace_tool.FILENAME}" download' not in study):

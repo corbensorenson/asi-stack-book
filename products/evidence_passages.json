@@ -682,11 +682,21 @@
     ]
   },
   {
+    "id": "release-crossover-sensitivity",
+    "title": "Which release placements depend on the latency allowance?",
+    "url": "products/evidence-registry/study-matched-release.html#release-crossover-sensitivity",
+    "summary": "At 0 ms, direct qualified in 10 strata and gateway in 2. At the original 3 ms, direct qualified in 10 and gateway in 8. At 5 ms, direct qualified in 10 and gateway in 9. Omitting one lineage at 3 ms changed one stable eight-caller isolated-cache cell from unresolved to gateway.",
+    "limit": "Exploratory recalculation of the original eight repeated synthetic lineages. Margin and omission results describe decision sensitivity on these data.",
+    "measurement": "Exploratory sensitivity analysis",
+    "aliases": ["release observer p95 margin", "gateway break-even latency", "lineage omission", "p95 sensitivity"],
+    "links": [{"predicate": "examines_run", "target": "study_run:release-crossover"}]
+  },
+  {
     "id": "compare-your-release-trace",
     "title": "Compare release observers on your own trace",
     "url": "products/evidence-registry/study-matched-release.html#compare-your-release-trace",
-    "summary": "Run the downloadable analyzer and cite this policy. Reserve untouched release lineages before tuning. Compare direct coalescing at matched access with gateway placement and apply paired closure, safety, both-hop HTTP work, and queue-inclusive p95 gates separately in every frozen workload stratum.",
-    "limit": "The analyzer uses a prespecified 3 ms latency allowance and paired closure and work gates. Recover authority history before scoring correctness. The bundled input is synthetic.",
+    "summary": "Run the downloadable analyzer with the scheduler and commit ledger and cite this policy. Reserve untouched release lineages before tuning. Compare direct coalescing at matched access with gateway placement and apply paired closure, safety, both-hop HTTP work, and queue-inclusive p95 gates separately in every frozen workload stratum.",
+    "limit": "The analyzer uses a prespecified 3 ms latency allowance and paired closure and work gates. Supply a separate scheduler roster and authoritative commit timeline. Trace-only input yields a descriptive choice and leaves placement unresolved. Ledger checking depends on source integrity.",
     "measurement": "Design rationale",
     "aliases": [
       "bring your own trace",
@@ -723,10 +733,10 @@
   },
   {
     "id": "loop-serving-cost",
-    "title": "Last-loop KV caching and measured request time",
+    "title": "Per-loop caching with speculative decoding in Dory Table 7",
     "url": "chapters/fast-generation-architectures.html#loop-kv-serving",
     "aliases": [
-      "last-loop KV caching",
+      "four-token drafting",
       "per-loop KV",
       "Dory Table 7"
     ],
