@@ -7,6 +7,14 @@ STUDY_PATH = "products/evidence-registry/study-citation-retrieval.html"
 ANCHOR = "citation-certification-failures"
 EXPORT = "agent/passages/" + STUDY_PATH.removesuffix(".html") + "/anchors/" + ANCHOR + ".json"
 RECORD = "evidence_passage:scifact-certification-failures"
+FOLLOW_UP = (
+    "Freeze a fresh paired claim cohort, the release thresholds and the resource cap before opening outcomes. "
+    "Independently adjudicate both arms’ selected papers and cited passages, including unjudged papers. "
+    "The study’s gate required the lower endpoint of the paired interval to exceed zero extra justified releases "
+    "per 100 claims and at most zero additional failed certifications. "
+    "Use the project’s prespecified cutoffs for a new decision, including its cap on all model readings, "
+    "tokens or reviewer work. Keep the first-paper reference if a required gate fails."
+)
 CATEGORIES = {
     "unjudged_paper": "Selected paper has no annotation",
     "pooled_agreement": "Verdict agrees with pooled annotation",

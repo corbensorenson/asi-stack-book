@@ -865,7 +865,8 @@ def release_sharing_section(row: dict, result: dict) -> str:
 def compact_research_links() -> str:
     return (
         f'<p><a href="../../{release_trace_tool.POLICY_EXPORT}">Release trace policy (JSON)</a> · '
-        f'<a href="../../{scifact_certification.EXPORT}">SciFact citation diagnostics (JSON)</a></p>'
+        f'<a href="../../{scifact_certification.EXPORT}">SciFact citation diagnostics (JSON)</a> · '
+        f'<a href="../../{research.DORY_POLICY_EXPORT}">Dory serving-depth policy (JSON)</a></p>'
     )
 
 
@@ -981,6 +982,7 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
             f'<section id="{scifact_certification.ANCHOR}"><h4>Why a release failed citation certification</h4>'
             '<p>The original endpoint counts every non-held release that fails the strict citation rule. '
             'An unjudged paper cannot earn credit. Whether that paper supports the claim is undetermined.</p>'
+            + f'<p><strong>Plan the next comparison.</strong> {escape(scifact_certification.FOLLOW_UP)}</p>'
             + study_table("Diagnostic partition of the original failures", ["Reason", "First paper", "Choose among three"], diagnostics)
             + ('<p><a href="../../reader/first-lesson.html#wide-citation-search">Try the Reader exercise</a> · '
                '<a href="#run-three-paper-selection">Full comparison and replay</a> · '
@@ -1174,6 +1176,9 @@ def build_dory_serving(product_dir: Path, read, payload: ProductPayload | None) 
         '<p>For this proposed serving policy, set the workload’s accepted quality, queue-inclusive p95 and peak-memory gates before comparing depths. '
         'Choose the shallowest measured depth passing all three. If depths two and four qualify, choose two for this policy and report costs separately. '
         'If no depth qualifies, hold or test another route against the same requirements.</p>'
+        f'<p>{escape(research.DORY_CITATION_USE)} '
+        '<a href="#eligible-depth-policy">Cite the selection policy</a> · '
+        f'<a href="../../{research.DORY_OBSERVATIONS}">Cite the local measurement</a>.</p>'
         '<p>Hold serving conditions fixed for a depth comparison. This rule describes a choice under the stated objective. '
         'The local measurements above describe one checkpoint and host. '
         '<a href="../../reader/first-lesson.html#local-serving-depth">Try the Reader exercise</a> · '

@@ -347,6 +347,28 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 for field in ("comparison", "certification_failures", "result_sha256", "disposition"):
                     if diagnostics.get(field) != record[field]:
                         errors.append("Compact SciFact diagnostics differ from retained run: " + field)
+                if scifact_certification.FOLLOW_UP not in packet["text"]:
+                    errors.append("Compact SciFact diagnostics omit the prespecified comparison thresholds")
+        dory_roles = dict(selection=agent_reading.BOOK + research.DORY_POLICY,
+                          observations=agent_reading.BOOK + research.DORY_OBSERVATIONS)
+        dory_policy = load(site / research.DORY_POLICY_EXPORT)
+        dory_observations = load(site / research.DORY_OBSERVATIONS_EXPORT)
+        if (f'href="{research.DORY_POLICY_EXPORT}"' not in homepage
+                or f"]({research.DORY_POLICY_EXPORT})" not in agent_entry):
+            errors.append("Homepage or agent entry omits the compact Dory selection policy")
+        for role, route, packet in (
+            ("selection", research.DORY_POLICY_EXPORT, dory_policy),
+            ("observations", research.DORY_OBSERVATIONS_EXPORT, dory_observations),
+        ):
+            if (packet["source_commit"] != source_commit or packet["url"] != dory_roles[role]
+                    or packet.get("citation_roles") != dory_roles
+                    or (site / route).stat().st_size > agent_reading.COMPACT_READ_BYTES):
+                errors.append("Dory passage has stale provenance, incorrect citation roles or oversized payload: " + route)
+        if (dory_policy.get("fixed_checkpoint") != research.dory_policy_observations(
+                load(ROOT / research.DORY_STUDY / "results.json"))
+                or dory_observations["reading"].get("selection_section_url")
+                != agent_reading.BOOK + research.DORY_POLICY_EXPORT):
+            errors.append("Dory passage omits the audited observation rows or the exact selection route")
         history = load(site / release_trace_tool.RESULT_EXPORT)
         historical_page = site / release_trace_tool.RESULT_PAGE
         policy = load(site / release_trace_tool.POLICY_EXPORT)
@@ -456,7 +478,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                         or not cited.path.endswith("/" + path) or unquote(cited.fragment) != fragment):
                     errors.append("Discovery export does not cite the exact rendered passage: " + destination["url"])
                 reading = passage.get("reading", {})
-                if (any(reading.get(k) != value for k, value in agent_reading.READING.items())
+                if (any(reading.get(k) != value for k, value in agent_reading.passage_reading(passage["url"]).items())
                         or any(urlsplit(url).path.endswith(".zip") for url in passage["links"])):
                     errors.append("Passage lacks compact reading guidance or exposes a replay link: " + destination["url"])
                 if destination is row:
@@ -611,7 +633,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 compact = load(site / unquote(default.removeprefix(agent_reading.BOOK)))
                 if (passage["source_commit"] != source_commit or passage["url"] != chapter_url + "#" + row["anchor"]
                         or compact["source_commit"] != source_commit or compact["url"] != passage["url"]
-                        or compact.get("reading") != agent_reading.READING
+                        or compact.get("reading") != agent_reading.passage_reading(passage["url"])
                         or ("/compact/" in default and not compact.get("subsections"))):
                     errors.append("Agent section export has an incorrect citation: " + row["file"])
         if headings or sections["source_commit"] != source_commit:

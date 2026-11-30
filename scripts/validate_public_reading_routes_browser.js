@@ -82,6 +82,7 @@ async function checkCompactResearchLinks(context) {
     for (const [label, destination, anchor] of [
       ["Compare release observers on your own trace", "compare-your-release-trace.json", "compare-your-release-trace"],
       ["Why SciFact releases fail citation certification", "citation-certification-failures.json", "citation-certification-failures"],
+      ["Choose a Dory serving depth", "eligible-depth-policy.json", "eligible-depth-policy"],
     ]) {
       await page.goto(root);
       const link = page.getByRole("link", {name: label, exact: true});
@@ -96,10 +97,15 @@ async function checkCompactResearchLinks(context) {
       if (anchor === "compare-your-release-trace") {
         assert.equal(payload.analyzer.citation, payload.url);
         assert(payload.analyzer.url.endsWith("/release-trace.py"));
-      } else {
+      } else if (anchor === "citation-certification-failures") {
         const deciding = payload.evidence.find(row => row.id === "evidence_passage:scifact-certification-failures");
         assert.equal(deciding.certification_failures.totals.three.unjudged_paper, 57);
         assert.equal(deciding.comparison.totals.three.unsupported, 81);
+        assert(payload.text.includes("at most zero additional failed certifications"));
+      } else {
+        assert.equal(payload.citation_roles.selection, payload.url);
+        assert(payload.citation_roles.observations.endsWith("#fixed-checkpoint-depth-measurement"));
+        assert.equal(payload.fixed_checkpoint.rows.length, 6);
       }
     }
   } finally {

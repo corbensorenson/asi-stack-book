@@ -96,8 +96,8 @@
     "fits": "An evidence agent can read more papers per claim and unsupported releases have a cost.",
     "skip_if": "The task is exploratory literature collection with no automatic verdict or citation requirement.",
     "baseline": "A strong single-paper selector at the same claim universe, abstention rule and quality floor.",
-    "first_test": "Freeze a held-out claim cohort and a justified-release rule. Compare one versus more papers on supported and unsupported releases, holds and reading cost. Keep wider reading only if it adds valid releases within the permitted error budget.",
-    "evidence": ["study_run:three-paper-selection"]
+    "first_test": "Freeze a paired holdout and numeric gain, failed-certification and work thresholds before opening outcomes. Adjudicate selected papers and passages independently. Use the diagnostics for the measured result and the study’s example gate. Keep the first-paper reference when a required threshold fails.",
+    "evidence": ["evidence_passage:scifact-certification-failures"]
   },
   {
     "id": "stable-evidence-ids",

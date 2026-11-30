@@ -52,7 +52,25 @@ ATLAS_EXAMPLE = Path("experiments/atlas_public_estimator")
 ATLAS_EXAMPLE_FILES = ("README.md", "estimate.py", "worlds.json", "result.json")
 DORY_STUDY = Path("experiments/dory_serving_depth")
 DORY_STUDY_FILES = ("protocol.md", "run.py", "audit.py", "results.json")
+DORY_POLICY = "products/evidence-registry/dory-serving-depth.html#eligible-depth-policy"
+DORY_POLICY_EXPORT = "agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json"
+DORY_OBSERVATIONS = "chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement"
+DORY_OBSERVATIONS_EXPORT = "agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json"
+DORY_CITATION_USE = "Cite the selection policy for a depth choice. Cite the observation passage for measured numbers."
+DORY_COLUMNS = ("workload", "depth", "accepted", "attempted", "p95_seconds", "peak_reserved_kv_mib", "seconds_per_accepted")
 INFERENCE_STUDY = Path("experiments/knowledge_graph_navigation/agent-regression/research-inference-2026-11-29")
+
+
+def dory_policy_observations(result: dict) -> dict:
+    return {
+        "columns": list(DORY_COLUMNS),
+        "rows": [[row[key] for key in DORY_COLUMNS] for row in result["summary"]],
+        "scope": (
+            "Authored exact-answer cases on one quantized checkpoint and a warmed batch-one Apple M1 Metal slot. "
+            "Greedy answers and textual reasoning off. Request time includes loopback and excludes startup. "
+            "KV allocation is reserved at 4,096 tokens. Measure queue-inclusive p95 and peak memory on target traffic."
+        ),
+    }
 
 
 REPORT_TEMPLATE = Path("docs/reviews/verifier_reproduction_report.md")
