@@ -926,11 +926,10 @@ def release_crossover_sections(row: dict, result: dict, metadata: dict, sensitiv
         'Use it on a JSON Lines trace with Python 3.11 or later.</p>'
         '<pre><code>python3 release-trace.py your-trace.jsonl --ledger ledger.json</code></pre>'
         + release_trace_tool.policy_html(metadata)
-        + '<p>For a reproduction or a deeper source audit, download the '
+        + '<p data-agent-verification>For a reproduction or a deeper source audit, download the '
         '<a href="release-crossover-replay.zip" download>full study and trace kit</a>. '
         'It includes the pinned protocol, example, frozen input, raw HTTP traces and replay.</p>'
-        '<p>Try the synthetic example with its separate training ledger. Stable isolated callers qualify for gateway. '
-        'Missing inner-hop telemetry and a stale release leave their strata unresolved. '
+        '<p>Example files and Reader exercise. '
         '<a href="../../reader/first-lesson.html#release-placement">Try the Reader exercise</a> · '
         '<a href="release-trace-example.jsonl" download>Example trace</a> · '
         '<a href="release-trace-example-ledger.json" download>Example roster and commit ledger</a>.</p></section>'
