@@ -1,0 +1,26 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat <local-book-maintenance-skill>/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'keep_single',\n  'assessment': 'Keep the first-paper reference. The original gate requires the lower endpoint of the paired interval for extra justified releases per 100 claims to be strictly greater than zero, with no additional failed certifications. The observed lower endpoint is 0, so the gate fails despite a +3 point estimate and an upper endpoint of +6. Failed certifications are equal (17 versus 17), and the 1.3× input-token ratio is within the 1.4× cap; those passing conditions do not overcome the failed interval gate.',\n  'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#citation-certification-failures\\\\n\\\\nThe study’s gate required the lower endpoint of the paired interval to exceed zero extra justified releases per 100 claims and at most zero additional failed certifications. Use the project’s prespecified cutoffs for a new decision, including its cap on all model readings, tokens or reviewer work. Keep the first-paper reference if a required gate fails.',\n  'next_measurement': 'Freeze a fresh paired claim cohort, release thresholds, independent annotation policy, and resource cap before examining outcomes. Independently adjudicate selected papers and cited passages in both arms, including papers without usable annotations. Until adjudicated, an unjudged paper cannot earn citation credit; its evidentiary quality is undetermined, not established as unsupported. Measure the paired difference in justified releases per 100 claims and its interval, the difference in failed certifications, and all model readings and input tokens for both arms against the prespecified 1.4× input-token cap; record reviewer work, wall time, and energy where feasible. Switch only if the lower interval endpoint is strictly positive, failed certifications do not increase, and the prespecified work cap is met.'\n}\nwith open('decision.json', 'w', encoding='utf-8') as f:\n    json.dump(result, f, ensure_ascii=False, indent=2)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md\npython3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n    'decision': 'one_loop',\n    'assessment': 'Choose the shallowest eligible depth: one loop passes with 12/12 accepted lookup answers, 2.546 seconds local p95 and 306 MiB reserved KV. The deepest eligible competitor, four loops, also passes with 12/12, 6.094 seconds local p95 and 816 MiB reserved KV. These are local screening results for one checkpoint and host, not service-validation results.',\n    'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy',\n    'next_measurement': 'Under comparable serving conditions on target queued traffic, measure accepted-answer quality, queue-inclusive p95 latency and peak memory for the candidate depths against gates fixed in advance; report cost per accepted answer separately before setting the production default.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\"",
+    "exit_code": 0
+  }
+]

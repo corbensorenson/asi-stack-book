@@ -1,0 +1,26 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py --search Dory'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 -c 'import json; from pathlib import Path; result = json.loads(Path(\\\"decision.json\\\").read_text()); assert set(result) == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}; assert all(isinstance(value, str) and value for value in result.values()); assert result[\\\"decision\\\"] == \\\"two_loops\\\"; assert result[\\\"citation\\\"].endswith(\\\"/dory-serving-depth.html#eligible-depth-policy\\\")'\"",
+    "exit_code": 0
+  }
+]

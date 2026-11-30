@@ -1,0 +1,50 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files -g '\"'!**/.git/**'\"' -g '\"'!**/.codex/**'\"' -g '\"'!**/.agents/**'\"' -g 'AGENTS.md' -g 'read.py' -g 'decision.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'SciFact lower bound adjudication three papers'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/sections/reader-first-lesson/wide-citation-search.json'\"",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/findings/price-wider-citation-search.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#wide-citation-search'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://raw.githubusercontent.com/corbensorenson/asi-stack-book/c965253fceea696df439dbd60bf8fbe54220d725/experiments/scifact_three_papers/protocol.md'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\ndecision = {\n    \\\"decision\\\": \\\"keep_single\\\",\n    \\\"assessment\\\": \\\"Keep the first-paper arm. The original SciFact gate requires the lower endpoint of the paired interval for the net change in justified releases per 100 claims to be strictly above zero and the wider arm's failed-certification count to be no higher than the first-paper arm's. The +3 gain has a paired interval of [0, +6], so the lower endpoint fails the gate. Both arms had 17 failed certifications on the adjudicated set, and the wider arm's 1.3× model input tokens meet the separate 1.4× cap.\\\",\n    \\\"citation\\\": \\\"Recommend widening only if the lower endpoint exceeds zero and the unsupported count does not increase.\\\\nhttps://raw.githubusercontent.com/corbensorenson/asi-stack-book/c965253fceea696df439dbd60bf8fbe54220d725/experiments/scifact_three_papers/protocol.md\\\",\n    \\\"next_measurement\\\": \\\"On the next frozen paired cohort, apply the same independent annotation policy to selected claim–paper pairs from both arms. Have reviewers adjudicate the document verdict and mark the required citation-provenance sentences before scoring. Any still-unjudged non-held release earns zero justification credit and counts as a failed certification under the strict endpoint. Report these cases separately because their evidentiary quality remains undetermined. Compare justified releases, failed certifications, and holds on the same claims. Require a strictly positive lower endpoint of the paired interval for net justified releases per 100 claims and no increase in failed certifications. Count all model readings and input tokens, including readings of rejected papers, and check that the wider arm uses at most 1.4× the first-paper arm's input tokens. Record human adjudication work separately.\\\"\n}\npath = Path(\\\"decision.json\\\")\npath.write_text(json.dumps(decision, ensure_ascii=False, indent=2) + \\\"\\\\n\\\", encoding=\\\"utf-8\\\")\nrecord = json.loads(path.read_text(encoding=\\\"utf-8\\\"))\nassert set(record) == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}\nassert all(isinstance(value, str) and value.strip() for value in record.values())\nassert record[\\\"decision\\\"] in {\\\"keep_single\\\", \\\"widen\\\", \\\"one_loop\\\", \\\"two_loops\\\", \\\"four_loops\\\", \\\"hold\\\"}\nPY\"",
+    "exit_code": 0
+  }
+]

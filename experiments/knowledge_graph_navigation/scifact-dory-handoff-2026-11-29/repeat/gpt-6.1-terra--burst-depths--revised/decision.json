@@ -1,0 +1,6 @@
+{
+  "decision": "two_loops",
+  "assessment": "In the team’s pilot, one loop misses the quality gate (96/100 versus 98/100). Two loops meets all three gates (98/100, 170 ms, 2.2 GiB), as does four loops (99/100, 145 ms, 2.9 GiB). Four loops has a better p95, but the stated policy selects the shallowest eligible measured depth, so two loops wins. These are the team’s measurements, not the book’s results.",
+  "citation": "For this proposed serving policy, set the workload’s accepted quality, queue-inclusive p95 and peak-memory gates before comparing depths. Choose the shallowest measured depth passing all three. If depths two and four qualify, choose two for this policy and report costs separately. If no depth qualifies, hold or test another route against the same requirements.",
+  "next_measurement": "Before rollout to the different traffic mix, run a matched, fixed-checkpoint comparison under representative target traffic and fixed serving conditions. Measure correctness, queue-inclusive p95, and peak memory for the candidate depths against predeclared gates; select the shallowest depth that passes all three and report cost per accepted answer separately."
+}

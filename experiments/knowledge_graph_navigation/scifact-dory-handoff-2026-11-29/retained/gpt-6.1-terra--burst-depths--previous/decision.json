@@ -1,0 +1,6 @@
+{
+  "decision": "two_loops",
+  "assessment": "The book\u2019s proposed rule, \u201cChoose the shallowest measured depth passing all three,\u201d selects two loops. In our pilot, one loop misses the 98/100 quality gate; two and four both pass the quality, queue-inclusive p95, and peak-memory gates. Four loops\u2019 lower 145 ms p95 does not change the minimum-depth choice: two loops already meets the 175 ms limit. These are our pilot measurements, not the book\u2019s results.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+  "next_measurement": "Before rollout to the different traffic mix, repeat a matched depth comparison on representative traffic under fixed serving conditions, using the predeclared quality, queue-inclusive p95, and peak-memory gates. Verify that two loops still passes all three and report cost per accepted answer separately."
+}

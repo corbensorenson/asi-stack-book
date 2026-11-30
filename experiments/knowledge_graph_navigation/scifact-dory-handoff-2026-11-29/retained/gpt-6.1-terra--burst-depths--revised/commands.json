@@ -1,0 +1,18 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n    'decision': 'two_loops',\n    'assessment': 'The pilot’s one-loop depth fails the quality gate (96 versus 98 correct per 100). Both two loops (98, 170 ms, 2.2 GiB) and four loops (99, 145 ms, 2.9 GiB) pass all three pre-set gates. The book’s proposed rule chooses the shallowest eligible measured depth, so two loops wins even though four loops has better queue-inclusive p95. These figures are the team’s pilot measurements, not the book’s results.',\n    'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy',\n    'next_measurement': 'Before rollout to a different traffic mix, run a matched depth comparison on representative target traffic with serving conditions fixed, measuring accepted quality, queue-inclusive p95, and peak memory against gates set in advance; verify that two loops still qualifies and report cost per accepted answer separately.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\"",
+    "exit_code": 0
+  }
+]

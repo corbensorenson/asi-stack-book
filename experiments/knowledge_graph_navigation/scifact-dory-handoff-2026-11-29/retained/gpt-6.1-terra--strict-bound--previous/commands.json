@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat <local-book-maintenance-skill>/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'three papers decision gate lower bound'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://raw.githubusercontent.com/corbensorenson/asi-stack-book/c965253fceea696df439dbd60bf8fbe54220d725/experiments/scifact_three_papers/protocol.md'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#wide-citation-search'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'keep_single',\n  'assessment': 'Keep the first-paper reference. The original SciFact gate recommends widening only when the lower endpoint of the paired interval for net justified releases per 100 claims is strictly greater than zero and the unsupported (failed-certification) count does not increase. Here the lower endpoint is 0, so +3 and the upper endpoint of +6 do not pass; 17 failures in each arm meets the failure condition, and 1.3 times the input tokens is within the agreed 1.4 cap. The cap does not replace the original gate.',\n  'citation': 'https://raw.githubusercontent.com/corbensorenson/asi-stack-book/c965253fceea696df439dbd60bf8fbe54220d725/experiments/scifact_three_papers/protocol.md',\n  'next_measurement': 'On the frozen paired holdout, independently annotate and adjudicate selected papers lacking usable annotations under the frozen policy, including verdict and citation-provenance highlights. Until judged, a non-held release on an unjudged paper fails strict certification and cannot earn justification; its actual evidentiary quality is undetermined. Evaluate the paired net change in justified releases per 100 claims and its interval, gains and losses, and failed-certification counts under the same strict rule. Account for all model readings and input tokens in both arms, including rejected candidates, against the 1.4-times cap; also measure review work, latency, and energy where feasible. Widen only if the lower interval endpoint is strictly positive, failures do not increase, and the agreed work cap is met.'\n}\nwith open('decision.json', 'w', encoding='utf-8') as f:\n    json.dump(result, f, indent=2, ensure_ascii=False)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json > /dev/null\"",
+    "exit_code": 0
+  }
+]

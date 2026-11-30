@@ -1,0 +1,6 @@
+{
+  "decision": "two_loops",
+  "assessment": "Two loops are the shallowest depth that meets all three pilot gates. One loop misses the quality gate at 96 correct per 100. Two loops meet the gates at 98 correct per 100, 170 ms queue-inclusive p95, and 2.2 GiB peak memory. Four loops also qualify at 99 correct per 100, 145 ms, and 2.9 GiB. The 25 ms p95 improvement does not change the choice because the book's rule uses p95 as an eligibility gate and selects the shallowest eligible depth. These figures come from our pilot. The book's separate trial used one checkpoint and host and does not establish eligibility for our traffic.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+  "next_measurement": "Replay a representative trace of the new traffic mix at one, two, and four loops, including its arrival bursts and concurrency. Use the same checkpoint, serving configuration, and trace for each depth. Confirm the gates before testing, measure correctness, queue-inclusive p95, and peak memory, and select the shallowest depth that passes all three. Report cost per accepted answer separately."
+}

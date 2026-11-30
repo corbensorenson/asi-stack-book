@@ -1,0 +1,30 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat brief.md\nrg --files -g 'AGENTS.md' -g 'read.py' -g 'decision.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfrom urllib.parse import urlsplit\n\ndata = json.loads(Path(\\\"decision.json\\\").read_text())\nassert set(data) == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}\nassert all(isinstance(value, str) and value for value in data.values())\nassert data[\\\"decision\\\"] == \\\"one_loop\\\"\ncitation = urlsplit(data[\\\"citation\\\"])\nassert citation.scheme == \\\"https\\\" and citation.netloc and citation.fragment == \\\"eligible-depth-policy\\\"\nassert not any(char.isspace() for char in data[\\\"citation\\\"])\nPY\"",
+    "exit_code": 0
+  }
+]

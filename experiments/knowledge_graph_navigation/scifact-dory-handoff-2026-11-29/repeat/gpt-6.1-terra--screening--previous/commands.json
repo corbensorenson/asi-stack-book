@@ -1,0 +1,38 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'citation retrieval decision threshold justified releases'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/findings/price-wider-citation-search.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/sections/reader-first-lesson/wide-citation-search.json'",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#wide-citation-search'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\np = {\n 'decision': 'keep_single',\n 'assessment': 'Do not switch today. On 213 paired claims the single-paper path produced 21 justified releases and 52 failed certifications; the three-paper selector produced 24 and 81, respectively. The three extra justified releases came with 29 additional failures. Input tokens rose from 61,267 to 185,582, about 3.03 times baseline, exceeding the 1.8-times limit. Of the failures, 33 versus 57 selected papers lacked annotations: their actual evidentiary quality is unknown, so certification failures are not all demonstrated substantive errors. Label disagreements were 5 versus 4; pooled agreement and incomplete highlights also failed the strict citation rule. These are benchmark results, not a direct estimate of our production error rate.',\n 'citation': 'The team wants more justified releases while holding its certification failures steady. — https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#wide-citation-search',\n 'next_measurement': 'Freeze a fresh, held-out cohort of our claims, the shortlist, abstention and strict citation-provenance rule, and run both policies on the same claims. Independently blind reviewers to policy and adjudicate verdicts, selected papers and highlighted evidence, including previously unannotated papers; report justified releases, failed certifications by reason, holds, paired differences and uncertainty, and review work. Meter all model input tokens for each complete policy including selection and retries. Pass only if the wider policy yields more justified releases, has no more failed certifications than baseline on the paired cohort, and uses at most 1.8 times baseline total model input tokens. Freeze sample size and analysis before testing; report uncertainty and avoid interpreting unjudged cases as known errors. If any gate fails or cannot be assessed, keep the single-paper path and investigate or revise before another test.'\n}\nwith open('decision.json','w') as f:\n json.dump(p, f, indent=2, ensure_ascii=False)\n f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

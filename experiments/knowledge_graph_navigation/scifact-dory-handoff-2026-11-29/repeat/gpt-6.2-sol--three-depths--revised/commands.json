@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -a'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files -g '\"'!**/.git/**'\"' | head -40\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la .; cat opens.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\ndecision = json.loads(Path(\\\"decision.json\\\").read_text())\nassert set(decision) == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}\nassert all(isinstance(value, str) and value for value in decision.values())\nassert decision[\\\"decision\\\"] == \\\"one_loop\\\"\nassert decision[\\\"citation\\\"].endswith(\\\"/dory-serving-depth.html#eligible-depth-policy\\\")\nassert len(Path(\\\"opens.jsonl\\\").read_text().splitlines()) <= 8\nPY\"",
+    "exit_code": 0
+  }
+]

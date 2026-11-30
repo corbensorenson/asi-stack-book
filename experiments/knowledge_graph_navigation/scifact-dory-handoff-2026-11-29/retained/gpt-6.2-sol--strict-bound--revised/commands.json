@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat <local-book-maintenance-skill>/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat brief.md; rg --files -g 'AGENTS.md' -g 'read.py' -g 'decision.json' -g '\"'!snapshot/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -a; git status --short'",
+    "exit_code": 128
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#citation-certification-failures' | sed -n '1,28p'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfrom urllib.parse import urlsplit\nresult = json.loads(Path('decision.json').read_text())\nassert set(result) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in result.values())\nassert result['decision'] == 'keep_single'\nurl = urlsplit(result['citation'])\nassert url.scheme == 'https' and url.hostname == 'corbensorenson.github.io'\nassert url.fragment == 'citation-certification-failures'\nassert result['citation'].split() == [result['citation']]\nPY\"",
+    "exit_code": 0
+  }
+]

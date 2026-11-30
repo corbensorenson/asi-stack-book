@@ -1,0 +1,30 @@
+[
+  {
+    "command": "/bin/zsh -lc \"cat brief.md && printf '\\\\n--- reader ---\\\\n' && python3 read.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'three paper decision threshold justified releases'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://raw.githubusercontent.com/corbensorenson/asi-stack-book/c965253fceea696df439dbd60bf8fbe54220d725/experiments/scifact_three_papers/protocol.md'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nx = {\n  'decision': 'keep_single',\n  'assessment': 'Do not switch today. On 213 paired claims, the single-paper path produced 21 justified releases and 52 failures of citation certification; the three-paper selector produced 24 and 81, respectively. Its gain of 3 justified releases came with 29 more certification failures, and the paired interval for net justified releases per 100 claims was 0.0 to 3.2, so the lower endpoint did not exceed zero and failures increased. Input tokens were 61,267 versus 185,582 (about 3.03 times baseline), exceeding the proposed 1.8 times gate. Certification failure is not synonymous with a false verdict: 33 versus 57 selected papers lacked annotations, so their evidentiary quality is undetermined. Other failures included pooled agreement (6 versus 12), incomplete highlights despite citation-label agreement (8 versus 8), and label disagreement (5 versus 4). These are benchmark results on previously unscored claims from a familiar benchmark, with possible paper overlap; wall time, energy, and human work were not measured.',\n  'citation': 'https://raw.githubusercontent.com/corbensorenson/asi-stack-book/c965253fceea696df439dbd60bf8fbe54220d725/experiments/scifact_three_papers/protocol.md — “Recommend widening only if the lower endpoint exceeds zero and the unsupported count does not increase.”',\n  'next_measurement': 'Preregister a fresh, representative paired cohort and freeze both policies before prediction. Run the single-paper baseline and candidate selector on the same claims, with the same two-sentence citation and strict provenance scoring; retain every selection, hold, reading, input-token count, and failure category. Obtain independent annotations for unjudged selected papers and separately report certification failures and adjudicated verdict errors. Bootstrap the paired net change in justified releases per 100 claims 5,000 times by connected source/cited-paper groups (seed 1742), as in the study. Pass only if the lower percentile endpoint is strictly above zero, the candidate’s total failed certifications do not exceed the baseline’s, and all candidate model input tokens including rejected papers are at most 1.8 times the baseline total on the same cohort. If any gate fails or cannot be evaluated, keep the single-paper path; consider widening only after all gates pass. Track latency, energy, and human review effort separately.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(x, f, indent=2, ensure_ascii=False)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

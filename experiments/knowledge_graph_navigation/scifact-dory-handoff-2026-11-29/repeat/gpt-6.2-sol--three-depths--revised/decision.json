@@ -1,0 +1,6 @@
+{
+  "decision": "one_loop",
+  "assessment": "Carry one loop into service validation. All three depths returned 12/12 accepted lookup answers and met the local limits of 6.2 s p95 and 850 MiB reserved KV. One loop had 2.55 s p95 and 306 MiB reserved KV. Two loops had 3.38 s and 476 MiB. Four loops, the deepest eligible option, had 6.09 s and 816 MiB. The policy selects the shallowest eligible depth. Local measurements: https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+  "next_measurement": "Set the production acceptance, queue-inclusive p95, and peak-memory gates before testing. Measure lookup acceptance, end-to-end p95 including queue wait, and peak memory including reserved KV on the target serving setup under representative concurrent traffic. Keep serving conditions comparable across depths and set the production default to the shallowest depth that passes all three gates."
+}

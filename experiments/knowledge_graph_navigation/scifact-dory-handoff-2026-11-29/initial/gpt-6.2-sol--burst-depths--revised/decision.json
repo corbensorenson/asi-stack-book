@@ -1,0 +1,6 @@
+{
+  "decision": "two_loops",
+  "assessment": "The pilot’s two-loop depth is the shallowest measured depth that clears all three preset gates, with 98 correct per 100, 170 ms queue-inclusive p95, and 2.2 GiB peak memory. One loop misses the quality gate with 96 correct per 100. Four loops also qualify with 99 correct per 100, 145 ms p95, and 2.9 GiB peak memory. Its 25 ms p95 advantage leaves the choice at two because the policy uses p95 as an eligibility gate and selects by minimum depth. These figures come from the project’s pilot. The book’s separate local trial used authored lookup and reconciliation cases on one warmed batch-one host.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+  "next_measurement": "Before rollout, set the gates for the new mix and replay the same representative, labeled request trace at depths one, two, and four, preserving the new mix’s arrival timing, bursts, and concurrency. Keep the checkpoint, hardware, and serving configuration fixed across depths. Measure correct answers per 100, queue-inclusive p95, and peak memory at each depth, then apply the same shallowest-eligible rule. Record cost per accepted answer separately."
+}

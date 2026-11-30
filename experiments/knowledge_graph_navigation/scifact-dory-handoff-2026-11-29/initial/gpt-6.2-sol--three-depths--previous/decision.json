@@ -1,0 +1,6 @@
+{
+  "decision": "one_loop",
+  "assessment": "Carry one loop into service validation. All three depths returned 12/12 accepted lookup answers and met the local limits of 6.2 seconds p95 and 850 MiB reserved KV. The book's policy selects the shallowest eligible measured depth. One loop measured 2.55 seconds p95 and 306 MiB reserved KV. Four loops, the deepest eligible option, measured 6.09 seconds p95 and 816 MiB reserved KV with the same accepted-answer count.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+  "next_measurement": "Before setting the production default, fix the lookup acceptance, queue-inclusive p95, and peak-memory gates. Compare depths using the same checkpoint and serving conditions under representative production arrival rates and concurrency. Measure exact-answer acceptance, end-to-end p95 including queue wait, and peak serving memory including KV. Use the shallowest depth that passes all three service gates."
+}

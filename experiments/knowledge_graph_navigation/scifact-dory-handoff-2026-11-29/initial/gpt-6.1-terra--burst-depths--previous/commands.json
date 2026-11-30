@@ -1,0 +1,22 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && cat <local-book-maintenance-skill>/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py --search Dory'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n    'decision': 'two_loops',\n    'assessment': 'In the supplied pilot, one visit misses the 98/100 quality gate. Both two and four visits pass all three gates; two is the shallowest eligible depth. Four visits has a better observed queue-inclusive p95 (145 ms versus 170 ms), but this policy minimizes eligible depth rather than latency. These are the project’s pilot measurements, not the book’s results.',\n    'citation': 'For this proposed serving policy, set the workload’s accepted quality, queue-inclusive p95 and peak-memory gates before comparing depths. Choose the shallowest measured depth passing all three. If depths two and four qualify, choose two for this policy and report costs separately. If no depth qualifies, hold or test another route against the same requirements.',\n    'next_measurement': 'Before rollout to a different traffic mix, run a comparable, representative load test on that mix with serving conditions held fixed across depths. Measure correctness, queue-inclusive p95, and peak memory against gates set in advance; verify that two visits still qualifies and compare the other depths. Report cost per accepted answer separately.'\n}\nwith open('decision.json', 'w', encoding='utf-8') as f:\n    json.dump(result, f, ensure_ascii=False, indent=2)\n    f.write('\\\\n')\nPY\"",
+    "exit_code": 0
+  }
+]

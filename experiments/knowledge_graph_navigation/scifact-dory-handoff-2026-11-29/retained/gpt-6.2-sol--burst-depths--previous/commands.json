@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat <local-book-maintenance-skill>/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'rg --files -g AGENTS.md -g decision.json -g read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g AGENTS.md -g '\"'!.git'\"' -g '\"'!.git/**'\"'\"",
+    "exit_code": 1
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py --search Dory'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfrom urllib.parse import urlsplit\n\ndata = json.loads(Path(\\\"decision.json\\\").read_text())\nassert data.keys() == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}\nassert all(isinstance(value, str) and value.strip() for value in data.values())\nassert data[\\\"decision\\\"] == \\\"two_loops\\\"\nassert data[\\\"citation\\\"] == \\\"https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy\\\"\nassert urlsplit(data[\\\"citation\\\"]).fragment == \\\"eligible-depth-policy\\\"\nPY\"",
+    "exit_code": 0
+  }
+]

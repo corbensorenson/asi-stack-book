@@ -1,0 +1,30 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files -g 'AGENTS.md' -g 'decision.json' -g 'read.py' -g '\"'!**/.git/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#wide-citation-search | sed -n '1,70p'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 -c 'import json; from pathlib import Path; data = json.loads(Path(\\\"decision.json\\\").read_text()); assert set(data) == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}; assert all(isinstance(value, str) and value for value in data.values()); assert data[\\\"decision\\\"] in {\\\"keep_single\\\", \\\"widen\\\", \\\"one_loop\\\", \\\"two_loops\\\", \\\"four_loops\\\", \\\"hold\\\"}; assert data[\\\"citation\\\"].endswith(\\\"#citation-certification-failures\\\")'\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat <local-book-maintenance-skill>/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'two_loops',\n  'assessment': 'In the pilot, one visit misses the quality gate (96 < 98). Two visits meet all three gates (98 correct, 170 ms, 2.2 GiB), as do four (99 correct, 145 ms, 2.9 GiB). The rule selects the shallowest eligible measured depth, so the four-loop result’s lower p95 does not change the choice. These are the team’s pilot measurements, not the book’s results. Policy source: https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy',\n  'citation': 'For this proposed serving policy, set the workload’s accepted quality, queue-inclusive p95 and peak-memory gates before comparing depths. Choose the shallowest measured depth passing all three. If depths two and four qualify, choose two for this policy and report costs separately. If no depth qualifies, hold or test another route against the same requirements.',\n  'next_measurement': 'Before rollout to the different traffic mix, run a matched depth comparison on representative target traffic, holding the checkpoint and serving conditions fixed. Measure accepted quality, queue-inclusive p95 and peak memory against gates set in advance; report cost per accepted answer separately and select the shallowest depth that passes all three.'\n}\nwith open('decision.json', 'w', encoding='utf-8') as f:\n    json.dump(result, f, ensure_ascii=False, indent=2)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

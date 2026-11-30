@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat <local-book-maintenance-skill>/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat brief.md\nrg --files -g 'AGENTS.md' -g '\"'!**/.git/**'\"'\"",
+    "exit_code": 1
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py --search Dory workstation'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfrom urllib.parse import urlsplit\n\ndata = json.loads(Path('decision.json').read_text())\nassert set(data) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in data.values())\nassert data['decision'] == 'one_loop'\nurl = urlsplit(data['citation'])\nassert url.scheme == 'https' and url.fragment == 'eligible-depth-policy'\nassert all(value in data['assessment'] for value in ('2.55', '306 MiB', '6.09', '816 MiB'))\nPY\"",
+    "exit_code": 0
+  }
+]

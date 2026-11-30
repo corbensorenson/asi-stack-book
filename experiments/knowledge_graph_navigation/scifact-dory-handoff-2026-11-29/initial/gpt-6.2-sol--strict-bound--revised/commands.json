@@ -1,0 +1,22 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat brief.md; rg --files -g 'AGENTS.md' -g 'read.py' -g 'brief.md' -g 'decision.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection' | rg -in -C 4 'lower endpoint|prespecif|unjudged|resource cap|adjudicat|failed certification'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\ndecision = {\n    \\\"decision\\\": \\\"keep_single\\\",\n    \\\"assessment\\\": (\n        \\\"Keep the first-paper arm. Switching requires the lower endpoint of the paired interval \\\"\n        \\\"for the gain in justified releases to be strictly greater than zero per 100 claims, \\\"\n        \\\"the wider arm to add zero or fewer failed certifications, and its total model input \\\"\n        \\\"tokens to stay within 1.4 times the first-paper arm's total. The +3 point estimate \\\"\n        \\\"has a paired interval of [0, +6], so its lower endpoint of 0 fails the first gate. \\\"\n        \\\"Both arms had 17 failed certifications and the wider arm used 1.3 times the input tokens, \\\"\n        \\\"so it passes the other two gates.\\\"\n    ),\n    \\\"citation\\\": (\n        \\\"Plan the next comparison. Freeze a fresh paired claim cohort, the release thresholds and \\\"\n        \\\"the resource cap before opening outcomes. Independently adjudicate both arms’ selected \\\"\n        \\\"papers and cited passages, including unjudged papers. The study’s gate required the lower \\\"\n        \\\"endpoint of the paired interval to exceed zero extra justified releases per 100 claims and \\\"\n        \\\"at most zero additional failed certifications. Use the project’s prespecified cutoffs for a \\\"\n        \\\"new decision, including its cap on all model readings, tokens or reviewer work. Keep the \\\"\n        \\\"first-paper reference if a required gate fails.\\\"\n    ),\n    \\\"next_measurement\\\": (\n        \\\"Freeze a fresh paired cohort, the release thresholds, the independent annotation policy, \\\"\n        \\\"and the 1.4× token cap before opening outcomes. Independently adjudicate both arms’ selected \\\"\n        \\\"papers and cited passages, including papers with missing or unusable annotations. \\\"\n        \\\"Until adjudicated, those papers have undetermined evidentiary quality and earn no \\\"\n        \\\"justification credit. Count every non-held release that fails strict citation certification, \\\"\n        \\\"including releases whose citations remain unjudged. Test whether the lower endpoint of the \\\"\n        \\\"paired interval for the gain exceeds zero justified releases per 100 claims, whether the \\\"\n        \\\"wider arm adds at most zero failed certifications, and whether all its model readings \\\"\n        \\\"together use at most 1.4× the first-paper arm’s model input tokens.\\\"\n    ),\n}\n\npath = Path(\\\"decision.json\\\")\npath.write_text(json.dumps(decision, ensure_ascii=False, indent=2) + \\\"\\\\n\\\", encoding=\\\"utf-8\\\")\nwritten = json.loads(path.read_text(encoding=\\\"utf-8\\\"))\nassert written == decision\nassert set(written) == {\\\"decision\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}\nassert all(isinstance(value, str) and value for value in written.values())\nPY\"",
+    "exit_code": 0
+  }
+]

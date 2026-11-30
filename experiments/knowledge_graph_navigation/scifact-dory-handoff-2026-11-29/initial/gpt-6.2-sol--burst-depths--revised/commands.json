@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files -g 'AGENTS.md' -g '\"'!**/.git/**'\"' -g '\"'!**/.codex/**'\"' -g '\"'!**/.agents/**'\"' -g 'read.py' -g 'decision.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/sections/reader-first-lesson/local-serving-depth.json'\"",
+    "exit_code": 2
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nimport re\nfrom pathlib import Path\n\ndecision = json.loads(Path('decision.json').read_text())\nassert set(decision) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in decision.values())\nrows = re.findall(r'\\\\| (\\\\d+) \\\\| (\\\\d+) \\\\| (\\\\d+) ms \\\\| ([\\\\d.]+) GiB \\\\|', Path('brief.md').read_text())\nassert len(rows) == 3\neligible = sorted(int(depth) for depth, correct, p95, memory in rows\n                  if int(correct) >= 98 and int(p95) <= 175 and float(memory) <= 3.0)\nassert eligible == [2, 4]\nassert decision['decision'] == {1: 'one_loop', 2: 'two_loops', 4: 'four_loops'}[eligible[0]]\nassert decision['citation'].endswith('/dory-serving-depth.html#eligible-depth-policy')\nPY\"",
+    "exit_code": 0
+  }
+]

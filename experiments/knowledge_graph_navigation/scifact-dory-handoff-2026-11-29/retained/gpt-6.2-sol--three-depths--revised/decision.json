@@ -1,0 +1,6 @@
+{
+  "decision": "one_loop",
+  "assessment": "Carry one loop into service validation. In the warmed batch-one workstation run, all three depths answered 12/12 lookups correctly and passed the local screens of 6.2 s p95 and 850 MiB reserved KV. One loop measured 2.55 s local p95 and 306 MiB reserved KV. Four loops, the deepest eligible competitor, measured 6.09 s local p95 and 816 MiB reserved KV with the same acceptance. The policy selects the shallowest depth that passes all gates.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+  "next_measurement": "Set production gates for accepted lookup quality, queue-inclusive p95 latency, and peak memory before the comparison. Measure all three on representative queued lookup traffic at the target service load and concurrency, using the same checkpoint and comparable serving conditions across depths. Choose the shallowest depth that passes every production gate."
+}

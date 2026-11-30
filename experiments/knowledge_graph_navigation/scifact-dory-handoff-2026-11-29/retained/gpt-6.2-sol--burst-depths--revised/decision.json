@@ -1,0 +1,6 @@
+{
+  "decision": "two_loops",
+  "assessment": "The book’s Dory rule, ‘Choose the shallowest eligible serving depth,’ picks two loops. In our pilot, one loop misses the quality gate with 96 correct per 100. Two loops meets all three gates with 98 correct per 100, a queue-inclusive p95 of 170 ms, and 2.2 GiB peak memory. Four loops also qualifies with 99 correct per 100, 145 ms p95, and 2.9 GiB peak memory. Its 25 ms p95 advantage leaves the choice unchanged because latency is an eligibility gate and the rule selects the shallowest qualifying depth. These figures are from our service pilot. The book’s local trial used a different workload and serving setup.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+  "next_measurement": "Run one, two, and four loops on the same fixed checkpoint and matched serving setup against a held-out replay representative of the new traffic mix, including its request types, lengths, and arrival bursts. Set the quality, queue-inclusive p95, and peak-memory gates before the run, then measure all three at each depth and confirm whether two loops is still the shallowest eligible choice."
+}

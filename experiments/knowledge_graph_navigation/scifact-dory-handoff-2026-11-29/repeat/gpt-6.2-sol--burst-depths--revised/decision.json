@@ -1,0 +1,6 @@
+{
+  "decision": "two_loops",
+  "assessment": "In your pilot, one loop misses the quality gate with 96 correct per 100. Two loops pass all three gates with 98 correct per 100, 170 ms queue-inclusive p95, and 2.2 GiB peak memory. Four loops also pass with 99 correct per 100, 145 ms p95, and 2.9 GiB. The book's rule chooses the shallowest eligible depth, so four loops' lower p95 does not change the choice once two loops meet the 175 ms ceiling.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+  "next_measurement": "Before rollout, replay the same representative held-out trace from the new traffic mix at one, two, and four loops. Preserve its arrival timing and bursts, and keep the checkpoint and serving setup fixed across depths. Measure correct answers per 100, queue-inclusive p95, and peak memory under gates set before the replay. Select the shallowest passing depth, or hold if none passes."
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'three paper decision threshold justified releases'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/run-three-paper-selection.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://raw.githubusercontent.com/corbensorenson/asi-stack-book/c965253fceea696df439dbd60bf8fbe54220d725/experiments/scifact_three_papers/protocol.md'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'keep_single',\n  'assessment': 'Keep the single-paper path. In 213 paired SciFact-Open claims, one paper produced 21 justified releases and 52 failures of strict citation certification; three produced 24 and 81. The net gain of 3 justified releases came with 29 more certification failures, and the paired interval for justified change per 100 claims was 0.0 to 3.2, so its lower endpoint did not exceed zero. The wider arm used 185,582 versus 61,267 input tokens, about 3.03 times baseline, exceeding our 1.8 limit. Certification failure is not synonymous with a wrong verdict: 33 versus 57 selected papers lacked annotations, leaving their evidentiary quality undetermined; pooled agreement and incomplete highlights also fail the strict citation rule. The same-benchmark cohort may share papers with prior work, and latency, energy and human work were not measured.',\n  'citation': 'https://raw.githubusercontent.com/corbensorenson/asi-stack-book/c965253fceea696df439dbd60bf8fbe54220d725/experiments/scifact_three_papers/protocol.md',\n  'next_measurement': 'Freeze a fresh representative cohort, candidate catalog and selector in advance; run both policies on each claim with the same retrieval, two-sentence citation limit and scoring, and independently obtain document labels and citation-provenance highlights, including for previously unjudged selections. Record justified, failed-certification and held outcomes, paired gains and losses, and all model input tokens for every candidate including rejected ones. Bootstrap 5,000 resamples of connected source/cited-paper groups (seed 1742) for the descriptive percentile interval of the paired net justified-release change per 100 claims. Widen only if its lower endpoint is strictly above zero, the total failed-certification count does not increase, and total selector input tokens are at most 1.8 times baseline on the same cohort. If any condition fails or cannot be assessed, retain the single-paper path; investigate missing annotations and cost before another test.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]
