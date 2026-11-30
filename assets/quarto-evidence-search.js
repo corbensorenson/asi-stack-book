@@ -87,7 +87,9 @@ function asiCaseKeys(query) {
   const numeric = asiIdentifierKeys(query);
   if (numeric.length) return numeric;
   const key = query.trim().toLowerCase();
-  if (/^evidence_case:[a-z0-9_-]+$/.test(key) || /^[a-z0-9]+(?:[-_][a-z0-9]+){2,}$/.test(key)) {
+  if (/^evidence_case:[a-z0-9_-]+$/.test(key) ||
+      /^[a-z0-9]+(?:[-_][a-z0-9]+){2,}$/.test(key) ||
+      /^[a-z][a-z0-9]*[-_]\d+$/.test(key)) {
     return [key];
   }
   return [];
