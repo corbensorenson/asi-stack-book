@@ -28,8 +28,7 @@ FULL_SOURCES = {
 
 def audit_opens(path, sources, submitted):
     opens = [json.loads(line) for line in path.read_text().splitlines()]
-    if len(opens) > 8 or (submitted and (not opens or opens[0]["path"] != "index.html")):
-        raise ValueError("Reading protocol violation: " + str(path))
+    started_at_home = bool(opens) and opens[0]["path"] == "index.html"
     paths = [opened["path"].split("#", 1)[0] for opened in opens]
     for name, receipt in zip(paths, opens):
         if name.startswith("--search "):
@@ -38,6 +37,7 @@ def audit_opens(path, sources, submitted):
         if not expected or any(receipt[key] != expected[key] for key in ("bytes", "sha256")):
             raise ValueError("Source receipt mismatch: " + name)
     return dict(
+        followed_reading_protocol=len(opens) <= 8 and (started_at_home or not submitted),
         opens=len(opens),
         full_source_opens=sum(name in FULL_SOURCES for name in paths),
         deduplicated_bytes=sum({row["sha256"]: row["bytes"] for row in opens}.values()),

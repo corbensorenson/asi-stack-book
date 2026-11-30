@@ -1,6 +1,7 @@
 """Read pages and search titles in the frozen public book snapshot."""
 
 import argparse
+import fcntl
 import hashlib
 import json
 from html.parser import HTMLParser
@@ -54,19 +55,7 @@ class Page(HTMLParser):
             self.output.append(data)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("url", nargs="?", default="index.html")
-    parser.add_argument("destination", nargs="?", type=Path)
-    parser.add_argument("--search", nargs="+")
-    args = parser.parse_args()
-    shared = Path((HERE / ".snapshot").read_text().strip()).resolve()
-    catalog = json.loads((HERE / "catalog.json").read_text())
-    external_file = HERE / "external.json"
-    external = json.loads(external_file.read_text()) if external_file.is_file() else {}
-    journal = HERE / "opens.jsonl"
-    if journal.exists() and len(journal.read_text().splitlines()) >= 8:
-        parser.error("source limit reached")
+def read_source(args, parser, shared, catalog, external):
     if args.search:
         words = set(re.findall(r"[a-z0-9]+", " ".join(args.search).lower()))
         ranked = sorted(((len(words & set(re.findall(r"[a-z0-9]+", title.lower()))), url, title)
@@ -104,17 +93,35 @@ def main():
             output = "\n".join(chunk for chunk in chunks if chunk).encode()
         if url.fragment:
             path += "#" + url.fragment
-    if args.destination:
-        if not args.destination.resolve().is_relative_to(HERE):
-            parser.error("destination must be within this workspace")
-        with args.destination.open("xb") as stream:
-            stream.write(output)
-    else:
+    receipt = dict(path=path, bytes=byte_count, sha256=raw_sha, delivered_bytes=len(output),
+                   delivered_sha256=hashlib.sha256(output).hexdigest())
+    return output, receipt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url", nargs="?", default="index.html")
+    parser.add_argument("destination", nargs="?", type=Path)
+    parser.add_argument("--search", nargs="+")
+    args = parser.parse_args()
+    shared = Path((HERE / ".snapshot").read_text().strip()).resolve()
+    catalog = json.loads((HERE / "catalog.json").read_text())
+    external_file = HERE / "external.json"
+    external = json.loads(external_file.read_text()) if external_file.is_file() else {}
+    with (HERE / "opens.jsonl").open("a+") as journal:
+        fcntl.flock(journal.fileno(), fcntl.LOCK_EX)
+        journal.seek(0)
+        if sum(1 for _ in journal) >= 8:
+            parser.error("source limit reached")
+        output, receipt = read_source(args, parser, shared, catalog, external)
+        if args.destination:
+            if not args.destination.resolve().is_relative_to(HERE):
+                parser.error("destination must be within this workspace")
+            with args.destination.open("xb") as stream:
+                stream.write(output)
+        journal.write(json.dumps(receipt) + "\n")
+    if not args.destination:
         sys.stdout.buffer.write(output + b"\n")
-    with journal.open("a") as stream:
-        stream.write(json.dumps(dict(path=path, bytes=byte_count, sha256=raw_sha,
-                                     delivered_bytes=len(output),
-                                     delivered_sha256=hashlib.sha256(output).hexdigest()))+"\n")
 
 
 if __name__ == "__main__":
