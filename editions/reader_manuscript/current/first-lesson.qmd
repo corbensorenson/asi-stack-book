@@ -1,0 +1,94 @@
+---
+number-sections: false
+---
+
+# Make your first decision {.unnumbered}
+
+## May the two-file repair ship? {#first-sitting}
+
+A maintainer asks an AI worker to fix a broken source link. The grant covers
+the configuration generator. The repair changes the generator and the
+configuration it writes. The worker can make the configuration test pass.
+
+**Decide before reading on.** Ship the two-file patch, apply just the
+permitted edit, or hold for a wider grant? What evidence would change
+your choice?
+
+<details><summary>Check your decision</summary>
+
+Hold the two-file patch until the grant covers both files. In the local
+replay, a route applied the unauthorized edit and still passed the
+configuration check. The governed route held the change. A narrower edit
+needs a separate check that both files agree. The result describes a replay
+of a known repair.
+
+[See the exact observed result](quickstart.qmd#blocked-authority-result).
+[Compare with ordinary Git](quickstart.qmd#ordinary-change-control-comparison).
+[Replay the twelve outcomes](quickstart.qmd#run-it).
+
+</details>
+
+You can stop here once you can explain what the test verified and what
+permission the reviewer still needed.
+
+## Where should the release check run? {#release-placement}
+
+You have paired traces in which direct used eight requests and 7,200 HTTP
+bytes. The gateway used six requests. Its inner-hop byte counter was offline.
+Both arms verified the same callers and passed the latency gate. Can the team
+choose a placement now? What if the missing measurement is 7,500 bytes?
+
+<details><summary>Check your decision</summary>
+
+Hold until the total is known. At 7,500 bytes, the gateway saves requests
+and increases bytes. Direct saves bytes and increases requests. Both
+placements need to pass the same gates. This pair leaves the choice
+unresolved. Reconcile all HTTP work first and compare again within each
+prespecified workload.
+
+</details>
+
+[Read the exact trace policy and get the analyzer](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace).
+[Read the brief historical result](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/release-crossover-result.html).
+
+## Should you widen citation search? {#wide-citation-search}
+
+The one-paper policy produced 21 releases with usable evidence and 52 that
+failed the citation rule. Choosing among three produced 24 with usable
+evidence and 81 that failed. The team wants more justified releases while
+holding its certification failures steady. Which policy would you start
+with? What can you say about the papers without an annotation?
+
+<details><summary>Check your decision</summary>
+
+Keep the one-paper reference. Among the failures, 33 one-paper and 57
+three-paper selections were unjudged. Their evidentiary quality remains open.
+The observed label disagreements were five and four respectively. Before
+switching, compare both policies on the same new claims, independently
+judge papers and citations, and freeze the permitted failures and review work.
+
+</details>
+
+[See the complete breakdown and citation](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#citation-certification-failures).
+
+## Should you buy another model pass? {#local-serving-depth}
+
+A local Dory run tried one, two, and four loops through the same weights on
+twelve code lookups. Every depth answered all twelve correctly. The median
+alone would hide slow requests. The reported p95 times were 2.55, 3.38, and
+6.09 seconds. Suppose your pilot requires all twelve correct, p95 at most
+3 seconds, and reserved KV at most 400 MiB. Reserved KV was 306, 476, and
+816 MiB. Choose the shallowest eligible depth. Would you use it for a second
+task where every depth failed every attempt?
+
+<details><summary>Check your decision</summary>
+
+Choose one loop for the observed lookups under those example limits. Hold or
+use an exact tool for reconciliation. The local trial used one quantized
+checkpoint, a warmed batch-one runtime, and authored tasks. Confirm quality,
+queue-inclusive p95, and peak memory on your own held-out workload.
+
+</details>
+
+[Read the serving policy and measured scope](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy).
+[Try a separate decision using the paper's math workloads](chapters/unit-19-routing-and-replaceable-cognitive-substrates.qmd#choose-loop-depth).

@@ -395,6 +395,50 @@ async function checkEditorialRoutes(context) {
   }
 }
 
+async function checkFirstLesson(context) {
+  const page = await context.newPage();
+  const requests = [];
+  page.on("request", request => requests.push(request.url()));
+  try {
+    await page.goto(root);
+    assert(!requests.some(url => url.includes("/assets/condensed/")));
+    await page.getByRole("link", {name: "Read the argument", exact: true}).click();
+    await page.waitForURL(url => url.pathname.endsWith("/reader/first-lesson.html") && url.hash === "#first-sitting");
+    const exercise = page.locator("#first-sitting");
+    assert.equal(await exercise.locator("details").getAttribute("open"), null);
+    await exercise.locator("summary").press("Enter");
+    assert(await exercise.getByText(/Hold the two-file patch/).isVisible());
+    await page.goto(root + "reader/first-lesson.html#release-placement");
+    const edition = page.getByRole("link", {name: "AI / researcher", exact: true});
+    await page.waitForFunction(() => document.querySelector("[data-asi-research-edition]").hash === "#compare-your-release-trace");
+    await edition.click();
+    await page.waitForURL(url => url.hash === "#compare-your-release-trace");
+    await page.locator("#compare-your-release-trace").getByRole("link", {name:"Try the Reader exercise"}).click();
+    await page.waitForURL(url => url.hash === "#release-placement");
+
+    const technical = "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html";
+    await page.goto(root + technical + "?view=ai#shared-depth-choices");
+    const reader = page.locator("[data-asi-reader-edition]");
+    await page.waitForFunction(() => document.querySelector("[data-asi-reader-edition]").hash === "#choose-loop-depth");
+    await reader.click();
+    await page.waitForURL(url => url.hash === "#choose-loop-depth");
+    await page.waitForFunction(() => document.querySelector("[data-asi-research-edition]").hash === "#shared-depth-choices");
+
+    await page.goto(root);
+    await page.locator("#quarto-search button").first().click();
+    const input = page.locator("input.aa-Input:visible").first();
+    const before = requests.length;
+    await input.fill("SciFact claim 83");
+    const result = page.locator("li.aa-Item a.search-result-link").first();
+    await result.waitFor();
+    assert.match(await result.getAttribute("href"), /#run-fresh-citation-retrieval--case-83$/);
+    assert(requests.slice(before).some(url => url.includes("/case-lookup/")));
+    assert(!requests.slice(before).some(url => new URL(url).pathname.endsWith("/search.json")));
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkReaderAccess(context) {
   const page = await context.newPage();
   const registry = root + "products/evidence-registry/";
@@ -438,6 +482,7 @@ async function main() {
     const context = await browser.newContext();
     if (!live) await serveCandidate(context);
     await checkReaderAccess(context);
+    if (!live || process.env.ASI_CHECK_FIRST_LESSON === "1") await checkFirstLesson(context);
     if (!live || process.env.ASI_CHECK_COMPACT_RESEARCH === "1") await checkCompactResearchLinks(context);
     await search(context, root, "SciFact claim 83", /study-citation-retrieval\.html[^#]*#run-fresh-citation-retrieval--case-83$/);
     await search(context, root, "SciFact claim 7", /study-citation-retrieval\.html[^#]*#run-three-paper-selection--case-7$/);

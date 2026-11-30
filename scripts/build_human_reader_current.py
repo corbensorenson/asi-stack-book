@@ -450,7 +450,7 @@ def build() -> tuple[dict, dict[Path, str]]:
     }
     if not UTILITY_ROUTE.is_file():
         raise ValueError("Human Reader utility route is missing")
-    chapter_lines = ["    - index.qmd", "    - quickstart.qmd"]
+    chapter_lines = ["    - index.qmd", "    - first-lesson.qmd", "    - quickstart.qmd"]
     for part_number, start, end in ((1, 1, 8), (2, 9, 18), (3, 19, 26)):
         part_files = [record["source_file"] for record in records if start <= record["order"] <= end and record["state"] != "not_started"]
         if part_files:
@@ -471,6 +471,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const index = window.location.pathname.indexOf(marker);
   if (index >= 0) {
     link.href = window.location.pathname.slice(0, index + 1);
+    const book = new URL(link.href);
+    fetch(new URL("passage-editions.json", book)).then(response => {
+      if (!response.ok) throw new Error("Passage map unavailable");
+      return response.json();
+    }).then(({pairs}) => {
+      const update = () => {
+        const current = window.location.pathname.slice(index + 1) + window.location.hash;
+        const pair = pairs.find(row => row.reader === current);
+        link.href = pair ? new URL(pair.technical, book).href : book.href;
+      };
+      window.addEventListener("hashchange", update);
+      update();
+    }).catch(() => {});
   }
   const diagrams = Array.from(document.querySelectorAll('.asi-reader-diagram'));
   if (!diagrams.length) return;
@@ -652,7 +665,7 @@ main.content .anchorjs-link { position: absolute; left: auto !important; right: 
 """
     outputs[EDITION_NAV] = edition_nav
     outputs[READER_STYLE] = reader_style
-    search_kinds = {"index.html": "Reader guide", "quickstart.html": "Reader guide"}
+    search_kinds = {"index.html": "Reader guide", "first-lesson.html": "Reader lesson", "quickstart.html": "Reader guide"}
     search_kinds.update({str(Path(row["source_file"]).with_suffix(".html")): "Human Reader" for row in records})
     outputs[GENERATED / "search-navigation.html"] = render_search_navigation(search_kinds)
 
@@ -687,7 +700,7 @@ main.content .anchorjs-link { position: absolute; left: auto !important; right: 
         "- [Inspect the receiver comparison](quickstart.qmd#crossed-receiver-comparison). The local experiment measures when a second check helps after a request times out and the receiving service may already have acted.",
         "",
         "[Choose a short decision](quickstart.qmd#short-decisions) about shipping a change, trusting a report, or replacing a solver.",
-        "**Have fifteen minutes?** [Review one real change and inspect what happened](quickstart.qmd#first-sitting). You can finish the exercise in the browser. The replay commands and full comparisons are on the same page.",
+        "**Have fifteen minutes?** [Make your first decision](first-lesson.qmd#first-sitting). Check your answer, then follow the exact result or replay when you need it.",
         "",
         "The 26-unit reader manuscript is a maintained draft. The [technical evidence registry](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/index.html) links the claims, proofs, sources, and retained results behind it.",
         "",

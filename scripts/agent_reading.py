@@ -48,6 +48,8 @@ SCIFACT_STUDY_PAGES = {
 }
 SCIFACT_CHAPTER_RECORDS = {"evidence_passage:scifact-scoring-ceiling"}
 CHAPTER_DIRECTORY = "agent/chapters.json"
+PASSAGE_EDITIONS = "passage-editions.json"
+EDITION_PAIRS = "products/reading_passages.json"
 READING = {
     "answer": "Use the compact text and evidence. Cite url directly and stop when the requested facts and scope are covered.",
     "full_page": "Open the canonical page for a missing case or section that has no compact export.",
@@ -639,6 +641,27 @@ def project_mining(findings, records, commit, snapshot_id, analyzer):
     return packets
 
 
+def link_editions(site, files, commit, read, routes):
+    pairs = json.loads(read(EDITION_PAIRS))
+    seen = set()
+    for pair in pairs:
+        if set(pair) != {"reader", "technical"} or not pair["reader"].startswith("reader/"):
+            raise ValueError("Invalid paired edition passages")
+        for side, peer in (("reader", "technical"), ("technical", "reader")):
+            current, alternate = pair[side], pair[peer]
+            if current in seen:
+                raise ValueError("Repeated edition passage: " + current)
+            seen.add(current)
+            path, anchor = section_target(current)
+            peer_path, peer_anchor = section_target(alternate)
+            route = routes[path, anchor]
+            packet = json.loads(files.text(site / route))
+            packet["alternate_edition"] = dict(url=BOOK + alternate,
+                                                section_url=BOOK + routes[peer_path, peer_anchor])
+            files.write(site / route, serialize(packet))
+    files.write(site / PASSAGE_EDITIONS, serialize(dict(source_commit=commit, pairs=pairs)))
+
+
 def publish(site, files, commit, read):
     from book_knowledge_graph import PASSAGES
 
@@ -680,6 +703,7 @@ def publish(site, files, commit, read):
                      ("locators", "section_url", "superseded_by") if field in record}) for record in records]
     _, analyzer = release_trace_tool.artifact(lambda path: read(path.as_posix()), commit)
     attach_evidence(site, files, enriched, primary, routes, commit, read, analyzer)
+    link_editions(site, files, commit, read, routes)
     for record in records:
         if not record.get("compact_context"):
             continue
@@ -706,7 +730,7 @@ def publish(site, files, commit, read):
                                       {row["id"]: row for row in enriched}, commit, manifest["snapshot_id"], analyzer).items():
         files.write(site / path, serialize(packet))
     index = dict(schema_version="asi-stack.agent-index.v1", book_url=BOOK, source_commit=commit,
-                 snapshot_id=manifest["snapshot_id"], project_mining=PROJECT_MINING,
+                 snapshot_id=manifest["snapshot_id"], project_mining=PROJECT_MINING, passage_editions=PASSAGE_EDITIONS,
                  lookup=dict(algorithm="sha256", encoding="UTF-8",
                  prefix_length=manifest["shard_prefix_length"], template=DIRECTORY+manifest["shard_template"]),
                  evidence_lookup=dict(catalog="agent/lookup.json", match="id, title, aliases, or question",

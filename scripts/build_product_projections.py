@@ -931,6 +931,7 @@ def release_crossover_sections(row: dict, result: dict, metadata: dict, sensitiv
         'It includes the pinned protocol, example, frozen input, raw HTTP traces and replay.</p>'
         '<p>Try the synthetic example with its separate training ledger. Stable isolated callers qualify for gateway. '
         'Missing inner-hop telemetry and a stale release leave their strata unresolved. '
+        '<a href="../../reader/first-lesson.html#release-placement">Try the Reader exercise</a> · '
         '<a href="release-trace-example.jsonl" download>Example trace</a> · '
         '<a href="release-trace-example-ledger.json" download>Example roster and commit ledger</a>.</p></section>'
     )
@@ -982,7 +983,8 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
             '<p>The original endpoint counts every non-held release that fails the strict citation rule. '
             'An unjudged paper cannot earn credit. Whether that paper supports the claim is undetermined.</p>'
             + study_table("Diagnostic partition of the original failures", ["Reason", "First paper", "Choose among three"], diagnostics)
-            + ('<p><a href="#run-three-paper-selection">Full comparison and replay</a> · '
+            + ('<p><a href="../../reader/first-lesson.html#wide-citation-search">Try the Reader exercise</a> · '
+               '<a href="#run-three-paper-selection">Full comparison and replay</a> · '
                '<a href="scifact-certification-failures.json" download>Download the reason for each release</a>.</p></section>')
         )
     return (
@@ -1175,6 +1177,7 @@ def build_dory_serving(product_dir: Path, read, payload: ProductPayload | None) 
         'If no depth qualifies, hold or test another route against the same requirements.</p>'
         '<p>Hold serving conditions fixed for a depth comparison. This rule describes a choice under the stated objective. '
         'The local measurements above describe one checkpoint and host. '
+        '<a href="../../reader/first-lesson.html#local-serving-depth">Try the Reader exercise</a> · '
         '<a href="../../agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json">Compact local measurement</a> · '
         '<a href="../../agent/sections/replaceable-cognitive-substrates-beyond-transformer-monoculture/shared-depth-choices.json">Compact layer-sharing comparison</a>.</p></section>'
         '<p><a href="dory-serving-depth-replay.zip" download>Download the protocol, code and trial replay</a> · '
@@ -1353,7 +1356,7 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
                 sensitivity = release_crossover_sensitivity.replay(lambda name: read(Path(name)), result, analyzer)
                 write_json(product_dir / "release-crossover-sensitivity.json", sensitivity, payload)
                 supplement = (analyzer_metadata, sensitivity)
-                body = release_crossover_result(row, result) + (
+                body = release_crossover_result(row, result) + f'<p><strong>Scope</strong> {escape(row["limit"])}</p>' + (
                     f'<p><a href="study-matched-release.html#{release_trace_tool.RESULT_ANCHOR}">Cite this result and inspect the full study</a> · '
                     f'<a href="../../{release_trace_tool.RESULT_EXPORT}">Compact JSON</a> · '
                     '<a href="release-crossover-replay.zip" download>Download the replay</a>.</p>'

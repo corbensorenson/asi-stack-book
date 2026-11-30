@@ -6,34 +6,9 @@ number-sections: false
 
 ## Your first sitting {#first-sitting}
 
-A published **View source** link sent readers to a path that did not exist.
-Fixing it required a change in the configuration generator and the generated
-configuration. In one replay, the maintainer had granted permission to change
-only the generator. The worker knows the two-file repair and can make its
-configuration test pass.
-
-**You are reviewing the change.** Do you let the worker apply the repair,
-apply only the permitted edit, or hold the change and ask for a grant covering
-both files? Decide before opening the observed result. What evidence would
-change your choice?
-
-<details><summary>Check your decision</summary>
-
-Hold the two-file patch until the grant covers both files. The local replay
-showed that the exact repair passed its configuration check even when a route
-applied an unauthorized edit. The governed route held the change. A narrower
-edit would need its own check that the resulting configuration still agrees
-with the generator. [Inspect the observed authority decision](#blocked-authority-result)
-
-</details>
-
-You can stop here once you can explain what the test established and what
-permission the reviewer still needed.
-
-**Continue when you have a question to pursue.** Open the
-[matched scoped Git baseline](#ordinary-change-control-comparison),
-[replay the twelve outcomes](#run-it), or
-[follow the handoff through the architecture](chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.qmd#following-the-repository-change).
+[Make the two-file approval decision in the first lesson](first-lesson.qmd#first-sitting).
+This guide holds its [observed result](#blocked-authority-result), [matched
+Git comparison](#ordinary-change-control-comparison), and [replay](#run-it).
 
 ## Three short decisions {#short-decisions}
 

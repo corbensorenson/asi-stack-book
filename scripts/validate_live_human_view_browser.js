@@ -589,23 +589,15 @@ async function validateRenderedDiagrams(page, pageId, mode) {
 }
 
 async function validateReaderOverlayPayload(page, pageId) {
-  const payload = await page.evaluate(() => {
-    const element = document.getElementById("asi-reader-overlays");
-    if (!element) return null;
-    try {
-      return JSON.parse(element.textContent || "{}");
-    } catch (_) {
-      return { parse_error: true };
-    }
-  });
-  if (!payload) throw new Error(`${pageId}: live Human view is missing embedded reader overlay payload.`);
-  if (payload.parse_error) throw new Error(`${pageId}: embedded reader overlay payload is not valid JSON.`);
+  await page.waitForFunction(() => document.documentElement.dataset.asiReaderOverlayProcessed === "true");
+  const payload = await page.evaluate(() => window.asiReaderOverlayPayload);
+  if (!payload) throw new Error(`${pageId}: Condensed view is missing its reader overlay payload.`);
   if (payload.manifest_path !== "editions/reader_overlays/v1_0/manifest.json") {
-    throw new Error(`${pageId}: embedded reader overlay payload has unexpected manifest path.`);
+    throw new Error(`${pageId}: reader overlay payload has unexpected manifest path.`);
   }
-  if (!Array.isArray(payload.operations)) throw new Error(`${pageId}: embedded reader overlay operations are not an array.`);
+  if (!Array.isArray(payload.operations)) throw new Error(`${pageId}: reader overlay operations are not an array.`);
   if (payload.operation_count !== payload.operations.length) {
-    throw new Error(`${pageId}: embedded reader overlay operation_count does not match operations length.`);
+    throw new Error(`${pageId}: reader overlay operation_count does not match operations length.`);
   }
   return payload;
 }
@@ -625,9 +617,9 @@ async function validateReaderOverlayRuntime(page, pageId, payload) {
       original_wrappers: document.querySelectorAll(".asi-reader-overlay-original").length,
     };
   });
-  if (!metrics.processed) throw new Error(`${pageId}: reader overlay payload was embedded but not processed.`);
+  if (!metrics.processed) throw new Error(`${pageId}: reader overlay payload was not processed.`);
   if (metrics.total !== payload.operations.length) {
-    throw new Error(`${pageId}: reader overlay runtime total does not match embedded operations length.`);
+    throw new Error(`${pageId}: reader overlay runtime total does not match delivered operations length.`);
   }
   if (metrics.matching !== metrics.applied + metrics.skipped) {
     throw new Error(`${pageId}: reader overlay runtime matching count does not equal applied plus skipped.`);

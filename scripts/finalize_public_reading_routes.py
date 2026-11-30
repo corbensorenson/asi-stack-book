@@ -15,6 +15,7 @@ import subprocess
 from urllib.parse import quote, urlsplit, urlunsplit
 
 from projection_files import ProjectionFiles
+from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/corbensorenson/asi-stack-book"
@@ -147,6 +148,61 @@ def scientific_identifiers(site):
     return entries
 
 
+def defer_reader_overlays(site, files, sources):
+    asset = (ROOT / "assets/reader-overlays.html").read_text(encoding="utf-8")
+    payload = json.loads(asset.split(">", 1)[1].rsplit("</script>", 1)[0])
+    operations = defaultdict(list)
+    for operation in payload["operations"]:
+        operations[operation["target_file"]].append(operation)
+    pattern = re.compile(r'<script type="application/json" id="asi-reader-overlays"[^>]*>.*?</script>', re.S)
+    for source in sources:
+        page = site / Path(source).with_suffix(".html")
+        text = files.text(page)
+        selected = operations.get(source, [])
+        data = dict(payload, operation_count=len(selected), operations=selected)
+        attributes = ""
+        if selected:
+            encoded = agent_reading.serialize(data)
+            digest = sha256(encoded.encode()).hexdigest()[:16]
+            path = f"assets/condensed/{Path(source).stem}-{digest}.js"
+            files.write(site / path, "window.asiReaderOverlayPayload = " + encoded.strip() + ";\n")
+            relative = posixpath.relpath(path, Path(source).parent.as_posix())
+            attributes = f' data-src="{relative}"'
+            data = dict(data, operation_count=0, operations=[])
+        inline = agent_reading.serialize(data).replace("</script", "<\\/script")
+        tag = f'<script type="application/json" id="asi-reader-overlays"{attributes}>{inline}</script>'
+        updated, count = pattern.subn(lambda _: tag, text)
+        if count != 1:
+            raise ValueError(f"Expected one reader overlay include in {page}")
+        files.write(page, updated)
+
+
+def write_case_lookup(site, directory, rows, files):
+    """Place exact case names and identifiers in deterministic lookup shards."""
+    shards = [defaultdict(list) for _ in range(32)]
+    for row in rows:
+        keys = set(row.get("identifier_keys", ())) - {key for key in row.get("identifier_keys", ()) if key.startswith("term:")}
+        evidence = row.get("evidence", {})
+        if evidence.get("kind") == "evidence_case" or row.get("evidence_kind") == "Paired case":
+            for key in (evidence.get("id"), row.get("evidence_id"), *evidence.get("aliases", ())):
+                if key:
+                    keys.add(key.lower())
+                    keys.add(key.lower().split(":", 1)[-1])
+        if not keys:
+            continue
+        entry = {key: row[key] for key in ("href", "title", "section", "text", "crumbs",
+                                          "evidence_id", "evidence_kind") if key in row}
+        for key in keys:
+            if key.isascii():
+                bucket = 0
+                for char in key:
+                    bucket = (31 * bucket + ord(char)) % len(shards)
+                shards[bucket][key].append(entry)
+    for index, shard in enumerate(shards):
+        files.write(site / directory / "case-lookup" / f"{index:02d}.json",
+                    json.dumps(shard, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n")
+
+
 def index_projection(site: Path, index: str, entries: list[dict]) -> str:
     rows = [row for row in load(site / index) if not row["objectID"].startswith("asi-evidence:")]
     for row in rows:
@@ -266,6 +322,10 @@ def main() -> None:
         re.escape(REPO) + r"/blob/(?:main|[0-9a-f]{40})/sources/source_notes/",
         f"{REPO}/blob/{commit}/sources/source_notes/", notes
     ))
+    defer_reader_overlays(site, files, [
+        *structure["front_matter"], *(chapter["file"] for chapter in chapters),
+        *(appendix["file"] for appendix in structure["appendices"]),
+    ])
     research = evidence_entries(site, commit)
     citations = book_citation_entries(site, chapters, load(ROOT / "sources/source_inventory.json"))
     adapter = "\n".join((ROOT / path).read_text(encoding="utf-8") for path in SEARCH_ADAPTER_ASSETS)
@@ -279,6 +339,7 @@ def main() -> None:
                                 dictionary_record=True, identifier_keys=["term:"+name.casefold() for name in (term["term"],*term["aliases"])]))
     reader = load(ROOT / "editions/reader_manuscript/current/manifest.json")
     volumes = [(c["id"],c["title"],c["file"].replace(".qmd",".html")) for c in chapters]
+    volumes += [("reader-first-lesson", "Make your first decision", "reader/first-lesson.html")]
     volumes += [(u["unit_id"],u["title"],"reader/"+u["source_file"].replace(".qmd",".html")) for u in reader["units"]]
     research_dictionary.subject_index(site, volumes, files, commit)
     agent_reading.publish(site, files, commit, lambda path: (ROOT / path).read_bytes())
@@ -286,7 +347,10 @@ def main() -> None:
         entries = (citations + research if index == "search.json" else research) + identifiers
         projected = index_projection(site, index, entries)
         files.write(site / index, projected)
-        small = [row for row in json.loads(projected) if row.get("evidence_primary") or row.get("dictionary_record")]
+        rows = json.loads(projected)
+        small = [row for row in rows if row.get("dictionary_record") or (
+            row.get("evidence_primary") and row.get("evidence", {}).get("measurement") != "Case identifier")]
+        write_case_lookup(site, Path(index).parent, rows, files)
         files.write(site / Path(index).with_name("evidence-search.json"),
                     json.dumps(small, ensure_ascii=False, separators=(",", ":")) + "\n")
         script = site / Path(index).parent / QUARTO_SEARCH_SCRIPT

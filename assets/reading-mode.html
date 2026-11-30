@@ -215,15 +215,20 @@
     return "";
   }
 
+  let overlayRequest;
   function readerOverlayPayload() {
     const element = document.getElementById(overlayPayloadId);
-    if (!element) return { operations: [] };
-    try {
-      const payload = JSON.parse(element.textContent || "{}");
-      return payload && Array.isArray(payload.operations) ? payload : { operations: [] };
-    } catch (_) {
-      return { operations: [] };
+    if (!element?.dataset.src) return Promise.resolve(JSON.parse(element?.textContent || '{"operations":[]}'));
+    if (!overlayRequest) {
+      overlayRequest = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL(element.dataset.src, document.baseURI);
+        script.onload = () => resolve(window.asiReaderOverlayPayload);
+        script.onerror = () => { script.remove(); reject(new Error("Condensed overlay unavailable")); };
+        document.head.append(script);
+      }).catch((error) => { overlayRequest = undefined; throw error; });
     }
+    return overlayRequest;
   }
 
   function setReaderOverlayMetrics(metrics) {
@@ -349,8 +354,7 @@
     return false;
   }
 
-  function applyReaderOverlays() {
-    const payload = readerOverlayPayload();
+  function applyReaderOverlays(payload) {
     const operations = Array.isArray(payload.operations) ? payload.operations : [];
     const sourceFile = currentSourceFile();
     const metrics = {
@@ -403,8 +407,22 @@
       button.setAttribute("aria-label", active ? `${copy.button} active` : `Switch to ${copy.button}`);
     });
     const status = document.querySelector("[data-asi-reading-mode-status]");
-    if (status) {
-      status.textContent = modeCopy[nextMode].status;
+    if (status) status.textContent = modeCopy[nextMode].status;
+    if (nextMode === humanMode && document.documentElement.getAttribute(overlayProcessedAttribute) !== "true") {
+      const target = document.getElementById(targetIdFromHash(window.location.hash));
+      const scrollPosition = window.scrollY;
+      readerOverlayPayload().then((payload) => {
+        window.asiReaderOverlayPayload = payload;
+        applyReaderOverlays(payload);
+        if (target && window.scrollY === scrollPosition &&
+            document.documentElement.getAttribute("data-asi-reading-mode") === humanMode) {
+          target.scrollIntoView();
+        }
+      }).catch(() => {
+        if (status && document.documentElement.getAttribute("data-asi-reading-mode") === humanMode) {
+          status.textContent = "Condensed view active. Additional prose is temporarily unavailable.";
+        }
+      });
     }
   }
 
@@ -467,6 +485,20 @@
       link.after(graphLink);
     }
     if (!sourceFile || typeof window.fetch !== "function") return;
+    let unitLink = base.href;
+    let pairs = [];
+    const update = () => {
+      const here = window.location.pathname.slice(book.pathname.length) + window.location.hash;
+      const pair = pairs.find(row => row.technical === here);
+      link.href = pair ? new URL(pair.reader, book).href : unitLink;
+    };
+    window.addEventListener("hashchange", update);
+    if (sourceFile.startsWith("chapters/")) {
+      window.fetch(new URL("passage-editions.json", book))
+        .then(response => { if (!response.ok) throw new Error("Passage map unavailable"); return response.json(); })
+        .then(payload => { pairs = payload.pairs; update(); })
+        .catch(() => {});
+    }
     window.fetch(new URL("route-map.json", base))
       .then((response) => {
         if (!response.ok) throw new Error(`route map ${response.status}`);
@@ -474,7 +506,8 @@
       })
       .then((payload) => {
         const route = (payload.routes || []).find((row) => row.technical_source_file === sourceFile);
-        if (route && route.reader_path) link.href = new URL(route.reader_path, base).href;
+        if (route && route.reader_path) unitLink = new URL(route.reader_path, base).href;
+        update();
         if (route && graphLink && route.chapter_id) {
           graph.searchParams.set("node", "chapter:" + route.chapter_id);
           graphLink.href = graph.href;
@@ -519,7 +552,6 @@
     markViewModeTocLinks(adjacentIds);
     markCoreClaimMarkers();
     markSupportBoundaryPhrases();
-    applyReaderOverlays();
     insertToggle();
     setMode(initialMode(), { persist: false });
     revealEvidenceTarget();

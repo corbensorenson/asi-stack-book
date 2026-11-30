@@ -72,7 +72,7 @@ function asiLoadFullIndex() {
 }
 
 function asiIdentifierKeys(query) {
-  const match = /^\s*(?:scifact(?:-open)?\s+)?(?:(claim|case|paper|document)\s*)?(?:(?:number|id)\s*)?#?(\d+)\s*$/i.exec(query);
+  const match = /^\s*(?:scifact(?:-open)?\s+)?(?:(claim|case|paper|document)\s*)?(?:(?:number|id)\s*)?[:#]?\s*(\d+)\s*$/i.exec(query);
   if (!match) return [];
   const kind = (match[1] || "").toLowerCase();
   const id = match[2];
@@ -81,8 +81,37 @@ function asiIdentifierKeys(query) {
   return ["claim:"+id, "paper:"+id];
 }
 
-async function asiLookup(query, scope, options, refresh) {
-  if (!asiNativeReady && (scope === "reading" || scope === "history" || asiIdentifierKeys(query).length)) await asiLoadFullIndex();
+const asiCaseShards = new Map();
+
+function asiCaseKeys(query) {
+  const numeric = asiIdentifierKeys(query);
+  if (numeric.length) return numeric;
+  const key = query.trim().toLowerCase();
+  if (/^evidence_case:[a-z0-9_-]+$/.test(key) || /^[a-z0-9]+(?:[-_][a-z0-9]+){2,}$/.test(key)) {
+    return [key];
+  }
+  return [];
+}
+
+async function asiCaseRows(query) {
+  return (await Promise.all(asiCaseKeys(query).map(async (key) => {
+    let bucket = 0;
+    for (const char of key) bucket = (31 * bucket + char.charCodeAt(0)) % 32;
+    if (!asiCaseShards.has(bucket)) {
+      const filename = String(bucket).padStart(2, "0") + ".json";
+      asiCaseShards.set(bucket, fetch(offsetURL("case-lookup/" + filename))
+        .then((response) => {
+          if (!response.ok) throw new Error("Exact case lookup unavailable");
+          return response.json();
+        })
+        .catch((error) => { asiCaseShards.delete(bucket); throw error; }));
+    }
+    return (await asiCaseShards.get(bucket))[key] || [];
+  }))).flat();
+}
+
+async function asiLookup(query, scope, options) {
+  if (!asiNativeReady && (scope === "reading" || scope === "history")) await asiLoadFullIndex();
   if (!asiBookSearch) {
     if (!asiEvidenceRequest) {
       asiEvidenceRequest = fetch(offsetURL("evidence-search.json")).then(response => {
@@ -95,18 +124,16 @@ async function asiLookup(query, scope, options, refresh) {
     }
     await asiEvidenceRequest;
   }
-  const first = asiSearchResults(query, scope, options);
-  if (scope || asiNativeReady) return first;
-  if (first.length) {
-    // Show citable matches immediately, then merge in the chapter and paper results.
-    if (!asiBookSearchRequest) asiLoadFullIndex().then(refresh).catch(() => {});
-    return first;
-  }
+  const caseRows = scope === "reading" || scope === "history"
+    ? [] : await asiCaseRows(query).catch(async () => { await asiLoadFullIndex(); return []; });
+  const first = asiSearchResults(query, scope, options, caseRows);
+  if (first.length || asiNativeReady) return first;
+  // A miss can still be a chapter phrase or an unfeatured case.
   await asiLoadFullIndex();
-  return asiSearchResults(query, scope, options);
+  return asiSearchResults(query, scope, options, caseRows);
 }
 
-function asiSearchResults(query, scope, options) {
+function asiSearchResults(query, scope, options, caseRows = []) {
   const {research, evidence, native, scopes} = asiBookSearch;
   let evidenceRows = [];
   if (!scope || scope === "evidence") {
@@ -138,6 +165,7 @@ function asiSearchResults(query, scope, options) {
         exact.set(row.href, curated.get(row.href) || row);
       }
     }
+    for (const row of caseRows) exact.set(row.href, curated.get(row.href) || row);
     evidenceRows = [...exact.values(), ...evidenceRows.filter(row => !exact.has(row.href))];
   }
   if (!scope || scope === "reading") {

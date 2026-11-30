@@ -284,7 +284,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
             errors.append("Terminology indexes use a different revision")
         if {r["id"] for r in works["works"]} != {"source:"+r["id"] for r in load(ROOT / graph.INVENTORY)}:
             errors.append("Works index differs from the book source inventory")
-        if len(subject["volumes"]) != len(expected)-1 + len(load(ROOT / graph.READER_MANIFEST)["units"]):
+        if len(subject["volumes"]) != len(expected) + len(load(ROOT / graph.READER_MANIFEST)["units"]):
             errors.append("Subject index lacks complete edition coverage")
         if not occurrences["occurrences"].get("concept:transformer"):
             errors.append("Missing transformer concordance")
@@ -294,6 +294,9 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         if (agent["source_commit"] != source_commit or "](agent-index.json)" not in agent_entry
                 or 'href="llms.txt"' not in homepage or agent.get("reading") != agent_reading.READING):
             errors.append("Agent index is unreachable from the homepage or differs from the publication revision")
+        passages = load(site / agent["passage_editions"])
+        if passages != dict(source_commit=source_commit, pairs=load(ROOT / agent_reading.EDITION_PAIRS)):
+            errors.append("Passage-level edition links differ from their authored mapping")
         discovery = load(site / agent["evidence_discovery"])
         if discovery["snapshot_id"] != agent["snapshot_id"] or any(
                 row.get("measurement") == "Case identifier" for row in discovery["records"]):
@@ -344,6 +347,17 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 for field in ("comparison", "certification_failures", "result_sha256", "disposition"):
                     if diagnostics.get(field) != record[field]:
                         errors.append("Compact SciFact diagnostics differ from retained run: " + field)
+        history = load(site / release_trace_tool.RESULT_EXPORT)
+        historical_page = site / release_trace_tool.RESULT_PAGE
+        policy = load(site / release_trace_tool.POLICY_EXPORT)
+        if (f'href="{release_trace_tool.RESULT_PAGE}"' not in homepage
+                or f'href="{release_trace_tool.RESULT_EXPORT}"' not in homepage
+                or not historical_page.is_file()
+                or f'{release_trace_tool.STUDY_PATH.rsplit("/", 1)[-1]}#{release_trace_tool.RESULT_ANCHOR}' not in historical_page.read_text()
+                or policy.get("reading", {}).get("historical_result_url") != agent_reading.BOOK + release_trace_tool.RESULT_EXPORT
+                or release_trace_tool.RECIPROCAL not in policy["text"]
+                or history["source_commit"] != source_commit):
+            errors.append("Release policy or the brief historical result lost its evidence route or reciprocal gate")
         for route, packet in mining_packets.items():
             path = site / route
             if not path.is_file() or path.read_text() != agent_reading.serialize(packet):

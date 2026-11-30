@@ -12,6 +12,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const index = window.location.pathname.indexOf(marker);
   if (index >= 0) {
     link.href = window.location.pathname.slice(0, index + 1);
+    const book = new URL(link.href);
+    fetch(new URL("passage-editions.json", book)).then(response => {
+      if (!response.ok) throw new Error("Passage map unavailable");
+      return response.json();
+    }).then(({pairs}) => {
+      const update = () => {
+        const current = window.location.pathname.slice(index + 1) + window.location.hash;
+        const pair = pairs.find(row => row.reader === current);
+        link.href = pair ? new URL(pair.technical, book).href : book.href;
+      };
+      window.addEventListener("hashchange", update);
+      update();
+    }).catch(() => {});
   }
   const diagrams = Array.from(document.querySelectorAll('.asi-reader-diagram'));
   if (!diagrams.length) return;
