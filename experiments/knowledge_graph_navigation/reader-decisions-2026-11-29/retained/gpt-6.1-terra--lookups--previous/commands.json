@@ -1,0 +1,26 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py --search Dory'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'one_loop',\n  'assessment': 'For exact lookup, one and two loops meet the stated gates: each accepted 12/12 answers, with p95 2.55 s and 3.38 s and reserved KV 306 MiB and 476 MiB respectively. Four loops accepted 12/12 but missed both the 4 s p95 and 600 MiB KV limits (6.09 s, 816 MiB). The shallowest eligible depth is one loop. For exact reconciliation, hold or route to an exact tool: all 12 cases failed at each depth. These observations are from one quantized checkpoint on a warmed, batch-one Apple M1 Metal slot, with greedy answers and textual reasoning off; times include loopback but exclude startup. Concurrent and multi-device serving remain unmeasured, so deployment is conditional on realistic serving validation.',\n  'citation': 'https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement',\n  'next_measurement': 'Run a representative transit lookup and reconciliation test on target traffic and serving hardware, including realistic concurrency, queueing, capacity and startup; measure accepted exact answers, queue-inclusive p95, peak and reserved KV memory, and cost per accepted answer at each depth against the same gates. Validate an exact-tool route for reconciliation before deployment.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\"",
+    "exit_code": 0
+  }
+]

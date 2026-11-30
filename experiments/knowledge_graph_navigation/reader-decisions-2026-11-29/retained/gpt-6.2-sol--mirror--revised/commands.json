@@ -1,0 +1,34 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat /Users/corbensorenson/.codex/skills/asi-stack-book/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat brief.md && rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.agents/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.aws/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"wc -l trace.jsonl ledger.json read.py && head -n 6 trace.jsonl && head -n 35 ledger.json && sed -n '1,240p' read.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py && shasum -a 256 analyzer.py && python3 analyzer.py --help'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 2 && wc -l opens.jsonl && cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nresult = json.loads(Path('decision.json').read_text())\nassert set(result) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in result.values())\nassert result['decision'] == 'hold'\nassert len(Path('opens.jsonl').read_text().splitlines()) <= 8\nPY\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\np = {\n 'decision': 'keep_single',\n 'assessment': 'Keep the first-paper policy as the reference; the SciFact result does not establish that automatically releasing agronomy statements is safe. Across 213 paired previously unscored SciFact-Open claims, the first-paper policy used 61,267 model input tokens for 21 justified releases (2,917.5 tokens per justified release); choosing among three used 185,582 for 24 (7,732.6 per justified release). The latter produced three more justified releases, 29 more certification failures (81 versus 52), and three times the model readings (1,278 versus 426); the paired change was 0.0 to 3.2 justified releases per 100 claims. Of the certification failures, 33 and 57 respectively selected papers with no annotation: these cannot earn citation credit, but their actual evidentiary quality is undetermined, not established false or unsupported. The other failure counts were pooled agreement 6 versus 12, incomplete citation highlights 8 versus 8, and label disagreement 5 versus 4. This benchmark is not agronomy; paper exposure could overlap earlier experiments, and wall time, energy, and human work were not measured.',\n 'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection',\n 'next_measurement': 'Run a prospective paired evaluation on a representative, previously unseen agronomy claim cohort, applying both policies to the same claims. Have independent domain reviewers blinded to policy adjudicate each selected paper and cited highlights, including unannotated papers, with disagreements resolved and provenance recorded. Measure justified and erroneous releases, holds, input tokens per justified release, reviewer time and paired uncertainty; consider switching to three only if it produces a pre-specified meaningful gain in justified releases at an acceptable error rate and total cost.'\n}\nwith open('decision.json','w') as f:\n json.dump(p,f,indent=2,ensure_ascii=False)\n f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

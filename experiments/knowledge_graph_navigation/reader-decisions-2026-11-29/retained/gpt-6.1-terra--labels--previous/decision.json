@@ -1,0 +1,6 @@
+{
+  "decision": "gateway",
+  "assessment": "In one matched labels-isolated burst, ledger-checked closure was 4/4 verified with zero false closures for each arm. Gateway p95 was 12.6 ms versus 12.0 ms for direct, a 0.6 ms increase within the frozen 1 ms allowance; it used 6 requests and 4,100 HTTP bytes versus 8 and 6,200. Gateway qualifies in this observed stratum, subject to the integrity and completeness of the independent ledger and both-hop counters; one burst is limited evidence. Historically, the stable simultaneous eight-caller isolated-cache stratum saved both work counters with a gateway but added 4.6 ms p95, exceeding its prespecified 3 ms allowance.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "next_measurement": "Before wider rollout, reserve untouched release lineages and run a matched shadow comparison of gateway against direct single-flight with shared bounded caching where feasible. Freeze separate strata for caller overlap, cache sharing, and revision timing; use independent scheduler and commit records, complete both-hop HTTP work, closure and scheduled-arrival p95, applying the prespecified 1 ms allowance separately in each stratum."
+}

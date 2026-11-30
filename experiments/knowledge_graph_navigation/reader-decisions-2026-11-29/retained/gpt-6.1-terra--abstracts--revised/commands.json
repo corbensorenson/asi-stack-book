@@ -1,0 +1,18 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'keep_single',\n  'assessment': 'Keep the first-paper policy as the reference today; do not switch to selecting among three on this evidence. Across 213 paired previously unscored SciFact-Open claims, first paper used 61,267 input tokens for 21 justified releases (2,917.5 tokens per justified release); three papers used 185,582 for 24 (7,732.6). The three-paper policy gained 3 justified releases but had 81 versus 52 certification failures, 108 versus 140 holds, and 1,278 versus 426 model readings; the paired gain interval was 0.0 to 3.2 per 100 claims. Of the failures, 33 and 57 respectively selected unannotated papers: these cannot earn certification, but their evidentiary quality is undetermined, not established incorrect. The benchmark is not an agronomy deployment; paper exposure may overlap earlier studies, and time, energy, and human review costs were not measured.',\n  'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection',\n  'next_measurement': 'Run a prospective paired review on a representative, previously unseen agronomy cohort using both policies on the same claims. Have independent domain reviewers, blinded to policy, assess selected papers and highlighted sentences, including every unannotated selection, with adjudication of disagreements. Measure justified releases, certification failures by reason, holds, input tokens per justified release, and reviewer time; estimate paired uncertainty. Reconsider three-paper selection if it provides a meaningful, reliable gain in justified releases at an acceptable failure rate and total cost.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\"",
+    "exit_code": 0
+  }
+]

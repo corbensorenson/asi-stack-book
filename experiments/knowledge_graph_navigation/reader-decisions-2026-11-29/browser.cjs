@@ -56,7 +56,9 @@ async function firstLesson(page, requests) {
 
 async function lookupCase(page, requests) {
   await page.goto(home);
-  await page.locator("#quarto-search button:visible").first().click();
+  const mobile = page.locator("button.quarto-search-button:visible");
+  const trigger = await mobile.count() ? mobile : page.locator("#quarto-search button:visible").first();
+  await trigger.click();
   const length = requests.length;
   const input = page.locator("input.aa-Input:visible").first();
   await input.fill("SciFact claim 1201");

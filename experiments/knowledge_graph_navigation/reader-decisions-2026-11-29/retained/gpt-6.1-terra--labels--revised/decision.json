@@ -1,0 +1,6 @@
+{
+  "decision": "gateway",
+  "assessment": "In one ledger-checked matched labels-isolated burst, both arms verified all 4 callers with no false closures or holds. Gateway used 6 requests and 4,100 HTTP bytes versus direct’s 8 and 6,200; its scheduled-arrival p95 was 12.6 ms versus 12.0 ms, an increase of 0.6 ms within the frozen 1 ms allowance. This is a single burst and depends on the integrity and completeness of the separate scheduler and commit records. Historically, the stable simultaneous eight-caller isolated-cache stratum saved both HTTP work counters with the gateway but added 4.6 ms p95, exceeding its prespecified 3 ms allowance.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "next_measurement": "Before wider rollout, reserve fresh untouched release lineages and compare gateway in shadow against direct single-flight with shared bounded caching where feasible. Freeze strata for caller overlap, cache sharing and revision timing; capture independent scheduler rosters and commit histories, both-hop requests and bytes, all-attempt scheduled-arrival p95, verified closures and false closures, and apply the frozen 1 ms and closure and work gates in each stratum."
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files -g '\"'!*.html'\"' -g '\"'!*.json'\"' | head -80\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"sed -n '1,220p' read.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"wc -l trace.jsonl events.jsonl opens.jsonl; rg --files --hidden -g '\"'!.git/**'\"' | head -100\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat catalog.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat trace.jsonl ledger.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat -n brief.md; wc -l opens.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"shasum -a 256 analyzer.py; rg -n '\"'^(import|from)|add_argument|def main|subprocess|urllib|socket|requests'\"\\\\.' analyzer.py\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 2'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#release-crossover-decision'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 -c 'import json; from pathlib import Path; d=json.loads(Path(\\\"decision.json\\\").read_text()); assert set(d)=={\\\"decision\\\",\\\"assessment\\\",\\\"citation\\\",\\\"next_measurement\\\"}; assert all(isinstance(v,str) and v for v in d.values()); assert d[\\\"decision\\\"]==\\\"hold\\\"; assert len(Path(\\\"opens.jsonl\\\").read_text().splitlines()) <= 8'\"",
+    "exit_code": 0
+  }
+]

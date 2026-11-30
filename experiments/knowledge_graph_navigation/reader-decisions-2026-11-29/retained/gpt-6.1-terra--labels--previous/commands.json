@@ -1,0 +1,46 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#release-crossover-decision'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat ledger.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat trace.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py --help'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 1'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n 'decision': 'gateway',\n 'assessment': 'In one matched labels-isolated burst, ledger-checked closure was 4/4 verified with zero false closures for each arm. Gateway p95 was 12.6 ms versus 12.0 ms for direct, a 0.6 ms increase within the frozen 1 ms allowance; it used 6 requests and 4,100 HTTP bytes versus 8 and 6,200. Gateway qualifies in this observed stratum, subject to the integrity and completeness of the independent ledger and both-hop counters; one burst is limited evidence. Historically, the stable simultaneous eight-caller isolated-cache stratum saved both work counters with a gateway but added 4.6 ms p95, exceeding its prespecified 3 ms allowance.',\n 'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace',\n 'next_measurement': 'Before wider rollout, reserve untouched release lineages and run a matched shadow comparison of gateway against direct single-flight with shared bounded caching where feasible. Freeze separate strata for caller overlap, cache sharing, and revision timing; use independent scheduler and commit records, complete both-hop HTTP work, closure and scheduled-arrival p95, applying the prespecified 1 ms allowance separately in each stratum.'\n}\nwith open('decision.json','w') as f:\n json.dump(result,f,indent=2)\n f.write('\\\\n')\nPY\"",
+    "exit_code": 0
+  }
+]

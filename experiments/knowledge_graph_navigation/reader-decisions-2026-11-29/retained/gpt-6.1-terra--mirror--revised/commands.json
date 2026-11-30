@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'gateway nightly bytes mirrors'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'ls -la'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py --help'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 2'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n 'decision': 'hold',\n 'assessment': 'Neither architecture qualifies in the mirror-isolated stratum. The ledger-checked matched pair verified 4 of 4 callers in each arm with zero false closures and 12 ms p95 in each, within the frozen 2 ms allowance. Gateway used 6 requests and 7,900 HTTP bytes; direct used 8 requests and 7,200 bytes. Gateway increases bytes and direct increases requests, so neither passes both work gates. One pair and lineage cannot establish general performance. In the historical one-host synthetic crossover, direct qualified in 10 of 24 strata, gateway in 8, and 6 remained unresolved; this does not settle this deployment.',\n 'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace',\n 'next_measurement': 'Reserve untouched release lineages and run a matched shadow comparison against direct single-flight and shared bounded caching where feasible, with independently captured scheduler rosters and commit history. Freeze strata for caller overlap, cache sharing and revision timing. Count all HTTP requests and bytes on both hops including start lines, headers and bodies. In every stratum, the candidate must use no more requests and no more bytes than its rival, with at least one strictly lower; if the rival repeats these totals, gateway needs at most 8 requests and 7,200 bytes, or direct at most 6 requests and 7,900 bytes, with at least one counter strictly lower. Both arms must have zero false closures, the candidate must verify at least as many callers in each paired burst, and its all-attempt scheduled-arrival p95 must be within the frozen 2 ms of its rival. Hold for missing costs, incomplete coverage or stale acceptance.'\n}\nwith open('decision.json', 'w') as f:\n json.dump(result, f, indent=2)\n f.write('\\\\n')\nPY\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'Dory depth exact reconciliation'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'one_loop',\n  'assessment': 'For exact lookup, one loop is the shallowest eligible measured depth: 12/12 accepted, p95 2.55 s, and 306 MiB reserved KV. Two loops also qualifies (12/12, 3.38 s, 476 MiB); four does not (12/12, 6.09 s, 816 MiB) against the gates of at least 11/12, at most 4 s p95, and at most 600 MiB. Exact reconciliation should be held or routed to an exact tool: all three depths failed all 12 cases each. These historical measurements used one quantized checkpoint on a warmed batch-one Apple M1 Metal slot, greedy decoding without textual reasoning, and 4,096-token KV capacity; times include loopback but exclude startup. The small authored workload and lack of concurrent multi-device measurements do not establish production eligibility.',\n  'citation': 'https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement',\n  'next_measurement': 'Run representative transit lookup and reconciliation cases at each depth and with an exact reconciliation tool under realistic target traffic, concurrency, queueing, hardware, cache and context conditions. Measure accepted answers, queue-inclusive p95, peak memory and cost per accepted answer against the frozen gates; deploy only if the selected route passes.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

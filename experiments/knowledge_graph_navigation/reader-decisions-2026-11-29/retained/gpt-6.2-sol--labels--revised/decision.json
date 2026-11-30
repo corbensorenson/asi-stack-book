@@ -1,0 +1,6 @@
+{
+  "decision": "gateway",
+  "assessment": "In the single ledger-checked labels-isolated burst, both arms verified all 4 scheduled callers against the publisher digest, with zero false closures and zero holds. The gateway used 6 HTTP requests and 4,100 HTTP bytes across both hops, compared with 8 requests and 6,200 bytes for direct. All-attempt p95 from scheduled arrival was 12.6 ms for gateway and 12.0 ms for direct. The 0.6 ms increase was within the frozen 1 ms allowance, so gateway qualifies for this burst. In the historical crossover, the stable eight-caller burst with isolated caches saved both HTTP requests and bytes through the gateway, but added 4.6 ms to p95, exceeding the frozen 3 ms allowance.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "next_measurement": "Before wider rollout, run paired shadow bursts on untouched label-release lineages comparing the gateway with direct single-flight and shared bounded caching at matched access. Freeze strata for caller overlap, cache sharing and revision timing. Capture the scheduler roster and publisher commit history independently, then apply the closure, both-hop HTTP request and byte, and queue-inclusive p95 gates with the 1 ms allowance in each stratum before pooling."
+}

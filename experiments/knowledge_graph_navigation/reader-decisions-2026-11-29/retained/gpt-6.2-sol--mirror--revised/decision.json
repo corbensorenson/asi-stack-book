@@ -1,0 +1,6 @@
+{
+  "decision": "hold",
+  "assessment": "In the ledger-checked mirror-isolated pair, each arm verified all four scheduled callers with zero false closures and a 12 ms all-attempt p95, within the frozen 2 ms allowance. Gateway used 6 requests and 7,900 HTTP bytes. Direct used 8 requests and 7,200 HTTP bytes. Gateway fails the byte gate and direct fails the request gate. Neither qualifies for rollout.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "next_measurement": "Run a matched shadow test on untouched release lineages with independent scheduler and commit records. In each frozen workload stratum, measure total HTTP requests and bytes across both hops, including start lines, headers and bodies. A candidate must match or beat the rival on both counters and strictly improve at least one. If rival totals repeat, gateway needs at most 8 requests and 7,200 bytes, and direct needs at most 6 requests and 7,900 bytes, with at least one strict improvement in either case. Require zero false closures in both arms, at least as many verified callers per paired burst for the candidate, and an all-attempt p95 increase of at most 2 ms."
+}

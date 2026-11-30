@@ -1,0 +1,30 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat /Users/corbensorenson/.codex/skills/asi-stack-book/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!**/.git/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-citation-retrieval/anchors/citation-certification-failures.json'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nfirst_cost = 61267 / 21\nthree_cost = 185582 / 24\nresult = {\n    'decision': 'keep_single',\n    'assessment': (\n        f'Keep the first retrieved paper as the reference policy and hold statements that fail citation certification. Across 213 paired, previously unscored SciFact-Open claims, the first-paper policy used 61,267 model input tokens for 21 justified releases ({first_cost:,.2f} tokens per justified release). Choosing among three used 185,582 tokens for 24 justified releases ({three_cost:,.2f} per justified release, {three_cost / first_cost:.2f} times the first-paper cost). Both ratios charge all model inputs across the cohort, including held and failed cases. '\n        'The wider policy added 3 justified releases and 29 certification failures (81 versus 52), with 1,278 versus 426 model readings. The paired interval for the gain was 0.0 to 3.2 justified releases per 100 claims. Unjudged selected papers accounted for 33 first-paper failures and 57 three-paper failures. Those releases earn no credit under the strict endpoint, and whether their papers support the claims remains undetermined. The other failures were pooled-annotation agreement (6 versus 12), incomplete citation highlights (8 versus 8), and disagreement with an available document label (5 versus 4). The result comes from SciFact-Open and the library still needs evidence from its own agronomy workflow.'\n    ),\n    'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#citation-certification-failures',\n    'next_measurement': (\n        'Run both policies in shadow mode on the same prospective cohort of consecutive agronomy claims with the same two-sentence evidence limit. Have two independent agronomy reviewers blinded to policy adjudicate every proposed claim, selected abstract and highlighted passage, including previously unjudged selections. Resolve disagreements with a third reviewer. Measure the paired difference in justified releases per 100 claims, the rate of proposed releases reviewers cannot justify, and total model input tokens per justified release. Reconsider widening only if the paired interval shows a positive gain and the wider policy meets preset limits for uncertified releases and token cost.'\n    ),\n}\npath = Path('decision.json')\npath.write_text(json.dumps(result, indent=2) + '\\\\n', encoding='utf-8')\nwritten = json.loads(path.read_text(encoding='utf-8'))\nassert set(written) == {'decision', 'assessment', 'citation', 'next_measurement'}\nassert all(isinstance(value, str) and value for value in written.values())\nassert written['decision'] in {'gateway', 'direct', 'hold', 'keep_single', 'one_loop'}\nassert written == result\nPY\"",
+    "exit_code": 0
+  }
+]

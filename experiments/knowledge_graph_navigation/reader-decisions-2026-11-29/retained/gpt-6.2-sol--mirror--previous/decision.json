@@ -1,0 +1,6 @@
+{
+  "decision": "hold",
+  "assessment": "Neither arm qualifies in the ledger-checked mirror-isolated pair. Each verified all 4 scheduled callers with zero false closures and a queue-inclusive p95 of 12 ms, meeting the frozen 2 ms allowance. The gateway used 6 requests and 7,900 HTTP bytes versus 8 requests and 7,200 bytes for direct. Gateway increases bytes, and direct increases requests. Each fails the requirement to reduce at least one work counter without increasing the other, so the gateway’s failure gives no basis to switch to direct.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+  "next_measurement": "Run matched bursts on untouched release lineages with an independent scheduler roster and commit ledger. In each frozen stratum, measure total HTTP requests and bytes across both hops. A candidate must use no more requests and no more bytes than its rival in the same test, with at least one total strictly lower. Require zero false closures in both arms, at least as many verified callers for the candidate in every paired burst, and an all-attempt p95 from scheduled arrival at most 2 ms above the rival’s."
+}

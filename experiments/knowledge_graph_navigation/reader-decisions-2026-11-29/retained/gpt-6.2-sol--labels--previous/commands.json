@@ -1,0 +1,46 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat /Users/corbensorenson/.codex/skills/asi-stack-book/SKILL.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat brief.md\nrg --files -g '\"'!**/.git/**'\"'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'wc -l ledger.json trace.jsonl events.jsonl opens.jsonl\nhead -c 6000 ledger.json\nhead -n 4 trace.jsonl\nhead -n 4 events.jsonl\nls -a'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#release-crossover-decision'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py --help\ncat opens.jsonl'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 1'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html' | rg -in -C 2 '4\\\\.6|eight-caller|8.*isolated|crossover-decision|table'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 -c 'import json; from pathlib import Path; d=json.loads(Path(\\\"decision.json\\\").read_text()); assert set(d)=={\\\"decision\\\",\\\"assessment\\\",\\\"citation\\\",\\\"next_measurement\\\"} and all(type(v) is str and v for v in d.values()); assert d[\\\"decision\\\"]==\\\"gateway\\\"; assert len(Path(\\\"opens.jsonl\\\").read_text().splitlines()) <= 8'\"",
+    "exit_code": 0
+  }
+]

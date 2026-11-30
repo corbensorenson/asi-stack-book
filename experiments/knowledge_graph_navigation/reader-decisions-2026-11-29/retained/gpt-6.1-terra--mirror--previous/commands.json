@@ -1,0 +1,42 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 read.py --search 'mirror gateway nightly bytes'\"",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'rg --files'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/study-matched-release/anchors/release-crossover-decision.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py release-trace.py analyzer.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py --help'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 analyzer.py trace.jsonl --ledger ledger.json --latency-margin-ms 2'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'hold',\n  'assessment': 'Neither placement qualifies in the mirror-isolated stratum. The ledger-checked matched pair verified all 4 callers in each arm with no false closures and 12 ms p95 for both, within the frozen 2 ms allowance. Gateway used 6 requests versus 8 for direct but 7,900 HTTP bytes versus 7,200, so both trade one work counter for the other; gateway failure does not qualify direct. This is one pair and one lineage, conditional on the independent records and counter integrity. Historically, the published synthetic crossover qualified direct in 10 of 24 strata and gateway in 8, leaving 6 unresolved; in a stable 16-caller isolated burst both verified 128, with gateway at 144 requests and 64,768 bytes versus direct at 256 and 141,312. That one-host result does not establish the mirror outcome.',\n  'citation': 'https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-matched-release.html#compare-your-release-trace',\n  'next_measurement': 'Reserve untouched release lineages and freeze strata for caller overlap, direct cache sharing and revision timing. Run matched gateway shadow and direct single-flight with shared bounded caching where feasible, with separate scheduler and commit records. Count all HTTP requests and bytes across both hops. In each stratum the candidate must increase neither counter and reduce at least one versus its rival, while both have zero false closures, the candidate verifies at least as many callers in every pair, and all-attempt p95 stays within the prespecified 2 ms allowance.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\"",
+    "exit_code": 0
+  }
+]
