@@ -62,6 +62,8 @@ def main():
     args = parser.parse_args()
     shared = Path((HERE / ".snapshot").read_text().strip()).resolve()
     catalog = json.loads((HERE / "catalog.json").read_text())
+    external_file = HERE / "external.json"
+    external = json.loads(external_file.read_text()) if external_file.is_file() else {}
     journal = HERE / "opens.jsonl"
     if journal.exists() and len(journal.read_text().splitlines()) >= 8:
         parser.error("source limit reached")
@@ -76,14 +78,20 @@ def main():
     else:
         url = urlsplit(urljoin(BOOK, TOOL if args.url == "release-trace.py" else args.url))
         base = urlsplit(BOOK)
-        if (url.scheme, url.netloc) != (base.scheme, base.netloc) or not url.path.startswith(base.path):
+        if args.url in external:
+            path = external[args.url]
+        elif (url.scheme, url.netloc) == (base.scheme, base.netloc) and url.path.startswith(base.path):
+            path = url.path.removeprefix(base.path) or "index.html"
+            if path.endswith("/"):
+                path += "index.html"
+            if path not in catalog:
+                parser.error("this route has no retained source in this reader")
+        else:
             parser.error("choose a book URL")
-        path = url.path.removeprefix(base.path) or "index.html"
-        if path.endswith("/"):
-            path += "index.html"
-        if path not in catalog:
-            parser.error("this route has no retained source in this reader")
-        body = (shared / path).read_bytes()
+        source = (shared / path).resolve()
+        if not source.is_relative_to(shared):
+            parser.error("source must be within the retained snapshot")
+        body = source.read_bytes()
         byte_count = len(body)
         raw_sha = hashlib.sha256(body).hexdigest()
         output = body

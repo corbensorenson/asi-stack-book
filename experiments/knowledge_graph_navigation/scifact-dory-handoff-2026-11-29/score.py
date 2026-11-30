@@ -6,10 +6,10 @@ import json
 from pathlib import Path
 import sys
 
-from retest import ARMS, BOOK, MODELS, PROJECTS, REG, load
+from retest import ARMS, BOOK, MODELS, PROJECTS, PROTOCOL_URL, REG, load
 
 SCI = BOOK + REG + "study-citation-retrieval.html"
-SCI_CITATIONS = {SCI + "#run-three-paper-selection", SCI + "#citation-certification-failures"}
+SCI_CITATIONS = {SCI + "#run-three-paper-selection", SCI + "#citation-certification-failures", PROTOCOL_URL}
 DORY_POLICY = BOOK + REG + "dory-serving-depth.html#eligible-depth-policy"
 EXPECTED = {
     "screening": ("keep_single", SCI_CITATIONS),

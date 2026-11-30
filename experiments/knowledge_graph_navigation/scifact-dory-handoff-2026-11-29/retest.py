@@ -2,6 +2,8 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
+from io import BytesIO
 from itertools import product
 import json
 import os
@@ -9,6 +11,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 PREVIOUS = HERE.parent / "reader-decisions-2026-11-29"
@@ -22,6 +25,12 @@ CATALOG = CURRENT | {
 }
 BASELINE = "e1e7942d321f918389aba90a0abb298d43e1fd71"
 READER = HERE.parent / "project-evidence-2026-11-29/read.py"
+PROTOCOL_PATH = "experiments/scifact_three_papers/protocol.md"
+PROTOCOL_URL = (
+    "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/"
+    "c965253fceea696df439dbd60bf8fbe54220d725/" + PROTOCOL_PATH
+)
+SCIFACT_REPLAY = REG + "three-paper-selection-replay.zip"
 
 
 def write(path, value):
@@ -33,6 +42,7 @@ def participant(output, model, project, arm):
     shutil.copytree(HERE / "projects" / project, base)
     (base / ".snapshot").write_text(str((output / "snapshots" / arm).resolve()))
     write(base / "catalog.json", CATALOG)
+    write(base / "external.json", {PROTOCOL_URL: PROTOCOL_PATH})
     shutil.copyfile(READER, base / "read.py")
     command = [
         os.environ["CODEX_APP_RUNTIME_CLI_PATH"], "-a", "never", "exec", "--ephemeral",
@@ -48,6 +58,18 @@ def participant(output, model, project, arm):
             status = "timeout"
     write(base / "status.json", dict(model=model, project=project, arm=arm, exit=status))
     print(f"{model} {project} {arm} {status}", flush=True)
+
+
+def add_protocol(snapshots, manifest, archive, protocol):
+    with ZipFile(archive) as bundle:
+        with ZipFile(BytesIO(bundle.read("site/" + SCIFACT_REPLAY))) as replay:
+            if replay.read(PROTOCOL_PATH) != protocol:
+                raise ValueError("The pinned protocol differs from a tested replay")
+    destination = snapshots / PROTOCOL_PATH
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(protocol)
+    manifest["sources"][PROTOCOL_PATH] = dict(
+        url=PROTOCOL_URL, sha256=hashlib.sha256(protocol).hexdigest(), bytes=len(protocol))
 
 
 def main():
@@ -70,6 +92,9 @@ def main():
     snapshots.mkdir()
     previous = snapshot(snapshots / "previous", args.baseline_artifact, CATALOG, retained=baseline)
     revised = snapshot(snapshots / "revised", args.live_artifact, CATALOG, live=live)
+    protocol = subprocess.check_output(["curl", "-fsSL", "--max-time", "20", PROTOCOL_URL])
+    add_protocol(snapshots / "previous", previous, args.baseline_artifact, protocol)
+    add_protocol(snapshots / "revised", revised, args.live_artifact, protocol)
     write(output / "source-manifest.json", dict(previous=previous, revised=revised))
     with ThreadPoolExecutor(max_workers=6) as pool:
         futures = [pool.submit(participant, output, *trial) for trial in product(MODELS, PROJECTS, ARMS)]

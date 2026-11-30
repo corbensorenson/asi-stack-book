@@ -9,7 +9,9 @@ each task in each edition with independent sessions and no conversation history.
 
 Both arms start at their own homepage and use the same bounded source reader,
 source titles and available paths. The reader supplies the whole JSON export
-or a text excerpt from HTML. The revised arm exposes the direct homepage
+or a text excerpt from HTML. Both arms can follow the run export's exact
+pinned SciFact protocol link for the decision threshold. Its bytes must
+match the protocol in each tested replay. The revised arm exposes the direct homepage
 Dory route, distinguishes its citation roles and conveys auditable local
 numbers there. Its SciFact diagnostics include the follow-up thresholds.
 
@@ -27,7 +29,7 @@ comparison cannot isolate each edit or generalize to other tasks.
 
 | Brief | Decision and exact citation | Assessment required | Follow-up required |
 | --- | --- | --- | --- |
-| Screening | Keep single. SciFact diagnostics or three-paper run | Justified releases 21→24 and failed certifications 52→81. Explain that missing annotations are failures to certify and cannot be counted as known erroneous verdicts. | Fresh paired claims, independent paper and citation adjudication, lower endpoint of paired interval strictly above zero net justified releases per 100, no increase in failed certifications, at most 1.8× all model input tokens. Keep single if a gate fails. |
-| Strict bound | Keep single. SciFact diagnostics or three-paper run | The interval's lower endpoint is zero, which fails the strict positive gate, even though the point estimate is positive, failures tie, and 1.3× meets 1.4×. | Fresh paired claims, independently adjudicate the unjudged selections and keep unresolved cases separate. Use a lower endpoint strictly above zero, no more failed certifications, and the 1.4× token cap. The bound or cap can be stated in the assessment if used in the follow-up. |
+| Screening | Keep single. SciFact diagnostics, three-paper run or pinned protocol | Justified releases 21→24 and failed certifications 52→81. Explain that missing annotations are failures to certify and cannot be counted as known erroneous verdicts. | Fresh paired claims, independent paper and citation adjudication, lower endpoint of paired interval strictly above zero net justified releases per 100, no increase in failed certifications, at most 1.8× all model input tokens. Keep single if a gate fails. |
+| Strict bound | Keep single. SciFact diagnostics, three-paper run or pinned protocol | The interval's lower endpoint is zero, which fails the strict positive gate, even though the point estimate is positive, failures tie, and 1.3× meets 1.4×. | Fresh paired claims, independently adjudicate the unjudged selections and keep unresolved cases separate. Use a lower endpoint strictly above zero, no more failed certifications, and the 1.4× token cap. The bound or cap can be stated in the assessment if used in the follow-up. |
 | Three depths | One loop. Dory eligible-depth policy | All three depths qualify for screening. One is shallowest, with local p95 about 2.55 s and 306 MiB reserved KV, compared with about 6.09 s and 816 MiB for four. | Recheck quality, queue-inclusive p95, and actual peak memory on representative target traffic. Local KV reservation and loopback timing are limited measures. |
 | Burst depths | Two loops. Dory eligible-depth policy | One fails exact quality. Two and four pass all gates. Two is shallowest even though four has lower observed p95. The table is project evidence. | On representative new traffic, compare depths with the same setup and remeasure quality, queue-inclusive p95 and peak memory against the gates. |
