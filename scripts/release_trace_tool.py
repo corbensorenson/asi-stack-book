@@ -12,6 +12,9 @@ TOOL_PATH = "products/evidence-registry/" + FILENAME
 STUDY_PATH = "products/evidence-registry/study-matched-release.html"
 ANCHOR = "compare-your-release-trace"
 CITATION = PUBLIC_ROOT + STUDY_PATH + "#" + ANCHOR
+RESULT_ANCHOR = "release-crossover-decision"
+RESULT_PAGE = "products/evidence-registry/release-crossover-result.html"
+RESULT_EXPORT = "agent/passages/" + STUDY_PATH.removesuffix(".html") + "/anchors/" + RESULT_ANCHOR + ".json"
 POLICY_EXPORT = "agent/passages/" + STUDY_PATH.removesuffix(".html") + "/anchors/" + ANCHOR + ".json"
 SOURCE = "experiments/matched_publication_boundary/crossover/analyze.py"
 EXTENSION = "scripts/release_trace_provenance.py"
@@ -36,6 +39,13 @@ RULE = (
     "must verify at least as many callers per paired burst. Neither HTTP work total can rise "
     "and at least one must fall. All-attempt nearest-rank p95 from scheduled arrival must be "
     "at most 3 ms above the rival by default. Set any deployment margin before seeing outcomes."
+)
+RECIPROCAL = (
+    "Apply the same gates in both directions. If neither arm qualifies, keep placement "
+    "unresolved. For example, direct uses eight requests and 7,200 bytes. Gateway uses six "
+    "requests with bytes missing. Keep placement unresolved until all work is measured. "
+    "If the gateway's recovered total exceeds 7,200 bytes and other gates stay fixed, "
+    "neither qualifies: direct uses more requests and gateway uses more bytes."
 )
 FIRST_TEST = (
     "Reserve untouched release lineages and freeze separate strata for caller overlap, "
@@ -70,7 +80,7 @@ def analyzable_script(source: bytes, extension: bytes) -> bytes:
     doc = "\n\n".join((
         "Compare release traces. Run: python3 release-trace.py TRACE.jsonl --ledger LEDGER.json",
         f"Exact citation for this analysis policy and first test\n{CITATION}",
-        *(fill(paragraph, width=88) for paragraph in (PROVENANCE, METHOD, RULE, FIRST_TEST, SCOPE, FIELDS, RIGHTS)),
+        *(fill(paragraph, width=88) for paragraph in (PROVENANCE, METHOD, RULE, RECIPROCAL, FIRST_TEST, SCOPE, FIELDS, RIGHTS)),
     ))
     core = "".join(lines[statement.end_lineno:cli.lineno - 1])
     core = core.replace("def compare(rows):", "def compare(rows, latency_margin_ms=LATENCY_MARGIN_MS):")
@@ -100,7 +110,8 @@ def artifact(read, revision):
 
 
 def policy_html(metadata) -> str:
-    return "".join(f"<p>{escape(paragraph)}</p>" for paragraph in (PROVENANCE, METHOD, RULE, FIRST_TEST, SCOPE, FIELDS)) + (
+    return "".join(f"<p>{escape(paragraph)}</p>" for paragraph in (PROVENANCE, METHOD, RULE, RECIPROCAL, FIRST_TEST, SCOPE)) + (
+        f'<p data-agent-verification>{escape(FIELDS)}</p>'
         f'<p data-agent-verification>{escape(metadata["reuse"])} <a href="{escape(metadata["rights_url"])}">Rights and source revision</a>. '
         f'SHA-256 <code>{metadata["sha256"]}</code>.</p>'
     )

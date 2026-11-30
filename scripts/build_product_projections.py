@@ -869,22 +869,11 @@ def compact_research_links() -> str:
     )
 
 
-def release_crossover_sections(row: dict, result: dict, metadata: dict, sensitivity: dict) -> str:
+def release_crossover_result(row: dict, result: dict) -> str:
     strata = result["strata"]
     timings = strata["08-isolated-simultaneous-stable"]["arms"]
     stale = strata["16-isolated-spread-update"]["arms"]
     source = f'{research.REPO}/blob/{row["source_commit"]}/{Path(row["protocol"]).parent.as_posix()}'
-    margin_rows = "".join(
-        f'<tr><th scope="row">{margin} ms</th>' +
-        "".join(f'<td>{counts.get(key, 0)}</td>' for key in ("direct", "gateway", "unresolved")) + "</tr>"
-        for margin, counts in sensitivity["margin_counts"].items()
-    )
-    strata_rows = "".join(
-        f'<tr><th scope="row">{escape(name)}</th><td>{v["gateway_minus_direct_p95_ms"]:+.3f}</td>'
-        f'<td>{v["eligible_without_latency"]}</td><td>{v["minimum_margin_ms"] if v["minimum_margin_ms"] is not None else "—"}</td>'
-        f'<td>{escape(", ".join(f"{k} → {d}" for k, d in v["changed_after_omission"].items()) or "None")}</td></tr>'
-        for name, v in sensitivity["strata"].items()
-    )
     return (
         '<section id="release-crossover-decision"><h4>When a measured gateway earns its hop</h4>'
         f'<p>{escape(row["summary"])}</p>'
@@ -897,7 +886,26 @@ def release_crossover_sections(row: dict, result: dict, metadata: dict, sensitiv
         'no increase in either HTTP work counter with at least one decrease, and p95 within 3 ms of the rival. '
         'Latency starts at scheduled arrival. Repeated releases retain their lineage labels. '
         'Per-stratum results describe this instrument. '
-        f'<a href="{source}/protocol.md">Frozen protocol</a> · <a href="#compare-your-release-trace">Analyze your own trace</a>.</p></section>'
+        f'<a href="{source}/protocol.md">Frozen protocol</a> · '
+        f'<a href="study-matched-release.html#{release_trace_tool.ANCHOR}">Analyze your own trace</a>.</p></section>'
+    )
+
+
+
+def release_crossover_sections(row: dict, result: dict, metadata: dict, sensitivity: dict) -> str:
+    margin_rows = "".join(
+        f'<tr><th scope="row">{margin} ms</th>' +
+        "".join(f'<td>{counts.get(key, 0)}</td>' for key in ("direct", "gateway", "unresolved")) + "</tr>"
+        for margin, counts in sensitivity["margin_counts"].items()
+    )
+    strata_rows = "".join(
+        f'<tr><th scope="row">{escape(name)}</th><td>{v["gateway_minus_direct_p95_ms"]:+.3f}</td>'
+        f'<td>{v["eligible_without_latency"]}</td><td>{v["minimum_margin_ms"] if v["minimum_margin_ms"] is not None else "—"}</td>'
+        f'<td>{escape(", ".join(f"{k} → {d}" for k, d in v["changed_after_omission"].items()) or "None")}</td></tr>'
+        for name, v in sensitivity["strata"].items()
+    )
+    return (
+        release_crossover_result(row, result) +
         '<figure><img width="920" src="release-crossover.png" alt="Three plots compare HTTP requests, bytes, and decision p95. '
         'A gateway reduces traffic with sixteen isolated callers. Direct traffic stays flat with one shared cache.">'
         '<figcaption>Stable simultaneous bursts. The two gateway traces show separate matched trials. '
@@ -1345,6 +1353,14 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
                 sensitivity = release_crossover_sensitivity.replay(lambda name: read(Path(name)), result, analyzer)
                 write_json(product_dir / "release-crossover-sensitivity.json", sensitivity, payload)
                 supplement = (analyzer_metadata, sensitivity)
+                body = release_crossover_result(row, result) + (
+                    f'<p><a href="study-matched-release.html#{release_trace_tool.RESULT_ANCHOR}">Cite this result and inspect the full study</a> · '
+                    f'<a href="../../{release_trace_tool.RESULT_EXPORT}">Compact JSON</a> · '
+                    '<a href="release-crossover-replay.zip" download>Download the replay</a>.</p>'
+                )
+                write_text(product_dir / Path(release_trace_tool.RESULT_PAGE).name,
+                           page("Release observer crossover", "The measured placement decision and its limits.",
+                                body, "research-studies.json", show_portfolio=False), payload)
             if row["format"] == "three_papers":
                 supplement = scifact_certification.certification_failures(
                     result, json.loads(read(Path(scifact_certification.OBSERVATIONS))))

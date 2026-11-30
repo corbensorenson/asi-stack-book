@@ -483,6 +483,7 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
                 run_ids.add(related)
         reading = dict(READING)
         if "analyzer" in passage:
+            reading["historical_result_url"] = BOOK + release_trace_tool.RESULT_EXPORT
             reading["replay_url"] = urljoin(passage["url"], "release-crossover-replay.zip")
         if len(run_ids) == 1:
             run = by_id[next(iter(run_ids))]
