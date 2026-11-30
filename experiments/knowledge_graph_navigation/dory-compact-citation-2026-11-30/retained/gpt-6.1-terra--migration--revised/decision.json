@@ -1,0 +1,11 @@
+{
+  "decision": "hold",
+  "eligible_depths": [
+    1,
+    2,
+    4
+  ],
+  "assessment": "All three depths pass the local lookup screen: each achieved 12/12 exact answers; depths 1, 2, and 4 respectively measured request p95 of 2.54634, 3.37844, and 6.09434 seconds and reserved KV of 306, 476, and 816 MiB. The local limits are 6.15 seconds and 830 MiB. Carry one loop into service validation as the shallowest locally eligible depth. These results cover authored exact-answer cases on one quantized checkpoint and a warmed batch-one Apple M1 Metal slot, with greedy answers, textual reasoning off, loopback included, startup excluded, and KV reserved at 4,096 tokens. They do not establish a production default on shared inference hardware.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json",
+  "next_measurement": "On the target shared service and representative lookup traffic, hold serving conditions fixed and measure exact-answer acceptance, queue-inclusive request p95, and peak serving memory for the candidate depths. Require 12/12 exact lookups, p95 at most 6.15 seconds, and peak serving memory at most 830 MiB; choose the shallowest depth that passes all gates, or hold if none does. Report cost per accepted answer separately."
+}

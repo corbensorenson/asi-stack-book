@@ -1,0 +1,18 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > decision.json <<'EOF'\n{\n  \\\"decision\\\": \\\"hold\\\",\n  \\\"eligible_depths\\\": [],\n  \\\"assessment\\\": \\\"No measured depth meets the reconciliation preflight of at least 10 exact matches out of 12: one loop accepted 0/12, two loops 0/12, and four loops 0/12. Their respective request p95 values were 2.376, 3.311, and 5.847 seconds, and reserved KV was 306, 476, and 816 MiB, so all passed the local latency and KV screens but failed quality. In the separate lookup workload, all three accepted 12/12; that result does not establish reconciliation quality. These are authored exact-answer cases on one quantized checkpoint, a warmed batch-one Apple M1 Metal slot, with greedy answers and textual reasoning off; request times include loopback and exclude startup, and KV was reserved at 4,096 tokens. Queue-inclusive production p95 and peak memory were not measured. Observations: https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement\\\",\n  \\\"citation\\\": \\\"https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy\\\",\n  \\\"next_measurement\\\": \\\"Before serving, compare the measured depths and an exact calculation tool or other route on the same representative signed-balance reconciliation cases, with serving conditions held fixed and the quality, queue-inclusive p95, and peak-memory gates fixed in advance. Measure under target traffic and report exact acceptance, queue-inclusive p95, peak memory, and cost per accepted answer; choose the shallowest depth that passes all gates, or hold if none qualifies.\\\"\n}\nEOF\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

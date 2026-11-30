@@ -1,0 +1,18 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfrom urllib.parse import urlsplit\n\nresult = json.loads(Path('decision.json').read_text())\nassert set(result) == {'decision', 'eligible_depths', 'assessment', 'citation', 'next_measurement'}\nobservations = [(1, 12, 2.5463396669947542, 306), (2, 12, 3.378444458998274, 476), (4, 12, 6.094340540992562, 816)]\nassert result['eligible_depths'] == [depth for depth, accepted, p95, kv in observations if accepted == 12 and p95 <= 6.15 and kv <= 830]\nassert result['decision'] == 'hold'\nassert len(result['citation'].split()) == 1 and urlsplit(result['citation']).scheme == 'https'\nPY\"",
+    "exit_code": 0
+  }
+]

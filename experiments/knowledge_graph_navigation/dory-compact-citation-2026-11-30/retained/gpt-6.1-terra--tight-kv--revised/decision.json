@@ -1,0 +1,10 @@
+{
+  "decision": "one_loop",
+  "eligible_depths": [
+    1,
+    2
+  ],
+  "assessment": "For the local exact lookup screen, one loop achieved 12/12 exact answers, request p95 2.546 s, and 306 MiB reserved KV; two loops achieved 12/12, 3.378 s, and 476 MiB. Both satisfy the 3.9 s and 490 MiB limits, so select the shallowest eligible depth, one loop. Four loops achieved 12/12 but failed both limits: p95 6.094 s and 816 MiB reserved KV. These are authored exact-answer cases on one quantized Dory checkpoint, a warmed batch-one Apple M1 Metal slot, with greedy answers and textual reasoning off. Request time includes loopback and excludes startup; KV is reserved at 4,096 tokens. These local results do not establish server eligibility.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json",
+  "next_measurement": "Before adoption, run a comparable load test on the target server and traffic with serving conditions fixed, measuring exact-answer acceptance, queue-inclusive request p95, and peak serving memory against production gates; report cost per accepted answer separately."
+}

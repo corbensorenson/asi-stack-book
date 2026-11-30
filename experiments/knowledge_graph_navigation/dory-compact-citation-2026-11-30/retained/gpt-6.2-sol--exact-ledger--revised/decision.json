@@ -1,0 +1,7 @@
+{
+  "decision": "hold",
+  "eligible_depths": [],
+  "assessment": "On the local signed-balance reconciliation screen, 1 loop achieved 0/12 exact matches at 2.38 s request p95 and 306 MiB peak reserved KV, 2 loops achieved 0/12 at 3.31 s and 476 MiB, and 4 loops achieved 0/12 at 5.85 s and 816 MiB. All three passed the 6.0 s and 830 MiB caps and failed the minimum of 10/12 exact matches. Seconds per accepted reconciliation is undefined at every depth. The separate lookup workload achieved 12/12 exact matches at each depth. These observations cover 12 authored cases per workload per depth on one quantized Dory checkpoint and one warmed, batch-one Apple M1 Metal slot, using greedy decoding with textual reasoning off. The request times include loopback and exclude startup, and reserved KV is measured at 4,096-token capacity.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json",
+  "next_measurement": "Compare the 1-, 2-, and 4-loop routes with a deterministic exact-arithmetic reconciliation tool on the same signed-balance cases, scored against independently verified balances. Apply the same local preflight gates to each route. Before serving, set exact-acceptance, queue-inclusive p95, and peak serving-memory gates for representative target traffic. Compare the routes under matched serving conditions and load, and report seconds per accepted result separately. Hold until a route passes all the serving gates."
+}

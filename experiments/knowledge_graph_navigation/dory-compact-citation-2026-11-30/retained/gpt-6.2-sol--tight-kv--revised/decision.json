@@ -1,0 +1,7 @@
+{
+  "decision": "one_loop",
+  "eligible_depths": [1, 2],
+  "assessment": "One loop is the shallowest measured depth that meets the local gates of 12/12 exact lookup answers, request p95 at or below 3.9 s, and reserved KV at or below 490 MiB. One loop achieved 12/12 at 2.55 s p95 and 306 MiB reserved KV. Two loops achieved 12/12 at 3.38 s p95 and 476 MiB. Four loops achieved 12/12 but exceeded both resource caps at 6.09 s p95 and 816 MiB. Elapsed seconds per accepted lookup were 2.12, 3.06, and 5.31 at one, two, and four loops, respectively. These retained results cover 12 authored lookup requests per depth on one quantized Dory checkpoint in a warmed batch-one Apple M1 Metal slot, with greedy decoding and textual reasoning off. Request times include loopback and exclude startup. Reserved KV was measured at a 4,096-token capacity.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json",
+  "next_measurement": "Set production gates for exact-answer quality, queue-inclusive p95, and peak serving memory before testing. Run one and two loops on the target server with the same checkpoint and settings under matched, representative exact-lookup traffic, context lengths, and concurrency. Record exact answers, queue-inclusive p95, peak serving memory including reserved KV, and seconds per accepted answer. Adopt the shallowest depth that passes all production gates, or hold if neither passes."
+}

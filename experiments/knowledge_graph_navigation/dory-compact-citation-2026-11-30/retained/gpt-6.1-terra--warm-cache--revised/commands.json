@@ -1,0 +1,14 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"cat > decision.json <<'EOF'\n{\n  \\\"decision\\\": \\\"one_loop\\\",\n  \\\"eligible_depths\\\": [1, 2, 4],\n  \\\"assessment\\\": \\\"All three depths meet the local lookup screen of 12 accepted answers out of 12, request p95 at most 6.10 seconds, and reserved KV at most 820 MiB: one loop 12/12, 2.54634 s, 306 MiB; two loops 12/12, 3.37844 s, 476 MiB; four loops 12/12, 6.09434 s, 816 MiB. Select the shallowest eligible depth, one loop, for service validation. These are authored exact-answer lookup cases on one quantized checkpoint and a warmed batch-one Apple M1 Metal slot, with greedy answers and textual reasoning off; request time includes loopback but excludes startup, and KV is reserved at 4,096 tokens. They are local results, not production service measurements.\\\",\n  \\\"citation\\\": \\\"https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json\\\",\n  \\\"next_measurement\\\": \\\"On target service traffic, measure accepted-answer quality, queue-inclusive request p95, and peak serving memory against separately defined production gates, holding serving conditions fixed when comparing depths; report cost per accepted answer separately before setting a production default.\\\"\n}\nEOF\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

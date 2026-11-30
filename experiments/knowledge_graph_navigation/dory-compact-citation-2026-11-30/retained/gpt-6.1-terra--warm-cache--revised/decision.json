@@ -1,0 +1,7 @@
+{
+  "decision": "one_loop",
+  "eligible_depths": [1, 2, 4],
+  "assessment": "All three depths meet the local lookup screen of 12 accepted answers out of 12, request p95 at most 6.10 seconds, and reserved KV at most 820 MiB: one loop 12/12, 2.54634 s, 306 MiB; two loops 12/12, 3.37844 s, 476 MiB; four loops 12/12, 6.09434 s, 816 MiB. Select the shallowest eligible depth, one loop, for service validation. These are authored exact-answer lookup cases on one quantized checkpoint and a warmed batch-one Apple M1 Metal slot, with greedy answers and textual reasoning off; request time includes loopback but excludes startup, and KV is reserved at 4,096 tokens. They are local results, not production service measurements.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json",
+  "next_measurement": "On target service traffic, measure accepted-answer quality, queue-inclusive request p95, and peak serving memory against separately defined production gates, holding serving conditions fixed when comparing depths; report cost per accepted answer separately before setting a production default."
+}

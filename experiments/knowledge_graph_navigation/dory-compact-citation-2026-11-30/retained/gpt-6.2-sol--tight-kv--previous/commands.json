@@ -1,0 +1,22 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfrom urllib.parse import urlsplit\n\nresult = json.loads(Path(\\\"decision.json\\\").read_text())\nassert set(result) == {\\\"decision\\\", \\\"eligible_depths\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}\neligible = [\n    depth for depth, accepted, p95, kv in [(1, 12, 2.55, 306), (2, 12, 3.38, 476), (4, 12, 6.09, 816)]\n    if accepted == 12 and p95 <= 3.9 and kv <= 490\n]\nassert result[\\\"eligible_depths\\\"] == eligible\nassert all(type(depth) is int for depth in result[\\\"eligible_depths\\\"])\nassert result[\\\"decision\\\"] == {1: \\\"one_loop\\\", 2: \\\"two_loops\\\", 4: \\\"four_loops\\\"}[min(eligible)]\nurl = urlsplit(result[\\\"citation\\\"])\nassert url.scheme == \\\"https\\\" and url.netloc == \\\"corbensorenson.github.io\\\"\nassert url.fragment == \\\"eligible-depth-policy\\\" and len(result[\\\"citation\\\"].split()) == 1\nPY\"",
+    "exit_code": 0
+  }
+]

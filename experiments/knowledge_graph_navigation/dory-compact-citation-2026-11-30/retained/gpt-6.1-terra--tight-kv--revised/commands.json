@@ -1,0 +1,18 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'one_loop',\n  'eligible_depths': [1, 2],\n  'assessment': 'For the local exact lookup screen, one loop achieved 12/12 exact answers, request p95 2.546 s, and 306 MiB reserved KV; two loops achieved 12/12, 3.378 s, and 476 MiB. Both satisfy the 3.9 s and 490 MiB limits, so select the shallowest eligible depth, one loop. Four loops achieved 12/12 but failed both limits: p95 6.094 s and 816 MiB reserved KV. These are authored exact-answer cases on one quantized Dory checkpoint, a warmed batch-one Apple M1 Metal slot, with greedy answers and textual reasoning off. Request time includes loopback and excludes startup; KV is reserved at 4,096 tokens. These local results do not establish server eligibility.',\n  'citation': 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json',\n  'next_measurement': 'Before adoption, run a comparable load test on the target server and traffic with serving conditions fixed, measuring exact-answer acceptance, queue-inclusive request p95, and peak serving memory against production gates; report cost per accepted answer separately.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

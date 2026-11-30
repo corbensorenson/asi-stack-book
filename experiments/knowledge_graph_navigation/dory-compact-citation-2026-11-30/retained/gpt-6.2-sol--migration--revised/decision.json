@@ -1,0 +1,7 @@
+{
+  "decision": "hold",
+  "eligible_depths": [1, 2, 4],
+  "assessment": "All three depths clear the project’s local screen of 12/12 exact lookups, request p95 at most 6.15 s, and peak reserved KV at most 830 MiB. One loop achieved 12/12 at 2.546 s p95 and 306 MiB reserved KV, two loops achieved 12/12 at 3.378 s and 476 MiB, and four loops achieved 12/12 at 6.094 s and 816 MiB. These authored lookup cases ran on one quantized checkpoint in a warmed batch-one Apple M1 Metal slot, using greedy decoding with textual reasoning off. Request timing included loopback and excluded startup, and KV was reserved for 4,096 tokens. Carry one loop into validation as the shallowest locally eligible depth. The production default remains on hold pending measurements of queue-inclusive p95 and peak serving memory on the shared hardware.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json",
+  "next_measurement": "Run the one-loop lookup route on the target shared inference hardware under representative traffic and concurrency. Require 12/12 exact answers on the lookup suite, queue-inclusive request p95 at most 6.15 s, and peak serving memory at most 830 MiB. If one loop misses a gate, compare the deeper candidates under the same serving conditions and select the shallowest depth that passes all three gates. Keep the production default on hold if none qualifies. Report cost per accepted answer separately."
+}

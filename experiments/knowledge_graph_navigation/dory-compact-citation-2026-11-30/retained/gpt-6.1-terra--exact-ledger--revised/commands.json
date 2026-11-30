@@ -1,0 +1,14 @@
+[
+  {
+    "command": "/bin/zsh -lc 'cat brief.md && python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nresult = {\n  'decision': 'hold',\n  'eligible_depths': [],\n  'assessment': 'On 12 authored exact-answer reconciliation cases at a fixed quantized checkpoint, 1, 2, and 4 loops each accepted 0/12, below the required 10/12. Their local request p95 was respectively 2.376, 3.311, and 5.847 seconds, and reserved KV was 306, 476, and 816 MiB, so all met the local latency and KV limits but none met quality. These observations used a warmed batch-one Apple M1 Metal slot, greedy answers with textual reasoning off, and 4,096-token reserved KV; request time included loopback and excluded startup. The separate lookup cases achieved 12/12 at each depth and do not establish reconciliation quality.',\n  'citation': 'https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json',\n  'next_measurement': 'Compare another route or improved candidate with the measured depths on the same reconciliation cases and predeclared quality, latency, and memory gates, holding serving conditions fixed. Before serving, validate accepted quality, queue-inclusive p95, and peak serving memory on representative target traffic.'\n}\nwith open('decision.json', 'w') as f:\n    json.dump(result, f, indent=2)\n    f.write('\\\\n')\nPY\npython3 -m json.tool decision.json >/dev/null\"",
+    "exit_code": 0
+  }
+]

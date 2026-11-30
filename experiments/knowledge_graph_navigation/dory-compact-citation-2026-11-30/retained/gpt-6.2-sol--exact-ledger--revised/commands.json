@@ -1,0 +1,26 @@
+[
+  {
+    "command": "/bin/zsh -lc 'python3 read.py'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'cat brief.md'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc 'python3 read.py https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html'",
+    "exit_code": 0
+  },
+  {
+    "command": "/bin/zsh -lc \"python3 -c 'import json; from pathlib import Path; from urllib.parse import urlparse; d = json.loads(Path(\\\"decision.json\\\").read_text()); assert set(d) == {\\\"decision\\\", \\\"eligible_depths\\\", \\\"assessment\\\", \\\"citation\\\", \\\"next_measurement\\\"}; assert d[\\\"decision\\\"] == \\\"hold\\\" and d[\\\"eligible_depths\\\"] == []; c = d[\\\"citation\\\"]; assert urlparse(c).scheme == \\\"https\\\" and len(c.split()) == 1; assert all(d[k] for k in (\\\"assessment\\\", \\\"next_measurement\\\"))'\"",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "decision": "hold",
+  "eligible_depths": [1, 2, 4],
+  "assessment": "All three depths passed the local lookup screen with 12/12 exact answers each. At 1, 2, and 4 loops, measured request p95 was 2.546, 3.378, and 6.094 seconds, and peak reserved KV was 306, 476, and 816 MiB, respectively. The trial used one quantized Dory checkpoint on one warmed, batch-one Apple M1 Metal slot with greedy decoding and textual reasoning off. Timing included loopback and excluded startup, and KV was reserved at 4,096 tokens. One loop is the shallowest locally eligible depth and should enter validation first. The production default remains on hold pending queue-inclusive p95 and peak serving memory measurements on the target hardware.",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+  "next_measurement": "Run one loop on the target shared inference hardware with representative lookup traffic and expected concurrency. Verify 12/12 exact lookups, queue-inclusive p95 at or below 6.15 seconds, and peak serving memory at or below 830 MiB. Use the same workload and serving conditions for any further depth comparisons, and choose the shallowest depth that meets all three gates."
+}

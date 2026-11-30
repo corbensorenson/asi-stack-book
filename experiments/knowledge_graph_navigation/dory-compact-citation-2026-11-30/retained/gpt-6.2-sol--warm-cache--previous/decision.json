@@ -1,0 +1,7 @@
+{
+  "decision": "one_loop",
+  "eligible_depths": [1, 2, 4],
+  "assessment": "All three depths answered 12 of 12 authored exact lookups correctly. One loop measured 2.55 s local request p95 and 306 MiB peak reserved KV. Two loops measured 3.38 s and 476 MiB. Four loops measured 6.09 s and 816 MiB. All meet the 6.10 s and 820 MiB local limits, so choose one loop for service validation under the shallowest-eligible-depth rule. The trial used one quantized Dory checkpoint on a warmed batch-one Apple M1 Metal slot, with greedy decoding and textual reasoning off. Request times include loopback and exclude startup. KV was reserved at 4,096 tokens. The separate reconciliation workload yielded 0 of 12 accepted answers at every depth. See the local measurement at https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement",
+  "citation": "https://corbensorenson.github.io/asi-stack-book/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json",
+  "next_measurement": "Set service acceptance, latency, and memory gates before testing. On held-out service-desk lookups under representative traffic and concurrency on the target deployment, measure accepted answers out of attempted lookups, queue-inclusive end-to-end request p95, and peak memory including reserved KV. Report cost per accepted answer separately. Use the service measurements to establish eligibility before setting a production default."
+}
