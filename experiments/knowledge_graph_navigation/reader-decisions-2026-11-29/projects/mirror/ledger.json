@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "schedule": "Separate scheduler record",
+    "commits": "Publisher digest history"
+  },
+  "bursts": [
+    {
+      "pair": "mirror-b6",
+      "arm": "direct",
+      "stratum": "mirror-isolated",
+      "lineage": "mirror-rel-3",
+      "scheduled_ns": {
+        "job1": 100000000,
+        "job2": 100000000,
+        "job3": 100000000,
+        "job4": 100000000
+      },
+      "commit_timeline": [
+        [
+          99999999,
+          "00154761637ca746c354a6d9cfbf1da1a92e79afa6bb127bb8a1c434e9c73170"
+        ]
+      ],
+      "decision_window_ns": [
+        100000000,
+        140000000
+      ]
+    },
+    {
+      "pair": "mirror-b6",
+      "arm": "gateway",
+      "stratum": "mirror-isolated",
+      "lineage": "mirror-rel-3",
+      "scheduled_ns": {
+        "job1": 200000000,
+        "job2": 200000000,
+        "job3": 200000000,
+        "job4": 200000000
+      },
+      "commit_timeline": [
+        [
+          199999999,
+          "00154761637ca746c354a6d9cfbf1da1a92e79afa6bb127bb8a1c434e9c73170"
+        ]
+      ],
+      "decision_window_ns": [
+        200000000,
+        240000000
+      ]
+    }
+  ]
+}
