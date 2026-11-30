@@ -480,6 +480,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const current = window.location.pathname.slice(index + 1) + window.location.hash;
         const pair = pairs.find(row => row.reader === current);
         link.href = pair ? new URL(pair.technical, book).href : book.href;
+        link.target = "_self";
       };
       window.addEventListener("hashchange", update);
       update();
