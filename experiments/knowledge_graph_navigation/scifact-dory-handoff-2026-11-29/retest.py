@@ -37,7 +37,7 @@ def write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
-def participant(output, model, project, arm):
+def participant(output, task, model, project, arm):
     base = output / f"{model}--{project}--{arm}"
     shutil.copytree(HERE / "projects" / project, base)
     (base / ".snapshot").write_text(str((output / "snapshots" / arm).resolve()))
@@ -48,7 +48,7 @@ def participant(output, model, project, arm):
         os.environ["CODEX_APP_RUNTIME_CLI_PATH"], "-a", "never", "exec", "--ephemeral",
         "--ignore-user-config", "--skip-git-repo-check", "-C", str(base.resolve()),
         "-s", "workspace-write", "--model", model, "-c", 'model_reasoning_effort="high"',
-        "-c", "mcp_servers={}", "--json", (HERE / "task.md").read_text(),
+        "-c", "mcp_servers={}", "--json", task,
     ]
     with (base / "events.jsonl").open("wb") as stream, (base / "errors.txt").open("wb") as errors:
         try:
@@ -78,6 +78,7 @@ def main():
     parser.add_argument("--baseline-artifact", type=Path, required=True)
     parser.add_argument("--live-artifact", type=Path, required=True)
     parser.add_argument("--live-receipt", type=Path, required=True)
+    parser.add_argument("--task", choices=("task.md", "task-url.md"), default="task.md")
     args = parser.parse_args()
     baseline = load(PREVIOUS / "retained/source-manifest.json")["revised"]
     live = load(args.live_receipt)
@@ -96,8 +97,10 @@ def main():
     add_protocol(snapshots / "previous", previous, args.baseline_artifact, protocol)
     add_protocol(snapshots / "revised", revised, args.live_artifact, protocol)
     write(output / "source-manifest.json", dict(previous=previous, revised=revised))
+    task = (HERE / args.task).read_text()
+    write(output / "prompt-receipt.json", dict(file=args.task, sha256=hashlib.sha256(task.encode()).hexdigest()))
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = [pool.submit(participant, output, *trial) for trial in product(MODELS, PROJECTS, ARMS)]
+        futures = [pool.submit(participant, output, task, *trial) for trial in product(MODELS, PROJECTS, ARMS)]
         for future in futures:
             future.result()
 

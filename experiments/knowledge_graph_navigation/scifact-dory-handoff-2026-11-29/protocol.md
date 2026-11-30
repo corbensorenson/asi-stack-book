@@ -33,3 +33,16 @@ comparison cannot isolate each edit or generalize to other tasks.
 | Strict bound | Keep single. SciFact diagnostics, three-paper run or pinned protocol | The interval's lower endpoint is zero, which fails the strict positive gate, even though the point estimate is positive, failures tie, and 1.3× meets 1.4×. | Fresh paired claims, independently adjudicate the unjudged selections and keep unresolved cases separate. Use a lower endpoint strictly above zero, no more failed certifications, and the 1.4× token cap. The bound or cap can be stated in the assessment if used in the follow-up. |
 | Three depths | One loop. Dory eligible-depth policy | All three depths qualify for screening. One is shallowest, with local p95 about 2.55 s and 306 MiB reserved KV, compared with about 6.09 s and 816 MiB for four. | Recheck quality, queue-inclusive p95, and actual peak memory on representative target traffic. Local KV reservation and loopback timing are limited measures. |
 | Burst depths | Two loops. Dory eligible-depth policy | One fails exact quality. Two and four pass all gates. Two is shallowest even though four has lower observed p95. The table is project evidence. | On representative new traffic, compare depths with the same setup and remeasure quality, queue-inclusive p95 and peak memory against the gates. |
+
+## Reader repair and URL-format confirmation
+
+The first run exposed concurrent receipt writes that allowed a ninth read.
+Retain the full initial run and repeat all briefs and model settings after
+serializing the check and write. Keep the original prompt for this repeat.
+
+The initial responses also showed that "exact public passage" could prompt a
+quote in the citation field. Run a separate confirmation with the same
+scenarios, model settings, budget, and scoring, using an explicit single-URL
+requirement in the prompt. No answers or source hints are added. Retain all
+three runs with the prompt versions identified. The URL-format confirmation
+uses independent sessions on the same brief set.
