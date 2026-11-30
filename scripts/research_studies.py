@@ -57,14 +57,31 @@ DORY_POLICY_EXPORT = "agent/passages/products/evidence-registry/dory-serving-dep
 DORY_OBSERVATIONS = "chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement"
 DORY_OBSERVATIONS_EXPORT = "agent/sections/fast-generation-architectures/fixed-checkpoint-depth-measurement.json"
 DORY_CITATION_USE = "Cite the selection policy for a depth choice. Cite the observation passage for measured numbers."
+DORY_LOOKUP_GATES = dict(accepted=12, attempted=12, max_p95_seconds=6.2, max_reserved_kv_mib=850)
+DORY_LOOKUP_EXAMPLE = (
+    f"With {DORY_LOOKUP_GATES['accepted']}/{DORY_LOOKUP_GATES['attempted']} exact lookup answers required, "
+    f"local request p95 capped at {DORY_LOOKUP_GATES['max_p95_seconds']} s, and reserved KV capped at "
+    f"{DORY_LOOKUP_GATES['max_reserved_kv_mib']} MiB, all three measured depths qualify locally (1, 2, and 4 loops). "
+    "Choose one loop for service validation. Set separate production gates for accepted quality, queue-inclusive p95 "
+    "and peak serving memory on target traffic."
+)
 DORY_COLUMNS = ("workload", "depth", "accepted", "attempted", "p95_seconds", "peak_reserved_kv_mib", "seconds_per_accepted")
 INFERENCE_STUDY = Path("experiments/knowledge_graph_navigation/agent-regression/research-inference-2026-11-29")
 
 
 def dory_policy_observations(result: dict) -> dict:
+    gates = DORY_LOOKUP_GATES
+    eligible_depths = sorted(
+        row["depth"] for row in result["summary"]
+        if row["workload"] == "lookup" and row["accepted"] == gates["accepted"] and row["attempted"] == gates["attempted"]
+        and row["p95_seconds"] <= gates["max_p95_seconds"] and row["peak_reserved_kv_mib"] <= gates["max_reserved_kv_mib"]
+    )
+    if eligible_depths != [1, 2, 4]:
+        raise ValueError("The worked Dory lookup screen no longer matches the retained observations")
     return {
         "columns": list(DORY_COLUMNS),
         "rows": [[row[key] for key in DORY_COLUMNS] for row in result["summary"]],
+        "worked_lookup_screen": dict(gates=gates, eligible_depths=eligible_depths, selected_depth=eligible_depths[0]),
         "scope": (
             "Authored exact-answer cases on one quantized checkpoint and a warmed batch-one Apple M1 Metal slot. "
             "Greedy answers and textual reasoning off. Request time includes loopback and excludes startup. "

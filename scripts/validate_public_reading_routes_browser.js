@@ -106,6 +106,10 @@ async function checkCompactResearchLinks(context) {
         assert.equal(payload.citation_roles.selection, payload.url);
         assert(payload.citation_roles.observations.endsWith("#fixed-checkpoint-depth-measurement"));
         assert.equal(payload.fixed_checkpoint.rows.length, 6);
+        assert.equal(payload.compact_citation, payload.url.split("/products/")[0] +
+          "/agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json");
+        assert.deepEqual(payload.fixed_checkpoint.worked_lookup_screen.eligible_depths, [1, 2, 4]);
+        assert.equal(payload.fixed_checkpoint.worked_lookup_screen.selected_depth, 1);
       }
     }
   } finally {

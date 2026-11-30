@@ -364,11 +364,13 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                     or packet.get("citation_roles") != dory_roles
                     or (site / route).stat().st_size > agent_reading.COMPACT_READ_BYTES):
                 errors.append("Dory passage has stale provenance, incorrect citation roles or oversized payload: " + route)
-        if (dory_policy.get("fixed_checkpoint") != research.dory_policy_observations(
+        if (dory_policy.get("compact_citation") != agent_reading.BOOK + research.DORY_POLICY_EXPORT
+                or research.DORY_LOOKUP_EXAMPLE not in dory_policy["text"]
+                or dory_policy.get("fixed_checkpoint") != research.dory_policy_observations(
                 load(ROOT / research.DORY_STUDY / "results.json"))
                 or dory_observations["reading"].get("selection_section_url")
                 != agent_reading.BOOK + research.DORY_POLICY_EXPORT):
-            errors.append("Dory passage omits the audited observation rows or the exact selection route")
+            errors.append("Dory passage omits the audited rows, worked lookup screen or direct citation")
         history = load(site / release_trace_tool.RESULT_EXPORT)
         historical_page = site / release_trace_tool.RESULT_PAGE
         policy = load(site / release_trace_tool.POLICY_EXPORT)

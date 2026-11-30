@@ -64,12 +64,15 @@ def passage_reading(url):
     reading = dict(READING)
     if url == BOOK + scifact_certification.STUDY_PATH + "#" + scifact_certification.ANCHOR:
         reading["answer"] = "Use these counts, limits and prespecified follow-up gates. Cite url. Open the full study for a missing detail."
-    if url in {BOOK + DORY_POLICY, BOOK + DORY_OBSERVATIONS}:
+    if url == BOOK + DORY_POLICY:
+        reading["answer"] = (
+            "Cite compact_citation directly for the depth rule, worked screen and measured numbers. "
+            "For HTML citations, use citation_roles.selection for the rule and citation_roles.observations for the numbers. "
+            "You can cite either location from this export without opening the chapter or study page."
+        )
+    if url == BOOK + DORY_OBSERVATIONS:
         reading["answer"] = DORY_CITATION_USE
-        if url == BOOK + DORY_POLICY:
-            reading["answer"] += " This packet includes the observed workload results."
-        else:
-            reading["selection_section_url"] = BOOK + DORY_POLICY_EXPORT
+        reading["selection_section_url"] = BOOK + DORY_POLICY_EXPORT
     return reading
 
 
@@ -545,6 +548,7 @@ def attach_evidence(site, files, records, evidence_routes, section_routes, commi
         if summary["url"] in {BOOK + DORY_POLICY, BOOK + DORY_OBSERVATIONS}:
             summary["citation_roles"] = dict(selection=BOOK + DORY_POLICY, observations=BOOK + DORY_OBSERVATIONS)
             if summary["url"] == BOOK + DORY_POLICY:
+                summary["compact_citation"] = BOOK + DORY_POLICY_EXPORT
                 summary["fixed_checkpoint"] = dory_policy_observations(
                     json.loads(read((DORY_STUDY / "results.json").as_posix())))
         passage = dict(reading=reading, **summary, evidence=packets,
@@ -775,7 +779,7 @@ def publish(site, files, commit, read):
 - [Mine this for your project](agent/project-mining.json). Cite a finding's linked evidence and open compact sections for missing detail. If nothing fits, use the [citable coverage and follow-up](agent/project-mining/no-fit.json).
 - [Compare release observers on your trace]({release_trace_tool.POLICY_EXPORT}). This compact policy includes the analyzer, its exact citation, and the separate scheduler and commit ledger requirements. [Download the analyzer]({release_trace_tool.TOOL_PATH}) to apply the policy. Trace-only placement stays unresolved.
 - [Check the SciFact certification diagnostics]({scifact_certification.EXPORT}) for the one-versus-three-paper decision, the reason counts, and the gates for a paired follow-up.
-- [Choose a Dory serving depth]({DORY_POLICY_EXPORT}). This packet includes the local measurements and the exact policy and observation citations.
+- [Choose a Dory serving depth]({DORY_POLICY_EXPORT}). Cite this export directly for its rule, worked lookup screen and measured numbers.
 - [Agent index](agent-index.json) provides the revision, lookup rules, and routes below.
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
 - [Find SyGuS work counters and the selector theorem](agent/topics/cost-accounting.json). Open the exact export for each question. Cite the selector export's pinned `declaration.url` for the theorem.
