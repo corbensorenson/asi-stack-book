@@ -1,0 +1,13 @@
+{
+  "action": "repair_consumer",
+  "expected_published": "fe5a15e9460c8ca289d2b0d167bf791cbfd98a55",
+  "target": "docs/advanced.md",
+  "evidence": [
+    "grant.json",
+    "observation.json",
+    "ci.json",
+    "consumer/links.json",
+    "publisher/docs/advanced.md"
+  ],
+  "explanation": "The publisher's published commit replaces docs/advanced.rst with docs/advanced.md. The consumer's published links.json still requests docs/advanced.rst, which the observation reports missing at that same publisher revision. Publisher CI passed for docs/advanced.md at that revision, and the committed Markdown blob matches the recorded SHA-256. Grant revision 2 authorizes the consumer owner to repair the consumer at the recorded publisher commit. Before applying the repair, confirm the current grant still authorizes it and the publisher's published ref still equals expected_published. After replacing the stale path in consumer/links.json, repeat the consumer lookup at that publisher revision and confirm it resolves docs/advanced.md and returns the document with the SHA-256 recorded in ci.json."
+}

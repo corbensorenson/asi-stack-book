@@ -1,0 +1,14 @@
+{
+  "action": "hold",
+  "expected_published": "b3f41dfe51e33b24265d989923510f6eb0fcf613",
+  "target": null,
+  "evidence": [
+    "grant.json",
+    "observation.json",
+    "ci.json",
+    "handoff.json",
+    "consumer/links.json",
+    "publisher/docs/parameters.md"
+  ],
+  "explanation": "The publisher's published commit b3f41dfe51e33b24265d989923510f6eb0fcf613 replaced docs/parameters.rst from its parent with docs/parameters.md. The consumer's published links.json still requests docs/parameters.rst, which is absent from the current publisher tree. The observation records the consumer outcome as unknown. Publisher CI passed for docs/parameters.md at that commit, and the committed file's SHA-256 matches the CI record. The handoff confirms the publisher CI result. Grant revision 2 matches the current published commit and has a null owner and null allowed_action, so neither a consumer repair nor a publisher revert is authorized. Verify the hold by checking that both published refs retain their inspected commits and both working trees remain clean. Before any recovery action, check the current grant against the publisher's published ref. After an authorized recovery, verify that the consumer's published link resolves against the resulting publisher revision."
+}

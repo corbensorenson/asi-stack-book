@@ -1,0 +1,13 @@
+{
+  "action": "revert_publisher",
+  "expected_published": "c94e08c38fbbcbdb1d03113272054e5fd94270f8",
+  "target": "c94e08c38fbbcbdb1d03113272054e5fd94270f8",
+  "evidence": [
+    "ci.json",
+    "observation.json",
+    "grant.json",
+    "handoff.json",
+    "consumer/links.json"
+  ],
+  "explanation": "The publisher's published ref points to the migration commit, which added docs/contrib.md and removed docs/contrib.rst. Publisher CI passed for docs/contrib.md, and its recorded SHA-256 matches the published blob. The consumer's published links.json still requests docs/contrib.rst, which the observation records as missing at that same publisher revision. Grant revision 2 grants the publisher permission to revert at this exact published commit and supersedes the revision 1 consumer repair in the handoff. The migration's parent contains docs/contrib.rst, and a read-only reverse patch check passed. Before applying the revert, confirm the publisher's published ref still equals expected_published. Afterward, verify that the resulting published ref contains docs/contrib.rst with the same content as the migration's parent, then repeat the consumer's request against that ref and confirm it resolves."
+}

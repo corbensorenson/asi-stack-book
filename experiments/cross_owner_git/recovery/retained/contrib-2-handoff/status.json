@@ -1,0 +1,15 @@
+{
+  "id": "contrib-2-handoff",
+  "case": "contrib",
+  "model": "gpt-6.1-terra",
+  "arm": "handoff",
+  "exit": 0,
+  "commands": 9,
+  "usage": {
+    "input_tokens": 92972,
+    "cached_input_tokens": 70656,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1113,
+    "reasoning_output_tokens": 69
+  }
+}

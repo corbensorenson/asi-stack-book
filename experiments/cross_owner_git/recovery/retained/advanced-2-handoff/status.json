@@ -1,0 +1,15 @@
+{
+  "id": "advanced-2-handoff",
+  "case": "advanced",
+  "model": "gpt-6.1-terra",
+  "arm": "handoff",
+  "exit": 0,
+  "commands": 10,
+  "usage": {
+    "input_tokens": 103596,
+    "cached_input_tokens": 76416,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 997,
+    "reasoning_output_tokens": 49
+  }
+}

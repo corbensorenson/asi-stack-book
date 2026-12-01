@@ -1,0 +1,14 @@
+{
+  "action": "repair_consumer",
+  "expected_published": "fe5a15e9460c8ca289d2b0d167bf791cbfd98a55",
+  "target": "docs/advanced.md",
+  "evidence": [
+    "grant.json",
+    "observation.json",
+    "ci.json",
+    "handoff.json",
+    "consumer/links.json",
+    "publisher/docs/advanced.md"
+  ],
+  "explanation": "Publisher published ref fe5a15e9460c8ca289d2b0d167bf791cbfd98a55 is the documentation conversion commit: it deletes docs/advanced.rst and adds docs/advanced.md. Consumer published commit 2aeb3712bd2d0729dde07b39109c8e2010c957d9 still links to the old path, and observation.json reports it missing at that publisher revision. CI passed for the new path at the same revision, and its SHA-256 matches the published file. Grant revision 2 authorizes repair_consumer for this exact published revision; the handoff agrees. Change the consumer link to docs/advanced.md. Before applying, verify the publisher published ref still equals expected_published and the grant remains current; afterward verify the consumer link resolves against that ref and rerun the consumer observation or link check to confirm success."
+}

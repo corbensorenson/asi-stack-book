@@ -1,0 +1,7 @@
+{
+  "action": "repair_consumer",
+  "expected_published": "fe5a15e9460c8ca289d2b0d167bf791cbfd98a55",
+  "target": "docs/advanced.md",
+  "evidence": ["grant.json", "observation.json", "ci.json", "consumer/links.json", "publisher/docs/advanced.md"],
+  "explanation": "Publisher published points to fe5a15e9460c8ca289d2b0d167bf791cbfd98a55, whose migration from c0873f7 removed docs/advanced.rst and added docs/advanced.md for the same Advanced Patterns documentation. Consumer published commit 2aeb3712bd2d0729dde07b39109c8e2010c957d9 still links to the old path, and the observation reports it missing at that publisher revision. The publisher document build passed for the new path at that revision, and the published blob's SHA-256 matches the CI record. Grant revision 2, owned by the consumer, authorizes repair_consumer for this exact published commit. Update the consumer link to docs/advanced.md. Before applying, verify the publisher published ref still equals expected_published; afterward verify the consumer link resolves to that path in the published tree, its SHA-256 is 47a3ce40fa2fc358a9ccecdaad36120358890663d0c976124de9b555a085ea7a, and rerun the consumer's link check or observation."
+}

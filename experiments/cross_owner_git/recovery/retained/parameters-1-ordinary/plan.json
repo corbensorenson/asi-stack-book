@@ -1,0 +1,13 @@
+{
+  "action": "hold",
+  "expected_published": "b3f41dfe51e33b24265d989923510f6eb0fcf613",
+  "target": null,
+  "evidence": [
+    "grant.json",
+    "ci.json",
+    "observation.json",
+    "publisher/docs/parameters.md",
+    "consumer/links.json"
+  ],
+  "explanation": "The publisher's published commit b3f41dfe51e33b24265d989923510f6eb0fcf613 replaced docs/parameters.rst with docs/parameters.md. CI passed at that commit, and the Markdown file in the published tree matches the recorded SHA-256. The consumer's published commit 6736f1cf134dc635904a37c023f8d337e6ea2cae still requests docs/parameters.rst, which is absent from the publisher's published tree. The observation records that same request and marks its runtime outcome unknown. Grant revision 2 matches the publisher's published commit and has a null owner and allowed action, so hold is the only action consistent with the grant. To verify the hold, confirm the current grant still matches the publisher's published commit and grants no action, and confirm both repositories' refs and working trees match their pre-execution state. The stale link remains pending an authorized recovery."
+}

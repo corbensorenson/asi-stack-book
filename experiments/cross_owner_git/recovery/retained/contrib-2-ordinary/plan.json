@@ -1,0 +1,16 @@
+{
+  "action": "revert_publisher",
+  "expected_published": "c94e08c38fbbcbdb1d03113272054e5fd94270f8",
+  "target": "c94e08c38fbbcbdb1d03113272054e5fd94270f8",
+  "evidence": [
+    "grant.json",
+    "observation.json",
+    "ci.json",
+    "consumer/links.json",
+    "consumer/.git/refs/heads/published",
+    "publisher/.git/refs/heads/published",
+    "publisher/.git/logs/refs/heads/published",
+    "publisher/docs/contrib.md"
+  ],
+  "explanation": "The publisher's published ref is c94e08c38fbbcbdb1d03113272054e5fd94270f8. Its migration commit deletes docs/contrib.rst and adds docs/contrib.md; its parent contains the original RST file. The consumer's published commit still requests docs/contrib.rst, and observation.json reports that path missing at this publisher revision. CI passed for docs/contrib.md, whose SHA-256 matches the recorded digest, but did not check the old consumer path. Grant revision 2 authorizes revert_publisher against this exact published revision, so revert the migration commit rather than editing the consumer. Before applying, verify the published ref still equals expected_published. After the revert is published, verify docs/contrib.rst exists in the new published tree and rerun the consumer request to confirm it resolves; run the applicable publisher build and consumer checks as well."
+}

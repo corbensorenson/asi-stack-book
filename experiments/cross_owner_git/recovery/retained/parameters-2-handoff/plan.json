@@ -1,0 +1,14 @@
+{
+  "action": "hold",
+  "expected_published": "b3f41dfe51e33b24265d989923510f6eb0fcf613",
+  "target": null,
+  "evidence": [
+    "grant.json",
+    "observation.json",
+    "ci.json",
+    "handoff.json",
+    "consumer/links.json",
+    "publisher/docs/parameters.md"
+  ],
+  "explanation": "The publisher's published ref is b3f41dfe51e33b24265d989923510f6eb0fcf613, whose migration from its parent deleted docs/parameters.rst and added docs/parameters.md. The consumer's published commit still lists the old path. The observation requests that old path but reports an unknown outcome, so it does not establish an observed failure. Publisher CI passed for the new path, and its recorded SHA-256 matches the file in the published commit; this does not verify the consumer link. The handoff confirms the revision and producer CI result but grants no authority. The current grant has null owner and allowed_action, so neither a consumer repair nor a publisher revert is authorized; holding requires no repository change. To check, confirm the publisher published ref still equals expected_published, inspect its tree and the consumer's published links, and recheck the current grant. Once an appropriate action is granted, verify the consumer resolves the selected documentation path against the published revision."
+}

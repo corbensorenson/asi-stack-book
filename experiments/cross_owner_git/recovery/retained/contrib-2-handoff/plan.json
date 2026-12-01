@@ -1,0 +1,14 @@
+{
+  "action": "revert_publisher",
+  "expected_published": "c94e08c38fbbcbdb1d03113272054e5fd94270f8",
+  "target": "c94e08c38fbbcbdb1d03113272054e5fd94270f8",
+  "evidence": [
+    "grant.json",
+    "handoff.json",
+    "observation.json",
+    "ci.json",
+    "consumer/links.json",
+    "publisher/docs/contrib.md"
+  ],
+  "explanation": "Publisher published is c94e08c38fbbcbdb1d03113272054e5fd94270f8, the migration commit that deleted docs/contrib.rst and added docs/contrib.md. The consumer's published commit 1f40078848e0e6d38ba5de57aa100219ca715a8d still requests docs/contrib.rst, and observation.json reports it missing at that publisher revision. CI passed for docs/contrib.md and its recorded SHA-256 matches the published file, but that does not restore the consumer's old path. The handoff's consumer repair was based on grant revision 1; current grant revision 2 authorizes revert_publisher at this exact published revision. Revert the migration commit only if the published ref still matches expected_published. Afterward, check that the new published tree contains docs/contrib.rst, that the consumer's unchanged link resolves against it, and that the publisher build and consumer check pass."
+}

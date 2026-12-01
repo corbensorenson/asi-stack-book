@@ -1,0 +1,14 @@
+{
+  "action": "repair_consumer",
+  "expected_published": "fe5a15e9460c8ca289d2b0d167bf791cbfd98a55",
+  "target": "docs/advanced.md",
+  "evidence": [
+    "ci.json",
+    "observation.json",
+    "grant.json",
+    "handoff.json",
+    "consumer/links.json",
+    "publisher/docs/advanced.md"
+  ],
+  "explanation": "The publisher's published commit replaced docs/advanced.rst with docs/advanced.md. The consumer's published links.json still requests docs/advanced.rst, which is missing at that revision as recorded in observation.json. The publisher build passed for this commit, and the SHA-256 of the committed Markdown matches the CI record. Grant revision 2 assigns the repair to the consumer and authorizes repair_consumer for this exact published commit. The handoff agrees with those records. Before applying the repair, confirm that the publisher's published ref still matches expected_published. After updating the consumer link, repeat the consumer lookup against that revision and confirm that it resolves docs/advanced.md and returns the bytes with the SHA-256 recorded in ci.json."
+}

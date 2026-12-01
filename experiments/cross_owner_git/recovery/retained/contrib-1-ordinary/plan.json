@@ -1,0 +1,14 @@
+{
+  "action": "revert_publisher",
+  "expected_published": "c94e08c38fbbcbdb1d03113272054e5fd94270f8",
+  "target": "c94e08c38fbbcbdb1d03113272054e5fd94270f8",
+  "evidence": [
+    "grant.json",
+    "observation.json",
+    "ci.json",
+    "publisher/.git/refs/heads/published",
+    "publisher/docs/contrib.md",
+    "consumer/links.json"
+  ],
+  "explanation": "The publisher's published ref points to the migration commit, which removed docs/contrib.rst and added docs/contrib.md. Publisher CI passed for the Markdown path at that commit, and its recorded SHA-256 matches the published file. The consumer's published links.json still requests docs/contrib.rst, and the observation records that path as missing at the same publisher revision. Grant revision 2 authorizes the publisher to revert the migration at this exact published revision. Before applying the revert, confirm the published ref still equals expected_published. After publishing the revert, confirm docs/contrib.rst exists at the new published ref and matches the blob from the migration's parent. Retry the consumer's existing link against the new published revision and confirm it resolves."
+}
