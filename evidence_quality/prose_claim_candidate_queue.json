@@ -2579,7 +2579,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.ab942ca1d868",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:170",
+      "source": "chapters/system-boundaries-and-authority.qmd:172",
       "sentence": "Those checks show the intended finite refusal behavior.",
       "cues": [
         "show"
@@ -2598,7 +2598,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.82a7691cd069",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:176",
+      "source": "chapters/system-boundaries-and-authority.qmd:178",
       "sentence": "The mappings show convergent architecture support for typed bounded authority, while the support state stays `argument` because deployed enforcement is not present.",
       "cues": [
         "show"
@@ -2617,7 +2617,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.0b18a9060ce5",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:194",
+      "source": "chapters/system-boundaries-and-authority.qmd:196",
       "sentence": "Capability is not enough: the permission class, caller ceiling, active grant, expiry, and review route must agree before a runtime adapter may create an external effect.",
       "cues": [
         "must"
@@ -2636,7 +2636,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.6d1972bf9e8d",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:198",
+      "source": "chapters/system-boundaries-and-authority.qmd:200",
       "sentence": "Authority is the stack's answer to the question \"who may cause an effect?\" VIEA separates intent, contracts, runtime adapters, and ledgers.",
       "cues": [
         "cause"
@@ -2655,7 +2655,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.cb57367916f3",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:209",
+      "source": "chapters/system-boundaries-and-authority.qmd:211",
       "sentence": "the required checks, receipts, denials, downstream acknowledgements, and",
       "cues": [
         "required"
@@ -2674,7 +2674,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.5979b9ebe863",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:235",
+      "source": "chapters/system-boundaries-and-authority.qmd:237",
       "sentence": "**How to read the authority gate:** The proposed gate requires the ceiling check and then the matching current",
       "cues": [
         "requires"
@@ -2693,7 +2693,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.14bedae2c02b",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:269",
+      "source": "chapters/system-boundaries-and-authority.qmd:271",
       "sentence": "Delegation can narrow that scope but should not silently widen it.",
       "cues": [
         "should"
@@ -2712,7 +2712,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.c7f252318d7b",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:283",
+      "source": "chapters/system-boundaries-and-authority.qmd:285",
       "sentence": "Replay identity binds trace, grant, and revocation epoch so a historical receipt cannot silently authorize a new epoch.",
       "cues": [
         "cannot"
@@ -2731,7 +2731,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.0a45f6136cb6",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:285",
+      "source": "chapters/system-boundaries-and-authority.qmd:287",
       "sentence": "A cross-domain handoff requires applicable target-domain authorization, which may",
       "cues": [
         "requires"
@@ -2750,7 +2750,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.24772504fcf1",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:299",
+      "source": "chapters/system-boundaries-and-authority.qmd:301",
       "sentence": "**What the authority-tuple lifecycle shows:** Identity continuity is checked across request, delegation, domain crossing, effect, and replay.",
       "cues": [
         "shows"
@@ -2769,7 +2769,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.a78a0649b7b0",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:299",
+      "source": "chapters/system-boundaries-and-authority.qmd:301",
       "sentence": "A target domain can refuse the handoff, and a revoked epoch cannot be laundered through an older receipt.",
       "cues": [
         "cannot"
@@ -2788,7 +2788,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.bdb67ae51912",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:301",
+      "source": "chapters/system-boundaries-and-authority.qmd:303",
       "sentence": "They do not prove secure boot, protected key custody, measured execution, tamper resistance, or hardware attestation.",
       "cues": [
         "prove"
@@ -2807,7 +2807,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.906f9a0efcb2",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:303",
+      "source": "chapters/system-boundaries-and-authority.qmd:305",
       "sentence": "The strongest objection is that tuple consistency still does not prove enforcement.",
       "cues": [
         "prove"
@@ -2826,7 +2826,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.f38d37e55b46",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:303",
+      "source": "chapters/system-boundaries-and-authority.qmd:305",
       "sentence": "The fixture proves finite cross-record discipline and rejecting controls only; OS isolation, key custody, target-owner authenticity, clock truth, and live revocation propagation remain residuals.",
       "cues": [
         "proves"
@@ -2845,7 +2845,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.6200e52755ee",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:337",
+      "source": "chapters/system-boundaries-and-authority.qmd:339",
       "sentence": "The authority-transition record names permission class, grant lifecycle state, caller ceiling, target-required authority, delegation chain, expiry or review condition, and non-claims.",
       "cues": [
         "required"
@@ -2864,7 +2864,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.fbd276fc31f4",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:337",
+      "source": "chapters/system-boundaries-and-authority.qmd:339",
       "sentence": "These fields do not prove enforcement.",
       "cues": [
         "prove"
@@ -2883,7 +2883,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.4c5d1727d132",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:341",
+      "source": "chapters/system-boundaries-and-authority.qmd:343",
       "sentence": "The transition record should classify the permission being requested.",
       "cues": [
         "should"
@@ -2902,7 +2902,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.42e89bddbd4b",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:341",
+      "source": "chapters/system-boundaries-and-authority.qmd:343",
       "sentence": "At minimum, the book should distinguish:",
       "cues": [
         "should"
@@ -2921,7 +2921,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.62c0dfa72803",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:362",
+      "source": "chapters/system-boundaries-and-authority.qmd:364",
       "sentence": "Cross-domain authority requires target-domain owner approval and cannot inherit by ambient process capability.",
       "cues": [
         "cannot",
@@ -2941,7 +2941,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.d713513d7c05",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:368",
+      "source": "chapters/system-boundaries-and-authority.qmd:370",
       "sentence": "A boundary record must make grant expiry, revocation, delegation depth, and denied escalation visible to every downstream consumer.",
       "cues": [
         "must"
@@ -2960,7 +2960,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.b2efe14507b9",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:383",
+      "source": "chapters/system-boundaries-and-authority.qmd:385",
       "sentence": "The ASI Stack does not claim to implement object-capability security, but it borrows the discipline: a request should carry the authority it is allowed to exercise, and a tool should not be able to launder a caller into the tool's broader ambient power.",
       "cues": [
         "should"
@@ -2979,7 +2979,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.11d63a17f334",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:383",
+      "source": "chapters/system-boundaries-and-authority.qmd:385",
       "sentence": "Caller ceiling, delegation chain, target-required authority, expiry, and effect receipt are the fields that make that lineage visible in the book's authority record.",
       "cues": [
         "required"
@@ -2998,7 +2998,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.deb87a626efd",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:387",
+      "source": "chapters/system-boundaries-and-authority.qmd:389",
       "sentence": "It stays small enough to support Lean and test work: principal, requested operation, permission class, grant lifecycle state, caller ceiling, target-required authority, delegation chain, expiry or review, decision, effect receipt, audit references, and non-claims.",
       "cues": [
         "required"
@@ -3017,7 +3017,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.519bdaeb6193",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:389",
+      "source": "chapters/system-boundaries-and-authority.qmd:391",
       "sentence": "A route that has context but lacks authority, or a caller that delegates beyond its ceiling, should produce a denial record before any downstream layer can treat the handoff as executable.",
       "cues": [
         "should"
@@ -3036,7 +3036,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.93e21574db6d",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:391",
+      "source": "chapters/system-boundaries-and-authority.qmd:393",
       "sentence": "The first boundary fixture also preserves the denial reason, so later planning cannot reinterpret absence of authority as missing context.",
       "cues": [
         "cannot"
@@ -3055,7 +3055,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.40881bdc54f5",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:405",
+      "source": "chapters/system-boundaries-and-authority.qmd:407",
       "sentence": "Authority never expands silently, read permission is not write permission, and tool execution requires an explicit grant.",
       "cues": [
         "requires"
@@ -3074,7 +3074,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.a12af2a1c230",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:405",
+      "source": "chapters/system-boundaries-and-authority.qmd:407",
       "sentence": "Authority creep, confused-deputy tool calls, and memory access treated as action approval should become denied handoffs, approval escalation, audit records, or rollback triggers that preserve the caller, requested operation, expired or missing grant, and affected route.",
       "cues": [
         "should"
@@ -3093,7 +3093,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.d87c0fd797b8",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:407",
+      "source": "chapters/system-boundaries-and-authority.qmd:409",
       "sentence": "In a mature deployment, denial receipts matter as much as grants because missing authority must leave an inspectable trail.",
       "cues": [
         "must"
@@ -3112,7 +3112,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.89a33845d976",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:441",
+      "source": "chapters/system-boundaries-and-authority.qmd:443",
       "sentence": "Its 31 declarations prove exact one-step consequences plus arbitrary-run invariant and caller-ceiling preservation, valid-trace extraction, event-batch composition, rejected-event noninterference, exact rollback accounting, revoked-ID persistence, and exclusion of revoked-grant approval, dispatch, and effects from every successful suffix.",
       "cues": [
         "prove"
@@ -3131,7 +3131,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.fb484fad33a8",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:441",
+      "source": "chapters/system-boundaries-and-authority.qmd:443",
       "sentence": "`AsiStackProofs.Authority` now adds a zero-public-target strengthening: 31 delegation declarations beside the original 28 routes prove arbitrary-run custody, attenuation, epoch/expiry continuity, non-authority, composition, a two-hop witness, exact refusal cases, thin-summary information loss, and complete transport.",
       "cues": [
         "prove"
@@ -3150,7 +3150,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.0c61c1a7f0b9",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:441",
+      "source": "chapters/system-boundaries-and-authority.qmd:443",
       "sentence": "This finite proof packet does not prove natural-language authority extraction, real identity or receipt authenticity, wise issuance or delegation, hidden descendants, complete observation, concurrent or distributed delegation/revocation, tool-wrapper enforcement, deployed approval services, production security, reproduction, transfer, or chapter-core support.",
       "cues": [
         "prove",
@@ -3170,7 +3170,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.29b3bc0e81d7",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:446",
+      "source": "chapters/system-boundaries-and-authority.qmd:448",
       "sentence": "four witness families, arbitrary-run theorems, and 67 rejected mutations show exact finite routing consequences;",
       "cues": [
         "show"
@@ -3189,7 +3189,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.c4b67b700dac",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:514",
+      "source": "chapters/system-boundaries-and-authority.qmd:516",
       "sentence": "The sequence moves from the positive type system to the negative map that every later layer must answer.",
       "cues": [
         "must"
