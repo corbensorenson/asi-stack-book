@@ -806,5 +806,54 @@
         "target": "chapter:resource-economics-and-token-budgets"
       }
     ]
+  },
+  {
+    "id": "cross-owner-git",
+    "title": "Recover a downstream documentation consumer after its publisher moves a path",
+    "url": "chapters/system-boundaries-and-authority.html#cross-owner-git",
+    "question": "Does scoped Git still suffice when a second owner reads the old path?",
+    "summary": "Across three historical Click changes and twelve cases per arm, scoped Git and the governed workflow each verified three compatible changes, repaired three consumers, reverted three publishers and held three unobservable cases. Each made 27 consumer checks. The handoff added twelve receipts and 2,993 bytes.",
+    "limit": "Historical publisher changes with constructed downstream repositories, owners and grants. Both workflows had the same evidence, permissions and recovery logic. Human recovery time and independently operated deployments remain open.",
+    "measurement": "Measured under stated conditions",
+    "source_commit": "aa645c08d7cf121cc3fd962a4e6d20ec1cb6c6b0",
+    "method": "Check the published document through the consumer, then repair its reference with its owner's grant or revert the publisher where authorized.",
+    "aliases": [
+      "consumer still reads old docs",
+      "separate downstream owner",
+      "cross-owner recovery",
+      "renamed documentation path"
+    ],
+    "links": [
+      {
+        "predicate": "qualifies_study",
+        "target": "study:scoped-git"
+      },
+      {
+        "predicate": "discusses_claim",
+        "target": "claim:system-boundaries-and-authority.core"
+      }
+    ]
+  },
+  {
+    "id": "reference-disagreement",
+    "title": "Hold an exact-answer recommendation on a required reference conflict",
+    "url": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#reference-disagreement",
+    "question": "When should a reference discrepancy suspend a cache recommendation?",
+    "summary": "First check whether each route satisfies the exactness requirement on every input. A shared reference mismatch holds both recommendations. Compare savings when both qualify. With independently confirmed fresh answers, a cache-specific fault can disqualify the cache while the ordinary route still qualifies.",
+    "limit": "The matched Boolean follow-up tested shared mismatches under an exact-answer policy. It did not measure subjective annotation policy or route-specific faults.",
+    "measurement": "Research reference",
+    "aliases": [
+      "same wrong answer",
+      "exact evaluator mismatch",
+      "subjective annotation disagreement",
+      "cached answer differs from fresh answer",
+      "hold before savings"
+    ],
+    "links": [
+      {
+        "predicate": "discusses_claim",
+        "target": "claim:benchmark-ratchets-and-anti-goodhart-evidence.core"
+      }
+    ]
   }
 ]

@@ -35,45 +35,11 @@ open_evidence_gaps:
   - "No core support transition is authorized."
 ---
 
-## Chapter status
+## Which answers can leave a crowded review queue? {#verification-first-decision}
 
-| Field | Value |
-|---|---|
-| Chapter ID | `verification-bandwidth-and-context-adequacy` |
-| Part | Part II - Planning, Memory, Reasoning, and Execution |
-| Status | conceptual |
-| Manuscript maturity | v0.3 manuscript draft |
-| Last updated | 2026-11-19 |
-| Primary source records | 18 assignments. See the source crosswalk for individual roles and limits. |
-| Claim label | Design rationale |
-| Evidence level | argument |
-| Source queue | primary: `verification_bandwidth`, `vcm_public`; supporting: `spinoza`, `treellm`, ALCE, CheckList, GPQA, abstention, Reluplex; variants: GraphRAG, HippoRAG, RAPTOR, LongBench, RULER, LongLLMLingua; connector/recovery: `vcm_editable` |
-| Source loading state | source notes: `verification_bandwidth`, `vcm_public`, `spinoza`, `treellm`, `vcm_editable`, `ext_graphrag_2024`, `ext_hipporag_2024`, `ext_raptor_2024`, `ext_dont_hallucinate_abstain_2024`, `ext_alce_2023`, `ext_checklist_2020`, `ext_gpqa_2023`, `ext_longbench_2023`, `ext_ruler_2024`, `ext_longllmlingua_2023`, `ext_reluplex_2017`, `kernel_english_residual_compiler`; raw cache: `verification_bandwidth`, `vcm_public`, `spinoza`, `treellm`; connector/recovery: `vcm_editable`. Selected primary passages reviewed for `ext_correlated_errors_2025`. |
-| Test state | Exact authored scaffold: 3 valid/5 rejecting admission records; 2 valid/7 rejecting contradiction traces; 3 valid/5 rejecting capacity traces; one 12-unit/66-obligation/18-checked/48-residual record; one 24-obligation decomposition including 6 boundary checks; a five-stage/twelve-route refinement; and 31/31 rejected evidence-handoff mutations. Four baseline declarations are retired and eight stronger lifecycle declarations added. M8 Campaign 4 added 18 sacrificial tasks and 36 local Qwen3-8B calls across three versioned instruments; its terminal path reached 6/6 eligibility accuracy and perfect required-residual recall but admitted only 3/6 extraction interfaces, so heldout stayed sealed and support did not move. That campaign kept its heldout sealed. The separate SciFact study scores 299 reserved scientific claims at two release policies. External evaluator independence, deployed usefulness and the chapter-core claim remain open. |
+**Keep the tested SciFact pipeline out of automatic publication.** A review desk needed at least 15 releases on development data and at most 20% unsupported releases. Neither policy qualified. The ordinary baseline pooled two readings from the same model. The alternative vetoed release when those readings disagreed. On 299 held-out claims, the triage settings produced 50 unsupported releases out of 87 with pooling and 30 out of 52 with the veto. The stricter policy sent more claims to review, including more with annotated answers.
 
-## Drafting guardrail
-
-Verification Bandwidth is a claim-specific adequacy contract, not a measured
-law of model cognition. The repository has three valid and five rejecting
-admission records, two valid and seven rejecting contradiction traces, three
-valid and five rejecting capacity traces, and a reachable five-stage,
-twelve-route refinement with thirty-one rejected mutations. Those artifacts
-test authored record, lifecycle, authority-separation, and route consequences. They
-do not run a model, natural claim, independent evaluator, citation or behavior
-audit, property verifier, deployed ledger, calibrated adequacy classifier,
-usefulness comparison, or transfer study.
-
-Campaign 4 now supplies a concrete negative interface result. A model may
-identify the right residual set and still fail to request the checks or emit the
-route vocabulary that a verifier-capacity allocator accepts. In the terminal
-sacrificial instrument, all three defect cases used undeclared route `retain`
-and omitted requested-check IDs. Verification bandwidth must therefore be
-measured at the consumer boundary—admissible check requests per available
-capacity—not inferred from defect mention or conservative refusal. Because the
-heldout workload never opened, this sharpens the contract but does not establish
-verifier adequacy or a natural-task effect.
-
-It follows transactions because a coherent, authorized context view can still be inadequate for the claim at hand. Memory correctness and verification adequacy are different gates.
+Before paying for another reading, test whether a better retriever can put a complete rationale in the selected citation. Only 85 of the 299 claims had one in the sentences selected by this pipeline. A retriever that clears the release floor and error ceiling on fresh development papers would justify a new held-out test under the same review budget. [Frozen rules and results](#citation-release-thresholds) · [Chapter status](#chapter-status)
 
 ::: {.asi-human-only}
 ## Human Reading Path
@@ -813,6 +779,46 @@ adequacy, useful error reduction, safety, or transfer. Stronger claims require
 typed obligation and evaluator semantics, executable natural attempts,
 countermodels, actual artifacts, held-out outcomes, causal ablations,
 independent implementations, reproduction, and accepted evidence transitions.
+
+## Chapter status
+
+| Field | Value |
+|---|---|
+| Chapter ID | `verification-bandwidth-and-context-adequacy` |
+| Part | Part II - Planning, Memory, Reasoning, and Execution |
+| Status | conceptual |
+| Manuscript maturity | v0.3 manuscript draft |
+| Last updated | 2026-11-19 |
+| Primary source records | 18 assignments. See the source crosswalk for individual roles and limits. |
+| Claim label | Design rationale |
+| Evidence level | argument |
+| Source queue | primary: `verification_bandwidth`, `vcm_public`; supporting: `spinoza`, `treellm`, ALCE, CheckList, GPQA, abstention, Reluplex; variants: GraphRAG, HippoRAG, RAPTOR, LongBench, RULER, LongLLMLingua; connector/recovery: `vcm_editable` |
+| Source loading state | source notes: `verification_bandwidth`, `vcm_public`, `spinoza`, `treellm`, `vcm_editable`, `ext_graphrag_2024`, `ext_hipporag_2024`, `ext_raptor_2024`, `ext_dont_hallucinate_abstain_2024`, `ext_alce_2023`, `ext_checklist_2020`, `ext_gpqa_2023`, `ext_longbench_2023`, `ext_ruler_2024`, `ext_longllmlingua_2023`, `ext_reluplex_2017`, `kernel_english_residual_compiler`; raw cache: `verification_bandwidth`, `vcm_public`, `spinoza`, `treellm`; connector/recovery: `vcm_editable`. Selected primary passages reviewed for `ext_correlated_errors_2025`. |
+| Test state | Exact authored scaffold: 3 valid/5 rejecting admission records; 2 valid/7 rejecting contradiction traces; 3 valid/5 rejecting capacity traces; one 12-unit/66-obligation/18-checked/48-residual record; one 24-obligation decomposition including 6 boundary checks; a five-stage/twelve-route refinement; and 31/31 rejected evidence-handoff mutations. Four baseline declarations are retired and eight stronger lifecycle declarations added. M8 Campaign 4 added 18 sacrificial tasks and 36 local Qwen3-8B calls across three versioned instruments; its terminal path reached 6/6 eligibility accuracy and perfect required-residual recall but admitted only 3/6 extraction interfaces, so heldout stayed sealed and support did not move. That campaign kept its heldout sealed. The separate SciFact study scores 299 reserved scientific claims at two release policies. External evaluator independence, deployed usefulness and the chapter-core claim remain open. |
+
+## Drafting guardrail
+
+Verification Bandwidth is a claim-specific adequacy contract, not a measured
+law of model cognition. The repository has three valid and five rejecting
+admission records, two valid and seven rejecting contradiction traces, three
+valid and five rejecting capacity traces, and a reachable five-stage,
+twelve-route refinement with thirty-one rejected mutations. Those artifacts
+test authored record, lifecycle, authority-separation, and route consequences. They
+do not run a model, natural claim, independent evaluator, citation or behavior
+audit, property verifier, deployed ledger, calibrated adequacy classifier,
+usefulness comparison, or transfer study.
+
+Campaign 4 now supplies a concrete negative interface result. A model may
+identify the right residual set and still fail to request the checks or emit the
+route vocabulary that a verifier-capacity allocator accepts. In the terminal
+sacrificial instrument, all three defect cases used undeclared route `retain`
+and omitted requested-check IDs. Verification bandwidth must therefore be
+measured at the consumer boundary—admissible check requests per available
+capacity—not inferred from defect mention or conservative refusal. Because the
+heldout workload never opened, this sharpens the contract but does not establish
+verifier adequacy or a natural-task effect.
+
+It follows transactions because a coherent, authorized context view can still be inadequate for the claim at hand. Memory correctness and verification adequacy are different gates.
 
 ## Source crosswalk
 

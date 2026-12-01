@@ -69,29 +69,11 @@ open_evidence_gaps:
   - "Campaign 5 adds a prospectively frozen two-environment, five-seed, ten-arm causal packet and one bounded non-core synthetic transition; it does not validate the authored simulators, establish general transfer, or promote this chapter core."
 ---
 
-## Chapter status
+## Both routes score 99 out of 100. What can you recommend? {#benchmark-first-decision}
 
-| Field | Value |
-|---|---|
-| Chapter ID | `benchmark-ratchets-and-anti-goodhart-evidence` |
-| Part | Part IV - Evidence, Implementation, and the Living Book |
-| Status | conceptual |
-| Manuscript maturity | v0.3 manuscript draft |
-| Last updated | 2026-11-20 |
-| Passage review notes | November 2 additions have selected primary-passage review only. |
-| Claim label | Design rationale |
-| Evidence level | argument |
-| Source queue | primary: `benchmaxxing`, `rmi`; supporting: `rgs`, `cognitive_loop_closure`, `uat`, `coherence_exchange`, `tokenmana`, `project_theseus_whitepaper`, `theseus_architecture_gate`, `theseus_self_evolution_system`, `theseus_circle_transfer`, `reflexive_router_whitepaper`, `relational_dimension_compiler`; connector/recovery: `moecot`, `road_to_agi` |
-| Source loading state | source notes: `benchmaxxing`, `deterministic_capability_compilation`, `platonic_world_model`, `rmi`, `rgs`, `cognitive_loop_closure`, `uat`, `coherence_exchange`, `tokenmana`, `moecot`, `road_to_agi`, `project_theseus_whitepaper`, `theseus_architecture_gate`, `theseus_self_evolution_system`, `theseus_circle_transfer`, `ext_mem0_2025`, `ext_mlcommons_croissant_1_1_2026`, `ext_inspect_ai_2024`, `ext_agentdojo_2024`, `ext_darwin_godel_machine_2025`, `ext_adas_2024`, `ext_dynamic_compute_recurrent_transformers_2026`, `cca_project`, `moecot_manifest_project`, `beastbrain_project`, `bugbrain_project`, `corbens_trainer_project`, `corbens_best_model_possible_project`, `ext_claw_swe_bench_2026`, `ext_muse_unlearning_2025`, `ext_unlearning_benchmarks_weak_2024`, `ext_openunlearning_2025`, `reflexive_router_whitepaper`, `kernel_english_residual_compiler`, `ext_swe_rebench_v2_2026`, `ext_mlperf_training_v6_2026`, `relational_dimension_compiler`, `ext_cultural_alignment_llms_2024`, `ext_multilingual_evaluation_state_2026`, `portia_synapse`, `spider_synapse`, `capability_ratchet_whitepaper`, `attd`, `temporal_coil_research`, `regret_engine`, `ext_elizaos_agent_runtime_2026`, `assurance_shift_learning`, `adjudicated_persistence`, `forward_transfer_program_synthesis`, `answerability_atlas_synthesis`, `ext_agent_reliability_rater_drift_2026`; raw cache: `benchmaxxing`, `rmi`, `rgs`, `cognitive_loop_closure`, `uat`, `tokenmana`, `road_to_agi`, `temporal_coil_research`; connector/recovery: `coherence_exchange`, `moecot`. Selected primary passages reviewed for `ext_agent_leaderboard_estimands_2026`. Selected primary passages reviewed for `ext_adaptive_holdout_reuse_2015`. |
-| Test state | `benchmark_ratchet_record.valid.json` passes repository-level protocol fixture validation; `AsiStackProofs.BenchmarkRatchets` implements three derived readiness-promotion, regression-floor, and contaminated-review consequences; `python3 scripts/validate_benchmark_antigoodhart.py` validates synthetic saturation, holdout/contamination/mutation-or-transfer, regression-ref, negative-result, and promotion-blocking semantics; `python3 scripts/validate_benchmark_fixture_bridge.py` separately validates `experiments/benchmark_antigoodhart/results/2026-07-02-fixture-bridge.json` against 2 valid fixtures and 5 expected-invalid controls. The former copied Lean summary mirror is retired. Empirical benchmark runs, hidden holdout execution, contamination audits, policy-training runs, steward release execution, source-reported replay, and current Theseus report verification remain planned. |
+**Hold the recommendation.** An exact-answer service is testing a cache against ordinary independent evaluation. The cache avoids 20 of 100 evaluations, twice its savings threshold. Both routes miss the same required reference. The ordinary evaluator therefore fails the exactness gate too. If an independent check supports correcting the reference and both routes score 100 out of 100 on replay, recommend the cache for this workload. With perfect agreement and only nine saved evaluations, keep the ordinary evaluator.
 
-## Drafting guardrail
-
-No benchmark success is reported here. Source-reported benchmark commands or results remain source-reported until artifacts are imported or reproduced. Local validation in this book checks the book repo, not ASI capability.
-
-Executable specs can say what a proof or schema certifies. Measured results carry a different burden before they can move a capability claim. A green test, leaderboard number, source-reported command, or local fixture is not enough by itself; the stack needs run records, baselines, regressions, residuals, anti-Goodhart checks, and promotion decisions that remain visible after the result is summarized.
-
-Benchmark ratchets are the public evidence counterpart to procedural memory. Procedural memory asks what the system may reuse. Benchmark ratchets ask what the system may believe about the reused capability. Both are memory systems, and both can fail by forgetting negative cases.
+The conclusion depends on exact answers being required. With subjective labels, agree on how to handle valid rater differences and which disagreements would change the decision before measuring anything. [Decision table and adjudication](#reference-disagreement) · [Matched program comparison](#reference-disagreement-study) · [Chapter status](#chapter-status)
 
 ::: {.asi-human-only}
 ## Human Reading Path
@@ -1149,6 +1131,30 @@ cost. Measures should include held-out task quality, placement regret,
 recovery, useful throughput, latency, compute, human burden, and lifecycle
 carrying cost. LocusBench is presently a benchmark proposal, not a reported
 result or support transition.
+
+## Chapter status
+
+| Field | Value |
+|---|---|
+| Chapter ID | `benchmark-ratchets-and-anti-goodhart-evidence` |
+| Part | Part IV - Evidence, Implementation, and the Living Book |
+| Status | conceptual |
+| Manuscript maturity | v0.3 manuscript draft |
+| Last updated | 2026-11-20 |
+| Passage review notes | November 2 additions have selected primary-passage review only. |
+| Claim label | Design rationale |
+| Evidence level | argument |
+| Source queue | primary: `benchmaxxing`, `rmi`; supporting: `rgs`, `cognitive_loop_closure`, `uat`, `coherence_exchange`, `tokenmana`, `project_theseus_whitepaper`, `theseus_architecture_gate`, `theseus_self_evolution_system`, `theseus_circle_transfer`, `reflexive_router_whitepaper`, `relational_dimension_compiler`; connector/recovery: `moecot`, `road_to_agi` |
+| Source loading state | source notes: `benchmaxxing`, `deterministic_capability_compilation`, `platonic_world_model`, `rmi`, `rgs`, `cognitive_loop_closure`, `uat`, `coherence_exchange`, `tokenmana`, `moecot`, `road_to_agi`, `project_theseus_whitepaper`, `theseus_architecture_gate`, `theseus_self_evolution_system`, `theseus_circle_transfer`, `ext_mem0_2025`, `ext_mlcommons_croissant_1_1_2026`, `ext_inspect_ai_2024`, `ext_agentdojo_2024`, `ext_darwin_godel_machine_2025`, `ext_adas_2024`, `ext_dynamic_compute_recurrent_transformers_2026`, `cca_project`, `moecot_manifest_project`, `beastbrain_project`, `bugbrain_project`, `corbens_trainer_project`, `corbens_best_model_possible_project`, `ext_claw_swe_bench_2026`, `ext_muse_unlearning_2025`, `ext_unlearning_benchmarks_weak_2024`, `ext_openunlearning_2025`, `reflexive_router_whitepaper`, `kernel_english_residual_compiler`, `ext_swe_rebench_v2_2026`, `ext_mlperf_training_v6_2026`, `relational_dimension_compiler`, `ext_cultural_alignment_llms_2024`, `ext_multilingual_evaluation_state_2026`, `portia_synapse`, `spider_synapse`, `capability_ratchet_whitepaper`, `attd`, `temporal_coil_research`, `regret_engine`, `ext_elizaos_agent_runtime_2026`, `assurance_shift_learning`, `adjudicated_persistence`, `forward_transfer_program_synthesis`, `answerability_atlas_synthesis`, `ext_agent_reliability_rater_drift_2026`; raw cache: `benchmaxxing`, `rmi`, `rgs`, `cognitive_loop_closure`, `uat`, `tokenmana`, `road_to_agi`, `temporal_coil_research`; connector/recovery: `coherence_exchange`, `moecot`. Selected primary passages reviewed for `ext_agent_leaderboard_estimands_2026`. Selected primary passages reviewed for `ext_adaptive_holdout_reuse_2015`. |
+| Test state | `benchmark_ratchet_record.valid.json` passes repository-level protocol fixture validation; `AsiStackProofs.BenchmarkRatchets` implements three derived readiness-promotion, regression-floor, and contaminated-review consequences; `python3 scripts/validate_benchmark_antigoodhart.py` validates synthetic saturation, holdout/contamination/mutation-or-transfer, regression-ref, negative-result, and promotion-blocking semantics; `python3 scripts/validate_benchmark_fixture_bridge.py` separately validates `experiments/benchmark_antigoodhart/results/2026-07-02-fixture-bridge.json` against 2 valid fixtures and 5 expected-invalid controls. The former copied Lean summary mirror is retired. Empirical benchmark runs, hidden holdout execution, contamination audits, policy-training runs, steward release execution, source-reported replay, and current Theseus report verification remain planned. |
+
+## Drafting guardrail
+
+No benchmark success is reported here. Source-reported benchmark commands or results remain source-reported until artifacts are imported or reproduced. Local validation in this book checks the book repo, not ASI capability.
+
+Executable specs can say what a proof or schema certifies. Measured results carry a different burden before they can move a capability claim. A green test, leaderboard number, source-reported command, or local fixture is not enough by itself; the stack needs run records, baselines, regressions, residuals, anti-Goodhart checks, and promotion decisions that remain visible after the result is summarized.
+
+Benchmark ratchets are the public evidence counterpart to procedural memory. Procedural memory asks what the system may reuse. Benchmark ratchets ask what the system may believe about the reused capability. Both are memory systems, and both can fail by forgetting negative cases.
 
 ## Source crosswalk
 

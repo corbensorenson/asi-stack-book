@@ -3,11 +3,11 @@
     "id": "scoped-git",
     "job": "Repository changes",
     "title": "Keep scoped Git for small recoverable changes",
-    "fits": "One owner can review, test and revert a bounded repository patch.",
-    "skip_if": "Independent owners or an external effect must reconcile what actually committed.",
+    "fits": "One owner can review and revert a bounded patch, or a separate consumer can supply a fresh observation and has a permitted recovery path.",
+    "skip_if": "The downstream effect cannot be observed or neither owner can authorize a recovery. Hold the recommendation and check who can inspect and restore the consumer.",
     "baseline": "A capable reviewer checks the diff against the grant, runs targeted tests and uses ordinary Git history and revert.",
-    "first_test": "Run the next representative repair through both workflows. Count unauthorized effects, review minutes, recovery steps and reconciliation errors. Keep Git at parity when it needs less total work.",
-    "evidence": ["study_run:git-retrospective"]
+    "first_test": "Follow the old and new path from the consumer against the published revision. Try an approved consumer repair and a publisher revert under separate grants. Count unresolved effects and recovery work.",
+    "evidence": ["study_run:git-retrospective", "evidence_passage:cross-owner-git"]
   },
   {
     "id": "authority-at-commit",
@@ -118,5 +118,17 @@
     "baseline": "All feasible policies at the same budget, including simple always-buy and random-buy policies where they fit.",
     "first_test": "Freeze feasible baselines, the inference unit, budget and minimum improvement before running fresh paired workloads. Estimate the contrast and its uncertainty. Revisit a purchase only if the preregistered rule clears.",
     "evidence": ["evidence_passage:atlas-corrected-decision"]
+  },
+  {
+    "id": "reference-disagreement",
+    "job": "Evaluation and acceptance",
+    "title": "Check which route qualifies before comparing savings",
+    "fits": "An exact-answer evaluator or cache faces a conflicting reference, or a benchmark uses labels on which reviewers legitimately disagree.",
+    "skip_if": "No known acceptance criterion or trustworthy reference can resolve the decision. Identify the owner of the criterion or reference first.",
+    "baseline": "Evaluate every request independently and apply the project's existing acceptance rule.",
+    "first_test": "Retain a clean control, a reference conflict shared by both routes and a fault specific to the candidate. Check which routes qualify under the project's rule before comparing cost.",
+    "evidence": [
+      "evidence_passage:reference-disagreement"
+    ]
   }
 ]
