@@ -150,6 +150,23 @@ The finite benchmark model includes an explicit same-pass-count witness with opp
 
 The claim remains at `argument` support. The assigned sources support design discussion of benchmark lifecycle, anti-Goodhart controls, residual escrow, regression floors, readiness gates, and the mined distinction between metrics that were measured, derived, modeled, fixed, proxied, or never causally connected to a returned output. They do not prove benchmark gains in this repository.
 
+### When should a reference disagreement suspend the decision? {#reference-disagreement}
+
+An exact-answer service is deciding whether to cache Boolean expressions. The ordinary evaluator computes each answer from the expression. The cache reuses that answer on later occurrences of the identical input. Both routes are scored against a versioned reference **on every request**, including cache hits. Neither route sees the reference when making its prediction.
+
+Suppose ten requests contain nine distinct expressions. The cache saves one evaluation, exactly the 10% required to adopt it. On the last request, both routes compute `True` and the reference says `False`. They agree with each other and each scores 9/10. **Hold the recommendation.** Choosing the baseline here would certify a route that also missed the exact-answer requirement.
+
+| First applicable condition | Decision |
+| --- | --- |
+| A required reference is missing or invalid, or an expression cannot be evaluated | Hold. Record which check could not be completed. |
+| Either computed answer disagrees with a required reference on any request | Hold before considering savings. Retain the input, predictions and reference revision for adjudication. |
+| Every answer matches and the cache avoids at least 10% of evaluations | Recommend the cache for this workload. Measure latency before claiming a speedup. |
+| Every answer matches and the cache saves less than 10% | Recommend the ordinary evaluator. |
+
+To reopen the decision, independently evaluate the disputed expression and check the label's provenance. Correct the evaluator or version the reference as the evidence warrants, then rerun both routes on the full workload. If the tenth label is independently corrected to `True` and all ten now match, the cache qualifies. If the original label stands, the hold continues until the predictions match. A hold suspends this benchmark recommendation. Decisions about operating an existing service have their own authority and evidence.
+
+The zero-disagreement rule follows from this service's exact-answer contract. A noisy annotation task needs its own predeclared tolerance or adjudication rule, and the reviewer must decide which disagreements can change the recommendation.
+
 ### Claim-source mapping status
 
 Appendix C records the reviewed mappings and their limits, including the six historical projects as one related local implementation lineage. The core claim has `argument` support. Each source-reported comparison applies to its recorded task and protocol.
