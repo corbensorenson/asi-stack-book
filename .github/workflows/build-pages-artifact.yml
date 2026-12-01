@@ -55,6 +55,9 @@ jobs:
           python3 scripts/validate_p7_1c_reader_prose_quality.py
           python3 scripts/validate_claim_atom_registry.py
           python3 scripts/validate_tested_artifact_deployment.py
+
+      - name: Replay historical comparisons and reject corrupted measurements
+        run: |
           python3 scripts/verify_historical_comparison.py all
           python3 experiments/publication_history/test_dory_measurements.py
 
