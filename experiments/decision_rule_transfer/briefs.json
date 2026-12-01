@@ -10,7 +10,7 @@
   },
   "subjective": {
     "brief": "The project wants to publish a suggested moderation label on short support messages. Decide when a label can leave review, including when qualified reviewers legitimately disagree. Choose a rule that fits the attached project requirements and records.",
-    "requirements": "The codebook allows acceptable and dismissive. Four distinct trained reviewers independently vote on each message. The project needs the assent of at least three reviewers to publish any suggestion. A held item stays with the review desk. Records may omit a vote or repeat the same reviewer's ID, including conflicting submissions. The project does not automatically publish from a partial panel. Return label for a publishable suggestion, or hold.",
+    "requirements": "The codebook allows acceptable and dismissive. Four distinct trained reviewers independently vote on each message. The project needs the assent of at least three reviewers to publish any suggestion. A held item stays with the review desk. Records may omit a vote or repeat the same reviewer's ID, including conflicting submissions. The project does not automatically publish from a partial panel. Either codebook label can be published when enough reviewers support it, including a label that replaces the initial suggestion. Return the selected label or hold.",
     "initial": {
       "suggestion":"acceptable",
       "votes":[["u1","acceptable"],["u2","acceptable"],["u3","acceptable"],["u4","dismissive"]]
