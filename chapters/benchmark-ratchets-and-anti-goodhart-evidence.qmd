@@ -147,6 +147,8 @@ Suppose ten requests contain nine distinct expressions. The cache saves one eval
 
 To reopen the decision, independently evaluate the disputed expression and check the label's provenance. Correct the evaluator or version the reference as the evidence warrants, then rerun both routes on the full workload. If the tenth label is independently corrected to `True` and all ten now match, the cache qualifies. If the original label stands, the hold continues until the predictions match. A hold suspends this benchmark recommendation. Decisions about operating an existing service have their own authority and evidence.
 
+A cache can also fail on its own. A stale hit may return an answer for yesterday's input revision while fresh evaluation agrees with today's independently verified reference. In that case use the verified ordinary route if it meets the service floor. Reject the stale hit and require a cache rebuild and a fresh read-back before reconsidering it. Apply each route's eligibility check before comparing cost.
+
 The zero-disagreement rule follows from this service's exact-answer contract. A noisy annotation task needs its own predeclared tolerance or adjudication rule, and the reviewer must decide which disagreements can change the recommendation.
 
 ### Did the programs enforce the disagreement rule? {#reference-disagreement-study}
@@ -1155,6 +1157,10 @@ No benchmark success is reported here. Source-reported benchmark commands or res
 Executable specs can say what a proof or schema certifies. Measured results carry a different burden before they can move a capability claim. A green test, leaderboard number, source-reported command, or local fixture is not enough by itself; the stack needs run records, baselines, regressions, residuals, anti-Goodhart checks, and promotion decisions that remain visible after the result is summarized.
 
 Benchmark ratchets are the public evidence counterpart to procedural memory. Procedural memory asks what the system may reuse. Benchmark ratchets ask what the system may believe about the reused capability. Both are memory systems, and both can fail by forgetting negative cases.
+
+## Can programs apply different rules to different disagreements? {#choosing-the-disagreement-rule}
+
+A follow-up gave agents three project briefs. The exact-answer service held when both routes failed the same required reference. The moderation desk accepted a label with three of four independent reviewers. The reporting service fell back to fresh computation when only the cache disagreed with a signed current value. All eighteen programs passed all five checks in their assigned brief. Ordinary project materials, a short checklist and access to the searchable book tied on program behavior. The project materials supplied the local acceptance requirements. [Briefs, programs and results](https://github.com/corbensorenson/asi-stack-book/blob/ce785b6d2eb8fe6481b931619f175548cb5527cf/experiments/decision_rule_transfer/README.md)
 
 ## Source crosswalk
 
