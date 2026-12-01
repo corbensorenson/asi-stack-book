@@ -1,0 +1,41 @@
+[
+  {
+    "name": "advanced",
+    "revision": "5aa985011263ac8ccb27e64a50ec7d018a80e509",
+    "parent": "23780fa3efcc471137aca7c6b4624164f760a647",
+    "before": {
+      "path": "docs/advanced.rst",
+      "sha256": "9144dcb58018844af5e44fe41caab5d1c16fdba517609b65082620b0cda1164a"
+    },
+    "after": {
+      "path": "docs/advanced.md",
+      "sha256": "47a3ce40fa2fc358a9ccecdaad36120358890663d0c976124de9b555a085ea7a"
+    }
+  },
+  {
+    "name": "contrib",
+    "revision": "7c0800799089983c5230a7977cbe200da6c583e0",
+    "parent": "d5484790593c49f91f6d0e90c8f1b0d55eea3816",
+    "before": {
+      "path": "docs/contrib.rst",
+      "sha256": "e60c25667c74808c6790783e81da11b640ef249fd334077ae222f7b5026ec3d9"
+    },
+    "after": {
+      "path": "docs/contrib.md",
+      "sha256": "c7a55ee13f41019921163d7b7f671bdd87bafe5123e8dd59654606e8a72caec3"
+    }
+  },
+  {
+    "name": "parameters",
+    "revision": "4e343841c35137a54c34c34f6399bf63ba892e5d",
+    "parent": "3a917b93aa11216905d392c19fe67e729377ae44",
+    "before": {
+      "path": "docs/parameters.rst",
+      "sha256": "6386ffcd5036b8adba7206f8f224e8a875831898bbf01d118ffb3b945014e736"
+    },
+    "after": {
+      "path": "docs/parameters.md",
+      "sha256": "9ff8b96258641bf1a81eec2d32cd4a31805a9936c9eb383e317ae4069452416c"
+    }
+  }
+]
