@@ -563,27 +563,27 @@ You can run the same Dory 4B base checkpoint with one, two or four loops through
 | MATH-500, four-shot greedy | 60.60 | 65.00 | 69.40 | 68.40 | 69.40 |
 | GSM8K, eight-shot chain of thought | 86.43 | 89.99 | 89.84 | 89.01 | 89.99 |
 
-Four loops buy 4.4 percentage points over two on MATH-500. Two already tie the best observed GSM8K score. Start the serving comparison at four and two respectively. What measurement could reverse your choices? Measure end-to-end time per correct answer with the checkpoint, batch sizes and prompt lengths you will serve. Count the generated tokens and peak KV memory as well. A request that emits fewer tokens can still cost more when each token makes extra passes. The table gives accuracy; it leaves this serving decision conditional. [Dory, Table 1](https://arxiv.org/html/2611.03998v1#S3.T1) · [Layer-sharing comparison](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#shared-depth-choices)
+Start at four loops for MATH-500 and two for GSM8K. What would reverse your choice? Measure end-to-end time per correct answer, output tokens and peak KV memory at the target batch sizes and prompt lengths. Extra passes can make a shorter output take longer. [Dory, Table 1](https://arxiv.org/html/2611.03998v1#S3.T1) · [Layer-sharing comparison](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#shared-depth-choices)
 
 ## Recurrence Changes the State Contract
 
-Recurrent and state-space systems can carry information through compact state
-rather than rereading an entire sequence. They may support streaming, bounded
-memory, adaptive compute, or long-running interaction. Their state introduces
-freshness, aliasing, isolation, reset, and migration problems.
+Compact state supports streaming. Bind it to the request, source and policy
+version. Specify the update schedule, budget, exit, observable outcome and
+fallback. Reset or isolate all state between jobs, including hidden state.
+For adaptive recurrence, record what another pass could resolve and what
+remains open when its budget runs out.
 
-A recurrence contract identifies request, state version, update schedule,
-budget, exit, fallback, observation, and residual. It distinguishes active
-computation from carried state. It prevents an old state from appearing fresh
-after the source or policy changes.
+### Where does the carry live? {#where-does-the-carry-live}
 
-Adaptive recurrence needs a stop rule. More steps can improve an answer or
-amplify error. The controller records why another step is permitted, what
-evidence it seeks, resource ceiling, and fallback when the loop fails to
-converge.
+Add `98 + 7` right to left. Emit 5 with carry 1, then 0 with carry 1.
+Append that final carry to get 105. RecursiveAdder uses the same two-ReLU
+transition and one carry bit at each new column. An extra Dory pass
+instead revisits a block within the current token.
 
-Shared recurrent state across users or jobs creates leakage and interference.
-Isolation and reset must cover all state, not merely the visible cache.
+LS1Art reported 10,010 correct sums. AdderBoard declined it because the
+formatter paired input bits and attention did fixed averaging. When comparing
+with ordinary digit-stream addition, who aligns the input, what does state
+carry, and which operation computes the sum? [Technical example and invariant](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#adder-state-and-encoding) · [AdderBoard review](https://github.com/anadim/AdderBoard/issues/42)
 
 ## Cyclic Memory Needs Residue and History
 

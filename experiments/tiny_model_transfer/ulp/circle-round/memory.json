@@ -1,0 +1,1225 @@
+{
+ "existing": {
+  "rules": {
+   "n": 192,
+   "correct": 160
+  },
+  "learned": {
+   "n": 192,
+   "correct": 128
+  }
+ },
+ "streams": {
+  "63-hot": {
+   "admitted": 63,
+   "metrics": {
+    "deque": [
+     567,
+     3
+    ],
+    "ring": [
+     15,
+     3
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Jo",
+     "evidence": [
+      [
+       130,
+       3682,
+       3696
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       128,
+       3640,
+       3656
+      ]
+     ]
+    },
+    {
+     "question": "Where is the key kept",
+     "value": null,
+     "evidence": [
+      [
+       130,
+       3682,
+       3696
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Who holds the ring",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zb",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zc",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zjc",
+     "value": null,
+     "evidence": []
+    }
+   ]
+  },
+  "63-distinct": {
+   "admitted": 63,
+   "metrics": {
+    "deque": [
+     567,
+     7
+    ],
+    "ring": [
+     23,
+     7
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       130,
+       4093,
+       4109
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is the key kept",
+     "value": "library",
+     "evidence": [
+      [
+       130,
+       4093,
+       4109
+      ],
+      [
+       2,
+       24,
+       48
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": "library",
+     "evidence": [
+      [
+       2,
+       24,
+       48
+      ]
+     ]
+    },
+    {
+     "question": "Who holds the ring",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zb",
+     "value": "garden",
+     "evidence": [
+      [
+       5,
+       353,
+       374
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zc",
+     "value": "garden",
+     "evidence": [
+      [
+       7,
+       400,
+       421
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zjc",
+     "value": "garden",
+     "evidence": [
+      [
+       128,
+       4045,
+       4067
+      ]
+     ]
+    }
+   ]
+  },
+  "63-mixed": {
+   "admitted": 63,
+   "metrics": {
+    "deque": [
+     567,
+     6
+    ],
+    "ring": [
+     21,
+     6
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       130,
+       3944,
+       3960
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": "Jo",
+     "evidence": [
+      [
+       126,
+       3859,
+       3873
+      ]
+     ]
+    },
+    {
+     "question": "Where is the key kept",
+     "value": "library",
+     "evidence": [
+      [
+       130,
+       3944,
+       3960
+      ],
+      [
+       2,
+       24,
+       48
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": "library",
+     "evidence": [
+      [
+       2,
+       24,
+       48
+      ]
+     ]
+    },
+    {
+     "question": "Who holds the ring",
+     "value": "Mira",
+     "evidence": [
+      [
+       128,
+       3899,
+       3918
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zb",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zc",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zjc",
+     "value": null,
+     "evidence": []
+    }
+   ]
+  },
+  "64-hot": {
+   "admitted": 64,
+   "metrics": {
+    "deque": [
+     576,
+     3
+    ],
+    "ring": [
+     15,
+     3
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       132,
+       3722,
+       3738
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": "Jo",
+     "evidence": [
+      [
+       130,
+       3682,
+       3696
+      ]
+     ]
+    },
+    {
+     "question": "Where is the key kept",
+     "value": null,
+     "evidence": [
+      [
+       132,
+       3722,
+       3738
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Who holds the ring",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zb",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zc",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zkc",
+     "value": null,
+     "evidence": []
+    }
+   ]
+  },
+  "64-distinct": {
+   "admitted": 64,
+   "metrics": {
+    "deque": [
+     576,
+     7
+    ],
+    "ring": [
+     23,
+     7
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       132,
+       4141,
+       4157
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is the key kept",
+     "value": "library",
+     "evidence": [
+      [
+       132,
+       4141,
+       4157
+      ],
+      [
+       2,
+       24,
+       48
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": "library",
+     "evidence": [
+      [
+       2,
+       24,
+       48
+      ]
+     ]
+    },
+    {
+     "question": "Who holds the ring",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zb",
+     "value": "garden",
+     "evidence": [
+      [
+       5,
+       353,
+       374
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zc",
+     "value": "garden",
+     "evidence": [
+      [
+       7,
+       400,
+       421
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zkc",
+     "value": "garden",
+     "evidence": [
+      [
+       130,
+       4093,
+       4115
+      ]
+     ]
+    }
+   ]
+  },
+  "64-mixed": {
+   "admitted": 64,
+   "metrics": {
+    "deque": [
+     576,
+     6
+    ],
+    "ring": [
+     21,
+     6
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       132,
+       3992,
+       4008
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": "Jo",
+     "evidence": [
+      [
+       126,
+       3859,
+       3873
+      ]
+     ]
+    },
+    {
+     "question": "Where is the key kept",
+     "value": "library",
+     "evidence": [
+      [
+       132,
+       3992,
+       4008
+      ],
+      [
+       2,
+       24,
+       48
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": "library",
+     "evidence": [
+      [
+       2,
+       24,
+       48
+      ]
+     ]
+    },
+    {
+     "question": "Who holds the ring",
+     "value": "Mira",
+     "evidence": [
+      [
+       128,
+       3899,
+       3918
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zb",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zc",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zkc",
+     "value": null,
+     "evidence": []
+    }
+   ]
+  },
+  "65-hot": {
+   "admitted": 65,
+   "metrics": {
+    "deque": [
+     576,
+     3
+    ],
+    "ring": [
+     15,
+     3
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Jo",
+     "evidence": [
+      [
+       134,
+       3764,
+       3778
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       132,
+       3722,
+       3738
+      ]
+     ]
+    },
+    {
+     "question": "Where is the key kept",
+     "value": null,
+     "evidence": [
+      [
+       134,
+       3764,
+       3778
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Who holds the ring",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zb",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zc",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zlc",
+     "value": null,
+     "evidence": []
+    }
+   ]
+  },
+  "65-distinct": {
+   "admitted": 65,
+   "metrics": {
+    "deque": [
+     576,
+     5
+    ],
+    "ring": [
+     19,
+     5
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       134,
+       4189,
+       4205
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is the key kept",
+     "value": null,
+     "evidence": [
+      [
+       134,
+       4189,
+       4205
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Who holds the ring",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zb",
+     "value": "garden",
+     "evidence": [
+      [
+       5,
+       353,
+       374
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zc",
+     "value": "garden",
+     "evidence": [
+      [
+       7,
+       400,
+       421
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zlc",
+     "value": "garden",
+     "evidence": [
+      [
+       132,
+       4141,
+       4163
+      ]
+     ]
+    }
+   ]
+  },
+  "65-mixed": {
+   "admitted": 65,
+   "metrics": {
+    "deque": [
+     576,
+     5
+    ],
+    "ring": [
+     19,
+     5
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       134,
+       4040,
+       4056
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": "Jo",
+     "evidence": [
+      [
+       126,
+       3859,
+       3873
+      ]
+     ]
+    },
+    {
+     "question": "Where is the key kept",
+     "value": null,
+     "evidence": [
+      [
+       134,
+       4040,
+       4056
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Who holds the ring",
+     "value": "Mira",
+     "evidence": [
+      [
+       128,
+       3899,
+       3918
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zb",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zc",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zlc",
+     "value": "garden",
+     "evidence": [
+      [
+       132,
+       3992,
+       4014
+      ]
+     ]
+    }
+   ]
+  },
+  "513-hot": {
+   "admitted": 513,
+   "metrics": {
+    "deque": [
+     576,
+     3
+    ],
+    "ring": [
+     15,
+     3
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Jo",
+     "evidence": [
+      [
+       1057,
+       29665,
+       29679
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       1055,
+       29623,
+       29639
+      ]
+     ]
+    },
+    {
+     "question": "Where is the key kept",
+     "value": null,
+     "evidence": [
+      [
+       1057,
+       29665,
+       29679
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Who holds the ring",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zb",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zc",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zrt",
+     "value": null,
+     "evidence": []
+    }
+   ]
+  },
+  "513-distinct": {
+   "admitted": 513,
+   "metrics": {
+    "deque": [
+     576,
+     3
+    ],
+    "ring": [
+     15,
+     3
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       1057,
+       33226,
+       33242
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is the key kept",
+     "value": null,
+     "evidence": [
+      [
+       1057,
+       33226,
+       33242
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Who holds the ring",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zb",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zc",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zrt",
+     "value": "garden",
+     "evidence": [
+      [
+       1055,
+       33178,
+       33200
+      ]
+     ]
+    }
+   ]
+  },
+  "513-mixed": {
+   "admitted": 513,
+   "metrics": {
+    "deque": [
+     576,
+     5
+    ],
+    "ring": [
+     19,
+     5
+    ]
+   },
+   "answers": [
+    {
+     "question": "Who holds the key",
+     "value": "Mira",
+     "evidence": [
+      [
+       1057,
+       31845,
+       31861
+      ]
+     ]
+    },
+    {
+     "question": "Who previously held the key",
+     "value": "Jo",
+     "evidence": [
+      [
+       1048,
+       31385,
+       31399
+      ]
+     ]
+    },
+    {
+     "question": "Where is the key kept",
+     "value": null,
+     "evidence": [
+      [
+       1057,
+       31845,
+       31861
+      ]
+     ]
+    },
+    {
+     "question": "Where is Mira",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Who holds the ring",
+     "value": "Mira",
+     "evidence": [
+      [
+       1050,
+       31425,
+       31444
+      ]
+     ]
+    },
+    {
+     "question": "Where is Zb",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zc",
+     "value": null,
+     "evidence": []
+    },
+    {
+     "question": "Where is Zrt",
+     "value": "garden",
+     "evidence": [
+      [
+       1055,
+       31797,
+       31819
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "stale": {
+  "slot": 0,
+  "old_event": 1,
+  "new_event": 129,
+  "old_resolves": false,
+  "new_value": "garden"
+ },
+ "bounds": [
+  {
+   "churn": 64,
+   "keys": 64,
+   "handles": 64,
+   "exclusive_index_bytes": 20881
+  },
+  {
+   "churn": 512,
+   "keys": 64,
+   "handles": 64,
+   "exclusive_index_bytes": 20881
+  },
+  {
+   "churn": 4096,
+   "keys": 64,
+   "handles": 64,
+   "exclusive_index_bytes": 20881
+  },
+  {
+   "churn": 100000,
+   "keys": 64,
+   "handles": 64,
+   "exclusive_index_bytes": 20881
+  }
+ ],
+ "workers": {
+  "deque": [
+   {
+    "build_64_p95_us": 533.417,
+    "read_3": {
+     "p95_us": 5.666,
+     "metadata": 10800,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 18.292,
+     "metadata": 230400,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 4.708,
+    "peak_bytes": 15351808,
+    "project_bytes": 230995
+   },
+   {
+    "build_64_p95_us": 475.584,
+    "read_3": {
+     "p95_us": 5.375,
+     "metadata": 10800,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 18.125,
+     "metadata": 230400,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 4.583,
+    "peak_bytes": 15106048,
+    "project_bytes": 230995
+   },
+   {
+    "build_64_p95_us": 467.75,
+    "read_3": {
+     "p95_us": 5.333,
+     "metadata": 10800,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 18.209,
+     "metadata": 230400,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 4.5,
+    "peak_bytes": 15286272,
+    "project_bytes": 230995
+   },
+   {
+    "build_64_p95_us": 469.375,
+    "read_3": {
+     "p95_us": 5.334,
+     "metadata": 10800,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 17.959,
+     "metadata": 230400,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 4.625,
+    "peak_bytes": 15368192,
+    "project_bytes": 230995
+   },
+   {
+    "build_64_p95_us": 483.834,
+    "read_3": {
+     "p95_us": 5.375,
+     "metadata": 10800,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 18.625,
+     "metadata": 230400,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 4.709,
+    "peak_bytes": 15302656,
+    "project_bytes": 230995
+   }
+  ],
+  "ring": [
+   {
+    "build_64_p95_us": 552.166,
+    "read_3": {
+     "p95_us": 4.667,
+     "metadata": 9600,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 4.625,
+     "metadata": 10800,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 5.708,
+    "peak_bytes": 15171584,
+    "project_bytes": 232755
+   },
+   {
+    "build_64_p95_us": 506.458,
+    "read_3": {
+     "p95_us": 4.584,
+     "metadata": 9600,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 4.708,
+     "metadata": 10800,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 5.583,
+    "peak_bytes": 15384576,
+    "project_bytes": 232755
+   },
+   {
+    "build_64_p95_us": 539.292,
+    "read_3": {
+     "p95_us": 4.708,
+     "metadata": 9600,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 4.708,
+     "metadata": 10800,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 5.625,
+    "peak_bytes": 15007744,
+    "project_bytes": 232755
+   },
+   {
+    "build_64_p95_us": 517.166,
+    "read_3": {
+     "p95_us": 4.708,
+     "metadata": 9600,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 4.708,
+     "metadata": 10800,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 5.667,
+    "peak_bytes": 15024128,
+    "project_bytes": 232755
+   },
+   {
+    "build_64_p95_us": 550.208,
+    "read_3": {
+     "p95_us": 4.542,
+     "metadata": 9600,
+     "payload": 3000,
+     "queries": 3000
+    },
+    "read_64": {
+     "p95_us": 4.584,
+     "metadata": 10800,
+     "payload": 3600,
+     "queries": 3000
+    },
+    "write_p95_us": 5.584,
+    "peak_bytes": 15400960,
+    "project_bytes": 232755
+   }
+  ]
+ }
+}

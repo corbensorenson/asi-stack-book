@@ -27,6 +27,26 @@ open_evidence_gaps:
   - "No support-state promotion, raw source publication, downstream model-quality result, retrieval-quality result, long-context result, performance result, memory-savings result, or transfer-result claim is implied by this drafting pass."
 ---
 
+## Can the reader still answer from slot 7?
+
+### Worked stale-cache trace: the fluent answer that must be rejected
+
+A reader asks for event 23. The producer has just written event 31. An eight-slot ring places both at slot 7. The text in the slot looks plausible. What evidence would let you return it?
+
+| Decision | Evidence the reader can use |
+|---|---|
+| Detect the overwrite | The request names slot 7 on lap 2. The slot now carries lap 3. Reject this handle and invalidate any answer suffix that depends on it. |
+| Recover event 23 | Look for a separately retained copy carrying the requested event and version. If none survives, report that the source has expired. The lap number recovers an address, not the bytes. |
+| Answer the question | Check whether the recovered event supports the requested fact at the requested time. Even an exact copy can describe a promise that never became a transfer. |
+
+The local finite model makes this boundary inspectable. It contains 40 reachable states and 320 checked transitions, including 24 stale-suffix states and 192 containment transitions. Three mismatch paths reach fallback, while 11 lifecycle mutations and 17 semantic mutations reject attempts to hide aliasing, omit exit or budget state, promote structural coverage to retrieval quality, or admit a stale read as fresh. These are authored finite-state checks, not a long-context quality result. They show why a cache entry needs custody metadata even when its content looks plausible.
+
+### What happened in a 64-record store? {#ulp-index-transfer}
+
+The ULP project compared a scan of its last 64 admitted records with a generation-tagged index. Both used the same writer, reader policy and two-fetch allowance. Rejected sentences consumed source event IDs without occupying a slot. Keeping the event ID separate from the admitted-write count preserved the byte spans used in answers.
+
+Across five paired M1 worker runs, the median of the full-store read p95s fell from 18.209 to 4.708 microseconds. The median paired write p95 increase was 21.8%, under the project's 25% ceiling. The index added 1,760 deployed project bytes. At three records, the median read p95s differed by only 0.708 microseconds. The frozen decision favors the index for the full-store workload. A fresh check after 257 admissions compared current, previous, missing and two-hop answers after each write. Both implementations agreed with the last-64 reference on all 1,028 questions and their ordered source spans. These are two projects by the same author. The new check measured correctness, with timing confined to the earlier workload. [Design, recorded workers, code and replay](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/tiny_model_transfer)
+
 ## Chapter status
 
 | Field | Value |
@@ -58,15 +78,8 @@ The chapter is therefore about admission control for memory structures. A cyclic
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler cache checks only residue and returns fluent stale content. The governed path binds winding and request version, contains every suffix after stale detection, and preserves fallback.
+Try the slot-7 decision before reading the formal contract. Decide which bytes survive an overwrite, where you would recover an older event, and whether that event answers the question. The measured 64-record example lets you compare the price of maintaining the extra index.
 
-Proof-carrying receipts become especially important for memory and recurrence, where structural language can sound like semantic understanding. Cyclic memory, sparse coverage, freshness, lag, and recurrence schedules need records before anyone treats them as reasoning quality.
-
-A fresh slot is not a true belief, and a covered lag is not a solved task. Recurrence contracts should preserve structural facts, authority limits, and fallback paths while leaving semantic claims to verification and evidence.
-
-That boundary lets cyclic memory remain useful without overselling it. Structural guarantees can improve admission, fallback, and routing decisions while still requiring separate tests for retrieval quality, reasoning quality, and task success. A loop earns trust when freshness, coverage, lag, exit conditions, and downgrade paths are visible to later consumers.
-
-The contract protects the idea by refusing to let structure impersonate understanding. Useful recurrence should make memory easier to audit, not harder to question. The loop becomes architectural when its guarantees stay separate from its hopes, and when each later use can tell whether it is relying on a proven structural fact, a useful heuristic, or an untested expectation.
 :::
 
 ## Problem
@@ -98,26 +111,6 @@ External positioning: Coil Attention now has source-noted recurrence and long-co
 **Reader claim.** A cache hit is safe to reuse only when it names the same state, request, version, and freshness boundary; matching a ring-buffer slot is not enough.
 
 **Operational rule.** Record residue and winding, test freshness and coverage, cap recurrent work, and keep a working fallback. A missing winding, stale suffix, uncovered lag, or exhausted recurrence budget rejects reuse rather than silently degrading the answer.
-
-### Worked stale-cache trace: the fluent answer that must be rejected
-
-Consider a long-context request whose live memory has wrapped around a finite ring. The requested token maps to residue slot `7`, but events at logical addresses `7`, `15`, `23`, and `31` all share that residue. A residue-only lookup returns fluent text from the wrong winding. The contract therefore binds the winding and request version before reuse; after stale detection, every suffix is barred from being relabeled fresh and is sent through the declared fallback.
-
-The local finite model makes this boundary inspectable. It contains 40 reachable states and 320 checked transitions, including 24 stale-suffix states and 192 containment transitions. Three mismatch paths reach fallback, while 11 lifecycle mutations and 17 semantic mutations reject attempts to hide aliasing, omit exit or budget state, promote structural coverage to retrieval quality, or admit a stale read as fresh. These are authored finite-state checks, not a long-context quality result. They show why a cache entry needs custody metadata even when its content looks plausible.
-
-An ordinary generation-tagged ring cache can also reject stale reads. Give
-both implementations the same exact request and version keys, capacity, and
-wraparound and invalidation workload. Compare wrong and refused reads,
-fallback work, and delivery latency under the same retrieval criterion.
-
-The distinct owner is structural admission of a named carried state or recurrent
-step. VCM retains semantic object and authority truth; Runtime and Serving retain
-actual cache behavior; Deliberation retains the purpose of extra inference;
-Resources retain full cost; Verification retains retrieval and reasoning
-adequacy; Release retains public authority. This lease can refuse an unsafe or
-structurally invalid reuse, but cannot declare the reused state useful.
-
-Coil and transfer source mappings ground the discussion of cyclic memory slots, winding/provenance, KV freshness, sparse coverage, recurrence schedules, loop exits, transfer gates, governed context boundaries, and explicit non-claims. They do not support learned model-quality, retrieval-quality, long-context, speed, memory-savings, or transfer-result claims in this repository.
 
 ### Claim-source mapping status
 

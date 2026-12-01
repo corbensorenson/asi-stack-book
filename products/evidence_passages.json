@@ -855,5 +855,76 @@
         "target": "claim:benchmark-ratchets-and-anti-goodhart-evidence.core"
       }
     ]
+  },
+  {
+    "id": "english58-complete-model-cost",
+    "title": "Count English58's learned tables and score its n-gram separately",
+    "url": "chapters/compact-generative-systems-and-residual-honesty.html#english58-complete-model-cost",
+    "question": "What did the 58 frozen scalars buy once the learned tables and expert work were counted?",
+    "summary": "In one same-checkpoint replay the extracted n-gram had lower character loss than the full mixer on 93 of 96 documents, with 6,112 scored targets. The extracted compact JSON was 887,999 bytes versus 56,865,135 original memory JSON bytes. The mixer evaluated all 20 experts even though its trace showed the top two.",
+    "limit": "Archived English58 checkpoint and a shared 81-character alphabet. Excludes 32 out-of-alphabet targets, runtime code and resident memory. Overlap with checkpoint training documents is unknown.",
+    "measurement": "Measured under stated conditions",
+    "method": "Score TinyStories and WikiText-2 raw validation documents on the same checkpoint and verify extracted-table parity with the original n-gram expert.",
+    "aliases": ["MoECOTLM English58", "ultra-low-parameter language model", "hidden learned state", "count the complete artifact", "packed n-gram", "top-two trace"],
+    "links": [{"predicate": "explained_by", "target": "chapter:compact-generative-systems-and-residual-honesty"}]
+  },
+  {
+    "id": "adder-state-and-encoding",
+    "title": "Distinguish proved recurrent carry from one-scalar benchmark qualification",
+    "url": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#adder-state-and-encoding",
+    "question": "How can a researcher tell what a tiny exact adder does versus what its encoder does?",
+    "summary": "RecursiveAdder uses one carry bit and a hand-designed two-ReLU transition. The digit invariant proves exact nonnegative ASCII decimal addition in its domain. LS1Art reported 10,010 correct binary additions, but the leaderboard declined admission because the encoder paired bits and the attention was fixed averaging.",
+    "limit": "The carry invariant establishes arithmetic correctness for the declared input domain. The LS1Art count is submitter-reported and the admission decision is specific to AdderBoard. Neither result measures a speed or resident-memory gain.",
+    "measurement": "Research reference",
+    "method": "Trace input alignment, carry computation, constants and decoding, then compare with conventional arithmetic at matching I/O.",
+    "aliases": ["RecursiveAdder", "LS1Art", "AdderBoard", "one-parameter adder", "two ReLUs", "hand-coded weights", "one-bit carry"],
+    "links": [{"predicate": "explained_by", "target": "chapter:replaceable-cognitive-substrates-beyond-transformer-monoculture"}]
+  },
+  {
+    "id": "matched-calculator-controller",
+    "title": "Hold exact solvers fixed when testing a small calculator controller",
+    "url": "chapters/routing-heads-and-specialist-cores.html#matched-calculator-controller",
+    "question": "Did the calculator's small controller cause the observed improvement?",
+    "summary": "At six seconds per case Apex scored 55 of 72 and Ultra 65 of 72. Six integration and four ANSI graph cases account for the increase. Both timed out on the same six solve cases. The full track revision changed deterministic routines and presentation as well as registered scalars.",
+    "limit": "Local historical track replay with some substring-based predicates. It cannot identify the selector's effect. The proposed matched-controller experiment remains unrun.",
+    "measurement": "Measured under stated conditions",
+    "method": "The proposed follow-up holds exact solvers, parser, verifier and time budget fixed, and varies only the selection policy.",
+    "aliases": ["MoECOT420Ultra", "Apex calculator", "small solver controller", "orchestration ablation", "fixed solver portfolio"],
+    "links": [{"predicate": "explained_by", "target": "chapter:routing-heads-and-specialist-cores"}]
+  },
+  {
+    "id": "small-model-shared-depth-comparison",
+    "title": "Compare weight sharing and untied depth under separate budgets",
+    "url": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#small-model-shared-depth-comparison",
+    "question": "How should a parameter-golf or tiny language model project test shared depth?",
+    "summary": "The proposed comparison trains an untied model, a strict shared block at one, two and four fixed visits, and shared depth with a pass embedding or adapter. Match artifact bytes and inference work in separate comparisons and keep the fixed-checkpoint serving sweep separate.",
+    "limit": "Experiment design only. The book's Dory observations come from one larger fixed checkpoint and do not establish the tiny-model training result.",
+    "measurement": "Research reference",
+    "method": "Freeze training data, tokenizer and budgets. Compare against conventional models and confirm any gain at another training budget and after export.",
+    "aliases": ["parameter golf", "ultra-low-parameter shared depth", "tied blocks", "looped tiny model", "matched artifact bytes", "pass-specific adapter"],
+    "links": [{"predicate": "explained_by", "target": "chapter:replaceable-cognitive-substrates-beyond-transformer-monoculture"}]
+  },
+  {
+    "id": "ulp-index-transfer",
+    "title": "When a generation-tagged index pays for 64 records",
+    "url": "chapters/coil-attention-cyclic-memory-and-recurrence-contracts.html#ulp-index-transfer",
+    "question": "Should a small versioned store scan or index its retained facts?",
+    "summary": "With 64 live records, median read p95 across five M1 workers was 18.209 microseconds for the deque and 4.708 for the ring. Median paired write p95 grew 21.8%, inside the original 25% ceiling. The index added 1,760 project bytes. Both implementations matched ordered citations and answers across 1,028 fresh queries.",
+    "limit": "Two same-author projects, typed queries, a 64-record bound, and synthetic streams. The 257-admission follow-up tested semantics only. At three records the median read p95 difference was below one microsecond.",
+    "measurement": "Measured under stated conditions",
+    "method": "Fix the writer and solver, distinguish source events from admitted writes, compare both arms to the last 64 admissions and price index maintenance.",
+    "aliases": [
+      "generation-tagged ring",
+      "bounded memory index",
+      "stale handle",
+      "scan a deque",
+      "Circle Math ULP transfer"
+    ],
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "chapter:coil-attention-cyclic-memory-and-recurrence-contracts"
+      }
+    ]
   }
 ]

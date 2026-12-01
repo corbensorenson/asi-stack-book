@@ -637,13 +637,14 @@ def project_mining(findings, records, commit, snapshot_id, analyzer):
     scope_url = BOOK + PROJECT_MINING_SCOPE
     packets[PROJECT_MINING] = dict(
         schema_version="asi-stack.project-mining.v1", **common,
-        purpose="Find ideas worth testing in a project. Browse by job, constraint or failure mode.",
+        purpose="Find what to test by job, constraint or failure mode.",
         no_fit_url=scope_url,
         reading=[
-            "Match the project brief, current approach and constraints against fits. With only a URL, pick a few distinct starting directions and state the assumptions behind each.",
-            "Open up to three matching findings and apply skip_if. If nothing fits, open no_fit_url, cite its scope and give one practical next step.",
-            "Give the fit, conventional baseline, observed result, scope and first test. Cite evidence.url directly when the finding settles the point.",
-            "Read a linked compact section only for missing details. Reserve the full page for a named detail absent from the finding and its compact evidence. Reuse prior opens.",
+            "If project evidence already settles the decision, cite it and stop. Otherwise name the missing comparator, observation or boundary.",
+            "Match the brief against fits. With just a URL, state assumptions for each direction.",
+            "Read up to three findings and apply skip_if. For no fit, cite no_fit_url and give a next step.",
+            "Give fit, baseline, result, scope and first test. Cite evidence.url when sufficient.",
+            "Open compact sections for missing details and full pages for specific gaps. Reuse prior reads.",
         ], records=menu)
     packets[PROJECT_MINING_SCOPE] = dict(
         schema_version="asi-stack.project-mining-scope.v1", **common, url=scope_url,

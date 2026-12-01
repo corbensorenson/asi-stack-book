@@ -384,6 +384,30 @@ final route effect. It begins in shadow mode and must be compared with ordinary
 rules and small classifiers. If the lane cannot be removed without changing
 the control plane, it has already exceeded the specialist boundary.
 
+### Does a small calculator controller earn its route? {#matched-calculator-controller}
+
+In the earlier MoECOT calculator tracks, Apex used 326 registered frozen
+scalars and Ultra used 420. A local replay with a six-second limit per case
+scored 55 of 72 for Apex and 65 of 72 for Ultra. The increase came from six
+integration and four ANSI graph cases. Both tracks timed out on the same six
+solve cases. The revision changed deterministic solver routines and output
+handling, and some acceptance predicates checked substrings. The result
+measures the complete track revision on these cases. It leaves the
+controller's contribution open.
+
+Use a fixed pool of exact solvers and a common parser, verifier and time
+budget. Score the cheapest fixed order, a rule-based selector and the learned
+selector on the same held-out requests. If there is little room to improve
+over the strongest fixed policy when every eligible solver's outcome is
+known, keep the simpler route. Otherwise count exact answers, wrong accepts,
+abstentions, timeouts and work per accepted answer. Validate mathematical
+equivalence separately from presentation. A learned selector earns adoption
+when changing only the selector clears the predeclared quality and cost
+gates. The historical track comparison leaves that test for future work.
+This is the place to apply the MoECOT skill's explicit parameter budgets and
+verifier checks, with the parser, solver, verifier and controller costs all
+visible.
+
 ### Semantic-to-physical route compilation
 
 QCSA adds a translation boundary before specialist dispatch. Stable SOIDs say

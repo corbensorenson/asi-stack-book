@@ -833,6 +833,49 @@ Give OneCell three rivals on the same task: an untied model, a strictly shared c
 
 The [local depth comparison](fast-generation-architectures.qmd#fixed-checkpoint-depth-measurement) applies that rule to one Dory checkpoint. All depths tied on exact lookup and all failed the arithmetic workload. The serving record lets a reader distinguish a capacity allocation from an improvement in accepted work.
 
+### Compare shared depth under a small artifact budget {#small-model-shared-depth-comparison}
+
+For a tiny language model or a parameter-golf entry, start with an untied
+baseline, one block shared at one, two and four fixed visits, and the same
+shared block with a small learned pass embedding or adapter. Freeze
+tokenization, training documents, the split and the comparison budgets. Include
+a packed n-gram, a GRU and ordinary untied Transformer shapes so an unusually
+weak baseline cannot determine the verdict. Keep the comparison at equal
+stored artifact bytes distinct from the comparison at equal inference work.
+Record training work, held-out loss, peak state, cache policy and end-to-end
+latency. Confirm any gain on another training budget and after export.
+
+This is a proposed comparison. Its independently trained arms answer a
+different question from changing the serving depth of one trained checkpoint.
+Run that serving test separately. If early exits are valid and some inputs
+benefit from an extra pass, then compare adaptive allocation with fixed depth
+and random additional passes at matched realized cost. [Count model and memory together](compact-generative-systems-and-residual-honesty.qmd#english58-complete-model-cost) · [Measure repeated-layer cache cost](fast-generation-architectures.qmd#loop-kv-serving)
+
+### Put the carry and input format on the bill {#adder-state-and-encoding}
+
+RecursiveAdder gives a small positive control for recurrence **across input
+positions**. Read nonnegative ASCII decimal inputs from the least significant
+digit, zero-pad the shorter input and initialize the carry to zero. For each
+column let `s` be the two digits plus the old carry. The new carry is
+`ReLU(s - 9) - ReLU(s - 10)` and the output digit is `s - 10 * carry`, using
+the new carry. The two ReLUs give exactly zero below ten and one at or above
+ten on these integer inputs. Each step preserves the invariant that the sum of
+the processed input suffixes equals the emitted suffix plus the place value
+of the carry. Appending the final carry when nonzero completes the sum. The
+cell carries one bit. The string wrapper still allocates input and output
+buffers. The arithmetic invariant establishes exactness in this domain and
+leaves runtime cost to measurement.
+
+The one-scalar LS1Art submission tested a different boundary. It reported
+10,010 correct binary additions on its submitted suite. AdderBoard declined
+admission because the encoder paired the input bits and the attention reduced
+to fixed averaging. The task passed the submitter's output check, while the
+maintainer's rules required a different model/input boundary. For a new
+functional model, state who aligns the inputs, where the constants live and
+what work the wrapper performs. Compare whole-request latency and memory with
+ordinary integer or digit-stream arithmetic using the same input and output
+contract. [AdderBoard review](https://github.com/anadim/AdderBoard/issues/42) · [Reader exercise](../reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#where-does-the-carry-live)
+
 ## OneCell: a candidate designed to lose cleanly
 
 OneCell is the strongest version of the thought experiment, not this account's

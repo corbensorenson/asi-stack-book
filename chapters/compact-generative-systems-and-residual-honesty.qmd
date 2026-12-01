@@ -173,6 +173,50 @@ Compact Generative Systems supplies the shared residual-honesty and
 representation-leasing frame; it does not inherit a codec result or imply that
 RankFold/NeuralFold has qualified for production use.
 
+### What did the 58 scalars buy? {#english58-complete-model-cost}
+
+Start a tiny English language model comparison with the extracted n-gram. In
+the archived MoECOTLM English58 checkpoint, 58 frozen tensor scalars sit
+alongside learned character and word count tables. The mixer reports the two
+highest-ranked routes in its trace after evaluating all 20 experts. A route
+label alone therefore gives no estimate of how much scoring work was skipped.
+
+A December 2026 replay scored the first 64 character targets after 32
+characters of context in 48 validation documents each from TinyStories and
+WikiText-2 raw. The sample used the first 48 distinct document hashes in
+sorted order after normalization and length filtering. Both arms normalized
+over the same 81-character alphabet. The extracted tables reproduced every
+compared raw score from the n-gram expert
+exactly. The extracted expert had lower document loss than the full mixer on
+93 of 96 documents.
+
+| Validation source | Scored targets | Extracted n-gram, nats per character | Full mixer, nats per character |
+| --- | ---: | ---: | ---: |
+| [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64) | 3,072 | 1.935 | 2.202 |
+| [WikiText-2 raw](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3) | 3,040 | 2.256 | 2.424 |
+
+WikiText-2 contributed 32 targets outside the alphabet, omitted in both
+arms. The compact extracted table took 887,999 JSON bytes, compared with
+56,865,135 bytes for the original memory JSON. Those are serialized table
+sizes. They exclude runtime code and resident memory. Both scorers ran in
+one Python process over a loaded checkpoint. Training-document overlap is
+unknown, so the replay establishes a result on these documents with this
+checkpoint. The archived Adder checkout is pinned at
+`60ace879053944c10d7597cf281262fbd9da7ee9` and the memory JSON SHA-256 is
+`4a5d1de3c76c858ab7af3408054556399fd17ad9a7c39d5a2e0aa62b54675519`.
+The historical replay requires model code and memory from the author’s
+research archive. The public score table contains document hashes, denominators and paired losses. Recomputing the table gives 48 n-gram wins on TinyStories and 45 on WikiText-2. [96 score rows and aggregation command](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/tiny_model_transfer)
+
+A fully public companion tests a related decision with two byte predictors on a contiguous Tiny Shakespeare holdout. The adjacent-byte expert scored 3.636 bits per byte. Giving a skip-bigram expert half the weight worsened loss to 3.723. Selecting its weight on the development split gave it 5% and improved held-out loss to 3.601, while increasing packed count data from 5,438 to 15,231 bytes. This is a separate two-expert experiment. Its table sizes exclude the runtime. [Public corpus pin, scorer and results](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/tiny_model_transfer)
+
+For a fresh model comparison, reserve documents before fitting and match data,
+training budget and vocabulary. Keep a packed n-gram and a small conventional
+neural model in the comparison. Inventory unique tensor bytes, learned tables,
+tokenizer, required code and runtime assets. Then measure first load, warm p95,
+peak memory and prediction loss on the same workload. Move to a learned
+correction only if it improves the base at a declared deployment budget and
+its gate skips actual execution on the other inputs. [Reader exercise](../reader/chapters/unit-23-generative-compression-and-cognitive-resource-economics.html#tiny-model-complete-bill)
+
 ### Worked negative result: when the compact core made the packet larger
 
 The KERC campaign gives this chapter the negative example it needs. Before the

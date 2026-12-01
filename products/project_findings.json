@@ -130,5 +130,15 @@
     "evidence": [
       "evidence_passage:reference-disagreement"
     ]
+  },
+  {
+    "id": "price-tiny-model-state",
+    "job": "Inference and compression",
+    "title": "Price the whole tiny model",
+    "fits": "A tiny LM, adder, calculator or parameter-golf entry shifts work into tables, loops or tools.",
+    "skip_if": "Only a tensor count is available, or the deployment boundary differs across arms. Inventory tables, input preparation, runtime and tools first.",
+    "baseline": "For language, use a packed n-gram, small GRU and untied Transformer. For exact functions, use ordinary arithmetic at the same I/O boundary or a fixed selector over the same solvers.",
+    "first_test": "For language, freeze data, vocabulary and budgets before comparing shared and untied depth at equal bytes and equal inference work separately. Measure loss, live visits, p95 and peak memory. For exact tasks, hold parser, solvers and verifier fixed when varying the controller. Count exact accepts, wrong accepts, abstentions, timeouts and work.",
+    "evidence": ["evidence_passage:english58-complete-model-cost", "evidence_passage:small-model-shared-depth-comparison", "evidence_passage:adder-state-and-encoding", "evidence_passage:matched-calculator-controller", "evidence_passage:ulp-index-transfer"]
   }
 ]

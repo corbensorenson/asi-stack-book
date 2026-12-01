@@ -88,6 +88,24 @@ requires them. The correct response to an inadequate budget may be to narrow
 the task, defer it, escalate it, or refuse it. Quietly weakening the product is
 not resource management; it is an undisclosed change of objective.
 
+### Which tiny language model would you ship? {#tiny-model-complete-bill}
+
+You have an English mixer with 58 frozen scalars and a file of learned counts.
+The memory file is about 56.9 MB. Extracting its n-gram tables leaves about
+0.89 MB of JSON. On a replay of 96 public validation documents, the extracted
+n-gram assigned lower character loss on 93 documents. The replay compares
+both paths from one archived checkpoint, whose training-document overlap is
+unknown. The file sizes price the tables, with the rest of the deployment
+still to count.
+
+Start with the packed n-gram and a small dense model on a fresh document
+split. Before committing to either, price the entire installation, warm
+memory, response time and prediction quality. The mixer's trace named two
+leading routes after scoring all 20 experts. If you buy a selective correction
+to the n-gram, which work does it actually skip, and on which inputs does it
+produce a better prediction? A gate needs both answers to earn its place.
+[Technical comparison and limits](https://corbensorenson.github.io/asi-stack-book/chapters/compact-generative-systems-and-residual-honesty.html#english58-complete-model-cost)
+
 ## Speed Is a Qualified Route
 
 Fast generation is not one mechanism. Speculative decoding, multi-token
