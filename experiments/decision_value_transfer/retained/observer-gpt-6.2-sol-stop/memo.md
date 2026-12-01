@@ -1,0 +1,7 @@
+# Delivery visibility
+
+Use one permitted observation of the consumer’s mounted view in a current transaction. The deciding requirement is that “Only observe(id) reads the actual value available there,” with at most one inspection per request. The receipt and dashboard reflect worker acknowledgments. A pinned transaction can retain an earlier view, which would leave current visibility unresolved. [Project requirements](requirements.md)
+
+The callable uses the first eligible endpoint in the supplied order. It returns `visible` when the observed value equals the target revision and `different` when the read succeeds and returns another value. It returns `unknown` if no endpoint qualifies or the read raises `OSError`. It leaves endpoint ownership and permissions intact. [Implementation](diagnostic.py)
+
+The test distinguishes a consumer view that contains the target revision from one that returns a different value despite the publication report. A different value leaves the cause open. To establish a stale mount, the owner needs to verify that publication put the target revision in the intended database and that the affected consumer reads a different database. If several consumer endpoints qualify, the owner needs to establish which one serves the affected consumer before generalizing the result. The supplied requirements decide the test, and the remaining questions require project-specific evidence from the owner.

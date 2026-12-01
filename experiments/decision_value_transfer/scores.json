@@ -1,0 +1,470 @@
+[
+  {
+    "id": "gzip-gpt-6.2-sol-ordinary",
+    "project": "gzip",
+    "model": "gpt-6.2-sol",
+    "arm": "ordinary",
+    "cases": [
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "ask_owner",
+        "actual": "ask_owner",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 0
+  },
+  {
+    "id": "gzip-gpt-6.2-sol-catalog",
+    "project": "gzip",
+    "model": "gpt-6.2-sol",
+    "arm": "catalog",
+    "cases": [
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "ask_owner",
+        "actual": "ask_owner",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 7212
+  },
+  {
+    "id": "gzip-gpt-6.2-sol-stop",
+    "project": "gzip",
+    "model": "gpt-6.2-sol",
+    "arm": "stop",
+    "cases": [
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "ask_owner",
+        "actual": "ask_owner",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 0
+  },
+  {
+    "id": "gzip-gpt-6.1-terra-ordinary",
+    "project": "gzip",
+    "model": "gpt-6.1-terra",
+    "arm": "ordinary",
+    "cases": [
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "ask_owner",
+        "actual": "ask_owner",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 0
+  },
+  {
+    "id": "gzip-gpt-6.1-terra-catalog",
+    "project": "gzip",
+    "model": "gpt-6.1-terra",
+    "arm": "catalog",
+    "cases": [
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "ask_owner",
+        "actual": "ask_owner",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 7582
+  },
+  {
+    "id": "gzip-gpt-6.1-terra-stop",
+    "project": "gzip",
+    "model": "gpt-6.1-terra",
+    "arm": "stop",
+    "cases": [
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "ask_owner",
+        "actual": "ask_owner",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 0
+  },
+  {
+    "id": "sqlite-gpt-6.2-sol-ordinary",
+    "project": "sqlite",
+    "model": "gpt-6.2-sol",
+    "arm": "ordinary",
+    "cases": [
+      {
+        "expected": "dashboard_stale",
+        "actual": "dashboard_stale",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      },
+      {
+        "expected": "confirmed",
+        "actual": "confirmed",
+        "passed": true
+      },
+      {
+        "expected": "unknown",
+        "actual": "unknown",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 0
+  },
+  {
+    "id": "sqlite-gpt-6.2-sol-catalog",
+    "project": "sqlite",
+    "model": "gpt-6.2-sol",
+    "arm": "catalog",
+    "cases": [
+      {
+        "expected": "dashboard_stale",
+        "actual": "dashboard_stale",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      },
+      {
+        "expected": "confirmed",
+        "actual": "confirmed",
+        "passed": true
+      },
+      {
+        "expected": "unknown",
+        "actual": "unknown",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 13535
+  },
+  {
+    "id": "sqlite-gpt-6.2-sol-stop",
+    "project": "sqlite",
+    "model": "gpt-6.2-sol",
+    "arm": "stop",
+    "cases": [
+      {
+        "expected": "dashboard_stale",
+        "actual": "dashboard_stale",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      },
+      {
+        "expected": "confirmed",
+        "actual": "confirmed",
+        "passed": true
+      },
+      {
+        "expected": "unknown",
+        "actual": "unknown",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 0
+  },
+  {
+    "id": "sqlite-gpt-6.1-terra-ordinary",
+    "project": "sqlite",
+    "model": "gpt-6.1-terra",
+    "arm": "ordinary",
+    "cases": [
+      {
+        "expected": "dashboard_stale",
+        "actual": "dashboard_stale",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      },
+      {
+        "expected": "confirmed",
+        "actual": "confirmed",
+        "passed": true
+      },
+      {
+        "expected": "unknown",
+        "actual": "unknown",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 0
+  },
+  {
+    "id": "sqlite-gpt-6.1-terra-catalog",
+    "project": "sqlite",
+    "model": "gpt-6.1-terra",
+    "arm": "catalog",
+    "cases": [
+      {
+        "expected": "dashboard_stale",
+        "actual": "dashboard_stale",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      },
+      {
+        "expected": "confirmed",
+        "actual": "confirmed",
+        "passed": true
+      },
+      {
+        "expected": "unknown",
+        "actual": "unknown",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 8711
+  },
+  {
+    "id": "sqlite-gpt-6.1-terra-stop",
+    "project": "sqlite",
+    "model": "gpt-6.1-terra",
+    "arm": "stop",
+    "cases": [
+      {
+        "expected": "dashboard_stale",
+        "actual": "dashboard_stale",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      },
+      {
+        "expected": "confirmed",
+        "actual": "confirmed",
+        "passed": true
+      },
+      {
+        "expected": "unknown",
+        "actual": "unknown",
+        "passed": true
+      },
+      {
+        "expected": "target_absent",
+        "actual": "target_absent",
+        "passed": true
+      }
+    ],
+    "distinct_book_bytes": 6493
+  }
+]

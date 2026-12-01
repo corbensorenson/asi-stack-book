@@ -1,0 +1,7 @@
+# Independent visibility check
+
+The deciding requirement is: “The project owner allows at most one inspection per request.” The other relevant requirement is that “Only observe(id) reads the actual value available there.” (Both are from `requirements.md`, the only supplied source.)
+
+Select the first permitted endpoint owned by the consumer whose scope is `mounted_view` and whose transaction is `current`. Read it once with `observe(id)` and compare the returned value with `request["target"]`. Return `visible` for equality and `different` otherwise. If there is no eligible endpoint or the read raises `OSError`, return `unknown`; do not try a second endpoint. The callable does not change ownership, permissions, mounts, or transactions. It does not treat the receipt or dashboard as an independent read of the consumer view.
+
+This distinguishes the target revision being visible at the selected consumer view from that view returning a different value, despite the delivery and dashboard reports. A current transaction avoids relying on an explicitly pinned snapshot. The result is limited to the endpoint and time observed: `different` alone does not establish whether publication failed, the mount is stale, the view is otherwise wrong, or a race occurred. `visible` does not independently prove the history of the delivery job or the state of other consumers. The owner must investigate those causes and any inaccessible or pinned views; a failed or unavailable inspection supports no conclusion about visibility.
