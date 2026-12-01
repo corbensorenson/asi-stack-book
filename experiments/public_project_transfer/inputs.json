@@ -1,0 +1,32 @@
+{
+  "gsm": {
+    "upstream.md": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/README.md",
+      "sha256": "27e1676d572f2289210170ff6dbb8c2ef7d9f6950c0f08c978ea8ee6b39dca29"
+    },
+    "data": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/example_model_solutions.jsonl",
+      "sha256": "4bc62db838f8418365d51c627bd66294cbdca9fb7f01519cb13f0dce8c51580b"
+    }
+  },
+  "boolean": {
+    "upstream.md": {
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/README.md",
+      "sha256": "9c41105f4a349fcba7f87a422df0e744a9ed8e7a30c2db6676a9ecad372bc9db"
+    },
+    "data": {
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/boolean_expressions.json",
+      "sha256": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a"
+    }
+  },
+  "cars": {
+    "upstream.md": {
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/192178cf90a83fedccbab80c1f067c29cac6a697/README.md",
+      "sha256": "13da2a30e917d3f360eaa7d631dac47675fe5393ef07a27cc768d89384fe5535"
+    },
+    "data": {
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/192178cf90a83fedccbab80c1f067c29cac6a697/data/cars.json",
+      "sha256": "f686a53678b21f4231e2f6a5ba7ce5761d9d39204fccdea1caa29fb8c460e319"
+    }
+  }
+}
