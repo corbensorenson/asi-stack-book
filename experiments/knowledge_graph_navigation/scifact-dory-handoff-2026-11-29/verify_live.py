@@ -61,8 +61,12 @@ def verify(archive, baseline, revision):
             "Missing or incorrect Dory citation roles")
     require(observations["reading"]["selection_section_url"] == agent.BOOK + dory.DORY_POLICY_EXPORT,
             "Missing direct link from observations to selection")
-    result = json.loads((ROOT / dory.DORY_STUDY / "results.json").read_text())
-    require(policy["fixed_checkpoint"] == dory.dory_policy_observations(result), "Dory rows differ from retained evidence")
+    result = json.loads(subprocess.check_output(
+        ["git", "show", f"{revision}:{dory.DORY_STUDY}/results.json"], cwd=ROOT))
+    checkpoint = policy["fixed_checkpoint"]
+    columns = ("workload", "depth", "accepted", "attempted", "p95_seconds", "peak_reserved_kv_mib", "seconds_per_accepted")
+    require(checkpoint["columns"] == list(columns) and checkpoint["rows"] ==
+            [[row[key] for key in columns] for row in result["summary"]], "Dory rows differ from retained evidence")
     return dict(revision=revision, routes={route: hashlib.sha256(body).hexdigest() for route, body in sources.items()},
                 bytes={route: len(body) for route, body in sources.items()})
 

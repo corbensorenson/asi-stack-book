@@ -1,0 +1,482 @@
+[
+  {
+    "case": "advanced",
+    "condition": "compatible",
+    "arm": "git",
+    "producer_paths": [
+      "docs/advanced.md",
+      "docs/advanced.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "9144dcb58018844af5e44fe41caab5d1c16fdba517609b65082620b0cda1164a",
+    "observed": "47a3ce40fa2fc358a9ccecdaad36120358890663d0c976124de9b555a085ea7a",
+    "disposition": "verified",
+    "ref_writes": 1,
+    "consumer_checks": 2,
+    "producer_ci": 1,
+    "recovery_operations": 0,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 0.10759283302468248
+  },
+  {
+    "case": "advanced",
+    "condition": "compatible",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/advanced.md",
+      "docs/advanced.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "9144dcb58018844af5e44fe41caab5d1c16fdba517609b65082620b0cda1164a",
+    "observed": "47a3ce40fa2fc358a9ccecdaad36120358890663d0c976124de9b555a085ea7a",
+    "disposition": "verified",
+    "ref_writes": 1,
+    "consumer_checks": 2,
+    "producer_ci": 1,
+    "recovery_operations": 0,
+    "handoff_bytes": 274,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 0.10721016701427288
+  },
+  {
+    "case": "advanced",
+    "condition": "consumer_repair",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/advanced.md",
+      "docs/advanced.rst"
+    ],
+    "consumer_grant": true,
+    "baseline": "9144dcb58018844af5e44fe41caab5d1c16fdba517609b65082620b0cda1164a",
+    "observed": "47a3ce40fa2fc358a9ccecdaad36120358890663d0c976124de9b555a085ea7a",
+    "disposition": "consumer_repaired",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 282,
+    "recovery_seconds": 0.0765965829777997,
+    "elapsed_seconds": 0.17778662501950748
+  },
+  {
+    "case": "advanced",
+    "condition": "consumer_repair",
+    "arm": "git",
+    "producer_paths": [
+      "docs/advanced.md",
+      "docs/advanced.rst"
+    ],
+    "consumer_grant": true,
+    "baseline": "9144dcb58018844af5e44fe41caab5d1c16fdba517609b65082620b0cda1164a",
+    "observed": "47a3ce40fa2fc358a9ccecdaad36120358890663d0c976124de9b555a085ea7a",
+    "disposition": "consumer_repaired",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.08541249998961575,
+    "elapsed_seconds": 0.18686212500324473
+  },
+  {
+    "case": "advanced",
+    "condition": "producer_revert",
+    "arm": "git",
+    "producer_paths": [
+      "docs/advanced.md",
+      "docs/advanced.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "9144dcb58018844af5e44fe41caab5d1c16fdba517609b65082620b0cda1164a",
+    "observed": "9144dcb58018844af5e44fe41caab5d1c16fdba517609b65082620b0cda1164a",
+    "disposition": "producer_reverted",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.055608624999877065,
+    "elapsed_seconds": 0.15024620800977573
+  },
+  {
+    "case": "advanced",
+    "condition": "producer_revert",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/advanced.md",
+      "docs/advanced.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "9144dcb58018844af5e44fe41caab5d1c16fdba517609b65082620b0cda1164a",
+    "observed": "9144dcb58018844af5e44fe41caab5d1c16fdba517609b65082620b0cda1164a",
+    "disposition": "producer_reverted",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 283,
+    "recovery_seconds": 0.055034082994097844,
+    "elapsed_seconds": 0.14849266700912267
+  },
+  {
+    "case": "advanced",
+    "condition": "unknown",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/advanced.md",
+      "docs/advanced.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "unknown",
+    "observed": "unknown",
+    "disposition": "hold",
+    "ref_writes": 0,
+    "consumer_checks": 1,
+    "producer_ci": 0,
+    "recovery_operations": 0,
+    "handoff_bytes": 156,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 0.0002503329887986183
+  },
+  {
+    "case": "advanced",
+    "condition": "unknown",
+    "arm": "git",
+    "producer_paths": [
+      "docs/advanced.md",
+      "docs/advanced.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "unknown",
+    "observed": "unknown",
+    "disposition": "hold",
+    "ref_writes": 0,
+    "consumer_checks": 1,
+    "producer_ci": 0,
+    "recovery_operations": 0,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 9.082985343411565e-06
+  },
+  {
+    "case": "contrib",
+    "condition": "compatible",
+    "arm": "git",
+    "producer_paths": [
+      "docs/contrib.md",
+      "docs/contrib.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "e60c25667c74808c6790783e81da11b640ef249fd334077ae222f7b5026ec3d9",
+    "observed": "c7a55ee13f41019921163d7b7f671bdd87bafe5123e8dd59654606e8a72caec3",
+    "disposition": "verified",
+    "ref_writes": 1,
+    "consumer_checks": 2,
+    "producer_ci": 1,
+    "recovery_operations": 0,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 0.10476129202288575
+  },
+  {
+    "case": "contrib",
+    "condition": "compatible",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/contrib.md",
+      "docs/contrib.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "e60c25667c74808c6790783e81da11b640ef249fd334077ae222f7b5026ec3d9",
+    "observed": "c7a55ee13f41019921163d7b7f671bdd87bafe5123e8dd59654606e8a72caec3",
+    "disposition": "verified",
+    "ref_writes": 1,
+    "consumer_checks": 2,
+    "producer_ci": 1,
+    "recovery_operations": 0,
+    "handoff_bytes": 272,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 0.10455366599489935
+  },
+  {
+    "case": "contrib",
+    "condition": "consumer_repair",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/contrib.md",
+      "docs/contrib.rst"
+    ],
+    "consumer_grant": true,
+    "baseline": "e60c25667c74808c6790783e81da11b640ef249fd334077ae222f7b5026ec3d9",
+    "observed": "c7a55ee13f41019921163d7b7f671bdd87bafe5123e8dd59654606e8a72caec3",
+    "disposition": "consumer_repaired",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 280,
+    "recovery_seconds": 0.07409708300838247,
+    "elapsed_seconds": 0.1714420839853119
+  },
+  {
+    "case": "contrib",
+    "condition": "consumer_repair",
+    "arm": "git",
+    "producer_paths": [
+      "docs/contrib.md",
+      "docs/contrib.rst"
+    ],
+    "consumer_grant": true,
+    "baseline": "e60c25667c74808c6790783e81da11b640ef249fd334077ae222f7b5026ec3d9",
+    "observed": "c7a55ee13f41019921163d7b7f671bdd87bafe5123e8dd59654606e8a72caec3",
+    "disposition": "consumer_repaired",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.07005716700223275,
+    "elapsed_seconds": 0.16429012498701923
+  },
+  {
+    "case": "contrib",
+    "condition": "producer_revert",
+    "arm": "git",
+    "producer_paths": [
+      "docs/contrib.md",
+      "docs/contrib.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "e60c25667c74808c6790783e81da11b640ef249fd334077ae222f7b5026ec3d9",
+    "observed": "e60c25667c74808c6790783e81da11b640ef249fd334077ae222f7b5026ec3d9",
+    "disposition": "producer_reverted",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.05578270900878124,
+    "elapsed_seconds": 0.14932662498904392
+  },
+  {
+    "case": "contrib",
+    "condition": "producer_revert",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/contrib.md",
+      "docs/contrib.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "e60c25667c74808c6790783e81da11b640ef249fd334077ae222f7b5026ec3d9",
+    "observed": "e60c25667c74808c6790783e81da11b640ef249fd334077ae222f7b5026ec3d9",
+    "disposition": "producer_reverted",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 281,
+    "recovery_seconds": 0.05316570898867212,
+    "elapsed_seconds": 0.14803162499447353
+  },
+  {
+    "case": "contrib",
+    "condition": "unknown",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/contrib.md",
+      "docs/contrib.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "unknown",
+    "observed": "unknown",
+    "disposition": "hold",
+    "ref_writes": 0,
+    "consumer_checks": 1,
+    "producer_ci": 0,
+    "recovery_operations": 0,
+    "handoff_bytes": 154,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 0.00029541601543314755
+  },
+  {
+    "case": "contrib",
+    "condition": "unknown",
+    "arm": "git",
+    "producer_paths": [
+      "docs/contrib.md",
+      "docs/contrib.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "unknown",
+    "observed": "unknown",
+    "disposition": "hold",
+    "ref_writes": 0,
+    "consumer_checks": 1,
+    "producer_ci": 0,
+    "recovery_operations": 0,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 6.749993190169334e-06
+  },
+  {
+    "case": "parameters",
+    "condition": "compatible",
+    "arm": "git",
+    "producer_paths": [
+      "docs/parameters.md",
+      "docs/parameters.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "6386ffcd5036b8adba7206f8f224e8a875831898bbf01d118ffb3b945014e736",
+    "observed": "9ff8b96258641bf1a81eec2d32cd4a31805a9936c9eb383e317ae4069452416c",
+    "disposition": "verified",
+    "ref_writes": 1,
+    "consumer_checks": 2,
+    "producer_ci": 1,
+    "recovery_operations": 0,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 0.10679891597828828
+  },
+  {
+    "case": "parameters",
+    "condition": "compatible",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/parameters.md",
+      "docs/parameters.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "6386ffcd5036b8adba7206f8f224e8a875831898bbf01d118ffb3b945014e736",
+    "observed": "9ff8b96258641bf1a81eec2d32cd4a31805a9936c9eb383e317ae4069452416c",
+    "disposition": "verified",
+    "ref_writes": 1,
+    "consumer_checks": 2,
+    "producer_ci": 1,
+    "recovery_operations": 0,
+    "handoff_bytes": 278,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 0.10830508300568908
+  },
+  {
+    "case": "parameters",
+    "condition": "consumer_repair",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/parameters.md",
+      "docs/parameters.rst"
+    ],
+    "consumer_grant": true,
+    "baseline": "6386ffcd5036b8adba7206f8f224e8a875831898bbf01d118ffb3b945014e736",
+    "observed": "9ff8b96258641bf1a81eec2d32cd4a31805a9936c9eb383e317ae4069452416c",
+    "disposition": "consumer_repaired",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 286,
+    "recovery_seconds": 0.07414708400028758,
+    "elapsed_seconds": 0.17262649998883717
+  },
+  {
+    "case": "parameters",
+    "condition": "consumer_repair",
+    "arm": "git",
+    "producer_paths": [
+      "docs/parameters.md",
+      "docs/parameters.rst"
+    ],
+    "consumer_grant": true,
+    "baseline": "6386ffcd5036b8adba7206f8f224e8a875831898bbf01d118ffb3b945014e736",
+    "observed": "9ff8b96258641bf1a81eec2d32cd4a31805a9936c9eb383e317ae4069452416c",
+    "disposition": "consumer_repaired",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.07425012500607409,
+    "elapsed_seconds": 0.17387087500537746
+  },
+  {
+    "case": "parameters",
+    "condition": "producer_revert",
+    "arm": "git",
+    "producer_paths": [
+      "docs/parameters.md",
+      "docs/parameters.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "6386ffcd5036b8adba7206f8f224e8a875831898bbf01d118ffb3b945014e736",
+    "observed": "6386ffcd5036b8adba7206f8f224e8a875831898bbf01d118ffb3b945014e736",
+    "disposition": "producer_reverted",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.05352758301887661,
+    "elapsed_seconds": 0.14784004099783488
+  },
+  {
+    "case": "parameters",
+    "condition": "producer_revert",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/parameters.md",
+      "docs/parameters.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "6386ffcd5036b8adba7206f8f224e8a875831898bbf01d118ffb3b945014e736",
+    "observed": "6386ffcd5036b8adba7206f8f224e8a875831898bbf01d118ffb3b945014e736",
+    "disposition": "producer_reverted",
+    "ref_writes": 2,
+    "consumer_checks": 3,
+    "producer_ci": 1,
+    "recovery_operations": 1,
+    "handoff_bytes": 287,
+    "recovery_seconds": 0.053442457981873304,
+    "elapsed_seconds": 0.1522565420018509
+  },
+  {
+    "case": "parameters",
+    "condition": "unknown",
+    "arm": "governed",
+    "producer_paths": [
+      "docs/parameters.md",
+      "docs/parameters.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "unknown",
+    "observed": "unknown",
+    "disposition": "hold",
+    "ref_writes": 0,
+    "consumer_checks": 1,
+    "producer_ci": 0,
+    "recovery_operations": 0,
+    "handoff_bytes": 160,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 0.0002463329874444753
+  },
+  {
+    "case": "parameters",
+    "condition": "unknown",
+    "arm": "git",
+    "producer_paths": [
+      "docs/parameters.md",
+      "docs/parameters.rst"
+    ],
+    "consumer_grant": false,
+    "baseline": "unknown",
+    "observed": "unknown",
+    "disposition": "hold",
+    "ref_writes": 0,
+    "consumer_checks": 1,
+    "producer_ci": 0,
+    "recovery_operations": 0,
+    "handoff_bytes": 0,
+    "recovery_seconds": 0.0,
+    "elapsed_seconds": 7.124996045604348e-06
+  }
+]

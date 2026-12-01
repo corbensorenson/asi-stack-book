@@ -3,10 +3,10 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4339,
+    "candidate_count": 4341,
     "review_state_counts": {
-      "duplicate_of_atom": 2055,
-      "editorial_or_question": 70,
+      "duplicate_of_atom": 2056,
+      "editorial_or_question": 71,
       "historical_or_source_report": 396,
       "material_atom": 3,
       "nonmaterial_explanation": 1815
@@ -2579,7 +2579,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.ab942ca1d868",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:166",
+      "source": "chapters/system-boundaries-and-authority.qmd:170",
       "sentence": "Those checks show the intended finite refusal behavior.",
       "cues": [
         "show"
@@ -2598,7 +2598,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.82a7691cd069",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:172",
+      "source": "chapters/system-boundaries-and-authority.qmd:176",
       "sentence": "The mappings show convergent architecture support for typed bounded authority, while the support state stays `argument` because deployed enforcement is not present.",
       "cues": [
         "show"
@@ -2617,7 +2617,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.0b18a9060ce5",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:190",
+      "source": "chapters/system-boundaries-and-authority.qmd:194",
       "sentence": "Capability is not enough: the permission class, caller ceiling, active grant, expiry, and review route must agree before a runtime adapter may create an external effect.",
       "cues": [
         "must"
@@ -2636,7 +2636,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.6d1972bf9e8d",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:194",
+      "source": "chapters/system-boundaries-and-authority.qmd:198",
       "sentence": "Authority is the stack's answer to the question \"who may cause an effect?\" VIEA separates intent, contracts, runtime adapters, and ledgers.",
       "cues": [
         "cause"
@@ -2655,7 +2655,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.cb57367916f3",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:205",
+      "source": "chapters/system-boundaries-and-authority.qmd:209",
       "sentence": "the required checks, receipts, denials, downstream acknowledgements, and",
       "cues": [
         "required"
@@ -2674,7 +2674,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.5979b9ebe863",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:231",
+      "source": "chapters/system-boundaries-and-authority.qmd:235",
       "sentence": "**How to read the authority gate:** The proposed gate requires the ceiling check and then the matching current",
       "cues": [
         "requires"
@@ -2693,7 +2693,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.14bedae2c02b",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:265",
+      "source": "chapters/system-boundaries-and-authority.qmd:269",
       "sentence": "Delegation can narrow that scope but should not silently widen it.",
       "cues": [
         "should"
@@ -2712,7 +2712,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.c7f252318d7b",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:279",
+      "source": "chapters/system-boundaries-and-authority.qmd:283",
       "sentence": "Replay identity binds trace, grant, and revocation epoch so a historical receipt cannot silently authorize a new epoch.",
       "cues": [
         "cannot"
@@ -2731,7 +2731,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.0a45f6136cb6",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:281",
+      "source": "chapters/system-boundaries-and-authority.qmd:285",
       "sentence": "A cross-domain handoff requires applicable target-domain authorization, which may",
       "cues": [
         "requires"
@@ -2750,7 +2750,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.24772504fcf1",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:295",
+      "source": "chapters/system-boundaries-and-authority.qmd:299",
       "sentence": "**What the authority-tuple lifecycle shows:** Identity continuity is checked across request, delegation, domain crossing, effect, and replay.",
       "cues": [
         "shows"
@@ -2769,7 +2769,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.a78a0649b7b0",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:295",
+      "source": "chapters/system-boundaries-and-authority.qmd:299",
       "sentence": "A target domain can refuse the handoff, and a revoked epoch cannot be laundered through an older receipt.",
       "cues": [
         "cannot"
@@ -2788,7 +2788,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.bdb67ae51912",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:297",
+      "source": "chapters/system-boundaries-and-authority.qmd:301",
       "sentence": "They do not prove secure boot, protected key custody, measured execution, tamper resistance, or hardware attestation.",
       "cues": [
         "prove"
@@ -2807,7 +2807,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.906f9a0efcb2",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:299",
+      "source": "chapters/system-boundaries-and-authority.qmd:303",
       "sentence": "The strongest objection is that tuple consistency still does not prove enforcement.",
       "cues": [
         "prove"
@@ -2826,7 +2826,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.f38d37e55b46",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:299",
+      "source": "chapters/system-boundaries-and-authority.qmd:303",
       "sentence": "The fixture proves finite cross-record discipline and rejecting controls only; OS isolation, key custody, target-owner authenticity, clock truth, and live revocation propagation remain residuals.",
       "cues": [
         "proves"
@@ -2845,7 +2845,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.6200e52755ee",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:333",
+      "source": "chapters/system-boundaries-and-authority.qmd:337",
       "sentence": "The authority-transition record names permission class, grant lifecycle state, caller ceiling, target-required authority, delegation chain, expiry or review condition, and non-claims.",
       "cues": [
         "required"
@@ -2864,7 +2864,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.fbd276fc31f4",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:333",
+      "source": "chapters/system-boundaries-and-authority.qmd:337",
       "sentence": "These fields do not prove enforcement.",
       "cues": [
         "prove"
@@ -2883,7 +2883,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.4c5d1727d132",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:337",
+      "source": "chapters/system-boundaries-and-authority.qmd:341",
       "sentence": "The transition record should classify the permission being requested.",
       "cues": [
         "should"
@@ -2902,7 +2902,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.42e89bddbd4b",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:337",
+      "source": "chapters/system-boundaries-and-authority.qmd:341",
       "sentence": "At minimum, the book should distinguish:",
       "cues": [
         "should"
@@ -2921,7 +2921,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.62c0dfa72803",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:358",
+      "source": "chapters/system-boundaries-and-authority.qmd:362",
       "sentence": "Cross-domain authority requires target-domain owner approval and cannot inherit by ambient process capability.",
       "cues": [
         "cannot",
@@ -2941,7 +2941,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.d713513d7c05",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:364",
+      "source": "chapters/system-boundaries-and-authority.qmd:368",
       "sentence": "A boundary record must make grant expiry, revocation, delegation depth, and denied escalation visible to every downstream consumer.",
       "cues": [
         "must"
@@ -2960,7 +2960,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.b2efe14507b9",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:379",
+      "source": "chapters/system-boundaries-and-authority.qmd:383",
       "sentence": "The ASI Stack does not claim to implement object-capability security, but it borrows the discipline: a request should carry the authority it is allowed to exercise, and a tool should not be able to launder a caller into the tool's broader ambient power.",
       "cues": [
         "should"
@@ -2979,7 +2979,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.11d63a17f334",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:379",
+      "source": "chapters/system-boundaries-and-authority.qmd:383",
       "sentence": "Caller ceiling, delegation chain, target-required authority, expiry, and effect receipt are the fields that make that lineage visible in the book's authority record.",
       "cues": [
         "required"
@@ -2998,7 +2998,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.deb87a626efd",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:383",
+      "source": "chapters/system-boundaries-and-authority.qmd:387",
       "sentence": "It stays small enough to support Lean and test work: principal, requested operation, permission class, grant lifecycle state, caller ceiling, target-required authority, delegation chain, expiry or review, decision, effect receipt, audit references, and non-claims.",
       "cues": [
         "required"
@@ -3017,7 +3017,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.519bdaeb6193",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:385",
+      "source": "chapters/system-boundaries-and-authority.qmd:389",
       "sentence": "A route that has context but lacks authority, or a caller that delegates beyond its ceiling, should produce a denial record before any downstream layer can treat the handoff as executable.",
       "cues": [
         "should"
@@ -3036,7 +3036,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.93e21574db6d",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:387",
+      "source": "chapters/system-boundaries-and-authority.qmd:391",
       "sentence": "The first boundary fixture also preserves the denial reason, so later planning cannot reinterpret absence of authority as missing context.",
       "cues": [
         "cannot"
@@ -3055,7 +3055,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.40881bdc54f5",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:401",
+      "source": "chapters/system-boundaries-and-authority.qmd:405",
       "sentence": "Authority never expands silently, read permission is not write permission, and tool execution requires an explicit grant.",
       "cues": [
         "requires"
@@ -3074,7 +3074,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.a12af2a1c230",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:401",
+      "source": "chapters/system-boundaries-and-authority.qmd:405",
       "sentence": "Authority creep, confused-deputy tool calls, and memory access treated as action approval should become denied handoffs, approval escalation, audit records, or rollback triggers that preserve the caller, requested operation, expired or missing grant, and affected route.",
       "cues": [
         "should"
@@ -3093,7 +3093,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.d87c0fd797b8",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:403",
+      "source": "chapters/system-boundaries-and-authority.qmd:407",
       "sentence": "In a mature deployment, denial receipts matter as much as grants because missing authority must leave an inspectable trail.",
       "cues": [
         "must"
@@ -3112,7 +3112,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.89a33845d976",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:437",
+      "source": "chapters/system-boundaries-and-authority.qmd:441",
       "sentence": "Its 31 declarations prove exact one-step consequences plus arbitrary-run invariant and caller-ceiling preservation, valid-trace extraction, event-batch composition, rejected-event noninterference, exact rollback accounting, revoked-ID persistence, and exclusion of revoked-grant approval, dispatch, and effects from every successful suffix.",
       "cues": [
         "prove"
@@ -3131,7 +3131,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.fb484fad33a8",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:437",
+      "source": "chapters/system-boundaries-and-authority.qmd:441",
       "sentence": "`AsiStackProofs.Authority` now adds a zero-public-target strengthening: 31 delegation declarations beside the original 28 routes prove arbitrary-run custody, attenuation, epoch/expiry continuity, non-authority, composition, a two-hop witness, exact refusal cases, thin-summary information loss, and complete transport.",
       "cues": [
         "prove"
@@ -3150,7 +3150,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.0c61c1a7f0b9",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:437",
+      "source": "chapters/system-boundaries-and-authority.qmd:441",
       "sentence": "This finite proof packet does not prove natural-language authority extraction, real identity or receipt authenticity, wise issuance or delegation, hidden descendants, complete observation, concurrent or distributed delegation/revocation, tool-wrapper enforcement, deployed approval services, production security, reproduction, transfer, or chapter-core support.",
       "cues": [
         "prove",
@@ -3170,7 +3170,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.29b3bc0e81d7",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:442",
+      "source": "chapters/system-boundaries-and-authority.qmd:446",
       "sentence": "four witness families, arbitrary-run theorems, and 67 rejected mutations show exact finite routing consequences;",
       "cues": [
         "show"
@@ -3189,7 +3189,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.c4b67b700dac",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:510",
+      "source": "chapters/system-boundaries-and-authority.qmd:514",
       "sentence": "The sequence moves from the positive type system to the negative map that every later layer must answer.",
       "cues": [
         "must"
@@ -51420,31 +51420,12 @@
       "target_atom_id": null
     },
     {
-      "candidate_id": "fast-generation-architectures.prose.eb2325c00512",
+      "candidate_id": "fast-generation-architectures.prose.79f8e9306314",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:84",
-      "sentence": "The local Dory study measures request time, cache allocation and exact acceptance for three depths on one host.",
+      "source": "chapters/fast-generation-architectures.qmd:68",
+      "sentence": "Before choosing a production default, measure exact acceptance, queue-inclusive p95 and peak serving memory on representative traffic.",
       "cues": [
-        "measures"
-      ],
-      "review_state": "historical_or_source_report",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Bounded report of the retained Dory serving-depth study over authored prompts on one host.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "fast-generation-architectures.prose.31b72f45d123",
-      "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:88",
-      "sentence": "A faster path is valuable only when accepted output, verifier cost, repair cost, fallback, memory pressure, and task success improve after the whole route is counted.",
-      "cues": [
-        "improve"
+        "measure"
       ],
       "review_state": "duplicate_of_atom",
       "allowed_dispositions": [
@@ -51454,13 +51435,33 @@
         "editorial_or_question",
         "historical_or_source_report"
       ],
-      "disposition_rationale": "Whole-route value is owned by the core admission claim.",
+      "disposition_rationale": "The target traffic check applies the existing workload-specific admission rule.",
       "target_atom_id": "fast-generation-architectures.core"
+    },
+    {
+      "candidate_id": "fast-generation-architectures.prose.98583da8beda",
+      "chapter_id": "fast-generation-architectures",
+      "source": "chapters/fast-generation-architectures.qmd:72",
+      "sentence": "The sections on and show how to measure those costs. and give the editorial and evidentiary record.",
+      "cues": [
+        "measure",
+        "show"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Navigation to the measurements and source mapping.",
+      "target_atom_id": null
     },
     {
       "candidate_id": "fast-generation-architectures.prose.b7b35aa8d942",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:93",
+      "source": "chapters/fast-generation-architectures.qmd:77",
       "sentence": "**Concrete lens.** The smallest fully resident model meeting the task contract is the strongest baseline, followed by unified-memory and ordinary offload paths; streaming must beat them after transfer, verification, recovery, and residual cost.",
       "cues": [
         "must",
@@ -51480,7 +51481,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.3dfd46f92e29",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:106",
+      "source": "chapters/fast-generation-architectures.qmd:90",
       "sentence": "Fast-generation work has to reduce end-to-end time to useful accepted work without treating raw token rate, synthetic proxy speed, aggregate serving throughput, or a cheaper unverified path as intelligence, quality, safety, or evidence.",
       "cues": [
         "reduce"
@@ -51499,7 +51500,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.d6e859c6ef81",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:110",
+      "source": "chapters/fast-generation-architectures.qmd:94",
       "sentence": "It is the layer that asks which parts of output must be generated left to right, which parts can be drafted in parallel, which drafts can be verified cheaply, which uncertain spans should be repaired, and which tasks require slower modes because the risk of accepting bad output is too high.",
       "cues": [
         "must",
@@ -51520,7 +51521,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.59cc151317e8",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:114",
+      "source": "chapters/fast-generation-architectures.qmd:98",
       "sentence": "They also fail to attribute verifier, repair, fallback, queueing, warmup, cache, memory, energy, human, and governance costs or show that a faster route preserves quality and rights under load, failure, drift, and transfer.",
       "cues": [
         "show",
@@ -51540,7 +51541,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.234bb44374d1",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:116",
+      "source": "chapters/fast-generation-architectures.qmd:100",
       "sentence": "A serving system can improve aggregate throughput while leaving single-request latency unchanged.",
       "cues": [
         "improve"
@@ -51559,7 +51560,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.e72082993762",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:132",
+      "source": "chapters/fast-generation-architectures.qmd:116",
       "sentence": "Raw tokens per second, FLOP estimates, aggregate throughput, synthetic templates, or unverified speed lifts alone cannot qualify a route.",
       "cues": [
         "cannot"
@@ -51576,28 +51577,9 @@
       "target_atom_id": "fast-generation-architectures.core"
     },
     {
-      "candidate_id": "fast-generation-architectures.prose.53ce74321b7b",
-      "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:154",
-      "sentence": "result, hardware transfer, or promoted generation mode.",
-      "cues": [
-        "transfer"
-      ],
-      "review_state": "historical_or_source_report",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Line-wrapped continuation of the bounded source-status and non-claim report; no new material atom.",
-      "target_atom_id": null
-    },
-    {
       "candidate_id": "fast-generation-architectures.prose.d3d05b3790e3",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:196",
+      "source": "chapters/fast-generation-architectures.qmd:136",
       "sentence": "measure queueing, prefill, first-token, inter-token, decode, verification, repair, fallback, artifactization, and completion time;",
       "cues": [
         "measure"
@@ -51616,7 +51598,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.725a65c3da51",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:243",
+      "source": "chapters/fast-generation-architectures.qmd:183",
       "sentence": "**What the generation mode split shows:** The selector compares generation modes by task, risk, context, latency, compute, and memory.",
       "cues": [
         "shows"
@@ -51635,7 +51617,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.a194817e88ef",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:243",
+      "source": "chapters/fast-generation-architectures.qmd:183",
       "sentence": "Rejected spans, verifier cost, fallback, repair, memory pressure, and promotion review stay in the accounting so speed cannot bypass the quality and evidence gates.",
       "cues": [
         "cannot"
@@ -51654,7 +51636,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.28078981c7b2",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:266",
+      "source": "chapters/fast-generation-architectures.qmd:206",
       "sentence": "Generation governance must not collapse all speed work into one bucket.",
       "cues": [
         "must"
@@ -51673,7 +51655,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.192643fdba60",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:266",
+      "source": "chapters/fast-generation-architectures.qmd:206",
       "sentence": "They can be combined, but their evidence records must stay separate.",
       "cues": [
         "must"
@@ -51692,7 +51674,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.6021debc7deb",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:279",
+      "source": "chapters/fast-generation-architectures.qmd:219",
       "sentence": "To route an interactive customer, measure time to first token and the distribution of inter-token delays at the expected concurrency, including queueing in the first-token clock.",
       "cues": [
         "measure"
@@ -51711,7 +51693,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.7f56f34886fb",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:289",
+      "source": "chapters/fast-generation-architectures.qmd:229",
       "sentence": "Include cache translation and transfer in the clock.",
       "cues": [
         "transfer"
@@ -51730,7 +51712,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.5504cabf14e4",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:291",
+      "source": "chapters/fast-generation-architectures.qmd:231",
       "sentence": "Quality, transfer costs and request latency need comparison on the same prompt mix.",
       "cues": [
         "transfer"
@@ -51749,7 +51731,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.5f090d1d4858",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:320",
+      "source": "chapters/fast-generation-architectures.qmd:260",
       "sentence": "capacity of a GPU, but they cannot manufacture bandwidth.",
       "cues": [
         "cannot"
@@ -51768,7 +51750,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.6b18673076ab",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:340",
+      "source": "chapters/fast-generation-architectures.qmd:280",
       "sentence": "**Planned heterogeneous placement** chooses a steady assignment and transfer",
       "cues": [
         "transfer"
@@ -51787,7 +51769,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.450ed18af029",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:360",
+      "source": "chapters/fast-generation-architectures.qmd:300",
       "sentence": "A compound implementation should report which of these",
       "cues": [
         "should"
@@ -51806,7 +51788,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.6fbcad810eaa",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:365",
+      "source": "chapters/fast-generation-architectures.qmd:305",
       "sentence": "Suppose a dense model requires \\(W\\) bytes of weights per full forward pass and",
       "cues": [
         "requires"
@@ -51825,7 +51807,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.e4274dac78e8",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:367",
+      "source": "chapters/fast-generation-architectures.qmd:307",
       "sentence": "sustained usable transfer bandwidth \\(B\\), the weight-transfer component alone",
       "cues": [
         "transfer"
@@ -51844,7 +51826,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.355a76e7b4ee",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:378",
+      "source": "chapters/fast-generation-architectures.qmd:318",
       "sentence": "host-to-device transfer, synchronization, kernel execution, KV traffic,",
       "cues": [
         "transfer"
@@ -51863,7 +51845,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.91c3a3e640e2",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:380",
+      "source": "chapters/fast-generation-architectures.qmd:320",
       "sentence": "interactive token rate would require several times the measured storage and",
       "cues": [
         "require"
@@ -51882,7 +51864,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.6dd1edcf6580",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:391",
+      "source": "chapters/fast-generation-architectures.qmd:331",
       "sentence": "must name batch size, concurrency, prompt length, generated length, cold or warm",
       "cues": [
         "must"
@@ -51901,7 +51883,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.1407d7637f86",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:417",
+      "source": "chapters/fast-generation-architectures.qmd:357",
       "sentence": "A predictor miss in an exact arm must stall,",
       "cues": [
         "must"
@@ -51920,7 +51902,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.992aac9989da",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:418",
+      "source": "chapters/fast-generation-architectures.qmd:358",
       "sentence": "fetch, recompute, or take another explicit exact route; it cannot silently",
       "cues": [
         "cannot"
@@ -51939,7 +51921,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.f06aee56b146",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:419",
+      "source": "chapters/fast-generation-architectures.qmd:359",
       "sentence": "An approximate arm must measure task quality and identify",
       "cues": [
         "measure",
@@ -51959,7 +51941,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.370a9fa31e58",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:433",
+      "source": "chapters/fast-generation-architectures.qmd:373",
       "sentence": "indivisible layer, KV state, kernels, transfer buffers, and recovery headroom.",
       "cues": [
         "transfer"
@@ -51978,7 +51960,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.314f6d58bed6",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:442",
+      "source": "chapters/fast-generation-architectures.qmd:382",
       "sentence": "both transfer and kernel time; it does not infer that transfer was free.",
       "cues": [
         "transfer"
@@ -51997,7 +51979,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.a193da34e2df",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:466",
+      "source": "chapters/fast-generation-architectures.qmd:406",
       "sentence": "The joint report should include task success and quality alongside median and",
       "cues": [
         "should"
@@ -52016,7 +51998,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.1c3cf07583b1",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:468",
+      "source": "chapters/fast-generation-architectures.qmd:408",
       "sentence": "token throughput, peak VRAM and RAM, bytes read and written per token, transfer",
       "cues": [
         "transfer"
@@ -52035,7 +52017,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.31f2e60017fa",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:475",
+      "source": "chapters/fast-generation-architectures.qmd:415",
       "sentence": "llama.cpp, and related tools show that disk- and host-backed execution is",
       "cues": [
         "show"
@@ -52054,7 +52036,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.4b18b80b461d",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:476",
+      "source": "chapters/fast-generation-architectures.qmd:416",
       "sentence": "FlexGen shows why batching and planned placement matter.",
       "cues": [
         "shows"
@@ -52073,7 +52055,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.53677f1e9c8f",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:477",
+      "source": "chapters/fast-generation-architectures.qmd:417",
       "sentence": "Flash and PowerInfer show how locality can reduce transferred bytes.",
       "cues": [
         "reduce",
@@ -52093,7 +52075,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.b6e172508aa8",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:515",
+      "source": "chapters/fast-generation-architectures.qmd:455",
       "sentence": "This principally reduces prefill work, time to first token, and prefill",
       "cues": [
         "reduces"
@@ -52112,7 +52094,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.3fb0092c2e5a",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:517",
+      "source": "chapters/fast-generation-architectures.qmd:457",
       "sentence": "It also does not guarantee that the new answer matches an earlier",
       "cues": [
         "guarantee"
@@ -52131,7 +52113,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.975e35eb0ec3",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:529",
+      "source": "chapters/fast-generation-architectures.qmd:469",
       "sentence": "text must not be moved into a privileged position merely to win a cache hit.",
       "cues": [
         "must"
@@ -52150,7 +52132,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.55fd4a14c438",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:539",
+      "source": "chapters/fast-generation-architectures.qmd:479",
       "sentence": "opaque, the application should record both the fields it supplied and the",
       "cues": [
         "should"
@@ -52169,7 +52151,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.da1c039126de",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:548",
+      "source": "chapters/fast-generation-architectures.qmd:488",
       "sentence": "cryptographic digest reduces accidental or adversarial collision risk, but it",
       "cues": [
         "reduces"
@@ -52188,7 +52170,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.21b79d9dbc4d",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:556",
+      "source": "chapters/fast-generation-architectures.qmd:496",
       "sentence": "decision from “is this block present?” to “which admitted request should run",
       "cues": [
         "should"
@@ -52207,7 +52189,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.10f9912529d7",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:557",
+      "source": "chapters/fast-generation-architectures.qmd:497",
       "sentence": "next?” Prefix locality can improve aggregate throughput while worsening a",
       "cues": [
         "improve"
@@ -52226,7 +52208,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.1d384d06ff31",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:567",
+      "source": "chapters/fast-generation-architectures.qmd:507",
       "sentence": "and rights must remain compatible at use time.",
       "cues": [
         "must"
@@ -52245,7 +52227,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.7c134617687f",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:604",
+      "source": "chapters/fast-generation-architectures.qmd:544",
       "sentence": "Its key must close over every",
       "cues": [
         "must"
@@ -52264,7 +52246,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.25191716d5ad",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:620",
+      "source": "chapters/fast-generation-architectures.qmd:560",
       "sentence": "material should default to fresh evaluation unless a claim-specific policy",
       "cues": [
         "should"
@@ -52283,7 +52265,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.b2ebccd91c87",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:632",
+      "source": "chapters/fast-generation-architectures.qmd:572",
       "sentence": "lookup, hash, write, read, transfer, storage-time, eviction, recomputation,",
       "cues": [
         "transfer"
@@ -52302,7 +52284,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.ed66984e4d7b",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:643",
+      "source": "chapters/fast-generation-architectures.qmd:583",
       "sentence": "and quality, safety, tails, fairness, storage, transfer, energy, money,",
       "cues": [
         "transfer"
@@ -52321,7 +52303,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.90edfcf6d27b",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:646",
+      "source": "chapters/fast-generation-architectures.qmd:586",
       "sentence": "source-recommended configuration must pass self-tests and rescue.",
       "cues": [
         "must"
@@ -52340,7 +52322,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.d15d0b735235",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:659",
+      "source": "chapters/fast-generation-architectures.qmd:599",
       "sentence": "The router cannot inspect the answer key or use a confidence signal that was",
       "cues": [
         "cannot"
@@ -52359,7 +52341,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.12223467f44a",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:672",
+      "source": "chapters/fast-generation-architectures.qmd:612",
       "sentence": "its complete marginal cost, subject to hard clauses that cannot be traded for",
       "cues": [
         "cannot"
@@ -52378,7 +52360,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.7050480cf3c5",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:727",
+      "source": "chapters/fast-generation-architectures.qmd:667",
       "sentence": "No source result shows that a",
       "cues": [
         "shows"
@@ -52397,7 +52379,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.827b0f33b7cf",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:731",
+      "source": "chapters/fast-generation-architectures.qmd:671",
       "sentence": "The shows how model size, worker count and the date of the Linux baseline change a hardware throughput claim.",
       "cues": [
         "shows"
@@ -52416,7 +52398,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.7ad86f63f29a",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:740",
+      "source": "chapters/fast-generation-architectures.qmd:680",
       "sentence": "admission cannot grant data rights, declare evidence, erase failures, redefine",
       "cues": [
         "cannot"
@@ -52435,7 +52417,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.acbe651cd29a",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:780",
+      "source": "chapters/fast-generation-architectures.qmd:720",
       "sentence": "It prevents a fast-generation chapter from becoming a pile of impressive methods without a route, verifier, fallback, or promotion rule.",
       "cues": [
         "prevents"
@@ -52454,7 +52436,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.c4b3a79673ab",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:782",
+      "source": "chapters/fast-generation-architectures.qmd:722",
       "sentence": "A high-risk task can require stricter verification or disallow a fast mode; a low-risk draft can accept provisional output with explicit fallback.",
       "cues": [
         "require"
@@ -52473,7 +52455,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.7b28a47f4adb",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:793",
+      "source": "chapters/fast-generation-architectures.qmd:733",
       "sentence": "End-to-end latency includes queueing through delivery; decoder-only time cannot support an end-to-end claim.",
       "cues": [
         "cannot"
@@ -52492,7 +52474,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.f7ebffbe733d",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:800",
+      "source": "chapters/fast-generation-architectures.qmd:740",
       "sentence": "High-risk, authority-changing, rights-sensitive, or irreversible work may prohibit accelerated generation or require a slower independent verifier.",
       "cues": [
         "require"
@@ -52511,7 +52493,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.67f13c9b16c9",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:803",
+      "source": "chapters/fast-generation-architectures.qmd:743",
       "sentence": "Transfer across workload, model, tokenizer, hardware, runtime, quantization, context, organization, rights regime, or time requires a test.",
       "cues": [
         "requires",
@@ -52531,7 +52513,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.53895ade2686",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:807",
+      "source": "chapters/fast-generation-architectures.qmd:747",
       "sentence": "They prevent fast decoding from laundering unverified output into the stack as if it were a proven capability.",
       "cues": [
         "prevent"
@@ -52550,7 +52532,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.2075d4a99cba",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:809",
+      "source": "chapters/fast-generation-architectures.qmd:749",
       "sentence": "Acceptance logs must retain rejected drafts and repair attempts when they explain latency, quality, or residual risk.",
       "cues": [
         "must"
@@ -52569,7 +52551,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.badfa3edd5b0",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:823",
+      "source": "chapters/fast-generation-architectures.qmd:763",
       "sentence": "Batch, tenant, or scheduler choices improve averages by starving low-volume, long-context, accessibility, or high-priority work.",
       "cues": [
         "improve"
@@ -52588,7 +52570,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.9db367af9a6c",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:831",
+      "source": "chapters/fast-generation-architectures.qmd:771",
       "sentence": "A result is generalized across models, workloads, contexts, hardware, runtimes, engines, load, organizations, or time without transfer evidence.",
       "cues": [
         "transfer"
@@ -52607,7 +52589,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.f722a77eb171",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:834",
+      "source": "chapters/fast-generation-architectures.qmd:774",
       "sentence": "Multiple candidate trajectories can improve robustness only if selection, verification, and parallel hardware costs are cheap enough to beat a single stronger route.",
       "cues": [
         "improve"
@@ -52626,7 +52608,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.3d9a4f1c761b",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:834",
+      "source": "chapters/fast-generation-architectures.qmd:774",
       "sentence": "The book should keep it as an original research direction, not as an established capability.",
       "cues": [
         "should"
@@ -52645,7 +52627,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.cbd8ed64e18d",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:848",
+      "source": "chapters/fast-generation-architectures.qmd:788",
       "sentence": "The registry should allow experimental entries such as `multi_seed_diffusion` or `hybrid_ar_diffusion_repair`, but those entries must remain unroutable or experimental until source notes and tests exist.",
       "cues": [
         "must",
@@ -52665,7 +52647,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.8455044888f8",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:856",
+      "source": "chapters/fast-generation-architectures.qmd:796",
       "sentence": "Predicted benefits must disappear or the claimed mechanism narrows.",
       "cues": [
         "must"
@@ -52684,7 +52666,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.ac7b97ff219e",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:858",
+      "source": "chapters/fast-generation-architectures.qmd:798",
       "sentence": "Independent generator, verifier, evaluator, serving, and measurement implementations must reproduce the conclusions.",
       "cues": [
         "must"
@@ -52703,7 +52685,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.1aa338b23d15",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:858",
+      "source": "chapters/fast-generation-architectures.qmd:798",
       "sentence": "Transfer must vary models, workloads, languages, context lengths, hardware, runtimes, organizations, rights regimes, attacks, load states, failures, updates, and time.",
       "cues": [
         "must",
@@ -52723,7 +52705,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.faafd3c99381",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:900",
+      "source": "chapters/fast-generation-architectures.qmd:840",
       "sentence": "Compilation and route coverage prove only this finite authored lifecycle under trusted packet fields.",
       "cues": [
         "prove"
@@ -52742,7 +52724,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.898e5b3d7c20",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:900",
+      "source": "chapters/fast-generation-architectures.qmd:840",
       "sentence": "Authored `taskSuccess`, `usefulDenominator`, `verificationPassed`, cost, and fallback fields are not measurements; the model does not establish decoder speed, verifier correctness or independence, route-selector adequacy, deployed fallback, natural-workload usefulness, serving behavior, transfer, or SOTA.",
       "cues": [
         "transfer"
@@ -52761,7 +52743,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.0536d0e73a59",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:902",
+      "source": "chapters/fast-generation-architectures.qmd:842",
       "sentence": "It does not prove model generation speed, useful throughput, verifier adequacy, deployed fallback, serving performance, transfer, SOTA, or any chapter-core support movement.",
       "cues": [
         "prove",
@@ -52779,9 +52761,66 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "fast-generation-architectures.prose.eb2325c00512",
+      "chapter_id": "fast-generation-architectures",
+      "source": "chapters/fast-generation-architectures.qmd:862",
+      "sentence": "The local Dory study measures request time, cache allocation and exact acceptance for three depths on one host.",
+      "cues": [
+        "measures"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Bounded report of the retained Dory serving-depth study over authored prompts on one host.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "fast-generation-architectures.prose.31b72f45d123",
+      "chapter_id": "fast-generation-architectures",
+      "source": "chapters/fast-generation-architectures.qmd:866",
+      "sentence": "A faster path is valuable only when accepted output, verifier cost, repair cost, fallback, memory pressure, and task success improve after the whole route is counted.",
+      "cues": [
+        "improve"
+      ],
+      "review_state": "duplicate_of_atom",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Whole-route value is owned by the core admission claim.",
+      "target_atom_id": "fast-generation-architectures.core"
+    },
+    {
+      "candidate_id": "fast-generation-architectures.prose.53ce74321b7b",
+      "chapter_id": "fast-generation-architectures",
+      "source": "chapters/fast-generation-architectures.qmd:886",
+      "sentence": "result, hardware transfer, or promoted generation mode.",
+      "cues": [
+        "transfer"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Line-wrapped continuation of the bounded source-status and non-claim report; no new material atom.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "fast-generation-architectures.prose.a06ca31c104e",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:930",
+      "source": "chapters/fast-generation-architectures.qmd:938",
       "sentence": "It is still not complete: code artifacts, exact experimental sections, later variants, and implementation-specific claims must be inspected before the book can summarize reported speedups in detail or promote support beyond `argument`.",
       "cues": [
         "must"
@@ -52800,7 +52839,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.161ab1c7d7e3",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:970",
+      "source": "chapters/fast-generation-architectures.qmd:978",
       "sentence": "Its thesis is not “make tokens faster.” A route becomes useful only when it improves accepted, verified, delivered work under matched quality, safety, rights, latency, tail, resource, fairness, fallback, recovery, and total-burden gates.",
       "cues": [
         "improves"
@@ -52819,7 +52858,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.bb213b8e67f2",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:976",
+      "source": "chapters/fast-generation-architectures.qmd:984",
       "sentence": "It is useful to Fast Generation because it preserves task quality, residual, and public-boundary fields beside generation-mode accounting; the clean live Theseus replay remains unclaimed, and it does not prove model quality, benchmark superiority, generation speed, or useful-solution-per-second improvement.",
       "cues": [
         "prove"
@@ -52838,7 +52877,7 @@
     {
       "candidate_id": "fast-generation-architectures.prose.a7258a16dc2e",
       "chapter_id": "fast-generation-architectures",
-      "source": "chapters/fast-generation-architectures.qmd:1013",
+      "source": "chapters/fast-generation-architectures.qmd:1021",
       "sentence": "Fast generation reduces time pressure at the output boundary, but the stack must also decide when spending *more* time is warranted.",
       "cues": [
         "must",
