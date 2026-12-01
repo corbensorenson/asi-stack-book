@@ -19,6 +19,10 @@ logic, so this tests the incremental record under matched capabilities.
 It leaves open whether a different operator can use the record to recover
 faster after a handoff.
 
+The upstream diffs identify which paths moved and show what a reader could
+recover from Git history. The input manifest also gives the predecessor
+revision and SHA-256 of each before and after file. [Advanced](https://github.com/pallets/click/commit/5aa985011263ac8ccb27e64a50ec7d018a80e509) · [Contributions](https://github.com/pallets/click/commit/7c0800799089983c5230a7977cbe200da6c583e0) · [Parameters](https://github.com/pallets/click/commit/4e343841c35137a54c34c34f6399bf63ba892e5d)
+
 Automated execution across the twelve cases took 1.292 seconds in each
 arm. Recovery took 0.395 seconds for Git and 0.386 seconds for the governed
 arm in this run. There was one paired run per cell. Human intervention time

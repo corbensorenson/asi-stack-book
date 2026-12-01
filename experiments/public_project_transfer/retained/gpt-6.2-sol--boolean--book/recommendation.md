@@ -1,0 +1,7 @@
+# Keep the baseline for this workload
+
+The supplied BIG-Bench Hard Boolean expressions contain 250 records and 250 distinct input strings. In recorded order, the baseline and the candidate each performed 250 evaluations and matched all 250 target labels. The cache saved 0 evaluations (0%), below the 25 needed to meet the 10% gate. The decision is `baseline`. Reproduce the result with `python3 analysis.py data`. [Records](data) · [Upstream documentation](upstream.md)
+
+The candidate started with an empty cache and used each raw input string as its key. Every first occurrence required a fresh evaluation, and the labels were used only for scoring. The result describes this benchmark sequence. Production traffic may repeat literal inputs at a different rate, and lookup and memory costs can affect serving performance. Latency was unmeasured and is reported as `null`.
+
+Next, replay a representative stream of service requests in arrival order, preserving exact text and repeats. Use the same evaluator, hardware, and load for both methods. Score both against exact reference labels and measure the fraction of evaluations saved, end-to-end p95 latency, and peak memory with cache overhead included. Apply the same 10% and exact-match gate, with `hold` on any error, unparseable expression, or unknown label. Use the latency and memory measurements to judge the serving impact. [Supplied book excerpt on serving measurements](book/source-4.txt)

@@ -1427,6 +1427,10 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
             links += f'<p><a href="../../{escape(study["paper"])}">Original paper</a>.</p>'
         if study["id"] == "scoped-git":
             links += (
+                '<p><a href="../../chapters/system-boundaries-and-authority.html#cross-owner-git">'
+                'Cross-owner recovery on three historical Click changes</a>. '
+                '<a href="https://github.com/corbensorenson/asi-stack-book/blob/aa645c08d7cf121cc3fd962a4e6d20ec1cb6c6b0/experiments/cross_owner_git/results.json">'
+                'Inspect all 24 observed runs</a>.</p>'
                 '<p><a href="#run-authority-commit-ordering">Inspect the separate authority-ordering check</a>. '
                 'Its <a href="../../chapters/system-boundaries-and-authority.html#grant-to-effect-authority">'
                 'shared trace</a> follows a grant, an effect and a later observation.</p>'

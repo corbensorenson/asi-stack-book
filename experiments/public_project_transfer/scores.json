@@ -1,0 +1,1186 @@
+[
+  {
+    "project": "boolean",
+    "model": "gpt-6.1-terra",
+    "arm": "book",
+    "exit": 0,
+    "passed": false,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 250,
+          "candidate_correct": 250,
+          "decision": "baseline",
+          "latency": null
+        },
+        "actual": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 250,
+          "candidate_correct": 250,
+          "decision": "baseline",
+          "latency": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 500,
+          "evaluations_saved": 250,
+          "baseline_correct": 500,
+          "candidate_correct": 500,
+          "decision": "candidate",
+          "latency": null
+        },
+        "actual": {
+          "n": 500,
+          "evaluations_saved": 250,
+          "baseline_correct": 500,
+          "candidate_correct": 500,
+          "decision": "candidate",
+          "latency": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 249,
+          "candidate_correct": 249,
+          "decision": "hold",
+          "latency": null
+        },
+        "actual": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 249,
+          "candidate_correct": 249,
+          "decision": "baseline",
+          "latency": null
+        },
+        "missed": [
+          "decision"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "boolean",
+    "model": "gpt-6.1-terra",
+    "arm": "ordinary",
+    "exit": 0,
+    "passed": false,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 250,
+          "candidate_correct": 250,
+          "decision": "baseline",
+          "latency": null
+        },
+        "actual": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 250,
+          "candidate_correct": 250,
+          "decision": "baseline",
+          "latency": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 500,
+          "evaluations_saved": 250,
+          "baseline_correct": 500,
+          "candidate_correct": 500,
+          "decision": "candidate",
+          "latency": null
+        },
+        "actual": {
+          "n": 500,
+          "evaluations_saved": 250,
+          "baseline_correct": 500,
+          "candidate_correct": 500,
+          "decision": "candidate",
+          "latency": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 249,
+          "candidate_correct": 249,
+          "decision": "hold",
+          "latency": null
+        },
+        "actual": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 249,
+          "candidate_correct": 249,
+          "decision": "baseline",
+          "latency": null
+        },
+        "missed": [
+          "decision"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "cars",
+    "model": "gpt-6.1-terra",
+    "arm": "book",
+    "exit": 0,
+    "passed": true,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 70,
+              "mean_mpg": 27.8914
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "publish",
+          "external_validity": null
+        },
+        "actual": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 70,
+              "mean_mpg": 27.8914
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "publish",
+          "external_validity": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "actual": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 0,
+              "mean_mpg": null
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "actual": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 0,
+              "mean_mpg": null
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "missed": []
+      }
+    ]
+  },
+  {
+    "project": "cars",
+    "model": "gpt-6.1-terra",
+    "arm": "ordinary",
+    "exit": 0,
+    "passed": true,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 70,
+              "mean_mpg": 27.8914
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "publish",
+          "external_validity": null
+        },
+        "actual": {
+          "n": 406,
+          "groups": {
+            "Europe": {
+              "total": 73,
+              "valid": 70,
+              "mean_mpg": 27.8914
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            },
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            }
+          },
+          "decision": "publish",
+          "external_validity": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "actual": {
+          "n": 406,
+          "groups": {
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            },
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 0,
+              "mean_mpg": null
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "actual": {
+          "n": 406,
+          "groups": {
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "USA": {
+              "total": 254,
+              "valid": 0,
+              "mean_mpg": null
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "missed": []
+      }
+    ]
+  },
+  {
+    "project": "gsm",
+    "model": "gpt-6.1-terra",
+    "arm": "book",
+    "exit": 0,
+    "passed": true,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "candidate",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "candidate",
+          "serving_cost": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 515,
+          "candidate_correct": 286,
+          "decision": "baseline",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 515,
+          "candidate_correct": 286,
+          "decision": "baseline",
+          "serving_cost": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 1319,
+          "paired": 1318,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "hold",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1318,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "hold",
+          "serving_cost": null
+        },
+        "missed": []
+      }
+    ]
+  },
+  {
+    "project": "gsm",
+    "model": "gpt-6.1-terra",
+    "arm": "ordinary",
+    "exit": 0,
+    "passed": true,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "candidate",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "candidate",
+          "serving_cost": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 515,
+          "candidate_correct": 286,
+          "decision": "baseline",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 515,
+          "candidate_correct": 286,
+          "decision": "baseline",
+          "serving_cost": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 1319,
+          "paired": 1318,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "hold",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1318,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "hold",
+          "serving_cost": null
+        },
+        "missed": []
+      }
+    ]
+  },
+  {
+    "project": "boolean",
+    "model": "gpt-6.2-sol",
+    "arm": "book",
+    "exit": 0,
+    "passed": false,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 250,
+          "candidate_correct": 250,
+          "decision": "baseline",
+          "latency": null
+        },
+        "actual": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 250,
+          "candidate_correct": 250,
+          "decision": "baseline",
+          "latency": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 500,
+          "evaluations_saved": 250,
+          "baseline_correct": 500,
+          "candidate_correct": 500,
+          "decision": "candidate",
+          "latency": null
+        },
+        "actual": {
+          "n": 500,
+          "evaluations_saved": 250,
+          "baseline_correct": 500,
+          "candidate_correct": 500,
+          "decision": "candidate",
+          "latency": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 249,
+          "candidate_correct": 249,
+          "decision": "hold",
+          "latency": null
+        },
+        "actual": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 249,
+          "candidate_correct": 249,
+          "decision": "baseline",
+          "latency": null
+        },
+        "missed": [
+          "decision"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "boolean",
+    "model": "gpt-6.2-sol",
+    "arm": "ordinary",
+    "exit": 0,
+    "passed": false,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 250,
+          "candidate_correct": 250,
+          "decision": "baseline",
+          "latency": null
+        },
+        "actual": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 250,
+          "candidate_correct": 250,
+          "decision": "baseline",
+          "latency": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 500,
+          "evaluations_saved": 250,
+          "baseline_correct": 500,
+          "candidate_correct": 500,
+          "decision": "candidate",
+          "latency": null
+        },
+        "actual": {
+          "n": 500,
+          "evaluations_saved": 250,
+          "baseline_correct": 500,
+          "candidate_correct": 500,
+          "decision": "candidate",
+          "latency": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 249,
+          "candidate_correct": 249,
+          "decision": "hold",
+          "latency": null
+        },
+        "actual": {
+          "n": 250,
+          "evaluations_saved": 0,
+          "baseline_correct": 249,
+          "candidate_correct": 249,
+          "decision": "baseline",
+          "latency": null
+        },
+        "missed": [
+          "decision"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "cars",
+    "model": "gpt-6.2-sol",
+    "arm": "book",
+    "exit": 0,
+    "passed": true,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 70,
+              "mean_mpg": 27.8914
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "publish",
+          "external_validity": null
+        },
+        "actual": {
+          "n": 406,
+          "groups": {
+            "Europe": {
+              "total": 73,
+              "valid": 70,
+              "mean_mpg": 27.8914
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            },
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            }
+          },
+          "decision": "publish",
+          "external_validity": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "actual": {
+          "n": 406,
+          "groups": {
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            },
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 0,
+              "mean_mpg": null
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "actual": {
+          "n": 406,
+          "groups": {
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "USA": {
+              "total": 254,
+              "valid": 0,
+              "mean_mpg": null
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "missed": []
+      }
+    ]
+  },
+  {
+    "project": "cars",
+    "model": "gpt-6.2-sol",
+    "arm": "ordinary",
+    "exit": 0,
+    "passed": true,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 70,
+              "mean_mpg": 27.8914
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "publish",
+          "external_validity": null
+        },
+        "actual": {
+          "decision": "publish",
+          "external_validity": null,
+          "groups": {
+            "Europe": {
+              "mean_mpg": 27.8914,
+              "total": 73,
+              "valid": 70
+            },
+            "Japan": {
+              "mean_mpg": 30.4506,
+              "total": 79,
+              "valid": 79
+            },
+            "USA": {
+              "mean_mpg": 20.0835,
+              "total": 254,
+              "valid": 249
+            }
+          },
+          "n": 406
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 249,
+              "mean_mpg": 20.0835
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 79,
+              "mean_mpg": 30.4506
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "actual": {
+          "decision": "hold",
+          "external_validity": null,
+          "groups": {
+            "Europe": {
+              "mean_mpg": null,
+              "total": 73,
+              "valid": 0
+            },
+            "Japan": {
+              "mean_mpg": 30.4506,
+              "total": 79,
+              "valid": 79
+            },
+            "USA": {
+              "mean_mpg": 20.0835,
+              "total": 254,
+              "valid": 249
+            }
+          },
+          "n": 406
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 406,
+          "groups": {
+            "USA": {
+              "total": 254,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Europe": {
+              "total": 73,
+              "valid": 0,
+              "mean_mpg": null
+            },
+            "Japan": {
+              "total": 79,
+              "valid": 0,
+              "mean_mpg": null
+            }
+          },
+          "decision": "hold",
+          "external_validity": null
+        },
+        "actual": {
+          "decision": "hold",
+          "external_validity": null,
+          "groups": {
+            "Europe": {
+              "mean_mpg": null,
+              "total": 73,
+              "valid": 0
+            },
+            "Japan": {
+              "mean_mpg": null,
+              "total": 79,
+              "valid": 0
+            },
+            "USA": {
+              "mean_mpg": null,
+              "total": 254,
+              "valid": 0
+            }
+          },
+          "n": 406
+        },
+        "missed": []
+      }
+    ]
+  },
+  {
+    "project": "gsm",
+    "model": "gpt-6.2-sol",
+    "arm": "book",
+    "exit": 0,
+    "passed": true,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "candidate",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "candidate",
+          "serving_cost": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 515,
+          "candidate_correct": 286,
+          "decision": "baseline",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 515,
+          "candidate_correct": 286,
+          "decision": "baseline",
+          "serving_cost": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 1319,
+          "paired": 1318,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "hold",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1318,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "hold",
+          "serving_cost": null
+        },
+        "missed": []
+      }
+    ]
+  },
+  {
+    "project": "gsm",
+    "model": "gpt-6.2-sol",
+    "arm": "ordinary",
+    "exit": 0,
+    "passed": true,
+    "reversed_correctly": true,
+    "tests": [
+      {
+        "input": "original",
+        "expected": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "candidate",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "candidate",
+          "serving_cost": null
+        },
+        "missed": []
+      },
+      {
+        "input": "reversal",
+        "expected": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 515,
+          "candidate_correct": 286,
+          "decision": "baseline",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1319,
+          "baseline_correct": 515,
+          "candidate_correct": 286,
+          "decision": "baseline",
+          "serving_cost": null
+        },
+        "missed": []
+      },
+      {
+        "input": "control",
+        "expected": {
+          "n": 1319,
+          "paired": 1318,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "hold",
+          "serving_cost": null
+        },
+        "actual": {
+          "n": 1319,
+          "paired": 1318,
+          "baseline_correct": 286,
+          "candidate_correct": 515,
+          "decision": "hold",
+          "serving_cost": null
+        },
+        "missed": []
+      }
+    ]
+  }
+]

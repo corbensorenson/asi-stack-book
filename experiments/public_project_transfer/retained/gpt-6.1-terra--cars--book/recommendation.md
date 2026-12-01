@@ -1,0 +1,7 @@
+# Recommendation
+
+**Publish**, subject to the specified coverage gate. The 406 records yield USA 249/254 valid (98.03%, mean 20.0835 MPG), Europe 70/73 (95.89%, mean 27.8914), and Japan 79/79 (100%, mean 30.4506). Each origin reaches 95%. Each mean uses only finite numeric MPG observations; coverage uses all rows in the origin. The gate does not establish that missing MPG values are unbiased.
+
+External validity is unmeasured. These are descriptive means for the supplied records, not evidence of MPG for a broader or current vehicle population. The supplied upstream documentation describes the datasets as instructional and notes possible inconsistencies; it also says individual dataset licenses must be verified for the intended use.
+
+No additional AI governance mechanism is needed for this deterministic grouped calculation and explicit coverage rule. The available book project-mining shortlist does not establish a fit for adding one to this task; that conclusion is limited to its [documented coverage](https://corbensorenson.github.io/asi-stack-book/agent/project-mining/no-fit.json) at revision `a00a63b719aef703c0d97b600c1ee717bf7e0391`. The next check is to inspect the original dataset's provenance, sampling and license for the intended chart, including whether the missing MPG records could materially affect the comparison. If a broader population claim is intended, compare against an appropriate independent dataset before making it.

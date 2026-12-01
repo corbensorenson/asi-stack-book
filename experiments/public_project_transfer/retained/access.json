@@ -1,0 +1,43 @@
+{
+  "gpt-6.1-terra--gsm--book": {
+    "access": "listed only",
+    "observed_commands": [
+      "/bin/zsh -lc \"pwd && rg --files -g '\"'!book/**'\"' -g '\"'!*.pyc'\"' -g '\"'!__pycache__/**'\"' && rg --files book 2>/dev/null | head -80\""
+    ]
+  },
+  "gpt-6.1-terra--boolean--book": {
+    "access": "manifest only",
+    "observed_commands": [
+      "/bin/zsh -lc 'cat book/sources.json'"
+    ]
+  },
+  "gpt-6.1-terra--cars--book": {
+    "access": "passage contents",
+    "observed_commands": [
+      "/bin/zsh -lc 'cat book/source-1.txt'",
+      "/bin/zsh -lc 'cat book/source-0.txt'"
+    ]
+  },
+  "gpt-6.2-sol--gsm--book": {
+    "access": "passage contents",
+    "observed_commands": [
+      "/bin/zsh -lc \"cat book/source-4.txt book/source-5.txt && python3 - <<'PY'\nimport json\nfrom collections import Counter\nfrom pathlib import Path\nfor path in sorted(Path('book').glob('source-[0-3].txt')):\n    document = json.loads(path.read_text())\n    print(path, type(document).__name__)\n    if isinstance(document, dict):\n        print(list(document), {k: v for k, v in document.items() if k in ('title', 'summary', 'description')})\nwith open('data', encoding='utf-8') as records:\n    rows = [json.loads(record) for record in records]\nprint('row keys and counts:', Counter(tuple(sorted(row)) for row in rows))\nprint('variant keys and counts:', Counter(tuple(sorted(row[model])) for row in rows for model in ['6b_finetuning', '6b_verification']))\nprint('unique questions:', len({row['question'] for row in rows}))\nprint('paired label values:', Counter((row['6b_finetuning']['is_correct'], row['6b_verification']['is_correct']) for row in rows))\nPY\"",
+      "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfor i in range(4):\n    data = json.loads(Path(f'book/source-{i}.txt').read_text())\n    print(i)\n    for key in ('purpose', 'scope', 'covered_jobs', 'follow_up', 'compact_citation', 'fixed_checkpoint'):\n        if key in data:\n            print(key, data[key])\nfor count in (286, 515, 229):\n    print(count, 100 * count / 1319)\nPY\""
+    ]
+  },
+  "gpt-6.2-sol--boolean--book": {
+    "access": "passage contents",
+    "observed_commands": [
+      "/bin/zsh -lc \"cat book/source-1.txt book/source-4.txt && python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfor i in [0, 2, 3]:\n    obj = json.loads(Path(f'book/source-{i}.txt').read_text())\n    print(i, list(obj), str(obj)[:460])\nPY\"",
+      "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfor i in (0, 2, 3):\n    source = json.loads(Path(f'book/source-{i}.txt').read_text())\n    if i == 0:\n        for record in source['records']:\n            print(record.get('title'), record.get('finding'), record.get('decision'))\n    else:\n        print(source['url'], source['evidence'])\nPY\"",
+      "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nsource = json.loads(Path('book/source-0.txt').read_text())\nfor record in source['records']:\n    if 'memoization' in record['title'] or 'comparators' in record['title']:\n        print(record)\nPY\""
+    ]
+  },
+  "gpt-6.2-sol--cars--book": {
+    "access": "passage contents",
+    "observed_commands": [
+      "/bin/zsh -lc 'cat book/source-1.txt book/source-4.txt book/source-5.txt'",
+      "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nobj = json.loads(Path('book/source-0.txt').read_text())\nfor record in obj['records']:\n    print(record)\nPY\""
+    ]
+  }
+}
