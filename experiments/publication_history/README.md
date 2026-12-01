@@ -9,3 +9,9 @@ against its original submissions, inputs and grades at its results commit.
 The content-addressed ZIP contains only the routes listed in the original
 public receipts. The repository's Git history supplies the scoring inputs.
 Current site availability is a separate live deployment check.
+
+For the two Dory packets, the verifier also compares every published
+measurement to the raw result at the tested site revision. Run
+`python3 experiments/publication_history/test_dory_measurements.py`
+to change a lookup acceptance count in memory and confirm that both versions
+reject the altered measurement independently of the route digest.

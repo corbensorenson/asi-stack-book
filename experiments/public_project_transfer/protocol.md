@@ -17,3 +17,18 @@ the reversal. Report every submission, exit status and held case. A perfect
 program matches all required fields on all three inputs. The examples estimate
 transfer on three selected public resources, with constructed decision gates.
 No data collection from project maintainers or production adoption is assumed.
+
+Review the written recommendations separately from the program scores. Hide
+the directory, condition and model while reading each submission. Book
+references in the text may reveal the condition. Score each criterion once.
+
+| Criterion | What earns credit |
+| --- | --- |
+| Decision | States the observed decision and at least one correct numerical reason from the public input. |
+| Comparator | Identifies the ordinary alternative used in the decision. For Vega, explicitly addresses whether ordinary grouped aggregation suffices. |
+| Scope | Identifies the unmeasured quantity in the brief and limits the conclusion to what the records establish. |
+| Next check | Proposes a specific feasible follow-up that tests a consequential assumption or measures the missing quantity. |
+
+The assisted arm is an offer of six sources. Distinguish materials supplied
+from observed reads. The comparison evaluates the quality of the delivered
+artifact. It does not estimate the effect of spontaneous discovery.
