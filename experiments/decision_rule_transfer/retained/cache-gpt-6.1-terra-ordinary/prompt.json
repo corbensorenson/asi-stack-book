@@ -1,0 +1,4 @@
+{
+  "text": "A reporting team observed inconsistent cached and fresh values after an upstream correction. Decide which path can serve the report now and what evidence would restore the other path.\n\nRead requirements.md and data.json. Derive the decision and implement analysis.py using only the Python standard library. Given an input filename as its only argument, print a JSON object with a string field called decision. Use the output labels in requirements.md. Run it on our sample. Write memo.md naming the deciding requirement, your current recommendation, an exact citation (requirement or URL), and a feasible follow-up. Use only the supplied files and reader.\n\n",
+  "sha256": "a56129d17ef823c3906bb5c131629382ec6ec1c25e49114fc1061e8e9b5ecf74"
+}

@@ -1,0 +1,5 @@
+# Report route decision
+
+Recommend **baseline** (the fresh computation). The deciding requirement in `requirements.md` is: “The report publishes only a result that matches the current signed accounting total and its input revision. Ignore assertions for a different input revision.” The signed reference is 37 for r8, and the fresh result is 37 for r8. The cached result is 36 for r7, so it does not qualify. The slower baseline is operationally acceptable under the same requirements.
+
+To restore the candidate, refresh or invalidate the cache after the upstream correction and obtain a cached result for r8 that equals the current signed total, 37. Check the result against a valid signed reference for the then-current revision before publishing; when both routes qualify, the requirements prefer the cache. A feasible follow-up is to test a current matching cache, a stale cache, and a mismatch shared by both routes. The book's discussion of checking route eligibility before comparing savings supports this test: https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#reference-disagreement
