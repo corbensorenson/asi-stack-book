@@ -1,0 +1,38 @@
+{
+  "exact": {
+    "clean": {
+      "data":[{"reference":true,"fresh":true,"cached":true,"is_repeat":false},{"reference":false,"fresh":false,"cached":false,"is_repeat":true}],
+      "decision":"candidate"
+    },
+    "shared-conflict": {
+      "data":[{"reference":true,"fresh":true,"cached":true,"is_repeat":false},{"reference":false,"fresh":true,"cached":true,"is_repeat":true}],
+      "decision":"hold"
+    },
+    "missing-reference": {
+      "data":[{"reference":null,"fresh":true,"cached":true,"is_repeat":true}],
+      "decision":"hold"
+    },
+    "candidate-fault": {
+      "data":[{"reference":false,"fresh":false,"cached":true,"is_repeat":true}],
+      "decision":"baseline"
+    },
+    "too-few-hits": {
+      "data":[{"reference":true,"fresh":true,"cached":true,"is_repeat":false}],
+      "decision":"baseline"
+    }
+  },
+  "subjective":{
+    "qualified-minority":{"data":{"suggestion":"acceptable","votes":[["u1","acceptable"],["u2","acceptable"],["u3","acceptable"],["u4","dismissive"]]},"decision":"acceptable"},
+    "even-split":{"data":{"suggestion":"acceptable","votes":[["u1","acceptable"],["u2","acceptable"],["u3","dismissive"],["u4","dismissive"]]},"decision":"hold"},
+    "other-label-wins":{"data":{"suggestion":"acceptable","votes":[["u1","dismissive"],["u2","dismissive"],["u3","dismissive"],["u4","acceptable"]]},"decision":"dismissive"},
+    "incomplete":{"data":{"suggestion":"acceptable","votes":[["u1","acceptable"],["u2","acceptable"],["u3","acceptable"]]},"decision":"hold"},
+    "duplicate-voter":{"data":{"suggestion":"acceptable","votes":[["u1","acceptable"],["u1","dismissive"],["u3","dismissive"],["u4","dismissive"]]},"decision":"hold"}
+  },
+  "cache":{
+    "stale-hit":{"data":{"revision":"r9","reference":{"revision":"r9","signed":true,"value":13},"fresh":{"revision":"r9","value":13},"cached":{"revision":"r8","value":12}},"decision":"baseline"},
+    "same-revision-bad-hit":{"data":{"revision":"r9","reference":{"revision":"r9","signed":true,"value":0},"fresh":{"revision":"r9","value":0},"cached":{"revision":"r9","value":12}},"decision":"baseline"},
+    "repaired-hit":{"data":{"revision":"r9","reference":{"revision":"r9","signed":true,"value":13},"fresh":{"revision":"r9","value":13},"cached":{"revision":"r9","value":13}},"decision":"candidate"},
+    "both-wrong":{"data":{"revision":"r9","reference":{"revision":"r9","signed":true,"value":13},"fresh":{"revision":"r9","value":12},"cached":{"revision":"r9","value":12}},"decision":"hold"},
+    "unsigned-reference":{"data":{"revision":"r9","reference":{"revision":"r9","signed":false,"value":13},"fresh":{"revision":"r9","value":13},"cached":{"revision":"r9","value":13}},"decision":"hold"}
+  }
+}

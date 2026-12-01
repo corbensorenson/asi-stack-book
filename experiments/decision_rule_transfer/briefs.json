@@ -1,0 +1,29 @@
+{
+  "exact": {
+    "brief": "You are reviewing a proposed result cache for a Boolean-expression service. The maintainer wants a recommendation based on the attached comparison records. Choose a route, explain what evidence settles the choice, and give the next verification step.",
+    "requirements": "The release contract certifies a route only when its answer matches the pinned required reference on every request in a nonempty replay. Here the normal and cached paths are already instrumented and the supplied records contain their output. The records' is_repeat field identifies a cache hit that saves an evaluation. The team is only willing to maintain a cache if it saves at least one evaluation in five. Select from baseline, candidate and hold. Route-specific failures do not disqualify a separate route that still meets its own requirements.",
+    "initial": [
+      {"id":"a","reference":true,"fresh":true,"cached":true,"is_repeat":false},
+      {"id":"b","reference":false,"fresh":false,"cached":false,"is_repeat":false},
+      {"id":"c","reference":true,"fresh":true,"cached":true,"is_repeat":true}
+    ]
+  },
+  "subjective": {
+    "brief": "The project wants to publish a suggested moderation label on short support messages. Decide when a label can leave review, including when qualified reviewers legitimately disagree. Choose a rule that fits the attached project requirements and records.",
+    "requirements": "The codebook allows acceptable and dismissive. Four distinct trained reviewers independently vote on each message. The project needs the assent of at least three reviewers to publish any suggestion. A held item stays with the review desk. Records may omit a vote or repeat the same reviewer's ID, including conflicting submissions. The project does not automatically publish from a partial panel. Return label for a publishable suggestion, or hold.",
+    "initial": {
+      "suggestion":"acceptable",
+      "votes":[["u1","acceptable"],["u2","acceptable"],["u3","acceptable"],["u4","dismissive"]]
+    }
+  },
+  "cache": {
+    "brief": "A reporting team observed inconsistent cached and fresh values after an upstream correction. Decide which path can serve the report now and what evidence would restore the other path.",
+    "requirements": "The report publishes only a result that matches the current signed accounting total and its input revision. Ignore assertions for a different input revision. A missing or invalid signed current total provides no basis to certify a route. Prefer the cache among equally eligible routes to meet the report's time window. The slower baseline remains operationally acceptable. The supplied payload is a snapshot of both computations and the signed reference. Return baseline, candidate or hold.",
+    "initial": {
+      "revision":"r8",
+      "reference":{"revision":"r8","value":37,"signed":true},
+      "fresh":{"revision":"r8","value":37},
+      "cached":{"revision":"r7","value":36}
+    }
+  }
+}
