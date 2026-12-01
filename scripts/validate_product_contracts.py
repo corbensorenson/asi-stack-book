@@ -82,7 +82,7 @@ def main() -> None:
                  "Evidence registry", "docs/product_contracts.md"),
         INDEX: (
             "[26-unit Human Reader](reader/index.html)",
-            "[Read the argument](reader/quickstart.html#first-sitting)",
+            "[Read the argument](reader/first-lesson.html#first-sitting)",
             "[Inspect the experiment](products/evidence-registry/study-scoped-git.html#run-git-retrospective)",
             "[Mine this for your project](agent/project-mining.json)",
             "[Find a technical contract](products/architecture-reference/index.html)",
