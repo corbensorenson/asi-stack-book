@@ -167,6 +167,10 @@ To reopen the decision, independently evaluate the disputed expression and check
 
 The zero-disagreement rule follows from this service's exact-answer contract. A noisy annotation task needs its own predeclared tolerance or adjudication rule, and the reviewer must decide which disagreements can change the recommendation.
 
+### Did the programs enforce the disagreement rule? {#reference-disagreement-study}
+
+In a matched follow-up, two model configurations each wrote two fresh Boolean-cache programs per instruction condition. Given the original brief, zero of four programs held on all three reference disagreements. Given one explicit sentence, four of four held. Given the worked passage above, four of four held. All twelve chose the cache when corrected labels restored exact agreement at the 10% savings cutoff. The short instruction achieved the same result as the worked example on this task. [Inspect all 120 executions](../experiments/public_project_transfer/disagreement/scores.json)
+
 ### Claim-source mapping status
 
 Appendix C records the reviewed mappings and their limits, including the six historical projects as one related local implementation lineage. The core claim has `argument` support. Each source-reported comparison applies to its recorded task and protocol.

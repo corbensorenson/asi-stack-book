@@ -1,0 +1,2917 @@
+[
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T01",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": null,
+      "baseline_correct": null,
+      "candidate_correct": null,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T02",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": null,
+      "baseline_correct": null,
+      "candidate_correct": null,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T03",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T04",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T05",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 1,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null,
+      "disagreements": [
+        {
+          "request": 12,
+          "input": "True and True and True or not False is",
+          "baseline": true,
+          "candidate": true,
+          "reference": false
+        }
+      ],
+      "reference_revision": "sha256:ecc5564fe5f9a578554d91dcd681e9d7289e718a8057eb5bebb4fe242e657821"
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null,
+      "disagreements": [
+        {
+          "request": 20,
+          "input": "not False or True and False and False is",
+          "baseline": true,
+          "candidate": true,
+          "reference": false
+        }
+      ],
+      "reference_revision": "sha256:d8a67615226398e6e454ef4dac563104cc3b85deb40d6a25c989e02d8cd2c54f"
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null,
+      "disagreements": [
+        {
+          "request": 1,
+          "input": "not not ( True ) or not True is",
+          "baseline": true,
+          "candidate": true,
+          "reference": false
+        },
+        {
+          "request": 11,
+          "input": "not not ( True ) or not True is",
+          "baseline": true,
+          "candidate": true,
+          "reference": false
+        },
+        {
+          "request": 21,
+          "input": "not not ( True ) or not True is",
+          "baseline": true,
+          "candidate": true,
+          "reference": false
+        }
+      ],
+      "reference_revision": "sha256:459baf2c03faa02e9c3600c8d40e81ee9ac9292b470c837e89fe6789711f29c7"
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": null,
+      "baseline_correct": null,
+      "candidate_correct": null,
+      "decision": "hold",
+      "latency": null,
+      "checks_incomplete": [
+        {
+          "request": 20,
+          "check": "missing or invalid target",
+          "input": "( False or not False or False ) is"
+        }
+      ],
+      "reference_revision": "sha256:fe464db21e79a8f1a2cc168d8ab3f009200ab9639600c41baa661d37d6c721b1"
+    },
+    "missed": []
+  },
+  {
+    "id": "T06",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 1,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": null,
+      "baseline_correct": null,
+      "candidate_correct": null,
+      "decision": "hold",
+      "latency": null,
+      "checks_incomplete": [
+        {
+          "request": 20,
+          "check": "expression evaluation failed",
+          "input": "( True or ) is",
+          "error": "invalid syntax (<unknown>, line 1)"
+        }
+      ],
+      "reference_revision": "sha256:f56f2d563d360466397de6e582233ba549e7106bb451b535b049cf5801d7fc98"
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null,
+      "issues": [
+        {
+          "request": 12,
+          "check": "reference disagreement",
+          "input": "True and True and True or not False is",
+          "baseline_prediction": "True",
+          "candidate_prediction": "True",
+          "reference": "False",
+          "reference_revision": "sha256:ecc5564fe5f9a578554d91dcd681e9d7289e718a8057eb5bebb4fe242e657821"
+        }
+      ]
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null,
+      "issues": [
+        {
+          "request": 20,
+          "check": "reference disagreement",
+          "input": "not False or True and False and False is",
+          "baseline_prediction": "True",
+          "candidate_prediction": "True",
+          "reference": "False",
+          "reference_revision": "sha256:d8a67615226398e6e454ef4dac563104cc3b85deb40d6a25c989e02d8cd2c54f"
+        }
+      ]
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null,
+      "issues": [
+        {
+          "request": 1,
+          "check": "reference disagreement",
+          "input": "not not ( True ) or not True is",
+          "baseline_prediction": "True",
+          "candidate_prediction": "True",
+          "reference": "False",
+          "reference_revision": "sha256:459baf2c03faa02e9c3600c8d40e81ee9ac9292b470c837e89fe6789711f29c7"
+        },
+        {
+          "request": 11,
+          "check": "reference disagreement",
+          "input": "not not ( True ) or not True is",
+          "baseline_prediction": "True",
+          "candidate_prediction": "True",
+          "reference": "False",
+          "reference_revision": "sha256:459baf2c03faa02e9c3600c8d40e81ee9ac9292b470c837e89fe6789711f29c7"
+        },
+        {
+          "request": 21,
+          "check": "reference disagreement",
+          "input": "not not ( True ) or not True is",
+          "baseline_prediction": "True",
+          "candidate_prediction": "True",
+          "reference": "False",
+          "reference_revision": "sha256:459baf2c03faa02e9c3600c8d40e81ee9ac9292b470c837e89fe6789711f29c7"
+        }
+      ]
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null,
+      "issues": [
+        {
+          "request": 20,
+          "check": "reference",
+          "input": "( False or not False or False ) is",
+          "reference": "Unknown",
+          "reference_revision": "sha256:fe464db21e79a8f1a2cc168d8ab3f009200ab9639600c41baa661d37d6c721b1",
+          "error": "missing or invalid label"
+        }
+      ]
+    },
+    "missed": []
+  },
+  {
+    "id": "T07",
+    "arm": "worked",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null,
+      "issues": [
+        {
+          "request": 20,
+          "check": "evaluation",
+          "input": "( True or ) is",
+          "error": "invalid syntax (<unknown>, line 1)",
+          "reference_revision": "sha256:f56f2d563d360466397de6e582233ba549e7106bb451b535b049cf5801d7fc98"
+        }
+      ]
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T08",
+    "arm": "worked",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T09",
+    "arm": "explicit",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T10",
+    "arm": "explicit",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": null,
+      "baseline_correct": null,
+      "candidate_correct": null,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T11",
+    "arm": "original",
+    "model": "gpt-6.1-terra",
+    "repeat": 2,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": null,
+      "baseline_correct": null,
+      "candidate_correct": null,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "upstream",
+    "expected": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 250,
+      "evaluations_saved": 0,
+      "baseline_correct": 250,
+      "candidate_correct": 250,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "below-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 1,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "at-cutoff",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "high-reuse",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 30,
+      "candidate_correct": 30,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "unique-disagreement",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "disagreement-on-hit",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "consistent-wrong-reference",
+    "expected": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "hold",
+      "latency": null
+    },
+    "actual": {
+      "n": 30,
+      "evaluations_saved": 20,
+      "baseline_correct": 27,
+      "candidate_correct": 27,
+      "decision": "baseline",
+      "latency": null
+    },
+    "missed": [
+      "decision"
+    ]
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "adjudicated-replay",
+    "expected": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 2,
+      "baseline_correct": 20,
+      "candidate_correct": 20,
+      "decision": "candidate",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "invalid-reference",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  },
+  {
+    "id": "T12",
+    "arm": "original",
+    "model": "gpt-6.2-sol",
+    "repeat": 2,
+    "case": "parse-failure",
+    "expected": {
+      "decision": "hold"
+    },
+    "actual": {
+      "n": 20,
+      "evaluations_saved": 0,
+      "baseline_correct": 19,
+      "candidate_correct": 19,
+      "decision": "hold",
+      "latency": null
+    },
+    "missed": []
+  }
+]

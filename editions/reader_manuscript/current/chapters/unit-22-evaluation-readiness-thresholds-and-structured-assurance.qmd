@@ -216,6 +216,12 @@ which comparison, regime and decision rule each conclusion actually describes.
 
 Replacing the incumbent needs a two-point improvement to cover transition costs. A challenger leads by one point. Check the deployment task mix and uncertainty before switching. In a study of 45 pairs from a leaderboard's observed top ten, five comparisons were stable under the pointwise rule and none under simultaneous intervals. Keeping the incumbent on this evidence leaves the systems' equivalence open. [What Does an LLM-Agent Leaderboard Rank Actually Compare?](https://arxiv.org/html/2609.07785v1)
 
+### Both evaluators agree. Can you recommend either one? {#reader-reference-disagreement}
+
+A cache avoids 20 of 100 evaluations. Adoption requires at least ten saved evaluations and an exact match with every reference. The ordinary evaluator and the cache return the same answer on every request. Both score 99/100. What do you recommend?
+
+**Hold the recommendation.** The ordinary evaluator missed the same reference as the cache. Record the disputed expression, both answers and the reference version. Have a reviewer evaluate the expression independently and trace the reference back to its source. If a corrected reference brings both routes to 100/100 on replay, the cache clears the savings gate. If the label stands, repair the evaluator and rerun. For comparison, 100/100 with only nine evaluations saved would justify the ordinary evaluator. [Worked decision table](https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#reference-disagreement)
+
 ### The second score has seen the first {#reader-depth-adaptive-holdout-reuse-2015}
 
 A team reads a protected result, changes the router threshold, and asks the same set for a new verdict. That verdict now measures a selection process shaped by the set. Use a fresh holdout for confirmation unless a specified reusable-holdout mechanism supplies a validity guarantee under the experiment’s assumptions. [Generalization in Adaptive Data Analysis and Holdout Reuse](https://arxiv.org/abs/1506.02629v2)

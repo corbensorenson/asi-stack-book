@@ -55,6 +55,8 @@ The studies below link to their current decisions, scope, and replays.
 
 Twelve agent sessions produced programs for GSM8K accuracy, Boolean-expression caching and a Vega chart. With upstream documentation alone, four of six programs passed every check. With the book added, four of six passed. Both groups handled every original file and every concealed reversal. The four Boolean programs all counted a disagreement with a reference label and still recommended the baseline. The frozen scorer required a hold. [Read the briefs, wording caveat and results](https://github.com/corbensorenson/asi-stack-book/blob/3ab9a054a7ba90c007285874927f44f4b3571f37/experiments/public_project_transfer/README.md) · [Inspect all 36 scored executions](https://raw.githubusercontent.com/corbensorenson/asi-stack-book/3ab9a054a7ba90c007285874927f44f4b3571f37/experiments/public_project_transfer/scores.json)
 
+A fresh Boolean-cache follow-up tested the ambiguous instruction directly. All four programs given a one-sentence disagreement rule correctly held the recommendation on every conflict, as did all four given the worked passage. [Read the decision rule and follow-up](chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd#reference-disagreement)
+
 ## Read the current book
 
 [Look up an AI term](products/evidence-registry/knowledge-graph/dictionary.html) · [Browse the chapter subject index](terminology/subject-index.html) · [Explore the knowledge graph](products/evidence-registry/knowledge-graph/index.html)

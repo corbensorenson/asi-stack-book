@@ -3,13 +3,13 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4341,
+    "candidate_count": 4343,
     "review_state_counts": {
-      "duplicate_of_atom": 2056,
+      "duplicate_of_atom": 2057,
       "editorial_or_question": 71,
       "historical_or_source_report": 396,
       "material_atom": 3,
-      "nonmaterial_explanation": 1815
+      "nonmaterial_explanation": 1816
     }
   },
   "candidates": [
@@ -65933,9 +65933,47 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.a615563bb2b8",
+      "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:157",
+      "sentence": "The cache saves one evaluation, exactly the 10% required to adopt it.",
+      "cues": [
+        "required"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Arithmetic in the illustrative ten-request scenario.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.feeda9a0cee7",
+      "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:168",
+      "sentence": "A noisy annotation task needs its own predeclared tolerance or adjudication rule, and the reviewer must decide which disagreements can change the recommendation.",
+      "cues": [
+        "must"
+      ],
+      "review_state": "duplicate_of_atom",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Applies the existing construct-specific benchmark admission rule to imperfect reference labels.",
+      "target_atom_id": "benchmark-ratchets-and-anti-goodhart-evidence.core"
+    },
+    {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.828cc7e99eeb",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:177",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:198",
       "sentence": "These states are not all encoded as separate fields in the current minimal schema, but future agents need them as drafting and implementation vocabulary so they cannot spend a fixture pass as benchmark evidence or a source-reported command as local reproduction.",
       "cues": [
         "cannot"
@@ -65954,7 +65992,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.81a5a077d856",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:179",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:200",
       "sentence": "The first is a regression memory: once a behavior matters, later systems must keep passing it or explicitly explain why the requirement changed.",
       "cues": [
         "must"
@@ -65973,7 +66011,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.b2ce0961035c",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:179",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:200",
       "sentence": "The second is a frontier memory: once a benchmark stops applying pressure, it should be retired into a floor and replaced by harder, less predictable work.",
       "cues": [
         "should"
@@ -65992,7 +66030,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.0d90220dbd60",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:179",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:200",
       "sentence": "It asks what the benchmark is allowed to prove now, what it must continue to guard, and what new pressure is needed next.",
       "cues": [
         "must",
@@ -66012,7 +66050,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.ff9aa99c815f",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:181",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:202",
       "sentence": "To become evidence, success must survive baseline comparison, negative-result accounting, hidden or transfer checks where appropriate, contamination review, and a claim-specific promotion decision.",
       "cues": [
         "must",
@@ -66032,7 +66070,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.8da1ab1c16c1",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:198",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:219",
       "sentence": "**What the benchmark ratchet shows:** The ratchet preserves benchmark evidence for a scoped decision rather than treating a score as permission to promote.",
       "cues": [
         "shows"
@@ -66051,7 +66089,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.14a06108c468",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:198",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:219",
       "sentence": "Residuals, regressions, holdouts, transfer checks, mutation, contamination, and negative results all gate whether readiness or a claim can move.",
       "cues": [
         "transfer"
@@ -66070,7 +66108,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.3654447aa612",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:200",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:221",
       "sentence": "A benchmark ratchet record tracks benchmark state, baseline, command, environment, mastery threshold, saturation, residuals, regressions, holdouts, mutation/transfer checks, contamination audit, claim support effect, and negative results.",
       "cues": [
         "transfer"
@@ -66089,7 +66127,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.c892034a2a4a",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:202",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:223",
       "sentence": "In practice, this means benchmark work should leave behind enough material for a future reader or agent to reconstruct the decision.",
       "cues": [
         "should"
@@ -66108,7 +66146,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.6205fa395a60",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:202",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:223",
       "sentence": "If a benchmark is useful only as a smoke test, the record should say so.",
       "cues": [
         "should"
@@ -66127,7 +66165,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.4325faf8f77e",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:202",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:223",
       "sentence": "If a source reports a command that this repository has not rerun, the record should preserve that boundary instead of laundering it into local evidence.",
       "cues": [
         "should"
@@ -66146,7 +66184,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.c995e1344d15",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:204",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:225",
       "sentence": "The ratchet should also name the capability field it pressures.",
       "cues": [
         "should"
@@ -66165,7 +66203,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.e644d3db7953",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:224",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:245",
       "sentence": "A result cannot inform a decision before the result exists.",
       "cues": [
         "cannot"
@@ -66184,7 +66222,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.aeacb06b4448",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:241",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:262",
       "sentence": "If the design uses a reusable holdout, document the information released per query and the assumptions behind its guarantee.",
       "cues": [
         "guarantee"
@@ -66203,7 +66241,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.726b63b9f617",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:243",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:264",
       "sentence": "The guarantees depend on the mechanism and assumptions.",
       "cues": [
         "guarantees"
@@ -66222,7 +66260,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.20e9a485d6e6",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:253",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:274",
       "sentence": "**Decision at budget 128.** Should the paid-oracle experiment continue?",
       "cues": [
         "should"
@@ -66241,7 +66279,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.30bee33cb1a4",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:253",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:274",
       "sentence": "Completing the comparator pool changed estimated headroom from +0.052142 to +0.035299, below the required mean of 0.04.",
       "cues": [
         "required"
@@ -66260,7 +66298,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.1c335f7dd150",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:253",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:274",
       "sentence": "A new population claim would require fresh worlds and a comparator pool fixed in advance.",
       "cues": [
         "require"
@@ -66279,7 +66317,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.77913aae404c",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:261",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:282",
       "sentence": "The rule required a mean advantage of at least 0.04 and",
       "cues": [
         "required"
@@ -66298,7 +66336,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.ab69a6ca0720",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:263",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:284",
       "sentence": "shortlist-score units, not physical speed or an intelligence scale.",
       "cues": [
         "scale"
@@ -66317,7 +66355,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.c6a8613d01e7",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:269",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:290",
       "sentence": "Failing the declared point-margin rule therefore does not prove zero benefit",
       "cues": [
         "prove"
@@ -66336,7 +66374,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.dcb1de41032e",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:289",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:310",
       "sentence": "The same source shows why calibration needs a regime label.",
       "cues": [
         "shows"
@@ -66355,7 +66393,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.e18e32dc3e01",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:293",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:314",
       "sentence": "summary statistic nor a useful archive establishes a better discovery policy.",
       "cues": [
         "establishes"
@@ -66374,7 +66412,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.e32f9deaf90f",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:297",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:318",
       "sentence": "A benchmark for learned libraries must distinguish access from effect.",
       "cues": [
         "must"
@@ -66393,7 +66431,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.5fe903d786b6",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:303",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:324",
       "sentence": "operationally necessary rather than merely present in the trace.",
       "cues": [
         "necessary"
@@ -66412,7 +66450,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.0da6a1590adb",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:305",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:326",
       "sentence": "When library construction and search improve together, a two-by-two factorial",
       "cues": [
         "improve"
@@ -66431,7 +66469,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.bc168d471f69",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:306",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:327",
       "sentence": "is required: baseline library with baseline search, candidate library with",
       "cues": [
         "required"
@@ -66450,7 +66488,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.711bbdf16259",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:317",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:338",
       "sentence": "come from the proposed protocol in *From Compression to Forward Transfer*;",
       "cues": [
         "transfer"
@@ -66469,7 +66507,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.3236ac834bd3",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:331",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:352",
       "sentence": "aggregate reward or one regret scalar cannot substitute for that vector.",
       "cues": [
         "cannot"
@@ -66488,7 +66526,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.101d163e740f",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:340",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:361",
       "sentence": "its citation keys also require independent bibliography recovery before they",
       "cues": [
         "require"
@@ -66507,7 +66545,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.2730712bd7bd",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:346",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:367",
       "sentence": "the slogan “try a new architecture.” When a frontier stalls, the team should",
       "cues": [
         "should"
@@ -66526,7 +66564,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.0d6ee69ff6bd",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:350",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:371",
       "sentence": "contamination, evaluator capacity, metric incentives, and transfer.",
       "cues": [
         "transfer"
@@ -66545,7 +66583,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.c5b34fa777b5",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:361",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:382",
       "sentence": "causal relationship and transfer test to the blocked target.",
       "cues": [
         "transfer"
@@ -66564,7 +66602,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.05f4c8d3fb34",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:366",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:387",
       "sentence": "target that the current representation cannot express, a critical safety",
       "cues": [
         "cannot"
@@ -66583,7 +66621,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.6d606d086f4b",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:368",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:389",
       "sentence": "record must state why lower-impact levels were inapplicable, unsafe, exhausted,",
       "cues": [
         "must"
@@ -66602,7 +66640,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.879043d65665",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:379",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:400",
       "sentence": "may touch all three, but the evidence ledger must record them separately; a",
       "cues": [
         "must"
@@ -66621,7 +66659,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.dd57f81a1902",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:389",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:410",
       "sentence": "`X` should improve residual class `B` while preserving floor `G`—rather than a",
       "cues": [
         "improve",
@@ -66641,7 +66679,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.31574b072358",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:392",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:413",
       "sentence": "Time-decayed mastery thresholds require the same discipline.",
       "cues": [
         "require"
@@ -66660,7 +66698,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.ec31b57e5102",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:393",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:414",
       "sentence": "Any planned decay must bind a stable construct and dataset,",
       "cues": [
         "must"
@@ -66679,7 +66717,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.c9e45c52206c",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:398",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:419",
       "sentence": "can graduate an ordinary instrument; it cannot delete its tail, authorize a",
       "cues": [
         "cannot"
@@ -66698,7 +66736,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.95a22c96606d",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:405",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:426",
       "sentence": "budget and contamination record; a public calibration score cannot directly",
       "cues": [
         "cannot"
@@ -66717,7 +66755,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.21eefdc5a5f8",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:420",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:441",
       "sentence": "contamination risk, weak transfer, and low residual value.",
       "cues": [
         "transfer"
@@ -66736,7 +66774,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.62485e0f53b3",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:424",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:445",
       "sentence": "Suite-wide saturation therefore cannot be computed as",
       "cues": [
         "cannot"
@@ -66755,7 +66793,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.db2090042797",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:438",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:459",
       "sentence": "\"the new architecture scored higher\" but \"mechanism `X` should improve",
       "cues": [
         "improve",
@@ -66775,7 +66813,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.bdf59aeb6e54",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:442",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:463",
       "sentence": "task distribution together cannot identify an architecture wall.",
       "cues": [
         "cannot"
@@ -66794,7 +66832,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.1d4709b7558a",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:466",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:487",
       "sentence": "To measure broader reasoning, use tasks that",
       "cues": [
         "measure"
@@ -66813,7 +66851,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.970545fe4752",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:467",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:488",
       "sentence": "vary the constraints or require deriving a state representation from",
       "cues": [
         "require"
@@ -66832,7 +66870,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.eebe7f902719",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:477",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:498",
       "sentence": "One benchmark cannot simultaneously be cheap enough for every training loop,",
       "cues": [
         "cannot"
@@ -66851,7 +66889,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.e1df225de581",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:499",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:520",
       "sentence": "the ledger so descendants cannot silently resurrect the same instrument.",
       "cues": [
         "cannot"
@@ -66870,7 +66908,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.28ef0a5bc785",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:550",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:571",
       "sentence": "evaluators, data custody, implementations, and organizations must reproduce a",
       "cues": [
         "must"
@@ -66889,7 +66927,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.063192b407c8",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:559",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:580",
       "sentence": "A source-reported number stays source-reported; a constant bonus stays constant; a proxy cannot be narrated as the target; and a fixture can preserve a regression without becoming empirical capability evidence.",
       "cues": [
         "cannot"
@@ -66908,7 +66946,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.8a63880de5b6",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:563",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:584",
       "sentence": "Renaming a suite, checkpoint, model family, or report cannot shed them without an explicit override record.",
       "cues": [
         "cannot"
@@ -66927,7 +66965,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.ed0f0cd2e96e",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:564",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:585",
       "sentence": "**Representation-capacity gate.** A metric is inadmissible when the evaluated architecture cannot express the target class.",
       "cues": [
         "cannot"
@@ -66946,7 +66984,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.e57a3477f09b",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:564",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:585",
       "sentence": "A repeated-token adaptor cannot be judged as a general sequence generator; a status-polling workload cannot establish cognitive throughput; a tone codec cannot establish ordinary speech recognition.",
       "cues": [
         "cannot"
@@ -66965,7 +67003,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.5a657248b574",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:565",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:586",
       "sentence": "Once the ceiling is crossed, another attempt requires a new intervention, transfer-distance change, or authorized override; favorable-number search is not evidence accumulation.",
       "cues": [
         "requires",
@@ -66985,7 +67023,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.b21724e89c16",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:566",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:587",
       "sentence": "If the runtime bypasses the trained component, an adaptor score cannot support the returned answer.",
       "cues": [
         "cannot"
@@ -67004,7 +67042,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.f82cac7c4638",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:588",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:609",
       "sentence": "The gate therefore rejects records that cannot name a target construct, representation-capacity basis, observation, evaluator, inherited floor, retry lineage, and causal output binding.",
       "cues": [
         "cannot"
@@ -67023,7 +67061,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.654c24f8d800",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:593",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:614",
       "sentence": "ReflexBench must cover eight task tracks: atomic exact operations,",
       "cues": [
         "must"
@@ -67042,7 +67080,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.9346ca15dbda",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:596",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:617",
       "sentence": "track should exercise unmarked automatic routing, forced-route commands,",
       "cues": [
         "should"
@@ -67061,7 +67099,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.5b50df570677",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:605",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:626",
       "sentence": "Independent route, outcome, and effect evaluators must retain disagreement and",
       "cues": [
         "must"
@@ -67080,7 +67118,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.31d38f806944",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:617",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:638",
       "sentence": "Primary measures remain plural: useful task outcome, qualified and fast-path",
       "cues": [
         "measures"
@@ -67099,7 +67137,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.a4c0286bfaa8",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:622",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:643",
       "sentence": "compilation transfer, latency, compute, energy, money, human and monitoring",
       "cues": [
         "transfer"
@@ -67118,7 +67156,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.ca0337cb4548",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:627",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:648",
       "sentence": "attempt must test; it promotes no routing, safety, efficiency, or compilation",
       "cues": [
         "must"
@@ -67137,7 +67175,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.7ac7d138cf16",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:632",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:653",
       "sentence": "M6 demonstrates why instrument failures and joint denominators belong in the",
       "cues": [
         "demonstrates"
@@ -67156,7 +67194,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.1dc05b85357b",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:652",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:673",
       "sentence": "claim disposition together; a green integrity check cannot promote an",
       "cues": [
         "cannot"
@@ -67175,7 +67213,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.7c13ed7778bd",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:655",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:676",
       "sentence": "Campaign 4 adds a third lesson: favorable sacrificial semantics cannot waive a",
       "cues": [
         "cannot"
@@ -67194,7 +67232,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.09b242735ad7",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:657",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:678",
       "sentence": "eligibility accuracy, 3/3 clean releases, perfect required-residual recall, and",
       "cues": [
         "required"
@@ -67213,7 +67251,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.65529bf7f9bc",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:660",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:681",
       "sentence": "The frozen gate required 5/6, so the heldout workload remained sealed.",
       "cues": [
         "required"
@@ -67232,7 +67270,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.5b40ee09da39",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:687",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:708",
       "sentence": "into general transfer, or authorize release.",
       "cues": [
         "transfer"
@@ -67251,7 +67289,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.93e236dc6bf8",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:693",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:714",
       "sentence": "capability-compilation campaign must test transactional software, controlled",
       "cues": [
         "must"
@@ -67270,7 +67308,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.c6cd58b576ac",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:696",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:717",
       "sentence": "It must ablate traces, learner-induced-state collection,",
       "cues": [
         "must"
@@ -67289,7 +67327,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.4fef1a37074e",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:700",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:721",
       "sentence": "The semantic-continuity campaign must be longitudinal.",
       "cues": [
         "must"
@@ -67308,7 +67346,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.dfc02e301280",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:702",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:723",
       "sentence": "models, policies, contexts, and world branches, then measures historical replay,",
       "cues": [
         "measures"
@@ -67327,7 +67365,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.a1777cd8cb17",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:712",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:733",
       "sentence": "test suite cannot promote a claim by itself.",
       "cues": [
         "cannot"
@@ -67346,7 +67384,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.f02dabe69563",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:744",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:765",
       "sentence": "expansion precision/recall, calibration, topology transfer, active and total",
       "cues": [
         "transfer"
@@ -67365,7 +67403,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.3c0b9f3482b6",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:752",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:773",
       "sentence": "generators and metrics cannot simply reward the relation ontology and minimum",
       "cues": [
         "cannot"
@@ -67384,7 +67422,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.a4d7139effc1",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:766",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:787",
       "sentence": "track qualifies the instrument; success on the natural track tests transfer.",
       "cues": [
         "transfer"
@@ -67403,7 +67441,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.64ff6528564c",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:785",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:806",
       "sentence": "failure denominators, and transfer can narrow the exact mechanism and regime.",
       "cues": [
         "transfer"
@@ -67422,7 +67460,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.f8893d6571bd",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:792",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:813",
       "sentence": "Kernel English cannot exit argument by showing that hand-written controlled",
       "cues": [
         "cannot"
@@ -67441,7 +67479,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.549838c93192",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:796",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:817",
       "sentence": "The corpus must include paraphrases and minimal",
       "cues": [
         "must"
@@ -67460,7 +67498,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.fd22b1046978",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:823",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:844",
       "sentence": "Measures include task quality, rare-name and exact-value fidelity,",
       "cues": [
         "measures"
@@ -67479,7 +67517,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.91bf83e44e3e",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:864",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:885",
       "sentence": "label or test reliability, transfer evidence, cost, last refresh, retirement",
       "cues": [
         "transfer"
@@ -67498,7 +67536,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.96be1a8d7e6b",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:872",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:893",
       "sentence": "The operational packet around those fields should also name the evidence class, benchmark ownership, public-calibration boundary, contamination surface, hidden/transfer status, fixture-vs-run distinction, exact claim that could move, exact claim that cannot move, and the reviewer or automation that made the promotion decision.",
       "cues": [
         "cannot",
@@ -67519,7 +67557,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.6f7dcd82a36b",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:872",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:893",
       "sentence": "If any of those are unknown, the packet can still be useful, but it cannot move a support state.",
       "cues": [
         "cannot"
@@ -67538,7 +67576,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.8b088c35dcf5",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:874",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:895",
       "sentence": "Prototype roadmap phases cannot use benchmark success as evidence without the run record.",
       "cues": [
         "cannot"
@@ -67557,7 +67595,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.b65c7c01fbc2",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:876",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:897",
       "sentence": "If a generated tool fails a preserved floor, it should be revised, quarantined, or retired.",
       "cues": [
         "should"
@@ -67576,7 +67614,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.c891db9ad159",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:902",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:923",
       "sentence": "A metric cannot be admitted when the architecture cannot express the target or the evaluated checkpoint cannot be bound to the output.",
       "cues": [
         "cannot"
@@ -67595,7 +67633,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.faaf9909a868",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:903",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:924",
       "sentence": "Equivalent retries cannot escape a lineage ceiling through renamed runs.",
       "cues": [
         "cannot"
@@ -67614,7 +67652,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.9c7e8f72dab5",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:905",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:926",
       "sentence": "Broader readiness, deployment safety, model quality, or ASI-progress claims require their own evidence.",
       "cues": [
         "require"
@@ -67633,7 +67671,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.dff6bb11f25f",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:907",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:928",
       "sentence": "Ratchets must preserve old baselines and failed attempts so benchmark progress cannot erase regression history.",
       "cues": [
         "cannot",
@@ -67653,7 +67691,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.51c3269f3558",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:911",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:932",
       "sentence": "The full invariant set also requires exact instrument scope; construct and",
       "cues": [
         "requires"
@@ -67672,7 +67710,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.2e34f40fcd75",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:920",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:941",
       "sentence": "proxy gap, failed transfer, retirement, and residual.",
       "cues": [
         "transfer"
@@ -67691,7 +67729,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.5fe9a1dd431e",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:938",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:959",
       "sentence": "The ratchet should preserve it as a regression floor or historical note while making clear that it no longer defines the frontier.",
       "cues": [
         "should"
@@ -67710,7 +67748,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.44c2e7acefd3",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:947",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:968",
       "sentence": "imported external results; unsupported transfer; hidden complete cost;",
       "cues": [
         "transfer"
@@ -67729,7 +67767,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.9d950581c64f",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:953",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:974",
       "sentence": "The repository fixture captures the fields a later benchmark must supply before it can affect support state, while making clear that no benchmark result is being reported here.",
       "cues": [
         "must"
@@ -67748,7 +67786,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.ce18c9d6aee4",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:957",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:978",
       "sentence": "Such a ledger would demonstrate support-state restraint while leaving empirical capability unclaimed.",
       "cues": [
         "demonstrate"
@@ -67767,7 +67805,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.3406287d391b",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:959",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:980",
       "sentence": "The toy ledger should include one intentionally contaminated case and one source-reported-only case.",
       "cues": [
         "should"
@@ -67786,7 +67824,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.a9996d1d0d39",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:963",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:984",
       "sentence": "Lean separately proves quantified ratchet-decision consequences; it no longer copies the consumer's counts and flags.",
       "cues": [
         "proves"
@@ -67805,7 +67843,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.cefd136cce59",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:999",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1020",
       "sentence": "The Lean surface proves arbitrary-run custody and stage coherence,",
       "cues": [
         "proves"
@@ -67824,7 +67862,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.226a564d4b77",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1001",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1022",
       "sentence": "and that aggregate pass counts cannot exactly classify modeled promotion",
       "cues": [
         "cannot"
@@ -67843,7 +67881,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.8b0a7b3b1d16",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1008",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1029",
       "sentence": "transfer, unlearning result, chapter-core transition, or SOTA result.",
       "cues": [
         "transfer"
@@ -67862,7 +67900,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.7fb7b271f07c",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1014",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1035",
       "sentence": "Success would never move a claim by itself; it would open a promotion review that compares baselines, residuals, negative results, holdouts, transfer checks, mutation checks, public-calibration limits, and the exact claim being considered.",
       "cues": [
         "transfer"
@@ -67881,7 +67919,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.8c4f70fe63bb",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1020",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1041",
       "sentence": "Anti-Goodhart controls for contamination, hidden-transfer failure, benchmark-answer exposure, proxy drift, metric gaming, and over-optimization for speed or presentation.",
       "cues": [
         "transfer"
@@ -67900,7 +67938,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.53bd0a94c3eb",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1025",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1046",
       "sentence": "The benchmark operating system remains a target architecture until ratchet records, contamination reviews, transfer checks, regression-preservation tests, and accepted evidence transitions show that benchmark movement changed the permitted claim boundary.",
       "cues": [
         "show",
@@ -67920,7 +67958,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.98a4d00d5118",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1030",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1051",
       "sentence": "temporal, hidden, paraphrase, mutation, transfer, contamination, privacy, and",
       "cues": [
         "transfer"
@@ -67939,7 +67977,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.5f6dea3c5d93",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1044",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1065",
       "sentence": "organizations reproduce the result; and transfer covers tasks, models,",
       "cues": [
         "transfer"
@@ -67958,7 +67996,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.9db3b61ea7f0",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1049",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1070",
       "sentence": "Until the required lanes pass and an exact",
       "cues": [
         "required"
@@ -67977,7 +68015,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.a62c2e5d3bed",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1050",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1071",
       "sentence": "transition is accepted, the core remains `argument`; score increases, green",
       "cues": [
         "increases"
@@ -67996,7 +68034,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.34757cadfbeb",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1057",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1078",
       "sentence": "records prevents successor bias, but neither record by itself establishes the",
       "cues": [
         "establishes",
@@ -68016,7 +68054,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.5ff6aee52261",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1063",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1084",
       "sentence": "The benchmark must also target the right object.",
       "cues": [
         "must"
@@ -68035,7 +68073,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.cf3dbc214498",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1065",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1086",
       "sentence": "coordinate recovery can improve while route selection or downstream task",
       "cues": [
         "improve"
@@ -68054,7 +68092,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.6756d6895c4d",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1074",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1095",
       "sentence": "are partitioned by semantic object and graph lineage to prevent structural",
       "cues": [
         "prevent"
@@ -68073,7 +68111,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.6ccd43ab8a15",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1075",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1096",
       "sentence": "A passing deterministic fallback cannot mask a failed learned path,",
       "cues": [
         "cannot"
@@ -68092,7 +68130,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.1eccdf9963f4",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1076",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1097",
       "sentence": "and a stable optimization trace cannot substitute for held-out improvement.",
       "cues": [
         "cannot"
@@ -68111,7 +68149,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.654f8fcc208b",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1103",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1124",
       "sentence": "Missing transfer or preserved evidence rejects without state change, suspected contamination remains quarantined across arbitrary suffixes, saturation routes to a regression floor, and a closed disposition is absorbing.",
       "cues": [
         "transfer"
@@ -68130,7 +68168,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.8c77d020e489",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1103",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1124",
       "sentence": "A same-pass-count witness with opposite admissibility proves that no classifier using only the modeled aggregate pass count can recover the exact decision.",
       "cues": [
         "proves"
@@ -68149,7 +68187,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.7b2711e60508",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1103",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1124",
       "sentence": "These formal targets do not prove benchmark validity, transfer quality, contamination detection, regression-suite quality, anti-Goodhart effectiveness, policy quality, steward release safety, or empirical capability gains.",
       "cues": [
         "prove",
@@ -68169,7 +68207,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.d49b9ced5bca",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1111",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1132",
       "sentence": "quality, safety, unlearning, deployment, reproduction, or transfer.",
       "cues": [
         "transfer"
@@ -68188,7 +68226,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.6dafd6541eae",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1112",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1133",
       "sentence": "future formal work must constrain real lifecycle and inheritance semantics,",
       "cues": [
         "must"
@@ -68207,7 +68245,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.29bc21c6802b",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1160",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1181",
       "sentence": "Those failures prevent a semantic or model conclusion even though exact-object and byte-count submetrics were informative.",
       "cues": [
         "prevent"
@@ -68226,7 +68264,7 @@
     {
       "candidate_id": "benchmark-ratchets-and-anti-goodhart-evidence.prose.2df74bafcda7",
       "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
-      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1224",
+      "source": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd:1245",
       "sentence": "The durable rule is that benchmarks should improve memory, not erase it.",
       "cues": [
         "improve",
