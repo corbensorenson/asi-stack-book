@@ -98,5 +98,35 @@
     "comparison": "Depths one through eight on MATH-500 and GSM8K",
     "quantity": "Four loops reached 69.40% on MATH-500; two reached 89.99% on GSM8K",
     "scope": "Accuracy of one checkpoint. Time per correct answer on these workloads remains unmeasured."
+  },
+  {
+    "chapter": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+    "anchor": "theseus-recurrent-replacement",
+    "source": "ext_network_of_theseus_2025",
+    "locator": "Table 2",
+    "url": "https://arxiv.org/html/2512.04198v2#S5.T2",
+    "comparison": "GPT-2 to recurrent target with progressive versus joint CKA",
+    "quantity": "50.58 versus 57.69 perplexity",
+    "scope": "128-token WikiText-103"
+  },
+  {
+    "chapter": "compact-generative-systems-and-residual-honesty",
+    "anchor": "theseus-distillation",
+    "source": "ext_network_of_theseus_2025",
+    "locator": "Table 9",
+    "url": "https://arxiv.org/html/2512.04198v2#A9.T9",
+    "comparison": "Trained-guide adapter versus progressive alignment and logit distillation",
+    "quantity": "45.18 versus 48.60 and 58.19 perplexity",
+    "scope": "Table 9 language comparison"
+  },
+  {
+    "chapter": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+    "anchor": "theseus-recurrent-replacement",
+    "source": "ext_network_of_theseus_2025",
+    "locator": "Table 10",
+    "url": "https://arxiv.org/html/2512.04198v2#A10.T10",
+    "comparison": "Image-service exercise: DINOv2 versus Patch-MLP",
+    "quantity": "1.03 versus 0.87 ms per image",
+    "scope": "RTX 3090, ten single-image forward passes"
   }
 ]

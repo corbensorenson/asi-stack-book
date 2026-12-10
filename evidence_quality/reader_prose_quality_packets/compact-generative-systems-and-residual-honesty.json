@@ -2,7 +2,7 @@
   "schema_version": "asi_stack.p7_1c_reader_prose_quality_packet.v1",
   "chapter_id": "compact-generative-systems-and-residual-honesty",
   "chapter_file": "chapters/compact-generative-systems-and-residual-honesty.qmd",
-  "chapter_sha256": "917198a3173e0784abdeaf6badd537b4e86dded8a437c2fd43d9e1272b8e43d4",
+  "chapter_sha256": "cd7ef7d416215eb03ae696dce8b03c026277fb6802d77242e2691a94a5cfc788",
   "chapter_role": "speculative-research",
   "reader_spine_unit": "unit-20-resource-and-recovery-economics",
   "review_state": "digest_bound_editorial_pass",
@@ -17,8 +17,18 @@
   },
   "worked_trace": {
     "heading": "Worked negative result: when the compact core made the packet larger",
-    "state_labels": ["prospective_falsifier", "confirmatory_result", "broad_claim_refuted", "competence_audit", "bounded_residual"],
-    "source_or_fixture_refs": ["docs/p4_kerc_runtime_campaign.md", "experiments/p4_kerc_runtime/results/confirmatory_result.json", "docs/negative_result_rehabilitation.md"],
+    "state_labels": [
+      "prospective_falsifier",
+      "confirmatory_result",
+      "broad_claim_refuted",
+      "competence_audit",
+      "bounded_residual"
+    ],
+    "source_or_fixture_refs": [
+      "docs/p4_kerc_runtime_campaign.md",
+      "experiments/p4_kerc_runtime/results/confirmatory_result.json",
+      "docs/negative_result_rehabilitation.md"
+    ],
     "maximum_inference": "The frozen deterministic KERC proxy failed its broad matched total-system efficiency claim and was implementation-inadequate; other KERC implementations and the wider compact-generative architecture remain untested."
   },
   "counterexample_or_simpler_baseline": "A naive response would hide the failure or declare the whole idea dead. Residual honesty retains the 714.0-versus-73.25 observation, refutes the frozen claim, and limits the causal conclusion to an inadequate implementation.",
@@ -29,7 +39,12 @@
     "support_state": "argument",
     "anchor": "compact representation should be admitted only"
   },
-  "claim_atom_and_source_links": ["compact-generative-systems-and-residual-honesty.core", "kernel_english_residual_compiler", "bbvca_v9", "ext_mdl_tutorial_2004"],
+  "claim_atom_and_source_links": [
+    "compact-generative-systems-and-residual-honesty.core",
+    "kernel_english_residual_compiler",
+    "bbvca_v9",
+    "ext_mdl_tutorial_2004"
+  ],
   "caveat_consolidation": {
     "local_caveat": "The scene distinguishes the frozen broad-claim refutation from the later finding that the tested implementation was inadequate.",
     "consolidated_disposition": "Separate codec, semantic utility, verifier independence, fallback, energy, corpus, language, and transfer limitations remain in the campaign and evidence-reconciliation surfaces.",

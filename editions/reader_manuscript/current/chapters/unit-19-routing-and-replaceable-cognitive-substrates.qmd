@@ -395,41 +395,16 @@ learning is a separate claim from fast inference.
 
 ## Architecture Tournaments Need Full Costs
 
-Candidate substrates should compete on frozen workloads and complete
-contracts. Measures include accepted useful outcomes, selective risk,
-calibration, latency distribution, throughput, memory, energy, data and
-training cost, context acquisition, verification, migration, recovery,
-maintenance, human work, and hardware utilization.
+Freeze the workloads, exclusions, interventions, metrics and stop rules. Give each deployable baseline the same tuning budget and access to tools, caches and batching. Count failed candidates. Price retrieval, verification, fallback, host work and human cleanup alongside latency, memory and energy.
 
-The baseline is the best competently tuned deployable system, not a naive
-Transformer. It can use retrieval, caching, quantization, tools, batching,
-specialists, and ordinary engineering. New architectures receive comparable
-tuning and rescue budgets without unlimited iteration.
-
-Hidden assistance must be counted. A tiny core with a large search service and
-human cleanup is not automatically efficient. A fast generated answer that
-requires expensive verification may lose at the system level. Device-level
-energy does not establish end-to-end efficiency after conversion, memory,
-control, and host work.
-
-Selection should be prospective. Freeze tasks, metrics, exclusions,
-interventions, and stop rules before seeing candidate outcomes. Keep failed
-architectures in the denominator.
-
-In a maze with a single path from start to finish, the CRAM specialist
-starts by marking every open square. It uses costs learned from solved
-mazes to erase dead ends one square at a time. On a harder maze with
-loops, a version that estimates distance to the goal stopped with six
-extra squares still marked at a dead end. The same error occurred in
-all three runs. A separate path check would catch the extra branch before
-the router passed the answer on. A fair comparison would include an
-ordinary maze solver that already knows the rules and count the cost of
-checking or repairing each answer. For a service promising a valid shortest
-path in a unit-cost maze, keep breadth-first search as the default. Reopen
-the choice when the specialist delivers more verified paths before the same
-deadline, including its failed attempts and fallback. A fast fit on solved
-boards does not settle that deployment decision.
+On a maze with one path, CRAM learns to erase dead ends. On a harder maze with loops, it left six extra squares in all three runs. A path checker catches that branch. Keep breadth-first search for a service promising shortest paths on unit-cost mazes until the specialist delivers more verified paths before the same deadline, including repair and fallback.
 [Technical case](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#cram-learned-constraint-search)
+
+### Would either image model qualify? {#theseus-image-service}
+
+Your image service requires **at least 78% ImageNet top-1 accuracy** and **at most 0.90 ms mean forward time per image on an RTX 3090**. The DINOv2 guide reaches 81.03% at 1.03 ms. Its converted Patch-MLP reaches 72.56% with CKA alignment (73.02% with neighborhood matching). The authors time the Patch-MLP at 0.87 ms. Which would you deploy?
+
+**Neither qualifies.** The guide misses the time limit. Even the higher-scoring converted target misses the accuracy floor. The timing table reports ten single-image forward passes per device and gives one timing for the target architecture. A queued service with a p95 deadline needs a different measurement. [Accuracy, Table 1](https://arxiv.org/html/2512.04198v2#S5.T1) · [Latency, Table 10](https://arxiv.org/html/2512.04198v2#A10.T10) · [Technical example](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#theseus-recurrent-replacement)
 
 ## Adoption Binds Authority and Recovery {#adoption-is-a-reversible-governance-transaction}
 

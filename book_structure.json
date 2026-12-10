@@ -17146,7 +17146,8 @@
             "ext_smelt_2026",
             "ext_no_free_loop_2026",
             "ext_dory_loop_budget_2026",
-            "ext_huginn_2025"
+            "ext_huginn_2025",
+            "ext_network_of_theseus_2025"
           ],
           "source_queue": {
             "primary": [
@@ -17217,7 +17218,8 @@
               "ext_smelt_2026",
               "ext_no_free_loop_2026",
               "ext_dory_loop_budget_2026",
-              "ext_huginn_2025"
+              "ext_huginn_2025",
+              "ext_network_of_theseus_2025"
             ],
             "variants": [],
             "connector_or_recovery": [],
@@ -17872,6 +17874,17 @@
               ],
               "passage_review_state": "reviewed",
               "passage_review_note": "The authors trained a 3.5B checkpoint on 800B tokens and evaluated multiple inference depths."
+            },
+            {
+              "source_id": "ext_network_of_theseus_2025",
+              "mapped_support": "Progressive conversion lets previously replaced modules adjust together while matching intermediate guide representations.",
+              "limits": "Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs.",
+              "passage_refs": [
+                "sources/source_notes/ext_network_of_theseus_2025.md",
+                "https://arxiv.org/html/2512.04198v2#S5.T2"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Same recurrent target, different training schedules."
             }
           ],
           "mechanism": [
@@ -20358,7 +20371,8 @@
             "qcsa_whitepaper",
             "kernel_english_residual_compiler",
             "precision_contract",
-            "orcp_moecot"
+            "orcp_moecot",
+            "ext_network_of_theseus_2025"
           ],
           "source_queue": {
             "primary": [
@@ -20381,7 +20395,8 @@
               "coilra_multicoil_rope",
               "kernel_english_residual_compiler",
               "precision_contract",
-              "orcp_moecot"
+              "orcp_moecot",
+              "ext_network_of_theseus_2025"
             ],
             "variants": [],
             "connector_or_recovery": [],
@@ -20918,6 +20933,17 @@
                 "source-note:sources/source_notes/ext_raptor_2024.md:thesis-and-chapter-use"
               ],
               "passage_review_note": "Reviewed the public source note for RAPTOR as a recursive clustering, summarization, and tree-retrieval comparator. Reported external gains remain source-reported; the mapping adds no local implementation, fidelity, utility, or compression evidence."
+            },
+            {
+              "source_id": "ext_network_of_theseus_2025",
+              "mapped_support": "On WikiText-103 a trained-guide linear hidden-state adapter beat both progressive alignment and output-logit distillation in Table 9.",
+              "limits": "Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs.",
+              "passage_refs": [
+                "sources/source_notes/ext_network_of_theseus_2025.md",
+                "https://arxiv.org/html/2512.04198v2#A9.T9"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "The adapter and progressive alignment trade places across language and vision."
             }
           ],
           "draft_maturity": "v0.3 claim-proof program",

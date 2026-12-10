@@ -819,6 +819,23 @@ may be the simpler total system on a broad task distribution if it avoids fragil
 translation and routing machinery. The book should prefer the smallest complete
 system on the measured frontier, not the smallest object in the diagram.
 
+## Can a recurrent replacement learn what attention was doing? {#theseus-recurrent-replacement}
+
+Suppose the recurrent version of a language model performs poorly after direct training. Should the architecture leave the tournament? In *Network of Theseus*, two Elman recurrent layers take over the work of each GPT-2 attention block. A frozen guide and the target process the same examples. At each stage, the new block **and the blocks already replaced** learn together. Centered kernel alignment (CKA) compares relationships between examples in the two sets of activations. The authors also test a neighborhood-matching objective (D-MNN). After conversion the whole target trains on the task. [Method and replacement schedules](https://arxiv.org/html/2512.04198v2#S3)
+
+| Training choice for the recurrent target | WikiText-103 test perplexity ↓ |
+|---|---:|
+| Direct task training | 119.44 |
+| Replace sequentially and freeze earlier replacements, CKA | 121.36 |
+| Align all replacements jointly in one stage, CKA | 57.69 |
+| Replace progressively and revisit earlier replacements, CKA | 50.58 |
+| Same progressive schedule, D-MNN | 47.44 |
+| Original GPT-2 guide, for reference | 37.50 |
+
+Keep the recurrent candidate for another comparison. The choice of training schedule changed the verdict on the same target. The guide still has the lowest perplexity. The authors report five seeds after tuning and describe the optimization budgets as matched. WikiText-103 used 128-token sequences. A service that needs exact recall across long documents still needs a length sweep, memory measurements and decode timing on its own hardware. A cheaper training control also deserves a turn: the linear hidden-state adapter wins the paper’s separate language comparison. [Tables 1–2](https://arxiv.org/html/2512.04198v2#S5.T1) · [Adapter comparison](compact-generative-systems-and-residual-honesty.qmd#theseus-distillation)
+
+A randomly initialized guide can help distinguish the contribution of learned teacher behavior from the contribution of the architecture and training procedure. On ImageNet, the MLP trained directly reached 40.01% top-1. Progressive CKA alignment reached 60.85% with a random ResNet-18 guide and 62.12% with a trained guide. All targets still received task training. Run that control before attributing the whole gain to transferred knowledge. [Table 3](https://arxiv.org/html/2512.04198v2#S5.T3) · [Reader exercise](https://corbensorenson.github.io/asi-stack-book/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#theseus-image-service)
+
 ## Which layers earn a second pass? {#shared-depth-choices}
 
 A device can hold three learned blocks and afford six block applications before it emits a token. Consecutive reuse runs A A B B C C. Cyclic reuse runs A B C A B C. Reversing the second traversal gives A B C C B A. The same matrices see different intermediate states in each design. A fourth choice gives the input and output distinct layers and repeats only the middle. [Takase and Kiyono’s translation comparison](https://aclanthology.org/2023.sustainlp-1.5/) isolates traversal order. [Huginn](https://arxiv.org/abs/2502.05171) uses the middle-core design for language modeling.
@@ -1412,6 +1429,7 @@ These rows keep Replaceable Cognitive Substrates: Beyond Transformer Monoculture
 | `ext_no_free_loop_2026` | Passage-reviewed comparator: There Is No Free Loop: When Does Looping a Trained Model Pay for Its Inference Compute?. Retrofit a pretrained decoder and compare with keeping it untied and with alternative uses of the same inference budget. | Scale, tuning protocol and benchmark selection bound the result. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_dory_loop_budget_2026` | Passage-reviewed comparator: Dory1.0-4B: A Looped Normalized-GPT. A normalized transformer reuses its middle block at different inference depths and retains the last loop’s decoding cache. | The base accuracy table gives no workload-specific latency or cost per accepted answer. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_huginn_2025` | Passage-reviewed comparator: Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach. A recurrent core between input and output layers spends compute before producing the next token. | Extra latent depth benefits selected tasks and costs another core execution. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_network_of_theseus_2025` | Passage-reviewed comparator: Network of Theseus (like the ship). Progressive conversion lets previously replaced modules adjust together while matching intermediate guide representations. | Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Non-silicon and non-digital substrate families

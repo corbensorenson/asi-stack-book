@@ -1,0 +1,49 @@
+{
+  "backlog_id": "network-of-theseus-2026-12-09",
+  "triage_state": "integrated",
+  "source_or_gap": "Subramaniam et al. supply a cross-architecture conversion and hidden-state adapter comparison.",
+  "access_state": "source_note_available",
+  "source_storage_policy": "repo_public_note_only",
+  "public_safety_state": "public_safe",
+  "assigned_chapters": [
+    "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+    "compact-generative-systems-and-residual-honesty"
+  ],
+  "chapter_action_policy": "Integrate two technical passages and one reader exercise.",
+  "chapter_decision_refs": [
+    "new_paper_triage_scenarios/network_of_theseus_2026_12_09.json",
+    "sources/source_notes/ext_network_of_theseus_2025.md"
+  ],
+  "deduplication_state": "overlaps_existing_chapter",
+  "merge_or_split_policy": "Use existing substrate and compression chapters.",
+  "boundary_decision_rationale": "Both decisions already have owners.",
+  "source_note_state": "available",
+  "claim_mapping_state": "complete",
+  "passage_review_state": "partial",
+  "external_literature_need": [],
+  "proof_or_test_backlog": [
+    "Test quality, memory and latency on the intended workload before adopting a replacement."
+  ],
+  "evidence_transition_precondition": [
+    "Any book claim-state movement requires a separate accepted transition with appropriate evidence and authority."
+  ],
+  "required_before_drafting": [
+    "Review v2 Tables 1–3, 9 and 10 and the sequence and timing protocols."
+  ],
+  "insertion_decision": "update_existing_chapter",
+  "source_refs": [
+    "ext_network_of_theseus_2025",
+    "https://arxiv.org/abs/2512.04198v2"
+  ],
+  "support_state_effect": "none",
+  "promotion_blockers": [
+    "External report only."
+  ],
+  "residuals": [
+    "128-token language evaluation and single-image mean latency."
+  ],
+  "next_action": "Maintain the table locators against the cited revision.",
+  "non_claims": [
+    "No local benchmark or qualification result."
+  ]
+}

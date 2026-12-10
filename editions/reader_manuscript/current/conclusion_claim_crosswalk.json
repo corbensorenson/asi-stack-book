@@ -4,14 +4,14 @@
   "state": "canonical_current_editorial_crosswalk",
   "source_graph": "book_structure.json",
   "source_outline": "docs/human_reader_26_unit_outline.md",
-  "book_structure_sha256": "bba50e9555d463de76c0f1655362a7e0505e2a53bbda9ab7f7f80f4d89169d11",
+  "book_structure_sha256": "7e920d6e91a34fd62581ea9f9a913271d7ebcf9c719364f3422b6f6f3615e7dc",
   "outline_sha256": "5aadf317460d352d4b6fdbc0f05463cabd4b3ac8a51e268cfefeea630680b8ca",
   "assignment_rule": "Every canonical technical owner routes to exactly one Human Reader unit while retaining its own claim, source, proof, test, artifact-reference, publication, support, and URL identity.",
   "unit_count": 26,
   "owner_route_count": 89,
   "edge_counts": {
     "claim": 89,
-    "source": 1491,
+    "source": 1493,
     "proof": 344,
     "test": 666,
     "tracked_artifact_reference": 260,
@@ -7422,7 +7422,7 @@
       "order": 19,
       "title": "Routing and Replaceable Cognitive Substrates",
       "human_reader_source_file": "chapters/unit-19-routing-and-replaceable-cognitive-substrates.qmd",
-      "human_reader_source_sha256": "b5855a3468ca09b51d8e97377669dcc68985b83b87034cfa3bb3b69d492d313c",
+      "human_reader_source_sha256": "a9e80ed16d8249e2a2ea35441e851318d951aa9e31dc5897970d9743f1bab14d",
       "public_path": "reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html",
       "central_question": "How should a stack choose among general models, specialists, recurrence, cyclic memory, search, tools, and future substrates?",
       "conclusion_change": "Matched natural tasks showing no accepted-useful-output advantage after routing, migration, verification, and maintenance costs would favor a simpler substrate strategy.",
@@ -7608,7 +7608,7 @@
           "chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
           "title": "Replaceable Cognitive Substrates: Beyond Transformer Monoculture",
           "technical_source_file": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
-          "technical_source_sha256": "e9032e9bbacc70f20d0366e4dae9a7da9cb49b47f0240c14e1c828dc7f4b62f6",
+          "technical_source_sha256": "25673b0880cc8215f551a0d3c178be2ac66e39d731c907fa2819162f60357d22",
           "live_technical_path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture.core",
@@ -7688,7 +7688,8 @@
             "ext_smelt_2026",
             "ext_no_free_loop_2026",
             "ext_dory_loop_budget_2026",
-            "ext_huginn_2025"
+            "ext_huginn_2025",
+            "ext_network_of_theseus_2025"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -7763,7 +7764,8 @@
             "sources/source_notes/ext_smelt_2026.md",
             "sources/source_notes/ext_no_free_loop_2026.md",
             "sources/source_notes/ext_dory_loop_budget_2026.md",
-            "sources/source_notes/ext_huginn_2025.md"
+            "sources/source_notes/ext_huginn_2025.md",
+            "sources/source_notes/ext_network_of_theseus_2025.md"
           ],
           "proof_edges": [
             {
@@ -7802,7 +7804,7 @@
           "artifact_refs": [
             {
               "path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
-              "sha256": "e9032e9bbacc70f20d0366e4dae9a7da9cb49b47f0240c14e1c828dc7f4b62f6"
+              "sha256": "25673b0880cc8215f551a0d3c178be2ac66e39d731c907fa2819162f60357d22"
             },
             {
               "path": "lean/AsiStackProofs/ReplaceableCognitiveSubstrates.lean",
@@ -10056,7 +10058,7 @@
           "chapter_id": "compact-generative-systems-and-residual-honesty",
           "title": "Compact Generative Systems: Generate, Verify, Repair, and Residual Honesty",
           "technical_source_file": "chapters/compact-generative-systems-and-residual-honesty.qmd",
-          "technical_source_sha256": "917198a3173e0784abdeaf6badd537b4e86dded8a437c2fd43d9e1272b8e43d4",
+          "technical_source_sha256": "cd7ef7d416215eb03ae696dce8b03c026277fb6802d77242e2691a94a5cfc788",
           "live_technical_path": "chapters/compact-generative-systems-and-residual-honesty.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "compact-generative-systems-and-residual-honesty.core",
@@ -10084,7 +10086,8 @@
             "qcsa_whitepaper",
             "kernel_english_residual_compiler",
             "precision_contract",
-            "orcp_moecot"
+            "orcp_moecot",
+            "ext_network_of_theseus_2025"
           ],
           "source_note_refs": [
             "sources/source_notes/cgs.md",
@@ -10107,7 +10110,8 @@
             "sources/source_notes/qcsa_whitepaper.md",
             "sources/source_notes/kernel_english_residual_compiler.md",
             "sources/source_notes/precision_contract.md",
-            "sources/source_notes/orcp_moecot.md"
+            "sources/source_notes/orcp_moecot.md",
+            "sources/source_notes/ext_network_of_theseus_2025.md"
           ],
           "proof_edges": [
             {
@@ -10297,7 +10301,7 @@
           "artifact_refs": [
             {
               "path": "chapters/compact-generative-systems-and-residual-honesty.qmd",
-              "sha256": "917198a3173e0784abdeaf6badd537b4e86dded8a437c2fd43d9e1272b8e43d4"
+              "sha256": "cd7ef7d416215eb03ae696dce8b03c026277fb6802d77242e2691a94a5cfc788"
             },
             {
               "path": "scripts/validate_circle_seed_rule_receipt_slice.py",

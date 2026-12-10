@@ -10886,5 +10886,22 @@
     "citation_label": "Kolokolov (2026), Loop-Count Schedules in Looped Transformers: An Empirical Study",
     "source_crosswalk_review_state": "reviewed",
     "passage_review_limits": "The November preprint studies a 46M–110M ladder on 2B tokens."
+  },
+  {
+    "id": "ext_network_of_theseus_2025",
+    "title": "Network of Theseus (like the ship)",
+    "priority": "external_literature",
+    "layer": "cross_architecture_transfer",
+    "chapter_targets": [
+      "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "compact-generative-systems-and-residual-honesty"
+    ],
+    "url": "https://arxiv.org/abs/2512.04198v2",
+    "notes": "Progressive conversion lets previously replaced modules adjust together while matching intermediate guide representations.",
+    "source_type": "preprint",
+    "published": "2025-12-03",
+    "citation_label": "Subramaniam et al. (2025, revised 2026), Network of Theseus (like the ship)",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs."
   }
 ]

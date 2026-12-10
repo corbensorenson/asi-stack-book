@@ -1,0 +1,62 @@
+{
+  "scenario_id": "network-of-theseus-2026-12-09",
+  "scenario_scope": "Review of arXiv:2512.04198v2 across architecture conversion and teacher-signal selection.",
+  "case_validity_state": "reviewed",
+  "cases": [
+    {
+      "case_id": "theseus-replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Compare recurrent replacement schedules before eliminating an architecture.",
+      "required_before_drafting": [
+        "Inspect v2 tables and appendix controls."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "No local reproduction or long-context evaluation."
+      ],
+      "non_claims": [
+        "Existing claim support is unchanged."
+      ]
+    },
+    {
+      "case_id": "theseus-compact-generative-systems-and-residual-honesty",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "compact-generative-systems-and-residual-honesty",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Compare linear hidden-state matching with progressive alignment and logits.",
+      "required_before_drafting": [
+        "Inspect v2 tables and appendix controls."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "No local reproduction or long-context evaluation."
+      ],
+      "non_claims": [
+        "Existing claim support is unchanged."
+      ]
+    }
+  ],
+  "validation_boundary": "Editorial routing of external evidence.",
+  "support_state_effect": "record_shape_only",
+  "non_claims": [
+    "The paper supplies external benchmarks. Product qualification requires a separate decision."
+  ]
+}

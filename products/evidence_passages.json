@@ -926,5 +926,66 @@
         "target": "chapter:coil-attention-cyclic-memory-and-recurrence-contracts"
       }
     ]
+  },
+  {
+    "id": "theseus-recurrent-replacement",
+    "title": "Can a recurrent replacement learn what attention was doing?",
+    "url": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#theseus-recurrent-replacement",
+    "aliases": [
+      "Network of Theseus",
+      "architecture conversion",
+      "progressive replacement",
+      "GPT-2 to RNN",
+      "representational alignment"
+    ],
+    "summary": "WikiText-103 perplexity for the recurrent target was 119.44 with direct training, 50.58 with progressive CKA and 47.44 with D-MNN. The guide reached 37.50.",
+    "limit": "128-token sequences. Long-context recall and decode latency need separate measurements.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_network_of_theseus_2025"
+      }
+    ]
+  },
+  {
+    "id": "theseus-distillation",
+    "title": "Which teacher signal should train the replacement?",
+    "url": "chapters/compact-generative-systems-and-residual-honesty.html#theseus-distillation",
+    "aliases": [
+      "Network of Theseus adapter",
+      "hidden-state alignment",
+      "logit distillation",
+      "Table 9"
+    ],
+    "summary": "On WikiText-103 a trained-guide linear hidden-state adapter beat both progressive alignment and output-logit distillation in Table 9. Perplexities were 45.18, 48.60 and 58.19 respectively.",
+    "limit": "Trained guide, appendix protocol. Compare accuracy separately on vision tasks.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_network_of_theseus_2025"
+      }
+    ]
+  },
+  {
+    "id": "theseus-image-service",
+    "title": "Would either image model qualify?",
+    "url": "reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#theseus-image-service",
+    "aliases": [
+      "Network of Theseus latency",
+      "Patch-MLP",
+      "RTX 3090 image service",
+      "DINOv2 conversion"
+    ],
+    "summary": "Neither candidate qualifies at 78% top-1 and at most 0.90 ms. The guide misses latency and the converted target misses accuracy.",
+    "limit": "Hypothetical service limits. Latency is a ten-run single-image forward mean.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_network_of_theseus_2025"
+      }
+    ]
   }
 ]

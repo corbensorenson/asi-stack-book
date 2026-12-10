@@ -9,7 +9,7 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 - `cached_existing`: 40
 - `connector_readable`: 7
 - `source_note_available_public_project`: 32
-- `source_note_available_uncached`: 545
+- `source_note_available_uncached`: 546
 
 ## Records
 
@@ -639,3 +639,4 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 | `ext_mixture_of_recursions_2025` | Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_huginn_2025` | Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_loop_schedule_2026` | Loop-Count Schedules in Looped Transformers: An Empirical Study | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_network_of_theseus_2025` | Network of Theseus (like the ship) | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
