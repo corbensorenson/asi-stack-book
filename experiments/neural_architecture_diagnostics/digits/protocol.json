@@ -1,0 +1,10 @@
+{
+  "decision": "Choose a training signal for one small MLP target given a convolutional guide.",
+  "dataset": "scikit-learn load_digits 8x8 handwritten-digit images. Freeze five seeds; use the same stratified 70/15/15 split for all runs.",
+  "split_seed": 7408,
+  "seeds": [17, 29, 43, 59, 71],
+  "training": {"epochs": 25, "batch": 64, "learning_rate": 0.003, "weight": 0.5, "temperature": 2.0},
+  "arms": ["direct label supervision", "trained-guide logit distillation", "trained-guide hidden-state alignment", "random-guide hidden-state alignment"],
+  "controls": "Use identical student initialization and minibatches for all arms within a seed. All students see the hard labels. Evaluate the single fixed final checkpoint without threshold or checkpoint selection. Include the guide, one ordinary linear baseline and per-class error counts. Report the one held-out split and paired per-seed effects.",
+  "limits": "This is a small image-classification diagnostic. Standard split by image, not by handwriting author. It compares training signals at fixed deployment architecture. It does not implement progressive replacement or test transfer to language models."
+}
