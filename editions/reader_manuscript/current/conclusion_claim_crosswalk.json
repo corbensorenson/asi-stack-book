@@ -4,14 +4,14 @@
   "state": "canonical_current_editorial_crosswalk",
   "source_graph": "book_structure.json",
   "source_outline": "docs/human_reader_26_unit_outline.md",
-  "book_structure_sha256": "7e920d6e91a34fd62581ea9f9a913271d7ebcf9c719364f3422b6f6f3615e7dc",
+  "book_structure_sha256": "2832cca8ab16994644181e77a5f67639a4f6a23fc6cb444b8b13d87f2b192b32",
   "outline_sha256": "5aadf317460d352d4b6fdbc0f05463cabd4b3ac8a51e268cfefeea630680b8ca",
   "assignment_rule": "Every canonical technical owner routes to exactly one Human Reader unit while retaining its own claim, source, proof, test, artifact-reference, publication, support, and URL identity.",
   "unit_count": 26,
   "owner_route_count": 89,
   "edge_counts": {
     "claim": 89,
-    "source": 1493,
+    "source": 1528,
     "proof": 344,
     "test": 666,
     "tracked_artifact_reference": 260,
@@ -4572,7 +4572,7 @@
           "chapter_id": "virtual-context-abi",
           "title": "The Virtual Context ABI: Typed Pages, Cells, and Certificates",
           "technical_source_file": "chapters/virtual-context-abi.qmd",
-          "technical_source_sha256": "39b131a281a382fd1f6020857e1925276bcbdeefff4961987ba911022ed26eb8",
+          "technical_source_sha256": "1b1de409693a00223da8f708d2602db1fb4431142d97f0057e17855f87873235",
           "live_technical_path": "chapters/virtual-context-abi.html",
           "human_reader_unit_id": "unit-14",
           "core_claim_id": "virtual-context-abi.core",
@@ -4818,7 +4818,7 @@
           "artifact_refs": [
             {
               "path": "chapters/virtual-context-abi.qmd",
-              "sha256": "39b131a281a382fd1f6020857e1925276bcbdeefff4961987ba911022ed26eb8"
+              "sha256": "1b1de409693a00223da8f708d2602db1fb4431142d97f0057e17855f87873235"
             },
             {
               "path": "lean/AsiStackProofs/VirtualContextABI.lean",
@@ -7422,7 +7422,7 @@
       "order": 19,
       "title": "Routing and Replaceable Cognitive Substrates",
       "human_reader_source_file": "chapters/unit-19-routing-and-replaceable-cognitive-substrates.qmd",
-      "human_reader_source_sha256": "a9e80ed16d8249e2a2ea35441e851318d951aa9e31dc5897970d9743f1bab14d",
+      "human_reader_source_sha256": "5c3509364c0064dbb69bd1698a9fe0290cef845902524f3fbc0d74fdf40f0e8a",
       "public_path": "reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html",
       "central_question": "How should a stack choose among general models, specialists, recurrence, cyclic memory, search, tools, and future substrates?",
       "conclusion_change": "Matched natural tasks showing no accepted-useful-output advantage after routing, migration, verification, and maintenance costs would favor a simpler substrate strategy.",
@@ -7433,7 +7433,7 @@
           "chapter_id": "routing-heads-and-specialist-cores",
           "title": "Routing Heads and Specialist Cores",
           "technical_source_file": "chapters/routing-heads-and-specialist-cores.qmd",
-          "technical_source_sha256": "b4596d37b811ae5e89f4c17d4cd9128aad44274630c5835a8c7fbe793c67fc5c",
+          "technical_source_sha256": "02b940883e8a56764daea86a0800b2b365942937acb76489b916b2a15815b41f",
           "live_technical_path": "chapters/routing-heads-and-specialist-cores.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "routing-heads-and-specialist-cores.core",
@@ -7467,7 +7467,16 @@
             "spider_synapse",
             "coilmoecot",
             "ext_dynamic_llm_routers_2026",
-            "ext_learning_to_defer_2020"
+            "ext_learning_to_defer_2020",
+            "ext_jev_typesafe_2026",
+            "ext_jev_benchmark_2026",
+            "ext_jev_one_pass_2026",
+            "ext_decision_model_teacher_2026",
+            "ext_deficient_support_2020",
+            "ext_barp_2025",
+            "ext_tabular_context_2026",
+            "ext_tabiclv2_2026",
+            "ext_tabarena_2025"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -7496,7 +7505,16 @@
             "sources/source_notes/spider_synapse.md",
             "sources/source_notes/coilmoecot.md",
             "sources/source_notes/ext_dynamic_llm_routers_2026.md",
-            "sources/source_notes/ext_learning_to_defer_2020.md"
+            "sources/source_notes/ext_learning_to_defer_2020.md",
+            "sources/source_notes/ext_jev_typesafe_2026.md",
+            "sources/source_notes/ext_jev_benchmark_2026.md",
+            "sources/source_notes/ext_jev_one_pass_2026.md",
+            "sources/source_notes/ext_decision_model_teacher_2026.md",
+            "sources/source_notes/ext_deficient_support_2020.md",
+            "sources/source_notes/ext_barp_2025.md",
+            "sources/source_notes/ext_tabular_context_2026.md",
+            "sources/source_notes/ext_tabiclv2_2026.md",
+            "sources/source_notes/ext_tabarena_2025.md"
           ],
           "proof_edges": [
             {
@@ -7586,7 +7604,7 @@
           "artifact_refs": [
             {
               "path": "chapters/routing-heads-and-specialist-cores.qmd",
-              "sha256": "b4596d37b811ae5e89f4c17d4cd9128aad44274630c5835a8c7fbe793c67fc5c"
+              "sha256": "02b940883e8a56764daea86a0800b2b365942937acb76489b916b2a15815b41f"
             },
             {
               "path": "evidence_transitions/v1_x_measured/routing_decision_lease_no_change.json",
@@ -8151,7 +8169,7 @@
       "order": 20,
       "title": "Governed Training and Learning-Compute Topology",
       "human_reader_source_file": "chapters/unit-20-governed-training-and-learning-compute-topology.qmd",
-      "human_reader_source_sha256": "37182439563a1cfc8ab57faf1da54e20ba8f6f5cd05c524468c95bf1241ff1bf",
+      "human_reader_source_sha256": "9fc4ab6e51b8a0590086e8a01b217196d4b8c6de6becbf5786304fdfa33ca435",
       "public_path": "reader/chapters/unit-20-governed-training-and-learning-compute-topology.html",
       "central_question": "How can training remain reproducible and governable when learning spans models, memory, tools, evaluators, environments, and institutions?",
       "conclusion_change": "If independent encoders cannot agree on useful topology identity, or matched-resource interventions show no explanatory, control, or outcome value, the layer should be narrowed.",
@@ -8162,7 +8180,7 @@
           "chapter_id": "governed-model-training-distributed-optimization-and-scaling",
           "title": "Governed Model Training, Distributed Optimization, and Scaling",
           "technical_source_file": "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
-          "technical_source_sha256": "f8a4c7c64d3546a8242330db1768cc3daf55eb77ead6ddd0a7649bf3755bdb1d",
+          "technical_source_sha256": "1f5dca0da9e2b8a6d75358ff0d934fa68bb1d8315277c9300227ed11583557c6",
           "live_technical_path": "chapters/governed-model-training-distributed-optimization-and-scaling.html",
           "human_reader_unit_id": "unit-20",
           "core_claim_id": "governed-model-training-distributed-optimization-and-scaling.core",
@@ -8204,7 +8222,16 @@
             "ext_mezo_2023",
             "ext_forward_forward_2022",
             "ext_simhack_2026",
-            "ext_expert_coupling_2026"
+            "ext_expert_coupling_2026",
+            "ext_regmix_2024",
+            "ext_doremi_2023",
+            "ext_data_lr_schedules_2026",
+            "ext_pretraining_learning_dynamics_2026",
+            "ext_code_in_pretraining_2025",
+            "ext_instruction_pretraining_2024",
+            "ext_bilingual_grammar_order_2025",
+            "ext_skill_it_2023",
+            "ext_environment_tuning_2025"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -8241,7 +8268,16 @@
             "sources/source_notes/ext_mezo_2023.md",
             "sources/source_notes/ext_forward_forward_2022.md",
             "sources/source_notes/ext_simhack_2026.md",
-            "sources/source_notes/ext_expert_coupling_2026.md"
+            "sources/source_notes/ext_expert_coupling_2026.md",
+            "sources/source_notes/ext_regmix_2024.md",
+            "sources/source_notes/ext_doremi_2023.md",
+            "sources/source_notes/ext_data_lr_schedules_2026.md",
+            "sources/source_notes/ext_pretraining_learning_dynamics_2026.md",
+            "sources/source_notes/ext_code_in_pretraining_2025.md",
+            "sources/source_notes/ext_instruction_pretraining_2024.md",
+            "sources/source_notes/ext_bilingual_grammar_order_2025.md",
+            "sources/source_notes/ext_skill_it_2023.md",
+            "sources/source_notes/ext_environment_tuning_2025.md"
           ],
           "proof_edges": [
             {
@@ -8286,7 +8322,7 @@
           "artifact_refs": [
             {
               "path": "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
-              "sha256": "f8a4c7c64d3546a8242330db1768cc3daf55eb77ead6ddd0a7649bf3755bdb1d"
+              "sha256": "1f5dca0da9e2b8a6d75358ff0d934fa68bb1d8315277c9300227ed11583557c6"
             },
             {
               "path": "lean/AsiStackProofs/GovernedModelTraining.lean",
@@ -8628,7 +8664,7 @@
           "chapter_id": "policy-optimization-and-learning-from-feedback",
           "title": "Policy Optimization and Learning from Feedback",
           "technical_source_file": "chapters/policy-optimization-and-learning-from-feedback.qmd",
-          "technical_source_sha256": "0768c45c74fcdc68d29d089658621742bb3fc94b317306fbf187c87137e9e734",
+          "technical_source_sha256": "897a602a1e52abbfbb327cc56b437bc7f74ae8cadf4e155136714056a3ff999e",
           "live_technical_path": "chapters/policy-optimization-and-learning-from-feedback.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "policy-optimization-and-learning-from-feedback.core",
@@ -8674,7 +8710,10 @@
             "assurance_shift_learning",
             "adjudicated_persistence",
             "ext_catch_reward_hacking_2026",
-            "ext_optimistic_verifiers_2026"
+            "ext_optimistic_verifiers_2026",
+            "ext_deficient_support_2020",
+            "ext_barp_2025",
+            "ext_anytime_off_policy_2022"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -8715,7 +8754,10 @@
             "sources/source_notes/assurance_shift_learning.md",
             "sources/source_notes/adjudicated_persistence.md",
             "sources/source_notes/ext_catch_reward_hacking_2026.md",
-            "sources/source_notes/ext_optimistic_verifiers_2026.md"
+            "sources/source_notes/ext_optimistic_verifiers_2026.md",
+            "sources/source_notes/ext_deficient_support_2020.md",
+            "sources/source_notes/ext_barp_2025.md",
+            "sources/source_notes/ext_anytime_off_policy_2022.md"
           ],
           "proof_edges": [
             {
@@ -8842,7 +8884,7 @@
           "artifact_refs": [
             {
               "path": "chapters/policy-optimization-and-learning-from-feedback.qmd",
-              "sha256": "0768c45c74fcdc68d29d089658621742bb3fc94b317306fbf187c87137e9e734"
+              "sha256": "897a602a1e52abbfbb327cc56b437bc7f74ae8cadf4e155136714056a3ff999e"
             },
             {
               "path": "experiments/policy_update_lease/results/2026-07-02-local.json",
@@ -9161,7 +9203,7 @@
       "order": 22,
       "title": "Evaluation, Readiness, Thresholds, and Structured Assurance",
       "human_reader_source_file": "chapters/unit-22-evaluation-readiness-thresholds-and-structured-assurance.qmd",
-      "human_reader_source_sha256": "6a54af5f0d1ed09602025ca6c587d107d9f1a457df6ee9715f053b2a4b66cace",
+      "human_reader_source_sha256": "32f05d4fe1a3ae6ad667de156b0a18209038e5fdbb426fa2db3dafae733283d7",
       "public_path": "reader/chapters/unit-22-evaluation-readiness-thresholds-and-structured-assurance.html",
       "central_question": "What evidence is sufficient to advance a capability when the candidate may game tests, hide competence, corrupt provenance, or change after evaluation?",
       "conclusion_change": "Leaner readiness methods that detect deception, staleness, provenance failure, and deployment risk equally well under adaptive pressure would justify consolidation.",
@@ -9172,7 +9214,7 @@
           "chapter_id": "readiness-gates-residual-escrow-and-quarantine",
           "title": "Readiness Gates, Residual Escrow, and Quarantine",
           "technical_source_file": "chapters/readiness-gates-residual-escrow-and-quarantine.qmd",
-          "technical_source_sha256": "d17573e4ea6a1b13ff10a10323fcdf37835558ef2fcbe6f40ca12b55f7414dc7",
+          "technical_source_sha256": "f5e7b31bbc60d6150afc6831acaf348118143db526774bf4fdfeaecf1ef4f794",
           "live_technical_path": "chapters/readiness-gates-residual-escrow-and-quarantine.html",
           "human_reader_unit_id": "unit-22",
           "core_claim_id": "readiness-gates-residual-escrow-and-quarantine.core",
@@ -9203,7 +9245,9 @@
             "precision_contract",
             "regret_engine",
             "assurance_shift_learning",
-            "adjudicated_persistence"
+            "adjudicated_persistence",
+            "ext_anytime_off_policy_2022",
+            "ext_confidence_sequences_2018"
           ],
           "source_note_refs": [
             "sources/source_notes/rmi.md",
@@ -9229,7 +9273,9 @@
             "sources/source_notes/precision_contract.md",
             "sources/source_notes/regret_engine.md",
             "sources/source_notes/assurance_shift_learning.md",
-            "sources/source_notes/adjudicated_persistence.md"
+            "sources/source_notes/adjudicated_persistence.md",
+            "sources/source_notes/ext_anytime_off_policy_2022.md",
+            "sources/source_notes/ext_confidence_sequences_2018.md"
           ],
           "proof_edges": [
             {
@@ -9340,7 +9386,7 @@
           "artifact_refs": [
             {
               "path": "chapters/readiness-gates-residual-escrow-and-quarantine.qmd",
-              "sha256": "d17573e4ea6a1b13ff10a10323fcdf37835558ef2fcbe6f40ca12b55f7414dc7"
+              "sha256": "f5e7b31bbc60d6150afc6831acaf348118143db526774bf4fdfeaecf1ef4f794"
             },
             {
               "path": "experiments/readiness_lifecycle_probe/results/2026-07-02-local.json",
@@ -9374,7 +9420,7 @@
           "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
           "title": "Benchmark Ratchets and Anti-Goodhart Evidence",
           "technical_source_file": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd",
-          "technical_source_sha256": "543609648702971925b1b46e0852cb40628c433a7bd187283e38392278c1bc6b",
+          "technical_source_sha256": "b6746e50d20ae758f321bc487a346a0c3eeb5c1c043a50d4c00a89dc2a1c0069",
           "live_technical_path": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html",
           "human_reader_unit_id": "unit-22",
           "core_claim_id": "benchmark-ratchets-and-anti-goodhart-evidence.core",
@@ -9435,7 +9481,9 @@
             "ext_agent_reliability_rater_drift_2026",
             "ext_cram_2026",
             "ext_agent_leaderboard_estimands_2026",
-            "ext_adaptive_holdout_reuse_2015"
+            "ext_adaptive_holdout_reuse_2015",
+            "ext_prediction_powered_2023",
+            "ext_noisy_but_valid_2026"
           ],
           "source_note_refs": [
             "sources/source_notes/benchmaxxing.md",
@@ -9491,7 +9539,9 @@
             "sources/source_notes/ext_agent_reliability_rater_drift_2026.md",
             "sources/source_notes/ext_cram_2026.md",
             "sources/source_notes/ext_agent_leaderboard_estimands_2026.md",
-            "sources/source_notes/ext_adaptive_holdout_reuse_2015.md"
+            "sources/source_notes/ext_adaptive_holdout_reuse_2015.md",
+            "sources/source_notes/ext_prediction_powered_2023.md",
+            "sources/source_notes/ext_noisy_but_valid_2026.md"
           ],
           "proof_edges": [
             {
@@ -9548,7 +9598,7 @@
           "artifact_refs": [
             {
               "path": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd",
-              "sha256": "543609648702971925b1b46e0852cb40628c433a7bd187283e38392278c1bc6b"
+              "sha256": "b6746e50d20ae758f321bc487a346a0c3eeb5c1c043a50d4c00a89dc2a1c0069"
             },
             {
               "path": "experiments/benchmark_antigoodhart/results/2026-07-02-fixture-bridge.json",
@@ -10047,7 +10097,7 @@
       "order": 23,
       "title": "Generative Compression and Cognitive Resource Economics",
       "human_reader_source_file": "chapters/unit-23-generative-compression-and-cognitive-resource-economics.qmd",
-      "human_reader_source_sha256": "a14326edb97c8fdbdc41e6f8e62dd74706554a190856dbec2c8cb41322354945",
+      "human_reader_source_sha256": "f44594865432fa1ed27cff75737228e97686f79e5272293e43f16a8fdbe9d04b",
       "public_path": "reader/chapters/unit-23-generative-compression-and-cognitive-resource-economics.html",
       "central_question": "When should a system spend more computation, compress an artifact, use a faster approximation, deliberate, verify, or fall back?",
       "conclusion_change": "Matched effect-complete studies showing static budgets or one general model equal or outperform governed allocation would narrow the resource layer.",
@@ -10058,7 +10108,7 @@
           "chapter_id": "compact-generative-systems-and-residual-honesty",
           "title": "Compact Generative Systems: Generate, Verify, Repair, and Residual Honesty",
           "technical_source_file": "chapters/compact-generative-systems-and-residual-honesty.qmd",
-          "technical_source_sha256": "cd7ef7d416215eb03ae696dce8b03c026277fb6802d77242e2691a94a5cfc788",
+          "technical_source_sha256": "1abbb95d292904ec92082902f1ebe038edd06bda59ec3ef2f9ab074eb5eed79a",
           "live_technical_path": "chapters/compact-generative-systems-and-residual-honesty.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "compact-generative-systems-and-residual-honesty.core",
@@ -10087,6 +10137,10 @@
             "kernel_english_residual_compiler",
             "precision_contract",
             "orcp_moecot",
+            "ext_policy_distillation_2015",
+            "ext_sequence_distillation_2016",
+            "ext_minillm_distillation_2023",
+            "ext_knowledge_distillation_2015",
             "ext_network_of_theseus_2025"
           ],
           "source_note_refs": [
@@ -10111,6 +10165,10 @@
             "sources/source_notes/kernel_english_residual_compiler.md",
             "sources/source_notes/precision_contract.md",
             "sources/source_notes/orcp_moecot.md",
+            "sources/source_notes/ext_policy_distillation_2015.md",
+            "sources/source_notes/ext_sequence_distillation_2016.md",
+            "sources/source_notes/ext_minillm_distillation_2023.md",
+            "sources/source_notes/ext_knowledge_distillation_2015.md",
             "sources/source_notes/ext_network_of_theseus_2025.md"
           ],
           "proof_edges": [
@@ -10301,7 +10359,7 @@
           "artifact_refs": [
             {
               "path": "chapters/compact-generative-systems-and-residual-honesty.qmd",
-              "sha256": "cd7ef7d416215eb03ae696dce8b03c026277fb6802d77242e2691a94a5cfc788"
+              "sha256": "1abbb95d292904ec92082902f1ebe038edd06bda59ec3ef2f9ab074eb5eed79a"
             },
             {
               "path": "scripts/validate_circle_seed_rule_receipt_slice.py",
@@ -10339,7 +10397,7 @@
           "chapter_id": "fast-generation-architectures",
           "title": "Fast Generation Architectures",
           "technical_source_file": "chapters/fast-generation-architectures.qmd",
-          "technical_source_sha256": "e2a6dcac05a462cc770249a379863ce1152d4ef7740d8e18886bca482c9e9ace",
+          "technical_source_sha256": "ac718c9d2b5e2ede64568a93508cb38717a29d794912f2e457bd05170210df45",
           "live_technical_path": "chapters/fast-generation-architectures.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "fast-generation-architectures.core",
@@ -10395,7 +10453,11 @@
             "ext_d3d_2026",
             "ext_bridgekv_2026",
             "ext_dory_loop_budget_2026",
-            "ext_mixture_of_recursions_2025"
+            "ext_mixture_of_recursions_2025",
+            "ext_grammar_aligned_2024",
+            "ext_structured_small_models_2026",
+            "ext_ornith_b390_qualification_2026",
+            "ext_inference_optimisation_skill_2026"
           ],
           "source_note_refs": [
             "sources/source_notes/cgs.md",
@@ -10446,7 +10508,11 @@
             "sources/source_notes/ext_d3d_2026.md",
             "sources/source_notes/ext_bridgekv_2026.md",
             "sources/source_notes/ext_dory_loop_budget_2026.md",
-            "sources/source_notes/ext_mixture_of_recursions_2025.md"
+            "sources/source_notes/ext_mixture_of_recursions_2025.md",
+            "sources/source_notes/ext_grammar_aligned_2024.md",
+            "sources/source_notes/ext_structured_small_models_2026.md",
+            "sources/source_notes/ext_ornith_b390_qualification_2026.md",
+            "sources/source_notes/ext_inference_optimisation_skill_2026.md"
           ],
           "proof_edges": [
             {
@@ -10565,7 +10631,7 @@
           "artifact_refs": [
             {
               "path": "chapters/fast-generation-architectures.qmd",
-              "sha256": "e2a6dcac05a462cc770249a379863ce1152d4ef7740d8e18886bca482c9e9ace"
+              "sha256": "ac718c9d2b5e2ede64568a93508cb38717a29d794912f2e457bd05170210df45"
             },
             {
               "path": "scripts/validate_theseus_fast_support_lane.py",
@@ -11259,7 +11325,7 @@
       "order": 24,
       "title": "Physical Compute, Energy, and Infrastructure",
       "human_reader_source_file": "chapters/unit-24-physical-compute-energy-and-infrastructure.qmd",
-      "human_reader_source_sha256": "0b9c0eda0faa63982742feb9b4facb8606236881db23de4bcbec347c715f7c7e",
+      "human_reader_source_sha256": "2007f6df843d876c57f233d2165f2cbf73b4aae26a61287b8381f1941a37fa09",
       "public_path": "reader/chapters/unit-24-physical-compute-energy-and-infrastructure.html",
       "central_question": "What physical and social constraints determine whether an efficient cognitive architecture is actually deployable, resilient, and worth its displaced costs?",
       "conclusion_change": "Deployment studies showing physical constraints and topology do not materially affect accepted useful output, resilience, privacy, or total cost would narrow this layer.",
@@ -11270,7 +11336,7 @@
           "chapter_id": "personal-compute-hives-and-federated-edge-intelligence",
           "title": "Personal Compute Hives and Federated Edge Intelligence",
           "technical_source_file": "chapters/personal-compute-hives-and-federated-edge-intelligence.qmd",
-          "technical_source_sha256": "bb1ab98d8d4a4b3c7ed4103e197fe3261992c134a49a7a52821158fbf5a56f91",
+          "technical_source_sha256": "326d31b8ffcf4a9d97381707b3ec63519e0db4fcab6fbe0e7ae82773acd2c618",
           "live_technical_path": "chapters/personal-compute-hives-and-federated-edge-intelligence.html",
           "human_reader_unit_id": "unit-24",
           "core_claim_id": "personal-compute-hives-and-federated-edge-intelligence.core",
@@ -11310,7 +11376,9 @@
             "ext_llm_in_flash_2024",
             "ext_powerinfer_2024",
             "ext_atsinfer_2026",
-            "ext_who_trains_matters_2026"
+            "ext_who_trains_matters_2026",
+            "ext_te_comp_2026",
+            "ext_mlperf_tiny_2021"
           ],
           "source_note_refs": [
             "sources/source_notes/beastbrain.md",
@@ -11345,7 +11413,9 @@
             "sources/source_notes/ext_llm_in_flash_2024.md",
             "sources/source_notes/ext_powerinfer_2024.md",
             "sources/source_notes/ext_atsinfer_2026.md",
-            "sources/source_notes/ext_who_trains_matters_2026.md"
+            "sources/source_notes/ext_who_trains_matters_2026.md",
+            "sources/source_notes/ext_te_comp_2026.md",
+            "sources/source_notes/ext_mlperf_tiny_2021.md"
           ],
           "proof_edges": [
             {
@@ -11502,7 +11572,7 @@
           "artifact_refs": [
             {
               "path": "chapters/personal-compute-hives-and-federated-edge-intelligence.qmd",
-              "sha256": "bb1ab98d8d4a4b3c7ed4103e197fe3261992c134a49a7a52821158fbf5a56f91"
+              "sha256": "326d31b8ffcf4a9d97381707b3ec63519e0db4fcab6fbe0e7ae82773acd2c618"
             }
           ],
           "publication": {

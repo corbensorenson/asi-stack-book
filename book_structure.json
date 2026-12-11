@@ -16543,7 +16543,16 @@
             "spider_synapse",
             "coilmoecot",
             "ext_dynamic_llm_routers_2026",
-            "ext_learning_to_defer_2020"
+            "ext_learning_to_defer_2020",
+            "ext_jev_typesafe_2026",
+            "ext_jev_benchmark_2026",
+            "ext_jev_one_pass_2026",
+            "ext_decision_model_teacher_2026",
+            "ext_deficient_support_2020",
+            "ext_barp_2025",
+            "ext_tabular_context_2026",
+            "ext_tabiclv2_2026",
+            "ext_tabarena_2025"
           ],
           "source_queue": {
             "primary": [
@@ -16569,7 +16578,16 @@
               "ext_kimi_k3_2026",
               "coilmoecot",
               "ext_dynamic_llm_routers_2026",
-              "ext_learning_to_defer_2020"
+              "ext_learning_to_defer_2020",
+              "ext_jev_typesafe_2026",
+              "ext_jev_benchmark_2026",
+              "ext_jev_one_pass_2026",
+              "ext_decision_model_teacher_2026",
+              "ext_deficient_support_2020",
+              "ext_barp_2025",
+              "ext_tabular_context_2026",
+              "ext_tabiclv2_2026",
+              "ext_tabarena_2025"
             ],
             "variants": [
               "moecot_md"
@@ -16892,6 +16910,105 @@
               ],
               "passage_review_state": "reviewed",
               "passage_review_note": "2026-11-20. A defer rule can use observations of the expert's decisions. The comparison includes how the combined route performs when the model or expert handles the case. The formal classification setup assumes a downstream expert whose behavior can be characterized. Practical routing also needs capacity, response time, authority and coverage."
+            },
+            {
+              "source_id": "ext_jev_typesafe_2026",
+              "mapped_support": "Jev takes state plus typed questions and scores the permitted responses in parallel.",
+              "limits": "The launch demonstration uses a short structured state. Schema validity leaves factual correctness and calibration to be measured.",
+              "passage_refs": [
+                "sources/source_notes/ext_jev_typesafe_2026.md",
+                "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Vendor interface description and demo notes. Jev takes state plus typed questions and scores the permitted responses in parallel."
+            },
+            {
+              "source_id": "ext_jev_benchmark_2026",
+              "mapped_support": "Table 3 gives UNFAIR-ToS micro-F1 of 0.499 at threshold 0.5 and 0.748 after per-question tuning for Jev 1.13.0.",
+              "limits": "Thresholds use a separate 1,000-example training/validation sample. Qwen also improves with tuning. A threshold gain alone cannot establish probability calibration.",
+              "passage_refs": [
+                "sources/source_notes/ext_jev_benchmark_2026.md",
+                "https://arxiv.org/abs/2609.37647v2"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Table 3 and section 6. Table 3 gives UNFAIR-ToS micro-F1 of 0.499 at threshold 0.5 and 0.748 after per-question tuning for Jev 1.13.0."
+            },
+            {
+              "source_id": "ext_jev_one_pass_2026",
+              "mapped_support": "Controlled record-selection and repeated-update tasks separate finding a record from computing the final state. Jev could confidently follow a stale summary.",
+              "limits": "Authored streams and evaluated snapshots bound the result. Independent current evidence is needed when the input itself is stale.",
+              "passage_refs": [
+                "sources/source_notes/ext_jev_one_pass_2026.md",
+                "https://arxiv.org/abs/2610.24929v1"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Sections 3 and 5. Controlled record-selection and repeated-update tasks separate finding a record from computing the final state. Jev could confidently follow a stale summary."
+            },
+            {
+              "source_id": "ext_decision_model_teacher_2026",
+              "mapped_support": "Table 3 reports 71.4% WebShop success for the 1.5B policy trained with hindsight progress scores versus 56.8% for the reported GRPO comparator.",
+              "limits": "The outcome-only baseline is taken from prior work. Full-trajectory feedback sees later outcomes at training time. It supplies a reward signal rather than a target action distribution.",
+              "passage_refs": [
+                "sources/source_notes/ext_decision_model_teacher_2026.md",
+                "https://arxiv.org/abs/2611.17167v1"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Section 3 and Tables 2–3. Table 3 reports 71.4% WebShop success for the 1.5B policy trained with hindsight progress scores versus 56.8% for the reported GRPO comparator."
+            },
+            {
+              "source_id": "ext_deficient_support_2020",
+              "mapped_support": "A target action with zero logging probability leaves its reward unidentified from logged actions alone.",
+              "limits": "Reward extrapolation requires additional assumptions. A one-step reward does not represent future trajectories.",
+              "passage_refs": [
+                "sources/source_notes/ext_deficient_support_2020.md",
+                "https://arxiv.org/abs/2006.09438"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. A target action with zero logging probability leaves its reward unidentified from logged actions alone."
+            },
+            {
+              "source_id": "ext_barp_2025",
+              "mapped_support": "BaRP learns an LLM router using feedback on the selected model and an explicit preference over performance and cost.",
+              "limits": "Online feedback was simulated during training. This cannot supply missing counterfactual outcomes in a deployment log.",
+              "passage_refs": [
+                "sources/source_notes/ext_barp_2025.md",
+                "https://arxiv.org/abs/2510.07429"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. BaRP learns an LLM router using feedback on the selected model and an explicit preference over performance and cost."
+            },
+            {
+              "source_id": "ext_tabular_context_2026",
+              "mapped_support": "A 128-row context preserved AUC within five percentage points for a majority of evaluated model-task pairs. Twelve full-context runs hit limits on the tested laptop.",
+              "limits": "The study used 32 classification tasks. An AUC tolerance does not set an escalation threshold.",
+              "passage_refs": [
+                "sources/source_notes/ext_tabular_context_2026.md",
+                "https://arxiv.org/abs/2611.36830"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. A 128-row context preserved AUC within five percentage points for a majority of evaluated model-task pairs. Twelve full-context runs hit limits on the tested laptop."
+            },
+            {
+              "source_id": "ext_tabiclv2_2026",
+              "mapped_support": "TabICLv2 uses pretrained in-context prediction for tabular regression and classification.",
+              "limits": "Reported benchmark rankings depend on the comparison systems, memory and compute budgets.",
+              "passage_refs": [
+                "sources/source_notes/ext_tabiclv2_2026.md",
+                "https://arxiv.org/abs/2602.11139"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. TabICLv2 uses pretrained in-context prediction for tabular regression and classification."
+            },
+            {
+              "source_id": "ext_tabarena_2025",
+              "mapped_support": "TabArena compares tree, neural and foundation models with explicit tuning and ensembling budgets.",
+              "limits": "A leaderboard average does not establish performance on a project-held-out escalation decision.",
+              "passage_refs": [
+                "sources/source_notes/ext_tabarena_2025.md",
+                "https://arxiv.org/abs/2506.16791"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. TabArena compares tree, neural and foundation models with explicit tuning and ensembling budgets."
             }
           ],
           "mechanism": [
@@ -18138,7 +18255,16 @@
             "ext_mezo_2023",
             "ext_forward_forward_2022",
             "ext_simhack_2026",
-            "ext_expert_coupling_2026"
+            "ext_expert_coupling_2026",
+            "ext_regmix_2024",
+            "ext_doremi_2023",
+            "ext_data_lr_schedules_2026",
+            "ext_pretraining_learning_dynamics_2026",
+            "ext_code_in_pretraining_2025",
+            "ext_instruction_pretraining_2024",
+            "ext_bilingual_grammar_order_2025",
+            "ext_skill_it_2023",
+            "ext_environment_tuning_2025"
           ],
           "source_queue": {
             "primary": [
@@ -18175,7 +18301,16 @@
               "ext_mezo_2023",
               "ext_forward_forward_2022",
               "ext_simhack_2026",
-              "ext_expert_coupling_2026"
+              "ext_expert_coupling_2026",
+              "ext_regmix_2024",
+              "ext_doremi_2023",
+              "ext_data_lr_schedules_2026",
+              "ext_pretraining_learning_dynamics_2026",
+              "ext_code_in_pretraining_2025",
+              "ext_instruction_pretraining_2024",
+              "ext_bilingual_grammar_order_2025",
+              "ext_skill_it_2023",
+              "ext_environment_tuning_2025"
             ],
             "variants": [
               "ext_amsgrad_2018",
@@ -18527,6 +18662,105 @@
               ],
               "passage_review_note": "2026-11-19. Megatron-LM placement and dispatch experiments. The study used one 12-layer model, top-2 and top-6 routing and 2.1B training tokens. Gains depend on traffic, layout and load.",
               "passage_review_state": "reviewed"
+            },
+            {
+              "source_id": "ext_regmix_2024",
+              "mapped_support": "RegMix trains small models on different data mixtures and predicts the mixture ranking at larger scales.",
+              "limits": "Search has its own compute cost. The study does not test transfer to controllers with hundreds of parameters.",
+              "passage_refs": [
+                "sources/source_notes/ext_regmix_2024.md",
+                "https://arxiv.org/abs/2407.01492"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. RegMix trains small models on different data mixtures and predicts the mixture ranking at larger scales."
+            },
+            {
+              "source_id": "ext_doremi_2023",
+              "mapped_support": "DoReMi learns domain weights with a proxy and uses them to sample data for a larger model.",
+              "limits": "Benefits depend on the reference losses, domains and scales used in the experiment.",
+              "passage_refs": [
+                "sources/source_notes/ext_doremi_2023.md",
+                "https://arxiv.org/abs/2305.10429"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. DoReMi learns domain weights with a proxy and uses them to sample data for a larger model."
+            },
+            {
+              "source_id": "ext_data_lr_schedules_2026",
+              "mapped_support": "At fixed compute and specialist-token budget, the ordering of early mixing and terminal specialization by final specialist loss reversed under a change in the learning-rate schedule.",
+              "limits": "The objective was specialist prediction loss. Conversation quality and skill retention require separate measurements.",
+              "passage_refs": [
+                "sources/source_notes/ext_data_lr_schedules_2026.md",
+                "https://arxiv.org/html/2610.29348v2"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Abstract and Appendix A model configurations."
+            },
+            {
+              "source_id": "ext_pretraining_learning_dynamics_2026",
+              "mapped_support": "Compared linguistically defined curricula with random order across model sizes and found that direction mattered in the verb-variation control.",
+              "limits": "The 300B-token pretraining regime and linguistic criteria differ from a small assistant continuation.",
+              "passage_refs": [
+                "sources/source_notes/ext_pretraining_learning_dynamics_2026.md",
+                "https://arxiv.org/abs/2601.21698v2"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Revised abstract and reverse-order comparison."
+            },
+            {
+              "source_id": "ext_code_in_pretraining_2025",
+              "mapped_support": "Experiments varied code quality, proportion and timing, including code during cooldown, and evaluated code and natural-language outcomes.",
+              "limits": "Results at 470M–2.8B parameters depend on the data and target metric. The best recipe changes several variables.",
+              "passage_refs": [
+                "sources/source_notes/ext_code_in_pretraining_2025.md",
+                "https://proceedings.iclr.cc/paper_files/paper/2025/file/c513d1786f85531fac7050947736265f-Paper-Conference.pdf"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Abstract, experimental design and final recipes."
+            },
+            {
+              "source_id": "ext_instruction_pretraining_2024",
+              "mapped_support": "Instruction–answer examples generated from documents participated in base training and improved the tested models.",
+              "limits": "Adding synthesized examples changes the data. The comparison does not isolate the order of an identical set of examples.",
+              "passage_refs": [
+                "sources/source_notes/ext_instruction_pretraining_2024.md",
+                "https://aclanthology.org/2024.emnlp-main.148/"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Abstract and training framework."
+            },
+            {
+              "source_id": "ext_bilingual_grammar_order_2025",
+              "mapped_support": "Controlled exposure and data quantities revealed cross-language structural priming that depended on the pair and direction.",
+              "limits": "The diagnostic measures grammatical transfer. Per-language dialogue quality and retention are separate endpoints.",
+              "passage_refs": [
+                "sources/source_notes/ext_bilingual_grammar_order_2025.md",
+                "https://aclanthology.org/2025.acl-long.1010/"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Abstract and bilingual exposure conditions."
+            },
+            {
+              "source_id": "ext_skill_it_2023",
+              "mapped_support": "Estimated skill dependencies informed sampling on synthetic and language tasks under a token budget.",
+              "limits": "Adaptive sampling can change how many examples each skill receives, confounding a claim specifically about order.",
+              "passage_refs": [
+                "sources/source_notes/ext_skill_it_2023.md",
+                "https://papers.nips.cc/paper_files/paper/2023/hash/70b8505ac79e3e131756f793cd80eb8d-Abstract-Conference.html"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Abstract and online data selection algorithm."
+            },
+            {
+              "source_id": "ext_environment_tuning_2025",
+              "mapped_support": "Tool-agent training staged schema practice, feedback, complex scenarios and deployment-like conditions, with ablations against direct training.",
+              "limits": "The tested reinforcement-learning setup also changes rewards and available feedback. Transfer to a supervised tiny writer requires its own control.",
+              "passage_refs": [
+                "sources/source_notes/ext_environment_tuning_2025.md",
+                "https://arxiv.org/html/2510.10197v2"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Sections 3.2 and 4.3."
             }
           ],
           "mechanism": [
@@ -19157,7 +19391,9 @@
             "precision_contract",
             "regret_engine",
             "assurance_shift_learning",
-            "adjudicated_persistence"
+            "adjudicated_persistence",
+            "ext_anytime_off_policy_2022",
+            "ext_confidence_sequences_2018"
           ],
           "source_queue": {
             "primary": [
@@ -19182,7 +19418,9 @@
               "ext_dont_hallucinate_abstain_2024",
               "precision_contract",
               "regret_engine",
-              "assurance_shift_learning"
+              "assurance_shift_learning",
+              "ext_anytime_off_policy_2022",
+              "ext_confidence_sequences_2018"
             ],
             "variants": [],
             "connector_or_recovery": [
@@ -19475,6 +19713,28 @@
                 "papers/adjudicated_persistence.qmd"
               ],
               "passage_review_note": "Reviewed the complete author manuscript and supplied package. Propositions, conjectures, algorithms, architecture, and LocusBench remain conceptual or bounded; cited external results are not inherited as evidence."
+            },
+            {
+              "source_id": "ext_anytime_off_policy_2022",
+              "mapped_support": "Confidence sequences support repeated inference about a target policy with adaptively collected bandit feedback.",
+              "limits": "Inference depends on the sampling process, overlap and assumptions of the chosen estimator.",
+              "passage_refs": [
+                "sources/source_notes/ext_anytime_off_policy_2022.md",
+                "https://arxiv.org/abs/2210.10768"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. Confidence sequences support repeated inference about a target policy with adaptively collected bandit feedback."
+            },
+            {
+              "source_id": "ext_confidence_sequences_2018",
+              "mapped_support": "Time-uniform intervals control coverage across repeated looks under stated stochastic assumptions.",
+              "limits": "A changed candidate or dependent sampling unit demands a fresh analysis of the estimand and assumptions.",
+              "passage_refs": [
+                "sources/source_notes/ext_confidence_sequences_2018.md",
+                "https://arxiv.org/abs/1810.08240"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. Time-uniform intervals control coverage across repeated looks under stated stochastic assumptions."
             }
           ],
           "mechanism": [
@@ -19730,7 +19990,9 @@
             "ext_llm_in_flash_2024",
             "ext_powerinfer_2024",
             "ext_atsinfer_2026",
-            "ext_who_trains_matters_2026"
+            "ext_who_trains_matters_2026",
+            "ext_te_comp_2026",
+            "ext_mlperf_tiny_2021"
           ],
           "source_queue": {
             "primary": [
@@ -19748,7 +20010,9 @@
               "tokenmana",
               "theseus_operator_os",
               "ladon_manhattan",
-              "ext_who_trains_matters_2026"
+              "ext_who_trains_matters_2026",
+              "ext_te_comp_2026",
+              "ext_mlperf_tiny_2021"
             ],
             "variants": [
               "ext_tailscale_docs_2025",
@@ -20086,6 +20350,28 @@
               ],
               "passage_review_state": "reviewed",
               "passage_review_note": "2026-11-19. The authors analyze two-stage inverse-probability weighting and evaluate it on synthetic federated logistic regression. Inference for the target population needs suitable measured selection factors and positive inclusion probabilities."
+            },
+            {
+              "source_id": "ext_te_comp_2026",
+              "mapped_support": "A Cortex-M7 demonstration runs an 8.3M-parameter TinyStories model at about one token per second with 249 KB SRAM and 3.62 MB flash.",
+              "limits": "The quantization, vocabulary, KV cache, firmware and board are specific to the demonstration.",
+              "passage_refs": [
+                "sources/source_notes/ext_te_comp_2026.md",
+                "https://arxiv.org/abs/2611.03710"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. A Cortex-M7 demonstration runs an 8.3M-parameter TinyStories model at about one token per second with 249 KB SRAM and 3.62 MB flash."
+            },
+            {
+              "source_id": "ext_mlperf_tiny_2021",
+              "mapped_support": "MLPerf Tiny specifies embedded inference workloads with quality targets and comparable latency and energy measurements.",
+              "limits": "The benchmark workloads do not provide measurements for an arithmetic controller or memory writer.",
+              "passage_refs": [
+                "sources/source_notes/ext_mlperf_tiny_2021.md",
+                "https://arxiv.org/abs/2106.07597"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. MLPerf Tiny specifies embedded inference workloads with quality targets and comparable latency and energy measurements."
             }
           ],
           "mechanism": [
@@ -20372,6 +20658,10 @@
             "kernel_english_residual_compiler",
             "precision_contract",
             "orcp_moecot",
+            "ext_policy_distillation_2015",
+            "ext_sequence_distillation_2016",
+            "ext_minillm_distillation_2023",
+            "ext_knowledge_distillation_2015",
             "ext_network_of_theseus_2025"
           ],
           "source_queue": {
@@ -20396,6 +20686,10 @@
               "kernel_english_residual_compiler",
               "precision_contract",
               "orcp_moecot",
+              "ext_policy_distillation_2015",
+              "ext_sequence_distillation_2016",
+              "ext_minillm_distillation_2023",
+              "ext_knowledge_distillation_2015",
               "ext_network_of_theseus_2025"
             ],
             "variants": [],
@@ -20935,6 +21229,50 @@
               "passage_review_note": "Reviewed the public source note for RAPTOR as a recursive clustering, summarization, and tree-retrieval comparator. Reported external gains remain source-reported; the mapping adds no local implementation, fidelity, utility, or compression evidence."
             },
             {
+              "source_id": "ext_policy_distillation_2015",
+              "mapped_support": "Students learn action preferences from DQN teachers. The study compares teacher targets and also tests consolidation across Atari games.",
+              "limits": "Teacher scores depend on states, action spaces and games. Agreement on sampled states leaves closed-loop control performance open.",
+              "passage_refs": [
+                "sources/source_notes/ext_policy_distillation_2015.md",
+                "https://arxiv.org/abs/1511.06295"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Sections 3–4 and Table 1. Students learn action preferences from DQN teachers. The study compares teacher targets and also tests consolidation across Atari games."
+            },
+            {
+              "source_id": "ext_sequence_distillation_2016",
+              "mapped_support": "A translation student can train on a sequence decoded by its teacher. This works with saved outputs even when the full token distribution is unavailable.",
+              "limits": "The sequence reflects the decoding procedure and omits competing continuations. Translation results do not establish calibration or action safety.",
+              "passage_refs": [
+                "sources/source_notes/ext_sequence_distillation_2016.md",
+                "https://aclanthology.org/D16-1139/"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Sections 3–4 of the conference paper. A translation student can train on a sequence decoded by its teacher. This works with saved outputs even when the full token distribution is unavailable."
+            },
+            {
+              "source_id": "ext_minillm_distillation_2023",
+              "mapped_support": "MiniLLM evaluates teacher and student on student-generated trajectories and optimizes reverse KL in its generative distillation method.",
+              "limits": "The method requires teacher probability access. Reported instruction-following results concern the tested families and do not predict a gain for tiny classifiers.",
+              "passage_refs": [
+                "sources/source_notes/ext_minillm_distillation_2023.md",
+                "https://arxiv.org/abs/2306.08543"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Objective and on-policy optimization. MiniLLM evaluates teacher and student on student-generated trajectories and optimizes reverse KL in its generative distillation method."
+            },
+            {
+              "source_id": "ext_knowledge_distillation_2015",
+              "mapped_support": "A teacher distribution supplies information about competing outputs beyond the selected label.",
+              "limits": "The student needs its own task and calibration measurements.",
+              "passage_refs": [
+                "sources/source_notes/ext_knowledge_distillation_2015.md",
+                "https://arxiv.org/abs/1503.02531"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Soft targets and temperature in the original teacher/student objective."
+            },
+            {
               "source_id": "ext_network_of_theseus_2025",
               "mapped_support": "On WikiText-103 a trained-guide linear hidden-state adapter beat both progressive alignment and output-logit distillation in Table 9.",
               "limits": "Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs.",
@@ -21021,7 +21359,11 @@
             "ext_d3d_2026",
             "ext_bridgekv_2026",
             "ext_dory_loop_budget_2026",
-            "ext_mixture_of_recursions_2025"
+            "ext_mixture_of_recursions_2025",
+            "ext_grammar_aligned_2024",
+            "ext_structured_small_models_2026",
+            "ext_ornith_b390_qualification_2026",
+            "ext_inference_optimisation_skill_2026"
           ],
           "source_queue": {
             "primary": [
@@ -21043,7 +21385,11 @@
               "ext_d3d_2026",
               "ext_bridgekv_2026",
               "ext_dory_loop_budget_2026",
-              "ext_mixture_of_recursions_2025"
+              "ext_mixture_of_recursions_2025",
+              "ext_grammar_aligned_2024",
+              "ext_structured_small_models_2026",
+              "ext_ornith_b390_qualification_2026",
+              "ext_inference_optimisation_skill_2026"
             ],
             "variants": [
               "ext_speculative_decoding_2022",
@@ -21571,6 +21917,52 @@
               ],
               "passage_review_state": "reviewed",
               "passage_review_note": "The authors compare selective caching and sharing first-recursion keys and values across recursion steps."
+            },
+            {
+              "source_id": "ext_grammar_aligned_2024",
+              "mapped_support": "Local token masks can distort the model distribution conditioned on grammatical completion.",
+              "limits": "Sampling valid strings provides no assurance about the correctness of the selected action.",
+              "passage_refs": [
+                "sources/source_notes/ext_grammar_aligned_2024.md",
+                "https://arxiv.org/abs/2405.21047"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. Local token masks can distort the model distribution conditioned on grammatical completion."
+            },
+            {
+              "source_id": "ext_structured_small_models_2026",
+              "mapped_support": "Five small models on 14 tasks reached 100% schema validity under constrained decoding while semantic errors persisted.",
+              "limits": "The study covers the tested model families and task suite. A deployment needs action-specific metrics.",
+              "passage_refs": [
+                "sources/source_notes/ext_structured_small_models_2026.md",
+                "https://arxiv.org/abs/2609.23742"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. Five small models on 14 tasks reached 100% schema validity under constrained decoding while semantic errors persisted."
+            },
+            {
+              "source_id": "ext_ornith_b390_qualification_2026",
+              "mapped_support": "On the tuned B390 recipe, the single-user tuning median was 53.0 tokens/s, the clean-build Lab measured 41.0 tokens/s, and four tuning streams produced 103 tokens/s in aggregate.",
+              "limits": "The Lab counted accepted tokens for 30 seconds after the first token. Neither the single-user median nor the aggregate establishes a per-user guarantee under mixed load.",
+              "passage_refs": [
+                "sources/source_notes/ext_ornith_b390_qualification_2026.md",
+                "https://github.com/sybil-solutions/local-ai-registry/blob/21aa72aaf7aeee148a358b349577f240dfae5a03/data/sources/ornith-b390-exl3/hillclimb-2026-11-16/README.md#results-intel-arc-b390-64-gb-lpddr5x-ac-power-performance-profile",
+                "https://github.com/sybil-solutions/local-ai-registry/blob/21aa72aaf7aeee148a358b349577f240dfae5a03/data/sources/ornith-b390-exl3/evidence/lab-run.json",
+                "https://github.com/sybil-solutions/local-ai-registry/pull/453"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Checked the recipe comparison and Lab speed window against the qualification report."
+            },
+            {
+              "source_id": "ext_inference_optimisation_skill_2026",
+              "mapped_support": "For a dense model sharing 1 GB of weight reads per batch step at 100 GB/s, four accepted tokens per step imply a 400 tokens/s aggregate ceiling. The pinned calculator returns 1,600.",
+              "limits": "The arithmetic assumes full weight sharing, one accepted token per stream per step and zero other traffic. It describes an illustrative fixture, separate from the B390 hardware results.",
+              "passage_refs": [
+                "sources/source_notes/ext_inference_optimisation_skill_2026.md",
+                "https://github.com/sybil-solutions/inference-optimisation-skill/blob/fda968e7fc1996aa23c67139c755fe541c9d4be0/skills/inference-optimisation/scripts/ceiling.py#L20-L25"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Checked the batch-step denominator and final stream multiplier against a one-stream control and four-stream fixture."
             }
           ],
           "draft_maturity": "v0.3 claim-proof program",
@@ -25300,7 +25692,9 @@
             "ext_agent_reliability_rater_drift_2026",
             "ext_cram_2026",
             "ext_agent_leaderboard_estimands_2026",
-            "ext_adaptive_holdout_reuse_2015"
+            "ext_adaptive_holdout_reuse_2015",
+            "ext_prediction_powered_2023",
+            "ext_noisy_but_valid_2026"
           ],
           "source_queue": {
             "primary": [
@@ -25335,7 +25729,9 @@
               "answerability_atlas_synthesis",
               "ext_agent_reliability_rater_drift_2026",
               "ext_agent_leaderboard_estimands_2026",
-              "ext_adaptive_holdout_reuse_2015"
+              "ext_adaptive_holdout_reuse_2015",
+              "ext_prediction_powered_2023",
+              "ext_noisy_but_valid_2026"
             ],
             "variants": [
               "ext_mlperf_training_v6_2026"
@@ -25885,6 +26281,28 @@
               ],
               "passage_review_state": "reviewed",
               "passage_review_note": "2026-11-20. Iterating on results observed from a holdout can adapt the selection procedure to that holdout. Restricted mechanisms can support particular reusable validity guarantees. The guarantees depend on the mechanism and assumptions. Repeated conventional scoring does not inherit them. The paper's illustrative experiment is synthetic."
+            },
+            {
+              "source_id": "ext_prediction_powered_2023",
+              "mapped_support": "Paired reference labels can correct an estimate derived from predictions on a larger sample.",
+              "limits": "Precision depends on prediction errors and the design of the labeled sample.",
+              "passage_refs": [
+                "sources/source_notes/ext_prediction_powered_2023.md",
+                "https://arxiv.org/abs/2301.09633"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. Paired reference labels can correct an estimate derived from predictions on a larger sample."
+            },
+            {
+              "source_id": "ext_noisy_but_valid_2026",
+              "mapped_support": "The authors use a human calibration sample to estimate judge error rates in a test of a failure threshold.",
+              "limits": "Certification power depends on judge quality and calibration uncertainty. The chapter’s normal interval is a separate teaching calculation.",
+              "passage_refs": [
+                "sources/source_notes/ext_noisy_but_valid_2026.md",
+                "https://arxiv.org/abs/2601.20913"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. The authors use a human calibration sample to estimate judge error rates in a test of a failure threshold."
             }
           ],
           "mechanism": [
@@ -28068,7 +28486,10 @@
             "assurance_shift_learning",
             "adjudicated_persistence",
             "ext_catch_reward_hacking_2026",
-            "ext_optimistic_verifiers_2026"
+            "ext_optimistic_verifiers_2026",
+            "ext_deficient_support_2020",
+            "ext_barp_2025",
+            "ext_anytime_off_policy_2022"
           ],
           "problem": "A governed stack needs to convert feedback, verification, benchmark pressure, and failure into better future behavior without allowing reward signals to bypass evidence, authority, or rollback boundaries.",
           "insufficient": "RLHF, preference optimization, and verifier rewards are often treated as model-alignment recipes rather than governed update mechanisms across planners, routers, context policies, execution policies, and generation modes.",
@@ -28536,6 +28957,39 @@
               ],
               "passage_review_note": "2026-11-19. Sufficiency comparison and replication. Replication supported the direction of damage more consistently than its magnitude. The exact oracle depends on executable rules.",
               "passage_review_state": "reviewed"
+            },
+            {
+              "source_id": "ext_deficient_support_2020",
+              "mapped_support": "A target action with zero logging probability leaves its reward unidentified from logged actions alone.",
+              "limits": "Reward extrapolation requires additional assumptions. A one-step reward does not represent future trajectories.",
+              "passage_refs": [
+                "sources/source_notes/ext_deficient_support_2020.md",
+                "https://arxiv.org/abs/2006.09438"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. A target action with zero logging probability leaves its reward unidentified from logged actions alone."
+            },
+            {
+              "source_id": "ext_barp_2025",
+              "mapped_support": "BaRP learns an LLM router using feedback on the selected model and an explicit preference over performance and cost.",
+              "limits": "Online feedback was simulated during training. This cannot supply missing counterfactual outcomes in a deployment log.",
+              "passage_refs": [
+                "sources/source_notes/ext_barp_2025.md",
+                "https://arxiv.org/abs/2510.07429"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. BaRP learns an LLM router using feedback on the selected model and an explicit preference over performance and cost."
+            },
+            {
+              "source_id": "ext_anytime_off_policy_2022",
+              "mapped_support": "Confidence sequences support repeated inference about a target policy with adaptively collected bandit feedback.",
+              "limits": "Inference depends on the sampling process, overlap and assumptions of the chosen estimator.",
+              "passage_refs": [
+                "sources/source_notes/ext_anytime_off_policy_2022.md",
+                "https://arxiv.org/abs/2210.10768"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Primary abstract, method and scope. Confidence sequences support repeated inference about a target policy with adaptively collected bandit feedback."
             }
           ],
           "mechanism": [
@@ -28702,7 +29156,10 @@
               "cognitive_loop_closure",
               "assurance_shift_learning",
               "ext_catch_reward_hacking_2026",
-              "ext_optimistic_verifiers_2026"
+              "ext_optimistic_verifiers_2026",
+              "ext_deficient_support_2020",
+              "ext_barp_2025",
+              "ext_anytime_off_policy_2022"
             ],
             "variants": [
               "ext_trpo_2015",

@@ -8,8 +8,8 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 
 - `cached_existing`: 40
 - `connector_readable`: 7
-- `source_note_available_public_project`: 32
-- `source_note_available_uncached`: 546
+- `source_note_available_public_project`: 34
+- `source_note_available_uncached`: 575
 
 ## Records
 
@@ -639,4 +639,35 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 | `ext_mixture_of_recursions_2025` | Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_huginn_2025` | Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_loop_schedule_2026` | Loop-Count Schedules in Looped Transformers: An Empirical Study | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_jev_typesafe_2026` | Introducing System One Models & Jev | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_jev_benchmark_2026` | Evaluating and Benchmarking the System One Model Jev | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_jev_one_pass_2026` | What Can't Jev Decide? Probing the Limits of One-Pass Decision Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_decision_model_teacher_2026` | Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_policy_distillation_2015` | Policy Distillation | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_sequence_distillation_2016` | Sequence-Level Knowledge Distillation | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_minillm_distillation_2023` | MiniLLM: On-Policy Distillation of Large Language Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_deficient_support_2020` | Off-policy Bandits with Deficient Support | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_barp_2025` | Learning to Route LLMs from Bandit Feedback: One Policy, Many Trade-offs | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_anytime_off_policy_2022` | Anytime-valid off-policy inference for contextual bandits | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_confidence_sequences_2018` | Time-uniform, nonparametric, nonasymptotic confidence sequences | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_prediction_powered_2023` | Prediction-Powered Inference | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_noisy_but_valid_2026` | Noisy but Valid: Robust Statistical Evaluation of LLMs with Imperfect Judges | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_te_comp_2026` | te-comp: A Complete MLIR Compiler Generating Self-Contained C Inference Engines for MCUs | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_mlperf_tiny_2021` | MLPerf Tiny Benchmark | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_grammar_aligned_2024` | Grammar-Aligned Decoding | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_structured_small_models_2026` | Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_regmix_2024` | RegMix: Data Mixture as Regression for Language Model Pre-training | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_doremi_2023` | DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_tabular_context_2026` | Scaling Context Down for On-Device Tabular Foundation Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_tabiclv2_2026` | TabICLv2: A better, faster, scalable, and open tabular foundation model | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_tabarena_2025` | TabArena: A Living Benchmark for Machine Learning on Tabular Data | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_data_lr_schedules_2026` | Data Schedules and Learning Rate Schedules Should Be Designed Together | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_pretraining_learning_dynamics_2026` | Curriculum Learning for LLM Pretraining: An Analysis of Learning Dynamics | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_code_in_pretraining_2025` | To Code, or Not To Code? Exploring Impact of Code in Pre-training | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_instruction_pretraining_2024` | Instruction Pre-Training: Language Models are Supervised Multitask Learners | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_bilingual_grammar_order_2025` | On the Acquisition of Shared Grammatical Representations in Bilingual Language Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_skill_it_2023` | Skill-it! A data-driven skills framework for understanding and training language models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_environment_tuning_2025` | Don’t Just Fine-tune the Agent, Tune the Environment | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_ornith_b390_qualification_2026` | Ornith-1.5-35B-A3B on Arc B390 | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
+| `ext_inference_optimisation_skill_2026` | Inference optimisation skill, decode ceiling calculator | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
 | `ext_network_of_theseus_2025` | Network of Theseus (like the ship) | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |

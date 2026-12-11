@@ -180,5 +180,35 @@
     "term": "concept:conformal-prediction",
     "relation": "illustrated_by",
     "target": "evidence_passage:conformal-coverage-unit"
+  },
+  {
+    "term": "concept:typed-decision-model",
+    "relation": "illustrated_by",
+    "target": "evidence_passage:jev-typed-decisions"
+  },
+  {
+    "term": "concept:typed-decision-model",
+    "relation": "has_primary_source",
+    "target": "source:ext_jev_benchmark_2026"
+  },
+  {
+    "term": "concept:knowledge-distillation",
+    "relation": "illustrated_by",
+    "target": "evidence_passage:distillation-targets"
+  },
+  {
+    "term": "concept:knowledge-distillation",
+    "relation": "has_primary_source",
+    "target": "source:ext_knowledge_distillation_2015"
+  },
+  {
+    "term": "concept:policy-distillation",
+    "relation": "illustrated_by",
+    "target": "evidence_passage:distillation-targets"
+  },
+  {
+    "term": "concept:policy-distillation",
+    "relation": "has_primary_source",
+    "target": "source:ext_policy_distillation_2015"
   }
 ]

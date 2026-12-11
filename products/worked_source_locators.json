@@ -100,6 +100,56 @@
     "scope": "Accuracy of one checkpoint. Time per correct answer on these workloads remains unmeasured."
   },
   {
+    "chapter": "routing-heads-and-specialist-cores",
+    "anchor": "jev-typed-decisions",
+    "source": "ext_jev_benchmark_2026",
+    "locator": "Table 3",
+    "url": "https://arxiv.org/html/2609.37647#S4.T3",
+    "comparison": "Fixed versus per-question thresholds on UNFAIR-ToS",
+    "quantity": "Jev micro-F1 0.499 versus 0.748; tuned Qwen 0.757",
+    "scope": "Threshold selection uses a separate 1,000-example sample."
+  },
+  {
+    "chapter": "routing-heads-and-specialist-cores",
+    "anchor": "jev-typed-decisions",
+    "source": "ext_decision_model_teacher_2026",
+    "locator": "Table 3",
+    "url": "https://arxiv.org/html/2611.17167v1#S3.T3",
+    "comparison": "Hindsight progress feedback versus the reported GRPO comparator",
+    "quantity": "WebShop success 71.4% versus 56.8%",
+    "scope": "1.5B policy, three evaluation seeds; baseline taken from prior work."
+  },
+  {
+    "chapter": "fast-generation-architectures",
+    "anchor": "b390-decode-qualification",
+    "source": "ext_ornith_b390_qualification_2026",
+    "locator": "Results table",
+    "url": "https://github.com/sybil-solutions/local-ai-registry/blob/21aa72aaf7aeee148a358b349577f240dfae5a03/data/sources/ornith-b390-exl3/hillclimb-2026-11-16/README.md#results-intel-arc-b390-64-gb-lpddr5x-ac-power-performance-profile",
+    "comparison": "Previous and tuned recipes at one and four users",
+    "quantity": "43.6 to 53.0 tokens/s single-user and 84.7 to 103 tokens/s aggregate",
+    "scope": "Tuned single-user median of eight runs on the named B390 configuration."
+  },
+  {
+    "chapter": "fast-generation-architectures",
+    "anchor": "b390-decode-qualification",
+    "source": "ext_ornith_b390_qualification_2026",
+    "locator": "Lab run, evidence.speed",
+    "url": "https://github.com/sybil-solutions/local-ai-registry/blob/21aa72aaf7aeee148a358b349577f240dfae5a03/data/sources/ornith-b390-exl3/evidence/lab-run.json",
+    "comparison": "Clean-build speed window against a proposed 50 tokens/s threshold",
+    "quantity": "1,230 accepted tokens in 30 seconds = 41.0 tokens/s",
+    "scope": "Client window starts after the first token. Drafts are excluded."
+  },
+  {
+    "chapter": "fast-generation-architectures",
+    "anchor": "concurrent-decode-ceiling",
+    "source": "ext_inference_optimisation_skill_2026",
+    "locator": "decode_ceiling, lines 20–25",
+    "url": "https://github.com/sybil-solutions/inference-optimisation-skill/blob/fda968e7fc1996aa23c67139c755fe541c9d4be0/skills/inference-optimisation/scripts/ceiling.py#L20-L25",
+    "comparison": "Aggregate batch-step ceiling versus the pinned implementation",
+    "quantity": "400 versus 1,600 tokens/s at four streams",
+    "scope": "Dense illustrative fixture with 1 GB read per batch step, 100 GB/s and one accepted token per stream."
+  },
+  {
     "chapter": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
     "anchor": "theseus-recurrent-replacement",
     "source": "ext_network_of_theseus_2025",

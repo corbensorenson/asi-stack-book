@@ -48,6 +48,16 @@ release reviewer the mandatory case failures, the scope, and the eligible
 fallback with its expiry. [Decide what may serve
 in Unit 22](unit-22-evaluation-readiness-thresholds-and-structured-assurance.qmd#verifier-replacement-serving).
 
+### Does a promise change the owner? {#typed-decision-writer}
+
+“Jo promised Mira the key.” A Jev-style router offers three choices: record a transfer, record a promise, or review. Which choice preserves the ownership record? Now remove “promise” from the menu. Even a confident answer cannot repair the missing option. Compare with an explicit rule on new phrasings and count false writes. [Technical decision and benchmark](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#jev-typed-decisions)
+
+### Which writes did the old policy ever try? {#reader-router-log}
+
+The old router reviewed every ambiguous promise. Two reviews succeeded. How well would automation have done? Its outcome is missing for both. Compare the two routes in shadow on fresh ambiguous cases before changing the default. [Worked comparison](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#router-log-support)
+
+A [grammar](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#grammar-action-correctness) can spell a wrong transfer perfectly. For numeric inputs, compare a [rule and boosted tree](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#tabular-escalation) before adding context.
+
 ## Capability Identity Is Not Model Identity
 
 A capability field names a promise such as dependency-graph extraction,
@@ -56,19 +66,7 @@ rollback verification. It states input and output types, semantic obligations,
 authority, performance and resource envelope, uncertainty, evidence,
 verification, failure behavior, state, and recovery.
 
-An implementation may be a general language model, specialist model, symbolic
-tool, search procedure, database, recurrent system, human, or composition.
-The field remains stable while qualified implementations change.
-
-This separation prevents a product or architecture name from becoming the
-requirement. “Use model X” hides why it is needed and which alternative could
-replace it. “Generate a patch that satisfies contract C” makes the outcome and
-evidence explicit.
-
-The field is still defeasible. Its ontology may omit a necessary obligation.
-Two implementations can satisfy the same schema while differing semantically.
-Stable identity supports comparison and migration; it does not prove
-interchangeability.
+A model, program, database, human or combination may fill the role. “Generate a patch that satisfies contract C” lets a reviewer compare replacements. Even identical schemas can omit an obligation or hide a difference in behavior. Each replacement still needs qualification.
 
 ## Routing Is a Governed Decision
 
@@ -76,23 +74,9 @@ A routing request binds task identity, capability requirements, context,
 authority ceiling, risk, deadline, quality and verification needs, resource
 budget, state constraints, privacy, fallback, and residual owner.
 
-The router declares its candidate population and attempt denominator rather
-than selecting from the first available models. Candidates include the current baseline, specialists,
-tools, humans, compositions, clarification, abstention, and no action where
-appropriate. Rejected candidates retain reasons and predicted costs.
+Count every candidate examined, including the baseline, humans, clarification and abstention. Record why each rejected candidate was ineligible. A versioned readiness record names the candidate’s scope, calibration, authority, dependencies, load, expiry and fallback.
 
-Each candidate has a readiness record: version, capability scope, evidence,
-calibration, permitted authority, required context and tools, resource profile,
-load, expiry, known failures, evaluator dependence, fallback, and lifecycle
-state. Advertising a capability is not readiness.
-
-Selection seeks the least powerful and least costly route that is adequately
-qualified for the complete contract. “Least” is multidimensional. A smaller
-model with broad tool authority may be more consequential than a large model
-that only drafts text. A fast specialist may require expensive verification.
-Cost vectors can be incomparable; the consumer’s declared policy resolves that
-tradeoff. The router can prefer a route among examined eligible candidates
-without claiming a global minimum over unexamined implementations.
+Among eligible routes, compare total cost including verification. A small model with tool access can carry more risk than a large model confined to drafting. When costs conflict, apply the consumer’s declared policy to the candidates actually examined.
 
 The route receives a lease with a declared lifetime. Execution, answer, verification,
 observation, cost, and residuals return as distinct records. The router learns

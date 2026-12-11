@@ -123,6 +123,10 @@ become 7/8, 7/8 and 7/10. Recovery of that observation can change eligibility
 when a declared yield floor lies between 6/10 and 7/10. Whether the two
 refusals were appropriate remains a separate decision.
 
+### How many mistakes did the machine judge miss? {#reader-judge-audit}
+
+Suppose a judge flags 200 of 1,000 answers. In a random audit of 100, a person finds seven missed failures and three false alarms. The net correction is four failures per hundred. Your estimate rises from 20% to 24%. Could you certify a 20% ceiling? The corrected interval stretches to about 30%. Keep the decision open. These counts are an exercise. [Worked comparison](https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#auditing-an-automated-judge)
+
 ## Calibration, Abstention, and Coverage
 
 An evaluator should not ask only whether an answer is correct. It should ask
@@ -173,6 +177,10 @@ correct while the test remains sound, or the patch may be clear while the test
 cannot observe the relevant effect. Those cases need different remedies:
 better reasoning or escalation in the first, instrument repair and a closed
 denominator in the second.
+
+### Choose when to look {#reader-repeated-looks}
+
+A candidate gets 47 of every 50 cases right. One plan evaluates it once at 100 cases. Another allows inspection after every batch and reserves some error budget for later looks. With the bounds in the worked example, the first plan clears an 80% floor at 100 and the second at 150. Pick the rule before reading the scores. [Worked comparison](https://corbensorenson.github.io/asi-stack-book/chapters/readiness-gates-residual-escrow-and-quarantine.html#repeated-readiness-looks)
 
 ## Benchmarks Need Ratchets
 

@@ -241,6 +241,19 @@ own reporting and selection biases. This adds a reason to renew evidence after
 relevant drift, rather than treating every rising score or dated receipt as
 current proof of improvement.
 
+### Estimate errors when the judge itself makes errors {#auditing-an-automated-judge}
+
+Imagine 1,000 agent answers to the book’s project briefs. An automated judge flags 200 failures. Freeze its decisions and the scoring rubric. Draw 100 answers uniformly without replacement and have a human independently score them blind to the machine verdict. The following counts are invented to show the calculation. The book’s agent comparisons still lack this human audit.
+
+| Verdict in the audited sample | Human failure | Human pass |
+|---|---:|---:|
+| Judge flags failure | 12 | 3 |
+| Judge passes answer | 7 | 78 |
+
+The judge flagged **20%** of the full pool, an exact count of its own decisions. The human-only estimate of the pool’s failure rate is **19%** (19/100). The paired audit found seven misses and three false alarms. Add the mean human-minus-judge difference to the known judge rate: 20% + (7 − 3)/100 = **24%**. The human-only estimate and the corrected estimate can differ because the judge flagged only 15% in the random audit sample.
+
+For this finite-pool illustration the approximate 95% intervals are **11.7–26.3%** for the human-only estimate and **18.1–29.9%** for the corrected estimate. Use the sample standard deviation of the binary human label or of the paired differences respectively, times $\sqrt{(1-100/1000)/100}$, then multiply by 1.96 for the half-width. Neither upper bound clears a predeclared 20% failure ceiling. A noisy judge can make correction less precise than using the humans alone. Stratified audits require design weights. To generalize to new projects, sample independent projects and account for their clustering. For a formal certification decision select a test with the required error control before collecting labels. [Prediction-powered inference](https://arxiv.org/abs/2301.09633) · [Noisy but Valid](https://arxiv.org/abs/2601.20913) · [Repeated inspection](readiness-gates-residual-escrow-and-quarantine.qmd#repeated-readiness-looks)
+
 ### Keep track of what the holdout taught the designer {#depth-adaptive-holdout-reuse-2015}
 
 A team uses a protected pass/fail result to choose one router, then changes its threshold after seeing that result and checks again. The second choice has already learned something about the held-out cases. Classify the repeatedly inspected result as development evidence and use a fresh evaluation for the finalized policy. If the design uses a reusable holdout, document the information released per query and the assumptions behind its guarantee.
@@ -1224,6 +1237,8 @@ These rows keep Benchmark Ratchets and Anti-Goodhart Evidence's manifest assignm
 | `ext_cram_2026` | Passage-reviewed comparator: Classical Energies Learn to Reason 1,000× Faster than Looped Models. Hand-set energies and an incorrect fixed point expose separate construct, baseline, and stopping-rule boundaries. | Reported fits and search apply to the tested puzzle recipes. Architecture qualification, end-to-end latency, generalization and local reproduction remain open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_agent_leaderboard_estimands_2026` | Passage-reviewed comparator: What Does an LLM-Agent Leaderboard Rank Actually Compare?. Define a deployment mixture, a practical margin and an uncertainty rule before comparing releases. | Selection of the observed top ten and the choice of interval affect inference. An unresolved difference leaves equivalence open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_adaptive_holdout_reuse_2015` | Passage-reviewed comparator: Generalization in Adaptive Data Analysis and Holdout Reuse. The paper studies generalization under adaptive data reuse and gives algorithms for controlled reuse with formal conditions. | The guarantees depend on the mechanism and assumptions. Repeated conventional scoring does not inherit them. The paper's illustrative experiment is synthetic. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_prediction_powered_2023` | Passage-reviewed comparator: Prediction-Powered Inference. Paired reference labels can correct an estimate derived from predictions on a larger sample. | Precision depends on prediction errors and the design of the labeled sample. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_noisy_but_valid_2026` | Passage-reviewed comparator: Noisy but Valid: Robust Statistical Evaluation of LLMs with Imperfect Judges. The authors use a human calibration sample to estimate judge error rates in a test of a failure threshold. | Certification power depends on judge quality and calibration uncertainty. The chapter’s normal interval is a separate teaching calculation. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 <!-- manifest-source-reconciliation:end -->
 ## The language-by-task denominator

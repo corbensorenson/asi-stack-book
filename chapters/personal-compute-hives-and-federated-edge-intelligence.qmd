@@ -247,6 +247,18 @@ The hive owns consumer-specific placement. It does not absorb the rest of the st
 | Project stewards and external providers | Project admission, publication and licensing boundaries, infrastructure custody, incident response, and handback. |
 | Release and Deployment | Versioned rollout, canary scope, monitoring, rollback readiness, public non-claims, decommissioning, and retirement. |
 
+### Which memory writer fits on the board? {#tiny-board-budget}
+
+Take the same promise-versus-transfer writer onto one named microcontroller, for example an STM32 NUCLEO-H743ZI2. Compare its handwritten rule and learned implementation on the same held-out byte strings, with identical input parsing, output actions and error floor. Record the board revision, clock, toolchain, compiler flags and firmware image hash for each arm. Fix the maximum input length and the permitted false-transfer rate before flashing. Long strings and the first request after power-up belong in the test.
+
+| Resource | How to measure each arm |
+|---|---|
+| Flash and SRAM | Read flash from the linked image. Measure peak live SRAM including static buffers, stack, heap and scratch during the longest case. Publish the linker map and high-water measurement. |
+| Latency | Time reset to first correct response separately from warm request latency. Include preprocessing and the decision write. |
+| Energy per correct decision | Integrate board-input power over the same batch, state the supply and idle convention, then divide total joules by correct decisions. Report failures and total requests alongside the quotient. |
+
+Reject an arm that fails the quality floor or exceeds either memory limit. For eligible arms, compare latency and energy under the intended duty cycle. Leave a missing power reading blank. The ASI Stack has no board measurements for this pair. MLPerf Tiny supplies a precedent for measuring quality, latency and energy together. For scale, te-comp reports about one token/s for an 8.3M-parameter TinyStories build on a 160 MHz Cortex-M7 using 249 KB SRAM and 3.62 MB flash. That build used quantization, a compressed KV cache and vocabulary pruning. Its workload and board cannot supply a measurement for this writer. [MLPerf Tiny](https://arxiv.org/abs/2106.07597) · [te-comp firmware](https://arxiv.org/abs/2611.03710)
+
 ## Owned substrate and device roles
 
 The point of the hive is not to make every device interchangeable. It is to stop pretending that the device in the user's hand is the whole AI. The phone, laptop, desktop, NAS, headset, workshop computer, and rented node are different organs with different authority. A personal AI should be able to choose among them without losing the owner's policy boundary.
@@ -645,6 +657,8 @@ These rows keep Personal Compute Hives and Federated Edge Intelligence's manifes
 | `ext_powerinfer_2024` | Metadata-first comparator: PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU. Primary consumer-inference source for source-reported power-law neuron locality, hot-GPU/cold-CPU placement, adaptive predictors, and sparse operators. Architecture transfer and performance are not locally reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_atsinfer_2026` | Metadata-first comparator: Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices. Very recent preprint comparator for tensor-granular static placement, load-aware dynamic transfer, and asynchronous CPU-GPU coordination on consumer devices. Only abstract/metadata were reviewed; reported results are provisional and unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_who_trains_matters_2026` | Passage-reviewed comparator: Who Trains Matters: Federated Learning under Enrollment and Participation Selection Biases. Separate enrollment in the reachable pool from participation in an individual training round. | Inference for the target population needs suitable measured selection factors and positive inclusion probabilities. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_te_comp_2026` | Passage-reviewed comparator: te-comp: A Complete MLIR Compiler Generating Self-Contained C Inference Engines for MCUs. A Cortex-M7 demonstration runs an 8.3M-parameter TinyStories model at about one token per second with 249 KB SRAM and 3.62 MB flash. | The quantization, vocabulary, KV cache, firmware and board are specific to the demonstration. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_mlperf_tiny_2021` | Passage-reviewed comparator: MLPerf Tiny Benchmark. MLPerf Tiny specifies embedded inference workloads with quality targets and comparable latency and energy measurements. | The benchmark workloads do not provide measurements for an arithmetic controller or memory writer. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 <!-- manifest-source-reconciliation:end -->
 ## External literature and tooling queue

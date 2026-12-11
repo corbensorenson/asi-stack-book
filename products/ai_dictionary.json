@@ -1774,10 +1774,13 @@
   },
   {
     "term": "Knowledge distillation",
-    "aliases": [],
+    "aliases": [
+      "teacher–student distillation",
+      "soft targets"
+    ],
     "definition": "Training a student using outputs, representations or other signals supplied by a teacher.",
     "chapter": "compact-generative-systems-and-residual-honesty",
-    "anchor": "why-existing-approaches-are-insufficient"
+    "anchor": "distillation-targets"
   },
   {
     "term": "Knowledge graph",
@@ -2464,6 +2467,13 @@
     "definition": "A rule or distribution that selects actions conditional on information available to the actor.",
     "chapter": "planning-as-a-control-layer",
     "anchor": "problem"
+  },
+  {
+    "term": "Policy distillation",
+    "aliases": [],
+    "definition": "Training a student policy to imitate a teacher’s action preferences on sampled states.",
+    "chapter": "compact-generative-systems-and-residual-honesty",
+    "anchor": "distillation-targets"
   },
   {
     "term": "Policy gradient",
@@ -3623,6 +3633,16 @@
     "definition": "Verifying that an expression satisfies the typing rules of its formal system.",
     "chapter": "executable-specifications-and-lean-proof-envelope",
     "anchor": ""
+  },
+  {
+    "term": "Typed decision model",
+    "aliases": [
+      "Jev",
+      "System One model"
+    ],
+    "definition": "A model that scores answers in a caller-specified output space, such as a choice or rubric, given a state and question.",
+    "chapter": "routing-heads-and-specialist-cores",
+    "anchor": "jev-typed-decisions"
   },
   {
     "term": "Underfitting",

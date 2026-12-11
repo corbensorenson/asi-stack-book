@@ -100,6 +100,16 @@ Data quality remains task-relative. A perfectly tracked corpus can teach the
 wrong objective. Provenance and order make the process inspectable; they do
 not establish usefulness, consent, fairness, or truth.
 
+### Choose the examples before buying more parameters {#reader-ulp-mixtures}
+
+Give a small controller equal training tokens on three different menus: an equal mix of arithmetic, paraphrases, state changes and distractors, the expected traffic mix, and a mix tuned on development tasks. Test on unseen families. If the arithmetic winner falsely writes ownership, it fails the writer’s gate. Repeat the comparison at a second size and include the cost of searching for the mix. [Worked comparison](https://corbensorenson.github.io/asi-stack-book/chapters/governed-model-training-distributed-optimization-and-scaling.html#ulp-training-mixture)
+
+### Should an assistant learn conversation before tools? {#reader-training-curriculum-order}
+
+You have two piles of examples. In one, two people talk and the model practises writing either person's next line. In the other, a visitor asks about a price, a tool returns it, and the model practises answering as the assistant. Take three copies of one model. Give each the same examples and training budget. One sees the conversations first, another sees the tool examples first, and the third sees both kinds throughout. Keep each conversation's turns in order.
+
+At the halfway point and the end, ask for the fare after the deposit changes. Then tell the assistant some good news. Does it give the right amount for the right item? Can it respond to the news without pretending to be the visitor or looking for a tool? A run can win one test and lose the other. Also check how large the weight updates were when the examples arrived. In one published study, changing the learning-rate schedule reversed which data order won on specialist prediction. [Worked design and sources](https://corbensorenson.github.io/asi-stack-book/chapters/governed-model-training-distributed-optimization-and-scaling.html#training-curriculum-order)
+
 ## Optimizers Carry State and Policy
 
 An optimizer maps evidence from the current computation into a state change.

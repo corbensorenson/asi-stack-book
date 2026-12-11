@@ -4,7 +4,7 @@ chapter_id: "fast-generation-architectures"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-29"
+last_updated: "2026-12-03"
 primary_sources:
   - "cgs"
   - "cognitive_loop_closure"
@@ -230,6 +230,12 @@ Compare three routes on the same prompts: native small model, translated cache w
 
 The 8B-to-1B route measured 3.0× faster requests on one A40 relative to the larger model. The 70B-to-1B serving estimates came from simulation. The smaller decoder changes the output behavior. Quality, transfer costs and request latency need comparison on the same prompt mix. [BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation](https://arxiv.org/pdf/2611.11761v1)
 
+### A valid action can still be the wrong action {#grammar-action-correctness}
+
+Run “Jo promised Mira the key” through a free generator, the same generator restricted to a grammar over `promise`, `transfer` and `review`, and a direct classifier. A grammar can exclude malformed actions while allowing a perfectly spelled `transfer`. Freeze input, hardware, action meanings, review cost and timeout. Score parseability over all requests, correct actions over all requests, false ownership changes, and end-to-end latency including grammar setup. Keep parse failures in the denominator. Repeat on denials, reported speech and later corrections.
+
+On 14 structured-output tasks with five 0.6B–4B models, Chavan reports 100% schema validity with constrained decoding while some multi-step semantic errors persisted. Those tasks did not measure this writer. Park and colleagues show how masking invalid next tokens can also change the relative probability of valid completed outputs: two legal prefixes may have very different probabilities of ending legally. Calibrate thresholds again if the decoder changes. [Small-model experiment](https://arxiv.org/abs/2609.23742) · [Grammar-Aligned Decoding](https://arxiv.org/abs/2405.21047) · [Typed writer](routing-heads-and-specialist-cores.qmd#jev-typed-decisions)
+
 ### Price the cache across repeated layers {#loop-kv-serving}
 
 Two passes through the same attention weights can produce different keys and values because the hidden states differ. A full cache can grow with the number of visits even when the weight file stays the same. [Mixture-of-Recursions](https://arxiv.org/abs/2507.10524) routes individual tokens and compares keeping active tokens’ KV states with reusing first-pass KV. [Dory](https://arxiv.org/abs/2611.03998) retains the last loop’s states for decoding. These policies expose different histories to the next token. In a separate timing experiment Dory used per-loop caches, drafted four tokens at one loop and verified at four. Against ordinary four-loop decoding, mean prefill-plus-decode request speedups ranged from 1.11× to 1.53× on six benchmarks. Initialization, queueing, tool calls and evaluator time fell outside the clock. [Dory, Table 7](https://arxiv.org/html/2611.03998v1#S6.T7).
@@ -422,6 +428,24 @@ recent tensor-granular consumer-device comparator. None of those sources proves
 that this repository has a fast, exact, durable, or generally superior
 implementation. They tell us which mechanism distinctions a serious
 implementation and benchmark must preserve.
+
+### Does the Arc B390 clear 50 tokens/s? {#b390-decode-qualification}
+
+Suppose a service promises one user 50 output tokens/s. Sybil Solutions tested Ornith-1.5-35B-A3B, using 4-bit EXL3 weights and speculative decoding in SGLang, on an Intel Arc B390 laptop with 64 GB of unified memory. Which measurement would you use to decide whether to offer that service?
+
+| Measurement | Previous recipe | Tuned recipe | What the number counts |
+|---|---:|---:|---|
+| Tuning harness, one user | 43.6 | 53.0 tokens/s | Decode with thinking disabled. The tuned figure is the median of eight runs. |
+| Registry Lab, clean build | 28.6 | 41.0 tokens/s | The client counted 1,230 accepted output tokens in the first 30 seconds after the first token. |
+| Tuning harness, four users | 84.7 | 103 tokens/s | Combined output across four concurrent streams. Individual rates can differ. |
+
+The tuned recipe cleared 50 under the **single-user tuning median** and fell short under the **Lab's 30-second measurement**. It passed all six of the Lab's own gates. A team adopting a 50 tokens/s threshold must declare its own workload and counting window. If the promise starts at submission, include queue and prompt-processing time. If it applies during shared traffic, measure each user's rate while a long, uncached prompt arrives. The authors observed that concurrent decoding slowed during that prompt's processing. These are external measurements on the named system. [Tuning results](https://github.com/sybil-solutions/local-ai-registry/blob/21aa72aaf7aeee148a358b349577f240dfae5a03/data/sources/ornith-b390-exl3/hillclimb-2026-11-16/README.md#results-intel-arc-b390-64-gb-lpddr5x-ac-power-performance-profile) · [Lab run and counting window](https://github.com/sybil-solutions/local-ai-registry/blob/21aa72aaf7aeee148a358b349577f240dfae5a03/data/sources/ornith-b390-exl3/evidence/lab-run.json) · [Qualification report and concurrent-prefill observation](https://github.com/sybil-solutions/local-ai-registry/pull/453)
+
+### Count concurrent streams once {#concurrent-decode-ceiling}
+
+Check a proposed throughput ceiling with a batch small enough to price by hand. Assume a dense model reads **1 GB total per batch step** for weights shared by all streams. At a sustained **100 GB/s**, transferring those weights takes at least **0.01 s per step**. If each of four streams emits one accepted token per step, the batch emits four tokens. Its ideal aggregate ceiling is **4 / 0.01 = 400 tokens/s**, or 100 tokens/s per stream under these assumptions. With one stream the ceiling is 100 tokens/s.
+
+The general accounting is bandwidth × accepted tokens per batch step / bytes transferred per batch step. If bytes have already been divided by the number of accepted tokens across **all** streams, bandwidth divided by that per-token cost already gives the aggregate rate. The pinned calculator divides by the batch's accepted-token count and then multiplies by the stream count again. It returns **1,600 tokens/s** for this four-stream fixture. Real KV reads, draft work, compute and imperfect sharing can lower the attainable rate. The 400 figure is a hand-calculated upper bound for the fixture. The B390's 103 tokens/s above is a separate hardware measurement. [Calculator at the reviewed revision, lines 20–25](https://github.com/sybil-solutions/inference-optimisation-skill/blob/fda968e7fc1996aa23c67139c755fe541c9d4be0/skills/inference-optimisation/scripts/ceiling.py#L20-L25)
 
 ## Inference reuse: prefix hits, KV reuse, and response caching
 
@@ -971,6 +995,10 @@ These rows keep Fast Generation Architectures's manifest assignments visible at 
 | `ext_bridgekv_2026` | Passage-reviewed comparator: BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation. A large model processes the prompt, a learned map translates its attention cache, and a small model decodes. | The smaller decoder changes the output behavior. Quality, transfer costs and request latency need comparison on the same prompt mix. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_dory_loop_budget_2026` | Passage-reviewed comparator: Dory1.0-4B: A Looped Normalized-GPT. A normalized transformer reuses its middle block at different inference depths and retains the last loop’s decoding cache. | The base accuracy table gives no workload-specific latency or cost per accepted answer. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_mixture_of_recursions_2025` | Passage-reviewed comparator: Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation. A lightweight router assigns individual tokens to further passes and changes the set of cached keys and values. | Throughput depends on the batch, implementation and quality target. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_grammar_aligned_2024` | Passage-reviewed comparator: Grammar-Aligned Decoding. Local token masks can distort the model distribution conditioned on grammatical completion. | Sampling valid strings provides no assurance about the correctness of the selected action. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_structured_small_models_2026` | Passage-reviewed comparator: Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap. Five small models on 14 tasks reached 100% schema validity under constrained decoding while semantic errors persisted. | The study covers the tested model families and task suite. A deployment needs action-specific metrics. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_ornith_b390_qualification_2026` | Passage-reviewed comparator: Ornith-1.5-35B-A3B on Arc B390. On the tuned B390 recipe, the single-user tuning median was 53.0 tokens/s, the clean-build Lab measured 41.0 tokens/s, and four tuning streams produced 103 tokens/s in aggregate. | The Lab counted accepted tokens for 30 seconds after the first token. Neither the single-user median nor the aggregate establishes a per-user guarantee under mixed load. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_inference_optimisation_skill_2026` | Passage-reviewed comparator: Inference optimisation skill, decode ceiling calculator. For a dense model sharing 1 GB of weight reads per batch step at 100 GB/s, four accepted tokens per step imply a 400 tokens/s aggregate ceiling. The pinned calculator returns 1,600. | The arithmetic assumes full weight sharing, one accepted token per stream per step and zero other traffic. It describes an illustrative fixture, separate from the B390 hardware results. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary

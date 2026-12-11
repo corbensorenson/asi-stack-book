@@ -11,12 +11,12 @@ It does **not** quote or publish raw private source passages. It also does **not
 | Metric | Value |
 |---|---:|
 | Chapters audited | 89 |
-| Assigned source/chapter pairs | 1493 |
-| Exact claim-source mappings | 1285 |
+| Assigned source/chapter pairs | 1528 |
+| Exact claim-source mappings | 1320 |
 | Unmapped assigned pairs | 208 |
-| Source notes present for assigned pairs | 1493 |
-| Source notes listing assigned chapter | 1493 |
-| Passage-reviewed mappings recorded | 1218 |
+| Source notes present for assigned pairs | 1528 |
+| Source notes listing assigned chapter | 1528 |
+| Passage-reviewed mappings recorded | 1253 |
 | Support-state counts | {"argument": 89} |
 | Validation errors | 0 |
 | Warnings | 0 |
@@ -86,16 +86,16 @@ It does **not** quote or publish raw private source passages. It also does **not
 | `inter-stack-protocols-identity-and-economic-exchange` | 12 | 11 | 12 | 12 | 11 | argument | passage review required before source-derived promotion |
 | `multi-agent-dynamics-collective-intelligence-and-systemic-risk` | 10 | 9 | 10 | 10 | 9 | argument | passage review required before source-derived promotion |
 | `procedural-memory-and-cognitive-loop-closure` | 30 | 24 | 30 | 30 | 24 | argument | passage review required before source-derived promotion |
-| `routing-heads-and-specialist-cores` | 27 | 22 | 27 | 27 | 22 | argument | passage review required before source-derived promotion |
+| `routing-heads-and-specialist-cores` | 36 | 31 | 36 | 36 | 31 | argument | passage review required before source-derived promotion |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | 74 | 63 | 74 | 74 | 63 | argument | passage review required before source-derived promotion |
 | `relational-dimension-compilation-and-polyadic-cognition` | 2 | 2 | 2 | 2 | 0 | argument | passage review required before source-derived promotion |
-| `governed-model-training-distributed-optimization-and-scaling` | 35 | 33 | 35 | 35 | 33 | argument | passage review required before source-derived promotion |
+| `governed-model-training-distributed-optimization-and-scaling` | 44 | 42 | 44 | 44 | 42 | argument | passage review required before source-derived promotion |
 | `learning-compute-topology-and-adaptive-process-architecture` | 6 | 6 | 6 | 6 | 6 | argument | eligible for support review |
 | `learning-theory-generalization-and-scaling-science` | 17 | 15 | 17 | 17 | 7 | argument | passage review required before source-derived promotion |
-| `readiness-gates-residual-escrow-and-quarantine` | 24 | 21 | 24 | 24 | 21 | argument | passage review required before source-derived promotion |
-| `personal-compute-hives-and-federated-edge-intelligence` | 33 | 25 | 33 | 33 | 25 | argument | passage review required before source-derived promotion |
-| `compact-generative-systems-and-residual-honesty` | 22 | 18 | 22 | 22 | 18 | argument | passage review required before source-derived promotion |
-| `fast-generation-architectures` | 49 | 26 | 49 | 49 | 26 | argument | passage review required before source-derived promotion |
+| `readiness-gates-residual-escrow-and-quarantine` | 26 | 23 | 26 | 26 | 23 | argument | passage review required before source-derived promotion |
+| `personal-compute-hives-and-federated-edge-intelligence` | 35 | 27 | 35 | 35 | 27 | argument | passage review required before source-derived promotion |
+| `compact-generative-systems-and-residual-honesty` | 26 | 22 | 26 | 26 | 22 | argument | passage review required before source-derived promotion |
+| `fast-generation-architectures` | 53 | 30 | 53 | 53 | 30 | argument | passage review required before source-derived promotion |
 | `governed-deliberation-and-test-time-scaling` | 15 | 15 | 15 | 15 | 15 | argument | eligible for support review |
 | `rankfold-neuralfold-and-artifact-compression` | 11 | 10 | 11 | 11 | 10 | argument | passage review required before source-derived promotion |
 | `resource-economics-and-token-budgets` | 51 | 26 | 51 | 51 | 26 | argument | passage review required before source-derived promotion |
@@ -105,7 +105,7 @@ It does **not** quote or publish raw private source passages. It also does **not
 | `coil-attention-cyclic-memory-and-recurrence-contracts` | 7 | 7 | 7 | 7 | 7 | argument | eligible for support review |
 | `coilra-multicoil-rope-and-cyclic-mixers` | 5 | 5 | 5 | 5 | 5 | argument | eligible for support review |
 | `executable-specifications-and-lean-proof-envelope` | 16 | 15 | 16 | 16 | 15 | argument | passage review required before source-derived promotion |
-| `benchmark-ratchets-and-anti-goodhart-evidence` | 54 | 43 | 54 | 54 | 43 | argument | passage review required before source-derived promotion |
+| `benchmark-ratchets-and-anti-goodhart-evidence` | 56 | 45 | 56 | 56 | 45 | argument | passage review required before source-derived promotion |
 | `white-box-evidence-interpretability-and-activation-governance` | 22 | 22 | 22 | 22 | 22 | argument | eligible for support review |
 | `capability-thresholds-and-deployment-commitments` | 6 | 6 | 6 | 6 | 6 | argument | eligible for support review |
 | `adversarial-evaluation-sandbagging-and-training-time-deception` | 12 | 11 | 12 | 12 | 11 | argument | passage review required before source-derived promotion |
@@ -113,7 +113,7 @@ It does **not** quote or publish raw private source passages. It also does **not
 | `content-authenticity-watermarking-and-synthetic-media-integrity` | 6 | 6 | 6 | 6 | 2 | argument | passage review required before source-derived promotion |
 | `governed-operations-incident-command-and-graceful-degradation` | 13 | 12 | 13 | 13 | 12 | argument | passage review required before source-derived promotion |
 | `adjudicated-persistence-and-the-adaptive-commit-boundary` | 13 | 13 | 13 | 13 | 13 | argument | eligible for support review |
-| `policy-optimization-and-learning-from-feedback` | 39 | 37 | 39 | 39 | 37 | argument | passage review required before source-derived promotion |
+| `policy-optimization-and-learning-from-feedback` | 42 | 40 | 42 | 42 | 40 | argument | passage review required before source-derived promotion |
 | `data-engines-continual-learning-and-unlearning` | 21 | 17 | 21 | 21 | 17 | argument | passage review required before source-derived promotion |
 | `scientific-discovery-and-experimental-governance` | 9 | 8 | 9 | 9 | 7 | argument | passage review required before source-derived promotion |
 | `artifact-steward-agents-and-living-project-governance` | 24 | 23 | 24 | 24 | 23 | argument | passage review required before source-derived promotion |
@@ -335,6 +335,8 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_constructive_interdependence_human_ai_2026` | 2 | yes |
 | `ext_human_ai_team_meta_analysis_2024` | 2 | yes |
 | `ext_human_ai_feedback_loops_2025` | 2 | yes |
+| `ext_deficient_support_2020` | 2 | yes |
+| `ext_barp_2025` | 2 | yes |
 | `ext_neural_message_passing_2017` | 2 | yes |
 | `ext_test_time_training_2020` | 2 | yes |
 | `ext_llada_2025` | 2 | yes |
@@ -349,6 +351,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_megatron_distributed_training_2021` | 2 | yes |
 | `ext_gspmd_2021` | 2 | yes |
 | `ext_curriculum_learning_2009` | 2 | yes |
+| `ext_anytime_off_policy_2022` | 2 | yes |
 | `ext_akash_docs_2026` | 2 | yes |
 | `ext_golem_docs_2025` | 2 | yes |
 | `ext_github_self_hosted_runners_docs` | 2 | yes |
@@ -531,6 +534,13 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_toolformer_2023` | 1 | yes |
 | `ext_dynamic_llm_routers_2026` | 1 | yes |
 | `ext_learning_to_defer_2020` | 1 | yes |
+| `ext_jev_typesafe_2026` | 1 | yes |
+| `ext_jev_benchmark_2026` | 1 | yes |
+| `ext_jev_one_pass_2026` | 1 | yes |
+| `ext_decision_model_teacher_2026` | 1 | yes |
+| `ext_tabular_context_2026` | 1 | yes |
+| `ext_tabiclv2_2026` | 1 | yes |
+| `ext_tabarena_2025` | 1 | yes |
 | `corben_chatgpt_kiss_irreducible_intelligence_2026` | 1 | yes |
 | `corben_chatgpt_onecell_theseus_2026` | 1 | yes |
 | `ext_attention_is_all_you_need_2017` | 1 | yes |
@@ -592,6 +602,15 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_muon_spectral_norm_2026` | 1 | yes |
 | `ext_simhack_2026` | 1 | yes |
 | `ext_expert_coupling_2026` | 1 | yes |
+| `ext_regmix_2024` | 1 | yes |
+| `ext_doremi_2023` | 1 | yes |
+| `ext_data_lr_schedules_2026` | 1 | yes |
+| `ext_pretraining_learning_dynamics_2026` | 1 | yes |
+| `ext_code_in_pretraining_2025` | 1 | yes |
+| `ext_instruction_pretraining_2024` | 1 | yes |
+| `ext_bilingual_grammar_order_2025` | 1 | yes |
+| `ext_skill_it_2023` | 1 | yes |
+| `ext_environment_tuning_2025` | 1 | yes |
 | `ext_pbt_2017` | 1 | yes |
 | `ext_mdl_tutorial_2004` | 1 | yes |
 | `ext_weakness_generalization_2023` | 1 | yes |
@@ -601,6 +620,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_emergent_abilities_llms_2022` | 1 | yes |
 | `ext_emergent_abilities_mirage_2023` | 1 | yes |
 | `ext_no_free_lunch_inductive_bias_2024` | 1 | yes |
+| `ext_confidence_sequences_2018` | 1 | yes |
 | `ext_tailscale_docs_2025` | 1 | yes |
 | `ext_kubernetes_overview_docs` | 1 | yes |
 | `ext_k3s_docs_2026` | 1 | yes |
@@ -610,8 +630,14 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_syncthing_home` | 1 | yes |
 | `ext_ipfs_docs` | 1 | yes |
 | `ext_who_trains_matters_2026` | 1 | yes |
+| `ext_te_comp_2026` | 1 | yes |
+| `ext_mlperf_tiny_2021` | 1 | yes |
 | `bbvca_main` | 1 | yes |
 | `orcp_moecot` | 1 | yes |
+| `ext_policy_distillation_2015` | 1 | yes |
+| `ext_sequence_distillation_2016` | 1 | yes |
+| `ext_minillm_distillation_2023` | 1 | yes |
+| `ext_knowledge_distillation_2015` | 1 | yes |
 | `ext_speculative_decoding_2022` | 1 | yes |
 | `ext_multi_token_prediction_2024` | 1 | yes |
 | `ext_medusa_2024` | 1 | yes |
@@ -622,6 +648,10 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_d3d_2026` | 1 | yes |
 | `ext_bridgekv_2026` | 1 | yes |
 | `ext_mixture_of_recursions_2025` | 1 | yes |
+| `ext_grammar_aligned_2024` | 1 | yes |
+| `ext_structured_small_models_2026` | 1 | yes |
+| `ext_ornith_b390_qualification_2026` | 1 | yes |
+| `ext_inference_optimisation_skill_2026` | 1 | yes |
 | `ext_test_time_compute_scaling_2024` | 1 | yes |
 | `ext_hybrid_reasoning_agents_2026` | 1 | yes |
 | `ext_loop_schedule_2026` | 1 | yes |
@@ -640,6 +670,8 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_agent_reliability_rater_drift_2026` | 1 | yes |
 | `ext_agent_leaderboard_estimands_2026` | 1 | yes |
 | `ext_adaptive_holdout_reuse_2015` | 1 | yes |
+| `ext_prediction_powered_2023` | 1 | yes |
+| `ext_noisy_but_valid_2026` | 1 | yes |
 | `ext_transformer_circuits_2021` | 1 | yes |
 | `ext_monosemanticity_2023` | 1 | yes |
 | `ext_scaling_sparse_autoencoders_2024` | 1 | yes |
@@ -1461,6 +1493,15 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `coilmoecot` | unmapped | note present | chapter listed | not passage-reviewed |
 | `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_dynamic_llm_routers_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_learning_to_defer_2020` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_jev_typesafe_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_jev_benchmark_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_jev_one_pass_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_decision_model_teacher_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_deficient_support_2020` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_barp_2025` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_tabular_context_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_tabiclv2_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_tabarena_2025` | mapped | note present | chapter listed | passage-reviewed |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `learning_compute_topology` | unmapped | note present | chapter listed | not passage-reviewed |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `corben_chatgpt_kiss_irreducible_intelligence_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `corben_chatgpt_onecell_theseus_2026` | mapped | note present | chapter listed | passage-reviewed |
@@ -1572,6 +1613,15 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_forward_forward_2022` | mapped | note present | chapter listed | passage-reviewed |
 | `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_simhack_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_expert_coupling_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_regmix_2024` | mapped | note present | chapter listed | passage-reviewed |
+| `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_doremi_2023` | mapped | note present | chapter listed | passage-reviewed |
+| `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_data_lr_schedules_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_pretraining_learning_dynamics_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_code_in_pretraining_2025` | mapped | note present | chapter listed | passage-reviewed |
+| `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_instruction_pretraining_2024` | mapped | note present | chapter listed | passage-reviewed |
+| `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_bilingual_grammar_order_2025` | mapped | note present | chapter listed | passage-reviewed |
+| `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_skill_it_2023` | mapped | note present | chapter listed | passage-reviewed |
+| `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `ext_environment_tuning_2025` | mapped | note present | chapter listed | passage-reviewed |
 | `learning-compute-topology-and-adaptive-process-architecture.core` | `learning-compute-topology-and-adaptive-process-architecture` | `learning_compute_topology` | mapped | note present | chapter listed | passage-reviewed |
 | `learning-compute-topology-and-adaptive-process-architecture.core` | `learning-compute-topology-and-adaptive-process-architecture` | `ext_megatron_distributed_training_2021` | mapped | note present | chapter listed | passage-reviewed |
 | `learning-compute-topology-and-adaptive-process-architecture.core` | `learning-compute-topology-and-adaptive-process-architecture` | `ext_gspmd_2021` | mapped | note present | chapter listed | passage-reviewed |
@@ -1619,6 +1669,8 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `readiness-gates-residual-escrow-and-quarantine.core` | `readiness-gates-residual-escrow-and-quarantine` | `regret_engine` | unmapped | note present | chapter listed | not passage-reviewed |
 | `readiness-gates-residual-escrow-and-quarantine.core` | `readiness-gates-residual-escrow-and-quarantine` | `assurance_shift_learning` | mapped | note present | chapter listed | passage-reviewed |
 | `readiness-gates-residual-escrow-and-quarantine.core` | `readiness-gates-residual-escrow-and-quarantine` | `adjudicated_persistence` | mapped | note present | chapter listed | passage-reviewed |
+| `readiness-gates-residual-escrow-and-quarantine.core` | `readiness-gates-residual-escrow-and-quarantine` | `ext_anytime_off_policy_2022` | mapped | note present | chapter listed | passage-reviewed |
+| `readiness-gates-residual-escrow-and-quarantine.core` | `readiness-gates-residual-escrow-and-quarantine` | `ext_confidence_sequences_2018` | mapped | note present | chapter listed | passage-reviewed |
 | `personal-compute-hives-and-federated-edge-intelligence.core` | `personal-compute-hives-and-federated-edge-intelligence` | `beastbrain` | mapped | note present | chapter listed | passage-reviewed |
 | `personal-compute-hives-and-federated-edge-intelligence.core` | `personal-compute-hives-and-federated-edge-intelligence` | `field_of_god_ai_constitution` | mapped | note present | chapter listed | passage-reviewed |
 | `personal-compute-hives-and-federated-edge-intelligence.core` | `personal-compute-hives-and-federated-edge-intelligence` | `scf` | mapped | note present | chapter listed | passage-reviewed |
@@ -1652,6 +1704,8 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `personal-compute-hives-and-federated-edge-intelligence.core` | `personal-compute-hives-and-federated-edge-intelligence` | `ext_powerinfer_2024` | unmapped | note present | chapter listed | not passage-reviewed |
 | `personal-compute-hives-and-federated-edge-intelligence.core` | `personal-compute-hives-and-federated-edge-intelligence` | `ext_atsinfer_2026` | unmapped | note present | chapter listed | not passage-reviewed |
 | `personal-compute-hives-and-federated-edge-intelligence.core` | `personal-compute-hives-and-federated-edge-intelligence` | `ext_who_trains_matters_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `personal-compute-hives-and-federated-edge-intelligence.core` | `personal-compute-hives-and-federated-edge-intelligence` | `ext_te_comp_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `personal-compute-hives-and-federated-edge-intelligence.core` | `personal-compute-hives-and-federated-edge-intelligence` | `ext_mlperf_tiny_2021` | mapped | note present | chapter listed | passage-reviewed |
 | `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `cgs` | mapped | note present | chapter listed | passage-reviewed |
 | `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `deterministic_capability_compilation` | unmapped | note present | chapter listed | not passage-reviewed |
 | `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `rgs` | mapped | note present | chapter listed | passage-reviewed |
@@ -1673,6 +1727,10 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `kernel_english_residual_compiler` | unmapped | note present | chapter listed | not passage-reviewed |
 | `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `precision_contract` | unmapped | note present | chapter listed | not passage-reviewed |
 | `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `orcp_moecot` | unmapped | note present | chapter listed | not passage-reviewed |
+| `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `ext_policy_distillation_2015` | mapped | note present | chapter listed | passage-reviewed |
+| `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `ext_sequence_distillation_2016` | mapped | note present | chapter listed | passage-reviewed |
+| `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `ext_minillm_distillation_2023` | mapped | note present | chapter listed | passage-reviewed |
+| `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `ext_knowledge_distillation_2015` | mapped | note present | chapter listed | passage-reviewed |
 | `compact-generative-systems-and-residual-honesty.core` | `compact-generative-systems-and-residual-honesty` | `ext_network_of_theseus_2025` | mapped | note present | chapter listed | passage-reviewed |
 | `fast-generation-architectures.core` | `fast-generation-architectures` | `cgs` | mapped | note present | chapter listed | passage-reviewed |
 | `fast-generation-architectures.core` | `fast-generation-architectures` | `cognitive_loop_closure` | mapped | note present | chapter listed | passage-reviewed |
@@ -1723,6 +1781,10 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_bridgekv_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_dory_loop_budget_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_mixture_of_recursions_2025` | mapped | note present | chapter listed | passage-reviewed |
+| `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_grammar_aligned_2024` | mapped | note present | chapter listed | passage-reviewed |
+| `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_structured_small_models_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_ornith_b390_qualification_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_inference_optimisation_skill_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `governed-deliberation-and-test-time-scaling.core` | `governed-deliberation-and-test-time-scaling` | `verification_bandwidth` | mapped | note present | chapter listed | passage-reviewed |
 | `governed-deliberation-and-test-time-scaling.core` | `governed-deliberation-and-test-time-scaling` | `ext_tree_of_thoughts_2023` | mapped | note present | chapter listed | passage-reviewed |
 | `governed-deliberation-and-test-time-scaling.core` | `governed-deliberation-and-test-time-scaling` | `ext_test_time_compute_scaling_2024` | mapped | note present | chapter listed | passage-reviewed |
@@ -1915,6 +1977,8 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `benchmark-ratchets-and-anti-goodhart-evidence.core` | `benchmark-ratchets-and-anti-goodhart-evidence` | `ext_cram_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `benchmark-ratchets-and-anti-goodhart-evidence.core` | `benchmark-ratchets-and-anti-goodhart-evidence` | `ext_agent_leaderboard_estimands_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `benchmark-ratchets-and-anti-goodhart-evidence.core` | `benchmark-ratchets-and-anti-goodhart-evidence` | `ext_adaptive_holdout_reuse_2015` | mapped | note present | chapter listed | passage-reviewed |
+| `benchmark-ratchets-and-anti-goodhart-evidence.core` | `benchmark-ratchets-and-anti-goodhart-evidence` | `ext_prediction_powered_2023` | mapped | note present | chapter listed | passage-reviewed |
+| `benchmark-ratchets-and-anti-goodhart-evidence.core` | `benchmark-ratchets-and-anti-goodhart-evidence` | `ext_noisy_but_valid_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `white-box-evidence-interpretability-and-activation-governance.core` | `white-box-evidence-interpretability-and-activation-governance` | `deterministic_capability_compilation` | mapped | note present | chapter listed | passage-reviewed |
 | `white-box-evidence-interpretability-and-activation-governance.core` | `white-box-evidence-interpretability-and-activation-governance` | `kernel_english_residual_compiler` | mapped | note present | chapter listed | passage-reviewed |
 | `white-box-evidence-interpretability-and-activation-governance.core` | `white-box-evidence-interpretability-and-activation-governance` | `qcsa_whitepaper` | mapped | note present | chapter listed | passage-reviewed |
@@ -2030,6 +2094,9 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `policy-optimization-and-learning-from-feedback.core` | `policy-optimization-and-learning-from-feedback` | `adjudicated_persistence` | mapped | note present | chapter listed | passage-reviewed |
 | `policy-optimization-and-learning-from-feedback.core` | `policy-optimization-and-learning-from-feedback` | `ext_catch_reward_hacking_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `policy-optimization-and-learning-from-feedback.core` | `policy-optimization-and-learning-from-feedback` | `ext_optimistic_verifiers_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `policy-optimization-and-learning-from-feedback.core` | `policy-optimization-and-learning-from-feedback` | `ext_deficient_support_2020` | mapped | note present | chapter listed | passage-reviewed |
+| `policy-optimization-and-learning-from-feedback.core` | `policy-optimization-and-learning-from-feedback` | `ext_barp_2025` | mapped | note present | chapter listed | passage-reviewed |
+| `policy-optimization-and-learning-from-feedback.core` | `policy-optimization-and-learning-from-feedback` | `ext_anytime_off_policy_2022` | mapped | note present | chapter listed | passage-reviewed |
 | `data-engines-continual-learning-and-unlearning.core` | `data-engines-continual-learning-and-unlearning` | `learning_compute_topology` | unmapped | note present | chapter listed | not passage-reviewed |
 | `data-engines-continual-learning-and-unlearning.core` | `data-engines-continual-learning-and-unlearning` | `ext_bourtoule_machine_unlearning_2021` | mapped | note present | chapter listed | passage-reviewed |
 | `data-engines-continual-learning-and-unlearning.core` | `data-engines-continual-learning-and-unlearning` | `deterministic_capability_compilation` | unmapped | note present | chapter listed | not passage-reviewed |

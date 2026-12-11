@@ -193,6 +193,8 @@ effects, or move support or release state.
 
 **Operational rule.** Resolve stable object and snapshot references into a packet whose certificate names exact sources, fields, transformations, omissions, loss, taint, authority, rights, uses, freshness, lease, selection frontier, adequacy state, cost, faults, and residuals. Missing mandatory context returns a typed fault, never best-effort silence.
 
+For a predictor that reads labeled rows as context, the rows themselves consume time and resident memory. Preserve the selected row IDs and their timestamps so a future replay can detect leakage. The [tabular escalation example](routing-heads-and-specialist-cores.qmd#tabular-escalation) prices a 128-row context against the full table.
+
 ### Worked materialization: the summary omits the one blocking fact
 
 A planner requests a compact project-status packet for release planning. The materializer selects recent build and test records but omits an older unresolved rights restriction because it falls outside the default recency window. The resulting prose is fluent and factually consistent with its selected fields, yet it is inadequate for release use. The certificate exposes the omitted frontier and the request’s mandatory rights field, so admission fails with a typed context-miss fault.

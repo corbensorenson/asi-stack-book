@@ -106,46 +106,28 @@ to the n-gram, which work does it actually skip, and on which inputs does it
 produce a better prediction? A gate needs both answers to earn its place.
 [Technical comparison and limits](https://corbensorenson.github.io/asi-stack-book/chapters/compact-generative-systems-and-residual-honesty.html#english58-complete-model-cost)
 
+### Would you pay for the teacher’s probabilities? {#distill-the-writer}
+
+A teacher picks “promise” on two examples. On one it nearly picks “review.” A hard-label student sees the same target twice. A distilled student can learn that the second example was ambiguous. Train both students on the same sentences, then test on unseen promises and real transfers. Keep the extra labeling cost on the bill and check whether the student learned the teacher’s mistakes. [Distillation targets and controls](https://corbensorenson.github.io/asi-stack-book/chapters/compact-generative-systems-and-residual-honesty.html#distillation-targets)
+
 ## Speed Is a Qualified Route
 
-Fast generation is not one mechanism. Speculative decoding, multi-token
-prediction, recurrent computation, parallel drafting, cache reuse, precision
-routing, and heterogeneous memory alter different parts of the serving path.
-Some reduce prefill. Some propose several tokens that a target model may
-accept. Some reuse an exact prefix. Some trade representation or precision for
-speed. Their costs and failure modes are therefore different.
+Speculative decoding, recurrent passes, cache reuse and lower precision save
+different kinds of work. An exact cache hit can reuse computation when the
+model, tokenizer, prefix and numerical policy match. Reusing an earlier paper’s
+chapter assignment requires checking the new paper’s content.
 
-The ingestion case makes the distinction concrete. An exact cache hit on the
-repository's source-policy prefix may save context construction without
-changing the answer contract. Reusing a prior paper's chapter mapping is a
-different operation: it reuses a decision whose validity depends on the new
-paper's content. The first can be exact computation reuse only within its cache contract: model,
-tokenization, prefix state, numerical policy, and required serving inputs must
-match. It does not establish that the cached source policy remains applicable
-to this task. The second reuses a semantic decision and needs renewed checking.
+Record the model, hardware, workload, acceptance rule and fallback. Count
+rejected drafts and repair. Higher aggregate throughput can coincide with
+slower requests, and moving data off-device can trade memory for traffic.
+The resource controller prices the offer. The verifier, approver and runtime
+retain responsibility for what enters the book. [Fast Generation technical chapter](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html)
 
-A qualified fast path records the model and hardware, the workload, the cache
-or proposal object, the acceptance rule, the verifier, the fallback, the
-expiry condition, and the complete measured route. Raw tokens per second do
-not answer whether the output was accepted, delivered, useful, or expensive to
-repair. Aggregate throughput can improve while one high-priority request
-misses its latency target. A smaller memory footprint can move cost to storage
-traffic. A draft model can propose quickly while a low acceptance rate erases
-the gain.
+### Would you promise one user 50 tokens/s? {#reader-b390-decode-qualification}
 
-These details belong to the
-[Fast Generation technical owner](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html). The resource
-controller should not pretend to know them from a price estimate. It receives
-a qualified offer: under this workload and validity window, this accelerated
-path has these expected costs, these failure states, and this fallback. The
-controller can fund or reject the offer, but it cannot certify the mechanism
-that produced it.
+An Intel Arc B390 ran the same model recipe through two tests. In tuning, one user saw a median of **53 output tokens/s** across eight runs with thinking disabled. On a clean build, the qualification lab counted **1,230 tokens in 30 seconds** after the first token. A four-user tuning run produced **103 tokens/s** across all four streams. Your service promises one user **50 tokens/s**. Does it qualify?
 
-The same boundary prevents speed from becoming authority. A faster generator
-may draft the patch, but it does not decide that the source was represented
-fairly, that a claim should be promoted, or that a repository write is
-authorized. Acceleration changes how a candidate is produced. It does not
-collapse proposal, verification, approval, and effect into one act.
+If the promise is the tuning median under those conditions, **yes**. If the promise uses the lab's window, **no**. It delivered 41 tokens/s, and the promise requires 1,500 tokens in that window. The combined four-user rate leaves each user's experience unknown. For a visitor who cares how soon an answer arrives, start the clock when they submit. For a busy service, repeat the measurement while another user submits a long prompt. Choose the test that matches the promise before you pick the winning number. [Technical example and original measurements](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#b390-decode-qualification) · [How to count four streams](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#concurrent-decode-ceiling)
 
 ## Deliberation Has a Failure Surface
 
