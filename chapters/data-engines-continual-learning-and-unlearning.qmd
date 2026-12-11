@@ -591,6 +591,25 @@ and recovery, but changed answers do not demonstrate removal from backups,
 other parameter surfaces or downstream artifacts. Editing, retraction,
 rollback and the separate unlearning claim axes retain their existing owners.
 
+### Check what later learning erased {#continual-learning-retention}
+
+Measure the same capabilities after every training stage. Use a matrix whose
+rows are checkpoint stages and whose columns are held-out tasks. The result
+after training task A is its reference for measuring later change. A fall
+from 90% to 71% after task B represents a 19-point decline on A. Also measure
+performance on B before learning it and on new tasks after both stages. Those
+comparisons distinguish backward interference from forward transfer.
+
+Use the same batches in a staged and an interleaved schedule. Compare under
+the same total updates. A replay arm should report both its retained data
+and how it displaces new examples. Parameter isolation adds deployment
+bytes and a routing decision. Score the whole policy, including cases where
+it routes to a mismatched adapter. Report unequal task difficulty, confidence
+intervals from held-out task families where available and the effect of changing
+task order. TRACE supplies a published continual-instruction benchmark with
+sequential tasks. Its scores describe the tasks and evaluated checkpoints.
+[TRACE](https://arxiv.org/abs/2310.06762) · [Local staged-versus-interleaved comparison](../appendices/research-experiment-templates.qmd#typed-reader-study)
+
 ## Interfaces
 
 The custody lease has twelve explicit neighbors. Policy Optimization consumes
@@ -1000,6 +1019,7 @@ These rows keep Data Engines, Continual Learning, and Unlearning's manifest assi
 | `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Frames datasets, replay buffers, labels, weights, memories, and deletion obligations as distinct persistence surfaces with different descendant and unlearning costs. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_memory_centric_continual_learning_2026` | Passage-reviewed comparator: Memory-Centric Continual Learning for AI Agents. MCCL separates storage substrate, memory asset and management policy, and distinguishes inner memory-state changes from outer management-policy learning. It proposes separate retention, adaptation and transfer evaluations with matched controls. | Memory content can change behavior without weight or management-policy updates. The survey supplies no local continual-learning result or universal memory-scaling law. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_engramedit_2026` | Passage-reviewed comparator: EngramEdit: Decoupled Knowledge Updates in LLMs through Conditional Memory. Provides a concrete memory-parameter update surface: edit shared n-gram embeddings across expressions with reuse-sensitive regularization while the backbone stays fixed. | Experiments use LongCat-Flash-Lite. Editing success, paraphrase transfer, unrelated knowledge and multi-hop use remain separate. Counterfactual benchmark targets are not established facts; editing is not erasure. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_trace_continual_2023` | Passage-reviewed comparator: TRACE: A Comprehensive Benchmark for Continual Learning in Large Language Models. Evaluate language models as they train on a sequence of downstream tasks. | Retention and forward-transfer results depend on task order, model and prior exposure. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2 update and deletion result

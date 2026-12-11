@@ -1,0 +1,53 @@
+---
+title: "Intelligence Under Severe Capacity Constraints"
+---
+
+Start with a task and deployment limits. A local assistant needs to find an
+exact quotation from a 24-event history and cite its source. The model can
+carry the history in recurrent state, retrieve a few records, or ask a
+deterministic index for an exact key. Each choice allocates work differently.
+
+## Put the whole system on the resource bill {#capacity-budget}
+
+| Where the work happens | Candidate | Comparison that exposes the cost |
+|---|---|---|
+| Learned weights | Wider reader or a shared trunk with a smaller head | Correctness at fixed training data, artifact bytes and peak memory |
+| Repeated computation | More passes through tied weights | Correctness, cache and time per additional accepted answer |
+| Training procedure | Hidden-state alignment or progressive conversion | Same deployed target, competent direct training and linear adapter |
+| Context | More source text or structured record pointers | Exact evidence available and read bytes through a cold start |
+| Runtime | Deterministic lookup, arithmetic or validation | Accuracy of input binding and cost of the full tool and fallback |
+| Decision policy | Abstention or escalation | Risk at matched coverage, including delays and errors after fallback |
+
+First give both candidates the same usable inputs and output contract. Match
+the parameter and update budgets when testing a representation. Cross data
+families and capacity when trying to explain a plateau. Report equal-update
+and independently selected checkpoints. Each answers a separate question.
+Include the strongest simple implementation, such as exact lookup for keyed
+records. A keyed index that hands the model the answer shows where inference
+work moved. Open-text reference resolution still requires its own comparison.
+
+For a fixed checkpoint, repeat evaluation across contexts where the relevant
+evidence is close, far away, missing, or contradicted by more recent text.
+Record confidence and stable source identity before decoding the answer.
+Use an exact canonical render for a quotation if the source address is known.
+Then time the cold path, warm path, peak memory, persisted state and cost of
+failed routes. A small weight file is one row in that accounting.
+
+[Shared depth in Chapter 55](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#shared-depth-choices) · [Recurrent replacement](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#theseus-recurrent-replacement) · [Typed reader experiment](research-experiment-templates.qmd#typed-reader-study)
+
+## Keep the language fixed when measuring a tokenizer {#token-budget-parity}
+
+Suppose two equivalent requests take 24 and 61 tokens. At a fixed token
+budget the second request can carry less history, and tokens per second can
+conceal the difference in useful work. Measure tokens for paired meanings,
+same-language paraphrases and code switches. Include an independent check
+that translations retain the same purpose, actor and authorization. For each
+language report task completion, harmful binding changes, consumed tokens,
+wall time and effective retained context.
+
+Parity-Aware BPE measures how token costs vary across languages. Its parity
+metric is useful for identifying an unequal input burden. Retrain comparable
+models before attributing a difference in downstream generation to the
+tokenizer. Also benchmark identically sized byte and subword budgets when
+deciding whether a tokenizer is the bottleneck.
+[Parity-Aware BPE](https://aclanthology.org/2026.acl-long.342/) · [Resource budgets](../chapters/resource-economics-and-token-budgets.qmd)

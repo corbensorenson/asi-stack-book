@@ -1,0 +1,11 @@
+{
+  "decision": "",
+  "workload": {"eligible_families": [], "exclusions": [], "cost_boundary": []},
+  "comparison": {"incumbent": "", "candidate": "", "controls": [], "shared_resources": []},
+  "partitions": {"training_families": [], "calibration_families": [], "test_families": [], "lineage_exclusions": []},
+  "primary_metric": {"unit": "", "denominator": "", "minimum_meaningful_difference": null, "error_limit": null, "coverage_floor": null},
+  "budget": {"updates": null, "model_bytes": null, "wall_time_seconds": null, "human_minutes": null},
+  "stop_rule": "",
+  "analysis": {"pairing_unit": "", "uncertainty_method": "", "missing_data_policy": "", "inconclusive_when": ""},
+  "evidence": {"revision": "", "result_digest": "", "replay": "", "scope_limits": []}
+}

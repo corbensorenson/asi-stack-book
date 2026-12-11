@@ -11,12 +11,12 @@ It does **not** quote or publish raw private source passages. It also does **not
 | Metric | Value |
 |---|---:|
 | Chapters audited | 89 |
-| Assigned source/chapter pairs | 1528 |
-| Exact claim-source mappings | 1320 |
+| Assigned source/chapter pairs | 1536 |
+| Exact claim-source mappings | 1328 |
 | Unmapped assigned pairs | 208 |
-| Source notes present for assigned pairs | 1528 |
-| Source notes listing assigned chapter | 1528 |
-| Passage-reviewed mappings recorded | 1253 |
+| Source notes present for assigned pairs | 1536 |
+| Source notes listing assigned chapter | 1536 |
+| Passage-reviewed mappings recorded | 1261 |
 | Support-state counts | {"argument": 89} |
 | Validation errors | 0 |
 | Warnings | 0 |
@@ -41,7 +41,7 @@ It does **not** quote or publish raw private source passages. It also does **not
 | `military-ai-autonomous-weapons-and-strategic-stability` | 4 | 4 | 4 | 4 | 0 | argument | passage review required before source-derived promotion |
 | `evidence-states-and-claim-discipline` | 17 | 16 | 17 | 17 | 16 | argument | passage review required before source-derived promotion |
 | `scalable-oversight-and-adversarial-ai-control` | 11 | 11 | 11 | 11 | 11 | argument | eligible for support review |
-| `human-intent-as-a-formal-input` | 10 | 9 | 10 | 10 | 9 | argument | passage review required before source-derived promotion |
+| `human-intent-as-a-formal-input` | 12 | 11 | 12 | 12 | 11 | argument | passage review required before source-derived promotion |
 | `human-factors-and-meaningful-control-in-oversight` | 12 | 12 | 12 | 12 | 12 | argument | eligible for support review |
 | `human-ai-communication-persuasion-and-epistemic-security` | 6 | 3 | 6 | 6 | 1 | argument | passage review required before source-derived promotion |
 | `constitutional-alignment-substrate` | 14 | 14 | 14 | 14 | 14 | argument | eligible for support review |
@@ -76,7 +76,7 @@ It does **not** quote or publish raw private source passages. It also does **not
 | `claim-ledgers-and-belief-revision` | 21 | 18 | 21 | 21 | 18 | argument | passage review required before source-derived promotion |
 | `spinoza-verification-and-proof-carrying-claims` | 20 | 18 | 20 | 20 | 18 | argument | passage review required before source-derived promotion |
 | `labor-os-and-typed-jobs` | 11 | 10 | 11 | 11 | 10 | argument | passage review required before source-derived promotion |
-| `ai-work-surfaces-agent-harnesses-and-organizational-absorption` | 9 | 9 | 9 | 9 | 9 | argument | eligible for support review |
+| `ai-work-surfaces-agent-harnesses-and-organizational-absorption` | 10 | 10 | 10 | 10 | 10 | argument | eligible for support review |
 | `human-ai-organizations-delegation-and-accountability` | 10 | 7 | 10 | 10 | 7 | argument | passage review required before source-derived promotion |
 | `human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty` | 4 | 4 | 4 | 4 | 0 | argument | passage review required before source-derived promotion |
 | `ai-deployment-transition-distribution-and-human-agency` | 5 | 3 | 5 | 5 | 1 | argument | passage review required before source-derived promotion |
@@ -85,8 +85,8 @@ It does **not** quote or publish raw private source passages. It also does **not
 | `embodied-agency-real-time-control-and-physical-safety` | 10 | 10 | 10 | 10 | 10 | argument | eligible for support review |
 | `inter-stack-protocols-identity-and-economic-exchange` | 12 | 11 | 12 | 12 | 11 | argument | passage review required before source-derived promotion |
 | `multi-agent-dynamics-collective-intelligence-and-systemic-risk` | 10 | 9 | 10 | 10 | 9 | argument | passage review required before source-derived promotion |
-| `procedural-memory-and-cognitive-loop-closure` | 30 | 24 | 30 | 30 | 24 | argument | passage review required before source-derived promotion |
-| `routing-heads-and-specialist-cores` | 36 | 31 | 36 | 36 | 31 | argument | passage review required before source-derived promotion |
+| `procedural-memory-and-cognitive-loop-closure` | 31 | 25 | 31 | 31 | 25 | argument | passage review required before source-derived promotion |
+| `routing-heads-and-specialist-cores` | 37 | 32 | 37 | 37 | 32 | argument | passage review required before source-derived promotion |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | 74 | 63 | 74 | 74 | 63 | argument | passage review required before source-derived promotion |
 | `relational-dimension-compilation-and-polyadic-cognition` | 2 | 2 | 2 | 2 | 0 | argument | passage review required before source-derived promotion |
 | `governed-model-training-distributed-optimization-and-scaling` | 44 | 42 | 44 | 44 | 42 | argument | passage review required before source-derived promotion |
@@ -95,10 +95,10 @@ It does **not** quote or publish raw private source passages. It also does **not
 | `readiness-gates-residual-escrow-and-quarantine` | 26 | 23 | 26 | 26 | 23 | argument | passage review required before source-derived promotion |
 | `personal-compute-hives-and-federated-edge-intelligence` | 35 | 27 | 35 | 35 | 27 | argument | passage review required before source-derived promotion |
 | `compact-generative-systems-and-residual-honesty` | 26 | 22 | 26 | 26 | 22 | argument | passage review required before source-derived promotion |
-| `fast-generation-architectures` | 53 | 30 | 53 | 53 | 30 | argument | passage review required before source-derived promotion |
+| `fast-generation-architectures` | 54 | 31 | 54 | 54 | 31 | argument | passage review required before source-derived promotion |
 | `governed-deliberation-and-test-time-scaling` | 15 | 15 | 15 | 15 | 15 | argument | eligible for support review |
 | `rankfold-neuralfold-and-artifact-compression` | 11 | 10 | 11 | 11 | 10 | argument | passage review required before source-derived promotion |
-| `resource-economics-and-token-budgets` | 51 | 26 | 51 | 51 | 26 | argument | passage review required before source-derived promotion |
+| `resource-economics-and-token-budgets` | 52 | 27 | 52 | 52 | 27 | argument | passage review required before source-derived promotion |
 | `physical-compute-infrastructure-energy-and-environmental-constraints` | 14 | 9 | 14 | 14 | 7 | argument | passage review required before source-derived promotion |
 | `mathematical-and-search-substrates` | 14 | 14 | 14 | 14 | 14 | argument | eligible for support review |
 | `circle-calculus-and-proof-carrying-ai-contracts` | 5 | 5 | 5 | 5 | 5 | argument | eligible for support review |
@@ -114,7 +114,7 @@ It does **not** quote or publish raw private source passages. It also does **not
 | `governed-operations-incident-command-and-graceful-degradation` | 13 | 12 | 13 | 13 | 12 | argument | passage review required before source-derived promotion |
 | `adjudicated-persistence-and-the-adaptive-commit-boundary` | 13 | 13 | 13 | 13 | 13 | argument | eligible for support review |
 | `policy-optimization-and-learning-from-feedback` | 42 | 40 | 42 | 42 | 40 | argument | passage review required before source-derived promotion |
-| `data-engines-continual-learning-and-unlearning` | 21 | 17 | 21 | 21 | 17 | argument | passage review required before source-derived promotion |
+| `data-engines-continual-learning-and-unlearning` | 22 | 18 | 22 | 22 | 18 | argument | passage review required before source-derived promotion |
 | `scientific-discovery-and-experimental-governance` | 9 | 8 | 9 | 9 | 7 | argument | passage review required before source-derived promotion |
 | `artifact-steward-agents-and-living-project-governance` | 24 | 23 | 24 | 24 | 23 | argument | passage review required before source-derived promotion |
 | `integrated-reference-architecture` | 40 | 35 | 40 | 40 | 35 | argument | passage review required before source-derived promotion |
@@ -384,6 +384,8 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_goal_oriented_requirements_engineering_2001` | 1 | yes |
 | `ext_deep_rl_human_preferences_2017` | 1 | yes |
 | `ext_discobench_2026` | 1 | yes |
+| `ext_multiturn_conversation_2025` | 1 | yes |
+| `ext_tau2_bench_2025` | 1 | yes |
 | `ext_meaningful_human_control_actionable_2022` | 1 | yes |
 | `ext_agentic_oversight_practice_2026` | 1 | yes |
 | `ext_delegation_traces_2026` | 1 | yes |
@@ -505,6 +507,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_anthropic_claude_code_2026` | 1 | yes |
 | `ext_opencode_agent_2026` | 1 | yes |
 | `ext_oh_my_pi_agent_2026` | 1 | yes |
+| `ext_full_duplex_bench_2025` | 1 | yes |
 | `ext_moral_crumple_zones_2019` | 1 | yes |
 | `ext_ai_decision_authority_2020` | 1 | yes |
 | `ext_oecd_neuro_ai_convergence_2025` | 1 | yes |
@@ -532,6 +535,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_transmissible_reward_hacking_2026` | 1 | yes |
 | `ext_aligning_ai_teams_2026` | 1 | yes |
 | `ext_toolformer_2023` | 1 | yes |
+| `ext_skillsbench_2026` | 1 | yes |
 | `ext_dynamic_llm_routers_2026` | 1 | yes |
 | `ext_learning_to_defer_2020` | 1 | yes |
 | `ext_jev_typesafe_2026` | 1 | yes |
@@ -541,6 +545,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_tabular_context_2026` | 1 | yes |
 | `ext_tabiclv2_2026` | 1 | yes |
 | `ext_tabarena_2025` | 1 | yes |
+| `ext_selective_qa_shift_2020` | 1 | yes |
 | `corben_chatgpt_kiss_irreducible_intelligence_2026` | 1 | yes |
 | `corben_chatgpt_onecell_theseus_2026` | 1 | yes |
 | `ext_attention_is_all_you_need_2017` | 1 | yes |
@@ -652,11 +657,13 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_structured_small_models_2026` | 1 | yes |
 | `ext_ornith_b390_qualification_2026` | 1 | yes |
 | `ext_inference_optimisation_skill_2026` | 1 | yes |
+| `ext_neural_text_degeneration_2020` | 1 | yes |
 | `ext_test_time_compute_scaling_2024` | 1 | yes |
 | `ext_hybrid_reasoning_agents_2026` | 1 | yes |
 | `ext_loop_schedule_2026` | 1 | yes |
 | `rankfold_compressor` | 1 | yes |
 | `ext_comixkv_2026` | 1 | yes |
+| `ext_parity_bpe_2026` | 1 | yes |
 | `ext_iea_energy_and_ai_2025` | 1 | yes |
 | `ext_lbnl_data_center_energy_2024` | 1 | yes |
 | `ext_inference_joules_2026` | 1 | yes |
@@ -719,6 +726,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ext_shumailov_model_collapse_2023` | 1 | yes |
 | `ext_gerstgrasser_data_accumulation_2024` | 1 | yes |
 | `ext_engramedit_2026` | 1 | yes |
+| `ext_trace_continual_2023` | 1 | yes |
 | `ext_autonomous_lab_materials_2023` | 1 | yes |
 | `ext_ai_scientist_end_to_end_2026` | 1 | yes |
 | `ext_coscientist_chemistry_2023` | 1 | yes |
@@ -856,6 +864,8 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `human-intent-as-a-formal-input.core` | `human-intent-as-a-formal-input` | `ext_deep_rl_human_preferences_2017` | mapped | note present | chapter listed | passage-reviewed |
 | `human-intent-as-a-formal-input.core` | `human-intent-as-a-formal-input` | `ext_cultural_alignment_llms_2024` | unmapped | note present | chapter listed | not passage-reviewed |
 | `human-intent-as-a-formal-input.core` | `human-intent-as-a-formal-input` | `ext_discobench_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `human-intent-as-a-formal-input.core` | `human-intent-as-a-formal-input` | `ext_multiturn_conversation_2025` | mapped | note present | chapter listed | passage-reviewed |
+| `human-intent-as-a-formal-input.core` | `human-intent-as-a-formal-input` | `ext_tau2_bench_2025` | mapped | note present | chapter listed | passage-reviewed |
 | `human-factors-and-meaningful-control-in-oversight.core` | `human-factors-and-meaningful-control-in-oversight` | `viea` | mapped | note present | chapter listed | passage-reviewed |
 | `human-factors-and-meaningful-control-in-oversight.core` | `human-factors-and-meaningful-control-in-oversight` | `talos` | mapped | note present | chapter listed | passage-reviewed |
 | `human-factors-and-meaningful-control-in-oversight.core` | `human-factors-and-meaningful-control-in-oversight` | `theseus_operator_os` | mapped | note present | chapter listed | passage-reviewed |
@@ -1326,6 +1336,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `ai-work-surfaces-agent-harnesses-and-organizational-absorption.core` | `ai-work-surfaces-agent-harnesses-and-organizational-absorption` | `ext_hermes_agent_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `ai-work-surfaces-agent-harnesses-and-organizational-absorption.core` | `ai-work-surfaces-agent-harnesses-and-organizational-absorption` | `ext_openclaw_agent_runtime_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `ai-work-surfaces-agent-harnesses-and-organizational-absorption.core` | `ai-work-surfaces-agent-harnesses-and-organizational-absorption` | `ext_elizaos_agent_runtime_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `ai-work-surfaces-agent-harnesses-and-organizational-absorption.core` | `ai-work-surfaces-agent-harnesses-and-organizational-absorption` | `ext_full_duplex_bench_2025` | mapped | note present | chapter listed | passage-reviewed |
 | `human-ai-organizations-delegation-and-accountability.core` | `human-ai-organizations-delegation-and-accountability` | `ext_nist_ai_rmf_1_0_2023` | mapped | note present | chapter listed | passage-reviewed |
 | `human-ai-organizations-delegation-and-accountability.core` | `human-ai-organizations-delegation-and-accountability` | `ext_moral_crumple_zones_2019` | mapped | note present | chapter listed | passage-reviewed |
 | `human-ai-organizations-delegation-and-accountability.core` | `human-ai-organizations-delegation-and-accountability` | `ext_ai_decision_authority_2020` | mapped | note present | chapter listed | passage-reviewed |
@@ -1466,6 +1477,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `procedural-memory-and-cognitive-loop-closure.core` | `procedural-memory-and-cognitive-loop-closure` | `assurance_shift_learning` | mapped | note present | chapter listed | passage-reviewed |
 | `procedural-memory-and-cognitive-loop-closure.core` | `procedural-memory-and-cognitive-loop-closure` | `adjudicated_persistence` | mapped | note present | chapter listed | passage-reviewed |
 | `procedural-memory-and-cognitive-loop-closure.core` | `procedural-memory-and-cognitive-loop-closure` | `forward_transfer_program_synthesis` | mapped | note present | chapter listed | passage-reviewed |
+| `procedural-memory-and-cognitive-loop-closure.core` | `procedural-memory-and-cognitive-loop-closure` | `ext_skillsbench_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `learning_compute_topology` | unmapped | note present | chapter listed | not passage-reviewed |
 | `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `octopus_router` | mapped | note present | chapter listed | passage-reviewed |
 | `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `deterministic_capability_compilation` | unmapped | note present | chapter listed | not passage-reviewed |
@@ -1502,6 +1514,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_tabular_context_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_tabiclv2_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_tabarena_2025` | mapped | note present | chapter listed | passage-reviewed |
+| `routing-heads-and-specialist-cores.core` | `routing-heads-and-specialist-cores` | `ext_selective_qa_shift_2020` | mapped | note present | chapter listed | passage-reviewed |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `learning_compute_topology` | unmapped | note present | chapter listed | not passage-reviewed |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `corben_chatgpt_kiss_irreducible_intelligence_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `corben_chatgpt_onecell_theseus_2026` | mapped | note present | chapter listed | passage-reviewed |
@@ -1785,6 +1798,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_structured_small_models_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_ornith_b390_qualification_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_inference_optimisation_skill_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `fast-generation-architectures.core` | `fast-generation-architectures` | `ext_neural_text_degeneration_2020` | mapped | note present | chapter listed | passage-reviewed |
 | `governed-deliberation-and-test-time-scaling.core` | `governed-deliberation-and-test-time-scaling` | `verification_bandwidth` | mapped | note present | chapter listed | passage-reviewed |
 | `governed-deliberation-and-test-time-scaling.core` | `governed-deliberation-and-test-time-scaling` | `ext_tree_of_thoughts_2023` | mapped | note present | chapter listed | passage-reviewed |
 | `governed-deliberation-and-test-time-scaling.core` | `governed-deliberation-and-test-time-scaling` | `ext_test_time_compute_scaling_2024` | mapped | note present | chapter listed | passage-reviewed |
@@ -1862,6 +1876,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `resource-economics-and-token-budgets.core` | `resource-economics-and-token-budgets` | `forward_transfer_program_synthesis` | mapped | note present | chapter listed | passage-reviewed |
 | `resource-economics-and-token-budgets.core` | `resource-economics-and-token-budgets` | `answerability_atlas_synthesis` | mapped | note present | chapter listed | passage-reviewed |
 | `resource-economics-and-token-budgets.core` | `resource-economics-and-token-budgets` | `ext_comixkv_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `resource-economics-and-token-budgets.core` | `resource-economics-and-token-budgets` | `ext_parity_bpe_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `physical-compute-infrastructure-energy-and-environmental-constraints.core` | `physical-compute-infrastructure-energy-and-environmental-constraints` | `tokenmana` | unmapped | note present | chapter listed | not passage-reviewed |
 | `physical-compute-infrastructure-energy-and-environmental-constraints.core` | `physical-compute-infrastructure-energy-and-environmental-constraints` | `ext_iea_energy_and_ai_2025` | mapped | note present | chapter listed | not passage-reviewed |
 | `physical-compute-infrastructure-energy-and-environmental-constraints.core` | `physical-compute-infrastructure-energy-and-environmental-constraints` | `ext_lbnl_data_center_energy_2024` | mapped | note present | chapter listed | not passage-reviewed |
@@ -2118,6 +2133,7 @@ Sources are sorted by how many chapter claims currently depend on their source-n
 | `data-engines-continual-learning-and-unlearning.core` | `data-engines-continual-learning-and-unlearning` | `adjudicated_persistence` | mapped | note present | chapter listed | passage-reviewed |
 | `data-engines-continual-learning-and-unlearning.core` | `data-engines-continual-learning-and-unlearning` | `ext_memory_centric_continual_learning_2026` | mapped | note present | chapter listed | passage-reviewed |
 | `data-engines-continual-learning-and-unlearning.core` | `data-engines-continual-learning-and-unlearning` | `ext_engramedit_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `data-engines-continual-learning-and-unlearning.core` | `data-engines-continual-learning-and-unlearning` | `ext_trace_continual_2023` | mapped | note present | chapter listed | passage-reviewed |
 | `scientific-discovery-and-experimental-governance.core` | `scientific-discovery-and-experimental-governance` | `aletheia` | unmapped | note present | chapter listed | not passage-reviewed |
 | `scientific-discovery-and-experimental-governance.core` | `scientific-discovery-and-experimental-governance` | `ext_autonomous_lab_materials_2023` | mapped | note present | chapter listed | not passage-reviewed |
 | `scientific-discovery-and-experimental-governance.core` | `scientific-discovery-and-experimental-governance` | `ext_ai_scientist_end_to_end_2026` | mapped | note present | chapter listed | passage-reviewed |

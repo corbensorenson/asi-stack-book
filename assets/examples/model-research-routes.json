@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "experiment_template": "experiments/neural_architecture_diagnostics/template.json",
+  "lookup": "agent/lookup.json",
+  "records": [
+    {
+      "id": "model-failure-diagnosis",
+      "question": "Diagnose the failure before increasing the model",
+      "symptoms": [
+        "why does my model fail",
+        "model keeps asking questions",
+        "candidate recall ceiling",
+        "data or model capacity"
+      ],
+      "comparison": "Supply missing intermediate inputs one at a time and jointly, and compare with the ordinary pipeline.",
+      "alternatives": [
+        "stronger retrieval",
+        "same-candidate reranking",
+        "supervision audit"
+      ],
+      "scope": "A supplied-input repair measures headroom on the evaluated workload.",
+      "citation": "chapters/learning-theory-generalization-and-scaling-science.html#model-failure-diagnosis",
+      "evidence_id": "evidence_passage:model-failure-diagnosis",
+      "related": [
+        "supervision-audit",
+        "selective-answering-at-matched-coverage",
+        "typed-reader-study"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "dialogue-revision",
+      "question": "Follow a revision through a restart",
+      "symptoms": [
+        "dialogue state tracking",
+        "user changes their mind",
+        "hypothetical versus authorized edit",
+        "conversational repair"
+      ],
+      "comparison": "Test revision, ambiguity, previews and exact readback using each model’s own prior replies.",
+      "alternatives": [
+        "transcript-only",
+        "rolling summary",
+        "versioned state with recovery"
+      ],
+      "scope": "An observable change and a proposed change require separate checks.",
+      "citation": "appendices/conversational-intelligence.html#dialogue-revision",
+      "evidence_id": "evidence_passage:dialogue-revision",
+      "related": [
+        "spoken-turn-interruption",
+        "new-skill-transfer"
+      ],
+      "source_ids": [
+        "ext_multiturn_conversation_2025",
+        "ext_tau2_bench_2025"
+      ]
+    },
+    {
+      "id": "spoken-turn-interruption",
+      "question": "Interrupt a spoken turn before an effect",
+      "symptoms": [
+        "voice assistant",
+        "barge in",
+        "turn taking",
+        "cancel queued action"
+      ],
+      "comparison": "Trace what the user said, what recognition revised and what actually committed.",
+      "alternatives": [
+        "half-duplex",
+        "streaming interaction"
+      ],
+      "scope": "Speech timings do not settle whether a tool effect was authorized.",
+      "citation": "appendices/conversational-intelligence.html#spoken-turn-interruption",
+      "evidence_id": "evidence_passage:spoken-turn-interruption",
+      "related": [
+        "dialogue-revision"
+      ],
+      "source_ids": [
+        "ext_full_duplex_bench_2025"
+      ]
+    },
+    {
+      "id": "new-skill-transfer",
+      "question": "Learn to use a skill installed after training",
+      "symptoms": [
+        "unfamiliar tools",
+        "new skill installed after training",
+        "schema conditioning",
+        "SkillsBench"
+      ],
+      "comparison": "Freeze weights and compare skill instructions, tool schemas and a post-installation example.",
+      "alternatives": [
+        "flat menu",
+        "retrieved procedure",
+        "schema plus example"
+      ],
+      "scope": "Keep tools and authority matched and include paired missing-tool cases.",
+      "citation": "appendices/conversational-intelligence.html#new-skill-transfer",
+      "evidence_id": "evidence_passage:new-skill-transfer",
+      "related": [
+        "dialogue-revision",
+        "architecture-experiment-contract"
+      ],
+      "source_ids": [
+        "ext_skillsbench_2026"
+      ]
+    },
+    {
+      "id": "capacity-budget",
+      "question": "Put the whole system on the resource bill",
+      "symptoms": [
+        "tiny model",
+        "ultra-low parameters",
+        "weight budget",
+        "parameter capacity ladder"
+      ],
+      "comparison": "Compare capacity, compute, training, context and runtime under one task and resource contract.",
+      "alternatives": [
+        "runtime lookup",
+        "shared-depth recurrence",
+        "larger reader"
+      ],
+      "scope": "Count the work delegated to the environment and storage.",
+      "citation": "appendices/capacity-constrained-intelligence.html#capacity-budget",
+      "evidence_id": "evidence_passage:capacity-budget",
+      "related": [
+        "typed-reader-study",
+        "model-failure-diagnosis"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "token-budget-parity",
+      "question": "Keep the language fixed when measuring a tokenizer",
+      "symptoms": [
+        "multilingual tokenizer cost",
+        "token parity",
+        "code switching"
+      ],
+      "comparison": "Compare token use and task success on equivalent requests across languages.",
+      "alternatives": [
+        "paired subword evaluation",
+        "matched byte budget"
+      ],
+      "scope": "Check equivalence and report per-language denominators.",
+      "citation": "appendices/capacity-constrained-intelligence.html#token-budget-parity",
+      "evidence_id": "evidence_passage:token-budget-parity",
+      "related": [
+        "capacity-budget"
+      ],
+      "source_ids": [
+        "ext_parity_bpe_2026"
+      ]
+    },
+    {
+      "id": "selective-answering-at-matched-coverage",
+      "question": "Choose how much work to accept automatically",
+      "symptoms": [
+        "abstention calibration",
+        "wrong quotations",
+        "precision at coverage",
+        "risk coverage curve"
+      ],
+      "comparison": "Select the operating point using calibration families and estimate both error types under the target mix.",
+      "alternatives": [
+        "confidence threshold",
+        "calibrated score",
+        "defer"
+      ],
+      "scope": "Count unresolved reviews and shifts in unanswerability.",
+      "citation": "chapters/routing-heads-and-specialist-cores.html#selective-answering-at-matched-coverage",
+      "evidence_id": "evidence_passage:selective-answering-at-matched-coverage",
+      "related": [
+        "model-failure-diagnosis"
+      ],
+      "source_ids": [
+        "ext_selective_qa_shift_2020"
+      ]
+    },
+    {
+      "id": "supervision-audit",
+      "question": "Audit whether the training label expresses the decision",
+      "symptoms": [
+        "model always asks questions",
+        "supervision imbalance",
+        "transactional label",
+        "preview training data"
+      ],
+      "comparison": "Audit the labels and cross balanced supervision with a fixed decoding comparison.",
+      "alternatives": [
+        "original mixture",
+        "balanced reply acts"
+      ],
+      "scope": "Keep family splits and count effect errors.",
+      "citation": "chapters/governed-model-training-distributed-optimization-and-scaling.html#supervision-audit",
+      "evidence_id": "evidence_passage:supervision-audit",
+      "related": [
+        "decoding-quality-at-fixed-weights",
+        "dialogue-revision"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "continual-learning-retention",
+      "question": "Check what later learning erased",
+      "symptoms": [
+        "catastrophic forgetting",
+        "backward transfer",
+        "replay versus interleaving"
+      ],
+      "comparison": "Evaluate every earlier capability after every training stage.",
+      "alternatives": [
+        "staged",
+        "replay",
+        "interleaved",
+        "adapter isolation"
+      ],
+      "scope": "A final score can hide a regression on an earlier task.",
+      "citation": "chapters/data-engines-continual-learning-and-unlearning.html#continual-learning-retention",
+      "evidence_id": "evidence_passage:continual-learning-retention",
+      "related": [
+        "typed-reader-study"
+      ],
+      "source_ids": [
+        "ext_trace_continual_2023"
+      ]
+    },
+    {
+      "id": "decoding-quality-at-fixed-weights",
+      "question": "Compare output selection at fixed weights",
+      "symptoms": [
+        "nucleus sampling",
+        "beam search",
+        "greedy vs sampling",
+        "minimum Bayes risk decoding"
+      ],
+      "comparison": "Measure quality and cost by changing output selection on the same checkpoint.",
+      "alternatives": [
+        "greedy",
+        "beam",
+        "nucleus",
+        "reranking"
+      ],
+      "scope": "Text fluency, span fidelity and tool semantics require distinct metrics.",
+      "citation": "chapters/fast-generation-architectures.html#decoding-quality-at-fixed-weights",
+      "evidence_id": "evidence_passage:decoding-quality-at-fixed-weights",
+      "related": [
+        "supervision-audit"
+      ],
+      "source_ids": [
+        "ext_neural_text_degeneration_2020"
+      ]
+    },
+    {
+      "id": "architecture-experiment-contract",
+      "question": "Before collecting results",
+      "symptoms": [
+        "experiment protocol template",
+        "architecture baseline control",
+        "freeze test families"
+      ],
+      "comparison": "Choose a decision, freeze families and success criteria, and report which outcome would remain inconclusive.",
+      "alternatives": [
+        "incumbent",
+        "candidate",
+        "positive control"
+      ],
+      "scope": "A finite comparator only supports the frozen workload and scope.",
+      "citation": "appendices/research-experiment-templates.html#architecture-experiment-contract",
+      "evidence_id": "evidence_passage:architecture-experiment-contract",
+      "related": [
+        "model-failure-diagnosis",
+        "typed-reader-study"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "typed-reader-study",
+      "question": "Does exact state rescue a tiny recurrent reader?",
+      "symptoms": [
+        "typed journal vs recurrent memory",
+        "tiny GRU",
+        "staged versus interleaved",
+        "neural architecture experiment"
+      ],
+      "comparison": "Matched GRU runs compare raw event history with an exact projection and staged batches with shuffled interleaving.",
+      "alternatives": [
+        "journal staged",
+        "journal interleaved",
+        "indexed interleaved",
+        "direct lookup"
+      ],
+      "scope": "Synthetic structured events, explicitly computed index and five seeds.",
+      "citation": "appendices/research-experiment-templates.html#typed-reader-study",
+      "evidence_id": "evidence_passage:typed-reader-study",
+      "related": [
+        "capacity-budget",
+        "continual-learning-retention"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "digits-teacher-signals",
+      "question": "Does a convolutional guide help a fixed-size student?",
+      "symptoms": [
+        "distillation loss",
+        "fixed size student",
+        "random guide control",
+        "digits architecture experiment"
+      ],
+      "comparison": "A fixed-size MLP reached 96.3% with labels, 94.6% with guide logits and 87.4% with trained hidden-state alignment. Logistic regression reached 98.5%.",
+      "alternatives": [
+        "direct labels",
+        "logits",
+        "trained hidden states",
+        "random guide",
+        "logistic regression"
+      ],
+      "scope": "Fixed stratified test split of 270 digit images. Five seeds reuse the split. One recipe without tuning of the alignment weight.",
+      "citation": "appendices/research-experiment-templates.html#digits-teacher-signals",
+      "evidence_id": "evidence_passage:digits-teacher-signals",
+      "related": [
+        "architecture-experiment-contract",
+        "capacity-budget"
+      ],
+      "source_ids": []
+    }
+  ]
+}

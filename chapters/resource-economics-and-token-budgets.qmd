@@ -117,6 +117,8 @@ verification. Compare the 14.2 verified route with the adequate 43.0 baseline
 and ask what would change the ordering.
 :::
 
+[Compare tokenizer cost across paired multilingual requests](../appendices/capacity-constrained-intelligence.qmd#token-budget-parity).
+
 ## Problem
 
 A routing update saves model calls but adds an hour of human repair. To choose
@@ -1331,6 +1333,7 @@ These rows keep Resource Economics and Token Budgets's manifest assignments visi
 | `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds persistence carrying cost and adaptation debt across storage, validation, monitoring, rollback, human review, rigidity, and descendant maintenance. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `forward_transfer_program_synthesis` | Passage-reviewed comparator: [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Adds full lifecycle costing for reusable knowledge, equal-downstream and equal-total-budget comparisons, vocabulary and retrieval overhead, and an explicit break-even horizon. | The paper provides a cost schema and comparison discipline, not measured construction cost, operating cost, break-even time, or resource superiority. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_comixkv_2026` | Passage-reviewed comparator: Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems. Allocate cache precision jointly across agents and layers as new cache blocks are quantized. | New allocations apply to newly quantized blocks. Aggregate accuracy and memory depend on the agents, workload and model. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_parity_bpe_2026` | Passage-reviewed comparator: Parity-Aware Byte-Pair Encoding: Improving Cross-lingual Fairness in Tokenization. Compare per-language token costs and use a parity objective in tokenizer construction. | Token parity describes an input burden. Downstream task quality and latency require separate measurements. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2 measured governance cost

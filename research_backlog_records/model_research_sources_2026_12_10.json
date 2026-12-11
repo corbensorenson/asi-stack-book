@@ -1,0 +1,74 @@
+{
+  "backlog_id": "model-research-sources-2026-12-10",
+  "triage_state": "integrated",
+  "source_or_gap": "Eight external comparators for conversational reliability, selective prediction, continual learning, skills, token cost and decoding.",
+  "access_state": "source_note_available",
+  "source_storage_policy": "repo_public_note_only",
+  "public_safety_state": "public_safe",
+  "assigned_chapters": [
+    "human-intent-as-a-formal-input",
+    "ai-work-surfaces-agent-harnesses-and-organizational-absorption",
+    "procedural-memory-and-cognitive-loop-closure",
+    "routing-heads-and-specialist-cores",
+    "data-engines-continual-learning-and-unlearning",
+    "fast-generation-architectures",
+    "resource-economics-and-token-budgets"
+  ],
+  "chapter_action_policy": "Use existing technical owners and three companion research chapters.",
+  "chapter_decision_refs": [
+    "new_paper_triage_scenarios/model_research_sources_2026_12_10.json"
+  ],
+  "deduplication_state": "overlaps_existing_chapter",
+  "merge_or_split_policy": "Keep core authority and capability contracts with their existing owners.",
+  "boundary_decision_rationale": "The research chapters connect practical experiments to existing stack layers.",
+  "source_note_state": "available",
+  "claim_mapping_state": "complete",
+  "passage_review_state": "partial",
+  "external_literature_need": [],
+  "proof_or_test_backlog": [
+    "Match the deployment workload before choosing a mechanism from a paper benchmark."
+  ],
+  "evidence_transition_precondition": [
+    "Any book claim-state movement requires a separate accepted transition with appropriate evidence and authority."
+  ],
+  "required_before_drafting": [
+    "Inspect the primary publication and identify the reported workload and limitations."
+  ],
+  "insertion_decision": "update_existing_chapter",
+  "source_refs": [
+    "ext_multiturn_conversation_2025",
+    "ext_tau2_bench_2025",
+    "ext_full_duplex_bench_2025",
+    "ext_skillsbench_2026",
+    "ext_selective_qa_shift_2020",
+    "ext_trace_continual_2023",
+    "ext_neural_text_degeneration_2020",
+    "ext_parity_bpe_2026",
+    "https://arxiv.org/abs/2505.06120",
+    "https://arxiv.org/abs/2506.07982",
+    "https://arxiv.org/abs/2503.04721",
+    "https://arxiv.org/abs/2602.12670v4",
+    "https://aclanthology.org/2020.acl-main.503/",
+    "https://arxiv.org/abs/2310.06762",
+    "https://arxiv.org/abs/1904.09751",
+    "https://aclanthology.org/2026.acl-long.342/"
+  ],
+  "support_state_effect": "none",
+  "promotion_blockers": [
+    "External results describe their original benchmarks and implementation."
+  ],
+  "residuals": [
+    "The study reports an average 39% performance drop across six generation tasks. Natural conversations and assistant-specific error rates need separate measurement.",
+    "The simulated telecom tasks test coordination as well as reasoning. Effects in other domains need their own execution traces.",
+    "The benchmark covers speech behavior. Timing an external tool effect requires an additional observation.",
+    "Curated tasks and deterministic verifiers define the comparison. Evaluate newly installed schemas under the product harness separately.",
+    "The SQuAD and cross-dataset results do not supply a production cutoff for citations or effects.",
+    "Retention and forward-transfer results depend on task order, model and prior exposure.",
+    "Open-ended text quality and repetition do not measure exact quotation and tool semantics.",
+    "Token parity describes an input burden. Downstream task quality and latency require separate measurements."
+  ],
+  "next_action": "Revisit the worked comparisons if their source protocol changes.",
+  "non_claims": [
+    "No compound claim of advantage across all tasks."
+  ]
+}

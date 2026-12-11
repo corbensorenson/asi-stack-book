@@ -1,0 +1,212 @@
+{
+  "scenario_id": "model-research-sources-2026-12-10",
+  "scenario_scope": "Scope source-reported comparisons for model diagnosis, dialogue, decoding, continual learning and token cost.",
+  "case_validity_state": "reviewed",
+  "cases": [
+    {
+      "case_id": "ext-multiturn-conversation-2025",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "human-intent-as-a-formal-input",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Simulated multi-turn instruction delivery compared with the same information in one turn.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The study reports an average 39% performance drop across six generation tasks. Natural conversations and assistant-specific error rates need separate measurement."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-tau2-bench-2025",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "human-intent-as-a-formal-input",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "User and assistant can both act through tools on a shared state.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The simulated telecom tasks test coordination as well as reasoning. Effects in other domains need their own execution traces."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-full-duplex-bench-2025",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "ai-work-surfaces-agent-harnesses-and-organizational-absorption",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Evaluate interruption, pause handling, turn-taking and backchannels in spoken dialogue.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The benchmark covers speech behavior. Timing an external tool effect requires an additional observation."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-skillsbench-2026",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Compare agent task completion with and without supplied procedural skills.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Curated tasks and deterministic verifiers define the comparison. Evaluate newly installed schemas under the product harness separately."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-selective-qa-shift-2020",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "routing-heads-and-specialist-cores",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Compare direct model confidence and calibration on mixtures of in-domain and out-of-domain questions.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The SQuAD and cross-dataset results do not supply a production cutoff for citations or effects."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-trace-continual-2023",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "data-engines-continual-learning-and-unlearning",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Evaluate language models as they train on a sequence of downstream tasks.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Retention and forward-transfer results depend on task order, model and prior exposure."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-neural-text-degeneration-2020",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Compare decoding at fixed model weights and introduce nucleus sampling.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Open-ended text quality and repetition do not measure exact quotation and tool semantics."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-parity-bpe-2026",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "resource-economics-and-token-budgets",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Compare per-language token costs and use a parity objective in tokenizer construction.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Token parity describes an input burden. Downstream task quality and latency require separate measurements."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    }
+  ],
+  "validation_boundary": "Editorial routing of external evidence.",
+  "support_state_effect": "record_shape_only",
+  "non_claims": [
+    "External evidence is scoped to its reported workloads."
+  ]
+}

@@ -1691,5 +1691,330 @@
         "target": "source:ext_network_of_theseus_2025"
       }
     ]
+  },
+  {
+    "id": "model-failure-diagnosis",
+    "title": "Diagnose the failure before increasing the model",
+    "url": "chapters/learning-theory-generalization-and-scaling-science.html#model-failure-diagnosis",
+    "aliases": [
+      "why does my model fail",
+      "model keeps asking questions",
+      "candidate recall ceiling",
+      "data or model capacity"
+    ],
+    "summary": "Supply missing intermediate inputs one at a time and jointly, and compare with the ordinary pipeline.",
+    "limit": "A supplied-input repair measures headroom on the evaluated workload.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:supervision-audit"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:selective-answering-at-matched-coverage"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:typed-reader-study"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-revision",
+    "title": "Follow a revision through a restart",
+    "url": "appendices/conversational-intelligence.html#dialogue-revision",
+    "aliases": [
+      "dialogue state tracking",
+      "user changes their mind",
+      "hypothetical versus authorized edit",
+      "conversational repair"
+    ],
+    "summary": "Test revision, ambiguity, previews and exact readback using each model’s own prior replies.",
+    "limit": "An observable change and a proposed change require separate checks.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_multiturn_conversation_2025"
+      },
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_tau2_bench_2025"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:spoken-turn-interruption"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:new-skill-transfer"
+      }
+    ]
+  },
+  {
+    "id": "spoken-turn-interruption",
+    "title": "Interrupt a spoken turn before an effect",
+    "url": "appendices/conversational-intelligence.html#spoken-turn-interruption",
+    "aliases": [
+      "voice assistant",
+      "barge in",
+      "turn taking",
+      "cancel queued action"
+    ],
+    "summary": "Trace what the user said, what recognition revised and what actually committed.",
+    "limit": "Speech timings do not settle whether a tool effect was authorized.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_full_duplex_bench_2025"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:dialogue-revision"
+      }
+    ]
+  },
+  {
+    "id": "new-skill-transfer",
+    "title": "Learn to use a skill installed after training",
+    "url": "appendices/conversational-intelligence.html#new-skill-transfer",
+    "aliases": [
+      "unfamiliar tools",
+      "new skill installed after training",
+      "schema conditioning",
+      "SkillsBench"
+    ],
+    "summary": "Freeze weights and compare skill instructions, tool schemas and a post-installation example.",
+    "limit": "Keep tools and authority matched and include paired missing-tool cases.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_skillsbench_2026"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:dialogue-revision"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:architecture-experiment-contract"
+      }
+    ]
+  },
+  {
+    "id": "capacity-budget",
+    "title": "Put the whole system on the resource bill",
+    "url": "appendices/capacity-constrained-intelligence.html#capacity-budget",
+    "aliases": [
+      "tiny model",
+      "ultra-low parameters",
+      "weight budget",
+      "parameter capacity ladder"
+    ],
+    "summary": "Compare capacity, compute, training, context and runtime under one task and resource contract.",
+    "limit": "Count the work delegated to the environment and storage.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:typed-reader-study"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:model-failure-diagnosis"
+      }
+    ]
+  },
+  {
+    "id": "token-budget-parity",
+    "title": "Keep the language fixed when measuring a tokenizer",
+    "url": "appendices/capacity-constrained-intelligence.html#token-budget-parity",
+    "aliases": [
+      "multilingual tokenizer cost",
+      "token parity",
+      "code switching"
+    ],
+    "summary": "Compare token use and task success on equivalent requests across languages.",
+    "limit": "Check equivalence and report per-language denominators.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_parity_bpe_2026"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:capacity-budget"
+      }
+    ]
+  },
+  {
+    "id": "selective-answering-at-matched-coverage",
+    "title": "Choose how much work to accept automatically",
+    "url": "chapters/routing-heads-and-specialist-cores.html#selective-answering-at-matched-coverage",
+    "aliases": [
+      "abstention calibration",
+      "wrong quotations",
+      "precision at coverage",
+      "risk coverage curve"
+    ],
+    "summary": "Select the operating point using calibration families and estimate both error types under the target mix.",
+    "limit": "Count unresolved reviews and shifts in unanswerability.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_selective_qa_shift_2020"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:model-failure-diagnosis"
+      }
+    ]
+  },
+  {
+    "id": "supervision-audit",
+    "title": "Audit whether the training label expresses the decision",
+    "url": "chapters/governed-model-training-distributed-optimization-and-scaling.html#supervision-audit",
+    "aliases": [
+      "model always asks questions",
+      "supervision imbalance",
+      "transactional label",
+      "preview training data"
+    ],
+    "summary": "Audit the labels and cross balanced supervision with a fixed decoding comparison.",
+    "limit": "Keep family splits and count effect errors.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:decoding-quality-at-fixed-weights"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:dialogue-revision"
+      }
+    ]
+  },
+  {
+    "id": "continual-learning-retention",
+    "title": "Check what later learning erased",
+    "url": "chapters/data-engines-continual-learning-and-unlearning.html#continual-learning-retention",
+    "aliases": [
+      "catastrophic forgetting",
+      "backward transfer",
+      "replay versus interleaving"
+    ],
+    "summary": "Evaluate every earlier capability after every training stage.",
+    "limit": "A final score can hide a regression on an earlier task.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_trace_continual_2023"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:typed-reader-study"
+      }
+    ]
+  },
+  {
+    "id": "decoding-quality-at-fixed-weights",
+    "title": "Compare output selection at fixed weights",
+    "url": "chapters/fast-generation-architectures.html#decoding-quality-at-fixed-weights",
+    "aliases": [
+      "nucleus sampling",
+      "beam search",
+      "greedy vs sampling",
+      "minimum Bayes risk decoding"
+    ],
+    "summary": "Measure quality and cost by changing output selection on the same checkpoint.",
+    "limit": "Text fluency, span fidelity and tool semantics require distinct metrics.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "cites_source",
+        "target": "source:ext_neural_text_degeneration_2020"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:supervision-audit"
+      }
+    ]
+  },
+  {
+    "id": "architecture-experiment-contract",
+    "title": "Before collecting results",
+    "url": "appendices/research-experiment-templates.html#architecture-experiment-contract",
+    "aliases": [
+      "experiment protocol template",
+      "architecture baseline control",
+      "freeze test families"
+    ],
+    "summary": "Choose a decision, freeze families and success criteria, and report which outcome would remain inconclusive.",
+    "limit": "A finite comparator only supports the frozen workload and scope.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:model-failure-diagnosis"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:typed-reader-study"
+      }
+    ]
+  },
+  {
+    "id": "typed-reader-study",
+    "title": "Does exact state rescue a tiny recurrent reader?",
+    "url": "appendices/research-experiment-templates.html#typed-reader-study",
+    "aliases": [
+      "typed journal vs recurrent memory",
+      "tiny GRU",
+      "staged versus interleaved",
+      "neural architecture experiment"
+    ],
+    "summary": "Matched GRU runs compare raw event history with an exact projection and staged batches with shuffled interleaving.",
+    "limit": "Synthetic structured events, explicitly computed index and five seeds.",
+    "measurement": "Measured under stated conditions",
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:capacity-budget"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:continual-learning-retention"
+      }
+    ]
+  },
+  {
+    "id": "digits-teacher-signals",
+    "title": "Does a convolutional guide help a fixed-size student?",
+    "url": "appendices/research-experiment-templates.html#digits-teacher-signals",
+    "aliases": [
+      "distillation loss",
+      "fixed size student",
+      "random guide control",
+      "digits architecture experiment"
+    ],
+    "summary": "A fixed-size MLP reached 96.3% with labels, 94.6% with guide logits and 87.4% with trained hidden-state alignment. Logistic regression reached 98.5%.",
+    "limit": "Fixed stratified test split of 270 digit images. Five seeds reuse the split. One recipe without tuning of the alignment weight.",
+    "measurement": "Measured under stated conditions",
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:theseus-distillation"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:architecture-experiment-contract"
+      }
+    ]
   }
 ]

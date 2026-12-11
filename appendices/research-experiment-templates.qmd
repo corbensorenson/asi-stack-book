@@ -1,0 +1,117 @@
+---
+title: "Architecture Experiment Templates"
+---
+
+## Before collecting results {#architecture-experiment-contract}
+
+Record the intended decision, target workload and competing implementations.
+Specify the train, calibration and test families. Freeze the decision metric,
+a minimum effect worth acting on, the stop rule, and the preferred way of
+handling missing data. Record the compute and human budget alongside the
+quality objective. If an interval still includes both practical benefit and
+harm, the decision is inconclusive. Release the negative and unresolved
+results with their denominator and exact comparison.
+
+| Decision | Arms to start with | Measurement that can change the decision |
+|---|---|---|
+| Can an answer be recovered by reranking? | Raw ranking and reranking on a fixed candidate set | Candidate recall ceiling, net exact gains and precision at matched coverage |
+| Would larger capacity help? | Capacity by data-family ladder with the same task and update budget | Paired held-out gain by family and repeat across seeds |
+| Does compaction preserve usable history? | Recent-window, summary and checkpoint with recovery | Correct actions after restart, stale citation, repeat work and reread bytes |
+| Which reader should return an answer? | Raw score, held-out calibration and deferral | Wrong returns by error type under a prespecified coverage floor |
+| Does skill installation transfer? | Same checkpoint with and without skill context, matched tools | Verified end-to-end task success on an unfamiliar installed skill and on matched no-fit cases |
+| Does an earlier skill survive? | Staged, interleaved and replay training at matched exposure | Change on each earlier task and new performance across orderings |
+| Does conversion buy service headroom? | Direct target training, linear hidden-state alignment and progressive replacement | Whole-service latency, memory and quality against the same target architecture |
+
+Download [fillable experiment record](../experiments/neural_architecture_diagnostics/template.json)
+or [mechanism and symptom lookup](../assets/examples/model-research-routes.json).
+[Diagnose the failure](../chapters/learning-theory-generalization-and-scaling-science.qmd#model-failure-diagnosis)
+
+## Does exact state rescue a tiny recurrent reader? {#typed-reader-study}
+
+A synthetic event stream contains four record keys, a value and a SET or
+PREVIEW operation. Querying the committed field excludes previews.
+Querying the proposed field selects the latest value regardless of event
+kind. The target is a value or an explicit absence. The experiment compares
+a recurrent reader over the complete event stream with the same model over a
+one-record typed projection. A second comparison uses the complete event
+stream and fixes 900 training batches, then varies whether the two query
+fields arrive in stages or are interleaved.
+
+The typed projection implements the eligibility check and finds the latest
+matching record. It supplies the exact addressable evidence by construction.
+A direct runtime that returns that record's value is the conventional
+reference and is exact by definition on this workload. This is a study of
+where the work happens. Real assistants must additionally learn which records
+and effects the user's words refer to.
+
+| Reader input and schedule | Committed field, 8 events | Proposed field, 8 events | Committed field, 24 events | Proposed field, 24 events |
+|---|---:|---:|---:|---:|
+| Raw journal, staged | 56.1% | 59.5% | 33.9% | 48.0% |
+| Raw journal, interleaved | 84.6% | 55.1% | 60.4% | 46.8% |
+| Exact projection, interleaved | 100% | 100% | 100% | 100% |
+
+Scores average five seeds over the same 2,048 held-out traces per field
+and length. Each reader has 5,793 parameters, or 23,172 bytes of FP32
+tensors before packaging. At 24 events, the staged reader's committed
+score fell from 59.5% after the first stage to 33.9% after learning the
+proposed field. Interleaving leaves the committed score at 60.4%, while
+the proposed score is 1.2 points lower than the staged arm. Every
+training seed shows the interleaved arm ahead on the 24-event committed
+field. The productive next question is how to supply reliable bindings
+in a natural task with revisions and ambiguous references.
+
+On that 24-event committed panel, the staged arm returned a value for
+239 of 485 missing cases across seeds. The interleaved arm returned a
+value for 20 of those 485 repeated evaluations. The proposed-field
+panel at 24 events contained no missing cases, so it supplies no estimate
+of false returns for that condition. The JSON retains the denominators
+and per-seed results.
+
+Median across seeds of warm batch p95 at 24 events was 0.69 ms for the
+interleaved raw journal and 0.13 ms for the interleaved exact projection
+on this CPU. The projection timing includes computing the keyed scan.
+Times exclude app processing, I/O and model loading. The code verifies
+the scan against a separately written direct reference over all held-out
+traces. For these typed inputs, the direct reference already solves the
+task without the neural reader.
+
+[Protocol](../experiments/neural_architecture_diagnostics/protocol.json) ·
+[Per-seed results](../experiments/neural_architecture_diagnostics/results.json) ·
+[Replay code](../experiments/neural_architecture_diagnostics/replay.py)
+
+## Does a convolutional guide help a fixed-size student? {#digits-teacher-signals}
+
+Use the same 1,210-parameter student to classify 8×8 handwritten digits.
+Every arm gets the same hard labels. Three arms also match either the
+trained convolutional guide's output distribution, its hidden states through
+a learned linear adapter, or the corresponding states from that same guide
+before training. The adapter is used during training. Every small student
+has the same inference architecture. Each arm runs 25 epochs with the same
+minibatches, and the single held-out split has 270 images.
+
+| Arm | Mean accuracy over five seeds |
+|---|---:|
+| Convolutional guide | 97.3% |
+| Student, hard labels | 96.3% |
+| Student, logits plus hard labels | 94.6% |
+| Student, trained hidden states plus hard labels | 87.4% |
+| Student, random hidden states plus hard labels | 96.7% |
+| Logistic regression, one fit | 98.5% (266 of 270) |
+
+On this recipe, trained-guide logits and hidden states each reduced accuracy
+in all five seed pairs against direct student training. The random-guide
+arm gained at most three correct images per seed and tied twice. The ordinary
+logistic regressor scored higher than every trained student on the fixed
+split. An architecture researcher who only shipped the highest-scoring
+student would miss that comparison.
+
+The study used one stratified image split without handwriting-author
+holdout. The training loss weight and optimization schedule were fixed,
+and the alignment ran in one stage. It measures how the tested controls
+behave under one inexpensive recipe. A next comparison can vary the
+auxiliary-loss weight or match normalized features. Keep the final test
+images sealed when selecting among those choices.
+[Dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) ·
+[Protocol](../experiments/neural_architecture_diagnostics/digits/protocol.json) ·
+[Results](../experiments/neural_architecture_diagnostics/digits/results.json) ·
+[Replay code](../experiments/neural_architecture_diagnostics/digits/replay.py)

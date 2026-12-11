@@ -931,6 +931,30 @@ Route laundering is the specialist-core failure. A task is routed through a broa
 
 Runtime branding is the crosswalk failure. A concrete implementation name makes the routing story feel operational before the run packet, replay references, failed gates, denied routes, and residuals have been imported. The route ledger must keep the source-reported, reproduced, corroborated, and blocked fields separate.
 
+### Choose how much work to accept automatically {#selective-answering-at-matched-coverage}
+
+A reader faces 1,000 questions. Answering all of them gets 500 right.
+One threshold returns 600 quotations and gets 420 right. Another returns
+250 and gets 225 right. At a product requirement of 90% precision and 25%
+coverage, only the second threshold reaches both target values in this
+illustration. Its 90% is the point estimate. An evaluation with clustered
+questions needs enough independent document families to estimate uncertainty.
+
+Report wrong quotations separately on answerable and unanswerable questions.
+Keep abstentions in the denominator for coverage and charge any downstream
+review. Fit thresholds on separate families. Test on shifted workloads with
+more unanswerable questions, since a change in the mix can lower precision
+even with the same conditional error rates. When comparing two scores, choose
+the same target coverage and report the achieved coverage for both. A
+verifier can accept correct first choices or withhold them. Its remaining
+headroom depends on how many correct answers the reader proposes at all.
+
+Kamath and colleagues compare confidence-based abstention with a calibrator
+when SQuAD-trained QA faces mixtures containing other datasets. Their study
+motivates using out-of-domain examples during calibration. Calibrate on the
+intended task before applying a threshold to exact source addresses or tool
+effects. [Selective QA under Domain Shift](https://aclanthology.org/2020.acl-main.503/)
+
 ## Minimum Viable Implementation
 
 The minimum viable routing surface is now larger than a schema and smaller than
@@ -1126,6 +1150,7 @@ These rows keep Routing Heads and Specialist Cores's manifest assignments visibl
 | `ext_tabular_context_2026` | Passage-reviewed comparator: Scaling Context Down for On-Device Tabular Foundation Models. A 128-row context preserved AUC within five percentage points for a majority of evaluated model-task pairs. Twelve full-context runs hit limits on the tested laptop. | The study used 32 classification tasks. An AUC tolerance does not set an escalation threshold. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_tabiclv2_2026` | Passage-reviewed comparator: TabICLv2: A better, faster, scalable, and open tabular foundation model. TabICLv2 uses pretrained in-context prediction for tabular regression and classification. | Reported benchmark rankings depend on the comparison systems, memory and compute budgets. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_tabarena_2025` | Passage-reviewed comparator: TabArena: A Living Benchmark for Machine Learning on Tabular Data. TabArena compares tree, neural and foundation models with explicit tuning and ensembling budgets. | A leaderboard average does not establish performance on a project-held-out escalation decision. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_selective_qa_shift_2020` | Passage-reviewed comparator: Selective Question Answering under Domain Shift. Compare direct model confidence and calibration on mixtures of in-domain and out-of-domain questions. | The SQuAD and cross-dataset results do not supply a production cutoff for citations or effects. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2 matched routing result

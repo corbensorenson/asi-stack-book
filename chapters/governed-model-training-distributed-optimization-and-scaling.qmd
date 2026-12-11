@@ -806,6 +806,28 @@ continue training or promote a selected checkpoint.
 
 A [matched comparison of prompting, adapter training and written weight edits](cognitive-compilation-and-semantic-ir.qmd#weight-program-transfer) includes the examples supplied to each arm and the cost of rejected candidates.
 
+### Audit whether the training label expresses the decision {#supervision-audit}
+
+An assistant asks a follow-up even when the user simply shares good news.
+Count the reply acts the writer was trained to produce. A skew toward
+questions is a hypothesis about supervision. Hold the architecture, prompts,
+updates and decay schedule fixed. Train one writer on the existing mixture
+and one with the same budget balanced across acknowledgements, statements,
+appropriate questions and suggestions. Give both writers the same correct
+facts in a separate probe. Cross the two checkpoints with a fixed decoding
+comparison to see which component accounts for the improvement.
+
+For tool supervision, contrast a preview with an approved edit and a
+hypothetical alternative with a real replacement. Audit whether the source
+annotation captures the change the person authorized. A transactional
+label can identify what a service supports while leaving the user's
+permission indeterminate. Include no-fit and ambiguous-reference cases.
+Group held-out requests by source and task family so paraphrases cannot
+cross the split. Report the number of independent families per contrast and
+keep unresolved labels visible. Evaluate downstream effect receipts after
+checking each intermediate prediction.
+[Dialogue revision exercise](../appendices/conversational-intelligence.qmd#dialogue-revision) · [Training order](#training-curriculum-order)
+
 ## Interfaces
 
 - Intent and objective governance provide the authorized purpose and target

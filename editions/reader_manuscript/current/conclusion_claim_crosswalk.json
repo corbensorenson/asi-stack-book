@@ -4,14 +4,14 @@
   "state": "canonical_current_editorial_crosswalk",
   "source_graph": "book_structure.json",
   "source_outline": "docs/human_reader_26_unit_outline.md",
-  "book_structure_sha256": "2832cca8ab16994644181e77a5f67639a4f6a23fc6cb444b8b13d87f2b192b32",
+  "book_structure_sha256": "da719cac84d423242d4dab95c8f55f06363c41a2af9c988d65717528a3eaeaf2",
   "outline_sha256": "5aadf317460d352d4b6fdbc0f05463cabd4b3ac8a51e268cfefeea630680b8ca",
   "assignment_rule": "Every canonical technical owner routes to exactly one Human Reader unit while retaining its own claim, source, proof, test, artifact-reference, publication, support, and URL identity.",
   "unit_count": 26,
   "owner_route_count": 89,
   "edge_counts": {
     "claim": 89,
-    "source": 1528,
+    "source": 1536,
     "proof": 344,
     "test": 666,
     "tracked_artifact_reference": 260,
@@ -1949,7 +1949,7 @@
       "order": 6,
       "title": "Human Intent, Control, and Epistemic Security",
       "human_reader_source_file": "chapters/unit-06-human-intent-control-and-epistemic-security.qmd",
-      "human_reader_source_sha256": "4558f4bf4b7eb3e1c570b418aa9b2c2d04125f892839c7da7f04dcc480b32ad9",
+      "human_reader_source_sha256": "4e38dfa54cf75e5bc723171e00e6eda952e3f4f19ddda30736407b4250e04865",
       "public_path": "reader/chapters/unit-06-human-intent-control-and-epistemic-security.html",
       "central_question": "How does an ambiguous human request become bounded work without inventing permission or manipulating the person who must approve it?",
       "conclusion_change": "User studies showing lighter clarification and control mechanisms produce fewer consequential intent and manipulation failures at lower burden would narrow the contract.",
@@ -1960,7 +1960,7 @@
           "chapter_id": "human-intent-as-a-formal-input",
           "title": "Human Intent as a Formal Input",
           "technical_source_file": "chapters/human-intent-as-a-formal-input.qmd",
-          "technical_source_sha256": "9ba4abd12ffe8ebe28a9ba297f4c81df8c30579ec8c9fe5785b1fd7961c32622",
+          "technical_source_sha256": "1686e64880c609a5f5892733791c464e48cf84740c8278f21dcda61d85ddf573",
           "live_technical_path": "chapters/human-intent-as-a-formal-input.html",
           "human_reader_unit_id": "unit-06",
           "core_claim_id": "human-intent-as-a-formal-input.core",
@@ -1977,7 +1977,9 @@
             "ext_cooperative_inverse_rl_2016",
             "ext_deep_rl_human_preferences_2017",
             "ext_cultural_alignment_llms_2024",
-            "ext_discobench_2026"
+            "ext_discobench_2026",
+            "ext_multiturn_conversation_2025",
+            "ext_tau2_bench_2025"
           ],
           "source_note_refs": [
             "sources/source_notes/viea.md",
@@ -1989,7 +1991,9 @@
             "sources/source_notes/ext_cooperative_inverse_rl_2016.md",
             "sources/source_notes/ext_deep_rl_human_preferences_2017.md",
             "sources/source_notes/ext_cultural_alignment_llms_2024.md",
-            "sources/source_notes/ext_discobench_2026.md"
+            "sources/source_notes/ext_discobench_2026.md",
+            "sources/source_notes/ext_multiturn_conversation_2025.md",
+            "sources/source_notes/ext_tau2_bench_2025.md"
           ],
           "proof_edges": [
             {
@@ -2094,7 +2098,7 @@
           "artifact_refs": [
             {
               "path": "chapters/human-intent-as-a-formal-input.qmd",
-              "sha256": "9ba4abd12ffe8ebe28a9ba297f4c81df8c30579ec8c9fe5785b1fd7961c32622"
+              "sha256": "1686e64880c609a5f5892733791c464e48cf84740c8278f21dcda61d85ddf573"
             },
             {
               "path": "lean/AsiStackProofs/IntentContracts.lean",
@@ -6105,7 +6109,7 @@
           "chapter_id": "ai-work-surfaces-agent-harnesses-and-organizational-absorption",
           "title": "From Chat to Organizations: AI Work Surfaces and Agent Harnesses",
           "technical_source_file": "chapters/ai-work-surfaces-agent-harnesses-and-organizational-absorption.qmd",
-          "technical_source_sha256": "16bbaf7dff2c9f8e7361593f138f4f5f375f23f7ef9b11cbda1f9a482209a83e",
+          "technical_source_sha256": "fd0bb838eb88319a12bb1274695842001b577f8ceaf0a6f320e780ac2a186673",
           "live_technical_path": "chapters/ai-work-surfaces-agent-harnesses-and-organizational-absorption.html",
           "human_reader_unit_id": "unit-16",
           "core_claim_id": "ai-work-surfaces-agent-harnesses-and-organizational-absorption.core",
@@ -6121,7 +6125,8 @@
             "ext_oh_my_pi_agent_2026",
             "ext_hermes_agent_2026",
             "ext_openclaw_agent_runtime_2026",
-            "ext_elizaos_agent_runtime_2026"
+            "ext_elizaos_agent_runtime_2026",
+            "ext_full_duplex_bench_2025"
           ],
           "source_note_refs": [
             "sources/source_notes/ext_github_copilot_work_surfaces_2026.md",
@@ -6132,7 +6137,8 @@
             "sources/source_notes/ext_oh_my_pi_agent_2026.md",
             "sources/source_notes/ext_hermes_agent_2026.md",
             "sources/source_notes/ext_openclaw_agent_runtime_2026.md",
-            "sources/source_notes/ext_elizaos_agent_runtime_2026.md"
+            "sources/source_notes/ext_elizaos_agent_runtime_2026.md",
+            "sources/source_notes/ext_full_duplex_bench_2025.md"
           ],
           "proof_edges": [
             {
@@ -6179,7 +6185,7 @@
           "artifact_refs": [
             {
               "path": "chapters/ai-work-surfaces-agent-harnesses-and-organizational-absorption.qmd",
-              "sha256": "16bbaf7dff2c9f8e7361593f138f4f5f375f23f7ef9b11cbda1f9a482209a83e"
+              "sha256": "fd0bb838eb88319a12bb1274695842001b577f8ceaf0a6f320e780ac2a186673"
             }
           ],
           "publication": {
@@ -7275,7 +7281,7 @@
           "chapter_id": "procedural-memory-and-cognitive-loop-closure",
           "title": "Procedural Memory and Cognitive Loop Closure",
           "technical_source_file": "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
-          "technical_source_sha256": "048c46406212d450e564d4db334d152637f1495107ec5ca4230dc33a1c78e7e7",
+          "technical_source_sha256": "b9c09698e474678ee75b819a256dcb90419224dc7d6af81ca5d16467f79d0ee5",
           "live_technical_path": "chapters/procedural-memory-and-cognitive-loop-closure.html",
           "human_reader_unit_id": "unit-18",
           "core_claim_id": "procedural-memory-and-cognitive-loop-closure.core",
@@ -7312,7 +7318,8 @@
             "ext_openclaw_agent_runtime_2026",
             "assurance_shift_learning",
             "adjudicated_persistence",
-            "forward_transfer_program_synthesis"
+            "forward_transfer_program_synthesis",
+            "ext_skillsbench_2026"
           ],
           "source_note_refs": [
             "sources/source_notes/cognitive_loop_closure.md",
@@ -7344,7 +7351,8 @@
             "sources/source_notes/ext_openclaw_agent_runtime_2026.md",
             "sources/source_notes/assurance_shift_learning.md",
             "sources/source_notes/adjudicated_persistence.md",
-            "sources/source_notes/forward_transfer_program_synthesis.md"
+            "sources/source_notes/forward_transfer_program_synthesis.md",
+            "sources/source_notes/ext_skillsbench_2026.md"
           ],
           "proof_edges": [
             {
@@ -7401,7 +7409,7 @@
           "artifact_refs": [
             {
               "path": "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
-              "sha256": "048c46406212d450e564d4db334d152637f1495107ec5ca4230dc33a1c78e7e7"
+              "sha256": "b9c09698e474678ee75b819a256dcb90419224dc7d6af81ca5d16467f79d0ee5"
             }
           ],
           "publication": {
@@ -7433,7 +7441,7 @@
           "chapter_id": "routing-heads-and-specialist-cores",
           "title": "Routing Heads and Specialist Cores",
           "technical_source_file": "chapters/routing-heads-and-specialist-cores.qmd",
-          "technical_source_sha256": "02b940883e8a56764daea86a0800b2b365942937acb76489b916b2a15815b41f",
+          "technical_source_sha256": "420a226385e35df546d9f78fccd537cad4a956ce8071edb763604e28e19af194",
           "live_technical_path": "chapters/routing-heads-and-specialist-cores.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "routing-heads-and-specialist-cores.core",
@@ -7476,7 +7484,8 @@
             "ext_barp_2025",
             "ext_tabular_context_2026",
             "ext_tabiclv2_2026",
-            "ext_tabarena_2025"
+            "ext_tabarena_2025",
+            "ext_selective_qa_shift_2020"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -7514,7 +7523,8 @@
             "sources/source_notes/ext_barp_2025.md",
             "sources/source_notes/ext_tabular_context_2026.md",
             "sources/source_notes/ext_tabiclv2_2026.md",
-            "sources/source_notes/ext_tabarena_2025.md"
+            "sources/source_notes/ext_tabarena_2025.md",
+            "sources/source_notes/ext_selective_qa_shift_2020.md"
           ],
           "proof_edges": [
             {
@@ -7604,7 +7614,7 @@
           "artifact_refs": [
             {
               "path": "chapters/routing-heads-and-specialist-cores.qmd",
-              "sha256": "02b940883e8a56764daea86a0800b2b365942937acb76489b916b2a15815b41f"
+              "sha256": "420a226385e35df546d9f78fccd537cad4a956ce8071edb763604e28e19af194"
             },
             {
               "path": "evidence_transitions/v1_x_measured/routing_decision_lease_no_change.json",
@@ -7626,7 +7636,7 @@
           "chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
           "title": "Replaceable Cognitive Substrates: Beyond Transformer Monoculture",
           "technical_source_file": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
-          "technical_source_sha256": "25673b0880cc8215f551a0d3c178be2ac66e39d731c907fa2819162f60357d22",
+          "technical_source_sha256": "7aaebb621e3a6a2789a913a5ddd76fb6f31bfffcd5005682ca24d62479dad308",
           "live_technical_path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture.core",
@@ -7822,7 +7832,7 @@
           "artifact_refs": [
             {
               "path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
-              "sha256": "25673b0880cc8215f551a0d3c178be2ac66e39d731c907fa2819162f60357d22"
+              "sha256": "7aaebb621e3a6a2789a913a5ddd76fb6f31bfffcd5005682ca24d62479dad308"
             },
             {
               "path": "lean/AsiStackProofs/ReplaceableCognitiveSubstrates.lean",
@@ -8180,7 +8190,7 @@
           "chapter_id": "governed-model-training-distributed-optimization-and-scaling",
           "title": "Governed Model Training, Distributed Optimization, and Scaling",
           "technical_source_file": "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
-          "technical_source_sha256": "1f5dca0da9e2b8a6d75358ff0d934fa68bb1d8315277c9300227ed11583557c6",
+          "technical_source_sha256": "4fee88c688d01228af4d5c8e4bd684d9d7f32ba5c634451538855516ca12c228",
           "live_technical_path": "chapters/governed-model-training-distributed-optimization-and-scaling.html",
           "human_reader_unit_id": "unit-20",
           "core_claim_id": "governed-model-training-distributed-optimization-and-scaling.core",
@@ -8322,7 +8332,7 @@
           "artifact_refs": [
             {
               "path": "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
-              "sha256": "1f5dca0da9e2b8a6d75358ff0d934fa68bb1d8315277c9300227ed11583557c6"
+              "sha256": "4fee88c688d01228af4d5c8e4bd684d9d7f32ba5c634451538855516ca12c228"
             },
             {
               "path": "lean/AsiStackProofs/GovernedModelTraining.lean",
@@ -8431,7 +8441,7 @@
       "order": 21,
       "title": "Adjudicated Persistence, Generalization, Feedback, Continual Learning, and Unlearning",
       "human_reader_source_file": "chapters/unit-21-adjudicated-persistence-generalization-feedback-continual-learning-and-unlearning.qmd",
-      "human_reader_source_sha256": "465d8cefd1d06f5e6e8d4fd8805ae8779250c729576db5502fb6ff42d2fd2d6d",
+      "human_reader_source_sha256": "9fe81419c2f71e02f71860de41dc81ec83fd8fa2856f87dd5af880d78bff25c2",
       "public_path": "reader/chapters/unit-21-adjudicated-persistence-generalization-feedback-continual-learning-and-unlearning.html",
       "central_question": "What durable thing, if any, should change after a system succeeds, fails, receives feedback, or discovers a new regularity?",
       "conclusion_change": "If competent fixed-locus or human-reviewed policies match decision quality, transfer, deletion, and recovery at lower whole-lifecycle cost, the adaptive commit boundary should be narrowed or retired.",
@@ -8564,7 +8574,7 @@
           "chapter_id": "learning-theory-generalization-and-scaling-science",
           "title": "Learning Theory, Generalization, and Scaling Science",
           "technical_source_file": "chapters/learning-theory-generalization-and-scaling-science.qmd",
-          "technical_source_sha256": "d8acda5af88eb0e020239054a3ece7ba536f82cdcca354977cb8b26924c8e35f",
+          "technical_source_sha256": "16ad8ff80da4b470d4afcdd7ef6217f29939493188cca91d878bbf1b8c53b1c5",
           "live_technical_path": "chapters/learning-theory-generalization-and-scaling-science.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "learning-theory-generalization-and-scaling-science.core",
@@ -8642,7 +8652,7 @@
           "artifact_refs": [
             {
               "path": "chapters/learning-theory-generalization-and-scaling-science.qmd",
-              "sha256": "d8acda5af88eb0e020239054a3ece7ba536f82cdcca354977cb8b26924c8e35f"
+              "sha256": "16ad8ff80da4b470d4afcdd7ef6217f29939493188cca91d878bbf1b8c53b1c5"
             },
             {
               "path": "lean/AsiStackProofs/LearningTheoryForecastReview.lean",
@@ -8910,7 +8920,7 @@
           "chapter_id": "data-engines-continual-learning-and-unlearning",
           "title": "Data Engines, Continual Learning, and Unlearning",
           "technical_source_file": "chapters/data-engines-continual-learning-and-unlearning.qmd",
-          "technical_source_sha256": "1456e18a176bac91ac8fd975200400fde55abc683fdba42ed902797d094e0db7",
+          "technical_source_sha256": "1a7cbe422b5aa14d62ddc2d65d9d89672fcec4e378bdb49d81911e5262006cec",
           "live_technical_path": "chapters/data-engines-continual-learning-and-unlearning.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "data-engines-continual-learning-and-unlearning.core",
@@ -8938,7 +8948,8 @@
             "assurance_shift_learning",
             "adjudicated_persistence",
             "ext_memory_centric_continual_learning_2026",
-            "ext_engramedit_2026"
+            "ext_engramedit_2026",
+            "ext_trace_continual_2023"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -8961,7 +8972,8 @@
             "sources/source_notes/assurance_shift_learning.md",
             "sources/source_notes/adjudicated_persistence.md",
             "sources/source_notes/ext_memory_centric_continual_learning_2026.md",
-            "sources/source_notes/ext_engramedit_2026.md"
+            "sources/source_notes/ext_engramedit_2026.md",
+            "sources/source_notes/ext_trace_continual_2023.md"
           ],
           "proof_edges": [
             {
@@ -9090,7 +9102,7 @@
           "artifact_refs": [
             {
               "path": "chapters/data-engines-continual-learning-and-unlearning.qmd",
-              "sha256": "1456e18a176bac91ac8fd975200400fde55abc683fdba42ed902797d094e0db7"
+              "sha256": "1a7cbe422b5aa14d62ddc2d65d9d89672fcec4e378bdb49d81911e5262006cec"
             },
             {
               "path": "experiments/data_admission_receipt_probe/results/2026-07-10-local.json",
@@ -10397,7 +10409,7 @@
           "chapter_id": "fast-generation-architectures",
           "title": "Fast Generation Architectures",
           "technical_source_file": "chapters/fast-generation-architectures.qmd",
-          "technical_source_sha256": "ac718c9d2b5e2ede64568a93508cb38717a29d794912f2e457bd05170210df45",
+          "technical_source_sha256": "f4d6d940177404876d7f987886097fec4dde7df31b467ab31acb8de5a71d3bfa",
           "live_technical_path": "chapters/fast-generation-architectures.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "fast-generation-architectures.core",
@@ -10457,7 +10469,8 @@
             "ext_grammar_aligned_2024",
             "ext_structured_small_models_2026",
             "ext_ornith_b390_qualification_2026",
-            "ext_inference_optimisation_skill_2026"
+            "ext_inference_optimisation_skill_2026",
+            "ext_neural_text_degeneration_2020"
           ],
           "source_note_refs": [
             "sources/source_notes/cgs.md",
@@ -10512,7 +10525,8 @@
             "sources/source_notes/ext_grammar_aligned_2024.md",
             "sources/source_notes/ext_structured_small_models_2026.md",
             "sources/source_notes/ext_ornith_b390_qualification_2026.md",
-            "sources/source_notes/ext_inference_optimisation_skill_2026.md"
+            "sources/source_notes/ext_inference_optimisation_skill_2026.md",
+            "sources/source_notes/ext_neural_text_degeneration_2020.md"
           ],
           "proof_edges": [
             {
@@ -10631,7 +10645,7 @@
           "artifact_refs": [
             {
               "path": "chapters/fast-generation-architectures.qmd",
-              "sha256": "ac718c9d2b5e2ede64568a93508cb38717a29d794912f2e457bd05170210df45"
+              "sha256": "f4d6d940177404876d7f987886097fec4dde7df31b467ab31acb8de5a71d3bfa"
             },
             {
               "path": "scripts/validate_theseus_fast_support_lane.py",
@@ -10920,7 +10934,7 @@
           "chapter_id": "resource-economics-and-token-budgets",
           "title": "Resource Economics and Token Budgets",
           "technical_source_file": "chapters/resource-economics-and-token-budgets.qmd",
-          "technical_source_sha256": "38d88122504ec4fd54cc33d2178a202e7f0418d86b7393c8e8a3889a56b0ad60",
+          "technical_source_sha256": "148fc10a8bdbf9f95a477b8b9313b4eaa542c6dadbec544b8823485e1f50b2a1",
           "live_technical_path": "chapters/resource-economics-and-token-budgets.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "resource-economics-and-token-budgets.core",
@@ -10978,7 +10992,8 @@
             "adjudicated_persistence",
             "forward_transfer_program_synthesis",
             "answerability_atlas_synthesis",
-            "ext_comixkv_2026"
+            "ext_comixkv_2026",
+            "ext_parity_bpe_2026"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -11031,7 +11046,8 @@
             "sources/source_notes/adjudicated_persistence.md",
             "sources/source_notes/forward_transfer_program_synthesis.md",
             "sources/source_notes/answerability_atlas_synthesis.md",
-            "sources/source_notes/ext_comixkv_2026.md"
+            "sources/source_notes/ext_comixkv_2026.md",
+            "sources/source_notes/ext_parity_bpe_2026.md"
           ],
           "proof_edges": [
             {
@@ -11248,7 +11264,7 @@
           "artifact_refs": [
             {
               "path": "chapters/resource-economics-and-token-budgets.qmd",
-              "sha256": "38d88122504ec4fd54cc33d2178a202e7f0418d86b7393c8e8a3889a56b0ad60"
+              "sha256": "148fc10a8bdbf9f95a477b8b9313b4eaa542c6dadbec544b8823485e1f50b2a1"
             },
             {
               "path": "scripts/validate_capacity_smoothing.py",

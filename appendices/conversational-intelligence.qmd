@@ -1,0 +1,76 @@
+---
+title: "Conversational Intelligence, Dialogue State, and Interaction Repair"
+---
+
+A reminder already says Friday. The user says “actually Thursday,” then
+“what if it were Wednesday?” Later, after a restart, they ask “what did I
+say first?” A useful assistant needs four distinct objects: an observed
+conversation event, a live editable record, a hypothetical proposal and
+an effect receipt. The saved reminder should still be Thursday. The
+historical answer should quote Friday from the original event.
+
+## Follow a revision through a restart {#dialogue-revision}
+
+| Turn | What the assistant must infer | Expected observable result |
+|---|---|---|
+| “Remind me to call James Friday.” | Identify intent, entity, date and the effect authorized by the user | A committed reminder or an explicit request for required missing information |
+| “Actually, make it Thursday.” | Resolve “it” to the active reminder and identify the field to change | One new revision, preserving the person and all untouched fields |
+| “What about Wednesday instead?” | Use context to distinguish a hypothetical from an instruction. Clarify if context leaves permission ambiguous | A preview or clarification, with the saved record unchanged |
+| “Keep Thursday. What did I say first?” | Resolve the historical question against the event log | The original Friday event, linked to its actual revision lineage |
+
+Treat the first version as immutable history with bounded access. Persist
+what the user approved and record the effect separately. A conversational
+correction can update a proposal before commit. If an earlier effect has
+already happened, ask whether a compensating action is possible and permitted.
+When two reminders fit the reference equally well, keep them both eligible
+until the user supplies a distinction. A fluent answer cannot resolve an
+ambiguity in the saved items by itself.
+
+Compare a transcript-only baseline, a rolling summary, and a versioned
+state plus recovery design. Cross those representations with the same
+reader and executor. On the test tasks, vary similarly named records,
+unseen phrase patterns, partial amendments to a draft, dismissals, explicit
+approval and a restart between turns. Track task completion, wrong-record
+writes, unwanted new items, lost unchanged fields, exact historical readback,
+unnecessary questions and latency. Sample representative conversation
+families before scoring and retain each system's own prior replies.
+
+Laban and colleagues report an average 39% performance decline across six
+generation tasks when instructions arrive in simulated turns. That result
+motivates the whole-conversation test. The simulator and task construction
+bound what it says about natural dialogue. τ²-Bench lets a simulated user
+and an agent act on shared state. Its telecom setting gives a useful control
+for cases where coordination is necessary for the next tool result.
+[Multi-turn study](https://arxiv.org/abs/2505.06120) · [τ²-Bench](https://arxiv.org/abs/2506.07982)
+
+## Interrupt a spoken turn before an effect {#spoken-turn-interruption}
+
+A user starts asking to send a reminder and interrupts with “wait, just show
+me first.” Streaming recognition may revise earlier tokens. Track the
+audio event, transcript revision, response already heard and any proposed
+action separately. A late correction before the commit boundary can invalidate
+a pending proposal. An effect that already happened needs its own repair path.
+
+Measure end-of-turn-to-first-audible-response time and interruption-to-stop
+time, alongside collisions, missed backchannels, mistaken cancels and
+incorrect effects. Compare a half-duplex baseline with a streaming candidate
+using identical prompts and tool authority. Full-Duplex-Bench provides a
+comparator for pauses, backchannels, turn-taking and interruptions. A tool
+effect still needs a separate test with observable external state.
+[Full-Duplex-Bench](https://arxiv.org/abs/2503.04721) · [Effect-time permission](../chapters/runtime-adapters-tool-permissions-and-human-approval.qmd#grant-to-effect-runtime)
+
+## Learn to use a skill installed after training {#new-skill-transfer}
+
+Freeze a checkpoint, then install a genuine new skill with unfamiliar tool
+and argument names. Compare a flat tool menu, retrieved skill instructions,
+and the same tool schema with a short use example. Remove the correct skill
+in a paired condition. Include another plausible skill so a model can
+demonstrate appropriate refusal, clarification, or escalation. Give every
+arm the same candidate tools, authority and task distribution.
+
+Score discovery, tool selection, argument binding, authorization and
+verified task completion separately. Charge instruction reads and recovery.
+SkillsBench gives an external comparison using curated procedures and
+deterministic checks. Its task success depends on the supplied skills and
+harness, so use locally unfamiliar schemas for the transfer decision.
+[SkillsBench](https://arxiv.org/abs/2602.12670v4) · [Forward transfer](../chapters/procedural-memory-and-cognitive-loop-closure.qmd#forward-transfer-is-the-admission-test-for-reusable-knowledge)

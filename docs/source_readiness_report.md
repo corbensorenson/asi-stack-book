@@ -9,7 +9,7 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 - `cached_existing`: 40
 - `connector_readable`: 7
 - `source_note_available_public_project`: 34
-- `source_note_available_uncached`: 575
+- `source_note_available_uncached`: 583
 
 ## Records
 
@@ -671,3 +671,11 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 | `ext_ornith_b390_qualification_2026` | Ornith-1.5-35B-A3B on Arc B390 | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
 | `ext_inference_optimisation_skill_2026` | Inference optimisation skill, decode ceiling calculator | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
 | `ext_network_of_theseus_2025` | Network of Theseus (like the ship) | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_multiturn_conversation_2025` | LLMs Get Lost In Multi-Turn Conversation | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_tau2_bench_2025` | τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_full_duplex_bench_2025` | Full-Duplex-Bench | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_skillsbench_2026` | SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_selective_qa_shift_2020` | Selective Question Answering under Domain Shift | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_trace_continual_2023` | TRACE: A Comprehensive Benchmark for Continual Learning in Large Language Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_neural_text_degeneration_2020` | The Curious Case of Neural Text Degeneration | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_parity_bpe_2026` | Parity-Aware Byte-Pair Encoding: Improving Cross-lingual Fairness in Tokenization | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |

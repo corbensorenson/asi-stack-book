@@ -2373,7 +2373,9 @@
             "ext_cooperative_inverse_rl_2016",
             "ext_deep_rl_human_preferences_2017",
             "ext_cultural_alignment_llms_2024",
-            "ext_discobench_2026"
+            "ext_discobench_2026",
+            "ext_multiturn_conversation_2025",
+            "ext_tau2_bench_2025"
           ],
           "source_queue": {
             "primary": [
@@ -2384,7 +2386,9 @@
               "planforge",
               "cognitive_compilation",
               "talos",
-              "ext_discobench_2026"
+              "ext_discobench_2026",
+              "ext_multiturn_conversation_2025",
+              "ext_tau2_bench_2025"
             ],
             "variants": [
               "ext_goal_oriented_requirements_engineering_2001",
@@ -2515,6 +2519,28 @@
               ],
               "passage_review_note": "2026-11-18. Sections 4–5 and limitations. The user simulator reveals clues in objective question-answering tasks. Preferences, consent and real-user burden require different observations.",
               "passage_review_state": "reviewed"
+            },
+            {
+              "source_id": "ext_multiturn_conversation_2025",
+              "mapped_support": "Simulated multi-turn instruction delivery compared with the same information in one turn.",
+              "limits": "The study reports an average 39% performance drop across six generation tasks. Natural conversations and assistant-specific error rates need separate measurement.",
+              "passage_refs": [
+                "sources/source_notes/ext_multiturn_conversation_2025.md",
+                "https://arxiv.org/abs/2505.06120"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Reviewed the reported task and protocol as a comparator for the example."
+            },
+            {
+              "source_id": "ext_tau2_bench_2025",
+              "mapped_support": "User and assistant can both act through tools on a shared state.",
+              "limits": "The simulated telecom tasks test coordination as well as reasoning. Effects in other domains need their own execution traces.",
+              "passage_refs": [
+                "sources/source_notes/ext_tau2_bench_2025.md",
+                "https://arxiv.org/abs/2506.07982"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Reviewed the reported task and protocol as a comparator for the example."
             }
           ],
           "mechanism": [
@@ -13326,7 +13352,8 @@
             "ext_oh_my_pi_agent_2026",
             "ext_hermes_agent_2026",
             "ext_openclaw_agent_runtime_2026",
-            "ext_elizaos_agent_runtime_2026"
+            "ext_elizaos_agent_runtime_2026",
+            "ext_full_duplex_bench_2025"
           ],
           "source_queue": {
             "primary": [
@@ -13340,7 +13367,8 @@
             "supporting": [
               "ext_hermes_agent_2026",
               "ext_openclaw_agent_runtime_2026",
-              "ext_elizaos_agent_runtime_2026"
+              "ext_elizaos_agent_runtime_2026",
+              "ext_full_duplex_bench_2025"
             ],
             "variants": [],
             "connector_or_recovery": [],
@@ -13441,6 +13469,17 @@
               ],
               "passage_review_note": "Reused the constructive, bounded implementation note for modular runtime comparison.",
               "passage_review_state": "reviewed"
+            },
+            {
+              "source_id": "ext_full_duplex_bench_2025",
+              "mapped_support": "Evaluate interruption, pause handling, turn-taking and backchannels in spoken dialogue.",
+              "limits": "The benchmark covers speech behavior. Timing an external tool effect requires an additional observation.",
+              "passage_refs": [
+                "sources/source_notes/ext_full_duplex_bench_2025.md",
+                "https://arxiv.org/abs/2503.04721"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Reviewed the reported task and protocol as a comparator for the example."
             }
           ],
           "mechanism": [
@@ -15992,7 +16031,8 @@
             "ext_openclaw_agent_runtime_2026",
             "assurance_shift_learning",
             "adjudicated_persistence",
-            "forward_transfer_program_synthesis"
+            "forward_transfer_program_synthesis",
+            "ext_skillsbench_2026"
           ],
           "source_queue": {
             "primary": [
@@ -16021,7 +16061,8 @@
               "capability_ratchet_whitepaper",
               "regret_engine",
               "assurance_shift_learning",
-              "forward_transfer_program_synthesis"
+              "forward_transfer_program_synthesis",
+              "ext_skillsbench_2026"
             ],
             "variants": [],
             "connector_or_recovery": [
@@ -16317,6 +16358,17 @@
                 "papers/source/forward_transfer_program_synthesis.md:1806-1964"
               ],
               "passage_review_note": "Reviewed the complete author manuscript, supplied DOCX, and bibliography for the value separation, reuse ladder, intervention design, lifecycle, benchmark protocols, and reporting schema. No proposed experiment is represented as executed evidence."
+            },
+            {
+              "source_id": "ext_skillsbench_2026",
+              "mapped_support": "Compare agent task completion with and without supplied procedural skills.",
+              "limits": "Curated tasks and deterministic verifiers define the comparison. Evaluate newly installed schemas under the product harness separately.",
+              "passage_refs": [
+                "sources/source_notes/ext_skillsbench_2026.md",
+                "https://arxiv.org/abs/2602.12670v4"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Reviewed the reported task and protocol as a comparator for the example."
             }
           ],
           "mechanism": [
@@ -16552,7 +16604,8 @@
             "ext_barp_2025",
             "ext_tabular_context_2026",
             "ext_tabiclv2_2026",
-            "ext_tabarena_2025"
+            "ext_tabarena_2025",
+            "ext_selective_qa_shift_2020"
           ],
           "source_queue": {
             "primary": [
@@ -16587,7 +16640,8 @@
               "ext_barp_2025",
               "ext_tabular_context_2026",
               "ext_tabiclv2_2026",
-              "ext_tabarena_2025"
+              "ext_tabarena_2025",
+              "ext_selective_qa_shift_2020"
             ],
             "variants": [
               "moecot_md"
@@ -17009,6 +17063,17 @@
               ],
               "passage_review_state": "reviewed",
               "passage_review_note": "Primary abstract, method and scope. TabArena compares tree, neural and foundation models with explicit tuning and ensembling budgets."
+            },
+            {
+              "source_id": "ext_selective_qa_shift_2020",
+              "mapped_support": "Compare direct model confidence and calibration on mixtures of in-domain and out-of-domain questions.",
+              "limits": "The SQuAD and cross-dataset results do not supply a production cutoff for citations or effects.",
+              "passage_refs": [
+                "sources/source_notes/ext_selective_qa_shift_2020.md",
+                "https://aclanthology.org/2020.acl-main.503/"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Reviewed the reported task and protocol as a comparator for the example."
             }
           ],
           "mechanism": [
@@ -21363,7 +21428,8 @@
             "ext_grammar_aligned_2024",
             "ext_structured_small_models_2026",
             "ext_ornith_b390_qualification_2026",
-            "ext_inference_optimisation_skill_2026"
+            "ext_inference_optimisation_skill_2026",
+            "ext_neural_text_degeneration_2020"
           ],
           "source_queue": {
             "primary": [
@@ -21389,7 +21455,8 @@
               "ext_grammar_aligned_2024",
               "ext_structured_small_models_2026",
               "ext_ornith_b390_qualification_2026",
-              "ext_inference_optimisation_skill_2026"
+              "ext_inference_optimisation_skill_2026",
+              "ext_neural_text_degeneration_2020"
             ],
             "variants": [
               "ext_speculative_decoding_2022",
@@ -21963,6 +22030,17 @@
               ],
               "passage_review_state": "reviewed",
               "passage_review_note": "Checked the batch-step denominator and final stream multiplier against a one-stream control and four-stream fixture."
+            },
+            {
+              "source_id": "ext_neural_text_degeneration_2020",
+              "mapped_support": "Compare decoding at fixed model weights and introduce nucleus sampling.",
+              "limits": "Open-ended text quality and repetition do not measure exact quotation and tool semantics.",
+              "passage_refs": [
+                "sources/source_notes/ext_neural_text_degeneration_2020.md",
+                "https://arxiv.org/abs/1904.09751"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Reviewed the reported task and protocol as a comparator for the example."
             }
           ],
           "draft_maturity": "v0.3 claim-proof program",
@@ -22783,7 +22861,8 @@
             "adjudicated_persistence",
             "forward_transfer_program_synthesis",
             "answerability_atlas_synthesis",
-            "ext_comixkv_2026"
+            "ext_comixkv_2026",
+            "ext_parity_bpe_2026"
           ],
           "source_queue": {
             "primary": [
@@ -22806,7 +22885,8 @@
               "assurance_shift_learning",
               "forward_transfer_program_synthesis",
               "answerability_atlas_synthesis",
-              "ext_comixkv_2026"
+              "ext_comixkv_2026",
+              "ext_parity_bpe_2026"
             ],
             "variants": [
               "ext_eggroll_hyperscale_es_2026",
@@ -23489,6 +23569,17 @@
               ],
               "passage_review_note": "2026-11-19. Figure 4, Qwen3-32B cost comparison. New allocations apply to newly quantized blocks. Aggregate accuracy and memory depend on the agents, workload and model.",
               "passage_review_state": "reviewed"
+            },
+            {
+              "source_id": "ext_parity_bpe_2026",
+              "mapped_support": "Compare per-language token costs and use a parity objective in tokenizer construction.",
+              "limits": "Token parity describes an input burden. Downstream task quality and latency require separate measurements.",
+              "passage_refs": [
+                "sources/source_notes/ext_parity_bpe_2026.md",
+                "https://aclanthology.org/2026.acl-long.342/"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Reviewed the reported task and protocol as a comparator for the example."
             }
           ],
           "draft_maturity": "v0.4 temporal-access integration",
@@ -29261,7 +29352,8 @@
             "assurance_shift_learning",
             "adjudicated_persistence",
             "ext_memory_centric_continual_learning_2026",
-            "ext_engramedit_2026"
+            "ext_engramedit_2026",
+            "ext_trace_continual_2023"
           ],
           "problem": "A self-improving stack needs to decide which data and feedback may enter future learning without confusing an intake decision with a capability result, a privacy guarantee, or proof that a model has forgotten a record.",
           "insufficient": "Training corpora, synthetic-data pipelines, replay buffers, and deletion requests are often handled as separate operational concerns, leaving provenance, contamination control, retention, distributional trade-offs, downstream descendants, and evidence effects without one governable lifecycle.",
@@ -29445,6 +29537,17 @@
               ],
               "passage_review_note": "2026-11-02: Sections 3.3, 4.1 and 6, including the ethics statement; no proof or code audit. Selected contextual representation; no complete paper/code/proof audit or local reproduction.",
               "passage_review_state": "reviewed"
+            },
+            {
+              "source_id": "ext_trace_continual_2023",
+              "mapped_support": "Evaluate language models as they train on a sequence of downstream tasks.",
+              "limits": "Retention and forward-transfer results depend on task order, model and prior exposure.",
+              "passage_refs": [
+                "sources/source_notes/ext_trace_continual_2023.md",
+                "https://arxiv.org/abs/2310.06762"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Reviewed the reported task and protocol as a comparator for the example."
             }
           ],
           "mechanism": [
@@ -29570,7 +29673,8 @@
               "ext_curriculum_learning_2009",
               "assurance_shift_learning",
               "ext_memory_centric_continual_learning_2026",
-              "ext_engramedit_2026"
+              "ext_engramedit_2026",
+              "ext_trace_continual_2023"
             ],
             "variants": [],
             "connector_or_recovery": [],
@@ -33412,6 +33516,21 @@
       "id": "implementation-horizons",
       "title": "Implementation Horizons",
       "file": "appendices/K_implementation_horizons.qmd"
+    },
+    {
+      "id": "conversational-intelligence",
+      "title": "Conversational Intelligence, Dialogue State, and Interaction Repair",
+      "file": "appendices/conversational-intelligence.qmd"
+    },
+    {
+      "id": "capacity-constrained-intelligence",
+      "title": "Intelligence Under Severe Capacity Constraints",
+      "file": "appendices/capacity-constrained-intelligence.qmd"
+    },
+    {
+      "id": "research-experiment-templates",
+      "title": "Architecture Experiment Templates",
+      "file": "appendices/research-experiment-templates.qmd"
     }
   ]
 }

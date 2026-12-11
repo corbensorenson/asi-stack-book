@@ -694,6 +694,33 @@ chunking, latent, or copy-aware baseline.
 
 The [custom inference kernel comparison](physical-compute-infrastructure-energy-and-environmental-constraints.qmd#inference-kernel-placement) shows how model size, worker count and the date of the Linux baseline change a hardware throughput claim.
 
+### Compare output selection at fixed weights {#decoding-quality-at-fixed-weights}
+
+Hold the checkpoint and prompt fixed. Use greedy decoding as the cheap
+baseline. Beam search keeps several high-probability prefixes and grows
+work with the beam. Top-k samples from a fixed-size shortlist. Nucleus
+sampling instead keeps the smallest set whose probability reaches a
+threshold. Temperature changes the relative odds. Contrastive methods
+penalize degeneration or use a second model's score. Minimum Bayes risk
+decoding chooses among proposed outputs by expected agreement under a chosen
+utility. Reranking spends extra work on candidate selection.
+
+Compare the choices on the actual product tasks. A social reply calls
+for natural language, relevance and appropriate questions. A quotation
+calls for the correct source address, with identical bytes reproduced
+from that address. Tool arguments require both a valid schema and the
+requested semantics. In code generation, execution tests and time to
+the first passing outcome matter. A format constraint can guarantee
+membership in a grammar while permitting the wrong value.
+
+Record the number of candidates, generated and rejected tokens, latency,
+and task-specific failure rates. Sample multiple seeds for stochastic
+policies. Holtzman and colleagues show how the same language model can
+produce different open-ended text under different selection rules. Their
+repetition and diversity results offer a reason to run this comparison.
+Exact quotations and authorized actions require their own metrics.
+[Neural text degeneration and nucleus sampling](https://arxiv.org/abs/1904.09751) · [Semantic limits of constrained decoding](#grammar-action-correctness)
+
 ## Interfaces
 
 Generation choices are surfaced through a generation-mode record. Fast
@@ -999,6 +1026,7 @@ These rows keep Fast Generation Architectures's manifest assignments visible at 
 | `ext_structured_small_models_2026` | Passage-reviewed comparator: Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap. Five small models on 14 tasks reached 100% schema validity under constrained decoding while semantic errors persisted. | The study covers the tested model families and task suite. A deployment needs action-specific metrics. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_ornith_b390_qualification_2026` | Passage-reviewed comparator: Ornith-1.5-35B-A3B on Arc B390. On the tuned B390 recipe, the single-user tuning median was 53.0 tokens/s, the clean-build Lab measured 41.0 tokens/s, and four tuning streams produced 103 tokens/s in aggregate. | The Lab counted accepted tokens for 30 seconds after the first token. Neither the single-user median nor the aggregate establishes a per-user guarantee under mixed load. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_inference_optimisation_skill_2026` | Passage-reviewed comparator: Inference optimisation skill, decode ceiling calculator. For a dense model sharing 1 GB of weight reads per batch step at 100 GB/s, four accepted tokens per step imply a 400 tokens/s aggregate ceiling. The pinned calculator returns 1,600. | The arithmetic assumes full weight sharing, one accepted token per stream per step and zero other traffic. It describes an illustrative fixture, separate from the B390 hardware results. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_neural_text_degeneration_2020` | Passage-reviewed comparator: The Curious Case of Neural Text Degeneration. Compare decoding at fixed model weights and introduce nucleus sampling. | Open-ended text quality and repetition do not measure exact quotation and tool semantics. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary

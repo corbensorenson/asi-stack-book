@@ -315,6 +315,14 @@ def write_quarto(structure: dict, files: ProjectionFiles | None = None) -> None:
         "docs/three_defended_contributions.md",
         "docs/defended_contribution_prior_art_positioning.md",
         "assets/examples/memory-writer-routes.csv",
+        "assets/examples/model-research-routes.json",
+        "experiments/neural_architecture_diagnostics/protocol.json",
+        "experiments/neural_architecture_diagnostics/results.json",
+        "experiments/neural_architecture_diagnostics/replay.py",
+        "experiments/neural_architecture_diagnostics/template.json",
+        "experiments/neural_architecture_diagnostics/digits/protocol.json",
+        "experiments/neural_architecture_diagnostics/digits/results.json",
+        "experiments/neural_architecture_diagnostics/digits/replay.py",
     ):
         lines.insert(resource_index, f"    - {public_document}")
         resource_index += 1

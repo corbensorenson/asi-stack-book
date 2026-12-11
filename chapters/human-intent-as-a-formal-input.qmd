@@ -70,6 +70,8 @@ The first contract should protect the requester from the system's eagerness to h
 Intent capture should make the next handoff narrower, not more presumptive. Good intake preserves ambiguity where ambiguity is real and consequential for action.
 :::
 
+[Practice revising a reminder and recovering its original request](../appendices/conversational-intelligence.qmd#dialogue-revision).
+
 ## Problem
 
 A natural-language request can mix desired outcome, preferences, emotion,
@@ -502,6 +504,8 @@ These rows keep Human Intent as a Formal Input's manifest assignments visible at
 |---|---|---|
 | `ext_cultural_alignment_llms_2024` | Metadata-first comparator: Investigating Cultural Alignment of Large Language Models. Empirical study of cultural alignment patterns in selected language models and measurements. It supports explicit population, language, and instrument scope; it does not establish stable national values or a universal measure of cultural alignment. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
 | `ext_discobench_2026` | Passage-reviewed comparator: When Search Agents Should Ask: DiscoBench for Clarification-Aware Deep Search. Score the question against the distinguishing clue, the next search decision and the interaction cost. | The user simulator reveals clues in objective question-answering tasks. Preferences, consent and real-user burden require different observations. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_multiturn_conversation_2025` | Passage-reviewed comparator: LLMs Get Lost In Multi-Turn Conversation. Simulated multi-turn instruction delivery compared with the same information in one turn. | The study reports an average 39% performance drop across six generation tasks. Natural conversations and assistant-specific error rates need separate measurement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_tau2_bench_2025` | Passage-reviewed comparator: τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment. User and assistant can both act through tools on a shared state. | The simulated telecom tasks test coordination as well as reasoning. Effects in other domains need their own execution traces. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Culture and language are part of the intent contract

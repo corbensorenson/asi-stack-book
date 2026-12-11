@@ -11402,5 +11402,133 @@
     "citation_label": "Subramaniam et al. (2025, revised 2026), Network of Theseus (like the ship)",
     "source_crosswalk_review_state": "reviewed",
     "passage_review_limits": "Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs."
+  },
+  {
+    "id": "ext_multiturn_conversation_2025",
+    "title": "LLMs Get Lost In Multi-Turn Conversation",
+    "priority": "external_literature",
+    "layer": "model_architecture_diagnostics",
+    "chapter_targets": [
+      "human-intent-as-a-formal-input"
+    ],
+    "url": "https://arxiv.org/abs/2505.06120",
+    "notes": "Simulated multi-turn instruction delivery compared with the same information in one turn.",
+    "source_type": "research_article",
+    "published": "2025-05-09",
+    "citation_label": "LLMs Get Lost In Multi-Turn Conversation",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "The study reports an average 39% performance drop across six generation tasks. Natural conversations and assistant-specific error rates need separate measurement."
+  },
+  {
+    "id": "ext_tau2_bench_2025",
+    "title": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment",
+    "priority": "external_literature",
+    "layer": "model_architecture_diagnostics",
+    "chapter_targets": [
+      "human-intent-as-a-formal-input"
+    ],
+    "url": "https://arxiv.org/abs/2506.07982",
+    "notes": "User and assistant can both act through tools on a shared state.",
+    "source_type": "research_article",
+    "published": "2025-06-09",
+    "citation_label": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "The simulated telecom tasks test coordination as well as reasoning. Effects in other domains need their own execution traces."
+  },
+  {
+    "id": "ext_full_duplex_bench_2025",
+    "title": "Full-Duplex-Bench",
+    "priority": "external_literature",
+    "layer": "model_architecture_diagnostics",
+    "chapter_targets": [
+      "ai-work-surfaces-agent-harnesses-and-organizational-absorption"
+    ],
+    "url": "https://arxiv.org/abs/2503.04721",
+    "notes": "Evaluate interruption, pause handling, turn-taking and backchannels in spoken dialogue.",
+    "source_type": "research_article",
+    "published": "2025-03-06",
+    "citation_label": "Full-Duplex-Bench",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "The benchmark covers speech behavior. Timing an external tool effect requires an additional observation."
+  },
+  {
+    "id": "ext_skillsbench_2026",
+    "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks",
+    "priority": "external_literature",
+    "layer": "model_architecture_diagnostics",
+    "chapter_targets": [
+      "procedural-memory-and-cognitive-loop-closure"
+    ],
+    "url": "https://arxiv.org/abs/2602.12670v4",
+    "notes": "Compare agent task completion with and without supplied procedural skills.",
+    "source_type": "research_article",
+    "published": "2026-02-13",
+    "citation_label": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "Curated tasks and deterministic verifiers define the comparison. Evaluate newly installed schemas under the product harness separately."
+  },
+  {
+    "id": "ext_selective_qa_shift_2020",
+    "title": "Selective Question Answering under Domain Shift",
+    "priority": "external_literature",
+    "layer": "model_architecture_diagnostics",
+    "chapter_targets": [
+      "routing-heads-and-specialist-cores"
+    ],
+    "url": "https://aclanthology.org/2020.acl-main.503/",
+    "notes": "Compare direct model confidence and calibration on mixtures of in-domain and out-of-domain questions.",
+    "source_type": "research_article",
+    "published": "2020-07-01",
+    "citation_label": "Selective Question Answering under Domain Shift",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "The SQuAD and cross-dataset results do not supply a production cutoff for citations or effects."
+  },
+  {
+    "id": "ext_trace_continual_2023",
+    "title": "TRACE: A Comprehensive Benchmark for Continual Learning in Large Language Models",
+    "priority": "external_literature",
+    "layer": "model_architecture_diagnostics",
+    "chapter_targets": [
+      "data-engines-continual-learning-and-unlearning"
+    ],
+    "url": "https://arxiv.org/abs/2310.06762",
+    "notes": "Evaluate language models as they train on a sequence of downstream tasks.",
+    "source_type": "research_article",
+    "published": "2023-10-10",
+    "citation_label": "TRACE: A Comprehensive Benchmark for Continual Learning in Large Language Models",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "Retention and forward-transfer results depend on task order, model and prior exposure."
+  },
+  {
+    "id": "ext_neural_text_degeneration_2020",
+    "title": "The Curious Case of Neural Text Degeneration",
+    "priority": "external_literature",
+    "layer": "model_architecture_diagnostics",
+    "chapter_targets": [
+      "fast-generation-architectures"
+    ],
+    "url": "https://arxiv.org/abs/1904.09751",
+    "notes": "Compare decoding at fixed model weights and introduce nucleus sampling.",
+    "source_type": "research_article",
+    "published": "2019-04-21",
+    "citation_label": "The Curious Case of Neural Text Degeneration",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "Open-ended text quality and repetition do not measure exact quotation and tool semantics."
+  },
+  {
+    "id": "ext_parity_bpe_2026",
+    "title": "Parity-Aware Byte-Pair Encoding: Improving Cross-lingual Fairness in Tokenization",
+    "priority": "external_literature",
+    "layer": "model_architecture_diagnostics",
+    "chapter_targets": [
+      "resource-economics-and-token-budgets"
+    ],
+    "url": "https://aclanthology.org/2026.acl-long.342/",
+    "notes": "Compare per-language token costs and use a parity objective in tokenizer construction.",
+    "source_type": "research_article",
+    "published": "2026-07-01",
+    "citation_label": "Parity-Aware Byte-Pair Encoding: Improving Cross-lingual Fairness in Tokenization",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "Token parity describes an input burden. Downstream task quality and latency require separate measurements."
   }
 ]

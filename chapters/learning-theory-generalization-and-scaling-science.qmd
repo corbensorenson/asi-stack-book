@@ -399,6 +399,41 @@ distribution finally crosses an argmax boundary.
 **Explicit non-claim.** metric artifacts do not prove that every capability is
 smooth; an apparent breakpoint does not prove a new internal algorithm.
 
+### Diagnose the failure before increasing the model {#model-failure-diagnosis}
+
+A document assistant often returns an irrelevant quotation. Freeze the
+checkpoint, source revision, questions and adjudication. Record the
+first stage at which each correct answer becomes impossible. A missing
+answer in the candidate set calls for different work from a correct
+candidate that lost to an incorrect one. Run the ordinary pipeline too.
+Supplying the correct intermediate answer measures what could be
+recovered if that stage were repaired.
+
+| Observed failure | First comparison | Measure before changing the model |
+|---|---|---|
+| Correct evidence is missing from the candidates | Compare a conventional lexical retriever and a stronger retriever with the same source and budget | Exact candidate recall at each depth and latency |
+| Candidate is present but loses | Rerank the same deduplicated candidates with the incumbent score and a challenger | Corrections, displaced correct answers and precision at matched coverage |
+| Reader selects wrong values when several fields share one value | Supply the correct source address and field through the normal interface | Exact occurrence, value and field separately |
+| Writer fails with correct inputs | Supply a complete packet and compare greedy decoding with another fixed-budget policy | Field adherence, unsupported details and time to a usable reply |
+| Gain disappears after packing | Compare paired float and packed decisions on identical requests | Correct-to-wrong and wrong-to-correct transitions, peak memory and latency |
+| Validation stalls at every model size | Cross model size with independent data families and compare at matched training steps | Held-out gains by family, with a repeat over training seeds |
+| Model keeps asking questions | Audit the distribution of target reply acts, then rebalance under the same schedule | Necessary questions, avoidable questions and successful task completions |
+
+Use admissible cases as the denominator for a stage ceiling. Also report whole
+jobs, including cases for which there was no valid answer. In the SciFact
+example, only 38 of 65 claims could meet the short citation rule, 12 had a
+qualifying paper retrieved, seven had its highlights covered, and four
+received the required verdict. That chain makes clear what an improved verifier
+could recover under the same retrieval and selection rules.
+[Scoring ceiling](verification-bandwidth-and-context-adequacy.qmd#citation-scoring-ceiling)
+
+When several inputs fail together, supply each one separately and then
+together. The joint repair can reveal an interaction. Repeat the strongest
+repair through the normal user interface with each candidate seeing its own
+earlier outputs. A replay with corrected history measures a different
+question from the product's ability to recover its own mistakes.
+[Training and evaluation templates](../appendices/research-experiment-templates.qmd) · [Runnable reader comparison](../appendices/research-experiment-templates.qmd#typed-reader-study)
+
 ## Interfaces
 
 Every interface is a claim translation. Training records expose what was run;

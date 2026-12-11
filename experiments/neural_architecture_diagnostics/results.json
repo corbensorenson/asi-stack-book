@@ -1,0 +1,1043 @@
+{
+  "protocol_sha256": "19bc2531ba11eb77ba335c339e212ca12b2a7b1c82f34db571fe6094cff059ed",
+  "torch": "2.7.1",
+  "python": "3.9.23",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "runs": [
+    {
+      "arm": "journal-staged",
+      "seed": 17,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.939,
+      "midpoint": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1749,
+          "wrong_value": 187,
+          "false_answer": 6,
+          "false_hold": 106,
+          "model_only_p95_ms": 0.284,
+          "route_p95_ms": 0.284
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 429,
+          "wrong_value": 1212,
+          "false_answer": 146,
+          "false_hold": 261,
+          "model_only_p95_ms": 0.274,
+          "route_p95_ms": 0.274
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1179,
+          "wrong_value": 601,
+          "false_answer": 0,
+          "false_hold": 268,
+          "model_only_p95_ms": 0.672,
+          "route_p95_ms": 0.672
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 388,
+          "wrong_value": 1469,
+          "false_answer": 0,
+          "false_hold": 191,
+          "model_only_p95_ms": 0.644,
+          "route_p95_ms": 0.645
+        }
+      },
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1008,
+          "wrong_value": 461,
+          "false_answer": 208,
+          "false_hold": 371,
+          "model_only_p95_ms": 0.263,
+          "route_p95_ms": 0.263
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1150,
+          "wrong_value": 571,
+          "false_answer": 13,
+          "false_hold": 314,
+          "model_only_p95_ms": 0.278,
+          "route_p95_ms": 0.278
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 617,
+          "wrong_value": 1014,
+          "false_answer": 54,
+          "false_hold": 363,
+          "model_only_p95_ms": 0.648,
+          "route_p95_ms": 0.648
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 961,
+          "wrong_value": 953,
+          "false_answer": 0,
+          "false_hold": 134,
+          "model_only_p95_ms": 0.665,
+          "route_p95_ms": 0.665
+        }
+      }
+    },
+    {
+      "arm": "journal-interleaved",
+      "seed": 17,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.833,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1732,
+          "wrong_value": 141,
+          "false_answer": 7,
+          "false_hold": 168,
+          "model_only_p95_ms": 0.274,
+          "route_p95_ms": 0.274
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1114,
+          "wrong_value": 509,
+          "false_answer": 38,
+          "false_hold": 387,
+          "model_only_p95_ms": 0.417,
+          "route_p95_ms": 0.417
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1214,
+          "wrong_value": 518,
+          "false_answer": 3,
+          "false_hold": 313,
+          "model_only_p95_ms": 0.835,
+          "route_p95_ms": 0.835
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 938,
+          "wrong_value": 827,
+          "false_answer": 0,
+          "false_hold": 283,
+          "model_only_p95_ms": 0.655,
+          "route_p95_ms": 0.655
+        }
+      }
+    },
+    {
+      "arm": "indexed-interleaved",
+      "seed": 17,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.39,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.085,
+          "route_p95_ms": 0.139
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.094,
+          "route_p95_ms": 0.138
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.081,
+          "route_p95_ms": 0.132
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.085,
+          "route_p95_ms": 0.139
+        }
+      }
+    },
+    {
+      "arm": "journal-staged",
+      "seed": 29,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 1.086,
+      "midpoint": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1805,
+          "wrong_value": 173,
+          "false_answer": 2,
+          "false_hold": 68,
+          "model_only_p95_ms": 0.313,
+          "route_p95_ms": 0.313
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 394,
+          "wrong_value": 1369,
+          "false_answer": 173,
+          "false_hold": 112,
+          "model_only_p95_ms": 0.279,
+          "route_p95_ms": 0.279
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1225,
+          "wrong_value": 661,
+          "false_answer": 3,
+          "false_hold": 159,
+          "model_only_p95_ms": 0.703,
+          "route_p95_ms": 0.703
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 367,
+          "wrong_value": 1615,
+          "false_answer": 0,
+          "false_hold": 66,
+          "model_only_p95_ms": 0.697,
+          "route_p95_ms": 0.697
+        }
+      },
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1318,
+          "wrong_value": 279,
+          "false_answer": 54,
+          "false_hold": 397,
+          "model_only_p95_ms": 0.281,
+          "route_p95_ms": 0.281
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1211,
+          "wrong_value": 581,
+          "false_answer": 36,
+          "false_hold": 220,
+          "model_only_p95_ms": 0.272,
+          "route_p95_ms": 0.272
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 825,
+          "wrong_value": 682,
+          "false_answer": 14,
+          "false_hold": 527,
+          "model_only_p95_ms": 0.667,
+          "route_p95_ms": 0.667
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 1027,
+          "wrong_value": 911,
+          "false_answer": 0,
+          "false_hold": 110,
+          "model_only_p95_ms": 0.665,
+          "route_p95_ms": 0.665
+        }
+      }
+    },
+    {
+      "arm": "journal-interleaved",
+      "seed": 29,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.855,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1733,
+          "wrong_value": 171,
+          "false_answer": 2,
+          "false_hold": 142,
+          "model_only_p95_ms": 0.277,
+          "route_p95_ms": 0.277
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1136,
+          "wrong_value": 606,
+          "false_answer": 63,
+          "false_hold": 243,
+          "model_only_p95_ms": 0.262,
+          "route_p95_ms": 0.262
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1238,
+          "wrong_value": 558,
+          "false_answer": 0,
+          "false_hold": 252,
+          "model_only_p95_ms": 0.659,
+          "route_p95_ms": 0.659
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 915,
+          "wrong_value": 1019,
+          "false_answer": 0,
+          "false_hold": 114,
+          "model_only_p95_ms": 0.764,
+          "route_p95_ms": 0.764
+        }
+      }
+    },
+    {
+      "arm": "indexed-interleaved",
+      "seed": 29,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.39,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.086,
+          "route_p95_ms": 0.139
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.093,
+          "route_p95_ms": 0.138
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.081,
+          "route_p95_ms": 0.132
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.081,
+          "route_p95_ms": 0.13
+        }
+      }
+    },
+    {
+      "arm": "journal-staged",
+      "seed": 43,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 1.132,
+      "midpoint": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1788,
+          "wrong_value": 186,
+          "false_answer": 9,
+          "false_hold": 65,
+          "model_only_p95_ms": 0.338,
+          "route_p95_ms": 0.339
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 365,
+          "wrong_value": 1485,
+          "false_answer": 177,
+          "false_hold": 21,
+          "model_only_p95_ms": 0.279,
+          "route_p95_ms": 0.279
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1278,
+          "wrong_value": 581,
+          "false_answer": 2,
+          "false_hold": 187,
+          "model_only_p95_ms": 0.851,
+          "route_p95_ms": 0.851
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 314,
+          "wrong_value": 1733,
+          "false_answer": 0,
+          "false_hold": 1,
+          "model_only_p95_ms": 0.686,
+          "route_p95_ms": 0.686
+        }
+      },
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1116,
+          "wrong_value": 401,
+          "false_answer": 128,
+          "false_hold": 403,
+          "model_only_p95_ms": 0.283,
+          "route_p95_ms": 0.283
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1214,
+          "wrong_value": 560,
+          "false_answer": 35,
+          "false_hold": 239,
+          "model_only_p95_ms": 0.277,
+          "route_p95_ms": 0.277
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 655,
+          "wrong_value": 928,
+          "false_answer": 27,
+          "false_hold": 438,
+          "model_only_p95_ms": 0.645,
+          "route_p95_ms": 0.645
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 955,
+          "wrong_value": 940,
+          "false_answer": 0,
+          "false_hold": 153,
+          "model_only_p95_ms": 0.687,
+          "route_p95_ms": 0.687
+        }
+      }
+    },
+    {
+      "arm": "journal-interleaved",
+      "seed": 43,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.891,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1685,
+          "wrong_value": 162,
+          "false_answer": 14,
+          "false_hold": 187,
+          "model_only_p95_ms": 0.274,
+          "route_p95_ms": 0.274
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1054,
+          "wrong_value": 602,
+          "false_answer": 69,
+          "false_hold": 323,
+          "model_only_p95_ms": 0.277,
+          "route_p95_ms": 0.277
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1163,
+          "wrong_value": 427,
+          "false_answer": 10,
+          "false_hold": 448,
+          "model_only_p95_ms": 0.664,
+          "route_p95_ms": 0.664
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 947,
+          "wrong_value": 933,
+          "false_answer": 0,
+          "false_hold": 168,
+          "model_only_p95_ms": 0.665,
+          "route_p95_ms": 0.665
+        }
+      }
+    },
+    {
+      "arm": "indexed-interleaved",
+      "seed": 43,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.395,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.087,
+          "route_p95_ms": 0.144
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.081,
+          "route_p95_ms": 0.127
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.107,
+          "route_p95_ms": 0.178
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.084,
+          "route_p95_ms": 0.144
+        }
+      }
+    },
+    {
+      "arm": "journal-staged",
+      "seed": 59,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.891,
+      "midpoint": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1843,
+          "wrong_value": 176,
+          "false_answer": 6,
+          "false_hold": 23,
+          "model_only_p95_ms": 0.277,
+          "route_p95_ms": 0.277
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 392,
+          "wrong_value": 1337,
+          "false_answer": 155,
+          "false_hold": 164,
+          "model_only_p95_ms": 0.26,
+          "route_p95_ms": 0.26
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1243,
+          "wrong_value": 751,
+          "false_answer": 5,
+          "false_hold": 49,
+          "model_only_p95_ms": 0.646,
+          "route_p95_ms": 0.646
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 356,
+          "wrong_value": 1590,
+          "false_answer": 0,
+          "false_hold": 102,
+          "model_only_p95_ms": 0.654,
+          "route_p95_ms": 0.654
+        }
+      },
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1157,
+          "wrong_value": 478,
+          "false_answer": 307,
+          "false_hold": 106,
+          "model_only_p95_ms": 0.27,
+          "route_p95_ms": 0.27
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1282,
+          "wrong_value": 507,
+          "false_answer": 26,
+          "false_hold": 233,
+          "model_only_p95_ms": 0.259,
+          "route_p95_ms": 0.259
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 653,
+          "wrong_value": 1275,
+          "false_answer": 80,
+          "false_hold": 40,
+          "model_only_p95_ms": 0.648,
+          "route_p95_ms": 0.648
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 1015,
+          "wrong_value": 906,
+          "false_answer": 0,
+          "false_hold": 127,
+          "model_only_p95_ms": 0.649,
+          "route_p95_ms": 0.65
+        }
+      }
+    },
+    {
+      "arm": "journal-interleaved",
+      "seed": 59,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.844,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1745,
+          "wrong_value": 150,
+          "false_answer": 2,
+          "false_hold": 151,
+          "model_only_p95_ms": 0.274,
+          "route_p95_ms": 0.274
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1169,
+          "wrong_value": 545,
+          "false_answer": 36,
+          "false_hold": 298,
+          "model_only_p95_ms": 0.275,
+          "route_p95_ms": 0.275
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1281,
+          "wrong_value": 500,
+          "false_answer": 0,
+          "false_hold": 267,
+          "model_only_p95_ms": 0.69,
+          "route_p95_ms": 0.69
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 1000,
+          "wrong_value": 876,
+          "false_answer": 0,
+          "false_hold": 172,
+          "model_only_p95_ms": 0.736,
+          "route_p95_ms": 0.737
+        }
+      }
+    },
+    {
+      "arm": "indexed-interleaved",
+      "seed": 59,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.396,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.084,
+          "route_p95_ms": 0.135
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.081,
+          "route_p95_ms": 0.127
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.087,
+          "route_p95_ms": 0.142
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.081,
+          "route_p95_ms": 0.131
+        }
+      }
+    },
+    {
+      "arm": "journal-staged",
+      "seed": 71,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.899,
+      "midpoint": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1742,
+          "wrong_value": 205,
+          "false_answer": 4,
+          "false_hold": 97,
+          "model_only_p95_ms": 0.266,
+          "route_p95_ms": 0.266
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 339,
+          "wrong_value": 1416,
+          "false_answer": 170,
+          "false_hold": 123,
+          "model_only_p95_ms": 0.288,
+          "route_p95_ms": 0.288
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1172,
+          "wrong_value": 664,
+          "false_answer": 2,
+          "false_hold": 210,
+          "model_only_p95_ms": 0.696,
+          "route_p95_ms": 0.696
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 332,
+          "wrong_value": 1700,
+          "false_answer": 0,
+          "false_hold": 16,
+          "model_only_p95_ms": 0.705,
+          "route_p95_ms": 0.705
+        }
+      },
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1147,
+          "wrong_value": 481,
+          "false_answer": 239,
+          "false_hold": 181,
+          "model_only_p95_ms": 0.264,
+          "route_p95_ms": 0.264
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1237,
+          "wrong_value": 527,
+          "false_answer": 26,
+          "false_hold": 258,
+          "model_only_p95_ms": 0.306,
+          "route_p95_ms": 0.306
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 725,
+          "wrong_value": 1105,
+          "false_answer": 64,
+          "false_hold": 154,
+          "model_only_p95_ms": 0.691,
+          "route_p95_ms": 0.691
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 956,
+          "wrong_value": 917,
+          "false_answer": 0,
+          "false_hold": 175,
+          "model_only_p95_ms": 0.667,
+          "route_p95_ms": 0.667
+        }
+      }
+    },
+    {
+      "arm": "journal-interleaved",
+      "seed": 71,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.835,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 1763,
+          "wrong_value": 131,
+          "false_answer": 21,
+          "false_hold": 133,
+          "model_only_p95_ms": 0.27,
+          "route_p95_ms": 0.27
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 1165,
+          "wrong_value": 519,
+          "false_answer": 49,
+          "false_hold": 315,
+          "model_only_p95_ms": 0.27,
+          "route_p95_ms": 0.27
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 1293,
+          "wrong_value": 382,
+          "false_answer": 7,
+          "false_hold": 366,
+          "model_only_p95_ms": 0.693,
+          "route_p95_ms": 0.693
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 989,
+          "wrong_value": 800,
+          "false_answer": 0,
+          "false_hold": 259,
+          "model_only_p95_ms": 0.668,
+          "route_p95_ms": 0.668
+        }
+      }
+    },
+    {
+      "arm": "indexed-interleaved",
+      "seed": 71,
+      "parameters": 5793,
+      "fp32_tensor_bytes": 23172,
+      "active_training_seconds": 0.39,
+      "midpoint": null,
+      "final": {
+        "8/0": {
+          "rows": 2048,
+          "present": 1370,
+          "missing": 678,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.091,
+          "route_p95_ms": 0.139
+        },
+        "8/1": {
+          "rows": 2048,
+          "present": 1868,
+          "missing": 180,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.083,
+          "route_p95_ms": 0.13
+        },
+        "24/0": {
+          "rows": 2048,
+          "present": 1951,
+          "missing": 97,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.081,
+          "route_p95_ms": 0.132
+        },
+        "24/1": {
+          "rows": 2048,
+          "present": 2048,
+          "missing": 0,
+          "exact": 2048,
+          "wrong_value": 0,
+          "false_answer": 0,
+          "false_hold": 0,
+          "model_only_p95_ms": 0.088,
+          "route_p95_ms": 0.142
+        }
+      }
+    }
+  ]
+}
