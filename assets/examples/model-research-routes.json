@@ -10,7 +10,26 @@
         "why does my model fail",
         "model keeps asking questions",
         "candidate recall ceiling",
-        "data or model capacity"
+        "data or model capacity",
+        "split evidence",
+        "split chunks",
+        "chunk boundaries",
+        "two conditions",
+        "joint evidence recall",
+        "both required facts",
+        "document QA",
+        "answer checker",
+        "second checker",
+        "retrieval generation failures",
+        "gold evidence",
+        "evidence missing from context",
+        "retrieve both supporting spans",
+        "multi-hop retrieval recall",
+        "retrieval versus reader",
+        "missing prerequisite",
+        "policy clause split",
+        "chunks separate required facts",
+        "retrieval stage ceiling"
       ],
       "comparison": "Supply missing intermediate inputs one at a time and jointly, and compare with the ordinary pipeline.",
       "alternatives": [
@@ -24,7 +43,8 @@
       "related": [
         "supervision-audit",
         "selective-answering-at-matched-coverage",
-        "typed-reader-study"
+        "typed-reader-study",
+        "scifact-scoring-ceiling"
       ],
       "source_ids": []
     },
@@ -232,7 +252,29 @@
         "nucleus sampling",
         "beam search",
         "greedy vs sampling",
-        "minimum Bayes risk decoding"
+        "minimum Bayes risk decoding",
+        "decoder repetition",
+        "line repetition",
+        "repeated lines",
+        "repetition loops",
+        "repetition loop",
+        "loop suppression",
+        "degenerate decode",
+        "false stops",
+        "early stop",
+        "premature stops",
+        "temperature boost",
+        "temperature change",
+        "decoding degeneration",
+        "repetition penalty",
+        "endless repetition",
+        "repetition intervention",
+        "repeat generated text",
+        "legitimate repetition",
+        "repeat loop",
+        "decoder gets stuck",
+        "decoding termination",
+        "repeating same line"
       ],
       "comparison": "Measure quality and cost by changing output selection on the same checkpoint.",
       "alternatives": [
@@ -322,6 +364,47 @@
       "related": [
         "architecture-experiment-contract",
         "capacity-budget"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "mixed-prefill-tail-latency",
+      "question": "Do short requests meet their deadline during a long prefill?",
+      "symptoms": [
+        "backend sampling",
+        "long prefill",
+        "short requests",
+        "short request latency",
+        "interactive latency",
+        "time to first token",
+        "queue inclusive TTFT",
+        "queueing latency",
+        "head of line blocking",
+        "mixed prompt lengths",
+        "continuous batching",
+        "prefill decode interference",
+        "tail latency",
+        "multi-slot throughput",
+        "interactive serving latency",
+        "chunked prefill",
+        "sampling backend",
+        "uncached prefill",
+        "mixed workloads",
+        "TTFT under load",
+        "decode stall during prefill",
+        "long prompt blocks short request"
+      ],
+      "comparison": "Replay the same mixed arrivals and check queue-inclusive short-request first-token latency and quality before adoption.",
+      "alternatives": [
+        "incumbent scheduler",
+        "candidate scheduling or sampling policy",
+        "short-only control"
+      ],
+      "scope": "D3D reports aggregate decode rates for its own model, workloads and batch sizes. The mixed-arrival test is a proposed local qualification.",
+      "citation": "chapters/fast-generation-architectures.html#mixed-prefill-tail-latency",
+      "evidence_id": "evidence_passage:mixed-prefill-tail-latency",
+      "related": [
+        "concurrent-decode-ceiling"
       ],
       "source_ids": []
     }

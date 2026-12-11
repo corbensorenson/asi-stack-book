@@ -216,7 +216,17 @@ The target's acceptance rule governs which tokens enter the output in both desig
 
 DFlash's depth ablation makes that cost visible even within one design. Its eight-layer drafter produced longer accepted sequences, while the five-layer drafter delivered the greater speedup in the tested configuration. A longer accepted block can still take too long to propose. [DFlash, Table 6](https://arxiv.org/html/2602.06036v2)
 
-Consider a service choosing between one interactive request and a shared batch. With a 1.7B drafter and Qwen3-32B on MATH-500, D3D Table 2 reports 154 aggregate decode tokens/s at one request and 864 at sixteen. Ordinary decoding also benefits from batching, so the relative advantage shrinks from 6.1× to 2.7×. On MT-Bench the sixteen-request gain was 1.5×. A bulk queue can use throughput measured on its workload. To route an interactive customer, measure time to first token and the distribution of inter-token delays at the expected concurrency, including queueing in the first-token clock. [D3D, Table 2](https://arxiv.org/html/2611.06425v1)
+### Do short requests meet their deadline during a long prefill? {#mixed-prefill-tail-latency}
+
+A service sees aggregate throughput rise after a batching or sampling change.
+Replay the same timed arrivals against the incumbent and the candidate.
+Include short requests arriving before and during a long uncached prefill
+and a short-only control. Time arrival to first token, queue and prefill
+separately, and report p95 or p99 for short requests. Check inter-token
+gaps, completed requests, timeouts and answer quality. Adopt the change
+where the measured tail meets the service limit at the intended load.
+
+Consider a service choosing between one interactive request and a shared batch. With a 1.7B drafter and Qwen3-32B on MATH-500, D3D Table 2 reports 154 aggregate decode tokens/s at one request and 864 at sixteen. Ordinary decoding also benefits from batching, so the relative advantage shrinks from 6.1× to 2.7×. On MT-Bench the sixteen-request gain was 1.5×. A bulk queue can use throughput measured on its workload. To route an interactive customer, measure time to first token and the distribution of inter-token delays at the expected concurrency, including queueing in the first-token clock. [D3D, Table 2](https://arxiv.org/html/2611.06425v1#S4.T2)
 
 Use the same arrival trace, request mix, target policy, and hardware budget
 for the ordinary and speculative routes. Allow each a tuned batching policy
@@ -695,6 +705,13 @@ chunking, latent, or copy-aware baseline.
 The [custom inference kernel comparison](physical-compute-infrastructure-energy-and-environmental-constraints.qmd#inference-kernel-placement) shows how model size, worker count and the date of the Linux baseline change a hardware throughput claim.
 
 ### Compare output selection at fixed weights {#decoding-quality-at-fixed-weights}
+
+A decoder sometimes repeats the same line until timeout. Compare the
+incumbent, a line-based stop and a temperature change in separate arms.
+Hold the checkpoint, prompt and token budget fixed. Include valid repeated
+lines as well as known loops. Count premature stops, missed loops,
+correct completions and latency. Adopt a patch only if it reduces loops
+while meeting the prespecified limits on completion errors and false stops.
 
 Hold the checkpoint and prompt fixed. Use greedy decoding as the cheap
 baseline. Beam search keeps several high-probability prefixes and grows

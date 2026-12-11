@@ -7,6 +7,7 @@ import argparse
 from collections import defaultdict
 import copy
 import gzip
+import importlib.util
 import hashlib
 from html import escape, unescape
 import json
@@ -51,6 +52,28 @@ from build_reader_edition import (
 SPINE_SCHEMA = ROOT / "schemas" / "narrative_product_spine.schema.json"
 PROJECTION_SCHEMA = ROOT / "schemas" / "product_projection_manifest.schema.json"
 DOC = ROOT / "docs" / "product_projection_artifacts.md"
+
+
+def research_lookup_errors(records):
+    reader_path = ROOT / "skills" / "asi-stack-reader" / "scripts" / "read_book.py"
+    spec = importlib.util.spec_from_file_location("public_research_lookup", reader_path)
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    clues = {
+        "repetition loops stop decoding intervention": "decoding-quality-at-fixed-weights",
+        "judge false stops on legitimate repeated lines": "decoding-quality-at-fixed-weights",
+        "backend sampling multi slot prefill interactive latency": "mixed-prefill-tail-latency",
+        "short prompts blocked by long uncached prefill": "mixed-prefill-tail-latency",
+        "document QA split chunks two conditions retrieval answer checker": "model-failure-diagnosis",
+        "two required facts retrieved separately": "model-failure-diagnosis",
+    }
+    errors = []
+    for result in reader.find_records(records, clues):
+        key = "evidence_passage:" + clues[result["query"]]
+        matches = result["matches"]
+        if not matches or matches[0]["id"] != key:
+            errors.append("Research symptom fails to rank its deciding passage first: " + result["query"])
+    return errors
 
 
 def load(path: Path):
@@ -391,6 +414,7 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 or lookup.get("reading") != agent_reading.READING
                 or lookup["records"] != agent_reading.lookup_rows(discovery["records"])):
             errors.append("Agent lookup does not match the revision-bound discovery routes")
+        errors.extend(research_lookup_errors(lookup["records"]))
         study_proof_path = agent["evidence_lookup"]["topics"]["Studies and proofs"]
         study_proof = load(site / study_proof_path)
         if (study_proof_path != agent_reading.STUDY_PROOF_LOOKUP

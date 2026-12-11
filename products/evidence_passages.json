@@ -1700,7 +1700,26 @@
       "why does my model fail",
       "model keeps asking questions",
       "candidate recall ceiling",
-      "data or model capacity"
+      "data or model capacity",
+      "split evidence",
+      "split chunks",
+      "chunk boundaries",
+      "two conditions",
+      "joint evidence recall",
+      "both required facts",
+      "document QA",
+      "answer checker",
+      "second checker",
+      "retrieval generation failures",
+      "gold evidence",
+      "evidence missing from context",
+      "retrieve both supporting spans",
+      "multi-hop retrieval recall",
+      "retrieval versus reader",
+      "missing prerequisite",
+      "policy clause split",
+      "chunks separate required facts",
+      "retrieval stage ceiling"
     ],
     "summary": "Supply missing intermediate inputs one at a time and jointly, and compare with the ordinary pipeline.",
     "limit": "A supplied-input repair measures headroom on the evaluated workload.",
@@ -1717,6 +1736,26 @@
       {
         "predicate": "explained_by",
         "target": "evidence_passage:typed-reader-study"
+      },
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:scifact-scoring-ceiling"
+      }
+    ],
+    "question": "Are both required facts available to the reader before comparing a stronger answer checker?",
+    "compact_context": [
+      {
+        "url": "chapters/learning-theory-generalization-and-scaling-science.html#model-failure-diagnosis",
+        "paragraphs": [
+          "When a question needs two facts"
+        ]
+      },
+      {
+        "url": "chapters/verification-bandwidth-and-context-adequacy.html#citation-scoring-ceiling",
+        "paragraphs": [
+          "The primary result remains"
+        ],
+        "table": 0
       }
     ]
   },
@@ -1930,7 +1969,29 @@
       "nucleus sampling",
       "beam search",
       "greedy vs sampling",
-      "minimum Bayes risk decoding"
+      "minimum Bayes risk decoding",
+      "decoder repetition",
+      "line repetition",
+      "repeated lines",
+      "repetition loops",
+      "repetition loop",
+      "loop suppression",
+      "degenerate decode",
+      "false stops",
+      "early stop",
+      "premature stops",
+      "temperature boost",
+      "temperature change",
+      "decoding degeneration",
+      "repetition penalty",
+      "endless repetition",
+      "repetition intervention",
+      "repeat generated text",
+      "legitimate repetition",
+      "repeat loop",
+      "decoder gets stuck",
+      "decoding termination",
+      "repeating same line"
     ],
     "summary": "Measure quality and cost by changing output selection on the same checkpoint.",
     "limit": "Text fluency, span fidelity and tool semantics require distinct metrics.",
@@ -1943,6 +2004,16 @@
       {
         "predicate": "explained_by",
         "target": "evidence_passage:supervision-audit"
+      }
+    ],
+    "question": "Does a fixed-checkpoint stop rule or sampling change end a repetition loop without truncating a valid answer?",
+    "compact_context": [
+      {
+        "url": "chapters/fast-generation-architectures.html#decoding-quality-at-fixed-weights",
+        "paragraphs": [
+          "A decoder sometimes repeats",
+          "Record the number of candidates"
+        ]
       }
     ]
   },
@@ -2014,6 +2085,45 @@
       {
         "predicate": "explained_by",
         "target": "evidence_passage:architecture-experiment-contract"
+      }
+    ]
+  },
+  {
+    "id": "mixed-prefill-tail-latency",
+    "title": "Do short requests meet their deadline during a long prefill?",
+    "url": "chapters/fast-generation-architectures.html#mixed-prefill-tail-latency",
+    "question": "Will an aggregate throughput gain help an interactive request that arrives during a long uncached prefill?",
+    "aliases": [
+      "backend sampling",
+      "long prefill",
+      "short requests",
+      "short request latency",
+      "interactive latency",
+      "time to first token",
+      "queue inclusive TTFT",
+      "queueing latency",
+      "head of line blocking",
+      "mixed prompt lengths",
+      "continuous batching",
+      "prefill decode interference",
+      "tail latency",
+      "multi-slot throughput",
+      "interactive serving latency",
+      "chunked prefill",
+      "sampling backend",
+      "uncached prefill",
+      "mixed workloads",
+      "TTFT under load",
+      "decode stall during prefill",
+      "long prompt blocks short request"
+    ],
+    "summary": "Replay the same mixed arrivals and check queue-inclusive short-request first-token latency and quality before adoption.",
+    "limit": "D3D reports aggregate decode rates for its own model, workloads and batch sizes. The mixed-arrival test is a proposed local qualification.",
+    "measurement": "Worked comparison",
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "evidence_passage:concurrent-decode-ceiling"
       }
     ]
   }

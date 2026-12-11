@@ -409,6 +409,15 @@ candidate that lost to an incorrect one. Run the ordinary pipeline too.
 Supplying the correct intermediate answer measures what could be
 recovered if that stage were repaired.
 
+When a question needs two facts that fall in different chunks, label both
+supporting spans on held-out questions. Check whether each exists in the
+source, survives chunking and retrieval, and reaches the answerer under its
+actual context budget. Compare the current index with chunks that preserve
+both conditions. Give the incumbent answerer both spans as a separate control.
+Pay for a checker only where errors remain with complete evidence and the
+checker can catch them at matched coverage. Keep unsupported answers, read
+cost and the share of queries with both facts in view together.
+
 | Observed failure | First comparison | Measure before changing the model |
 |---|---|---|
 | Correct evidence is missing from the candidates | Compare a conventional lexical retriever and a stronger retriever with the same source and budget | Exact candidate recall at each depth and latency |
