@@ -550,7 +550,9 @@ async function checkResearchStarts(browser) {
           assert.deepEqual(await start.getByRole("link").allTextContents(), cases.map(([label]) => label));
           for (const [label, anchor] of cases) {
             const link = start.getByRole("link", { name: label, exact: true });
-            await link.scrollIntoViewIfNeeded();
+            // Fractional CSS pixels at the bottom edge may round to a visible pixel.
+            // Center the scrolled link before checking the whole target.
+            await link.evaluate(node => node.scrollIntoView({block: "center", behavior: "instant"}));
             const box = await link.boundingBox();
             assert(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= width + 1 &&
               box.y + box.height <= height, JSON.stringify({ url, width, javaScriptEnabled, label, box }));
