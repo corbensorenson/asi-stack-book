@@ -1464,6 +1464,48 @@ the question of insertion. A changed prediction under that key is a
 conflict. This exercise uses scripted inputs, one operator and one local
 ordering of writes. The original service still emits no later decision.
 
+#### What can the second record see? {#independent-records}
+
+A publisher loses the acknowledgement for a release. The journal has
+the new digest. The dashboard shows it too. Would you close the incident
+if the dashboard gets its data from the journal?
+
+<details>
+<summary>Check the bytes a customer receives</summary>
+
+In a local exercise the transaction committed while the consumer still
+served the old file. The journal alone closed all 18 such cases
+incorrectly. A transactional worker with access to consumer status and
+a worker that also saved a handoff record each confirmed 12 of 54
+deliveries. Each left 42 open. Neither closed a stale delivery.
+
+Why so few confirmations? Only 18 cases allowed a direct consumer read.
+Six of those already served the intended bytes. In six others the grant
+allowed repair. The remaining six needed a write the worker could not
+make. The extra record took 108 writes and confirmed no further delivery.
+A new operator inheriting an interrupted change could still need it.
+No worker crashed in this exercise.
+
+[Inspect the delivery cells](../products/evidence-registry/study-consumer-readback.html#run-consumer-delivery)
+
+</details>
+
+Try the same question with a citation. A limitation disappears from a
+research summary. If the reference still has it, an ordinary register
+and a dependency graph can both restore it. Two software reviewers
+checked the same sources in the same order. At ten source opens each
+fully repaired 20 of 58 affected collections. At 29 opens each repaired
+all 58. When the reference lost the same sentence, both missed all 29
+faults. The graph still knew where the copies lived. Where could the
+reviewer have learned what the missing sentence said?
+
+[Inspect the correction costs](../products/evidence-registry/study-correction-search.html#run-missing-qualification) ·
+[Replay both comparisons](../experiments/maintenance_observation/replay.zip)
+
+These are deliberate faults on disposable copies. They isolate what
+the second record adds under equal access. Actual incident rates and
+human review time remain open.
+
 ## Codex test plan
 
 | Test | Purpose | Status |

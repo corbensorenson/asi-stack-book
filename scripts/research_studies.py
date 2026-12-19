@@ -301,6 +301,30 @@ def metrics(format_id: str, result: dict) -> dict:
                 **{key: sum(t["citation"] for t in held if t["method"] == method and t["identified"] == identified)
                    for key, method, identified in (("text", "text", False), ("graph", "graph", False),
                                                   ("direct", "identifier", True))}}
+    if format_id == "missing_qualification":
+        groups = result["corrections"]
+        for arms in groups.values():
+            for key in ("n", "complete", "missed", "detected", "unrelated_edits", "opened", "writes"):
+                if arms["register"][key] != arms["graph"][key]:
+                    raise ValueError("Different register outcomes require a revised comparison")
+            if arms["register"]["unrelated_edits"] or arms["register"]["false_reports"]:
+                raise ValueError("Unrelated changes in correction results")
+        return dict(short=sum(groups["10-" + k]["register"]["complete"] for k in ("working", "decision")),
+                    full=sum(groups["29-" + k]["register"]["complete"] for k in ("working", "decision")),
+                    shared=groups["29-shared"]["register"]["n"] - groups["29-shared"]["register"]["complete"])
+    if format_id == "consumer_delivery":
+        views = result["delivery"]
+        if set(views) != {"direct", "shared", "unavailable"}:
+            raise ValueError("Missing receiver control")
+        for path, arms in views.items():
+            for name in ("transactional", "obligation"):
+                if (arms[name]["incorrect_close"] or arms[name]["n"] != 18
+                        or arms[name]["verified"] != arms["transactional"]["verified"]
+                        or (path != "direct" and arms[name]["verified"])):
+                    raise ValueError("Inconsistent consumer readback")
+        return dict(wrong=sum(r["log_only"]["incorrect_close"] for r in views.values()),
+                    verified=views["direct"]["transactional"]["verified"],
+                    bytes=sum(r["obligation"]["handoff_bytes"] for r in views.values()))
     if format_id == "precision_recheck":
         totals = result["pooled"]
         for policy in ("gap", "two"):

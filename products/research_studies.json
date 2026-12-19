@@ -161,6 +161,32 @@
       "featured_run": "compression-briefs",
       "worked_example": "chapters/compact-generative-systems-and-residual-honesty.html#compression-study",
       "download": "compression/compression.zip"
+    },
+    {
+      "id": "correction-search",
+      "title": "Can the register find a missing qualification?",
+      "question": "At the same review budget, does traversing dependencies repair more copies than a flat register?",
+      "change": "Vary source selection and changing dependencies before testing semantic corrections with unfamiliar reviewers.",
+      "claim": {
+        "id": "claim-ledgers-and-belief-revision.core",
+        "scope": "This measures propagation of a known kind of omission in local projections. It cannot decide if the underlying source was correct."
+      },
+      "featured_run": "missing-qualification",
+      "worked_example": "chapters/integrated-reference-architecture.html#independent-records",
+      "download": "maintenance_observation/replay.zip"
+    },
+    {
+      "id": "consumer-readback",
+      "title": "When does a commit prove delivery?",
+      "question": "Does adding an obligation record close more deliveries than a transaction with the same consumer readback?",
+      "change": "Interrupt a handoff between independent owners and measure whether a new operator can recover faster.",
+      "claim": {
+        "id": "integrated-reference-architecture.core",
+        "scope": "The journal and consumer are separate state in one local environment. This comparison tests visibility and closure, without a natural crash."
+      },
+      "featured_run": "consumer-delivery",
+      "worked_example": "chapters/integrated-reference-architecture.html#independent-records",
+      "download": "maintenance_observation/replay.zip"
     }
   ],
   "runs": [
@@ -1196,6 +1222,80 @@
       "limit": "Briefs are the paired units. Selection starts with known record identifiers. Tokens and elapsed calls exclude discovering those identifiers. A higher total can hide a lost scope check. The four rows do not establish adoption or independent replication.",
       "disposition": "Keep the limitations attached. Check the source whenever the decision needs a missing field.",
       "command": "cd experiments/compression && python3 -B score.py"
+    },
+    {
+      "id": "missing-qualification",
+      "study": "correction-search",
+      "format": "missing_qualification",
+      "date": "2026-12-19",
+      "title": "Unannounced qualification loss",
+      "aliases": [
+        "Unannounced qualification loss",
+        "missing caveat register graph"
+      ],
+      "protocol": "experiments/maintenance_observation/comparisons.md",
+      "protocol_sha256": "ef5d3893c62a966d69d0742155870101bdc45dcc5d16dff87c8d08c1f750de8a",
+      "input_blobs": {
+        "experiments/maintenance_observation/catalog.json": "ebc09e4562e43aa72dfd882bc52d5d73b3ed5e8c",
+        "experiments/maintenance_observation/compare.py": "8bb123d001296c177a196bb4dbb14fabebbc8f26",
+        "experiments/maintenance_observation/comparisons.json.gz": "6129b4666c617a42636c2f8be9a306456cd0b2f4",
+        "experiments/maintenance_observation/corrections.py": "12aeb61cf374fbfc8513404697ec81dab4731b62",
+        "experiments/maintenance_observation/effects.py": "2bf7637298ee788cbc3f90357c0f46b3359073d0",
+        "experiments/maintenance_observation/score.py": "47ae92b2622ae2f6dbc63480d1af8b76914205d6"
+      },
+      "source_commit": "a8ea2d5d5ae791289231b5d4c378057700277218",
+      "result": "experiments/maintenance_observation/summary.json",
+      "result_sha256": "a274c6d2ce903f8aaf3050c988bd19ddc667e974095170cefa4fecc0b2001f92",
+      "inputs": [
+        "experiments/maintenance_observation/catalog.json",
+        "experiments/maintenance_observation/compare.py",
+        "experiments/maintenance_observation/comparisons.json.gz",
+        "experiments/maintenance_observation/corrections.py",
+        "experiments/maintenance_observation/effects.py",
+        "experiments/maintenance_observation/score.py"
+      ],
+      "method": "Two software reviewers got the same 29 run records, check order, authority and unmarked text exports. A working record or a decision lost a qualification along with its dependents. A separate control removed it from the authority too. Each budget also included a clean collection.",
+      "result_summary": "At ten source opens, each completely repaired {short} of 58 collections with an intact authority. At 29 opens each repaired {full} of 58. Both missed all {shared} collections where the authority shared the error.",
+      "limit": "These are exact text comparisons in a fixed topology. The same studies recur across faults. Neither method changed unrelated text. Human review effort and costs of updating links under turnover remain unknown.",
+      "disposition": "Keep the register here. Identical source errors need another way to check the claim.",
+      "command": "cd experiments/maintenance_observation && python3 -ISB score.py repeat"
+    },
+    {
+      "id": "consumer-delivery",
+      "study": "consumer-readback",
+      "format": "consumer_delivery",
+      "date": "2026-12-19",
+      "title": "Consumer delivery after lost acknowledgement",
+      "aliases": [
+        "Consumer delivery after lost acknowledgement",
+        "journal alone versus consumer bytes"
+      ],
+      "protocol": "experiments/maintenance_observation/comparisons.md",
+      "protocol_sha256": "ef5d3893c62a966d69d0742155870101bdc45dcc5d16dff87c8d08c1f750de8a",
+      "input_blobs": {
+        "experiments/maintenance_observation/catalog.json": "ebc09e4562e43aa72dfd882bc52d5d73b3ed5e8c",
+        "experiments/maintenance_observation/compare.py": "8bb123d001296c177a196bb4dbb14fabebbc8f26",
+        "experiments/maintenance_observation/comparisons.json.gz": "6129b4666c617a42636c2f8be9a306456cd0b2f4",
+        "experiments/maintenance_observation/corrections.py": "12aeb61cf374fbfc8513404697ec81dab4731b62",
+        "experiments/maintenance_observation/effects.py": "2bf7637298ee788cbc3f90357c0f46b3359073d0",
+        "experiments/maintenance_observation/score.py": "47ae92b2622ae2f6dbc63480d1af8b76914205d6"
+      },
+      "source_commit": "a8ea2d5d5ae791289231b5d4c378057700277218",
+      "result": "experiments/maintenance_observation/summary.json",
+      "result_sha256": "a274c6d2ce903f8aaf3050c988bd19ddc667e974095170cefa4fecc0b2001f92",
+      "inputs": [
+        "experiments/maintenance_observation/catalog.json",
+        "experiments/maintenance_observation/compare.py",
+        "experiments/maintenance_observation/comparisons.json.gz",
+        "experiments/maintenance_observation/corrections.py",
+        "experiments/maintenance_observation/effects.py",
+        "experiments/maintenance_observation/score.py"
+      ],
+      "method": "Three payloads crossed committed current, committed stale and absent state with direct, shared and unavailable consumer views and two grants. Each method used disposable SQLite and consumer files. The two serious methods had the same observation and repair rights.",
+      "result_summary": "The log alone closed {wrong} stale deliveries incorrectly. Both serious methods verified {verified} of 54 deliveries with zero incorrect closures. Adding the obligation cost {bytes:,} handoff bytes.",
+      "limit": "The scheduler, host and inputs were shared. No worker was interrupted. Each serious method left 42 cases open. The available observation paths are designed conditions. No service incident rate or operator time follows.",
+      "disposition": "Keep transactional readback for these conditions. A second display of the same journal cannot confirm the served bytes.",
+      "command": "cd experiments/maintenance_observation && python3 -ISB score.py repeat"
     }
   ],
   "agenda": [

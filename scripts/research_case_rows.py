@@ -8,6 +8,8 @@ import re
 
 
 ARM_LABELS = {
+    "log_only": "Journal alone", "obligation": "Added obligation", "transactional": "Transaction and readback",
+    "flat_index": "Flat register", "graph_index": "Dependencies",
     "gap": "Raw gap", "two": "Gap divided by squared bound",
     "grow-1": "Grow", "ghost-1": "Remember", "none-0": "Write nothing",
     "review_full": "Full record", "review_compact": "Summary",
@@ -469,7 +471,31 @@ def model_comparisons(result, reviews):
 
 
 def rows_for(format_id, result):
-    if format_id in {"review_decisions", "compression_decisions"}:
+    if format_id == "missing_qualification":
+        rows = []
+        for key, group in result["corrections"].items():
+            budget, kind = key.split("-")
+            arms = {}
+            for source, label in (("register", "flat_index"), ("graph", "graph_index")):
+                v = group[source]
+                arms[label] = arm(f"{v['complete']}/{v['n']} complete, {v['missed']} copies missed",
+                                  f"{v['index_bytes'] // v['n']} index bytes, {v['writes']} rewrites, "
+                                  f"{v['total_ns'] / 1e6:.3f} ms total", v["complete"])
+            rows.append(case(key, f"{budget} opens, {kind}", arms,
+                             pointers=[location("corrections", key)], adverse=bool(group["register"]["missed"])))
+    elif format_id == "consumer_delivery":
+        rows = []
+        for key, group in result["delivery"].items():
+            arms = {}
+            for name in ("log_only", "transactional", "obligation"):
+                v = group[name]
+                arms[name] = arm(f"{v['verified']}/{v['n']} verified, {v['incorrect_close']} wrong closures, "
+                                 f"{v['unresolved']} open",
+                                 f"{v['queries']} log and {v.get('observations', 0)} status calls, "
+                                 f"{v['total_ns'] / 1e6:.3f} ms total", (v["verified"], v["incorrect_close"]))
+            rows.append(case(key, key.title() + " consumer view", arms,
+                             pointers=[location("delivery", key)], adverse=bool(group["log_only"]["incorrect_close"])))
+    elif format_id in {"review_decisions", "compression_decisions"}:
         rows = model_comparisons(result, format_id == "review_decisions")
     elif format_id == "precision_recheck":
         rows = []
