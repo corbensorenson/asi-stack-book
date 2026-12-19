@@ -221,7 +221,7 @@ the local compression results. The paired tables group fits within speech,
 trace and capacity, or checkpoint. The underlying archives retain the
 observations. Run the final all-edition check after M6.
 
-## M5 · Comparative maintenance and verification — active
+## M5 · Comparative maintenance and verification — field gate open for evidence
 
 - [ ] Keep the five HOLDs on one case, zero interrupted writes and missed
   timing observations closed. Rehearse scheduling, independent observations,
@@ -231,7 +231,7 @@ observations. Run the final all-edition check after M6.
   protected assignments sealed. Use matched, reversible copies and an
   ordinary workflow with scoped Git, tests, retry, backup and rollback.
   Equalize authority, access, time and observation. Vary the handoff.
-- [ ] Compare discovery and correction of an unannounced error against a
+- [x] Compare discovery and correction of an unannounced error against a
   simple register. Compare effect verification against transactional logs
   with equal status access. Record shared dependencies and blind spots.
 - [ ] Count all eligible requests, appropriate refusals, unnecessary holds,
@@ -240,7 +240,37 @@ observations. Run the final all-edition check after M6.
   recovery too. A forbidden effect disqualifies that use. Retain the
   simpler option on a tie. Distinguish feasibility from replication.
 
-## M6 · Integrated capability and verification study
+### M5 decision log
+
+The original block remains closed. The first two M5 clock sweeps matched
+all five disposable receivers at zero and 300 seconds in the
+[prospective day test](../experiments/maintenance_observation/window.md).
+Neither the 30-minute nor the 24-hour result follows from that observation.
+A full window and a passing independent admission remain required.
+
+The [paired comparisons](../experiments/maintenance_observation/README.md)
+were registered at `2dfa5d7c5`. All 514 local observations replayed
+apart from timing. The register tied the graph, including all 29 shared
+reference failures. Reading the actual consumer avoided 18 wrong
+closures. The added handoff gained no further confirmations. The
+[architecture walkthrough](../chapters/integrated-reference-architecture.qmd#independent-records)
+links both datasets. The test data are designed. Human minutes are unknown.
+`669097cda` passed clean cached input checks. The local registry reached
+15 studies, 31 runs and 9,328 graph nodes with no unresolved references.
+The updated M3 and M4 navigation also passed the full public browser
+route script on a local assembly. It included all 26 Reader units.
+
+The [write screen and field decision](../experiments/maintenance_observation/field.md)
+retain a failed 7/8 operation screen, four interrupted fixture writes
+per method and the recovery tie. Immediate outcomes replayed. No natural
+request was admitted here. Existing solved repairs and authored tests
+are ineligible. Do not reuse the sealed assignments. Resume this field
+item only with the required timing evidence, fresh qualification and
+an independently arising development assignment. The separate M6 model
+can test its own assumptions while these observations are outstanding.
+It cannot complete this field item.
+
+## M6 · Integrated capability and verification study — independent design
 
 - [ ] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
   stopping rules. Cross capability, plausibility of errors, proposal rate,
