@@ -309,6 +309,7 @@ PUBLIC_COPIES = frozenset({
     "experiments/journey_capstone/run.json",
     "experiments/journey_capstone/repeat.json",
     "experiments/course_lab/course-lab-v1.zip",
+    "experiments/maintenance_observation/replay.zip",
     "experiments/course_lab/course-lab-v1.sha256",
     "experiments/inference_lab/README.md",
     "experiments/inference_lab/audit.py",
