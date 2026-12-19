@@ -710,6 +710,28 @@ async function assertReaderFocus(page, selector) {
   assert(!result, page.url() + " expected focus on " + selector + ", got " + result);
 }
 
+async function checkSharedCourseDecision(page) {
+  const training = "training/experimental-training-science.html#ticket-choice";
+  const inference = "inference/experimental-inference.html#journey-capstone";
+  assert((await page.goto(root + training)).ok());
+  await page.locator('#ticket-choice a[href$="#journey-capstone"]').press("Enter");
+  await page.waitForURL(root + inference);
+  const caseStudy = page.locator("#journey-capstone");
+  const answer = caseStudy.locator("details").first();
+  assert.equal(await answer.getAttribute("open"), null);
+  await answer.locator("summary").press("Enter");
+  assert(await answer.locator("table").isVisible());
+  const rows = await answer.locator("tbody tr").allTextContents();
+  assert.equal(rows.length, 3);
+  assert.match(rows[0], /Arithmetic\s+27\s+27/);
+  assert.match(rows[2], /Tickets only\s+27\s+8/);
+  const overflow = await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  assert(overflow <= 2, "Ticket choices overflow the page");
+  await caseStudy.locator('a[href$="#ticket-choice"]').press("Enter");
+  await page.waitForURL(root + training);
+}
+
 async function checkCurrentUnits(browser) {
   const map = JSON.parse(fs.readFileSync(path.join(site, "reader/route-map.json")));
   const units = [...new Set(map.routes.map(row => row.reader_path))].sort();
@@ -721,6 +743,7 @@ async function checkCurrentUnits(browser) {
     await serveCandidate(context);
     try {
       const page = await context.newPage();
+      await checkSharedCourseDecision(page);
       for (const [i, unit] of units.entries()) {
         const url = root + "reader/" + unit;
         assert((await page.goto(url)).ok(), url);
@@ -752,6 +775,12 @@ async function checkCurrentUnits(browser) {
         await page.keyboard.press("Tab");
         assert.equal(await status.locator("a:focus").count(), 0, unit);
 
+        if (unit.includes("unit-26-")) {
+          const next = page.locator("details").filter({has: page.getByText("Choose the next check", {exact:true})}).last();
+          assert.equal(await next.getAttribute("open"), null);
+          await next.locator("summary").first().press("Enter");
+          assert(await next.getByText(/Keep the request identity/).isVisible());
+        }
         const nav = page.locator(".page-navigation a.pagination-link");
         const expected = [i ? units[i - 1] : "quickstart.html", units[i + 1]].filter(Boolean);
         assert.deepEqual(await nav.evaluateAll(links => links.map(a => a.href)),

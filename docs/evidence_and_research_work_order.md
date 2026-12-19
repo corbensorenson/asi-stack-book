@@ -146,7 +146,7 @@ rejections for stale passages, foreign sources and missing locators.
 The projection, source, handoff and graph validators passed. Recheck
 the new rendered links during the publication rehearsal.
 
-## M3 · Learning — active
+## M3 · Learning — technical rehearsal passed
 
 - [x] Lead with one prediction about a repair and a reveal. Keep the
   directory and courses easy to find. Rehearse Units 3, 5 and 26 with
@@ -156,7 +156,7 @@ the new rendered links during the publication rehearsal.
   decision. Freeze an unseen split, output contract, deadline and
   arithmetic comparator. Compare parsing, correct destinations, late
   answers and cost on the same requests. Include a worked failure.
-- [ ] Test keyboard, phone, no-script and desktop access. Prepare an
+- [x] Test keyboard, phone, no-script and desktop access. Prepare an
   unseen transfer and delayed retention task against a good checklist,
   with masked scoring and the existing reader policy. Report technical
   rehearsal separately from any genuine reader evidence. No unsolicited
@@ -179,7 +179,15 @@ plan. Two mechanical checks cover rotation and the six scoring keys.
 No participants, consent records or private answers were collected.
 Author decisions on Units 3, 5 and 26 remain recommendations.
 
-## M4 · Reproducibility
+The first home reveal fell below 640 pixels at width 320 with scripting.
+`aad720f82` reduced the prompt to one paragraph. Against that rendered
+opening and Reader and the unchanged `1c2a84fda` course pages, local Chrome
+passed the first-screen, keyboard reveal, Unit 26 and round-trip ticket
+checks at 320, 390 and 1280 pixels with and without JavaScript. The course,
+registry, Reader and roadmap validators passed. Recheck the assembled
+site with the new downloads.
+
+## M4 · Reproducibility — active
 
 - [ ] Offer one versioned, size-bounded lab download, with digest, source
   inventory, environment, offline smoke check and expected outputs.
