@@ -6,6 +6,9 @@ from __future__ import annotations
 import argparse
 import copy
 import hashlib
+from html.parser import HTMLParser
+import posixpath
+from urllib.parse import unquote, urlsplit
 import json
 from pathlib import Path
 import re
@@ -19,6 +22,54 @@ from build_tested_site_bundle import file_rows
 
 POLICY_SCHEMA = ROOT / "schemas" / "versioned_release_policy.schema.json"
 INDEX_SCHEMA = ROOT / "schemas" / "versioned_release_index.schema.json"
+
+
+class RenderedPage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.targets = set()
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.targets.add(attrs["id"])
+        if tag == "a" and attrs.get("name"):
+            self.targets.add(attrs["name"])
+        if tag in {"a", "area"} and attrs.get("href"):
+            self.links.add(attrs["href"].strip())
+
+
+def audit_links(site: Path):
+    """Check local static destinations on each route, including the moving mirror."""
+    pages = {}
+    for path in sorted(site.rglob("*.html")):
+        page = RenderedPage()
+        page.feed(path.read_text(encoding="utf-8"))
+        page.close()
+        pages[path.relative_to(site).as_posix()] = page
+    if "index.html" not in pages:
+        raise ValueError("Site index is missing")
+    broken = []
+    checked = 0
+    for name, page in pages.items():
+        for href in sorted(page.links):
+            target = urlsplit(href)
+            if target.netloc or target.scheme:
+                continue
+            raw = unquote(target.path)
+            dest = name
+            if raw:
+                dest = posixpath.normpath(posixpath.join(posixpath.dirname(name), raw)).lstrip("/")
+                if (site / dest).is_dir():
+                    dest = (site / dest / "index.html").relative_to(site).as_posix()
+            anchor = unquote(target.fragment).partition(":~:text=")[0]
+            checked += 1
+            if dest == ".." or dest.startswith("../") or not (site / dest).is_file():
+                broken.append((name, href, "missing file"))
+            elif dest in pages and anchor and anchor not in pages[dest].targets:
+                broken.append((name, href, "missing anchor"))
+    return len(pages), checked, broken
 
 
 def digest(path: Path) -> str:
@@ -139,11 +190,14 @@ def main() -> None:
         if not latest.is_dir():
             errors.append("rendered site missing full latest/ mirror")
         else:
-            errors.extend(validate_mirror(file_map(site, {"latest", "versions"}), file_map(latest)))
+            errors.extend(validate_mirror(file_map(site, {"latest"}), file_map(latest)))
         if args.require_clean and (
             status.get("source_tree_state") != "clean" or status.get("build_context") != "tested_commit"
         ):
             errors.append("release channels require clean tested-commit canonical status")
+        count, links, broken = audit_links(site)
+        print(f"Checked {links} local links across {count} HTML pages, counting each URL once per page.")
+        errors.extend(f"{page}: {reason} for {href}" for page, href, reason in broken)
         if file_rows(site) != before:
             errors.append("release-channel site changed during validation")
     errors.extend(negative_controls(policy, expected_index))

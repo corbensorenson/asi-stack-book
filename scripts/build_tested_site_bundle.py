@@ -407,7 +407,7 @@ def check_public_inputs(site: Path, rows: list[dict]) -> None:
     pages = {name: value for name, value in indexed.items() if not name.startswith("latest/")}
     mirror = {name.removeprefix("latest/"): value for name, value in indexed.items()
               if name.startswith("latest/")}
-    if mirror != {k: v for k, v in pages.items() if k != "versions/index.json"}:
+    if mirror != pages:
         raise ValueError("latest must match the public selection and bytes in the root edition")
 
     allowed = {str(STATUS_PATH), "index.html"}

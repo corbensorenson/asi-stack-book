@@ -38,6 +38,30 @@ class ReleaseChannelTransactionTests(unittest.TestCase):
         channels.build_channels(self.site, self.policy, allow_local=False, check=True)
         self.assertEqual(before, {path: path.stat().st_mtime_ns for path in self.site.rglob('*')})
 
+    def test_local_html_targets_are_checked_in_page_context(self):
+        from validate_release_channels import audit_links
+
+        (self.site / "index.html").write_text(
+            '<a href="chapter/?q=1#A%20B">ok</a><a href="#other">bad</a>'
+            '<a href="https://example.org">outside</a><a href="missing.json">gone</a>')
+        (self.site / "chapter").mkdir()
+        (self.site / "chapter/index.html").write_text('<p id="A B">ok</p>')
+        self.assertEqual(audit_links(self.site)[2], [
+            ("index.html", "#other", "missing anchor"),
+            ("index.html", "missing.json", "missing file"),
+        ])
+
+    def test_release_history_in_both_channels(self):
+        index = self.site / channels.INDEX_REL
+        mirror = self.site / "latest" / channels.INDEX_REL
+        self.assertEqual(index.read_bytes(), mirror.read_bytes())
+        mirror.unlink()
+        mirror.parent.rmdir()
+        with self.assertRaisesRegex(ValueError, "differs"):
+            channels.build_channels(self.site, self.policy, allow_local=False, check=True)
+        channels.build_channels(self.site, self.policy, allow_local=False)
+        self.assertEqual(index.read_bytes(), mirror.read_bytes())
+
     def test_interrupted_copy_preserves_all_previous_files(self):
         (self.site / 'index.html').write_text('complete new root')
         before = channels.file_rows(self.site)
