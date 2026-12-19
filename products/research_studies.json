@@ -187,6 +187,19 @@
       "featured_run": "consumer-delivery",
       "worked_example": "chapters/integrated-reference-architecture.html#independent-records",
       "download": "maintenance_observation/replay.zip"
+    },
+    {
+      "id": "review-capacity",
+      "title": "Where does another check pay?",
+      "question": "How do convincing errors, available review slots and shared observations change the decision to use an alternate source?",
+      "change": "Measure errors, reviewer time, lineage and reversal costs on a real queue. Test whether separate records matter when a log is actually lost.",
+      "claim": {
+        "id": "integrated-reference-architecture.core",
+        "scope": "This is a conditional simulation of review and recovery under pressure. It measures no deployed system or future intelligence."
+      },
+      "featured_run": "review-streams",
+      "worked_example": "chapters/integrated-reference-architecture.html#joint-review-grid",
+      "download": "review_capacity/replay.zip"
     }
   ],
   "runs": [
@@ -1296,6 +1309,46 @@
       "limit": "The scheduler, host and inputs were shared. No worker was interrupted. Each serious method left 42 cases open. The available observation paths are designed conditions. No service incident rate or operator time follows.",
       "disposition": "Keep transactional readback for these conditions. A second display of the same journal cannot confirm the served bytes.",
       "command": "cd experiments/maintenance_observation && python3 -ISB score.py repeat"
+    },
+    {
+      "id": "review-streams",
+      "study": "review-capacity",
+      "format": "review_streams",
+      "date": "2026-12-19",
+      "title": "Convincing errors and reviewer capacity",
+      "aliases": [
+        "Convincing errors and reviewer capacity",
+        "reviewer bottleneck",
+        "shared status and verification queue"
+      ],
+      "protocol": "experiments/review_capacity/protocol.md",
+      "protocol_sha256": "3c9d8e7553f00dabf0d1e75e756705b6facd448141f044e0f934f42af1dd3487",
+      "input_blobs": {
+        "experiments/review_capacity/bursts.json.gz": "2646463f61bb00a3a361bd967f8aff7517d3dcf7",
+        "experiments/review_capacity/constant.json.gz": "9d20844c6a4a6a7ce5bd8343287d67ef88ff7273",
+        "experiments/review_capacity/explorer.template": "6910755218b8de86b86b8be11ac0d952786085fd",
+        "experiments/review_capacity/figures.py": "07bfb2bc644f031ad1ddd2d82b2275a376729adb",
+        "experiments/review_capacity/log.md": "006d4234ae19d5db949863ddc286219ff3c1dd54",
+        "experiments/review_capacity/model.py": "ebecb59f1a09421891b48c1957399ba7723a9fff",
+        "experiments/review_capacity/study.py": "46dd81420cdc276e72c1f138d728d435a8234b44"
+      },
+      "source_commit": "a18730e98d58a9b7682897822af7b134a16d1ff8",
+      "result": "experiments/review_capacity/summary.json",
+      "result_sha256": "b03bb181e894aa66df577b8337bb7f7e9ecbf27b3cf4956fc1763f0a3115ee5e",
+      "inputs": [
+        "experiments/review_capacity/bursts.json.gz",
+        "experiments/review_capacity/constant.json.gz",
+        "experiments/review_capacity/explorer.template",
+        "experiments/review_capacity/figures.py",
+        "experiments/review_capacity/log.md",
+        "experiments/review_capacity/model.py",
+        "experiments/review_capacity/study.py"
+      ],
+      "method": "Simulation. Compare five policies over 64 paired streams of 32 shifts per condition. The index shows 14 of 128 conditions for each arrival pattern. The archive includes every cell and paired uncertainty. Each label gives correctness, convincing fraction among mistakes, arrivals, slots, status source, reversibility and price.",
+      "result_summary": "At two proposals per shift, 90% correctness and shared status, changing the convincing fraction from 10% to 80% raised harmful releases from {low} to {high} in {n:,} proposals. Independent readback reduced the higher count to {checked}.",
+      "limit": "The extra record has no independent information by construction. The assumed alternative observer can reject correct proposals. More review can reduce throughput. Intervals describe simulation variability. No field, model scaling or ASI forecast follows.",
+      "disposition": "Check independent status when its expected benefit covers missed useful work. The additional receipt alone tied on decisions and added cost.",
+      "command": "cd experiments/review_capacity && python3 -ISB study.py && python3 -ISB figures.py"
     }
   ],
   "agenda": [

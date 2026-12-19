@@ -301,6 +301,21 @@ def metrics(format_id: str, result: dict) -> dict:
                 **{key: sum(t["citation"] for t in held if t["method"] == method and t["identified"] == identified)
                    for key, method, identified in (("text", "text", False), ("graph", "graph", False),
                                                   ("direct", "identifier", True))}}
+    if format_id == "review_streams":
+        for workload in ("constant", "bursts"):
+            data = result[workload]
+            if len(data["cells"]) != 14 or data["free_record"] != [0, 0, 0]:
+                raise ValueError("Missing review contrast")
+            for cell in data["cells"].values():
+                for x, y in (("transaction", "record"), ("routed", "handoff")):
+                    a, b = (cell["arms"][key]["counts"] for key in (x, y))
+                    if a != {**b, "records": 0} or b["records"] != b["initiated"]:
+                        raise ValueError("Unmatched visibility or handoff charge")
+        cells = result["constant"]["cells"]
+        high = cells["90-80-2-4-shared-final-40"]["arms"]
+        low = cells["90-10-2-4-shared-final-40"]["arms"]
+        return dict(low=low["transaction"]["counts"]["harmful"], high=high["transaction"]["counts"]["harmful"],
+                    n=high["transaction"]["counts"]["offered"], checked=high["routed"]["counts"]["harmful"])
     if format_id == "missing_qualification":
         groups = result["corrections"]
         for arms in groups.values():

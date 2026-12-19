@@ -112,6 +112,84 @@ consumer still needs evidence of its authority and freshness. Begin with the
 measured ranges above. Enter new rates, traffic distributions and ownership
 boundaries as hypotheses for the target deployment.
 
+### When does a second observation earn its slot? {#joint-review-grid}
+
+Imagine a team that can spend four review slots a shift. Two proposals
+arrive. A reviewer accepts the first. A status screen agrees because
+it displays the same event. Would you spend a second slot on a different
+source? What if you already have four proposals waiting?
+
+[Change the assumptions](../experiments/review_capacity/explore.html) ·
+[Download the simulation and results](../experiments/review_capacity/replay.zip) ·
+[Inspect the paired comparisons](../products/evidence-registry/study-review-capacity.html#run-review-streams)
+
+We modeled one aspect of capability as the probability of proposing
+a correct change. A separate parameter controls how many mistakes look
+convincing. At two arrivals per shift and 90% correctness, increasing
+that fraction from 10% to 80% raised harmful releases under ordinary
+transactional review from 51 to 251 in 4,096 proposals. Holding the
+fraction at 80% and raising correctness from 70% to 90% cut harmful
+releases per shift from 0.392 to 0.123. The assumptions can pull in
+opposite directions. They describe no measured relationship between
+capability and deception.
+
+**Follow proposal 6** in the first simulated stream, counting from
+zero. It arrives in shift 3. It is wrong and passes the primary check.
+The journal records a pass. When a different observation can reject
+the proposal, it does. The original transaction and a transaction with
+an extra receipt can both ask for that observation. Give both the same
+rule for when to ask and they make identical decisions.
+
+![Price thresholds and four outcomes under load. At four offers per shift the extra check cuts both harmful and useful releases.](../experiments/review_capacity/tradeoffs.svg){fig-alt="At two offers the rerouting threshold is 17.75. At four it is 35.86. At price 40, useful releases per shift fall from 3.539 to 1.801 and harmful releases from 0.249 to 0.012."}
+
+Each strip compares an alternate observation with a transaction using
+the shared source. The second strip in each pair adds a durable record.
+Gray marks integer prices where the paired uncertainty range includes
+zero. The lower panel shows why **cost per useful release can mislead**.
+At four offers a shift and a harm price of 40 the rerouted transaction
+costs 2.817 per useful release against 4.166 for the basic transaction.
+It leaves 4,004 of 8,192 proposals unfinished. Counting delay only
+among completed reviews hides the people still waiting.
+
+<details>
+<summary>Reconstruct the decision and try to reverse it</summary>
+
+The scorer knows which releases are correct. Policies see review
+outcomes only. A rate limit drops excess arrivals. The transaction queues
+them, checks status and permits at most one effect. Rerouting spends
+another slot when the primary passes and status shares its source.
+The primary passes 98% of good proposals, 5% of obvious mistakes and
+80% of convincing mistakes. A different source passes 99% of good
+proposals and 10% of mistakes. With a copied source instead, the
+apparent benefit vanishes.
+
+At two arrivals, rerouting prevents 228 harms but loses 31 good changes.
+Charge one per slot and five per undelivered correct proposal. The
+harm price at equal mean loss is $(3{,}892+5 \times 31)/228=17.75$.
+Arrivals and transactions cost another 0.10 each on both sides here.
+An extra handoff costs 0.10 per review. Both logs survive by design.
+Charging nothing for the handoff makes the matched policies tie.
+
+Compare total loss against the rate limit as well. At four offers and
+price 40, rerouting saves 0.580 per shift with a paired range of
+−0.203 to 1.364. Leave that comparison open. With arrivals in bursts
+on a reserved set of streams, the limiter drops 4,096 proposals.
+The corresponding saving is 2.467 with a range of 1.831 to 3.102.
+
+If the team can reverse a mistake, two later slots reduce its harm
+charge by 75%. A repair must finish before the cutoff. At two offers
+and price 40 the limiter repairs 248 of 251 harms. Rerouting repairs
+all 23. Their losses per shift are 3.898 and 4.683 respectively.
+The assumed price of recovery changes the decision.
+
+Each setting uses 64 paired streams of 32 shifts with no free cleanup.
+Ranges are the mean plus or minus two standard errors over streams.
+They quantify sampling within this model. The prices, capacity, error
+rates and observation dependencies require local measurement. This
+exercise cannot establish service performance or a future ASI trajectory.
+
+</details>
+
 ## Chapter status
 
 | Field | Value |
@@ -1485,6 +1563,14 @@ allowed repair. The remaining six needed a write the worker could not
 make. The extra record took 108 writes and confirmed no further delivery.
 A new operator inheriting an interrupted change could still need it.
 No worker crashed in this exercise.
+
+A [separate staged-write rehearsal](https://github.com/corbensorenson/asi-stack-book/blob/19b41a1e5/experiments/maintenance_observation/field.md)
+did interrupt a worker. The local selector made seven correct choices
+in eight requests. It refused one permitted read, failing the entry
+criterion. Four refreshes reached the staged write. With or without
+an extra handoff, a fresh process delivered three and restored one
+after revocation. Those four authored cases cannot replace the missing
+exposure in the natural maintenance attempt.
 
 [Inspect the delivery cells](../products/evidence-registry/study-consumer-readback.html#run-consumer-delivery)
 

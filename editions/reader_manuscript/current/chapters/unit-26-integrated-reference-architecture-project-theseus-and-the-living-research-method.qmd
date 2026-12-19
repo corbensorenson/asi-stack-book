@@ -339,6 +339,41 @@ natural traces in addition to types. Formal refinement can protect the finite
 model; implementation and external evaluation must test whether the model
 describes the world that matters.
 
+### Would you spend a second slot? {#price-of-a-check}
+
+Return to the [reviewer in Unit 1](unit-01-asi-is-a-stack-not-a-model.qmd#convincing-errors).
+A different source prevented 228 harmful releases in the simulation.
+It cost 3,892 slots and rejected 31 additional good proposals. Value
+each slot at one unit and each lost good change at five. How costly
+would a harmful release have to be to justify that second check?
+
+<details>
+<summary>Price the errors before adding a record</summary>
+
+The extra bill comes to 3,892 + 31 × 5, or 4,047. Divide by 228.
+The two choices break even at **17.75 units per harm**. This compares
+two transactions with the same durable log. Over the sampled streams
+the direction remained uncertain at prices 16 through 20.
+
+Now give the reviewer four changes instead of two per shift and keep
+the same four slots. Some proposals never get a first look. The
+break-even price rises to about 35.86. At a price of 40, the extra
+check still beats the original transaction on average. Its advantage
+over simply limiting intake is uncertain.
+
+A separate handoff record costs another tenth of a unit per review
+in this exercise. Both logs survive and the same evidence is available,
+so the record cannot rescue a decision. A lost log would change the
+question. If the harm can be repaired cheaply, try charging only a
+quarter of its price after repair and two slots to undo it. The cheaper
+limiter now wins at the lower arrival rate and a price of 40.
+
+</details>
+
+[Explore the prices, recovery and pending work](https://corbensorenson.github.io/asi-stack-book/chapters/integrated-reference-architecture.html#joint-review-grid).
+These are assumptions to replace with observations before making a
+service decision.
+
 ## Scaling the Architecture Without Scaling Ceremony
 
 A governed stack should scale control with consequence. The same logical path

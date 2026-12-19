@@ -1522,7 +1522,8 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
         if study.get("download"):
             package = Path("experiments") / study["download"]
             checksum = hashlib.sha256(read(package)).hexdigest()
-            standalone = "check.py" if package.name == "course-lab-v1.zip" else "score.py"
+            standalone = {"review-streams": "study.py"}.get(study["featured_run"],
+                          "check.py" if package.name == "course-lab-v1.zip" else "score.py")
             links += (
                 f'<aside id="inspect-comparison"><h3>Check this result</h3>'
                 f'<p><a href="../../{escape(study["worked_example"])}">Open the worked example</a> · '
@@ -1530,7 +1531,7 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
                 f'<p>Package SHA-256 <code>{checksum}</code>. Extract the archive and run '
                 f'<code>python3 -B {standalone}</code> next to its README with Python 3.12.</p>'
                 '<p>The rows below are grouped comparisons. Count individual outcomes from the archive. '
-                'Recounting a local study checks the recorded observations. Teaching exercises and external '
+                'A local replay checks the saved comparison. Teaching exercises and external '
                 'input datasets supply no independent replication of the result.</p></aside>')
         links += replay_links.get(study["featured_run"], "")
         claim = study["claim"]

@@ -1032,6 +1032,46 @@ async function checkReplayDownload(archive, filename) {
   assert.equal(payload, require("node:crypto").createHash("sha256").update(local).digest("hex"));
 }
 
+async function checkCapacityExplorer(context) {
+  const page = await context.newPage();
+  try {
+    await page.setViewportSize({width:320, height:720});
+    assert((await page.goto(root + "experiments/review_capacity/explore.html")).ok());
+    const form = page.locator("form");
+    assert(await form.isVisible());
+    assert.equal(await form.locator("select").count(), 8);
+    await page.getByLabel("Offers per shift").selectOption("4");
+    assert.match(await page.locator("output").innerText(), /Direction unresolved/);
+    const routed = page.locator("tbody tr").nth(2);
+    assert.match(await routed.innerText(), /1\.801/);
+    await page.getByLabel("Review slots").selectOption("8");
+    assert.match(await routed.innerText(), /3\.504/);
+    await page.getByRole("button", {name:"Restore starting case"}).press("Enter");
+    await page.waitForFunction(() => document.querySelector("output").textContent.includes("2.477"));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    const states = await page.evaluate(() => {
+      const controls = Array.from(document.querySelectorAll("select"));
+      const rows = document.querySelectorAll("tbody tr");
+      const labels = new Set();
+      for (let i=0; i<256; i++) {
+        controls.forEach((node, j) => node.selectedIndex = (i >> j) & 1);
+        controls[0].dispatchEvent(new Event("change", {bubbles:true}));
+        const text = document.getElementById("finding").textContent;
+        if (text.includes("NaN") || rows.length !== 5 ||
+            Array.from(document.querySelectorAll("td")).some(node => !Number.isFinite(Number(node.textContent)))) {
+          throw Error("Bad capacity cell " + i);
+        }
+        labels.add(controls.map(node => node.value).join("-"));
+      }
+      return labels.size;
+    });
+    assert.equal(states, 256);
+    console.log("Capacity explorer, 256 conditions and keyboard reset passed.");
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkStudyReplays(context) {
   const manifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../products/research_studies.json")));
   const studies = manifest.studies.filter(study => study.download);
@@ -1137,6 +1177,7 @@ async function main() {
         await checkKnowledgeGraph(context, root);
         return;
       }
+      await checkCapacityExplorer(context);
       await checkStudyReplays(context);
       if (process.argv[3] === "--studies-only") return;
       await checkFourReviews(context);

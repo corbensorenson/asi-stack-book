@@ -159,6 +159,37 @@ maintainer limits which candidates enter effect-bearing review, prioritizes
 urgent repairs, and holds publication until the required checks finish.
 The numbers describe a hypothetical queue. [Follow the same queue as it saturates and the verifier changes in Unit 25](unit-25-recursive-improvement-replication-and-containment.qmd#three-speeds-of-verifier-change).
 
+### What if the errors get harder to spot? {#convincing-errors}
+
+Keep the arrival rate at two changes a shift. Suppose nine in ten
+proposals are correct. The reviewer lets through 5% of obvious mistakes
+and 80% of convincing ones. A dashboard repeats that reviewer's decision.
+
+If one mistake in ten looks convincing, how often does an error slip
+through? What if eight in ten look convincing? Decide whether buying
+another dashboard would help.
+
+<details>
+<summary>Count the mistakes that pass</summary>
+
+Out of a hundred mistakes in the first setting, expect 90 × 0.05 plus
+10 × 0.80 to pass. That makes 12.5. In the second setting the expectation
+is 20 × 0.05 plus 80 × 0.80, or 65. The number of proposals and the
+chance that a proposal is right stayed fixed.
+
+In a simulation of 4,096 proposals under each setting, harmful releases
+rose from 51 to 251. The dashboard could only repeat the first mistake.
+Checking a different source cut 251 to 23. It also cost 3,892 review
+slots and kept 31 good changes from shipping. Those figures depend on
+how often the second check errs.
+
+</details>
+
+[Change the cost in Unit 26](unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.qmd#price-of-a-check)
+or [try another workload](https://corbensorenson.github.io/asi-stack-book/experiments/review_capacity/explore.html).
+This is a model of a review queue. We have no estimate here of how
+convincing a future system's errors will be.
+
 Capability defects can be obvious: a system cannot form a plausible plan, use
 a tool, or keep enough context to complete a task. Authority and recovery still
 matter at that stage; a weak system can misuse a credential or erase a file.

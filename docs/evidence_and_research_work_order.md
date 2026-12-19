@@ -270,16 +270,16 @@ an independently arising development assignment. The separate M6 model
 can test its own assumptions while these observations are outstanding.
 It cannot complete this field item.
 
-## M6 · Integrated capability and verification study — independent design
+## M6 · Integrated capability and verification study — model complete, publication checks running
 
-- [ ] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
+- [x] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
   stopping rules. Cross capability, plausibility of errors, proposal rate,
   reviewer capacity, observer dependence, harm and reversibility.
-- [ ] Compare a basic rate limit, a competent transactional workflow and
+- [x] Compare a basic rate limit, a competent transactional workflow and
   the proposed controls. Hold rate fixed in one contrast. Include
   ablations and negative controls, paired uncertainty, sensitivity and a
   workload reserved before tuning.
-- [ ] Report verified useful throughput, harmful releases, queue delays,
+- [x] Report verified useful throughput, harmful releases, queue delays,
   unresolved work, recovery and total cost per useful completion. Plot
   where decisions change and where estimates remain too uncertain.
   Keep simulated conditions distinct from measured behavior and any
@@ -287,6 +287,20 @@ It cannot complete this field item.
 - [ ] Integrate the worked comparison into Units 1 and 26 and the existing
   architecture chapter. Verify replay, caveats, search and both editions.
   Recheck the M1 gate on the final candidate.
+
+### M6 model receipt
+
+[Plan](../experiments/review_capacity/protocol.md) at `4de2360b1`,
+[calibration log](../experiments/review_capacity/log.md), constant results
+`1180a07e7` and reserved burst results `5b92a112e`. The
+[offline kit](../experiments/review_capacity/replay.zip) reproduced
+both grids. The [explorer](../experiments/review_capacity/explore.html)
+passed the 256-state smoke check including keyboard reset. In the
+primary comparison, 228 fewer harmful releases cost 31 useful releases
+and 3,892 extra slots. A model with an equally informed transaction
+gave no decision advantage to the extra record. See the
+[assumptions, paired ranges and switching prices](../experiments/review_capacity/README.md).
+These are simulation results only.
 
 ## Operating limits
 

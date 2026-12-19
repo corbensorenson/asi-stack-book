@@ -8,6 +8,8 @@ import re
 
 
 ARM_LABELS = {
+    "limit": "Rate limit", "review_tx": "Transaction", "routed_review": "Reroute",
+    "record_review": "Transaction with record", "handoff_review": "Reroute with record",
     "log_only": "Journal alone", "obligation": "Added obligation", "transactional": "Transaction and readback",
     "flat_index": "Flat register", "graph_index": "Dependencies",
     "gap": "Raw gap", "two": "Gap divided by squared bound",
@@ -471,7 +473,22 @@ def model_comparisons(result, reviews):
 
 
 def rows_for(format_id, result):
-    if format_id == "missing_qualification":
+    if format_id == "review_streams":
+        rows = []
+        for pattern, series in result.items():
+            for key, values in series["cells"].items():
+                arms = {}
+                for method, label in (("limit", "limit"), ("transaction", "review_tx"), ("routed", "routed_review"),
+                                      ("record", "record_review"), ("handoff", "handoff_review")):
+                    stats = values["arms"][method]
+                    n = stats["counts"]
+                    arms[label] = arm(f"{n['useful']} useful, {n['harmful']} harmful, {n['pending']} pending",
+                                      f"{stats['cost_per_useful']:.3f} per useful, {stats['loss_per_shift']:.3f} loss/shift",
+                                      (n["useful"], n["harmful"], n["pending"]))
+                rows.append(case(pattern + "-" + key, pattern.title() + " · " + key, arms,
+                                 pointers=[location(pattern, "cells", key)], adverse=any(
+                                     item["counts"]["harmful"] for item in values["arms"].values())))
+    elif format_id == "missing_qualification":
         rows = []
         for key, group in result["corrections"].items():
             budget, kind = key.split("-")
