@@ -18,3 +18,11 @@ This gives 42 releases and 42 repairs, 84 repair slots and 22 proposals
 still waiting. A diagnostic on just this constructed input confirmed
 the counts. Require all of them, plus the separate last-arrival
 fault. The simulator and analysis remain unchanged.
+
+Constant arrivals ran at `0e7d2aa0b`. All controls passed. The ordinary
+transaction released 0.097656 additional harms per shift at the higher
+convincing fraction in the primary comparison. Rerouting reduced the
+high fraction result by 0.111328. At the higher rate the comparison
+with the simple limiter was unresolved at price 40. Preserve the
+proposed rules, grid, seeds, policies, charges and every paired
+contrast unchanged for the reserved bursts.
