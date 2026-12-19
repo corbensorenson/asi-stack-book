@@ -14,6 +14,12 @@ Speculative decoding treats slow autoregressive decoding as a serial bottleneck 
 
 ## Mechanisms
 
+[Algorithm 1, page 3](https://arxiv.org/pdf/2211.17192v1#page=3)
+uses the target and proposal distributions at each tentative prefix.
+At the first rejection the correction draws from positive remaining
+mass. The course's two-ticket example illustrates why an unconditional
+target draw at that point would alter the distribution.
+
 - Use a smaller or cheaper approximation model to propose multiple future tokens.
 - Run the target model in a verification step that accepts or rejects drafted tokens under the paper's sampling procedure.
 - Preserve the target model's output distribution under the method's assumptions rather than merely approximate a faster output.
@@ -21,6 +27,12 @@ Speculative decoding treats slow autoregressive decoding as a serial bottleneck 
 - Treat drafting and verification as separable stages that can map cleanly to a generate-verify-accept interface.
 
 ## Evidence
+
+- December 18, 2026. [Version 1, §3.3, Theorem 3.8](https://arxiv.org/pdf/2211.17192v1#page=4)
+  relates expected progress to draft cost under assumptions about
+  acceptance and parallel target work. The [draft-depth exercise](../../chapters/fast-generation-architectures.qmd#tuning-trial)
+  uses invented totals for complete cycles. It does not estimate the
+  theorem's parameters for a particular machine.
 
 - The source reports empirical acceleration on its evaluated transformer models.
 - The paper is external literature; this repository has not reproduced its experiments, benchmark environment, or distribution-preservation proof details.

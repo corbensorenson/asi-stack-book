@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from build_proof_rationalization_registry import current_theorems
+from build_validation_registry import proof_binding_errors
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -4233,99 +4234,6 @@ for theorem_name in (
         ),
     }
 
-# Older validation-registry entries predate per-unit input_artifact indexing.
-# These explicit aliases recover only known, validator-owned module bindings;
-# they do not infer a binding from filename similarity.
-LEGACY_VALIDATOR_ALIASES = {
-    "lean/AsiStackProofs/RuntimeAdapters.lean": {
-        "validate_runtime_adapter_permissions.py",
-        "validate_runtime_adapter_effect_probe.py",
-        "validate_runtime_adapter_adversarial_boundary_probe.py",
-    },
-    "lean/AsiStackProofs/Planning.lean": {
-        "validate_plan_execution_contracts.py",
-        "validate_planning_scheduler_state_probe.py",
-        "validate_planning_runtime_replan_delta.py",
-    },
-    "lean/AsiStackProofs/Alignment.lean": {"validate_constitutional_alignment.py"},
-    "lean/AsiStackProofs/ValueConflict.lean": {"validate_value_conflicts.py"},
-    "lean/AsiStackProofs/Efficiency.lean": {"validate_costed_route_resource_slice.py"},
-    "lean/AsiStackProofs/SecurityKernel.lean": {"validate_security_kernel.py"},
-    "lean/AsiStackProofs/StableCapabilityFields.lean": {
-        "validate_stable_capability_fields.py",
-        "validate_scf_lifecycle_trace.py",
-    },
-    "lean/AsiStackProofs/FailureModes.lean": {"validate_architecture_red_team.py"},
-    "lean/AsiStackProofs/ProofCarryingContracts.lean": {
-        "validate_circle_contract_pack_archive.py",
-        "validate_circle_public_replay.py",
-    },
-    "lean/AsiStackProofs/SearchSubstrates.lean": {"validate_substrate_adoption_trace.py"},
-    "lean/AsiStackProofs/ArtifactStewardAgents.lean": {
-        "validate_artifact_steward_lifecycle_probe.py"
-    },
-    "lean/AsiStackProofs/HumanAIOrganizations.lean": {
-        "validate_human_ai_organization_accountability.py"
-    },
-    "lean/AsiStackProofs/MultiAgentDynamics.lean": {
-        "validate_multi_agent_systemic_boundary.py"
-    },
-    "lean/AsiStackProofs/EmbodiedPhysicalSafety.lean": {
-        "validate_embodied_physical_safety.py"
-    },
-    "lean/AsiStackProofs/DangerousCapabilityReview.lean": {
-        "validate_dangerous_capability_review.py"
-    },
-    "lean/AsiStackProofs/MilitaryInteractionReview.lean": {
-        "validate_military_interaction_review.py"
-    },
-    "lean/AsiStackProofs/OpenWeightReleaseReview.lean": {
-        "validate_open_weight_release_review.py"
-    },
-    "lean/AsiStackProofs/CommunicationInfluenceReview.lean": {
-        "validate_communication_influence_review.py"
-    },
-    "lean/AsiStackProofs/ObjectiveLeaseGovernance.lean": {
-        "validate_objective_lease_governance.py"
-    },
-    "lean/AsiStackProofs/AdversarialModelSecurity.lean": {
-        "validate_adversarial_model_security.py"
-    },
-    "lean/AsiStackProofs/ProtectedComputationReview.lean": {
-        "validate_protected_computation_review.py"
-    },
-    "lean/AsiStackProofs/ContentAuthenticityReview.lean": {
-        "validate_content_authenticity_review.py"
-    },
-    "lean/AsiStackProofs/ReplicationContainmentReview.lean": {
-        "validate_replication_containment_review.py"
-    },
-    "lean/AsiStackProofs/InstitutionalLegitimacyReview.lean": {
-        "validate_institutional_legitimacy_review.py"
-    },
-    "lean/AsiStackProofs/SocietalResilienceReview.lean": {
-        "validate_societal_resilience_review.py"
-    },
-    "lean/AsiStackProofs/TheseusReference.lean": {"validate_theseus_report.py"},
-    "lean/AsiStackProofs/CyclicMixers.lean": {"validate_circle_cyclic_mixer_receipt_slice.py"},
-    "lean/AsiStackProofs/CoilAttentionMemory.lean": {"validate_cyclic_memory_contracts.py"},
-    "lean/AsiStackProofs/LivingBook.lean": {"validate_living_book_change_packets.py"},
-    "lean/AsiStackProofs/BenchmarkRatchets.lean": {"validate_benchmark_antigoodhart.py"},
-    "lean/AsiStackProofs/BibliographyPlan.lean": {"validate_source_notes.py"},
-    "lean/AsiStackProofs/GovernanceRights.lean": {"validate_governance_rights.py"},
-    "lean/AsiStackProofs/PrototypeRoadmap.lean": {"validate_prototype_phase_gates.py"},
-    "lean/AsiStackProofs/SupplyChainIntegrity.lean": {"validate_supply_chain_affected_paths.py"},
-}
-
-# Meta-audits inspect proof custody and repository consistency. They are not
-# implementations of every theorem in the Lean modules they inventory, and
-# therefore must not raise those theorems' semantic implementation-binding
-# level merely because the module is an audit input.
-META_AUDIT_VALIDATORS = {
-    "validate_proof_semantic_rationalization_ledger.py",
-}
-
-
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -4415,35 +4323,19 @@ def validation_index() -> dict[str, dict[str, Any]]:
     for unit in load(VALIDATION).get("units", []):
         if not isinstance(unit, dict):
             continue
-        artifacts = [str(item) for item in unit.get("input_artifacts", [])]
-        modules = [item for item in artifacts if item.startswith("lean/AsiStackProofs/") and item.endswith(".lean")]
-        script_name = str(unit.get("script", ""))
-        if script_name in META_AUDIT_VALIDATORS:
+        # Scheduling selectors can grow when we discover more files that a
+        # validator reads. Only explicit proof links can change this index.
+        if "proof_binding" not in unit:
             continue
-        modules.extend(
-            module
-            for module, aliases in LEGACY_VALIDATOR_ALIASES.items()
-            if script_name in aliases
-        )
-        modules = sorted(set(modules))
-        if not modules:
-            continue
-        script = f"scripts/{script_name}"
-        binding_refs = [
-            item for item in artifacts
-            if item.startswith(("schemas/", "tests/fixtures/", "experiments/"))
-            or item == "docs/proof_artifact_audit.md"
-        ]
-        witness_refs = [
-            item for item in artifacts
-            if item.startswith(("tests/fixtures/", "experiments/"))
-            and any(token in item for token in ("results", "fixture", ".valid.", "trace", "receipt"))
-        ]
-        observation_refs = [
-            item for item in artifacts
-            if item.startswith("experiments/")
-            and any(token in item for token in ("preregistration", "observation", "results"))
-        ]
+        if errors := proof_binding_errors(unit, ROOT):
+            raise ValueError(f"{unit['id']}: {', '.join(errors)}")
+        links = unit["proof_binding"]
+        modules = links["modules"] + links.get("legacy_modules", [])
+        script = f"scripts/{unit['script']}"
+        roles = links["artifacts"]
+        binding_refs = list(roles)
+        witness_refs = [p for p, role in roles.items() if role in ("witness", "witness_and_observation_contract")]
+        observation_refs = [p for p, role in roles.items() if role in ("observation_contract", "witness_and_observation_contract")]
         for module in modules:
             record = index[module]
             record["validator_refs"].append(script)

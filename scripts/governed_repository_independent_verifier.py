@@ -26,6 +26,7 @@ def git_changed_paths(repo: Path) -> list[str]:
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
+        timeout=10,
     )
     return sorted(line[3:] for line in completed.stdout.splitlines() if len(line) >= 4)
 
@@ -59,9 +60,10 @@ def main() -> None:
         [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
         cwd=repo,
         text=True,
-        stdout=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
         stderr=subprocess.STDOUT,
         env=env,
+        timeout=10,
     )
     allocate_budget = load_budget_function(budget_path)
     behavior = {

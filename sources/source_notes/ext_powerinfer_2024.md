@@ -5,8 +5,8 @@
 | Source ID | `ext_powerinfer_2024` |
 | Source title | PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | arXiv:2312.12456v2 / SOSP 2024, https://arxiv.org/abs/2312.12456 |
-| Ingestion basis | Public arXiv abstract and metadata inspected; full paper, models, predictors, and runtime not reproduced locally. |
+| Source version / URL | arXiv:2312.12456v2 / SOSP 2024, https://arxiv.org/abs/2312.12456v2 |
+| Ingestion basis | July metadata and abstract review, followed by selected primary-paper passages on 2026-12-11. No local inference run. |
 
 ## Thesis
 
@@ -24,11 +24,19 @@ machine.
 
 ## Evidence
 
-- The paper reports speed and accuracy results across selected models and
-  hardware, including an RTX 4090.
-- Those results are source-reported and depend on model sparsity, predictors,
-  kernels, and comparison configuration.
-- No predictor, sparse operator, accuracy, or performance result exists here.
+[Sections 8.1–8.2, pp. 9–10](https://arxiv.org/pdf/2312.12456v2#page=9)
+describe two PCs, an adapted llama.cpp comparator for OPT and the
+request mix. The high-end PC uses a 24 GB RTX 4090. The authors
+discuss a switch from dense computation for long prompts to
+sparse generation after [Table 4, p. 11](https://arxiv.org/pdf/2312.12456v2#page=11).
+
+For Falcon 40B on that PC, Figure 14 reports throughput relative
+to llama.cpp. The text gives 6.08× averaged over batch sizes below
+32 and 4.38× at 32. The mean cannot recover a single user’s
+latency. A change in joint activation sparsity is the proposed
+explanation. Scheduling and device traffic need separate checks.
+The INT4 comparison in Figure 13 omits SpecInfer because it could
+not run that configuration. Leave that comparison unanswered.
 
 ## Failure Modes
 

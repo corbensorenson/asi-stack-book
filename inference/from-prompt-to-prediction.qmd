@@ -1,0 +1,219 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# From prompt to prediction {.unnumbered}
+
+A ticket machine has just sent a passenger to the wrong stop. Your
+colleague has a fix. On the same trip, the machine now gives the right
+ticket a probability of 99.9%. They added one token to the input.
+
+**Which token would make you distrust the result?**
+
+The railway has seven stops numbered 0 through 6. Each eastward move
+advances one stop and wraps from 6 to 0. A westward move reverses that
+step. The passenger asks for three eastward moves from stop 0.
+
+```text
+A    ask 0 east east east       → predict here
+B    ask 0 east east east @3    → predict here
+```
+
+<details>
+<summary>Check where the passenger ends up</summary>
+
+The passenger travels through 1 and 2 to reach 3. The correct ticket
+is `@3`. In B the tester already supplied the answer. A score read
+from the final position now describes what follows the ticket. Reporting
+that score as the machine's chance of finding the destination would
+evaluate a different question. The 99.9% is invented. You can catch
+the error without knowing the score.
+
+</details>
+
+## What the machine actually saw {#ticket-ids}
+
+Inference means using the learned parameters to compute an output.
+Here we keep those parameters fixed. The *input* can still change at
+every step. Start with the [small language model from the training
+course](../training/guide.qmd#journey-lab). Its template puts `ask`
+before a start and three moves. Its tokenizer looks up whole symbols
+in a vocabulary of 22 entries.
+
+| Position, starting at zero | 0 | 1 | 2 | 3 | 4 | Next |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Symbol | `ask` | `0` | `east` | `east` | `east` | `@3` |
+| Token ID | 3 | 8 | 5 | 5 | 5 | 18 |
+| Available to the machine? | Yes | Yes | Yes | Yes | Yes | No |
+
+The ordinary stop number `3` has ID 11. The ticket `@3` has ID 18.
+Even when the numbers match, sending the raw stop number breaks the
+ticket format. A different tokenizer might split the ticket into
+several pieces. Before comparing two systems, save the rendered prompt,
+special tokens and actual IDs each system consumes. An invisible
+assistant marker can change the last position too.
+
+**Follow the dimensions.** Each ID selects a 16-number vector from a
+learned table, its *embedding*. The model places all five vectors side
+by side, producing 80 numbers. A linear transformation with a bias,
+followed by a tanh nonlinearity, gives 64 hidden numbers. A second
+linear transformation with bias gives 22 scores called *logits*, one
+for each possible next symbol. The order of the five slots matters
+because each slot connects to different weights.
+
+```{mermaid}
+flowchart TD
+  accTitle: Five input IDs become one ticket
+  accDescr: The five embeddings flatten into 80 inputs. The 64 hidden values produce 22 scores. Choosing one score gives a symbol for the ticket checker.
+  A[Five input IDs] --> B[Five embeddings of length 16]
+  B --> C[80 inputs in fixed order]
+  C --> D[64 hidden values]
+  D --> E[22 logits]
+  E --> F[Select an ID and check the ticket]
+```
+
+For one pass the two linear maps multiply $80\times64+64\times22
+=6{,}528$ pairs of numbers, before counting bias additions and
+nonlinearities. Looking up a row of a table is a different operation.
+A count of multiplications alone cannot tell you the elapsed time.
+
+## A number you can check by hand {#ticket-softmax}
+
+Imagine a teaching model with only three possible tickets. It assigns
+logits $\log 6,\log 3,\log 1$ to `@2`, `@3` and `@4` respectively.
+These invented values make the arithmetic visible. The original run
+saved the emitted answers. We cannot infer its probabilities from them.
+
+Softmax turns scores $z_i$ into shares of the total exponential weight.
+
+$$
+p_i=\frac{\exp(z_i-m)}{\sum_j \exp(z_j-m)},\qquad
+m=\max_j z_j .
+$$
+
+Subtracting the largest score keeps the largest exponential at one.
+Every term acquired the same factor $\exp(-m)$, which cancels.
+Here the three weights become $1,1/2,1/6$. Their sum is $5/3$.
+The probabilities are **0.60, 0.30 and 0.10**.
+
+**Predict.** You can either take the highest score or sample once.
+Which choice has a chance of getting this passenger home?
+
+<details>
+<summary>Compare the two choices</summary>
+
+Greedy selection always prints `@2` on these scores. Sampling once
+prints `@3` with probability 0.30. If a uniform draw is 0.72, it lands
+between 0.60 and 0.90 and prints `@3`. The traveller could still lose.
+A seven-stop arithmetic rule solves every journey under these rules.
+Use it to check the ticket and ask why the model is needed.
+
+</details>
+
+In the [saved supervised run](../experiments/training_journeys/README.md)
+with seed 13 the first test journey really did produce `@2`. The
+machine printed 27 valid tickets and only five correct destinations.
+Those are measured counts for a particular run. Changing the output
+rule would require fresh predictions.
+
+## How a Transformer reads the same request {#one-attention-row}
+
+The five-slot machine cannot keep a growing attention cache. To see
+where that cache comes from, switch to a causal Transformer. Consider
+one decoder block that adds position information to embeddings at the
+model entrance and uses normalization before each sublayer.
+
+Each position supplies a **query** asking what is useful, a **key**
+against which queries are compared, and a **value** to mix into the
+result. All three come from learned projections of the normalized
+input to attention. At position $t$, a single head forms scores
+
+$$
+s_{tj}=q_t^\top k_j/\sqrt{d_k}\quad (j\le t).
+$$
+
+Normalize the allowed scores into weights, then combine the values.
+
+$$
+a_t=\sum_{j\le t}\mathrm{softmax}(s_{t,0:t})_j v_j .
+$$
+
+Here $0:t$ includes $t$. The key dimension is $d_k$.
+The causal mask excludes every future key **before** normalizing.
+A position can use its own input token to predict the following one.
+
+Try a two-position prefix. Let $d_k=1$, the second query equal 1,
+the keys equal $0,\log 3$ and the values equal 2 and 6. The weights
+are $1/4$ and $3/4$. The mixed value is $0.25(2)+0.75(6)=5$.
+The first position can see only itself, so its mixed value remains 2
+even if you change the second value to a million.
+
+Several heads can perform different mixtures. A projection combines
+their outputs and a residual connection adds that result back to the
+input. A position-wise feed-forward network makes another residual
+update. With input vector $x$ and normalization $N$, one such block
+computes $u=x+\mathrm{Attention}(N(x))$ and
+$y=u+\mathrm{FFN}(N(u))$. Each layer has its own parameters.
+After the final normalization a vocabulary projection produces logits.
+
+## When does the first ticket appear? {#first-token-boundary}
+
+The prompt pass, called **prefill**, processes the five known tokens.
+Use the logits at the last real prompt position to select the first
+output token. With a one-token ticket and a fixed one-token limit,
+the machine can stop right here.
+
+If the job requires a second output token, feed the first selection
+back at position 5. With caching, each layer can read the earlier
+keys and values and compute a new entry for that position. This is a
+**decode** step. Repeat until the stopping rule fires. A generated
+end marker counts as a selection even if the interface hides it.
+
+**Check yourself.** A job prints three visible tokens and then samples
+an end marker. How many extra single-token passes follow prefill in
+ordinary cached generation? Assume no speculative steps.
+
+<details>
+<summary>Trace the four selections</summary>
+
+Prefill gives the first visible token. Feeding tokens one, two and
+three produces tokens two, three and the end marker. That is **three**
+extra passes. There is no reason to feed the end marker back. With a
+hard limit of three tokens and no end-marker check, two extra passes
+suffice. This is why equal visible output can cost different amounts.
+
+</details>
+
+## Challenge the implementation {#prompt-challenge}
+
+A code assistant is tested on a file with a missing line. Its accuracy
+rises after a change to the prompt builder. How could you test for an
+accidental look at the solution?
+
+<details>
+<summary>One controlled test</summary>
+
+Hold the allowed prefix fixed. Change the hidden reference line to
+two different sentinels. Compare the serialized inputs and token IDs
+before generation. They should match exactly. With deterministic
+inference, compare the next-token logits within a tolerance established
+by repeating the identical request. A change in input is enough to
+invalidate the comparison. An unchanged score alone cannot establish
+that the prompt builder is clean. For an infilling task, explicitly
+allow the suffix in both arms and keep the hidden line out of both.
+
+</details>
+
+## Researcher's bench
+
+**Read the mechanism.** [Vaswani and colleagues, §§3.1–3.5](https://arxiv.org/pdf/1706.03762#page=3)
+describe a translation system with an encoder and a decoder. Find the
+mask and the scale factor in their attention construction. The decoder-only
+example above omits encoder cross-attention and uses a different
+normalization order. The paper's translation comparison cannot tell you
+how fast this ticket machine runs. Recreate the two rows above, remove
+the mask and change the second value. Which earlier output now moves?
+
+[Return to the training example](../training/how-neural-networks-learn.qmd) ·
+[Course guide](guide.qmd) · [Next · choosing an output](choosing-an-output.qmd)

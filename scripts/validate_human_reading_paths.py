@@ -16,11 +16,11 @@ import tempfile
 from pathlib import Path
 
 import build_reader_edition
+from validate_live_human_view_status_ledger import CONCRETE_LENS_RE, MIN_ORIENTATION_WORDS, orientation_words
 
 ROOT = Path(__file__).resolve().parents[1]
 HUMAN_CLASS = "asi-human-only"
 HUMAN_HEADING = "## Human Reading Path"
-MIN_BRIDGE_WORDS = 170
 MAX_BRIDGE_WORDS = 230
 MIN_OPENING_SENTENCE_WORDS = 11
 MIN_CLOSING_SENTENCE_WORDS = 11
@@ -166,31 +166,43 @@ def reader_narrative_text(block_text: str) -> str:
     determine the result.
     """
 
-    lines = [
-        line
-        for line in block_text.splitlines()
-        if line.strip() != HUMAN_HEADING and not line.strip().startswith("**Concrete lens.**")
-    ]
-    return normalize_text("\n".join(lines))
+    return normalize_text(CONCRETE_LENS_RE.sub("", bridge_body(block_text), count=1))
+
+
+def bridge_body(block_text: str) -> str:
+    return "\n".join(line for line in block_text.splitlines() if line.strip() != HUMAN_HEADING).strip()
 
 
 def concrete_lens(block_text: str) -> str:
-    matches = re.findall(r"^\*\*Concrete lens\.\*\*\s+(.+)$", block_text, flags=re.MULTILINE)
-    return normalize_text(matches[0]) if len(matches) == 1 else ""
+    body = bridge_body(block_text)
+    match = CONCRETE_LENS_RE.match(body)
+    if not match or body.count("**Concrete lens.**") != 1:
+        return ""
+    return normalize_text(match.group("lens"))
 
 
 def heading_line(text: str, heading: str) -> int | None:
-    for index, line in enumerate(text.splitlines(), start=1):
-        if line.strip() == heading:
-            return index
-    return None
+    matches = [index for index, line in enumerate(text.splitlines(), start=1)
+               if line.strip() == heading]
+    return matches[0] if len(matches) == 1 else None
 
 
 def heading_order_ok(text: str, block: dict[str, object]) -> bool:
+    status = heading_line(text, "## Chapter status")
     drafting = heading_line(text, "## Drafting guardrail")
     problem = heading_line(text, "## Problem")
     start_line = int(block["start"])
-    return drafting is not None and problem is not None and drafting < start_line < problem
+    if status is None or drafting is None or problem is None or block["end"] is None:
+        return False
+    if int(block["end"]) >= problem or status >= drafting:
+        return False
+    if drafting < start_line:
+        return True
+    # A decision can precede both inventories if the opening still gives
+    # a direct route to the evidence. Never split the pair around the bridge.
+    lead = "\n".join(text.splitlines()[:start_line - 1])
+    lead = re.sub(r"```.*?```|~~~.*?~~~|<!--.*?-->|`[^`]*`", "", lead, flags=re.DOTALL)
+    return problem < status and bool(re.search(r"(?<!!)\[\s*\w[^\]\n]*\]\(#chapter-status\)", lead))
 
 
 def validate_source_chapters(chapters: list[dict]) -> tuple[list[dict[str, object]], list[str]]:
@@ -231,15 +243,23 @@ def validate_source_chapters(chapters: list[dict]) -> tuple[list[dict[str, objec
         if HUMAN_HEADING not in block_text:
             errors.append(f"{relative}: .{HUMAN_CLASS} block must contain {HUMAN_HEADING!r}.")
         if not heading_order_ok(text, block):
-            errors.append(f"{relative}: Human Reading Path must appear after Drafting guardrail and before Problem.")
-        if words < MIN_BRIDGE_WORDS:
-            errors.append(f"{relative}: Human Reading Path has {words} words; minimum is {MIN_BRIDGE_WORDS}.")
+            errors.append(
+                f"{relative}: Human Reading Path must precede Problem. Keep Chapter status and "
+                "Drafting guardrail in order before the bridge or after Problem with an opening "
+                "link to #chapter-status."
+            )
+        orientation = orientation_words(text, bridge_body(block_text))
+        if orientation < MIN_ORIENTATION_WORDS:
+            errors.append(f"{relative}: Opening and bridge have {orientation} words. "
+                          f"Minimum is {MIN_ORIENTATION_WORDS}.")
         if words > MAX_BRIDGE_WORDS:
             errors.append(f"{relative}: Human Reading Path has {words} words; maximum is {MAX_BRIDGE_WORDS}.")
         if not lens:
             errors.append(f"{relative}: Human Reading Path requires exactly one non-empty Concrete lens.")
         bridge_sentences = sentences(narrative_text)
-        if bridge_sentences:
+        if not bridge_sentences:
+            errors.append(f"{relative}: Human Reading Path needs prose after the Concrete lens.")
+        else:
             opening_words = word_count(bridge_sentences[0])
             if opening_words < MIN_OPENING_SENTENCE_WORDS:
                 errors.append(
@@ -281,8 +301,17 @@ def validate_source_chapters(chapters: list[dict]) -> tuple[list[dict[str, objec
     return records, errors
 
 
+def expected_reader_prose(text: str, site_url: str) -> str:
+    """Keep exact link labels and paths when a bridge points outside the edition."""
+    projected, _ = build_reader_edition.humanize_reader_chapter_meta_terms(text)
+    # The standalone reader does not package the reference site's products.
+    # Compare against the exact expected URL so a different target still fails.
+    return projected.replace("](../products/", f"]({site_url.rstrip('/')}/products/")
+
+
 def validate_generated_reader(chapters: list[dict]) -> list[str]:
     errors: list[str] = []
+    site_url = load_structure()["site_url"]
     with tempfile.TemporaryDirectory(prefix="asi-human-reader-paths-") as temp_dir:
         output_dir = Path(temp_dir)
         build_reader_edition.generate(output_dir, "reader_release")
@@ -305,11 +334,11 @@ def validate_generated_reader(chapters: list[dict]) -> list[str]:
             ]
             if len(source_blocks) == 1:
                 expected_bridge = reader_narrative_text(str(source_blocks[0]["text"]))
-                snippet = expected_bridge[:120]
-                if snippet and snippet not in normalize_text(text):
+                projected = expected_reader_prose(expected_bridge, site_url)
+                if projected and projected not in normalize_text(text):
                     errors.append(f"{relative}: generated reader chapter lost Human Reading Path bridge prose.")
                 lens = concrete_lens(str(source_blocks[0]["text"]))
-                projected_lens, _ = build_reader_edition.humanize_reader_chapter_meta_terms(lens)
+                projected_lens = expected_reader_prose(lens, site_url)
                 if projected_lens and projected_lens not in normalize_text(text):
                     errors.append(f"{relative}: generated reader chapter lost its Concrete lens.")
     return errors

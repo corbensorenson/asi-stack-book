@@ -2,11 +2,11 @@
 
 Chapter ID: `the-efficient-asi-hypothesis`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/the-efficient-asi-hypothesis.qmd) · [Check the review](../../evidence_quality/claim_reviews/the-efficient-asi-hypothesis.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -33,11 +33,11 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `the-efficient-asi-hypothesis.formal.efficiency-minimum-viable-operational-invariant` | `formal_target` | `formal` | `semantically_reviewed` | The executable finite selector returns only a listed eligible route whose complete seven-class modeled total is no greater than every eligible candidate; cheaper unauthorized and failed-quality routes cannot displace the bounded minimum. |
 | `the-efficient-asi-hypothesis.formal.efficiency-minimum-viable-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | A promoted result with open obligations and no residual record causes the finite residual-promotion predicate to fail. |
 | `the-efficient-asi-hypothesis.formal.efficiency-claim-admission-lifecycle-route` | `formal_target` | `formal` | `semantically_reviewed` | A reachable nine-stage route-economy lifecycle requires scoped request identities, complete resource and hidden-cost accounting, protected capacity, fallback, actual spend, useful-outcome and resource-bill separation, verification, residual and recovery records, reconciliation, evidence transition, and closure without support or external-effect authority. |
-| `the-efficient-asi-hypothesis.formal.efficiency-route-search-probe-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The independent synthetic route-search consumer computes two valid and six expected-invalid outcomes over fourteen candidates, while the reachable lifecycle supplies the formal cost, verification, residual, fallback, reconciliation, and no-authority boundary; neither asset is treated as measured efficiency or complete search. |
+| `the-efficient-asi-hypothesis.formal.efficiency-route-search-probe-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | Python and Lean agree on the selected position and modeled cost for both valid lists. The two valid traces contain eight candidate rows and the six rejected controls contain seven. The separate lifecycle covers cost, verification, fallback, residuals and reconciliation without granting authority. Neither check measures efficiency or establishes search completeness. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

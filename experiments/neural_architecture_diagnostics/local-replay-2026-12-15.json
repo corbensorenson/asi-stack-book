@@ -1,0 +1,71 @@
+{
+  "scope": "Local clean sparse checkout of the neural lessons. No hosted revision, fresh network installation or other research population.",
+  "date": "2026-12-15",
+  "revision": "7a3982b0ba714b18434850aa5bfd3118870fd71a",
+  "tree": "27cad942926ee2522b41f9c1460984c6f2f4e9e2",
+  "inputs": {
+    "experiments/neural_architecture_diagnostics/README.md": "1cb58b7b838208b87183681885dc39752bf4643682d06048e54e3983e2602264",
+    "experiments/neural_architecture_diagnostics/digits/protocol.json": "ff7833f963865ef88d2e663c44e32cb7dd153669c59b7e14591afa133d93f764",
+    "experiments/neural_architecture_diagnostics/digits/replay.py": "6b08151f889b5d6096357ab5df601c8d5f5c4b64892a49eaa3d5f89734305b43",
+    "experiments/neural_architecture_diagnostics/digits/results.json": "a2ed46f57d3739cd74365b2b224cfba76d9391e62b7b0c98d63a5dc8ef1caeeb",
+    "experiments/neural_architecture_diagnostics/digits/scale_probe.py": "3ce21fe679300a3eca27cf9f7a9e495d1af201466e10ee4007ce204f265b187e",
+    "experiments/neural_architecture_diagnostics/digits/scale_probe_results.json": "7caefd490426fab07a64e8d399def745e145bb7e62be71b678caa3748fbb98cf",
+    "experiments/neural_architecture_diagnostics/protocol.json": "19bc2531ba11eb77ba335c339e212ca12b2a7b1c82f34db571fe6094cff059ed",
+    "experiments/neural_architecture_diagnostics/replay.py": "469610c1af2d41c0c310373d053140b6b2b5065644553fda08bc82303b524d3e",
+    "experiments/neural_architecture_diagnostics/results.json": "eddf872dff4f57332124e78cef8d557bc95a4263c0ee5f1932df299e2bbfed14",
+    "experiments/neural_architecture_diagnostics/teaching_inputs.json": "60154fd7a595ca0d2481fbe2b44392c292a7e1d3237215417e8a26e7ca914c44",
+    "experiments/neural_architecture_diagnostics/template.json": "72852580face710077b99a5fdb929874108d205630a43b55855595d93ee1b267",
+    "experiments/neural_architecture_diagnostics/verify.py": "cb675ad5efe620629836db39d6a5b254fb6c0a7f049065570590c61774787e09",
+    "tests/test_neural_teaching_replay.py": "2faee6e56cd10f32d8b70778205f463e4eb30e9138350f9a95030205fc755d8b"
+  },
+  "platform": "macOS 26.6.2 arm64",
+  "python": "3.12.9",
+  "packages": [
+    "filelock==4.5.3",
+    "fsspec==2026.9.0",
+    "jinja2==3.1.6",
+    "joblib==1.5.1",
+    "markupsafe==3.0.4",
+    "mpmath==1.3.0",
+    "networkx==3.7",
+    "numpy==2.2.6",
+    "scikit-learn==1.6.1",
+    "scipy==1.15.3",
+    "setuptools==84.2.1",
+    "sympy==1.14.0",
+    "threadpoolctl==3.6.0",
+    "torch==2.7.1",
+    "typing-extensions==4.16.0"
+  ],
+  "threads": 1,
+  "uv_offline": true,
+  "environment_MiB": 496,
+  "unit_tests_passed": 3,
+  "commands": [
+    {
+      "command": "verify",
+      "seconds": 0.034
+    },
+    {
+      "command": "digits",
+      "seconds": 14.932,
+      "output_sha256": "4ed8fe8a4298e80b3c27c3c60d0f8bcce894251b1899a8727928bdab29651afe"
+    },
+    {
+      "command": "scale",
+      "seconds": 9.165,
+      "output_sha256": "e5d086013f9e85db17af36bdb480cbe18e61c92a4d2dbcfebfa25d0c192da0b2"
+    },
+    {
+      "command": "journal",
+      "seconds": 13.638,
+      "output_sha256": "84a2b446b29f1c0be6177293022b85b252e8aca73d1a42fefffa23da9ac77bde"
+    },
+    {
+      "command": "check",
+      "seconds": 0.034
+    }
+  ],
+  "expected_comparison": "verify.py including the saved scale tolerances. Output digests identify this run and include machine-specific timing. Only comparisons against the retained counts and registered tolerances are expected to reproduce.",
+  "comparison_passed": true
+}

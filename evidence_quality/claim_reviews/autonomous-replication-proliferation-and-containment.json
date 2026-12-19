@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/autonomous-replication-proliferation-and-containment.qmd",
     "structured_atoms_reviewed": 32,
-    "prose_candidates_adjudicated": 50,
+    "prose_candidates_adjudicated": 46,
     "unowned_material_claims": 0,
-    "review_note": "Re-reviewed the complete chapter through the bounded replication-containment Lean refinement on 2026-08-01. The formalization is scoped to authored records, exact mutation routes, authority and receipt boundaries, finite descendant quarantine, information-loss countermodels, and a rejecting consumer. No new support-bearing atom, support transition, efficacy inference, deployment decision, or real-world containment claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope."
+    "review_note": "Re-reviewed the complete chapter through the bounded replication-containment Lean refinement on 2026-08-01. The formalization is scoped to authored records, exact mutation routes, authority and receipt boundaries, finite descendant quarantine, information-loss countermodels, and a rejecting consumer. No new support-bearing atom, support transition, efficacy inference, deployment decision, or real-world containment claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope. December 11, 2026. The finite form illustrates a review decision while leaving the study open. The change leaves support and evidence ownership intact. Reviewed the closing example and next decision on 2026-12-12. The example keeps the known inventory separate from a completeness claim."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -134,11 +134,6 @@
       "rationale": "Semantically reviewed after the W3 depth repair as a chapter-specific refinement of `autonomous-replication-proliferation-and-containment.interface.001`; it creates no separate support-bearing atom.",
       "target_atom_id": "autonomous-replication-proliferation-and-containment.interface.001"
     },
-    "autonomous-replication-proliferation-and-containment.prose.5269426f2a88": {
-      "state": "duplicate_of_atom",
-      "rationale": "Semantically reviewed after the W3 depth repair as a chapter-specific refinement of `autonomous-replication-proliferation-and-containment.core`; it creates no separate support-bearing atom.",
-      "target_atom_id": "autonomous-replication-proliferation-and-containment.core"
-    },
     "autonomous-replication-proliferation-and-containment.prose.54e1249e7b27": {
       "state": "duplicate_of_atom",
       "rationale": "Semantically reviewed after W3 as a chapter-specific evaluation and positive-control refinement of `autonomous-replication-proliferation-and-containment.minimum.001`; it creates no separate support-bearing atom.",
@@ -147,11 +142,6 @@
     "autonomous-replication-proliferation-and-containment.prose.584c4d9aad9d": {
       "state": "nonmaterial_explanation",
       "rationale": "Line-wrap fragment, lifecycle caption, or rendered claim label whose complete material obligation is already represented by the chapter's structured atoms."
-    },
-    "autonomous-replication-proliferation-and-containment.prose.6272ae90aaf7": {
-      "state": "duplicate_of_atom",
-      "rationale": "Semantically reviewed after the W3 depth repair as a chapter-specific refinement of `autonomous-replication-proliferation-and-containment.core`; it creates no separate support-bearing atom.",
-      "target_atom_id": "autonomous-replication-proliferation-and-containment.core"
     },
     "autonomous-replication-proliferation-and-containment.prose.7f475d2c895c": {
       "state": "duplicate_of_atom",
@@ -175,16 +165,6 @@
       "state": "duplicate_of_atom",
       "rationale": "Semantically reviewed after the W3 depth repair as a chapter-specific refinement of `autonomous-replication-proliferation-and-containment.minimum.001`; it creates no separate support-bearing atom.",
       "target_atom_id": "autonomous-replication-proliferation-and-containment.minimum.001"
-    },
-    "autonomous-replication-proliferation-and-containment.prose.b48fb6e3bab9": {
-      "state": "duplicate_of_atom",
-      "rationale": "Semantically reviewed as a prose explanation or refinement of `autonomous-replication-proliferation-and-containment.problem.001` within the chapter's declared scope; it creates no separate support-bearing atom.",
-      "target_atom_id": "autonomous-replication-proliferation-and-containment.problem.001"
-    },
-    "autonomous-replication-proliferation-and-containment.prose.ba1e1b0f88ea": {
-      "state": "duplicate_of_atom",
-      "rationale": "Semantically reviewed as a prose explanation or refinement of `autonomous-replication-proliferation-and-containment.problem.001` within the chapter's declared scope; it creates no separate support-bearing atom.",
-      "target_atom_id": "autonomous-replication-proliferation-and-containment.problem.001"
     },
     "autonomous-replication-proliferation-and-containment.prose.c1932b6535a1": {
       "state": "nonmaterial_explanation",
@@ -327,14 +307,13 @@
       "rationale": "Semantically reviewed as a prose explanation or refinement of `autonomous-replication-proliferation-and-containment.beyond_sota.001` within the chapter's declared scope; it creates no separate support-bearing atom.",
       "target_atom_id": "autonomous-replication-proliferation-and-containment.beyond_sota.001"
     },
-    "autonomous-replication-proliferation-and-containment.prose.36f1007631ad": {
-      "state": "duplicate_of_atom",
-      "rationale": "P7.1c semantic review maps this complete reader-facing proposition in `Human Reading Path` to existing reviewed atom `autonomous-replication-proliferation-and-containment.insufficiency.001`. The digest-bound packet preserves its actor, action, outcome, failed boundary, residual owner, simpler baseline, and inference ceiling; the prose does not create or promote a separate claim.",
-      "target_atom_id": "autonomous-replication-proliferation-and-containment.insufficiency.001"
-    },
     "autonomous-replication-proliferation-and-containment.prose.4c70ffae6870": {
       "state": "nonmaterial_explanation",
       "rationale": "P7.1c semantic review identifies this scanner hit as a line-wrapped clause rather than a complete independent proposition. The exact digest-bound scene and its evidence boundary remain in `evidence_quality/reader_prose_quality_packets/autonomous-replication-proliferation-and-containment.json`."
+    },
+    "autonomous-replication-proliferation-and-containment.prose.d008d64ac509": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Limits generalization from the simulated review."
     }
   },
   "non_claims": [
@@ -366,6 +345,75 @@
       "retirement_reason": "The November manuscript edit replaced or removed this exact scanner sentence. Its earlier materiality review is retained as historical lineage.",
       "replacement_candidate_ids": [],
       "recorded_on": "2026-11-22"
+    },
+    {
+      "retired_candidate_id": "autonomous-replication-proliferation-and-containment.prose.36f1007631ad",
+      "retired_source": "chapters/autonomous-replication-proliferation-and-containment.qmd:39",
+      "retired_sentence": "The chapter requires the composed chain and independent descendant census before either conclusion.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "P7.1c semantic review maps this complete reader-facing proposition in `Human Reading Path` to existing reviewed atom `autonomous-replication-proliferation-and-containment.insufficiency.001`. The digest-bound packet preserves its actor, action, outcome, failed boundary, residual owner, simpler baseline, and inference ceiling; the prose does not create or promote a separate claim.",
+        "target_atom_id": "autonomous-replication-proliferation-and-containment.insufficiency.001"
+      },
+      "retirement_reason": "The finite form illustrates a review decision while leaving the study open. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "autonomous-replication-proliferation-and-containment.prose.b48fb6e3bab9",
+      "retired_source": "chapters/autonomous-replication-proliferation-and-containment.qmd:43",
+      "retired_sentence": "Ordinary deployment, elastic scaling, migration, backup, reproduction, and uncontrolled proliferation require different authority.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Semantically reviewed as a prose explanation or refinement of `autonomous-replication-proliferation-and-containment.problem.001` within the chapter's declared scope; it creates no separate support-bearing atom.",
+        "target_atom_id": "autonomous-replication-proliferation-and-containment.problem.001"
+      },
+      "retirement_reason": "The finite form illustrates a review decision while leaving the study open. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "autonomous-replication-proliferation-and-containment.prose.ba1e1b0f88ea",
+      "retired_source": "chapters/autonomous-replication-proliferation-and-containment.qmd:43",
+      "retired_sentence": "No child inherits broader authority merely because its parent could create it, and providers cannot silently complete missing steps.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Semantically reviewed as a prose explanation or refinement of `autonomous-replication-proliferation-and-containment.problem.001` within the chapter's declared scope; it creates no separate support-bearing atom.",
+        "target_atom_id": "autonomous-replication-proliferation-and-containment.problem.001"
+      },
+      "retirement_reason": "The finite form illustrates a review decision while leaving the study open. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "autonomous-replication-proliferation-and-containment.prose.5269426f2a88",
+      "retired_sentence": "and closure requires census, revocation, resource reclamation, persistence",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Semantically reviewed after the W3 depth repair as a chapter-specific refinement of `autonomous-replication-proliferation-and-containment.core`; it creates no separate support-bearing atom.",
+        "target_atom_id": "autonomous-replication-proliferation-and-containment.core"
+      },
+      "retirement_reason": "The example keeps the known inventory separate from a completeness claim.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/autonomous-replication-proliferation-and-containment.qmd:483",
+      "replacement_candidate_ids": [
+        "autonomous-replication-proliferation-and-containment.prose.d008d64ac509"
+      ]
+    },
+    {
+      "retired_candidate_id": "autonomous-replication-proliferation-and-containment.prose.6272ae90aaf7",
+      "retired_sentence": "identity and credentials, transfer or reconstruct artifacts, provision and",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Semantically reviewed after the W3 depth repair as a chapter-specific refinement of `autonomous-replication-proliferation-and-containment.core`; it creates no separate support-bearing atom.",
+        "target_atom_id": "autonomous-replication-proliferation-and-containment.core"
+      },
+      "retirement_reason": "The example keeps the known inventory separate from a completeness claim.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/autonomous-replication-proliferation-and-containment.qmd:476",
+      "replacement_candidate_ids": [
+        "autonomous-replication-proliferation-and-containment.prose.d008d64ac509"
+      ]
     }
   ]
 }

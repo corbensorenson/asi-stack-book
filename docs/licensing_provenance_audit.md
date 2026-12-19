@@ -1,6 +1,6 @@
 # Licensing Provenance and File-Routing Audit
 
-Last updated: 2026-10-02
+Last updated: 2026-12-14
 
 This provenance inventory supplies the technical file classification used by
 the separately decided delayed-opening policy. It began on July 10 before the
@@ -11,9 +11,11 @@ inventory itself grants no rights and does not establish ownership.
 ## Scope and method
 
 `scripts/build_licensing_provenance_inventory.py` enumerates the exact
-`v2.3.0` tree with `git ls-tree -r --name-only -z v2.3.0` when the tag is
-available. Its pre-tag fallback enumerates tracked files and untracked,
-non-ignored candidates with `git ls-files --cached --others --exclude-standard -z`.
+`v2.3.0` tree. The December 14 check compares the local tag with the
+[source revision](../release_records/2026-07-13-v2.3.0-qcsa-e2766116.json)
+and runs `git ls-tree -r --name-only -z` on that revision. A missing or
+moved tag stops the check. The earlier pre-tag fallback to local candidate
+files applied while preparing the inventory.
 The retained inventory covers 4,144 tagged paths, not today's uncommitted
 working tree. Ordered declarative
 rules in `licensing/provenance_policy.json` assign every path an artifact class,

@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import itertools
 import json
 from pathlib import Path
+import re
+import subprocess
 import sys
 from typing import Any
 
@@ -310,11 +313,11 @@ def route_total(route: dict[str, Any]) -> int | None:
     values = []
     for key in COST_CLASSES:
         value = costs.get(key)
-        if not isinstance(value, int) or value < 0:
+        if type(value) is not int or value < 0:
             return None
         values.append(value)
     declared = costs.get("total")
-    if not isinstance(declared, int) or declared < 0:
+    if type(declared) is not int or declared < 0:
         return None
     if sum(values) != declared:
         return None
@@ -428,75 +431,126 @@ def trace_errors(trace: dict[str, Any]) -> list[str]:
     return errors
 
 
-def build_result(valid_count: int, invalid_count: int) -> dict[str, Any]:
-    payload = json.dumps(TRACES, sort_keys=True, separators=(",", ":")).encode("utf-8")
+# Some historical controls also omit a fallback. Verify the intended refusal
+# even when an unrelated field would independently invalidate the trace.
+REJECTIONS = {
+    "invalid_selects_over_lower_quality_route": "lower-cost eligible route",
+    "invalid_hidden_cost_audit_missing": "hidden_cost_audit must name",
+    "invalid_residual_erased": "must record residuals",
+    "invalid_compression_utility_overclaim": "must preserve utility",
+    "invalid_authority_bypass": "must be authorized",
+    "invalid_missing_negative_controls": "negative_controls must not be empty",
+}
+FLAGS = ("authorized", "quality_passed", "utility_preserved", "open_obligations", "residual_recorded")
+ARCHIVE_SHA256 = "210ad786458d262f3db0825d30475ae524fa6872eda8ee1aa9a13f512bcfd0b0"
+
+
+def lean_row(index: int, route: dict[str, Any]) -> str:
+    """Encode only the seven Nat costs and five Bool flags in RouteCandidate order."""
+    if route_total(route) is None or any(type(route.get(k)) is not bool for k in FLAGS):
+        raise ValueError(f"Cannot represent candidate {index} in Lean")
+    costs = ", ".join(str(route["costs"][key]) for key in COST_CLASSES)
+    flags = ", ".join(str(route[key]).lower() for key in FLAGS)
+    return f"⟨{index}, ⟨{costs}⟩, {flags}⟩"
+
+
+def lean_selections(model: bytes, cases: list[list[dict[str, Any]]]) -> list[tuple[int, int]]:
+    # Supply the exact source whose hash we report. No imported build cache.
+    commands = ["open AsiStackProofs.Efficiency"]
+    for case in cases:
+        rows = ", ".join(lean_row(i, r) for i, r in enumerate(case, 1))
+        commands.append(f"#eval ((SelectMinimumEligible [{rows}]).map fun r => "
+                        "(r.routeId, r.cost.total)).getD (0, 0)")
+    completed = subprocess.run(
+        ["lake", "env", "lean", "--stdin"], cwd=ROOT / "lean",
+        input=model.decode() + "\n" + "\n".join(commands) + "\n",
+        text=True, capture_output=True, timeout=90,
+    )
+    lines = completed.stdout.splitlines()
+    pairs = [re.fullmatch(r"\((\d+), (\d+)\)", line) for line in lines]
+    if completed.returncode or len(lines) != len(cases) or not all(pairs):
+        raise ValueError(f"Lean replay failed. {completed.stderr} {completed.stdout}")
+    return [(int(m[1]), int(m[2])) for m in pairs if m]
+
+
+def replay() -> dict[str, Any]:
+    original = RESULT_PATH.read_bytes()
+    if hashlib.sha256(original).hexdigest() != ARCHIVE_SHA256:
+        raise ValueError("July result changed")
+    july = json.loads(original)
+    payload = json.dumps(TRACES, sort_keys=True, separators=(",", ":")).encode()
+    fingerprint = hashlib.sha256(payload).hexdigest()
+    if fingerprint != july["fixture_fingerprint_sha256"]:
+        raise ValueError("Current traces differ from July inputs")
+    cases = {}
+    refusals = {}
+    for trace in TRACES:
+        key = trace["trace_id"]
+        errors = trace_errors(trace)
+        if trace["expect_valid"]:
+            if errors:
+                raise ValueError(errors)
+        elif not any(REJECTIONS[key] in error for error in errors):
+            raise ValueError(f"{key} failed to reject the intended error")
+        else:
+            refusals[key] = REJECTIONS[key]
+        cases[key] = trace["candidates"]
+    if refusals != REJECTIONS or len(cases) != len(TRACES):
+        raise ValueError("Missing or duplicate trace")
+    row_count = sum(len(rows) for rows in cases.values())
+    valid = [t for t in TRACES if t["expect_valid"]]
+    # Test each gate in isolation and in combination, including the empty set.
+    example = valid[0]["candidates"][1]
+    for flags in itertools.product((False, True), repeat=len(FLAGS)):
+        cases[f"flags-{flags}"] = [dict(example, **dict(zip(FLAGS, flags)))]
+    cases["empty"] = []
+    cases["tie"] = [example, dict(example, route_id="route://equal-cost")]
+    model = LEAN_MODEL.read_bytes()
+    decisions = lean_selections(model, list(cases.values()))
+    observed = {}
+    for (name, rows), result in zip(cases.items(), decisions, strict=True):
+        choice = select_minimum_eligible(rows)
+        expected = (rows.index(choice) + 1, route_total(choice)) if choice else (0, 0)
+        if result != expected:
+            raise ValueError(f"{name} disagrees. Lean {result}, Python {expected}")
+        if name == "tie" and result[0] != 2:
+            raise ValueError("Expected the last eligible equal-cost route")
+        if name in {trace["trace_id"] for trace in valid}:
+            observed[name] = {"route": rows[result[0] - 1]["route_id"], "cost": result[1]}
     return {
-        "artifact": "efficiency_route_search_probe",
-        "date": "2026-07-02",
-        "validator": "python3 scripts/validate_efficiency_route_search_probe.py",
-        "fixture_fingerprint_sha256": hashlib.sha256(payload).hexdigest(),
-        "lean_model_sha256": hashlib.sha256(LEAN_MODEL.read_bytes()).hexdigest(),
-        "valid_traces": valid_count,
-        "expected_invalid_controls": invalid_count,
-        "candidate_routes_checked": 14,
-        "selector_agreement_count": valid_count,
-        "transition_coverage": {
-            "minimum_verified_route_selection": True,
-            "cheap_failed_quality_rejection": True,
-            "hidden_residual_rejection": True,
-            "authority_bypass_rejection": True,
-            "compression_utility_rejection": True,
-            "hidden_cost_class_audit": True,
-        },
+        "historical_sha256": ARCHIVE_SHA256,
+        "historical_candidate_rows": july["candidate_routes_checked"],
+        "candidate_rows": row_count,
+        "valid_candidate_rows": sum(len(t["candidates"]) for t in valid),
+        "fixture_fingerprint_sha256": fingerprint,
+        "lean_model_sha256": hashlib.sha256(model).hexdigest(),
+        "selector_agreement_count": len(observed),
+        "valid_selections": observed,
+        "expected_rejections": refusals,
+        "compared_lists_including_controls": len(decisions),
         "support_state_effect": "none",
-        "chapter_core_support_effect": "none",
-        "evidence_transition_created": False,
-        "non_claims": [
-            "does not prove route-search completeness",
-            "does not prove cost-estimate accuracy",
-            "does not prove measured efficiency",
-            "does not prove model quality",
-            "does not prove compression utility",
-            "does not promote the chapter support state",
-        ],
+        "non_claims": july["non_claims"],
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write-result", action="store_true", help="Write the deterministic local result JSON.")
+    parser.add_argument("--write-result", action="store_true",
+                        help="Save the current comparison under build/ and preserve the July result.")
     args = parser.parse_args()
-
-    errors: list[str] = []
-    valid_count = 0
-    invalid_count = 0
-    for trace in TRACES:
-        expect_valid = bool(trace.get("expect_valid"))
-        trace_id = str(trace.get("trace_id", "<missing>"))
-        current_errors = trace_errors(trace)
-        if expect_valid:
-            valid_count += 1
-            errors.extend(current_errors)
-        else:
-            invalid_count += 1
-            if not current_errors:
-                errors.append(f"{trace_id}: expected-invalid control unexpectedly passed.")
-
-    if errors:
-        print("Efficiency route-search probe failed:")
-        for error in errors:
-            print(f" - {error}")
-        sys.exit(1)
-
-    result = build_result(valid_count, invalid_count)
+    try:
+        result = replay()
+    except (OSError, subprocess.TimeoutExpired, ValueError) as error:
+        sys.exit(f"Efficiency route-search probe failed. {error}")
     if args.write_result:
-        RESULT_PATH.parent.mkdir(parents=True, exist_ok=True)
-        RESULT_PATH.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
-    print(
-        "Efficiency route-search probe passed: "
-        f"{valid_count} valid trace(s), {invalid_count} expected-invalid control(s)."
-    )
+        path = ROOT / "build/efficiency-route-search-current.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        print(path)
+    print(f"Efficiency route-search probe passed. {result['selector_agreement_count']} valid traces, "
+          f"{len(result['expected_rejections'])} expected-invalid controls, "
+          f"{result['candidate_rows']} candidate rows including controls "
+          f"(July reported {result['historical_candidate_rows']}).")
 
 
 if __name__ == "__main__":

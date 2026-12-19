@@ -2126,5 +2126,32 @@
         "target": "evidence_passage:concurrent-decode-ceiling"
       }
     ]
+  },
+  {
+    "id": "ambiguous-routing-denominators",
+    "title": "What did 59 correct routes deliver?",
+    "url": "chapters/routing-heads-and-specialist-cores.html#post-v2.1-ambiguous-routing-result",
+    "question": "How could the routing pipeline report zero parse failures and no correct answers?",
+    "summary": "The learned router matched 59/60 targets. Ten abstentions and ten clarifications earned all 20 correct decisions. Fallback earned none. All 240 generations lacked a closing reasoning marker. Zero of 360 scored slots passed. With no completed answers, accuracy conditional on completion is undefined.",
+    "limit": "The saved text leaves the stop reason unknown. One synthetic six-action workload, one model, one seed and an internal scorer cannot establish specialist ability or scaling to ASI.",
+    "measurement": "Measured under stated conditions",
+    "method": "Each request used four generations. Three diversity slots repeated one response on every request. Only empty normalized text triggered a parse failure.",
+    "aliases": [
+      "ambiguous routing",
+      "zero parse failures",
+      "duplicate diversity slots",
+      "routing accuracy",
+      "59/60"
+    ],
+    "links": [
+      {
+        "predicate": "explained_by",
+        "target": "chapter:routing-heads-and-specialist-cores"
+      },
+      {
+        "predicate": "discusses_claim",
+        "target": "claim:routing-heads-and-specialist-cores.core"
+      }
+    ]
   }
 ]

@@ -2,11 +2,11 @@
 
 Chapter ID: `system-boundaries-and-authority`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/system-boundaries-and-authority.qmd) · [Check the review](../../evidence_quality/claim_reviews/system-boundaries-and-authority.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -46,9 +46,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `system-boundaries-and-authority.formal.authority-lifecycle-admission-route` | `formal_target` | `formal` | `semantically_reviewed` | The exact thirty-one-theorem grant-to-effect refinement and independent consumer preserve six authority-decision fixtures, arbitrary-run state invariants, valid traces, batch composition, exact grant binding, and explicit denial, rollback, and revocation routes. |
 | `system-boundaries-and-authority.formal.authority-revocation-trace-surface-bridge` | `formal_target` | `formal` | `semantically_reviewed` | Revoked grant IDs persist through every successful suffix, which excludes approval, dispatch, or effect under the revoked ID; rejected events return no successor, while the independent consumer preserves the five-entry cross-artifact revocation trace and zero support effect. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

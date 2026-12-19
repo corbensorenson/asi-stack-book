@@ -8,16 +8,17 @@ import hashlib
 import json
 import re
 import shutil
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from typing import Any
+
+from review_capture import capture, format_review, review_workspace
 
 from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PDF = ROOT / "build/curated_reader_edition/format_artifacts/pdf/_reader_site/The-ASI-Stack.pdf"
 MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "curated_format_probe_manifest.json"
 DEFAULT_DPI = 72
 NONWHITE_THRESHOLD = 245
@@ -49,12 +50,6 @@ def load_manifest() -> dict[str, Any]:
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
 
-def run(command: list[str]) -> None:
-    completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if completed.returncode:
-        fail([f"command failed ({completed.returncode}): {' '.join(command)}\n{completed.stderr[-2000:]}"])
-
-
 def page_number(path: Path) -> int:
     match = PAGE_RE.search(path.name)
     if not match:
@@ -66,13 +61,17 @@ def render_pdf(pdf_path: Path, output_dir: Path, dpi: int) -> list[Path]:
     if shutil.which("pdftoppm") is None:
         fail(["pdftoppm is required for PDF visual raster audit."])
     prefix = output_dir / "page"
-    run(["pdftoppm", "-png", "-r", str(dpi), str(pdf_path), str(prefix)])
+    capture(ROOT, ["pdftoppm", "-png", "-r", str(dpi), str(pdf_path), str(prefix)],
+            work=output_dir, timeout=300)
     return sorted(output_dir.glob("page-*.png"), key=page_number)
 
 
 def inspect_page(path: Path) -> dict[str, Any]:
     page = page_number(path)
-    image = Image.open(path).convert("L")
+    with Image.open(path) as source:
+        if source.size != (612, 792):
+            fail([f"unexpected PDF raster dimensions: {source.size}"])
+        image = source.convert("L")
     mask = image.point(lambda value: 255 if value < NONWHITE_THRESHOLD else 0, mode="L")
     bbox = mask.getbbox()
     nonwhite_pixels = sum(1 for value in mask.getdata() if value)
@@ -112,12 +111,14 @@ def observe(dpi: int) -> dict[str, Any]:
     source_artifact = pdf_audit.get("source_artifact")
     if not isinstance(source_artifact, str) or not source_artifact:
         fail(["pdf_layout_audit.source_artifact must be present before visual raster audit."])
-    pdf_path = ROOT / source_artifact
+    if source_artifact != rel(PDF):
+        fail(["Unexpected PDF source location."])
+    pdf_path = PDF
     if not pdf_path.exists():
         fail([f"Missing PDF artifact: {source_artifact}"])
 
-    with tempfile.TemporaryDirectory(prefix="asi-curated-pdf-raster-") as temp_dir:
-        page_paths = render_pdf(pdf_path, Path(temp_dir), dpi)
+    with review_workspace(ROOT) as temp_dir:
+        page_paths = render_pdf(pdf_path, temp_dir, dpi)
         pages = [inspect_page(path) for path in page_paths]
 
     if not pages:
@@ -164,51 +165,13 @@ def observe(dpi: int) -> dict[str, Any]:
     }
 
 
-def validate_observed(observed: dict[str, Any]) -> list[str]:
-    errors: list[str] = []
-    expected_exact = {
-        "raster_dpi": DEFAULT_DPI,
-        "nonwhite_threshold": NONWHITE_THRESHOLD,
-        "edge_margin_px": EDGE_MARGIN_PX,
-        "low_ink_threshold": LOW_INK_THRESHOLD,
-        "pages_rendered": 511,
-        "page_width_pixels": [612],
-        "page_height_pixels": [792],
-        "blank_pages": 0,
-        "low_ink_pages": 1,
-        "near_edge_content_pages": 0,
-        "min_nonwhite_pixels": 672,
-        "max_nonwhite_pixels": 143124,
-        "min_left_margin_px": 82,
-        "min_top_margin_px": 71,
-        "min_right_margin_px": 15,
-        "min_bottom_margin_px": 92,
-        "sample_low_ink_pages": [24],
-        "sample_near_edge_pages": [],
-    }
-    for key, expected in expected_exact.items():
-        if observed.get(key) != expected:
-            errors.append(f"PDF raster audit expected {key}={expected!r}, found {observed.get(key)!r}.")
-    return errors
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-manifest", action="store_true", help="write observed PDF raster audit into the curated format probe manifest")
     args = parser.parse_args()
 
-    manifest = load_manifest()
-    observed = observe(DEFAULT_DPI)
-    if args.write_manifest:
-        manifest["pdf_visual_raster_audit"] = observed
-        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    else:
-        errors = validate_observed(observed)
-        if errors:
-            fail(errors)
-        recorded = manifest.get("pdf_visual_raster_audit")
-        if recorded != observed:
-            fail(["curated_format_probe_manifest.json pdf_visual_raster_audit is stale; run `python3 scripts/audit_curated_reader_pdf_visual_raster.py --write-manifest`."])
+    observed = format_review(ROOT, MANIFEST, PDF, "pdf_visual_raster_audit",
+                             write=args.write_manifest, observe=lambda: observe(DEFAULT_DPI))
 
     print(
         "Curated reader PDF visual raster audit passed: "
@@ -219,4 +182,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        raise SystemExit(str(error)) from error

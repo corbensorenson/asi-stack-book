@@ -3,13 +3,14 @@
 
 from __future__ import annotations
 
+import argparse
 import copy
 import hashlib
 import json
 from pathlib import Path
 import shutil
 
-from audit_post_v2_3_reader_pdf_artifact import observe
+from audit_post_v2_3_reader_pdf_artifact import DEFAULT_PDF, observe
 from build_canonical_public_status import validate_against_schema
 
 
@@ -37,11 +38,16 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def snapshot() -> dict:
+def snapshot(*, saved_only: bool = False) -> dict:
     disposition = load(DISPOSITION)
     artifact = ROOT / disposition["artifact"]["path"]
+    if artifact != DEFAULT_PDF or artifact.is_symlink() or not artifact.is_file():
+        raise SystemExit("Unexpected frozen artifact path")
+    digest = sha256(artifact)
+    if digest != disposition["artifact"]["sha256"] or artifact.stat().st_size != disposition["artifact"]["bytes"]:
+        raise SystemExit("Frozen artifact identity mismatch before replay")
     poppler_commands = ("pdffonts", "pdftotext", "pdftoppm")
-    replay_available = all(shutil.which(command) for command in poppler_commands)
+    replay_available = not saved_only and all(shutil.which(command) for command in poppler_commands)
     return {
         "disposition": disposition,
         "schema": load(SCHEMA),
@@ -54,7 +60,7 @@ def snapshot() -> dict:
         "reproducibility": load(REPRODUCIBILITY),
         "roadmap": ROADMAP.read_text(encoding="utf-8"),
         "artifact_path": artifact,
-        "artifact_sha256": sha256(artifact),
+        "artifact_sha256": digest,
         "artifact_bytes": artifact.stat().st_size,
         "profile_sha256": sha256(PROFILE),
         "renderer_sha256": sha256(RENDERER),
@@ -197,7 +203,9 @@ def semantic_errors(data: dict) -> list[str]:
 
 
 def main() -> None:
-    data = snapshot()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--saved-only", action="store_true", help="check saved evidence without processing pages")
+    data = snapshot(saved_only=parser.parse_args().saved_only)
     errors = semantic_errors(data)
     if errors:
         raise SystemExit("PDF disposition validation failed:\n - " + "\n - ".join(errors))

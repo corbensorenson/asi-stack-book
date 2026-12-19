@@ -2,11 +2,11 @@
 
 Chapter ID: `executable-specifications-and-lean-proof-envelope`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/executable-specifications-and-lean-proof-envelope.qmd) · [Check the review](../../evidence_quality/claim_reviews/executable-specifications-and-lean-proof-envelope.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -84,9 +84,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `executable-specifications-and-lean-proof-envelope.formal.proofs-envelope-operational-invariant` | `formal_target` | `formal` | `semantically_reviewed` | An exact formal-artifact authority lease preserves target, proposition, verifier, consumer, implementation, environment, expiry, support, and effect custody over arbitrary runs; artifact versions increase only on explicit change; a ten-event witness invalidates, re-verifies, rebinds, reissues, and revokes. |
 | `executable-specifications-and-lean-proof-envelope.formal.proofs-envelope-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | Lease issuance rejects mismatched identity, missing artifact, adequacy, consumer, limitation, or non-claim boundaries, expiry, support promotion, or external-effect authority; rejected events are noninterfering, revoked states absorb suffixes, thin summaries cannot recover boundary-sensitive issue decisions, and complete transport preserves steps. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Build concept-linked claim atoms for Round 22's coarse-atom chapters."""
+"""Compare the retained Round 22 decomposition with the current editorial review."""
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import importlib.util
 import json
 import re
@@ -78,7 +80,7 @@ def build() -> dict[str, Any]:
         path = ROOT / chapter["file"]
         text = canonical_chapter_text(path)
         specs = module.CONCEPT_SPECS.get(chapter_id, [])
-        semantic_review = module.SEMANTIC_REVIEWS.get(chapter_id)
+        semantic_review = module.section_review(chapter_id)
         if len(specs) != 8:
             raise ValueError(f"{chapter_id}: expected eight reviewed concepts, found {len(specs)}")
         if not semantic_review or semantic_review["reviewed_sha256"] != module.sha256(path):
@@ -202,13 +204,34 @@ def build() -> dict[str, Any]:
     }
 
 
+PACKET_COMMIT = "698448da7f0c8f9d1748c41508648e02b118e8b8"
+PACKET_DIGEST = "a57c7394350f3b0f4a2a695ee614716c0cf0c21acdc14d6d5f46d11c04805f6d"
+
+
 def main() -> None:
-    packet = build()
-    OUTPUT.write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(
-        f"Wrote {OUTPUT.relative_to(ROOT)}: {packet['chapter_count']} chapters, "
-        f"{packet['atom_count']} concept-linked atoms."
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Check the current projection (the default)")
+    mode.add_argument("--compare-retained", action="store_true", help="Verify and locate original chapters in Git")
+    args = parser.parse_args()
+    if not OUTPUT.is_file() or OUTPUT.is_symlink():
+        parser.error("missing or linked review packet. Recover the retained original before checking.")
+    retained = OUTPUT.read_bytes()
+    try:
+        candidate = build()
+        if args.compare_retained:
+            from retained_chapter_reviews import compare_chapters
+            report = compare_chapters(retained, candidate, packet_path=OUTPUT.relative_to(ROOT).as_posix(),
+                                      packet_digest=PACKET_DIGEST, packet_commit=PACKET_COMMIT)
+            print(json.dumps(report, indent=2))
+    except (OSError, KeyError, ValueError) as error:
+        parser.error(str(error))
+    proposed = (json.dumps(candidate, indent=2, ensure_ascii=False) + "\n").encode()
+    if hashlib.sha256(retained).hexdigest() != PACKET_DIGEST or retained != proposed:
+        raise SystemExit("Round 22 review is stale or changed. Preserve the original and use --compare-retained "
+                         "to prepare a separate review of changed claims.")
+    if not args.compare_retained:
+        print("Round 22 concept-linked claim-atom addendum is current.")
 
 
 if __name__ == "__main__":

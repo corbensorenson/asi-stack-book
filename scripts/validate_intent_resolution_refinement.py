@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Consume the reachable intent-resolution model against bounded local evidence."""
 from __future__ import annotations
-import argparse, copy, hashlib, json, re, subprocess
+import argparse, copy, hashlib, json, re
 from pathlib import Path
 from typing import Any
 import jsonschema
+
+from lean_module_check import check_module
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/"lean/AsiStackProofs/IntentResolutionRefinement.lean"
@@ -22,8 +24,10 @@ def validate_formal_surface():
  source=LEAN.read_text(encoding="utf-8");names=set(re.findall(r"(?m)^theorem\s+([A-Za-z][A-Za-z0-9_]*)",source))
  required=LOWERING_THEOREMS|ROUTE_BRIDGE_THEOREMS
  if len(names)!=36 or not required.issubset(names):raise AssertionError(f"Lean surface drifted: count={len(names)} missing={sorted(required-names)}")
- completed=subprocess.run(["lake","env","lean","AsiStackProofs/IntentResolutionRefinement.lean"],cwd=ROOT/"lean",capture_output=True,text=True)
- if completed.returncode:raise AssertionError(completed.stdout+completed.stderr)
+ failure = check_module(ROOT, "AsiStackProofs/IntentResolutionRefinement.lean",
+                        imports=("AsiStackProofs/IntentContracts.lean",))
+ if failure:
+  raise AssertionError(failure)
  return len(names)
 def intent_meaning():return {"desiredOutcome":1,"allowedMeans":2,"forbiddenMeans":3,"authorityBasis":4,"authorityCeiling":5,"affectedParties":6,"privacyBoundary":7,"acceptanceEvidence":8,"stopConditions":9,"permittedConsumers":10}
 def thin_lower(x):return {k:x[k] for k in ("desiredOutcome","allowedMeans","authorityCeiling","stopConditions")}

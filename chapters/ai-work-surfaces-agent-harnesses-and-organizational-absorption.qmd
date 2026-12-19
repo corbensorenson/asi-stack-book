@@ -4,7 +4,7 @@ chapter_id: "ai-work-surfaces-agent-harnesses-and-organizational-absorption"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "integrated argument chapter"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_github_copilot_work_surfaces_2026"
   - "ext_augment_code_agent_2026"
@@ -23,6 +23,10 @@ open_evidence_gaps:
   - "No role-, team-, organization-, or inter-organization transition has been implemented or evaluated."
   - "The future pathways are design branches and stress cases, not forecasts."
 ---
+
+**Who owns the finished change?** In an editor, a model suggests one line and you accept it. A different service takes an issue, uses the same model to change several files, runs tests and prepares a release. Does the same click settle both jobs?
+
+The [two workflows](#worked-absorption-from-code-suggestion-to-repository-steward) assign different work to the service. Accepting the proposed line tells us little about who checked the combined result or may release it.
 
 ## Chapter status
 
@@ -52,26 +56,11 @@ every role will or should be automated.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The model-centric baseline treats the same weights as the same product. The absorption transition audits the expanded harness and unit of work.
+**Concrete lens.** Hold the model fixed while following a request to rename a field used in several files.
 
-AI moved from a browser answer box into autocomplete, editor sidebars, coding
-agents, and persistent runtimes. Each step did more than change the interface:
-it transferred context, state, tools, execution, and review from the person to
-the system. Codex, Claude Code, OpenCode, Oh My Pi, GitHub Copilot, and Augment
-make this transfer visible in software work. Hermes Agent, OpenClaw, and
-elizaOS show how the same design space widens beyond one editor or request.
+In the editor, find the person who searches for other uses and decides whether the change is complete. In the second workflow the service may perform the search itself. Who checks that the list includes the migration script, and who handles a failed test?
 
-The next step is not necessarily a single march toward autonomy. Systems may
-become personal agents, project stewards, typed organizational roles,
-specialist teams, scientific loops, market participants, or federated hives.
-Several forms may coexist. The governing question is therefore not how
-autonomous an agent appears, but what moved when its work surface widened.
-
-Every expansion should become a versioned transition. A larger work
-surface is justified only when capability, authority, evidence, human control,
-accountability, recovery, and unresolved residuals move together. The goal is
-not maximum autonomy. It is the largest unit of work the system can accept
-without losing rights, responsibility, or the ability to recover.
+An ordinary issue tracker may already name the author, reviewer and person responsible for release. Use it to follow one omission through repair. Add a more detailed record only where the tracker loses a consequential decision or leaves someone unable to intervene.
 :::
 
 [Replay an interruption before an action commits](../appendices/conversational-intelligence.qmd#spoken-turn-interruption).
@@ -238,7 +227,10 @@ support, or release result.
 ## Mechanism
 
 ```{mermaid}
+%%| fig-cap: "Illustrative levels of delegation. Permission to revise a paragraph once leaves the question of maintaining the document next year unsettled."
 flowchart LR
+  accTitle: Which responsibilities change as a task grows
+  accDescr: Read the solid chain as increasing scope from an answer through a task, project, role and team to organizations working together. Dotted links mark separate decisions to admit or reject each larger responsibility using evidence, rights, authority and recovery arrangements.
     A["Answer"] --> B["Suggestion"]
     B --> C["Bounded task"]
     C --> D["Persistent project"]
@@ -648,36 +640,27 @@ move toward it in practice.
 
 ### Manifest source assignment reconciliation
 
-These rows keep From Chat to Organizations: AI Work Surfaces and Agent Harnesses's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_full_duplex_bench_2025` | Passage-reviewed comparator: Full-Duplex-Bench. Evaluate interruption, pause handling, turn-taking and backchannels in spoken dialogue. | The benchmark covers speech behavior. Timing an external tool effect requires an additional observation. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_full_duplex_bench_2025` | **External comparator** · Full-Duplex-Bench. Evaluate interruption, pause handling, turn-taking and backchannels in spoken dialogue. | The benchmark covers speech behavior. Timing an external tool effect requires an additional observation. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-AI work surfaces are expanding from answers toward artifacts, tasks, projects,
-roles, teams, organizations, and networks. The important variable is not the
-interface or the autonomy label. It is the set of abstractions the system has
-absorbed and the custody it now holds.
+Start with two uses of the same coding model.
+In the editor, a person accepts each proposed change to an open file.
+In the [repository example](#worked-absorption-from-code-suggestion-to-repository-steward), the service can choose work from an issue, change several files, run tests and prepare material for release.
+The model can stay exactly the same while the decisions left to the person change.
 
-Each expansion should be admitted as a versioned transition. The transition
-must state what context, persistence, tools, authority, effects, verification,
-human control, accountability, and residuals moved; it must preserve identity,
-evidence, rollback, and exit; and it must refuse to infer role or organizational
-fitness from local task success. This discipline lets the field continue
-building ambitious harnesses and freestanding agents without treating feature
-growth as evidence that the next social or organizational boundary is already
-solved.
-
-It also keeps narrower, human-led surfaces available when they preserve better
-judgment, control, dignity, or resilience.
+Follow one edit from the original request to the files a reviewer sees.
+At which point can the reviewer still stop the change?
+Who checks files outside the original request and who gets called if a later test fails?
+Keep the editor workflow available for comparison.
+The example identifies extra responsibilities.
+It supplies no evidence that handing them to a service improves the work or reduces the time people spend checking it.
 
 ## Handoff
 
-The work-surface contract explains how increasingly large units of work enter
-AI custody. **Human-AI Organizations, Delegation, and Accountability** takes
-over when that custody becomes a recurring role: who may delegate, who can
-intervene, who bears consequences, and how appeal, remedy, succession, and
-dissolution remain real.
+Name the person who accepted the proposed edit and the person who reviewed the finished change. If the service will take the next issue on its own, who can delegate that job, interrupt it or hear an appeal? Preserve the distinction between preparing a release and approving it. Follow the change in responsibility in [Human-AI Organizations, Delegation, and Accountability](human-ai-organizations-delegation-and-accountability.qmd).

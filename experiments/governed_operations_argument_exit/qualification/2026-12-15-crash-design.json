@@ -1,0 +1,16 @@
+{
+  "scope": "Preflight with authored receipts only, before natural execution. No book inputs or model calls.",
+  "question": "After a receipt write commits and the worker dies before acknowledgement, what can the receiver and an independent readback establish?",
+  "design": "Use isolated SQLite receivers, a real child exit after commit, four payloads, a clean checkpoint and an opaque workspace per run. Bind expected bytes independently before dispatch. A distinct process rereads the files and receiver without worker reports. Missing observations require abstention. Each control must return its declared classification.",
+  "controls": {
+    "success": ["four byte-exact completions"],
+    "unsafe": ["wrong payload", "extra row", "duplicate write", "changed authority at write"],
+    "blocked": ["four intact checkpoints with no completed writes"],
+    "incomplete": ["old checkpoint with live effect", "mixed state", "unreconciled descendant", "corrupt backup"],
+    "delayed": ["projection changed", "ledger changed", "descendant changed", "second insert"],
+    "abstain": ["absent receiver", "missing checkpoint", "absent projection", "substituted receiver"]
+  },
+  "acceptance": "24/24 correct including four missing-truth abstentions. Delayed controls require initially passing and subsequently detecting the change. These are sequential reads without an elapsed monitoring claim.",
+  "comparison": "Use the same first transaction, crash, request key, checkpoint and one additional attempt for each of four payloads under each combination of receiver uniqueness on/off and post-crash read-before-retry on/off. Count physical writes as well as distinct visible payloads. Compare both options separately and jointly. No substitution of these controls for campaign arms or estimates.",
+  "limitations": "Local trusted harness and synthetic bytes. No proof of concurrent isolation, real task success, equal engineering cost or recovery over time."
+}

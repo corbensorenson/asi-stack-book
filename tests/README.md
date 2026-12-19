@@ -236,3 +236,52 @@ SortedContainers are exact pins. Missing dependencies fail collection. The
 existing shared CI action is configured to exercise the suite in each tier. Local Hypothesis
 caches are ignored; fixed regressions remain canonical source. A passing test
 suite does not bypass expired action/installer review gates.
+
+### Local reference service and the proof consumer
+
+For the calculation suite use the [saved-data environment](../docs/reader_manuscript_review.md#reproduce-the-pilot-calculations).
+For the [restart comparison](../docs/reader_manuscript_review.md#can-the-model-take-the-same-next-step),
+run the first command below with Python 3.12 at the checkout root. It
+uses only the standard library and does not start the network service.
+
+Compare the [99 changes to one replay](../docs/reader_manuscript_review.md#could-the-right-answer-come-from-the-wrong-run)
+with the [proof examples](../docs/proof_adequacy_review.md#does-the-observer-identify-the-object).
+The Lean file and three Python proof tests have separate commands there.
+
+The [handoff comparison](../docs/proof_adequacy_review.md#can-two-correct-handlers-close-the-same-case-twice)
+runs separately with the book environment and pinned Lean. It uses
+local generated events and the 16 saved cases. Run it from the root
+with `python3 -B -m unittest discover -s tests -p ledger_handoff.py -v`.
+Allow memory for the 119,376 steps and their encoded results.
+
+The [two review desks](../docs/reader_manuscript_review.md#which-review-decision-wins-a-race)
+exercise competing workers, a disconnected desk and an unavailable
+evaluator in temporary SQLite files. The service suite includes these
+ten tests. They use a POSIX pipe. The corresponding Lean examples run
+separately with `(cd lean && lake env lean ../tests/review_order.lean)`.
+
+The second command includes those four tests in the 37-test service
+suite. Use the Python environment from the [wider example check](../docs/reader_manuscript_review.md#check-the-wider-set-of-examples).
+The proof consumer imports `jsonschema` from the pinned publication
+profile. Run the command with that environment’s Python interpreter. It adds the [receiver checks](../docs/reader_manuscript_review.md#which-receiver-got-the-prediction)
+and needs the original [resource receipt](../experiments/reference_trace/replay_results/2026-07-02-resource-flagship.json),
+loopback access, local Git history for revision `5ae6da1ef` and the P5
+source revision on local `main`. Select it explicitly. A source archive
+alone cannot establish that history.
+
+```sh
+python3 -B -m unittest -v tests.service_trace_continuation
+python3 -B -W error::ResourceWarning -m unittest discover -s tests -p 'service_trace*.py' -v
+```
+
+The [withdrawal exercise](../docs/reader_manuscript_review.md#what-survives-a-withdrawal)
+and [coverage calculation](../docs/reader_manuscript_review.md#how-much-useful-work-was-held)
+use the original receiver code and a separate frozen result. The
+five tests in `service_trace_recovery.py` include a deliberate duplicate
+countereffect at a receiver without retry protection.
+
+The [walkthrough](../docs/reader_manuscript_review.md#when-can-a-delivery-be-closed)
+explains why a passing test here leaves a delivery open in the formal
+consumer. These tests use temporary local state and preserve the July
+receipts. The historical digest check and the live comparison have
+different inputs.

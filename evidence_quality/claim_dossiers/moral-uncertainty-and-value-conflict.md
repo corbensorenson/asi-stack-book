@@ -2,11 +2,11 @@
 
 Chapter ID: `moral-uncertainty-and-value-conflict`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/moral-uncertainty-and-value-conflict.qmd) · [Check the review](../../evidence_quality/claim_reviews/moral-uncertainty-and-value-conflict.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -70,9 +70,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `moral-uncertainty-and-value-conflict.formal.governance-rights-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | The modeled exercise rejects incomplete rights, self or captured review, missing audit/redaction/appeal/portability/fork/replacement records, rights or destination substitution, premature closure, authority widening, legal-validation/action-authority/support requests, and every post-closure event without changing support state. |
 | `moral-uncertainty-and-value-conflict.formal.governance-rights-theseus-receipt-suite-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | A sanitized Project Theseus governance-rights receipt-suite import records fixture, predicate, record-count, public-safety, and non-promotion boundaries while rejecting chapter-core and legal-rights overclaims. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

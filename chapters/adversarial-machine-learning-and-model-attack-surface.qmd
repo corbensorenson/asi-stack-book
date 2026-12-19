@@ -4,7 +4,7 @@ chapter_id: "adversarial-machine-learning-and-model-attack-surface"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "deterministic_capability_compilation"
   - "ext_nist_adversarial_ml_2024"
@@ -20,6 +20,15 @@ open_evidence_gaps:
   - "The minimum implementation and natural evaluation described below remain to be executed unless Appendix E records them separately."
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
+
+**Would a single success rate help you choose a model?** Three reports
+describe a success. Before combining them, write down what the researchers
+counted in each one and who got to decide whether it counted.
+
+Read the [three reports side by side](#worked-threat-ledger-comparison-three-successes-that-mean-different-things). Keep their results
+separate. A demonstration that an outcome was possible answers a different
+question from an estimate of how often that outcome would occur in
+ordinary use.
 
 ## Chapter status
 
@@ -43,13 +52,19 @@ This chapter owns the model-specific attack surface and the evidence needed to q
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline labels any red-team finding as model insecurity, or any failed attack as robustness. The chapter keeps the exact objective, access, budget, effect, utility cost, recovery, and residual instead.
+**Concrete lens.** Imagine a summary that says “three studies, three
+successes.” What would the denominator be for the decision you face?
 
-Traditional security asks whether an adversary can cross a system boundary. Adversarial machine learning also asks whether the learned decision boundary can be turned against us. A sticker, poisoned example, hidden trigger, chosen query sequence, or adaptive conversation may change behavior without exploiting a conventional software bug. Attacks must therefore be followed through the learning lifecycle.
+Suppose one team published a single striking example and another counted
+every case in a fixed sample. The first report might change your view of
+what is possible. Only the second gives you a fraction for its sample.
+Even that fraction may change if the people using your model face a
+different set of problems from the people in the study.
 
-The surface is organized by attacker capability, access, objective, insertion point, persistence, observability, and affected assets. Evasion differs from poisoning, extraction from inversion, prompt injection from tool compromise, and transient manipulation from durable backdoors. An attack packet binds a concrete threat model to provenance, test coverage, detection authority, containment, recovery, and residual uncertainty.
-
-Defenders inventory assets and boundaries, specify credible adversaries, test known and adaptive attacks, preserve attempts and false alarms, quarantine compromised paths, rebuild affected state, and verify recovery independently. Compositional attacks can cross memory, agents, tools, and supply chains while each subsystem appears valid alone. Robustness remains a bounded, continuously tested system property, never a permanent certificate earned by defeating yesterday’s attack set.
+Try an ordinary comparison table with columns for the question, the
+population, the unit counted and the missing observations. Keep separate
+rows wherever those columns differ. A common reporting form alone cannot
+make the results of these studies comparable.
 :::
 
 ## Problem
@@ -71,7 +86,10 @@ Generic access control, one robustness score, static red teaming, accuracy on cl
 The strongest alternative is a composition of supply-chain controls, benchmark ratchets, runtime monitoring, privacy testing, and capability thresholds. That composition should replace the dedicated model-security owner if it can preserve adaptive attacker state, attack-objective distinctions, defense side effects, disclosure constraints, and recovery evidence without losing a single security decision.
 
 ```{mermaid}
+%%| fig-cap: "Proposed evidence record. A result for one revision leaves the next revision unevaluated. Keep the version attached when quoting the finding."
 flowchart LR
+  accTitle: Which version a review finding covers
+  accDescr: Bind a finding to a specific checkpoint and the scope of its evaluation. Review the evidence, remaining uncertainty and cost to ordinary users together. The resulting decision carries forward limits on disclosure, recovery and use in other settings.
   M["Pinned model, data, and serving identity"] --> T["Threat contract: attacker, surface, objective, budget"]
   T --> A["Attack generation, adaptation, and transfer"]
   A --> O["Observed effect, detection, and utility damage"]
@@ -115,6 +133,21 @@ by a benchmark average or a failed attack.
 **Closure.** Feed successful or unresolved attacks into custody, privacy, supply-chain, readiness, rollback, and incident systems without duplicating their authority.
 
 ### Worked threat-ledger comparison: three successes that mean different things
+
+**What belongs in the denominator?** The [NIST taxonomy](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf#page=4)
+organizes terms from a literature survey.
+Counting its categories cannot tell us how often people experience a problem.
+The
+[constructed examples in Hubinger and colleagues](https://arxiv.org/abs/2401.05566v3)
+can challenge a universal assurance while leaving prevalence
+open.
+
+Check the population before combining studies. [Carlini and
+colleagues](https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting) report a privacy concern involving GPT-2
+and text from the public internet. [Wang and colleagues](https://openaccess.thecvf.com/content/WACV2022/papers/Wang_Adversarial_Robustness_of_Deep_Sensor_Fusion_Models_WACV_2022_paper.pdf#page=1)
+study a two-dimensional object detection task in driving.
+A catalog can index both. Neither supplies the number of users
+affected by a different product.
 
 Three source-reported attacks make the ledger distinction concrete. They are
 not results from one shared benchmark, and this book does not average them into
@@ -473,30 +506,30 @@ remain independently reviewable.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Adversarial Machine Learning and the Model Attack Surface's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_reluplex_2017` | Passage-reviewed comparator: Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks. Supplies an early neural-network verification comparator for exact property checking over a bounded network and input region. | A bounded verifier result is architecture-, property-, implementation-, and region-specific and does not establish empirical robustness or secure deployment. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_raised_prompt_injection_2026` | Passage-reviewed comparator: RAISED: Self-Distillation for Robustness to Prompt Injection in LLM Agents. Clean-context teacher distributions supervise both clean and injected tool histories. Useful for explaining why authorized guidance from tools should remain usable while injected instructions lose influence. | Self-distillation preserves the clean teacher’s mistakes too. Security, benign task completion and general utility need separate measurements; this is no general alignment or arbitrary-adaptive-attack guarantee. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_reluplex_2017` | **Source note only** · Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks. Supplies an early neural-network verification comparator for exact property checking over a bounded network and input region. | A bounded verifier result is architecture-, property-, implementation-, and region-specific and does not establish empirical robustness or secure deployment. |
+| `ext_raised_prompt_injection_2026` | **External comparator** · RAISED: Self-Distillation for Robustness to Prompt Injection in LLM Agents. Clean-context teacher distributions supervise both clean and injected tool histories. Useful for explaining why authorized guidance from tools should remain usable while injected instructions lose influence. | Self-distillation preserves the clean teacher’s mistakes too. Security, benign task completion and general utility need separate measurements; this is no general alignment or arbitrary-adaptive-attack guarantee. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Adversarial machine learning governs attacks on learned behavior across data,
-training, checkpoints, inference, modalities, and agents. It specifies the
-attacker, access, knowledge, objective, budget, adaptation, target artifact,
-and success criterion before interpreting either an exploit or a failed
-attempt.
+A paper describes a failure.
+Should a review article say it can happen, happens often or became more common?
+Those three claims call for different evidence.
+The [comparison of published results](#worked-threat-ledger-comparison-three-successes-that-mean-different-things) illustrates why the choice matters even when the authors have described their examples carefully.
 
-Robustness is consequently a renewable disposition, not a property inferred
-from clean accuracy or one defeated attack. Competence controls, adaptive and
-transfer challenges, utility measurement, recovery, disclosure custody, and
-complete attempt denominators determine what the result can mean. Downstream
-security owners receive exact bounded evidence and preserve the residual.
+One well documented case can defeat a claim that something never happens within the stated conditions.
+A list of categories gives you no count of people affected.
+To estimate a rate, look for the population sampled, the number of eligible attempts and the rule for including incomplete cases.
+To infer a trend, also check that the population and counting rule stayed comparable over time.
 
-Adversarial machine learning is the ledger for a contest, not a list of attacks. It keeps the exact model, attacker, objective, access, budget, adaptation, observed effect, mitigation, utility loss, recovery, and disclosure boundary joined long enough for another owner to make a bounded decision. Anything less invites attack failure, benchmark success, or formal coverage to masquerade as secure deployment.
+If a paper deliberately selected difficult cases, preserve that fact in your notes.
+A later reader can still learn from the failures without mistaking the collection for a survey.
 
 ## Handoff
 
-**Privacy, Data Rights, and Information-Flow Governance** receives extraction, inversion, membership, and memorization observations together with their model identity, access assumptions, population, uncertainty, and disclosure boundary. It does not inherit a privacy violation, compliance conclusion, or authority to process data; it must apply its own information-lifecycle and rights tests.
+Imagine that a published case mentions a person who has since withdrawn permission to use their record.
+Can the research team keep that example in its evaluation set? [Privacy, Data Rights, and Information-Flow Governance](privacy-data-rights-and-information-flow-governance.qmd) follows the purpose of the use, the person’s rights and what the team can still document about each copy.

@@ -175,6 +175,8 @@ def validate_report(report: dict, site: Path, *, root: Path = ROOT) -> dict:
         require(row["viewport_size"] == size, "technical row viewport size differs")
         layout(human["layout"], size)
         if row["page_id"] in chapter_ids:
+            require(checks.get("chapter_record_keyboard_operable") is True,
+                    "chapter record keyboard check is absent or failed")
             for name in ("ai_click_mode", "ai_url_mode"):
                 errors = validate_value(checks.get(name), AI, f"{row['page_id']}.{name}")
                 require(not errors, "; ".join(errors[:4]))

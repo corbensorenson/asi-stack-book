@@ -5,8 +5,8 @@
 | Source ID | `ext_specache_2025` |
 | Source title | SpeCache: Speculative Key-Value Caching for Efficient Generation of LLMs |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | arXiv:2503.16163v1, https://arxiv.org/abs/2503.16163 |
-| Ingestion basis | Public arXiv abstract and metadata inspected; paper, code, and benchmarks not reproduced locally. |
+| Source version / URL | arXiv:2503.16163v1, https://arxiv.org/abs/2503.16163v1 |
+| Ingestion basis | July abstract review. Selected primary passages checked on 2026-12-12. No local run. |
 
 ## Thesis
 
@@ -24,11 +24,19 @@ their transfer can overlap computation.
 
 ## Evidence
 
-- The abstract reports LongBench and Needle-in-a-Haystack results, reduced VRAM,
-  and source-specific quality behavior.
-- These results remain source-reported and use a low-bit proxy plus dynamic
-  selection.
-- No local cache, quality, long-context, or performance result exists.
+[Table 4, p. 8](https://arxiv.org/pdf/2503.16163v1#page=8)
+compares fetching with advance speculation and fetching after the
+previous output is known. For two-bit storage, speculative fetching
+reduces time per step from 877 to 643 ms. The displayed average
+score falls from 42.6 to 42.5. For one-bit storage the corresponding
+times are 1,144 and 775 ms. The reported comparison uses the largest
+batch that fits on a 48 GB A6000 at 2K context.
+
+Fitting more sequences can change the meaning of a step. Report
+both batch sizes and compare the same number of active sequences.
+An average rounded to a tenth cannot certify a threshold at the
+second decimal. Treat the [ICML record](https://proceedings.mlr.press/v267/jie25a.html)
+and this preprint as one study. These numbers come from v1.
 
 ## Failure Modes
 

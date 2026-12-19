@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Independently consume reachable stack-boundary handoff/effect evidence."""
 from __future__ import annotations
-import argparse, copy, hashlib, json, re, subprocess
+import argparse, copy, hashlib, json, re
 from pathlib import Path
 from typing import Any
 import jsonschema
+
+from lean_module_check import compile_receipt
 
 ROOT=Path(__file__).resolve().parents[1]
 FIXTURES=ROOT/"experiments/authority_transitions/fixtures"
@@ -53,9 +55,7 @@ EXPECTED_THEOREMS={
 def formal_surface()->dict[str,Any]:
  names=set(re.findall(r"(?m)^theorem\s+([A-Za-z][A-Za-z0-9_]*)",LEAN.read_text(encoding="utf-8")))
  if names!=EXPECTED_THEOREMS:raise AssertionError(f"Lean theorem surface drifted; missing={sorted(EXPECTED_THEOREMS-names)}, extra={sorted(names-EXPECTED_THEOREMS)}")
- command=["lake","env","lean","AsiStackProofs/StackBoundaries.lean"]
- completed=subprocess.run(command,cwd=ROOT/"lean",capture_output=True,text=True)
- if completed.returncode:raise AssertionError(completed.stdout+completed.stderr)
+ compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix())
  return {"theorem_count":len(names),"lean_compile_exit_code":0,"admission_inverse":True,"arbitrary_run_invariant":True,"batch_composition":True,"revoked_suffix_exclusion":True,"arbitrary_handoff_chain_authority_bound":True}
 
 def authority_errors(r:dict[str,Any])->list[str]:
@@ -180,9 +180,8 @@ def build():
  except jsonschema.ValidationError as exc:errors.append(f"schema:{exc.message}")
  return result,errors
 def main():
- p=argparse.ArgumentParser();p.add_argument("--write",action="store_true");a=p.parse_args();r,e=build()
+ p=argparse.ArgumentParser();p.add_argument("--write",action="store_true", help="verify the frozen result in place");a=p.parse_args();r,e=build()
  if e:raise SystemExit("Stack boundary consumer failed:\n - "+"\n - ".join(e))
- if a.write:RESULT.parent.mkdir(parents=True,exist_ok=True);RESULT.write_text(json.dumps(r,indent=2)+"\n",encoding="utf-8")
- elif not RESULT.exists() or load(RESULT)!=r:raise SystemExit("Stack boundary consumer result stale; run --write")
+ if not RESULT.is_file() or load(RESULT)!=r:raise SystemExit("Stack boundary consumer result stale. Preserve the historical result")
  print(f"Stack boundary consumer passed: {r['formal_surface']['theorem_count']} Lean theorems, {r['layer_contract_route_match_count']} layer-contract routes, {r['runtime_invariant_prefix_count']} invariant prefixes, {r['runtime_composition_check_count']} compositions, {r['layer_handoff_chain_rejection_count']} handoff countermodels, {r['mutation_rejection_count']} mutations rejected, support effect none.")
 if __name__=="__main__":main()

@@ -228,31 +228,22 @@ def main() -> None:
                 formulaic_mvi_phrases.append((str(path.relative_to(ROOT)), phrase))
 
     repeats = {paragraph: paths for paragraph, paths in locations.items() if len(paths) > 1}
-    if repeats or formulaic_openers or formulaic_phrases or formulaic_mvi_phrases or formulaic_general_phrases or formulaic_regex_phrases:
-        if repeats:
-            print(f"Repeated long prose paragraphs found: {len(repeats)}")
+    # A boundary such as "does not prove" may be exactly what a reader needs.
+    # Report stylistic cues separately from demonstrated duplication.
+    for label, findings in (
+        ("Mature Research Target opener", formulaic_openers),
+        ("Mature Research Target phrase", formulaic_phrases),
+        ("Minimum Viable Implementation phrase", formulaic_mvi_phrases),
+        ("chapter phrase", formulaic_general_phrases),
+        ("chapter pattern", formulaic_regex_phrases),
+    ):
+        for path, excerpt in findings:
+            print(f"Editorial review ({label}) {path} — {excerpt[:220]}")
+
+    if repeats:
+        print(f"Repeated long prose paragraphs found: {len(repeats)}")
         for paragraph, paths in sorted(repeats.items(), key=lambda item: (-len(item[1]), item[0])):
             print(f" - {len(paths)}x {paths}: {paragraph[:220]}")
-        if formulaic_openers:
-            print(f"Formulaic Mature Research Target openers found: {len(formulaic_openers)}")
-            for path, opener in formulaic_openers:
-                print(f" - {path}: {opener[:220]}")
-        if formulaic_phrases:
-            print(f"Formulaic Mature Research Target phrases found: {len(formulaic_phrases)}")
-            for path, phrase in formulaic_phrases:
-                print(f" - {path}: {phrase}")
-        if formulaic_mvi_phrases:
-            print(f"Formulaic Minimum Viable Implementation phrases found: {len(formulaic_mvi_phrases)}")
-            for path, phrase in formulaic_mvi_phrases:
-                print(f" - {path}: {phrase}")
-        if formulaic_general_phrases:
-            print(f"Formulaic chapter prose phrases found: {len(formulaic_general_phrases)}")
-            for path, phrase in formulaic_general_phrases:
-                print(f" - {path}: {phrase}")
-        if formulaic_regex_phrases:
-            print(f"Formulaic chapter prose regex matches found: {len(formulaic_regex_phrases)}")
-            for path, phrase in formulaic_regex_phrases:
-                print(f" - {path}: {phrase}")
         sys.exit(1)
 
     print("Repeated prose validation passed.")

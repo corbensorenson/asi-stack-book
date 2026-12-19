@@ -4,17 +4,17 @@
   "state": "canonical_current_editorial_crosswalk",
   "source_graph": "book_structure.json",
   "source_outline": "docs/human_reader_26_unit_outline.md",
-  "book_structure_sha256": "da719cac84d423242d4dab95c8f55f06363c41a2af9c988d65717528a3eaeaf2",
+  "book_structure_sha256": "c5f4d575454f75080e3ff39df983a0a1f3314cdb5522dff4efdda9da111af8b1",
   "outline_sha256": "5aadf317460d352d4b6fdbc0f05463cabd4b3ac8a51e268cfefeea630680b8ca",
   "assignment_rule": "Every canonical technical owner routes to exactly one Human Reader unit while retaining its own claim, source, proof, test, artifact-reference, publication, support, and URL identity.",
   "unit_count": 26,
   "owner_route_count": 89,
   "edge_counts": {
     "claim": 89,
-    "source": 1536,
+    "source": 1566,
     "proof": 344,
     "test": 666,
-    "tracked_artifact_reference": 260,
+    "tracked_artifact_reference": 327,
     "publication": 89
   },
   "units": [
@@ -23,7 +23,7 @@
       "order": 1,
       "title": "ASI Is a Stack, Not a Model",
       "human_reader_source_file": "chapters/unit-01-asi-is-a-stack-not-a-model.qmd",
-      "human_reader_source_sha256": "fda968e74b8dc6236d69f02ce1e8d70342adf1672bd318ab8ee0bc7708fc0f69",
+      "human_reader_source_sha256": "4eb998f083a770a906151420e1068fbc8c1b16e741e0997ca796f2193fd6ed64",
       "public_path": "reader/chapters/unit-01-asi-is-a-stack-not-a-model.html",
       "central_question": "What must remain separate for advanced intelligence to be understandable, governable, repairable, and replaceable?",
       "conclusion_change": "Matched natural deployments in which a simpler monolith is equally controllable, observable, recoverable, useful, and affordable would narrow or reject parts of the stack thesis.",
@@ -34,7 +34,7 @@
           "chapter_id": "asi-is-a-stack-not-a-model",
           "title": "ASI Is a Stack, Not a Model",
           "technical_source_file": "chapters/asi-is-a-stack-not-a-model.qmd",
-          "technical_source_sha256": "6c96d78aba2f2a735b0af33afb5bfd6447815d22b125a92db743b11633d3723a",
+          "technical_source_sha256": "aa7bc81faeefac9176ea2501a1a682939c6453e6b1f08aab730cc9e2c741dc4f",
           "live_technical_path": "chapters/asi-is-a-stack-not-a-model.html",
           "human_reader_unit_id": "unit-01",
           "core_claim_id": "asi-is-a-stack-not-a-model.core",
@@ -122,7 +122,7 @@
           "artifact_refs": [
             {
               "path": "chapters/asi-is-a-stack-not-a-model.qmd",
-              "sha256": "6c96d78aba2f2a735b0af33afb5bfd6447815d22b125a92db743b11633d3723a"
+              "sha256": "aa7bc81faeefac9176ea2501a1a682939c6453e6b1f08aab730cc9e2c741dc4f"
             },
             {
               "path": "lean/AsiStackProofs/StackBoundaries.lean",
@@ -130,7 +130,7 @@
             },
             {
               "path": "scripts/validate_stack_boundary_effect_consumer.py",
-              "sha256": "7e83f60756c12d188b6892cd0ee151c06393cec8e38e232ab92d466eb08c6f7c"
+              "sha256": "dbfeb318c66f689124f4339da423e36ce657e92ff1b09b09de2da866f6204b9f"
             },
             {
               "path": "scripts/validate_stack_layer_traceability.py",
@@ -155,7 +155,7 @@
       "order": 2,
       "title": "The Efficient ASI Hypothesis",
       "human_reader_source_file": "chapters/unit-02-the-efficient-asi-hypothesis.qmd",
-      "human_reader_source_sha256": "5017b35367c58bc601229c340d553cddcd04bc1739ce8dad14e289449e9cd484",
+      "human_reader_source_sha256": "1754ada7c400db7ca79c6bb3dc379197d597180606a4d7af3ed1ca51d216cb30",
       "public_path": "reader/chapters/unit-02-the-efficient-asi-hypothesis.html",
       "central_question": "Can a governed stack produce more accepted useful work per unit of total lifecycle cost than a competent frontier agent with tools, caching, access control, and review?",
       "conclusion_change": "Full-cost matched workloads showing no risk-adjusted quality, throughput, or recovery advantage would reject or sharply narrow the hypothesis.",
@@ -166,7 +166,7 @@
           "chapter_id": "the-efficient-asi-hypothesis",
           "title": "The Efficient ASI Hypothesis",
           "technical_source_file": "chapters/the-efficient-asi-hypothesis.qmd",
-          "technical_source_sha256": "924edd60878eec7e3ee57edde757745e52ac404710e48c43e8ce012959079f59",
+          "technical_source_sha256": "c4fd3189b4c3b2cf3361f5a1232cf9fde6e430f6789bb50eaacb289604f7293c",
           "live_technical_path": "chapters/the-efficient-asi-hypothesis.html",
           "human_reader_unit_id": "unit-02",
           "core_claim_id": "the-efficient-asi-hypothesis.core",
@@ -230,7 +230,7 @@
               "tag": "lean:efficiency.route_search.probe_fixture_bridge",
               "module": "AsiStackProofs.ResourceEconomicsRefinement",
               "status": "implemented",
-              "target_sha256": "534020deeb0252b6641afff96c8cb19a00e298bc27c719b8a990e43917dddb9a"
+              "target_sha256": "4236890014d6b0e0de7a390393fa7d39214e43908dbab7fde3a0a60de0429148"
             }
           ],
           "test_edges": [
@@ -280,7 +280,15 @@
           "artifact_refs": [
             {
               "path": "chapters/the-efficient-asi-hypothesis.qmd",
-              "sha256": "924edd60878eec7e3ee57edde757745e52ac404710e48c43e8ce012959079f59"
+              "sha256": "c4fd3189b4c3b2cf3361f5a1232cf9fde6e430f6789bb50eaacb289604f7293c"
+            },
+            {
+              "path": "lean/AsiStackProofs/Efficiency.lean",
+              "sha256": "eb1c43210adb9fb4dc8f13c5fca1fade6161909c1588b09ac936ea08345b2544"
+            },
+            {
+              "path": "lean/AsiStackProofs/ResourceEconomicsRefinement.lean",
+              "sha256": "faf88820060e3f5db088339895a4d2baae67c3b7d7c8f359aac3a9f4deae1eea"
             }
           ],
           "publication": {
@@ -301,7 +309,7 @@
       "order": 3,
       "title": "Authority, Failure, and Misuse",
       "human_reader_source_file": "chapters/unit-03-authority-failure-and-misuse.qmd",
-      "human_reader_source_sha256": "9bf75c437529986372fa121682cb59cbde7ac3a273b486b49cabe40af400d8d8",
+      "human_reader_source_sha256": "900406d86d062db1f9541ea267df3024b0d57b58387bc6418cf3e973257692ae",
       "public_path": "reader/chapters/unit-03-authority-failure-and-misuse.html",
       "central_question": "Who may cause which effect, under what conditions, and who owns the result when capability outruns authority or observation?",
       "conclusion_change": "Simpler permission systems that resist revocation, bypass, confused-deputy, escalation, and residual-loss failures equally well would justify a smaller boundary model.",
@@ -312,7 +320,7 @@
           "chapter_id": "system-boundaries-and-authority",
           "title": "System Boundaries and Authority",
           "technical_source_file": "chapters/system-boundaries-and-authority.qmd",
-          "technical_source_sha256": "501d7a370992e200a3a69efc74d3b58bea77cbcc00137bb1bceadb25744ba868",
+          "technical_source_sha256": "78f804d641376044f42b653f7e78dd689d5c056eb0403cf1088741e037d9c5cd",
           "live_technical_path": "chapters/system-boundaries-and-authority.html",
           "human_reader_unit_id": "unit-03",
           "core_claim_id": "system-boundaries-and-authority.core",
@@ -430,7 +438,7 @@
           "artifact_refs": [
             {
               "path": "chapters/system-boundaries-and-authority.qmd",
-              "sha256": "501d7a370992e200a3a69efc74d3b58bea77cbcc00137bb1bceadb25744ba868"
+              "sha256": "78f804d641376044f42b653f7e78dd689d5c056eb0403cf1088741e037d9c5cd"
             },
             {
               "path": "lean/AsiStackProofs/AuthorityEffectRefinement.lean",
@@ -438,7 +446,7 @@
             },
             {
               "path": "scripts/validate_authority_effect_refinement.py",
-              "sha256": "4733418260df8acb1fd0031a6fcb4d34c275c75d9a81eb50fe2f9c4d579fb758"
+              "sha256": "74cffe7c9b93345f6ec8467a649e9da4480fa4e6f06c3fbd4791c1241da043e3"
             },
             {
               "path": "scripts/validate_authority_revocation_trace.py",
@@ -464,7 +472,7 @@
           "chapter_id": "failure-modes-of-ungoverned-intelligence",
           "title": "Failure Modes of Ungoverned Intelligence",
           "technical_source_file": "chapters/failure-modes-of-ungoverned-intelligence.qmd",
-          "technical_source_sha256": "74ea7e534aa00791129783b6d376a4821b01471d811c9f960f1b0e0729a7c0e5",
+          "technical_source_sha256": "e6bd3f89444d85bcf43c67b42440408de9d80b1a8b76a64a7a9b195e7fb86b93",
           "live_technical_path": "chapters/failure-modes-of-ungoverned-intelligence.html",
           "human_reader_unit_id": "unit-03",
           "core_claim_id": "failure-modes-of-ungoverned-intelligence.core",
@@ -584,7 +592,15 @@
           "artifact_refs": [
             {
               "path": "chapters/failure-modes-of-ungoverned-intelligence.qmd",
-              "sha256": "74ea7e534aa00791129783b6d376a4821b01471d811c9f960f1b0e0729a7c0e5"
+              "sha256": "e6bd3f89444d85bcf43c67b42440408de9d80b1a8b76a64a7a9b195e7fb86b93"
+            },
+            {
+              "path": "lean/AsiStackProofs/FailureModes.lean",
+              "sha256": "b3d0f2311aab8cc3c5da45eb3caa0cabd77b1ea6bc58418b4ea91c90ac8fe4da"
+            },
+            {
+              "path": "lean/AsiStackProofs/FailureRecoveryRefinement.lean",
+              "sha256": "0685675c1124ba6d161ef73210ec0c9ae0b3983af82b886e6c78f3b115d07fbe"
             }
           ],
           "publication": {
@@ -602,7 +618,7 @@
           "chapter_id": "dangerous-capability-domains-and-misuse-uplift",
           "title": "Dangerous Capability Domains and Misuse Uplift",
           "technical_source_file": "chapters/dangerous-capability-domains-and-misuse-uplift.qmd",
-          "technical_source_sha256": "9e7fb0b0bf5c98e437b52ada663baa9a19773476bb7b507937a1f03de3c95419",
+          "technical_source_sha256": "a7eebd614408f82aea2cdd2334d83c60401c7bf4169482d56cab4c73b6771e16",
           "live_technical_path": "chapters/dangerous-capability-domains-and-misuse-uplift.html",
           "human_reader_unit_id": "unit-03",
           "core_claim_id": "dangerous-capability-domains-and-misuse-uplift.core",
@@ -668,7 +684,7 @@
           "artifact_refs": [
             {
               "path": "chapters/dangerous-capability-domains-and-misuse-uplift.qmd",
-              "sha256": "9e7fb0b0bf5c98e437b52ada663baa9a19773476bb7b507937a1f03de3c95419"
+              "sha256": "a7eebd614408f82aea2cdd2334d83c60401c7bf4169482d56cab4c73b6771e16"
             },
             {
               "path": "lean/AsiStackProofs/DangerousCapabilityReview.lean",
@@ -690,7 +706,7 @@
           "chapter_id": "military-ai-autonomous-weapons-and-strategic-stability",
           "title": "Military AI, Autonomous Weapons, and Strategic Stability",
           "technical_source_file": "chapters/military-ai-autonomous-weapons-and-strategic-stability.qmd",
-          "technical_source_sha256": "739f914146058fbaa1dcaee722a163d92ec4da049e745d70832408018ce72233",
+          "technical_source_sha256": "e4cf687a5070d300126d5761a587fa5169a73d816e95c6c990ffff786b317962",
           "live_technical_path": "chapters/military-ai-autonomous-weapons-and-strategic-stability.html",
           "human_reader_unit_id": "unit-03",
           "core_claim_id": "military-ai-autonomous-weapons-and-strategic-stability.core",
@@ -746,7 +762,7 @@
           "artifact_refs": [
             {
               "path": "chapters/military-ai-autonomous-weapons-and-strategic-stability.qmd",
-              "sha256": "739f914146058fbaa1dcaee722a163d92ec4da049e745d70832408018ce72233"
+              "sha256": "e4cf687a5070d300126d5761a587fa5169a73d816e95c6c990ffff786b317962"
             },
             {
               "path": "lean/AsiStackProofs/MilitaryInteractionReview.lean",
@@ -771,7 +787,7 @@
       "order": 4,
       "title": "Security, Privacy, and AI Artifact Custody",
       "human_reader_source_file": "chapters/unit-04-security-privacy-and-ai-artifact-custody.qmd",
-      "human_reader_source_sha256": "b952b805057a39ddbfb24d02c583e3db67501a485c1d8df84a855a06f4bb8e15",
+      "human_reader_source_sha256": "90e8f943978cc89b6dc8febfd6b5d81c0f2947eeb10217adc512cb1661398cc1",
       "public_path": "reader/chapters/unit-04-security-privacy-and-ai-artifact-custody.html",
       "central_question": "What must remain outside the model so that untrusted content, compromised components, private data, and irreversible releases do not silently acquire authority?",
       "conclusion_change": "Evidence that a materially smaller trusted base preserves confidentiality, integrity, revocation, provenance, and post-release risk at lower burden would narrow the design.",
@@ -782,7 +798,7 @@
           "chapter_id": "security-kernel-and-digital-scifs",
           "title": "Security Kernel and Digital SCIFs",
           "technical_source_file": "chapters/security-kernel-and-digital-scifs.qmd",
-          "technical_source_sha256": "127e8596d1f8567a75e8795f5dbff76add575c5cb843317b25eb3825596a0f23",
+          "technical_source_sha256": "fc8f320a57c45ab0b71dded9bc56761b7b58eec22ed21e1cb1d5838ec92ba188",
           "live_technical_path": "chapters/security-kernel-and-digital-scifs.html",
           "human_reader_unit_id": "unit-04",
           "core_claim_id": "security-kernel-and-digital-scifs.core",
@@ -910,7 +926,7 @@
           "artifact_refs": [
             {
               "path": "chapters/security-kernel-and-digital-scifs.qmd",
-              "sha256": "127e8596d1f8567a75e8795f5dbff76add575c5cb843317b25eb3825596a0f23"
+              "sha256": "fc8f320a57c45ab0b71dded9bc56761b7b58eec22ed21e1cb1d5838ec92ba188"
             },
             {
               "path": "lean/AsiStackProofs/SecurityKernel.lean",
@@ -932,7 +948,7 @@
           "chapter_id": "adversarial-machine-learning-and-model-attack-surface",
           "title": "Adversarial Machine Learning and the Model Attack Surface",
           "technical_source_file": "chapters/adversarial-machine-learning-and-model-attack-surface.qmd",
-          "technical_source_sha256": "610a3c60f4f37f3abeb98a194b28251a94c1082fbc1a58ed041388fc8f6ae80c",
+          "technical_source_sha256": "7bccb2097974fc89ac28e0e52c675158a62b50b61c4a7536ea802ef084d3da2d",
           "live_technical_path": "chapters/adversarial-machine-learning-and-model-attack-surface.html",
           "human_reader_unit_id": "unit-04",
           "core_claim_id": "adversarial-machine-learning-and-model-attack-surface.core",
@@ -990,7 +1006,7 @@
           "artifact_refs": [
             {
               "path": "chapters/adversarial-machine-learning-and-model-attack-surface.qmd",
-              "sha256": "610a3c60f4f37f3abeb98a194b28251a94c1082fbc1a58ed041388fc8f6ae80c"
+              "sha256": "7bccb2097974fc89ac28e0e52c675158a62b50b61c4a7536ea802ef084d3da2d"
             },
             {
               "path": "lean/AsiStackProofs/AdversarialModelSecurity.lean",
@@ -1012,7 +1028,7 @@
           "chapter_id": "privacy-data-rights-and-information-flow-governance",
           "title": "Privacy, Data Rights, and Information-Flow Governance",
           "technical_source_file": "chapters/privacy-data-rights-and-information-flow-governance.qmd",
-          "technical_source_sha256": "0063d16f206e387c97e7b50695d1bb7fdb762a1f3452cbb63e5654a3613a240b",
+          "technical_source_sha256": "9afd4169defdd29b075a249e4356d68ff2684839dfdd2cc3b641660fdfe5030b",
           "live_technical_path": "chapters/privacy-data-rights-and-information-flow-governance.html",
           "human_reader_unit_id": "unit-04",
           "core_claim_id": "privacy-data-rights-and-information-flow-governance.core",
@@ -1080,7 +1096,7 @@
           "artifact_refs": [
             {
               "path": "chapters/privacy-data-rights-and-information-flow-governance.qmd",
-              "sha256": "0063d16f206e387c97e7b50695d1bb7fdb762a1f3452cbb63e5654a3613a240b"
+              "sha256": "9afd4169defdd29b075a249e4356d68ff2684839dfdd2cc3b641660fdfe5030b"
             },
             {
               "path": "lean/AsiStackProofs/PrivacyInformationFlow.lean",
@@ -1102,7 +1118,7 @@
           "chapter_id": "confidential-and-verifiable-ai-computation",
           "title": "Confidential and Verifiable AI Computation",
           "technical_source_file": "chapters/confidential-and-verifiable-ai-computation.qmd",
-          "technical_source_sha256": "01b6eb08f3178bfdd245ea153a6bce9f61c1d928164b1e318fd0171c166af6c8",
+          "technical_source_sha256": "026316ecb6b7e7eccdaca74e88160a6b09806d6456d39290e186db9bd7ee6cc8",
           "live_technical_path": "chapters/confidential-and-verifiable-ai-computation.html",
           "human_reader_unit_id": "unit-04",
           "core_claim_id": "confidential-and-verifiable-ai-computation.core",
@@ -1137,7 +1153,7 @@
           "artifact_refs": [
             {
               "path": "chapters/confidential-and-verifiable-ai-computation.qmd",
-              "sha256": "01b6eb08f3178bfdd245ea153a6bce9f61c1d928164b1e318fd0171c166af6c8"
+              "sha256": "026316ecb6b7e7eccdaca74e88160a6b09806d6456d39290e186db9bd7ee6cc8"
             },
             {
               "path": "lean/AsiStackProofs/ProtectedComputationReview.lean",
@@ -1159,7 +1175,7 @@
           "chapter_id": "model-weight-custody-and-hardware-roots-of-trust",
           "title": "Model-Weight Custody and Hardware Roots of Trust",
           "technical_source_file": "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd",
-          "technical_source_sha256": "26c037386a5d0237d8154c9e1420655ede2824177b45e93a2a3d3b2970f64a41",
+          "technical_source_sha256": "6b9b369bbc1f4e599d4f71a443737433d667f2a0213c017e2c5e2e7e9800c2a0",
           "live_technical_path": "chapters/model-weight-custody-and-hardware-roots-of-trust.html",
           "human_reader_unit_id": "unit-04",
           "core_claim_id": "model-weight-custody-and-hardware-roots-of-trust.core",
@@ -1288,7 +1304,7 @@
           "artifact_refs": [
             {
               "path": "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd",
-              "sha256": "26c037386a5d0237d8154c9e1420655ede2824177b45e93a2a3d3b2970f64a41"
+              "sha256": "6b9b369bbc1f4e599d4f71a443737433d667f2a0213c017e2c5e2e7e9800c2a0"
             },
             {
               "path": "lean/AsiStackProofs/ModelWeightCustody.lean",
@@ -1310,7 +1326,7 @@
           "chapter_id": "open-weight-release-and-post-release-control",
           "title": "Open-Weight Release and Post-Release Control",
           "technical_source_file": "chapters/open-weight-release-and-post-release-control.qmd",
-          "technical_source_sha256": "c918aac79ede7603b0c03d947bc196d29e2f3fa55341306cf2fe5590c193225e",
+          "technical_source_sha256": "be60b3cb61ecad81337eedd93791eacf3738147b7b3ddd349bdd2f76e8ae4974",
           "live_technical_path": "chapters/open-weight-release-and-post-release-control.html",
           "human_reader_unit_id": "unit-04",
           "core_claim_id": "open-weight-release-and-post-release-control.core",
@@ -1373,7 +1389,7 @@
           "artifact_refs": [
             {
               "path": "chapters/open-weight-release-and-post-release-control.qmd",
-              "sha256": "c918aac79ede7603b0c03d947bc196d29e2f3fa55341306cf2fe5590c193225e"
+              "sha256": "be60b3cb61ecad81337eedd93791eacf3738147b7b3ddd349bdd2f76e8ae4974"
             },
             {
               "path": "lean/AsiStackProofs/OpenWeightReleaseReview.lean",
@@ -1395,7 +1411,7 @@
           "chapter_id": "ai-supply-chain-integrity-and-lifecycle-provenance",
           "title": "AI Supply-Chain Integrity and Lifecycle Provenance",
           "technical_source_file": "chapters/ai-supply-chain-integrity-and-lifecycle-provenance.qmd",
-          "technical_source_sha256": "cfcd63bda6dc82dc32809c8ab6ed5b6097eef68411ffd3767f40108e5d53f112",
+          "technical_source_sha256": "6225cc0ab28c09e48df6f12b776dea065c3153718ae504f4ea92298b7b65ddb9",
           "live_technical_path": "chapters/ai-supply-chain-integrity-and-lifecycle-provenance.html",
           "human_reader_unit_id": "unit-04",
           "core_claim_id": "ai-supply-chain-integrity-and-lifecycle-provenance.core",
@@ -1513,7 +1529,7 @@
           "artifact_refs": [
             {
               "path": "chapters/ai-supply-chain-integrity-and-lifecycle-provenance.qmd",
-              "sha256": "cfcd63bda6dc82dc32809c8ab6ed5b6097eef68411ffd3767f40108e5d53f112"
+              "sha256": "6225cc0ab28c09e48df6f12b776dea065c3153718ae504f4ea92298b7b65ddb9"
             },
             {
               "path": "lean/AsiStackProofs/SupplyChainIntegrity.lean",
@@ -1538,7 +1554,7 @@
       "order": 5,
       "title": "Evidence States and Scalable Oversight",
       "human_reader_source_file": "chapters/unit-05-evidence-states-and-scalable-oversight.qmd",
-      "human_reader_source_sha256": "ee3ef8e45d40f826c1d6aaea478a4dc375d19e2ca58b6c6fd1442d5129b6417d",
+      "human_reader_source_sha256": "8a31cecb7f17a769016d033084c12f865f7e0ded2954a3bdcbb296a8ffa582ce",
       "public_path": "reader/chapters/unit-05-evidence-states-and-scalable-oversight.html",
       "central_question": "How can limited evaluators learn from behavior, internal signals, proofs, and delegated review without letting any one artifact stand in for truth or safety?",
       "conclusion_change": "Natural correction streams in which simpler review records produce equal calibration, challenge, and error recovery would justify a smaller transition system.",
@@ -1549,7 +1565,7 @@
           "chapter_id": "evidence-states-and-claim-discipline",
           "title": "Evidence States and Claim Discipline",
           "technical_source_file": "chapters/evidence-states-and-claim-discipline.qmd",
-          "technical_source_sha256": "a105e0ee4d7b31bd7b5a69b2fa50d7d9572a16aeb6ebeac87ba6d42aff8c4c95",
+          "technical_source_sha256": "212fa4931c07147fe81aec869ea310da42d8c14898a568fc54dd213263661801",
           "live_technical_path": "chapters/evidence-states-and-claim-discipline.html",
           "human_reader_unit_id": "unit-05",
           "core_claim_id": "evidence-states-and-claim-discipline.core",
@@ -1573,7 +1589,8 @@
             "ext_unlearning_benchmarks_weak_2024",
             "ext_embedded_agency_2019",
             "assurance_shift_learning",
-            "adjudicated_persistence"
+            "adjudicated_persistence",
+            "ext_calibration_guo_2017"
           ],
           "source_note_refs": [
             "sources/source_notes/benchmaxxing.md",
@@ -1592,7 +1609,8 @@
             "sources/source_notes/ext_unlearning_benchmarks_weak_2024.md",
             "sources/source_notes/ext_embedded_agency_2019.md",
             "sources/source_notes/assurance_shift_learning.md",
-            "sources/source_notes/adjudicated_persistence.md"
+            "sources/source_notes/adjudicated_persistence.md",
+            "sources/source_notes/ext_calibration_guo_2017.md"
           ],
           "proof_edges": [
             {
@@ -1661,11 +1679,15 @@
           "artifact_refs": [
             {
               "path": "chapters/evidence-states-and-claim-discipline.qmd",
-              "sha256": "a105e0ee4d7b31bd7b5a69b2fa50d7d9572a16aeb6ebeac87ba6d42aff8c4c95"
+              "sha256": "212fa4931c07147fe81aec869ea310da42d8c14898a568fc54dd213263661801"
             },
             {
               "path": "lean/AsiStackProofs/EvidenceStates.lean",
               "sha256": "674ca74ca7efe4329304191120144365edaffee080070dd1fc7a78b1530f9e2d"
+            },
+            {
+              "path": "lean/AsiStackProofs/EvidenceTransitionRefinement.lean",
+              "sha256": "a8b1c16283472e99c8bb03a4b73ceda0f9d1827596275e89de68bab89a78c091"
             },
             {
               "path": "scripts/validate_claim_state_transition_bridge.py",
@@ -1691,7 +1713,7 @@
           "chapter_id": "scalable-oversight-and-adversarial-ai-control",
           "title": "Scalable Oversight and Adversarial AI Control",
           "technical_source_file": "chapters/scalable-oversight-and-adversarial-ai-control.qmd",
-          "technical_source_sha256": "0851e62e11599277815cf3e7f67bcbe0c2a706573af90e6f03df8a8c68235772",
+          "technical_source_sha256": "5271f8a07f101cdfaaed43b9878bdfc5960e3c21192b850c3d889e8883e0ace6",
           "live_technical_path": "chapters/scalable-oversight-and-adversarial-ai-control.html",
           "human_reader_unit_id": "unit-05",
           "core_claim_id": "scalable-oversight-and-adversarial-ai-control.core",
@@ -1814,7 +1836,15 @@
           "artifact_refs": [
             {
               "path": "chapters/scalable-oversight-and-adversarial-ai-control.qmd",
-              "sha256": "0851e62e11599277815cf3e7f67bcbe0c2a706573af90e6f03df8a8c68235772"
+              "sha256": "5271f8a07f101cdfaaed43b9878bdfc5960e3c21192b850c3d889e8883e0ace6"
+            },
+            {
+              "path": "lean/AsiStackProofs/ScalableOversight.lean",
+              "sha256": "bfb059cff57730cfda163dd2a9eac8563230c1898b2ee245e9c3e8264d39e40a"
+            },
+            {
+              "path": "lean/AsiStackProofs/ScalableOversightRefinement.lean",
+              "sha256": "a440bb91c873b89a92de2a06a739728bdf123aec7fb84e0cf89520292c8a89d4"
             }
           ],
           "publication": {
@@ -1832,7 +1862,7 @@
           "chapter_id": "white-box-evidence-interpretability-and-activation-governance",
           "title": "White-Box Evidence, Interpretability, and Activation Governance",
           "technical_source_file": "chapters/white-box-evidence-interpretability-and-activation-governance.qmd",
-          "technical_source_sha256": "40e546fddc7e61f4247c01f0f858d42a2907de14e723601e57fec0655d9c11c6",
+          "technical_source_sha256": "9712271de253f966035f04f7d9131923b3313d48d8891d453972a79472d0f53a",
           "live_technical_path": "chapters/white-box-evidence-interpretability-and-activation-governance.html",
           "human_reader_unit_id": "unit-05",
           "core_claim_id": "white-box-evidence-interpretability-and-activation-governance.core",
@@ -1861,7 +1891,8 @@
             "ext_persona_dosing_2026",
             "ext_lyra_neuron_explorer_2026",
             "ext_neuronary_2026",
-            "ext_steering_nonidentifiability_2026"
+            "ext_steering_nonidentifiability_2026",
+            "ext_patching_practices_2023"
           ],
           "source_note_refs": [
             "sources/source_notes/deterministic_capability_compilation.md",
@@ -1885,7 +1916,8 @@
             "sources/source_notes/ext_persona_dosing_2026.md",
             "sources/source_notes/ext_lyra_neuron_explorer_2026.md",
             "sources/source_notes/ext_neuronary_2026.md",
-            "sources/source_notes/ext_steering_nonidentifiability_2026.md"
+            "sources/source_notes/ext_steering_nonidentifiability_2026.md",
+            "sources/source_notes/ext_patching_practices_2023.md"
           ],
           "proof_edges": [
             {
@@ -1924,7 +1956,7 @@
           "artifact_refs": [
             {
               "path": "chapters/white-box-evidence-interpretability-and-activation-governance.qmd",
-              "sha256": "40e546fddc7e61f4247c01f0f858d42a2907de14e723601e57fec0655d9c11c6"
+              "sha256": "9712271de253f966035f04f7d9131923b3313d48d8891d453972a79472d0f53a"
             },
             {
               "path": "lean/AsiStackProofs/WhiteBoxEvidence.lean",
@@ -1949,7 +1981,7 @@
       "order": 6,
       "title": "Human Intent, Control, and Epistemic Security",
       "human_reader_source_file": "chapters/unit-06-human-intent-control-and-epistemic-security.qmd",
-      "human_reader_source_sha256": "4e38dfa54cf75e5bc723171e00e6eda952e3f4f19ddda30736407b4250e04865",
+      "human_reader_source_sha256": "1460cd815554d732067920a22ebe0b67d8f7cda2267044876134354dba68cf22",
       "public_path": "reader/chapters/unit-06-human-intent-control-and-epistemic-security.html",
       "central_question": "How does an ambiguous human request become bounded work without inventing permission or manipulating the person who must approve it?",
       "conclusion_change": "User studies showing lighter clarification and control mechanisms produce fewer consequential intent and manipulation failures at lower burden would narrow the contract.",
@@ -1960,7 +1992,7 @@
           "chapter_id": "human-intent-as-a-formal-input",
           "title": "Human Intent as a Formal Input",
           "technical_source_file": "chapters/human-intent-as-a-formal-input.qmd",
-          "technical_source_sha256": "1686e64880c609a5f5892733791c464e48cf84740c8278f21dcda61d85ddf573",
+          "technical_source_sha256": "43189b043fef15aa16b187870f5f07f6e7556af8c01483aeb75d316eb993f229",
           "live_technical_path": "chapters/human-intent-as-a-formal-input.html",
           "human_reader_unit_id": "unit-06",
           "core_claim_id": "human-intent-as-a-formal-input.core",
@@ -2098,15 +2130,19 @@
           "artifact_refs": [
             {
               "path": "chapters/human-intent-as-a-formal-input.qmd",
-              "sha256": "1686e64880c609a5f5892733791c464e48cf84740c8278f21dcda61d85ddf573"
+              "sha256": "43189b043fef15aa16b187870f5f07f6e7556af8c01483aeb75d316eb993f229"
             },
             {
               "path": "lean/AsiStackProofs/IntentContracts.lean",
               "sha256": "0c90f4de147e7e3dd6b9384250e3f88401e91ff903f696d7a3663888e0f56095"
             },
             {
+              "path": "lean/AsiStackProofs/IntentResolutionRefinement.lean",
+              "sha256": "f5028c8e7bf2fa3f0c0d63864da212f8772f6bee44f6dfe09e3b6bbb4d6498e9"
+            },
+            {
               "path": "scripts/validate_intent_resolution_refinement.py",
-              "sha256": "b2e07851ac9d69e1da307915a768c642fce5a400d428c83b7997f8bae29e9bf1"
+              "sha256": "5958fa5d861491bf3ebce562149e86412d0f90564edde6d3ee47dcaca5cbc14f"
             }
           ],
           "publication": {
@@ -2124,7 +2160,7 @@
           "chapter_id": "human-factors-and-meaningful-control-in-oversight",
           "title": "Human Factors and Meaningful Control in Oversight",
           "technical_source_file": "chapters/human-factors-and-meaningful-control-in-oversight.qmd",
-          "technical_source_sha256": "efb97c4a43788aecd44148375f616e672257e4c73a3c5aaca1b88a7219424c64",
+          "technical_source_sha256": "1b2ac17679b497e11ed17f06500949364c4d1e0c1fa99f36a8d1af7f666b3e73",
           "live_technical_path": "chapters/human-factors-and-meaningful-control-in-oversight.html",
           "human_reader_unit_id": "unit-06",
           "core_claim_id": "human-factors-and-meaningful-control-in-oversight.core",
@@ -2196,7 +2232,7 @@
           "artifact_refs": [
             {
               "path": "chapters/human-factors-and-meaningful-control-in-oversight.qmd",
-              "sha256": "efb97c4a43788aecd44148375f616e672257e4c73a3c5aaca1b88a7219424c64"
+              "sha256": "1b2ac17679b497e11ed17f06500949364c4d1e0c1fa99f36a8d1af7f666b3e73"
             },
             {
               "path": "lean/AsiStackProofs/HumanFactorsOversight.lean",
@@ -2204,7 +2240,7 @@
             },
             {
               "path": "scripts/validate_human_oversight_control_contract.py",
-              "sha256": "47b9ec5bade0752b6e940c050562e0011f1d33bd7a1140eba36e325b5d46ead2"
+              "sha256": "1c38b314ff23773c39fd3b7bcf580c4d943301a30ea31872be8b6794c432c288"
             }
           ],
           "publication": {
@@ -2222,7 +2258,7 @@
           "chapter_id": "human-ai-communication-persuasion-and-epistemic-security",
           "title": "Human-AI Communication, Persuasion, and Epistemic Security",
           "technical_source_file": "chapters/human-ai-communication-persuasion-and-epistemic-security.qmd",
-          "technical_source_sha256": "19e10109022dfe2d7b9e1eb10e905504a4fb093f47d870a83cb5cb9d95bb4f25",
+          "technical_source_sha256": "7deffbd73c1c411f409e3f99eebd6bd603091baf3674f9c8e7d8fae108d46d7e",
           "live_technical_path": "chapters/human-ai-communication-persuasion-and-epistemic-security.html",
           "human_reader_unit_id": "unit-06",
           "core_claim_id": "human-ai-communication-persuasion-and-epistemic-security.core",
@@ -2278,7 +2314,7 @@
           "artifact_refs": [
             {
               "path": "chapters/human-ai-communication-persuasion-and-epistemic-security.qmd",
-              "sha256": "19e10109022dfe2d7b9e1eb10e905504a4fb093f47d870a83cb5cb9d95bb4f25"
+              "sha256": "7deffbd73c1c411f409e3f99eebd6bd603091baf3674f9c8e7d8fae108d46d7e"
             },
             {
               "path": "lean/AsiStackProofs/CommunicationInfluenceReview.lean",
@@ -2300,7 +2336,7 @@
           "chapter_id": "intent-to-execution-contracts",
           "title": "Command Contracts: From Intent to Executable Work",
           "technical_source_file": "chapters/intent-to-execution-contracts.qmd",
-          "technical_source_sha256": "8b8381c328b95b93ebdbf03df424dd24f709d6aec459c00da7c4b4202f6ebf66",
+          "technical_source_sha256": "414c0053c25a094b61163477d9ad508aecb27e16c20012cce9004e8fe681a894",
           "live_technical_path": "chapters/intent-to-execution-contracts.html",
           "human_reader_unit_id": "unit-06",
           "core_claim_id": "intent-to-execution-contracts.core",
@@ -2502,7 +2538,15 @@
           "artifact_refs": [
             {
               "path": "chapters/intent-to-execution-contracts.qmd",
-              "sha256": "8b8381c328b95b93ebdbf03df424dd24f709d6aec459c00da7c4b4202f6ebf66"
+              "sha256": "414c0053c25a094b61163477d9ad508aecb27e16c20012cce9004e8fe681a894"
+            },
+            {
+              "path": "lean/AsiStackProofs/CommandSemanticRefinement.lean",
+              "sha256": "b0887c3b5d5d1faa9ee501e300c7a082586d4a9de89b331d8a429e05e8891241"
+            },
+            {
+              "path": "lean/AsiStackProofs/IntentExecutionRefinement.lean",
+              "sha256": "ac297415d5c786862b5e5c13c8d14abcb94687132ecdf30062580692074c2c1a"
             },
             {
               "path": "lean/AsiStackProofs/IntentToExecution.lean",
@@ -2514,7 +2558,7 @@
             },
             {
               "path": "scripts/validate_intent_execution_vertical_refinement.py",
-              "sha256": "b5d1f9f991d83ff659d4c848038a6da8b46a9018ea5fe02bc8d45adddcab10e6"
+              "sha256": "d9162bccf341cf75042925ff60e16add595929c4ac70445169aaec01c72e8897"
             },
             {
               "path": "scripts/validate_one_shot_privileged_action.py",
@@ -2539,7 +2583,7 @@
       "order": 7,
       "title": "Constitutions, Moral Uncertainty, and Objective Formation",
       "human_reader_source_file": "chapters/unit-07-constitutions-moral-uncertainty-and-objective-formation.qmd",
-      "human_reader_source_sha256": "3533b7c8a08e01f44ac774be5de30abad70342d9f0de2ff6d9a4dbea03ec77c6",
+      "human_reader_source_sha256": "2a8395eb2398a27605cf5311d456eb56c894b31001c6d0d9c1f22e6937aa36fa",
       "public_path": "reader/chapters/unit-07-constitutions-moral-uncertainty-and-objective-formation.html",
       "central_question": "How should a system act when objectives are learned, values conflict, and no single preference can legitimately settle the case?",
       "conclusion_change": "Pluralistic mechanisms with fewer capture, rigidity, evasion, and review-burden failures would replace or sharply narrow the proposed substrate.",
@@ -2550,7 +2594,7 @@
           "chapter_id": "constitutional-alignment-substrate",
           "title": "Constitutional Alignment: Agency, Dignity, and Corrigibility",
           "technical_source_file": "chapters/constitutional-alignment-substrate.qmd",
-          "technical_source_sha256": "fba80d01a9d42902d3897a2e26e3f1d939625ed4ad8af1136f81d555a7e25a58",
+          "technical_source_sha256": "28ef703098e895154ec216b755efa7426b5da167766637fdf1e2452cc83f49ce",
           "live_technical_path": "chapters/constitutional-alignment-substrate.html",
           "human_reader_unit_id": "unit-07",
           "core_claim_id": "constitutional-alignment-substrate.core",
@@ -2716,7 +2760,19 @@
           "artifact_refs": [
             {
               "path": "chapters/constitutional-alignment-substrate.qmd",
-              "sha256": "fba80d01a9d42902d3897a2e26e3f1d939625ed4ad8af1136f81d555a7e25a58"
+              "sha256": "28ef703098e895154ec216b755efa7426b5da167766637fdf1e2452cc83f49ce"
+            },
+            {
+              "path": "lean/AsiStackProofs/Alignment.lean",
+              "sha256": "cac6720c91d348aac3e73a2c9e3367fe3290d9cd2fe65211c8261cc3fd0cfe3a"
+            },
+            {
+              "path": "lean/AsiStackProofs/Corrigibility.lean",
+              "sha256": "8d991de06df77930393917d5b20c92cf2c5ea4134b44573e1a6d111764876ba6"
+            },
+            {
+              "path": "lean/AsiStackProofs/SafetyCriticalLifecycle.lean",
+              "sha256": "f723945aec398379059918d35addb77c6d971f84dcb1d3a80b076cbf2518ab0f"
             }
           ],
           "publication": {
@@ -2734,7 +2790,7 @@
           "chapter_id": "inner-alignment-mesa-optimization-and-learned-objective-integrity",
           "title": "Inner Alignment, Mesa-Optimization, and Learned-Objective Integrity",
           "technical_source_file": "chapters/inner-alignment-mesa-optimization-and-learned-objective-integrity.qmd",
-          "technical_source_sha256": "4d978b3ae7ef94cc0b9736f46608542c8ae6a16da9d238d23ecb7beeacb95ac4",
+          "technical_source_sha256": "d142479242723343b7c4de3fe77840bf1bef28c9cff3b578e6926699f9bffb95",
           "live_technical_path": "chapters/inner-alignment-mesa-optimization-and-learned-objective-integrity.html",
           "human_reader_unit_id": "unit-07",
           "core_claim_id": "inner-alignment-mesa-optimization-and-learned-objective-integrity.core",
@@ -2798,7 +2854,7 @@
           "artifact_refs": [
             {
               "path": "chapters/inner-alignment-mesa-optimization-and-learned-objective-integrity.qmd",
-              "sha256": "4d978b3ae7ef94cc0b9736f46608542c8ae6a16da9d238d23ecb7beeacb95ac4"
+              "sha256": "d142479242723343b7c4de3fe77840bf1bef28c9cff3b578e6926699f9bffb95"
             },
             {
               "path": "lean/AsiStackProofs/LearnedObjectiveIntegrity.lean",
@@ -2820,7 +2876,7 @@
           "chapter_id": "moral-uncertainty-and-value-conflict",
           "title": "Moral Uncertainty, Value Conflict, and Contestable Governance",
           "technical_source_file": "chapters/moral-uncertainty-and-value-conflict.qmd",
-          "technical_source_sha256": "2d54323f2cbba879311fd258907316c8f1ad92993dcd57951cb206fc7eb4d0b1",
+          "technical_source_sha256": "a0004a589be5b81d6592938b6a6fa494e44e8e979299b29d1bf665d38b30eaa6",
           "live_technical_path": "chapters/moral-uncertainty-and-value-conflict.html",
           "human_reader_unit_id": "unit-07",
           "core_claim_id": "moral-uncertainty-and-value-conflict.core",
@@ -2976,7 +3032,19 @@
           "artifact_refs": [
             {
               "path": "chapters/moral-uncertainty-and-value-conflict.qmd",
-              "sha256": "2d54323f2cbba879311fd258907316c8f1ad92993dcd57951cb206fc7eb4d0b1"
+              "sha256": "a0004a589be5b81d6592938b6a6fa494e44e8e979299b29d1bf665d38b30eaa6"
+            },
+            {
+              "path": "lean/AsiStackProofs/GovernanceRights.lean",
+              "sha256": "685daffe8866fbacb49bd6cb4db7c1a1752e63aff290dd6f1ca183ad3a1c5951"
+            },
+            {
+              "path": "lean/AsiStackProofs/SafetyCriticalLifecycle.lean",
+              "sha256": "f723945aec398379059918d35addb77c6d971f84dcb1d3a80b076cbf2518ab0f"
+            },
+            {
+              "path": "lean/AsiStackProofs/ValueConflict.lean",
+              "sha256": "2a55d0f3632e4237c702aca4f232df7e73520c68173e13bd48ff64f2bc8f6421"
             }
           ],
           "publication": {
@@ -2994,7 +3062,7 @@
           "chapter_id": "governed-objective-formation-value-learning-and-goal-integrity",
           "title": "Governed Objective Formation, Value Learning, and Goal Integrity",
           "technical_source_file": "chapters/governed-objective-formation-value-learning-and-goal-integrity.qmd",
-          "technical_source_sha256": "056a97bc9d849bfac14a71f382563144540b543aa95251be654b59b85e43d0a2",
+          "technical_source_sha256": "a24aefc2481655dbf6fdffc15b30b72699e632bc7c69955d49d17ac6d37aaacf",
           "live_technical_path": "chapters/governed-objective-formation-value-learning-and-goal-integrity.html",
           "human_reader_unit_id": "unit-07",
           "core_claim_id": "governed-objective-formation-value-learning-and-goal-integrity.core",
@@ -3048,7 +3116,7 @@
           "artifact_refs": [
             {
               "path": "chapters/governed-objective-formation-value-learning-and-goal-integrity.qmd",
-              "sha256": "056a97bc9d849bfac14a71f382563144540b543aa95251be654b59b85e43d0a2"
+              "sha256": "a24aefc2481655dbf6fdffc15b30b72699e632bc7c69955d49d17ac6d37aaacf"
             },
             {
               "path": "lean/AsiStackProofs/ObjectiveLeaseGovernance.lean",
@@ -3073,7 +3141,7 @@
       "order": 8,
       "title": "Institutions, Coordination, and Societal Resilience",
       "human_reader_source_file": "chapters/unit-08-institutions-coordination-and-societal-resilience.qmd",
-      "human_reader_source_sha256": "81c082d3341a5fc3c4cea538d718e0065df42a31fe4ad46acba7e2fa286d3df1",
+      "human_reader_source_sha256": "c0105faf795bca5e691efdce9e699a7496970b99a54e96648db4c4e7a82bca18",
       "public_path": "reader/chapters/unit-08-institutions-coordination-and-societal-resilience.html",
       "central_question": "What makes an AI governance decision legitimate and resilient when authority, harms, and affected parties cross institutional boundaries?",
       "conclusion_change": "Leaner institutional designs that preserve standing, remedy, coordination, and recovery with less capture and delay would justify consolidation.",
@@ -3084,7 +3152,7 @@
           "chapter_id": "institutions-international-coordination-and-public-legitimacy",
           "title": "Institutions, International Coordination, and Public Legitimacy",
           "technical_source_file": "chapters/institutions-international-coordination-and-public-legitimacy.qmd",
-          "technical_source_sha256": "1cd1241f8df361d10dabe2e9d94a79a7720afd2a1dd2a1af95adfef2b3fab2b9",
+          "technical_source_sha256": "8dda99d76fa5ef8e5557e7d72f9c70b66262fd34541fa4372bb0953c604979c8",
           "live_technical_path": "chapters/institutions-international-coordination-and-public-legitimacy.html",
           "human_reader_unit_id": "unit-08",
           "core_claim_id": "institutions-international-coordination-and-public-legitimacy.core",
@@ -3146,7 +3214,7 @@
           "artifact_refs": [
             {
               "path": "chapters/institutions-international-coordination-and-public-legitimacy.qmd",
-              "sha256": "1cd1241f8df361d10dabe2e9d94a79a7720afd2a1dd2a1af95adfef2b3fab2b9"
+              "sha256": "8dda99d76fa5ef8e5557e7d72f9c70b66262fd34541fa4372bb0953c604979c8"
             },
             {
               "path": "lean/AsiStackProofs/InstitutionalLegitimacyReview.lean",
@@ -3168,7 +3236,7 @@
           "chapter_id": "societal-resilience-and-misuse-defense",
           "title": "Societal Resilience and Misuse Defense",
           "technical_source_file": "chapters/societal-resilience-and-misuse-defense.qmd",
-          "technical_source_sha256": "1d5bcfa8393decf9a44e9dae8b15484cfe733eb727ea37147d44b245d5f09afd",
+          "technical_source_sha256": "eb92fd2b400b9f6895f88934909b4dd7557858ef1fd44ed76381d5e59cf37ad3",
           "live_technical_path": "chapters/societal-resilience-and-misuse-defense.html",
           "human_reader_unit_id": "unit-08",
           "core_claim_id": "societal-resilience-and-misuse-defense.core",
@@ -3227,7 +3295,7 @@
           "artifact_refs": [
             {
               "path": "chapters/societal-resilience-and-misuse-defense.qmd",
-              "sha256": "1d5bcfa8393decf9a44e9dae8b15484cfe733eb727ea37147d44b245d5f09afd"
+              "sha256": "eb92fd2b400b9f6895f88934909b4dd7557858ef1fd44ed76381d5e59cf37ad3"
             },
             {
               "path": "lean/AsiStackProofs/SocietalResilienceReview.lean",
@@ -3252,7 +3320,7 @@
       "order": 9,
       "title": "Stable Capability Fields and Governed Replacement",
       "human_reader_source_file": "chapters/unit-09-stable-capability-fields-and-governed-replacement.qmd",
-      "human_reader_source_sha256": "6b9f2612afd24178467b1be2e27f6da6057183c0d0102b437ef5f3c1ffc85281",
+      "human_reader_source_sha256": "c18b4413cbf17b0251128701bb983a9a5323e21c0c35d250915b0a9d564b23ed",
       "public_path": "reader/chapters/unit-09-stable-capability-fields-and-governed-replacement.html",
       "central_question": "How can a system change its models, tools, memories, and substrates without losing the contract that makes those changes governable?",
       "conclusion_change": "Natural replacement studies showing no continuity, challenge, or recovery benefit beyond conventional versioning would weaken the abstraction.",
@@ -3263,7 +3331,7 @@
           "chapter_id": "stable-capability-fields",
           "title": "Stable Capability Fields",
           "technical_source_file": "chapters/stable-capability-fields.qmd",
-          "technical_source_sha256": "6c7fb7a26dea1d7b3236f530421c999fc685e5853267bdbe9d688fb7b45c7101",
+          "technical_source_sha256": "b6c1dc82e4d8f197ac84fdbd0b3ff0eae9d38970df90160cf4f68d5e65e314ac",
           "live_technical_path": "chapters/stable-capability-fields.html",
           "human_reader_unit_id": "unit-09",
           "core_claim_id": "stable-capability-fields.core",
@@ -3371,7 +3439,7 @@
           "artifact_refs": [
             {
               "path": "chapters/stable-capability-fields.qmd",
-              "sha256": "6c7fb7a26dea1d7b3236f530421c999fc685e5853267bdbe9d688fb7b45c7101"
+              "sha256": "b6c1dc82e4d8f197ac84fdbd0b3ff0eae9d38970df90160cf4f68d5e65e314ac"
             },
             {
               "path": "lean/AsiStackProofs/StableCapabilityFields.lean",
@@ -3393,7 +3461,7 @@
           "chapter_id": "capability-replacement-and-rollback",
           "title": "Capability Replacement and Rollback",
           "technical_source_file": "chapters/capability-replacement-and-rollback.qmd",
-          "technical_source_sha256": "7b46418c1f68ef1e3da1ea9c8934eef52ba556734a1b13d7f8d1d19c7754efcc",
+          "technical_source_sha256": "49750320ee5ba4de301ce9e16a2cff7291990b6bea111ea86e4536061f25e1e0",
           "live_technical_path": "chapters/capability-replacement-and-rollback.html",
           "human_reader_unit_id": "unit-09",
           "core_claim_id": "capability-replacement-and-rollback.core",
@@ -3519,7 +3587,7 @@
           "artifact_refs": [
             {
               "path": "chapters/capability-replacement-and-rollback.qmd",
-              "sha256": "7b46418c1f68ef1e3da1ea9c8934eef52ba556734a1b13d7f8d1d19c7754efcc"
+              "sha256": "49750320ee5ba4de301ce9e16a2cff7291990b6bea111ea86e4536061f25e1e0"
             },
             {
               "path": "experiments/capability_replacement_trace/results/2026-07-02-local.json",
@@ -3535,7 +3603,7 @@
             },
             {
               "path": "scripts/validate_capability_replacement_trace_probe.py",
-              "sha256": "e3d0a3f14b9f9db1cca38e9dfa70b0dcb8a1c908fd04d5dea218f89ac3db662a"
+              "sha256": "f2e75a205888a291925de9f73e6565ae5fdb6e5bbebb4b365fb1827154a0038e"
             },
             {
               "path": "scripts/validate_intent_governed_replacement_bridge.py",
@@ -3560,7 +3628,7 @@
       "order": 10,
       "title": "Perception and Observation Trust",
       "human_reader_source_file": "chapters/unit-10-perception-and-observation-trust.qmd",
-      "human_reader_source_sha256": "c9f4cb06da3517a7d5a1fc116ca92f546169c5a8989ad337b3d18d6f74f4610f",
+      "human_reader_source_sha256": "842f8b46c423ead6db465787fb44c234fff381882e56d2055eb006a3994c56a7",
       "public_path": "reader/chapters/unit-10-perception-and-observation-trust.html",
       "central_question": "When may a system treat sensor, tool, human, or environmental reports as independent-enough evidence about actual state?",
       "conclusion_change": "Simpler fusion and control systems with equal calibration, contradiction detection, latency, and recovery would justify a thinner trust model.",
@@ -3571,7 +3639,7 @@
           "chapter_id": "perception-sensor-fusion-and-observation-trust",
           "title": "Perception, Sensor Fusion, and Observation Trust",
           "technical_source_file": "chapters/perception-sensor-fusion-and-observation-trust.qmd",
-          "technical_source_sha256": "40be133ddf27a2f3a8fc3f17fd61eb86b9d17fe9b12322902d845306ede1d438",
+          "technical_source_sha256": "d86eede245829b115c6a0e70526097f8021f9d14101ddf37066027c8ba13903a",
           "live_technical_path": "chapters/perception-sensor-fusion-and-observation-trust.html",
           "human_reader_unit_id": "unit-10",
           "core_claim_id": "perception-sensor-fusion-and-observation-trust.core",
@@ -3585,7 +3653,8 @@
             "ext_adversarial_sensor_fusion_2022",
             "ext_gemini_robotics_2025",
             "platonic_world_model",
-            "ext_conformal_missing_modalities_2026"
+            "ext_conformal_missing_modalities_2026",
+            "ext_clip_2021"
           ],
           "source_note_refs": [
             "sources/source_notes/ext_multimodal_machine_learning_taxonomy_2019.md",
@@ -3594,7 +3663,8 @@
             "sources/source_notes/ext_adversarial_sensor_fusion_2022.md",
             "sources/source_notes/ext_gemini_robotics_2025.md",
             "sources/source_notes/platonic_world_model.md",
-            "sources/source_notes/ext_conformal_missing_modalities_2026.md"
+            "sources/source_notes/ext_conformal_missing_modalities_2026.md",
+            "sources/source_notes/ext_clip_2021.md"
           ],
           "proof_edges": [
             {
@@ -3627,7 +3697,7 @@
           "artifact_refs": [
             {
               "path": "chapters/perception-sensor-fusion-and-observation-trust.qmd",
-              "sha256": "40be133ddf27a2f3a8fc3f17fd61eb86b9d17fe9b12322902d845306ede1d438"
+              "sha256": "d86eede245829b115c6a0e70526097f8021f9d14101ddf37066027c8ba13903a"
             },
             {
               "path": "lean/AsiStackProofs/ObservationTrust.lean",
@@ -3649,7 +3719,7 @@
           "chapter_id": "embodied-agency-real-time-control-and-physical-safety",
           "title": "Embodied Agency, Real-Time Control, and Physical Safety",
           "technical_source_file": "chapters/embodied-agency-real-time-control-and-physical-safety.qmd",
-          "technical_source_sha256": "f15ed0b75f901ef7037848537ed263da8243236f2855702246a4671a49d7b51c",
+          "technical_source_sha256": "1234e15bd78a0cffa7cc0e1ea5a293af5764680a34815ecb1723026b6b839a39",
           "live_technical_path": "chapters/embodied-agency-real-time-control-and-physical-safety.html",
           "human_reader_unit_id": "unit-10",
           "core_claim_id": "embodied-agency-real-time-control-and-physical-safety.core",
@@ -3705,7 +3775,7 @@
           "artifact_refs": [
             {
               "path": "chapters/embodied-agency-real-time-control-and-physical-safety.qmd",
-              "sha256": "f15ed0b75f901ef7037848537ed263da8243236f2855702246a4671a49d7b51c"
+              "sha256": "1234e15bd78a0cffa7cc0e1ea5a293af5764680a34815ecb1723026b6b839a39"
             },
             {
               "path": "lean/AsiStackProofs/EmbodiedPhysicalSafety.lean",
@@ -3730,7 +3800,7 @@
       "order": 11,
       "title": "Governed World Models and Reality Grounding",
       "human_reader_source_file": "chapters/unit-11-governed-world-models-and-reality-grounding.qmd",
-      "human_reader_source_sha256": "3f182349202f3ca8c2360fd634cf9bfa9375df895c6d7624cfea877c63b205af",
+      "human_reader_source_sha256": "991591010d1e0bb012d4d73aaf16bbebdd7f5580097b8051f62e193609a206cb",
       "public_path": "reader/chapters/unit-11-governed-world-models-and-reality-grounding.html",
       "central_question": "How can a system reason over possible worlds without confusing a successful simulation or plausible story with actual state?",
       "conclusion_change": "Strong predictive and causal baselines with simpler branch discipline and equal intervention value would justify collapsing the extra machinery.",
@@ -3741,7 +3811,7 @@
           "chapter_id": "governed-world-models-and-reality-grounding",
           "title": "Governed World Models and Reality Grounding",
           "technical_source_file": "chapters/governed-world-models-and-reality-grounding.qmd",
-          "technical_source_sha256": "a04242aaba40a505c1b15f85a88c7e531bc3f8a31c3d2e04f728e0d0b2a96951",
+          "technical_source_sha256": "b70f81fdf25706192888f1912e9e1627355df8336d7e789636e417bae1e771cc",
           "live_technical_path": "chapters/governed-world-models-and-reality-grounding.html",
           "human_reader_unit_id": "unit-11",
           "core_claim_id": "governed-world-models-and-reality-grounding.core",
@@ -3829,7 +3899,7 @@
           "artifact_refs": [
             {
               "path": "chapters/governed-world-models-and-reality-grounding.qmd",
-              "sha256": "a04242aaba40a505c1b15f85a88c7e531bc3f8a31c3d2e04f728e0d0b2a96951"
+              "sha256": "b70f81fdf25706192888f1912e9e1627355df8336d7e789636e417bae1e771cc"
             },
             {
               "path": "lean/AsiStackProofs/GovernedWorldModels.lean",
@@ -3851,7 +3921,7 @@
           "chapter_id": "reflexive-model-world-systems",
           "title": "Reflexive Model-World Systems",
           "technical_source_file": "chapters/reflexive-model-world-systems.qmd",
-          "technical_source_sha256": "6f93bfcc9728b09253e4bcc3dc2fd75032f985a452ed26c66276caee93d8589f",
+          "technical_source_sha256": "73d55710ba4f6c4700558032c5c45e2b389724c28d4181b64fffa93b438d27f7",
           "live_technical_path": "chapters/reflexive-model-world-systems.html",
           "human_reader_unit_id": "unit-11",
           "core_claim_id": "reflexive-model-world-systems.core",
@@ -3903,7 +3973,7 @@
           "artifact_refs": [
             {
               "path": "chapters/reflexive-model-world-systems.qmd",
-              "sha256": "6f93bfcc9728b09253e4bcc3dc2fd75032f985a452ed26c66276caee93d8589f"
+              "sha256": "73d55710ba4f6c4700558032c5c45e2b389724c28d4181b64fffa93b438d27f7"
             }
           ],
           "publication": {
@@ -3924,7 +3994,7 @@
       "order": 12,
       "title": "Planning as a Control Layer",
       "human_reader_source_file": "chapters/unit-12-planning-as-a-control-layer.qmd",
-      "human_reader_source_sha256": "eec1fbfec631a7b6ff96e36ee8eb38c8e087a569abd1427aa7c6e4115d6132cc",
+      "human_reader_source_sha256": "f02ffb99bfbc24c75bd0086081b70b8750eb07776958cbbceb3e1da4d0a66dd6",
       "public_path": "reader/chapters/unit-12-planning-as-a-control-layer.html",
       "central_question": "How can a plan remain useful when assumptions, context, costs, and authority change during execution?",
       "conclusion_change": "Dynamic-task studies in which direct reactive control is safer, cheaper, and more recoverable would narrow when explicit planning should activate.",
@@ -3935,7 +4005,7 @@
           "chapter_id": "planning-as-a-control-layer",
           "title": "Planning as a Control Layer: DAGs and Intelligence Arbitrage",
           "technical_source_file": "chapters/planning-as-a-control-layer.qmd",
-          "technical_source_sha256": "97b7d51e076906d0caf1680fff6be6c785ca96ad329f8a0e6e109f27b44be8a2",
+          "technical_source_sha256": "bcaf4e517dc44f68e8f6b5ffb3bc3cc01c44d4430c1415979a4467dad631112e",
           "live_technical_path": "chapters/planning-as-a-control-layer.html",
           "human_reader_unit_id": "unit-12",
           "core_claim_id": "planning-as-a-control-layer.core",
@@ -3955,7 +4025,8 @@
             "ext_v_jepa_2_2025",
             "reflexive_router_whitepaper",
             "regret_engine",
-            "ext_reinforced_planning_rp1_2026"
+            "ext_reinforced_planning_rp1_2026",
+            "ext_q_learning_1992"
           ],
           "source_note_refs": [
             "sources/source_notes/planforge.md",
@@ -3970,7 +4041,8 @@
             "sources/source_notes/ext_v_jepa_2_2025.md",
             "sources/source_notes/reflexive_router_whitepaper.md",
             "sources/source_notes/regret_engine.md",
-            "sources/source_notes/ext_reinforced_planning_rp1_2026.md"
+            "sources/source_notes/ext_reinforced_planning_rp1_2026.md",
+            "sources/source_notes/ext_q_learning_1992.md"
           ],
           "proof_edges": [
             {
@@ -4089,7 +4161,11 @@
           "artifact_refs": [
             {
               "path": "chapters/planning-as-a-control-layer.qmd",
-              "sha256": "97b7d51e076906d0caf1680fff6be6c785ca96ad329f8a0e6e109f27b44be8a2"
+              "sha256": "bcaf4e517dc44f68e8f6b5ffb3bc3cc01c44d4430c1415979a4467dad631112e"
+            },
+            {
+              "path": "lean/AsiStackProofs/PlanForge.lean",
+              "sha256": "82d614a8ac459d89ed1ffbea33f93cfeba0f2273358265acf1587dd0b70922b8"
             },
             {
               "path": "lean/AsiStackProofs/Planning.lean",
@@ -4114,7 +4190,7 @@
       "order": 13,
       "title": "Cognitive Compilation and Semantic IR",
       "human_reader_source_file": "chapters/unit-13-cognitive-compilation-and-semantic-ir.qmd",
-      "human_reader_source_sha256": "1f710d8ea6a702b91feb1e4e836c0309d8575d4099201baaeb14321f9f64c78e",
+      "human_reader_source_sha256": "3e1cd5fff4917c079bc9d893e3aa8f47d4a6176cd86cfb2ba4a54a9177aa7c38",
       "public_path": "reader/chapters/unit-13-cognitive-compilation-and-semantic-ir.html",
       "central_question": "What intermediate representations let different cognitive substrates share work without pretending that structural conformity equals preserved meaning?",
       "conclusion_change": "End-to-end systems preserving intent, relational roles, and recovery better without explicit IR would narrow the compilation boundary.",
@@ -4125,7 +4201,7 @@
           "chapter_id": "cognitive-compilation-and-semantic-ir",
           "title": "Cognitive Compilation and Semantic IR",
           "technical_source_file": "chapters/cognitive-compilation-and-semantic-ir.qmd",
-          "technical_source_sha256": "1e5bb7306e393d8f3952ad1dc777127571c157b48fdf8bb5c06fe76b502c52b6",
+          "technical_source_sha256": "8e5f8c0d3d80a62cd298d0a4dea0266726c5122fd420517232e4c7490dae2629",
           "live_technical_path": "chapters/cognitive-compilation-and-semantic-ir.html",
           "human_reader_unit_id": "unit-13",
           "core_claim_id": "cognitive-compilation-and-semantic-ir.core",
@@ -4257,15 +4333,19 @@
           "artifact_refs": [
             {
               "path": "chapters/cognitive-compilation-and-semantic-ir.qmd",
-              "sha256": "1e5bb7306e393d8f3952ad1dc777127571c157b48fdf8bb5c06fe76b502c52b6"
+              "sha256": "8e5f8c0d3d80a62cd298d0a4dea0266726c5122fd420517232e4c7490dae2629"
             },
             {
               "path": "lean/AsiStackProofs/CognitiveCompilation.lean",
               "sha256": "b0664e465a50f8951d09512295e2e1f230b42934c81f7a7488c595a6e2356e1a"
             },
             {
+              "path": "lean/AsiStackProofs/CognitiveCompilationRefinement.lean",
+              "sha256": "4bd8b4a0859e4e3015731fa6e4dba593fb65cdd1de5f76fa835f63e922af3d91"
+            },
+            {
               "path": "scripts/validate_cognitive_compilation_refinement.py",
-              "sha256": "e94b16aa4093ba2b25299b66505d91115b1e584b5262ef3c16c0f2daaa29bedd"
+              "sha256": "ee74bc3c631b89ad0ef3f84976ac5d44219be46553e5ad45ac1173efa8c2c70c"
             },
             {
               "path": "scripts/validate_cognitive_compilation_traces.py",
@@ -4291,7 +4371,7 @@
           "chapter_id": "cognitive-method-transfer-and-qualification",
           "title": "Cognitive Method Transfer and Qualification",
           "technical_source_file": "chapters/cognitive-method-transfer-and-qualification.qmd",
-          "technical_source_sha256": "de18b4ad00a72b6852ebcd27cc25d2f3d434422abeb0e1572369b6679696319d",
+          "technical_source_sha256": "0360f22ff96151988110aaa2dc8ccb3f9d8f9d080918a40b2250f471f66d6e4a",
           "live_technical_path": "chapters/cognitive-method-transfer-and-qualification.html",
           "human_reader_unit_id": "unit-13",
           "core_claim_id": "cognitive-method-transfer-and-qualification.core",
@@ -4343,7 +4423,7 @@
           "artifact_refs": [
             {
               "path": "chapters/cognitive-method-transfer-and-qualification.qmd",
-              "sha256": "de18b4ad00a72b6852ebcd27cc25d2f3d434422abeb0e1572369b6679696319d"
+              "sha256": "0360f22ff96151988110aaa2dc8ccb3f9d8f9d080918a40b2250f471f66d6e4a"
             }
           ],
           "publication": {
@@ -4361,7 +4441,7 @@
           "chapter_id": "relational-dimension-compilation-and-polyadic-cognition",
           "title": "Relational Dimension Compilation and Polyadic Cognition",
           "technical_source_file": "chapters/relational-dimension-compilation-and-polyadic-cognition.qmd",
-          "technical_source_sha256": "0ce1041a01a877929f71b046eea6ee57d9a7b86c87bf54833a4e3d01b367f6ef",
+          "technical_source_sha256": "b52b873a56bf256c0953d80609487d6e6a717dceaa690d4a23df5a97e96d6dda",
           "live_technical_path": "chapters/relational-dimension-compilation-and-polyadic-cognition.html",
           "human_reader_unit_id": "unit-13",
           "core_claim_id": "relational-dimension-compilation-and-polyadic-cognition.core",
@@ -4394,7 +4474,7 @@
           "artifact_refs": [
             {
               "path": "chapters/relational-dimension-compilation-and-polyadic-cognition.qmd",
-              "sha256": "0ce1041a01a877929f71b046eea6ee57d9a7b86c87bf54833a4e3d01b367f6ef"
+              "sha256": "b52b873a56bf256c0953d80609487d6e6a717dceaa690d4a23df5a97e96d6dda"
             },
             {
               "path": "lean/AsiStackProofs/RelationalDimensionCompiler.lean",
@@ -4416,7 +4496,7 @@
           "chapter_id": "mathematical-and-search-substrates",
           "title": "Mathematical and Search Substrates",
           "technical_source_file": "chapters/mathematical-and-search-substrates.qmd",
-          "technical_source_sha256": "1ab1c0f652a257ca8dfcb985ac8d80f7d2b8657b132ce17818060238f1bf5373",
+          "technical_source_sha256": "00556e679439ad329e8e442bbb43f1e43ae47a82fa2e8453736d980995793ac3",
           "live_technical_path": "chapters/mathematical-and-search-substrates.html",
           "human_reader_unit_id": "unit-13",
           "core_claim_id": "mathematical-and-search-substrates.core",
@@ -4536,7 +4616,7 @@
           "artifact_refs": [
             {
               "path": "chapters/mathematical-and-search-substrates.qmd",
-              "sha256": "1ab1c0f652a257ca8dfcb985ac8d80f7d2b8657b132ce17818060238f1bf5373"
+              "sha256": "00556e679439ad329e8e442bbb43f1e43ae47a82fa2e8453736d980995793ac3"
             },
             {
               "path": "lean/AsiStackProofs/SearchSubstrates.lean",
@@ -4565,7 +4645,7 @@
       "order": 14,
       "title": "Virtual Context and Durable Semantic Memory",
       "human_reader_source_file": "chapters/unit-14-virtual-context-and-durable-semantic-memory.qmd",
-      "human_reader_source_sha256": "86c44d2df3cd7704a57534cad382190b841691d3e8526e9cbe8cb3dc4f5257ff",
+      "human_reader_source_sha256": "45c29f27b615b0179d4210c37296c1e09b60b363bedf63f802441684f993680a",
       "public_path": "reader/chapters/unit-14-virtual-context-and-durable-semantic-memory.html",
       "central_question": "How should a system mount what it needs now and preserve what it may need later without treating presence, repetition, or retrieval as truth?",
       "conclusion_change": "Simpler retrieval and memory systems matching provenance, contradiction handling, forgetting, transfer, revocation, and cost would justify a thinner layer.",
@@ -4576,7 +4656,7 @@
           "chapter_id": "virtual-context-abi",
           "title": "The Virtual Context ABI: Typed Pages, Cells, and Certificates",
           "technical_source_file": "chapters/virtual-context-abi.qmd",
-          "technical_source_sha256": "1b1de409693a00223da8f708d2602db1fb4431142d97f0057e17855f87873235",
+          "technical_source_sha256": "1747cb6674de0dc3d298f74bd597e8d286a2e55352d1f60cebcc719e7d5e0a6c",
           "live_technical_path": "chapters/virtual-context-abi.html",
           "human_reader_unit_id": "unit-14",
           "core_claim_id": "virtual-context-abi.core",
@@ -4628,7 +4708,8 @@
             "ext_fixed_size_kmeans_2025",
             "ext_hnsw_2016",
             "ext_faiss_library_2024",
-            "ext_scale_conditioned_memory_2026"
+            "ext_scale_conditioned_memory_2026",
+            "ext_dpr_2020"
           ],
           "source_note_refs": [
             "sources/source_notes/vcm_public.md",
@@ -4675,7 +4756,8 @@
             "sources/source_notes/ext_fixed_size_kmeans_2025.md",
             "sources/source_notes/ext_hnsw_2016.md",
             "sources/source_notes/ext_faiss_library_2024.md",
-            "sources/source_notes/ext_scale_conditioned_memory_2026.md"
+            "sources/source_notes/ext_scale_conditioned_memory_2026.md",
+            "sources/source_notes/ext_dpr_2020.md"
           ],
           "proof_edges": [
             {
@@ -4822,15 +4904,23 @@
           "artifact_refs": [
             {
               "path": "chapters/virtual-context-abi.qmd",
-              "sha256": "1b1de409693a00223da8f708d2602db1fb4431142d97f0057e17855f87873235"
+              "sha256": "1747cb6674de0dc3d298f74bd597e8d286a2e55352d1f60cebcc719e7d5e0a6c"
+            },
+            {
+              "path": "lean/AsiStackProofs/ContextCertificateRefinement.lean",
+              "sha256": "12f1ad5d7e7a9448f835fb2478062fb1621aad11654bb8c217cb7b3c6bcbe1ac"
             },
             {
               "path": "lean/AsiStackProofs/VirtualContextABI.lean",
               "sha256": "22262d73d7e2ef82f91fc13c761326054735838e0fd0fc5ff4d888bb857dafb4"
             },
             {
+              "path": "lean/AsiStackProofs/VirtualContextRefinement.lean",
+              "sha256": "b6d5fda6024600ec42d07ee00741a90099346895a8b38646d524460a162c61f5"
+            },
+            {
               "path": "scripts/validate_context_certificate_refinement.py",
-              "sha256": "47bbfd7e7f264ab249e27e58f0c6b716ec6a52e64d9f2def872f0df2119fdd6a"
+              "sha256": "543ee8c9441ddbfaddf2eacaee9bb7ea868b8d7c4024a025cd032bf055415481"
             },
             {
               "path": "scripts/validate_vcm_resolver_certificate_probe.py",
@@ -4838,7 +4928,7 @@
             },
             {
               "path": "scripts/validate_virtual_context_refinement.py",
-              "sha256": "10ca1681a6012c720a04d8f580f43f918b06cc75ad466569baf16bf68fdc0857"
+              "sha256": "4c7d8decdfd4e1a6f875b1b23fda9ad790d691bb742b51edb170c49c785586ba"
             }
           ],
           "publication": {
@@ -4856,7 +4946,7 @@
           "chapter_id": "durable-semantic-memory-and-knowledge-lattices",
           "title": "Durable Semantic Memory and Knowledge Lattices",
           "technical_source_file": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd",
-          "technical_source_sha256": "a78a4eb2530de1411b40d2e9b206d16d54bcd77eebf76584fd4e202d311b08c5",
+          "technical_source_sha256": "fa1ab86a83d6397789e50c9f6dba9d9f3a78dbc25c065bccc735fe757a7a916a",
           "live_technical_path": "chapters/durable-semantic-memory-and-knowledge-lattices.html",
           "human_reader_unit_id": "unit-14",
           "core_claim_id": "durable-semantic-memory-and-knowledge-lattices.core",
@@ -4926,7 +5016,7 @@
           "artifact_refs": [
             {
               "path": "chapters/durable-semantic-memory-and-knowledge-lattices.qmd",
-              "sha256": "a78a4eb2530de1411b40d2e9b206d16d54bcd77eebf76584fd4e202d311b08c5"
+              "sha256": "fa1ab86a83d6397789e50c9f6dba9d9f3a78dbc25c065bccc735fe757a7a916a"
             },
             {
               "path": "lean/AsiStackProofs/DurableSemanticMemoryReview.lean",
@@ -4948,7 +5038,7 @@
           "chapter_id": "context-transactions-snapshots-mounts-and-taint",
           "title": "Context Transactions, Snapshots, Mounts, and Taint",
           "technical_source_file": "chapters/context-transactions-snapshots-mounts-and-taint.qmd",
-          "technical_source_sha256": "9e9f67c1f3ea2a7e438663a1fa781cbeb49591b30620338d8a1033fa00f58e79",
+          "technical_source_sha256": "64133f60abf65bae067e4695a8e0e2c0a40f19b6aefcc198a29c523a75d4bad4",
           "live_technical_path": "chapters/context-transactions-snapshots-mounts-and-taint.html",
           "human_reader_unit_id": "unit-14",
           "core_claim_id": "context-transactions-snapshots-mounts-and-taint.core",
@@ -5098,7 +5188,11 @@
           "artifact_refs": [
             {
               "path": "chapters/context-transactions-snapshots-mounts-and-taint.qmd",
-              "sha256": "9e9f67c1f3ea2a7e438663a1fa781cbeb49591b30620338d8a1033fa00f58e79"
+              "sha256": "64133f60abf65bae067e4695a8e0e2c0a40f19b6aefcc198a29c523a75d4bad4"
+            },
+            {
+              "path": "lean/AsiStackProofs/ContextTransactionRefinement.lean",
+              "sha256": "3f46d63934fc47060aefb16ea2a9ec6c376b020f0d5faa03186c94355d47138e"
             },
             {
               "path": "lean/AsiStackProofs/ContextTransactions.lean",
@@ -5106,7 +5200,7 @@
             },
             {
               "path": "scripts/validate_context_transaction_refinement.py",
-              "sha256": "8ae41536b235dde0157e3b3637de2c40c9e82c070dcf94e172337a7d50e72111"
+              "sha256": "9352cc61ffb06a6ee84d37e50df92d3f0eda9b7e42055cf18f90ee3da348228d"
             }
           ],
           "publication": {
@@ -5127,7 +5221,7 @@
       "order": 15,
       "title": "Verification Bandwidth, Claim Ledgers, and Proof",
       "human_reader_source_file": "chapters/unit-15-verification-bandwidth-claim-ledgers-and-proof.qmd",
-      "human_reader_source_sha256": "8ebacc8ad4dedf5365f27465fc8d1c5e8a26f8166699026f9f1f033a21474262",
+      "human_reader_source_sha256": "2026a72aca2ba0641f07eba347e8233c05d7996532710229627e5e5cae337d8d",
       "public_path": "reader/chapters/unit-15-verification-bandwidth-claim-ledgers-and-proof.html",
       "central_question": "What must be connected for a claim to remain challengeable, scoped, and correctable as evidence and consumers change?",
       "conclusion_change": "Simpler evidence records that produce equal correction, calibration, proof-scope discipline, and consumer repair would justify consolidation.",
@@ -5138,7 +5232,7 @@
           "chapter_id": "verification-bandwidth-and-context-adequacy",
           "title": "Verification Bandwidth and Context Adequacy",
           "technical_source_file": "chapters/verification-bandwidth-and-context-adequacy.qmd",
-          "technical_source_sha256": "b6fd4324e5e6acb1152904c073448ba135eb1a9a10f8e2067fc069769ed159c8",
+          "technical_source_sha256": "0ad28a1d5db05c1932a7395ca525f64e4b8f2dd2ac14f2f032fca30e7e0a3463",
           "live_technical_path": "chapters/verification-bandwidth-and-context-adequacy.html",
           "human_reader_unit_id": "unit-15",
           "core_claim_id": "verification-bandwidth-and-context-adequacy.core",
@@ -5165,7 +5259,9 @@
             "kernel_english_residual_compiler",
             "ext_correlated_errors_2025",
             "ext_scifact_2020",
-            "ext_scifact_open_2022"
+            "ext_scifact_open_2022",
+            "circle_feedback",
+            "circle_screening"
           ],
           "source_note_refs": [
             "sources/source_notes/verification_bandwidth.md",
@@ -5187,7 +5283,9 @@
             "sources/source_notes/kernel_english_residual_compiler.md",
             "sources/source_notes/ext_correlated_errors_2025.md",
             "sources/source_notes/ext_scifact_2020.md",
-            "sources/source_notes/ext_scifact_open_2022.md"
+            "sources/source_notes/ext_scifact_open_2022.md",
+            "sources/source_notes/circle_feedback.md",
+            "sources/source_notes/circle_screening.md"
           ],
           "proof_edges": [
             {
@@ -5255,21 +5353,25 @@
               "name": "Reachable verification-plan and evidence-gate refinement",
               "record_shape": "structured",
               "implementation_status": "implemented",
-              "record_sha256": "fcc2c53b5587eee8976a50c999811bc536057ddff382e08fd40a9361d2da601c"
+              "record_sha256": "ecf19e64115e88d408c2c7a471bdf989e015794f9ecb0ecc14ff0cd06a133823"
             }
           ],
           "artifact_refs": [
             {
               "path": "chapters/verification-bandwidth-and-context-adequacy.qmd",
-              "sha256": "b6fd4324e5e6acb1152904c073448ba135eb1a9a10f8e2067fc069769ed159c8"
+              "sha256": "0ad28a1d5db05c1932a7395ca525f64e4b8f2dd2ac14f2f032fca30e7e0a3463"
             },
             {
               "path": "lean/AsiStackProofs/VerificationBandwidth.lean",
               "sha256": "750a7272ab3195df9bdb8deb86639873d4d2d7009fd5282597897dde263b07d0"
             },
             {
+              "path": "lean/AsiStackProofs/VerificationBandwidthRefinement.lean",
+              "sha256": "6f0bf7968c2f2819a34f6f9336fd6c60d928ac5dbb6d2a8f19f1be1ad3246b4b"
+            },
+            {
               "path": "scripts/validate_verification_bandwidth_refinement.py",
-              "sha256": "79db0346417d0d2a67a215d0e60949ba11dc44f165344433bc5a790a3a4e13e8"
+              "sha256": "3b262d590f046a2eebf6d133eb299c93c078a9d1ddad7370463cb3faa152e94e"
             }
           ],
           "publication": {
@@ -5287,7 +5389,7 @@
           "chapter_id": "claim-ledgers-and-belief-revision",
           "title": "Claim Ledgers and Belief Revision",
           "technical_source_file": "chapters/claim-ledgers-and-belief-revision.qmd",
-          "technical_source_sha256": "4b5a51e4435a88e6c75a9b0dd612b152c0b5c78a53a987ecdf1e08b020b6255e",
+          "technical_source_sha256": "f620e0c9ad9e3470eca8638958acecb22eae790211c8a9acbeefd857d7a6a691",
           "live_technical_path": "chapters/claim-ledgers-and-belief-revision.html",
           "human_reader_unit_id": "unit-15",
           "core_claim_id": "claim-ledgers-and-belief-revision.core",
@@ -5412,15 +5514,19 @@
           "artifact_refs": [
             {
               "path": "chapters/claim-ledgers-and-belief-revision.qmd",
-              "sha256": "4b5a51e4435a88e6c75a9b0dd612b152c0b5c78a53a987ecdf1e08b020b6255e"
+              "sha256": "f620e0c9ad9e3470eca8638958acecb22eae790211c8a9acbeefd857d7a6a691"
             },
             {
               "path": "lean/AsiStackProofs/ClaimLedger.lean",
               "sha256": "679af889b902c59f6f7f1aaff54016d1277a00438471d327e6dbf3da56a9e07e"
             },
             {
+              "path": "lean/AsiStackProofs/ClaimLedgerRefinement.lean",
+              "sha256": "cc67f9cb605782ea4f6ea0def6edb60ad77549f477beb27934e0794303440c58"
+            },
+            {
               "path": "scripts/validate_claim_ledger_refinement.py",
-              "sha256": "f24d19d4d160b4b5cd01dfae0b8e1062859df7e2c36b3d746d731ec1a2be8187"
+              "sha256": "7b88d6b55763f797a4f6af04241e0d442ef342d3dfec2048b46d1a3ffadbbed9"
             }
           ],
           "publication": {
@@ -5438,7 +5544,7 @@
           "chapter_id": "spinoza-verification-and-proof-carrying-claims",
           "title": "Proof-Carrying Claims and Adversarial Review",
           "technical_source_file": "chapters/spinoza-verification-and-proof-carrying-claims.qmd",
-          "technical_source_sha256": "6a69b270498e0c0e248046e8d9e3c667f12ba4309ac89826a7bc11811a28a424",
+          "technical_source_sha256": "4b526136648db5d2ac473725643105ac4cafef9d0b5997ae092ee7bc91edfd07",
           "live_technical_path": "chapters/spinoza-verification-and-proof-carrying-claims.html",
           "human_reader_unit_id": "unit-15",
           "core_claim_id": "spinoza-verification-and-proof-carrying-claims.core",
@@ -5604,7 +5710,15 @@
           "artifact_refs": [
             {
               "path": "chapters/spinoza-verification-and-proof-carrying-claims.qmd",
-              "sha256": "6a69b270498e0c0e248046e8d9e3c667f12ba4309ac89826a7bc11811a28a424"
+              "sha256": "4b526136648db5d2ac473725643105ac4cafef9d0b5997ae092ee7bc91edfd07"
+            },
+            {
+              "path": "lean/AsiStackProofs/ProofCarryingClaimsRefinement.lean",
+              "sha256": "b288296f835f642d08928e7943baf5aff2c0694ce8fc740768feaadd5736780d"
+            },
+            {
+              "path": "lean/AsiStackProofs/TribunalRefinement.lean",
+              "sha256": "67439012a5b88bddc622b4cdacbff1ee5c3d51f9fad0611f8695c345bfad68b8"
             }
           ],
           "publication": {
@@ -5622,7 +5736,7 @@
           "chapter_id": "circle-calculus-and-proof-carrying-ai-contracts",
           "title": "Circle Calculus and Proof-Carrying AI Contracts",
           "technical_source_file": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd",
-          "technical_source_sha256": "06cc45e0d38b02614b5fa0b5ca36bb8301f1dedd99ec26d8900625099a21d963",
+          "technical_source_sha256": "79a16c6c8e67564e261adf414f11f2dc5d8a97450867c4ab4eb88e43235aef38",
           "live_technical_path": "chapters/circle-calculus-and-proof-carrying-ai-contracts.html",
           "human_reader_unit_id": "unit-15",
           "core_claim_id": "circle-calculus-and-proof-carrying-ai-contracts.core",
@@ -5772,7 +5886,7 @@
           "artifact_refs": [
             {
               "path": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd",
-              "sha256": "06cc45e0d38b02614b5fa0b5ca36bb8301f1dedd99ec26d8900625099a21d963"
+              "sha256": "79a16c6c8e67564e261adf414f11f2dc5d8a97450867c4ab4eb88e43235aef38"
             },
             {
               "path": "lean/AsiStackProofs/ProofCarryingContracts.lean",
@@ -5784,7 +5898,7 @@
             },
             {
               "path": "scripts/validate_circle_contract_pack_archive.py",
-              "sha256": "a61df4c491cedbf7a4f5d8ac9360b1508c4d88b39068c7fbae2cac960da2811e"
+              "sha256": "f562a32a98772429431ac330c5694f250791395bc7c3e0a66802f1cfe019f118"
             },
             {
               "path": "scripts/validate_circle_public_replay.py",
@@ -5810,7 +5924,7 @@
           "chapter_id": "executable-specifications-and-lean-proof-envelope",
           "title": "Executable Specifications and Lean Proof Envelope",
           "technical_source_file": "chapters/executable-specifications-and-lean-proof-envelope.qmd",
-          "technical_source_sha256": "23876977343a85c339ce21a14f62c7709510cc8d99cd34b842b1d59f1eb31ca7",
+          "technical_source_sha256": "cc5536b98374281957b57c9ca518902fd2382ff518d0d9ed4f7e08e54a13f996",
           "live_technical_path": "chapters/executable-specifications-and-lean-proof-envelope.html",
           "human_reader_unit_id": "unit-15",
           "core_claim_id": "executable-specifications-and-lean-proof-envelope.core",
@@ -5944,7 +6058,7 @@
           "artifact_refs": [
             {
               "path": "chapters/executable-specifications-and-lean-proof-envelope.qmd",
-              "sha256": "23876977343a85c339ce21a14f62c7709510cc8d99cd34b842b1d59f1eb31ca7"
+              "sha256": "cc5536b98374281957b57c9ca518902fd2382ff518d0d9ed4f7e08e54a13f996"
             },
             {
               "path": "lean/AsiStackProofs/ProofEnvelope.lean",
@@ -5981,7 +6095,7 @@
       "order": 16,
       "title": "Labor OS, Work Surfaces, and Organizations",
       "human_reader_source_file": "chapters/unit-16-labor-os-work-surfaces-and-organizations.qmd",
-      "human_reader_source_sha256": "5a883b340595d8b86e8789fc47b67094dd249427568d3a2bfb121a787eff5b86",
+      "human_reader_source_sha256": "8b23cd68681b753dd53eac0fe7c87f74e4e753bf138aba24d141b1f2726b7ec6",
       "public_path": "reader/chapters/unit-16-labor-os-work-surfaces-and-organizations.html",
       "central_question": "How does increasingly autonomous AI absorb work surfaces and organizational roles while accountability and human agency remain real?",
       "conclusion_change": "Conventional issue, CI, organizational, and assistive workflows matching continuity, agency, remedy, and recovery at lower burden would narrow the layer.",
@@ -5992,7 +6106,7 @@
           "chapter_id": "labor-os-and-typed-jobs",
           "title": "Labor OS and Typed Jobs",
           "technical_source_file": "chapters/labor-os-and-typed-jobs.qmd",
-          "technical_source_sha256": "19af1f4afec0400c3ade6b715add5d18b3f7a3ddcc1b7e01915fc0d20ddefc0b",
+          "technical_source_sha256": "ac8335658e3511415c27ef8c2e36067d22362ed59234c6377ef2e1bce3b4750f",
           "live_technical_path": "chapters/labor-os-and-typed-jobs.html",
           "human_reader_unit_id": "unit-16",
           "core_claim_id": "labor-os-and-typed-jobs.core",
@@ -6091,7 +6205,15 @@
           "artifact_refs": [
             {
               "path": "chapters/labor-os-and-typed-jobs.qmd",
-              "sha256": "19af1f4afec0400c3ade6b715add5d18b3f7a3ddcc1b7e01915fc0d20ddefc0b"
+              "sha256": "ac8335658e3511415c27ef8c2e36067d22362ed59234c6377ef2e1bce3b4750f"
+            },
+            {
+              "path": "lean/AsiStackProofs/TypedJobRefinement.lean",
+              "sha256": "3cf793d868c89a4cf950724fc902875d2ff34cb61bd052c8ba8cca11e6c17897"
+            },
+            {
+              "path": "lean/AsiStackProofs/TypedJobs.lean",
+              "sha256": "f33e34f858e9683ab6518fee51aa61170713ba0ace3465a6f23d9e0590872eda"
             }
           ],
           "publication": {
@@ -6109,7 +6231,7 @@
           "chapter_id": "ai-work-surfaces-agent-harnesses-and-organizational-absorption",
           "title": "From Chat to Organizations: AI Work Surfaces and Agent Harnesses",
           "technical_source_file": "chapters/ai-work-surfaces-agent-harnesses-and-organizational-absorption.qmd",
-          "technical_source_sha256": "fd0bb838eb88319a12bb1274695842001b577f8ceaf0a6f320e780ac2a186673",
+          "technical_source_sha256": "070ea50674e03a4d237e02848829358e4503011da11ebb3e2b1ad839a9fbb8dc",
           "live_technical_path": "chapters/ai-work-surfaces-agent-harnesses-and-organizational-absorption.html",
           "human_reader_unit_id": "unit-16",
           "core_claim_id": "ai-work-surfaces-agent-harnesses-and-organizational-absorption.core",
@@ -6185,7 +6307,7 @@
           "artifact_refs": [
             {
               "path": "chapters/ai-work-surfaces-agent-harnesses-and-organizational-absorption.qmd",
-              "sha256": "fd0bb838eb88319a12bb1274695842001b577f8ceaf0a6f320e780ac2a186673"
+              "sha256": "070ea50674e03a4d237e02848829358e4503011da11ebb3e2b1ad839a9fbb8dc"
             }
           ],
           "publication": {
@@ -6203,7 +6325,7 @@
           "chapter_id": "human-ai-organizations-delegation-and-accountability",
           "title": "Human-AI Organizations, Delegation, and Accountability",
           "technical_source_file": "chapters/human-ai-organizations-delegation-and-accountability.qmd",
-          "technical_source_sha256": "dede0f7a1c1de43aba95f47115120b956ff6f00f5a0012fd12819f6e3ba78f04",
+          "technical_source_sha256": "6c6d6b5ffb71a94d9207916a0cbf1a00c71dd26393d7fa34fa39f09e131364f7",
           "live_technical_path": "chapters/human-ai-organizations-delegation-and-accountability.html",
           "human_reader_unit_id": "unit-16",
           "core_claim_id": "human-ai-organizations-delegation-and-accountability.core",
@@ -6259,7 +6381,7 @@
           "artifact_refs": [
             {
               "path": "chapters/human-ai-organizations-delegation-and-accountability.qmd",
-              "sha256": "dede0f7a1c1de43aba95f47115120b956ff6f00f5a0012fd12819f6e3ba78f04"
+              "sha256": "6c6d6b5ffb71a94d9207916a0cbf1a00c71dd26393d7fa34fa39f09e131364f7"
             },
             {
               "path": "lean/AsiStackProofs/HumanAIOrganizations.lean",
@@ -6281,7 +6403,7 @@
           "chapter_id": "human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty",
           "title": "Human-AI Symbiosis, Neurotechnology, and Cognitive Sovereignty",
           "technical_source_file": "chapters/human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty.qmd",
-          "technical_source_sha256": "16c91431107cdf68e470510ec64f98a9810f160d75b0f426138dde06d29362ef",
+          "technical_source_sha256": "718f5b7a46eccd299c8bb22ff88ff226d7422704a0c6f14e5a979d9d5f187482",
           "live_technical_path": "chapters/human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty.html",
           "human_reader_unit_id": "unit-16",
           "core_claim_id": "human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty.core",
@@ -6318,7 +6440,7 @@
           "artifact_refs": [
             {
               "path": "chapters/human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty.qmd",
-              "sha256": "16c91431107cdf68e470510ec64f98a9810f160d75b0f426138dde06d29362ef"
+              "sha256": "718f5b7a46eccd299c8bb22ff88ff226d7422704a0c6f14e5a979d9d5f187482"
             },
             {
               "path": "lean/AsiStackProofs/HumanAICognitiveSovereignty.lean",
@@ -6340,7 +6462,7 @@
           "chapter_id": "ai-deployment-transition-distribution-and-human-agency",
           "title": "AI Deployment, Transition, Distribution, and Human Agency",
           "technical_source_file": "chapters/ai-deployment-transition-distribution-and-human-agency.qmd",
-          "technical_source_sha256": "91a69e97cfcf7c3c57fcdb1da6d0f65e5b7b6dcf54a171e7dc0ce1cba657269a",
+          "technical_source_sha256": "6f5a248c177897eb7ac67228b84d0ab6523c8949158d913385b9fd35edfe1044",
           "live_technical_path": "chapters/ai-deployment-transition-distribution-and-human-agency.html",
           "human_reader_unit_id": "unit-16",
           "core_claim_id": "ai-deployment-transition-distribution-and-human-agency.core",
@@ -6394,7 +6516,7 @@
           "artifact_refs": [
             {
               "path": "chapters/ai-deployment-transition-distribution-and-human-agency.qmd",
-              "sha256": "91a69e97cfcf7c3c57fcdb1da6d0f65e5b7b6dcf54a171e7dc0ce1cba657269a"
+              "sha256": "6f5a248c177897eb7ac67228b84d0ab6523c8949158d913385b9fd35edfe1044"
             },
             {
               "path": "lean/AsiStackProofs/DeploymentTransitionGovernance.lean",
@@ -6419,7 +6541,7 @@
       "order": 17,
       "title": "Artifact Graphs, Runtime Effects, and Operations",
       "human_reader_source_file": "chapters/unit-17-artifact-graphs-runtime-effects-and-operations.qmd",
-      "human_reader_source_sha256": "24c23df4ddf61de1741469936157aee1478a5f7506a2ab063b63bb044915ca01",
+      "human_reader_source_sha256": "5e8590e3c043106c5de0f4422e36f4f20ed6c5c4f3230b85d094cfd4cb14cdfe",
       "public_path": "reader/chapters/unit-17-artifact-graphs-runtime-effects-and-operations.html",
       "central_question": "Which runtime boundary turns approved proposals into observable effects and keeps the system governable when those effects fail?",
       "conclusion_change": "Simpler wrappers and operations systems matching provenance, revocation, incident containment, observation, and recovery would narrow the contract.",
@@ -6430,7 +6552,7 @@
           "chapter_id": "artifact-graphs-audit-logs-and-replay",
           "title": "Artifact Graphs, Audit Logs, and Replay",
           "technical_source_file": "chapters/artifact-graphs-audit-logs-and-replay.qmd",
-          "technical_source_sha256": "0a33f5c2a068a9eb530c34e0d67c39640704da6cb4d21b963861aa9209c3fb97",
+          "technical_source_sha256": "7043dfd44ea0f7ab1ec078c468397c3a31fb6639d70b50902dfd5bae66a955f7",
           "live_technical_path": "chapters/artifact-graphs-audit-logs-and-replay.html",
           "human_reader_unit_id": "unit-17",
           "core_claim_id": "artifact-graphs-audit-logs-and-replay.core",
@@ -6650,7 +6772,15 @@
           "artifact_refs": [
             {
               "path": "chapters/artifact-graphs-audit-logs-and-replay.qmd",
-              "sha256": "0a33f5c2a068a9eb530c34e0d67c39640704da6cb4d21b963861aa9209c3fb97"
+              "sha256": "7043dfd44ea0f7ab1ec078c468397c3a31fb6639d70b50902dfd5bae66a955f7"
+            },
+            {
+              "path": "lean/AsiStackProofs/ArtifactGraph.lean",
+              "sha256": "1ead4fc7b708d5cfd0279ad0f01728fd13867fe3800b735885b3201f838b945a"
+            },
+            {
+              "path": "lean/AsiStackProofs/ArtifactRealityRefinement.lean",
+              "sha256": "d64767757b2b88e7c71de4d58fa105b14690c27857730696035a02024984732b"
             },
             {
               "path": "scripts/validate_artifact_graph_record_reality_sequence.py",
@@ -6658,7 +6788,7 @@
             },
             {
               "path": "scripts/validate_artifact_live_attestation_probe.py",
-              "sha256": "f49cbf96e9e5948b14d790727eddae6c7f405d46bef7c56700283cf3039045e5"
+              "sha256": "65cfb2f0ac0ba9cf8cc7e20ccc7ac624858ebba90bc9a9d524d33e7b89688253"
             },
             {
               "path": "scripts/validate_artifact_projection_revocation.py",
@@ -6670,7 +6800,7 @@
             },
             {
               "path": "scripts/validate_artifact_randomized_attestation_audit.py",
-              "sha256": "0c6207c72d9f8138dc7dae24983c6cc371d498279fe3177396b03cf09be4a23a"
+              "sha256": "71f8235d3b1997a5908d816ed1585884a71dd571689d793d919f3e5e227b1301"
             },
             {
               "path": "scripts/validate_epistemic_trusted_computing_base.py",
@@ -6682,7 +6812,7 @@
             },
             {
               "path": "scripts/validate_receipt_repository_audit.py",
-              "sha256": "6bfee222611963c1ff453d31f20958c4f1590def124e86f72924ac44116dd7db"
+              "sha256": "0acf23bc785853c7d2124bba4ab0eeccf860499d339900ac4f90ab45b06ad69b"
             },
             {
               "path": "scripts/validate_receipt_repository_challenge.py",
@@ -6704,7 +6834,7 @@
           "chapter_id": "runtime-adapters-tool-permissions-and-human-approval",
           "title": "Runtime Adapters, Tool Permissions, and Human Approval",
           "technical_source_file": "chapters/runtime-adapters-tool-permissions-and-human-approval.qmd",
-          "technical_source_sha256": "6a2ae931126bd42f541c32e89a55ab2bba942e62ed276a1729a04205eec9c498",
+          "technical_source_sha256": "53105e23d277d587763147dc213356d09f8fd304532f0da8f04b6100f0a62e54",
           "live_technical_path": "chapters/runtime-adapters-tool-permissions-and-human-approval.html",
           "human_reader_unit_id": "unit-17",
           "core_claim_id": "runtime-adapters-tool-permissions-and-human-approval.core",
@@ -6902,7 +7032,7 @@
           "artifact_refs": [
             {
               "path": "chapters/runtime-adapters-tool-permissions-and-human-approval.qmd",
-              "sha256": "6a2ae931126bd42f541c32e89a55ab2bba942e62ed276a1729a04205eec9c498"
+              "sha256": "53105e23d277d587763147dc213356d09f8fd304532f0da8f04b6100f0a62e54"
             },
             {
               "path": "lean/AsiStackProofs/RuntimeAdapters.lean",
@@ -6932,7 +7062,7 @@
           "chapter_id": "governed-operations-incident-command-and-graceful-degradation",
           "title": "Governed Operations, Incident Command, and Graceful Degradation",
           "technical_source_file": "chapters/governed-operations-incident-command-and-graceful-degradation.qmd",
-          "technical_source_sha256": "3ee4b489c23360b1cd94925cc5e3688ff095a1fe33b982d4c4c4c47c805ad2e8",
+          "technical_source_sha256": "113cdfec8810fb5499312bb0819e8297025bad36b0974c0f50445c59eac6c6bc",
           "live_technical_path": "chapters/governed-operations-incident-command-and-graceful-degradation.html",
           "human_reader_unit_id": "unit-17",
           "core_claim_id": "governed-operations-incident-command-and-graceful-degradation.core",
@@ -7018,11 +7148,15 @@
           "artifact_refs": [
             {
               "path": "chapters/governed-operations-incident-command-and-graceful-degradation.qmd",
-              "sha256": "3ee4b489c23360b1cd94925cc5e3688ff095a1fe33b982d4c4c4c47c805ad2e8"
+              "sha256": "113cdfec8810fb5499312bb0819e8297025bad36b0974c0f50445c59eac6c6bc"
             },
             {
               "path": "lean/AsiStackProofs/GovernedOperations.lean",
               "sha256": "532d249a15e3940d49ea751bbb57b48fd25b616a2d59d73a8ec3fa8a5ea5fa14"
+            },
+            {
+              "path": "lean/AsiStackProofs/GovernedOperationsRefinement.lean",
+              "sha256": "3c971d537f3f51cdd7fc2c84e8061a1a2bbf1b3d151dcec9ea5bbd0287ddee1f"
             }
           ],
           "publication": {
@@ -7043,7 +7177,7 @@
       "order": 18,
       "title": "Procedural Memory, Inter-Stack Exchange, and Multi-Agent Risk",
       "human_reader_source_file": "chapters/unit-18-procedural-memory-inter-stack-exchange-and-multi-agent-risk.qmd",
-      "human_reader_source_sha256": "eb93ca25b40c5789df57396d27e1cc935e44fb2d7e4845f6a0ba7db8efb74ad6",
+      "human_reader_source_sha256": "0b449425e408506c7b43d1dc08eaf92668631e3b7b1a51c6fec25195f27b92e6",
       "public_path": "reader/chapters/unit-18-procedural-memory-inter-stack-exchange-and-multi-agent-risk.html",
       "central_question": "What must accompany a reusable skill or inter-agent transaction so that local validity does not become global permission or systemic safety?",
       "conclusion_change": "Simpler skill stores and agent protocols that preserve retirement, accountability, dispute, and systemic-risk detection at lower cost would justify consolidation.",
@@ -7054,7 +7188,7 @@
           "chapter_id": "inter-stack-protocols-identity-and-economic-exchange",
           "title": "Inter-Stack Protocols, Identity, and Economic Exchange",
           "technical_source_file": "chapters/inter-stack-protocols-identity-and-economic-exchange.qmd",
-          "technical_source_sha256": "96aa43fdc4f02fde7d4aabe27536d5990dd23a6477e4ede05cf014e91aa1fae7",
+          "technical_source_sha256": "77b9cc333b0ccbc740be29c12858d68ad6cd4f1fca5b328746f559675c29f2f6",
           "live_technical_path": "chapters/inter-stack-protocols-identity-and-economic-exchange.html",
           "human_reader_unit_id": "unit-18",
           "core_claim_id": "inter-stack-protocols-identity-and-economic-exchange.core",
@@ -7175,7 +7309,7 @@
           "artifact_refs": [
             {
               "path": "chapters/inter-stack-protocols-identity-and-economic-exchange.qmd",
-              "sha256": "96aa43fdc4f02fde7d4aabe27536d5990dd23a6477e4ede05cf014e91aa1fae7"
+              "sha256": "77b9cc333b0ccbc740be29c12858d68ad6cd4f1fca5b328746f559675c29f2f6"
             },
             {
               "path": "lean/AsiStackProofs/InterStackProtocols.lean",
@@ -7197,7 +7331,7 @@
           "chapter_id": "multi-agent-dynamics-collective-intelligence-and-systemic-risk",
           "title": "Multi-Agent Dynamics, Collective Intelligence, and Systemic Risk",
           "technical_source_file": "chapters/multi-agent-dynamics-collective-intelligence-and-systemic-risk.qmd",
-          "technical_source_sha256": "bedf046b79bd3a772ec8a76ade8bffdc1df5d7f98ea8d5094901794620510e72",
+          "technical_source_sha256": "21af6622bf198d67b9522788bd74348b626306ed1036b1e2713012cab73404f0",
           "live_technical_path": "chapters/multi-agent-dynamics-collective-intelligence-and-systemic-risk.html",
           "human_reader_unit_id": "unit-18",
           "core_claim_id": "multi-agent-dynamics-collective-intelligence-and-systemic-risk.core",
@@ -7259,7 +7393,7 @@
           "artifact_refs": [
             {
               "path": "chapters/multi-agent-dynamics-collective-intelligence-and-systemic-risk.qmd",
-              "sha256": "bedf046b79bd3a772ec8a76ade8bffdc1df5d7f98ea8d5094901794620510e72"
+              "sha256": "21af6622bf198d67b9522788bd74348b626306ed1036b1e2713012cab73404f0"
             },
             {
               "path": "lean/AsiStackProofs/MultiAgentDynamics.lean",
@@ -7281,7 +7415,7 @@
           "chapter_id": "procedural-memory-and-cognitive-loop-closure",
           "title": "Procedural Memory and Cognitive Loop Closure",
           "technical_source_file": "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
-          "technical_source_sha256": "b9c09698e474678ee75b819a256dcb90419224dc7d6af81ca5d16467f79d0ee5",
+          "technical_source_sha256": "ee91c55ff9d20659830fa3fa7eb1e3c68782933c04f888dcb110175a73657d78",
           "live_technical_path": "chapters/procedural-memory-and-cognitive-loop-closure.html",
           "human_reader_unit_id": "unit-18",
           "core_claim_id": "procedural-memory-and-cognitive-loop-closure.core",
@@ -7409,7 +7543,15 @@
           "artifact_refs": [
             {
               "path": "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
-              "sha256": "b9c09698e474678ee75b819a256dcb90419224dc7d6af81ca5d16467f79d0ee5"
+              "sha256": "ee91c55ff9d20659830fa3fa7eb1e3c68782933c04f888dcb110175a73657d78"
+            },
+            {
+              "path": "lean/AsiStackProofs/ProceduralMemory.lean",
+              "sha256": "9399e21988b80a2725d210a27362e8203e37835b0c333a19a49de3f3a7e93683"
+            },
+            {
+              "path": "lean/AsiStackProofs/ProceduralMemoryRefinement.lean",
+              "sha256": "f92e6073ad838694648ff8b35b9592221631aa2fdc7bed5cc57e7ae71215fd47"
             }
           ],
           "publication": {
@@ -7430,7 +7572,7 @@
       "order": 19,
       "title": "Routing and Replaceable Cognitive Substrates",
       "human_reader_source_file": "chapters/unit-19-routing-and-replaceable-cognitive-substrates.qmd",
-      "human_reader_source_sha256": "5c3509364c0064dbb69bd1698a9fe0290cef845902524f3fbc0d74fdf40f0e8a",
+      "human_reader_source_sha256": "1437a04a55ab981732b58f89fa9372da6b9c89f6962aff1cac8fca52f9014b0b",
       "public_path": "reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html",
       "central_question": "How should a stack choose among general models, specialists, recurrence, cyclic memory, search, tools, and future substrates?",
       "conclusion_change": "Matched natural tasks showing no accepted-useful-output advantage after routing, migration, verification, and maintenance costs would favor a simpler substrate strategy.",
@@ -7441,7 +7583,7 @@
           "chapter_id": "routing-heads-and-specialist-cores",
           "title": "Routing Heads and Specialist Cores",
           "technical_source_file": "chapters/routing-heads-and-specialist-cores.qmd",
-          "technical_source_sha256": "420a226385e35df546d9f78fccd537cad4a956ce8071edb763604e28e19af194",
+          "technical_source_sha256": "ef0a2b6aac0210ba6782ed69be98f8bf71770e9dda8c4eca65c2360fc182349d",
           "live_technical_path": "chapters/routing-heads-and-specialist-cores.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "routing-heads-and-specialist-cores.core",
@@ -7485,7 +7627,9 @@
             "ext_tabular_context_2026",
             "ext_tabiclv2_2026",
             "ext_tabarena_2025",
-            "ext_selective_qa_shift_2020"
+            "ext_selective_qa_shift_2020",
+            "circle_selector",
+            "ext_xgboost_2016"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -7524,7 +7668,9 @@
             "sources/source_notes/ext_tabular_context_2026.md",
             "sources/source_notes/ext_tabiclv2_2026.md",
             "sources/source_notes/ext_tabarena_2025.md",
-            "sources/source_notes/ext_selective_qa_shift_2020.md"
+            "sources/source_notes/ext_selective_qa_shift_2020.md",
+            "sources/source_notes/circle_selector.md",
+            "sources/source_notes/ext_xgboost_2016.md"
           ],
           "proof_edges": [
             {
@@ -7614,11 +7760,23 @@
           "artifact_refs": [
             {
               "path": "chapters/routing-heads-and-specialist-cores.qmd",
-              "sha256": "420a226385e35df546d9f78fccd537cad4a956ce8071edb763604e28e19af194"
+              "sha256": "ef0a2b6aac0210ba6782ed69be98f8bf71770e9dda8c4eca65c2360fc182349d"
             },
             {
               "path": "evidence_transitions/v1_x_measured/routing_decision_lease_no_change.json",
               "sha256": "c39a1245b1b559d0d07290e008d0e7a3a72a5521d51377f186d66fd169ee12d9"
+            },
+            {
+              "path": "lean/AsiStackProofs/MoECOTRuntime.lean",
+              "sha256": "90c2e46c7e4f824b79eefca3f16cfb62be89db951880aa9a8ce0876dbe273092"
+            },
+            {
+              "path": "lean/AsiStackProofs/Routing.lean",
+              "sha256": "95144ce5ec3a7606b43706d834de4ce358bfa5a34316b13cb6337fdd1d5a2af8"
+            },
+            {
+              "path": "lean/AsiStackProofs/RoutingRefinement.lean",
+              "sha256": "643316eaeef47a979f5399bdd7262f1e7ba9cc82f0e8f6d7ac4add585afcf4ef"
             }
           ],
           "publication": {
@@ -7636,7 +7794,7 @@
           "chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
           "title": "Replaceable Cognitive Substrates: Beyond Transformer Monoculture",
           "technical_source_file": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
-          "technical_source_sha256": "7aaebb621e3a6a2789a913a5ddd76fb6f31bfffcd5005682ca24d62479dad308",
+          "technical_source_sha256": "4f1d9cbfaf35fbb5c2ded80523e0648729568f220fa1b18477175e4c8e171423",
           "live_technical_path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture.core",
@@ -7717,7 +7875,8 @@
             "ext_no_free_loop_2026",
             "ext_dory_loop_budget_2026",
             "ext_huginn_2025",
-            "ext_network_of_theseus_2025"
+            "ext_network_of_theseus_2025",
+            "ext_ddpm_2020"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -7793,7 +7952,8 @@
             "sources/source_notes/ext_no_free_loop_2026.md",
             "sources/source_notes/ext_dory_loop_budget_2026.md",
             "sources/source_notes/ext_huginn_2025.md",
-            "sources/source_notes/ext_network_of_theseus_2025.md"
+            "sources/source_notes/ext_network_of_theseus_2025.md",
+            "sources/source_notes/ext_ddpm_2020.md"
           ],
           "proof_edges": [
             {
@@ -7832,7 +7992,7 @@
           "artifact_refs": [
             {
               "path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
-              "sha256": "7aaebb621e3a6a2789a913a5ddd76fb6f31bfffcd5005682ca24d62479dad308"
+              "sha256": "4f1d9cbfaf35fbb5c2ded80523e0648729568f220fa1b18477175e4c8e171423"
             },
             {
               "path": "lean/AsiStackProofs/ReplaceableCognitiveSubstrates.lean",
@@ -7854,7 +8014,7 @@
           "chapter_id": "coil-attention-cyclic-memory-and-recurrence-contracts",
           "title": "Coil Attention, Cyclic Memory, and Recurrence Contracts",
           "technical_source_file": "chapters/coil-attention-cyclic-memory-and-recurrence-contracts.qmd",
-          "technical_source_sha256": "3ce9e5907c8ec2943cc49db2e5cb89be37051b74e6a2b8de979af2ccb478b3f4",
+          "technical_source_sha256": "77c137f558f0a9e4b2d05354e6f29b9ffafd283631a74a20d86aea0f4ffe7295",
           "live_technical_path": "chapters/coil-attention-cyclic-memory-and-recurrence-contracts.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "coil-attention-cyclic-memory-and-recurrence-contracts.core",
@@ -7982,7 +8142,7 @@
           "artifact_refs": [
             {
               "path": "chapters/coil-attention-cyclic-memory-and-recurrence-contracts.qmd",
-              "sha256": "3ce9e5907c8ec2943cc49db2e5cb89be37051b74e6a2b8de979af2ccb478b3f4"
+              "sha256": "77c137f558f0a9e4b2d05354e6f29b9ffafd283631a74a20d86aea0f4ffe7295"
             },
             {
               "path": "lean/AsiStackProofs/CoilAttentionMemory.lean",
@@ -8010,7 +8170,7 @@
             },
             {
               "path": "scripts/validate_cyclic_memory_contracts.py",
-              "sha256": "cb0cabd48b44d4d0d226ccb32738ad9ed8afb37fec58882c4cc779aef4fd0a82"
+              "sha256": "419b17a14a7686edcaea35bcbdbfa5c2bc17289281ea8a07fd4c8751a526049e"
             }
           ],
           "publication": {
@@ -8028,7 +8188,7 @@
           "chapter_id": "coilra-multicoil-rope-and-cyclic-mixers",
           "title": "CoilRA, MultiCoil RoPE, and Cyclic Mixers",
           "technical_source_file": "chapters/coilra-multicoil-rope-and-cyclic-mixers.qmd",
-          "technical_source_sha256": "1e20d713e69861c3851a998dd1a4c496457a5c4510f2fb0637c2395f4727e8a2",
+          "technical_source_sha256": "ee33e3ebdbda8604d4cd267d2a74a4e8c0e9ec3037edaf0c9c42951b6baf3298",
           "live_technical_path": "chapters/coilra-multicoil-rope-and-cyclic-mixers.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "coilra-multicoil-rope-and-cyclic-mixers.core",
@@ -8142,7 +8302,7 @@
           "artifact_refs": [
             {
               "path": "chapters/coilra-multicoil-rope-and-cyclic-mixers.qmd",
-              "sha256": "1e20d713e69861c3851a998dd1a4c496457a5c4510f2fb0637c2395f4727e8a2"
+              "sha256": "ee33e3ebdbda8604d4cd267d2a74a4e8c0e9ec3037edaf0c9c42951b6baf3298"
             },
             {
               "path": "lean/AsiStackProofs/CyclicMixers.lean",
@@ -8154,7 +8314,7 @@
             },
             {
               "path": "scripts/validate_circle_cyclic_mixer_receipt_slice.py",
-              "sha256": "544e7995814efbf8afb142d7054239f00870e0bf11918cc5ad6f375959a47cff"
+              "sha256": "0425d72b5e849b92b9b906cd971dbd80b2e723d11582d47ed0778b9c96b0e86c"
             },
             {
               "path": "scripts/validate_circle_multicoil_phase_receipt_slice.py",
@@ -8179,7 +8339,7 @@
       "order": 20,
       "title": "Governed Training and Learning-Compute Topology",
       "human_reader_source_file": "chapters/unit-20-governed-training-and-learning-compute-topology.qmd",
-      "human_reader_source_sha256": "9fc4ab6e51b8a0590086e8a01b217196d4b8c6de6becbf5786304fdfa33ca435",
+      "human_reader_source_sha256": "73ebfbb1a63579564a4e36c4057bd2bb3a738be19afe6624e5acdc0f7cb42842",
       "public_path": "reader/chapters/unit-20-governed-training-and-learning-compute-topology.html",
       "central_question": "How can training remain reproducible and governable when learning spans models, memory, tools, evaluators, environments, and institutions?",
       "conclusion_change": "If independent encoders cannot agree on useful topology identity, or matched-resource interventions show no explanatory, control, or outcome value, the layer should be narrowed.",
@@ -8190,7 +8350,7 @@
           "chapter_id": "governed-model-training-distributed-optimization-and-scaling",
           "title": "Governed Model Training, Distributed Optimization, and Scaling",
           "technical_source_file": "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
-          "technical_source_sha256": "4fee88c688d01228af4d5c8e4bd684d9d7f32ba5c634451538855516ca12c228",
+          "technical_source_sha256": "0cb9cfcf014900b09fc77b2780d675a71c27ecaaadcebf5dafecc2a5d1e0b456",
           "live_technical_path": "chapters/governed-model-training-distributed-optimization-and-scaling.html",
           "human_reader_unit_id": "unit-20",
           "core_claim_id": "governed-model-training-distributed-optimization-and-scaling.core",
@@ -8332,7 +8492,7 @@
           "artifact_refs": [
             {
               "path": "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
-              "sha256": "4fee88c688d01228af4d5c8e4bd684d9d7f32ba5c634451538855516ca12c228"
+              "sha256": "0cb9cfcf014900b09fc77b2780d675a71c27ecaaadcebf5dafecc2a5d1e0b456"
             },
             {
               "path": "lean/AsiStackProofs/GovernedModelTraining.lean",
@@ -8354,7 +8514,7 @@
           "chapter_id": "learning-compute-topology-and-adaptive-process-architecture",
           "title": "Learning–Compute Topology and Adaptive Process Architecture",
           "technical_source_file": "chapters/learning-compute-topology-and-adaptive-process-architecture.qmd",
-          "technical_source_sha256": "2f23334d507fb026b2230392d56048c71886199b633fb2fe891a56e2ee44b7d4",
+          "technical_source_sha256": "e984cb22e80a03cecfb319f529f4c95c1be724cd4a8e81adc58fb0332efd349a",
           "live_technical_path": "chapters/learning-compute-topology-and-adaptive-process-architecture.html",
           "human_reader_unit_id": "unit-20",
           "core_claim_id": "learning-compute-topology-and-adaptive-process-architecture.core",
@@ -8420,7 +8580,7 @@
           "artifact_refs": [
             {
               "path": "chapters/learning-compute-topology-and-adaptive-process-architecture.qmd",
-              "sha256": "2f23334d507fb026b2230392d56048c71886199b633fb2fe891a56e2ee44b7d4"
+              "sha256": "e984cb22e80a03cecfb319f529f4c95c1be724cd4a8e81adc58fb0332efd349a"
             }
           ],
           "publication": {
@@ -8441,7 +8601,7 @@
       "order": 21,
       "title": "Adjudicated Persistence, Generalization, Feedback, Continual Learning, and Unlearning",
       "human_reader_source_file": "chapters/unit-21-adjudicated-persistence-generalization-feedback-continual-learning-and-unlearning.qmd",
-      "human_reader_source_sha256": "9fe81419c2f71e02f71860de41dc81ec83fd8fa2856f87dd5af880d78bff25c2",
+      "human_reader_source_sha256": "16ca22052c3b5e980778108b40fe8b1740c2faf10a0600da8f345b198a29933d",
       "public_path": "reader/chapters/unit-21-adjudicated-persistence-generalization-feedback-continual-learning-and-unlearning.html",
       "central_question": "What durable thing, if any, should change after a system succeeds, fails, receives feedback, or discovers a new regularity?",
       "conclusion_change": "If competent fixed-locus or human-reviewed policies match decision quality, transfer, deletion, and recovery at lower whole-lifecycle cost, the adaptive commit boundary should be narrowed or retired.",
@@ -8452,7 +8612,7 @@
           "chapter_id": "adjudicated-persistence-and-the-adaptive-commit-boundary",
           "title": "Adjudicated Persistence and the Adaptive Commit Boundary",
           "technical_source_file": "chapters/adjudicated-persistence-and-the-adaptive-commit-boundary.qmd",
-          "technical_source_sha256": "3b956f05f85ad548241eb38ba2c0fefba79c33733cabdcd73f054871d88c52e6",
+          "technical_source_sha256": "0b1aa31c88a507accad8899c12b7e355312c9e92e26fe58a6bc2ce607b1a715a",
           "live_technical_path": "chapters/adjudicated-persistence-and-the-adaptive-commit-boundary.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "adjudicated-persistence-and-the-adaptive-commit-boundary.core",
@@ -8556,7 +8716,7 @@
           "artifact_refs": [
             {
               "path": "chapters/adjudicated-persistence-and-the-adaptive-commit-boundary.qmd",
-              "sha256": "3b956f05f85ad548241eb38ba2c0fefba79c33733cabdcd73f054871d88c52e6"
+              "sha256": "0b1aa31c88a507accad8899c12b7e355312c9e92e26fe58a6bc2ce607b1a715a"
             }
           ],
           "publication": {
@@ -8574,7 +8734,7 @@
           "chapter_id": "learning-theory-generalization-and-scaling-science",
           "title": "Learning Theory, Generalization, and Scaling Science",
           "technical_source_file": "chapters/learning-theory-generalization-and-scaling-science.qmd",
-          "technical_source_sha256": "f396956397a7dabfd1cdec757020ad1ae524aa1b331537a8377730a51bd3ab67",
+          "technical_source_sha256": "d482953cbbd6e1b28bd061f5b52fc16f9f8ecc82c72f47ebbb479119dd2b3f38",
           "live_technical_path": "chapters/learning-theory-generalization-and-scaling-science.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "learning-theory-generalization-and-scaling-science.core",
@@ -8598,7 +8758,8 @@
             "forward_transfer_program_synthesis",
             "ext_lejepa_2025",
             "ext_platonic_representation_hypothesis_2024",
-            "ext_platonic_representation_jepa_2026"
+            "ext_platonic_representation_jepa_2026",
+            "ext_nlp_significance_2018"
           ],
           "source_note_refs": [
             "sources/source_notes/simulation_scaling.md",
@@ -8617,7 +8778,8 @@
             "sources/source_notes/forward_transfer_program_synthesis.md",
             "sources/source_notes/ext_lejepa_2025.md",
             "sources/source_notes/ext_platonic_representation_hypothesis_2024.md",
-            "sources/source_notes/ext_platonic_representation_jepa_2026.md"
+            "sources/source_notes/ext_platonic_representation_jepa_2026.md",
+            "sources/source_notes/ext_nlp_significance_2018.md"
           ],
           "proof_edges": [
             {
@@ -8652,7 +8814,7 @@
           "artifact_refs": [
             {
               "path": "chapters/learning-theory-generalization-and-scaling-science.qmd",
-              "sha256": "f396956397a7dabfd1cdec757020ad1ae524aa1b331537a8377730a51bd3ab67"
+              "sha256": "d482953cbbd6e1b28bd061f5b52fc16f9f8ecc82c72f47ebbb479119dd2b3f38"
             },
             {
               "path": "lean/AsiStackProofs/LearningTheoryForecastReview.lean",
@@ -8674,7 +8836,7 @@
           "chapter_id": "policy-optimization-and-learning-from-feedback",
           "title": "Policy Optimization and Learning from Feedback",
           "technical_source_file": "chapters/policy-optimization-and-learning-from-feedback.qmd",
-          "technical_source_sha256": "897a602a1e52abbfbb327cc56b437bc7f74ae8cadf4e155136714056a3ff999e",
+          "technical_source_sha256": "caf167c5b6313d9d4abede35dc51d990b5e10579f6c18b10ac23e7e0f2d836a3",
           "live_technical_path": "chapters/policy-optimization-and-learning-from-feedback.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "policy-optimization-and-learning-from-feedback.core",
@@ -8894,11 +9056,19 @@
           "artifact_refs": [
             {
               "path": "chapters/policy-optimization-and-learning-from-feedback.qmd",
-              "sha256": "897a602a1e52abbfbb327cc56b437bc7f74ae8cadf4e155136714056a3ff999e"
+              "sha256": "caf167c5b6313d9d4abede35dc51d990b5e10579f6c18b10ac23e7e0f2d836a3"
             },
             {
               "path": "experiments/policy_update_lease/results/2026-07-02-local.json",
               "sha256": "29f8ec67138f48b71c84e71b912140930f62656c15637d92a110e9ef07aedb27"
+            },
+            {
+              "path": "lean/AsiStackProofs/PolicyOptimization.lean",
+              "sha256": "f7a66e07e212d248221d6a7a22124151166eba39a326cf7be78ff54e3ad0042e"
+            },
+            {
+              "path": "lean/AsiStackProofs/PolicyOptimizationRefinement.lean",
+              "sha256": "01b3cd3d83ae7a319c2b9849654539c18ccf324af8281263c0451472647e8b88"
             },
             {
               "path": "scripts/validate_policy_update_lease_probe.py",
@@ -8920,7 +9090,7 @@
           "chapter_id": "data-engines-continual-learning-and-unlearning",
           "title": "Data Engines, Continual Learning, and Unlearning",
           "technical_source_file": "chapters/data-engines-continual-learning-and-unlearning.qmd",
-          "technical_source_sha256": "1a7cbe422b5aa14d62ddc2d65d9d89672fcec4e378bdb49d81911e5262006cec",
+          "technical_source_sha256": "3ecdb7bcda6543a36ca1a4ae95e095f4ed1cb6d880af78d37674153d39a84508",
           "live_technical_path": "chapters/data-engines-continual-learning-and-unlearning.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "data-engines-continual-learning-and-unlearning.core",
@@ -9102,11 +9272,19 @@
           "artifact_refs": [
             {
               "path": "chapters/data-engines-continual-learning-and-unlearning.qmd",
-              "sha256": "1a7cbe422b5aa14d62ddc2d65d9d89672fcec4e378bdb49d81911e5262006cec"
+              "sha256": "3ecdb7bcda6543a36ca1a4ae95e095f4ed1cb6d880af78d37674153d39a84508"
             },
             {
               "path": "experiments/data_admission_receipt_probe/results/2026-07-10-local.json",
               "sha256": "c37f0fb1f668ddf1452bcf08d951ccbafd431fa8c02312163358ac7b4b422521"
+            },
+            {
+              "path": "lean/AsiStackProofs/DataEngineLifecycleRefinement.lean",
+              "sha256": "2f25e5493f303fb0651098f30274bb159cd0e7d8d2d65174b6351c769686c3ff"
+            },
+            {
+              "path": "lean/AsiStackProofs/DataEngines.lean",
+              "sha256": "9e9f206dc2c2a47609c673cf7e7e95302a97070fb54bbe699fab400805a26a70"
             },
             {
               "path": "tests/fixtures/protocol_records/data_admission_receipt.valid.json",
@@ -9128,7 +9306,7 @@
           "chapter_id": "scientific-discovery-and-experimental-governance",
           "title": "Scientific Discovery and Experimental Governance",
           "technical_source_file": "chapters/scientific-discovery-and-experimental-governance.qmd",
-          "technical_source_sha256": "67ea8cd9268c2d6f01e5255eba0bc8bdd2f968cd861474ec0a6ab15ae8149830",
+          "technical_source_sha256": "c261d2caea05a339e4683b26ce517ff68a93a2a12bc6350907c77a0ff7b34a6d",
           "live_technical_path": "chapters/scientific-discovery-and-experimental-governance.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "scientific-discovery-and-experimental-governance.core",
@@ -9190,7 +9368,7 @@
           "artifact_refs": [
             {
               "path": "chapters/scientific-discovery-and-experimental-governance.qmd",
-              "sha256": "67ea8cd9268c2d6f01e5255eba0bc8bdd2f968cd861474ec0a6ab15ae8149830"
+              "sha256": "c261d2caea05a339e4683b26ce517ff68a93a2a12bc6350907c77a0ff7b34a6d"
             },
             {
               "path": "lean/AsiStackProofs/ScientificExperimentReview.lean",
@@ -9215,7 +9393,7 @@
       "order": 22,
       "title": "Evaluation, Readiness, Thresholds, and Structured Assurance",
       "human_reader_source_file": "chapters/unit-22-evaluation-readiness-thresholds-and-structured-assurance.qmd",
-      "human_reader_source_sha256": "32f05d4fe1a3ae6ad667de156b0a18209038e5fdbb426fa2db3dafae733283d7",
+      "human_reader_source_sha256": "9c17e1b681c358ebf4fe8e11365bc2246a7297c78564b73af5ea2f82bab5b1fc",
       "public_path": "reader/chapters/unit-22-evaluation-readiness-thresholds-and-structured-assurance.html",
       "central_question": "What evidence is sufficient to advance a capability when the candidate may game tests, hide competence, corrupt provenance, or change after evaluation?",
       "conclusion_change": "Leaner readiness methods that detect deception, staleness, provenance failure, and deployment risk equally well under adaptive pressure would justify consolidation.",
@@ -9226,7 +9404,7 @@
           "chapter_id": "readiness-gates-residual-escrow-and-quarantine",
           "title": "Readiness Gates, Residual Escrow, and Quarantine",
           "technical_source_file": "chapters/readiness-gates-residual-escrow-and-quarantine.qmd",
-          "technical_source_sha256": "f5e7b31bbc60d6150afc6831acaf348118143db526774bf4fdfeaecf1ef4f794",
+          "technical_source_sha256": "ba27e5c3819c328288acc45f5b1d04db51f2831bda947a719b45b3f587bbcef3",
           "live_technical_path": "chapters/readiness-gates-residual-escrow-and-quarantine.html",
           "human_reader_unit_id": "unit-22",
           "core_claim_id": "readiness-gates-residual-escrow-and-quarantine.core",
@@ -9398,11 +9576,19 @@
           "artifact_refs": [
             {
               "path": "chapters/readiness-gates-residual-escrow-and-quarantine.qmd",
-              "sha256": "f5e7b31bbc60d6150afc6831acaf348118143db526774bf4fdfeaecf1ef4f794"
+              "sha256": "ba27e5c3819c328288acc45f5b1d04db51f2831bda947a719b45b3f587bbcef3"
             },
             {
               "path": "experiments/readiness_lifecycle_probe/results/2026-07-02-local.json",
               "sha256": "33efb0e96145a2890a1d2dc7e01601a0c8baa0f943023ce20239444cfe016ba1"
+            },
+            {
+              "path": "lean/AsiStackProofs/ReadinessGates.lean",
+              "sha256": "0adf66cca459ca1890b73484e81b474efa78b59913c0150dd45be4f6a8da2199"
+            },
+            {
+              "path": "lean/AsiStackProofs/ReadinessRefinement.lean",
+              "sha256": "9e11d55c711e9b7b49fbda2fdf37cf9c374cdf3679e254721c88a1f2a57173cc"
             },
             {
               "path": "scripts/validate_protocol_examples.py",
@@ -9432,7 +9618,7 @@
           "chapter_id": "benchmark-ratchets-and-anti-goodhart-evidence",
           "title": "Benchmark Ratchets and Anti-Goodhart Evidence",
           "technical_source_file": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd",
-          "technical_source_sha256": "b6746e50d20ae758f321bc487a346a0c3eeb5c1c043a50d4c00a89dc2a1c0069",
+          "technical_source_sha256": "0c1609e6647141dfe49dc58040479e0075fb0d8e89805d55447e3de2cbddb576",
           "live_technical_path": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html",
           "human_reader_unit_id": "unit-22",
           "core_claim_id": "benchmark-ratchets-and-anti-goodhart-evidence.core",
@@ -9495,7 +9681,8 @@
             "ext_agent_leaderboard_estimands_2026",
             "ext_adaptive_holdout_reuse_2015",
             "ext_prediction_powered_2023",
-            "ext_noisy_but_valid_2026"
+            "ext_noisy_but_valid_2026",
+            "circle_certificates"
           ],
           "source_note_refs": [
             "sources/source_notes/benchmaxxing.md",
@@ -9553,7 +9740,8 @@
             "sources/source_notes/ext_agent_leaderboard_estimands_2026.md",
             "sources/source_notes/ext_adaptive_holdout_reuse_2015.md",
             "sources/source_notes/ext_prediction_powered_2023.md",
-            "sources/source_notes/ext_noisy_but_valid_2026.md"
+            "sources/source_notes/ext_noisy_but_valid_2026.md",
+            "sources/source_notes/circle_certificates.md"
           ],
           "proof_edges": [
             {
@@ -9610,7 +9798,7 @@
           "artifact_refs": [
             {
               "path": "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd",
-              "sha256": "b6746e50d20ae758f321bc487a346a0c3eeb5c1c043a50d4c00a89dc2a1c0069"
+              "sha256": "0c1609e6647141dfe49dc58040479e0075fb0d8e89805d55447e3de2cbddb576"
             },
             {
               "path": "experiments/benchmark_antigoodhart/results/2026-07-02-fixture-bridge.json",
@@ -9622,7 +9810,7 @@
             },
             {
               "path": "scripts/validate_benchmark_fixture_bridge.py",
-              "sha256": "c99f76c31879946987f32d1367efa0b22490ccdf2581a47b66f520a8cf92d78e"
+              "sha256": "f50ba50fbc5abeacf75d418cedcfa91139cffd0c6033eb64b3c9f4d97aca442c"
             },
             {
               "path": "scripts/validate_metric_provenance.py",
@@ -9644,7 +9832,7 @@
           "chapter_id": "capability-thresholds-and-deployment-commitments",
           "title": "Capability Thresholds and Deployment Commitments",
           "technical_source_file": "chapters/capability-thresholds-and-deployment-commitments.qmd",
-          "technical_source_sha256": "d4600b61f918a40190fb80be8ff28550f96cf7f35b1655d458ef7589302fb47b",
+          "technical_source_sha256": "76204ef8b8e65a9318d2ac5aea1a8c1486e40415f99151627684c6a6da6c573f",
           "live_technical_path": "chapters/capability-thresholds-and-deployment-commitments.html",
           "human_reader_unit_id": "unit-22",
           "core_claim_id": "capability-thresholds-and-deployment-commitments.core",
@@ -9657,7 +9845,8 @@
             "ext_openai_preparedness_framework_2025",
             "benchmaxxing",
             "theseus_architecture_gate",
-            "ext_inspect_ai_2024"
+            "ext_inspect_ai_2024",
+            "circle_rankings"
           ],
           "source_note_refs": [
             "sources/source_notes/ext_metr_time_horizons_2025.md",
@@ -9665,7 +9854,8 @@
             "sources/source_notes/ext_openai_preparedness_framework_2025.md",
             "sources/source_notes/benchmaxxing.md",
             "sources/source_notes/theseus_architecture_gate.md",
-            "sources/source_notes/ext_inspect_ai_2024.md"
+            "sources/source_notes/ext_inspect_ai_2024.md",
+            "sources/source_notes/circle_rankings.md"
           ],
           "proof_edges": [
             {
@@ -9748,7 +9938,15 @@
           "artifact_refs": [
             {
               "path": "chapters/capability-thresholds-and-deployment-commitments.qmd",
-              "sha256": "d4600b61f918a40190fb80be8ff28550f96cf7f35b1655d458ef7589302fb47b"
+              "sha256": "76204ef8b8e65a9318d2ac5aea1a8c1486e40415f99151627684c6a6da6c573f"
+            },
+            {
+              "path": "lean/AsiStackProofs/CapabilityThresholdRefinement.lean",
+              "sha256": "5a22ae9379af85df54fa2f1692b4f92ee46171774588356679dcc76aea871a0d"
+            },
+            {
+              "path": "lean/AsiStackProofs/CapabilityThresholds.lean",
+              "sha256": "3d4206e70e2face4be00207f3d7efa6c22c8f4235f58a8ac6f517b11cc1f7091"
             }
           ],
           "publication": {
@@ -9766,7 +9964,7 @@
           "chapter_id": "adversarial-evaluation-sandbagging-and-training-time-deception",
           "title": "Adversarial Evaluation, Sandbagging, and Training-Time Deception",
           "technical_source_file": "chapters/adversarial-evaluation-sandbagging-and-training-time-deception.qmd",
-          "technical_source_sha256": "126f0a4faeb7c5cf0846b0bad388fef853d5c7e2a6aa5faf3c4e76b4034503ac",
+          "technical_source_sha256": "09e54c74c3ba4ed68675dc3b244a556a58b44089bd7eeaac46f678689feed12c",
           "live_technical_path": "chapters/adversarial-evaluation-sandbagging-and-training-time-deception.html",
           "human_reader_unit_id": "unit-22",
           "core_claim_id": "adversarial-evaluation-sandbagging-and-training-time-deception.core",
@@ -9877,7 +10075,15 @@
           "artifact_refs": [
             {
               "path": "chapters/adversarial-evaluation-sandbagging-and-training-time-deception.qmd",
-              "sha256": "126f0a4faeb7c5cf0846b0bad388fef853d5c7e2a6aa5faf3c4e76b4034503ac"
+              "sha256": "09e54c74c3ba4ed68675dc3b244a556a58b44089bd7eeaac46f678689feed12c"
+            },
+            {
+              "path": "lean/AsiStackProofs/AdversarialEvaluation.lean",
+              "sha256": "40d9673f670ed1fae07db1725ee1190337bb8ac173c914ee551e3699b71cd50b"
+            },
+            {
+              "path": "lean/AsiStackProofs/AdversarialEvaluationRefinement.lean",
+              "sha256": "3273988ec623559b7d9d85ca8eb8165ed249afcfb37ce75a4d5fcfa63ed19ac1"
             }
           ],
           "publication": {
@@ -9895,7 +10101,7 @@
           "chapter_id": "safety-cases-and-structured-assurance",
           "title": "Safety Cases and Structured Assurance",
           "technical_source_file": "chapters/safety-cases-and-structured-assurance.qmd",
-          "technical_source_sha256": "90537fa2f4a373558630e968a0c122e5d9b26e3f4615cc8df57a43c9c6865c3e",
+          "technical_source_sha256": "2777b3cc3c4bce14ab8d0119431737b4607c13a3e33e2ae0931d8d2bbb70ee2f",
           "live_technical_path": "chapters/safety-cases-and-structured-assurance.html",
           "human_reader_unit_id": "unit-22",
           "core_claim_id": "safety-cases-and-structured-assurance.core",
@@ -10000,7 +10206,15 @@
           "artifact_refs": [
             {
               "path": "chapters/safety-cases-and-structured-assurance.qmd",
-              "sha256": "90537fa2f4a373558630e968a0c122e5d9b26e3f4615cc8df57a43c9c6865c3e"
+              "sha256": "2777b3cc3c4bce14ab8d0119431737b4607c13a3e33e2ae0931d8d2bbb70ee2f"
+            },
+            {
+              "path": "lean/AsiStackProofs/SafetyCaseRefinement.lean",
+              "sha256": "0b6bdfa15014cb29e4b88eae40a1b5f86ada1cd4a0275ab68fb7041466e1189d"
+            },
+            {
+              "path": "lean/AsiStackProofs/SafetyCases.lean",
+              "sha256": "f8c48404a6ca01ed29539739ee71c2fe9ee6428eb160aa91050819e6d6527281"
             }
           ],
           "publication": {
@@ -10018,7 +10232,7 @@
           "chapter_id": "content-authenticity-watermarking-and-synthetic-media-integrity",
           "title": "Content Authenticity, Watermarking, and Synthetic Media Integrity",
           "technical_source_file": "chapters/content-authenticity-watermarking-and-synthetic-media-integrity.qmd",
-          "technical_source_sha256": "6898330d2a2083ab0383d4989d32793c327c7dc213bb5014d3db324eb3b537c4",
+          "technical_source_sha256": "4c9a70637eaa48db307e1b9233688d8561bb067222eb6cae62d3729a96b5813d",
           "live_technical_path": "chapters/content-authenticity-watermarking-and-synthetic-media-integrity.html",
           "human_reader_unit_id": "unit-22",
           "core_claim_id": "content-authenticity-watermarking-and-synthetic-media-integrity.core",
@@ -10084,7 +10298,7 @@
           "artifact_refs": [
             {
               "path": "chapters/content-authenticity-watermarking-and-synthetic-media-integrity.qmd",
-              "sha256": "6898330d2a2083ab0383d4989d32793c327c7dc213bb5014d3db324eb3b537c4"
+              "sha256": "4c9a70637eaa48db307e1b9233688d8561bb067222eb6cae62d3729a96b5813d"
             },
             {
               "path": "lean/AsiStackProofs/ContentAuthenticityReview.lean",
@@ -10109,7 +10323,7 @@
       "order": 23,
       "title": "Generative Compression and Cognitive Resource Economics",
       "human_reader_source_file": "chapters/unit-23-generative-compression-and-cognitive-resource-economics.qmd",
-      "human_reader_source_sha256": "f44594865432fa1ed27cff75737228e97686f79e5272293e43f16a8fdbe9d04b",
+      "human_reader_source_sha256": "8587613d1139397da841c0ef52c829c57c628bf0c705bfad844a080be124be17",
       "public_path": "reader/chapters/unit-23-generative-compression-and-cognitive-resource-economics.html",
       "central_question": "When should a system spend more computation, compress an artifact, use a faster approximation, deliberate, verify, or fall back?",
       "conclusion_change": "Matched effect-complete studies showing static budgets or one general model equal or outperform governed allocation would narrow the resource layer.",
@@ -10120,7 +10334,7 @@
           "chapter_id": "compact-generative-systems-and-residual-honesty",
           "title": "Compact Generative Systems: Generate, Verify, Repair, and Residual Honesty",
           "technical_source_file": "chapters/compact-generative-systems-and-residual-honesty.qmd",
-          "technical_source_sha256": "1abbb95d292904ec92082902f1ebe038edd06bda59ec3ef2f9ab074eb5eed79a",
+          "technical_source_sha256": "921fe3646744b1bf4b66ab4c938f561bc74a3be7fe90106c37ad11b07e4e456d",
           "live_technical_path": "chapters/compact-generative-systems-and-residual-honesty.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "compact-generative-systems-and-residual-honesty.core",
@@ -10371,7 +10585,23 @@
           "artifact_refs": [
             {
               "path": "chapters/compact-generative-systems-and-residual-honesty.qmd",
-              "sha256": "1abbb95d292904ec92082902f1ebe038edd06bda59ec3ef2f9ab074eb5eed79a"
+              "sha256": "921fe3646744b1bf4b66ab4c938f561bc74a3be7fe90106c37ad11b07e4e456d"
+            },
+            {
+              "path": "lean/AsiStackProofs/CompactGenerationRefinement.lean",
+              "sha256": "0861de7cd81691f282bf1777836bc36943ec1f3ffdb524a2b4a93d5880b5eb03"
+            },
+            {
+              "path": "lean/AsiStackProofs/CompactGenerativeSystems.lean",
+              "sha256": "cbb71c2c227862355d20491827a8b98a76a8299e73c0136b092e873d163a78b3"
+            },
+            {
+              "path": "lean/AsiStackProofs/GenerateVerifyRepair.lean",
+              "sha256": "46c81cb82812312d6ac11c26cfa176cb13a2ddf1a1a70afe44a2ae9e2f10548b"
+            },
+            {
+              "path": "lean/AsiStackProofs/SemanticRepresentation.lean",
+              "sha256": "7b3de88e5c4d46f291fe224b5b0db82ba4cd730afc89039a3647f1cccfe82291"
             },
             {
               "path": "scripts/validate_circle_seed_rule_receipt_slice.py",
@@ -10409,7 +10639,7 @@
           "chapter_id": "fast-generation-architectures",
           "title": "Fast Generation Architectures",
           "technical_source_file": "chapters/fast-generation-architectures.qmd",
-          "technical_source_sha256": "bb4cc2eb3478c058d18f750a250ea113725d431c9f09515fca7de7edc5a717ad",
+          "technical_source_sha256": "9148429b91d017005c227967f9bfe704424092c358e73909af63560b829e5004",
           "live_technical_path": "chapters/fast-generation-architectures.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "fast-generation-architectures.core",
@@ -10470,7 +10700,21 @@
             "ext_structured_small_models_2026",
             "ext_ornith_b390_qualification_2026",
             "ext_inference_optimisation_skill_2026",
-            "ext_neural_text_degeneration_2020"
+            "ext_neural_text_degeneration_2020",
+            "ext_min_p_2024",
+            "ext_scaling_transformer_inference_2022",
+            "ext_gqa_2023",
+            "ext_deepseek_v2_2024",
+            "ext_flashattention_2022",
+            "ext_awq_2023",
+            "ext_orca_serving_2022",
+            "ext_sarathi_serve_2024",
+            "ext_distserve_2024",
+            "ext_flexquant_2025",
+            "ext_cascade_deferral_2023",
+            "ext_prefix_recency_2026",
+            "ext_kvlearn_2026",
+            "ext_learned_prefix_caching_2025"
           ],
           "source_note_refs": [
             "sources/source_notes/cgs.md",
@@ -10526,7 +10770,21 @@
             "sources/source_notes/ext_structured_small_models_2026.md",
             "sources/source_notes/ext_ornith_b390_qualification_2026.md",
             "sources/source_notes/ext_inference_optimisation_skill_2026.md",
-            "sources/source_notes/ext_neural_text_degeneration_2020.md"
+            "sources/source_notes/ext_neural_text_degeneration_2020.md",
+            "sources/source_notes/ext_min_p_2024.md",
+            "sources/source_notes/ext_scaling_transformer_inference_2022.md",
+            "sources/source_notes/ext_gqa_2023.md",
+            "sources/source_notes/ext_deepseek_v2_2024.md",
+            "sources/source_notes/ext_flashattention_2022.md",
+            "sources/source_notes/ext_awq_2023.md",
+            "sources/source_notes/ext_orca_serving_2022.md",
+            "sources/source_notes/ext_sarathi_serve_2024.md",
+            "sources/source_notes/ext_distserve_2024.md",
+            "sources/source_notes/ext_flexquant_2025.md",
+            "sources/source_notes/ext_cascade_deferral_2023.md",
+            "sources/source_notes/ext_prefix_recency_2026.md",
+            "sources/source_notes/ext_kvlearn_2026.md",
+            "sources/source_notes/ext_learned_prefix_caching_2025.md"
           ],
           "proof_edges": [
             {
@@ -10645,7 +10903,15 @@
           "artifact_refs": [
             {
               "path": "chapters/fast-generation-architectures.qmd",
-              "sha256": "bb4cc2eb3478c058d18f750a250ea113725d431c9f09515fca7de7edc5a717ad"
+              "sha256": "9148429b91d017005c227967f9bfe704424092c358e73909af63560b829e5004"
+            },
+            {
+              "path": "lean/AsiStackProofs/FastGeneration.lean",
+              "sha256": "a3c4386407936798c161fc9e6cff05825c4aa3ad2dee76dd852a67309e10de02"
+            },
+            {
+              "path": "lean/AsiStackProofs/FastGenerationRefinement.lean",
+              "sha256": "720fbb7a468ef9c788b91de431bd9f12fa0733104f6c55877076b87821156321"
             },
             {
               "path": "scripts/validate_theseus_fast_support_lane.py",
@@ -10667,7 +10933,7 @@
           "chapter_id": "governed-deliberation-and-test-time-scaling",
           "title": "Governed Deliberation and Test-Time Scaling",
           "technical_source_file": "chapters/governed-deliberation-and-test-time-scaling.qmd",
-          "technical_source_sha256": "bed1b98f09a345db3d980b364936129c813d4205f28d001db64f5a270884caf3",
+          "technical_source_sha256": "a801125de7772ff8cbaca521a537a027ba92e15827aff5e7d313b03fb01c328b",
           "live_technical_path": "chapters/governed-deliberation-and-test-time-scaling.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "governed-deliberation-and-test-time-scaling.core",
@@ -10689,7 +10955,8 @@
             "ext_recursive_language_models_2025",
             "ext_dory_loop_budget_2026",
             "ext_huginn_2025",
-            "ext_loop_schedule_2026"
+            "ext_loop_schedule_2026",
+            "circle_decisions"
           ],
           "source_note_refs": [
             "sources/source_notes/verification_bandwidth.md",
@@ -10706,7 +10973,8 @@
             "sources/source_notes/ext_recursive_language_models_2025.md",
             "sources/source_notes/ext_dory_loop_budget_2026.md",
             "sources/source_notes/ext_huginn_2025.md",
-            "sources/source_notes/ext_loop_schedule_2026.md"
+            "sources/source_notes/ext_loop_schedule_2026.md",
+            "sources/source_notes/circle_decisions.md"
           ],
           "proof_edges": [
             {
@@ -10807,7 +11075,15 @@
           "artifact_refs": [
             {
               "path": "chapters/governed-deliberation-and-test-time-scaling.qmd",
-              "sha256": "bed1b98f09a345db3d980b364936129c813d4205f28d001db64f5a270884caf3"
+              "sha256": "a801125de7772ff8cbaca521a537a027ba92e15827aff5e7d313b03fb01c328b"
+            },
+            {
+              "path": "lean/AsiStackProofs/Deliberation.lean",
+              "sha256": "a9c5f1a799ccd2f681c01a6238f641000c29bdaa0d3f6264c3ffa8875373158c"
+            },
+            {
+              "path": "lean/AsiStackProofs/DeliberationRefinement.lean",
+              "sha256": "9fe91e679a894be9f2b687c3f9dc4f526be08f5245d1bfecfc7386ef23bc9a8b"
             }
           ],
           "publication": {
@@ -10825,7 +11101,7 @@
           "chapter_id": "rankfold-neuralfold-and-artifact-compression",
           "title": "RankFold, NeuralFold, and Artifact Compression",
           "technical_source_file": "chapters/rankfold-neuralfold-and-artifact-compression.qmd",
-          "technical_source_sha256": "38077ac2884840949615104d7a367700e8b68a519a9d62b70f57256e3e292b40",
+          "technical_source_sha256": "21f9416b7bbcc05838e22cd91189b25cbbf90b71f4d5a2b014ed47db623f5e29",
           "live_technical_path": "chapters/rankfold-neuralfold-and-artifact-compression.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "rankfold-neuralfold-and-artifact-compression.core",
@@ -10916,7 +11192,15 @@
           "artifact_refs": [
             {
               "path": "chapters/rankfold-neuralfold-and-artifact-compression.qmd",
-              "sha256": "38077ac2884840949615104d7a367700e8b68a519a9d62b70f57256e3e292b40"
+              "sha256": "21f9416b7bbcc05838e22cd91189b25cbbf90b71f4d5a2b014ed47db623f5e29"
+            },
+            {
+              "path": "lean/AsiStackProofs/ArtifactCompression.lean",
+              "sha256": "b28a308a629aa8b847b19ac9695a3100b74c065ce4b3c89f04f212f14574de42"
+            },
+            {
+              "path": "lean/AsiStackProofs/ArtifactCompressionRefinement.lean",
+              "sha256": "061e1f5c303f7279f6ec42257b4bebac41d0bf143a16714fb2ddf76668f42a42"
             }
           ],
           "publication": {
@@ -10934,7 +11218,7 @@
           "chapter_id": "resource-economics-and-token-budgets",
           "title": "Resource Economics and Token Budgets",
           "technical_source_file": "chapters/resource-economics-and-token-budgets.qmd",
-          "technical_source_sha256": "148fc10a8bdbf9f95a477b8b9313b4eaa542c6dadbec544b8823485e1f50b2a1",
+          "technical_source_sha256": "c9cb129665fbd6668ab12f5c777314fea598fd5883f2dfd14ba1dfaa8e77d556",
           "live_technical_path": "chapters/resource-economics-and-token-budgets.html",
           "human_reader_unit_id": "unit-23",
           "core_claim_id": "resource-economics-and-token-budgets.core",
@@ -10993,7 +11277,9 @@
             "forward_transfer_program_synthesis",
             "answerability_atlas_synthesis",
             "ext_comixkv_2026",
-            "ext_parity_bpe_2026"
+            "ext_parity_bpe_2026",
+            "circle_hindsight",
+            "circle_observation"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -11047,7 +11333,9 @@
             "sources/source_notes/forward_transfer_program_synthesis.md",
             "sources/source_notes/answerability_atlas_synthesis.md",
             "sources/source_notes/ext_comixkv_2026.md",
-            "sources/source_notes/ext_parity_bpe_2026.md"
+            "sources/source_notes/ext_parity_bpe_2026.md",
+            "sources/source_notes/circle_hindsight.md",
+            "sources/source_notes/circle_observation.md"
           ],
           "proof_edges": [
             {
@@ -11264,7 +11552,19 @@
           "artifact_refs": [
             {
               "path": "chapters/resource-economics-and-token-budgets.qmd",
-              "sha256": "148fc10a8bdbf9f95a477b8b9313b4eaa542c6dadbec544b8823485e1f50b2a1"
+              "sha256": "c9cb129665fbd6668ab12f5c777314fea598fd5883f2dfd14ba1dfaa8e77d556"
+            },
+            {
+              "path": "lean/AsiStackProofs/ResourceEconomics.lean",
+              "sha256": "fa1b617c7e2788f9d9d669ebe56ac79dc95f27e760cc19c75891301ebbb57601"
+            },
+            {
+              "path": "lean/AsiStackProofs/ResourceEconomicsRefinement.lean",
+              "sha256": "faf88820060e3f5db088339895a4d2baae67c3b7d7c8f359aac3a9f4deae1eea"
+            },
+            {
+              "path": "lean/AsiStackProofs/SimulationFidelity.lean",
+              "sha256": "e93e3d950ed7482fdfcb2a0c64fdae7eaca2bb3dbc43ca446799d88c487a30ea"
             },
             {
               "path": "scripts/validate_capacity_smoothing.py",
@@ -11341,7 +11641,7 @@
       "order": 24,
       "title": "Physical Compute, Energy, and Infrastructure",
       "human_reader_source_file": "chapters/unit-24-physical-compute-energy-and-infrastructure.qmd",
-      "human_reader_source_sha256": "2007f6df843d876c57f233d2165f2cbf73b4aae26a61287b8381f1941a37fa09",
+      "human_reader_source_sha256": "1c1b37b225fa624d117fe8be569fbd6a668cd37532ecfb0c3c9232abe16cd31e",
       "public_path": "reader/chapters/unit-24-physical-compute-energy-and-infrastructure.html",
       "central_question": "What physical and social constraints determine whether an efficient cognitive architecture is actually deployable, resilient, and worth its displaced costs?",
       "conclusion_change": "Deployment studies showing physical constraints and topology do not materially affect accepted useful output, resilience, privacy, or total cost would narrow this layer.",
@@ -11352,7 +11652,7 @@
           "chapter_id": "personal-compute-hives-and-federated-edge-intelligence",
           "title": "Personal Compute Hives and Federated Edge Intelligence",
           "technical_source_file": "chapters/personal-compute-hives-and-federated-edge-intelligence.qmd",
-          "technical_source_sha256": "326d31b8ffcf4a9d97381707b3ec63519e0db4fcab6fbe0e7ae82773acd2c618",
+          "technical_source_sha256": "f1e2be5565bffd803503068f41d4f26691b71b4bf807e6dbffe58a0f4cc6926d",
           "live_technical_path": "chapters/personal-compute-hives-and-federated-edge-intelligence.html",
           "human_reader_unit_id": "unit-24",
           "core_claim_id": "personal-compute-hives-and-federated-edge-intelligence.core",
@@ -11588,7 +11888,15 @@
           "artifact_refs": [
             {
               "path": "chapters/personal-compute-hives-and-federated-edge-intelligence.qmd",
-              "sha256": "326d31b8ffcf4a9d97381707b3ec63519e0db4fcab6fbe0e7ae82773acd2c618"
+              "sha256": "f1e2be5565bffd803503068f41d4f26691b71b4bf807e6dbffe58a0f4cc6926d"
+            },
+            {
+              "path": "lean/AsiStackProofs/HiveLifecycleRefinement.lean",
+              "sha256": "369f06f920fe1eedf6a5dd8b61bd639ca7ee137e000a566a1f25058d548acc2f"
+            },
+            {
+              "path": "lean/AsiStackProofs/PersonalComputeHives.lean",
+              "sha256": "10846ad28ba215ac748767565437ccbe2fa4a0ada887382b6229d93be2b6a49a"
             }
           ],
           "publication": {
@@ -11606,7 +11914,7 @@
           "chapter_id": "physical-compute-infrastructure-energy-and-environmental-constraints",
           "title": "Physical Compute Infrastructure, Energy, and Environmental Constraints",
           "technical_source_file": "chapters/physical-compute-infrastructure-energy-and-environmental-constraints.qmd",
-          "technical_source_sha256": "ee2aba8ee1ef9789315c5675b860680ffbaf8006ed351ad39fd2e9238f52d211",
+          "technical_source_sha256": "34dcf2a063af3e45ffd923b4e1c733b37d9120f3462a7eadb1f7cacd83c28ec5",
           "live_technical_path": "chapters/physical-compute-infrastructure-energy-and-environmental-constraints.html",
           "human_reader_unit_id": "unit-24",
           "core_claim_id": "physical-compute-infrastructure-energy-and-environmental-constraints.core",
@@ -11678,7 +11986,7 @@
           "artifact_refs": [
             {
               "path": "chapters/physical-compute-infrastructure-energy-and-environmental-constraints.qmd",
-              "sha256": "ee2aba8ee1ef9789315c5675b860680ffbaf8006ed351ad39fd2e9238f52d211"
+              "sha256": "34dcf2a063af3e45ffd923b4e1c733b37d9120f3462a7eadb1f7cacd83c28ec5"
             },
             {
               "path": "lean/AsiStackProofs/PhysicalComputeInfrastructureReview.lean",
@@ -11703,7 +12011,7 @@
       "order": 25,
       "title": "Recursive Improvement, Replication, and Containment",
       "human_reader_source_file": "chapters/unit-25-recursive-improvement-replication-and-containment.qmd",
-      "human_reader_source_sha256": "ff535488ff22c298e24f58a46365b2cb91c878d7e00dea59f4f5f04f2f73eba9",
+      "human_reader_source_sha256": "fde946afb5e0ac68466d276c2202a41a203d62f6eeb1a93365954035cebc6178",
       "public_path": "reader/chapters/unit-25-recursive-improvement-replication-and-containment.html",
       "central_question": "What boundaries let a system improve recursively while remaining interruptible, evidence-bound, and unable to authorize its own proliferation?",
       "conclusion_change": "Competing architectures that achieve equal improvement, reversibility, descendant control, and incident recovery with fewer authority boundaries would justify simplification.",
@@ -11714,7 +12022,7 @@
           "chapter_id": "recursive-self-improvement-boundaries",
           "title": "Recursive Self-Improvement Boundaries",
           "technical_source_file": "chapters/recursive-self-improvement-boundaries.qmd",
-          "technical_source_sha256": "e45af7dc0e83bf43dac29ec448ab14c249abc538ea96219cbfc3743410410e0c",
+          "technical_source_sha256": "5b8c6cc30995f8427bfac009eb7bb1a1575378d4d221156fb2747c4a7ace4c78",
           "live_technical_path": "chapters/recursive-self-improvement-boundaries.html",
           "human_reader_unit_id": "unit-25",
           "core_claim_id": "recursive-self-improvement-boundaries.core",
@@ -11850,7 +12158,19 @@
           "artifact_refs": [
             {
               "path": "chapters/recursive-self-improvement-boundaries.qmd",
-              "sha256": "e45af7dc0e83bf43dac29ec448ab14c249abc538ea96219cbfc3743410410e0c"
+              "sha256": "5b8c6cc30995f8427bfac009eb7bb1a1575378d4d221156fb2747c4a7ace4c78"
+            },
+            {
+              "path": "lean/AsiStackProofs/SafetyCriticalLifecycle.lean",
+              "sha256": "f723945aec398379059918d35addb77c6d971f84dcb1d3a80b076cbf2518ab0f"
+            },
+            {
+              "path": "lean/AsiStackProofs/SelfImprovement.lean",
+              "sha256": "986ee31489fb67d01b17dc198db71be447913d7191a13e3a496755409e14e054"
+            },
+            {
+              "path": "lean/AsiStackProofs/SelfImprovementRefinement.lean",
+              "sha256": "2c3e7c823556e7b2d84a8afdf1be747b2e780419b789ac4a7b2bfcc462f64d7e"
             }
           ],
           "publication": {
@@ -11868,7 +12188,7 @@
           "chapter_id": "open-ended-improvement-engines",
           "title": "Open-Ended Improvement Engines",
           "technical_source_file": "chapters/open-ended-improvement-engines.qmd",
-          "technical_source_sha256": "c3f59afa823cce4a43da64278211be400ee537c765b02d1629a955009f696a65",
+          "technical_source_sha256": "857ad220a7786b0d864cb0f0008cac2ad9f0412fc1f5d2658639753e81c8b6f6",
           "live_technical_path": "chapters/open-ended-improvement-engines.html",
           "human_reader_unit_id": "unit-25",
           "core_claim_id": "open-ended-improvement-engines.core",
@@ -11972,7 +12292,15 @@
           "artifact_refs": [
             {
               "path": "chapters/open-ended-improvement-engines.qmd",
-              "sha256": "c3f59afa823cce4a43da64278211be400ee537c765b02d1629a955009f696a65"
+              "sha256": "857ad220a7786b0d864cb0f0008cac2ad9f0412fc1f5d2658639753e81c8b6f6"
+            },
+            {
+              "path": "lean/AsiStackProofs/OpenEndedImprovement.lean",
+              "sha256": "043e80cf707ac2ce448bbdd62050acd2b594ba4ef04386e73b02d2f8c279fc70"
+            },
+            {
+              "path": "lean/AsiStackProofs/OpenEndedImprovementRefinement.lean",
+              "sha256": "f3c0534c7a89f6eb0506909dbc209b20a15dc6cb1e22ad76abbb6aa47d2b094b"
             }
           ],
           "publication": {
@@ -11990,7 +12318,7 @@
           "chapter_id": "autonomous-replication-proliferation-and-containment",
           "title": "Autonomous Replication, Proliferation, and Containment",
           "technical_source_file": "chapters/autonomous-replication-proliferation-and-containment.qmd",
-          "technical_source_sha256": "6240f2eb5a0f8c43b7d52a877bda6ad66f3d11bcecc92f3281dfbd388c697551",
+          "technical_source_sha256": "4be1b4d19130ec8063fcce19045f701bde017c313aaf95cab4ac9181fec9e135",
           "live_technical_path": "chapters/autonomous-replication-proliferation-and-containment.html",
           "human_reader_unit_id": "unit-25",
           "core_claim_id": "autonomous-replication-proliferation-and-containment.core",
@@ -12038,7 +12366,7 @@
           "artifact_refs": [
             {
               "path": "chapters/autonomous-replication-proliferation-and-containment.qmd",
-              "sha256": "6240f2eb5a0f8c43b7d52a877bda6ad66f3d11bcecc92f3281dfbd388c697551"
+              "sha256": "4be1b4d19130ec8063fcce19045f701bde017c313aaf95cab4ac9181fec9e135"
             },
             {
               "path": "lean/AsiStackProofs/ReplicationContainmentReview.lean",
@@ -12063,7 +12391,7 @@
       "order": 26,
       "title": "Integrated Reference Architecture, Project Theseus, and the Living Research Method",
       "human_reader_source_file": "chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.qmd",
-      "human_reader_source_sha256": "6ef926e619c029f83186a8405a2427c04f3e1970868d7ded36f5fd1d12618385",
+      "human_reader_source_sha256": "c333e064b5a2b9973b4659cf4e29fce9f000a8af3b06c8838bec3c75c70efc2a",
       "public_path": "reader/chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.html",
       "central_question": "What does it mean to implement the ASI Stack as a testable system rather than merely describe an attractive architecture?",
       "conclusion_change": "Fresh-checkout natural tasks, independent reproduction, governance-rent ablations, and end-to-end failure tests that favor a simpler system would narrow or reject the reference design.",
@@ -12074,7 +12402,7 @@
           "chapter_id": "artifact-steward-agents-and-living-project-governance",
           "title": "Artifact Steward Agents and Living Project Governance",
           "technical_source_file": "chapters/artifact-steward-agents-and-living-project-governance.qmd",
-          "technical_source_sha256": "31e292afb4aa7159edff33c7206b084cdb7003a05b813d2cdade0823b131dea0",
+          "technical_source_sha256": "b2a36ac73171d0af95306cf3b63dfc457ce0afdb60a540aa41af213cec49776a",
           "live_technical_path": "chapters/artifact-steward-agents-and-living-project-governance.html",
           "human_reader_unit_id": "unit-26",
           "core_claim_id": "artifact-steward-agents-and-living-project-governance.core",
@@ -12260,7 +12588,7 @@
           "artifact_refs": [
             {
               "path": "chapters/artifact-steward-agents-and-living-project-governance.qmd",
-              "sha256": "31e292afb4aa7159edff33c7206b084cdb7003a05b813d2cdade0823b131dea0"
+              "sha256": "b2a36ac73171d0af95306cf3b63dfc457ce0afdb60a540aa41af213cec49776a"
             },
             {
               "path": "lean/AsiStackProofs/ArtifactStewardAgents.lean",
@@ -12286,7 +12614,7 @@
           "chapter_id": "integrated-reference-architecture",
           "title": "Integrated Reference Architecture",
           "technical_source_file": "chapters/integrated-reference-architecture.qmd",
-          "technical_source_sha256": "6ff4583d267e262ba83b18b285ec6f32ece3c7d6436b1a03ab7e3962c3a27c31",
+          "technical_source_sha256": "3e4dc334a71e960d19f4537e000c3cc3ca0f60cabd74a5cdcd40d42dbe2add82",
           "live_technical_path": "chapters/integrated-reference-architecture.html",
           "human_reader_unit_id": "unit-26",
           "core_claim_id": "integrated-reference-architecture.core",
@@ -12444,7 +12772,7 @@
           "artifact_refs": [
             {
               "path": "chapters/integrated-reference-architecture.qmd",
-              "sha256": "6ff4583d267e262ba83b18b285ec6f32ece3c7d6436b1a03ab7e3962c3a27c31"
+              "sha256": "3e4dc334a71e960d19f4537e000c3cc3ca0f60cabd74a5cdcd40d42dbe2add82"
             },
             {
               "path": "lean/AsiStackProofs/IntegratedReferenceTrace.lean",
@@ -12486,7 +12814,7 @@
           "chapter_id": "project-theseus-as-report-first-implementation-reference",
           "title": "Project Theseus as Report-First Implementation Reference",
           "technical_source_file": "chapters/project-theseus-as-report-first-implementation-reference.qmd",
-          "technical_source_sha256": "52acfa8e14cbcadc181a8bd9921d4513a81c2989230dd60bb3307c47981a086a",
+          "technical_source_sha256": "c04ad8a52a3600381c10e269d8d8f941beebe907df498d7d4e250af8fc55f1b0",
           "live_technical_path": "chapters/project-theseus-as-report-first-implementation-reference.html",
           "human_reader_unit_id": "unit-26",
           "core_claim_id": "project-theseus-as-report-first-implementation-reference.core",
@@ -12700,7 +13028,7 @@
           "artifact_refs": [
             {
               "path": "chapters/project-theseus-as-report-first-implementation-reference.qmd",
-              "sha256": "52acfa8e14cbcadc181a8bd9921d4513a81c2989230dd60bb3307c47981a086a"
+              "sha256": "c04ad8a52a3600381c10e269d8d8f941beebe907df498d7d4e250af8fc55f1b0"
             },
             {
               "path": "lean/AsiStackProofs/TheseusReference.lean",
@@ -12708,7 +13036,7 @@
             },
             {
               "path": "scripts/run_theseus_support_replay_probe.py",
-              "sha256": "a1cf34434a081611e6d8c9bfa06cef574ebb211d7549f6fe5ddf65fbc562687b"
+              "sha256": "65f49500a7d2b0e3c589aa01a12b654dcf7b4919b3365dab9f4f9b6b91d24dd4"
             },
             {
               "path": "scripts/validate_protocol_examples.py",
@@ -12724,7 +13052,7 @@
             },
             {
               "path": "scripts/validate_theseus_book_crosswalk_import.py",
-              "sha256": "f706b65d313021c6e687322f9ed3d3449410e2cba0d5f50036b4eeb5ad088315"
+              "sha256": "4f10ad3b868c815a23a147376077d0e4eb2ff308d90f4998710ee736ac485531"
             },
             {
               "path": "scripts/validate_theseus_concrete_evidence_surface.py",
@@ -12740,11 +13068,11 @@
             },
             {
               "path": "scripts/validate_theseus_module_definition_of_done_import.py",
-              "sha256": "78955346bc9caee651af01cdc744022e72f2160c85c10d55daa8e05c95c4114a"
+              "sha256": "bed3c62cf129f807737c6621822589391ddce55beca0258a9fed3cff1b40476a"
             },
             {
               "path": "scripts/validate_theseus_project_registry_import.py",
-              "sha256": "560d03b25997a43e0a0d3b8116f7ca2b2c87e6ed1d91cf65e4af29c3a297fa61"
+              "sha256": "a51ddafc28f1b99b44ab23153136c04e2439c6eb95b0a28f237550a05fa8f161"
             },
             {
               "path": "scripts/validate_theseus_public_task_bundle_import.py",
@@ -12764,7 +13092,7 @@
             },
             {
               "path": "scripts/validate_theseus_work_board_import.py",
-              "sha256": "5275fe1e2fc89c6827c7e6f56fd735497b9e2aece80cd16acc16e52705759a45"
+              "sha256": "d66cd023b765b0d456252473015692ac1572a81df8db7b4a12658a84d027cf5f"
             }
           ],
           "publication": {
@@ -12782,7 +13110,7 @@
           "chapter_id": "prototype-roadmap",
           "title": "Prototype Roadmap",
           "technical_source_file": "chapters/prototype-roadmap.qmd",
-          "technical_source_sha256": "0e8d7ef0aa8090fff534bcbc2ab10c60bae1e528b0c2dc71a4d328e7f3e3e579",
+          "technical_source_sha256": "38579c0c01ad9e9063a83d117d9e342aec5fdb726218e6cdd8ca095841972d09",
           "live_technical_path": "chapters/prototype-roadmap.html",
           "human_reader_unit_id": "unit-26",
           "core_claim_id": "prototype-roadmap.core",
@@ -12900,7 +13228,7 @@
           "artifact_refs": [
             {
               "path": "chapters/prototype-roadmap.qmd",
-              "sha256": "0e8d7ef0aa8090fff534bcbc2ab10c60bae1e528b0c2dc71a4d328e7f3e3e579"
+              "sha256": "38579c0c01ad9e9063a83d117d9e342aec5fdb726218e6cdd8ca095841972d09"
             },
             {
               "path": "lean/AsiStackProofs/PrototypeRoadmap.lean",
@@ -12922,7 +13250,7 @@
           "chapter_id": "living-book-methodology",
           "title": "Living Book Methodology",
           "technical_source_file": "chapters/living-book-methodology.qmd",
-          "technical_source_sha256": "f5eb8e72504ca8f8026d069c27dcd844677a40b8a3b409982cd63e2f838c9b24",
+          "technical_source_sha256": "17948913366a51da36257ea7a3754cd1bf21b4a205e18583539c28cf9ac22fa1",
           "live_technical_path": "chapters/living-book-methodology.html",
           "human_reader_unit_id": "unit-26",
           "core_claim_id": "living-book-methodology.core",
@@ -13056,7 +13384,7 @@
           "artifact_refs": [
             {
               "path": "chapters/living-book-methodology.qmd",
-              "sha256": "f5eb8e72504ca8f8026d069c27dcd844677a40b8a3b409982cd63e2f838c9b24"
+              "sha256": "17948913366a51da36257ea7a3754cd1bf21b4a205e18583539c28cf9ac22fa1"
             },
             {
               "path": "lean/AsiStackProofs/LivingBook.lean",
@@ -13080,7 +13408,7 @@
             },
             {
               "path": "scripts/validate_reading_mode_toggle.py",
-              "sha256": "5672ec086806a1891a14438eaea80de3b77e1934e82a450440dfdcbd8615e2d0"
+              "sha256": "ac0d7f200c1b9b1fc1ae08c56848b2a7c4b83fa0cf0e0f21aa6f67a6dbd88f5b"
             }
           ],
           "publication": {
@@ -13098,7 +13426,7 @@
           "chapter_id": "open-research-agenda-and-bibliography-plan",
           "title": "Open Research Agenda and Bibliography Plan",
           "technical_source_file": "chapters/open-research-agenda-and-bibliography-plan.qmd",
-          "technical_source_sha256": "9bdbcd13fa5ad487695e48eebc001b9a417aebc23d40cacaa56d4ddb937f89c2",
+          "technical_source_sha256": "980a499da2cf29d2cb96f8b9671706690e1c0ca3a836065670824ced51d2564d",
           "live_technical_path": "chapters/open-research-agenda-and-bibliography-plan.html",
           "human_reader_unit_id": "unit-26",
           "core_claim_id": "open-research-agenda-and-bibliography-plan.core",
@@ -13218,7 +13546,7 @@
           "artifact_refs": [
             {
               "path": "chapters/open-research-agenda-and-bibliography-plan.qmd",
-              "sha256": "9bdbcd13fa5ad487695e48eebc001b9a417aebc23d40cacaa56d4ddb937f89c2"
+              "sha256": "980a499da2cf29d2cb96f8b9671706690e1c0ca3a836065670824ced51d2564d"
             },
             {
               "path": "lean/AsiStackProofs/BibliographyPlan.lean",

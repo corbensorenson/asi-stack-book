@@ -4,7 +4,7 @@ chapter_id: "learning-compute-topology-and-adaptive-process-architecture"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.2 source-complete integrated argument chapter"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "learning_compute_topology"
   - "ext_megatron_distributed_training_2021"
@@ -20,6 +20,10 @@ open_evidence_gaps:
   - "The coverage and novelty matrices remain author-coded scoped studies; the phase diagrams are toy or analytical."
   - "ABVI and the derived topology mechanisms remain hypotheses."
 ---
+
+**Eight devices are training a model. How many learners are there?** In one arrangement all eight contribute to a single update. In another, four pairs each keep a separate version. Draw what you would expect to recover after an interruption.
+
+Count the [histories that survive](#adaptive-identity). In the first arrangement there is one shared history to recover. The second can leave four different versions with separate histories.
 
 ## Chapter status
 
@@ -58,29 +62,11 @@ experiments. A neat graph is not an outcome.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** Eight identical GPUs can still realize one persistent learner, four competing lineages, or hundreds of proposal workers feeding one central learner.
+**Concrete lens.** Now imagine that all four pairs submit suggestions to one editor who keeps only a single revised version.
 
-In one run, each GPU holds a replica, computes gradients on
-a different minibatch, and contributes to one synchronized update. There are
-eight workers but one persistent learner. In a second run, four model lineages
-adapt locally for hours, see different environments, and are later evaluated
-and selectively merged. There are four persistent adaptive identities even if
-the same eight GPUs execute them. In a third run, hundreds of workers generate
-perturbation returns, but one central parameter vector receives the update.
-The worker count is wide; the persistent adaptive state is narrow.
+The assignment of work still looks like four teams of two. Yet only the editor's choices carry forward if the teams start the next round from scratch. Ask which record each team reads at the start of that round and where it writes a change that will survive.
 
-Those systems may use identical hardware and similar arrows, yet they create
-different opportunities. One averages evidence for a shared trajectory. One
-preserves competing histories. One explores proposals but commits them through
-a single learner. The difference determines what can diverge, what can be
-tested independently, what can be retained, and what can be lost during
-integration.
-
-Learning–Compute Topology gives those differences names. It separates the
-organization of adaptation from the execution plan and hardware placement. It
-also requires evidence, evaluation, credit, state change, integration, and
-authority to remain distinct. That lets the stack replace not only a model but
-the way models, memories, evaluators, archives, and controllers learn together.
+A simple training log can show when versions diverged or merged. Try predicting the contents of the next checkpoint from the log alone. A more detailed classification is useful if it explains a difference in recovery that the log misses.
 :::
 
 ## Problem
@@ -152,7 +138,10 @@ regret is unintelligible without that last object: one cannot compare a chosen
 rewrite with alternatives that were never represented.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative mapping. A delayed update can arrive after a decision that was supposed to include it. Compare the observed order with the order the method requires."
 flowchart LR
+  accTitle: Which learning rules survive the move onto hardware
+  accDescr: Specify how evidence, credit and responsibility travel. Translate those requirements into tasks and dependencies, then map the tasks to devices and connections. Compare actual cost, delay and approximation against the original requirements. A discrepancy can send the plan back for translation.
   A1["Evidence and judgement channels"] --> A
   A2["Credit and integration rules"] --> A
   A3["Identity, authority, and lifecycle"] --> A
@@ -316,7 +305,12 @@ over partially shared nodes. Every consequential edge names its type.
 
 ### LCT-IR: an intermediate representation for learning processes
 
-The source formalizes a Learning–Compute Topology program as a typed, open,
+Sorenson’s [formal description](../papers/learning_compute_topology.html#the-learning-process-object) distinguishes
+[what a process permits from what actually ran](../papers/learning_compute_topology.html#template-active-topology-trace-and-counterfactual-space). If a plan
+allows two branches but only one runs, the second branch is a
+possibility. There is no observation of its performance.
+
+The paper models the program as a typed, open,
 stochastic, dynamically rewritable hypergraph. In compact form it contains a
 graph of stores/interfaces and event hyperedges; a type assignment; state
 spaces; deterministic or stochastic transition kernels; conflict; a permitted
@@ -966,44 +960,30 @@ and source-noted.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Learning–Compute Topology and Adaptive Process Architecture's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds a competence-dependent regime allocator: once positive support is broad and stable inside a qualified region, marginal learning effort may shift toward evaluation, boundary discovery, repair, assurance, and recovery. | Assurance-dominance is a falsifiable local allocation hypothesis, not a measured crossover, universal learning law, or resource advantage. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds a competence-dependent regime allocator: once positive support is broad and stable inside a qualified region, marginal learning effort may shift toward evaluation, boundary discovery, repair, assurance, and recovery. | Assurance-dominance is a falsifiable local allocation hypothesis, not a measured crossover, universal learning law, or resource advantage. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Learning–Compute Topology supplies the missing contract between model design and
-distributed execution. It counts persistent adaptive histories instead of
-devices, types the semantic channels that change them, makes integration and
-lifecycle operations explicit, and requires physical realization to return a
-leakage receipt. LCT-IR, its A–E conformance ladder, LCNF's ten distinct
-equivalence claims, seven bounded propositions, and the passing reference
-package make the proposal concrete, but they do not establish that the
-representation is complete or that adaptive topology improves learning.
+Suppose the same model repeatedly misses one kind of error.
+Do you need a second learner?
+The [repair proposal](#worked-trace-one-bounded-architecture-repair) keeps examples aside for evaluation and gives two learners different practice material.
+One studies selected traces.
+The other studies variations produced by a simulator.
+A single learner with the same total practice budget and a specialist module both deserve a place in the comparison.
 
-The practical discipline is to separate what the process means from how it is
-scheduled, then test both. A self-improving stack needs permissioned topology
-change because rearranging evidence, evaluators, credit, integration, or
-authority can matter as much as changing weights. It also needs the ability to
-reject that complexity when a simple lineage is better.
-
-That claim must leave argument through independent normalization, matched
-process-versus-compute experiments, adversarial controls, total-cost accounting,
-reproduction, and transfer.
+Record who gets each example, which earlier state they inherit and when they exchange updates.
+If both branches receive the same clue from the evaluator, their agreement gives little reason to pay for two independent searches.
+Compare repairs on fresh examples, check which earlier skills survive and count the work of both branches.
+The proposal supplies a test of the arrangement.
+It leaves the outcome open.
 
 ## Handoff
 
-Governed Model Training supplies a faithful run and realization record;
-Replaceable Cognitive Substrates supplies candidate kernels; and the adjacent
-owners consume the typed semantic channels. **Learning Theory, Generalization, and Scaling Science**
-now receives the topology identity, task regime, metrics,
-costs, failed attempts, and candidate family to test whether any claimed
-topology-conditioned law survives held-out scale, architecture, task, optimizer,
-hardware, and time. A represented process is not a generalization result.
-
-The decisive next step is not another taxonomy. It is an independently encoded,
-matched natural campaign in which learning-process topology and physical
-compute topology are varied separately and every failure remains visible.
+Suppose the two learners win on the examples you set aside.
+Would you still buy a second run if the next problem were ten times as large?
+In [Learning Theory, Generalization, and Scaling Science](learning-theory-generalization-and-scaling-science.qmd), write down a forecast and a cheaper alternative before opening the results at the larger scale.

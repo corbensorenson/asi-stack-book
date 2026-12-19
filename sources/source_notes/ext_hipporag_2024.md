@@ -21,8 +21,8 @@ HippoRAG is a comparator for knowledge-graph retrieval, Personalized PageRank, a
 
 ## Evidence
 
-- This note records only the source identity and scoped mechanism description carried in the inventory.
-- Reported multi-hop QA gains require passage review and independent reproduction before they can support a local performance claim.
+- The original intake recorded the source identity and mechanism description from the inventory.
+- The December review below checks selected paper passages. Independent reproduction remains open.
 
 ## Failure Modes
 
@@ -44,3 +44,9 @@ HippoRAG is a comparator for knowledge-graph retrieval, Personalized PageRank, a
 ## Open Questions
 
 - What provenance and contradiction controls would be needed before associative retrieval may enter a governed context page?
+
+## December 12, 2026 passage review
+
+The [conference abstract](https://papers.nips.cc/paper_files/paper/2024/hash/6ddc001d07ca4f319af96a3024f6dbd1-Abstract-Conference.html) remains the basis of the research agenda entry. For the other uses, the conference paper separates [entity linking and graph retrieval](https://papers.nips.cc/paper_files/paper/2024/file/6ddc001d07ca4f319af96a3024f6dbd1-Paper-Conference.pdf#page=4) from [answer scoring](https://papers.nips.cc/paper_files/paper/2024/file/6ddc001d07ca4f319af96a3024f6dbd1-Paper-Conference.pdf#page=5). [Table 5](https://papers.nips.cc/paper_files/paper/2024/file/6ddc001d07ca4f319af96a3024f6dbd1-Paper-Conference.pdf#page=7) varies the retrieval components. [Table 6](https://papers.nips.cc/paper_files/paper/2024/file/6ddc001d07ca4f319af96a3024f6dbd1-Paper-Conference.pdf#page=8) counts questions for which the retrieved set contains every required passage.
+
+The all-support comparison with ColBERTv2 at depth five favors HippoRAG on 2Wiki but favors ColBERTv2 on HotpotQA. The mix calculation in Unit 14 uses the reported point estimates. No per-query pairing, sampling interval, deletion test or local reproduction follows from that calculation.

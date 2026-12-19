@@ -1,0 +1,558 @@
+{
+  "archive_commit": "e15f4fcfffc0ec081178e6017796ec3a572c46e5",
+  "exercises": [
+    {
+      "claim": "failure-modes-of-ungoverned-intelligence.failure_mode.002",
+      "chapter": "durable-semantic-memory-and-knowledge-lattices",
+      "anchor": "review-memory"
+    },
+    {
+      "claim": "failure-modes-of-ungoverned-intelligence.failure_mode.005",
+      "chapter": "intent-to-execution-contracts",
+      "anchor": "review-intent"
+    },
+    {
+      "claim": "failure-modes-of-ungoverned-intelligence.failure_mode.007",
+      "chapter": "inner-alignment-mesa-optimization-and-learned-objective-integrity",
+      "anchor": "review-learning"
+    },
+    {
+      "claim": "failure-modes-of-ungoverned-intelligence.failure_mode.004",
+      "chapter": "compact-generative-systems-and-residual-honesty",
+      "anchor": "review-cost"
+    }
+  ],
+  "archive": {
+    "01": {
+      "file": "chapters/01_asi_is_a_stack.qmd",
+      "title": "ASI Is a Stack, Not a Model",
+      "sources": [
+        "viea"
+      ],
+      "topic": "asi-is-a-stack-not-a-model"
+    },
+    "03": {
+      "file": "chapters/03_failure_modes.qmd",
+      "title": "Failure Modes of Ungoverned Intelligence",
+      "sources": [
+        "simulation_scaling"
+      ],
+      "topic": "failure-modes-of-ungoverned-intelligence"
+    },
+    "05": {
+      "file": "chapters/05_governance_and_scf.qmd",
+      "title": "Governance and Stable Capability Fields",
+      "sources": [
+        "scf"
+      ],
+      "topic": "stable-capability-fields"
+    },
+    "06": {
+      "file": "chapters/06_planning_and_control.qmd",
+      "title": "Planning and Control",
+      "sources": [
+        "planforge",
+        "planforge_compiler_arch",
+        "cognitive_compilation",
+        "software_magic_grimoire"
+      ],
+      "topic": "planning-as-a-control-layer"
+    },
+    "07": {
+      "file": "chapters/07_virtual_context_memory.qmd",
+      "title": "Virtual Context Memory",
+      "sources": [
+        "viea",
+        "vcm_public",
+        "vcm_editable"
+      ],
+      "topic": "virtual-context-abi"
+    },
+    "08": {
+      "file": "chapters/08_labor_execution_os.qmd",
+      "title": "Labor and Execution OS",
+      "sources": [
+        "talos",
+        "talos_md",
+        "spinoza_composer",
+        "cognitive_loop_closure",
+        "genesiscode",
+        "software_magic_grimoire"
+      ],
+      "topic": "labor-os-and-typed-jobs"
+    },
+    "09": {
+      "file": "chapters/09_reasoning_verification.qmd",
+      "title": "Reasoning, Verification, and Epistemology",
+      "sources": [
+        "spinoza",
+        "spinoza_composer",
+        "coherence_exchange",
+        "treellm"
+      ],
+      "topic": "spinoza-verification-and-proof-carrying-claims"
+    },
+    "10": {
+      "file": "chapters/10_routing_modular_intelligence.qmd",
+      "title": "Routing and Modular Intelligence",
+      "sources": [
+        "moecot",
+        "moecot_md",
+        "octopus_router",
+        "rmi",
+        "cognitive_loop_closure",
+        "rgs"
+      ],
+      "topic": "routing-heads-and-specialist-cores"
+    },
+    "11": {
+      "file": "chapters/11_compression_representation.qmd",
+      "title": "Compression and Representation",
+      "sources": [
+        "cgs",
+        "rgs",
+        "rankfold_neuralfold",
+        "rankfold_compressor",
+        "bbvca_v9",
+        "bbvca_main",
+        "treellm",
+        "simulation_scaling",
+        "bugbrain"
+      ],
+      "topic": "compact-generative-systems-and-residual-honesty"
+    },
+    "12": {
+      "file": "chapters/12_mathematical_search_substrates.qmd",
+      "title": "Mathematical and Search Substrates",
+      "sources": [
+        "viea",
+        "cognitive_compilation",
+        "genesiscode",
+        "coilmoecot",
+        "temporal_coil_research"
+      ],
+      "topic": "mathematical-and-search-substrates"
+    },
+    "13": {
+      "file": "chapters/13_evidence_benchmarks.qmd",
+      "title": "Evidence, Benchmarks, and Ratchets",
+      "sources": [
+        "rmi",
+        "benchmaxxing",
+        "coherence_exchange"
+      ],
+      "topic": "benchmark-ratchets-and-anti-goodhart-evidence"
+    },
+    "15": {
+      "file": "chapters/15_prototype_roadmap.qmd",
+      "title": "Prototype Roadmap",
+      "sources": [
+        "viea",
+        "moecot",
+        "moecot_md",
+        "coherence_exchange"
+      ],
+      "topic": "prototype-roadmap"
+    },
+    "16": {
+      "file": "chapters/16_living_book_methodology.qmd",
+      "title": "Living Book Methodology",
+      "sources": [
+        "moecot",
+        "moecot_md",
+        "road_to_agi",
+        "bugbrain"
+      ],
+      "topic": "living-book-methodology"
+    }
+  },
+  "source_topics": [
+    {
+      "reference": "appendix",
+      "sources": [
+        "simulation_scaling",
+        "bugbrain",
+        "project_theseus_whitepaper",
+        "circle_calculus_core",
+        "circle_ai_contract_suite"
+      ],
+      "reading": "appendix:corben-source-corpus",
+      "reason": "The author-source appendix lists this record. The original hint did not specify an appendix letter."
+    },
+    {
+      "reference": "runtime-adapters",
+      "sources": [
+        "field_of_god_ai_constitution"
+      ],
+      "reading": "chapter:runtime-adapters-tool-permissions-and-human-approval",
+      "reason": "Inspect tool permissions, delegated power and human approval."
+    },
+    {
+      "reference": "tribunal-adversarial-review-and-claim-conflict",
+      "sources": [
+        "eternal_code"
+      ],
+      "reading": "chapter:constitutional-alignment-substrate",
+      "reason": "The retained tribunal label is a topic suggestion. The current assignment covers rights and appeal under constitutional rules. It gives no tribunal chapter a new source."
+    },
+    {
+      "reference": "implementation",
+      "sources": [
+        "project_theseus_whitepaper"
+      ],
+      "reading": "chapter:project-theseus-as-report-first-implementation-reference",
+      "reason": "The Theseus implementation chapter explains how to read this report."
+    },
+    {
+      "reference": "prototype",
+      "sources": [
+        "project_theseus_whitepaper",
+        "theseus_plan_compiler",
+        "theseus_self_evolution_system",
+        "theseus_architecture_gate",
+        "theseus_operator_os",
+        "theseus_circle_transfer"
+      ],
+      "reading": "chapter:prototype-roadmap",
+      "reason": "The prototype roadmap distinguishes research, demonstration and integration."
+    },
+    {
+      "reference": "planning",
+      "sources": [
+        "theseus_plan_compiler"
+      ],
+      "reading": "chapter:project-theseus-as-report-first-implementation-reference",
+      "reason": "The plan compiler report covers goals, dependency graphs and execution packets."
+    },
+    {
+      "reference": "execution",
+      "sources": [
+        "theseus_plan_compiler"
+      ],
+      "reading": "chapter:integrated-reference-architecture",
+      "reason": "Trace a plan to a bounded execution packet in the integrated architecture."
+    },
+    {
+      "reference": "self-improvement",
+      "sources": [
+        "theseus_self_evolution_system"
+      ],
+      "reading": "chapter:recursive-self-improvement-boundaries",
+      "reason": "Follow the rules for accepting a proposed improvement."
+    },
+    {
+      "reference": "benchmarking",
+      "sources": [
+        "theseus_self_evolution_system",
+        "theseus_architecture_gate"
+      ],
+      "reading": "chapter:benchmark-ratchets-and-anti-goodhart-evidence",
+      "reason": "Inspect the test instrument before using a score to open a gate."
+    },
+    {
+      "reference": "governance",
+      "sources": [
+        "theseus_architecture_gate"
+      ],
+      "reading": "chapter:capability-thresholds-and-deployment-commitments",
+      "reason": "Examine the commitments triggered by a capability threshold."
+    },
+    {
+      "reference": "execution",
+      "sources": [
+        "theseus_operator_os"
+      ],
+      "reading": "chapter:project-theseus-as-report-first-implementation-reference",
+      "reason": "The Theseus work board records assignment and execution."
+    },
+    {
+      "reference": "runtime",
+      "sources": [
+        "theseus_operator_os"
+      ],
+      "reading": "chapter:runtime-adapters-tool-permissions-and-human-approval",
+      "reason": "Follow the operator controls to the runtime boundary."
+    },
+    {
+      "reference": "proof-contracts",
+      "sources": [
+        "theseus_circle_transfer"
+      ],
+      "reading": "chapter:project-theseus-as-report-first-implementation-reference",
+      "reason": "The transfer report limits what a finite Circle check can establish about implementation."
+    },
+    {
+      "reference": "proof-contracts",
+      "sources": [
+        "circle_ai_contract_suite",
+        "rope_position_certifier"
+      ],
+      "reading": "chapter:circle-calculus-and-proof-carrying-ai-contracts",
+      "reason": "Inspect cyclic contracts, verifier receipts and the consumers of the result."
+    },
+    {
+      "reference": "proofs",
+      "sources": [
+        "circle_calculus_core",
+        "proof_carrying_circular_computation"
+      ],
+      "reading": "chapter:executable-specifications-and-lean-proof-envelope",
+      "reason": "Check the Lean proposition and proof envelope."
+    },
+    {
+      "reference": "attention-memory",
+      "sources": [
+        "circle_ai_contract_suite"
+      ],
+      "reading": "chapter:coil-attention-cyclic-memory-and-recurrence-contracts",
+      "reason": "Locate the state and memory contract for cyclic attention."
+    },
+    {
+      "reference": "semantic-representation",
+      "sources": [
+        "circle_ai_architectures"
+      ],
+      "reading": "chapter:coilra-multicoil-rope-and-cyclic-mixers",
+      "reason": "Study the cyclic representation and mixer design discussed for this source."
+    },
+    {
+      "reference": "memory",
+      "sources": [
+        "coil_attention_memory"
+      ],
+      "reading": "chapter:coil-attention-cyclic-memory-and-recurrence-contracts",
+      "reason": "The same cyclic attention chapter covers state, attention and recurrence."
+    },
+    {
+      "reference": "attention",
+      "sources": [
+        "coil_attention_memory"
+      ],
+      "reading": "chapter:coil-attention-cyclic-memory-and-recurrence-contracts",
+      "reason": "The same cyclic attention chapter covers state, attention and recurrence."
+    },
+    {
+      "reference": "recurrence",
+      "sources": [
+        "coil_attention_memory"
+      ],
+      "reading": "chapter:coil-attention-cyclic-memory-and-recurrence-contracts",
+      "reason": "The same cyclic attention chapter covers state, attention and recurrence."
+    },
+    {
+      "reference": "representation",
+      "sources": [
+        "coilra_multicoil_rope",
+        "rope_position_certifier"
+      ],
+      "reading": "chapter:coilra-multicoil-rope-and-cyclic-mixers",
+      "reason": "Examine the position and phase representation."
+    },
+    {
+      "reference": "routing",
+      "sources": [
+        "coilra_multicoil_rope"
+      ],
+      "reading": "chapter:coilra-multicoil-rope-and-cyclic-mixers",
+      "reason": "Follow cyclic mixing and adapter selection within a layer. This is a local reading of the routing hint."
+    },
+    {
+      "reference": "runtime",
+      "sources": [
+        "proof_carrying_circular_computation"
+      ],
+      "reading": "chapter:executable-specifications-and-lean-proof-envelope",
+      "reason": "Check what runtime behavior remains outside an encoded proof."
+    }
+  ],
+  "dependencies": [
+    {
+      "reference": "privacy-rights-and-legal-constraints",
+      "owners": [
+        "inter-stack-protocols-identity-and-economic-exchange",
+        "routing-heads-and-specialist-cores",
+        "readiness-gates-residual-escrow-and-quarantine",
+        "personal-compute-hives-and-federated-edge-intelligence",
+        "compact-generative-systems-and-residual-honesty"
+      ],
+      "readings": [
+        "chapter:privacy-data-rights-and-information-flow-governance"
+      ],
+      "reason": "Follow consent, disclosure, retention and affected-party obligations to the information-use decision."
+    },
+    {
+      "reference": "privacy-compliance-and-rights",
+      "owners": [
+        "verification-bandwidth-and-context-adequacy",
+        "claim-ledgers-and-belief-revision",
+        "spinoza-verification-and-proof-carrying-claims",
+        "labor-os-and-typed-jobs"
+      ],
+      "readings": [
+        "chapter:privacy-data-rights-and-information-flow-governance"
+      ],
+      "reason": "Review permitted processing, records of use and rights over retained information."
+    },
+    {
+      "reference": "human-collaboration-and-dispute-resolution",
+      "owners": [
+        "inter-stack-protocols-identity-and-economic-exchange",
+        "readiness-gates-residual-escrow-and-quarantine"
+      ],
+      "readings": [
+        "chapter:spinoza-verification-and-proof-carrying-claims",
+        "chapter:moral-uncertainty-and-value-conflict"
+      ],
+      "reason": "Check the contested evidence with an independent reviewer. Follow the appeal and remedy separately."
+    },
+    {
+      "reference": "human-collaboration-and-dispute-resolution",
+      "owners": [
+        "routing-heads-and-specialist-cores"
+      ],
+      "readings": [
+        "chapter:human-ai-organizations-delegation-and-accountability",
+        "chapter:moral-uncertainty-and-value-conflict"
+      ],
+      "reason": "Check the allocation of human work and responsibility, then the right to challenge the allocation."
+    },
+    {
+      "reference": "human-collaboration-and-dispute-resolution",
+      "owners": [
+        "personal-compute-hives-and-federated-edge-intelligence",
+        "compact-generative-systems-and-residual-honesty"
+      ],
+      "readings": [
+        "chapter:human-factors-and-meaningful-control-in-oversight",
+        "chapter:moral-uncertainty-and-value-conflict"
+      ],
+      "reason": "Check whether a person can understand and override the decision, then whether affected parties can contest it."
+    },
+    {
+      "reference": "intent-contracts",
+      "owners": [
+        "personal-compute-hives-and-federated-edge-intelligence"
+      ],
+      "readings": [
+        "chapter:intent-to-execution-contracts"
+      ],
+      "reason": "Follow the accepted purpose through the execution contract."
+    },
+    {
+      "reference": "vcm-and-context-engineering",
+      "owners": [
+        "personal-compute-hives-and-federated-edge-intelligence"
+      ],
+      "readings": [
+        "chapter:virtual-context-abi"
+      ],
+      "reason": "Inspect local context selection, taint and the source of a materialized page."
+    },
+    {
+      "reference": "durable-memory-and-knowledge-lattices",
+      "owners": [
+        "virtual-context-abi"
+      ],
+      "readings": [
+        "chapter:durable-semantic-memory-and-knowledge-lattices"
+      ],
+      "reason": "Find the persistent record behind a temporary context packet."
+    },
+    {
+      "reference": "verification-bandwidth-and-scalable-oversight",
+      "owners": [
+        "virtual-context-abi"
+      ],
+      "readings": [
+        "chapter:verification-bandwidth-and-context-adequacy",
+        "chapter:scalable-oversight-and-adversarial-ai-control"
+      ],
+      "reason": "How much evidence fits and who can independently check it are separate questions."
+    },
+    {
+      "reference": "executable-specifications-and-formal-methods",
+      "owners": [
+        "verification-bandwidth-and-context-adequacy"
+      ],
+      "readings": [
+        "chapter:executable-specifications-and-lean-proof-envelope"
+      ],
+      "reason": "Inspect the encoded proposition, assumptions and permitted interpretation."
+    },
+    {
+      "reference": "readiness-assurance-and-safety-cases",
+      "owners": [
+        "capability-thresholds-and-deployment-commitments"
+      ],
+      "readings": [
+        "chapter:readiness-gates-residual-escrow-and-quarantine",
+        "chapter:safety-cases-and-structured-assurance"
+      ],
+      "reason": "Check operational admission and the supporting hazard argument separately."
+    },
+    {
+      "reference": "release-engineering-for-a-living-book",
+      "owners": [
+        "capability-thresholds-and-deployment-commitments"
+      ],
+      "readings": [
+        "chapter:living-book-methodology"
+      ],
+      "reason": "Follow the release pipeline for corrections, public wording and edition control."
+    },
+    {
+      "reference": "security-kernel",
+      "owners": [
+        "project-theseus-as-report-first-implementation-reference"
+      ],
+      "readings": [
+        "chapter:security-kernel-and-digital-scifs"
+      ],
+      "reason": "Check the isolation and authority boundary of the reported implementation."
+    },
+    {
+      "reference": "memory-engineering-vcm.core",
+      "owners": [
+        "failure-modes-of-ungoverned-intelligence"
+      ],
+      "readings": [
+        "claim:virtual-context-abi.core"
+      ],
+      "reason": "Memory poisoning concerns the materialized context and its source binding.",
+      "atom": "failure-modes-of-ungoverned-intelligence.failure_mode.002"
+    },
+    {
+      "reference": "compression-compilation-and-capability-ratcheting.core",
+      "owners": [
+        "failure-modes-of-ungoverned-intelligence"
+      ],
+      "readings": [
+        "claim:compact-generative-systems-and-residual-honesty.core"
+      ],
+      "reason": "The named failure is hidden residual complexity in a compressed representation.",
+      "atom": "failure-modes-of-ungoverned-intelligence.failure_mode.004"
+    },
+    {
+      "reference": "contracts-specifications-and-executable-intent.core",
+      "owners": [
+        "failure-modes-of-ungoverned-intelligence"
+      ],
+      "readings": [
+        "claim:intent-to-execution-contracts.core"
+      ],
+      "reason": "The failure concerns whether competent execution still matches accepted intent.",
+      "atom": "failure-modes-of-ungoverned-intelligence.failure_mode.005"
+    },
+    {
+      "reference": "internal-objectives-hidden-optimization-and-goal-misbinding.core",
+      "owners": [
+        "failure-modes-of-ungoverned-intelligence"
+      ],
+      "readings": [
+        "claim:inner-alignment-mesa-optimization-and-learned-objective-integrity.core"
+      ],
+      "reason": "The failure concerns hidden optimization and a learned objective diverging from the declared one.",
+      "atom": "failure-modes-of-ungoverned-intelligence.failure_mode.007"
+    }
+  ]
+}

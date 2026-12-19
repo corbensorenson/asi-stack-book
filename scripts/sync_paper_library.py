@@ -12,11 +12,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from html import escape
 import json
 import re
-import shutil
 import sys
 from pathlib import Path
+from admission_guard import canonical_access, ordinary
+from projection_files import file_identity, install_file_set
+from research_bibliographies import paper_role
 from search_navigation import render_search_navigation
 
 
@@ -29,12 +32,17 @@ RECEIPTS = ROOT / "sources" / "corben_raw_source_receipts.json"
 INDEX = ROOT / "papers" / "index.qmd"
 QUARTO_CONFIG = ROOT / "papers" / "_quarto.yml"
 
+# Covers approved downloads and generated pages together (23 MB in December).
+MAX_LIBRARY_BYTES = 32 * 1024 * 1024
 FRONT_MATTER_RE = re.compile(r"\A---\s*\n.*?\n---\s*\n", re.DOTALL)
 ATX_HEADING_RE = re.compile(r"^(#{1,5})(\s+)", re.MULTILINE)
 IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+[^)]*)?\)(?:\{[^}]*\})?")
 
 
 def load_json(path: Path) -> object:
+    ordinary(path)
+    if not path.is_file() or path.stat().st_size > MAX_LIBRARY_BYTES:
+        raise ValueError(f"missing or oversized paper metadata: {path}")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -54,24 +62,89 @@ def html_path(qmd_path: str) -> str:
     return str(Path(qmd_path).with_suffix(".html"))
 
 
-def resolved_asset_root(record: dict) -> Path | None:
-    """Resolve local canonical assets with a tracked-public fallback.
+def publication_files(records: list[dict], receipts: dict) -> dict[str, tuple[int, str]]:
+    """Resolve only explicitly published files. Folder contents are never authority."""
+    approved = {}
 
-    Raw author packages are deliberately not tracked.  The paper library does
-    track exact publication copies of referenced assets, so fresh checkouts
-    must be able to reproduce and validate the same reader page without the
-    author's private/local source tree.
-    """
-    asset_root_value = record.get("canonical_asset_root")
-    if not asset_root_value:
-        return None
-    canonical_asset_root = ROOT / str(asset_root_value)
-    if canonical_asset_root.is_dir():
-        return canonical_asset_root
-    public_asset_root = ROOT / "papers" / "assets" / str(record["source_id"])
-    if public_asset_root.is_dir():
-        return public_asset_root
-    return canonical_asset_root
+    def register(path, size, sha):
+        if path in approved:
+            raise ValueError(f"duplicate paper file {path}")
+        if type(size) is not int or size < 1 or not re.fullmatch(r"[0-9a-f]{64}", str(sha)):
+            raise ValueError(f"missing paper file identity for {path}")
+        approved[path] = size, sha
+
+    for record in records:
+        sid = record["source_id"]
+        if not re.fullmatch(r"[a-z0-9_]+", sid):
+            raise ValueError(f"invalid paper ID {sid!r}")
+        path = f"papers/source/{sid}.md"
+        if record.get("published_source", path) != path:
+            raise ValueError(f"{sid} must publish its own manuscript")
+        receipt = receipts.get(sid, {})
+        register(path, record.get("bytes", receipt.get("bytes")),
+                 record.get("sha256", receipt.get("sha256")))
+        assets = record.get("published_assets", [])
+        if not isinstance(assets, list):
+            raise ValueError(f"{sid} published_assets must be an array")
+        for item in assets:
+            if not isinstance(item, dict) or set(item) != {"path", "bytes", "sha256"}:
+                raise ValueError(f"incomplete paper asset for {sid}")
+            name = item["path"]
+            if (isinstance(name, str) and sid.startswith("circle_") and record.get("author_credit") == "Circle Math"
+                    and name in {f"papers/source/{sid}_references.md", f"papers/assets/{sid}/figure.svg",
+                                 f"papers/assets/{sid}/memory.svg"}):
+                register(name, item["bytes"], item["sha256"])
+                continue
+            if not isinstance(name, str) or not re.fullmatch(
+                rf"papers/(?:assets/{sid}/figures/[a-zA-Z0-9_.-]+\.png|source/{sid}(?:\.pdf|_claim_evidence\.json))",
+                name,
+            ):
+                raise ValueError(f"unrecognized publication path for {sid}")
+            register(name, item["bytes"], item["sha256"])
+    if not approved:
+        raise ValueError("empty paper selection")
+    return approved
+
+
+def approved_downloads() -> dict[str, tuple[int, str]]:
+    receipts = {row["source_id"]: row for row in load_json(RECEIPTS)["records"]}
+    return publication_files(load_json(MANIFEST)["records"], receipts)
+
+
+def paper_file_errors(root: Path, approved: dict, *, authoring_tree: bool = False,
+                      allow_missing: bool = False, verified: dict[Path, bytes] | None = None) -> list[str]:
+    """Check both public trees before reading the manuscripts or writing projections."""
+    papers = root / "papers"
+    if papers.is_symlink():
+        return ["unexpected link at papers"]
+    found = set()
+    errors = []
+    for prefix in ("source", "assets"):
+        folder = papers / prefix
+        if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+            errors.append(f"expected ordinary paper directory at papers/{prefix}")
+            continue
+        for path in sorted(folder.rglob("*")):
+            name = path.relative_to(root).as_posix()
+            if path.is_symlink():
+                errors.append(f"unexpected paper link at {name}")
+            elif path.is_dir():
+                continue
+            elif authoring_tree and path.name == ".DS_Store" and path.is_file():
+                continue  # Never selected in Quarto. Rendered trees remain exact.
+            elif name not in approved or not path.is_file():
+                errors.append(f"undeclared paper file {name}")
+            else:
+                found.add(name)
+                size, expected = approved[name]
+                data = path.read_bytes() if path.stat().st_size == size else b""
+                if len(data) != size or digest(data) != expected:
+                    errors.append(f"publication bytes do not match manifest identity at {name}")
+                elif verified is not None:
+                    verified[path] = data
+    if not allow_missing:
+        errors.extend(f"missing paper file {name}" for name in sorted(set(approved) - found))
+    return errors
 
 
 def flatten_chapters(structure: dict) -> list[dict]:
@@ -84,17 +157,18 @@ def flatten_chapters(structure: dict) -> list[dict]:
     ]
 
 
+def chapter_owners(record: dict, structure: dict) -> list[dict]:
+    routed = set(record.get("chapter_routes", []))
+    return [chapter for chapter in flatten_chapters(structure)
+            if chapter["id"] in routed or record["source_id"] in chapter.get("source_ids", [])]
+
+
 def chapter_links(record: dict, structure: dict, *, from_paper: bool) -> list[str]:
-    prefix = "../chapters" if from_paper else "../chapters"
-    source_id = str(record["source_id"])
-    routed_ids = set(record.get("chapter_routes", []))
-    links: list[str] = []
-    for chapter in flatten_chapters(structure):
-        if chapter.get("id") not in routed_ids and source_id not in chapter.get("source_ids", []):
-            continue
+    links = []
+    for chapter in chapter_owners(record, structure):
         label = qmd_escape(chapter.get("title", chapter.get("id", "chapter")))
         file_name = Path(str(chapter["file"])).with_suffix(".html").name
-        links.append(f"[{label}]({prefix}/{file_name})")
+        links.append(f"[{label}](../chapters/{file_name})")
     return links
 
 
@@ -111,6 +185,7 @@ def render_body(
     *,
     canonical_asset_root: Path | None = None,
     public_asset_prefix: str | None = None,
+    available: set[Path] | None = None,
 ) -> tuple[str, int, bool]:
     text = exact_bytes.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
     text, stripped_front_matter = strip_front_matter(text)
@@ -138,7 +213,8 @@ def render_body(
                 "The reference is preserved in the exact source but is not copied into the public site.\n:::\n\n"
             )
         target_path = (canonical_asset_root or source_dir) / relative
-        if target_path.is_file():
+        present = target_path.is_file() if available is None else target_path in available
+        if present:
             if canonical_asset_root is not None and public_asset_prefix:
                 rewritten = f"{public_asset_prefix}/{relative.as_posix()}"
                 return match.group(0).replace(f"]({target}", f"]({rewritten}", 1)
@@ -178,21 +254,41 @@ def render_body(
     return text.strip() + "\n", missing_images, stripped_front_matter
 
 
-def expected_page(record: dict, inventory_record: dict, structure: dict, exact_bytes: bytes) -> str:
+def circle_presentation(source: bytes) -> bytes:
+    """Keep package navigation and local reproduction instructions in the original download."""
+    text = source.decode()
+    text = text.split("\n## Reproduction\n")[0]
+    text = re.sub(r"\n## Editorial handoff\n.*?(?=\n## Evidence and limits\n)", "\n", text, flags=re.S)
+    text = text.replace("../../../docs/../papers/research/wo20/memory.svg", "memory.svg")
+    text = re.sub(r"(?m)^\[(?:Proof status|Evidence and challenges)\]\(\.\./.*$", "", text)
+    text = re.sub(r"(?<!!)\[([^]\n]+)\]\(\.\./[^)\n]+\)", r"\1", text)
+    return text.encode()
+
+
+def expected_page(record: dict, inventory_record: dict, structure: dict, exact_bytes: bytes,
+                  *, studies: list[dict] | None = None, available: set[Path] | None = None,
+                  references: bytes | None = None) -> str:
     from research_studies import PUBLIC_REGISTRY, RECORDS, study_page
 
     source_copy = ROOT / record["published_source"]
-    canonical_asset_root = resolved_asset_root(record)
+    circle = record.get("author_credit") == "Circle Math"
+    sid = record["source_id"]
+    has_figure = any(a["path"].startswith(f"papers/assets/{sid}/") for a in record.get("published_assets", []))
+    canonical_asset_root = (ROOT / "papers/assets" / sid
+                            if record.get("canonical_asset_root") or (circle and has_figure) else None)
     body, missing_images, stripped_front_matter = render_body(
-        exact_bytes,
+        circle_presentation(exact_bytes) if circle else exact_bytes,
         source_copy.parent,
+        available=available,
         canonical_asset_root=canonical_asset_root,
         public_asset_prefix=f"assets/{record['source_id']}" if canonical_asset_root else None,
     )
     chapter_refs = chapter_links(record, structure, from_paper=True)
     chapter_text = ", ".join(chapter_refs) if chapter_refs else "No current chapter assignment."
+    if studies is None and record.get("page"):
+        studies = load_json(ROOT / RECORDS)["studies"]
     related = [
-        study for study in load_json(ROOT / RECORDS)["studies"]
+        study for study in studies
         if study.get("paper") == html_path(record.get("page", ""))
     ] if record.get("page") else []
     study_links = "".join(
@@ -203,7 +299,7 @@ def expected_page(record: dict, inventory_record: dict, structure: dict, exact_b
         study_links += (f"- [Run the paired-world estimator on synthetic data]({PUBLIC_REGISTRY}/atlas-estimator-example.html). "
                         "The invented inputs demonstrate the correction procedure and are separate from the retained study.\n")
     followup = f"\n\n## Follow-up research\n\n{study_links.rstrip()}" if study_links else ""
-    date = inventory_record.get("published") or inventory_record.get("updated") or "Date not normalized"
+    date = inventory_record.get("published") or "Date not normalized"
     updated = inventory_record.get("updated") or "Not separately recorded"
     source_type = inventory_record.get("source_type", "author paper")
     document_class = record.get("document_class", "paper_or_architecture_source")
@@ -222,6 +318,21 @@ def expected_page(record: dict, inventory_record: dict, structure: dict, exact_b
         )
     if canonical_asset_root and not missing_images:
         presentation_notes.append("Supplied local figure assets are copied byte-for-byte and their relative paths are rewritten into this reader page.")
+    if circle:
+        if missing_images or has_figure != bool(IMAGE_RE.search(body)):
+            raise ValueError(f"{sid}: figure does not match the manuscript")
+        presentation_notes.append("The original download retains project navigation, editorial notes and local reproduction instructions omitted from this reading view.")
+        if any(a["path"] == f"papers/source/{sid}_references.md" for a in record["published_assets"]):
+            followup += f"\n\n[Download the original references and reading notes](source/{sid}_references.md)"
+            if references is None:
+                raise ValueError(f"{sid}: missing approved reading notes")
+            # Only external bibliography entries belong in the HTML view.
+            # The teaching draft instead cites the book's own saved task records.
+            citations = [line for line in references.decode().splitlines()
+                         if re.match(r"^- \[[^]]+\]\(https?://", line)]
+            if citations:
+                followup += " · [Browse the references](#circle-reading)"
+                body += "\n## References from the reading notes {#circle-reading}\n\n" + "\n".join(citations) + "\n"
     presentation = " ".join(presentation_notes)
     status_note = record.get(
         "status_note",
@@ -253,6 +364,10 @@ def expected_page(record: dict, inventory_record: dict, structure: dict, exact_b
     if record.get("author_credit") and not is_derived_synthesis:
         description = "Supplied source manuscript; attribution follows the exact manuscript rather than the library's default personal credit."
 
+    if circle:
+        callout_title = "Circle Math · local draft"
+        callout_body = "These examples and proposed arguments are open for review. The book uses them to test decisions under stated assumptions. They establish no deployment result or independent confirmation."
+        description = f"Circle Math {document_class.replace('_', ' ')}. {record['title']}"
     return f"""---
 title: {yaml_string(record['title'])}
 author: {yaml_string(author_credit)}
@@ -302,32 +417,100 @@ description: {yaml_string(description)}
 """.rstrip() + "\n"
 
 
-def expected_index(records: list[dict], inventory: dict[str, dict], structure: dict) -> str:
-    def table_rows(selected: list[dict]) -> str:
-        rows: list[str] = []
-        for record in selected:
-            source_id = record["source_id"]
-            inv = inventory[source_id]
-            date = inv.get("published") or inv.get("updated") or "date not normalized"
-            chapters = chapter_links(record, structure, from_paper=False)
-            title = qmd_escape(record["title"])
-            page = Path(record["page"]).name
-            rows.append(
-                f"| [{title}]({page}) | {qmd_escape(record.get('document_class', 'paper or architecture source'))} | `{qmd_escape(source_id)}` | {qmd_escape(date)} | "
-                f"{len(chapters)} | `{qmd_escape(record['sha256'][:12])}…` |"
-            )
-        return "\n".join(rows)
+def paper_groups(records: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    return (
+        [r for r in records if paper_role(r) == "Original author paper"],
+        [r for r in records if paper_role(r) == "Derived synthesis"],
+        [r for r in records if paper_role(r) == "Project working paper"],
+    )
 
-    original_records = [record for record in records if record.get("lineage_role") != "derived_book_synthesis"]
-    synthesis_records = [record for record in records if record.get("lineage_role") == "derived_book_synthesis"]
+
+def paper_entries(records: list[dict], inventory: dict[str, dict], structure: dict) -> str:
+    entries = []
+    for record in records:
+        sid = record["source_id"]
+        inv = inventory[sid]
+        layer = str(inv.get("layer") or "Unclassified").replace("_", " ")
+        date = inv.get("published") or "date unavailable"
+        links = [
+            f'<li><a href="../chapters/{escape(Path(c["file"]).stem)}.html">{escape(c["title"])}</a></li>'
+            for c in chapter_owners(record, structure)
+        ]
+        count = len(links)
+        owners = (f'<details><summary>{count} owner chapter{"s" if count != 1 else ""}</summary>'
+                  f'<ul>{"".join(links)}</ul></details>' if links else '<p>No current chapter assignment.</p>')
+        credit = f' · {escape(record["author_credit"])}' if record.get("author_credit") else ""
+        entries.append(
+            f'<article class="paper-entry" data-role="{paper_role(record)}">'
+            f'<small>{paper_role(record)}{credit} · {escape(str(date))}</small>'
+            f'<h3><a href="{escape(Path(record["page"]).stem)}.html">{escape(record["title"])}</a></h3>'
+            f'<p class="paper-layer">{escape(layer)} · {escape(record["document_class"].replace("_", " "))}</p>'
+            f'<p><code class="paper-id">{escape(sid)}</code> · SHA-256 <code>{escape(record["sha256"][:12])}…</code></p>'
+            f'{owners}</article>'
+        )
+    return "```{=html}\n" + "\n".join(entries) + "\n```"
+
+
+def expected_index(records: list[dict], inventory: dict[str, dict], structure: dict) -> str:
+    original, derived, project = paper_groups(records)
     return f"""# Corben Papers and Architecture Sources
 
-This library publishes original author manuscripts that preceded or informed *The ASI Stack* and compact authorial syntheses derived from the book. The current tranche contains **{len(records)} exact, digest-bound manuscripts** with HTML reading pages.
+The earlier collection has **{len(original) + len(derived)} entries**. It includes
+**{len(original)} original manuscripts** and **{len(derived)} derived syntheses**.
+The **{len(project)} project drafts** bring the library to **{len(records)} manuscripts**.
 
-The library is a provenance and reading surface, not an evidence shortcut. A source paper can be historically important and still be speculative, superseded, incomplete, or wrong. A derived synthesis can make the architecture easier to read without becoming independent corroboration of its inputs. The living chapters, source notes, claim ledger, tests, and later evidence records control the book's current conclusions.
+Use an original to check what its authors proposed. Use a synthesis to
+trace an idea across the book. Repeating the idea adds no independent
+evidence. For the current judgment, follow an owner chapter and check
+what it tested. Publication here gives access and leaves claim support unchanged.
+
+## Find a paper
+
+Try *compression* or *memory*. Mechanism terms come from the paper title
+and source inventory. Expand **owner chapters** to follow a paper into
+the book. An assignment records a connection, even when the chapter
+disagrees with the paper.
+
+```{{=html}}
+<form id="paper-filters" hidden role="search" aria-label="Filter paper library">
+<label>Mechanism, title or source ID<input type="search" name="terms"></label>
+<label>Source role<select name="kind"><option value="">All roles</option>
+<option>Original author paper</option><option>Derived synthesis</option>
+<option>Project working paper</option></select></label>
+<label>Owner chapter<select name="owner"><option value="">All chapters</option></select></label>
+<button type="reset">Clear filters</button>
+<p role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+<script defer src="library-filter.js"></script>
+```
+
+## Original papers and architecture sources
+
+{paper_entries(original, inventory, structure)}
+
+## Governed Intelligence: six-paper synthesis
+
+These six papers reorganize the book and the earlier original manuscripts.
+Check the corresponding sources before citing an observation.
+
+{paper_entries(derived, inventory, structure)}
+
+## Project working papers
+
+Start with [the routing exercise](circle_selector.qmd). Which answers
+could the selector actually return? The eight Circle Math drafts explore
+how that question changes when labels, information and time have prices.
+The papers retain their draft status.
+
+The Answerability Atlas Project reports a retrospective study. Follow its
+paper to the research record. The separate estimator example uses synthetic
+inputs and cannot reproduce the retained study by itself.
+
+{paper_entries(project, inventory, structure)}
 
 ## How to read the library
 
+- **Check the date.** Missing manuscript dates stay open. An inventory update only dates the catalog entry.
 - **Original text stays identifiable.** Every page links an exact tracked source copy and reports its SHA-256 digest and byte count.
 - **Derived syntheses stay labeled.** A compact restatement of the book is separated from original source inputs and cannot increase support by repetition.
 - **Book interpretation stays separate.** A provenance panel links the source note and every current chapter assignment; no paper silently becomes current book prose.
@@ -335,20 +518,6 @@ The library is a provenance and reading surface, not an evidence shortcut. A sou
 - **Presentation changes are disclosed.** HTML pages may normalize line endings, move YAML metadata into the provenance panel, demote headings, or mark unavailable figures. They do not pretend missing assets were recovered.
 - **Credits remain authoritative.** Authorship and collaborator credits in each exact manuscript control; the library wrapper does not silently rewrite them.
 - **Rights remain explicit.** Publication makes the manuscripts readable but grants no new license. Corben Sorenson's rights are reserved, while collaborator and third-party rights remain with their holders.
-
-## Original papers and architecture sources
-
-| Paper or architecture source | Library class | Source ID | Manuscript date | Current chapter assignments | Exact-source digest |
-|---|---|---|---|---:|---|
-{table_rows(original_records)}
-
-## Governed Intelligence: six-paper synthesis
-
-These six papers compress the book and fifty-three earlier Corben manuscripts into a cumulative research sequence. They are useful as a smaller reading surface and as an interface map. They are **derived synthesis**, not six independent confirmations of the architecture.
-
-| Synthesis paper | Library class | Source ID | Manuscript date | Mapped chapter owners | Exact-source digest |
-|---|---|---|---|---:|---|
-{table_rows(synthesis_records)}
 
 ## Corpus boundary
 
@@ -360,13 +529,15 @@ New papers enter only through `papers/paper_library.json` with an explicit sourc
 
 def expected_quarto_config(records: list[dict]) -> str:
     render = ["index.qmd", *[f"{record['source_id']}.qmd" for record in records]]
-    original_records = [record for record in records if record.get("lineage_role") != "derived_book_synthesis"]
-    synthesis_records = [record for record in records if record.get("lineage_role") == "derived_book_synthesis"]
+    original_records, synthesis_records, projects = paper_groups(records)
     sidebar = [
         "      - index.qmd",
         '      - section: "Original manuscripts"',
         "        contents:",
         *[f"          - {record['source_id']}.qmd" for record in original_records],
+        '      - section: "Project working papers"',
+        "        contents:",
+        *[f"          - {record['source_id']}.qmd" for record in projects],
         '      - section: "Governed Intelligence synthesis"',
         "        contents:",
         *[f"          - {record['source_id']}.qmd" for record in synthesis_records],
@@ -378,8 +549,8 @@ def expected_quarto_config(records: list[dict]) -> str:
             "  type: website",
             "  output-dir: ../_site/papers",
             "  resources:",
-            '    - "source/*"',
-            '    - "assets/**"',
+            '    - "library-filter.js"',
+            *[f'    - "{name.removeprefix("papers/")}"' for name in sorted(publication_files(records, {}))],
             "  render:",
             *[f"    - {path}" for path in render],
             "",
@@ -468,13 +639,24 @@ def validate_manifest(
                 errors.append(f"{source_id or index}: unsafe {key} path {value!r}")
         if record.get("document_class") == "derived_synthesis_paper" and record.get("lineage_role") != "derived_book_synthesis":
             errors.append(f"{source_id}: derived synthesis paper must declare lineage_role derived_book_synthesis")
+        if source_id == "answerability_atlas_synthesis" and (
+            record.get("author_credit") != "Answerability Atlas Project"
+            or paper_role(record) != "Project working paper"
+        ):
+            errors.append(f"{source_id}: preserve the project credit and working paper role")
+        if source_id.startswith("circle_") and (record.get("author_credit") != "Circle Math"
+                or paper_role(record) != "Project working paper"
+                or record.get("document_class") not in {"teaching_draft", "research_draft", "working_manuscript"}):
+            errors.append(f"{source_id}: preserve Circle Math project credit and draft status")
         unknown_routes = sorted(set(record.get("chapter_routes", [])) - chapter_ids)
         if unknown_routes:
             errors.append(f"{source_id}: unknown chapter_routes: {', '.join(unknown_routes)}")
         bibliography = record.get("bibliography")
         if bibliography:
             bibliography_path = ROOT / str(bibliography)
-            if not str(bibliography).startswith("papers/references/") or not bibliography_path.is_file():
+            ordinary(bibliography_path)
+            if (not str(bibliography).startswith("papers/references/") or ".." in bibliography_path.parts
+                    or not bibliography_path.is_file() or bibliography_path.is_symlink()):
                 errors.append(f"{source_id}: bibliography is missing or outside papers/references")
         asset_root = derived.get("canonical_asset_root")
         if asset_root:
@@ -489,130 +671,120 @@ def validate_manifest(
     return hydrated, errors
 
 
-def synchronize(check: bool) -> list[str]:
+def candidate(*, check: bool) -> dict[Path, str | bytes]:
+    """Validate the complete selection before touching any publication path."""
+    from research_studies import RECORDS
+
     manifest = load_json(MANIFEST)
     raw_inventory = load_json(INVENTORY)
     structure = load_json(STRUCTURE)
     closure_data = load_json(CLOSURE)
     receipt_data = load_json(RECEIPTS)
     if not isinstance(raw_inventory, list) or not isinstance(structure, dict) or not isinstance(closure_data, dict) or not isinstance(receipt_data, dict):
-        return ["source inventory must be an array; structure, closure, and receipts must be objects"]
+        raise ValueError("source inventory must be an array; structure, closure, and receipts must be objects")
     inventory = {str(row.get("id")): row for row in raw_inventory if isinstance(row, dict) and row.get("id")}
     closure = {str(row.get("source_id")): row for row in closure_data.get("records", []) if isinstance(row, dict) and row.get("source_id")}
     receipts = {str(row.get("source_id")): row for row in receipt_data.get("records", []) if isinstance(row, dict) and row.get("source_id")}
     records, errors = validate_manifest(manifest, inventory, closure, receipts, structure)
     if errors:
-        return errors
+        raise ValueError("\n".join(errors))
 
-    expected_paths = {ROOT / record["page"] for record in records}
-    expected_sources = {ROOT / record["published_source"] for record in records}
-    actual_pages = set((ROOT / "papers").glob("*.qmd")) - {INDEX}
-    actual_sources = set((ROOT / "papers" / "source").glob("*.md")) if (ROOT / "papers" / "source").exists() else set()
-    for stale in sorted((actual_pages - expected_paths) | (actual_sources - expected_sources)):
-        errors.append(f"stale paper-library artifact not declared by manifest: {stale.relative_to(ROOT)}")
+    approved = publication_files(manifest["records"], receipts)
+    if sum(size for size, _ in approved.values()) > MAX_LIBRARY_BYTES:
+        raise ValueError("paper downloads exceed the library budget")
+    downloads = {}
+    errors.extend(paper_file_errors(ROOT, approved, authoring_tree=True, allow_missing=not check,
+                                    verified=downloads))
+    pages = {ROOT / record["page"] for record in records}
+    if INDEX in pages or len(pages) != len(records):
+        errors.append("a paper page collides with another route or the library index")
+    for stale in sorted(set((ROOT / "papers").glob("*.qmd")) - pages - {INDEX}):
+        errors.append(f"stale page outside the paper manifest: {stale.relative_to(ROOT)}")
+    if errors:
+        raise ValueError("\n".join(errors))
+
+    def include(source: Path, destination: Path) -> None:
+        ordinary(source)
+        size, expected = approved[destination.relative_to(ROOT).as_posix()]
+        if not source.is_file() or source.stat().st_size != size:
+            raise ValueError(f"missing or wrong-sized paper input: {source}")
+        data = source.read_bytes()
+        if len(data) != size or digest(data) != expected:
+            raise ValueError(f"paper input differs from its approved bytes: {source}")
+        downloads[destination] = data
 
     for record in records:
-        source_id = record["source_id"]
-        canonical = ROOT / record["canonical_source"]
-        published_source = ROOT / record["published_source"]
-        page = ROOT / record["page"]
-        if canonical.exists():
-            canonical_bytes = canonical.read_bytes()
-            if digest(canonical_bytes) != record["sha256"] or len(canonical_bytes) != record["bytes"]:
-                errors.append(f"{source_id}: canonical source bytes do not match manifest identity")
-                continue
-        elif not published_source.exists():
-            errors.append(f"{source_id}: neither local canonical source nor tracked publication copy exists")
-            continue
-        else:
-            canonical_bytes = published_source.read_bytes()
-
-        if digest(canonical_bytes) != record["sha256"] or len(canonical_bytes) != record["bytes"]:
-            errors.append(f"{source_id}: candidate publication bytes do not match manifest identity")
-            continue
-        source_note = ROOT / record["source_note"]
-        if not source_note.exists():
-            errors.append(f"{source_id}: source note is missing: {record['source_note']}")
-            continue
-
-        asset_root_value = record.get("canonical_asset_root")
-        expected_assets: set[Path] = set()
-        if asset_root_value:
-            public_asset_root = ROOT / "papers" / "assets" / source_id
-            asset_root = resolved_asset_root(record)
-            if asset_root is None or not asset_root.is_dir():
-                errors.append(f"{source_id}: canonical asset root is missing: {asset_root_value}")
-                continue
-            text = canonical_bytes.decode("utf-8-sig", errors="replace")
-            for match in IMAGE_RE.finditer(text):
-                target = match.group(2).strip()
-                if target.startswith(("http://", "https://", "data:")):
+        sid = record["source_id"]
+        source = ROOT / record["canonical_source"]
+        destination = ROOT / record["published_source"]
+        if not check and source.exists():
+            include(source, destination)
+        if destination not in downloads:
+            raise ValueError(f"{sid}: missing exact manuscript")
+        note = ROOT / record["source_note"]
+        ordinary(note)
+        if not note.is_file():
+            raise ValueError(f"{sid}: missing source note {record['source_note']}")
+        if record.get("canonical_asset_root"):
+            prefix = f"papers/assets/{sid}/"
+            references = {Path(m.group(2)).as_posix() for m in IMAGE_RE.finditer(
+                downloads[destination].decode("utf-8-sig"))}
+            for asset in record.get("published_assets", []):
+                name = asset["path"]
+                if not name.startswith(prefix):
                     continue
-                relative = Path(target)
-                if relative.is_absolute() or ".." in relative.parts:
-                    continue
-                candidate = asset_root / relative
-                if not candidate.is_file():
-                    continue
-                published_asset = ROOT / "papers" / "assets" / source_id / relative
-                expected_assets.add(published_asset)
-                if check:
-                    if not published_asset.is_file() or published_asset.read_bytes() != candidate.read_bytes():
-                        errors.append(f"{source_id}: published figure asset is missing or stale: {relative.as_posix()}")
-                else:
-                    published_asset.parent.mkdir(parents=True, exist_ok=True)
-                    if not published_asset.exists() or published_asset.read_bytes() != candidate.read_bytes():
-                        shutil.copyfile(candidate, published_asset)
-            actual_assets = {path for path in public_asset_root.rglob("*") if path.is_file()} if public_asset_root.exists() else set()
-            for stale in sorted(actual_assets - expected_assets):
-                if check:
-                    errors.append(f"{source_id}: stale published figure asset: {stale.relative_to(public_asset_root)}")
-                else:
-                    stale.unlink()
+                relative = name.removeprefix(prefix)
+                if relative not in references:
+                    raise ValueError(f"{sid} does not cite {relative}")
+                if ROOT / name not in downloads and not check:
+                    include(ROOT / record["canonical_asset_root"] / relative, ROOT / name)
 
-        expected = expected_page(record, inventory[source_id], structure, canonical_bytes)
-        if check:
-            if not published_source.exists() or published_source.read_bytes() != canonical_bytes:
-                errors.append(f"{source_id}: exact publication copy is missing or stale")
-            if not page.exists() or page.read_text(encoding="utf-8") != expected:
-                errors.append(f"{source_id}: HTML-reader QMD projection is missing or stale")
-        else:
-            published_source.parent.mkdir(parents=True, exist_ok=True)
-            page.parent.mkdir(parents=True, exist_ok=True)
-            if not published_source.exists() or published_source.read_bytes() != canonical_bytes:
-                if canonical.exists():
-                    shutil.copyfile(canonical, published_source)
-                else:
-                    published_source.write_bytes(canonical_bytes)
-            page.write_text(expected, encoding="utf-8", newline="\n")
+    available = {ROOT / name for name in approved}
+    if missing := available - downloads.keys():
+        raise ValueError(f"missing approved paper download: {min(missing)}")
+    # A cited figure can be about to be installed. Resolve references from
+    # the approved candidate, never from an incompletely updated directory.
+    studies = load_json(ROOT / RECORDS)["studies"]
+    outputs = dict(downloads)
+    for record in records:
+        outputs[ROOT / record["page"]] = expected_page(
+            record, inventory[record["source_id"]], structure, downloads[ROOT / record["published_source"]],
+            studies=studies, available=available,
+            references=downloads.get(ROOT / "papers/source" / f"{record['source_id']}_references.md"))
+    outputs[INDEX] = expected_index(records, inventory, structure)
+    kinds = {"index.html": "Paper library guide"}
+    kinds.update({f"{row['source_id']}.html": paper_role(row) for row in records})
+    outputs[ROOT / "papers/search-navigation.html"] = render_search_navigation(kinds)
+    outputs[QUARTO_CONFIG] = expected_quarto_config(records)
+    return outputs
 
-    index_expected = expected_index(records, inventory, structure)
-    if check:
-        if not INDEX.exists() or INDEX.read_text(encoding="utf-8") != index_expected:
-            errors.append("papers/index.qmd is missing or stale")
-    else:
-        INDEX.parent.mkdir(parents=True, exist_ok=True)
-        INDEX.write_text(index_expected, encoding="utf-8", newline="\n")
 
-    config_expected = expected_quarto_config(records)
-    search_kinds = {"index.html": "Paper library guide"}
-    search_kinds.update({f"{row['source_id']}.html":
-                        "Derived synthesis" if row["document_class"] == "derived_synthesis_paper" else "Original author paper"
-                        for row in records})
-    search_expected = render_search_navigation(search_kinds)
-    search_path = ROOT / "papers/search-navigation.html"
-    if check:
-        if not search_path.exists() or search_path.read_text(encoding="utf-8") != search_expected:
-            errors.append("papers/search-navigation.html is missing or stale")
-    else:
-        search_path.write_text(search_expected, encoding="utf-8")
-    if check:
-        if not QUARTO_CONFIG.exists() or QUARTO_CONFIG.read_text(encoding="utf-8") != config_expected:
-            errors.append("papers/_quarto.yml is missing or stale")
-    else:
-        QUARTO_CONFIG.write_text(config_expected, encoding="utf-8", newline="\n")
+def synchronize(check: bool) -> list[str]:
+    stage = ROOT / "build/.paper-library-incomplete"
+    try:
+        with canonical_access(ROOT, write=not check):
+            ordinary(stage)
+            if stage.exists():
+                raise ValueError(f"inspect the interrupted paper library at {stage}")
 
-    return errors
+            def previous():
+                pages = [*(ROOT / "papers").glob("*.qmd"), QUARTO_CONFIG, ROOT / "papers/search-navigation.html"]
+                return {path: file_identity(path, MAX_LIBRARY_BYTES) for path in pages}
+
+            before = previous()
+            outputs = candidate(check=check)
+            if check and previous() != before:
+                raise ValueError("paper pages changed while preparing the library")
+            exact = frozenset(path for path, value in outputs.items() if isinstance(value, bytes))
+            if check:
+                return [f"{path.relative_to(ROOT)} is missing or stale"
+                        for path, value in outputs.items() if path not in exact
+                        and (not before.get(path) or before[path][-1] != digest(value.encode()))]
+            install_file_set(ROOT, stage, QUARTO_CONFIG, outputs, lambda: candidate(check=False),
+                             create_only=exact, limit=MAX_LIBRARY_BYTES, expected=before)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return str(error).splitlines()
+    return []
 
 
 def main() -> None:

@@ -54,3 +54,17 @@ sizes. The underlying tasks and populations bound every aggregate finding.
 
 - Which longitudinal designs preserve skill, calibration, agency, and access
   while producing durable complementarity?
+
+## Which baseline answers the question?
+
+December 12, 2026. [Results, Figure 1 and the heterogeneity analysis](https://www.nature.com/articles/s41562-024-02024-1).
+The three-level analysis covers 370 effects from 106 experiments
+in 74 papers. A task can contribute several effects. With people
+alone as the comparison, the pooled standardized difference was
+0.64 (95% CI 0.53 to 0.74). Against the better solo performer it
+was −0.23 (−0.39 to −0.07). Variation between estimates was large.
+The two pooled comparisons do not give a local staffing estimate.
+
+For a workflow decision, record review time and rework for all
+eligible alternatives. For a question about skill, withhold help
+on fresh follow-up tasks. The pooled scores do not measure recovery.

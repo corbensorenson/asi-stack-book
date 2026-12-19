@@ -1,8 +1,293 @@
 # Proof Adequacy Review
 
-Last updated: 2026-08-03
+2026-12-12 · Consumer examples and proof reading. The classification below retains its August 3 scope.
 
 This review classifies implemented Lean proof targets by adequacy for the claims they are attached to. It does not change any support state and does not claim broad system correctness.
+
+## Does the observer identify the object?
+
+**December 12, 2026.** A writer records an effect on object 301. A
+reviewer reports an observation labeled 302. The formal example can
+still finish with both counters at zero and rollback marked exact.
+It checks the number of observations. A person approving the rollback
+would also want to know which object was inspected.
+
+Compare the changed label in the [Lean examples](../tests/proof_premises.lean)
+and the [Python consumers](../tests/test_proof_premises.py). The two
+examples use the same six stages and labels. Removing the observation
+flag stops both. Changing the observation label leaves both results
+unchanged. This is a counterexample to an interpretation of the result.
+The theorem about the **write** still holds.
+
+From the checkout root use the [book environment](reader_manuscript_review.md#check-the-wider-set-of-examples)
+and pinned Lean toolchain. The first command builds the imported models.
+The second checks eight local examples by evaluation in Lean. The third
+exercises the Python consumers directly. All three fit on a local machine.
+
+```sh
+(cd lean && lake build)
+(cd lean && lake env lean ../tests/proof_premises.lean)
+python3 -B -m unittest discover -s tests -p test_proof_premises.py -v
+```
+
+### What survives changing one input?
+
+1. **Can the writer use this grant?** Start with ceiling 3 and epoch
+   11. Issue grant 71 for principal 101, operation 201 and object 301.
+   Approve, dispatch, write, observe and roll back at ticks 1 through
+   6. An [accepted write](../lean/AsiStackProofs/AuthorityEffectRefinement.lean#L568-L581)
+   requires the exact active grant, matching approval and dispatch,
+   no recorded revocation, the current epoch, time at or before expiry,
+   a use left and an effect receipt. The [consumer](../scripts/validate_authority_effect_refinement.py#L194-L280)
+   compares the grant fields at the write. It checks the observation
+   flag against an outstanding count later. With that flag false it
+   stops after the write with one outstanding effect. With it true the
+   [reference run](../lean/AsiStackProofs/AuthorityEffectRefinement.lean#L682-L690)
+   ends with no uses left and no outstanding effect. The model trusts
+   the issuer, clock, independence and exactness declarations. To
+   challenge the real observation, compare the request with a
+   [separate read of the intended receiver](reader_manuscript_review.md#which-receiver-got-the-prediction).
+   No step here proves byte recovery or enforces a production grant.
+   [Authority dossier](../evidence_quality/proof_model_dossiers/system-boundaries-and-authority.md)
+2. **Can evidence review promote a claim?** Supply the same claim,
+   proposition, obligation, predicate and current state with a fresh
+   event relative to the last recorded event. The [two rejection rules](../lean/AsiStackProofs/EvidenceTransitionRefinement.lean#L180-L209)
+   exclude changes to the three projections and requests to assign
+   support, act externally or move a parent or descendant. For
+   `argument` toward `syntheticTestBacked`, the [consumer](../scripts/validate_evidence_transition_refinement.py#L116-L197)
+   requests synthetic validation if it is absent, even with source
+   grounding. With all inputs supplied, the [six examples](../lean/AsiStackProofs/EvidenceTransitionRefinement.lean#L226-L236)
+   accept freezing, evidence binding, review, decision, handoff and
+   acknowledgment. **The caller supplies each stage separately.**
+   The examples never derive the sixth state from the first. A request
+   to assign support fails at every stage. Review quality, actual test
+   performance and custody between calls remain external.
+   [Evidence dossier](../evidence_quality/proof_model_dossiers/evidence-states-and-claim-discipline.md)
+3. **Can a replay authorize an action?** Register artifact 801,
+   version 5, bind provenance, validate replay, cross-check reality,
+   bind trust and admit. The [completed example](../lean/AsiStackProofs/ArtifactRealityRefinement.lean#L472-L478)
+   has six receipts and one observation. The [run invariant](../lean/AsiStackProofs/ArtifactRealityRefinement.lean#L295-L314)
+   preserves identity and both support and effect counts, initially
+   zero here. The [consumer](../scripts/validate_artifact_reality_refinement.py#L150-L223)
+   checks artifact, lineage and last event, then the fields needed at
+   that stage. Remove the independent match at step four. The
+   [route](../lean/AsiStackProofs/ArtifactRealityRefinement.lean#L457-L458)
+   asks for a cross-check and the [state stays at replay](../lean/AsiStackProofs/ArtifactRealityRefinement.lean#L286-L289).
+   A shared mistaken source can still make both parties declare a match.
+   No external artifact is discovered by testing that field.
+   [Artifact dossier](../evidence_quality/proof_model_dossiers/artifact-graphs-audit-logs-and-replay.md)
+4. **Did a retry create two effects?** Two attempts under key 1 at
+   logical ticks 1 and 2 retain [one attempted key](../lean/AsiStackProofs/IntegratedReferenceTrace.lean#L1089-L1095).
+   The [consumer](../scripts/validate_concurrent_effect_ledger.py#L19-L62)
+   needs a prior attempt to observe and a receipt after observation
+   to close. The service's early queue acknowledgment fails that
+   interpretation. The [later decision](reader_manuscript_review.md#what-does-the-receiver-still-owe)
+   passes after the row is read. An abstract key cannot identify a
+   payload, prove uniqueness in storage or establish a shared clock.
+   See the [input inventory](reader_manuscript_review.md#could-the-right-answer-come-from-the-wrong-run)
+   and [integration dossier](../evidence_quality/proof_model_dossiers/integrated-reference-architecture.md).
+
+These examples share no global identifier. Passing one gives no
+permission to splice its terminal state into another. If a consumer
+starts comparing observation identity, revisit the 301/302 example.
+If the claim consumer starts persisting stages, test the actual handoff
+and replay after interruption.
+
+**Reproduction boundary.** The three Python tests and eight Lean examples
+passed locally. The wider command
+`python3 scripts/validate_artifact_reality_refinement.py` passed all
+eight suites on [the August 2 revision](https://github.com/corbensorenson/asi-stack-book/commit/9794918648ab2b06375f4adbc816c6597664b448).
+Its model, validator, eight subsidiary validators and saved refinement
+result match the working copy. Here all 33 routes and 53 refusal cases
+also passed directly. The wider command still stops at the repository
+receipt check. The [current replay receipt](../experiments/reference_trace/replay_results/2026-07-02-resource-flagship.json)
+differs from the one in that revision and names an earlier digest for
+the integrated chapter. Preserve both versions. The original eight-suite
+pass applies to that checkout alone.
+
+### Can two correct handlers close the same case twice?
+
+A desk receives a request at tick 1 and observes its effect at tick 2.
+One reviewer acknowledges it at tick 3. A second reviewer working from
+the same observation assigns it to the unresolved queue at tick 4.
+Each decision passes against the earlier state. Follow the first decision
+with the second and the ledger rejects the second, preserving the first.
+
+**What to pass on.** Give the next handler the actual state after the
+previous batch. Keep the epoch, revocation tick, logical time and all
+five lists of keys. A queue length or observation count loses identities.
+A stale state with the right key can still lose the decision about it.
+
+The [handoff proof](../tests/ledger_join.lean#L9-L48) starts from a
+state in which every observation has an attempt, every terminal key
+has an observation and the three types of terminal decision are mutually
+exclusive for that key. The initial state qualifies. For **any** two
+accepted batches sharing the exact intermediate state, their concatenation
+reaches the same final state and preserves all three conditions.
+The proof checks each kind of event, extends the result by induction
+and uses [the existing composition rule](../lean/AsiStackProofs/IntegratedReferenceTrace.lean#L1010-L1021).
+The [two competing decisions](../tests/ledger_join.lean#L56-L66)
+show why the shared state matters.
+
+This result permits an observation to stay open across a handoff.
+At the end of an audit the [Python consumer](../scripts/validate_concurrent_effect_ledger.py#L51-L61)
+can additionally require every observed key to have a disposition.
+The case at tick 2 passes as an intermediate state and fails that final
+check. Even the final check leaves attempts without observations
+outside this obligation. No progress guarantee follows.
+
+**Compare the implementations.** With the same prerequisites as above,
+run the following from the checkout root.
+
+```sh
+python3 -B -m unittest discover -s tests -p ledger_handoff.py -v
+```
+
+The [test](../tests/ledger_handoff.py) calls the [Lean step](../lean/AsiStackProofs/IntegratedReferenceTrace.lean#L794-L846)
+through a [small adapter](../tests/ledger_oracle.lean). Each event carries
+its kind, key, epoch, tick and Boolean receipt. Integers must be
+nonnegative. An absent revocation time remains absent. Python appends
+and Lean prepends, so reverse each list on both crossings. Sorting or
+deduplicating would hide a mismatch. Lean returns no successor on
+refusal. The adapter reports the preceding state and the first rejected
+index, counted from zero. It carries no Python reason string, payload,
+observer identity or wall-clock reading.
+
+| December 12 check | Result |
+|---|---|
+| Start empty at epoch 7 and tick 0. Repeat all six kinds, keys 0, 1 and 2, input epochs 7 and 8, ticks 0 and 1 and both receipt values until no state is new. | 829 reachable states × 144 events. The two implementations agreed on all 9,058 acceptances and 110,318 refusals, including the full state after each step. |
+| Run 16 saved cases and 32 longer sequences with 12 keys each. Repeat each long run with a conflicting final decision. | The 32 complete runs passed. All 32 variants stopped at event 49. The Python split and unsplit results agreed at all 3,168 cuts, including empty batches. |
+| Remove a receipt, substitute an earlier state at either of two positions or reverse the key order in one answer. | The comparison caught all four disagreements. The wire check also refused four malformed events. |
+
+Python enumerates the reachable set. Lean checks the same starting
+state and every edge, including refusals, so an extra successor on
+either side would fail the comparison. Larger alphabets are sampled.
+The test uses the open-batch policy throughout the transition comparison.
+It checks the extra final rule separately. The Python and Lean consumers
+still trust the supplied identity and order. This comparison covers
+neither the service's encoding of a real request nor the behavior of
+two machines racing to write.
+
+The local proof prints its dependencies, `propext`, `Classical.choice`
+and `Quot.sound`. It is a test outside the published theorem inventory.
+A changed event kind, list order, terminal policy or handoff format
+requires rerunning the comparison and revisiting the proof.
+
+### How much does the proof count tell me?
+
+Review a mixed case first. The observation example above is a concrete
+computation. The accepted-write lemma quantifies over arbitrary accepted
+writes. The direct proof asking for a cross-check at replay concerns one
+specified packet. The difference in scope comes from the statements.
+The proof classifier describes how Lean establishes them.
+
+| Body classification | Declarations | With native compiler trust | Without that dependency |
+|---|---:|---:|---:|
+| Derived or decomposed | 1,978 | 11 | 1,967 |
+| Direct or projection | 447 | 2 | 445 |
+| Unknown or mixed | 728 | 353 | 375 |
+| Total | 3,153 | 366 | 2,787 |
+
+Read [proof shape and semantic role](../proofs/proof_semantic_depth_overlay.json)
+beside [transitive dependencies](../proofs/axiom_dependencies.json).
+In the four modules above, 25 of 103 declarations have mixed or
+unclassified bodies. Ten in the authority module cover concrete uses,
+revocation, rollback and refused variants. Four in evidence cover
+target-specific inputs, adverse evidence, labels and handoff. The
+artifact example reaches admission. These 15 depend on native
+evaluation. The other ten, in the integrated trace, cover both an
+accepted run and failures including custody, time and residuals, plus
+three small concurrent-ledger examples. They carry standard logical
+dependencies. Even the [tie case](../lean/AsiStackProofs/IntegratedReferenceTrace.lean#L1083-L1088)
+evaluates a particular ordered pair. It gives no distributed timing bound.
+
+Reproduce the table after rerunning the [trust audit](proof_artifact_audit.md#transitive-axiom-dependencies).
+Match the path, line and declaration name. Stop if the two records
+describe different revisions.
+
+```sh
+python3 - <<'PY'
+from collections import Counter
+import json
+from pathlib import Path
+
+def read(name):
+    return json.loads(Path("proofs", name + ".json").read_bytes())
+
+rows = read("proof_semantic_depth_overlay")["records"]
+trust = read("axiom_dependencies")["declarations"]
+by_line = {(r["source_path"], r["source_line"]): r for r in trust}
+counts = Counter()
+assert len(by_line) == len(trust) == len(rows)
+for row in rows:
+    dep = by_line.pop((row["module_path"], row["source_start_line"]))
+    assert dep["declaration"].split(".")[-1] == row["name"]
+    native = "native_compiler_trust" in dep["trust_classes"]
+    counts[row["syntax_depth_class"], native] += 1
+print(sorted(counts.items()))
+PY
+```
+
+A build checks a term under the stated dependencies. A witness shows
+one way to satisfy a contract. A consumer test shows what the
+implementation checked on those inputs. A field about the world still
+needs an observation. None of the counts estimates correctness in use.
+
+### Which planned result would change a decision?
+
+Keep all 14 [planned targets](../proofs/proof_manifest.json) at their
+current status. Give the [admission question](book_outline.md#L8218)
+priority for a fixture because a proposed lesson now reaches a
+[review boundary](reader_manuscript_review.md#what-does-the-receiver-still-owe).
+The adapter may suggest a policy. Does a favorable evaluation by
+itself allow a downstream reader to use the policy?
+
+For the [adaptive commit chapter](../chapters/adjudicated-persistence-and-the-adaptive-commit-boundary.qmd#L548-L561)
+test this necessary condition. For each realized version, scope and
+decision epoch, entering admitted use requires **both** current
+qualification for that tuple and current authority for the same tuple.
+Treat a missing or mismatched record as insufficient. Assume distinct
+competent reviewers, authentic inputs, a fixed clock and no change
+during the decision. Hold all other requirements satisfied for the
+positive example.
+
+Use this tiny consumer to challenge the proposed rule. The two
+arguments stand for different record types. It tests the prerequisite
+for review and grants no operational permission.
+
+```python
+from itertools import product
+
+candidate = ("retry-policy-v2", "local case", 7)
+old = ("retry-policy-v1", "local case", 7)
+records = [None, old, candidate]
+
+def ready(qualification, authority):
+    return qualification == candidate and authority == candidate
+
+pairs = list(product(records, repeat=2))
+assert [p for p in pairs if ready(*p)] == [(candidate, candidate)]
+assert not ready(candidate, None)
+assert not ready(old, candidate)
+assert not ready(candidate, ("retry-policy-v2", "all cases", 7))
+assert not ready(("retry-policy-v2", "local case", 6), candidate)
+```
+
+Only one of nine pairs passes. The two extra checks vary scope and epoch. Accepting either record alone would
+allow the first refused example. A same-version check alone would miss
+a changed scope or epoch. Before commissioning Lean work, require a
+real consumer that keeps both records current through use, with a
+replay of a stale or withdrawn qualification. If the decision vanishes
+or an existing contract already enforces it, keep the target planned.
+This exercise demonstrates no learning benefit.
+
+| Other planned questions | Count | First reason to revisit |
+|---|---:|---|
+| [World state and restoration](book_outline.md#L3657-L3658) | 2 | A simulator supplies two distinct model states for one external state and a persistent consequence after reversal. |
+| [Method qualification](book_outline.md#L3825-L3826) | 2 | A review route can vary qualification, assurance and authority separately and try sole self-review. |
+| [Work surfaces](book_outline.md#L4560-L4562) | 3 | A real handoff exposes the before and after records, an unchanged state after refusal and a misleading summary. |
+| [Learning topology](book_outline.md#L5973-L5974) | 2 | A compiler has a stated preservation obligation, or a staged model can justify the required information assumptions. Treat these as separate decisions. |
+| [Placement and evidence](book_outline.md#L8216-L8217), [compiler and descendants](book_outline.md#L8219-L8220) | 4 | A placement comparison distinguishes equal outcomes, a policy orders commitments, or an actual compiler or descendant inventory can test its respective obligation. |
 
 ## Summary
 

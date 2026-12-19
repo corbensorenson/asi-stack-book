@@ -305,7 +305,7 @@ def validate_surfaces(errors: list[str]) -> None:
                 errors.append(f"{rel(path)} missing required phrase {phrase!r}.")
 
 
-def write_result(valid: dict[str, Any], stats: dict[str, Any], controls: list[dict[str, Any]]) -> None:
+def expected_result(valid: dict[str, Any], stats: dict[str, Any], controls: list[dict[str, Any]]) -> str:
     result = {
         "schema_version": "asi_stack.theseus_module_definition_of_done_import_result.v0",
         "result_id": IMPORT_ID,
@@ -345,10 +345,10 @@ def write_result(valid: dict[str, Any], stats: dict[str, Any], controls: list[di
         "verification_result": "pass",
         "non_claims": valid["non_claims"],
     }
-    RESULT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return json.dumps(result, indent=2, sort_keys=True) + "\n"
 
 
-def write_doc(valid: dict[str, Any], controls: list[dict[str, Any]]) -> None:
+def expected_doc(valid: dict[str, Any], controls: list[dict[str, Any]]) -> str:
     summary = valid["summary"]
     lines = [
         "# Theseus Module Definition Of Done Import",
@@ -396,7 +396,7 @@ def write_doc(valid: dict[str, Any], controls: list[dict[str, Any]]) -> None:
     for item in valid["non_claims"]:
         lines.append(f"- {item}")
     lines.append("")
-    DOC.write_text("\n".join(lines), encoding="utf-8")
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -410,8 +410,11 @@ def main() -> None:
     errors.extend(control_errors)
     stats["expected_invalid_controls"] = len(controls)
     validate_transition(errors)
-    write_result(valid, stats, controls)
-    write_doc(valid, controls)
+    # Compare the retained July files even when the fixture fails a check.
+    for path, expected in ((RESULT, expected_result(valid, stats, controls)),
+                           (DOC, expected_doc(valid, controls))):
+        if not path.is_file() or path.read_bytes() != expected.encode("utf-8"):
+            errors.append(f"{rel(path)} differs from the replay. Inspect the historical import and its inputs.")
     validate_lean(errors)
     validate_surfaces(errors)
     if errors:

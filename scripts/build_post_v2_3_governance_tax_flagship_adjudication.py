@@ -136,7 +136,12 @@ def main() -> None:
     expected, transition, md = build()
     if args.write:
         ADJ.write_text(json.dumps(expected, indent=2) + "\n"); TRANSITION.parent.mkdir(parents=True, exist_ok=True); TRANSITION.write_text(json.dumps(transition, indent=2) + "\n"); DOC.write_text(md)
-    if not ADJ.exists() or not TRANSITION.exists() or not DOC.exists(): raise SystemExit("adjudication surfaces missing; run --write")
+    if not ADJ.exists() or not TRANSITION.exists() or not DOC.exists():
+        raise SystemExit(
+            f"Adjudication surfaces missing. Check {ADJ}, {DOC}, {TRANSITION}. "
+            "Compare the retained revision and restore the original bytes. "
+            "See docs/repository_map.md#historical-tools."
+        )
     actual = json.loads(ADJ.read_text()); errors = validate(actual, expected)
     if json.loads(TRANSITION.read_text()) != transition: errors.append("no-change transition drifted")
     if DOC.read_text() != md: errors.append("results report drifted")

@@ -7,13 +7,15 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import tempfile
 import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+
+from book_rehearsal import budget, workspace
+from reader_page_audit import run, verify_report
 from pypdf import PdfReader
 
 
@@ -23,13 +25,6 @@ MANIFEST = ROOT / "editions/reader_manuscript/v2_0/manifest.json"
 REPORT = ROOT / "editions/reader_manuscript/v2_0/pdf_structural_and_page_inspection.json"
 REVIEW_DIR = ROOT / "build/post_v2_3_pdf_review"
 LIVE_MARKERS = ("Chapter status", "Drafting guardrail", "Codex test plan", "Source crosswalk", "Formalization hooks")
-
-
-def run(command: list[str]) -> str:
-    result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if result.returncode:
-        raise SystemExit(f"command failed ({result.returncode}): {' '.join(command)}\n{result.stderr[-2000:]}")
-    return result.stdout
 
 
 def sha256(path: Path) -> str:
@@ -93,8 +88,8 @@ def pdf_object_metrics(pdf: Path) -> dict:
     }
 
 
-def font_metrics(pdf: Path) -> dict:
-    lines = run(["pdffonts", str(pdf)]).splitlines()[2:]
+def font_metrics(pdf: Path, work: Path) -> dict:
+    lines = run(work, ["pdffonts", str(pdf)]).splitlines()[2:]
     rows = [re.split(r"\s+", line.strip()) for line in lines if line.strip()]
     return {
         "font_rows": len(rows),
@@ -127,16 +122,12 @@ def page_number(path: Path) -> int:
     return int(re.search(r"-(\d+)\.png$", path.name).group(1))
 
 
-def raster_metrics(pdf: Path, review_dir: Path) -> tuple[list[dict], list[str]]:
-    pages_dir = review_dir / "pages"
-    contacts_dir = review_dir / "contact_sheets"
-    import shutil
-    for generated_dir in (pages_dir, contacts_dir):
-        if generated_dir.exists():
-            shutil.rmtree(generated_dir)
+def raster_metrics(pdf: Path, work: Path) -> tuple[list[dict], list[str]]:
+    pages_dir = work / "pages"
+    contacts_dir = work / "contact_sheets"
     pages_dir.mkdir(parents=True)
     contacts_dir.mkdir(parents=True)
-    run(["pdftoppm", "-png", "-r", "72", str(pdf), str(pages_dir / "page")])
+    run(work, ["pdftoppm", "-png", "-r", "72", str(pdf), str(pages_dir / "page")])
     paths = sorted(pages_dir.glob("page-*.png"), key=page_number)
     rows: list[dict] = []
     thumbs: list[tuple[int, Image.Image]] = []
@@ -182,22 +173,28 @@ def raster_metrics(pdf: Path, review_dir: Path) -> tuple[list[dict], list[str]]:
             sheet.paste(thumb, (x, y + 15))
             draw.text((x, y), f"p. {number}", fill="black")
         out = contacts_dir / f"contact-{sheet_index // 20 + 1:03d}.png"
+        budget(work)
         sheet.save(out, optimize=True)
-        contact_paths.append(str(out.relative_to(ROOT)))
+        contact_paths.append(str((REVIEW_DIR / "contact_sheets" / out.name).relative_to(ROOT)))
     return rows, contact_paths
 
 
 def observe(pdf: Path) -> dict:
+    with workspace(ROOT) as work:
+        return inspect_pages(pdf, work)
+
+
+def inspect_pages(pdf: Path, work: Path) -> dict:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     errors: list[str] = []
     objects = pdf_object_metrics(pdf)
-    fonts = font_metrics(pdf)
-    with tempfile.TemporaryDirectory(prefix="asi-v2-pdf-audit-") as temp:
+    fonts = font_metrics(pdf, work)
+    with tempfile.TemporaryDirectory(dir=work, prefix="layout-") as temp:
         temp_dir = Path(temp)
         layout_path = temp_dir / "layout.txt"
         bbox_path = temp_dir / "bbox.html"
-        run(["pdftotext", "-layout", str(pdf), str(layout_path)])
-        run(["pdftotext", "-bbox", str(pdf), str(bbox_path)])
+        run(work, ["pdftotext", "-layout", str(pdf), str(layout_path)])
+        run(work, ["pdftotext", "-bbox", str(pdf), str(bbox_path)])
         text = layout_path.read_text(encoding="utf-8", errors="replace")
         bbox_rows, out_of_bounds = bbox_metrics(bbox_path)
     pages = text.split("\f")
@@ -216,7 +213,7 @@ def observe(pdf: Path) -> dict:
         else:
             offsets.append(offset)
             cursor = offset + len(title)
-    raster_rows, contact_sheets = raster_metrics(pdf, REVIEW_DIR)
+    raster_rows, contact_sheets = raster_metrics(pdf, work)
     if objects["metadata_title"] != "The ASI Stack" or objects["metadata_author"] != "Corben Sorenson":
         errors.append("PDF title or author metadata drift")
     if objects["encrypted"] or objects["page_sizes_points"] != [[612.0, 792.0]]:
@@ -295,18 +292,15 @@ def observe(pdf: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF)
-    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--write", action="store_true", help="verify the frozen report without replacing it")
     args = parser.parse_args()
     pdf = args.pdf if args.pdf.is_absolute() else ROOT / args.pdf
     if not pdf.is_file():
         raise SystemExit(f"missing PDF: {pdf}")
     observed = observe(pdf)
+    verify_report(REPORT, observed)
     if args.write:
-        REPORT.write_text(json.dumps(observed, indent=2) + "\n", encoding="utf-8")
-    elif not REPORT.is_file() or json.loads(REPORT.read_text()) != observed:
-        raise SystemExit("PDF inspection report is missing or stale; run with --write")
-    if observed["errors"]:
-        raise SystemExit("PDF inspection failed:\n - " + "\n - ".join(observed["errors"]))
+        print("The saved inspection already matches. No historical files were changed.")
     print(
         f"PDF automated inspection passed: {observed['pdf_objects']['pages']} pages, "
         f"{observed['bbox']['word_boxes_checked']} word boxes, "

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, subprocess, sys
+import argparse, hashlib, json, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+from run_validation_registry import replay_receipts
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/'lean/AsiStackProofs/SelfImprovementRefinement.lean'
@@ -42,10 +43,6 @@ def route(stage:str,kind:str,p:dict[str,Any],last:int=0,version:int=1)->str:
   elif p[f] is False:return answer
  return {'draft':'accept_scope','scoped':'accept_proposal_binding','proposalBound':'accept_implementation_review','implementationReviewed':'accept_state_binding','evaluated':'accept_evaluation','adjudicated':'accept_adjudication','replacementBound':'accept_outcome_reconciliation','outcomeReconciled':'accept_readmission'}[stage]
 
-def run(command:str)->dict[str,Any]:
- p=subprocess.run(command.split(),cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {'command':command,'exit_code':0,'output_sha256':hashlib.sha256(p.stdout.encode()).hexdigest()}
 
 def count_fixtures(folder:str)->tuple[int,int]:
  files=list((ROOT/folder).glob('*.json'));return sum(x.name.startswith('valid_') for x in files),sum(x.name.startswith('invalid_') for x in files)
@@ -89,17 +86,17 @@ def build()->dict[str,Any]:
   if f:p[f]=v
   mutations.append({'mutation_id':mid,'rejected':route(stage,kind,p) not in ACCEPTED})
  commands=['python3 scripts/validate_self_improvement_boundaries.py','python3 scripts/validate_readiness_residual_gates.py','python3 scripts/validate_capability_replacement.py','python3 scripts/validate_capability_replacement_trace_probe.py','python3 scripts/validate_intent_governed_replacement_bridge.py','python3 scripts/validate_post_v2_update_causality.py','python3 scripts/validate_open_ended_improvement_refinement.py']
- return {'schema_version':'asi_stack.self_improvement_refinement.v1','result_id':'self-improvement-refinement-2026-07-16-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest()},'inherited_results':inherited(),'reachable_stage_count':8,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'command_receipts':[run(x) for x in commands],'witness':{'terminal_stage':'scoped','protocol_version':2,'receipt_count':8,'replacement_handoff_count':1,'outcome_reconciliation_count':1,'readmission_count':1,'support_assignment_count':0,'external_effect_count':0},'support_state_effect':'none','non_claims':['no adaptive proposal generator, live self-modification, or production replacement executed','all legitimacy, evaluation, monitoring, state, effect, rollback, compensation, and invalidation records remain trusted authored inputs','no evaluator or monitor competence, useful improvement, safety, recovery, transfer, deployment, SOTA, AGI, or ASI result','no support transition, release authority, or external effect']}
+ return {'schema_version':'asi_stack.self_improvement_refinement.v1','result_id':'self-improvement-refinement-2026-07-16-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest()},'inherited_results':inherited(),'reachable_stage_count':8,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'command_receipts':replay_receipts(__file__,commands),'witness':{'terminal_stage':'scoped','protocol_version':2,'receipt_count':8,'replacement_handoff_count':1,'outcome_reconciliation_count':1,'readmission_count':1,'support_assignment_count':0,'external_effect_count':0},'support_state_effect':'none','non_claims':['no adaptive proposal generator, live self-modification, or production replacement executed','all legitimacy, evaluation, monitoring, state, effect, rollback, compensation, and invalidation records remain trusted authored inputs','no evaluator or monitor competence, useful improvement, safety, recovery, transfer, deployment, SOTA, AGI, or ASI result','no support transition, release authority, or external effect']}
 
 def main()->None:
- a=argparse.ArgumentParser();a.add_argument('--write',action='store_true');args=a.parse_args();result=build();errors=[]
+ a=argparse.ArgumentParser();a.add_argument('--write',action='store_true',help='Legacy verification only. Preserve the July result.');args=a.parse_args();result=build();errors=[]
  if result['route_case_count']!=118:errors.append('route count drifted')
  if result['mutation_count']!=129 or result['mutation_rejection_count']!=129:errors.append('mutation contract drifted')
  for x in ('inductive Stage','def routeFor','self_improvement_full_lifecycle_witness'):
   if x not in LEAN.read_text():errors.append('Lean model missing '+x)
  jsonschema.validate(result,json.loads(SCHEMA.read_text()));serialized=json.dumps(result,indent=2)+'\n'
- if args.write:RESULT.parent.mkdir(parents=True,exist_ok=True);RESULT.write_text(serialized)
- elif not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f'{RESULT.relative_to(ROOT)} is stale; run {COMMAND} --write')
+ if args.write:print("Verification only. The retained July result will not be replaced.",file=sys.stderr)
+ if not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f"Review the missing or changed July result at {RESULT.relative_to(ROOT)}")
  if errors:print('Self-improvement refinement failed:\n - '+'\n - '.join(errors));sys.exit(1)
  print('Self-improvement refinement passed: 7 inherited suites, 8 stages, 118 routes, 129/129 mutations rejected, support effect none.')
 if __name__=='__main__':main()

@@ -4,7 +4,7 @@ chapter_id: "open-weight-release-and-post-release-control"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "ext_international_ai_safety_report_2026"
   - "ext_openai_worst_case_open_weight_risks_2025"
@@ -16,6 +16,10 @@ open_evidence_gaps:
   - "No license, signature, policy, or post-release coordination mechanism is represented as remote revocation of unrestricted copies."
   - "The chapter does not decide that open-weight or closed-weight release is categorically preferable."
 ---
+
+**Can the publisher promise that nobody has the old version?** A recipient has kept a harmless sample. The publisher withdraws the release and updates its own repository. Write the correction in two sentences.
+
+“We withdrew the sample from our distribution channel. We have yet to establish what happened to copies that recipients kept.” The [release example](#worked-release-boundary-one-public-copy-defeats-universal-recall) shows why each sentence needs a different source.
 
 ## Chapter status
 
@@ -43,31 +47,11 @@ can later be recalled.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The official-channel baseline calls withdrawal revocation. The post-release model distinguishes control of official distribution from unseen public copies.
+**Concrete lens.** Ask what you could check yourself by returning to the original download page a day later.
 
-Weight custody asks who may access a model while the owner controls the
-artifact. Open-weight release asks what happens when that control is
-deliberately surrendered. The decisions are adjacent but not equivalent.
+The changed page can confirm the withdrawal at that address on the day you checked it. A recipient might still be using the earlier file, might have replaced it or might already have passed it to someone else. All three histories fit the same observation on the page.
 
-Before release, an operator can deny access, patch a service, monitor requests,
-rate-limit use, or shut down an endpoint. After unrestricted publication,
-third parties can copy, fine-tune, merge, quantize, rehost, and redistribute
-the weights. Some may remove safeguards. The publisher can issue better
-weights and warnings, but cannot assume every copy will update.
-
-An irreversible-release case compares the candidate and adversarial
-derivatives with no release, hosted inference, research access, delayed
-publication, and capability-reduced artifacts. Benefits,
-malicious fine-tuning, proliferation, downstream observability, response
-capacity, and foregone uses remain visible together.
-
-Some controls survive publication: signed official lineage, safer variants,
-incident channels, public warnings, patches, platform cooperation, and lawful
-action within a real jurisdiction. Service-side prompts, central rate limits,
-universal telemetry, and unilateral revocation of copied bytes do not. No
-release record, license, model card, signature, or future policy can promise
-universal recall of usable weights already transferred to independent
-holders.
+For a specific recipient, ask which version remains and what evidence supports the reply. Record the date and scope of that check separately from the publisher's change. An unknown recipient stays outside the reach of that evidence even after every known recipient responds.
 :::
 
 ## Problem
@@ -119,6 +103,23 @@ that a stronger unknown method does not exist.
 
 ### Documentation is not mitigation
 
+Who can reverse yesterday’s decision? The [international
+report](https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026_1.pdf#page=132) pairs the research value of open access with
+the loss of recall. Taking a download page offline changes
+tomorrow’s access. It tells us little about yesterday’s copies.
+The [Singapore priorities](https://aisafetypriorities.org/files/Singapore_Consensus_2026.pdf#page=11) ask who bears consequences
+across borders. Include researchers who would lose access
+as well as people outside the distributor’s field of view.
+
+Compare four kinds of record. [RAND](https://www.rand.org/content/dam/rand/pubs/research_reports/RRA2800/RRA2849-1/RAND_RRA2849-1.pdf#page=3) asks about
+retaining control. [Yang and colleagues](https://arxiv.org/abs/2506.19874v2) define
+specific properties. [Anthropic](https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf#page=3) distinguishes a
+roadmap goal from a firm undertaking. [Wallace and
+colleagues](https://openai.com/index/estimating-worst-case-frontier-risks-of-open-weight-llms/) describe evidence used in their own release
+decision. Which one tells us what happened to recipients
+after that decision? For that question, seek a follow-up
+that includes people the provider never observed.
+
 A model card can make limitations legible. Signatures and hashes can identify
 official bytes. Provenance can help distinguish derivatives. None prevents an
 unofficial deployment from operating. Documentation is a decision and
@@ -157,6 +158,13 @@ known recipients, with unobserved recipients reported separately.
 
 ## Mechanism
 
+**11:00 · Who can still run the copy?** A mirror reports an earlier
+unauthorized upload of the [withdrawn T1 bundle](ai-supply-chain-integrity-and-lifecycle-provenance.qmd). Remove the
+listing, publish affected hashes and offer the repaired version. At noon
+the [lab grant](model-weight-custody-and-hardware-roots-of-trust.qmd) expires. Try loading an offline copy in thought.
+Which step contacts the registry? With no such step, count known copies,
+confirmed updates and unknown redistribution separately.
+
 ### Access is a ladder, not a binary
 
 | Tier | Typical control retained | Typical residual |
@@ -177,7 +185,10 @@ dominate.
 ### The irreversible-release case
 
 ```{mermaid}
+%%| fig-cap: "Illustrative release decision. A publisher can replace the download on its own page while a researcher continues to use yesterday’s copy."
 flowchart TD
+  accTitle: What remains after an open release
+  accDescr: Compare the exact candidate and plausible variants with what people can already obtain. Independent review may narrow or decline release. After publication, reports about derivatives and corrections inform the next comparison. Copies beyond the publisher’s reach remain in that assessment.
   A["Exact candidate bytes, code, data disclosures, and license"] --> B["Current accessible-frontier baseline"]
   B --> C["Default, safety-removed, fine-tuned, merged, and scaffolded variants"]
   C --> D["Benefit, marginal-risk, cumulative-risk, and distribution analysis"]
@@ -205,7 +216,10 @@ post-training disclosures, known dependencies, and build instructions. A
 quantized or merged derivative is a different object even when it uses the
 same name.
 
-A progressive-precision release is a package rather than a checkpoint. Its
+Sorenson treats [compression as a program change](../papers/precision_contract.html#compression-is-a-program-transformation). A different
+decoder can alter the output while the advertised model name stays the
+same. Check which tests need to be repeated under the proposed
+[expiry rules](../papers/precision_contract.html#contract-versioning-and-expiry). For this chapter, the release includes a package. Its
 scope includes the base shards, scales and zero points, codebooks, sparse
 indices, residual planes, adapters, decoder, kernels, router, calibration
 artifacts, certificates, caches, and any reference fallback. Publishing only
@@ -584,40 +598,29 @@ support ceiling remain independently reviewable.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Open-Weight Release and Post-Release Control's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `precision_contract` | Metadata-first comparator: [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Corben-authored July 2026 theoretical and systems paper replacing universal per-weight precision questions with a contract-relative functional rate-distortion problem over complete executable descriptions. It proposes representation canonicalization, protected-behavior contracts, precision fields, progressive base/residual encoding, dynamic routing, full physical and assurance-cost accounting, a Functional Precision Compiler, and scoped precision certificates. Existing chapters are upgraded first; no universal bit bound, implemented compiler, preserved-behavior result, efficiency result, certificate validity, support promotion, SOTA, AGI, or ASI claim is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `precision_contract` | **Author manuscript** · [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Treats a quantized derivative as a transformed program whose earlier evaluation may need renewal after a change. | The proposal supplies no evidence about control of distributed copies or consequences of release. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Open-weight release is not simply weak custody. It is a distinct, usually
-irreversible transition that replaces direct control with evidence,
-coordination, norms, safer alternatives, and societal response. This release layer
-preserves both sides of that trade: open weights can distribute real benefits,
-and post-release governance must never pretend it can recall every copy.
+A publisher takes down a file and posts a correction.
+A reader opens a copy saved the week before.
+That [single reader](#worked-release-boundary-one-public-copy-defeats-universal-recall) is enough to disprove a claim that the publisher recalled every copy.
+The same example gives no basis for estimating how many other people still have the file.
 
-The practical decision is therefore artifact- and date-specific. A release
-record must say what was published, which adaptations were competently tested,
-who gains and bears risk, what alternatives were compared, which safeguards
-remain technically enforceable, how downstream evidence will be collected,
-and who owns incidents after direct control ends. Missing answers remain
-residuals; openness, a license, or a model card cannot supply them by
-assertion. The decision must also retain rejected access forms, distributional
-effects, cumulative ecosystem risk, and the controls that cease to exist after
-the bytes leave custody.
+Write the withdrawal notice around actions the publisher can document.
+Identify the affected version, say when official distribution stopped and point readers to the correction.
+If recipients confirm that they replaced a copy, report how many replied and how many the publisher could reach.
+Keep people outside that list visible as an unknown population.
+
+A future researcher may need to reproduce a result obtained with the earlier version.
+Preserve its identity and the reason for withdrawal even when the file itself is unavailable.
 
 ## Handoff
 
-**AI Supply-Chain Integrity and Lifecycle Provenance** follows. It receives the
-official artifact identity, signed lineage, dependency record, derivative
-policy, and known residuals. It does not receive fictitious authority over
-unregistered or independently modified copies. The handoff must preserve the
-release form, license or use terms, fine-tuning and proliferation model,
-irreversibility estimate, safeguard evidence, observed descendants,
-post-release incidents, response obligations, expiry, and residual owner.
-Lineage completeness proves neither compliance by recipients nor safety,
-control, faithful derivatives, effective monitoring, or authority to suppress
-independently held artifacts.
+A researcher finds the withdrawn version in a project’s history.
+Did it contribute to the result under review, or was it simply available at the time? [AI Supply-Chain Integrity and Lifecycle Provenance](ai-supply-chain-integrity-and-lifecycle-provenance.qmd) follows a particular version through the projects that used it and distinguishes receipt of a notice from a change in practice.

@@ -5,8 +5,8 @@
 | Source ID | `ext_llm_in_flash_2024` |
 | Source title | LLM in a Flash: Efficient Large Language Model Inference with Limited Memory |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | arXiv:2312.11514v3 / ACL 2024, https://arxiv.org/abs/2312.11514 |
-| Ingestion basis | Public arXiv abstract and metadata inspected; full paper and implementation not reproduced locally. |
+| Source version / URL | arXiv:2312.11514v3 / ACL 2024, https://arxiv.org/abs/2312.11514v3 |
+| Ingestion basis | July metadata and abstract review, followed by selected primary-paper passages on 2026-12-11. No local inference run. |
 
 ## Thesis
 
@@ -25,11 +25,22 @@ chunks instead of naively loading parameter fragments.
 
 ## Evidence
 
-- The source reports model-size and speed improvements against its naive loading
-  baselines in CPU and GPU settings.
-- These remain paper-reported results and include sparsity-aware mechanisms.
-- No flash-layout, sparse-loading, accuracy, latency, or energy result was
-  reproduced here.
+On the 16-bit OPT 6.7B M1 Max comparison, bundling is the last
+change in [Table 2, p. 7](https://arxiv.org/pdf/2312.11514v3#page=7).
+The I/O entry goes from 164 to 87 ms. The much larger reduction
+from 2,196 ms includes changes to residency and selection. Section
+4.1 gives ideal I/O figures for the baselines. The authors used a
+subset of C4, a prompt of 128 tokens and a continuation of 256.
+They disabled OS caching and used parallel reads.
+
+For a question about total time, compare like backends in
+[Table 3, p. 8](https://arxiv.org/pdf/2312.11514v3#page=8).
+The Metal M1 OPT rows total 2,389 and 565 ms. The 2,104 ms
+reduction in I/O is partly offset by 280 ms of added memory and
+compute time. The table omits a matched total for a half-resident
+baseline. Recomputing the totals gives no confidence interval or
+evidence about power, permission to move weights, or equivalence
+to dense execution.
 
 ## Failure Modes
 

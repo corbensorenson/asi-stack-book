@@ -4,7 +4,7 @@ chapter_id: "living-book-methodology"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 semantically audited manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-14"
 primary_sources:
   - "benchmaxxing"
   - "viea"
@@ -31,6 +31,10 @@ open_evidence_gaps:
   - "BugBrain is used only as cautionary implementation-lineage context; no build, emulation, flash, bridge, hardware, AGI, or consciousness claim is promoted."
   - "No support-state promotion, manuscript-quality result, rendered-site quality result, reader/audio artifact, MoECOT runtime artifact, benchmark result, autonomous loop-closure implementation, or raw source publication is implied by this drafting pass."
 ---
+
+**Which citations break when a chapter moves?** Insert a new chapter between positions 20 and 21. Predict what happens to a reference to “chapter 21” and to a link that names the original file and section.
+
+In the [insertion exercise](#worked-structural-edit-insert-a-chapter-without-renaming-its-neighbors), the former chapter 21 becomes chapter 22. A link using its stable filename and unchanged section address still reaches the original argument.
 
 ## Chapter status
 
@@ -63,13 +67,11 @@ This chapter is also the reflexive application of the governed-cognition pattern
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The filename-order baseline renumbers neighbors and breaks derivatives. The manifest compiler derives order while preserving stable identities.
+**Concrete lens.** Take a reader's saved citation and follow it before the insertion, after the insertion and after undoing the change.
 
-The prototype roadmap explains how the system should be built over time. The manuscript itself needs the same discipline so it can keep changing without losing its evidence controls. The manuscript is part of the architecture, not a static brochure about it. If the architecture is living, its written form must also have controlled change, reviewable lineage, and a visible boundary between aspiration and evidence.
+At each stop, read the claim and check whether the citation still supports the original sentence. A page can open successfully and still lead to the wrong topic. Include the table of contents and the link from the shorter Reader edition in the same check.
 
-Trust comes through process. The manuscript should remain readable, but it also has to show how parts move, how sources enter, how claims change state, how proofs and tests are recorded, and how reader editions are derived without becoming a separate truth. That makes the manuscript a demonstration of the governance discipline it argues for.
-
-The same machinery that helps AI agents maintain the work should help humans see what changed and why. A living book is credible when its revisions leave receipts: source routes, changelog entries, validation reports, non-claims, and open residuals that make improvement auditable rather than mysterious. Receipts make revision trustworthy because later edits can find their debt.
+Compare the manifest, which records the order and the filenames, with a plain list that also gives chapters stable names. Count incorrect destinations and the files that had to change. Then try changing the title of a section that the original citation points to. Keeping the filename stable cannot rescue a link to a section whose address has disappeared.
 :::
 
 ## Problem
@@ -131,7 +133,7 @@ Appendix C now records sixteen passage-reviewed mappings for this claim: seven l
 ## Draft Key Figure: Living Book Release Pipeline
 
 ::: {.asi-key-figure}
-![Draft living book release pipeline.](../assets/diagrams/living-book-release-pipeline.svg){#fig-living-book-release-pipeline fig-alt="Draft living book release pipeline figure showing live book source, validation gates, reader derivatives, evidence records, format artifacts, and release records while keeping their authority boundaries separate."}
+![Proposed publication sequence. A successful build can produce a PDF while review of that exact file remains open. Check the release record before citing the edition as approved.](../assets/diagrams/living-book-release-pipeline.svg){#fig-living-book-release-pipeline fig-alt="Which records distinguish a rendered edition from an approved release"}
 :::
 
 **How to read the living-book release figure:** Read the live book source as the canonical research artifact and the reader manuscript, format outputs, proof records, evidence records, and release records as related but not equal authority. Validation can show that scaffolds, schemas, proofs, render checks, and site checks passed; it cannot approve prose quality or prove chapter claims. A target format is not an artifact, and a rendered artifact is not approved until its exact output, review state, release record, residuals, and non-claims are named. The figure is a draft reader aid, not EPUB, PDF, DOCX, audio, release-artifact approval, manuscript-quality evidence, or support-state promotion.
@@ -273,22 +275,25 @@ proof audit and natural flagship outcome required by their claims.
 ## Operating loop
 
 ```{mermaid}
+%%| fig-cap: "Proposed editorial cycle. A successful web build leaves an audio edition unconfirmed until someone produces and checks that artifact."
 flowchart LR
+  accTitle: How an idea reaches a maintained edition
+  accDescr: Trace a source from intake through drafting, claim review and validation. Failed checks return to drafting. A successful build still needs a release decision. When release is deferred, keep it in the queue. After release, check each edition separately. Dotted links mark limits on support, results and availability.
   Source["New source or idea"] --> Triage["Triage into inventory and outline"]
   Triage --> Notes["Source note or author-intent record"]
   Notes --> Draft["Chapter revision"]
   Draft --> Claims["Claim/evidence matrix update"]
   Claims --> Proofs["Proof, schema, or test update"]
-  Proofs --> Validate["Validation and render"]
-  Validate --> Release["Commit, changelog, public live site"]
-  Release --> Editions["Reader/audio derivatives when tagged"]
+  Proofs --> Validate{"Validation and render pass?"}
+  Validate -- "yes" --> Decision{"Publisher approves this version?"}
+  Decision -- "yes" --> Release["Publish approved version"] --> Editions["Check each requested edition"]
   Editions --> Residuals["Residuals, companion notes, and next queue"]
   Residuals --> Triage
-
+  Decision -- "no" --> Residuals
   Notes -. "no note, no source-derived support" .-> Claims
   Proofs -. "no run, no result" .-> Claims
   Editions -. "target format is not an artifact" .-> Residuals
-  Validate -. "failure blocks release" .-> Draft
+  Validate -- "no" --> Draft
 ```
 
 **What the living book ratchet shows:** The living-book loop treats sources, notes, drafts, claims, proofs, validation, release, editions, and residuals as one publication ratchet. Dashed edges mark non-claim boundaries: no note means no source-derived support, no run means no result, and a target format is not itself an artifact.
@@ -299,11 +304,30 @@ When an AI agent writes from the outline, the outline should behave like a build
 
 ## Interfaces
 
-The transaction joins twelve interfaces while leaving authority distinct: (1) human intent, editorial judgment, rights, accessibility, and publication approval; (2) source inventory, notes, passage reviews, caches, connectors, projects, and source appendices; (3) manifest, outline, chapters, figures, appendices, glossary, citations, and changelog; (4) claim registry, reviews, Appendix C, transitions, contrary evidence, residuals, and non-claims; (5) proof manifest, Lean, proof reviews, Appendix E, schemas, fixtures, validators, benchmarks, and results; (6) Git commits, diffs, tags, archives, releases, citations, checksums, and reproducibility; (7) Quarto, HTML, Human view, browser checks, navigation, search, figures, styles, and deployment; (8) reader, DOCX, EPUB, PDF, companion, article, image, and audio derivatives; (9) validation registry, CI, supply-chain pins, rights, accessibility, deployment attestation, and public-truth gates; (10) roadmaps, status, goals, work contracts, stewardship, terminals, and successor handoffs; (11) external publication, governance, evaluation, and contamination comparators; and (12) readers, researchers, AI agents, builders, reviewers, citers, mirrors, archives, downstream repositories, and future editions.
+Suppose the saved citation still opens after a chapter moves. It now lands on a sentence claiming that a test passed. The old sentence said only that the team had designed the test. Who can fix the link, and who can vouch for the stronger sentence? Follow the correction across twelve interfaces.
+
+1. **Who can approve the change?** Ask the editor to confirm the intended meaning, rights, accessibility and permission to publish.
+2. **What did the source say?** Follow the inventory and source appendix to the reviewed passage. A connector, project cache or note can help locate it.
+3. **Where is the sentence maintained?** Use the manifest and outline to find the chapter. Check its figure, glossary entry, appendix, citation and changelog together.
+4. **Did the claim change?** Compare the registry and Appendix C. Send any stronger wording through review with contrary evidence, remaining doubts and explicit exclusions.
+5. **Was the test run?** Look for the benchmark and result. Check what the schema, fixture or validator covers and which Lean statement the proof manifest, review and Appendix E actually address.
+6. **Which copy did the reader cite?** Match the Git diff, commit and tag to the release, archived bytes and checksum so someone else can repeat the check.
+7. **Where does the link land?** Inspect Quarto HTML and Human view in a browser. Try navigation and search, read the figure and check the deployed page separately.
+8. **Which adaptations inherited the error?** Inspect the Reader, DOCX, EPUB, PDF, companion, article, image and audio versions that exist.
+9. **Which checks ran?** Read the validation registry and CI results for pinned inputs, rights, accessibility and evidence of what went live.
+10. **Who follows up?** Put unfinished work in the current roadmap and status record. Carry it through the work contract and final handoff to the next steward.
+11. **What could challenge the process?** Compare external publication and governance practices. Ask whether prior exposure to the test compromised the evaluation.
+12. **Who relied on the old wording?** Trace citations and reuse by readers, researchers, agents, builders and reviewers through mirrors, archives, downstream repositories and later editions.
 
 ## Invariants
 
-The eighteen invariants require exact transaction scope; canonical-source primacy; stable identities; zero fabricated source, proof, test, render, review, or publication claims; lane separation; complete material-claim records; accepted evidence transitions only; explicit proof scope and consumers; generated-projection synchronization; typed derivative boundaries; distinct generation, review, approval, deployment, observation, archive, and publication states; retained negative and unpublished outcomes; correction propagation; commit-bound release identity; visible living versus immutable versus local truth; joint quality, failure, burden, and cost; exactly one active successor roadmap; and a strict boundary around what green validation or polished prose can prove. Release lineage remains immutable even when the living source, public site, derivatives, or current claims later change.
+Apply the eighteen invariants at three points in the correction.
+
+- **Before editing**, bound the transaction, change the canonical source and keep identities stable. Separate the kinds of work. Record each material claim, accept only reviewed evidence changes and name the scope and users of each proof. Never invent a source, proof, test, render, review or publication.
+- **Before distribution**, synchronize generated copies and identify each derivative's limits. Track generation, review, approval, deployment, observation, archiving and publication separately. Keep negative and unpublished outcomes and propagate corrections to affected copies.
+- **When handing over**, bind a release to its commit and distinguish the living text, immutable archive and local draft. Report quality, failures, burden and cost together. Keep one active successor roadmap. A passing check or polished sentence cannot supply missing evidence.
+
+Preserve the original release even if the site changes. In this example, restore the wording about test design until a result supports more. A working link to an unsupported sentence would leave the reader worse off.
 
 ## Failure modes
 
@@ -319,11 +343,11 @@ These artifacts establish repository, record, build, render, derivative, and rel
 
 ## Mature Research Target
 
-The mature argument-exit campaign must follow a prospectively frozen stream of natural substantive updates: new sources, conflicts, promotion and refutation, proof retirement, schema changes, figures, accessibility fixes, corrections, rollbacks, releases, reader derivatives, and successor handoffs performed by multiple independent human and AI maintainers. It must compare the Evidence-Preserving Publication Transaction with matched static manuscript, wiki, ordinary Git repository, literate-programming, executable-book, docs-as-code, and strongest conventional scholarly publishing workflows under equal content, tooling, time, and review opportunity.
+A citation is corrected in the chapter. A reader following the old link still gets the withdrawn claim. Who notices, who fixes the other copy and how long does that take? Freeze a stream of real changes before the study begins. Include sources, conflicts, promotion and refutation, proof retirement, schema changes, figures, accessibility work, corrections, rollbacks, releases, reader copies and handoffs. Multiple independent human and AI maintainers should compare the Evidence-Preserving Publication Transaction with matched static manuscript, wiki, ordinary Git repository, literate programming, executable book, documentation-as-code and strongest conventional scholarly publishing workflows. Hold content, tools, time and review opportunity fixed.
 
-The campaign must inject source revocation, citation error, claim drift, proof bloat, validator weakness, rights conflict, derivative drift, release mismatch, deployment failure, errata, and handoff loss. It must jointly measure claim accuracy and calibration, source and proof traceability, error detection, correction latency, reproducibility, rollback, accessibility, reader comprehension, editorial quality, maintenance burden, reviewer time, compute, storage, hosting, opportunity cost, and total cost.
+Trace each correction from its source to a reader. Introduce a revoked source, a bad citation, drift in a claim or derivative, excessive proof overhead, a weak validator, a rights conflict, a release mismatch, a deployment failure, errata and a lost handoff. Measure error detection and correction latency alongside claim accuracy and calibration, source and proof traceability, reproducibility, rollback, accessibility, comprehension and editorial quality. Include maintenance, reviewer time, compute, storage, hosting and opportunity cost in the total cost.
 
-Independent maintainers, editors, accessibility reviewers, readers, repositories, institutions, formats, hosting systems, and domains must reproduce and transfer positive, negative, null, narrowed, blocked, and refuted outcomes. Results also retain abandoned changes, publication refusals, unresolved rights, reader disagreement, and costs displaced onto future maintainers. Until then the transaction remains a target architecture, not proof of superior scholarship, editorial quality, accessibility, reader value, governance effectiveness, external reproducibility, transfer, or SOTA publishing.
+Ask an independent maintainer to recover a refused publication and explain why it stopped. Have editors, accessibility reviewers and readers repeat the check across repositories, institutions, formats, hosts and domains. Retain disagreement, abandoned changes, unresolved rights and costs passed to later maintainers. Reproduce favorable and unfavorable outcomes, nulls, blocks, narrowed results and refutations before testing transfer. Getting the correction to every affected reader remains a design target. Current evidence covers only bounded checks. Its effect on scholarship, editorial quality, accessibility, reader value and governance still needs external reproduction and comparison with leading alternatives.
 
 ## Codex test plan
 
@@ -359,7 +383,7 @@ These Lean hooks combine retained finite-record rejection predicates with an ind
 
 ### Formal-proof audit boundary
 
-The module contains 39 declarations. Eighteen retained declarations remain finite record or reader-route consequences; 21 declarations cover dynamic numbering, reachable structural-change execution, arbitrary-run custody and gate invariants, trace composition, terminal closure, rejecting countermodels, and a thin-summary impossibility result. The independent consumer recompiles the exact surface, checks one middle insertion, all five trace splits, nine reachable states through 162 transitions, five terminal states through ninety absorbing transitions, and fifteen semantic mutations. None proves that records or sources are truthful, validators are adequate, prose is correct or readable, accessibility or editorial review succeeds, a public site is continuously available, future maintainers follow the process, or the method improves scholarship, maintenance, governance, reproduction, or transfer.
+Try inserting a chapter in the middle. Can every reader route still reach the intended owner? Of the module’s 39 declarations, 18 concern finite records or reader routes. The other 21 address dynamic numbering, reachable structural changes, custody and gate invariants across arbitrary runs, trace composition, terminal closure, rejecting countermodels and the limits of a thin summary. The independent consumer recompiles the exact surface and checks one middle insertion, all five trace splits, nine reachable states over 162 transitions, five terminal states over 90 absorbing transitions and 15 semantic mutations. A correct route could still lead to an inaccurate or inaccessible chapter. Source and record truth, validator adequacy, readable prose, successful reviews, continuous availability and future compliance require separate checks. Effects on scholarship, maintenance, governance, reproduction and transfer remain open.
 
 ## Source crosswalk
 
@@ -385,11 +409,11 @@ The crosswalk connects the book's method to the stack's method and to publicatio
 
 ### Manifest source assignment reconciliation
 
-These rows keep Living Book Methodology's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_openunlearning_2025` | Passage-reviewed comparator: OpenUnlearning: Accelerating LLM Unlearning via Unified Benchmarking of Methods and Metrics. Supports versioned unlearning methods, standardized execution interfaces, public checkpoints, diverse evaluations, and meta-evaluation of metric faithfulness. | The framework, methods, checkpoints, evaluations, and meta-evaluations were not run; standardized record shape does not establish semantic validity or erasure. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_openunlearning_2025` | **Source note only** · OpenUnlearning: Accelerating LLM Unlearning via Unified Benchmarking of Methods and Metrics. Supports versioned unlearning methods, standardized execution interfaces, public checkpoints, diverse evaluations, and meta-evaluation of metric faithfulness. | The framework, methods, checkpoints, evaluations, and meta-evaluations were not run; standardized record shape does not establish semantic validity or erasure. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Chapter evidence packet contract {#chapter-evidence-packet-contract}
@@ -461,11 +485,16 @@ not enough; the test is distinct responsibility.
 
 ## Summary
 
-Living Book Methodology defines how this project improves without losing its memory. Paired with Evidence States, it is the book's methodological contribution: a claim-aware, source-aware, proof-aware, release-aware way for a technical book to change. The method is not "keep editing until it feels better." It is: ingest sources honestly, revise chapters through stable IDs, track support states, mechanize what can be mechanized, validate the public render, and preserve the residuals.
+Insert a new entry between display positions 20 and 21 in the [structural example](#worked-structural-edit-insert-a-chapter-without-renaming-its-neighbors).
+The item that used to appear at 21 now appears at 22.
+A reader following a citation to its original file and heading can still arrive at the same passage if those identifiers remain intact.
 
-The book is part of the argument. If The ASI Stack cannot manage its own source queues, claim states, proofs, tests, reader editions, audio derivatives, and releases, then it has not earned the right to describe governed recursive improvement. This humility becomes an open research agenda and bibliography plan: what still needs to be read, built, tested, proved, or rejected.
-
-A future agent should be able to resume the book from the repository state, not from private memory. If the repo cannot explain what to load, what to change, what to validate, what to publish, and what remains blocked, the living-book layer is not yet alive enough.
+Now change the heading as well.
+Follow an earlier link from outside the manuscript and see where it lands.
+A working table of contents in the new edition gives no answer about the old link.
+Check that the destination still supports the cited proposition and leave a correction trail if the meaning changed.
+The example illustrates the scope of a numbering check.
+Maintaining a research reference also takes someone who can distinguish a new address from a new result.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -502,4 +531,6 @@ Across 75 atoms, the terminal ledger records 75 `blocked_after_full_attempt`.
 
 ## Handoff
 
-A living methodology needs a backlog that tells future work what to read, mine, test, prove, normalize, import, reproduce, defer, or reject. Open Research Agenda and Bibliography Plan provides that control surface. It keeps source families, external literature, missing artifacts, proof targets, experiment backlogs, chapter insertion rules, and non-claims visible so future additions strengthen the architecture instead of turning it back into an anthology.
+While updating that passage you find a recent paper whose abstract appears to reverse the conclusion.
+Should the text change today?
+Use [Open Research Agenda and Bibliography Plan](open-research-agenda-and-bibliography-plan.qmd) to identify the version you need, the comparison that matters and the evidence you would accept as a reason to revise the claim in the current edition.

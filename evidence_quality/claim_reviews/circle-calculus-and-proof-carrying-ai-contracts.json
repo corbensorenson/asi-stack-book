@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd",
     "structured_atoms_reviewed": 75,
-    "prose_candidates_adjudicated": 58,
+    "prose_candidates_adjudicated": 56,
     "unowned_material_claims": 0,
-    "review_note": "Reviewed the complete chapter, all five exact source mappings, both protocol records, the external rope slice and narrow non-core transition, the one-valid/four-invalid public consumer gate, the nine-contract/four-policy-receipt/five-invalid archive and no-change decision, all four proof targets, all 28 current ProofCarryingContracts theorem declarations, every manifest atom, every prose candidate, test plan, source crosswalk, summary, and handoff. The sweep keeps the theorem-, model-, artifact-, implementation-, consumer-, claim-, version-, and time-specific Proof Contract Transport Envelope as the distinct owner; records arbitrary-run custody, revocation coherence, revoked-lineage containment, and unrelated-lineage availability without converting them into deployed transport evidence; preserves the exact current evidence and non-claim boundaries; and leaves the natural multi-consumer, semantic-refinement, adversarial, causal, independent-reproduction, and heterogeneous-transfer campaign with zero chapter-core effect. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope."
+    "review_note": "Reviewed the complete chapter, all five exact source mappings, both protocol records, the external rope slice and narrow non-core transition, the one-valid/four-invalid public consumer gate, the nine-contract/four-policy-receipt/five-invalid archive and no-change decision, all four proof targets, all 28 current ProofCarryingContracts theorem declarations, every manifest atom, every prose candidate, test plan, source crosswalk, summary, and handoff. The sweep keeps the theorem-, model-, artifact-, implementation-, consumer-, claim-, version-, and time-specific Proof Contract Transport Envelope as the distinct owner; records arbitrary-run custody, revocation coherence, revoked-lineage containment, and unrelated-lineage availability without converting them into deployed transport evidence; preserves the exact current evidence and non-claim boundaries; and leaves the natural multi-consumer, semantic-refinement, adversarial, causal, independent-reproduction, and heterogeneous-transfer campaign with zero chapter-core effect. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope. December 11, 2026. The proof transport exercise now asks what each consumer can decide about a single receipt. The change leaves support and evidence ownership intact. Reviewed the closing example and next decision on 2026-12-12. The two consumers apply different requirements to one proof record. Reviewed the interface questions on 2026-12-12. Grouped existing interface fields by the questions they help answer. These prompts make no new factual claims. Reviewed the comparison and evidence limits on 2026-12-13. The pack check covers part of the contract. Keep full theorem resolution and replay open even for a readable archive. December 19, 2026. Reviewed the changed candidate lines against their examples and retained the existing claim boundaries."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -139,14 +139,15 @@
       "terminal_disposition": "promoted_at_bounded_scope",
       "reproduction": {
         "command": "python3 scripts/validate_p5_terminal_batch.py",
-        "environment_lock": "One pinned Circle rope target and finite local consumer, 2026-07-16",
+        "environment_lock": "The July audit built the book’s local proof target. The batch validator checks a saved result. July 16, 2026.",
         "artifact_digest": "experiments/p5_terminal_batch/results/result.json",
-        "evaluator_identity": "separate local P5 terminal-batch evaluator"
+        "evaluator_identity": "Local check of the saved July audit result and schema"
       },
       "residual": {
         "owner": "circle-calculus-and-proof-carrying-ai-contracts",
         "next_unblocking_condition": "Independent multi-producer, multi-consumer semantic transport, revocation, recovery, cost, and transfer campaign."
-      }
+      },
+      "promotion_ceiling": "argument_until_natural_multiconsumer_semantic_transport_campaign_with_independent_reproduction_and_transfer_saved_check_cannot_certify_a_fresh_build"
     },
     "circle-calculus-and-proof-carrying-ai-contracts.core": {
       "current_disposition": "retain_distinct_proof_contract_transport_envelope_owner_at_argument",
@@ -160,19 +161,6 @@
       "state": "duplicate_of_atom",
       "rationale": "Explains the distinct transport rather than adoption owner.",
       "target_atom_id": "circle-calculus-and-proof-carrying-ai-contracts.core"
-    },
-    "circle-calculus-and-proof-carrying-ai-contracts.prose.0b857f325298": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Reader explanation of portable structural guarantees."
-    },
-    "circle-calculus-and-proof-carrying-ai-contracts.prose.9b79f5f0eb63": {
-      "state": "duplicate_of_atom",
-      "rationale": "Summarizes envelope identity and non-claims.",
-      "target_atom_id": "circle-calculus-and-proof-carrying-ai-contracts.core"
-    },
-    "circle-calculus-and-proof-carrying-ai-contracts.prose.8f1aaa411334": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Reader-facing explanation of trust and refusal."
     },
     "circle-calculus-and-proof-carrying-ai-contracts.prose.17ed3f6d576b": {
       "state": "nonmaterial_explanation",
@@ -358,14 +346,6 @@
       "rationale": "Fragment of argument-exit gates.",
       "target_atom_id": "circle-calculus-and-proof-carrying-ai-contracts.beyond_sota.001"
     },
-    "circle-calculus-and-proof-carrying-ai-contracts.prose.137c60c0d47c": {
-      "state": "historical_or_source_report",
-      "rationale": "States planned-test rather than result status."
-    },
-    "circle-calculus-and-proof-carrying-ai-contracts.prose.c7d3ecb6248a": {
-      "state": "editorial_or_question",
-      "rationale": "Is a future documentation maintenance instruction."
-    },
     "circle-calculus-and-proof-carrying-ai-contracts.prose.f99d75c68d63": {
       "state": "historical_or_source_report",
       "rationale": "Reports the bounded lifecycle result and its deployed-revocation non-claim."
@@ -377,24 +357,6 @@
     "circle-calculus-and-proof-carrying-ai-contracts.prose.e03a51aebfa9": {
       "state": "historical_or_source_report",
       "rationale": "States the unresolved semantic, deployment, reproduction, and transfer boundaries."
-    },
-    "circle-calculus-and-proof-carrying-ai-contracts.prose.43064389a348": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates structural-only consumption.",
-      "target_atom_id": "circle-calculus-and-proof-carrying-ai-contracts.invariant.010"
-    },
-    "circle-calculus-and-proof-carrying-ai-contracts.prose.fa4ef8f87e07": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates downstream evidence obligations.",
-      "target_atom_id": "circle-calculus-and-proof-carrying-ai-contracts.mechanism.013"
-    },
-    "circle-calculus-and-proof-carrying-ai-contracts.prose.022b7ed379fa": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Reader-facing statement of the contract's purpose."
-    },
-    "circle-calculus-and-proof-carrying-ai-contracts.prose.38a5b2f2ec21": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Explains the practical value of narrow attachments."
     },
     "circle-calculus-and-proof-carrying-ai-contracts.prose.c6a584820fa5": {
       "state": "nonmaterial_explanation",
@@ -420,11 +382,179 @@
     "circle-calculus-and-proof-carrying-ai-contracts.prose.38893cd312ea": {
       "state": "nonmaterial_explanation",
       "rationale": "The proposed comparison would test behavior beyond the retained proof and receipt checks."
+    },
+    "circle-calculus-and-proof-carrying-ai-contracts.prose.1d2319185fb7": {
+      "state": "editorial_or_question",
+      "rationale": "Asks the reader to predict a specific missing-theorem control in the existing exercise."
+    },
+    "circle-calculus-and-proof-carrying-ai-contracts.prose.595632a769cc": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Restates the existing limit of the Circle record. Its named theorems describe a bounded contract and contain no model performance study."
+    },
+    "circle-calculus-and-proof-carrying-ai-contracts.prose.f0cb19cd0b16": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The seven theorem identities come from the single named CC-AI-CONTRACT-ROPE-001 receipt in the worked example. No broader proof coverage is inferred."
+    },
+    "circle-calculus-and-proof-carrying-ai-contracts.prose.755894ede22c": {
+      "state": "editorial_or_question",
+      "rationale": "Asks the recipient to locate the expiry and refusal policy. It imposes no new expiry rule."
+    },
+    "circle-calculus-and-proof-carrying-ai-contracts.prose.15284a9d2bb8": {
+      "state": "editorial_or_question",
+      "rationale": "Expected rejection for the proposed changed-identifier exercise. The paragraph keeps full theorem lookup and receipt replay open."
+    },
+    "circle-calculus-and-proof-carrying-ai-contracts.prose.f4898d97b418": {
+      "state": "editorial_or_question",
+      "rationale": "Hypothetical starting condition for the reader. Opening the archive supplies no new evidence about the contract."
+    },
+    "circle-calculus-and-proof-carrying-ai-contracts.prose.c1d68381424f": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The conditional conclusion assumes a read argument that client B has yet to supply."
     }
   },
   "non_claims": [
     "Completing this sweep does not establish general proof transport, model quality, runtime, memory, safety, deployment, transfer, or SOTA.",
     "The narrow external rope transition remains non-core and scope-bound.",
     "No chapter-core support, release, AGI, or ASI state changes through this review."
+  ],
+  "prose_review_lineage": [
+    {
+      "retired_candidate_id": "circle-calculus-and-proof-carrying-ai-contracts.prose.0b857f325298",
+      "retired_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:55",
+      "retired_sentence": "It is a way to keep small structural guarantees from dissolving into prose.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Reader explanation of portable structural guarantees."
+      },
+      "retirement_reason": "The proof transport exercise now asks what each consumer can decide about a single receipt. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "circle-calculus-and-proof-carrying-ai-contracts.prose.8f1aaa411334",
+      "retired_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:57",
+      "retired_sentence": "The receipt should make a limited guarantee easier to trust and easier to refuse.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Reader-facing explanation of trust and refusal."
+      },
+      "retirement_reason": "The proof transport exercise now asks what each consumer can decide about a single receipt. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "circle-calculus-and-proof-carrying-ai-contracts.prose.9b79f5f0eb63",
+      "retired_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:55",
+      "retired_sentence": "A proof-carrying contract should say exactly what was checked, where the receipt lives, who may consume it, and what the result does not imply.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Summarizes envelope identity and non-claims.",
+        "target_atom_id": "circle-calculus-and-proof-carrying-ai-contracts.core"
+      },
+      "retirement_reason": "The proof transport exercise now asks what each consumer can decide about a single receipt. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "circle-calculus-and-proof-carrying-ai-contracts.prose.022b7ed379fa",
+      "retired_sentence": "A proof receipt should make overclaiming harder.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Reader-facing statement of the contract's purpose."
+      },
+      "retirement_reason": "The two consumers apply different requirements to one proof record.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:481",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "circle-calculus-and-proof-carrying-ai-contracts.prose.38a5b2f2ec21",
+      "retired_sentence": "Those attachments can reduce ambiguity, prevent category errors, and give reviewers something precise to inspect.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Explains the practical value of narrow attachments."
+      },
+      "retirement_reason": "The two consumers apply different requirements to one proof record.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:481",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "circle-calculus-and-proof-carrying-ai-contracts.prose.43064389a348",
+      "retired_sentence": "The ASI Stack should consume those contracts as structural guardrails, not as model-quality evidence.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates structural-only consumption.",
+        "target_atom_id": "circle-calculus-and-proof-carrying-ai-contracts.invariant.010"
+      },
+      "retirement_reason": "The two consumers apply different requirements to one proof record.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:479",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "circle-calculus-and-proof-carrying-ai-contracts.prose.fa4ef8f87e07",
+      "retired_sentence": "Downstream promotion still requires workloads, ordinary baselines, negative controls, metrics, and replayable result artifacts.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates downstream evidence obligations.",
+        "target_atom_id": "circle-calculus-and-proof-carrying-ai-contracts.mechanism.013"
+      },
+      "retirement_reason": "The two consumers apply different requirements to one proof record.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:479",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "circle-calculus-and-proof-carrying-ai-contracts.prose.137c60c0d47c",
+      "retired_sentence": "The remaining rows require Circle contract artifacts or a local surrogate with theorem IDs, receipts, fingerprints, replay commands, and explicit non-claims; they are not reported results.",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "States planned-test rather than result status."
+      },
+      "retirement_reason": "The pack check covers part of the contract. Keep full theorem resolution and replay open even for a readable archive.",
+      "recorded_on": "2026-12-13",
+      "retired_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:438",
+      "replacement_candidate_ids": [
+        "circle-calculus-and-proof-carrying-ai-contracts.prose.15284a9d2bb8",
+        "circle-calculus-and-proof-carrying-ai-contracts.prose.f4898d97b418"
+      ]
+    },
+    {
+      "retired_candidate_id": "circle-calculus-and-proof-carrying-ai-contracts.prose.c7d3ecb6248a",
+      "retired_sentence": "When a stronger contract test is implemented, the Circle chapter should link to the command, fixture, environment notes, artifact pack, and result summary, and Appendix E should be regenerated or updated accordingly.",
+      "preserved_disposition": {
+        "state": "editorial_or_question",
+        "rationale": "Is a future documentation maintenance instruction."
+      },
+      "retirement_reason": "The pack check covers part of the contract. Keep full theorem resolution and replay open even for a readable archive.",
+      "recorded_on": "2026-12-13",
+      "retired_source": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:438",
+      "replacement_candidate_ids": [
+        "circle-calculus-and-proof-carrying-ai-contracts.prose.15284a9d2bb8",
+        "circle-calculus-and-proof-carrying-ai-contracts.prose.f4898d97b418"
+      ]
+    }
+  ],
+  "scope_challenges": [
+    {
+      "id": "circle-replay-and-transport",
+      "title": "Would an ordinary manifest work just as well?",
+      "atom_id": "circle-calculus-and-proof-carrying-ai-contracts.mechanism.003",
+      "proposition_sha256": "7f10a74a5890a8ab434e95cf575734f3b1df651ce96e04637f3f54f6a4de2f11",
+      "transition_path": "evidence_transitions/post_v2_3/p5_circle_named_target_receipt_prototype_backed.json",
+      "transition_id": "post_v2_3.p5.circle_named_target_receipt.promote",
+      "transition_sha256": "a0295057fc97b3aabc4d48477021416ae3a076dde0963231f5cdc4d25ff0fb05",
+      "owner": "circle-calculus-and-proof-carrying-ai-contracts",
+      "recorded_on": "2026-12-12",
+      "accepted_scope": "The June record reports a build of one pinned Circle target. The July audit built the book’s local proof target. The batch validator checks a saved result. The local consumer accepted one receipt and rejected four altered examples.",
+      "objection": "An ordinary manifest with versioned inputs, hashes and tests could lead a second consumer to the same decision at lower cost. The replay never compared the two methods.",
+      "origin": "Editorial reading by Codex of the existing counterclaim. No external reviewer supplied this objection.",
+      "reviewer_scope": "The author-directed local review can check the command and receipt against the recorded run. It cannot speak for a second consumer. The evaluator used the same selected target and authored cases. There is no evidence of blind adjudication or independent replication.",
+      "missing_evidence": "A proof reviewer would need to check whether a received statement keeps its intended meaning. Consumer maintainers would need to judge whether they could use it and recover after a revision. The example supplies neither comparison.",
+      "decision": "Keep the bounded replay result. Leave comparative benefit open. A simpler method matching it would weaken the case for additional machinery without changing what the saved run did.",
+      "revisit": "Give independent consumers the same inputs and ordinary checks. Compare wrong decisions, recovery after changes and total work, including failures. Record who selected cases, who scored them and which tools were shared. Reopen the replay itself if the receipt changes, the target fails to compile or a control stops rejecting its case.",
+      "support_state_effect": "none"
+    }
   ]
 }

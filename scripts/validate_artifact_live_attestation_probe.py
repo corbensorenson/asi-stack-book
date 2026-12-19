@@ -10,6 +10,9 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from repository_custody import head_files
+from validation_runtime import replay_validator
+
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET_ARTIFACT = ROOT / "experiments" / "artifact_graph_record_reality_sequence" / "results" / "2026-07-04-local.json"
@@ -68,45 +71,8 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def run_capture(args: list[str]) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        args,
-        cwd=ROOT,
-        check=False,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-
-
-def git_blob_for_target(errors: list[str]) -> tuple[str, bytes]:
-    target = rel(TARGET_ARTIFACT)
-    rev = run_capture(["git", "rev-parse", f"HEAD:{target}"])
-    if rev.returncode != 0:
-        errors.append(f"{target} is not available as a git object at HEAD.")
-        return "", b""
-    blob = rev.stdout.strip()
-    cat = subprocess.run(
-        ["git", "cat-file", "-p", blob],
-        cwd=ROOT,
-        check=False,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    if cat.returncode != 0:
-        errors.append(f"Could not read git blob for {target}: {cat.stderr.decode('utf-8', 'ignore')}")
-        return blob, b""
-    return blob, cat.stdout
-
-
-def target_git_status_clean() -> bool:
-    target = rel(TARGET_ARTIFACT)
-    status = run_capture(["git", "status", "--porcelain", "--", target])
-    return status.returncode == 0 and not status.stdout.strip()
-
-
 def command_replay() -> dict[str, Any]:
-    proc = run_capture(TARGET_COMMAND.split())
+    proc = replay_validator(ROOT, TARGET_COMMAND, merge=True, record_rejection=True)
     output = proc.stdout
     return {
         "command": TARGET_COMMAND,
@@ -308,7 +274,8 @@ def build_expected(errors: list[str]) -> dict[str, Any]:
         target_sha = ""
     else:
         target_sha = sha256_file(TARGET_ARTIFACT)
-    blob_sha1, blob_content = git_blob_for_target(errors)
+    target = rel(TARGET_ARTIFACT)
+    blob_sha1, blob_content, clean = head_files([target], root=ROOT)[target]
     git_content_sha = sha256_bytes(blob_content) if blob_content else ""
     replay = command_replay()
     target_json = load_json(TARGET_ARTIFACT) if TARGET_ARTIFACT.exists() else {}
@@ -322,7 +289,7 @@ def build_expected(errors: list[str]) -> dict[str, Any]:
         "target_artifact": rel(TARGET_ARTIFACT),
         "target_artifact_result_id": target_result_id,
         "target_artifact_sha256": target_sha,
-        "target_clean_in_worktree": target_git_status_clean(),
+        "target_clean_in_worktree": clean,
         "attestation_kind": "bounded_live_repository_artifact_attestation",
         "observation_routes": [
             {
@@ -629,7 +596,10 @@ def main() -> None:
     args = parser.parse_args()
 
     errors: list[str] = []
-    expected = build_expected(errors)
+    try:
+        expected = build_expected(errors)
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
+        fail([str(error)])
     validate_result(expected, args.write_result, errors)
     if not args.write_result:
         validate_surfaces(errors)

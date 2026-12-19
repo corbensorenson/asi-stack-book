@@ -1,0 +1,246 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Alternative learning paradigms {.unnumbered}
+
+*What can you learn when all you can do is ask for a score?*
+
+The railway replaces its simulator. You can submit a controller and
+observe the total cost of a day of journeys. You cannot inspect its
+internal calculations. A colleague proposes abandoning gradients.
+Another suggests keeping the current network and changing how it gets
+its targets. Which proposal addresses the missing information?
+
+Start by identifying what is inaccessible. Is it the gradient through
+the simulator, the correct output, the training data, or permission to
+change weights at all? Each missing piece leads to a different design.
+
+## Follow the signal {#learning-signal}
+
+```{mermaid}
+flowchart TD
+  accTitle: Choose a rule by its teaching signal
+  accDescr: A teacher can supply a distribution for distillation. Whole-attempt scores support perturbations or action sampling. Nearby activities can drive local updates. When examples arrive over time, decide which changes may persist.
+  Q["What evidence can the learner use?"] --> T["Teacher distribution"]
+  Q --> S["Only a score for a complete attempt"]
+  Q --> L["Nearby activities or prediction errors"]
+  Q --> U["New examples arriving over time"]
+  T --> D["Distill into a student"]
+  S --> P["Perturb a controller or sample an action"]
+  L --> R["Choose a local update rule"]
+  U --> M["Decide what may persist"]
+```
+
+These choices can coexist. Distillation changes the source of supervision.
+A local rule changes the information available to an update. Continual
+learning changes the time horizon. A distilled student might use ordinary
+backpropagation and later learn online.
+
+## Transfer a distribution {#distillation}
+
+A teacher gives probabilities 0.60, 0.35 and 0.05 to three tickets.
+A hard demonstration retains only the first. A student that sees all
+three learns that the teacher treats the second as a serious alternative.
+That information may express useful ambiguity or systematic error.
+
+With teacher logits $z$, soften the distribution using
+$q_i(T)=\exp(z_i/T)/\sum_j \exp(z_j/T)$ for temperature $T>0$.
+Use the same temperature for the student's distribution $p(T)$.
+One objective mixes hard-label loss at temperature one with
+$T^2D_{\mathrm{KL}}(q(T)\Vert p(T))$. The multiplier compensates for
+the scale change in soft-target gradients. The mixture coefficient
+and temperature still require validation.
+
+If two teacher logits differ by $\log 9$, the first choice has
+probability 0.9 at $T=1$ and 0.75 at $T=2$, assuming only two choices.
+The second choice now has enough weight to teach the student something.
+Read [Hinton and colleagues, §2](https://arxiv.org/pdf/1503.02531#page=2)
+for the role of temperature and hard targets.
+
+**Self-distillation** takes targets from another checkpoint, ensemble
+or view of the same model family. Copying the exact current probabilities
+on identical inputs gives zero matching gradient at that instant. Ask
+what breaks the symmetry. If only generated text is available, training
+on sampled teacher answers transfers decisions without exposing the
+teacher's full probability vector. Include teacher inference, storage,
+data permissions and the cost of independently checking those answers.
+Compare with a student trained on genuine labels at the same budget.
+
+## Ask the simulator twice {#mirrored-queries}
+
+Suppose all you can do is submit a scalar parameter $w$ and receive
+a loss. The current value is 1. You ask about two nearby alternatives.
+
+| Parameter | Returned loss |
+|---|---:|
+| 0.9 | 2.205 |
+| 1.1 | 1.805 |
+
+The loss difference divided by the parameter difference is
+$(1.805-2.205)/0.2=-2$. At learning rate 0.2, descent moves the
+parameter to 1.4. The simulator in this exercise uses $(w-3)^2/2$.
+Its exact gradient at one is also $-2$. Run `python3 -B steps.py`
+inside the lab and compare the two updates. The two-query estimate
+and exact derivative agree up to rounding for this quadratic. The
+exact derivative is cheaper when available.
+
+For a vector of parameters, a simple evolution strategy draws a
+standard Gaussian direction $u$, compares parameters $w+\sigma u$
+and $w-\sigma u$, and multiplies the scalar difference quotient
+by $u$. Average several such vectors. Under appropriate smoothness
+and integrability conditions the expectation targets the gradient
+of a Gaussian-smoothed loss. Increasing $\sigma$ changes that
+smoothing. Tiny perturbations can be overwhelmed by measurement noise.
+
+[Salimans and colleagues, §2.1](https://arxiv.org/pdf/1703.03864#page=4)
+describe mirrored sampling. Match the simulated traffic in the two
+directions to reduce variation unrelated to the parameter change.
+A population can parallelize evaluations. Sixty-four directions
+still cost 128 simulator calls before checking the winning controller.
+
+A differentiable policy can also sample actions and use REINFORCE
+without a differentiable simulator. Compare both methods on the same
+episodes. Ask whether the simulator exposes actions, whether it can
+be reset and how much credit an episode score gives each decision.
+The two-query example is arithmetic, with no measured advantage for
+evolutionary strategies.
+
+## What can a single connection know? {#local-rules}
+
+A simple **Hebbian** rule strengthens a connection by
+$\Delta w=\eta xy$ when the presynaptic activity $x$ and postsynaptic
+activity $y$ co-occur. With $x=2$, $y=0.5$ and rate 0.1 it adds 0.1.
+It does so even if the traveller wanted the opposite action.
+
+For comparison, a supervised linear unit minimizing half squared
+error against target zero would change the weight by
+$0.1(0-0.5)2=-0.1$. The disagreement follows from the information
+available. Activity alone cannot reveal the desired sign. Repeated
+positive correlations can also produce runaway growth. Compare with
+a normalized or bounded rule and inspect weight norms over time.
+
+**Predictive coding** offers another organization. In a simple
+two-level version, higher activity predicts a lower observation.
+Iteratively adjust hidden activity to reduce local prediction errors,
+then adjust the predictive weights. Record how many inference iterations
+are needed and which signals cross layers. A locally computed error
+can still depend on global information supplied during settling.
+Equivalence to backpropagation needs specific assumptions about the
+dynamics, weights and inference state.
+
+An **energy-based model** assigns a low energy $E(x,y)$ to compatible
+inputs and answers. Predict by searching for low energy. One training
+rule penalizes $\max(0,m+E(x,y_+)-E(x,y_-))$ with margin $m$.
+At energies 2 and 2.4 and margin one, the penalty is 0.6. A different
+wrong ticket could have lower energy than both. Mining hard negatives
+and searching the answer space are part of the cost. Merely lowering
+energy on training examples can reward a model that lowers it everywhere.
+
+## Learn how to adapt {#learning-to-adapt}
+
+Imagine many railway networks. In each, the meanings of east and
+west may differ. Supply two labeled journeys from a new network and
+test on different journeys from that network.
+
+- **Meta-learning** optimizes behavior after adaptation. In one
+  gradient-based version, update an initialization on a support set,
+  evaluate the updated weights on a separate query set, and use query
+  loss to adjust the initialization. Split whole networks across
+  meta-training and evaluation. Compare with ordinary pretraining
+  followed by the same two examples and update budget.
+- **Self-play** lets a learner face earlier or current versions of a
+  policy. In a route game, a challenger could propose detours while a
+  solver tries to finish. Check reachability so impossible routes do
+  not let the challenger win cheaply. Play against frozen opponents
+  and scripted strategies to detect cycles.
+- **Automated curricula** can emphasize tasks on which recent progress
+  is high. If the curriculum chooses its own tests it can generate
+  impressive progress by revisiting easy routes. Preserve a fixed
+  external distribution and log sampling probabilities.
+
+A system can adapt during a single request without retaining the change.
+**Test-time training** may use an auxiliary self-supervised loss on
+new input before prediction. [Sun and colleagues, abstract](https://proceedings.mlr.press/v119/sun20b.html)
+give an example under distribution shift. Check whether the auxiliary
+task still predicts the behavior you care about. Reset between independent
+cases unless the evaluation explicitly permits persistence. If the next
+traveller inherits the previous update, the experiment is now about an
+online sequence. Its order and state are part of the result.
+
+## What survived the detour? {#retention}
+
+The last lab stage starts with the policy after reinforcement learning.
+The prefix `detour` now reverses the meaning of east and west.
+The old `ask` task still uses the ordinary rule. Both branches receive
+60 updates of 45 examples. New-only sees 2,700 detours. Replay replaces
+every third example with a regular request. It sees 1,800 detours and
+900 ordinary requests.
+
+| Seed | Regular before | Regular after new-only | Regular after replay | Detour new-only | Detour replay |
+|---|---:|---:|---:|---:|---:|
+| 13 | 8 | 4 | 9 | 10 | 14 |
+| 37 | 4 | 5 | 6 | 6 | 8 |
+| 73 | 9 | 7 | 9 | 11 | 7 |
+
+Each entry counts correct tickets on 27 journeys. Replay beat new-only
+on the old task in all three seeds. For seed 73 it also lost four
+detour answers compared with new-only. If old service must retain at
+least its previous score, which branch would you consider? Would your
+answer change if the new service must get at least ten detours right
+in every seed? Neither branch meets that second requirement.
+
+There is a third task. On seed 13 both branches got **zero** old
+plain route destinations correct, down from five. Replaying regular
+tickets did not preserve the entire earlier model. Decide which skills
+belong in the retention suite before choosing replay data.
+
+## Check yourself
+
+**Predict.** A teacher and student start with identical weights.
+Their inputs and inference settings are identical. What does matching
+their current soft predictions teach?
+
+<details><summary>Check the gradient</summary>
+
+At equality the KL matching gradient is zero. A different view, an
+older teacher, a label term or another source of information could
+change the next update.
+
+</details>
+
+**Calculate.** How many more simulated episodes do 32 mirrored
+directions with five episodes per direction per sign cost than a
+single 20-episode policy evaluation?
+
+<details><summary>Charge both directions</summary>
+
+$32\times2\times5=320$ episodes, or 300 additional episodes.
+That pays for one gradient estimate, not a final independent evaluation.
+
+</details>
+
+**Transfer.** A keyboard adapts to each writer. How could evaluation
+accidentally overstate its value to a new user?
+
+<details><summary>Check who inherits state</summary>
+
+If evaluation carries a user's learned vocabulary into a nominal
+cold start, it gives the new session prior information. Separate
+users, reset state for cold starts and report later personalized
+sessions at explicit exposure counts. Compare with a simple cache.
+
+</details>
+
+## Researcher's bench
+
+Does replay preserve **which** journeys were correct? Count losses
+and gains separately for each seed relative to the RL parent. Then
+design a third branch that replaces one third of detours with raw
+route examples. Because those examples supervise six targets, match
+the token budget or report the change explicitly. Stop all arms at
+the declared budget. Compare regular tickets, detours and plain
+destinations before making a retention claim.
+
+[Course map and lab files](guide.qmd#journey-lab)

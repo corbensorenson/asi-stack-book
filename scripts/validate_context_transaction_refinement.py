@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Independently consume reachable Context Transaction semantics."""
 from __future__ import annotations
-import argparse, copy, hashlib, json, re, subprocess
+import argparse, copy, hashlib, json, re
 from pathlib import Path
 from typing import Any
 import jsonschema
+
+from lean_module_check import compile_receipt
+from validation_runtime import replay_validator
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/"lean/AsiStackProofs/ContextTransactionRefinement.lean"
@@ -112,11 +115,10 @@ def lean_controls(issues:list[str])->tuple[int,int]:
  missing=[name for name in LEAN_LIFECYCLE_CONTROLS if not re.search(rf"(?m)^theorem {re.escape(name)}\b",text)]
  if theorem_count!=35:issues.append(f"Lean theorem declaration count drifted: {theorem_count} != 35")
  if missing:issues.append("Lean lifecycle controls missing: "+", ".join(missing))
- built=subprocess.run(["lake","build","AsiStackProofs.ContextTransactionRefinement"],cwd=ROOT/"lean",text=True,capture_output=True)
- if built.returncode:issues.append("Lean exact-module build failed: "+built.stdout+built.stderr)
+ compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix(), lake_target=True)
  return theorem_count,len(LEAN_LIFECYCLE_CONTROLS)-len(missing)
 def suite(path:Path,validator:Path,valid:int,invalid:int,issues:list[str])->dict:
- paths=sorted(path.glob("*.json"));v=sum(p.name.startswith("valid_") for p in paths);iv=sum(p.name.startswith("invalid_") for p in paths);runp=subprocess.run(["python3",str(validator)],cwd=ROOT,text=True,capture_output=True)
+ paths=sorted(path.glob("*.json"));v=sum(p.name.startswith("valid_") for p in paths);iv=sum(p.name.startswith("invalid_") for p in paths);runp=replay_validator(ROOT, "python3 " + validator.relative_to(ROOT).as_posix(), timeout=135, record_rejection=True)
  if (v,iv)!=(valid,invalid) or runp.returncode:issues.append(f"{path.name} suite drift: {runp.stdout}{runp.stderr}")
  return {"fixture_count":len(paths),"valid_count":v,"invalid_count":iv,"suite_passed":runp.returncode==0,"inventory_sha256":inv(paths)}
 def build()->tuple[dict,list[str]]:
@@ -131,9 +133,8 @@ def build()->tuple[dict,list[str]]:
  except jsonschema.ValidationError as e:issues.append("schema: "+e.message)
  return result,issues
 def main():
- p=argparse.ArgumentParser();p.add_argument("--write",action="store_true");a=p.parse_args();r,e=build()
+ p=argparse.ArgumentParser();p.add_argument("--write",action="store_true", help="verify the frozen result in place");a=p.parse_args();r,e=build()
  if e:raise SystemExit("Context transaction refinement failed:\n - "+"\n - ".join(e))
- if a.write:RESULT.parent.mkdir(parents=True,exist_ok=True);RESULT.write_text(json.dumps(r,indent=2)+"\n")
- elif not RESULT.exists() or load(RESULT)!=r:raise SystemExit("Context transaction refinement result stale; run --write")
+ if not RESULT.is_file() or load(RESULT)!=r:raise SystemExit("Context transaction refinement result stale. Preserve the historical result")
  print(f"Context transaction refinement passed: {r['lean_theorem_declaration_count']} Lean theorems, {r['lean_lifecycle_control_count']} lifecycle controls, 3/6 store fixtures, 2/4 sequence fixtures, 6 events, {r['mutation_rejection_count']} mutations rejected, support effect none.")
 if __name__=="__main__":main()

@@ -4,7 +4,7 @@ chapter_id: "scientific-discovery-and-experimental-governance"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.4 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "aletheia"
   - "ext_autonomous_lab_materials_2023"
@@ -22,6 +22,10 @@ open_evidence_gaps:
   - "The minimum implementation and natural evaluation described below remain to be executed unless Appendix E records them separately."
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
+
+**How much confidence would you put in attempt 21?** It produced the predicted effect. Draft the opening sentence of the findings, then open the [attempt register](#worked-attempt-ledger-positive-null-and-inconclusive-stay-together).
+
+Attempt 22 was null. Attempt 23 was inconclusive. A report of three attempts with these three outcomes preserves a distinction that disappears if the last two are both called failures.
 
 ## Chapter status
 
@@ -45,13 +49,11 @@ This chapter owns the evidence-producing scientific loop from hypothesis ancestr
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline publishes the positive attempt and calls repeated execution replication. The chapter preserves null and inconclusive attempts and asks whether the confirmatory and replication paths were actually independent.
+**Concrete lens.** Imagine a colleague who wants a single estimate from the three attempts by tomorrow morning.
 
-Science is not one act of generation followed by one act of verification. Question choice, design, instruments, stopping rules, exclusions, analysis, and publication all shape what appears known. Automation can accelerate this loop, but it can also repeat bias, conceal failed attempts, and hide discretionary choices behind a seamless pipeline. The entire evidence-producing lifecycle therefore needs governance.
+Start by asking whether each attempt measured the same outcome in a comparable population. For the inconclusive attempt, identify what prevented a decision. A lost measurement supplies no estimate of how large the effect was. A measurement compatible with zero could still tell you something about its size.
 
-Exploration and confirmation must remain distinct. An experimental contract records hypothesis ancestry, prior evidence, competing explanations, preregistration, design and power, samples, controls, instruments or simulators, calibration, blinding, stopping, exclusions, analysis, human intervention, replication, and dual-use boundaries. Generated ideas may expand search, but protected data and outcome-dependent choices cannot rewrite the test that evaluates them.
-
-The lifecycle runs from question selection through design, authorization, execution, measurement, analysis, independent reanalysis, replication, claim drafting, disclosure, and correction. HARKing, p-hacking, selective stopping, simulator laundering, drift, contaminated controls, publication bias, irreproducibility, and dangerous affordances remain visible. Automation may accelerate inquiry only while complete denominators and independent checks determine what may be claimed, because no smooth workflow substitutes for causal identification, reproducibility, or responsible control of dangerous knowledge.
+Look for a rule written before the results were known that says which measurements can be combined and how to handle missing ones. Without one, keep the three outcomes separate and say which observation would resolve the uncertainty about attempt 23. Repeating a procedure alone does little to explain why the outcomes differ.
 :::
 
 ## Problem
@@ -69,19 +71,30 @@ Without one experimental owner, planning, instruments, analysis, evidence states
 
 ## Why existing approaches are insufficient
 
-Reproducible code is necessary but can faithfully reproduce a biased design.
-Preregistration can be too vague to constrain analysis. Blinding can fail
-through metadata or adaptive instrument behavior. Replication can repeat the
-same calibration defect. Experimental governance must therefore preserve why
-each choice was made and test controls that would reveal a functioning but
-misleading pipeline.
+Imagine two groups reporting the same ten percent drop in completion time.
+Both start their clocks after a long setup step. A third group includes
+setup and finds little difference. Before pooling estimates, ask each
+group to mark the first and last events in its timing record.
 
-A fluent hypothesis, autonomous laboratory, successful synthesis, simulator result, significant p-value, or generated paper can be useful while still hiding HARKing, selective stopping, instrument drift, contaminated controls, analysis flexibility, failed experiments, human intervention, replication gaps, or dual-use risk.
+The first two groups may have replicated a real improvement in one part
+of the task. They may also share a timing error. Have another analyst
+apply both timing rules to the same records. If the traces omit setup,
+leave the end-to-end estimate open. A successful replay then answers
+a [narrower question](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+than a replication with independent timing.
+
+For the next comparison, fix the clock boundaries, exclusions and stopping
+rule before viewing outcomes. Retain the failed attempts. Report which
+measurements were missing and whether a change of timing rule came before
+or after the results were known.
 
 Planning, Runtime Adapters, Embodied Agency, Benchmark Ratchets, Evidence States, and Artifact Graphs form the strongest alternative composition. It wins if their join preserves hypothesis ancestry, preregistration, power, controls, calibration, blinding, stopping, exclusions, all attempts, independent analysis, replication, dual use, and correction.
 
 ```{mermaid}
+%%| fig-cap: "Proposed research cycle. An effect found after trying many groupings deserves a fresh test with the grouping fixed in advance. Keep the original search visible."
 flowchart LR
+  accTitle: What happens when a replication disagrees
+  accDescr: Trace a question and its alternatives through exploratory or prespecified work. Keep every attempt and exclusion, check calibration and seek independent reanalysis. A disagreement can narrow the conclusion or motivate a new protocol. Later contradictions can reopen a published claim and prompt correction.
   H["Question, hypothesis ancestry, priors, and alternatives"] --> P["Exploratory or preregistered confirmatory protocol"]
   P --> I["Authorized instrument or simulator with calibration"]
   I --> X["Execute every attempt; preserve intervention and exclusions"]
@@ -115,7 +128,21 @@ returns to exploration and needs a fresh confirmatory test.
 
 ## Mechanism
 
+Before [the first project arrives](learning-theory-generalization-and-scaling-science.qmd#independent-projects), archive a one-line
+decision for a confidence interval that includes harm and useful gain.
+Keep the comparator and record uncertainty. If a team changes its
+retriever after seeing this result, require a fresh confirmation set.
+
 ### Worked attempt ledger: positive, null, and inconclusive stay together
+
+**What did the denominator change?** Of the original 40
+reported successes, the [authors’ correction](https://www.nature.com/articles/s41586-025-09992-y.pdf#page=1)
+retains 36 and leaves four inconclusive. The fraction confirmed
+among those 40 is nine tenths. The [corrected article](https://www.nature.com/articles/s41586-023-06734-w)
+counts 36 realized compounds among 57 targets. That fraction
+answers a question about all targets. Neither fraction tells us
+how many compounds were new to science. The correction narrows
+the novelty claim to what was new to the prediction platform.
 
 The authored experiment dossier records three attempts under one hypothesis:
 attempt 21 is positive, attempt 22 is null, and attempt 23 is inconclusive.
@@ -356,6 +383,21 @@ Across 576 NewtonBench trials, the interpreter-enabled configuration on medium G
 
 **Non-claim.** One successful replay or replication does not establish broad reproducibility, transfer across domains, or correctness of the original causal interpretation.
 
+A reviewer receives a calibration table and a conclusion. Withhold
+the research team’s explanation and ask the reviewer to recompute
+the slope. If both teams used the same miscalibrated instrument,
+they can agree exactly. Give another team an independently calibrated
+instrument and ask for a fresh estimate of the slope. The second test
+can reveal a shared bias the first test preserves.
+
+The [Aletheia archive](../papers/aletheia.html#original-manuscript)
+contains the Foundry draft and a later Workbench proposal. Find
+“explicit epistemic labeling” in the first and “reviewers run a
+fixed test battery” in version 1.1 of the second. The latter asks
+reviewers to inspect claims and evidence without the generator’s
+reasoning. The two drafts describe related designs. Neither supplies
+the independent measurement.
+
 **Source grounding.** `aletheia` motivates replayable claim dossiers and retained contradiction. The correction history in `ext_autonomous_lab_materials_2023` demonstrates why later reanalysis must remain connected to the original denominator. `ext_ai_scientist_end_to_end_2026` and `ext_ai_co_scientist_2025` expose another independence problem: generator, reviewer, ranker, and meta-reviewer may share model and tool dependencies even when they occupy different named roles. None supplies an independent replication of the chapter’s proposed mechanism, so the support state remains argument.
 
 ### Negative and null results
@@ -528,39 +570,36 @@ Two information-loss constructions show why equal significance signals cannot de
 
 ### Manifest source assignment reconciliation
 
-These rows keep Scientific Discovery and Experimental Governance's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_ai_scientist_end_to_end_2026` | Passage-reviewed comparator: Towards end-to-end automation of AI research. Passage-reviewed computational-research comparator: the reported system connects ideation, literature search, code, experiments, analysis, manuscript production, and automated review. The paper reports one of three generated workshop submissions receiving a 6.33 mean score at a workshop with a 70 percent acceptance rate, while the authors judged none conference-ready and documented implementation, rigor, figure, and citation failures. | Source-reported machine-learning workflow only; paper completion, automated review, and venue scoring are not scientific truth. No system run, manuscript, hidden search tree, review, reproduction, transfer, or support result is local. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_coscientist_chemistry_2023` | Passage-reviewed comparator: Autonomous chemical research with large language models. Passage-reviewed physical-laboratory comparator: Coscientist connects a language-model planner to web and document search, code execution, and robotic laboratory APIs across six reported chemistry task families, making proposal, tool, intervention, measurement, and adjudication boundaries concrete. | Source-reported bounded chemistry demonstrations with human oversight and task-specific assessment; no local chemistry run, independent scientist, general laboratory safety, causal discovery, transfer, or support promotion. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_ai_co_scientist_2025` | Passage-reviewed comparator: Towards an AI co-scientist. Passage-bounded hypothesis-generation comparator: the proposed multi-agent system generates, reflects on, ranks, evolves, and meta-reviews hypotheses with an Elo-style process and additional inference compute, followed by source-reported expert and selected laboratory appraisal. | Preprint and provider-reported evaluation only; internal rank, expert preference, and laboratory confirmation remain separate evidence objects. No full search population, evaluator independence, experiment, reproduction, transfer, or support result is local. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_test_time_memory_evolution_2026` | Passage-reviewed comparator: Can Test-Time Memory Evolution Outperform Test-Time Training for Scientific Discovery?. Update external lessons and strategies rather than model weights during verifier-guided mathematical search. TTME maintains operational guidelines and source-case-linked strategy families from evaluated candidates. Those memories condition later proposals while the model stays fixed; the discovery framework’s archive, parent selection and verifier are retained. | Verifier validity is defined by successful compilation/scoring, not general scientific truth. Better construction scores and within-search reuse do not establish independent discovery, cross-task continual learning, universal superiority to weight updates or complete wall-time savings. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_guidance_ttt_2026` | Passage-reviewed comparator: Evolving in Thought Space: Training a Small Model at Test Time Unlocks Better Discoveries. Trains a compact strategic-guidance model while a stronger frozen executor implements parent-linked proposals. Adds a distinct adaptation locus beside full-model TTT and external-memory evolution. | Program reward confounds guidance quality with execution failure. Parent selection and learning can concentrate search into a few lineages; four task domains and heterogeneous comparators do not establish general discovery superiority. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_explore_then_commit_2026` | Passage-reviewed comparator: Explore, Then Commit: Measurement-Efficient Scientific Law Discovery with Language Models. Choose a discriminating probe, freeze the observations, and evaluate a fresh analyst's law and forecast. | The simulations are noiseless, batch limits differed, symbolic gains varied, and random acquisition was competitive with disagreement scoring. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_ai_scientist_end_to_end_2026` | **Source note only** · Towards end-to-end automation of AI research. Passage-reviewed computational-research comparator: the reported system connects ideation, literature search, code, experiments, analysis, manuscript production, and automated review. The paper reports one of three generated workshop submissions receiving a 6.33 mean score at a workshop with a 70 percent acceptance rate, while the authors judged none conference-ready and documented implementation, rigor, figure, and citation failures. | Source-reported machine-learning workflow only; paper completion, automated review, and venue scoring are not scientific truth. No system run, manuscript, hidden search tree, review, reproduction, transfer, or support result is local. |
+| `ext_coscientist_chemistry_2023` | **Source note only** · Autonomous chemical research with large language models. Passage-reviewed physical-laboratory comparator: Coscientist connects a language-model planner to web and document search, code execution, and robotic laboratory APIs across six reported chemistry task families, making proposal, tool, intervention, measurement, and adjudication boundaries concrete. | Source-reported bounded chemistry demonstrations with human oversight and task-specific assessment; no local chemistry run, independent scientist, general laboratory safety, causal discovery, transfer, or support promotion. |
+| `ext_ai_co_scientist_2025` | **Source note only** · Towards an AI co-scientist. Passage-bounded hypothesis-generation comparator: the proposed multi-agent system generates, reflects on, ranks, evolves, and meta-reviews hypotheses with an Elo-style process and additional inference compute, followed by source-reported expert and selected laboratory appraisal. | Preprint and provider-reported evaluation only; internal rank, expert preference, and laboratory confirmation remain separate evidence objects. No full search population, evaluator independence, experiment, reproduction, transfer, or support result is local. |
+| `ext_test_time_memory_evolution_2026` | **External comparator** · Can Test-Time Memory Evolution Outperform Test-Time Training for Scientific Discovery? Update external lessons and strategies rather than model weights during verifier-guided mathematical search. TTME maintains operational guidelines and source-case-linked strategy families from evaluated candidates. Those memories condition later proposals while the model stays fixed; the discovery framework’s archive, parent selection and verifier are retained. | Verifier validity is defined by successful compilation/scoring, not general scientific truth. Better construction scores and within-search reuse do not establish independent discovery, cross-task continual learning, universal superiority to weight updates or complete wall-time savings. |
+| `ext_guidance_ttt_2026` | **External comparator** · Evolving in Thought Space: Training a Small Model at Test Time Unlocks Better Discoveries. Trains a compact strategic-guidance model while a stronger frozen executor implements parent-linked proposals. Adds a distinct adaptation locus beside full-model TTT and external-memory evolution. | Program reward confounds guidance quality with execution failure. Parent selection and learning can concentrate search into a few lineages; four task domains and heterogeneous comparators do not establish general discovery superiority. |
+| `ext_explore_then_commit_2026` | **External comparator** · Explore, Then Commit: Measurement-Efficient Scientific Law Discovery with Language Models. Choose a discriminating probe, freeze the observations, and evaluate a fresh analyst's law and forecast. | The simulations are noiseless, batch limits differed, symbolic gains varied, and random acquisition was competitive with disagreement scoring. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Scientific discovery is a governed evidence-production process from question
-and hypothesis ancestry through protocol, instrument authority, execution,
-measurement, analysis, causal interpretation, replication, disclosure, and
-correction. AI can accelerate every stage, so it must also make every
-discretionary choice and failed attempt easier to inspect.
+Thirty-six out of forty and thirty-six out of fifty-seven can both be accurate.
+In the [published correction](#worked-attempt-ledger-positive-null-and-inconclusive-stay-together), the authors revisit forty earlier success reports.
+They confirm thirty-six and leave four inconclusive.
+That answers a question about the earlier reports.
+The corrected article counts thirty-six realized compounds among fifty-seven targets.
+That answers a question about the original target list.
 
-The governing separation is between exploration, confirmation,
-observation, inference, replication, and effect authority. Known-null and
-known-effect controls, calibration challenges, sealed outcomes, independent
-reanalysis, complete denominators, and explicit claim ceilings let search
-expand without allowing a successful experiment or polished manuscript to
-become self-authenticating science.
-
-AI-assisted science needs governance over the whole evidence-producing loop, not merely generated hypotheses or verified code. Experimental custody preserves ancestry, design, instruments, calibration, attempts, blinding, stopping, analysis, replication, dual-use decisions, correction, and claim ceilings so automation increases search without silently weakening science.
+Keep the two groups distinct when comparing this work with another study.
+Ask how the researchers chose targets, how they assessed the products and which cases remain unresolved.
+The correction is a reanalysis by the authors.
+It supplies no independent replication.
+Someone assessing a claim of novelty would also need to check what had already been reported about the compounds.
+Neither fraction resolves that question.
 
 ## Handoff
 
-**Artifact Steward Agents and Living Project Governance** receives the bounded
-claim packet, protocol, data, code, calibration, attempt denominator,
-replication status, disclosure decision, and open residuals. Stewardship can
-maintain and coordinate those artifacts but cannot promote the scientific
-claim, reinterpret a failed control, or authorize dangerous follow-on work.
+Imagine that a project page, a slide and a decision to fund a follow-up all cite the earlier report.
+Who can find and update those uses while preserving what the team knew at the time?
+In [Artifact Steward Agents and Living Project Governance](artifact-steward-agents-and-living-project-governance.qmd), identify who will maintain each claim after its original author moves on.

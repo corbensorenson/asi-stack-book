@@ -4,7 +4,7 @@ chapter_id: "integrated-reference-architecture"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-29"
+last_updated: "2026-12-12"
 primary_sources:
   - "viea"
   - "scf"
@@ -120,7 +120,7 @@ boundaries as hypotheses for the target deployment.
 | Part | Part IV - Evidence, Implementation, and the Living Book |
 | Status | conceptual |
 | Manuscript maturity | v0.3 manuscript draft |
-| Primary source records | 36 assigned records with 32 exact passage-reviewed mappings spanning the stack sources, local implementation lineage, external comparators, and a typed relational-complex integration packet |
+| Primary source records | The synthesis draws on the stack, local implementation history, external comparisons and relational compilation. [Check current assignments and open reviews](../appendices/A_source_matrix.qmd#coverage-integrated-reference-architecture). |
 | Claim label | Design rationale |
 | Evidence level | argument |
 
@@ -133,9 +133,15 @@ The architecture is a design target. The comparisons exercise particular handoff
 ::: {.asi-human-only}
 ## Human Reading Path
 
-Follow the two-file repair through admission, observation and recovery.
-The remote receiver comparisons then show where an ordinary branch read
-ceases to answer the operator's question.
+**Concrete lens.** A maintainer sees the expected files on the branch
+after a two-file repair. The customer still follows a broken link.
+
+Check which revision the customer reached before asking another service
+to read the branch. A second copy of the branch response can confirm
+the stored repair and still tell you nothing about the deployed page.
+Repeat the failed request against the served revision. If the service
+already exposes that observation directly, try it before assigning a
+gateway to collect it on every caller’s behalf.
 :::
 
 ## Problem
@@ -326,7 +332,7 @@ The claim remains at `argument` support. The source notes support architecture s
 
 ### Claim-source mapping status
 
-Appendix C now records thirty-two exact passage-reviewed mappings across thirty-six assigned sources for this synthesis. The five historical-project records count as one related implementation lineage, not five independent confirmations. The review makes the source map traceable enough for drafting and later support review, but it does not move the core claim above `argument` support. It also does not convert CAIS or ADAS results, Project Theseus reports, historical-project notes, MoECOT connector context, VCM Editable terminology, the Relational Dimension Compiler proposal, schemas, fixtures, or finite Lean predicates into an integrated runtime result.
+An earlier synthesis mapped thirty-two of thirty-six assignments. The reading list has since expanded. The five historical-project records count as one related implementation lineage, not five independent confirmations. The review makes the source map traceable enough for drafting and later support review, but it does not move the core claim above `argument` support. It also does not convert CAIS or ADAS results, Project Theseus reports, historical-project notes, MoECOT connector context, VCM Editable terminology, the Relational Dimension Compiler proposal, schemas, fixtures, or finite Lean predicates into an integrated runtime result.
 
 | Mapping group | Reviewed support | Boundary |
 |---|---|---|
@@ -346,9 +352,10 @@ The participants in that trace are logical roles. They do not imply one model, p
 
 ### The Regret Engine as a joined subsystem
 
-The Regret Engine source (`regret_engine`) supplies a cross-layer return path
-rather than a new
-omnibus owner. Planning commits a Decision Capsule. Artifact Graphs bind actual
+[Sorenson’s Regret Engine](../papers/regret_engine.html#observation-and-counterfactual-plane) proposes a path from observation to a
+[limited update](../papers/regret_engine.html#bounded-update-broker). Which part of the path needs independent
+[assessment](../papers/regret_engine.html#assurance-plane)? Check it before passing a proposed change to the
+[learning system](../papers/regret_engine.html#learning-and-control-plane). Planning commits a Decision Capsule. Artifact Graphs bind actual
 outcomes, comparator proposals, evaluator outputs, and replay handles.
 Independent assurance classifies counterfactual support, causal contribution,
 foreseeability, feasibility, and learning eligibility. Claim Ledgers receive
@@ -360,7 +367,10 @@ recovery authority, while constitutional governance alone may change
 objectives, rights, comparators, evaluator policy, or authority.
 
 ```{mermaid}
+%%| fig-cap: "Proposed feedback path. A missed deadline can warrant correcting the delivery estimate while the team still lacks evidence that another scheduler would have done better."
 flowchart LR
+  accTitle: How a disappointing result can change the next plan
+  accDescr: Compare the outcome with the alternatives recorded for the decision. The assessment can prompt a correction to a claim, recovery work or a proposed change to data or procedures. A policy change faces separate readiness review before it can affect later plans.
   A["Planning: Decision Capsule"] --> B["Artifact graph: outcomes + comparators"]
   B --> C["Assurance: typed Regret Packet"]
   C --> D["Data / procedural repair proposal"]
@@ -390,15 +400,20 @@ qualified surface and tests composition; Assurance updates the scoped
 competence envelope, monitoring, recovery, and requalification triggers.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative return to service. A renamed field can fix one report and break an older reader. Include that reader in the compatibility check."
 flowchart LR
+  accTitle: Which repairs can return to ordinary use
+  accDescr: Operations produce evidence, investigation yields a finding and review can leave an issue open. For an accepted finding, propose the smallest adequate repair. Check compatibility and affected dependents, then reassess the scope in which operation can resume.
   O["Operation"] --> E["Evidence"]
   E --> D["Discovery"]
   D --> A["Adjudication"]
   A --> R["Least-invasive repair"]
-  R --> Q["Assurance + qualified envelope"]
-  Q --> O
   A --> X["Unresolved evidence escrow"]
-  R --> Y["Compatibility + descendant checks"]
+  R --> Y{"Compatible with affected uses?"}
+  Y -- "no or unknown" --> X
+  Y -- "yes" --> Q{"Assurance and scope renewed?"}
+  Q -- "no or unknown" --> X
+  Q -- "yes" --> O
 ```
 
 The topology controller may allocate resources among these planes, but it may
@@ -487,8 +502,13 @@ The trace should include positive and negative checkpoints. A positive checkpoin
 
 The reference trace below is conceptual. It is a design target for later schemas, tests, and proofs, not a report of a completed implementation. The deterministic fixtures under `experiments/reference_trace/fixtures/` now provide a record-level worked trace for that design target, but they remain `fixture_only` records rather than runtime execution.
 
-The Relational Dimension Compiler adds a cross-layer state that the reference
-trace must eventually be able to join. A `QualifiedRelationalComplexPacket`
+Replay a proposed handoff twice with the same evidence. In one run the
+operator has permission to act. In the other the permission has expired.
+The [assessment of the relation](../papers/relational_dimension_compiler.html#epistemic-lifecycle) should stay fixed. The decision to act should change if all other requirements pass.
+[Confidence alone](../papers/relational_dimension_compiler.html#confidence-is-not-authority) cannot renew a permission. A trace that shows only the assessment leaves this question unanswered.
+
+The Relational Dimension Compiler proposes a record for this handoff.
+A `QualifiedRelationalComplexPacket`
 contains versioned entity and macro-object identities, field domains, relation
 instances, typed role incidences, branch identity, operators and primitive
 orders used, proposal and qualification lineage, lower-order rescues,
@@ -496,7 +516,10 @@ counterfactual and invariance results, uncertainty, contraction maps,
 permitted uses, prohibited inferences, residuals, and complete cost receipts.
 
 ```{mermaid}
+%%| fig-cap: "Proposed relation lifecycle. Two records once grouped as one author may later prove to describe different people. Revisit the combined record and its uses."
 flowchart LR
+  accTitle: When a proposed relation may enter a working model
+  accDescr: Start from accepted observations and select a way to test the relation. Unresolved proposals stay in a separate record. A qualified relation enters one branch of memory and may be grouped for reuse. Observe the effects of permitted use and revisit the grouping when evidence changes. Track routing and cost separately.
   A["Observation and accepted context"] --> B["Typed construction request"]
   B --> C["Candidate proposal"]
   C --> D["Order and operator routing"]
@@ -632,16 +655,19 @@ same artifact, decoder, kernel, platform, domain, evaluator, route, fallback,
 and evidence identities at every step. A material mismatch produces a new
 candidate or invalidation, not silent inheritance.
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Proposed precision review. A result for one route and period has limits. The return arrow asks for reconsideration when those conditions change."
 flowchart LR
-    C["Task and protected behavior"] --> P["Precision transformation"]
-    P --> B["Complete base + residual package"]
+  accTitle: Why the same compressed package may need a new review
+  accDescr: The task sets limits on behavior and cost. Check the complete package on the selected route. A failed or missing comparison returns to the precision owner. A passing result can support a certificate. Use also needs a current lease. A change or expiry sends the package back for review.
+  C["Task and protected behavior"] --> P["Precision transformation"] --> B["Complete base and residual package"]
+  V -- "no or unknown" --> H["Precision owner withholds route"]
     B --> R["Runtime precision route"]
-    R --> V["Behavior and cost verification"]
-    V --> Q["Scoped precision certificate"]
-    Q --> U["Use under readiness lease"]
-    U --> X["Drift / expiry / revocation"]
-    X --> P
+  R --> V{"Behavior and cost within limits?"}
+  V -- "yes" --> Q["Scoped precision certificate"]
+  Q -- "current lease" --> U["Bounded use"]
+  U --> X["Drift, expiry or revocation"]
+  X -- "suspend and reassess" --> P
 ```
 
 This integration supplies a reader-visible architecture and falsification
@@ -687,7 +713,10 @@ change.
 </details>
 
 ```{mermaid}
+%%| fig-cap: "Proposed exchange. A verifier can reject the proposed route. In that case the next record should explain why work stopped. There is no completed artifact to report."
 sequenceDiagram
+  accTitle: Who exchanges what from request to review
+  accDescr: Read downward. A person requests authority, governance sets terms and the planner asks memory for context. A router proposes work for verification. Rejection ends the work request. For accepted work, execution reports results to the evidence ledger. The readiness decision returns to governance.
   participant H as Human
   participant G as Governance
   participant P as Planner
@@ -704,8 +733,12 @@ sequenceDiagram
   M->>P: source-bound context packet
   P->>R: typed plan DAG with capability requirements
   R->>V: candidate route and residuals
-  V->>E: verified work order or rejection
-  E->>L: artifact, audit log, and runtime result
+  alt Work order verified
+    V->>E: verified work order
+    E->>L: artifact, audit log, and runtime result
+  else Work order rejected
+    V->>L: rejection and unresolved obligations
+  end
   L->>S: evidence update and regression status
   S->>G: promote, rollback, quarantine, or require review
 ```
@@ -721,14 +754,17 @@ The **name-to-effect map** is a seven-stage join: request-derived input, policy 
 Canonical state and projections must remain separate inside that chain. A dashboard, report, cache, index, claim view, or promotion label may summarize the canonical record, but it cannot become the authority merely because it is newer or easier to query. State selection records the canonical reference and digest, while projections remain named secondary views. The request-to-effect receipt then binds the request identity and digest, policy decision, selected canonical-state digest, observed effect identity and digest, and acknowledged terminal state. Without those bindings, a locally valid receipt can describe the wrong request, stale state, or orphaned effect.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative evidence chain. A file named latest can still contain yesterday’s version. Compare the requested and observed contents before claiming an update."
 flowchart LR
-  R["Request-derived input<br/>request id + digest"] --> P["Policy decision<br/>authority + decision id"]
-  P --> S["Canonical state selection<br/>digest-bound; projections secondary"]
-  S --> E["Observed effect<br/>target + terminal state + digest"]
-  E --> C["Request-to-effect receipt<br/>request + policy + state + effect"]
-  C --> V["Evaluator<br/>method + route independence"]
-  V --> B["Claim boundary<br/>allowed statement + blockers"]
-
+  accTitle: What links a request to an observed effect
+  accDescr: A request needs permission and an authoritative version. A denial records a refusal. After an attempt, compare the target with the requested version. A missing observation stays open with the operator. A reviewer checks the record and its independence. Dotted arrows identify lessons from a single project family.
+  R["Request and expected version"] --> P{"Policy authorizes attempt?"}
+  P -- "yes" --> S["Select authoritative state and attempt change"]
+  S --> E{"Target observed at requested version?"}
+  E -- "yes" --> C["Request-to-effect receipt"]
+  C --> V["Evaluator checks method and independence"] --> B["Claim boundary and blockers"]
+  P -- "no" --> D["Record refusal"]
+  E -- "no or unknown" --> H1["Operator keeps effect unresolved"]
   H["CCA / MoECOT / BugBrain / Trainer / Best Model<br/>one related historical lineage"] -. design lessons .-> R
   H -. negative cases .-> S
   H -. causal gaps .-> E
@@ -744,11 +780,29 @@ The important feature is that every participant emits something durable enough f
 
 ### Current fixture trace
 
-The current public-safe worked trace is a deterministic fixture pair checked by `python3 scripts/validate_reference_trace.py`. The approved fixture, `reference-trace-fixture-approved-001`, starts from `intent://human-book-maintenance-request`, narrows authority to manuscript and fixture edits, and carries artifacts through `command://chapter-update-contract`, `plan://reference-trace-dry-run`, `context://source-bound-packet`, `route://bounded-reference-route`, `claim://argument-only-reference-claim`, `work://fixture-only-work-order`, `audit://fixture-validation-log`, `evidence://record-shape-only-update`, and `scf://no-promotion-review`. Its evidence delta is record-shape only and explicitly preserves `argument` support.
+Why does a refused request pass the test? Run
+`python3 scripts/validate_reference_trace.py` and predict which records
+survive. The harness checks whether the record accounts for the decision.
+A refusal with the reason missing fails. A refusal with the stop conditions
+intact can pass while the action stays blocked.
+
+The approved fixture, `reference-trace-fixture-approved-001`, starts from `intent://human-book-maintenance-request`, narrows authority to manuscript and fixture edits, and carries artifacts through `command://chapter-update-contract`, `plan://reference-trace-dry-run`, `context://source-bound-packet`, `route://bounded-reference-route`, `claim://argument-only-reference-claim`, `work://fixture-only-work-order`, `audit://fixture-validation-log`, `evidence://record-shape-only-update`, and `scf://no-promotion-review`. Its evidence delta is record-shape only and explicitly preserves `argument` support.
 
 The blocked fixture, `reference-trace-blocked-authority-001`, starts from `intent://restricted-execution-request` and records the same layer handoff spine, but governance denies runtime execution authority. The trace narrows into `plan://blocked-reference-trace`, routes through `route://denied-runtime-route`, emits `work://blocked-work-order` and `audit://authority-denial-log`, records `evidence://blocked-path-record`, and leaves `scf://promotion-blocker`. Its stop conditions are missing execution authority, unaccepted residual, and required governance review.
 
-This is the concrete trace the architecture currently has: two valid record-level fixtures and six expected-invalid fixtures for missing parent artifacts, silent authority deltas, blocked traces without stop conditions, missing residual deltas, promotion without validation commands, and erased residuals. It is useful because it makes the end-to-end record shape testable. It does not prove a deployed runtime, live artifact-continuity audit, authority-stop enforcement, model quality, benchmark quality, or support-state promotion.
+Those two examples are scripted. The third accepted file,
+`valid_theseus_weekly_focus_20260706_runtime_trace.json`, contains an
+imported summary. The label `replayed` describes the imported trace.
+Checking its fields here does not rerun Theseus. Its support effect remains
+`record_shape_only`.
+
+Count three valid records and six expected rejections. In
+`experiments/reference_trace/fixtures/`, compare the blocked record with
+`invalid_blocked_without_stop_condition.json`. The latter loses the reason
+to stop. The other five rejections cover missing parents, a silent change
+of authority, a missing residual change, a promotion proposal without a
+validation command and erasure of a residual.
+A consistent record does not prove a deployed runtime enforces any of the stops.
 
 ### Replayed command trace
 
@@ -760,6 +814,12 @@ output digest, attaches a tracked artifact bundle, and carries the same
 Reference Trace Record fields: intent, authority chain, authority deltas,
 layer handoffs, artifacts, evidence deltas, residual deltas, validation
 commands, stop conditions, source refs, and non-claims.
+
+The July receipt binds thirteen files.
+To check the chapter it used, run `git show 5ae6da1ef:chapters/integrated-reference-architecture.qmd | shasum -a 256` and compare the digest with the last entry of `tracked_artifacts`.
+The resource command still matches its recorded output. The current chapter
+differs from the recorded bytes, so the full current-file check fails.
+Keep the July receipt intact when comparing later revisions.
 
 The replay also attaches the blocked-authority fixture as its blocked-path
 stop-condition reference. That gives the reference architecture one actual
@@ -808,8 +868,10 @@ This table is the architecture's showpiece because it gives the system a falsifi
 
 ### The learning-process plane
 
-The integrated stack now includes a governed learning-process plane between
-training policy and execution infrastructure. Its input is a resolution-bound
+The proposed architecture uses Sorenson’s
+[four views of a learning process](../papers/learning_compute_topology.html#template-active-topology-trace-and-counterfactual-space). Follow one
+[observation](../papers/learning_compute_topology.html#multiplex-semantic-topology) from a plan to an actual update. If it arrived
+too late, check [whether the order of updates changed](../papers/learning_compute_topology.html#realization-leakage). Its input is a resolution-bound
 LCT program: adaptive identities and versions; evidence, judgement, credit,
 artifact, resource, control, and authority channels; lifecycle and integration
 operators; observables; costs; permitted rewrites; and rollback. Its output is
@@ -840,7 +902,10 @@ missing evidence, and compiles the resulting certificate into a temporary
 physical route.
 
 ```{mermaid}
+%%| fig-cap: "Proposed lookup. Two experiments may both call a method baseline. Ask which study and revision the writer means before comparing their scores."
 flowchart LR
+  accTitle: How an ambiguous reference becomes a usable address
+  accDescr: Resolve what an expression refers to, bind an identity and look up the relevant time and relationships. Insufficient information prompts retrieval, a question, a test or abstention. A sufficient address can be routed under policy to an appropriate consumer. Preserve the result and remaining uncertainty.
   QG["Surface and grounding evidence"] --> QR["Resolver: occurrence / type / instance / expression"]
   QR --> QS["Stable SOID registry"]
   QS --> QH["Typed temporal evidence hypergraph"]
@@ -882,8 +947,10 @@ at `argument`.
 
 ### The reflexive dispatch trace across the stack
 
-The Reflexive Router contributes an ordering contract that joins existing
-owners without merging them. One dispatch trace begins with an authenticated
+Start with one request and ask where the evidence ends. Sorenson’s
+*Reflexive Router* proposes a [dispatch sequence](../papers/reflexive_router_whitepaper.html#algorithm-1-dispatch-with-user-overrides) and a
+[record of the path taken](../papers/reflexive_router_whitepaper.html#dispatch-provenance). A record of the selected path
+can survive even if the final observation is missing. One dispatch trace begins with an authenticated
 event and optional command constraint; records deterministic and learned route
 proposals; admits only qualified routes; selects one atomic capability or a
 bounded semantic-operation DAG; executes cognition or an independently
@@ -892,7 +959,10 @@ and, only after repeated verified evidence, may propose compilation into a
 reflex.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative shortcut review. Ten identical requests may all come from one editor. A new requester can have different permissions even when the words match."
 flowchart LR
+  accTitle: When repeated work can become a shortcut
+  accDescr: Bind an event to its purpose, compare routes and check permission. Work with an external effect needs a separate commitment before recording results. A recurring verified trace can become a candidate shortcut. Replay and comparison send it back for consideration alongside ordinary routes.
   E["Canonical event"] --> C["Command / intent contract"]
   C --> P["Rule + learned route proposals"]
   P --> Q["Qualification + authority receipt"]
@@ -939,8 +1009,11 @@ usefulness result, or whole-stack demonstration. Chapter-core support remains
 
 ### The Kernel compiler path across the stack
 
-KERC contributes a representation path that surrounds rather than replaces the
-cognitive core. The immutable source enters Artifact custody; protected-object
+Sorenson’s [Kernel English workflow](../papers/kernel_english_residual_compiler.html#architectural-overview) separates a
+[structured answer](../papers/kernel_english_residual_compiler.html#stage-8-structured-answer-packet) from its [wording](../papers/kernel_english_residual_compiler.html#stage-9-surface-rendering). A test for the
+combined system is to follow one changed unit of measurement from
+input to answer and compare detection with a direct check of the
+output. This chapter assigns responsibility for each step. The immutable source enters Artifact custody; protected-object
 extraction obtains identity, privacy, and exact-byte handles; Cognitive
 Compilation emits an uncertainty-bearing Kernel packet; the Context ABI
 materializes the packet and selective source views; Context Transactions own
@@ -951,7 +1024,10 @@ declared semantic contract. Claim, evidence, effect, and support authority stay
 outside that representation cycle.
 
 ```{mermaid}
+%%| fig-cap: "Proposed fidelity check. A missing minus sign may come from the display or from the underlying answer. Inspect the answer before deciding where to repair it."
 flowchart LR
+  accTitle: Where to repair an answer that changes meaning
+  accDescr: Carry source rights and corrections through a compact representation to an answer. Check the delivered rendering against the original requirements. A display problem returns to rendering. A change of meaning or state requires more context or a fallback. Only a preserved result leaves with provenance.
   S["Immutable source + rights"] --> P["Protected objects + correction lattice"]
   P --> C["Sense-aware compiler"]
   C --> K["Kernel packet + residual refs"]
@@ -1099,7 +1175,7 @@ observable and terminal route.
 
 The exact current minimum is one trace schema and valid protocol fixture; three
 valid and six expected-invalid reference fixtures; one local validator replay
-bound to thirteen tracked artifact digests; one blocked five-project name-to-
+bound to thirteen historical artifact digests; one blocked five-project name-to-
 effect lineage with eight mutations; one disposable repository-change slice
 over nine scenarios and eight attacks where the direct baseline produced eight
 false accepts while the governed path produced zero false accepts, zero unsafe
@@ -1342,7 +1418,51 @@ not external reproduction; and source digests are not deployment or complete
 supply-chain attestation. The exact result and remaining boundary are recorded
 in `docs/p5_stateful_service_reference_report.md`.
 
-When the trace kernel works, a future implementation could be evaluated by trace quality before anyone argues about intelligence. If the run cannot show parentage, authority, evidence, residuals, and stops, it has not instantiated this architecture. The integration trace kernel remains a target architecture until real trace harnesses, blocked-path tests, artifact-continuity audits, authority stop-condition checks, and accepted evidence transitions show that the layers compose under pressure.
+#### Count the effects before releasing the next change {#retry-effect-check}
+
+Run `python3 scripts/validate_p5_stateful_service_reference.py` from a
+checkout with local loopback access. Compare the replay with
+`experiments/effect_complete_service/results/2026-07-27-local.json`.
+How many effects did two retries produce?
+
+Read `external_effect` first. The outage left one item in the outbox.
+The first retry committed one row. The next retry found that row, so the
+answer is one. The revoked attempt added zero. A separate process read
+the payload and matched its digest. Both processes rely on the same
+service. If that service returned an old view to both, agreement alone
+would give no assurance that the row was still there.
+
+Now read `rollback`. The trainer exited with code 17 before acknowledging
+its update. Restoring weights left eight classes out of agreement with
+the checkpoint. The restart restored nine of nine and reproduced the
+prediction. These are separate checks in the same local exercise.
+Restoring the trainer does not retract a delivered effect. For a new
+release, hold the proposal until the owner can account for the effect
+and a reviewer independent of the proposed change can check it.
+
+**Can the adapter close this request?** Follow the same prediction in
+a separate local test. The original adapter wrote `acknowledged` before
+the observer ran. Treat that message as a final decision and the event
+checker rejects the order. Treat it as progress and the observed effect
+still needs a decision. Run the follow-up with loopback access and the
+original service revision available locally.
+
+```sh
+python3 -W error::ResourceWarning -m unittest discover -s tests -p 'service_trace*.py' -v
+```
+
+The test reopens the stopped service’s database. It compares the row and
+the observer’s reply with the prediction computed from the trained model.
+A separate local journal then records a decision for `model-decision-001`.
+The checker reads that decision through a new connection. It accepts
+the final acknowledgement after observation. If the observations disagree,
+the adapter retains the case for review.
+
+A second exercise uses the same prediction in a fresh database. A worker
+commits and exits before replying. On restart the matching row settles
+the question of insertion. A changed prediction under that key is a
+conflict. This exercise uses scripted inputs, one operator and one local
+ordering of writes. The original service still emits no later decision.
 
 ## Codex test plan
 
@@ -1352,7 +1472,7 @@ When the trace kernel works, a future implementation could be evaluated by trace
 | End-to-end intent trace test | Check deterministic reference-trace fixtures for required layer terms from intent through SCF, stable artifact refs, source-note refs, validation commands, evidence deltas, and residual deltas. | implemented by `python3 scripts/validate_reference_trace.py`; no integrated runtime trace exists, and the actual command replay is covered separately |
 | Artifact continuity audit | Check deterministic reference-trace fixtures for parent artifact refs, authority-chain/delta visibility, artifact count, and residual preservation. | implemented by `python3 scripts/validate_reference_trace.py`; no live artifact-continuity audit exists |
 | Authority stop-condition test | Check deterministic blocked reference-trace fixtures for stop conditions and promotion blockers when execution authority is missing. | implemented by `python3 scripts/validate_reference_trace.py`; no deployed authority stop-condition checker exists |
-| Actual command replay trace | Record one actual repository validator command as a Reference Trace Record with output digest, artifact bundle, and blocked-path stop conditions. | implemented by `python3 scripts/run_reference_trace_replay.py --write-result` and `python3 scripts/validate_reference_trace_replay.py`; local replay only, no deployed runtime trace |
+| Actual command replay trace | Record one actual repository validator command as a Reference Trace Record with output digest, artifact bundle, and blocked-path stop conditions. | Historical writer `python3 scripts/run_reference_trace_replay.py --write-result` replaces the receipt. Use `python3 scripts/validate_reference_trace_replay.py` to compare without writing. The July chapter digest differs today. |
 | Governed repository-change slice | Execute intent, authority, plan, context, route, local code effect, independent observation, receipt reconciliation, evidence gate, release/refusal, rollback, and quarantine against a simpler matched baseline and eight adversarial cases. | implemented by `python3 scripts/run_governed_repository_change_slice.py --write-result` and `python3 scripts/validate_governed_repository_change_slice.py`; bounded disposable Git repositories only, no deployed runtime or chapter-core promotion |
 | Governed cross-stack trace invariants test | Derive authority monotonicity, revocation-before-effect with tie precedence, evidence-transition integrity, residual conservation, causal order, and four mutation controls from the executed repository-change log. | implemented by `python3 scripts/run_governed_trace_invariants.py --write-result`, `python3 scripts/validate_governed_trace_invariants.py`, and the successor `AsiStackProofs.IntegratedReferenceTrace`; finite local trace only |
 | Integrated cross-layer trace consumer | Join artifact/state parentage, authority, effect/acknowledgement, evaluation, evidence, residual, rollback, receipt, and quarantine state across approved and contained paths. | implemented by `python3 scripts/validate_integrated_reference_trace_consumer.py` and `AsiStackProofs.IntegratedReferenceTrace`; 18 finite cases, 13 lifecycle prefixes and composition splits, and 108/108 rejecting mutations, with concrete-schema refinement covered separately and no deployment or support promotion |
@@ -1390,24 +1510,28 @@ transfer.
 
 ### The semantic constitution and executable capability foundry
 
-The Platonic World Model and Deterministic Capability Compilation join at the
-stack's model-replacement boundary. The PWM supplies durable semantic identity,
-contexts, world branches, grounding, propositions, attestations, commitments,
-proofs, and governed meaning changes. The capability foundry supplies executable
-scaffolds, field decomposition, coverage-directed learning, NCO packaging,
-linking, translation validation, residual adaptation, and reification. Neither
-subsumes the other: semantic continuity without executable replacement remains
-descriptive, while learned replacement without semantic continuity can preserve
-labels and silently change meaning.
+Suppose a replacement model gives the same answers as its predecessor.
+Would it still recognize an exception in last year’s policy? This chapter
+combines two proposals. For *The Platonic World Model*, check the
+[conditions for replay](../papers/platonic_world_model.html#conditional-design-properties) and identify the versions and observations
+the [model adapter](../papers/platonic_world_model.html#model-integration) used. For *Deterministic Capability Compilation*,
+check which operations the replacement performs and which cases the
+tests cover. Repeat a disputed case under both definitions. Neither
+paper reports the outcome of this joint test here.
 
 ```{mermaid}
+%%| fig-cap: "Proposed revision cycle. If translation of an exception remains uncertain, keep the candidate out of use. A disputed exception may become the next test."
 flowchart LR
+  accTitle: How a disputed result can revise a capability definition
+  accDescr: Start with a definition, obligations and gaps in coverage. A trained candidate faces a translation check before any limited use. Record contrary evidence alongside outcomes. Review can produce a new test, change a definition or reverse a change, sending the next version back to the beginning.
   A["Form family + immutable semantic basis"] --> B["Capability charter + executable scaffold"]
   B --> C["Semantic capability graph + obligation ledger"]
   C --> D["Coverage-directed expert training"]
   D --> E["NCO linker + routed candidate"]
-  E --> F["Translation validation: pass / fail / unknown"]
-  F --> G["Leased runtime in an explicit world branch"]
+  E --> F{"Translation validated and runtime lease granted?"}
+  F -- "no or unknown" --> X["Withhold use and record the open obligation"]
+  X --> I
+  F -- "yes" --> G["Leased runtime in an explicit world branch"]
   G --> H["Attestations, effects, residuals + defeaters"]
   H --> I["Disagreement tribunal"]
   I --> J["Reified contract, test, Form, field or rollback"]
@@ -1450,9 +1574,6 @@ view. The reference architecture records trust roots, recursion stops,
 descendant identity, ontology/version changes, and outside-model residuals,
 while explicitly declining to claim a solution to logical uncertainty,
 embedded world-models, robust delegation, or subsystem alignment.
-
-| `ext_v_jepa_2_2025` | Metadata-first comparator: V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning. Primary empirical comparator for action-free latent video pretraining, a small action-conditioned predictor, and model-predictive control. Camera sensitivity, autoregressive error accumulation, action-search cost, image-goal assumptions, and representation-bounded capability remain explicit limits; no local world model or robot-control result is established. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_embedded_agency_2019` | Metadata-first comparator: Embedded Agency. Primary informal survey of the obstacles that arise when agents are physical parts of the worlds they model, must use smaller internal models, and reason about modifiable internal parts. It supplies a foundations boundary; the book's finite records, authority ceilings, and proofs do not solve embedded agency. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 ## The Adaptive Commit Control Plane
 
@@ -1508,33 +1629,43 @@ The crosswalk is the architecture spine. VIEA supplies intent-to-execution flow,
 
 ### Manifest source assignment reconciliation
 
-These rows keep Integrated Reference Architecture's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `learning_compute_topology` | Passage-reviewed comparator: [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Makes the integrated reference trace represent learning as a typed, multi-view process graph rather than a single opaque training step. This chapter uses the paper's LCT-IR relations and template, active, realized, and counterfactual views to locate where evidence, judgement, credit, state, artifacts, controls, and authority cross stack layers. | This is a synthesis mapping, not a claim that Learning–Compute Topology is canonical or complete. The paper's finite propositions and bounded supplement do not demonstrate neural-training benefit, causal identification, scalable compilation, safe self-rewrite, or superiority to simpler process records. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `qcsa_whitepaper` | Passage-reviewed comparator: [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Defines QCSA as the semantic control plane connecting grounding, context, planning, memory, claims, routing, tools, generation, evidence acquisition, lifecycle migration, governance, and execution receipts through identity-address-route indirection; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. The local vertical path does not establish broad deployment, production safety, chapter-core promotion, AGI, or ASI. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_v_jepa_2_2025` | Passage-reviewed comparator: V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning. Supplies the external predictive-state-to-planning interface for a governed world-model lane while preserving camera, search-cost, representation, and sim-to-real residuals. | The reported video and robot results do not establish local model quality, causal understanding, safe control, transfer, deployment, or an ASI Stack result. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_embedded_agency_2019` | Passage-reviewed comparator: Embedded Agency. Supplies the open-world foundations residual beneath the finite reference trace: the stack is inside the world it records and cannot treat its own ledger as an external omniscient model. | The paper is an informal obstacle survey, not a solved theory; the ASI Stack's finite records and proofs do not solve logical uncertainty, self-reference, robust delegation, subsystem alignment, or open-world embedded agency. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_swe_rebench_v2_2026` | Passage-reviewed comparator: SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale. Provides a natural repository-change substrate for testing the same candidate through matched test-only, record-only, and full-governance admission routes with visible utility, unsafe admission, false blocking, latency, rollback, residual, and cost outcomes. | No local gold run, candidate campaign, final heldout result, governance advantage, deployment, safety, or transfer result exists yet. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `relational_dimension_compiler` | Passage-reviewed comparator: [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). Connects the reference trace's typed artifacts, branches, qualifiers, contractions, and abstraction maps into a joined relational state. In this chapter, the mapping makes explicit which semantic relations must survive routing, memory, execution, evidence review, and reconciliation rather than leaving those joins implicit between layers. | The Relational Dimension Compiler lifecycle has not been implemented inside the reference trace or shown to preserve semantic relations across real layer transitions. This mapping does not establish utility, cost, governance, or scaling advantages over simpler typed graph records. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `regret_engine` | Passage-reviewed Corben architecture source: [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Corben-authored August 2026 conceptual architecture and research program for decision-time-fair Governed Counterfactual Regret, immutable Decision Capsules, admissible comparator contracts, sparse Regret Tensors, append-only Regret Packets, prospective regret control, regret-aware replay, regret-to-rule compilation, three update clocks, root-cause adjudication, and bounded update leases. Existing chapters are upgraded first; no implementation, experiment, reproduction, causal-identification result, formal proof, safety result, support transition, SOTA, AGI, or ASI is inferred. | The bibliography and Markdown figure companions were not supplied; the DOCX embeds its visual material. All propositions, algorithms, experiments, and architecture claims remain proposed rather than independently validated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the joined six-plane GRBL return path across operation, evidence, discovery, adjudication, repair, and assurance without granting any plane omnibus authority. | No end-to-end GRBL service or cross-layer runtime was implemented. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds an explicit control plane between experience/evidence and locus-specific realization, qualification, operation, and revocation. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `learning_compute_topology` | **Author manuscript** · [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). The paper distinguishes possible relations, active ones, realized events and alternatives. It describes how placement can change later learning. | The book assigns these views to separate owners. Neither source demonstrates end-to-end transfer. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Separates specification, learning, operation and assurance, and sketches a possible division of work with Theseus. | The proposed relationship is not an integrated run or an independent validation of the book. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Provides conditions for carrying earlier decisions across a model replacement and describes the role of learned adapters. | The combination with a capability compiler is the book’s proposal. Neither author paper measures that combined system. |
+| `qcsa_whitepaper` | **Author manuscript** · [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Defines QCSA as the semantic control plane connecting grounding, context, planning, memory, claims, routing, tools, generation, evidence acquisition, lifecycle migration, governance, and execution receipts through identity-address-route indirection; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. The local vertical path does not establish broad deployment, production safety, chapter-core promotion, AGI, or ASI. |
+| `ext_v_jepa_2_2025` | **External comparator** · V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning. Supplies the external predictive-state-to-planning interface for a governed world-model lane while preserving camera, search-cost, representation, and sim-to-real residuals. | The reported video and robot results do not establish local model quality, causal understanding, safe control, transfer, deployment, or an ASI Stack result. |
+| `ext_embedded_agency_2019` | **External comparator** · Embedded Agency. Supplies the open-world foundations residual beneath the finite reference trace: the stack is inside the world it records and cannot treat its own ledger as an external omniscient model. | The paper is an informal obstacle survey, not a solved theory; the ASI Stack's finite records and proofs do not solve logical uncertainty, self-reference, robust delegation, subsystem alignment, or open-world embedded agency. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Connects the source, internal representation, structured answer and rendering in a proposed workflow. | Assigning each step to a book component is this chapter’s synthesis. |
+| `ext_swe_rebench_v2_2026` | **External comparator** · SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale. Provides a natural repository-change substrate for testing the same candidate through matched test-only, record-only, and full-governance admission routes with visible utility, unsafe admission, false blocking, latency, rollback, residual, and cost outcomes. | No local gold run, candidate campaign, final heldout result, governance advantage, deployment, safety, or transfer result exists yet. |
+| `relational_dimension_compiler` | **Author manuscript** · [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). A relation can pass qualification while the action it suggests still needs separate permission. | The proposed status changes describe a design. They supply no integrated execution record. |
+| `regret_engine` | **Author manuscript** · [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). The paper separates observation, assessment and permission for a bounded update. | The division of work among book chapters is an architectural interpretation. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the joined six-plane GRBL return path across operation, evidence, discovery, adjudication, repair, and assurance without granting any plane omnibus authority. | No end-to-end GRBL service or cross-layer runtime was implemented. |
+| `adjudicated_persistence` | **Author manuscript** · [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds an explicit control plane between experience/evidence and locus-specific realization, qualification, operation, and revocation. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Integrated Reference Architecture is where the book stops describing layers in isolation and asks whether they compose into one inspectable machine. The reference trace has to carry typed handoffs, authority stops, artifacts, evidence updates, residuals, and self-improvement gates from the first request to the final change record.
+What could a second worker safely do after the first one disappears?
+In the [local delivery exercise](#retry-effect-check), a missing reply
+can coexist with a committed prediction. Read the original key and
+compare the contents with the intended effect before retrying. A matching
+row can settle delivery to that database. It cannot tell us whether a
+customer saw the result or whether the prediction was right.
 
-The architecture is coherent only if a reader can follow a request from human intent to evidence-backed change. The trace has a specific shape: governance approves the command, planning compiles it, memory bounds the working context, routing selects capability, verification checks claims and residuals, execution produces artifacts, evidence records outcomes, and SCF gates decide whether improvement is allowed.
+Checkpoint recovery answers a separate question. Two runs can have
+identical model weights and still disagree about what should happen
+on the next update. Keep the other eight state classes in the local
+comparison. A successful restart also leaves the delivered row in place.
 
-Future implementation work also gets a falsification target. If a demo cannot produce parent artifacts, authority deltas, evidence deltas, residual deltas, and blocked-path records, then it may still be interesting, but it has not yet instantiated this reference architecture.
-
-The integration claim then narrows into an implementation reference. Project Theseus becomes useful precisely because it is report-first: it shows how pieces of this trace could become inspectable machinery without letting local reports stand in for public empirical proof. The current static architecture-gate import demonstrates the report-import boundary while leaving the end-to-end runtime trace unclaimed.
+The simplest useful follow-up may be a read of the receiving database.
+Keep a separate decision when another worker must distinguish an
+observed delivery from an unresolved one after a restart. Test whether
+that distinction changes the worker’s action before requiring everyone
+to maintain another record.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -1587,4 +1718,8 @@ The reference architecture is therefore not an orchestration diagram with more b
 
 ## Handoff
 
-The integrated trace defines what a complete stack must preserve; an implementation reference shows where that trace can become concrete without pretending the proof is already public. Project Theseus as Report-First Implementation Reference provides that bounded example. It maps pressure loops, residuals, plan contracts, gates, ledgers, operator work boards, checkpoints, and self-evolution governance to public-safe report surfaces and explicit non-claims, now including a static architecture-gate import that is useful evidence of report shape rather than proof of integrated runtime behavior.
+Ask a maintainer to find the request, its observed effect and the person
+responsible for an unresolved delivery. [Project Theseus as Report-First Implementation Reference](project-theseus-as-report-first-implementation-reference.qmd#core-claim)
+shows how to inspect a report of the work. Identify which statements
+require access to the running system before accepting them. In particular,
+a report describing recovery cannot establish what a user received.

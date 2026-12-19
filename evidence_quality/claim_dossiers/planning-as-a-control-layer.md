@@ -2,11 +2,11 @@
 
 Chapter ID: `planning-as-a-control-layer`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/planning-as-a-control-layer.qmd) · [Check the review](../../evidence_quality/claim_reviews/planning-as-a-control-layer.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -87,9 +87,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `planning-as-a-control-layer.formal.planforge-dag-operational-invariant` | `formal_target` | `formal` | `semantically_reviewed` | An executable finite plan graph verifies node bounds and strict topological order over its actual edge list; every dependency path strictly increases and therefore cannot cycle. A five-field summary has a valid/invalid admission collision that no exact summary-only classifier can recover, while the complete edge-carrying transport round-trips, is injective, and preserves admission. |
 | `planning-as-a-control-layer.formal.planforge-dag-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | A node whose quality predicate fails must escalate or emit a residual. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

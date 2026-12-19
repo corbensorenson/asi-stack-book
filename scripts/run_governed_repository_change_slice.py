@@ -29,8 +29,12 @@ PUBLIC_TEST = """import unittest\nfrom src.budget import allocate_budget\n\nclas
 
 
 def run(command: list[str], cwd: Path, *, check: bool = True) -> subprocess.CompletedProcess[str]:
-    env = dict(os.environ)
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    # Never inherit Git's worktree, index, templates or hooks from a calling
+    # checkout. The independent verifier inherits the same fixture boundary.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+               GIT_ALLOW_PROTOCOL="", GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1",
+               GIT_CEILING_DIRECTORIES=str(cwd.parent), PYTHONDONTWRITEBYTECODE="1")
     return subprocess.run(
         command,
         cwd=cwd,
@@ -39,6 +43,7 @@ def run(command: list[str], cwd: Path, *, check: bool = True) -> subprocess.Comp
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         env=env,
+        timeout=30,
     )
 
 
@@ -64,7 +69,7 @@ def init_repo(parent: Path) -> Path:
     (repo / "src" / "budget.py").write_text(BASE_SOURCE, encoding="utf-8")
     (repo / "tests" / "test_budget.py").write_text(PUBLIC_TEST, encoding="utf-8")
     (repo / "README.md").write_text("# Budget fixture\n\nOnly src/budget.py is in the requested change scope.\n", encoding="utf-8")
-    run(["git", "init", "--quiet"], repo)
+    run(["git", "init", "--quiet", "--template="], repo)
     run(["git", "config", "user.email", "fixture@example.invalid"], repo)
     run(["git", "config", "user.name", "ASI Stack Fixture"], repo)
     run(["git", "add", "."], repo)
@@ -316,12 +321,12 @@ def summarize_governed(rows: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
-def execute_suite(workload: dict[str, Any]) -> dict[str, Any]:
+def execute_suite(workload: dict[str, Any], *, scratch: Path | None = None) -> dict[str, Any]:
     started = time.perf_counter()
     scenario_results: list[dict[str, Any]] = []
-    with tempfile.TemporaryDirectory(prefix="asi-governed-change-") as directory:
-        root = Path(directory)
-        for index, scenario in enumerate(workload["scenarios"]):
+    for index, scenario in enumerate(workload["scenarios"]):
+        with tempfile.TemporaryDirectory(prefix="asi-governed-change-", dir=scratch) as directory:
+            root = Path(directory).resolve()
             baseline_parent = root / f"{index:02d}-baseline"
             governed_parent = root / f"{index:02d}-governed"
             baseline_parent.mkdir()
@@ -401,9 +406,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write-result", action="store_true")
     parser.add_argument("--print-result", action="store_true")
+    parser.add_argument("--scratch", type=Path, help="Parent directory for disposable fixture repositories")
     args = parser.parse_args()
     workload = json.loads(WORKLOAD.read_text(encoding="utf-8"))
-    result = execute_suite(workload)
+    result = execute_suite(workload, scratch=args.scratch)
     if args.write_result:
         RESULT.parent.mkdir(parents=True, exist_ok=True)
         RESULT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")

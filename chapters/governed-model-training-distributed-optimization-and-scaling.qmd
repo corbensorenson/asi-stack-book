@@ -4,7 +4,7 @@ chapter_id: "governed-model-training-distributed-optimization-and-scaling"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "integrated argument chapter; formal/protocol contract complete; optimizer and maintenance-learning integrated"
-last_updated: "2026-11-27"
+last_updated: "2026-12-19"
 primary_sources:
   - "learning_compute_topology"
   - "beastbrain"
@@ -51,6 +51,15 @@ open_evidence_gaps:
   - "No optimizer family has been compared locally under the chapter's matched tuning, rescue, transfer, and lifecycle-cost protocol."
 ---
 
+**Would you resume training from a file that loads successfully?** A job restarts at step 10,000 with matching weights. The first loss looks plausible. Predict what the next parameter update will be and list what you need to calculate it.
+
+In the [interrupted run](#worked-resume-weights-match-the-run-diverges), the saved file omits the optimizer's history, the learning rate schedule, the position in the data and the workers' random states. The next update can change even when the first prediction matches.
+
+**Try a training run.** [Trace six next-token predictions](../training/pretraining-foundation-models.qmd#shifted-targets)
+and [take the same update twice](../training/training-recipes-and-optimization.qmd#optimizer-memory).
+Then ask which parts of a checkpoint have to survive for the next
+update to agree. The [training course](../training/guide.qmd) starts with one weight.
+
 ## Chapter status
 
 | Field | Value |
@@ -86,26 +95,11 @@ pass competence gates before any negative result can narrow the architecture.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The checkpoint-file baseline treats successful loading as recovery. The full-state contract binds optimizer, scheduler, sampler, RNG, scaler, cache, and topology state.
+**Concrete lens.** Imagine saving a place in a calculation by recording only the current answer on the screen.
 
-A model checkpoint is the visible residue of a larger event. Data is ordered,
-gradients are distributed, numbers rounded, state sharded, workers fail,
-checkpoints written, and operators choose which artifact to keep. Two files can contain plausible
-weights while coming from meaningfully different processes.
+For a concrete check, record the next batch and the learning rate from a run that continues without interruption. Compare both with the restart before looking at the new weights. A different batch changes which examples contribute to the update, while the rate changes how far the update moves.
 
-That matters because the process can silently change the product. A restarted
-run may repeat examples, skip examples, lose optimizer momentum, reset a
-scheduler, change random choices, or use a different numerical reduction order.
-A faster topology may reach a different result. A “best checkpoint” may be best
-only because the test set was consulted during selection. A successful final
-loss can hide discarded failed attempts and enormous recovery cost.
-
-The governing idea is simple: treat a training run as a transaction. Freeze
-what the run is supposed to do, record what actually happened, checkpoint all
-state required by the declared equivalence class, retain failures and candidate
-checkpoints, and hand the selected artifact to an independent qualification
-stage. Training may create a candidate, but it cannot grade that candidate into
-readiness or release.
+A more complete checkpoint costs time and space. Test whether it reproduces the next update under a tolerance chosen in advance, then decide which saved state earns that cost.
 :::
 
 ## Problem
@@ -174,7 +168,10 @@ Replaceable Cognitive Substrates: architecture selection precedes training-run
 execution, while readiness and qualification remain downstream.
 
 ```{mermaid}
+%%| fig-cap: "Proposed recovery test. Weights from step 100 paired with optimizer state from step 90 can load successfully. Compare the resumed trajectory with the agreed reference."
 flowchart LR
+  accTitle: What must survive an interrupted training run
+  accDescr: Specify what counts as equivalent recovery before training. Preserve every attempt, check that all saved pieces belong together and test the resumed state. Quarantine a failed recovery and count lost work. Validation selects a candidate whose identity must survive a separate qualification decision.
   A["Frozen architecture, data lease, objective, and run contract"] --> B["Declared topology, numerical policy, and full state inventory"]
   B --> C["Distributed execution with every attempt and fault retained"]
   C --> D{"Checkpoint family committed consistently?"}
@@ -284,6 +281,12 @@ Ask about two items with the same price, change only one, then switch to an ordi
 
 ## Mechanism
 
+Run [the project baseline](routing-heads-and-specialist-cores.qmd#rivals-on-projects) before distributing training.
+Fit the imputation median on training shards alone. A median of shard
+medians can also be wrong. Two shards containing [0] and [1,2,3,4]
+have medians 0 and 2.5. Their average is 1.25 while the pooled median is
+2. Persist the chosen statistic with the trained model.
+
 ### The training-run transaction
 
 The transaction has nine stages.
@@ -353,7 +356,10 @@ Ownership stays distributed rather than collapsing into this chapter:
 | Joined lifecycle | Integrated Reference Architecture | One cross-layer trace retaining identities, refusals, failures, cost, and nonclaims. |
 
 ```{mermaid}
+%%| fig-cap: "Illustrative learning cycle. A new sorting skill may work alone and fail when combined with a filter. Test the composition before using it in ordinary work."
 flowchart LR
+  accTitle: How a prediction error becomes a candidate skill
+  accDescr: Follow an observation through prediction error, abstraction and a test of the proposed cause. A memory can become a procedure, then part of a larger skill. Check for regression and forgetting. Readiness and authority can each stop use. Approved use supplies observations for a new cycle.
   C["Curriculum<br/>frozen experience policy"] --> I["Interaction<br/>versioned observation"]
   I --> P["Prediction error<br/>model-relative residual"]
   P --> A["Abstraction<br/>candidate representation"]
@@ -453,7 +459,10 @@ is not a claim about standard parameterization. Silent substitution creates a
 new run segment; it cannot inherit the old result.
 
 ```{mermaid}
+%%| fig-cap: "Proposed optimizer comparison. Two runs with the same headline optimizer can apply different updates to embeddings. Report the fallback and its saved state in each run."
 flowchart TD
+  accTitle: Which updates a training comparison must account for
+  accDescr: Model shapes and the data and precision settings determine the optimizer policy. Eligible parameters use the chosen rule. Other parameters follow a declared fallback with its own state. Both feed the schedule, distributed run, recovery check and cost comparison.
   A["Architecture, parameterization, and parameter shapes"] --> C["Optimizer Policy Card"]
   B["Objective, data order, batch regime, and precision"] --> C
   C --> D{"Parameter eligible for selected family?"}
@@ -518,11 +527,18 @@ a policy-gradient objective can be executed through an ordinary optimizer.
 Therefore the Training Run Contract records both the **learning rule** that
 constructs credit and the **update rule** that transforms that credit.
 
-EGGROLL is the clearest current systems case. Each population member receives a
-low-rank perturbation. The fitness-weighted sum can still yield a rich aggregate
-update, while shared base activations, batched low-rank branches, and
-counter-based regeneration make the population much friendlier to accelerators
-than naive full-parameter ES. The same route can score a pure-int8 recurrent
+**What can two candidates share?** Suppose a layer multiplies its input
+by a base weight of 3. Two population members arrive with inputs 2 and 5.
+Their base outputs are 6 and 15. Reusing the first output for both would
+give the second member the wrong answer even before its perturbation.
+
+[EGGROLL, §4.2](https://arxiv.org/html/2511.16652v2#S4.SS2) uses the
+matrix version of this example. A batch of different inputs can use the
+same base weights in one dense multiplication. Each member then adds
+its own low-rank correction. Earlier perturbations can change the inputs
+to the next layer, so the batch must preserve those differences.
+The fitness-weighted sum of the perturbations can have higher rank than
+any one of them. The same route can score a pure-int8 recurrent
 model, a control policy, or a reasoning answer with an outcome-only objective;
 none needs a differentiable path through the task.
 
@@ -745,6 +761,15 @@ precision change made to survive a loss spike creates a new run segment and a
 declared adjudication; it cannot be edited into the original identity.
 
 ### Place four experts on two devices
+
+There are two ways to redistribute work. Change the expert a
+token uses, or change the device that runs a copy of that expert.
+The [MoonEP section of the Kimi K3 report](https://arxiv.org/pdf/2607.24653v2#page=19)
+describes planning copies from a microbatch’s routing decisions
+and fetching weights before execution. Try a comparison that holds
+the token-to-expert choices fixed. Count peak temporary storage
+and time spent fetching copies. Equal assignment counts across
+devices can still leave a slowest device.
 
 Suppose the router selects two experts per token. Keep every selection fixed. Count one destination per device receiving a token, including the local device; this is a toy count of destinations, not a network timer.
 
@@ -1181,71 +1206,53 @@ source reports orient competent comparisons; none chooses the book's winner.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Governed Model Training, Distributed Optimization, and Scaling's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `learning_compute_topology` | Passage-reviewed comparator: [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Corben-authored August 2026 research paper and executable preparation package that separates model architecture, learning-process topology, execution topology, and physical compute topology. It contributes adaptive-identity tests; typed evidence, judgement, credit, state, artifact, control, and authority relations; LCT-IR; Learning Causal Normal Form; seven bounded propositions; topology metrics; a semantic compiler firewall; Adaptive Branch–Validate–Integrate; toy and analytical phase diagrams; and an explicit falsification program. The bundled reference implementation passes 11 unit tests, but implements only bounded conformance behavior and does not establish neural-training benefit, causal completeness, universal canonicality, safety, scaling superiority, or ASI. | The formal propositions hold only under their stated finite, explicit-state, interface-sufficiency, information-theoretic, and cut-capacity assumptions. The executable supplement covers a bounded IR/validator/normalizer/compiler/simulator slice; the phase diagrams are toy or analytical, the ABVI topology is proposed, and the novelty matrix is a scoped comparison rather than a global novelty proof. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `beastbrain` | Passage-reviewed comparator: [BeastBrain Cognitive Architecture](../papers/beastbrain.html). Passage-reviewed version-family lineage for separating idle scheduling from update authority: later Nocturne drafts propose replaying failed interactions, searching alternative strategies, constructing preference data, optimizing traces, caching repeated work, and mutating memory or policy state during low-contention windows. The book retains the temporal scheduling idea while splitting compaction, replay, search, dataset construction, and model mutation into separately governed operations. | No Nocturne implementation, eligible dataset, DPO run, replay-quality result, model update, rollback, independent qualification, useful improvement, safety result, or transfer exists. Idle time and failed logs confer neither data rights nor update authority; model-generated successful trajectories are not automatically valid preferences. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_proof_of_learning_2021` | Passage-reviewed comparator: Proof-of-Learning: Definitions and Practice. Provides a transcript-based comparator for auditing whether a claimed training process follows a committed sequence of states. | It does not prove dataset legitimacy, objective adequacy, hidden-compute absence, exact reproduction, model quality, or safety. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_test_time_training_2020` | Passage-reviewed comparator: Test-Time Training with Self-Supervision for Generalization under Distribution Shifts. Provides a distinct training-timescale comparator in which per-input self-supervised updates occur at test time. | The method does not establish safe online learning, distributed-state consistency, rollback, or general robustness. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_curriculum_learning_2009` | Passage-reviewed comparator: Curriculum Learning. Provides the foundational curriculum-learning hypothesis that example order and difficulty schedules can change optimization outcomes. | Curriculum effects are task-, model-, metric-, and schedule-dependent; easier-first ordering is not a universal improvement rule. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_kimi_k3_2026` | Metadata-first comparator: Kimi K3: Open Frontier Intelligence. Primary technical report and official architecture summary for KDA/Gated-MLA hybrid attention, Attention Residuals, Stable LatentMoE, Quantile Balancing, SiTU-GLU, and Per-Head Muon. The approximately 2.5x scaling-efficiency result is provider-reported for the integrated 2.8T system and does not identify a transferable component effect. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_simhack_2026` | Passage-reviewed comparator: SimHack: Predicting the onset of detectable reward hacking before RL training. Models behavior-state transitions from reference RL runs to forecast the distribution of detectable hacking onset under candidate training recipes. Useful for prospective curriculum-risk comparisons. | Requires reference training data and detectors. Qwen3-0.6B/4B and two loophole suites bound the evidence; delayed detectable onset is not absence of hidden hacking or a general prevention guarantee. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_expert_coupling_2026` | Passage-reviewed comparator: Expert Coupling in MoE Pretraining: Reducing All-to-All Overhead with Correlated Placement and Token Shuffling. Co-locate frequently co-selected experts and send a token once to each device that hosts its selected experts. | The study used one 12-layer model, top-2 and top-6 routing and 2.1B training tokens. Gains depend on traffic, layout and load. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_regmix_2024` | Passage-reviewed comparator: RegMix: Data Mixture as Regression for Language Model Pre-training. RegMix trains small models on different data mixtures and predicts the mixture ranking at larger scales. | Search has its own compute cost. The study does not test transfer to controllers with hundreds of parameters. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_doremi_2023` | Passage-reviewed comparator: DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining. DoReMi learns domain weights with a proxy and uses them to sample data for a larger model. | Benefits depend on the reference losses, domains and scales used in the experiment. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_data_lr_schedules_2026` | Passage-reviewed comparator: Data Schedules and Learning Rate Schedules Should Be Designed Together. At fixed compute and specialist-token budget, the ordering of early mixing and terminal specialization by final specialist loss reversed under a change in the learning-rate schedule. | The objective was specialist prediction loss. Conversation quality and skill retention require separate measurements. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_pretraining_learning_dynamics_2026` | Passage-reviewed comparator: Curriculum Learning for LLM Pretraining: An Analysis of Learning Dynamics. Compared linguistically defined curricula with random order across model sizes and found that direction mattered in the verb-variation control. | The 300B-token pretraining regime and linguistic criteria differ from a small assistant continuation. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_code_in_pretraining_2025` | Passage-reviewed comparator: To Code, or Not To Code? Exploring Impact of Code in Pre-training. Experiments varied code quality, proportion and timing, including code during cooldown, and evaluated code and natural-language outcomes. | Results at 470M–2.8B parameters depend on the data and target metric. The best recipe changes several variables. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_instruction_pretraining_2024` | Passage-reviewed comparator: Instruction Pre-Training: Language Models are Supervised Multitask Learners. Instruction–answer examples generated from documents participated in base training and improved the tested models. | Adding synthesized examples changes the data. The comparison does not isolate the order of an identical set of examples. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_bilingual_grammar_order_2025` | Passage-reviewed comparator: On the Acquisition of Shared Grammatical Representations in Bilingual Language Models. Controlled exposure and data quantities revealed cross-language structural priming that depended on the pair and direction. | The diagnostic measures grammatical transfer. Per-language dialogue quality and retention are separate endpoints. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_skill_it_2023` | Passage-reviewed comparator: Skill-it! A data-driven skills framework for understanding and training language models. Estimated skill dependencies informed sampling on synthetic and language tasks under a token budget. | Adaptive sampling can change how many examples each skill receives, confounding a claim specifically about order. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_environment_tuning_2025` | Passage-reviewed comparator: Don’t Just Fine-tune the Agent, Tune the Environment. Tool-agent training staged schema practice, feedback, complex scenarios and deployment-like conditions, with ablations against direct training. | The tested reinforcement-learning setup also changes rewards and available feedback. Transfer to a supervised tiny writer requires its own control. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `learning_compute_topology` | **Author manuscript** · [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). A scheduling choice can change the adaptive history through staleness or update order. | A throughput measurement cannot distinguish a faster implementation from a different learning process. |
+| `beastbrain` | **Author manuscript** · [BeastBrain Cognitive Architecture](../papers/beastbrain.html). Passage-reviewed version-family lineage for separating idle scheduling from update authority: later Nocturne drafts propose replaying failed interactions, searching alternative strategies, constructing preference data, optimizing traces, caching repeated work, and mutating memory or policy state during low-contention windows. The book retains the temporal scheduling idea while splitting compaction, replay, search, dataset construction, and model mutation into separately governed operations. | No Nocturne implementation, eligible dataset, DPO run, replay-quality result, model update, rollback, independent qualification, useful improvement, safety result, or transfer exists. Idle time and failed logs confer neither data rights nor update authority; model-generated successful trajectories are not automatically valid preferences. |
+| `ext_proof_of_learning_2021` | **Source note only** · Proof-of-Learning: Definitions and Practice. Provides a transcript-based comparator for auditing whether a claimed training process follows a committed sequence of states. | It does not prove dataset legitimacy, objective adequacy, hidden-compute absence, exact reproduction, model quality, or safety. |
+| `ext_test_time_training_2020` | **Source note only** · Test-Time Training with Self-Supervision for Generalization under Distribution Shifts. Provides a distinct training-timescale comparator in which per-input self-supervised updates occur at test time. | The method does not establish safe online learning, distributed-state consistency, rollback, or general robustness. |
+| `ext_curriculum_learning_2009` | **Source note only** · Curriculum Learning. Provides the foundational curriculum-learning hypothesis that example order and difficulty schedules can change optimization outcomes. | Curriculum effects are task-, model-, metric-, and schedule-dependent; easier-first ordering is not a universal improvement rule. |
+| `ext_kimi_k3_2026` | **External comparator** · Kimi K3: Open Frontier Intelligence. Balancing work across ranks can involve moving expert weights. | A balanced token count leaves the time and memory spent on migration open. |
+| `ext_simhack_2026` | **External comparator** · SimHack: Predicting the onset of detectable reward hacking before RL training. Models behavior-state transitions from reference RL runs to forecast the distribution of detectable hacking onset under candidate training recipes. Useful for prospective curriculum-risk comparisons. | Requires reference training data and detectors. Qwen3-0.6B/4B and two loophole suites bound the evidence; delayed detectable onset is not absence of hidden hacking or a general prevention guarantee. |
+| `ext_expert_coupling_2026` | **External comparator** · Expert Coupling in MoE Pretraining: Reducing All-to-All Overhead with Correlated Placement and Token Shuffling. Co-locate frequently co-selected experts and send a token once to each device that hosts its selected experts. | The study used one 12-layer model, top-2 and top-6 routing and 2.1B training tokens. Gains depend on traffic, layout and load. |
+| `ext_regmix_2024` | **External comparator** · RegMix: Data Mixture as Regression for Language Model Pre-training. RegMix trains small models on different data mixtures and predicts the mixture ranking at larger scales. | Search has its own compute cost. The study does not test transfer to controllers with hundreds of parameters. |
+| `ext_doremi_2023` | **External comparator** · DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining. DoReMi learns domain weights with a proxy and uses them to sample data for a larger model. | Benefits depend on the reference losses, domains and scales used in the experiment. |
+| `ext_data_lr_schedules_2026` | **External comparator** · Data Schedules and Learning Rate Schedules Should Be Designed Together. At fixed compute and specialist-token budget, the ordering of early mixing and terminal specialization by final specialist loss reversed under a change in the learning-rate schedule. | The objective was specialist prediction loss. Conversation quality and skill retention require separate measurements. |
+| `ext_pretraining_learning_dynamics_2026` | **External comparator** · Curriculum Learning for LLM Pretraining: An Analysis of Learning Dynamics. Compared linguistically defined curricula with random order across model sizes and found that direction mattered in the verb-variation control. | The 300B-token pretraining regime and linguistic criteria differ from a small assistant continuation. |
+| `ext_code_in_pretraining_2025` | **External comparator** · To Code, or Not To Code? Exploring Impact of Code in Pre-training. Experiments varied code quality, proportion and timing, including code during cooldown, and evaluated code and natural-language outcomes. | Results at 470M–2.8B parameters depend on the data and target metric. The best recipe changes several variables. |
+| `ext_instruction_pretraining_2024` | **External comparator** · Instruction Pre-Training: Language Models are Supervised Multitask Learners. Instruction–answer examples generated from documents participated in base training and improved the tested models. | Adding synthesized examples changes the data. The comparison does not isolate the order of an identical set of examples. |
+| `ext_bilingual_grammar_order_2025` | **External comparator** · On the Acquisition of Shared Grammatical Representations in Bilingual Language Models. Controlled exposure and data quantities revealed cross-language structural priming that depended on the pair and direction. | The diagnostic measures grammatical transfer. Per-language dialogue quality and retention are separate endpoints. |
+| `ext_skill_it_2023` | **External comparator** · Skill-it! A data-driven skills framework for understanding and training language models. Estimated skill dependencies informed sampling on synthetic and language tasks under a token budget. | Adaptive sampling can change how many examples each skill receives, confounding a claim specifically about order. |
+| `ext_environment_tuning_2025` | **External comparator** · Don’t Just Fine-tune the Agent, Tune the Environment. Tool-agent training staged schema practice, feedback, complex scenarios and deployment-like conditions, with ablations against direct training. | The tested reinforcement-learning setup also changes rewards and available feedback. Transfer to a supervised tiny writer requires its own control. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Training is not a weight file plus a loss curve. It is a stateful distributed
-transaction whose data order, optimizer semantics, topology, numerical policy,
-failures, checkpoint commits, resume equivalence, candidate family, and
-qualification boundary determine what artifact was actually produced. The ASI
-Stack therefore asks a training system to earn one bounded statement: this
-candidate came from this declared run and is ready for independent
-qualification. Everything stronger remains downstream evidence work.
+A worker restarts at step 10,000.
+The saved weights load, and the first loss looks plausible.
+In the [restart example](#worked-resume-weights-match-the-run-diverges), the optimizer history, schedule position, next batch and random state are missing.
+The next update can differ even on identical hardware.
 
-That boundary makes scale accountable without making scale the objective. It
-keeps manual parallelism, sharded optimizers, compiler-generated plans, and
-checkpoint services available as competing implementations while forcing each
-to disclose semantic and lifecycle costs. Interruption, recovery, discarded
-configuration, best checkpoint, and final checkpoint all remain in the
-evidence denominator. Future architecture families are protected as well:
-recurrent, state-space, sparse-expert, graph, test-time-memory, and hybrid
-systems may declare different state, but none may hide that state during
-recovery.
+Keep one uninterrupted run as a reference.
+Interrupt a second run and restore every part of the declared state.
+In a third, restore only the weights.
+Compare the next batch, update and subsequent results using the tolerance chosen before the runs.
+If the original state is unavailable, describe a new branch and retain its parent.
+A successful load alone settles very little.
 
-Optimizer diversity follows the same principle. AdamW is a strong reference,
-not a constitutional default. Muon, Shampoo/SOAP, Adafactor, Lion, Sophia,
-K-FAC, LAMB, schedule-free methods, maximal-update parameterization, and modular
-norms remain available where their geometry and costs fit. Each must disclose
-the complete policy, earn a competent comparison, and preserve its state across
-recovery. That is how the stack can absorb better training ideas without
-hard-coding today's favorite update rule.
-
-The practical payoff is epistemic. A completed job becomes a candidate-
-producing event, not a self-validating success. A successful load becomes one
-checkpoint fact, not proof of faithful continuation. A fast run becomes one
-systems result, not proof of quality. Only independent qualification allows the
-rest of the stack to decide what the artifact is good for, what residuals
-remain, and whether any scoped use is justified.
+This is a proposed comparison.
+Report failed restarts, discarded trials and time spent recovering alongside the best checkpoint and final checkpoint.
+Record any change of optimizer or device layout.
+A faster restart that changes the training trajectory answers a different question from faithful continuation.
+Qualification for use still needs separate evidence.
 
 ## Handoff
 
-Replaceable Cognitive Substrates supplies the architecture and its state schema.
-This chapter produces an identity-bound candidate and complete training-run
-receipt. **Learning–Compute Topology and Adaptive Process Architecture** receives
-the declared persistent identities, typed learning channels, integration
-semantics, and realization receipt so it can distinguish faithful execution
-from a change to the learning process itself. A faithful run does not prove
-that its topology is useful, and a topology diagram cannot rewrite the run.
-Learning Theory and Readiness remain downstream.
+Start at one.
+Add one and then double to get four.
+Reverse the order to get three.
+Before crediting the [execution plan](../papers/learning_compute_topology.html#three-stage-mapping) with a speedup, check [whether scheduling changed the learning process](../papers/learning_compute_topology.html#realization-leakage).
+In [Learning–Compute Topology and Adaptive Process Architecture](learning-compute-topology-and-adaptive-process-architecture.qmd), identify the state and order each implementation must preserve for the timing comparison to be fair.

@@ -19,6 +19,7 @@ import build_canonical_public_status as status_builder
 from build_canonical_public_status import ROOT, build_status, load_json
 from generated_directory import install as install_directory, ordinary, relative
 from projection_files import ProjectionFiles
+from search_navigation import reference_route
 import research_bibliographies as bibliography
 import release_trace_tool
 import release_crossover_sensitivity
@@ -146,7 +147,9 @@ class ProductInputs:
                                                 "scripts/build_tested_site_bundle.py",
                                                 "scripts/build_canonical_public_status.py", "scripts/projection_files.py",
                                                 "scripts/validate_product_projections.py", "scripts/schema_validation.py",
-                                                "scripts/admission_guard.py", "scripts/book_semantic_diff.py"))
+                                                "scripts/admission_guard.py", "scripts/book_semantic_diff.py",
+                                                "scripts/repository_custody.py", "scripts/book_rehearsal.py",
+                                                "scripts/validation_runtime.py"))
         required.extend(ROOT / name for name in (READER_SKILL, READER_UI, READER_CLI, CITATION_ARCHIVE, CITATION_SCRIPT, "LICENSE.md"))
         for path in required:
             self.capture(path)
@@ -184,6 +187,9 @@ class ProductInputs:
         for group in EVIDENCE_GROUPS:
             for _, target in group["entries"]:
                 self.capture(ROOT / relative(target), optional=True)
+        self.identity_paths = status_builder.identity_inputs()
+        for path in self.identity_paths:
+            self.capture(path)
         if status_path is not None:
             self.capture(status_path)
             self.status = self.json(status_path)
@@ -199,6 +205,8 @@ class ProductInputs:
         errors = status_builder.validate_against_schema(self.status, self.json(STATUS_SCHEMA), "product status")
         if errors:
             raise ValueError("; ".join(errors[:8]))
+        if status_path is not None:
+            status_builder.check_supplied_identity(self.status)
         canonical = canonical_chapters(self.json(STRUCTURE))
         if (self.status["counts"]["chapters"] != len(canonical)
                 or self.status["counts"]["sources"] != len(self.json(INVENTORY))
@@ -231,10 +239,8 @@ class ProductInputs:
     def status_inputs(self) -> list[Path]:
         paths = [ROOT / path.relative_to(status_builder.ROOT) for path in
                  (status_builder.CONFIG, status_builder.INVENTORY, status_builder.DISPOSITIONS,
-                  status_builder.RELEASE_PROFILES, status_builder.CLAIM_IDENTITY_GRAPH)]
+                  status_builder.RELEASE_PROFILES)]
         paths += [ROOT / relative(chapter["file"]) for part in self.json(STRUCTURE)["parts"] for chapter in part["chapters"]]
-        for pattern in ("evidence_transitions/v1_0_measured/*.json", "evidence_transitions/v1_x_measured/*.json"):
-            paths += sorted(ROOT.glob(pattern))
         return paths
 
     def note_presence(self) -> list[str]:
@@ -261,6 +267,8 @@ class ProductInputs:
         return hashlib.sha256(self.data[path]).hexdigest()
 
     def guard(self) -> None:
+        if self.identity_paths != status_builder.identity_inputs():
+            raise ValueError("claim identity inputs changed while preparing products")
         for path, data in self.data.items():
             ordinary(path)
             if path.exists() and not path.is_file():
@@ -304,11 +312,11 @@ def safe_rel_link(from_product_dir: str, target: str) -> str:
 
 def page(title: str, subtitle: str, body: str, manifest_link: str, *, show_portfolio: bool = True, nav_prefix: str = "") -> str:
     portfolio = (
-        '<p>Three proposed contributions organize all three products: <strong>governed-cognition interface contracts</strong>, '
-        '<strong>public claim-state transition discipline</strong>, and <strong>record/reality reconciliation with residual honesty</strong>. '
-        'The 89 technical chapters support composition and process proposals with bounded local implementation results. '
-        'Selection establishes neither novelty nor chapter-core support. Read the <a href="../../docs/three_defended_contributions.md">contribution summary</a> '
-        'and <a href="../../docs/defended_contribution_prior_art_positioning.md">competent conventional alternatives</a>.</p>'
+        '<p><a href="../../index.html#what-did-the-extra-check-buy">What did the extra check buy?</a> '
+        'Compare the results for a file repair, a disputed citation and a lost reply. '
+        'These checks leave the case for adopting the full design open. '
+        'Read the <a href="../../docs/three_defended_contributions.md">contribution summary (Markdown)</a> '
+        'and <a href="../../docs/defended_contribution_prior_art_positioning.md">conventional alternatives (Markdown)</a>.</p>'
     )
     return f"""<!doctype html>
 <html lang="en">
@@ -504,11 +512,39 @@ def build_narrative(
     return manifest
 
 
+def guided_reference(structure: dict, chapters: list[dict]) -> str:
+    route = reference_route(structure)
+    by_key = {Path(c["public_path"]).stem: c for c in chapters}
+
+    def link(key: str) -> str:
+        row = by_key[key]
+        href = safe_rel_link("products/architecture-reference", row["public_path"])
+        title = route["titles"].get(key, row["title"])
+        return f'<a href="{escape(href)}">{row["order"]} · {escape(title)}</a>'
+
+    def listing(keys: list[str]) -> str:
+        return "<ul>" + "".join(f"<li>{link(k)}</li>" for k in keys) + "</ul>"
+
+    items = [f'<h2 id="main-route">{len(route["main"])} main entries</h2>',
+             '<p>Indented links open the next section or a technical detail. '
+             f'<a href="#all-chapters">All {len(chapters)} chapters in number order</a></p>']
+    for part in dict.fromkeys(c["part_title"] for c in chapters):
+        items.append(f"<h3>{escape(part)}</h3><ul>")
+        for key, details in route["main"].items():
+            if by_key[key]["part_title"] == part:
+                items.append(f"<li>{link(key)}{listing(details) if details else ''}</li>")
+        items.append("</ul>")
+    for label, keys in route["groups"].items():
+        items.append(f"<h3>{escape(label)}</h3>{listing(keys)}")
+    items.append(f'<h2 id="all-chapters">All {len(chapters)} chapters</h2><a href="#main-route">Main route</a>')
+    return "".join(items)
+
+
 def build_reference(
     output: Path,
     canonical: list[dict[str, Any]],
     contributions: dict[str, dict[str, Any]],
-    *, payload: ProductPayload | None = None,
+    *, structure: dict, payload: ProductPayload | None = None,
 ) -> dict[str, Any]:
     chapters = []
     for row in canonical:
@@ -554,7 +590,7 @@ def build_reference(
         sections.append(f"<h2>{escape(part)}</h2><div class=\"grid\">{''.join(cards)}</div>")
     body = (
         '<p class="status"><strong>Status:</strong> complete generated lookup index over every canonical chapter. '
-        'It is a specification route, not evidence of a deployed stack.</p>' + "".join(sections)
+        'Inclusion gives no evidence of deployment.</p>' + guided_reference(structure, chapters) + "".join(sections)
     )
     write_text(product_dir / "index.html",
         page("Architecture reference specification", "All responsibilities, interfaces, invariants, failure routes, implementation horizons, and technical chapters in canonical order.", body, "manifest.json"),
@@ -952,12 +988,14 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
                if predecessor else "")
     replay_note = (" The Git repair also needs its pre-fix history." if row["format"] == "scoped_git_v1" else "")
     if row["format"] == "review_packet":
-        replay_note = (f' Replace TESTED_SITE with the rendered site at {escape(result["source_commit"])}. '
+        replay_note = (f' Replace TESTED_SITE with the rendered site at {result["source_commit"]}. '
                        'The retained packets also contain every opened excerpt and score.')
     elif row["format"] in research.FRESH_OBSERVATION_FORMATS:
         replay_note = ' This command collects a new network observation. Use the raw result below for the original snapshot.'
+    if row.get("replay_review"):
+        replay_note += " " + research.replay_change(row)
     verification = (
-        f'<h4>Replay</h4><p>Run from a checkout at this evidence revision.{replay_note}</p>'
+        f'<h4>Replay</h4><p>Run from a checkout at this evidence revision.{escape(replay_note)}</p>'
         f'<pre><code>{escape(row["command"])}</code></pre><ul>{artifact_links}</ul>' + replay
     )
     verification = ('<details data-agent-verification><summary>Replay and verify this run</summary>'
@@ -980,13 +1018,15 @@ def render_run(study: dict, row: dict, result: dict, cases: list[dict], replay: 
         )
         sharing = (
             f'<section id="{scifact_certification.ANCHOR}"><h4>Why a release failed citation certification</h4>'
-            '<p>The original endpoint counts every non-held release that fails the strict citation rule. '
-            'An unjudged paper cannot earn credit. Whether that paper supports the claim is undetermined.</p>'
+            '<p>Every release must satisfy the citation rule. '
+            'Unjudged papers cannot earn credit.</p>'
+            + f'<p>{escape(scifact_certification.paired_summary(supplement))}</p>'
             + f'<p><strong>Plan the next comparison.</strong> {escape(scifact_certification.FOLLOW_UP)}</p>'
             + study_table("Diagnostic partition of the original failures", ["Reason", "First paper", "Choose among three"], diagnostics)
             + ('<p><a href="../../reader/first-lesson.html#wide-citation-search">Try the Reader exercise</a> · '
                '<a href="#run-three-paper-selection">Full comparison and replay</a> · '
-               '<a href="scifact-certification-failures.json" download>Download the reason for each release</a>.</p></section>')
+               '<a href="scifact-certification-failures.json" download>Download all paired decisions and reasons</a>. '
+               'Paired outcomes group first-paper decisions by their wider-search result.</p></section>')
         )
     return (
         f'<section id="{fragment}"><h3>{escape(row["title"])} <a href="#{fragment}" aria-label="Link to this run">#</a></h3>'
@@ -1261,6 +1301,8 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
     case_sources = json.loads(read(CASE_SOURCES))
     write_json(product_dir / "scifact-case-sources.json", case_sources, payload)
     studies = research.studies_from(manifest, read)
+    for run in manifest["runs"]:
+        research.check_replay_inputs(run, read)
     reports = manifest["independent_reports"]
     write_json(product_dir / "research-studies.json", {
         "schema_version": manifest["schema_version"], "source_commit": status["source_commit"],
@@ -1318,6 +1360,9 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
             preparation = ("Install Z3 4.15.4 and replace CACHE_DIR with a directory for the pinned benchmark files. The first check needs network access or a populated cache. The verifier checks all cells and positive programs before aggregation. For fresh search install Z3 "
                            "and run python3 experiments/sygus_forward_transfer/run.py CACHE_DIR with network access for the pinned inputs. "
                            "Machine timings will differ.\n\n")
+        if run.get("replay_review"):
+            preparation += research.replay_change(run) + "\n\n"
+            preparation += f"Original input at {research.REPO}/blob/{run['source_commit']}/{run['replay_review']['path']}\n\n"
         members["README.md"] = (
             f'# {run["title"]}\n\n{preparation}Extract the archive and run from its root:\n\n'
             f'```sh\n{command} > observation.json\ncmp observation.json {expected}\n```\n\n'
@@ -1657,8 +1702,16 @@ def reader_resources(directory, status, inputs, payload):
             'snapshot locally and reads other historical revisions from its GitHub repository.</p>'
             '<form id="history-form"><p><label>Record ID <input name="record" required size="38"></label></p>'
             f'<p><label>Saved book revision <input name="revision" value="{archive["revision"]}" required size="44"></label></p>'
+            '<p><label>What changed in your intended use? <select name="setting">'
+            '<option value="">Same recorded conditions</option>'
+            '<option value="consumer">Consumer or decision</option><option value="model">Model</option>'
+            '<option value="source">Source or data</option><option value="policy">Policy</option>'
+            '<option value="environment">Environment</option><option value="observer">Observer or evaluator</option>'
+            '<option value="unknown">Conditions unknown</option></select></label></p>'
+            '<p>Check each difference separately. The setting stays on this page. '
+            'A link to the comparison shares only the record and revision.</p>'
             '<button>Compare revisions</button></form><div id="history-output" aria-live="polite"></div>'
-            '<noscript>Use the versioned source links in the evidence catalog to compare records manually.</noscript>'
+            '<noscript>Use the versioned source links in the evidence catalog to compare records manually. Keep the original scope until each changed condition has been checked.</noscript>'
             '<script src="citation-history.js" defer></script>')
     write_text(directory / "citation-history.html", page("What changed since I cited this?",
                "Compare a saved record with the current book.", form, "citation-current.json", show_portfolio=False), payload)
@@ -1832,7 +1885,7 @@ def prepare_payload(output: Path, inputs: ProductInputs) -> ProductPayload:
     canonical = canonical_chapters(structure)
     assignments = {row["chapter_id"]: row for row in contribution_data["chapter_assignments"]}
     narrative = build_narrative(output, canonical, spine, assignments, inputs=inputs, payload=payload)
-    reference = build_reference(output, canonical, assignments, payload=payload)
+    reference = build_reference(output, canonical, assignments, structure=structure, payload=payload)
     graph_files = knowledge.prepare(lambda p: inputs.data[ROOT / relative(p)],
                                     source_commit=status["source_commit"],
                                     worktree=status["source_tree_state"] != "clean")
@@ -1892,7 +1945,7 @@ def prepare_payload(output: Path, inputs: ProductInputs) -> ProductPayload:
     root_body = '<p class="status">Three generated routes, one canonical source tree. Availability is separate from review and release approval.</p><div class="grid">' + cards + '</div>'
     # Root page needs one fewer parent traversal than the product-specific template.
     root_html = page("Choose the product you need", "Narrative reading, architecture lookup, and evidence audit are separate questions with separate density and review contracts.", root_body, "product-projections.json")
-    root_html = root_html.replace('href="../../index.html"', 'href="../index.html"').replace('href="../index.html">Three products</a>', '').replace('href="../../docs/', 'href="../docs/')
+    root_html = root_html.replace('href="../../index.html', 'href="../index.html').replace('href="../index.html">Three products</a>', '').replace('href="../../docs/', 'href="../docs/')
     write_text(output / "index.html", root_html, payload)
     validate_payload(payload, inputs)
     return payload

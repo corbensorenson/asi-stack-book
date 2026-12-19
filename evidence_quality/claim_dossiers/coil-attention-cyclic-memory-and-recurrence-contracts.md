@@ -2,11 +2,11 @@
 
 Chapter ID: `coil-attention-cyclic-memory-and-recurrence-contracts`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/coil-attention-cyclic-memory-and-recurrence-contracts.qmd) · [Check the review](../../evidence_quality/claim_reviews/coil-attention-cyclic-memory-and-recurrence-contracts.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -85,9 +85,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `coil-attention-cyclic-memory-and-recurrence-contracts.formal.coil-attention-coverage-not-quality-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | A retrieval-quality record that promotes from sparse coverage and freshness while semantic-quality evidence is absent fails the finite quality-promotion predicate. |
 | `coil-attention-cyclic-memory-and-recurrence-contracts.formal.coil-memory-versioned-freshness-and-recurrence-lifecycle` | `formal_target` | `formal` | `semantically_reviewed` | A finite cyclic-memory lifecycle proves residue-only addressing non-injective and complete residue-plus-winding encoding injective; preserves custody, budget safety, zero support/effect authority, freshness-stage coherence, and recurrence monotonicity across arbitrary event lists; composes traces; confines stale classifications away from fresh consumption across arbitrary suffixes; and makes closure absorbing. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

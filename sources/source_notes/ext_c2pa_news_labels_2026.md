@@ -32,3 +32,8 @@ The chapter uses the paper as an external comparison in “What does the label e
 ## Open Questions
 
 Would readers correctly date an image if the credential history is intact and the caption misstates the event?
+
+**Edition check, December 12, 2026.** The [linked manuscript](https://christophtrattner.com/pubs/ICWSM2026.pdf#page=1)
+uses “News Platforms” where this catalog uses “Digital News Platforms.”
+The citation export follows the manuscript title. Both descriptions
+refer to this one study. A title variation adds no corroboration.

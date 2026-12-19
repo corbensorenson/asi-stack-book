@@ -4,7 +4,7 @@ chapter_id: "mathematical-and-search-substrates"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "genesiscode"
   - "temporal_coil_research"
@@ -29,6 +29,16 @@ open_evidence_gaps:
   - "A competent full attempt requires inspectable candidate implementations on natural bounded workloads against ordinary, strongest-current, simple-ablation, and embarrassing controls under matched information and resources; joint axis and total-burden measurement; causal ablations; executable fallback and recovery; independent implementation/evaluation; and heterogeneous transfer."
   - "Useful, efficient, safe, deployable, general, transferable, or SOTA substrate claims remain blocked until the exact consumer-specific campaign passes; no support-state movement is implied by schema validity, deterministic traces, theorem declarations, source review, or this semantic sweep."
 ---
+
+**Keep the ordinary solver in service.** A proposed search method
+represents a repeating pattern elegantly. Its authors can demonstrate
+that structure without showing that it finds a better answer. Should a
+router start sending work to it?
+
+The [coil example](#worked-adoption-trace-one-coil-four-honest-dispositions) gives the same proposal four different
+outcomes. Plan a test. Use the structure for diagnosis. Decline to route
+tasks on an unmeasured promise. Retire the search proposal if its
+apparent benefit vanishes under the comparison specified in the example.
 
 ## Chapter status
 
@@ -62,13 +72,19 @@ The adoption record is a routing permission, not a trophy. It says where a subst
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline treats a theorem or interesting architecture as general adoption evidence. The chapter keeps the ordinary substrate active and grants only the exact consumer axis that has passed its own baseline and control.
+**Concrete lens.** Suppose you can afford one more comparison. Which change would reveal
+whether the method actually benefits from the repeating pattern?
 
-After bounding simulations, the stack turns to optional mathematical and search substrates. Elegant calculi, geometric search spaces, coils, cyclic compute, and state-space structures may be useful, but elegance alone does not make them part of the stack.
+Give both solvers the same observations and the same objective to
+optimize. Let the ordinary solver try as many candidates and spend
+as much effort scoring them. Then change
+the period used by the proposed method and include cases with no
+repetition. A gain that survives the wrong period calls for another
+explanation.
 
-The governing rule is simple: a substrate enters through an interface, not through fascination. It needs a task boundary, baseline, negative control, evidence packet, failure mode, and reason why it improves the governed system rather than merely adding a beautiful internal story. The value is disciplined optionality: keeping promising ideas available without letting them silently become architecture.
-
-Optionality has value only while the default path remains honest and available. The stack can explore unusual mathematics without letting novelty become permission, but each elegant substrate still has to answer what work it improves, what risk it adds, and what result would stop adoption. Search becomes architectural when its advantage is bounded by a task. Promotion comes through comparison, not aesthetic force, and comparison must leave failure visible enough for the next candidate to learn from it.
+The four outcomes above belong to a teaching example. A real adoption
+decision needs measured results on the intended workload, including
+the time spent selecting the period and checking failed proposals.
 :::
 
 ## Problem
@@ -169,6 +185,13 @@ making “interesting” strictly weaker than “adopted.”
 
 Substrate adoption is a promotion protocol, not a catalog entry. GenesisCode keeps proposals behind a small-kernel, capability, replay, and obligation boundary. Temporal Coil Research says cyclic mechanisms need manifest-driven A/B variants and multiseed readouts before they are believed. Cognitive Compilation and TreeLLM show how compiler IR and semantic graphs can become candidate substrates without becoming authority sources. Simulation Scaling and Mamba keep resource and sequence-backbone claims separate from downstream quality, while Circle and CoilMoECOT keep cyclic specialists optional until proof boundaries and benchmark gates are real.
 
+Before accepting a throughput claim, check the units. The simulation
+draft gives a [dimensionless demand](../papers/simulation_scaling.html#derivation-of-the-simulation-scaling-law) and in [Example 2](../papers/simulation_scaling.html#numerical-examples) cites
+a ceiling in operations per second. Which reference rate turns that
+ceiling into a ratio? Until the denominator is explicit, a comparison
+with the proposed demand is undefined. Even a consistent ratio leaves
+the rate of independently verified solutions to be measured.
+
 The Temporal Coil record also contains a narrow, inconclusive experiment rather
 than only a plan. Across 11 variants, three seeds, and six rounds per variant,
 the reported winner split among coil-off, progressive-FFT, and progressive
@@ -198,7 +221,10 @@ No weight update may escape the declared slice, and the non-coil path remains
 the recovery route.
 
 ```{mermaid}
+%%| fig-cap: "Proposed adoption test. A proof that an index wraps correctly leaves retrieval speed open. Compare it with a simple array on the intended workload."
 flowchart LR
+  accTitle: What evidence a new mathematical method owes its user
+  accDescr: Name the expected advantage, ordinary alternatives and a result that would rule it out. Separate what was proved from what an experiment measured. The intended consumer can propose a limited trial or keep the method exploratory. Readiness review decides the next work.
   A["Candidate substrate"] --> B["Expected advantage"]
   B --> C["Ordinary baselines"]
   C --> D["Falsification condition"]
@@ -309,27 +335,27 @@ Substrate adoption moves through the Substrate Adoption Record.
 
 Minimum fields:
 
-- `substrate_id`
-- `substrate_kind`
-- `intended_use`
-- `expected_advantage`
-- `baseline_refs`
-- `baseline_obligations`
-- `negative_controls`
-- `proof_boundary`
-- `experiment_requirements`
-- `consumer_gate`
-- `consumer_policy`
-- `axis_ledger`
-- `falsification_condition`
-- `adoption_state`
-- `routing_permission_effect`
-- `fallback_substrate`
-- `retirement_or_supersession_path`
-- `support_state_effect`
-- `residuals`
-- `evidence_refs`
-- `non_claims`
+- **For which job might this method beat the ordinary solver?** `substrate_id`,
+  `substrate_kind`,
+  `intended_use`,
+  `expected_advantage`
+- **What comparisons and controls could demonstrate the advantage?** `baseline_refs`,
+  `baseline_obligations`,
+  `negative_controls`,
+  `proof_boundary`,
+  `experiment_requirements`
+- **What would persuade the consumer to reject it?** `consumer_gate`,
+  `consumer_policy`,
+  `axis_ledger`,
+  `falsification_condition`
+- **What can run now, and what can replace it later?** `adoption_state`,
+  `routing_permission_effect`,
+  `fallback_substrate`,
+  `retirement_or_supersession_path`
+- **How far does the evidence justify that choice?** `support_state_effect`,
+  `residuals`,
+  `evidence_refs`,
+  `non_claims`
 
 Routing treats a candidate substrate as a specialist. Compression tests representation efficiency. Evidence compares against baselines. Proof envelopes preserve theorem status. Fast-generation routes may consume substrate evidence, but adoption remains gated by substrate-specific A/B records. Readiness gates decide whether a substrate is exploratory, canary, qualified, or retired.
 
@@ -489,7 +515,7 @@ language requires separate accepted transitions.
 | Falsification review | Check that the record names what would count against adoption. | planned; not run |
 | Sequence-substrate A/B comparison test | Check whether a state-space or recurrent sequence substrate improves a declared workload against a transformer baseline with verifier adequacy and fallback recorded. | planned; not run |
 
-The implemented rows validate fixture/schema consistency and finite-record negative cases only. The remaining rows require concrete workloads, baselines, negative controls, and run artifacts; they are not reported substrate results. When a substrate test is implemented, this chapter should link to the command, fixture, environment notes, workload, and result summary, and Appendix E should be regenerated or updated accordingly.
+Try a candidate that passes the admission checks but loses to an ordinary representation on the same workload. The rejection cases and adoption trace explain which records permit a trial. They cannot establish a speed or quality advantage. The [baseline comparison](../appendices/E_codex_test_specs.qmd#reading-a-test-entry) needs the same cases and budget on both sides, including cases where the candidate fails.
 
 ### Formalization hooks
 
@@ -575,20 +601,26 @@ The crosswalk keeps optional substrates optional. `genesiscode` supplies small-k
 
 ### Manifest source assignment reconciliation
 
-These rows keep Mathematical and Search Substrates's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_v_jepa_2_2025` | Passage-reviewed comparator: V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning. Adds a concrete latent-prediction architecture family to the substrate adoption gate: action-free representation learning, an action-conditioned predictor, and explicit separation between structural design and capability evidence. | The reported video and robot results do not establish local model quality, causal understanding, safe control, transfer, deployment, or an ASI Stack result. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_v_jepa_2_2025` | **External comparator** · V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning. Adds a concrete latent-prediction architecture family to the substrate adoption gate: action-free representation learning, an action-conditioned predictor, and explicit separation between structural design and capability evidence. | The reported video and robot results do not establish local model quality, causal understanding, safe control, transfer, deployment, or an ASI Stack result. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Mathematical substrates are valuable when they become disciplined specialists. They should carry baselines, proof boundaries, falsification conditions, evidence requirements, and readiness states.
+Keep the [cyclic representation](#worked-adoption-trace-one-coil-four-honest-dispositions) available for the structural question it can answer.
+Leave the ordinary route in place for requests that need evidence of routing quality.
+The same object can help someone inspect a pattern while offering no measured advantage in finding a solution.
 
-The stack can explore coils, calculi, semantic graphs, cyclic compute, and sequence-substrate alternatives without making them core prematurely. Optionality is not weakness; it is how the architecture keeps evidence in charge. The adoption policy then narrows into proof-carrying contracts: how a finite structural fact can travel without becoming a quality claim.
-
-A substrate should become easier to reject as it becomes more interesting. If the record cannot say what would falsify adoption, the mechanism is not ready to influence architecture. This stance protects both ambition and rigor. The stack can keep unusual mathematics, search spaces, cyclic structures, and semantic representations in view without giving them authority they have not earned. A candidate substrate should name the workloads it might help, the baselines it must beat, the proof facts it can honestly carry, the empirical facts it still lacks, and the fallback path if it fails. That is how exploratory mathematics becomes an engineering option instead of a belief system.
+Suppose a search appears to benefit from a repeating pattern.
+Keep the number of proposals and the evaluator budget fixed.
+Give an ordinary solver the same observations and goal.
+Change the assumed period and try a case with no cycle.
+What happens to the proposed advantage?
+In the local example the outcome of a control is supplied to test the decision to retire the search method.
+A claim about the search itself needs an actual comparison and an account of the work spent on unsuccessful proposals.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -625,4 +657,6 @@ Across 74 atoms, the terminal ledger records 74 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Exploratory substrates become usable only when their structural claims can travel without inflating into performance claims. Circle Calculus and Proof-Carrying AI Contracts gives that travel path. It packages finite facts as theorem references, receipts, fingerprints, deterministic fields, validator state, consumer gates, and non-claims so downstream systems can inspect structure without treating it as model quality or deployment evidence.
+The structural result still matters to a reader who needs to check a position calculation.
+What can you send that reader without implying that the search worked?
+In [Circle Calculus and Proof-Carrying AI Contracts](circle-calculus-and-proof-carrying-ai-contracts.qmd), give the same evidence to two people with different questions and decide which requests it can satisfy.

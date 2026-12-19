@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from source_refresh import refresh_ledger
+
 import argparse
 import json
 import sys
@@ -1334,15 +1336,6 @@ def build_report(metrics: dict[str, Any], errors: list[str]) -> str:
     )
 
 
-def write_status_row(row: str) -> None:
-    lines = STATUS.read_text(encoding="utf-8").splitlines()
-    matches = [index for index, line in enumerate(lines) if line.startswith("| Project Theseus static import lane |")]
-    if len(matches) != 1:
-        fail([f"{rel(STATUS)} must contain exactly one Project Theseus static import lane row; found {len(matches)}."])
-    lines[matches[0]] = row
-    STATUS.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
 def fail(errors: list[str]) -> None:
     print("Project Theseus static import status ledger validation failed:")
     for error in errors:
@@ -1350,20 +1343,7 @@ def fail(errors: list[str]) -> None:
     sys.exit(1)
 
 
-def validate(args: argparse.Namespace) -> list[str]:
-    metrics, errors = collect_metrics()
-    if not metrics:
-        return errors
-    report = build_report(metrics, errors)
-    row = compact_status_row(metrics)
-
-    if args.write:
-        LEDGER.write_text(report, encoding="utf-8")
-    if args.write_status_row:
-        write_status_row(row)
-    if args.write or args.write_status_row:
-        return errors
-
+def check_current(report: str, row: str, errors: list[str]) -> None:
     if not LEDGER.exists():
         errors.append(f"{rel(LEDGER)} is missing; run with --write.")
     elif LEDGER.read_text(encoding="utf-8") != report:
@@ -1382,7 +1362,15 @@ def validate(args: argparse.Namespace) -> list[str]:
     for line in status_text.splitlines():
         if line.startswith("| Project Theseus static import lane |") and len(line) > 1400:
             errors.append(f"{rel(STATUS)} Project Theseus static import row is still too long: {len(line)} characters.")
-    return errors
+
+
+def run(args: argparse.Namespace):
+    return refresh_ledger(ROOT, args, LEDGER, STATUS, collect_metrics, build_report,
+                          compact_status_row, check_current)
+
+
+def validate(args: argparse.Namespace) -> list[str]:
+    return run(args)[1]
 
 
 def main() -> None:
@@ -1390,11 +1378,13 @@ def main() -> None:
     parser.add_argument("--write", action="store_true", help="rewrite the tracked ledger")
     parser.add_argument("--write-status-row", action="store_true", help="rewrite the compact status row")
     args = parser.parse_args()
-    errors = validate(args)
+    try:
+        metrics, errors = run(args)
+    except (OSError, ValueError) as error:
+        fail([str(error)])
     if errors:
         fail(errors)
-    action = "wrote" if args.write or args.write_status_row else "validated"
-    metrics, _ = collect_metrics()
+    action = "refreshed" if args.write or args.write_status_row else "validated"
     print(
         f"Project Theseus static import status ledger {action}: "
         f"{metrics['static_report_imports']} static imports, "

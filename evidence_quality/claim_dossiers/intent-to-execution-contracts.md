@@ -2,11 +2,11 @@
 
 Chapter ID: `intent-to-execution-contracts`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/intent-to-execution-contracts.qmd) · [Check the review](../../evidence_quality/claim_reviews/intent-to-execution-contracts.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -87,9 +87,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `intent-to-execution-contracts.formal.command-semantic-interface-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | The reachable model and independent consumer reject missing or substituted fields, hidden-instruction provenance, applied override, inferred or widened authority, open blockers, and missing approval, planning-validation, or dispatch receipts. |
 | `intent-to-execution-contracts.formal.command-semantic-interface-field-confidence-route` | `formal_target` | `formal` | `semantically_reviewed` | General command fields require dispatch-eligible provenance/confidence while authority requires the stricter confirmed-or-policy-imposed confidence route before an approved dispatch can be reached. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

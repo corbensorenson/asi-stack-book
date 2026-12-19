@@ -4,7 +4,7 @@ chapter_id: "planning-as-a-control-layer"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "planforge"
   - "platonic_world_model"
@@ -22,12 +22,18 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "The twelve current assignments are mapped at differing recorded review depths. The authenticated `moecot` text has its historical passage review; `coherence_exchange` remains connector-bounded context, the Platonic World Model reconciliation is metadata-first, and V-JEPA 2 remains an unreproduced external MPC comparator. Assignment alone does not establish passage review."
+  - "Eleven of thirteen assignments have passage reviews. The authenticated `moecot` text retains its historical review. The scope of `coherence_exchange` ends at the connector note. V-JEPA 2 remains an external comparison without local reproduction."
   - "The current evidence is a record, route, lifecycle, and executable-edge scaffold: three valid and ten invalid plan-execution fixtures, two valid scheduler-state traces with seven rejecting controls, two valid runtime-replan traces with nine rejecting controls, one valid and three rejected actual-edge PlanForge graphs, two no-change transitions, and 71 theorem declarations under seven targets. The formal graph verifier excludes cycles only when every actual finite edge is present, bounded, and strictly topologically ordered; it does not establish dependency truth or completeness. No planner-generated natural plan, independent decomposition oracle, context-demand prediction, selected-tier adequacy, live scheduler, observed replan benefit, or support movement exists."
   - "The next honest minimum is a preregistered natural multi-planner campaign with strong human and algorithmic/workflow baselines, hidden obligations and perturbations, complete alternative denominators, independent semantic/dependency/feasibility/outcome evaluation, observed costs and feedback, effect-tested stop/recovery, causal ablations, reproduction, and transfer."
   - "No support-state promotion is implied by this drafting pass."
   - "Campaign 5 adds one synthetic-test-backed non-core result over two finite authored partially observable environments; it does not promote this chapter core or establish a neural world model, natural-task planning, reliable shift detection, open-world transfer, or safe control."
 ---
+
+A deployment stalls after a successful build. Preserve the checked
+artifact if its inputs still match. A missing credential can delay
+publication without changing a single byte. A corrected source file
+changes the decision because the old build no longer represents the
+requested work. [Trace the failed dependency](#worked-replan-a-dependency-fails-after-dispatch).
 
 ## Chapter status
 
@@ -66,23 +72,22 @@ the workload, including the opportunity lost by excessive blocking.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A deployment job can lack a usable credential while the publisher still has permission. Hold the blocked action, preserve eligible completed work, and keep useful independent work moving. A competent conventional release workflow can do this too.
+**Concrete lens.** The publisher still has permission, but the worker
+reports that it could not send the deployment request.
 
-Once a command is accepted, planning decides what work is needed, which
-obligations depend on others, and when new observations require a change. A
-short local edit may need only a checklist. A workflow with several workers,
-shared resources, and uncertain effects may need explicit dependencies,
-adequacy criteria, and recovery owners.
+First establish whether the request could have reached the receiving
+service. If the worker stopped before sending anything, restore the
+missing credential and retry the eligible step. If an acknowledgement
+went missing after dispatch, inspect the destination before risking
+a duplicate. In either case a request for fresh approval would leave
+the operational question unanswered.
 
-The plan proposes an order and requirements. It neither issues permission nor
-establishes that an action happened. Existing valid grants can cover preparation
-and execution; a missing credential is a feasibility problem, while a missing
-grant is an authority problem. Treating both as another approval request wastes
-time and can conceal the actual cause.
-
-The proposed control layer keeps those decisions reviewable across owners. It
-earns broader use only if it preserves useful progress and recovery at an
-acceptable total cost. More planning records alone do not establish that benefit.
+A checklist can handle this sequence when one person knows exactly
+which artifact and destination to check. Now let another worker replace
+the artifact while the publisher waits. Record the version the original
+check covered and repeat any checks that depend on the changed bytes.
+The proposed dependency graph earns its cost only if the team saves
+enough repeated work without letting an obsolete check authorize a release.
 :::
 
 ## Problem
@@ -210,7 +215,7 @@ The claim remains at `argument` support. PlanForge supplies decomposition, depen
 
 ### Claim-source mapping status
 
-Appendix C maps this merged planning-control claim to all assigned source notes. Six local raw-cache mappings and the complete authenticated `moecot` connector text are passage-reviewed. The mappings support planning as a bounded control artifact between accepted goals and execution, DAG scheduling, capability-tier annotation, adequacy contracts, cost-quality accounting, and residual routing. They do not establish planner quality, dependency soundness, selected-tier adequacy, context-demand prediction, route-quality improvement, measured savings, or deployed replanning behavior. `coherence_exchange` remains connector-bounded, and MoECOT code, logs, release artifacts, benchmark records, and external corroboration remain unimported.
+The planning comparison draws on a subset of the assigned works. Six local raw-cache mappings and the complete authenticated `moecot` connector text are passage-reviewed. The mappings support planning as a bounded control artifact between accepted goals and execution, DAG scheduling, capability-tier annotation, adequacy contracts, cost-quality accounting, and residual routing. They do not establish planner quality, dependency soundness, selected-tier adequacy, context-demand prediction, route-quality improvement, measured savings, or deployed replanning behavior. `coherence_exchange` remains connector-bounded, and MoECOT code, logs, release artifacts, benchmark records, and external corroboration remain unimported.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -224,6 +229,66 @@ Appendix C maps this merged planning-control claim to all assigned source notes.
 | `moecot` | Connector/source-note mapped: runtime-reference context for compact orchestration, specialist lanes, fail-closed ledgers, readiness gates, replay, residual tracking, promotion blockers, and handoff. | Runtime and benchmark claims remain source-reported until artifacts are inspected or reproduced. |
 
 ## Mechanism
+
+### Which train should take the long way? {#pricing-the-track}
+
+The direct track takes nine minutes. A change at A costs two minutes
+each way and a change at B costs one then six. Predict which search
+takes the direct train. Treat travel times as positive and transfers as
+free in this first map.
+
+```text
+        2       2
+     S ---- A ---- G
+     |             |
+     +----- 9 -----+
+     |             |
+     +-- 1 -- B -6-+
+```
+
+Breadth-first search returns S–G after one edge. Uniform-cost search
+orders by accumulated minutes $g$. Expand S, then B at one minute,
+then A at two. The best known arrival improves from nine to seven to
+four. Stop when the goal leaves the priority queue, not when it first
+enters. A* uses $g+h$ with remaining-time lower bounds 3, 2, 6 and 0
+at S, A, B and G. It expands A before B since $2+2<1+6$, then pops
+the goal at four. Check consistency on every edge, $h(u)\le c(u,v)+h(v)$.
+Blocking A–G leaves those bounds optimistic. Both cost searches now
+return seven. Cutting B’s last edge to one instead would require
+revisiting its heuristic.
+
+**Two Bellman backups.** Reopen the map and change the objective.
+Arrival earns ten units. One minute costs one unit. At A the connection
+succeeds with probability 0.75, otherwise the trip ends with reward −4.
+Discount future rewards by 0.9 per decision. First compute
+$V(A)=0.75(10-2)+0.25(-4)=5$ and $V(B)=10-6=4$. Then at S compare
+$-2+0.9(5)=2.5$, $-1+0.9(4)=2.6$ and $10-9=1$.
+If a permit excludes B, remove that action before maximizing. Choosing
+A trades expected return for compliance. A small penalty could still
+select the forbidden route.
+
+**Exercise.** A permitted training trip through B once started with
+$Q(S,B)=2$. What does a one-step temporal-difference update with learning
+rate one half do after reaching B?
+
+<details><summary>Separate observed and bootstrapped reward</summary>
+
+Use the observed −1 and the current next-state estimate 4. The target is
+2.6. Move halfway from 2 to 2.6 to obtain 2.3. This changes a prediction.
+The current permit still excludes B.
+
+</details>
+
+**Research question.** What happens if missed connections are clustered
+by storm and the state omits weather? Compare the action-value assumptions
+in [Watkins and Dayan](https://www.gatsby.ucl.ac.uk/~dayan/papers/wd92.html)
+with the [support problem](governed-world-models-and-reality-grounding.qmd#who-received-review). A single update cannot demonstrate their
+convergence result. Revisit [training lesson 6](../training/reinforcement-learning-and-reasoning.qmd)
+for policy updates.
+
+[Download the Python lab](../experiments/decision_lab/investigations.py) and run
+`python3 investigations.py 5` with Python 3.10 or later. These inputs
+are invented. [Check your answers](../experiments/decision_lab/check.py) offline.
 
 The plan policy first freezes its contract, consumer, environment, epoch,
 horizon, authority and rights ceilings, resource accounts, and material-change
@@ -268,7 +333,7 @@ or turn a hindsight estimate into an observed result.
 
 ### Decision capsules and admissible regret
 
-The Regret Engine source (`regret_engine`) sharpens what this counterfactual record must freeze.
+[Sorenson’s Regret Engine](../papers/regret_engine.html#the-decision-capsule) specifies what to record before choosing.
 Before dispatch, a **Decision Capsule** commits the information then available,
 the objective and authority versions, feasible alternatives, forecasts and
 uncertainty, resources, planned checks, model and tool identities, and the
@@ -282,6 +347,11 @@ unresolved alternatives remain in the record. Planning may then consume a
 prospective distribution over loss, hard violations, opportunity closure,
 recovery burden, and avoidable deficit, but no one scalar may trade away an
 authority boundary or conceal which assumption changed the recommendation.
+
+Before judging a choice, ask which [alternatives](../papers/regret_engine.html#admissible-comparator-policies)
+were actually available. If the missing document arrived on Tuesday,
+a Monday plan could have included [waiting](../papers/regret_engine.html#inaction-and-abstention-are-explicit-policies)
+for the document. It could not have included reading it on Monday.
 
 This yields a useful mitigation order under uncertainty: acquire information,
 run a bounded probe, narrow scope, add verification, checkpoint, delegate,
@@ -302,6 +372,7 @@ No branch creates permission, proves its own effect, or erases earlier costs.
 
 ::: {.asi-key-figure .planning-control-loop tabindex="0" role="region" aria-label="Proposed planning loop; scroll horizontally if needed. The complete text version is above."}
 ```{mermaid}
+%%| fig-cap: "Proposed planning loop. A missing table can hold up a comparison while a separate bibliography check proceeds. Trace which step actually depends on the table."
 %%{init: {'theme': 'base', 'themeVariables': {'fontSize': '20px'}, 'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28}}}%%
 flowchart TD
   accTitle: Proposed planning admission and scoped feedback loop
@@ -444,7 +515,12 @@ or a prior for this book's mature campaign.
 
 ### Semantic-operation DAGs and partial qualification
 
-The Reflexive Router narrows “composite request” into a planning obligation.
+Suppose someone asks for two totals and a comparison. One input is
+missing. Which part can proceed? The first total can stand alone.
+The comparison depends on both. Sorenson’s *Reflexive Router* records
+[dependencies](../papers/reflexive_router_whitepaper.html#execution-dag-representation) and allows
+[partial execution](../papers/reflexive_router_whitepaper.html#partial-qualification) under conditions that include avoiding
+unexpected effects.
 The pre-deliberative layer may detect that one request contains several
 semantic operations, but it may emit only a bounded candidate DAG whose nodes
 name operation type, inputs, outputs, dependencies, capability contract,
@@ -783,13 +859,13 @@ predictive control, or transfer beyond the declared interface.
 
 ### Branch-protected action semantics
 
-The Platonic World Model supplies the semantic contract around predictive
-planning. An Action Form declares actor and target roles, preconditions,
-effects, explicit non-effects, authority, observability, reversibility, cost,
-failure modes, and grounding implementation. Transition models may be symbolic,
-causal, probabilistic, neural, simulated, or hybrid, but each declares its state
-vocabulary, applicable contexts, intervention semantics, uncertainty,
-validation evidence, cost, and conflict policy.
+A planner books a room. Has it invited the participants? Under
+Sorenson’s [proposed action schema](../papers/platonic_world_model.html#action-schemas), a reservation can list the
+booking as an effect and the invitation as an explicit non-effect.
+Record the actor, target, preconditions, authority, cost, observable
+outcome, possible failures and whether the booking can be reversed.
+When [transition models disagree](../papers/platonic_world_model.html#model-plurality-and-adjudication), check the assumptions and evidence
+for each model in this context before trusting its forecast.
 
 Candidate plans and simulations remain branch proposals until the relevant
 owners authorize execution. Actual effects occur at runtime whether or not the
@@ -817,45 +893,39 @@ is not executed planning evidence.
 | `tokenmana` | TokenMana | resource_economics | Regenerative capacity and broader budget vocabulary for load, latency, review capacity, burst control, and human cognitive friction. | source note available; local raw cache available |
 | `ext_v_jepa_2_2025` | V-JEPA 2 | predictive_planning_comparator | Latent prediction and model-predictive replanning comparator with explicit error, horizon, action-search, camera, and sim-to-real limits. | source note available |
 
-The crosswalk and reconciliation rows cover the twelve current manifest
-assignments. Review depth differs by source; a metadata or note entry does not
-imply passage review. Earlier source reviews retain their recorded scope. The core claim stays at `argument` because no natural planner campaign,
+The router paper describes when a branch can proceed. The regret paper limits the comparison to choices available at the time.
+Earlier source reviews retain their recorded scope. The core claim stays at `argument` because no natural planner campaign,
 independent decomposition or dependency evaluator, selected-tier adequacy test,
 context-demand test, live scheduler, observed replan benefit, cost-quality
 result, or reproduced predictive-control result is recorded.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Planning as a Control Layer: DAGs and Intelligence Arbitrage's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `regret_engine` | Passage-reviewed Corben architecture source: [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Corben-authored August 2026 conceptual architecture and research program for decision-time-fair Governed Counterfactual Regret, immutable Decision Capsules, admissible comparator contracts, sparse Regret Tensors, append-only Regret Packets, prospective regret control, regret-aware replay, regret-to-rule compilation, three update clocks, root-cause adjudication, and bounded update leases. Existing chapters are upgraded first; no implementation, experiment, reproduction, causal-identification result, formal proof, safety result, support transition, SOTA, AGI, or ASI is inferred. | The bibliography and Markdown figure companions were not supplied; the DOCX embeds its visual material. All propositions, algorithms, experiments, and architecture claims remain proposed rather than independently validated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_reinforced_planning_rp1_2026` | Passage-reviewed comparator: Reinforced Planning with Latent World Models. Learns a multi-step plan-update rule using a critic, imagined rollouts and gradients through a world model. Distinguishes improving search from learning a direct action policy. | Planner training can be offline while checkpoint selection still uses simulator episodes. It can exploit world-model errors and needs retraining across model/horizon changes. Query reduction is not the same as latency or complete training cost. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Specifies what an action is expected to change and what a predictive model assumes about the state. | A plan can describe a result that nobody observed. |
+| `regret_engine` | **Author manuscript** · [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). The proposed decision record fixes the information and options available before acting. Waiting also has consequences. | A better answer found later may have been unavailable at the decision time. |
+| `ext_reinforced_planning_rp1_2026` | **External comparator** · Reinforced Planning with Latent World Models. Learns a multi-step plan-update rule using a critic, imagined rollouts and gradients through a world model. Distinguishes improving search from learning a direct action policy. | Planner training can be offline while checkpoint selection still uses simulator episodes. It can exploit world-model errors and needs retraining across model/horizon changes. Query reduction is not the same as latency or complete training cost. |
+| `ext_q_learning_1992` | **External comparator** · Q-learning. Action values can be updated from sampled transitions. | A single temporal-difference update has no convergence or operational safety guarantee. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Planning owns the proposed order and revision of accepted obligations. It
-checks the conditions for a particular execution request; runtime owners still
-admit, attempt, and observe the action. A blocked deployment need not stop an
-independent authorized preview, and a missing credential is not the same as a
-missing grant. Unknown effects remain unknown until qualified observation or
-recovery changes that disposition.
+Keep the render if its inputs and acceptance conditions still hold.
+Pause publication and the public check that depends on it.
+In the [failed dispatch](#worked-replan-a-dependency-fails-after-dispatch), the adapter knows it made no remote request.
+An independently permitted local preview can continue.
+Asking the same person to approve publication again would leave the practical obstacle in place.
 
-Dependencies support a bounded repair query, not a guarantee that no dependency
-was omitted. Available capacity constrains scheduling even when nodes are
-independent. Considered alternatives and forecasts help review a choice, but
-are not observations of every counterfactual outcome.
-
-The finite records and proofs exercise selected shapes and ordering. The
-separate finite-world-model result retains its own synthetic-test-backed scope;
-neither establishes natural planning benefit. A competent checklist or workflow
-may supply the same joins at lower total burden. Broader use requires matched
-useful-work, recovery, unsafe-effect, and full-cost evidence. The current
-planning core remains an argument, while its manuscript can be completed
-without pretending that future research has already succeeded.
+Change one fact.
+The adapter now loses contact after sending the request.
+A retry could duplicate the effect.
+Find out what reached the destination before deciding whether to repeat the work.
+The example depends on knowing where the attempt stopped or being able to check the destination.
+An ordinary workflow can make the same distinction.
+Any extra planning machinery has to justify its cost on harder cases.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -892,16 +962,7 @@ Across 76 atoms, the terminal ledger records 76 `blocked_after_full_attempt`.
 
 ## Handoff
 
-DAG scheduling proposes work order, route requirements, and budget, but it can still plan
-against a stale or self-confirming picture of the environment.
-[Governed World Models and Reality Grounding](governed-world-models-and-reality-grounding.qmd)
-receives plan-relevant observations, hypotheses,
-counterfactual queries, and uncertainty obligations and returns versioned
-qualified branch packets, discrepancy, correction, and action-grounding gates.
-The packet may influence planning only within its model, observation, horizon,
-calibration, disagreement, and authority ceiling; it is not evidence that the
-predicted world is true and cannot authorize an effect.
-[Cognitive Compilation and Semantic IR](cognitive-compilation-and-semantic-ir.qmd)
-then owns representation lowering of the surviving obligations. These are
-separate responsibilities: Planning does not certify a world-model prediction,
-and the compiler does not acquire effect authority from a well-formed graph.
+The revised plan depends on a prediction that the destination will be available later.
+How long can the team rely on that prediction?
+In [Governed World Models and Reality Grounding](governed-world-models-and-reality-grounding.qmd), identify the observation that would change the plan.
+Keep that condition when [Cognitive Compilation and Semantic IR](cognitive-compilation-and-semantic-ir.qmd) translates the remaining work into instructions.

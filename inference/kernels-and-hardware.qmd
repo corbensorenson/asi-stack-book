@@ -1,0 +1,169 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Kernels and hardware {.unnumbered}
+
+An engineer offers two ways to compute attention over a long itinerary.
+One writes a table of scores, reads it back, writes probabilities,
+then reads those back. The other recomputes some quantities and never
+writes either full table. **Can doing extra arithmetic save time?**
+
+Imagine a dense, unmasked attention calculation with 4,096 queries
+and 4,096 keys in one head. The table has 16,777,216 entries. At
+two bytes each, it occupies **32 MiB**. Writing and reading both
+tables once moves **128 MiB** if every transfer reaches device memory.
+That excludes queries, keys, values and the final output. A causal
+implementation might skip the upper triangle. A cache might absorb
+some reads. This calculation describes one implementation.
+
+## Where does the data travel? {#memory-path}
+
+A *kernel* is work launched on a device. A GPU runs groups of threads
+that can cooperate on a small block of results. Registers hold working
+values for individual threads. A group can share a fast local scratchpad.
+Larger caches and device memory serve many groups. Hardware names differ,
+but a useful question stays the same. How many times does each value
+cross the slow link before it contributes to an answer?
+
+```{mermaid}
+flowchart TD
+  accTitle: Two ways to carry a row through attention
+  accDescr: The first path writes and rereads scores and probabilities. The second loads a tile into local storage, updates three small running values and discards the tile. Both paths yield a normalized result.
+  A[Queries, keys and values] --> B[Write scores]
+  B --> C[Read scores and write probabilities]
+  C --> D[Read probabilities and mix values]
+  A --> E[Load a tile into local memory]
+  E --> F[Update maximum, sum and weighted sum]
+  F -->|More tiles| E
+  F -->|Last tile| G[Divide once]
+  D --> H[Compare outputs]
+  G --> H
+```
+
+Tiling splits a large computation into blocks that fit nearby memory.
+Fusion combines stages so an intermediate value can stay local. These
+techniques can backfire. Registers used by a larger fused operation
+can reduce the number of thread groups active at once. A spill to
+slower storage can recreate the traffic the kernel was meant to avoid.
+
+A unified-memory machine allows processors to use a shared memory pool.
+The processors can still compete for bandwidth. Reading weights, the
+KV cache and another application's data simultaneously may cost more
+than an isolated transfer test predicts. On separate host and accelerator
+memory, measure host transfers and device memory traffic independently.
+
+## How can you normalize before seeing the last score? {#online-softmax}
+
+You can delay the final division. For each row keep a running maximum
+$m$, a sum $\ell$ of exponential weights relative to that maximum and
+a weighted value sum $u$. Use a scalar value first. In a full head $u$
+has one entry for each value dimension.
+
+| Tile | Scores | Values |
+|---|---|---|
+| First | $0,\log 3$ | 2, 6 |
+| Second | $\log 6$ | 8 |
+
+After the first tile the maximum is $\log 3$. The relative weights
+are $1/3$ and 1. Thus $\ell=4/3$ and $u=20/3$. Their ratio is 5.
+The second tile contains a new maximum. **What goes wrong if you
+simply add 1 to the old sum and 8 to the old weighted sum?**
+
+<details>
+<summary>Put both tiles on the same scale</summary>
+
+Blind addition gives $(20/3+8)/(4/3+1)=44/7$, about 6.286.
+The old weights used 3 as their divisor. The new weights use 6.
+Multiply both old sums by $3/6$ before adding the second tile.
+The denominator becomes $2/3+1=5/3$. The numerator becomes
+$10/3+8=34/3$. The output is **6.8**. Check all three entries directly
+with weights 1, 3 and 6. The result is $(2+18+48)/10=6.8$.
+
+</details>
+
+For a tile of allowed scores $s_j$ and values $v_j$, let
+$m'=\max(m,\max_j s_j)$ and $r=\exp(m-m')$. Update
+
+$$
+\ell' = r\ell + \sum_j \exp(s_j-m'),
+$$
+
+$$
+u' = ru + \sum_j \exp(s_j-m')v_j.
+$$
+
+The factor $r$ converts every earlier weight to the new denominator
+because $\exp(s-m)\exp(m-m')=\exp(s-m')$. Induction over tiles gives
+the same mathematical result as processing the row at once. In floating
+point the order of addition can still matter. Initialize from the first
+nonempty tile. Skip masked entries and treat a fully masked row explicitly
+before division. A padding row may have a defined zero output. An
+unexpected empty row for a live token deserves investigation.
+
+[Dao and colleagues, Algorithm 1 and Figure 2](https://arxiv.org/pdf/2205.14135#page=5)
+combine this idea with a tiled traversal in FlashAttention. Their
+GPT-2 medium figure includes forward and backward work on an A100.
+The mathematical attention remains dense. Moving fewer intermediate
+bytes does not remove the query-key pairs. In single-token decode,
+measure the cost of reading previous keys and values before predicting
+a comparable gain.
+
+## Run a profile you can interpret {#profile-clock}
+
+A CPU can return from submitting a kernel while the GPU still has
+work queued. An optimizing compiler can also leave an unused result
+unevaluated. For an isolated experiment, warm the intended shapes,
+finish pending work, start the host clock, launch the operation, force
+the result to be materialized, wait for completion and stop the clock.
+Compare with device events on the relevant streams. Keep the first
+compile and cold-start costs in a separate measurement.
+
+A device trace can show copies, synchronization gaps, launches and
+overlap. Compare a traced run with an untraced control to detect observer
+overhead. Synchronizing after every layer can destroy the overlap you're
+trying to study. Use ordinary client clocks on the unmodified service
+for the final latency comparison.
+
+| Illustrative elapsed event | Ordinary | Fused |
+|---|---:|---:|
+| Host returns from dispatch | 0.08 ms | 0.12 ms |
+| Device finishes, observed after waiting | 4.00 ms | 2.50 ms |
+| Separate compilation expense paid once | 0 ms | 300 ms |
+
+**Calculate.** Which would you choose for 100 identical calls? For
+1,000? Assume serial execution and a single compiled shape.
+
+<details>
+<summary>Count dispatch inside the completion interval</summary>
+
+For 100 calls, ordinary takes 400 ms and fused takes 550 ms. At
+1,000, ordinary takes 4,000 ms and fused takes 2,800 ms. The two
+tie at $300/(4-2.5)=200$ calls. A timer ending at dispatch would
+rank the ordinary implementation first even after compilation.
+Do not add dispatch time when the completed interval already includes it.
+
+</details>
+
+## Researcher's bench
+
+**Transfer.** A video generation service reuses the same denoising
+network for many steps. A compiler reports a large improvement on
+one resolution. Which part can you carry over to another resolution?
+
+<details>
+<summary>Keep the method and redo the timing</summary>
+
+Check whether the new tensor shape triggers recompilation or a different
+kernel. Reproduce one step with identical input tensors and precision.
+Compare the final samples at matched seeds, step counts and quality
+criteria. Include preprocessing, repeated steps, decoding and transfer.
+A change in numerical order can grow across iterations. Report cold
+latency, warm latency and the frequency of shape changes. The old
+break-even count applies only to the original costs.
+
+</details>
+
+[Previous · precision](precision-and-quantization.qmd) · [Course guide](guide.qmd) ·
+[Next · speculative generation](speculative-generation.qmd)

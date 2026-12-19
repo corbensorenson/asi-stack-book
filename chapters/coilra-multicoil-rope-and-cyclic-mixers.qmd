@@ -4,7 +4,7 @@ chapter_id: "coilra-multicoil-rope-and-cyclic-mixers"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "coilra_multicoil_rope"
   - "rope_position_certifier"
@@ -21,6 +21,10 @@ open_evidence_gaps:
   - "Theseus transfer material is used only as source-reported experiment-design and claim-boundary context; no private Theseus payloads, scored benchmark artifacts, transfer reports, router-head traces, runtime/memory measurements, or promotion evidence were imported or reproduced here."
   - "No support-state promotion, raw source publication, CoilRA quality result, RoPE context-length result, cyclic mixer speed/runtime result, memory-savings result, training-stability result, hardware-efficiency result, deployment-readiness result, or transfer-result claim is implied by this drafting pass."
 ---
+
+**Which part of the claim “smaller and faster” can you check by counting?** A 128-channel example lists 2,048 parameters for a dense adapter, 576 for a low-rank alternative and 128 for a repeating block structure. How much faster will the smallest one run?
+
+The [recorded counts](#worked-receipt-to-refusal-trace-the-128-channel-block-cyclic-candidate) give a factor of sixteen between the largest and smallest. They give no time measurement for that comparison.
 
 ## Chapter status
 
@@ -49,13 +53,11 @@ The adoption object is a tradeoff packet. A cyclic proposal should say which str
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A parameter-count-only baseline would declare a 16-fold reduction and stop. The chapter keeps structural, resource, and empirical ledgers separate and refuses adoption while the latter two are incomplete.
+**Concrete lens.** Keep a separate sheet for a second example in which two implementations produce exactly the same eight output values.
 
-The same discipline now moves inside model mechanisms under review: cyclic adapters, phase banks, RoPE variants, route heads, and mixers. These may become useful substrate candidates, but the stack treats them as candidates until baselines, diagnostics, and failure cases exist.
+The second sheet answers a question about matching calculations on a particular input. It would be a mistake to carry the zero difference from those eight values into a claim about the quality of the larger adapter after training.
 
-The essential discipline is to keep mechanism and evidence separate. A cyclic mixer can be interesting as structure, but it does not become better context, faster inference, lower memory, or stronger reasoning until the stack can show the relevant workload, baseline, metric, artifact, and boundary. That keeps elegant geometry from becoming performance mythology before measurements exist. Candidate mechanisms should compete against ordinary baselines before they shape governance.
-
-A beautiful mechanism earns architectural weight only after comparison makes its contribution legible. The decisive test is traceable advantage under the right workload, not novelty, and the comparison record decides whether the mechanism becomes architecture or ornament. Until then, elegance remains a candidate rather than a license to skip ordinary baselines; position schemes need receipts, and those receipts have to be earned under actual workloads.
+To choose an implementation, give each one the same input shapes on the same device. Include the time to arrange the inputs and read the outputs. A dense implementation can still win on time if the device handles its operations efficiently. Check the quality of the answers separately before accepting a faster implementation.
 :::
 
 ## Problem
@@ -118,7 +120,7 @@ Appendix C now records passage-reviewed mappings for all five assigned sources. 
 ## Draft Key Figure: Cyclic Substrate Adoption Gate
 
 ::: {.asi-key-figure}
-![Draft cyclic substrate adoption gate.](../assets/diagrams/cyclic-substrate-adoption-gate.svg){#fig-cyclic-substrate-adoption-gate fig-alt="Draft cyclic substrate adoption gate figure showing a cyclic candidate such as RoPE, CoilRA, a circulant mixer, or cyclic memory moving through structural receipts, baseline symmetry, measured tradeoffs, canary routing, and retirement paths."}
+![Proposed adoption decision. A correct mapping can still run more slowly than an ordinary baseline. Keep the structural finding separate until the workload comparison is available.](../assets/diagrams/cyclic-substrate-adoption-gate.svg){#fig-cyclic-substrate-adoption-gate fig-alt="When a cyclic method qualifies for a limited trial"}
 :::
 
 **How to read the cyclic substrate adoption figure:** Read the top path as an adoption gate and the lower path as a refusal to spend structural credit as performance evidence. A cyclic candidate can have a real invariant, theorem id, digest, diagnostic, or receipt and still remain structural-only until ordinary baselines, measured tradeoffs, canary limits, rollback, and retirement paths are present. Parameter count, elegance, and exact cyclic facts do not by themselves become model quality, context length, runtime, memory, training-stability, hardware-efficiency, deployment, or support-state claims. The figure is a draft reader aid, not a release-reviewed artifact or evidence that a cyclic substrate should be adopted.
@@ -181,37 +183,40 @@ The fingerprints keep that boundary auditable: receipt `91b72a6dcf821a9733f21800
 
 ### Recorded MultiCoil Phase Receipt Boundary
 
+Positions 37 and 72 have the same pair of tags. Their difference of 35 is exactly one repeat. A deterministic rule that sees only the pair must give the same answer for both positions. Preserving a relative phase under a shift cannot tell them apart. This check does not prove MultiCoil, RoPE, attention, retrieval, or model quality. It does not promote any chapter core claim. The phase check does not create a support-state transition. CoilRA remains at `argument`. Compare performance on colliding positions against position buckets, learned positions, RoPE and the relevant dense, recurrent or state-space alternatives before claiming a gain in usable context length.
+
 The public Circle MultiCoil phase receipt lane gives the CoilRA evaluation lane one concrete structural use for finite phase-feature bookkeeping. The bounded record is `CC-AI-CONTRACT-PHASE-FEATURE-001` for kind `multicoil_phase_feature` from Circle commit `63b0f511`. The slice records a deterministic phase-bank fixture with `periods=[5, 7]`, `position=37`, `phase_tuple=[2, 2]`, `shifted_position=72`, `shifted_phase_tuple=[2, 2]`, and `joint_repeat_horizon=35`.
 
 The same receipt records a relative-phase fixture with `query_position=41`, `key_position=18`, `relative_period=5`, `relative_phase=3`, `shifted_relative_phase=3`, and `relative_phase_invariant=true`. Its theorem spine is `AIA-T0001`, `AIA-T0002`, `AIA-T0004`, `AIT-T0004`, and `AIT-T0005`, with `theorem_count=5`. The accepted recommendations are `PHASE-USE-JOINT-REPEAT-HORIZON` and `PHASE-AUDIT-RELATIVE-SHIFT-INVARIANT`. The targeted Circle CLI test output is recorded as `3 passed in 2.99s`, and the targeted contract-ready recommendation test output is recorded as `1 passed in 1.76s`.
-
-This receipt is useful as a phase-feature boundary, not as a model result. It can support diagnostic discussion of finite phase tags, a joint repeat horizon, and one relative-phase shift-invariance fixture. It does not create a support-state transition, does not prove MultiCoil, RoPE, attention, retrieval, or model quality, does not prove context length, runtime speed, memory scaling, hardware efficiency, training stability, deployment readiness, transfer, benchmark performance, or ASI, and it does not promote the CoilRA core claim above `argument`. If a future adoption route wants to spend this receipt as more than structural phase-feature evidence, it needs ordinary position-bucket, learned-position, RoPE, dense-attention, recurrent, or state-space baselines where relevant, workload metrics, negative controls, hardware notes, canary/fallback traces, and a separate accepted evidence transition.
 
 The fingerprints keep that boundary auditable: contract pack `df673f8a661fc89a26372685986c92f2221aaa617d6738fce5c2a76bd5d0eeae`, contract `4b562beab64ec863903e4267f50c90049f0d3fa612f6c1bb2f06ad07e821ffd7`, request `9b7f3574d4750671815c46ad1811e869729b1f7d8d8ab890fe996ebcf9051899`, normalized request `4318ea72021459502caa1e800d5d8a2643c9d088b6d91244a58b06f3d884e2e0`, and receipt `f801f27b4d9218c4132648f9dd9439ac9a0c459fb82c972eab1f6af874696a16`.
 
 ### Recorded Cyclic-Mixer Receipt Boundary
 
+Count eight parameters instead of 64 in the first fixture. In the second, compare 128 with 576 for LoRA and 2,048 for the dense adapter. Only the first fixture reports identical output on its example. Neither count measures a kernel. Parity does not prove cyclic-mixer model quality, and the smaller count does not prove runtime speed. Support stays at `argument`. For both mixer and phase comparisons, record workload metrics, matched baselines, negative controls, hardware details, canary results and fallback traces. Questions about memory scaling, hardware efficiency, training stability, benchmark performance, deployment readiness, transfer and ASI remain open. A [change in support](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to) needs separate review and acceptance.
+
 The public Circle cyclic-mixer receipt lane gives the CoilRA evaluation lane one concrete structural/accounting use for circulant and block-cyclic mixer bookkeeping. The bounded record is `CC-AI-CONTRACT-MIXER-001` for kind `circulant_block_cyclic_mixer` from Circle commit `63b0f511`. The slice records a deterministic dense-reference parity fixture with `period=8`, `dense_parameters=64`, `circulant_parameters=8`, `circulant_parameter_ratio=0.125`, `dense_output=[5, -2, -8, 9, -1, 6, -1, -8]`, `circulant_output=[5, -2, -8, 9, -1, 6, -1, -8]`, and `max_abs_dense_delta=0`.
 
 The same receipt records block-cyclic adapter accounting with `channel_count=128`, `block_size=8`, `dense_adapter_parameters=2048`, `lora_parameters=576`, `block_cyclic_parameters=128`, and `block_to_dense_ratio=0.0625`. Its theorem spine is `AIT-T0006`, `AIT-T0007`, `AIT-T0008`, `AIT-T0009`, `AIRA-T0001`, `AIRA-T0002`, and `AIRA-T0004`, with `theorem_count=7`. The accepted recommendations are `MIXER-AUDIT-CIRCULANT-DENSE-PARITY` and `MIXER-AUDIT-BLOCK-CYCLIC-PARAMETER-BUDGET`. The targeted Circle CLI test output is recorded as `3 passed in 2.49s`, and the targeted contract-ready recommendation test output is recorded as `1 passed in 1.47s`.
 
-This receipt is useful precisely because it is narrow. It can support diagnostic discussion of dense-reference parity and finite parameter accounting. It does not create a support-state transition, does not prove cyclic-mixer model quality, does not prove runtime speed, does not prove memory scaling, does not prove hardware efficiency, does not prove training stability, deployment readiness, transfer, benchmark performance, or ASI, and it does not promote the CoilRA core claim above `argument`. If a future adoption route wants to spend this receipt as more than structural/accounting evidence, it needs ordinary dense, LoRA, RoPE, learned, recurrent, or state-space baselines where relevant, workload metrics, negative controls, hardware notes, canary/fallback traces, and a separate accepted evidence transition.
-
 The fingerprints keep that boundary auditable: contract pack `df673f8a661fc89a26372685986c92f2221aaa617d6738fce5c2a76bd5d0eeae`, contract `b3e3e0cf420d9e8e79a28a55ef8322f9a214c8d5a957dd8b06e5e5373c684ea5`, request `86e330bc559bb7ebdbcc9df732ce55422204c78fa00d3cf8387b50fdb4d9c83f`, normalized request `46f9eeaeffb23f38771157f3aea74a1694b8b4b6ab1c55ab5295729cfe1692f0`, and receipt `46ccd26c495445039fe58ec5207c56a621e8dcfed18b5b286aed4cb4c802639d`.
 
 ```{mermaid}
+%%| fig-cap: "Proposed comparison. Equal parameter counts can hide unequal work per step. A structural check alone leaves the cost of the two mixers undecided."
 flowchart LR
+  accTitle: From a cyclic mapping to a possible trial
+  accDescr: Check the invariant and inspect collisions, load and parameters. Compare work per step under common controls. If measurement is missing, keep a structural record and send the comparison to the benchmark owner. A measured gain can justify a readiness review. A tie favors the simpler mixer.
   A["Cyclic substrate candidate"] --> B["Structural invariant"]
   B --> C["Proof or receipt boundary"]
   C --> D["Alias / load / parameter diagnostics"]
   D --> E["Ordinary baselines + controls"]
-  E --> F{"Tradeoff measured?"}
-  F -- "yes" --> G["Canary adoption candidate"]
-  F -- "no" --> H["Structural-only record"]
-  G --> I["Readiness gate"]
-  H --> I
-  I --> J["Benchmark backlog"]
-  J --> K["Substrate decision record"]
+  E --> F{"Useful gain measured at equal quality?"}
+  F -- "yes" --> G["Candidate for limited trial"]
+  F -- "missing comparison" --> H["Structural record only"]
+  G --> I{"Ready for trial?"}
+  H --> J["Benchmark owner records missing comparison"]
+  F -- "no" --> K["Keep simpler mixer"]
+  I -- "insufficient evidence" --> J; I -- "yes" --> L["Request scoped trial"]
 ```
 
 **What the cyclic mixer gate shows:** The cyclic mixer path separates structural invariants, proof or receipt boundaries, diagnostics, baselines, controls, and measured tradeoffs. Without measured tradeoffs, the result stays structural-only and feeds a benchmark backlog rather than becoming canary adoption evidence.
@@ -258,35 +263,35 @@ Cyclic mixer changes are evaluated through the Cyclic Mixer Evaluation Record.
 
 Minimum fields:
 
-- `evaluation_id`
-- `evaluation_state`
-- `substrate_id`
-- `workload_target`
-- `structural_invariant`
-- `receipt_refs`
-- `proof_or_receipt_boundary`
-- `claim_partition`
-- `alias_diagnostics`
-- `load_diagnostics`
-- `parameter_accounting`
-- `hardware_kernel_notes`
-- `hardware_refusal_path`
-- `baseline_refs`
-- `baseline_matrix_refs`
-- `baseline_symmetry_policy`
-- `negative_controls`
-- `failure_case_refs`
-- `resource_costs`
-- `metrics_required`
-- `metrics_status`
-- `tradeoff_packet_ref`
-- `consumer_policy`
-- `adoption_state`
-- `adoption_decision_rationale`
-- `source_refs`
-- `support_state_effect`
-- `non_claims`
-- `evidence_refs`
+- **What must the proposed mixer preserve on this workload?** `evaluation_id`,
+  `evaluation_state`,
+  `substrate_id`,
+  `workload_target`,
+  `structural_invariant`
+- **Which failures could escape the structural argument?** `receipt_refs`,
+  `proof_or_receipt_boundary`,
+  `claim_partition`,
+  `alias_diagnostics`,
+  `load_diagnostics`
+- **Can the target hardware realize the apparent parameter saving?** `parameter_accounting`,
+  `hardware_kernel_notes`,
+  `hardware_refusal_path`
+- **Which controls could reveal an unfair comparison?** `baseline_refs`,
+  `baseline_matrix_refs`,
+  `baseline_symmetry_policy`,
+  `negative_controls`,
+  `failure_case_refs`
+- **What did the measured improvement cost?** `resource_costs`,
+  `metrics_required`,
+  `metrics_status`,
+  `tradeoff_packet_ref`
+- **Would the intended consumer adopt it?** `consumer_policy`,
+  `adoption_state`,
+  `adoption_decision_rationale`
+- **How much of that decision can others verify?** `source_refs`,
+  `support_state_effect`,
+  `non_claims`,
+  `evidence_refs`
 
 Semantic representation chapters define when cyclic structure is actually present. Routing heads may consume cyclic features only inside declared authority and evidence boundaries. Resource economics accounts for parameters, kernels, memory, and latency. Proof contracts and prototype experiments keep structural facts separate from performance results.
 
@@ -433,7 +438,7 @@ are green.
 | Residue/winding alias diagnostic | Check that alias diagnostics include winding when residue is insufficient. | planned; not run |
 | Parameter-quality-runtime separation test | Check that parameter count, quality, runtime, and memory claims are recorded separately. | planned; not run |
 
-The implemented rows validate fixture/schema consistency and finite-record negative cases only. The remaining rows require certifier output or model experiments with baselines, controls, metrics, hardware notes, and failure cases; they are not reported quality, runtime, memory, or context-length results. When a cyclic-substrate test is implemented, the CoilRA chapter should link to the command, fixture, environment notes, workload, and result summary, and Appendix E should be regenerated or updated accordingly.
+A phase receipt can pass while two positions still look identical to the model. Choose positions that collide under the proposed representation and compare them with the baseline on the same task. Record errors, parameter count, runtime and memory separately. The local receipt checks leave the [alias diagnostic and model comparison](../appendices/E_codex_test_specs.qmd#reading-a-test-entry) open. A passing receipt cannot establish a longer usable context.
 
 ### Formalization hooks
 
@@ -476,11 +481,16 @@ The crosswalk keeps cyclic mixer evidence partitioned. `coilra_multicoil_rope` s
 
 ## Summary
 
-Cyclic structure can be an excellent substrate when the workload actually contains cyclic structure and the evidence boundary is preserved. It is not a general magic advantage.
+Keep two results from the [cyclic example](#worked-receipt-to-refusal-trace-the-128-channel-block-cyclic-candidate) separate.
+A period-eight operator gives the same eight outputs as its dense reference on the supplied case.
+In the parameter count for a 128-channel adapter, the dense form uses 2,048 parameters, the low-rank alternative uses 576 and the block-cyclic form uses 128.
+The last count is one sixteenth of the first.
 
-CoilRA, MultiCoil RoPE, and cyclic mixers therefore remain optional specialist substrates until structural receipts, baselines, diagnostics, metrics, and failure cases justify adoption. With Part III's routing, compression, representation, simulation, and substrate boundaries in place, the book can turn to the proof and evidence envelope that decides which claims are allowed to harden.
-
-Cyclic structure should make evaluation more precise, not more permissive. If the receipt makes it easier to overclaim than to reject the candidate, the evaluation boundary is wrong. The advanced form of this line of work would separate exact structural facts from runtime behavior, memory quality, long-context utility, model quality, and deployment cost. Each candidate would carry diagnostics, negative controls, workload fit, and fallback policy before it could influence routing or default architecture. That keeps the substrate frontier open without letting novelty outrun evidence. The proof and evidence envelope then decides what can be formalized, validated, benchmarked, or left as research-only.
+A count measures how many numbers a representation uses.
+To choose an adapter, train the alternatives under comparable budgets, test on the same unfamiliar tasks and measure working memory and elapsed time.
+Reusing a small set of numbers may still require expensive operations.
+The local result leaves those costs and any change in answer quality unmeasured.
+Retain the compact form for investigation without replacing a working model on these numbers alone.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -517,4 +527,6 @@ Across 73 atoms, the terminal ledger records 73 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Part III ends by separating routing, compression, representation, resource, simulation, and cyclic-substrate claims from the evidence required to adopt them. Executable Specifications and Lean Proof Envelope opens the evidence and implementation arc. It asks which narrow invariants can be formalized, which records belong in schemas, which claims need tests or benchmarks, and which attractive ideas should remain research-only until their predicates become operational.
+What could a reviewer prove about that operator before spending anything on training?
+In [Executable Specifications and Lean Proof Envelope](executable-specifications-and-lean-proof-envelope.qmd), match the statement of a theorem to the operation the software actually performs.
+Identify a change in the implementation that would leave the theorem true but make it irrelevant to the decision.

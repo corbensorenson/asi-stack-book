@@ -1,0 +1,265 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Preference learning and alignment {.unnumbered}
+
+*A model can win the comparison and lose the customer*
+
+Give a model a request whose answer is `@3`. Show it `@3` and `@4`
+and teach it to prefer the first. Its score on that comparison improves.
+When you let it choose freely, it prints `@2`.
+
+**Which test should decide whether to ship?** The pair tells us about
+the relative standing of two responses. The traveller experiences the
+winner among every available response. That difference becomes easier
+to miss as the number of possibilities grows.
+
+## What kind of feedback do you have? {#feedback-pairs}
+
+A demonstration tells us what to imitate. A preference tells us which
+of two responses someone ranked higher under a question or rubric.
+A binary label judges an individual response. An outcome tells us what
+happened after an action. Keep the original form of the observation.
+The better of two bad answers can still be unacceptable.
+
+```{mermaid}
+flowchart TD
+  accTitle: Two uses for the same judgments
+  accDescr: People or a model judge pairs of answers. Fit a reward predictor and sample responses for a policy update, or train directly on the pairs. Check freely generated answers against a separate outcome measure.
+  A["Prompt and candidate answers"] --> B["People or model judges compare"]
+  B --> C["Fit a reward predictor"]
+  C --> D["Sample responses and update a policy"]
+  B --> E["Fit the policy directly from pairs"]
+  D --> F["Test freely chosen outputs"]
+  E --> F
+  G["Separate outcome check"] --> F
+```
+
+One common route in reinforcement learning from human feedback
+(**RLHF**) fits a reward predictor from human comparisons and uses
+its scores to update a policy. A **policy** here is a probability
+distribution over responses for each prompt. Reinforcement learning
+from AI feedback (**RLAIF**) can use model judgments in place of some
+human ones. [Bai and colleagues, page 5](https://arxiv.org/pdf/2212.08073#page=5)
+describe comparing responses against specified principles. Inspect
+who chose those principles and what happens when the judge disagrees
+with the intended user.
+
+The lower-cost route in our experiment starts from supervised weights
+and trains the policy directly on stored pairs. It uses **synthetic**
+labels. The correct ticket beats its clockwise neighbor. No person
+was surveyed, and a direction rule captures very little of what human
+alignment entails.
+
+### Build a comparison you can interpret
+
+Imagine two answers to a refund request. A correctly explains that a
+receipt is required. B promises an immediate refund and offers a warm
+apology. A rater asked about tone may choose B. A rater asked about
+policy compliance may choose A. An average vote hides which instruction
+produced it.
+
+1. Record the request, both responses, the candidate generators,
+   decoding settings, rubric and source of judgment. Split by request
+   family before creating pairs.
+2. Randomize display order and repeat a sample with the sides swapped.
+   Keep ties, abstentions and disagreement. If longer answers usually
+   win, compare length-matched pairs and trim redundant text without
+   changing the decision.
+3. Separate factual or contractual requirements from preferences about
+   style. Inspect disagreement by affected group and task. Decide
+   how conflicts are handled before fitting a single score.
+4. Reserve independently judged requests and score fresh responses
+   from the updated policy. A judge tested only on the old generator
+   may fail on a new kind of answer.
+
+## Fit a preference probability {#pair-score}
+
+Suppose each response gets a scalar score $r(x,y)$ for prompt $x$
+and answer $y$. A Bradley–Terry model assigns probability
+
+$$
+P(A\succ B\mid x)=\sigma(r(x,A)-r(x,B)).
+$$
+
+Here $\sigma(u)=1/(1+e^{-u})$ maps a score gap to a probability.
+With scores 1.2 and 0.2, the gap is one and the probability is about
+0.731. Adding 100 to both scores changes nothing. The data identify
+relative scores under the model. The zero point has no inherent meaning.
+
+If three of four independent judgments prefer A, the best unregularized
+fit to that one pair has $p=0.75$ and gap $\log(3)$. To see this,
+minimize $-3\log p-\log(1-p)$. Its derivative vanishes at $3/4$.
+Declaring a unanimous winner would throw away the fourth observation.
+Cycles such as A over B, B over C and C over A also strain a single
+ranking. Look at the raters and contexts before treating cycles as noise.
+
+### How far should an update move?
+
+A common idealized objective rewards high scores and charges for
+divergence from a fixed reference distribution $q$.
+
+$$
+J(p)=\sum_y p(y)r(y)-\beta D_{\mathrm{KL}}(p\Vert q).
+$$
+
+The penalty uses the Kullback–Leibler divergence in nats,
+
+$$
+D_{\mathrm{KL}}(p\Vert q)=\sum_y p(y)\log\frac{p(y)}{q(y)}.
+$$
+
+We have suppressed the prompt
+and assume positive reference probabilities. With $p=(0.75,0.25)$
+and $q=(0.5,0.5)$ the divergence is about 0.131 nats. At $\beta=0.5$
+the charge is about 0.065 in reward units. A small charge can coexist
+with a costly error on a rare prompt. Inspect the tail separately.
+
+For unrestricted $p$ over finitely many answers, impose $\sum_y p(y)=1$
+with a multiplier. Setting the derivative to zero makes
+$r(y)-\beta[1+\log(p(y)/q(y))]$ constant over $y$. Thus optimal
+probability is proportional to $q(y)\exp(r(y)/\beta)$. Subtract the
+equations for two responses and the unknown constant disappears.
+This is the useful bridge to a direct preference loss. A shared neural
+network may be unable to realize all the per-prompt optima at once.
+
+## Take a direct preference step {#dpo-step}
+
+Direct Preference Optimization (**DPO**) uses a policy $p$ and frozen
+reference $q$. Write $+$ for the preferred answer and $-$ for its rival.
+For one pair the relative change and loss are
+
+$$
+a=\log\frac{p_+}{p_-}-\log\frac{q_+}{q_-},
+$$
+
+$$
+L=-\log\sigma(\beta a).
+$$
+
+For multi-token answers sum the conditional log probabilities of the
+answer tokens under each model, using matched prompts and end rules.
+Length normalization changes the objective. Check both models' token
+boundaries, especially when a template inserts a prefix. Read
+[Rafailov and colleagues, §4](https://arxiv.org/pdf/2305.18290#page=4)
+for the reference-policy derivation.
+
+The reference is the supervised parent in our lab. Initially $a=0$
+so the loss is $\log 2$ on **every** pair, even a pair the original
+policy already ranks correctly. The derivative with respect to $a$
+is $-\beta\sigma(-\beta a)$. At $\beta=0.5$ the first derivative
+is $-0.25$. If we could move just this scalar with rate 0.2, descent
+would add 0.05 to $a$. The real update acts on shared parameters.
+It can affect the ranking of many other answers.
+
+| Distribution | Preferred | Rival | Remaining probability | Pair loss at $\beta=0.5$ |
+|---|---:|---:|---:|---:|
+| Reference | 0.20 | 0.10 | 0.70 | 0.693 |
+| Policy A | 0.40 | 0.05 | 0.55 | 0.405 |
+| Policy B | 0.08 | 0.01 | 0.91 | 0.405 |
+
+The new ratio is eight in both cases. Relative to the reference ratio
+of two, $a=\log 4$. Hence $\sigma(0.5a)=2/3$. Policy B improved
+the pair loss while shrinking the probability of the correct answer.
+If the remaining probability belongs to one wrong ticket, both
+policies fail the traveller. If it is spread thinly over many tickets,
+the winner can change again. Run
+`python3 -B -m unittest test_lab.Lessons.test_preference` from the lab
+to check the arithmetic.
+
+## Which loss would you try? {#preference-methods}
+
+| Available observation or concern | A candidate and the change it makes | Check before trusting it |
+|---|---|---|
+| Strong demonstrations and no comparisons | Supervised imitation raises likelihood of demonstrated responses | Are demonstrations diverse and correct? |
+| Pairs with a stable reference | DPO increases a reference-relative margin | Inspect both absolute probabilities and free generation |
+| Near-deterministic preferences | [IPO, Algorithm 1](https://arxiv.org/pdf/2310.12036#page=7) uses a squared deviation from a finite margin target | Does a different target change rare failures? |
+| Individual desirable or undesirable examples | [KTO, page 5](https://arxiv.org/pdf/2402.01306#page=5) treats gains and losses relative to a reference point | Check class balance, weights and the meaning of a negative example |
+| Joint imitation and preference fitting | [ORPO, §4.2](https://arxiv.org/pdf/2403.07691#page=4) combines chosen-answer likelihood and an odds-ratio term without a separate reference model | Match both the demonstration data and total training cost |
+| Fresh actions change the environment | Fit or specify a reward and collect new policy samples | Audit the reward under the new distribution |
+
+These methods make different use of feedback. For a fair comparison
+declare which observations each can consume. Converting every loser into
+an unacceptable example can create false labels. Choosing a different
+reference after a poor result moves the baseline. Report drift from
+the original parent as well as any moving reference.
+
+## Open the recorded comparison {#preference-evidence}
+
+The lab forms one rejected answer by advancing one stop beyond the
+correct one. This cheap construction never asks the model to beat
+every wrong ticket. Both branches draw 2,250 prompts starting from
+the same SFT weights. DPO additionally evaluates rejected answers and
+a reference. Imitation continues fitting the correct answer alone.
+
+| Seed | SFT exact | DPO exact | Continued imitation exact | Pair wins before → after DPO |
+|---|---:|---:|---:|---:|
+| 13 | 5 | 1 | 5 | 18 → 18 |
+| 37 | 2 | 1 | 6 | 15 → 15 |
+| 73 | 6 | 1 | 11 | 16 → 16 |
+
+Each count has denominator 27. Pair wins compare raw scores of the two
+specified test tickets. They ignore all other answers and differ from
+the reference-relative training loss. The loss on three sampled training
+batches for seed 13 was 0.693, 0.450 and 0.352. Those snapshots are not
+a loss curve evaluated on a fixed test set. Inspect the `preference`
+and `imitation` entries in `results.json` and compare their first
+three printed tickets.
+
+DPO lost this comparison on every seed. The narrow negative construction,
+a fixed rate and the tiny model all limit the inference. We did not
+compare other preference methods here. A reward model can also be
+overoptimized. Check independent correctness, length, refusal patterns
+and old tasks at several predeclared checkpoints. A rising proxy alongside
+falling user outcomes is a reason to investigate the objective.
+
+## Check yourself
+
+**Predict.** A judge picks the longer output on every tie. What behavior
+could an optimizer learn?
+
+<details><summary>Separate length from content</summary>
+
+It could repeat correct material simply to become longer. Compare the
+same content padded and unpadded, swap display order and evaluate on
+an independent task measure. Collect ties explicitly.
+
+</details>
+
+**Calculate.** With frozen odds $q_+/q_-=2$ and current odds 2, what
+is the DPO loss at $\beta=1$? What if both answers double in probability
+while their ratio stays fixed?
+
+<details><summary>Cancel the shared change</summary>
+
+The margin is zero in both cases. Loss is $\log 2$. This can occur
+only when the other answers have enough probability mass to give up.
+
+</details>
+
+**Transfer.** A product team has thumbs-down ratings from users who
+chose to respond. Can it treat all unrated answers as preferred?
+
+<details><summary>Identify the missing observation</summary>
+
+No. Users may leave after a good answer, abandon a bad one or never
+see the rating control. Sample displayed answers independently,
+request judgments under a clear rubric and retain missing ratings.
+Report which population the comparison covers.
+
+</details>
+
+## Researcher's bench
+
+Do the clockwise negatives explain the failure? Compare them with a
+uniform sample from all six wrong tickets and with the highest-scoring
+wrong ticket under the frozen parent. Use training rows only for mining.
+Keep pair counts, prompt draws, update steps and validation search
+budgets fixed. Include the imitation branch and charge mining cost.
+On a fresh split report exact choices, pair accuracy against every
+wrong ticket and probability of the correct ticket. Stop at 50 updates,
+even if the preferred explanation loses.
+
+[Course map and lab files](guide.qmd#journey-lab)

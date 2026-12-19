@@ -149,16 +149,20 @@ PROXY_FOR = {
 }
 
 
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("duplicate JSON field in claim identity input")
+    return fields
+
+
 def load(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
 
 
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def canonical_atoms() -> dict[str, dict]:
-    registry = load(REGISTRY)
+def canonical_atoms(registry: dict | None = None) -> dict[str, dict]:
+    if registry is None:
+        registry = load(REGISTRY)
     atoms = {
         row["atom_id"]: {
             "chapter_id": row["chapter_id"],
@@ -167,9 +171,13 @@ def canonical_atoms() -> dict[str, dict]:
         }
         for row in registry["atoms"]
     }
+    if len(atoms) != len(registry["atoms"]):
+        raise ValueError("duplicate canonical atom in registry")
     for addendum_path in ADDENDA:
         addendum = load(addendum_path)
         for row in addendum["atoms"]:
+            if row["id"] in atoms:
+                raise ValueError(f"duplicate canonical atom in {addendum_path.name}")
             atoms[row["id"]] = {
                 "chapter_id": row.get("chapter_id", addendum.get("chapter_id")),
                 "proposition": row["claim"],
@@ -178,12 +186,32 @@ def canonical_atoms() -> dict[str, dict]:
     return atoms
 
 
-def accepted_transitions() -> list[tuple[Path, dict]]:
+def transition_paths() -> list[Path]:
+    return sorted((ROOT / "evidence_transitions").rglob("*.json"))
+
+
+def read_transitions(paths: list[Path]) -> list[tuple[Path, dict, str]]:
+    """Bind identity, scope and counts to the very bytes we hashed."""
     rows = []
-    for path in sorted((ROOT / "evidence_transitions").glob("**/*.json")):
-        item = load(path)
-        if item.get("review_status") == "accepted" and item.get("transition_validity_state") == "review_accepted":
-            rows.append((path, item))
+    seen = set()
+    claims = set()
+    for path in paths:
+        raw = path.read_bytes()
+        item = json.loads(raw, object_pairs_hook=unique_fields)
+        if not isinstance(item, dict):
+            raise ValueError(f"invalid transition object: {path.name}")
+        reviewed = item.get("review_status") == "accepted"
+        valid = item.get("transition_validity_state") == "review_accepted"
+        if reviewed != valid:
+            raise ValueError(f"conflicting review states: {path.name}")
+        if not reviewed:
+            continue
+        for field, known in (("transition_id", seen), ("claim_id", claims)):
+            key = item.get(field)
+            if not isinstance(key, str) or not key.strip() or key in known:
+                raise ValueError(f"missing or duplicate accepted {field}: {path.name}")
+            known.add(key)
+        rows.append((path, item, hashlib.sha256(raw).hexdigest()))
     return rows
 
 
@@ -219,10 +247,11 @@ def scope_record(item: dict, relation: str) -> dict:
     }
 
 
-def build() -> dict:
-    atoms = canonical_atoms()
-    accepted = accepted_transitions()
-    accepted_ids = {item["claim_id"] for _, item in accepted}
+def resolve(registry: dict | None = None) -> tuple[dict, list[tuple[Path, dict, str]]]:
+    atoms = canonical_atoms(registry)
+    paths = transition_paths()
+    accepted = read_transitions(paths)
+    accepted_ids = {item["claim_id"] for _, item, _ in accepted}
     direct_ids = accepted_ids & set(atoms)
     indirect_ids = accepted_ids - set(atoms)
     if set(PARENT_BY_CLAIM) != indirect_ids:
@@ -233,7 +262,7 @@ def build() -> dict:
         raise ValueError("proxy adjudication includes a direct or absent claim")
 
     records = []
-    for path, item in accepted:
+    for path, item, digest in accepted:
         claim_id = item["claim_id"]
         if claim_id in atoms:
             relation = "atom"
@@ -247,7 +276,7 @@ def build() -> dict:
         records.append({
             "transition_id": item["transition_id"],
             "transition_path": path.relative_to(ROOT).as_posix(),
-            "transition_sha256": sha256(path),
+            "transition_sha256": digest,
             "claim_id": claim_id,
             "primary_relation": relation,
             "canonical_parent_id": parent_id,
@@ -267,7 +296,7 @@ def build() -> dict:
 
     relations = Counter(row["primary_relation"] for row in records)
     owners = Counter(row["owner_chapter_id"] for row in records)
-    return {
+    graph = {
         "schema_version": "asi_stack.claim_identity_graph.v1",
         "snapshot_date": "2026-07-17",
         "authority": "Corben Sorenson",
@@ -285,7 +314,7 @@ def build() -> dict:
             "mapping_is_evidence": False,
         },
         "summary": {
-            "transition_file_count": len(list((ROOT / "evidence_transitions").glob("**/*.json"))),
+            "transition_file_count": len(paths),
             "review_accepted_transition_count": len(records),
             "canonical_atom_count": len(atoms),
             "direct_atom_relation_count": len(direct_ids),
@@ -305,6 +334,11 @@ def build() -> dict:
             "Historical negative and no-change transitions still require N0-N5 competence rehabilitation.",
         ],
     }
+    return graph, accepted
+
+
+def build() -> dict:
+    return resolve()[0]
 
 
 def render_doc(value: dict) -> str:

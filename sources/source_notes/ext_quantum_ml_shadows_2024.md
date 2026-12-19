@@ -4,10 +4,10 @@
 |---|---|
 | Source ID | `ext_quantum_ml_shadows_2024` |
 | Source title | Shadows of quantum machine learning |
-| Authors / date | Hsin-Yuan Huang et al.; Nature Communications; 2024 |
+| Authors / date | Sofiene Jerbi, Casper Gyurik, Simon C. Marshall, Riccardo Molteni, and Vedran Dunjko (2024); Nature Communications |
 | Primary URL | https://www.nature.com/articles/s41467-024-49877-8 |
 | DOI | `10.1038/s41467-024-49877-8` |
-| Evidence boundary | Source-specific theoretical and empirical results; not proof of general practical quantum advantage. |
+| Evidence boundary | Conditional complexity results. No local hardware comparison. |
 
 ## Thesis
 
@@ -53,3 +53,9 @@ it is not a claim that every quantum approach fails.
 
 - Which practically verifiable problem families retain an advantage after data
   access, noise, error management, tuning, and total system cost?
+
+## December 12, 2026 passage review
+
+The [published byline and DOI](https://pubmed.ncbi.nlm.nih.gov/38971826/) agree with the five names in the bibliography. The original inventory credited Schuld and Killoran. The original note credited Huang and colleagues. These were two errors in the book. The publication record identifies Jerbi and colleagues.
+
+The chapter readings use the [v2 manuscript, Figure 1](https://arxiv.org/pdf/2306.00061v2#page=2) for preparation and evaluation and [the next page](https://arxiv.org/pdf/2306.00061v2#page=3) for restrictions on states and observables. Classical deployment still depends on information prepared earlier. The book proposes comparing cost per query over the lifetime of that information. The paper supplies no local cost estimate.

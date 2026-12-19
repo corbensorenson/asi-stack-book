@@ -132,7 +132,12 @@ def main() -> None:
         TASKS.write_text(json.dumps(tasks, indent=2) + "\n")
         LABELS.write_text(json.dumps(labels, indent=2) + "\n")
         PREREG.write_text(json.dumps(expected, indent=2) + "\n")
-    if not PREREG.exists(): raise SystemExit("flagship freeze missing; run --write")
+    if not PREREG.exists():
+        raise SystemExit(
+            f"Flagship freeze missing. Check {PREREG}. "
+            "Compare the retained revision and restore the original bytes. "
+            "See docs/repository_map.md#historical-tools."
+        )
     actual = json.loads(PREREG.read_text()); errors = validate(actual, expected)
     for label, mutate in [
         ("task shrink", lambda x: x["corpus"].__setitem__("tasks", 12)),

@@ -10,10 +10,14 @@ import re
 from datetime import date
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
+from admission_guard import canonical_access, ordinary
+from projection_files import file_identity, install_file_set, manifest_bytes
 from visual_chapter_source import canonical_chapter_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SCHEMA = ROOT / "schemas/negative_inference_surface_audit.schema.json"
 OUT = ROOT / "evidence_quality/negative_inference_surface_audit.json"
 DOC = ROOT / "docs/negative_inference_surface_audit.md"
 
@@ -90,6 +94,8 @@ def audit(recorded_date: str) -> dict:
     date.fromisoformat(recorded_date)
     chapters = chapter_paths()
     chapter_set = set(chapters)
+    if len(chapter_set) != len(chapters):
+        raise ValueError("duplicate chapter path in language audit")
     methodology_text = canonical_chapter_text(
         ROOT / "chapters/living-book-methodology.qmd"
     )
@@ -183,7 +189,7 @@ def audit(recorded_date: str) -> dict:
     }
 
 
-def write_doc(value: dict) -> None:
+def render_doc(value: dict) -> str:
     summary = value["summary"]
     counts = summary["accepted_transition_rehabilitation_counts"]
     text = f"""# Negative-Inference Surface Audit
@@ -221,17 +227,84 @@ instead of presenting them as scientific conclusions they did not earn.
 ## Non-claims
 
 """ + "".join(f"- {item}\n" for item in value["non_claims"])
-    DOC.write_text(text, encoding="utf-8")
+    return text
+
+
+def audit_stage() -> Path:
+    stage = ROOT / "build/.language-audit-incomplete"
+    ordinary(stage)
+    return stage
+
+
+def interrupted_date(stage: Path, current: str) -> str:
+    """A retry after midnight must reproduce the pending bytes, including their date."""
+    journal = stage / "staging.json"
+    if not file_identity(journal, 4096):
+        raise ValueError(f"inspect incomplete audit without a journal at {stage}")
+    for index, row in enumerate(json.loads(journal.read_bytes())["files"]):
+        if row["path"] == str(OUT.relative_to(ROOT)):
+            slot = stage / str(index)
+            identity = file_identity(slot, 16 * 1024 * 1024)
+            if identity is not None and list(identity) == row["after"]:
+                return json.loads(slot.read_bytes())["recorded_date"]
+    return current
+
+
+def install_audit(previous: bytes | None, prior_doc: bytes | None, value: dict) -> None:
+    """Install the companion first, retaining both originals until acceptance."""
+    stage = audit_stage()
+    Draft202012Validator(json.loads(SCHEMA.read_bytes())).validate(value)
+    outputs = {DOC: render_doc(value), OUT: json.dumps(value, indent=2) + "\n"}
+    if prior_doc is not None and prior_doc != outputs[DOC].encode():
+        if previous is None or prior_doc != render_doc(json.loads(previous)).encode():
+            raise ValueError(f"Review unexpected report contents before replacing {DOC}")
+    before = {path: file_identity(path, 16 * 1024 * 1024) for path in outputs}
+    if manifest_bytes(OUT) != previous or manifest_bytes(DOC) != prior_doc:
+        raise ValueError("Audit outputs changed during generation")
+
+    def verify():
+        if audit(value["recorded_date"]) != value:
+            raise ValueError("Audit inputs changed during generation")
+        Draft202012Validator(json.loads(SCHEMA.read_bytes())).validate(value)
+        return outputs
+
+    if stage.exists():
+        from projection_recovery import resume
+        resume(ROOT, stage, OUT, outputs, verify)
+    else:
+        install_file_set(ROOT, stage, OUT, outputs, verify, expected=before)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="Compare current inputs without changing tracked outputs")
     args = parser.parse_args()
-    previous = json.loads(OUT.read_text(encoding="utf-8")) if args.check else None
-    value = audit(previous["recorded_date"] if previous else date.today().isoformat())
-    if args.check:
-        if value != previous:
+    try:
+        with canonical_access(ROOT, write=not args.check):
+            synchronize(args.check)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise SystemExit(f"Language audit refused: {error}") from error
+
+
+def synchronize(check: bool) -> None:
+    stage = audit_stage()
+    if check and stage.exists():
+        raise ValueError("interrupted language audit requires inspection")
+    prior = manifest_bytes(OUT)
+    prior_doc = manifest_bytes(DOC)
+    previous = json.loads(prior) if prior is not None else None
+    if check and previous is None:
+        raise SystemExit(f"Missing audit manifest: {OUT}")
+    # A calendar change alone never invalidates a verified audit.
+    today = date.today().isoformat()
+    recorded = previous["recorded_date"] if previous else today
+    if stage.exists():
+        recorded = interrupted_date(stage, recorded)
+    value = audit(recorded)
+    if not check and not stage.exists() and previous != value and recorded != today:
+        value["recorded_date"] = today
+    if check:
+        if value != previous or render_doc(value).encode() != prior_doc:
             raise SystemExit("Negative-inference projection is stale; review its semantic differences before rebuilding.")
         print("Negative-inference projection matches current inputs.")
         return
@@ -240,8 +313,7 @@ def main() -> None:
         "blocked_chapter_boundary_failure_count",
     )):
         raise SystemExit("Current language fails the audit; refusing to replace accepted outputs.")
-    OUT.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
-    write_doc(value)
+    install_audit(prior, prior_doc, value)
     print(
         f"Audited {value['scope']['surface_count']} current surfaces: "
         f"{value['summary']['forbidden_overbroad_phrase_count']} forbidden phrases, "

@@ -4,7 +4,7 @@ chapter_id: "cognitive-compilation-and-semantic-ir"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 semantically reviewed proof-contract draft"
-last_updated: "2026-11-27"
+last_updated: "2026-12-14"
 primary_sources:
   - "cognitive_compilation"
   - "deterministic_capability_compilation"
@@ -39,11 +39,20 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "Seventeen exact claim mappings now cover the chapter's twenty assigned sources, including the passage-reviewed Relational Dimension Compiler. Three assigned comparators remain supporting context rather than exact mappings; source mapping does not establish local reproduction, semantic preservation, or novelty."
+  - "The earlier compiler review mapped seventeen of twenty records. Later additions include the Relational Dimension Compiler. The Kernel English proposal now has a passage review. Semantic preservation and novelty still need evidence."
   - "The current scaffold contains two valid and four rejecting compilation traces, one blocked semantic-preservation record with nine rejecting mutations, and 45 live Lean declarations across the retained route module and reachable refinement under three targets. These are hand-authored record and finite-transition evidence, not a source parser, compiler backend, translation proof, or natural artifact result."
   - "The QCSA program produced 2,340 deterministic predictions over 60 cases, 13 systems, and three seeds plus one 13-stage zero-model temporary-file trace with ten rejecting adversarial paths and one exact rollback. QCSA tied the selected baseline at 1.000 task accuracy while using 1.913386 times the operations; matched advantage and resource gates failed on this proxy, the active-question ablation is N2 proxy/regime evidence rather than an exact refutation, and the chapter core received no support movement."
   - "No natural accepted plan has been compiled into a concrete cognitive artifact and independently validated for semantic preservation, useful quality, causal repair benefit, reproducibility, or cross-target transfer."
 ---
+
+**Open the page a reader would receive.** The assignment asks for a public
+summary that reveals no local file paths. The visible text looks fine. One
+link still contains the address of a file on the author's computer. Would
+you publish?
+
+Hold the page. The [translation into HTML](#worked-lowering-publish-the-summary-expose-no-private-paths) preserved the text and
+lost a restriction. Replace the address with a public reference and
+inspect the finished file again, including its metadata.
 
 ## Chapter status
 
@@ -54,7 +63,7 @@ open_evidence_gaps:
 | Status | conceptual |
 | Manuscript maturity | v0.3 semantically reviewed proof-contract draft |
 | Last updated | 2026-11-27 |
-| Primary source records | 22 assignments. See the source crosswalk for individual roles and limits. |
+| Primary source records | Use the compiler crosswalk for the role of each translation comparison. [Check current assignments and open reviews](../appendices/A_source_matrix.qmd#coverage-cognitive-compilation-and-semantic-ir). |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source queue | primary: `cognitive_compilation`; supporting: `planforge_compiler_arch`, `genesiscode`, `treellm`, `viea`, `cca_project`, `moecot_manifest_project`, `corbens_best_model_possible_project`, `qcsa_whitepaper`; external comparators: `ext_pddl_1998`, `ext_shop2_2003`, `ext_tree_of_thoughts_2023`, `ext_dreamcoder_2020`, `ext_llvm_langref_docs`, `ext_mlir_2020`, `ext_translation_validation_1998` |
@@ -72,15 +81,19 @@ The compiler is the first layer where a plan stops being merely plausible and be
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The syntax-only compiler accepts valid HTML. The semantic compiler checks the target against both required output and preserved non-goals.
+**Concrete lens.** Suppose the editor removes the offending link
+altogether. Does the summary still meet the assignment?
 
-A scheduled plan is still too loose unless each unit of work has an artifact language. Cognitive compilation gives the stack that language: semantic atoms, obligations, validators, repairs, and target outputs that can be inspected before they become code, prose, schemas, proofs, or tool jobs.
+Write down both promises the editor made before trying to repair the page.
+Anyone who opens the summary can check the source, and the file contains
+no private paths. Following the link tests one promise. Inspecting the
+file tests the other. Erasing the link can protect the author's privacy
+while making it impossible to check where the summary came from.
 
-AI work starts to look less like improvisation and more like compilation here. The system is not just generating an answer. It is lowering intent through typed intermediate forms so later layers can repair, verify, replay, or reject specific obligations. That makes failures local: a broken obligation can be fixed without regenerating the entire work surface.
-
-Compilation gives the stack a handle on partial correctness instead of forcing every review to judge a finished blob. Intermediate structure makes errors cheaper because a reviewer can inspect the obligation, dependency, validator, or lowering receipt that failed before the output hardens.
-
-The intermediate form is where vague intent becomes specific enough to preserve, reject, split, or revise. That addressability is what keeps generation from becoming all-or-nothing and lets the IR earn its place as a routine engineering surface.
+Give an ordinary editor the same file and both requirements. If that
+review finds both mistakes at lower cost, use it. Try the proposed
+translation checks again when several output formats make it harder to
+follow a requirement to the end.
 :::
 
 ## Problem
@@ -210,8 +223,8 @@ For transient changes during a forward pass, see [activation governance](white-b
 
 ### Claim-source mapping status
 
-Appendix C records seventeen exact mappings across twenty assigned sources: the passage-reviewed local raw
-caches, three public-safe pinned-project notes, QCSA, and seven external
+The earlier review mapped seventeen of twenty records. It used local
+caches, three pinned public project notes, QCSA and seven external
 comparators. They support IR and translation vocabulary, provenance, authority
 and ambiguity retention, pass/failure traceability, localized-repair receipts,
 multi-level lowering, translation validation, and negative cases. They do not
@@ -289,7 +302,10 @@ pass, backend emission, validation, retry, repair, cache hit, timeout, human
 intervention, failure, and discarded artifact.
 
 ```{mermaid}
+%%| fig-cap: "Proposed compilation path. A report can pass a format check while using the wrong denominator. Identify which check would have caught the error."
 flowchart LR
+  accTitle: How a failed check sends one part of a plan back for repair
+  accDescr: Represent the goal and its constraints as a graph of steps. Check types and order, produce an artifact and validate it. Failure returns the responsible steps for another pass. Success adds the artifact and the limits of its support to the record for future work.
   A["Human goal + command contract"] --> B["Source plan"]
   B --> C["Semantic IR DAG"]
   C --> D["Compiler passes: normalize, type, lint, schedule"]
@@ -329,7 +345,10 @@ Authority is data in this IR, not an implication of successful compilation. A pa
 Field lineage makes omission visible. Every source field needs a source-to-IR-to-target path, including non-goals and authority limits that generative systems often drop as background. A paraphrase is not accepted because it is fluent. Its linked preservation obligation must pass a semantic validator that inspects the relevant target field. The same rule separates content digests from meaning: digest equality can establish byte or declared-input identity; unequal digests can still preserve meaning; neither fact alone proves semantic equivalence.
 
 ```{mermaid}
+%%| fig-cap: "Proposed repair loop. A successful check covers the obligations tested. If a repair also changes an adjacent field, examine that change before issuing a receipt."
 flowchart LR
+  accTitle: How a failed obligation returns to the contract check
+  accDescr: Track both ambiguous terms and the origin of source fields through compilation. Check the target against its obligations. A failure identifies which parts may change. Record what actually changed, including effects elsewhere, and repeat the checks.
   S["Source contract"] --> A["Ambiguity ledger"]
   S --> L["Field lineage"]
   S --> I["Authority-bearing semantic IR"]
@@ -428,16 +447,16 @@ counterexamples, fields, or compiler rules. Compilation therefore closes a
 loop—explicit to learned to environmental discovery and back to explicit—while
 preserving fallback and lineage.
 
-The Platonic World Model adds a complementary semantic front end. Stable Form
-families and immutable Form versions prevent labels, embeddings, recognizers,
-and implementations from becoming accidental identities. Search–Verify–Compile
+Sorenson’s [semantic compiler proposal](../papers/platonic_world_model.html#compilation) assigns a concept a stable
+identifier and gives each definition a version. A label or recognizer can
+then change while the record still points to the old definition. Search–Verify–Compile
 turns a candidate concept into an Essence Contract, relation and context
 schemas, recognizers, inference and transition interfaces, proof obligations,
 competency questions, and packet templates. The target packet pins the semantic
 basis, world branch, ambiguity, defeaters, authority, grounding versions, and
 expiry conditions before physical routing.
 
-Together the papers require two conservation ledgers: the capability compiler
+This chapter combines the proposals in two checks. The capability compiler
 must account for source obligations, while the semantic compiler must account
 for identity, context, grounding, and meaning. Passing either ledger alone is
 insufficient. Both sources remain design rationale at `argument`; no compiler,
@@ -547,13 +566,17 @@ validator, lowering proof, benchmark, or implementation.
 
 ### Relational IR requires dimension-safe lowering
 
-The Relational Dimension Compiler adds an important distinction to this
-chapter: a compiler may preserve the fields of an obligation while still
-destroying the meaning of the axes over which the artifact operates. A tensor
-index, a role position, a possible-world branch, a time interval, and an
-abstraction level are not interchangeable dimensions. Each needs a type that
-states its carrier, semantics, legal symmetries, units or metric where
-relevant, transformation law, and permitted contractions.
+Suppose a compiler replaces a single three-way operation with two-way steps.
+Both versions list Ana, Bo and a key. Can they distinguish Ana giving the key
+to Bo from Bo giving it to Ana? Reverse the transfer. Require both versions to
+return the new recipient, cite the same record and agree on which branch it
+belongs to. This checks [what the roles mean](../papers/relational_dimension_compiler.html#exactness-and-information-preservation) across a [change in
+implementation](../papers/relational_dimension_compiler.html#relational-intermediate-representation). Passing it leaves predictive accuracy open.
+
+A tensor index, a role position, a possible-world branch, a time interval and
+an abstraction level each need a type. Specify what each axis ranges over,
+its units or metric where relevant, its legal symmetries and how it transforms
+when the compiler combines or removes axes.
 
 The relational IR therefore carries four linked views:
 
@@ -680,14 +703,14 @@ pre-empting that later adjudication.
 
 ### Protected, sense-aware lowering into a Kernel packet
 
-Kernel English makes ordinary language a particularly demanding source
-dialect. The compiler cannot begin by “cleaning” the text, because the apparent
-noise may contain the only correct name, quotation, code token, identifier,
-unit, significant figure, dialect form, or term under discussion. It first
-freezes the source bytes or a content-addressed handle and extracts typed
-protected objects. Semantic importance, surface-form importance, and identity
-anchoring remain separate attributes: an approximate rate may allow different
-wording while a semantically minor quotation may require exact bytes.
+A customer types “Maren” once as a surname and once as a spelling
+example. Should the compiler correct either occurrence? In Sorenson’s
+[Kernel English proposal](../papers/kernel_english_residual_compiler.html#protect-before-correcting), [source capture](../papers/kernel_english_residual_compiler.html#stage-0-immutable-source-capture) precedes
+[correction](../papers/kernel_english_residual_compiler.html#stage-2-uncertainty-aware-lexical-hygiene). Preserve the original bytes or a reference that can
+recover them. Mark names, quotations, identifiers, units, significant
+figures and dialect forms before interpreting a possible error.
+Which object did the author mean? Would changing the spelling change
+the answer? A quotation can require exact recovery even when the intended spelling is clear.
 
 Unprotected text enters an uncertainty-aware correction lattice rather than an
 overwrite pass. Candidate spelling or grammar repairs retain probabilities,
@@ -763,31 +786,31 @@ plan or permission token.
 
 Minimum semantic-atom fields:
 
-- `atom_id`
-- `atom_state`
-- `source_plan_ref`
-- `intent`
-- `obligation_refs`
-- `obligation_status`
-- `inputs`
-- `outputs`
-- `constraints`
-- `dependencies`
-- `assumptions`
-- `authority_required`
-- `ir_validity_state`
-- `validator`
-- `validator_status`
-- `target`
-- `lowering_state`
-- `target_artifact_ref`
-- `lowering_receipt`
-- `repair_scope`
-- `repair_ledger_refs`
-- `source_refs`
-- `support_state_effect`
-- `residuals`
-- `non_claims`
+- **Which part of the plan must survive translation?** `atom_id`,
+  `atom_state`,
+  `source_plan_ref`,
+  `intent`,
+  `obligation_refs`,
+  `obligation_status`
+- **Which inputs, outputs and constraints make that obligation meaningful?** `inputs`,
+  `outputs`,
+  `constraints`,
+  `dependencies`,
+  `assumptions`,
+  `authority_required`
+- **Who checked the intermediate representation?** `ir_validity_state`,
+  `validator`,
+  `validator_status`
+- **What did the translation produce for the target?** `target`,
+  `lowering_state`,
+  `target_artifact_ref`,
+  `lowering_receipt`
+- **How far did the repair extend?** `repair_scope`,
+  `repair_ledger_refs`
+- **Which obligations remain after the check?** `source_refs`,
+  `support_state_effect`,
+  `residuals`,
+  `non_claims`
 
 Planning owns obligation selection and order. The compiler owns representation
 transformation. Execution owns effects. Verification owns independent
@@ -796,7 +819,9 @@ roles separate prevents an impressive target from overwriting its own source.
 
 The boundary should also distinguish four validity questions: whether the source plan is accepted, whether the semantic IR is well formed, whether the lowering is obligation-preserving, and whether the target artifact satisfies its validators. A failure in any one of those states should not be reported as a successful compile.
 
-The public semantic-atom schema now records atom state, source-plan refs, obligation refs, obligation status, assumptions, IR validity state, validator status, lowering state, target artifact refs, lowering receipts, repair-ledger refs, source refs, support-state effect, residuals, and non-claims. That is still only a record shape. It gives later compiler traces a stable place to show which obligations survived lowering, which assumptions were introduced, which validator state blocks acceptance, and which repair ledger must change before promotion.
+Take the atom for “keep the source checkable.” Follow its references back to the plan and obligation. If the editor deleted the link, inspect the target file named on the lowering receipt, the record of translation into that file. A validator that checks only for private paths could pass even though the obligation remains unmet.
+
+Keep the atom's state, assumptions and intermediate representation (IR) validity separate from the validator result and the state of lowering. Point to the source and the repair ledger. Record what still needs fixing, which claim loses support and which conclusions the check cannot justify. The public semantic-atom schema gives these answers a place. A reviewer still has to open the file.
 
 ## Invariants
 
@@ -1072,7 +1097,7 @@ compilation remains distinct from qualification and use authority.
 | `ext_mlir_2020` | MLIR: A Compiler Infrastructure for the End of Moore's Law | multi_level_compiler_ir | External comparator for multi-level IR, dialects, modular passes, verifiers, and progressive lowering. | source note available |
 | `ext_translation_validation_1998` | Translation Validation | translation_validation | External comparator for per-translation source-target validation through semantic frameworks, refinement, and simulation-based proof. | source note available |
 
-Seventeen exact mappings cover the chapter's twenty assigned sources at their available evidence boundaries.
+The compiler crosswalk gives the basis for the translation proposals. [Check current assignments and open reviews](../appendices/A_source_matrix.qmd#coverage-cognitive-compilation-and-semantic-ir).
 The author and project lineage supports semantic IR, provenance, ambiguity,
 authority, repair, QCSA identity/address/route separation, and negative
 implementation cases. The external comparators ground planning interfaces,
@@ -1084,51 +1109,40 @@ reproduction, and transfer remain open.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Cognitive Compilation and Semantic IR's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `qcsa_whitepaper` | Passage-reviewed comparator: [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Frames SOIDs and SACs as typed semantic-IR references, question traces as evidence-acquisition programs, and semantic-to-physical route plans as policy-constrained target lowering; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. No natural-task, learned-model, universal-semantic, production, safety, privacy, external-independence, chapter-core promotion, AGI, or ASI result is established. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `relational_dimension_compiler` | Passage-reviewed comparator: [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). Adds a dimensional type system and a four-layer relational IR whose semantic, evidence, computational, and abstraction records can lower relation objects into neural, graph, database, symbolic, simulator, planning, or verification backends without identifying a tensor index with semantic identity. | The existing chapter owns accepted-obligation translation, not the complete RDC world-structure lifecycle; no lowering preserves open-world relational meaning by source authority alone. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Placement adjudication before semantic lowering](../papers/adjudicated_persistence.html). Separates deciding where a lesson should persist from compiling the accepted lesson into a particular semantic or executable representation, with UNKNOWN and deoptimization paths. | Used only to order adjudication before lowering and preserve UNKNOWN and deoptimization; no compiler-correctness or representation-sufficiency result follows. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_structured_output_benchmark_2026` | Passage-reviewed comparator: The Structured Output Benchmark: A Multi-Source Benchmark for Evaluating Structured Output Quality in Large Language Models. Score schema compliance and correctness against source evidence separately. | All inputs were text-normalized. Dataset and context differences limit comparisons across source modalities. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_tracr_2023` | Passage-reviewed comparator: Tracr: Compiled Transformers as a Laboratory for Interpretability. A compiler turns a restricted symbolic program into a transformer with known internal structure. | The compiler takes a program in its supported language. Arbitrary learned checkpoints lack that specification. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_rome_2022` | Passage-reviewed comparator: Locating and Editing Factual Associations in GPT. ROME localizes and changes an MLP computation associated with a factual relation. | A targeted association edit establishes little about transplanting the edit to a second network. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_wsp_sparks_2026` | Passage-reviewed comparator: Sparks of Weight-Space Programming. An editor inspects or constructs weights and uses its knowledge of a task to propose a change. | Selected demonstrations in a research blog give no population success rate. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_weightcode_2026` | Passage-reviewed comparator: WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming. An executable transformation can use each destination network and its local examples to derive a fresh parameter change. | The destination models shared the architecture. Clean-image accuracy measures only one retention condition. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_wsp_scope_2026` | Passage-reviewed comparator: Exploring Weight-Space Programming: Capabilities, Generalization, and Limitations. The editor explores localized interventions and validation selects whether to keep a candidate. | The best edit is conditional on a successful search. Attempts and validation cost enter the denominator. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_wsp_icl_2026` | Passage-reviewed comparator: Weight-Space Programming Writes In-Context Learning and Matches Fine-Tuning in Language Models. An edit can encode a residual-stream shift associated with examples in the prompt. | Prompt sensitivity and unfinished editor runs affect the comparison. A small perplexity change cannot establish retention on every task. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_fwsp_2026` | Passage-reviewed comparator: Do We Really Need an LLM for Weight-Space Programming? A Deterministic Forward-Only Paradigm and Its Capability Boundaries. A fixed rule selects from four edit operators using measurements of the target network. | This is operator selection on a bounded fault suite. Success on other editing tasks needs separate evidence. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_weightbench_2026` | Passage-reviewed comparator: WeightBench: Evaluating Language Models as Weight-Space Programmers. Editors attempt weight reading, repair, construction, infeasibility recognition and data-free compression under specified access restrictions. | The allowed observations and operations differ by track. An unsuccessful constrained attempt does not establish that a repair with calibration data is impossible. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Proposes retaining the identity and disposition of obligations through translation. | An inventory can include every label while the output changes meaning. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Describes the tests and rules compiled for a concept, then the subset delivered for one task. | Neither reuse savings nor faithful translation follow from a list of outputs. |
+| `qcsa_whitepaper` | **Author manuscript** · [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Frames SOIDs and SACs as typed semantic-IR references, question traces as evidence-acquisition programs, and semantic-to-physical route plans as policy-constrained target lowering; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. No natural-task, learned-model, universal-semantic, production, safety, privacy, external-independence, chapter-core promotion, AGI, or ASI result is established. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Preserves the source before proposing corrections to ambiguous text. | Retaining a spelling does not resolve its meaning. |
+| `relational_dimension_compiler` | **Author manuscript** · [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). A different implementation can preserve the same roles, evidence and branch identity. Replacing a three-way operator with pairwise steps is a proposal to test. | Equivalent storage does not establish equivalent predictions or preserve calibration under a new workload. |
+| `adjudicated_persistence` | **Author manuscript** · [Placement adjudication before semantic lowering](../papers/adjudicated_persistence.html). Separates deciding where a lesson should persist from compiling the accepted lesson into a particular semantic or executable representation, with UNKNOWN and deoptimization paths. | Used only to order adjudication before lowering and preserve UNKNOWN and deoptimization; no compiler-correctness or representation-sufficiency result follows. |
+| `ext_structured_output_benchmark_2026` | **External comparator** · The Structured Output Benchmark: A Multi-Source Benchmark for Evaluating Structured Output Quality in Large Language Models. Score schema compliance and correctness against source evidence separately. | All inputs were text-normalized. Dataset and context differences limit comparisons across source modalities. |
+| `ext_tracr_2023` | **External comparator** · Tracr: Compiled Transformers as a Laboratory for Interpretability. A compiler turns a restricted symbolic program into a transformer with known internal structure. | The compiler takes a program in its supported language. Arbitrary learned checkpoints lack that specification. |
+| `ext_rome_2022` | **External comparator** · Locating and Editing Factual Associations in GPT. ROME localizes and changes an MLP computation associated with a factual relation. | A targeted association edit establishes little about transplanting the edit to a second network. |
+| `ext_wsp_sparks_2026` | **External comparator** · Sparks of Weight-Space Programming. An editor inspects or constructs weights and uses its knowledge of a task to propose a change. | Selected demonstrations in a research blog give no population success rate. |
+| `ext_weightcode_2026` | **External comparator** · WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming. An executable transformation can use each destination network and its local examples to derive a fresh parameter change. | The destination models shared the architecture. Clean-image accuracy measures only one retention condition. |
+| `ext_wsp_scope_2026` | **External comparator** · Exploring Weight-Space Programming: Capabilities, Generalization, and Limitations. The editor explores localized interventions and validation selects whether to keep a candidate. | The best edit is conditional on a successful search. Attempts and validation cost enter the denominator. |
+| `ext_wsp_icl_2026` | **External comparator** · Weight-Space Programming Writes In-Context Learning and Matches Fine-Tuning in Language Models. An edit can encode a residual-stream shift associated with examples in the prompt. | Prompt sensitivity and unfinished editor runs affect the comparison. A small perplexity change cannot establish retention on every task. |
+| `ext_fwsp_2026` | **External comparator** · Do We Really Need an LLM for Weight-Space Programming? A Deterministic Forward-Only Paradigm and Its Capability Boundaries. A fixed rule selects from four edit operators using measurements of the target network. | This is operator selection on a bounded fault suite. Success on other editing tasks needs separate evidence. |
+| `ext_weightbench_2026` | **External comparator** · WeightBench: Evaluating Language Models as Weight-Space Programmers. Editors attempt weight reading, repair, construction, infeasibility recognition and data-free compression under specified access restrictions. | The allowed observations and operations differ by track. An unsuccessful constrained attempt does not establish that a repair with calibration data is impossible. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Cognitive Compilation owns representation transformation after planning and
-before jobs or effects. Its contract binds an accepted obligation through
-source, semantic, target, and artifact forms while keeping assumptions,
-ambiguity, authority, rights, validators, failures, repair, costs, and residuals
-addressable.
+Does the published summary reveal a private path?
+The [worked translation](#worked-lowering-publish-the-summary-expose-no-private-paths) carries that restriction from the accepted plan to a test of the rendered page.
+A correct intermediate representation leaves the restriction unmet if the final HTML contains the path.
 
-The present evidence is deliberately narrower: hand-authored trace records,
-one blocked preservation fixture with mutations, fourteen finite theorem
-declarations, and a mixed bounded QCSA program. QCSA demonstrated exact
-fixture-level identity, certificate, migration, calibration, and reversible
-trace mechanisms, but tied the best baseline on task accuracy, exceeded the
-resource ceiling, and did not benefit from active questions on its exact corpus.
-No natural cognitive artifact or chapter-core support movement follows.
+Try a direct rendering check first.
+If it catches the same errors for less effort, keep it.
+A separate intermediate representation earns its cost only if it preserves an obligation that a simpler route loses, or helps a maintainer identify and repair a costly error sooner.
 
-A compiled artifact earns the name only when the system can point from actual
-target content back to accepted obligations, pass semantics, validators,
-assumptions, losses, failures, and residuals—and when independent evaluation
-shows that the extra machinery improves useful preservation over matched
-simpler routes. Before an inherited human or institutional method is lowered as
-an executable obligation, Cognitive Method Transfer and Qualification must
-establish what mechanism is being transported and what bounded qualification,
-assurance, and authority accompany it.
+The local fixture and finite proofs cover specific preservation checks.
+The QCSA comparison tied the best baseline on accuracy, exceeded its resource limit and found no benefit from active questions on that corpus.
+Those results give no basis for promising better performance on an unfamiliar project.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -1165,10 +1179,7 @@ Across 72 atoms, the terminal ledger records 72 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Semantic IR can preserve an obligation without establishing that a
-civilizational method deserves to govern the target system. **Cognitive Method Transfer and Qualification** owns that upstream transport decision through
-source records, mechanism hypotheses, applicability, contraindications,
-qualification evidence, execution assurance, and bounded authority. Only an
-admitted method proceeds toward the context and runtime boundaries; failed,
-rejected, or uncertain transport remains an explicit residual rather than a
-fluent compiled artifact.
+Suppose the translation is perfect but the original method came from a very different organization.
+Which assumption made the method work there?
+In [Cognitive Method Transfer and Qualification](cognitive-method-transfer-and-qualification.qmd), find a case where the assumption fails.
+Decide whether to narrow the method, require further evidence or leave it out of the plan.

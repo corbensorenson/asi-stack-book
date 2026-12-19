@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-import subprocess
+import os
 import sys
 from pathlib import Path
 
@@ -13,17 +13,10 @@ NODE_SCRIPT = ROOT / "scripts" / "validate_curated_reader_wcag_preparation.js"
 
 
 def main() -> None:
-    result = subprocess.run(
-        ["node", str(NODE_SCRIPT), *sys.argv[1:]],
-        cwd=ROOT,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    if result.stdout:
-        print(result.stdout.strip())
-    if result.returncode != 0:
-        sys.exit(result.returncode)
+    # Keep Node in the registry's supervised process group and stream both
+    # channels directly to its bounded log. No intermediate capture buffer.
+    os.chdir(ROOT)
+    os.execvp("node", ["node", str(NODE_SCRIPT), *sys.argv[1:]])
 
 
 if __name__ == "__main__":

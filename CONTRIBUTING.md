@@ -4,6 +4,42 @@ This repository is the canonical source for a living technical book. The manuscr
 
 Issues and pull requests may be closed without incorporation during this phase. Public visibility is not an invitation to contribute and does not grant reuse rights. The technical rules below document the repository's internal discipline and the standard a future contribution policy would inherit; they are not current contribution acceptance terms.
 
+## Routing a report after publication
+
+The [author's review policy](docs/external_review_status.md#current-policy)
+applies. This is a routing guide for later use if the author opens intake.
+It does not open submissions or request review.
+
+A useful report names the **edition, revision or date and a link to the
+exact section**. Include the short claim or step at issue, what you
+observed, what you expected, and the smallest public example that
+distinguishes them. A page link and heading are enough to start.
+Leave private notes, unpublished material and personal details out.
+The maintainer can recover the stable owner.
+
+| Report | Existing form and where to put the location | Maintainer's next decision |
+|---|---|---|
+| A conclusion exceeds its evidence | [Evidence update](.github/ISSUE_TEMPLATE/evidence-update.yml). Put the link, objection and counterexample in Evidence basis. Leave unknown ratings blank. | Find the chapter and claim in [Appendix C](appendices/C_claim_evidence_matrix.qmd). Decide whether wording, evidence or support is at issue. A rating proposal changes nothing by itself. |
+| A source is misquoted or outdated | [Source ingestion](.github/ISSUE_TEMPLATE/source-ingestion.yml). Include the source edition, exact passage and affected section in Scope. | Check the source note, assignment and claim mapping. [Preserve the old reference](docs/living_update_workflow.md#replace-a-citation-without-erasing-its-history) and inspect other uses. |
+| A replay, proof or implementation disagrees with the text | [Proof or code](.github/ISSUE_TEMPLATE/proof-code.yml). Include the link, command, environment and expected and observed results in Purpose. | Compare the original revision and current checkout separately. Retain the old result. Route an implementation error to the code owner and an interpretation error to the chapter. |
+| A reader cannot reach or understand a decision | [Site quality](.github/ISSUE_TEMPLATE/site-quality.yml). Include the start link, action and first confusing step. Add viewport or input method if relevant. | Reproduce the route in the named edition. Trace a Reader unit through the [crosswalk](editions/reader_manuscript/current/conclusion_claim_crosswalk.json). Fix navigation or prose and repeat the original task. |
+
+For example, a report that a replay disagrees with the book may identify
+a revised chapter digest while the command output still matches. Compare
+both against the saved revision, as in the [service walkthrough](docs/reader_manuscript_review.md#when-can-a-delivery-be-closed).
+Keep the receipt and explain which comparison failed. Revisit the
+substantive claim only if the result or its interpretation warrants it.
+
+Record the disposition, reason, affected owner, check and replacement
+link in the existing change record. If the report cannot be reproduced,
+preserve the disagreement and name the missing observation. A correction
+goes through the [ordinary change gate](#internal-change-gate). An accepted
+independent review additionally needs the scope, reviewer expertise and
+attribution boundary in [review intake](scripts/validate_external_review_intake.py).
+Credit only the work actually checked. A report, a review and an
+independent reproduction are separate records. A change to support
+requires its own evidence decision.
+
 ## Ground Rules
 
 - Treat `book_structure.json` as the source of truth for parts, chapters, source assignments, and appendices.

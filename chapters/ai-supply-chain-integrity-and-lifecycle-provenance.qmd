@@ -4,7 +4,7 @@ chapter_id: "ai-supply-chain-integrity-and-lifecycle-provenance"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 semantically reviewed proof-contract draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "ext_nist_cscrm_2022"
   - "deterministic_capability_compilation"
@@ -25,11 +25,20 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All eleven assigned source notes now have reviewed mappings, but none of the seven external comparators has been reproduced locally and the three project notes are author-lineage context rather than independent corroboration."
+  - "The initial supply-chain review covered eleven records. The seven external comparisons in that review lack local reproduction. Three project notes share a lineage. All current assignments have passage reviews."
   - "Current executable evidence is exactly one hand-authored quarantined three-project affected-path record, ten rejecting fixture mutations, eleven independently encoded lifecycle controls, all 24 permutations of a four-component inventory, five revoked-state event kinds, and 34 Lean declarations under six manifest targets with no support movement. The reachable model binds a canonical duplicate-free component-ID inventory, requires exact revocation closure, preserves declared artifact/provenance/component identity, authority ceilings, non-authority, admission/invalidation receipts, quarantine, and revocation over arbitrary accepted finite runs, preserves exact state on rejection, and proves that a count-only revocation classifier cannot recover component identity; no real AI BOM, artifact/content verification, dataset, supplier, build/training execution, signature, key, verifier, advisory feed, dependency discovery, reproducible rebuild, relation-specific propagation, quarantine/restoration effect, recipient notice, sanitization, privacy/rights, availability, or security metric has been exercised."
   - "No local result establishes consumer-relative inventory adequacy, assertion truth, artifact integrity, absence of compromise, data fitness or rights, trustworthy suppliers, advisory applicability, effective propagation/restoration/revocation, legal compliance, model safety, readiness, authority, or ASI."
   - "Promotion or refutation requires the preregistered effect-bearing multi-comparator campaign with independent artifact discovery/content verification, assertion verification, supplier challenge, advisory applicability, affected-path, downstream-effect, restoration, privacy/rights, and cost implementations plus causal ablations, replication, and transfer."
 ---
+
+**Which releases need review?** Two projects list the same component. A
+third uses a prepared environment to build its release. The environment
+contains the component, but the project's own package list omits it.
+
+Check all three [project histories](#worked-revocation-one-component-reaches-three-projects). Include the third release in
+the review and ask what the build actually carried forward. An indirect
+relationship is a reason to investigate. It leaves the contents of the
+delivered copy to be established.
 
 ## Chapter status
 
@@ -56,30 +65,18 @@ unrecorded path, unsafe, illegally distributed, or unauthorized for deployment.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The BOM baseline records the vulnerable component but misses an indirect build-image descendant. The affected-path controller follows exact lineage and blocks all three consumers.
+**Concrete lens.** A team acknowledges your notice. What evidence would
+let you tell its customers which release they received?
 
-An AI system is assembled from models, datasets, tokenizers, libraries,
-training jobs, cloud services, policy files, and derivatives. A familiar name
-does not reveal which ingredient changed, who supplied it, or whether an
-upstream warning applies to a downstream release.
+Pick one copy and trace it back to a particular build. Then go in the
+other direction. Starting at that build, try to account for the copies
+still in use. Record which recipients responded and which copies remain
+unaccounted for. A reply from a project manager can establish
+receipt of the message while leaving the version in use unknown.
 
-Supply-chain integrity records those relationships. It identifies the exact
-artifact, upstream inputs and processes, checked provenance statements,
-components and suppliers in scope, and downstream descendants affected by an
-advisory or revocation. Missing lineage, stale inventory, and unresolved
-warnings become conditions instead of surprises discovered during
-an incident.
-
-Metadata can be true and insufficient. A signature may show that bytes
-have not changed since signing without showing that training data was fit, the
-objective was sound, or the use is permitted. Each question needs its
-own evidence and owner.
-
-Start with an artifact and requested use, walk backward through data, code,
-build, training, supplier, and signer relationships, then change one upstream
-fact and walk forward through every derivative, custody decision, and release.
-Integrity holds only when the affected closure, response owner, and evidence
-limits survive both directions without metadata becoming authority.
+Give a conventional dependency list the same indirect relationships.
+Prefer it if it finds the same releases, retains the same uncertainties
+and costs less to maintain.
 :::
 
 ## Problem
@@ -153,7 +150,7 @@ routes every affected downstream path to the appropriate existing owner.
 | SLSA Build Track | Builder, process, input, provenance, signing, and verification requirements with graduated assurance. | Build provenance does not cover semantic dataset fitness, training objective, derivative release, supplier truth, or model behavior. | Join build evidence to training, data, model, and derivative lineage without allowing a SLSA level to become a model-security verdict. |
 | OpenSSF Model Signing | Signed AI artifact bundles, hashes, metadata, and lifecycle verification points with explicit non-guarantees. | Authenticity and integrity of the signed bundle do not prove completeness, confidentiality, quality, safety, or permitted use. | Make the signed subject and policy scope one bounded edge in the graph and propagate signer revocation to every declared consumer. |
 | SPDX AI Profile and dataset metadata | Interoperable model, dataset, supplier, build, provenance, integrity, and relationship descriptions. | Interoperability can faithfully exchange stale, incomplete, or incorrect declarations. | Attach freshness, source, unresolved gaps, verifier, residual owner, and decision consequence to exchanged descriptions. |
-| in-toto | Signed owner layout, authorized functionaries, material/product links, thresholds, and client verification of the declared chain. | A correct layout can omit a relevant AI relation; key and threshold quality plus last-mile freshness remain deployment-specific. | Treat layout/link evidence as a declared subgraph, test closure across AI derivatives, and retain omissions as explicit residuals. |
+| [in-toto](https://www.usenix.org/system/files/sec19-torres-arias.pdf#page=3) | The production plan can include inspections that the recipient performs on the delivered artifact. | A check can pass even if the plan left out a derived copy. | List the copies affected by an update and compare them with the ones the plan covers. Track any missing copy until its status is known. |
 
 This layer is not a universal superset of these mechanisms. Its distinct job is
 policy composition at the AI lifecycle boundary: it says which bounded records
@@ -201,6 +198,13 @@ Freeze the reviewed component versions and the reason for each decision. If the 
 A multidisciplinary audit traced more than 1,800 text datasets and found frequent missing and incorrect license labels on popular hosting sites. The audit concerns the quality of metadata in the studied collections. A rights decision still depends on the actual component, terms and intended use. [A large-scale audit of dataset licensing and attribution in AI](https://www.media.mit.edu/publications/a-large-scale-audit-of-dataset-licensing-and-attribution-in-ai/)
 
 ## Mechanism
+
+**10:00 · Which builds relied on T1?** Continue the [lab A timeline](model-weight-custody-and-hardware-roots-of-trust.qmd).
+The supplier withdraws tokenizer T1. Follow build edges to a quantized
+bundle and its cached image, block new loads and ask each running instance
+for a stop receipt. A sibling rebuilt with T2 escapes only if its lineage
+excludes T1. A missing edge is an open investigation. Now
+[trace the copy beyond the registry](open-weight-release-and-post-release-control.qmd).
 
 The contract has sixteen owned mechanisms grouped into four phases.
 
@@ -271,7 +275,10 @@ contest a decision without automatically receiving controlled artifacts,
 personal data, trade secrets, contractual material, or exploitable weaknesses.
 
 ```{mermaid}
+%%| fig-cap: "Proposed lifecycle review. When a dataset license changes, a corrected catalog entry says little about which downstream teams received the correction."
 flowchart LR
+  accTitle: Which products need another review when a dependency changes
+  accDescr: Trace the relevant versions and relationships for a particular use. Check supplier statements separately. A complete review can hand the artifact on for a bounded decision. New evidence reopens affected paths. Record acknowledgments, repairs and unresolved effects for each recipient.
   U["Consumer, use, threat/property model, relation classes"] --> C["Consumer-relative closure and discovery grade"]
   N["Typed data, code, model, environment, supplier, recipient nodes"] --> G["Versioned node/edge graph"]
   C --> G
@@ -341,13 +348,12 @@ recovery path. A linked composite is a new artifact with conflict analysis,
 adapter and router bindings, validation scope, and densification lineage; it
 cannot inherit the trust of its inputs by checksum or ancestry alone.
 
-The Platonic World Model adds semantic-basis dependencies. Form versions,
-relation schemas, contexts, grounding adapters, proof rules, mappings, packets,
-and semantic migrations are versioned lifecycle nodes. Revoking a recognizer,
-mapping, or Form version can invalidate plans, proofs, policies, packets, and
-linked capabilities even when their bytes do not change. Provenance makes that
-affected closure inspectable, but an incomplete dependency graph remains an
-explicit residual rather than a completeness claim.
+Suppose a recognizer loses its qualification. Which earlier decisions
+used its output? Sorenson’s [dependency analysis](../papers/platonic_world_model.html#dependency-and-blast-radius-analysis) follows recorded
+links from that version to its consumers, including plans and proofs
+whose files have stayed the same. An omitted link can hide a consumer.
+Compare the list with an independently collected record of actual use
+before claiming that every affected decision has been found.
 
 ## Interfaces
 
@@ -603,6 +609,17 @@ the artifact itself.
 
 ## Proof of training and downstream content provenance
 
+A model card includes a plot of validation loss. Ask two questions.
+
+1. Which run supplied its numbers? In [PROV-O](https://www.w3.org/TR/2013/REC-prov-o-20130430/)
+   an activity uses and generates entities. Record the input table,
+   plotting run and resulting image. Compare the plotted values with
+   the evaluation log.
+2. Which image reached the reader? The [C2PA overview](https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification.html)
+   describes a model for checking information associated with an asset.
+   Even a perfect match to the intended image leaves the first
+   question open if the run record is missing.
+
 A signed final checkpoint identifies an artifact but says little about how it was produced. Proof-of-learning protocols instead ask a claimant to commit to an ordered training trace whose selected transitions can be checked later [@ext_proof_of_learning_2021]. In stack terms, this is a **training-lineage witness**: it binds code, data-lease identities, objective, optimizer and scheduler state, checkpoint sequence, sampling rule, verifier challenge, tolerances, and the claimed run. It belongs beside build provenance, not above it.
 
 The witness is useful because it makes some fabricated histories more expensive and lets downstream consumers distinguish “weights received” from “training process partially audited.” It also has sharp limits. A plausible state sequence does not prove that the data were lawful, the objective was appropriate, hidden computation was absent, the run is exactly reproducible, or the model is safe. Compression, nondeterminism, verifier sampling, collusion, and omitted preprocessing can create convincing but incomplete histories. The supply-chain ledger therefore records both the verified slice and the unobserved remainder.
@@ -825,35 +842,29 @@ argument-level support ceiling remain independently reviewable.
 
 ### Manifest source assignment reconciliation
 
-These rows keep AI Supply-Chain Integrity and Lifecycle Provenance's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_proof_of_learning_2021` | Passage-reviewed comparator: Proof-of-Learning: Definitions and Practice. Provides a protocol-level comparator for checking that a claimed training process is tied to an ordered sequence of intermediate states. | A proof-of-learning transcript is not proof of data rights, objective validity, absence of hidden computation, reproducibility, model quality, or safety. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_c2pa_specification_2_3_2025` | Passage-reviewed comparator: C2PA Content Credentials Technical Specification 2.3. Supplies an interoperable content-provenance and authenticity manifest comparator for signed lifecycle assertions. | Signed provenance can be missing, stripped, misleading, compromised, or truthful about harmful content; it does not prove semantic truth. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dataset_licensing_audit_2024` | Passage-reviewed comparator: A large-scale audit of dataset licensing and attribution in AI. Trace upstream components and attribution before relying on a collection-level label. | The metadata audit does not decide permissions for an individual use of a particular artifact. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Proposes recording a component’s base, owned changes, evidence, fallback and descendants. | A format cannot establish the accuracy or completeness of the recorded history. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Follows declared dependencies to identify possible effects of a version change. | Unrecorded dependencies can leave the impact list incomplete. |
+| `ext_proof_of_learning_2021` | **Source note only** · Proof-of-Learning: Definitions and Practice. Provides a protocol-level comparator for checking that a claimed training process is tied to an ordered sequence of intermediate states. | A proof-of-learning transcript is not proof of data rights, objective validity, absence of hidden computation, reproducibility, model quality, or safety. |
+| `ext_c2pa_specification_2_3_2025` | **External comparator** · C2PA Content Credentials Technical Specification 2.3. A provenance record can accompany a media asset through a workflow. | An asset’s history alone cannot establish the accuracy of its caption. |
+| `ext_dataset_licensing_audit_2024` | **External comparator** · A large-scale audit of dataset licensing and attribution in AI. Trace upstream components and attribution before relying on a collection-level label. | The metadata audit does not decide permissions for an individual use of a particular artifact. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-AI supply-chain integrity is a consumer-relative assurance transaction, not a
-large metadata graph. It binds an exact artifact path to the relations and
-properties one use requires, keeps assertions separate from verification and
-observed effects, propagates later events through relation-specific declared
-closure, and owns quarantine, restoration, compensation, retirement,
-disclosure, and residual consequences.
+Three projects use a component that comes under review.
+A search of their direct dependencies would miss one because it inherits the component through a build image.
+The [worked example](#worked-revocation-one-component-reaches-three-projects) asks which projects actually depend on the affected version and what happened after the reviewer reached a decision.
 
-Its practical value is accountable change: a stale, disputed, compromised, or
-materially incomplete predicate reaches a named path and affected consumers
-cannot remain ordinary by dashboard inertia. Its epistemic value is equally
-important: unknown edges remain unknown, a favorable predicate supports only
-its typed consumer, and a successful finite route does not become artifact
-integrity, supplier truth, data fitness/rights, safety, compliance, or authority.
+For each project, record how the version entered the work, who received the decision and what evidence shows a change in use.
+A project lead can acknowledge a notice while a previously prepared run still uses the old image.
+Count that reply once as an acknowledgment and leave the change of use open.
 
-Its practical value is disciplined refusal: unknown or broken lineage stays
-visible and blocks only the affected consumer path.
+The example assumes that the three paths are known.
+To judge the reach of the review, ask which projects the inventory covers and when anyone last checked the records against their actual work.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -890,10 +901,6 @@ Across 69 atoms, the terminal ledger records 69 `blocked_after_full_attempt`.
 
 ## Handoff
 
-AI Supply-Chain Integrity and Lifecycle Provenance governs how lifecycle
-artifacts, relationships, provenance, signatures, advisories, and residuals
-remain traceable before an artifact path reaches custody or readiness review.
-Recursive Self-Improvement Boundaries now owns proposed changes that alter those
-data, code, build, training, model, signer, policy, evaluator, or rollback
-relationships, and must treat such a change as a governed transition with
-affected-path re-review rather than a private implementation update.
+What if the next run changes the evaluator that decided whether the component was acceptable?
+In [Recursive Self-Improvement Boundaries](recursive-self-improvement-boundaries.qmd), identify who can review that change independently.
+Keep the previous result tied to the earlier evaluator and reopen the decisions that depended on it before accepting a claim of improvement.

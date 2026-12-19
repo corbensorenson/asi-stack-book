@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+from http.client import IncompleteRead
+import os
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -11,7 +14,7 @@ import re
 import sys
 import time
 from typing import Any
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
@@ -23,6 +26,7 @@ from build_canonical_public_status import (
     build_status,
     load_json,
     public_status_summary_block,
+    run_git,
 )
 
 
@@ -247,12 +251,43 @@ def validate_rendered_site(site: Path, status: dict[str, Any], *, require_clean:
     return errors
 
 
-def fetch_url(url: str) -> str:
+def fetch_url(url: str) -> bytes:
     request = Request(url, headers={"User-Agent": "asi-stack-public-status-validator/0.1"})
     with urlopen(request, timeout=30) as response:
         if response.status != 200:
             raise HTTPError(url, response.status, response.reason, response.headers, None)
-        return response.read().decode("utf-8", errors="replace")
+        return response.read()
+
+
+STATUS_PATH = "status/canonical-public-status.json"
+
+
+def expected_pages(raw: str, status: dict[str, Any]) -> dict[str, str]:
+    try:
+        record = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError("missing or unreadable deployment record") from exc
+    if not isinstance(record, dict) or record.get("commit") != status["source_commit"]:
+        raise ValueError("deployment record does not identify the tested checkout")
+    pages = record.get("pages")
+    paths = {STATUS_PATH, "index.html", *(row["public_path"] for row in status["chapter_order"])}
+    if not isinstance(pages, dict) or pages.keys() != paths:
+        raise ValueError("deployment record does not cover exactly the status, landing page and chapters")
+    for digest in [record.get("tree"), *pages.values()]:
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError("invalid digest in deployment record")
+    print(f"Comparing {len(paths)} public files from {record['commit']}, uploaded input tree {record['tree']}.")
+    return pages
+
+
+def fetch_page(url: str, path: str, pages: dict[str, str] | None) -> tuple[str, list[str]]:
+    data = fetch_url(url)
+    errors = []
+    if pages is not None:
+        observed = hashlib.sha256(data).hexdigest()
+        if observed != pages[path]:
+            errors.append(f"inconsistent bytes at {path}, expected {pages[path]}, observed {observed}")
+    return data.decode("utf-8"), errors
 
 
 def remote_chapter_links(html: str, base_url: str) -> list[tuple[str, str]]:
@@ -272,14 +307,22 @@ def remote_chapter_links(html: str, base_url: str) -> list[tuple[str, str]]:
     return rows
 
 
-def remote_status_errors(base_url: str, status: dict[str, Any], *, require_clean: bool) -> tuple[list[str], dict[str, Any] | None]:
-    errors: list[str] = []
-    status_url = urljoin(base_url.rstrip("/") + "/", "status/canonical-public-status.json")
+def remote_status_errors(base_url: str, status: dict[str, Any], *, require_clean: bool,
+                         pages: dict[str, str] | None = None) -> tuple[list[str], dict[str, Any] | None]:
+    status_url = urljoin(base_url.rstrip("/") + "/", STATUS_PATH)
     try:
-        deployed = json.loads(fetch_url(status_url))
-    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
-        return [f"could not read deployed canonical status at {status_url}: {exc}"], None
-    for key in ["active_version", "baseline_release", "release_profile", "deployment_channel", "source_commit"]:
+        raw, errors = fetch_page(status_url, STATUS_PATH, pages)
+        deployed = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return [f"inconsistent canonical status at {status_url}, {exc}"], None
+    except (OSError, IncompleteRead) as exc:
+        return [f"unavailable canonical status at {status_url}, {exc}"], None
+    if not isinstance(deployed, dict) or any(not isinstance(deployed.get(k), dict) for k in ("counts", "digests")):
+        return ["inconsistent canonical status structure"], None
+    if deployed.get("source_commit") != status["source_commit"]:
+        errors.insert(0, f"different deployed revision {deployed.get('source_commit')!r}, "
+                         f"expected {status['source_commit']}. Check for an earlier or superseding build.")
+    for key in ["active_version", "baseline_release", "release_profile", "deployment_channel"]:
         if deployed.get(key) != status.get(key):
             errors.append(
                 f"deployed status {key}={deployed.get(key)!r} does not match expected {status.get(key)!r}"
@@ -300,16 +343,21 @@ def remote_status_errors(base_url: str, status: dict[str, Any], *, require_clean
     return errors, deployed
 
 
-def validate_remote_site(base_url: str, status: dict[str, Any], *, require_clean: bool) -> list[str]:
-    errors, deployed = remote_status_errors(base_url, status, require_clean=require_clean)
+def validate_remote_site(base_url: str, status: dict[str, Any], *, require_clean: bool,
+                         pages: dict[str, str] | None = None) -> list[str]:
+    errors, deployed = remote_status_errors(base_url, status, require_clean=require_clean, pages=pages)
     if errors or deployed is None:
         return errors
     base = base_url.rstrip("/") + "/"
     expected_paths = [row["public_path"] for row in status["chapter_order"]]
     try:
-        landing = fetch_url(base)
-    except (HTTPError, URLError, TimeoutError) as exc:
-        return [f"could not read deployed landing page {base}: {exc}"]
+        landing, issues = fetch_page(base, "index.html", pages)
+        if issues:
+            return issues
+    except UnicodeDecodeError as exc:
+        return [f"inconsistent landing page at {base}, {exc}"]
+    except (OSError, IncompleteRead) as exc:
+        return [f"unavailable landing page at {base}, {exc}"]
     links = remote_chapter_links(landing, base)
     actual_paths = [path for _, path in links]
     if actual_paths != expected_paths:
@@ -328,14 +376,33 @@ def validate_remote_site(base_url: str, status: dict[str, Any], *, require_clean
     for path in expected_paths:
         url = urljoin(base, path)
         try:
-            html = fetch_url(url)
-        except (HTTPError, URLError, TimeoutError) as exc:
-            errors.append(f"could not read deployed chapter {url}: {exc}")
+            html, issues = fetch_page(url, path, pages)
+            errors.extend(issues)
+        except UnicodeDecodeError as exc:
+            errors.append(f"inconsistent chapter at {url}, {exc}")
+            continue
+        except (OSError, IncompleteRead) as exc:
+            errors.append(f"unavailable chapter at {url}, {exc}")
             continue
         parser = PageParser()
         parser.feed(html)
         if len(parser.h1_values) != 1:
             errors.append(f"{url}: expected one H1, found {len(parser.h1_values)}")
+    return errors
+
+
+def observe(base_url: str, status: dict[str, Any], *, require_clean: bool,
+            pages: dict[str, str] | None, attempts: int, delay: int) -> list[str]:
+    if not 1 <= attempts <= 12 or not 0 <= delay <= 60:
+        return ["remote observation requires 1–12 attempts and a delay of 0–60 seconds"]
+    for attempt in range(1, attempts + 1):
+        errors = validate_remote_site(base_url, status, require_clean=require_clean, pages=pages)
+        if not errors:
+            print(f"Remote observation {attempt}/{attempts} matched.")
+            return []
+        print(f"Remote observation {attempt}/{attempts} uncertain. {errors[0]}", flush=True)
+        if attempt < attempts:
+            time.sleep(delay)
     return errors
 
 
@@ -346,9 +413,14 @@ def main() -> None:
     parser.add_argument("--require-clean", action="store_true", help="Require the rendered status record to identify a clean tested commit.")
     parser.add_argument("--attempts", type=int, default=1, help="Remote-status attempts for deployment propagation.")
     parser.add_argument("--retry-delay", type=int, default=0, help="Seconds between remote-status attempts.")
+    parser.add_argument("--require-handoff", action="store_true",
+                        help="Compare with TESTED_PAGES from the upload job and the exact checkout")
     args = parser.parse_args()
+    if args.require_handoff and not (args.require_clean and args.url):
+        parser.error("--require-handoff requires --url and --require-clean")
     config = load_json(CONFIG)
-    status = build_status(timestamp="2000-01-01T00:00:00Z")
+    checkout = run_git("rev-parse", "HEAD") if args.require_handoff else None
+    status = build_status(timestamp="2000-01-01T00:00:00Z", source_commit_override=checkout)
     errors: list[str] = []
     observed_by_surface: dict[str, set[str]] = {}
     for surface in config["active_source_surfaces"]:
@@ -369,18 +441,13 @@ def main() -> None:
         site = args.site if args.site.is_absolute() else ROOT / args.site
         errors.extend(validate_rendered_site(site, status, require_clean=args.require_clean))
     if args.url:
-        if args.attempts < 1 or args.retry_delay < 0:
-            errors.append("--attempts must be positive and --retry-delay must be nonnegative")
+        try:
+            pages = expected_pages(os.environ.get("TESTED_PAGES", ""), status) if args.require_handoff else None
+        except ValueError as exc:
+            errors.append(f"Remote observation uncertain. {exc}")
         else:
-            remote_errors: list[str] = []
-            for attempt in range(1, args.attempts + 1):
-                remote_errors = validate_remote_site(args.url, status, require_clean=args.require_clean)
-                if not remote_errors:
-                    break
-                if attempt < args.attempts:
-                    print(f"Remote status attempt {attempt}/{args.attempts} not current; retrying in {args.retry_delay}s.")
-                    time.sleep(args.retry_delay)
-            errors.extend(remote_errors)
+            errors.extend(observe(args.url, status, require_clean=args.require_clean, pages=pages,
+                                  attempts=args.attempts, delay=args.retry_delay))
     if errors:
         print("Public status consistency validation failed:")
         for error in errors:
@@ -392,7 +459,7 @@ def main() -> None:
         f"{status['counts']['chapters']} chapters, {status['counts']['sources']} sources, "
         f"negative controls passed"
         + (f", rendered site {args.site} checked" if args.site else "")
-        + (f", deployed site {args.url} attested" if args.url else "")
+        + (f", status and chapter graph observed at {args.url}" if args.url else "")
         + "."
     )
 

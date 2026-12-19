@@ -16,10 +16,12 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
+
+
+from review_capture import capture, review_workspace, review_pair
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,11 +60,8 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def run(command: list[str]) -> subprocess.CompletedProcess[str]:
-    completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if completed.returncode:
-        fail([f"command failed ({completed.returncode}): {' '.join(command)}\n{completed.stderr[-2000:]}"])
-    return completed
+def run(command: list[str], *, work: Path | None = None) -> subprocess.CompletedProcess[str]:
+    return capture(ROOT, command, timeout=90 if work else 30, work=work)
 
 
 def require_tool(name: str) -> None:
@@ -104,7 +103,7 @@ def text_page_counts(pdf_path: Path) -> list[int]:
 
 def bbox_rows(pdf_path: Path, output: Path) -> dict[int, dict[str, Any]]:
     require_tool("pdftotext")
-    run(["pdftotext", "-bbox", str(pdf_path), str(output)])
+    run(["pdftotext", "-bbox", str(pdf_path), str(output)], work=output.parent)
     root = ET.parse(output).getroot()
     rows: dict[int, dict[str, Any]] = {}
     page_number = 0
@@ -151,7 +150,7 @@ def raster_rows(pdf_path: Path, output_dir: Path) -> dict[int, dict[str, Any]]:
     require_tool("pdftoppm")
     output_dir.mkdir(parents=True, exist_ok=True)
     prefix = output_dir / "page"
-    run(["pdftoppm", "-png", "-r", "72", str(pdf_path), str(prefix)])
+    run(["pdftoppm", "-png", "-r", "72", str(pdf_path), str(prefix)], work=output_dir.parent)
     rows: dict[int, dict[str, Any]] = {}
     for path in sorted(output_dir.glob("page-*.png"), key=page_number):
         page = page_number(path)
@@ -189,8 +188,7 @@ def raster_rows(pdf_path: Path, output_dir: Path) -> dict[int, dict[str, Any]]:
 def build_observed() -> dict[str, Any]:
     pdf_path = source_pdf()
     info = parse_pdfinfo(pdf_path)
-    with tempfile.TemporaryDirectory(prefix="asi-pdf-page-review-") as tmp:
-        tmpdir = Path(tmp)
+    with review_workspace(ROOT) as tmpdir:
         text_counts = text_page_counts(pdf_path)
         bbox = bbox_rows(pdf_path, tmpdir / "bbox.html")
         raster = raster_rows(pdf_path, tmpdir / "raster")
@@ -429,14 +427,7 @@ def render_doc(result: dict[str, Any]) -> str:
     )
 
 
-def validate_doc(result: dict[str, Any], errors: list[str]) -> None:
-    if not DOC.exists():
-        errors.append(f"{rel(DOC)} is missing; run with --write-manifest.")
-        return
-    expected = render_doc(result)
-    current = DOC.read_text(encoding="utf-8")
-    if current != expected:
-        errors.append(f"{rel(DOC)} is stale; run with --write-manifest.")
+def validate_doc(text: str, errors: list[str]) -> None:
     for fragment in (
         "Curated Reader PDF Page-By-Page Review",
         "passed_pdf_page_by_page_release_preparation_review",
@@ -445,7 +436,7 @@ def validate_doc(result: dict[str, Any], errors: list[str]) -> None:
         "final_figure_artifact_review_not_completed",
         "does not approve the PDF artifact",
     ):
-        if fragment not in current:
+        if fragment not in text:
             errors.append(f"{rel(DOC)} missing required fragment: {fragment}")
 
 
@@ -454,24 +445,12 @@ def main() -> None:
     parser.add_argument("--write-manifest", action="store_true")
     args = parser.parse_args()
 
-    if args.write_manifest:
-        observed = build_observed()
-        errors = validate_result(observed)
-        if errors:
-            fail(errors)
-        RESULT.write_text(json.dumps(observed, indent=2) + "\n", encoding="utf-8")
-        DOC.write_text(render_doc(observed), encoding="utf-8")
-    else:
-        if not RESULT.exists():
-            fail([f"{rel(RESULT)} is missing; run with --write-manifest."])
-        observed = load_json(RESULT)
-        if not isinstance(observed, dict):
-            fail([f"{rel(RESULT)} must contain a JSON object."])
-        errors = validate_result(observed)
-        validate_doc(observed, errors)
-        if errors:
-            fail(errors)
-
+    observed = review_pair(
+        ROOT, RESULT, DOC, observe=build_observed, validate_result=validate_result,
+        render_doc=render_doc, validate_doc=validate_doc,
+        sources=lambda: (FORMAT_MANIFEST, source_pdf()), write_manifest=args.write_manifest,
+        write_doc=args.write_manifest,
+    )
     print(
         "Curated reader PDF page-by-page review passed: "
         f"{observed['summary']['page_review_rows']} pages reviewed, "
@@ -480,4 +459,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError) as error:
+        raise SystemExit(str(error)) from error

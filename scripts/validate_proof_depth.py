@@ -10,6 +10,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from admission_guard import canonical_access
+from projection_files import install_text_set, manifest_bytes
+from validation_runtime import identity
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN_DIR = ROOT / "lean" / "AsiStackProofs"
@@ -146,9 +149,10 @@ def classify_theorems() -> list[TheoremRecord]:
     return records
 
 
-def build_report() -> tuple[str, list[str]]:
+def build_report(theorem_rows: list[TheoremRecord] | None = None) -> tuple[str, list[str]]:
     manifest_rows = load_manifest_rows()
-    theorem_rows = classify_theorems()
+    if theorem_rows is None:
+        theorem_rows = classify_theorems()
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -312,37 +316,52 @@ Safety-critical modules with direct/projection-style theorem declarations must h
     return report, errors
 
 
+def report_inputs() -> dict[str, str]:
+    paths = [rel(MANIFEST), "scripts/validate_proof_depth.py", *set(SAFETY_CRITICAL_CHAPTERS.values()),
+             *(rel(path) for path in LEAN_DIR.glob("*.lean"))]
+    return identity(ROOT, paths)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true", help="Write docs/proof_depth_classification.md.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-saved-audit", action="store_true",
+                      help="also check source hashes and the saved audit without compiling")
+    mode.add_argument("--write", action="store_true", help="Write docs/proof_depth_classification.md.")
     args = parser.parse_args()
 
     try:
-        report, errors = build_report()
-    except Exception as exc:
+        if args.check_saved_audit:
+            from validate_proof_artifact_audit import check_saved_projection
+            check_saved_projection()
+            print("Saved proof inventory and report match current inputs. Lean was not run.")
+        previous = manifest_bytes(REPORT)
+        before = report_inputs()
+        rows = classify_theorems()
+        report, errors = build_report(rows)
+        if errors:
+            raise ValueError("\n - " + "\n - ".join(errors))
+
+        def verified():
+            if report_inputs() != before:
+                raise ValueError("proof depth inputs changed during classification")
+            return {REPORT: report}
+
+        with canonical_access(ROOT, write=args.write):
+            if previous != manifest_bytes(REPORT):
+                raise ValueError("proof depth report changed during classification")
+            outputs = verified()
+            if args.write:
+                install_text_set(ROOT, ROOT / "build/.proof-depth-incomplete", REPORT, outputs, verified)
+            elif previous != report.encode():
+                raise ValueError(f"{rel(REPORT)} is missing or stale. Run scripts/validate_proof_depth.py --write")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"Proof-depth validation failed: {exc}")
-        sys.exit(1)
-
-    if args.write:
-        REPORT.write_text(report, encoding="utf-8")
-    elif not REPORT.exists():
-        print(f"{REPORT.relative_to(ROOT)} is missing; run scripts/validate_proof_depth.py --write")
-        sys.exit(1)
-    else:
-        current = REPORT.read_text(encoding="utf-8")
-        if current != report:
-            print(f"{REPORT.relative_to(ROOT)} is out of date; run scripts/validate_proof_depth.py --write")
-            sys.exit(1)
-
-    if errors:
-        print("Proof-depth validation failed:")
-        for error in errors:
-            print(f" - {error}")
         sys.exit(1)
 
     print(
         "Proof-depth validation passed: "
-        f"{len(classify_theorems())} theorem declarations classified."
+        f"{len(rows)} theorem declarations classified."
     )
 
 

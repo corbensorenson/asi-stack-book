@@ -11,6 +11,8 @@ from pathlib import Path
 from typing import Any
 
 import build_p7_2_t1d_six_chapter_maturity as builder
+from chapter_review_comparison import verify_maturity
+from visual_chapter_source import canonical_chapter_sha256, canonical_chapter_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,8 +79,8 @@ def errors(record: dict[str, Any]) -> list[str]:
             out.append(f"manifest chapter missing: {chapter_id}")
             continue
         path = ROOT / row.get("chapter_path", "")
-        text = path.read_text(encoding="utf-8") if path.is_file() else ""
-        if not path.is_file() or row.get("chapter_sha256") != sha256(path):
+        text = canonical_chapter_text(path) if path.is_file() else ""
+        if not path.is_file() or row.get("chapter_sha256") != canonical_chapter_sha256(path):
             out.append(f"chapter digest drifted: {chapter_id}")
         conditions = row.get("maturity_conditions", {})
         if set(conditions) != EXPECTED_CONDITIONS:
@@ -138,8 +140,10 @@ def errors(record: dict[str, Any]) -> list[str]:
         out.append("existing-owner repair denominator drifted")
     for repair in repairs:
         path = ROOT / repair.get("path", "")
-        if not path.is_file() or repair.get("anchor") not in path.read_text(encoding="utf-8"):
+        if not path.is_file() or repair.get("anchor") not in canonical_chapter_text(path):
             out.append(f"existing-owner repair anchor missing: {repair.get('topic')}")
+        elif repair.get("chapter_sha256") != canonical_chapter_sha256(path):
+            out.append(f"existing-owner repair digest drifted: {repair.get('topic')}")
         if repair.get("state") != "meaning_bearing_prose_present" or repair.get("support_state_effect") != "none":
             out.append(f"existing-owner repair disposition drifted: {repair.get('topic')}")
 
@@ -180,10 +184,9 @@ def errors(record: dict[str, Any]) -> list[str]:
 
 
 def main() -> None:
-    record = load(ARTIFACT)
+    record = builder.build()
+    verify_maturity(ARTIFACT, REPORT, record)
     failures = errors(record)
-    if record != builder.build():
-        failures.append("tracked packet is not the deterministic current build")
     mutations = [
         ("chapter deletion", lambda value: value["chapter_records"].pop()),
         ("duplicate chapter", lambda value: value["chapter_records"].__setitem__(1, copy.deepcopy(value["chapter_records"][0]))),
@@ -204,16 +207,16 @@ def main() -> None:
         ("nonclaim erasure", lambda value: value.__setitem__("non_claims", [])),
         ("release invention", lambda value: value.__setitem__("release_effect", "published")),
     ]
-    baseline = set(errors(record))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(record)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(record)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P7.2-T1D maturity validation failed:\n - " + "\n - ".join(failures))
     print(
-        "P7.2-T1D maturity validation passed: 6 chapters, 36 maturity decisions, "
+        "P7.2-T1D retained maturity packet and current editorial comparison passed: 6 chapters, 36 maturity decisions, "
         "12 chapter-specific anchors, 4 existing-owner repairs, 5 White-Box source receipts, "
         "10 reconciled atom identities, 18 mutations rejected; support effect none."
     )

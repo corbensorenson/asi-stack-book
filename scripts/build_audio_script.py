@@ -10,15 +10,18 @@ artifacts can be claimed.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import hashlib
 import json
 import re
-import shutil
 import tempfile
 import textwrap
 from pathlib import Path
 
 import build_curated_reader_edition
 import build_reader_edition
+from admission_guard import ordinary
+from book_rehearsal import budget, workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "build" / "audio_script"
@@ -306,13 +309,13 @@ def flatten_chapters(structure: dict) -> list[dict]:
 
 
 def ordered_reader_qmd_files(reader_dir: Path) -> list[Path]:
-    """Return generated reader files in book order, then any extras."""
+    """Keep unexpected pages visible to the order check. Copied assets are not pages."""
     structure = load_structure()
     ordered_relatives: list[Path] = []
     seen: set[Path] = set()
 
     def add_if_present(relative: str) -> None:
-        path = Path(relative)
+        path = Path(build_reader_edition.normalized_relative_path(relative, "script source"))
         if path.suffix != ".qmd":
             return
         if path in seen:
@@ -339,7 +342,7 @@ def ordered_reader_qmd_files(reader_dir: Path) -> list[Path]:
     extras = [
         path.relative_to(reader_dir)
         for path in sorted(reader_dir.rglob("*.qmd"))
-        if path.relative_to(reader_dir) not in seen
+        if path.relative_to(reader_dir) not in seen and not path.is_relative_to(reader_dir / "assets")
     ]
     return [reader_dir / relative for relative in ordered_relatives + extras]
 
@@ -593,6 +596,9 @@ def write_audio_companion_notes(
 
 
 def generate(output_dir: Path, source_mode: str = DEFAULT_SOURCE_MODE) -> dict[str, object]:
+    ordinary(output_dir)
+    if output_dir.exists() and any(output_dir.iterdir()):
+        raise ValueError(f"expected an empty audio script workspace: {output_dir}")
     with tempfile.TemporaryDirectory(prefix="asi-reader-for-audio-") as temp_dir:
         reader_dir = Path(temp_dir) / DEFAULT_READER_TEMP_NAME
         reader_summary, generated_source_mode, source_generator = build_audio_source_workspace(
@@ -611,15 +617,28 @@ def generate(output_dir: Path, source_mode: str = DEFAULT_SOURCE_MODE) -> dict[s
         if not isinstance(bundle_policy, dict):
             raise TypeError("human_consumption_bundle_policy must be an object")
 
-        if output_dir.exists():
-            shutil.rmtree(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
+        if any(output_dir.iterdir()):
+            raise ValueError(f"expected an empty audio script workspace: {output_dir}")
+        reserved = {"audio_manifest.json", "chapter_markers.md", "audio_script_reading_flow_report.json"}
+        for field, value in (
+            ("glossary", audio_policy.get("pronunciation_glossary_path", "pronunciation_glossary.md")),
+            ("rules", audio_policy.get("proof_equation_reading_rules_path", "proof_equation_reading_rules.md")),
+            ("checklist", audio_policy.get("generated_checklist_path", "AUDIO_RELEASE_CHECKLIST.md")),
+            ("companion", companion_policy.get("audio_companion_path", "companion_notes.md")),
+        ):
+            name = build_reader_edition.normalized_relative_path(value, field)
+            if value != name or name in reserved or not name.endswith(".md"):
+                raise ValueError(f"invalid or duplicate audio script destination: {value}")
+            reserved.add(name)
 
         script_files: list[str] = []
         treatment_summary: dict[str, dict[str, int]] = {}
         for source_path in ordered_reader_qmd_files(reader_dir):
             relative = source_path.relative_to(reader_dir)
             target = output_dir / relative.with_suffix(".md")
+            if target.relative_to(output_dir).as_posix() in reserved:
+                raise ValueError(f"script would replace a review file: {relative}")
             target.parent.mkdir(parents=True, exist_ok=True)
             source_text = source_path.read_text(encoding="utf-8")
             target.write_text(qmd_to_audio_markdown(source_text), encoding="utf-8")
@@ -657,6 +676,12 @@ def generate(output_dir: Path, source_mode: str = DEFAULT_SOURCE_MODE) -> dict[s
             else "fail"
         )
 
+        # Never embed disposable reader paths or build times in a reusable script.
+        if "baseline_summary" in reader_summary:
+            reader_summary.pop("generated_at_utc", None)
+            reader_summary["baseline_summary"]["output_dir"] = DEFAULT_READER_TEMP_NAME
+        else:
+            reader_summary["output_dir"] = DEFAULT_READER_TEMP_NAME
         manifest = {
             "schema_version": "0.1",
             "source_profile": "reader_release",
@@ -713,61 +738,121 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def validate_workspace(directory: Path, manifest: dict) -> None:
+    if not manifest["script_files"]:
+        raise ValueError("Audio script check failed: no script files generated.")
+    if not (directory / "AUDIO_RELEASE_CHECKLIST.md").exists():
+        raise ValueError("Audio script check failed: missing AUDIO_RELEASE_CHECKLIST.md.")
+    if not (directory / "chapter_markers.md").exists():
+        raise ValueError("Audio script check failed: missing chapter_markers.md.")
+    pronunciation_glossary = str(manifest.get("pronunciation_glossary", "pronunciation_glossary.md"))
+    proof_equation_rules = str(
+        manifest.get("proof_equation_reading_rules", "proof_equation_reading_rules.md")
+    )
+    if not (directory / pronunciation_glossary).exists():
+        raise ValueError(f"Audio script check failed: missing {pronunciation_glossary}.")
+    proof_rules_path = directory / proof_equation_rules
+    if not proof_rules_path.exists():
+        raise ValueError(f"Audio script check failed: missing {proof_equation_rules}.")
+    proof_rules_text = proof_rules_path.read_text(encoding="utf-8", errors="ignore").lower()
+    for required_phrase in ("theorem id", "equation", "support state", "does not promote"):
+        if required_phrase not in proof_rules_text:
+            raise ValueError(
+                "Audio script check failed: proof/equation reading rules "
+                f"must mention {required_phrase!r}."
+            )
+    profile_data = build_reader_edition.load_release_profiles()
+    companion_policy = profile_data.get("companion_material_policy", {})
+    companion_path = str(
+        companion_policy.get("audio_companion_path", "companion_notes.md")
+        if isinstance(companion_policy, dict)
+        else "companion_notes.md"
+    )
+    if not (directory / companion_path).exists():
+        raise ValueError(f"Audio script check failed: missing {companion_path}.")
+    if manifest["review_status"] != "review_required":
+        raise ValueError("Audio script check failed: generated manifest must require review.")
+    if manifest.get("implementation_horizon_script_status") != "pass":
+        missing = [
+            f"{record['script_file']}: {', '.join(record['missing_headings'])}"
+            for record in manifest.get("implementation_horizon_script_records", [])
+            if record.get("missing_headings")
+        ]
+        raise ValueError(
+            "Audio script check failed: implementation horizon headings missing: "
+            + "; ".join(missing)
+        )
+
+
+MAX_SCRIPT_BYTES = build_reader_edition.MAX_SOURCE_BYTES
+
+
+def source_snapshot(source_mode: str) -> dict[str, str]:
+    return build_reader_edition.source_snapshot(
+        "reader_release", curated=source_mode == "curated_reader_manuscript",
+        extra=("scripts/build_audio_script.py", "scripts/build_curated_reader_edition.py",
+               "scripts/validate_reader_audio_script_reading_flow.py",
+               KEY_FIGURE_COMPANION_NOTE.relative_to(ROOT).as_posix()),
+    )
+
+
+@contextmanager
+def checked_workspace(source_mode: str = DEFAULT_SOURCE_MODE):
+    """One private script build for all observations in this invocation."""
+    with workspace(ROOT) as work:
+        inputs = source_snapshot(source_mode)
+        directory = work / "scripts"
+        manifest = generate(directory, source_mode)
+        if budget(work) > MAX_SCRIPT_BYTES:
+            raise ValueError("script output exceeds the 64 MiB staging limit")
+        validate_workspace(directory, manifest)
+        if source_snapshot(source_mode) != inputs:
+            raise ValueError("reader inputs changed during script generation")
+        yield directory, manifest, inputs
+
+
+def install_scripts(output: Path, directory: Path, manifest: dict, inputs: dict[str, str]) -> dict:
+    """Only install already checked scripts and refuse edits to previous outputs."""
+    from generated_directory import install
+    from build_tested_site_bundle import file_rows
+
+    ordinary(output)
+    if (output.resolve().is_relative_to(directory.parent.resolve())
+            or directory.parent.resolve().is_relative_to(output.resolve())):
+        raise ValueError("script destination overlaps the disposable workspace")
+    rows = file_rows(directory)
+    if sum(row["size"] for row in rows) > MAX_SCRIPT_BYTES:
+        raise ValueError("script payload exceeds the 64 MiB staging limit")
+    expected = {"audio_manifest.json", *manifest["script_files"],
+                *(manifest[key] for key in ("chapter_markers", "pronunciation_glossary",
+                                            "proof_equation_reading_rules", "companion_notes",
+                                            "audio_review_checklist"))}
+    report = "audio_script_reading_flow_report.json"
+    names = {row["path"] for row in rows}
+    if names - {report} != expected:
+        raise ValueError("unexpected or missing file in staged script workspace")
+    payload = {row["path"]: (directory / row["path"]).read_bytes() for row in rows}
+    if (json.loads(payload["audio_manifest.json"]) != manifest
+            or any(hashlib.sha256(payload[row["path"]]).hexdigest() != row["sha256"] for row in rows)):
+        raise ValueError("script workspace changed during inspection")
+    installed = {**manifest, "output_dir": str(output)}
+    payload["audio_manifest.json"] = (json.dumps(installed, indent=2) + "\n").encode()
+
+    def guard():
+        if source_snapshot(manifest["requested_source_mode"]) != inputs:
+            raise ValueError("reader inputs changed before script installation")
+
+    install(output, family="reader_audio_scripts", payload=payload, inputs=inputs, guard=guard)
+    return installed
+
+
 def main() -> None:
     args = parse_args()
-    if args.check:
-        with tempfile.TemporaryDirectory(prefix="asi-audio-script-") as temp_dir:
-            manifest = generate(Path(temp_dir), args.source_mode)
-            if not manifest["script_files"]:
-                raise SystemExit("Audio script check failed: no script files generated.")
-            if not (Path(temp_dir) / "AUDIO_RELEASE_CHECKLIST.md").exists():
-                raise SystemExit("Audio script check failed: missing AUDIO_RELEASE_CHECKLIST.md.")
-            if not (Path(temp_dir) / "chapter_markers.md").exists():
-                raise SystemExit("Audio script check failed: missing chapter_markers.md.")
-            pronunciation_glossary = str(manifest.get("pronunciation_glossary", "pronunciation_glossary.md"))
-            proof_equation_rules = str(
-                manifest.get("proof_equation_reading_rules", "proof_equation_reading_rules.md")
-            )
-            if not (Path(temp_dir) / pronunciation_glossary).exists():
-                raise SystemExit(f"Audio script check failed: missing {pronunciation_glossary}.")
-            proof_rules_path = Path(temp_dir) / proof_equation_rules
-            if not proof_rules_path.exists():
-                raise SystemExit(f"Audio script check failed: missing {proof_equation_rules}.")
-            proof_rules_text = proof_rules_path.read_text(encoding="utf-8", errors="ignore").lower()
-            for required_phrase in ("theorem id", "equation", "support state", "does not promote"):
-                if required_phrase not in proof_rules_text:
-                    raise SystemExit(
-                        "Audio script check failed: proof/equation reading rules "
-                        f"must mention {required_phrase!r}."
-                    )
-            profile_data = build_reader_edition.load_release_profiles()
-            companion_policy = profile_data.get("companion_material_policy", {})
-            companion_path = str(
-                companion_policy.get("audio_companion_path", "companion_notes.md")
-                if isinstance(companion_policy, dict)
-                else "companion_notes.md"
-            )
-            if not (Path(temp_dir) / companion_path).exists():
-                raise SystemExit(f"Audio script check failed: missing {companion_path}.")
-            if manifest["review_status"] != "review_required":
-                raise SystemExit("Audio script check failed: generated manifest must require review.")
-            if manifest.get("implementation_horizon_script_status") != "pass":
-                missing = [
-                    f"{record['script_file']}: {', '.join(record['missing_headings'])}"
-                    for record in manifest.get("implementation_horizon_script_records", [])
-                    if record.get("missing_headings")
-                ]
-                raise SystemExit(
-                    "Audio script check failed: implementation horizon headings missing: "
-                    + "; ".join(missing)
-                )
-            print(
-                "Audio script check passed: "
-                f"{len(manifest['script_files'])} script files generated for review."
-            )
+    with checked_workspace(args.source_mode) as (directory, manifest, inputs):
+        if args.check:
+            print(f"Audio script check passed: {len(manifest['script_files'])} script files generated for review.")
             return
-
-    manifest = generate(Path(args.output), args.source_mode)
+        manifest = install_scripts(Path(args.output), directory, manifest, inputs)
     print(
         "Audio script generated: "
         f"{manifest['output_dir']} ({len(manifest['script_files'])} files)."

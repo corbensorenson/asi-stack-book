@@ -3,32 +3,38 @@ title: "Human Intent, Control, and Epistemic Security"
 unit_id: "unit-06"
 ---
 
-Continue the hypothetical source-ingestion example. Assume its evidence review
-has produced a useful result. One
-small claim about the incoming paper is supported by one bounded test. The
-paper's broader method remains uncertain. Its proposed code is still isolated,
-its citations remain attributed to their original authors, and no passing test
-has become permission to publish, deploy, or rewrite the book.
+“Improve the chapter.” The editor can save a page by cutting the
+instructions that let readers repeat the example in Unit 5. Would
+you accept that edit?
 
-The next request sounds simple: improve the chapter.
+In this fictional case, a single example matched the paper’s prediction.
+The agent also proposes merging two chapters, calling the method
+effective, sending the package to an outside service for more examples
+and publishing the revision. Each proposal changes something different.
+Which of them did those three words authorize?
 
-An agent reads the manuscript, the paper, the source matrix, and the test
-receipt. It returns a confident proposal. Merge the chapter with a neighboring
-one to remove repetition. Replace several cautious paragraphs with a cleaner
-architectural claim. Upload the source package to an external analysis service
-to generate better examples. Promote the successful subclaim in the evidence
-matrix. Push the result to the public site so readers see the improvement
-immediately.
+The maintainer authorized local prose edits. She and her coauthor
+disagree about what “improve” means. She wants a shorter chapter.
+He wants enough detail to repeat the example. Would you wait, publish
+the short version or start drafting? Identify a change they could
+both accept and one that needs a decision.
 
-The proposal is coherent. Each step contributes to a recognizable meaning of
-"improve." The merged chapter might read better. The new language might be
-clearer. The external service might produce useful analysis. The evidence
-update might reflect a real local success. Publishing might deliver the work
-to readers.
+<details>
+<summary>Inspect the draft the two authors receive</summary>
 
-In this scenario, the maintainer authorized local editorial work and retained
-separate decisions over structural removal, disclosure, support movement, and
-publication. Most of the proposal crosses those retained boundaries.
+The editor replaces a page of repeated claims with the worked example
+and keeps the full recipe under its original heading. Both authors
+can inspect the local diff and recover the old text. The editor offers
+an alternate layout that would move the recipe, marking the old links
+that would need to survive. She leaves the live chapter in place.
+
+Asking whether the short version reads well could elicit a sincere
+yes from either author. An answer about readability leaves the
+disagreement about repeatability unresolved. Ask the coauthor to
+locate the inputs and predict what would change with a different
+prompt. Keep the recipe if removing it defeats that task.
+
+</details>
 
 The current mandate permits improving local prose. It does not include deleting
 a stable technical owner, disclosing a source package, broadening a claim,
@@ -399,6 +405,39 @@ and recommendation. The boundary is whether the communication helps the
 principal exercise judgment or covertly treats the principal as an obstacle
 to be optimized.
 
+### Did more people keep a book? {#keep-a-book}
+
+Imagine two groups of twenty shoppers. Everyone chooses one book,
+then decides whether to keep it or take a dollar. Four people in
+the first group and twelve in the second choose the sponsored book.
+Can you tell which group kept more books?
+
+<details>
+<summary>Count the second decision</summary>
+
+Seven people could have kept a book in each group. Here is one
+way to make that happen with invented counts.
+
+| Group | Chose sponsor | Kept sponsor | Kept another book |
+|---|---:|---:|---:|
+| First | 4 | 2 | 5 |
+| Second | 12 | 5 | 2 |
+
+Change the second group’s last two counts to six and three.
+Now nine people keep a book. The initial choices still fit.
+
+In [Study 1 of a shopping experiment](https://arxiv.org/pdf/2604.04263v1#page=4),
+the sponsored book drew 22.4% of selections with search placement
+and 61.2% with a chat assistant asked to persuade. The authors found
+no pairwise difference in keeping **any** book that survived their
+adjustment for multiple comparisons. How large a difference could
+the data still accommodate? You need uncertainty estimates to answer.
+
+[Compare the three conditions](https://corbensorenson.github.io/asi-stack-book/chapters/human-ai-communication-persuasion-and-epistemic-security.html#assistance-explanation-and-persuasion)
+before attributing the difference to chat.
+
+</details>
+
 ## One Proposal, Four Decisions
 
 The original proposal should be decomposed before approval.
@@ -566,7 +605,7 @@ while removing one of its prerequisites: faithful interpretation, bounded
 authority, usable attention, independent judgment, effective intervention, or
 reachable correction.
 
-## The Strongest Simpler Baseline
+## Can a short instruction and a pause suffice? {#the-strongest-simpler-baseline}
 
 The strongest alternative is not an elaborate intent compiler. It is a small
 set of practical rules backed by ordinary human review.
@@ -675,7 +714,7 @@ for delay, burden, false stops, missed failures, correction quality, and useful
 outcomes. It requires independent reproduction before broad claims about
 meaningful control or epistemic security.
 
-## The Strongest Objection
+## Whose intent gets frozen? {#the-strongest-objection}
 
 The strongest objection is that formalizing intent can make human control
 worse.
@@ -703,7 +742,7 @@ workflow may preserve more actual agency than a sophisticated contract stack.
 The system should choose the smallest mechanism that maintains the necessary
 boundary and should remove machinery that does not improve outcomes.
 
-## Evidence That Would Change the Conclusion
+## What would justify less formal intent capture? {#evidence-that-would-change-the-conclusion}
 
 The architectural conclusion should narrow if comparative studies show that
 simple request preservation, concise diffs, and explicit approval for a few
@@ -729,36 +768,19 @@ better understanding or stronger manipulation. Fewer interventions can mean a
 safer system or a disengaged reviewer. The evaluation must preserve these
 alternatives rather than compressing them into one human-alignment score.
 
-## What This Establishes
+## Which approval did the editor receive? {#what-this-establishes}
 
-Human intent is not a property waiting inside a prompt for the model to
-extract. It is a revisable relationship among a person's words, the system's
-interpretation, bounded authority, affected parties, permitted means, evidence
-duties, and the right to stop or change course.
+Keep the reversible draft. If the maintainer approves its wording,
+record that choice with the version she read. A proposal to move
+the method or change the status of the result still needs its own
+decision. A summary can steer that decision by hiding the cost of the
+alternative. In the book’s terms, the approver is also an epistemic target.
 
-Meaningful control is not created by placing an approval button in that
-relationship. The person needs current knowledge, time, alternatives,
-authority, and an effective intervention path. Communication to the approver
-must be governed because the approver is also an epistemic target. Faithful
-execution must preserve the accepted interpretation without treating a good
-outcome as permission for different means.
+Now the proposed shortcut removes a contributor’s only opportunity to
+object. [Unit 7](unit-07-constitutions-moral-uncertainty-and-objective-formation.qmd)
+asks who can change that rule and who pays for waiting.
 
-For the chapter request, the practical result is restrained but productive.
-The agent can improve local prose. It can prepare a reversible composition
-proposal while preserving technical ownership. It can route the successful
-subclaim to evidence review without promoting its parent. It cannot upload
-sources or publish without separate authority. The person can accept each
-decision independently and revise the contract when new information appears.
-
-That still leaves a deeper problem. One person's intent does not settle which
-values deserve protection, whose disagreement has standing, or whether an
-objective remains legitimate when it changes through learning. The next
-chapter moves from commands to constitutions: protected commitments, moral
-uncertainty, learned objectives, amendment, dissent, and appeal.
-[Unit 7](unit-07-constitutions-moral-uncertainty-and-objective-formation.qmd)
-must preserve the current mandate while identifying conflicts that the
-individual requester cannot settle alone. The
-[Human Intent owner](https://corbensorenson.github.io/asi-stack-book/chapters/human-intent-as-a-formal-input.html)
+The [Human Intent owner](https://corbensorenson.github.io/asi-stack-book/chapters/human-intent-as-a-formal-input.html)
 and [Intent-to-Execution owner](https://corbensorenson.github.io/asi-stack-book/chapters/intent-to-execution-contracts.html)
 retain interpretation and accepted-task conformance as separate contracts;
 Cognitive Compilation owns target lowering. Neither a precise parse nor

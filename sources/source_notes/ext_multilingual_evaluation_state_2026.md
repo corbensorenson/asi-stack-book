@@ -4,18 +4,29 @@
 |---|---|
 | Source ID | `ext_multilingual_evaluation_state_2026` |
 | Source title | The State and Fate of Multilingual, Contextual Evaluation in the NLP World |
-| Authors / date | Microsoft Research authors; 2026 |
+| Authors / date | Manan Uppadhyay, Himanshu Beniwal, Prashant Kodali and Sunayana Sitaram (2026) |
 | Primary URL | https://www.microsoft.com/en-us/research/publication/the-state-and-fate-of-multilingual-contextual-evaluation-in-the-nlp-world/ |
-| Source type | primary research publication page |
+| Source type | COLM 2026 paper and publication page |
 | Evidence boundary | Review of multilingual evaluation coverage; not proof of model quality for every language, dialect, task, or community. |
 
 ## Thesis
 
-The study reports that multilingual benchmark coverage can be wide but thin,
-with many languages appearing in only one benchmark and low-resource languages
-receiving far fewer task categories than high-resource languages. This
-supports an explicit language-by-task denominator rather than counting a model
-as multilingual because one translated benchmark contains many language names.
+A language can appear in several suites through the same dataset.
+Count the underlying datasets before interpreting coverage. The
+[publication page](https://www.microsoft.com/en-us/research/publication/the-state-and-fate-of-multilingual-contextual-evaluation-in-the-nlp-world/)
+and the [October manuscript](https://arxiv.org/abs/2610.36990v1)
+describe the same review. The abstract uses benchmark for the
+single-appearance figure. The caption and methods specify dataset.
+
+**Passages reviewed December 12, 2026.** [Section 3, p. 3](https://arxiv.org/pdf/2610.36990v1#page=3)
+describes model-assisted extraction with manual checks. [Figure 1
+and §3.1, p. 4](https://arxiv.org/pdf/2610.36990v1#page=4) distinguish
+51 benchmarks, 242 datasets and 219 languages. About 36% of those
+languages appear in just one dataset. In [§3.2, p. 5](https://arxiv.org/pdf/2610.36990v1#page=5),
+a different 36% refers to natively authored dataset and language
+pairs. Another 56% are translations from English and 8% are partly
+adapted. These shares do not count users or individual examples.
+Other choices of suites and task categories could change them.
 
 ## Failure Modes
 

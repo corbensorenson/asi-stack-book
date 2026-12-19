@@ -4,7 +4,7 @@ chapter_id: "claim-ledgers-and-belief-revision"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.4 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "spinoza"
   - "viea"
@@ -28,11 +28,21 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All eighteen assigned source notes have bounded mappings: four local raw caches are passage-reviewed, `coherence_exchange` remains source-note/connector bounded, five historical-project notes and QCSA are public-safe lineage, and seven external records are comparators rather than local result evidence."
+  - "Local cache reviews, the Coherence Exchange note and project history describe the ledger design. External comparisons supply no local result. The router and regret proposals describe how corrections travel. Neither demonstrates that an operator catches a missed correction."
   - "Current executable evidence remains authored and zero-model: the exact five-valid/seven-invalid claim-ledger revision suite and one-valid/eleven-invalid five-project lifecycle now feed a five-stage append-only refinement with 22 route cases and 34/34 rejecting mutations. No natural claim extraction, semantic-equivalence or assumption-completeness evaluation, contradiction-quality study, concurrent event store, natural ontology migration or surface repair, independent evaluator, useful advantage, or transfer is represented."
   - "All four public targets now resolve to `AsiStackProofs.ClaimLedgerRefinement`: 27 declarations prove one-step and arbitrary-run custody, exact append accounting, full pending-proposal binding, batch composition, terminal closure, authority separation, blocking countermodels, and one full witness. Sixteen weak baseline declarations are physically retired with lineage preserved; four small legacy lemmas remain bounded. None proves natural claim identity, semantic equivalence, dependency discovery, evidence quality, event-store behavior, useful belief revision, safety, or transfer."
   - "No chapter-core support transition is authorized."
 ---
+
+**Correct the current advice and keep the old decision readable.**
+A briefing and a prompt both repeat policy 17. Policy 18 changes the
+rule for one class of applications. An auditor asks why a request in
+that class was approved last month.
+
+Overwriting every copy with the new wording would make the old approval
+look mistaken. Preserve the [earlier decision](#worked-trace-revise-the-claim-without-erasing-the-trail) with its date.
+Recheck the briefing and the prompt before either guides another
+application in the affected class.
 
 ## Chapter status
 
@@ -72,17 +82,18 @@ achievement is reconstructable belief-state continuity under declared owners.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** An editor can already version the policy and track its
-published copies. The ledger needs to improve that work when paraphrases,
-dependent statements, or stale uses are easy to miss.
+**Concrete lens.** A colleague finds two citations for the old rule. Both lead back to
+the same table. How many independent observations do they provide?
 
-Once verification adequacy is visible, claims need a durable revision home. Important statements become ledgered objects that can be supported, challenged, downgraded, split, merged, promoted, or retired without losing their identity.
+Follow each citation to the table and mark both uses for review.
+Leave a third statement alone if it rests on an independent rule
+untouched by the amendment. A change to one class of applications
+should leave other classes usable.
 
-The claim ledger is the architecture's memory for belief. Prose can change, but the ledger should remember what was asserted, what supported it, what challenged it, and why it changed. That is how a living manuscript avoids becoming a polished record of forgotten assumptions.
-
-Belief revision is therefore a maintenance operation, not an embarrassment. Downgrades, splits, contradictions, and retirements are signs that the evidence machinery is still attached to the prose. The healthiest ledger can remember being wrong without losing the trail of why, which lets confidence change without erasing accountability.
-
-Belief revision becomes safer when a downgrade is treated as progress. The ledger protects the path by which uncertainty becomes clearer, and it earns authority only when the old uncertainty remains inspectable while new evidence arrives from elsewhere. That old trail is part of the evidence, not editorial clutter.
+An editor with version control and a list of published copies can
+already do this work. Give the proposed ledger the same task with an
+unlabelled paraphrase in a prompt. Compare missed corrections and
+unnecessary withdrawals before asking editors to maintain another record.
 :::
 
 ## Problem
@@ -149,11 +160,15 @@ Self-RAG-style retrieval and critique produce useful fallible inputs; a model
 critique cannot certify itself. CheckList-style behavioral failures should
 become durable attacks or regressions, but a test matrix is not a belief store.
 
-Version control and event sourcing preserve changes to bytes or records, not
-the semantic relation between two natural-language claims. Databases can
-enforce transactions while storing a wrong merge. Human editorial workflows
-can catch nuance but often leave dependency reachability, stale surfaces,
-rejected changes, and total cost implicit.
+Give the editor a version history, stable claim identifiers and a list of
+dependent pages. Change the policy while leaving the quoted sentence
+untouched. A search by identifier can find every registered use. Now try a
+paraphrase that lost its link to the policy. Can an editor find it, judge
+which version applies and record a rejected correction? Compare missed
+uses and review time on the same set of pages. Distinguish
+[what a record establishes](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+from what the new policy permits. If the ordinary history
+and index achieve the same repair for less effort, keep them.
 
 AGM belief revision, Doyle's truth-maintenance system, and de Kleer's ATMS are
 substantive prior art for explicit theory change, maintained reasons, and
@@ -167,14 +182,14 @@ semantic correctness explicit future comparators.
 
 [claim-ledgers-and-belief-revision.core, label: Design rationale, support: argument] Claim Ledgers should own the durable identity and append-only state-transition history of each material claim and its semantic variants. Every record binds canonical proposition and scope, definitions and assumptions, population and environment, provenance and source roles, evidence and attack refs, support and uncertainty states, contradiction and defeater links, dependencies, ontology version, lifecycle, commitment, authority and rights, surface refs, expiry, residuals, and current materialized view; every proposed update binds trigger, before/after states, transition type, evidence-transition and review refs, affected dependency closure, surface-sync plan, concurrency base, migration, costs, and non-overwrite receipt. The ledger may record or route promotion, downgrade, split, merge, supersession, deprecation, retirement, dispute, or no change only through the owning gates. It does not establish claim truth, source or evidence validity, verification adequacy, semantic equivalence, reviewer competence, formal-model fidelity, action authority, usefulness, safety, support movement, or release.
 
-The claim remains at `argument`. Current evidence establishes authored schema
-and route checks, one bounded historical lifecycle, and explicit non-claim
-boundaries. It does not establish natural identity resolution, correct belief
-revision, complete propagation, useful advantage, or transfer.
+Which summaries still cite the old estimate? The schema and route checks
+and one bounded historical example leave that question open. Finding every
+copy, matching claims in new text and revising beliefs correctly still need
+tests of usefulness and transfer. The claim stays at `argument`.
 
 ### Claim-source mapping status
 
-Appendix C maps all eighteen assigned sources. Four local raw caches are
+Appendix C records which sources bear on the history of a claim. Four local raw caches are
 passage-reviewed; `coherence_exchange` remains source-note/connector bounded;
 five historical projects and QCSA provide public-safe lineage; and seven
 external sources remain bounded primary-record or primary-paper comparators.
@@ -208,6 +223,13 @@ needs joint semantic, downstream, safety, and cost evidence, not internal
 consistency alone.
 
 ## Mechanism
+
+An editor discovers that a chart counted a returned item twice.
+Keep the old chart and the corrected one. Connect them with a
+[derivation relation](https://www.w3.org/TR/2013/REC-prov-o-20130430/). Then record the
+duplicate row and the new denominator. A derivation alone could
+equally describe a harmless change of color. Look for decisions
+that depended on the old count.
 
 The ledger begins after a candidate claim exists and before any surface may
 treat its current wording as canonical belief. Its eighteen mechanisms are:
@@ -291,7 +313,10 @@ additional claims about truth.
 </details>
 
 ```{mermaid}
+%%| fig-cap: "Proposed revision process. A corrected estimate can still appear in an old abstract. Check the abstract separately before declaring the correction complete."
 flowchart LR
+  accTitle: What happens to a disputed claim
+  accDescr: Give the claim a version and link its support, objections and dependents. Reviewers can append an accepted change and repair affected records or retain a rejected proposal and its reasons. Check which readers of the record acknowledged the decision and when it needs review.
   A["Candidate claim + semantic fields"] --> B["Durable ID + version"]
   B --> C["Evidence / attack / dependency graph"]
   C --> D["Proposed append-only transition"]
@@ -320,10 +345,12 @@ trail, while epistemic and operational authority stays outside the ledger.
 
 ### Regret records and belief records must not collapse
 
-The Regret Engine source (`regret_engine`) proposes a separate append-only
+[Sorenson’s Regret Engine](../papers/regret_engine.html#append-only-not-immutable-truth) proposes a separate append-only
 history for decisions,
 outcomes, comparators, counterfactual estimates, attribution, recovery, and
-learning eligibility. A Regret Packet can refer to claim IDs and can propose a
+learning eligibility. If an
+[appeal](../papers/regret_engine.html#appeals-and-disagreement) removes one competing option, revisit the estimated
+advantage. Keep the original observation. A Regret Packet can refer to claim IDs and can propose a
 belief revision, but it is not itself a true claim about what would have
 happened. Counterfactual estimates remain model-conditioned, and root-cause
 conclusions remain defeasible.
@@ -383,9 +410,11 @@ claim remains at `argument`.
 
 ### Chronicle records and bitemporal correction
 
-The Reflexive Router proposes a Chronicle as the temporal substrate consulted
-by routing, but the claim ledger must prevent it from collapsing unlike record
-types. An event says something happened or was observed; a state says what held
+A Tuesday correction says that an appointment ended on Monday.
+What was true on Monday, and what could a reader have known that
+evening? Sorenson’s *Reflexive Router* separates
+[the time a fact held from the time it was recorded](../papers/reflexive_router_whitepaper.html#bitemporal-representation).
+Its [record types](../papers/reflexive_router_whitepaper.html#core-record-types) also distinguish a statement from an event. An event says something happened or was observed; a state says what held
 over an interval; a claim says what is asserted; a plan says what is intended;
 a prediction says what is expected; and a counterfactual says what would have
 happened under another condition. Sharing an entity ID does not make these
@@ -459,30 +488,30 @@ automatic extraction, proof by schema validity, or support promotion.
 
 ### Semantic continuity and the four epistemic objects
 
-The Platonic World Model makes four records irreducible. A **proposition** is
-versioned content under a context and semantic basis. An **attestation** records
-that a source, sensor, document, model, or process asserted or observed it. A
-**commitment** records an agent's governed stance—accepted, rejected,
-provisional, suspended, disputed, superseded, or unknown. A **proof object** is
-a replayable justification with premises, rules, tools, assumptions, defeaters,
-versions, and environmental dependencies. Collapsing any pair enables evidence
-laundering.
+A parcel was scanned at the door. Did it arrive? Under the first rule,
+a scan counts as delivery.
+A later rule requires a receipt from the recipient.
+Sorenson’s [ledger proposal](../papers/platonic_world_model.html#proposition-attestation-commitment-and-proof) separates four questions.
+What did the statement assert under the first rule? Who attested to the
+scan? Which conclusion does the service currently accept? What evidence
+and reasoning let a reviewer check that conclusion? A single versioned
+table could preserve all four answers. Four separate databases would
+need a further justification.
 
-Semantic well-formedness, epistemic support, and operational authority are
-therefore separate axes. A proposition may be well typed and unsupported; it
-may be strongly supported and still unauthorized for action. Historical
-replayability, validity under the original basis, validity under the current
-preferred basis, and present authorization are distinct statuses. Valid,
-observation, and transaction time prevent a correction from erasing what the
-system knew or believed when it acted.
+A clear statement can have weak support. A well-supported claim can
+still lack permission for action. Record whether the decision can be
+replayed, whether it followed the old rule, whether it passes the
+current rule and whether anyone may act on it today. Keep the time the
+rule applied, the observation time and the entry time separate.
 
-Meaning changes enter as semantic transactions, not ordinary fact updates. A
-typed diff separates contract, extension, entailment, grounding, dynamics,
-normative, mapping, and operational deltas; dependency analysis assigns every
-affected proof, policy, plan, model, packet, and tool a migration disposition.
-The ledger records forks and unresolved disagreement instead of forcing global
-consistency or one final ontology. This is an architecture proposal from
-`platonic_world_model`, not an implemented belief-revision result.
+The [proposed comparison of definitions](../papers/platonic_world_model.html#semantic-diff) asks what changed in
+the contract, covered cases, implications, observations, dynamics,
+obligations, mappings and operations. The scan survives the change.
+Delivery under the new rule remains unresolved until a receipt or other
+qualifying evidence appears. For [belief revision](../papers/platonic_world_model.html#belief-revision), identify which
+later decisions relied on the old conclusion. A missing dependency can
+leave an affected decision out of the review. The proposal gives no
+measurement of how often that happens.
 
 ### Waivers reduce process, not evidence
 
@@ -808,7 +837,7 @@ chapter-core support.
 | `cca_project`, `moecot_manifest_project`, `beastbrain_project`, `bugbrain_project`, `corbens_best_model_possible_project` | Historical project lineage | local_belief_revision_lineage | Justification/lifecycle/commitment/authority separation, contradiction monotonicity, dependency repair, supersession, ontology versioning, residual retention, and restart persistence. | public-safe pinned notes reviewed; one hand-authored lifecycle only, no historical runtime replay or independent replication |
 | `qcsa_whitepaper` | Question-Compiled Semantic Addressing | semantic_addressing_control_plane | Comparator separating ontology, proposition, evidence, provenance, support, contradiction, address, and permitted use in a typed hypergraph. | source note available |
 
-All eighteen assigned sources have bounded mappings. They position the owner
+The sources below position the ledger
 against formal belief revision, truth maintenance, provenance, citation,
 retrieval critique, behavioral testing, historical project lineage, and
 semantic addressing without importing external performance or promoting any
@@ -816,32 +845,27 @@ claim.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Claim Ledgers and Belief Revision's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `regret_engine` | Passage-reviewed Corben architecture source: [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Corben-authored August 2026 conceptual architecture and research program for decision-time-fair Governed Counterfactual Regret, immutable Decision Capsules, admissible comparator contracts, sparse Regret Tensors, append-only Regret Packets, prospective regret control, regret-aware replay, regret-to-rule compilation, three update clocks, root-cause adjudication, and bounded update leases. Existing chapters are upgraded first; no implementation, experiment, reproduction, causal-identification result, formal proof, safety result, support transition, SOTA, AGI, or ASI is inferred. | The bibliography and Markdown figure companions were not supplied; the DOCX embeds its visual material. All propositions, algorithms, experiments, and architecture claims remain proposed rather than independently validated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Separates the statement, report, decision and justification so support can be withdrawn while the original report remains available. | The proposal leaves physical storage open and permits approximate analysis of a change. |
+| `regret_engine` | **Author manuscript** · [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). An estimate can be challenged and superseded while its earlier evidence remains inspectable. | A successful appeal about a comparator may leave the underlying observation intact. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Claim Ledgers owns durable claim identity, append-only belief-state transition,
-bounded dependency repair, ontology migration, and surface acknowledgment. It
-records what changed, why, under whose authority, from which base, with which
-evidence and review refs, across which dependents and surfaces, at what cost,
-and with which residuals.
+A reviewer fixes the source.
+A briefing and a saved prompt still quote the earlier rule.
+The [change from version 17 to version 18](#a-concrete-failure-the-policy-sentence-that-outlived-its-source) affects one class of cases.
+Find which cases the briefing actually covers before withdrawing the whole document or repeating the old advice.
 
-The current repository proves a bounded authored append-only lifecycle and its
-authority boundary. It does not show that natural claims are identified
-correctly or that belief revision improves decisions. The next proof step is a matched
-natural multi-surface campaign with independent semantic and outcome labels,
-concurrent revisions, ontology change, causal ablations, complete costs,
-reproduction, and transfer.
-
-Even a semantically coherent ledger cannot verify a high-value claim. Its
-current version becomes an input to Proof-Carrying Claims and Adversarial
-Review, which owns the separate property, verifier, and tribunal envelope.
+Keep the version that governed the earlier decision.
+Record when the new rule applied and when the team learned of it.
+Follow the old citation to the briefing and prompt, then check the answers they produce for affected and unaffected cases.
+This approach depends on being able to find those uses.
+A complete list of the links someone entered leaves unrecorded copies outside the check.
+This example illustrates how to trace a revision. It gives no estimate of how often a real team would find every affected decision.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -878,4 +902,6 @@ Across 73 atoms, the terminal ledger records 72 `blocked_after_full_attempt`; 1 
 
 ## Handoff
 
-Claim ledgers preserve belief identity, but high-value claims still need stronger artifacts than ordinary notes when promotion would affect planning, governance, benchmarks, or external action. **Proof-Carrying Claims and Adversarial Review** raises that boundary. It turns selected claims and high-risk artifacts into proof-carrying, justification-carrying, or tribunal-review envelopes with required tiers, verifier results, downgrades, timeouts, mismatches, dissent, and explicit refusal paths.
+An earlier reviewer accepted a claim using the old rule.
+Does that acceptance still apply if the wording of the claim stays fixed but its basis changes?
+Use [Proof-Carrying Claims and Adversarial Review](spinoza-verification-and-proof-carrying-claims.qmd) to identify the exact property the reviewer checked, what evidence they saw and which objections remain unanswered.

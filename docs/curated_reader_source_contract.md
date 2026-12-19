@@ -76,8 +76,13 @@ part arcs, 8-12 signature ideas, 8-12 key-figure targets, and 8-12 optional
 author-enrichment records with sidecar refs, non-blocking release status, and
 no permission to fabricate first-person experience.
 
-To initialize a future curated chapter without hand-building the record, first
-generate the reader baseline, then run the initializer in dry-run mode:
+The v1.0 edition is historical. Leave its manifest and chapters intact.
+The example below applies only to a future `active_reader_draft` without a
+historical spine snapshot. The initializer checks the generated receipt and
+the chapter at the local Git revision. Even `--force` refuses an edited draft.
+Inspect any retained `build/.curated-starter-incomplete` before retrying.
+
+For an active draft, generate the baseline and preview the starter.
 
 ```bash
 python3 scripts/build_reader_edition.py

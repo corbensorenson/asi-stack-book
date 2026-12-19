@@ -52,3 +52,13 @@ a particular frontier run.
 - Which modern pretraining regimes exhibit analogous transitions?
 - How should compute-optimal decisions account for non-monotonic regions?
 - Can effective complexity be estimated prospectively?
+
+## Edition checked on December 12, 2026
+
+The [2019 preprint, Figure 1](https://arxiv.org/pdf/1912.02292v1#page=1)
+shows the width comparison used in the chapter. The forum link above
+identifies the ICLR 2020 entry. The inventory previously attached
+[DOI 10.1088/1742-5468/ac3a74](https://doi.org/10.1088/1742-5468/ac3a74)
+to that entry. The publisher identifies it as an updated 2021 journal
+article. Retain all three routes as versions of one work. Figure and
+page references here apply only to the preprint.

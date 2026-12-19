@@ -1,0 +1,212 @@
+{
+  "scenario_id": "chapter-depth-2026-12-19",
+  "scenario_scope": "Test decisions in retrieval, statistics, calibration, routing, planning, multimodal perception, interpretability and generation.",
+  "case_validity_state": "reviewed",
+  "cases": [
+    {
+      "case_id": "ext-dpr-2020",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "virtual-context-abi",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Dual encoders provide a learned alternative to lexical retrieval.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Top-k retrieval alone cannot establish version currency or citation support."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-nlp-significance-2018",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "learning-theory-generalization-and-scaling-science",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Test choice depends on the evaluation measure and experimental design.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "A selection protocol cannot establish independence between projects."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-calibration-guo-2017",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "evidence-states-and-claim-discipline",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Predictive confidence can disagree with observed accuracy.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Temperature scaling on one population gives no guarantee after a sensor fails."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-xgboost-2016",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "routing-heads-and-specialist-cores",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "A tree ensemble provides a substantive comparator for structured inputs.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "One threshold tree does not reproduce the optimized ensemble or its runtime."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-q-learning-1992",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "planning-as-a-control-layer",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Action values can be updated from sampled transitions.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "A single temporal-difference update has no convergence or operational safety guarantee."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-clip-2021",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "perception-sensor-fusion-and-observation-trust",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Paired text and images support transferable visual representations.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Matching a caption need not establish exact character recognition or when a sign was photographed."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-patching-practices-2023",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "white-box-evidence-interpretability-and-activation-governance",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Localization can depend on corruption and measurement choices.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "These findings cannot identify the cause of behavior in a separate model."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-ddpm-2020",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "A trained reverse process can generate images by progressive denoising.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "An analytic template denoiser cannot reproduce the learned model or measure image diversity in the wild."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    }
+  ],
+  "validation_boundary": "Editorial routing of external evidence.",
+  "support_state_effect": "record_shape_only",
+  "non_claims": [
+    "External evidence is scoped to its reported workloads."
+  ]
+}

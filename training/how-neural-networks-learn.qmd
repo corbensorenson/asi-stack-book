@@ -1,0 +1,257 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# How neural networks learn {.unnumbered}
+
+*Can a model improve without changing its answer?*
+
+A ticket machine sees `ask 0 east east east`. The railway has seven
+stops in a circle, numbered 0 through 6. East advances one stop.
+The machine prints `@2`. You show it the right ticket, `@3`, and
+train for one step. It prints `@2` again.
+
+**Would you undo the step?** Decide what you would want to inspect
+before you read on.
+
+<details>
+<summary>Look behind the printed ticket</summary>
+
+Suppose the probability of the right ticket rose from 0.20 to 0.40.
+The wrong ticket still leads at 0.45. The model now gives the right
+answer twice as much probability, even though the traveller still
+goes to the wrong stop. Keep the step for further testing. Keep the
+machine out of service.
+
+</details>
+
+Those probabilities illustrate a possibility. The actual small model
+in this course made a different mistake. In one run it learned to print
+a valid ticket on **27 out of 27** unseen journeys and sent the traveller
+to the right stop on only **5**. To understand why the scores can
+separate, we will look at the numbers a training step can see.
+
+## One journey through the network {#journey-forward}
+
+A **token** is one item from a fixed list. Here a whole move is one
+token. So is a ticket. The words `3` and `@3` occupy different entries.
+Their spelling tells a human they refer to the same stop. Our model
+starts with no such instruction.
+
+```{mermaid}
+flowchart TD
+  accTitle: A ticket prediction and its gradient
+  accDescr: Five tokens become five vectors of length 16. A hidden layer converts the 80 inputs to 64 features and then 22 scores. Prediction selects the largest score. Training compares the scores with the correct ticket and propagates the gradient back through the network.
+  A["Five tokens · ask 0 east east east"] --> B["Look up five vectors of length 16"]
+  B --> C["Join in order · 80 numbers"]
+  C --> D["Mix and bend · 64 hidden values"]
+  D --> E["Score all 22 possible tokens"]
+  E --> F["Choose the largest score"]
+  E --> G["Measure the loss for @3"]
+  H["Correct answer from the route"] --> G
+  G -. gradient .-> D
+  D -. gradient .-> B
+```
+
+Read the solid arrows from the question to two different uses of the
+scores. At prediction time we can print the winner. In training we
+also know the target, so we can ask how changing each score would
+affect the loss. The dotted arrows trace that influence back through
+the network. The answer key enters at the loss. Feeding it into the
+question would make the lesson worthless.
+
+The **embedding** table gives each token a row of 16 learned numbers.
+Concatenate the five rows to get an 80-number column $x$. Position
+matters because each slot gets its own columns in the next matrix.
+The three appearances of east share one embedding row.
+
+The hidden layer computes $h=\tanh(Wx+b)$. Each of the 64 rows of
+$W$ forms a weighted sum. The bias $b$ sets an offset for each row.
+The hyperbolic tangent bends each sum into the range between $-1$ and
+$1$. Without a bend, two successive affine maps would collapse into
+one. A final matrix produces scores $z=Uh+c$, one per possible token.
+Each score is a **logit**. It can be negative and need not sum to one.
+
+| Object | Shape or calculation | Stored scalar values |
+|---|---|---:|
+| Token table | 22 rows of 16 | 352 |
+| Hidden layer | 64 rows of 80 plus 64 biases | 5,184 |
+| Output layer | 22 rows of 64 plus 22 biases | 1,430 |
+| Total | One small language model | 6,966 |
+
+The padding row is stored but receives no embedding gradient. Counting
+the scalars in trainable tensors includes those 16 slots. A repeated
+token uses its row many times without adding new parameters.
+
+## What the loss sees {#ticket-loss}
+
+Softmax converts the scores into probabilities. For token $j$ and
+correct token $y$, the loss on one example is
+
+$$
+p_j=\frac{\exp(z_j)}{\sum_k\exp(z_k)},\qquad
+L=-\log p_y.
+$$
+
+This is cross-entropy for a target that places all its mass on one
+token. Natural logs give units called **nats**. A probability near
+one costs almost nothing. A confident error costs a great deal.
+In the opening illustration, $-\log(0.20)=1.609$ and
+$-\log(0.40)=0.916$. A gain of $\log 2$ nats accompanied zero gain
+in top-choice accuracy. Reporting both numbers keeps both facts.
+
+For numerical stability, subtract the largest logit from every score
+before exponentiating. The common multiplier cancels in the fraction.
+In code, pass the logits directly to a cross-entropy routine that
+already combines the log and softmax. Applying softmax twice changes
+the function you are training.
+
+## Take a step with a pencil {#pencil-step}
+
+For this calculation shrink the output to two tickets and hold the
+hidden feature at one. Give the correct ticket the score $w$ and its
+rival the score zero. The full lab keeps all 22 choices.
+
+1. Start at $w=0$. Both probabilities are $1/2$. Loss is $\log 2$,
+   about 0.6931 nats.
+2. Write the loss as $L(w)=\log(1+\exp(-w))$. Its slope is
+   $-1/(1+\exp(w))$, which gives $-0.5$ at zero.
+3. Choose a learning rate $\eta=0.2$. Gradient descent subtracts
+   $\eta$ times the slope. The new weight is $0-0.2(-0.5)=0.1$.
+4. Recompute. The right ticket now gets probability 0.5250. Loss
+   is about 0.6444 nats.
+
+**Debug the sign.** Adding the slope instead gives $w=-0.1$ and loss
+0.7444. If both runs seem to improve, check which ticket your code
+labels as correct and whether it logs the loss before or after the step.
+
+### Where the gradient comes from
+
+Write $L=\log\sum_k\exp(z_k)-z_y$. Differentiating the first term
+gives $p_j$. The second subtracts one only at the correct score.
+So the output error is $g_j=p_j-\mathbf{1}[j=y]$. The components
+sum to zero. That is a useful check because shifting all scores by
+the same amount cannot change the probabilities.
+
+For an output weight $U_{ji}$, the score changes by $h_i$ per unit
+of weight. The chain rule gives $\partial L/\partial U_{ji}=g_jh_i$.
+To go one layer further, gather the effects of all 22 scores with
+$U^\top g$. Then multiply element by element by $1-h^2$, the slope
+of the hidden nonlinearity. Call the result $d$. The gradient of $W$
+is the outer product $dx^\top$. The gradient at the input is $W^\top d$.
+Split it into five blocks and **add** the three east contributions
+into the same table row.
+
+This reverse traversal is backpropagation. Automatic differentiation
+records operations so software can carry out the chain rule. The optimizer
+then decides how to use the resulting numbers. A gradient can be correct
+even if the optimizer takes a disastrous step.
+
+### Check the derivative three ways
+
+With a small positive $s$, estimate the slope by evaluating the two
+nearby losses and dividing their difference by $2s$. The approximation
+gets worse if $s$ is so small that the two values round to the same number.
+Try this using only Python's standard library.
+
+```python
+from math import exp, log1p
+
+def loss(w):
+    return log1p(exp(-w))
+
+s = 1e-5
+slope = (loss(s) - loss(-s)) / (2 * s)
+print(round(slope, 6), round(loss(-0.2 * slope), 6))
+```
+
+Expect `-0.5 0.644397`. The lab test `test_lab.Updates.test_one_step`
+also asks PyTorch for the derivative and checks both signs. From
+`experiments/training_journeys`, run
+`python3 -B -m unittest test_lab.Updates.test_one_step` with the lab
+interpreter. The finite difference costs two forward evaluations for
+one coordinate. Doing that for 6,966 coordinates would take 13,932
+evaluations. Reverse differentiation shares intermediate calculations.
+
+## Why a correct step can still fail
+
+**Initialization.** Give every hidden unit identical input and output
+connections and each receives the same gradient. Updating them together
+can preserve that redundancy. Independently initialized weights break
+the symmetry. Excessively large hidden inputs can push tanh near its
+limits, where $1-h^2$ almost vanishes. At $h=0.99$ the slope is 0.0199.
+
+**Normalization.** A layer can center a vector by subtracting its mean
+and divide by the square root of its variance plus a small positive
+constant. Learned scales and offsets can follow. For the vector $(2,4)$,
+the mean is 3 and the population variance is 1. Ignoring the small
+constant gives $(-1,1)$. Absolute level information disappeared. Ask
+whether the next layer needed it and where else it could travel.
+
+**Regularization.** Weight decay shrinks parameter values. Dropout
+randomly suppresses activations during training and requires care about
+the prediction mode. These interventions change different parts of
+the computation. The lab uses no dropout, no normalization layer and
+zero weight decay. That makes the small forward pass easier to check.
+It supplies no comparison of those choices.
+
+**Generalization.** Two examples may share features but demand opposite
+answers. If both use the same scalar score and the second wants the
+rival, the step above raises its loss to 0.7444. Training can improve
+the example we just used and harm the next one.
+
+## Check yourself {#neural-learning-exercises}
+
+**Predict.** A colleague adds 100 to every logit. What happens to the
+winner, softmax probabilities and loss?
+
+<details><summary>Check the prediction</summary>
+
+All three are unchanged in exact arithmetic. A careless exponential
+can overflow. Use the largest-score subtraction described above.
+
+</details>
+
+**Calculate.** The target has probability 0.25 and hidden feature
+$h_i=-2/3$. What is the gradient on the target row for this feature?
+Which way should that weight move?
+
+<details><summary>Work through the signs</summary>
+
+The error is $-0.75$. Multiply by $-2/3$ to get $+0.5$. Descent reduces
+the weight. Multiplication by a negative feature then raises the target
+score, holding everything else fixed.
+
+</details>
+
+**Transfer.** A medical scheduling assistant always returns a valid
+appointment string. What would you measure before trusting its updates?
+
+<details><summary>Compare an evaluation design</summary>
+
+Report parse success and agreement with an independently checked slot
+separately. Hold entire schedules out before creating paraphrases.
+Check conflicts and time zones. Compare against a calendar lookup on
+the same requests. A parser alone gives no evidence of availability.
+
+</details>
+
+## Researcher's bench
+
+Read [Vaswani and colleagues, §3.4](https://arxiv.org/pdf/1706.03762#page=5).
+Find the learned input vectors and the map back to vocabulary probabilities.
+Our model shares those two operations with their architecture. It has
+no attention and uses a distinct output matrix. The translation results
+in that paper cannot be assigned to this ticket experiment.
+
+**Challenge the five-token window.** Does the model use the starting
+stop? Compare it with an otherwise identical model that replaces the
+start by padding in both training and evaluation. Keep the three seeds,
+training examples and 100 supervised updates fixed after each matching
+pretraining run. Report paired exact-ticket differences and format counts
+on a fresh split fixed before running either arm. If the two agree,
+also vary just the starting stop at evaluation. Insensitivity and two
+different kinds of failure can yield the same aggregate score.
+
+[Course map and lab files](guide.qmd#journey-lab)

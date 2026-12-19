@@ -5,6 +5,8 @@ unit_id: "unit-10"
 
 ## Four Reports About One Patch
 
+[Read the sign](https://corbensorenson.github.io/asi-stack-book/chapters/perception-sensor-fusion-and-observation-trust.html#read-the-sign) in the offline lab.
+
 Continue with a hypothetical controller for a lab gantry. The repository
 change reaches that controller; no physical trial is being reported here. The patch adjusts how the gantry slows near the end of its rail. Before
 the change can run, the team asks a seemingly simple question: did the intended
@@ -18,15 +20,30 @@ opens the generated report and confirms the same passing results. The
 deployment observer, however, says the running service still exposes the old
 controller identity.
 
-Three reports appear to support the patch and one contradicts them. A majority
-vote would accept the change. That would be a mistake.
+Put the four reports on one clock. Assume these illustrative times
+are minutes on the same day with negligible clock error.
+
+| Event | Sampled | Reached you |
+|---|---|---|
+| Running service shows version 7 | 09:01 | 09:11 |
+| Source changes to version 8 | 09:02 | 09:02 |
+| Test runner reads a cached build from 08:55 | 09:04 | 09:05 |
+| Reviewer reads that test report | 09:06 | 09:07 |
+
+The rollout was scheduled for 09:08. Which version is running at 09:12?
+If you can make one more observation, where will you look?
+
+<details>
+<summary>Sort by sample time</summary>
 
 The test runner and reviewer both read artifacts produced from the same stale
-build cache. They are two reports but one causal source. Even an accurate file-system check identifies the bytes read at its target
-and sampling time, not whether the build consumed them. The deployment observer may be stale too; its last sample
-could predate the rollout. None of the four reports is direct access to reality.
-Each is a measurement transformed by an instrument, clock, calibration,
-software path, model, and interpretation.
+build cache. The newest message describes the oldest observation of the
+service. No one sampled it after 09:08. The answer is unknown. Read the
+running service’s version now. If it reports 8, you still need a test of
+the build made from those inputs. A source change and a rollout schedule
+can both be genuine even when the deployment never happened.
+
+</details>
 
 This is perception in its broadest systems sense. Cameras, microphones, force
 sensors, logs, test runners, reviewers, APIs, and deployment probes all turn
@@ -53,45 +70,39 @@ reversible, the observation contract must become narrower.
 
 ## A Report Is Not the World
 
+Hand the next team a pair of observations, the expected build identity
+and the conflicting running identity, each with its collection time.
+Require a fresh read from the target after rebuilding. Only then ask
+[how this build will move](unit-11-governed-world-models-and-reality-grounding.qmd).
+
 Every observation has at least three identities: the thing being observed, the
 instrument or process that produced the measurement, and the transformation
 that converted the measurement into a usable hypothesis.
 
-For the file-system report, the object is a path at a repository revision. The
-instrument is a file reader running in an environment. The transformation may
-be a hash function and a rule saying which hash denotes the candidate. For the
-test report, the object is not simply “the patch.” It is a build artifact,
-fixture set, simulator version, selected tests, environment, and execution. The
-reviewer's observation includes the report generation path and whatever source
-the reviewer actually inspected. The deployment probe has an endpoint,
-credential, sampling time, routing path, and rule for identifying the running
-controller.
+Try writing one sentence for each report without using the word
+“patch.” You have to name four different things.
 
-Those details do not prove any report correct. They establish what the report
-could mean. Without them, later consumers cannot distinguish a current
-observation from a cached one, an independent measurement from a repeated
-summary, or a claim about source code from a claim about deployed behavior.
+- **Source.** Which bytes did the file reader find at that path and
+  revision? A new hash can settle that question.
+- **Build.** Which artifact ran against which fixtures? The time on
+  the test report cannot tell you when the cached build was made.
+- **Review.** Did the reviewer inspect a fresh build or reread the
+  runner’s report? In the second case the two accounts share a source.
+- **Service.** Which endpoint answered, and when was it sampled?
+  A message delivered at 09:11 can describe the world at 09:01.
 
-This is why provenance is necessary but insufficient. Verified provenance can
-support attribution to a process under its identity and trust assumptions. The expected process can still be
-miscalibrated, observe the wrong target, share a hidden dependency, or produce
-an answer outside its competence. A signed test result from the wrong build is
-authentically wrong.
+A signature could authenticate all four reports and leave the question
+about the current controller open. Before paying for another check, ask
+which observation would change the decision. Here a fresh reading from
+the intended service can answer a question that another review of the
+old test report cannot.
 
-An observation record therefore carries identity and limits together. It names
-the variables requested by the consumer, the channels used, timestamps and
-clock model, calibration and pose where relevant, preprocessing and model
-versions, coverage and missingness, per-channel hypotheses, uncertainty,
-dependence assumptions, disagreement, freshness, permitted consumers,
-authority, cost, and residuals. The record should be small enough to use but
-specific enough to invalidate.
-
-The last property matters. If the build cache changes, the test observation may
-need to be rerun. If a camera moves, its old geometric calibration cannot
-silently follow. If a deployment probe changes endpoint or credential, its
-prior observation does not remain current by name alone. An observation that
-cannot say what would make it stale is not a durable input to consequential
-reasoning.
+Record the target, method and limits of each
+[observation](../index.qmd#concept-observation). Include the clock
+and the path the data took. If the endpoint varies with credentials,
+two users may see different versions at the same time. If a camera
+moves, yesterday’s calibration may no longer apply. Name the change
+that would make a reading unusable and who will pay for a fresh one.
 
 ## Observation Is Task-Relative
 
@@ -217,7 +228,28 @@ summary is fit for the proposed decision.
 
 ### How often is the true state inside the prediction set?
 
-In 87 of 90 two-sensor frames the prediction set contains the true state. With the camera alone it succeeds five times out of ten. Pooling them gives 92%, a poor guide during encoder loss. Report each sensor pattern and how many possible states its sets usually contain. Conformal fusion can calibrate within each pattern when calibration and future cases are exchangeable there. If vibration removes the encoder precisely on difficult runs, measure those runs separately. [Conformal Fusion Under Missing Modalities](https://arxiv.org/html/2608.07183v1)
+In an invented sample, a predictor returns a set of plausible states.
+Count a hit if the true state is anywhere in the set. Coverage is the
+fraction of frames that hit.
+
+| Available input | Hits / frames | Coverage | Misses / frames |
+|---|---:|---:|---:|
+| Camera and encoder | 87 / 90 | 96.7% | 3 / 90 |
+| Camera alone | 5 / 10 | 50% | 5 / 10 |
+| Pooled | 92 / 100 | 92% | 8 / 100 |
+
+A team wants at least 90% coverage. Would you rely on the pooled result
+during encoder loss? Five of the eight misses came from just ten frames.
+Even a set containing every possible state would score 100% while giving
+you little help. Record set sizes alongside coverage. Ten camera-only
+frames leave substantial uncertainty.
+
+[Conformal Fusion Under Missing Modalities](https://arxiv.org/html/2608.07183v1)
+describes calibration within each pattern of available sensors. Its
+coverage argument assumes that calibration and future cases within a
+pattern are exchangeable. If vibration now removes the encoder precisely
+on difficult runs, yesterday’s camera-only sample may no longer represent
+the cases you care about.
 
 ## Disagreement Is a Routing Signal
 
@@ -367,15 +399,17 @@ Its limits must be explicit. A simulator chooses dynamics, contact, friction,
 latency, sensor noise, human behavior, fault distributions, and omitted
 phenomena. A controller can exploit those choices. A digital twin can stay
 synchronized with a particular plant and fuse telemetry, maintenance history,
-and learned residuals, yet remain a model with a validity envelope rather than
-a more convenient reality.
+and a learned correction for the gap between its prediction and the
+measured result. When comparing the two, align their clocks and use
+the same units. An old observation paired with a fresh prediction can
+make an accurate model look wrong.
 
-A twin or simulator record should name plant identity, geometry and dynamics
-version, synchronization delay, represented and omitted phenomena, operating
-region, validation episodes, fault library, uncertainty, sim-to-real
-residuals, expiry, and permitted consumers. Predicted and observed trajectories
-must later be compared. Growing residuals narrow the lease; they do not get
-smoothed away to preserve a successful simulation story.
+Keep the plant identity, geometry, dynamics version, synchronization
+delay, operating region, assumptions and omissions with the model.
+Retain the validation episodes, fault library, uncertainty, permitted
+uses and expiry. If prediction errors grow, check timing and
+measurement quality before blaming the model. Restrict reliance on
+the forecast while the cause remains open.
 
 Progression should be staged: software in the loop, hardware in the loop,
 bounded empty-cell trials, isolated low-energy hardware, controlled
@@ -474,7 +508,7 @@ fusion for agreement, a timestamp for freshness, simulation for reality, or a
 stop command for recovery. The architecture earns its cost only if it makes
 those substitutions harder in real decisions.
 
-## The Strongest Simpler Baseline
+## Could the controller resolve the disagreement alone? {#the-strongest-simpler-baseline}
 
 A competent perception and control system can be built without a universal
 observation ledger. Sensor drivers already carry timestamps and calibration.
@@ -509,7 +543,7 @@ within its limits through a maneuver, hold out whole maneuvers and score that
 outcome. Report separately on the episodes where an input is missing.
 [Worked calculation in the observation chapter](https://corbensorenson.github.io/asi-stack-book/chapters/perception-sensor-fusion-and-observation-trust.html#how-often-is-the-true-state-inside-the-prediction-set)
 
-## What the Current Work Establishes
+## What did the monitors establish? {#what-the-current-work-establishes}
 
 The technical owners behind this unit have exact but narrow formal results.
 
@@ -576,7 +610,7 @@ best standard engineering process under matched tasks and resources. Simpler
 systems that deliver equal calibration, contradiction detection, latency,
 fallback, and recovery at lower cost should replace the extra machinery.
 
-## The Strongest Objection
+## Can four reports repeat one error? {#the-strongest-objection}
 
 Provenance fields cannot guarantee independence, calibration, or physical
 truth. They may merely document correlated error in exquisite detail.
@@ -597,7 +631,7 @@ If the machinery does not improve downstream decisions, the answer is not a
 larger schema. It is a thinner system or a different sensing and control
 design.
 
-## Evidence That Would Change the Conclusion
+## What would make simpler fusion enough? {#evidence-that-would-change-the-conclusion}
 
 Simpler fusion and control systems with equal calibration, contradiction
 detection, selective risk, latency, task value, fallback availability,
@@ -622,38 +656,18 @@ rare harm. Calibration, decision value, false admission, false refusal,
 deadline behavior, physical margin, residual harm, energy, privacy, operator
 burden, and lifecycle cost must remain visible together.
 
-## What This Establishes
+## Ask when the service was sampled {#what-this-establishes}
 
-Observation is not the passive front end of intelligence. It is a governed
-transition from signals and reports into bounded evidence that another layer
-may use.
+The 09:11 message measures the running service at 09:01. It leaves
+the rollout unresolved. Even a fresh reading can expire before a
+decision takes effect. In the physical-control fixture, a reading
+from tick 4 passes the age check at tick 5 and fails at tick 7.
 
-The file-system monitor, test runner, reviewer, and deployment probe do not
-become four votes merely because four messages arrived. Their identities,
-times, targets, transformations, dependencies, coverage, disagreement, and
-freshness determine what can be inferred. When evidence is insufficient, the
-system asks for a better observation or narrows the action. It does not promote
-uncertainty into truth because a decision is waiting.
+Suppose a clean build now matches the source and the running version.
+The simulator predicts smooth motion. An observed oscillation could
+still come from the machine or from the measurement. What evidence
+would distinguish them?
 
-Physical control makes the same principle urgent. The admissibility of a
-command depends on current state, observation age, latency, plant envelope,
-actuator limits, stopping margin, human presence, and an independently
-reachable fallback. The same symbolic action can become invalid one tick later.
-Stopping software is not physical recovery, and a simulation is not the plant.
-
-In the physical-control chapter's fixture, a reading taken at tick 4 passes
-the age check at tick 5. At tick 7 it would be too old. A latency budget that
-passes on its own cannot make the earlier reading current when the command
-takes effect.
-
-This discipline does not guarantee reality. It preserves the path by which a
-claim about reality was formed and the conditions under which that claim may be
-used. That is enough to make contradiction, decay, common causes, and failed
-effects governable rather than invisible.
-
-The next unit takes these bounded observations and asks how a system organizes
-them into predictions, causal alternatives, and revisable beliefs without
-confusing a plausible internal world with the world itself.
 [Unit 11](unit-11-governed-world-models-and-reality-grounding.qmd) must preserve
 observation age, missingness, dependencies, and unresolved hypotheses in every
 prediction it consumes or produces. Exact finite results remain with the

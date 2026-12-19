@@ -9,7 +9,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from build_post_activation_six_chapter_claim_atom_addendum import CHAPTERS, build
+from build_post_activation_six_chapter_claim_atom_addendum import CHAPTERS, PACKET_COMMIT, PACKET_DIGEST, build
+from chapter_review_comparison import verify_claims
 from visual_chapter_source import canonical_chapter_sha256
 
 
@@ -66,7 +67,7 @@ def errors(packet: dict) -> list[str]:
     if packet.get("historical_denominators_rewritten") is not False:
         out.append("packet claims permission to rewrite historical denominators")
     if len(load(REGISTRY).get("atoms", [])) != 4064:
-        out.append("current 4,059-atom registry was rewritten")
+        out.append("current 4,064-atom registry was rewritten")
     if len(load(HISTORICAL_ADDENDUM).get("atoms", [])) != 15:
         out.append("historical replaceable-substrates addendum was rewritten")
 
@@ -122,8 +123,11 @@ def errors(packet: dict) -> list[str]:
 
 
 def main() -> None:
-    packet = load(ADDENDUM)
+    packet = build()
+    verify_claims(ADDENDUM, packet, packet_digest=PACKET_DIGEST, packet_commit=PACKET_COMMIT)
     failures = errors(packet)
+    if failures:
+        raise SystemExit("Invalid R16-A projection: " + ", ".join(failures))
     mutations: list[tuple[str, dict]] = []
 
     def mutate(label: str, edit) -> None:
@@ -152,7 +156,7 @@ def main() -> None:
     if failures:
         raise SystemExit("R16-A six-chapter addendum validation failed:\n - " + "\n - ".join(failures))
     print(
-        "R16-A six-chapter claim organization passed: 6/6 chapter reviews, "
+        "R16-A July reviews preserved, current editorial comparison passed: 6/6 chapters, "
         "30/30 reviewed atoms, 0 promotions, historical denominators preserved, "
         f"and {len(mutations)}/{len(mutations)} mutations rejected."
     )

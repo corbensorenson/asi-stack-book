@@ -1,0 +1,23 @@
+{
+  "editions": {
+    "baseline": {
+      "revision": "db8d094d0871b6d73ade3e89ab95649448a5c070",
+      "build_run": 46020517701,
+      "deploy_run": 46022461236,
+      "artifact": 15207989827
+    },
+    "candidate": {
+      "revision": "1531cd18cdce1932ef0633cfade4cb4668d2fc22",
+      "build_run": 46110678652,
+      "deploy_run": 46112040092,
+      "artifact": 15249902751
+    }
+  },
+  "sha256": {
+    "experiments/knowledge_graph_navigation/agent-publication-followup/questions.md": "214883bbf422c25f3fc6ebf2914b6a8cf4a1737845ca72512bad2019f1c03316",
+    "experiments/knowledge_graph_navigation/agent-publication-followup/rubric.md": "af615ce0ef2bf8dcee4fa245b81e74b5f33941409103f6c038c6fa9f49dcf902",
+    "experiments/knowledge_graph_navigation/agent-publication-followup/protocol.md": "459aacfb3999c2f296c7d8b10c16bc9ffa0bfba292dac0caf08385ff1065bf1b",
+    "experiments/knowledge_graph_navigation/agent-publication/read.py": "985307f28eb059841dbbf543317f1e74f28e563822637d6a2a60c1773d1aab35",
+    "experiments/knowledge_graph_navigation/reader-access/read.py": "ec3037352d92901bf13bd3285d729458be5c9965811b11423096a12182f9c91c"
+  }
+}

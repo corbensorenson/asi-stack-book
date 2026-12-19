@@ -8,6 +8,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from build_round22_concept_linked_claim_atom_addendum import PACKET_COMMIT, PACKET_DIGEST, build
+from chapter_review_comparison import verify_claims
 from visual_chapter_source import canonical_chapter_sha256
 
 
@@ -74,9 +76,12 @@ def errors(packet: dict, contract: dict) -> list[str]:
 
 
 def main() -> None:
-    packet = load(PACKET)
+    packet = build()
+    verify_claims(PACKET, packet, packet_digest=PACKET_DIGEST, packet_commit=PACKET_COMMIT, round22=True)
     contract = load(CONTRACT)
     out = errors(packet, contract)
+    if out:
+        raise SystemExit("Invalid Round 22 projection: " + ", ".join(out))
     mutations = []
 
     def reject(label, mutate):
@@ -101,7 +106,7 @@ def main() -> None:
             print(f" - {item}")
         raise SystemExit(1)
     print(
-        "Round 22 concept-linked atom validation passed: 13 chapters, "
+        "Round 22 retained claims and current editorial comparison passed: 13 chapters, "
         f"104 reviewed concepts, {len(mutations)}/{len(mutations)} rejecting mutations, "
         "and zero support movement."
     )

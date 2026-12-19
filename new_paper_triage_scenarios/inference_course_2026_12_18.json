@@ -1,0 +1,237 @@
+{
+  "scenario_id": "inference-course-2026-12-18",
+  "scenario_scope": "Route decoding, attention, quantization and serving mechanisms into Fast Generation and the course.",
+  "case_validity_state": "reviewed",
+  "cases": [
+    {
+      "case_id": "ext-min-p-2024",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Min-p scales a probability floor with the most likely next token.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Creative generation preferences do not measure the probability of returning an exact ticket."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-scaling-transformer-inference-2022",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Sequence length, batch size and partitioning change the latency and cost tradeoff.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "A placement tuned on a TPU topology supplies no latency measurement for a laptop or a GPU server."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-gqa-2023",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Grouping query heads reduces the number of distinct key and value heads stored at inference.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "A cache-size ratio cannot predict realized throughput or quality after changing a checkpoint."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-deepseek-v2-2024",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Multi-head latent attention can store a compressed joint representation of keys and values.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The report changes several aspects of the model. End-to-end throughput cannot be attributed to latent attention alone."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-flashattention-2022",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Tiling exact attention can remove intermediate transfers to high-bandwidth memory.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Training kernel measurements cannot price an entire single-token serving request."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-awq-2023",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Activation information can guide low-bit weight quantization.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The calibration distribution and deployed kernels matter. Compression alone establishes neither a speed gain nor preservation of exact identifiers."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-orca-serving-2022",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Serving decisions can be revisited between generation iterations.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The historical baseline cannot stand in for an optimized contemporary engine."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-sarathi-serve-2024",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Dividing long prompt passes can protect ongoing generation from stalls.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "A smaller chunk can increase prompt completion time. The tradeoff depends on traffic and hardware."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-distserve-2024",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Separate prompt and generation workers can be provisioned against different latency constraints.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The published service objective does not score semantic correctness. Handoff cost depends on placement."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    }
+  ],
+  "validation_boundary": "Editorial routing of external evidence.",
+  "support_state_effect": "record_shape_only",
+  "non_claims": [
+    "External evidence is scoped to its reported workloads."
+  ]
+}

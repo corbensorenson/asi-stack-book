@@ -5,8 +5,8 @@
 | Source ID | `ext_vattention_2025` |
 | Source title | vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | arXiv:2405.04437v3 / ASPLOS 2025, https://arxiv.org/abs/2405.04437 |
-| Ingestion basis | Public arXiv abstract and metadata inspected; paper, CUDA implementation, and benchmarks not reproduced locally. |
+| Source version / URL | arXiv:2405.04437v3 / ASPLOS 2025, https://arxiv.org/abs/2405.04437v3 |
+| Ingestion basis | July abstract review. Selected primary passages checked on 2026-12-12. No local run. |
 
 ## Thesis
 
@@ -24,10 +24,20 @@ preserving contiguous KV virtual addresses.
 
 ## Evidence
 
-- The source reports serving-throughput improvements over selected
-  PagedAttention-based configurations.
-- The result is API-, kernel-, framework-, workload-, and hardware-specific.
-- No CUDA VMM, attention-kernel, fragmentation, or throughput result was run.
+[Figure 12 and §7.6.1, p. 12](https://arxiv.org/pdf/2405.04437v3#page=12)
+compare synchronous allocation with overlapping allocation and
+computation on Llama 3 8B at batch size 32. The authors describe
+latency spikes of 5–15 ms with synchronous allocation. The caption
+gives 4K–8K context while the text specifies 2K–3K prefill tokens
+per request. The [conference copy](https://apanwariisc.github.io/publications/asplos-2025-vattention/vattention-asplos25.pdf#page=12)
+also has both ranges. They could describe different stages. Check
+initial lengths and context at each timed step before treating this
+as a matched workload.
+
+Section 7.6.2 discusses reusing pages left by prior requests.
+Measure the occupied memory over time as well as calls avoided.
+A comparison of allocation schedules leaves the choice of attention
+kernel open.
 
 ## Failure Modes
 

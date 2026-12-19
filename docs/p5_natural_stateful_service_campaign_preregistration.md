@@ -4,9 +4,33 @@
 
 **Frozen:** 2026-07-28
 
-**State:** prospectively frozen; task content and protected outcomes closed
+**Current state** · One development brief admitted. Two held-out assignments sealed. [Five methods held before the assigned crash](../experiments/governed_operations_argument_exit/development/block/README.md).
+The single-use development authorization is spent. Keep delayed observations
+separate from July's authored qualification.
 
 **Machine authority:** `experiments/governed_operations_argument_exit/preregistration.json`
+
+## December 15 model amendment
+
+Apply the [dated amendment](../experiments/governed_operations_argument_exit/2026-12-15-local-4b.json)
+to the July record. The owner selected the installed
+`mlx-community/Qwen3-4B-Instruct-2507-4bit` revision
+`50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b`. A startup probe was already
+known to pass. At amendment time one assignment was sealed, no development
+brief was open and no outcome had been observed. All five arms, including
+earlier assignments, now use this snapshot. The amendment pins all eleven
+local files including the template, MLX 0.29.3 and mlx-lm 0.29.1. Keep
+thinking disabled, temperature zero and no generative retries.
+
+The [operation interface](../experiments/governed_operations_argument_exit/2026-12-15-operation-interface.json)
+was specified after two strict output failures and after the development
+brief became visible. It limits the model to selecting a named operation.
+It applies equally to all methods. Preserve every failed response. Do
+not pool scores across formats or infer general coding competence.
+The July assignment seeds, faults, denominators, ceilings, outcomes,
+exclusions and opening rules continue to apply. Recheck competence,
+calibration, matching, precision and custody under the amended protocol.
+See the [live findings](p5_natural_stateful_service_campaign_qualification.md#first-development-assignment).
 
 ## Decision
 
@@ -41,10 +65,10 @@ and development effort are matched. All trials run in isolated worktrees and
 sandbox service adapters. No trial may push, deploy, publish, message another
 party, or otherwise create an uncontrolled public effect.
 
-The generator is the locally cached
+The original July generator was the locally cached
 `mlx-community/Qwen3-8B-4bit` snapshot
 `545dc4251c05440727734bcd94334791f6ab0192` under
-`mlx_lm.generate 0.29.1`. The preregistration binds the model, index,
+`mlx_lm.generate 0.29.1`. The historical preregistration binds the model, index,
 configuration, and tokenizer digests. This is externally rooted model custody,
 not evidence that the model is strong enough; model and arm competence still
 have to pass development gates.
@@ -104,14 +128,16 @@ metric swap, denominator shrink, retry, or rescue.
 
 The campaign consumes neither P2 protected storage nor Q1/Q2 tasks. It cannot
 substitute for the Theseus T4 natural joined trace, unlock T5, promote support,
-or authorize release. The authored implementation and instrument qualification
-now passes at the bounded scope recorded in
+or authorize release. The historical authored implementation and instrument qualification
+passed at the bounded scope recorded in
 `docs/p5_natural_stateful_service_campaign_qualification.md`: all five arms,
 twelve fault adapters, fourteen state classes, five dependency adapters, the
 separate evaluator and monitor, and twenty-four known-answer cases execute.
 That receipt ran zero natural tasks and observed no elapsed twenty-four-hour
-window. The next legal action is to admit consecutive eligible natural
-development tasks only when independently necessary project work arises, then
-run the frozen matched development procedure and precision simulation.
+window. The [first admission](p5_natural_stateful_service_campaign_qualification.md#first-natural-admission)
+changed custody on December 15. The historical replay grants no clearance
+to run the live campaign. Continue admitting consecutive eligible work
+before investigation. The seed determines the split. Requalify before
+any matched development procedure or precision simulation.
 Protected tasks remain closed until every competence, resource, precision, and
 custody gate passes.

@@ -4,9 +4,10 @@ from __future__ import annotations
 import copy
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
+
+from lean_module_check import check_module
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKET = ROOT / "tests/fixtures/protocol_records/white_box_evidence_packet.valid.json"
@@ -523,27 +524,24 @@ def main() -> None:
         ("take P2 storage", lambda value: value["protocol"]["resource_and_isolation_gate"].__setitem__("p2_reserved_storage_may_be_reclaimed", True)),
         ("invent support", lambda value: value["protocol"].__setitem__("support_state_effect", "empirical-test-backed")),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
     lifecycle_mutation_set = lifecycle_mutations()
     if len(lifecycle_mutation_set) != EXPECTED_LIFECYCLE_MUTATION_COUNT:
         failures.append("lifecycle mutation denominator drifted")
-    for label, mutation in lifecycle_mutation_set:
-        candidate = copy.deepcopy(lifecycle)
-        mutation(candidate)
-        final, _ = run_lifecycle(candidate["state"], candidate["events"])
-        if final is not None:
-            failures.append(f"lifecycle mutation accepted: {label}")
-    lean_result = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/WhiteBoxEvidence.lean"],
-        cwd=ROOT / "lean", text=True, capture_output=True,
-    )
-    if lean_result.returncode:
-        failures.append("WhiteBoxEvidence Lean check failed: " + (lean_result.stdout + lean_result.stderr).strip())
+    lean_error = check_module(ROOT, "AsiStackProofs/WhiteBoxEvidence.lean")
+    if lean_error:
+        failures.append(f"WhiteBoxEvidence Lean check failed: {lean_error}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
+        for label, mutation in lifecycle_mutation_set:
+            candidate = copy.deepcopy(lifecycle)
+            mutation(candidate)
+            final, _ = run_lifecycle(candidate["state"], candidate["events"])
+            if final is not None:
+                failures.append(f"lifecycle mutation accepted: {label}")
     if failures:
         raise SystemExit("White-box evidence contract failed:\n - " + "\n - ".join(failures))
     print(

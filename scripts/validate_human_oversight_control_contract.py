@@ -4,11 +4,12 @@ from __future__ import annotations
 import copy
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator
+
+from lean_module_check import check_module
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "schemas/human_oversight_control_packet.schema.json"
@@ -180,18 +181,15 @@ def main() -> None:
         ("allow P2 displacement", lambda d: d["protocol"]["resource_and_isolation_gate"].__setitem__("p2_reserved_storage_may_be_reclaimed", True)),
         ("erase formal ceiling", lambda d: d.__setitem__("chapter", d["chapter"].replace("does not prove comprehension", "proves comprehension"))),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
-    lean = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/HumanFactorsOversight.lean"],
-        cwd=ROOT / "lean", text=True, capture_output=True,
-    )
-    if lean.returncode:
-        failures.append("HumanFactorsOversight Lean compile failed: " + (lean.stdout + lean.stderr).strip())
+    lean_error = check_module(ROOT, "AsiStackProofs/HumanFactorsOversight.lean")
+    if lean_error:
+        failures.append(f"HumanFactorsOversight Lean compile failed: {lean_error}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("Human oversight control contract failed:\n - " + "\n - ".join(failures))
     print(

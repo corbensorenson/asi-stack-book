@@ -17,10 +17,68 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from schema_validation import schema_errors, validate_value
 import build_tested_site_bundle as bundle
 import validate_p6_9_proof_evidence_handoff as handoff
-from repository_custody import historical_sha256
+import validate_p7_2_t2_governed_world_models_reader_integration as integration
+import validate_governed_operations_control_contract as operations
+from repository_custody import head_files, historical_files, historical_sha256
 from select_tested_site_deployment import decision
 import build_proof_axiom_audit as axiom_audit
 import validate_ci_supply_chain_pins as supply_chain
+import build_validation_registry as formatter
+import validate_validation_registry as registry_checks
+
+
+class RegistryInstallationTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+        self.path = self.root / "registry.json"
+        self.original = formatter.OUTPUT.read_bytes()
+        self.path.write_bytes(b" " + self.original)
+        # Keep the real validator's repository inputs. Replace only the
+        # formatter's output and lock directory with disposable fixtures.
+        self.enterContext(patch.object(formatter, "ROOT", self.root))
+        self.enterContext(patch.object(formatter, "OUTPUT", self.path))
+        self.enterContext(contextlib.redirect_stdout(io.StringIO()))
+
+    def test_complete_replacement_then_no_change(self):
+        with self.assertRaisesRegex(ValueError, "formatting"):
+            formatter.normalize(check=True)
+        formatter.normalize(check=False)
+        self.assertEqual(self.original, self.path.read_bytes())
+        with patch("projection_files.os.replace", side_effect=AssertionError("redundant replacement")):
+            formatter.normalize(check=False)
+            formatter.normalize(check=True)
+
+    def test_interruption_preserves_original(self):
+        with patch("projection_files.os.replace", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+            formatter.normalize(check=False)
+        self.assertEqual(b" " + self.original, self.path.read_bytes())
+        self.assertEqual([self.path], list(self.root.iterdir()))
+
+    def test_late_manual_edit_survives(self):
+        validate = formatter.validated_registry
+        def inspect():
+            result = validate()
+            if list(self.root.glob("*.incomplete")):
+                self.path.write_bytes(self.original + b"\n")
+            return result
+        with patch.object(formatter, "validated_registry", side_effect=inspect), self.assertRaisesRegex(ValueError, "changed"):
+            formatter.normalize(check=False)
+        self.assertEqual(self.original + b"\n", self.path.read_bytes())
+
+    def test_duplicate_fields_and_invalid_commands_are_never_rewritten(self):
+        broken = json.loads(self.original)
+        broken["units"][0]["script"] = "missing-check.py"
+        duplicate = b'{"x":1,"x":2}'
+        for data in (duplicate, json.dumps(broken).encode()):
+            self.path.write_bytes(data)
+            with self.assertRaises(ValueError):
+                formatter.normalize(check=False)
+            self.assertEqual(data, self.path.read_bytes())
+        self.path.write_bytes(duplicate)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            registry_checks.load(self.path)
 
 
 class PinReviewBoundaryTests(unittest.TestCase):
@@ -88,6 +146,49 @@ class PinReviewBoundaryTests(unittest.TestCase):
 
 
 class ProofTrustTests(unittest.TestCase):
+    def test_a_scheduler_input_cannot_promote_a_theorem(self):
+        import build_proof_semantic_depth_overlay as overlay
+        from run_validation_registry import unit_inputs
+        registry = json.loads(overlay.VALIDATION.read_bytes())
+        original = overlay.validation_index()
+        audit = next(u for u in registry["units"] if u["script"] == "validate_proof_semantic_depth_overlay.py")
+        reader = next(u for u in registry["units"] if u["script"] == "validate_human_reader_current.py")
+        linked = next(u for u in registry["units"] if u.get("proof_binding", {}).get("artifacts"))
+        result = "experiments/new_case/results/receipt.json"
+        reader["input_artifacts"].extend([next(iter(original)), result])
+        linked["input_artifacts"].append(result)
+        self.assertIn(result, unit_inputs(registry, reader))
+        self.assertNotIn(result, unit_inputs(registry, audit))
+        with patch.object(overlay, "load", return_value=registry):
+            self.assertEqual(original, overlay.validation_index())
+        for row in registry["units"]:
+            binding = row.get("proof_binding", {})
+            self.assertTrue(set(binding.get("artifacts", {})) <= set(unit_inputs(registry, audit)))
+
+    def test_proof_associations_are_explicit_and_resolvable(self):
+        import build_proof_semantic_depth_overlay as overlay
+        from build_validation_registry import proof_binding_errors
+        module = "lean/AsiStackProofs/Efficiency.lean"
+        fixture = "experiments/plan_execution_contracts/fixtures"
+        schema = "schemas/command_contract.schema.json"
+        unit = {"id": "example", "script": "example.py", "input_artifacts": [module, fixture, schema],
+                "proof_binding": {"modules": [module], "artifacts": {fixture: "binding"}}}
+        with patch.object(overlay, "load", return_value={"units": [unit]}):
+            self.assertEqual([], overlay.validation_index()[module]["witness_refs"])
+            unit["proof_binding"]["artifacts"][fixture] = "witness"
+            self.assertEqual([fixture], overlay.validation_index()[module]["witness_refs"])
+            self.assertFalse(overlay.validation_index()[module]["observation_contract_refs"])
+            for error in ({"modules": []}, {"modules": [module, module]}, {"modules": ["lean/*.lean"]},
+                          {"artifacts": {fixture: "unchecked"}}, {"artifacts": {schema: "witness"}},
+                          {"artifacts": {"experiments/missing": "binding"}}):
+                bad = {**unit, "proof_binding": {**unit["proof_binding"], **error}}
+                with self.subTest(error=error):
+                    self.assertTrue(proof_binding_errors(bad))
+            self.assertTrue(proof_binding_errors({**unit, "reads_proof_bindings": True}))
+            unit["input_artifacts"].remove(fixture)
+            with self.assertRaisesRegex(ValueError, "undeclared proof artifact"):
+                overlay.validation_index()
+
     def test_unsupported_source_theorem_syntax_cannot_be_silently_omitted(self):
         self.assertEqual(2, len(axiom_audit.source_declarations('theorem plain : True := by trivial\nprivate theorem hidden : True := by trivial\n')))
         for source in ['theorem α : True := by trivial', '@[simp] theorem tagged : True := by trivial',
@@ -127,8 +228,8 @@ class DeploymentSelectionTests(unittest.TestCase):
 class BaselineDiagnosticTests(unittest.TestCase):
     def test_invalid_baseline_never_claims_mutation_acceptance(self):
         value = handoff.load(handoff.ARTIFACT)
-        builder = type("Builder", (), {"build": staticmethod(lambda: value)})
-        with patch.object(handoff, "load_builder", return_value=builder), patch.object(
+        import build_p6_9_proof_evidence_handoff as builder
+        with patch.object(builder, "build", return_value=value), patch.object(
             handoff, "errors", return_value=["baseline invalid"]
         ) as check:
             with self.assertRaises(SystemExit) as raised:
@@ -139,15 +240,180 @@ class BaselineDiagnosticTests(unittest.TestCase):
 
     def test_valid_baseline_exercises_all_rejections(self):
         value = handoff.load(handoff.ARTIFACT)
-        builder = type("Builder", (), {"build": staticmethod(lambda: value)})
-        with patch.object(handoff, "load_builder", return_value=builder), patch.object(
+        import build_p6_9_proof_evidence_handoff as builder
+        with patch.object(builder, "build", return_value=value), patch.object(
             handoff, "errors", side_effect=lambda item: [] if item == value else ["rejected"]
         ) as check, contextlib.redirect_stdout(io.StringIO()):
             handoff.main()
         self.assertEqual(15, check.call_count)
 
+    def test_stale_reader_digest_is_reported_once_while_contract_still_runs(self):
+        failed = subprocess.CompletedProcess([], 1, "", "contract also failed")
+        with patch.object(integration, "errors", return_value=["stale digest"]) as check, patch.object(
+            integration, "replay_validator", return_value=failed
+        ) as contract, self.assertRaises(SystemExit) as raised:
+            integration.main()
+        check.assert_called_once()
+        contract.assert_called_once_with(
+            integration.ROOT, "python3 scripts/validate_governed_world_model_contract.py",
+            timeout=510, record_rejection=True)
+        self.assertEqual(str(raised.exception).count("stale digest"), 1)
+        self.assertIn("contract also failed", str(raised.exception))
+        self.assertNotIn("mutation accepted", str(raised.exception))
+
+    def test_bad_prerequisite_skips_mutations_on_otherwise_valid_packet(self):
+        failed = subprocess.CompletedProcess([], 1, "", "contract failed")
+        with patch.object(integration, "errors", return_value=[]) as check, patch.object(
+            integration, "replay_validator", return_value=failed
+        ), self.assertRaisesRegex(SystemExit, "contract failed"):
+            integration.main()
+        check.assert_called_once()
+
+    def test_accepted_reader_mutation_does_not_hide_later_controls(self):
+        original = integration.load(integration.AUDIT)
+
+        seen = []
+
+        def record(packet):
+            seen.append(packet)
+            if packet["audit"]["chapter_sha256"] == "0" * 64:
+                return []
+            return [] if packet == seen[0] else ["rejected"]
+
+        passed = subprocess.CompletedProcess([], 0, "", "")
+        with patch.object(integration, "errors", side_effect=record), patch.object(
+            integration, "replay_validator", return_value=passed
+        ), self.assertRaises(SystemExit) as raised:
+            integration.main()
+        self.assertEqual(len(seen), 15)  # Original and 14 independent changes.
+        self.assertEqual(original, seen[0]["audit"])
+        self.assertEqual(len({id(packet) for packet in seen}), len(seen))
+        self.assertEqual(str(raised.exception).count("negative mutation accepted"), 1)
+        self.assertIn("change chapter digest", str(raised.exception))
+
+    def test_recovery_positive_control_cannot_replace_the_authored_case(self):
+        packet = operations.load(operations.FIXTURE)
+        protocol = operations.load(operations.PROTOCOL)
+        self.assertEqual(operations.errors(packet, protocol), [])
+        self.assertTrue(operations.errors(packet, protocol, completed_recovery=True))
+        packet["external_effects"][1].update(
+            consequence_class="monitorable", disposition="monitored", independently_observed=True
+        )
+        packet["acceptance"]["effect_check_fresh"] = True
+        packet["expected_routes"]["recovery"] = "accept_recovery"
+        self.assertEqual(operations.errors(packet, protocol, completed_recovery=True), [])
+        self.assertIn("authored joined-case disposition drifted", operations.errors(packet, protocol))
+        packet["acceptance"]["state_integrity_fresh"] = False
+        self.assertIn("recovery route mismatch", operations.errors(packet, protocol, completed_recovery=True))
+
 
 class HistoricalCustodyTests(unittest.TestCase):
+    def test_release_tag_cannot_be_missing_or_point_at_another_commit(self):
+        from repository_custody import verify_revision
+        from validation_runtime import capability_error
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.DEVNULL, timeout=30)
+            git("init")
+            def commit():
+                git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                    "commit", "--allow-empty", "-m", "fixture")
+                return git("rev-parse", "HEAD").decode().strip()
+            earlier = commit()
+            later = commit()
+            tag = "v2.3.0"
+            with self.assertRaises(ValueError):
+                verify_revision(earlier, tag=tag, root=root)
+            git("tag", tag, earlier)
+            reader_tag = "reader-2026-07-18"
+            git("tag", reader_tag, later)
+            with patch("repository_custody.verify_revision",
+                       side_effect=lambda sha, tag: verify_revision(sha, tag=tag, root=root)):
+                self.assertIsNone(capability_error(f"git:{tag}@{earlier}"))
+                self.assertIsNone(capability_error(f"git:{reader_tag}@{later}"))
+                self.assertIn("must resolve", capability_error(f"git:{reader_tag}@{earlier}"))
+                self.assertIn("unknown", capability_error(f"git:{reader_tag}^@{later}"))
+                self.assertIsNone(capability_error(f"git:{later}"))
+                self.assertIn("must resolve", capability_error(f"git:{tag}@{later}"))
+                self.assertIn("must resolve", capability_error("git:" + "0" * 40))
+                self.assertIn("unknown", capability_error("git:HEAD"))
+
+    def test_reader_snapshot_is_reused_only_inside_one_check(self):
+        import build_r16_b_current_reader_freshness as reader
+        import validate_r16_b_current_reader_freshness as check
+        with patch("repository_custody.subprocess.run", wraps=subprocess.run) as run:
+            files = reader.frozen_sources()
+            record = check.load(check.ARTIFACT)
+            self.assertEqual(4, run.call_count)
+            self.assertEqual(record, reader.build(files))
+            self.assertEqual([], check.failures(record, files))
+            changed = copy.deepcopy(record)
+            changed["chapter_records"][0]["source_path"] = "chapters/missing.qmd"
+            self.assertTrue(any("source missing" in error for error in check.failures(changed, files)))
+            self.assertEqual(4, run.call_count)
+        with patch("repository_custody.subprocess.run", side_effect=subprocess.TimeoutExpired("git", 30)):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                reader.frozen_sources()
+
+    def test_offline_batch_checks_identity_and_size_before_materializing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.DEVNULL, timeout=30)
+            git("init")
+            data = b"unchanged\x00\n"
+            for name in ("a file", "second"):
+                (root / name).write_bytes(data)
+            (root / "empty").touch()
+            git("add", ".")
+            git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-m", "fixture")
+            commit = git("rev-parse", "HEAD").decode().strip()
+            (root / "a file").write_bytes(b"different")
+            paths = ["a file", "empty", "second", "a file"]
+            head = head_files(paths, root=root)
+            self.assertEqual((git("rev-parse", "HEAD:a file").decode().strip(), data, False), head["a file"])
+            self.assertEqual((data, True), head["second"][1:])
+            self.assertEqual((b"", True), head["empty"][1:])
+            with patch("repository_custody.historical_files", return_value={"second": data}), \
+                 patch("repository_custody.subprocess.run", side_effect=[
+                     subprocess.CompletedProcess([], 0, commit.encode()),
+                     subprocess.CompletedProcess([], 0, b""),
+                     subprocess.CompletedProcess([], 0, b"f" * 40),
+                 ]):
+                with self.assertRaisesRegex(ValueError, "HEAD changed"):
+                    head_files(["second"], root=root)
+            with patch("repository_custody.subprocess.run", wraps=subprocess.run) as run:
+                files = historical_files(commit, paths, root=root, max_bytes=len(data))
+                self.assertEqual({"a file": data, "second": data, "empty": b""}, files)
+                self.assertIs(files["a file"], files["second"])
+                self.assertEqual(run.call_count, 2)
+                self.assertEqual(len(run.call_args.kwargs["input"].splitlines()), 2)
+                for call in run.call_args_list:
+                    self.assertEqual(call.kwargs["env"]["GIT_NO_LAZY_FETCH"], "1")
+                    self.assertEqual(call.kwargs["env"]["GIT_NO_REPLACE_OBJECTS"], "1")
+                    self.assertEqual(call.kwargs["env"]["GIT_ALLOW_PROTOCOL"], "")
+                    self.assertEqual(call.kwargs["timeout"], 30)
+            with patch("repository_custody.subprocess.run", wraps=subprocess.run) as run:
+                with self.assertRaisesRegex(ValueError, "byte limit"):
+                    historical_files(commit, paths, root=root, max_bytes=len(data)-1)
+                self.assertEqual(run.call_count, 1)
+            for name in ("missing", "../a file", "a file\nHEAD:empty", "./a file", "/outside"):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    historical_files(commit, [name], root=root)
+
+    def test_batch_refuses_truncation_wrong_types_and_substitutions(self):
+        import hashlib
+        header = hashlib.sha1(b"blob 2\0ok", usedforsecurity=False).hexdigest().encode() + b" blob 2\n"
+        for info, body in ((header, header + b"no\n"), (header, header + b"o"),
+                           (header, header + b"ok\njunk"), (header, header.replace(b"2\n", b"3\n") + b"ok!\n"),
+                           (header.replace(b"blob", b"tree"), b""), (b"", b"")):
+            with self.subTest(info=info, body=body), patch("repository_custody.subprocess.run", side_effect=[
+                    subprocess.CompletedProcess([], 0, info), subprocess.CompletedProcess([], 0, body)]):
+                with self.assertRaises(ValueError):
+                    historical_files("1" * 40, ["source"])
+
     def test_worktree_drift_does_not_rewrite_historical_identity(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -298,6 +564,15 @@ class BundleCustodyTests(unittest.TestCase):
         }))
         (self.site / "index.html").write_text("first complete page")
         self.output = self.root / "bundle"
+        # The transaction fixture has just two public inputs. Exercise full
+        # manuscript selection separately in test_public_selection.py.
+        def fixture_inputs(site, rows):
+            self.assertEqual(site, self.site)
+            self.assertEqual({row["path"] for row in rows}, {"index.html", str(bundle.STATUS_PATH)})
+
+        selection = patch.object(bundle, "check_public_inputs", fixture_inputs)
+        selection.start()
+        self.addCleanup(selection.stop)
         self.original = bundle.build_bundle(self.site, self.output, allow_local=False)
 
     def assert_original_survives(self):
@@ -336,7 +611,46 @@ class BundleCustodyTests(unittest.TestCase):
         self.assertEqual("keep", (unowned / "keep.txt").read_text())
         self.assert_original_survives()
 
+    def test_unchanged_bundle_checks_public_inputs_without_staging(self):
+        before = [(p, p.stat().st_ino, p.stat().st_mtime_ns) for p in self.output.rglob("*")]
+        with patch.object(bundle, "stage_directory", side_effect=AssertionError), \
+                patch.object(bundle, "check_public_inputs", wraps=bundle.check_public_inputs) as verify:
+            self.assertEqual(self.original, bundle.build_bundle(self.site, self.output, allow_local=False))
+        verify.assert_called_once()
+        self.assertTrue(all((p.stat().st_ino, p.stat().st_mtime_ns) == (inode, stamp)
+                            for p, inode, stamp in before))
+
+    def test_staging_limits_include_retained_material_without_deleting_it(self):
+        (self.site / "index.html").write_text("next page")
+        held = self.root / ".bundle-stage-previous"
+        held.mkdir()
+        note = held / "kept"
+        note.write_bytes(b"x" * 8192)
+        with patch.object(bundle, "STAGE_LIMIT", 70 * 1024), patch.object(bundle.shutil, "copytree") as copy:
+            with self.assertRaisesRegex(ValueError, "retained"):
+                bundle.build_bundle(self.site, self.output, allow_local=False)
+            copy.assert_not_called()
+        self.assertEqual(note.read_bytes(), b"x" * 8192)
+        with patch.object(bundle.shutil, "disk_usage") as space:
+            space.return_value.free = bundle.FREE_RESERVE
+            with self.assertRaisesRegex(ValueError, "free"):
+                bundle.build_bundle(self.site, self.output, allow_local=False)
+        for n in range(7):
+            (self.root / f".bundle-stage-{n}").mkdir()
+        with self.assertRaisesRegex(ValueError, "inspect retained"):
+            bundle.build_bundle(self.site, self.output, allow_local=False)
+        self.assert_original_survives()
+
+    def test_failed_initial_journal_write_removes_the_empty_stage(self):
+        (self.site / "index.html").write_text("next page")
+        with patch.object(bundle, "sync_directory", side_effect=OSError("journal fault")):
+            with self.assertRaisesRegex(OSError, "journal fault"):
+                bundle.build_bundle(self.site, self.output, allow_local=False)
+        self.assertFalse(list(self.root.glob(".bundle-stage-*")))
+        self.assert_original_survives()
+
     def test_copy_failure_and_changed_source_preserve_previous(self):
+        (self.site / "index.html").write_text("next page")
         with patch.object(bundle.shutil, "copytree", side_effect=OSError("interrupted copy")):
             with self.assertRaises(OSError):
                 bundle.build_bundle(self.site, self.output, allow_local=False)
@@ -351,6 +665,7 @@ class BundleCustodyTests(unittest.TestCase):
         self.assert_original_survives()
 
     def test_late_symlink_is_not_dereferenced(self):
+        (self.site / "index.html").write_text("next page")
         outside = self.root / "private.txt"
         outside.write_text("secret")
         real_copy = shutil.copytree
@@ -466,6 +781,9 @@ def interrupted(left, right):
     exchange(left, right)
     os._exit(91)
 b.exchange_directories = interrupted
+def fixture_inputs(site, rows):
+    assert {row["path"] for row in rows} == {"index.html", str(b.STATUS_PATH)}
+b.check_public_inputs = fixture_inputs
 b.build_bundle(Path(sys.argv[2]), Path(sys.argv[3]), allow_local=False)
 '''
         scripts = str(Path(bundle.__file__).parent)
@@ -482,6 +800,125 @@ b.build_bundle(Path(sys.argv[2]), Path(sys.argv[3]), allow_local=False)
                     self.assert_original_survives()
                 else:
                     self.assertEqual("new page", (self.output / "site/index.html").read_text())
+
+
+class OptionalCaptureTests(unittest.TestCase):
+    def setUp(self):
+        import review_capture
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.tools = review_capture
+
+    def run_tool(self, code, **options):
+        return self.tools.capture(self.root, [sys.executable, "-B", "-c", code], **options)
+
+    def test_bounded_capture_keeps_only_failure_evidence(self):
+        result = self.run_tool('import sys; print("first"); print("second", file=sys.stderr)')
+        self.assertEqual((result.stdout.strip(), result.stderr.strip()), ("first", "second"))
+        self.assertEqual(list((self.root / "build").iterdir()), [])
+        with patch.object(self.tools, "MAX_LOG", 128), self.assertRaisesRegex(RuntimeError, "incomplete_output"):
+            self.run_tool('import sys; print("A"*1024); print("B"*1024, file=sys.stderr)')
+        receipt, = (self.root / "build").glob("review-tool-*/failure.json")
+        prior = receipt.read_bytes()
+        self.assertEqual(json.loads(prior)["retained_log_bytes"], 128)
+        self.assertEqual(sum(path.stat().st_size for path in receipt.parent.glob("*.log")), 128)
+        with patch.object(self.tools, "MAX_RETAINED", 100), self.assertRaisesRegex(ValueError, "diagnostics"):
+            self.run_tool("raise AssertionError")
+        self.assertEqual(receipt.read_bytes(), prior)
+
+    def test_timeout_stops_delayed_child_and_reclaims_workspace(self):
+        import time
+
+        marker = self.root / "would-have-been-written"
+        payload = f"import time,pathlib; time.sleep(1.4); pathlib.Path({str(marker)!r}).touch()"
+        script = ("import subprocess,sys,time; "
+                  f"subprocess.Popen([sys.executable,'-B','-c',{payload!r}]); "
+                  "print('started',flush=True); time.sleep(20)")
+        with self.assertRaisesRegex(RuntimeError, "timed_out"):
+            with self.tools.review_workspace(self.root) as work:
+                (work / "scratch").write_text("disposable")
+                self.run_tool(script, timeout=0.8, work=work)
+        self.assertFalse(work.exists())
+        receipt, = (self.root / "build").glob("review-tool-*/failure.json")
+        self.assertEqual(json.loads(receipt.read_bytes())["reason"], "timed_out")
+        self.assertIn("started", (receipt.parent / "stdout.log").read_text())
+        time.sleep(1.5)
+        self.assertFalse(marker.exists())
+
+    def test_viewer_leaves_existing_files_and_refuses_external_paths(self):
+        import validate_curated_reader_pdf_viewer_review as viewer
+        root = self.root
+        shots = root / "build/prior"
+        shots.mkdir(parents=True)
+        prior = shots / "keep.txt"
+        prior.write_text("important")
+        pdf = root / "source"
+        pdf.write_text("fixture")
+        self.enterContext(patch.multiple(viewer, ROOT=root, SCREENSHOT_DIR=shots, PDF=pdf))
+        with patch.object(viewer, "capture") as tool, contextlib.redirect_stdout(io.StringIO()), \
+             self.assertRaises(SystemExit):
+            viewer.install_review({})
+        tool.assert_not_called()
+        self.assertEqual(prior.read_text(), "important")
+        returned = subprocess.CompletedProcess([], 0, json.dumps({"screenshots": [str(prior), str(prior)]}), "")
+        with self.tools.review_workspace(root) as work, patch.object(viewer, "capture", return_value=returned), \
+             patch.object(viewer, "screenshot_metrics", side_effect=AssertionError), \
+             contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            viewer.run_browser_capture(work)
+        self.assertFalse(work.exists())
+        self.assertEqual(prior.read_text(), "important")
+
+    def test_viewer_manifest_failure_restores_local_report_and_removes_only_staged_copy(self):
+        import validate_curated_reader_pdf_viewer_review as viewer
+        manifest = self.root / "manifest.json"
+        report = self.root / "build/report.json"
+        shots = self.root / "build/screenshots"
+        source = self.root / "source.txt"
+        report.parent.mkdir()
+        report.write_text("previous report")
+        source.write_text("fixture")
+        manifest.write_text("{}")
+        self.enterContext(patch.multiple(viewer, ROOT=self.root, MANIFEST=manifest, REPORT=report,
+                                         PDF=source, SCREENSHOT_DIR=shots))
+
+        def fixture(work):
+            (work / "screenshots").mkdir()
+            (work / "screenshots/record.txt").write_text("test only")
+            return {"fixture": True}
+
+        self.enterContext(patch.object(viewer, "run_browser_capture", fixture))
+        self.enterContext(patch.object(viewer, "validate_observed", return_value=[]))
+        swap = bundle.exchange_directories
+
+        def fail_last(src, dest):
+            if dest == manifest:
+                self.assertTrue((shots / "record.txt").exists())
+                self.assertNotEqual(report.read_text(), "previous report")
+                raise OSError("late failure")
+            swap(src, dest)
+
+        with patch.object(bundle, "exchange_directories", fail_last), self.assertRaisesRegex(OSError, "late failure"):
+            viewer.install_review({})
+        self.assertEqual(report.read_text(), "previous report")
+        self.assertEqual(manifest.read_text(), "{}")
+        self.assertFalse(shots.exists())
+        self.assertEqual(list(report.parent.iterdir()), [report])
+        self.assertEqual(viewer.install_review({}), {"fixture": True})
+        self.assertEqual(json.loads(manifest.read_text())["pdf_viewer_review"], {"fixture": True})
+        self.assertEqual((shots / "record.txt").read_text(), "test only")
+
+    def test_saved_attestation_cannot_be_replaced_by_a_new_capture(self):
+        import validate_artifact_github_pages_ci_attestation as attestation
+        original = attestation.load_json(attestation.RESULT)
+        destination = self.root / "receipt.json"
+        destination.write_text("original capture")
+        with patch.multiple(attestation, ROOT=self.root, RESULT=destination), \
+             patch.object(attestation, "gh_run", return_value={}), \
+             patch.object(attestation, "build_result", return_value=original), \
+             patch.object(attestation, "validate_surfaces", return_value=[]), \
+             patch.object(sys, "argv", ["check", "--write-result", "--run-id", str(original["run_id"])]), \
+             self.assertRaisesRegex(ValueError, "refusing to replace"):
+            attestation.main()
+        self.assertEqual(destination.read_text(), "original capture")
 
 
 if __name__ == "__main__":

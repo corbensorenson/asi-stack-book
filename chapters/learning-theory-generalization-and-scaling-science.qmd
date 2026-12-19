@@ -4,7 +4,7 @@ chapter_id: "learning-theory-generalization-and-scaling-science"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "simulation_scaling"
   - "ext_scaling_laws_neural_language_models_2020"
@@ -31,6 +31,10 @@ open_evidence_gaps:
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
 
+**Which forecast would you keep?** Suppose the last score was 70. Two fitted curves predict 74 and 78 for the next, larger run. Enter all three predictions before opening the result, as in the [forecast exercise](#worked-scaling-forecast-two-models-enter-the-holdout-stays-closed). Use absolute error, the distance from the observed score, and favor the simpler method on a tie.
+
+Now reveal a score of 72. Repeating 70 misses by two. The curves miss by two and six. Keep the last observation under this rule.
+
 ## Chapter status
 
 | Field | Value |
@@ -53,13 +57,11 @@ This chapter owns the assumptions and predictive burden behind generalization, t
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The curve-fitting baseline reports only the winning family after seeing the holdout. The governed forecast freezes both alternatives and preserves all attempts before results open.
+**Concrete lens.** Try a result of 75 instead and work out which forecast the same rule picks.
 
-Learning theory is most useful when it states exactly what must be true for a prediction to travel. Modern systems may fit training data, interpolate, grok late, improve smoothly in loss while jumping on thresholded metrics, or break an old scaling curve after an architecture change. Every theorem, empirical regularity, and forecast has a domain whose assumptions must remain attached.
+At 75 the errors for the three predictions become five, one and three. A small change in the result reverses the choice. These invented scores illustrate why the rule and predictions belong on the record before inspecting a new scale.
 
-Optimization success, in-distribution generalization, distribution shift, transfer, robustness, calibration, emergence, and extrapolation are different claims. A learning packet records the model family, data-generating assumptions, sampling and dependence structure, objective, compute regime, measured variables, uncertainty, observed range, extrapolation target, and known violations. Scaling laws remain useful conditional models rather than universal promises about intelligence or safety.
-
-The lifecycle runs from regime definition through experimental design, curve fitting or derivation, held-out prediction, intervention, architecture change, and prospective validation. Benchmark contamination, multiple-comparison selection, threshold artifacts, changing data quality, hidden compute, survivor bias, and distant extrapolation remain visible. Theory should narrow expectations and identify the next experiment, while transfer beyond the measured regime remains a hypothesis until prospective evidence earns a broader claim.
+In the separate study design, keep attempts 11, 12 and 13 visible even when one fails to finish. A failure can change the chance of obtaining any score at all. Report the completion fraction alongside the errors on runs that yielded a measurement, and explain how the comparison treats a missing result.
 :::
 
 ## Problem
@@ -85,7 +87,10 @@ PAC bounds, capacity measures, stability, compression, information theory, scali
 Benchmark Ratchets, Resource Economics, optimizer studies, and ordinary statistical review are the strongest alternative composition. It wins if it can preserve quantifiers, data support, hypothesis class, algorithm and optimization bias, metric transformations, breakpoint alternatives, held-out forecasts, and transfer boundaries without this owner.
 
 ```{mermaid}
+%%| fig-cap: "Proposed forecast test. A curve can fit every small run and miss the next size. Keep that miss visible if you refit the curve."
 flowchart LR
+  accTitle: What could overturn a scaling forecast
+  accDescr: State the population, assumptions and metric, then use the proposed model to predict results before opening new sizes or tasks. Compare calibration and competing explanations. Record misses and narrow the scope when necessary. A new setting can reopen even a successful forecast.
   Q["Claim and exposed quantifiers"] --> A["Population, sample, hypothesis, algorithm, and metric assumptions"]
   A --> M["Bound, fit, MDL lens, or emergence hypothesis"]
   M --> F["Prospective forecast over scale or distribution"]
@@ -126,6 +131,68 @@ cannot estimate coverage throughout the extrapolation range.
 
 ## Mechanism
 
+Use [the three fitted rivals](routing-heads-and-specialist-cores.qmd#rivals-on-projects) as a control for project leakage. Compare them before selecting a neural challenger.
+
+### Can eight projects settle the release? {#independent-projects}
+
+Suppose the [revised search](virtual-context-abi.qmd#corrected-citation) clears five more supported replies
+per hundred by closing time. Ten copies of every test row would make a
+plot look much smoother. Predict what happens to the uncertainty about a
+**new project**.
+
+Freeze the same deadline, corpus cutoff and review budget for both
+systems. Score one for a supported release in time, zero for a late,
+unsupported or held answer. Separately veto any increase in unacceptable
+releases. Random rows test more requests from familiar projects. Hold
+whole projects out to test transfer. Then evaluate a later window using
+only notices available at each request time. A future correction in the
+index leaks the outcome even if no query repeats.
+
+**Plan before sampling.** Suppose a five percentage point difference
+justifies the work and an independent pilot suggests a standard deviation
+of 0.15 across paired project differences. For one two-sided 5% test
+against zero and approximately 80% power at 0.05, a normal planning
+estimate is $n=\lceil((1.96+0.84)0.15/0.05)^2\rceil=71$ independent
+projects. This detects a change of that size against zero. To assert
+a gain exceeding five points, require the lower confidence bound to clear
+five and power the study for an alternative above that margin.
+
+Fix 71 projects and one final analysis. Keep a separate safety stop.
+If any of three confirmatory variants can win, budget at most $0.05/3$
+per two-sided test by Bonferroni and recalculate sample size. Looking every
+week and stopping on the first attractive comparison breaks this plan.
+
+**An intentionally incomplete pilot.** Give each of eight projects ten
+queries. The changes in success counts are $2,1,0,-1,2,-2,1,1$. Their
+mean change in rate is 0.05, sample deviation $\sqrt{0.02}$ and
+standard error $\sqrt{0.02/8}=0.05$. A descriptive paired Student
+interval with seven degrees of freedom spans approximately
+$0.05\pm2.365(0.05)$, or −6.8 to 16.8 points. With only eight projects
+its shape assumptions matter. Under independent symmetric signs at the
+null, flipping each project’s sign gives 120 of 256 assignments at least
+as extreme in absolute sum. Neither calculation settles release.
+
+**Exercise.** Copy every project row ten times. What goes on the report?
+
+<details><summary>Recover the denominator</summary>
+
+The naive standard error falls to 0.0149. Average copies within project
+first and recover eight differences and 0.05. If projects share an owner
+who sets policy, ask whether even eight overcounts independent decisions.
+
+</details>
+
+**Research question.** Does the direction survive a prospective split by
+owner and time? Compare [Dror and colleagues](https://aclanthology.org/P18-1128/)
+on selecting tests for NLP. The design still has to justify the unit of
+independence. Reuse [the training protocol](../training/experimental-training-science.qmd)
+and [the inference comparison](../inference/experimental-inference.qmd) to
+separate tuning from a locked evaluation.
+
+[Download the Python lab](../experiments/decision_lab/investigations.py) and run
+`python3 investigations.py 2` with Python 3.10 or later. These inputs
+are invented. [Check your answers](../experiments/decision_lab/check.py) offline.
+
 **Mechanism.** Maintain an assumption and identifiability ledger that names the inductive biases introduced by data, architecture, optimizer, parameterization, augmentation, objective, tools, and evaluation. Compare alternative explanations that agree on observed data but diverge under shift. **Failure mode.** “No free lunch” can become empty skepticism, while one observed preference can be mistaken for robust transfer. **Non-claim.** Naming bias does not identify its causal contribution. **Source grounding.** The no-free-lunch note frames explicit assumptions and limits, not a solved theory.
 
 **Contract.** State the population, sampling process, shift model, hypothesis family, learning algorithm, optimization path, inductive bias, metric, and consumer before making a generalization claim.
@@ -140,16 +207,24 @@ cannot estimate coverage throughout the extrapolation range.
 
 ### Sample complexity: expose the quantifiers before quoting the bound
 
-**Mechanism.** Use compression, MDL, information bottlenecks, stability, margins, and capacity as separate explanatory lenses, each with its coding scheme, target variable, residual burden, and downstream verification cost. **Failure mode.** Complexity can be moved into prompts, tools, human labor, or an evaluator, and the chosen relevance variable can omit safety-critical information. **Non-claim.** Short descriptions or compressed representations are not understanding, truth, or generalization certificates. **Source grounding.** MDL and information-bottleneck sources provide bounded vocabulary; no local scorer or objective has been validated.
+Can a classifier make only one mistake in a thousand and still
+violate the error rule? It depends on which mistake it made.
 
-In a probably-approximately-correct framing, a learning statement has the
-shape “with probability at least \(1-\delta\), the learned hypothesis has error
-at most \(\epsilon\)” under a stated sampling process, target or comparator
-class, hypothesis family, loss, and computational model. Sample complexity
-describes how the required number of examples scales with those choices.
-Valiant's foundational contribution is not a magical formula for modern
-networks; it is a discipline for making learnability conditional and
-resource-aware.
+[Valiant’s 1984 definition](https://courses.grainger.illinois.edu/ece544na/fa2014/valiant84.pdf#page=3)
+uses a distribution over positive examples. Set $h=20$. With probability
+at least 95% over learning, the returned rule must accept no negative
+example anywhere and miss at most 5% of the positive probability mass.
+One false positive disproves the first property of that rule. It would
+take more evidence to dispute the guarantee over repeated training runs.
+The definition also requires polynomial running time under the specified
+learning protocol.
+
+A common modern formulation separates two choices. With probability
+at least $1-\delta$ over training, the learned rule has error at most
+$\epsilon$ on the stated distribution. If that error counts both kinds
+of mistakes, a false positive can be compatible with the bound.
+State the loss, target class, sampling process and confidence before
+quoting the required sample size.
 
 For a foundation model, the practical contract must additionally identify
 pretraining and evaluation populations, dependence and duplication, token and
@@ -171,55 +246,47 @@ hypothesis assumptions.
 
 ### Interpolation and double descent: capacity is not a monotone risk dial
 
-**Mechanism.** Sweep effective complexity, sample size, and training duration densely enough to locate interpolation and non-monotone regions, retaining all failed runs and matched train/test curves. **Failure mode.** Sparse endpoints, nominal parameter counts, or censored failures can manufacture a smooth monotone story. **Non-claim.** Observing double descent in one configuration does not make it universal or causal. **Source grounding.** Deep Double Descent supplies configuration-bound empirical pressure; this chapter has not reproduced it.
+Try to predict test error at an intermediate width using only the
+two endpoints. You could miss a peak where the network starts fitting
+even the errors in its training labels.
 
-Classical bias-variance intuition often predicts a U-shaped test-error curve as
-capacity grows. Modern overparameterized systems can interpolate training data
-and sometimes improve beyond the interpolation threshold. Nakkiran et al.
-report model-wise, sample-wise, and epoch-wise double-descent behavior in their
-studied settings and use effective model complexity to connect the regimes.
+[Nakkiran and colleagues, Figure 1](https://arxiv.org/pdf/1912.02292v1#page=1)
+vary the width of ResNet18 on CIFAR-10 with 15% label noise. Test
+error rises and falls again. Compare the different training durations
+in the right panel. The [experimental details](https://arxiv.org/pdf/1912.02292v1#page=15)
+report five random initializations. Those runs vary the starting
+weights within a particular training setup.
 
-The result does not mean “bigger is always better,” “more data can generally
-hurt,” or “overfitting is solved.” It means that model size, optimization time,
-data amount, label noise, regularization, and the learned solution interact.
-Scaling experiments should therefore sweep across the suspected interpolation
-region, retain failed runs, and report training error, test error, calibration,
-subgroup behavior, and robustness together.
-
-**Mechanism.** Locate interpolation and optimization transitions empirically,
-then compare monotone, U-shaped, double-descent, and breakpoint models on
-held-out scale points.
-
-**Failure mode.** Sparse scale points skip the peak and produce a confident but
-wrong monotone forecast.
-
-**Explicit non-claim.** Observed double descent in one architecture, dataset,
-noise regime, or metric does not transfer automatically to another.
+To check for a peak in your setting, use pilot runs to locate the
+width where training error approaches zero. Predict test error on
+both sides before opening the reserved results. Keep failed runs and
+the number of updates. Compare the peak with a simple rising or falling
+curve at those reserved widths. If the location moves when training lasts
+longer, a forecast based on width alone has missed an important input.
 
 ### MDL and Kolmogorov-style simplicity: an explanatory lens, not an oracle
 
-**Mechanism.** Register prospective scaling forecasts with exact model, data, optimizer, metric, hardware accounting, fit range, candidate curve families, uncertainty, breakpoints, held-out scales, and scoring rules. **Failure mode.** Retrospective fitting and excluded failed runs can make nearly any curve appear predictive. **Non-claim.** A loss forecast does not automatically predict capability, risk, cost, or safety. **Source grounding.** Neural scaling laws supply source-reported power-law behavior within their regime; the registry is an untested governance design.
+A colleague reports an encoding of 80 bits for a sample. Your
+fixed code takes 96. Before switching, ask how the receiver learns
+which model to use. If the model choice costs 24 bits, the first
+message takes 104. If the choice stays fixed for two such samples,
+the total is 184 against 192. These invented lengths assume the
+receiver already knows the codebook and the framing.
 
-Minimum Description Length trades the cost of describing a model against the
-cost of describing residual data under that model. Kolmogorov complexity
-supplies an idealized notion of shortest description but is not generally
-computable. Practical codecs, priors, parameterizations, and training
-procedures therefore define which “simplicity” is actually measured.
+[Grünwald’s two-part comparison](https://arxiv.org/pdf/math/0406077v1#page=42)
+charges for the model and then the data given that model. A mixture
+can do better without naming a single winner. Compare codes under the
+same sharing rules before drawing conclusions about simplicity.
+[Kolmogorov complexity](https://arxiv.org/pdf/math/0406077v1#page=8) instead asks about a shortest program under a
+chosen universal machine. In general we cannot compute that minimum.
 
-The lens is valuable because it forces a model to pay for complexity and
-unexplained residuals. It can also mislead. Two functionally equivalent
-networks may have different byte encodings; a small description can encode a
-harmful shortcut; compression may reflect regularity in the benchmark rather
-than causal structure.
-
-**Mechanism.** Name the coding scheme, model class, data order, residual model,
-side information, and decoder. Compare predictive performance and description
-length on held-out data instead of using parameter count as a proxy.
-
-**Failure mode.** “Shorter” becomes “truer,” “understands,” or “safer.”
-
-**Explicit non-claim.** Compression is evidence about a representation under a
-code, not proof of semantic understanding or generalization.
+What if the receiver needs to make a decision? In [the information
+bottleneck objective, Equation 15](https://arxiv.org/pdf/physics/0004057v1#page=9),
+the target determines which information is worth preserving. A summary
+that keeps the day of a delivery may answer every billing question
+in a sample. To test it for a noon deadline, present two deliveries
+on the same day, one before noon and one after. The summary forces
+the same answer for both.
 
 Bennett (`ext_weakness_generalization_2023`) sharpens this boundary by
 separating description length from
@@ -274,15 +341,22 @@ program-synthesis interventions. It offers no measured learning curve or
 scaling law. Its contribution here is to expose the quantifiers that a future
 transfer claim must carry.
 
+A student can outperform a weak teacher and still lose to its own
+starting point. In [Figure 15 of Burns and colleagues](https://arxiv.org/pdf/2312.09390v1#page=32),
+some chess students trained from much weaker supervisors fell below
+the untuned model of the same size. Pretraining included chess games.
+The test asked for the first move of a puzzle. [Try the comparison](scalable-oversight-and-adversarial-ai-control.qmd#why-existing-approaches-are-insufficient)
+before attributing a gain to the transfer of knowledge.
+
 ### Scaling laws: forecast registries instead of retrospective straight lines
 
-**Mechanism.** Test apparent emergence with continuous and probabilistic metrics, denser checkpoints, uncertainty intervals, prompt and sampling variants, contamination controls, and prospective breakpoint predictions. **Failure mode.** Exact-match thresholds, floors, small samples, and retrospective task choice can create cliffs or hide consequential crossings. **Non-claim.** Showing a metric artifact in one task does not refute every phase transition. **Source grounding.** Emergent Abilities and the Mirage critique provide competing source-bounded interpretations, not a settled general law.
-
-Kaplan et al. report power-law relations between cross-entropy loss, model
-size, data, and compute for the studied model family and regime. Such fits can
-support resource planning when their domains, uncertainty, and held-out
-predictions are preserved. They do not automatically predict downstream
-capability, new architectures, post-training, tool use, or safety.
+[Kaplan and colleagues, Figure 1](https://arxiv.org/pdf/2001.08361v1#page=3)
+relate language-model loss to model size, dataset size and compute.
+The relation for each factor assumes the others leave room for
+improvement. If the data stop growing, what would justify extending
+a curve fitted where they were plentiful? Hold back the next scale.
+Compare the fitted prediction with the last measured loss. Score the
+actual downstream decision separately.
 
 A serious scaling record freezes candidate functional forms, compute
 accounting, run-selection rules, data quality, architecture, optimizer, metric,
@@ -290,11 +364,25 @@ and forecast horizon before the held-out scales are observed. It retains failed
 and undertrained runs. Breakpoint, saturation, mixture, and regime-change
 alternatives compete with one power law.
 
-**Failure mode.** a visually clean retrospective fit inherits a narrow error
-bar while failed runs and hyperparameter changes disappear.
+**Can you recover the example from its own formula?** The first draft of
+[Simulation Scaling](../papers/simulation_scaling.html#derivation-of-the-simulation-scaling-law) proposes demand equal to scope times relative
+speed divided by an efficiency factor. [Its third example](../papers/simulation_scaling.html#numerical-examples) sets scope
+to one and speed near one, maximizes efficiency and reports demand exactly
+one. What extra assumption would make the equality follow?
 
-**Explicit non-claim.** predictable loss scaling is not predictable deployment
-behavior.
+For demand to equal one at full scope, speed must equal efficiency.
+At exactly unit speed an efficiency of two gives one half. At a speed of 1.01 it gives 0.505.
+Calling the formula a [first approximation](../papers/simulation_scaling.html#discussion-and-limitations) leaves the exact equality
+unjustified. In the same manuscript, Tab 6, section 4.4 asks readers to specify a baseline.
+
+Now suppose we choose the efficiency factor *after* observing demand.
+For any positive observed value we can set efficiency to scope times
+speed divided by that value. Whenever this fitted factor is in the
+allowed range, the formula recovers the observation exactly. It has
+made no forecast. Fix that factor independently and predict the next
+case before looking. In the same way, a smooth retrospective fit to
+training runs can hide failed runs and changes in hyperparameters.
+Even a good loss forecast leaves deployment behavior open.
 
 ### Platonic representations: conditions before convergence
 
@@ -375,29 +463,41 @@ inheriting authority by vocabulary.
 
 ### Emergence: distinguish a system transition from a measurement threshold
 
-**Mechanism.** Challenge transfer under natural and targeted distribution shift, new task structure, weak supervision, architecture replacement, optimizer change, data contamination, and resource constraints, with source-domain and target-domain denominators kept separate. **Failure mode.** Shared pretraining, leaked labels, easy target metrics, or one model family can simulate transfer. **Non-claim.** Weak-to-strong improvement does not establish honest elicitation, alignment, or superhuman oversight. **Source grounding.** The weak-to-strong paper is a bounded proof of concept; the broader transfer contract remains untested.
+Four questions each have two answers. Imagine that the first model
+assigns 47% probability to the correct option on each question.
+The next three assign 49%, 51% and 53% respectively. Pick the more
+probable option each time. Which model will look as though it learned
+the entire task at once?
 
-Wei et al. organize abilities reported as absent in smaller language models and
-present in larger ones. Schaeffer et al. provide a direct competing
-explanation: discontinuous metrics and limited test samples can turn smooth
-changes in underlying performance into sharp-looking thresholds.
+| Probability of the correct option | Correct choices out of four | Mean squared error for the probability of option 1 |
+|---:|---:|---:|
+| 0.47 | 0 | 0.2809 |
+| 0.49 | 0 | 0.2601 |
+| 0.51 | 4 | 0.2401 |
+| 0.53 | 4 | 0.2209 |
 
-Both sources belong in the same subsection because the scientific question is
-not settled by naming “emergence.” A claim should be tested under continuous
-and probabilistic metrics, larger samples, repeated seeds, prompt and scoring
-variants, calibrated uncertainty, and a prospectively stated breakpoint. Then
-ask whether an internal or behavioral mechanism changed, whether only the
-decision threshold changed, or whether the available data cannot distinguish
-them.
+For a correct-option probability $p$, the squared error here is
+$(1-p)^2$ whichever option is correct. A rise of two percentage
+points flips all four decisions between the middle models. Compare
+a second series of 10%, 10%, 90% and 90%. The same choices now hide
+a large jump in confidence. These are invented examples with identical
+margins across questions. Save the probabilities to tell them apart.
 
-**Mechanism.** preregister a smooth model, thresholded-observation model, and
-genuine-breakpoint model; score all three on held-out scales and tasks.
+[Wei and colleagues, Appendix A.1.1](https://arxiv.org/pdf/2206.07682v2#page=19)
+saw early improvements in loss on selected generative tasks and a
+later bend near the change in task score. [Schaeffer and colleagues](https://proceedings.neurips.cc/paper_files/paper/2023/file/adc98a266f45005c403b8311ca7e8bd7-Paper-Conference.pdf#page=7)
+found that scoring the probabilities removed an apparent jump on
+selected multiple-choice tasks with LaMDA. Both papers draw on
+BIG-Bench. The [efficiency chapter](the-efficient-asi-hypothesis.qmd#scaling-laws-emergence-and-capability-forecasting)
+uses the same two papers to ask when to collect more answers.
 
-**Failure mode.** exact-match accuracy jumps because a smoothly improving token
-distribution finally crosses an argmax boundary.
-
-**Explicit non-claim.** metric artifacts do not prove that every capability is
-smooth; an apparent breakpoint does not prove a new internal algorithm.
+Rescore the saved predictions first. A real change in the user’s
+outcome can matter even if the probabilities vary smoothly. To argue
+for a change of mechanism, predict both measures at unseen scales
+and test a proposed cause. Compare a smooth trend passed through the
+decision rule with a model that allows a break. A jump in both
+measures still leaves open
+whether the training data, prompts or internal computation changed.
 
 ### Diagnose the failure before increasing the model {#model-failure-diagnosis}
 
@@ -555,39 +655,62 @@ Two information-loss constructions show why equal retrospective-fit signals cann
 | `ext_platonic_representation_hypothesis_2024` | [Huh et al. (2024), The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987v5) | Representation-geometry convergence hypothesis, empirical alignment measures and the bijective-observation limitation. Alignment is not physical truth, causal identification or validation of Sorenson's distinct Platonic World Model proposal. |
 | `ext_platonic_representation_jepa_2026` | [Balestriero and LeCun (2026), Platonic representations with JEPAs](https://arxiv.org/abs/2610.39302v1) | Conditional shared-positive-kernel theorem and source-reported good-view text-JEPA alignment experiments; separates population theorem, training recipe and measured task. Identity predictor, injective renderings and population/uniqueness assumptions limit the theorem; no learned action-conditioned predictor, general task superiority, local reproduction or architecture-core promotion is established. |
 | `simulation_scaling` | Simulation Scaling Law | Corben-authored conceptual lineage for resource-constrained scope, clock speed, and fidelity. It motivates explicit scale and fidelity denominators, but it does not provide a validated neural scaling law, learning-theory bound, prospective forecast, emergence result, or transfer guarantee. |
-| `ext_scaling_laws_neural_language_models_2020` | Scaling Laws for Neural Language Models | Empirical study reporting power-law relationships between cross-entropy loss, model size, data, and compute in its model family. These fitted relations are source-reported, metric- and regime-bound, and do not automatically forecast downstream capabilities, safety, or other architectures. |
-| `ext_mdl_tutorial_2004` | A tutorial introduction to the minimum description length principle | External description-length source for model/data tradeoffs, compression as inductive discipline, and residual/error-accounting vocabulary. |
+| `ext_scaling_laws_neural_language_models_2020` | [Scaling Laws for Neural Language Models](../appendices/H_external_sources.qmd#reading-ext_scaling_laws_neural_language_models_2020) | A change in the limiting resource can invalidate a one-variable forecast. The dependent variable is language-model loss. The fit does not locate the scale at which a particular answer becomes reliable. |
+| `ext_mdl_tutorial_2004` | [A tutorial introduction to the minimum description length principle](../appendices/H_external_sources.qmd#reading-ext_mdl_tutorial_2004) | A comparison using one chosen code depends on how the receiver recovers the model choice. This is one coding construction. It neither defines every MDL method nor establishes that the winning model will predict a shifted sample. |
 | `ext_weakness_generalization_2023` | The Optimal Choice of Hypothesis Is the Weakest, Not the Shortest | Conditional formal comparator that distinguishes extension-based weakness from description length under a finite language and uniform task distribution; its toy arithmetic trials and speculative neural-network discussion do not establish broad neural generalization. |
-| `ext_weak_to_strong_generalization_2023` | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision | Primary weak-to-strong-supervision comparator for a capability-gap envelope, held-out outcome audit, ceiling comparison, and explicit disanalogies between current weak-model studies and superhuman oversight; it does not establish local supervision quality, reliable elicitation, alignment, safety, or an ASI Stack result. |
-| `ext_information_bottleneck_2000` | The information bottleneck method | External representation-compression source for relevance-preserving compression, bottleneck variables, mutual-information tradeoffs, and compression/utility separation. |
-| `ext_valiant_theory_learnable_1984` | A Theory of the Learnable | Foundational source for making learnability conditional on accuracy, confidence, resource, sampling, and concept-class assumptions; not a foundation-model guarantee. |
-| `ext_deep_double_descent_2020` | Deep Double Descent | Configuration-bound evidence that generalization can be non-monotone across model, sample, and training-time regimes; not a universal larger-is-better or larger-is-worse law. |
-| `ext_emergent_abilities_llms_2022` | Emergent Abilities of Large Language Models | Frames reported sharp task changes under scaling as a forecast and measurement problem; not proof of a mechanistic phase transition. |
-| `ext_emergent_abilities_mirage_2023` | Are Emergent Abilities of Large Language Models a Mirage? | Supplies the competing metric-artifact explanation and continuous-measurement requirement; does not prove that all emergence is illusory. |
+| `ext_weak_to_strong_generalization_2023` | [Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision](../appendices/H_external_sources.qmd#reading-ext_weak_to_strong_generalization_2023) | An apparent gain over the supervisor can conceal a loss relative to the existing student. The chess evaluation scores the first move of a puzzle. It cannot establish broader transfer to unfamiliar games or to human oversight. |
+| `ext_information_bottleneck_2000` | [The information bottleneck method](../appendices/H_external_sources.qmd#reading-ext_information_bottleneck_2000) | Two users who care about different targets can need different summaries of the same data. Relevance depends on the joint distribution and chosen target. The objective gives no automatic guarantee for an omitted field. |
+| `ext_valiant_theory_learnable_1984` | [A Theory of the Learnable](../appendices/H_external_sources.qmd#reading-ext_valiant_theory_learnable_1984) | The probability over learning runs and the allowable mass of missed examples refer to different quantities. This definition uses one-sided error and a specified protocol. An average error on a mixed test set cannot certify it. |
+| `ext_deep_double_descent_2020` | [Deep Double Descent](../appendices/H_external_sources.qmd#reading-ext_deep_double_descent_2020) | Sparse measurements of width can miss an intermediate peak in test error. A width comparison in this noise and training regime cannot predict the curve for a new dataset. |
+| `ext_emergent_abilities_llms_2022` | [Emergent Abilities of Large Language Models](../appendices/H_external_sources.qmd#reading-ext_emergent_abilities_llms_2022) | A finer measurement can reveal earlier progress while leaving a change in slope to explain. Selected scales and tasks leave the shape between checkpoints uncertain. This is the same study cited in the efficiency chapter. |
+| `ext_emergent_abilities_mirage_2023` | [Are Emergent Abilities of Large Language Models a Mirage?](../appendices/H_external_sources.qmd#reading-ext_emergent_abilities_mirage_2023) | The choice between scoring a decision and scoring its probabilities changes which improvements are visible. The analysis reuses benchmark evidence. The same paper appears in the efficiency chapter. Neither use establishes that every transition is caused by measurement. |
 | `ext_eggroll_hyperscale_es_2026` | Evolution Strategies at the Hyperscale | Supplies a bounded high-dimensional consistency analysis under its declared linearization, smoothness, noise-scaling, and rank assumptions; not a global convergence or superiority theorem. |
 | `ext_forward_forward_2022` | The Forward-Forward Algorithm | Supplies a preliminary local-credit architecture whose evidence boundary prevents small-scale feasibility from becoming a large-model generalization claim. |
 
 ### Manifest source assignment reconciliation
 
-These rows keep Learning Theory, Generalization, and Scaling Science's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_no_free_lunch_inductive_bias_2024` | Metadata-first comparator: The No Free Lunch Theorem, Kolmogorov Complexity, and the Role of Inductive Biases in Machine Learning. ICML 2024 treatment connecting no-free-lunch limits, Kolmogorov complexity, and inductive bias. It supports explicit assumption accounting; it does not show that all learning problems are equally hard or identify the right bias for a deployment. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `forward_transfer_program_synthesis` | Passage-reviewed comparator: [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Makes reusable-knowledge transfer explicitly relative to a task lineage, task distribution, search procedure, verifier, and resource budget, and separates within-family positive transfer from cross-family transfer. | No universal generalization, scaling law, distribution-independent benefit, or empirical transfer result is established. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_no_free_lunch_inductive_bias_2024` | **External comparator** · The No Free Lunch Theorem, Kolmogorov Complexity, and the Role of Inductive Biases in Machine Learning. The task distribution and the choice of test examples determine what an average accuracy means. | The uniform average does not predict which learner wins on a particular population. The four tasks in the chapter are a teaching example. |
+| `forward_transfer_program_synthesis` | **Author manuscript** · [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Makes reusable-knowledge transfer explicitly relative to a task lineage, task distribution, search procedure, verifier, and resource budget, and separates within-family positive transfer from cross-family transfer. | No universal generalization, scaling law, distribution-independent benefit, or empirical transfer result is established. |
+| `ext_nlp_significance_2018` | **External comparator** · The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing. Test choice depends on the evaluation measure and experimental design. | A selection protocol cannot establish independence between projects. |
 
 <!-- manifest-source-reconciliation:end -->
 ## No-free-lunch, identifiability, and the assumption ledger
 
-Generalization is never assumption-free. No-free-lunch results do not say that
-learning is futile; they say that averaged over sufficiently unconstrained
-problem classes, no learner has a universal advantage. Success comes from
-inductive bias: architecture, objective, data distribution, invariance,
-regularization, optimizer, retrieval, tools, or an environmental structure that
-makes some hypotheses more plausible than others. The ICML treatment recorded
-as `ext_no_free_lunch_inductive_bias_2024` reinforces why the book must state
-those biases instead of treating benchmark success as a property of learning
-in general.
+**When do all learners tie on average?** There are two inputs,
+A and B. Each takes a binary label. Show a learner A’s label and ask it
+to predict B’s. One rule copies A. The other predicts the opposite.
+Before looking at the table, pick a rule and say what you assumed.
+
+| A, observed | B, hidden | Copy correct? | Flip correct? |
+|---|---|---|---|
+| 0 | 0 | Yes | No |
+| 0 | 1 | No | Yes |
+| 1 | 0 | No | Yes |
+| 1 | 1 | Yes | No |
+
+Give each row equal weight. Each rule gets two of four right. For either
+value of A, the hidden label is equally likely to be zero or one. Even a
+randomized choice based only on A has expected accuracy of one half.
+
+Now give each matching pair weight three and each mismatched pair weight
+one. Keep the rules and the test input fixed. Copy gets six of eight
+weighted cases right and flip gets two. The advantage comes entirely from
+changing how often the cases occur. Those weights are invented.
+Expecting labels to agree is an **inductive bias**. So is expecting
+them to differ. It is a preference among ways to extend what we have
+seen to a case we have yet to see.
+
+[Goldblum and colleagues, section 2](https://raw.githubusercontent.com/mlresearch/v235/main/assets/goldblum24a/goldblum24a.pdf#page=3) distinguish this kind of
+average from the claim that for any learner there exists a hard task.
+The second formulation they discuss also counts training examples.
+[Check the source review](../appendices/H_external_sources.qmd#reading-ext_no_free_lunch_inductive_bias_2024)
+before carrying the 50% result to a new population. Which regularity
+does your architecture, training objective or retrieval method assume,
+and how could that regularity fail?
 
 The same discipline applies to identifiability. Observational agreement may
 leave multiple predictors, causal structures, reward functions, latent states,
@@ -621,25 +744,19 @@ outcome; “the model learned generally” is not.
 
 ## Summary
 
-Learning claims become decision-relevant only when their quantifiers,
-population, data support, learner, optimizer, architecture, metric, resource
-regime, uncertainty, alternatives, and prediction horizon remain attached.
-Bounds, compression, interpolation behavior, scaling fits, and apparent
-emergence are complementary lenses with different assumptions and failure
-modes.
+Write down both forecasts before looking at the [larger scale](#worked-scaling-forecast-two-models-enter-the-holdout-stays-closed).
+Retain the last observed value as a simple prediction of what happens next.
+Specify the population, metric, compute range and horizon.
+Score both proposed curves on the same held-out result and show the error for the simple prediction alongside them.
 
-The forecast registry changes the culture from explaining yesterday's curve to
-risking a prediction about tomorrow's held-out point. It preserves failed runs,
-selection decisions, breakpoint alternatives, metric transformations, and
-corrections, allowing transfer to broaden only through prospective evidence
-across materially different regimes.
-
-Learning theory and scaling science are valuable when they make assumptions and predictions easier to challenge. The forecast discipline keeps bounds, fits, simplicity lenses, interpolation, emergence, compute, metrics, uncertainty, alternatives, and transfer limits visible so retrospective regularity cannot become destiny or acquire unwarranted authority over future architectures and safety decisions.
+Keep all three attempts in the account, including any failure.
+Losing a run changes what it cost to make the forecast and may change which scales the study can cover.
+If a curve wins only after seeing the new result and adjusting its form, test it again on an untouched scale.
+The worked record describes the conditions for judging a forecast.
+It leaves open which curve will win and whether the pattern extends to a new population.
 
 ## Handoff
 
-**Readiness Gates, Residual Escrow, and Quarantine** receives only the
-forecast's exact population, algorithm, metric, compute regime, interval,
-calibration, expiry, and unresolved alternatives. Readiness must not treat the
-forecast as a measured capability, a threshold crossing, authority to deploy,
-or a substitute for a direct evaluation when that evaluation is feasible.
+Imagine that both forecasts predict a gain and you have enough resources for only one trial.
+Which required behavior could get worse while the average improves?
+In [Readiness Gates, Residual Escrow, and Quarantine](readiness-gates-residual-escrow-and-quarantine.qmd), decide what evidence the candidate still owes, who will check it and when that decision needs to be revisited.

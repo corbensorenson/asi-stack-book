@@ -17,6 +17,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any, Iterable
 
+from validate_reader_key_figures import PORTRAIT, draft_record, figure_versions
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "manifest.json"
@@ -67,7 +69,7 @@ def fail(errors: list[str]) -> None:
 
 
 def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(draft_record(path))
 
 
 def tag_name(node: ET.Element) -> str:
@@ -108,9 +110,57 @@ def path_numbers(value: str) -> list[float]:
     return [float(part) for part in re.findall(r"-?\d+(?:\.\d+)?", value)]
 
 
-def visible_metrics(path: Path, figure_id: str, errors: list[str]) -> dict[str, Any]:
+def check_portrait(root: ET.Element, errors: list[str]) -> None:
+    """Check the six steps and the five vertical links in the live trace."""
+    prefix = "intent_to_artifact_trace"
+    if parse_viewbox(root.get("viewBox")) != (0, 0, 560, 1190):
+        errors.append(f"{prefix}: expected the 560 by 1190 portrait canvas")
+    rects = root.findall("{*}rect")
+    texts = root.findall("{*}text")
+    links = root.findall("{*}path")
+    stages = rects[1:]
+    if ([rect.get("class") for rect in stages] !=
+            ["stage", "stage", "gate", "stage", "observation", "stage"]
+            or len(links) != 5 or len(texts) < MIN_VISIBLE_TEXT_NODES):
+        errors.append(f"{prefix}: need six stages, five connectors and complete labels")
+        return
+    if any(node.get("transform") or node.get("style") for node in rects + texts + links):
+        errors.append(f"{prefix}: unsupported transforms or inline overrides")
+    if (numeric(rects[0].get("width")), numeric(rects[0].get("height"))) != (560, 1190):
+        errors.append(f"{prefix}: incomplete background")
+    previous_end = 0
+    inside = set()
+    for index, rect in enumerate(stages, 1):
+        x, y, width, height = (numeric(rect.get(key)) for key in ("x", "y", "width", "height"))
+        if not (24 <= x and width >= 480 and x + width <= 536 and
+                previous_end + 32 <= y and height >= 100 and y + height <= 1040):
+            errors.append(f"{prefix}: stage {index} bounds or clearance")
+        if index > 1:
+            link = links[index - 2]
+            coords = re.fullmatch(r"M([0-9.]+)\s+([0-9.]+)\s*V([0-9.]+)", link.get("d", ""))
+            if (link.get("class") != "arrow" or not coords or float(coords[1]) != 280
+                    or float(coords[2]) != previous_end or not 5 <= y - float(coords[3]) <= 15):
+                errors.append(f"{prefix}: broken connector before stage {index}")
+        previous_end = y + height
+        rows = [t for t in texts if y <= numeric(t.get("y")) <= previous_end]
+        inside.update(rows)
+        if (len(rows) < (4 if index in (3, 5) else 3) or rows[0].get("class") != "label"
+                or not (rows[0].text or "").startswith(f"{index}. ")
+                or any(not (x + 12 <= numeric(t.get("x")) <= x + width - 12 and
+                            y + 24 <= numeric(t.get("y")) <= previous_end - 10) for t in rows)):
+            errors.append(f"{prefix}: invalid label or text anchor in stage {index}")
+    baseline = 0
+    for text in texts:
+        x, y = numeric(text.get("x")), numeric(text.get("y"))
+        if (y < baseline + 24 or y > 1180 or not 20 <= x <= 520
+                or (text not in inside and 100 <= y <= 1040)):
+            errors.append(f"{prefix}: text outside bounds or overlapping baselines")
+        baseline = y
+
+
+def visible_metrics(path: Path, figure_id: str, errors: list[str], source: bytes) -> dict[str, Any]:
     try:
-        root = ET.parse(path).getroot()
+        root = ET.fromstring(source)
     except ET.ParseError as exc:
         errors.append(f"{figure_id}: {rel(path)} is not parseable SVG: {exc}.")
         return {"figure_id": figure_id, "asset_path": rel(path), "passed": False}
@@ -249,7 +299,7 @@ def key_figures() -> list[dict[str, Any]]:
     return figures
 
 
-def observe() -> dict[str, Any]:
+def observe(live_errors: list[str]) -> dict[str, Any]:
     errors: list[str] = []
     rows: list[dict[str, Any]] = []
     for figure in key_figures():
@@ -258,7 +308,13 @@ def observe() -> dict[str, Any]:
         if not isinstance(asset, str):
             errors.append(f"{figure_id or 'unknown'}: draft_asset_path must be a string.")
             continue
-        rows.append(visible_metrics(ROOT / asset, figure_id, errors))
+        path = ROOT / asset
+        saved, current = figure_versions(path, live_errors)
+        rows.append(visible_metrics(path, figure_id, errors, saved))
+        if asset == PORTRAIT:
+            check_portrait(ET.fromstring(current), live_errors)
+        elif current != saved:
+            visible_metrics(path, figure_id, live_errors, current)
 
     summary = {
         "figure_count": len(rows),
@@ -391,7 +447,7 @@ def validate_review_doc(errors: list[str]) -> None:
     if not REVIEW.exists():
         errors.append(f"Missing {rel(REVIEW)}.")
         return
-    text = REVIEW.read_text(encoding="utf-8")
+    text = draft_record(REVIEW).decode("utf-8")
     for fragment in (
         "Reader Key-Figure Geometry Review",
         COMMAND,
@@ -412,24 +468,20 @@ def validate_review_doc(errors: list[str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write-result", action="store_true", help="write the tracked geometry manifest and review doc")
-    args = parser.parse_args()
+    parser.add_argument("--write-result", action="store_true", help="retired for frozen Reader evidence")
+    if parser.parse_args().write_result:
+        parser.error("The v1.0 record is frozen. Run without --write-result to replay it.")
 
-    observed = observe()
-    errors = validate_observed(observed)
-    if args.write_result:
-        RESULT.write_text(json.dumps(observed, indent=2) + "\n", encoding="utf-8")
-        REVIEW.write_text(render_review(observed), encoding="utf-8")
-    else:
-        if not RESULT.exists():
-            errors.append(f"Missing {rel(RESULT)}; run `{COMMAND} --write-result`.")
-        elif load_json(RESULT) != observed:
-            errors.append(f"{rel(RESULT)} is stale; run `{COMMAND} --write-result`.")
-        validate_review_doc(errors)
+    errors: list[str] = []
+    observed = observe(errors)
+    errors.extend(validate_observed(observed))
+    if load_json(RESULT) != observed:
+        errors.append(f"{rel(RESULT)} differs from the historical replay.")
+    validate_review_doc(errors)
     if errors:
         fail(errors)
     print(
-        "Reader key-figure geometry validation passed: "
+        "Reader key-figure geometry validation passed for current sources and v1.0 replay. Historical metrics: "
         f"{observed['summary']['figure_count']} figures, "
         f"{observed['summary']['content_bounds_passed_count']} content-bound checks, "
         f"{observed['summary']['minimum_content_edge_margin_px']}px minimum edge margin."

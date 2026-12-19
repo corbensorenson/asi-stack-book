@@ -5,13 +5,13 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import json
-import os
 from pathlib import Path
 import re
 import tempfile
 
-from validation_runtime import execute_guarded, identity
-from admission_guard import ordinary
+from validation_runtime import budget as check_budget, execute_guarded, identity, remove_workspace
+from admission_guard import canonical_access, ordinary
+from projection_files import install_manifest, manifest_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "proofs/axiom_dependencies.json"
@@ -26,7 +26,8 @@ def input_paths() -> list[str]:
              ROOT / "lean/AsiStackProofs.lean", TOOL, ROOT / "lean/lean-toolchain",
              ROOT / "lean/lakefile.lean", ROOT / "lean/lake-manifest.json",
              ROOT / "scripts/build_proof_axiom_audit.py", ROOT / "scripts/validation_runtime.py",
-             ROOT / "scripts/admission_guard.py"]
+             ROOT / "scripts/admission_guard.py",
+             ROOT / "scripts/projection_files.py"]
     return [str(path.relative_to(ROOT)) for path in paths]
 
 
@@ -88,12 +89,19 @@ def assemble(environment: list[dict]) -> dict:
                            "This inventory does not establish semantic adequacy, external-input truth, implementation refinement, safety or claim support."]}
 
 
-def build() -> dict:
+def build(*, install: bool = False) -> dict:
+    previous = manifest_bytes(OUTPUT)
     before = identity(ROOT, input_paths())
     diagnostics = ROOT / "build/proof_axiom_audit"
     ordinary(diagnostics)
     diagnostics.mkdir(parents=True, exist_ok=True)
     run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=diagnostics))
+    owned = run_dir.lstat()
+
+    def monitor() -> None:
+        ordinary(ROOT / "lean/.lake/build")
+        check_budget(ROOT / "lean", run_dir)
+
     def run(name: str, command: list[str], budget: float) -> dict:
         log = run_dir / (name + ".log")
         outcome = {"status": "running", "inner_command": command, "timeout_seconds": budget,
@@ -101,7 +109,11 @@ def build() -> dict:
                    "scope": "pinned Lean build/compiler identity/elaborated theorem query"}
         record = run_dir / (name + "-execution.json")
         record.write_text(json.dumps(outcome, indent=2) + "\n")
-        result = execute_guarded(command, source_root=ROOT, cwd=ROOT / "lean", log=log, timeout=budget)
+        try:
+            result = execute_guarded(command, source_root=ROOT, cwd=ROOT / "lean", log=log,
+                                     timeout=budget, check_resources=monitor)
+        except (OSError, ValueError) as error:
+            reject(name, outcome, "compiler_execution_error", str(error))
         outcome.update(result)
         record.write_text(json.dumps(outcome, indent=2) + "\n")
         return outcome
@@ -134,6 +146,19 @@ def build() -> dict:
         reject("environment", result, "invalid_axiom_environment", f"{type(error).__name__}: {error}")
     if before != value['input_sha256']:
         reject("environment", result, "unstable_proof_inputs", 'Lean inputs changed during build/query; retry from one stable source state')
+    if value["summary"]["unreviewed_axiom_theorems"]:
+        reject("environment", result, "unreviewed_axiom", "new axiom dependencies require review")
+    if install:
+        # The expensive query is complete. Re-resolve its declarations and
+        # input hashes during the swap without running the compiler again.
+        with canonical_access(ROOT, write=True):
+            install_manifest(OUTPUT, previous, value, lambda: assemble(environment))
+    current = manifest_bytes(OUTPUT)
+    if current is not None and json.loads(current) == value:
+        remove_workspace(run_dir, owned)
+    else:
+        reject("environment", result, "stale_axiom_projection",
+               "missing or stale axiom inventory, run build_proof_axiom_audit.py")
     return value
 
 
@@ -150,29 +175,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    expected = build()
-    if args.check:
-        if not OUTPUT.exists():
-            raise SystemExit(f"missing {OUTPUT.relative_to(ROOT)}; run {Path(__file__).name}")
-        failures = errors(json.loads(OUTPUT.read_text()), expected)
-        if failures:
-            raise SystemExit('\n'.join(failures))
-    else:
-        if expected['summary']['unreviewed_axiom_theorems']:
-            raise SystemExit('new axiom dependencies require review before accepting this projection')
-        body = json.dumps(expected, indent=2) + '\n'
-        if not OUTPUT.exists() or OUTPUT.read_text() != body:
-            if OUTPUT.is_symlink():
-                raise SystemExit('axiom projection refuses a symlink output')
-            with tempfile.NamedTemporaryFile(mode='w', dir=OUTPUT.parent, prefix='.axiom-audit-', delete=False) as handle:
-                staged = Path(handle.name)
-                handle.write(body)
-                handle.flush()
-                os.fsync(handle.fileno())
-            try:
-                staged.replace(OUTPUT)
-            finally:
-                staged.unlink(missing_ok=True)
+    try:
+        expected = build(install=not args.check)
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Axiom audit refused: {error}") from error
     print(f"Axiom dependency audit: {expected['summary']}")
 
 

@@ -2,11 +2,11 @@
 
 Chapter ID: `model-weight-custody-and-hardware-roots-of-trust`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/model-weight-custody-and-hardware-roots-of-trust.qmd) · [Check the review](../../evidence_quality/claim_reviews/model-weight-custody-and-hardware-roots-of-trust.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -82,9 +82,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `model-weight-custody-and-hardware-roots-of-trust.formal.model-weight-custody-lifecycle-release-authority-laundering` | `formal_target` | `formal` | `semantically_reviewed` | A finite distribution request that fails to preserve the no-authority-grant boundary routes to release-laundering rejection. |
 | `model-weight-custody-and-hardware-roots-of-trust.formal.model-weight-custody-lifecycle-irreversible-distribution-record` | `formal_target` | `formal` | `semantically_reviewed` | A complete finite distribution request with preserved authority separation and acknowledged irreversibility routes to an irreversible-release record rather than execution. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

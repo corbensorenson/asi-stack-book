@@ -2,11 +2,11 @@
 
 Chapter ID: `capability-replacement-and-rollback`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/capability-replacement-and-rollback.qmd) · [Check the review](../../evidence_quality/claim_reviews/capability-replacement-and-rollback.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -70,9 +70,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `capability-replacement-and-rollback.formal.replacement-identity-sequence-invariant-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The deterministic replacement identity-sequence bridge records preserved field identity across canary and rollback, monitor-failure blocking of default promotion, prior implementation restoration, authority-envelope preservation, residual-owner preservation, four rejected sequence controls, no support-state effect, and non-claim boundary. |
 | `capability-replacement-and-rollback.formal.replacement-intent-governed-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The deterministic intent-governed replacement bridge records two valid bridge traces, six rejected expected-invalid controls, intent and command refs, authority-widening rejection, stop-condition-erasure rejection, default-without-approval blocking, rollback-owner requirement, no support-state effect, and non-claim boundary. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

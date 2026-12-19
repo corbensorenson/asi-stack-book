@@ -61,3 +61,7 @@ remain market-, time-, and jurisdiction-specific.
   compatibility?
 - When does public or shared compute increase resilience without creating a
   new centralized dependency?
+
+## December 12, 2026 passage review
+
+This reading uses the October 2026 revision of OECD paper 330, originally published in 2025. Check [the revision notice](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/competition-in-artificial-intelligence-infrastructure_69319aee/623d1874-en.pdf#page=3), [fabrication](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/competition-in-artificial-intelligence-infrastructure_69319aee/623d1874-en.pdf#page=15), [the two sides of integration](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/competition-in-artificial-intelligence-infrastructure_69319aee/623d1874-en.pdf#page=26) and [the costs of switching ecosystems](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/competition-in-artificial-intelligence-infrastructure_69319aee/623d1874-en.pdf#page=40). A bid, an independent supply path and a route a team can migrate to are three different things. Local contracts, dependencies and migration costs remain unknown.

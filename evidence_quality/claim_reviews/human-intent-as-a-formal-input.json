@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/human-intent-as-a-formal-input.qmd",
     "structured_atoms_reviewed": 46,
-    "prose_candidates_adjudicated": 55,
+    "prose_candidates_adjudicated": 56,
     "unowned_material_claims": 0,
-    "review_note": "Re-reviewed the complete chapter through the 2026-08-02 route-transport proof increment. The new proof prose is either an exact restatement of the existing lifecycle, lowering, or route-envelope atoms or an explicit semantic non-claim. Source-reported results remain source reports. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The human-intent and institutional-governance EM2 publication-composition additions were re-reviewed; every scanner delta is a line-wrapped ownership or non-inference clause, and the composition adds no new material or support-bearing claim. The completed EM2 publication-composition additions were re-reviewed; every scanner delta is a line-wrapped ownership or non-inference clause, and the composition adds no new material or support-bearing claim. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope."
+    "review_note": "Re-reviewed the complete chapter through the 2026-08-02 route-transport proof increment. The new proof prose is either an exact restatement of the existing lifecycle, lowering, or route-envelope atoms or an explicit semantic non-claim. Source-reported results remain source reports. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The human-intent and institutional-governance EM2 publication-composition additions were re-reviewed; every scanner delta is a line-wrapped ownership or non-inference clause, and the composition adds no new material or support-bearing claim. The completed EM2 publication-composition additions were re-reviewed; every scanner delta is a line-wrapped ownership or non-inference clause, and the composition adds no new material or support-bearing claim. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope. December 11, 2026. The repo inventory case asks the requester to choose between locating runs and recovering space. The change leaves support and evidence ownership intact. Reviewed the closing example and next decision on 2026-12-12. The repository request separates inspection from permission to change files. Reviewed the interface questions on 2026-12-12. Grouped existing interface fields by the questions they help answer. These prompts make no new factual claims. Reviewed the comparison and evidence limits on 2026-12-13. The changed audience illustrates a re-contract decision. The seven existing controls now appear under questions about the changes they reject."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -651,38 +651,24 @@
     }
   },
   "prose_candidate_dispositions": {
+    "human-intent-as-a-formal-input.prose.1857b9c4185c": {
+      "state": "editorial_or_question",
+      "rationale": "An elicitation prompt asking the reader to compare two hypothetical requests.",
+      "target_atom_id": null
+    },
+    "human-intent-as-a-formal-input.prose.1c1139283d1b": {
+      "state": "editorial_or_question",
+      "rationale": "Asks the owner to specify the desired action on C.",
+      "target_atom_id": null
+    },
+    "human-intent-as-a-formal-input.prose.77b754e747f9": {
+      "state": "editorial_or_question",
+      "rationale": "Asks the owner to specify the desired action on D.",
+      "target_atom_id": null
+    },
     "human-intent-as-a-formal-input.prose.5df8e0649696": {
       "state": "duplicate_of_atom",
       "rationale": "Request-versus-authority restatement.",
-      "target_atom_id": "human-intent-as-a-formal-input.core"
-    },
-    "human-intent-as-a-formal-input.prose.e0201947d91b": {
-      "state": "duplicate_of_atom",
-      "rationale": "Interpretation-versus-authorization motivation.",
-      "target_atom_id": "human-intent-as-a-formal-input.problem.001"
-    },
-    "human-intent-as-a-formal-input.prose.ce7d961b7c58": {
-      "state": "duplicate_of_atom",
-      "rationale": "Narrowing consequence.",
-      "target_atom_id": "human-intent-as-a-formal-input.core"
-    },
-    "human-intent-as-a-formal-input.prose.5371359f1dc3": {
-      "state": "duplicate_of_atom",
-      "rationale": "Agency-narrowing restatement.",
-      "target_atom_id": "human-intent-as-a-formal-input.core"
-    },
-    "human-intent-as-a-formal-input.prose.585cdef271d6": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Aspirational first-handoff tradeoff; no prevention result is asserted."
-    },
-    "human-intent-as-a-formal-input.prose.ea7d39514982": {
-      "state": "duplicate_of_atom",
-      "rationale": "Reader-language contract purpose.",
-      "target_atom_id": "human-intent-as-a-formal-input.core"
-    },
-    "human-intent-as-a-formal-input.prose.a22968d430e5": {
-      "state": "duplicate_of_atom",
-      "rationale": "Narrowing requirement.",
       "target_atom_id": "human-intent-as-a-formal-input.core"
     },
     "human-intent-as-a-formal-input.prose.d90043296fb9": {
@@ -910,9 +896,25 @@
       "state": "nonmaterial_explanation",
       "rationale": "The scanner captured a clause from a worked example, comparison design, or limitation. Its full paragraph supplies the applicable condition and scope."
     },
-    "human-intent-as-a-formal-input.prose.60268acf2c33": {
+    "human-intent-as-a-formal-input.prose.1616aa55370e": {
       "state": "nonmaterial_explanation",
-      "rationale": "The scanner captured a clause from a worked example, comparison design, or limitation. Its full paragraph supplies the applicable condition and scope."
+      "rationale": "Scope recovery is a missing demonstration. Five design sources do not establish language understanding."
+    },
+    "human-intent-as-a-formal-input.prose.c11d98e1b250": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The proposed index is an illustration after clarification. It makes no claim about observed user preference."
+    },
+    "human-intent-as-a-formal-input.prose.7d9e04c63b2f": {
+      "state": "editorial_or_question",
+      "rationale": "Locates the existing escalation and stopping conditions. It adds no new stopping rule."
+    },
+    "human-intent-as-a-formal-input.prose.c4090878f5d7": {
+      "state": "editorial_or_question",
+      "rationale": "Links review and revision triggers to the request. It grants no extra authority."
+    },
+    "human-intent-as-a-formal-input.prose.d3bcbe1ddff8": {
+      "state": "editorial_or_question",
+      "rationale": "Asks which fields changed in the two controls for a removed stopping condition and a weaker standard of evidence."
     }
   },
   "prose_review_lineage": [
@@ -967,6 +969,95 @@
       "retirement_reason": "The November manuscript edit replaced or removed this exact scanner sentence. Its earlier materiality review is retained as historical lineage.",
       "replacement_candidate_ids": [],
       "recorded_on": "2026-11-22"
+    },
+    {
+      "retired_candidate_id": "human-intent-as-a-formal-input.prose.5371359f1dc3",
+      "retired_source": "chapters/human-intent-as-a-formal-input.qmd:64",
+      "retired_sentence": "Formal input should narrow agency before power is handed off.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Agency-narrowing restatement.",
+        "target_atom_id": "human-intent-as-a-formal-input.core"
+      },
+      "retirement_reason": "The repo inventory case asks the requester to choose between locating runs and recovering space. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "human-intent-as-a-formal-input.prose.585cdef271d6",
+      "retired_source": "chapters/human-intent-as-a-formal-input.qmd:66",
+      "retired_sentence": "Good intent capture slows the first handoff just enough to prevent downstream authority mistakes.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Aspirational first-handoff tradeoff; no prevention result is asserted."
+      },
+      "retirement_reason": "The repo inventory case asks the requester to choose between locating runs and recovering space. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "human-intent-as-a-formal-input.prose.a22968d430e5",
+      "retired_source": "chapters/human-intent-as-a-formal-input.qmd:70",
+      "retired_sentence": "Intent capture should make the next handoff narrower, not more presumptive.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Narrowing requirement.",
+        "target_atom_id": "human-intent-as-a-formal-input.core"
+      },
+      "retirement_reason": "The repo inventory case asks the requester to choose between locating runs and recovering space. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "human-intent-as-a-formal-input.prose.ce7d961b7c58",
+      "retired_source": "chapters/human-intent-as-a-formal-input.qmd:64",
+      "retired_sentence": "The request should become clearer as it moves inward, not broader and harder to contest.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Narrowing consequence.",
+        "target_atom_id": "human-intent-as-a-formal-input.core"
+      },
+      "retirement_reason": "The repo inventory case asks the requester to choose between locating runs and recovering space. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "human-intent-as-a-formal-input.prose.e0201947d91b",
+      "retired_source": "chapters/human-intent-as-a-formal-input.qmd:64",
+      "retired_sentence": "A governed system should preserve those pieces before planning or execution tries to be helpful, because the first loss of alignment often happens when a useful interpretation quietly becomes the authorized one.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Interpretation-versus-authorization motivation.",
+        "target_atom_id": "human-intent-as-a-formal-input.problem.001"
+      },
+      "retirement_reason": "The repo inventory case asks the requester to choose between locating runs and recovering space. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "human-intent-as-a-formal-input.prose.ea7d39514982",
+      "retired_source": "chapters/human-intent-as-a-formal-input.qmd:68",
+      "retired_sentence": "The first contract should protect the requester from the system's eagerness to help.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Reader-language contract purpose.",
+        "target_atom_id": "human-intent-as-a-formal-input.core"
+      },
+      "retirement_reason": "The repo inventory case asks the requester to choose between locating runs and recovering space. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "human-intent-as-a-formal-input.prose.60268acf2c33",
+      "retired_sentence": "An execution report should identify which accepted interpretation bounded the",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "The scanner captured a clause from a worked example, comparison design, or limitation. Its full paragraph supplies the applicable condition and scope."
+      },
+      "retirement_reason": "The repository request separates inspection from permission to change files.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/human-intent-as-a-formal-input.qmd:558",
+      "replacement_candidate_ids": []
     }
   ],
   "non_claims": [

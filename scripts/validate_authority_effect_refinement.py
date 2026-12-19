@@ -7,11 +7,15 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+if __package__:
+    from .lean_module_check import compile_receipt
+else:
+    from lean_module_check import compile_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/AuthorityEffectRefinement.lean"
@@ -138,18 +142,10 @@ def formal_surface() -> dict[str, Any]:
             f"missing={sorted(EXPECTED_THEOREMS - theorem_names)}, "
             f"extra={sorted(theorem_names - EXPECTED_THEOREMS)}"
         )
-    command = ["lake", "env", "lean", "AsiStackProofs/AuthorityEffectRefinement.lean"]
-    completed = subprocess.run(command, cwd=ROOT / "lean", capture_output=True, text=True)
-    if completed.returncode:
-        raise AssertionError(completed.stdout + completed.stderr)
-    output = completed.stdout + completed.stderr
     return {
         "theorem_count": len(theorem_names),
         "lean_module": str(LEAN.relative_to(ROOT)),
-        "lean_compile_receipt": {
-            "command": " ".join(command), "exit_code": completed.returncode,
-            "output_sha256": hashlib.sha256(output.encode()).hexdigest(),
-        },
+        "lean_compile_receipt": compile_receipt(ROOT, "AsiStackProofs/AuthorityEffectRefinement.lean"),
         "arbitrary_run_invariant": True,
         "batch_composition": True,
         "revoked_suffix_excludes_all_grant_use": True,
@@ -169,19 +165,10 @@ def delegation_formal_surface() -> dict[str, Any]:
             f"missing={sorted(EXPECTED_AUTHORITY_THEOREMS - theorem_names)}, "
             f"extra={sorted(theorem_names - EXPECTED_AUTHORITY_THEOREMS)}"
         )
-    command = ["lake", "env", "lean", "AsiStackProofs/Authority.lean"]
-    completed = subprocess.run(command, cwd=ROOT / "lean", capture_output=True, text=True)
-    if completed.returncode:
-        raise AssertionError(completed.stdout + completed.stderr)
-    output = completed.stdout + completed.stderr
     return {
         "theorem_count": len(theorem_names),
         "lean_module": str(AUTHORITY_LEAN.relative_to(ROOT)),
-        "lean_compile_receipt": {
-            "command": " ".join(command),
-            "exit_code": completed.returncode,
-            "output_sha256": hashlib.sha256(output.encode()).hexdigest(),
-        },
+        "lean_compile_receipt": compile_receipt(ROOT, "AsiStackProofs/Authority.lean"),
         "arbitrary_run_custody": True,
         "arbitrary_run_invariant": True,
         "arbitrary_run_non_authority": True,

@@ -2,11 +2,11 @@
 
 Chapter ID: `artifact-graphs-audit-logs-and-replay`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/artifact-graphs-audit-logs-and-replay.qmd) · [Check the review](../../evidence_quality/claim_reviews/artifact-graphs-audit-logs-and-replay.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -92,9 +92,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `artifact-graphs-audit-logs-and-replay.formal.artifacts-graph-randomized-attestation-audit-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The independent consumer preserves the four-artifact randomized attestation with twelve accepted observation routes and eight mutations without generalizing beyond the sample. |
 | `artifact-graphs-audit-logs-and-replay.formal.artifacts-graph-epistemic-tcb-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The independent consumer preserves the exact three-valid/six-invalid epistemic-TCB suite while requiring a bounded trusted core, roots, verifier separation, recursion stop, and outside-TCB residuals. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

@@ -9,16 +9,27 @@
     "source_commit",
     "source_tree_state",
     "build_context",
+    "assembly",
     "canonical_status",
     "site",
     "non_claims"
   ],
   "properties": {
-    "schema_version": { "type": "string", "enum": ["asi_stack.tested_site_bundle.v0"] },
+    "schema_version": { "type": "string", "enum": ["asi_stack.tested_site_bundle.v1"] },
     "artifact_name": { "type": "string", "minLength": 1 },
     "source_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
     "source_tree_state": { "type": "string", "enum": ["clean", "dirty"] },
     "build_context": { "type": "string", "enum": ["tested_commit", "local_worktree"] },
+    "assembly": {
+      "type": "object",
+      "required": ["builder", "builder_sha256", "allow_local"],
+      "properties": {
+        "builder": { "const": "scripts/build_tested_site_bundle.py" },
+        "builder_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "allow_local": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
     "canonical_status": {
       "type": "object",
       "required": ["path", "status_id", "sha256"],

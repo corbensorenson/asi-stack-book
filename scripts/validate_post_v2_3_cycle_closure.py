@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from build_canonical_public_status import current_claim_errors
+
 import copy
 import hashlib
 import json
@@ -166,8 +168,6 @@ def errors(data: dict) -> list[str]:
     for phrase in ["P0–P5", "M0–M9", NO_RELEASE, SUCCESSOR, SUCCESSOR_STATUS, "Successor activated: 2026-07-13", "All 54 chapter-core claims remain at `argument`"]:
         if phrase not in data["declaration"]:
             out.append(f"completion declaration missing: {phrase}")
-    live_claim_identity = f"{live_chapter_count}/{live_chapter_count} chapter-core claims at `argument`"
-    live_claim_sentence = f"All {live_chapter_count} live chapter-core claims remain at `argument`"
     for path, text in data["public_surfaces"].items():
         roadmap_phrases = (
             [ACTIVE_CURRENT, ACTIVE_CURRENT_STATUS, "v2.3.0"]
@@ -177,13 +177,7 @@ def errors(data: dict) -> list[str]:
         for phrase in roadmap_phrases:
             if phrase not in text:
                 out.append(f"{path} missing terminal public truth: {phrase}")
-        live_phrase = (
-            live_claim_sentence
-            if path in {"README.md", "docs/publication_readiness.md"}
-            else live_claim_identity
-        )
-        if live_phrase not in text:
-            out.append(f"{path} missing current live claim identity: {live_phrase}")
+        out.extend(current_claim_errors(path, text, live_chapter_count))
     return out
 
 

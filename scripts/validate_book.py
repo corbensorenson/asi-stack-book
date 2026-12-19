@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import subprocess
+import re
 import sys
+
+from schema_validation import validate_value as validate_schema_value
+from validate_source_evidence_audit import passage_reviewed
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,78 +72,6 @@ def fail(message: str) -> None:
 def read_json(path: Path) -> object:
     with path.open(encoding="utf-8") as f:
         return json.load(f)
-
-
-def type_ok(value: object, expected: str) -> bool:
-    if expected == "object":
-        return isinstance(value, dict)
-    if expected == "array":
-        return isinstance(value, list)
-    if expected == "string":
-        return isinstance(value, str)
-    if expected == "number":
-        return isinstance(value, (int, float)) and not isinstance(value, bool)
-    if expected == "integer":
-        return isinstance(value, int) and not isinstance(value, bool)
-    if expected == "boolean":
-        return isinstance(value, bool)
-    return True
-
-
-def validate_schema_value(value: object, schema: dict, path: str) -> list[str]:
-    errors: list[str] = []
-    any_of = schema.get("anyOf")
-    if isinstance(any_of, list):
-        option_errors = []
-        for option in any_of:
-            if not isinstance(option, dict):
-                continue
-            candidate_errors = validate_schema_value(value, option, path)
-            if not candidate_errors:
-                return []
-            option_errors.append(candidate_errors[0])
-        if option_errors:
-            return [f"{path}: does not match anyOf options ({'; '.join(option_errors)})"]
-        return [f"{path}: anyOf has no valid schema options"]
-
-    expected_type = schema.get("type")
-    if isinstance(expected_type, str) and not type_ok(value, expected_type):
-        return [f"{path}: expected {expected_type}, got {type(value).__name__}"]
-
-    if "enum" in schema and value not in schema["enum"]:
-        errors.append(f"{path}: value {value!r} not in enum {schema['enum']!r}")
-
-    if expected_type == "string":
-        min_length = schema.get("minLength", 0)
-        if isinstance(value, str) and isinstance(min_length, int) and len(value) < min_length:
-            errors.append(f"{path}: string shorter than minLength {min_length}")
-
-    if expected_type == "array" and isinstance(value, list):
-        min_items = schema.get("minItems", 0)
-        if isinstance(min_items, int) and len(value) < min_items:
-            errors.append(f"{path}: array shorter than minItems {min_items}")
-        item_schema = schema.get("items", {})
-        if isinstance(item_schema, dict):
-            for index, item in enumerate(value):
-                errors.extend(validate_schema_value(item, item_schema, f"{path}[{index}]"))
-
-    if expected_type == "object" and isinstance(value, dict):
-        required = schema.get("required", [])
-        if isinstance(required, list):
-            for key in required:
-                if key not in value:
-                    errors.append(f"{path}: missing required key {key!r}")
-        properties = schema.get("properties", {})
-        if isinstance(properties, dict):
-            if schema.get("additionalProperties") is False:
-                for key in value:
-                    if key not in properties:
-                        errors.append(f"{path}: unexpected key {key!r}")
-            for key, child_schema in properties.items():
-                if key in value and isinstance(child_schema, dict):
-                    errors.extend(validate_schema_value(value[key], child_schema, f"{path}.{key}"))
-
-    return errors
 
 
 def validate_structure_schema() -> None:
@@ -266,17 +197,66 @@ def validate_structure(source_ids: set[str]) -> list[dict]:
     return chapters
 
 
+_SMALL = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_NUMBERS = {word: n for n, word in enumerate(_SMALL)}
+for _tens, _name in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2):
+    _NUMBERS[_name] = 10 * _tens
+    _NUMBERS.update({_name + "-" + _SMALL[i]: 10 * _tens + i for i in range(1, 10)})
+_NUMBER = r"(?:\d+|" + "|".join(_NUMBERS) + r")"
+_ASSIGNMENTS = re.compile(
+    rf"\b(?:(?P<all>all|every) )?(?:(?P<count>{_NUMBER}) )?assigned (?:source(?: notes?)?s?|records?)\b"
+    rf"|\ball assignments (?:have|are) (?:\w+ )?mapped\b|\ball assignments have (?:reviewed )?mappings\b"
+    rf"|\b(?:map|cover) the assigned sources\b"
+    rf"|\b(?:primary source records|source mapping review) *\| *(?:(?P<mapped>\d+)/)?(?P<table>\d+) assign(?:ed|ments)\b"
+)
+
+
+def coverage_errors(chapter: dict, text: str) -> list[str]:
+    """Screen present-tense totals and universal coverage, including front matter.
+
+    Historical subsets and claims about one named source still need editorial review.
+    """
+    assignments = set(chapter.get("source_ids", []))
+    mapped = {m["source_id"]: m for m in chapter.get("claim_source_mappings", [])
+              if m.get("source_id") in assignments}
+    reviewed = sum(passage_reviewed(row) for row in mapped.values())
+    errors = []
+    for number, line in enumerate(text.splitlines(), 1):
+        for sentence in re.split(r"(?<=[.!?])\s+", " ".join(line.lower().split())):
+            for match in _ASSIGNMENTS.finditer(sentence):
+                raw = match["count"] or match["table"]
+                total = int(raw) if raw and raw.isdigit() else _NUMBERS.get(raw)
+                if re.search(r"\b(?:original|earlier|initial|previous|any|not a fresh review of) $",
+                             sentence[:match.start()]):
+                    continue
+                if match["mapped"] and int(match["mapped"]) != len(mapped):
+                    errors.append(f"line {number}: current list has {len(mapped)} mappings")
+                if total is not None and total != len(assignments):
+                    errors.append(f"line {number}: {total} assigned, current list has {len(assignments)}")
+                universal = match["all"] or match[0].startswith(("all assignments", "map the", "cover the"))
+                if universal and re.search(r"\b(?:map(?:s|ped|pings?)?|cover|have passage reviews)\b", sentence):
+                    if len(mapped) != len(assignments):
+                        errors.append(f"line {number}: {len(assignments) - len(mapped)} assignments lack mappings")
+                    elif re.search(r"passage[- ]reviewed mappings|reviewed mappings|have passage reviews", sentence) and reviewed != len(mapped):
+                        errors.append(f"line {number}: {len(mapped) - reviewed} mappings lack passage reviews")
+    return errors
+
+
 def validate_chapter_frontmatter(chapters: list[dict]) -> None:
     stale = []
+    coverage = []
     for chapter in chapters:
         path = ROOT / chapter["file"]
         text = path.read_text(encoding="utf-8", errors="ignore")
+        coverage.extend(f"{chapter['file']}: {error}" for error in coverage_errors(chapter, text))
         if 'last_updated: "YYYY-MM-DD"' in text:
             stale.append(path.relative_to(ROOT))
         if f'chapter_id: "{chapter["id"]}"' not in text:
             stale.append(path.relative_to(ROOT))
         if "Source loading state" not in text:
             stale.append(path.relative_to(ROOT))
+    if coverage:
+        fail("Check current source coverage against book_structure.json:\n" + "\n".join(coverage))
     if stale:
         print("Chapter files need dynamic scaffold status updates:")
         for path in sorted(set(stale)):
@@ -383,20 +363,10 @@ def validate_structure_proof_statuses(chapters: list[dict]) -> None:
 
 
 def validate_proof_manifest() -> None:
-    result = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "sync_proof_manifest.py"), "--check"],
-        cwd=ROOT,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    if result.returncode != 0:
-        print(result.stdout.strip())
-        sys.exit(result.returncode)
-
-
-
-
+    # The base gate already has a runner budget. Reuse the same read-only
+    # comparison as the CLI without launching an unsupervised second Python.
+    from sync_proof_manifest import sync_manifest
+    sync_manifest(check=True)
 
 
 def main() -> None:

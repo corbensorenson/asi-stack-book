@@ -4,7 +4,7 @@ chapter_id: "societal-resilience-and-misuse-defense"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_singapore_consensus_2026"
   - "ext_international_ai_safety_report_2026"
@@ -16,6 +16,10 @@ open_evidence_gaps:
   - "The chapter avoids operational attack recipes and uses synthetic exercises as the minimum implementation."
   - "No incident-reporting, classifier, education, provenance, or response intervention is assumed effective across jurisdictions or populations."
 ---
+
+**The service is back. Can the incident team close the file?** In this exercise the team has also checked on the people who were hurt. Their recovery is recorded. What else would you ask to see?
+
+The [incident record](#worked-incident-boundary-the-service-is-restored-three-paths-remain) lists three ways the harm could arise. All three remain open. Report the recoveries and keep those three lines of work assigned.
 
 ## Chapter status
 
@@ -44,32 +48,11 @@ but does not excuse, prevention.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A provider and its partners can restore service while
-some people still wait for a promised correction or remedy. Follow each
-unresolved outcome to the organization that can act on it.
+**Concrete lens.** A service manager can date a successful restart from the first completed request. Which record supplies the date of a remedy?
 
-Even a strong model safeguard can fail under adaptive pressure, stolen access,
-distribution shift, or a new toolchain. Harm may also begin outside the model
-provider through an open derivative, compromised account, ordinary malware,
-deceptive-media workflow, or non-AI method. Defense needs an outer layer that
-continues after prevention fails and responsibility crosses organizational
-boundaries.
+Imagine a second incident in which customers are still waiting for a correction. The same restart time would appear on the dashboard in both incidents. Only the first file gives you evidence of recovery for the people affected.
 
-Societal resilience has four verbs. **Resist** makes harmful action harder
-without denying legitimate access. **Absorb** keeps essential functions,
-trusted communication, and human support available. **Recover** contains
-damage, helps affected people, corrects records, restores services, and
-provides remedy. **Adapt** changes defenses, institutions, incentives, and
-exercises after failures and near misses.
-
-A federated incident envelope lets providers, platforms, infrastructure
-operators, public agencies, researchers, civil society, and affected
-communities refer to the same event without sharing unlimited data or
-surrendering distinct authority. It records exposure, evidence classes,
-handoffs, privacy limits, harm, recovery, burden, appeals, and residuals.
-Success means avoided and repaired harm across the real population—not merely
-classifier accuracy, takedown count, provider uptime, or a quickly closed
-internal ticket.
+Make a small register with one row for each open path. Write down who owns it, what would count as closure and when the owner will check again. If a single team can answer those questions from its ordinary incident log, keep using that log. The harder test comes when another provider takes over the service.
 :::
 
 ## Problem
@@ -172,6 +155,23 @@ AI-artifact, and public-correction paths. NIST guidance does not prove this
 project's recovery effectiveness or completeness.
 
 ### Reporting is not automatically safe
+
+**How many people had a chance to be counted?** A town
+receives 20 verified reports of lost payments from 1,000
+applicants, then 30 from 3,000. More work reaches the office
+even as the rate of reports falls. If everyone reported at first
+and only a quarter reported later, the underlying rates would
+rise from two to four per hundred. Nothing in the two logs
+identifies that reporting fraction.
+
+The [Singapore agenda](https://aisafetypriorities.org/files/Singapore_Consensus_2026.pdf#page=6) added resilience as a fourth
+research priority. The [international synthesis](https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026_1.pdf#page=145)
+describes a shortage of evidence about effectiveness.
+Neither supplies the town’s missing denominator.
+The [worked argument from AISI](https://www.aisi.gov.uk/research/an-example-safety-case-for-safeguards-against-misuse) uses a hypothetical
+developer. Keep a local assumption about reporting just as
+visible. Would a sample drawn independently from all applicants
+lead you to keep the help desk open?
 
 Shared incident data can expose victims, confidential reporters, security
 weaknesses, or sensitive defenses. It can also enable surveillance or false
@@ -278,10 +278,26 @@ promised remedies separately from those observed as delivered. People the
 exercise cannot reach remain an uncertainty in coverage, even if every known
 case has an assigned owner.
 
+Two offices receive the same service interruption report. The
+first confirms the time of the outage and runs out of review time
+before confirming when service resumed. What should the second
+office announce? Pass along the evidence for the start time and
+the open question about restoration. Ask the recipient to identify
+who will check the latter.
+
+The [Talos public specification](../papers/talos.html#original-manuscript)
+separates consulted evidence from truth and limits review by time
+and work. Find “Talos converges because it is capped” in the v3.0
+text. A stopped review can leave a question open. Whether a second
+office can take responsibility for it requires a separate rehearsal.
+
 ### The four-stage resilience contract
 
 ```{mermaid}
+%%| fig-cap: "Proposed recovery cycle. Restoring a service can leave a person with an unresolved loss. Keep that case open when updating the next response plan."
 flowchart TD
+  accTitle: Who still needs help after service returns
+  accDescr: The cycle moves through resistance, continuity, recovery and adaptation. The stages share information about the incident and lessons from it. The separate rights path carries questions of privacy, access, due process and unrepaired harm back to those responsible.
   T["Threat and affected-system model"] --> R["Resist: access, friction, safeguards, education, defensive tools"]
   R --> A["Absorb: continuity, triage, human support, bounded degradation"]
   A --> C["Recover: contain, notify, correct, restore, remedy"]
@@ -345,6 +361,12 @@ support capacity. Graceful degradation should protect affected people rather
 than merely protect provider uptime.
 
 ### Recover
+
+A [NIST recommendation](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf#page=12) favors sharing lessons
+when they become available during response. Record the date
+of the first notice separately from the date when the person
+actually received a missing payment. A faster notice can
+coexist with a longer wait.
 
 Recovery detects scope, contains active harm, revokes reachable authority,
 notifies affected parties, preserves evidence, corrects misinformation,
@@ -777,39 +799,27 @@ Planned formalization hook: `lean:societal-resilience-and-misuse-defense.admissi
 
 ### Manifest source assignment reconciliation
 
-These rows keep Societal Resilience and Misuse Defense's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `talos` | Metadata-first comparator: [Talos Protocol](../papers/talos.html). AI labor OS. Deterministic cognitive manufacturing, typed jobs, control planes, auditability, tool isolation. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `talos` | **Author manuscript** · [Talos Protocol](../papers/talos.html). Talos v3.0 records the evidence consulted and limits review by time, tokens and cycles. Stopping review leaves the truth of a claim open. | The author describes a review process. That does not establish an institutional handoff, resolution of a dispute or a community outcome. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-An outer defense is necessary because model controls and internal incident
-command end at organizational boundaries while harms do not. Societal
-resilience joins prevention with continuity, recovery, adaptation, affected-
-party rights, and cross-organization evidence. Its unit of success is reduced
-and repaired harm under explicit coverage—not a green classifier dashboard.
+The provider has restored service.
+Can the incident team report that everyone affected has recovered?
+In the [constructed case](#worked-incident-boundary-the-service-is-restored-three-paths-remain), the record contains evidence of containment, restored service and recovery for an affected party.
+It also lists three paths through which the problem could continue.
+All three remain open.
 
-This resilience layer therefore asks not only whether an alert fired, but whether the
-right organization could act, whether help reached the affected person,
-whether essential services continued, whether a false intervention was
-reversed, whether evidence was shared lawfully, and whether the next attack
-became harder. Resilience is the measured capacity to preserve and restore
-social function under adaptation, never a rhetorical license to accept
-preventable misuse. Its evidence must include uncovered communities, delayed
-recovery, false interventions, rights burdens, and unresolved residual harm,
-not only the incidents that participating organizations successfully closed.
+Keep the successful response on the record.
+For each open path, name the person responsible for the next check, the observation that could close it and what to do if the problem returns.
+Ask how someone outside the original reporting system could reach that person.
+The exercise covers the paths named in the record.
+It gives no estimate of how many people never reported a loss, how long they waited or how many still face the same problem.
 
 ## Handoff
 
-**Stable Capability Fields** follows. It receives requirements for replaceable
-defensive services, stable incident identities, service levels, and renewal
-triggers. It does not receive authority to freeze one classifier, institution,
-or response mechanism as permanent. The handoff preserves hazard, population,
-coverage, attacker adaptation, defender burden, observed harm, recovery,
-expiry, and residual ownership so stable fields can survive implementation
-replacement. It proves neither that the fields are complete nor that any
-defense reduced harm, transferred across institutions, preserved rights, or
-earned deployment authority.
+Who takes the next call about each of the three open paths after a provider change? Send [Stable Capability Fields](stable-capability-fields.qmd) the incident identifiers, service commitments and dates for review. Keep the affected population, observed harm, changing hazards and cost of response beside the recovery record. A new provider can take over the work without inheriting a claim that the old response will work elsewhere.

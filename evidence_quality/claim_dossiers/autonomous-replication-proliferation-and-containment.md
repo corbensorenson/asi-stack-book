@@ -2,11 +2,11 @@
 
 Chapter ID: `autonomous-replication-proliferation-and-containment`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/autonomous-replication-proliferation-and-containment.qmd) · [Check the review](../../evidence_quality/claim_reviews/autonomous-replication-proliferation-and-containment.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -43,9 +43,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `autonomous-replication-proliferation-and-containment.failure_mode.012` | `failure_mode` | `causal` | `semantically_reviewed` | For Autonomous Replication, Proliferation, and Containment, a material failure mode is: benchmark-to-capability overclaim |
 | `autonomous-replication-proliferation-and-containment.formal.autonomous-replication-proliferation-and-containment-admission-boundary` | `formal_target` | `formal` | `semantically_reviewed` | A reachable eight-transition synthetic replication-containment review admits only dossiers with exact identity, denied-by-default noninherited authority, separated denominators, descendant lineage, independent containment, closure, and no real-infrastructure or support claim; identical component or local-containment signals cannot determine end-to-end replication or global containment. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

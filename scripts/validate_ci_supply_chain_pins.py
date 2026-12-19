@@ -56,7 +56,8 @@ def inventory_values(data: dict) -> tuple[dict[str, str], dict]:
     return actions, installers[0] if len(installers) == 1 else {}
 
 
-def validate_inventory(data: dict, schema: dict, *, as_of: date) -> list[str]:
+def validate_inventory(data: dict, schema: dict, *, as_of: date,
+                       expired: list[str] | None = None) -> list[str]:
     errors = validate_against_schema(data, schema, str(INVENTORY.relative_to(ROOT)))
     # Semantic consumers must not coerce or dereference rejected shapes.
     if errors:
@@ -101,6 +102,8 @@ def validate_inventory(data: dict, schema: dict, *, as_of: date) -> list[str]:
         if policy.get("fail_closed_after_due") is not True:
             errors.append("pin review policy must fail closed after the due date")
         if as_of > due:
+            if expired is not None:
+                expired.append(label)
             errors.append(f"{label}: dependency review expired on {due}; current audit date is {as_of}")
         pin = str(row.get("pin", ""))
         if not FULL_COMMIT_RE.fullmatch(pin):
@@ -292,9 +295,17 @@ def main() -> None:
     except ValueError as exc:
         errors.append(str(exc))
         as_of = datetime.now(timezone.utc).date()
-    inventory_errors = validate_inventory(inventory, schema, as_of=as_of)
+    expired: list[str] = []
+    inventory_errors = validate_inventory(inventory, schema, as_of=as_of, expired=expired)
     errors.extend(inventory_errors)
     if inventory_errors:
+        from validation_runtime import report_check
+        only_expiration = len(errors) == len(expired)
+        report_check(finding="review_expired" if only_expiration else "invalid_input",
+                     owner="ci/dependency_pin_inventory.json",
+                     action=("Review each expired pin against its upstream evidence and compatibility checks."
+                             if only_expiration else "Check inventory entries, schema, policy and audit date."),
+                     residuals=len(errors))
         print("CI supply-chain pin validation failed:")
         for error in errors:
             print(f" - {error}")

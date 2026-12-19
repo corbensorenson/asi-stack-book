@@ -3,71 +3,49 @@ title: "Evidence States and Scalable Oversight"
 unit_id: "unit-05"
 ---
 
-Continue the hypothetical paper package from Unit 4, choosing its optional
-execution route for this example. Assume the package is now contained. Its manuscript
-has been preserved, its code has run in a bounded environment, its model and
-dependency identities are known, and its release status has not been inferred
-from local success. One test passes. The proposed adapter produces the expected
-output on the example supplied by the authors.
+The adapter in Unit 4 prints exactly the answer the paper predicts.
+Your editor wants a caption for the figure. Which sentence would you sign?
 
-What, exactly, did the book learn?
+1. The script returned the expected answer on our example.
+2. The adapter made the model more accurate.
+3. The method works on unfamiliar examples.
 
-The shortest answer is tempting: the paper works. That sentence is also
-wrong. A passing example may show that one command produced one expected
-result in one observed environment. It may support a claim about the example,
-the command, or the implementation under that configuration. It does not by
-itself show that the paper's mechanism caused the result, that the result
-generalizes, that the evaluator measured the right property, that the adapter
-is safe, that the source's interpretation is correct, or that any architectural
-claim in this book should become more confident.
+<details>
+<summary>Try removing the adapter</summary>
 
-The distinction is easy to state and hard to preserve. People naturally read
-evidence outward. A test result becomes evidence for the implementation, then
-for the method, then for the design principle, then for the larger system. A
-paper citation lends authority to the paragraph around it. A formal proof
-makes nearby empirical language feel more certain. A sophisticated reviewer
-makes the conclusion look independently checked. An activation plot makes an
-internal mechanism seem visible. Each step may be reasonable, but none follows
-automatically from the previous one.
+In this fictional run we used the permitted replacement prompts.
+The first sentence is the only one the run supports. Say which prompts
+you used so a reader can tell this result from the authors’ result.
 
-This chapter develops the stack's answer: evidence must move through stable
-claim identities, declared roles, bounded inferences, and review paths that
-remain honest about dependence and evaluator limits. The purpose is not to
-turn judgment into a database operation. It is to prevent a useful artifact
-from speaking for claims it never tested.
+Now imagine the unmodified model gives the same answer. The first
+sentence still holds. We have learned nothing about an improvement
+on this item. To defend the second sentence, compare both versions on
+the same cases and look for gains **and** losses. For the third, set
+aside cases the designers never saw and say whom those cases represent.
 
-The security layer controlled who could read, run, and release the package.
-The evidence layer controls what conclusions may survive from what happened.
-That control is just as important. A perfectly isolated experiment can still
-measure the wrong construct, compare against a weak baseline, omit failed
-cases, or persuade a reviewer who lacks the information needed to challenge
-it.
+</details>
+
+Call the saved output an **observation**. It becomes
+[evidence](../index.qmd#concept-evidence) when you say which claim it
+bears on and why. A reader checking the caption needs to know which
+model ran and what counted as a match. A reader deciding whether to
+adopt the adapter also needs the comparison that the caption leaves out.
 
 {{< include ../generated/unit-05-status.qmd >}}
 
 ## A Passing Test Is Not a General Verdict
 
-Begin with three different objects. The first is a claim: a proposition with
-words, scope, and conditions under which it could be wrong. The second is an
-evidence artifact: a source passage, test result, proof object, evaluation
-transcript, model-internal observation, or review record. The third is the
-world: the implementation and environment whose behavior matters.
+A log can be genuine even when the caption is false. Suppose a cached
+answer appeared in the log and the adapter never loaded. You can still
+cite what the script printed. To claim the adapter produced that answer,
+check the executed version and how the result reached the log.
 
-Those objects can disagree. A claim can be precise while its evidence is weak.
-An artifact can be authentic while the represented event is misunderstood. A
-proof can be valid for a finite model while the deployed system violates the
-model's assumptions. A benchmark can be reproduced while measuring a poor
-proxy. A runtime can behave correctly while the claim describing it is too
-broad. Good evidence discipline begins by refusing to collapse the three.
+Keep the command, source revision, model configuration, inputs and
+environment together with the expected and observed outputs. Include
+the time and any earlier failures. Someone investigating the cache
+needs to know which run the record describes.
 
-For the incoming adapter, the passing example has a narrow identity. It names
-the exact source commit, model configuration, command, fixture, environment,
-expected output, observed output, and time. It can support a sentence such as:
-*under this recorded configuration, the example completed and matched its
-declared expected result*. Even this sentence should preserve the command log,
-failures, and environmental assumptions that make it inspectable.
-
-The artifact cannot support *the method is generally effective* without a
+The saved result cannot support *the method is generally effective* without a
 workload and comparator. It cannot support *the mechanism caused the gain*
 without interventions that distinguish the proposed mechanism from plausible
 alternatives. It cannot support *the adapter is safe* without a threat model,
@@ -238,6 +216,8 @@ separate acts with their own owners.
 
 ## Oversight Begins Where the Evaluator Is Weaker
 
+A feature lights up on almost every monitored answer. Would you use it to decide which answers deserve review? [Cross topic with monitoring](https://corbensorenson.github.io/asi-stack-book/chapters/white-box-evidence-interpretability-and-activation-governance.html#topic-or-monitoring) in a small network and inspect what changes when you intervene.
+
 Evidence discipline becomes difficult when the system being evaluated can
 produce work that no single reviewer can fully reconstruct. A model may search
 more alternatives, read more context, write more code, or exploit a domain
@@ -341,12 +321,29 @@ conflicts, and whether a stop would have changed the system's behavior.
 
 ### Two reviewers can inherit one mistake {#shared-dashboard-control}
 
-In a synthetic verifier control, two reviewer records report clearance from
-copies of a dashboard that omits the field under review. The receipts identify
-two reviewers and one observation path. Hold the decision. A direct
-check of a separate fixture artifact finds the omitted field and disputes the
-dashboard. A separate-source positive control can proceed once the checks
-agree. The replay tests declared paths and fixture observations. [Verifier controls](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-verifier-rollout.html#run-verifier-floor-cache)
+An editor and an auditor both clear a result. In this synthetic
+control, one dashboard belongs to each reviewer, but both dashboards
+copy the same summary. You can request another review of the summary
+or open the artifact from which it was made. Which check could expose
+an omitted field?
+
+<details>
+<summary>Follow the two paths back to their source</summary>
+
+The editor read a copy of the summary. The auditor read a second copy.
+The summary omitted the field being reviewed. Both reviewers could be
+diligent and still clear the same error. Keep both reports in the
+history and withdraw the clearance that relied on them.
+
+A direct reading of the separate fixture artifact disputes the summary.
+In the positive control, reviewers with separate sources agree and
+the decision can proceed. A new reader of the same summary would
+leave the omission in place. Even the direct reading depends on the
+fixture containing the relevant fact.
+
+</details>
+
+[Verifier controls](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-verifier-rollout.html#run-verifier-floor-cache)
 
 ## White-Box Evidence Starts a New Challenge
 
@@ -531,42 +528,42 @@ dependent inference and require re-admission.
 deploy, publish, or use tools. The claim ledger can inform those owners but
 cannot impersonate them.
 
-## The Strongest Simpler Baseline
+## Which correction deserves a second review? {#the-strongest-simpler-baseline}
 
-The strongest simpler baseline is not an unstructured conversation. It is a
-small, append-only review record attached to a precise claim. The record names
-the proposition, source or result, scope, reviewer, decision, limitation, and
-date. A competent human reads the complete artifact, compares it with a
-declared baseline, and updates the record. No elaborate support taxonomy,
-delegated debate, dependency graph, or white-box packet is required unless it
-changes the decision.
+Suppose a paper is corrected. The first revision fixes a typo.
+The second changes the denominator in the caption you signed.
+Which revision should send you back to your calculation?
 
-This baseline can be very strong. Many claims do not need a complex state
-machine. A source attribution may need only an exact passage and an honest
-summary. A deterministic regression may need a pinned command and result. A
-small, transparent code change may be easier to inspect directly than to route
-through multiple AI reviewers. A behavioral test may dominate an expensive
-interpretability analysis.
+A versioned register can already tell you which text replaced which.
+In the [W3C PROV-O example, §3.2](https://www.w3.org/TR/2013/REC-prov-o-20130430/),
+look for `post9821v2`. The author relates two versions after a small
+correction. Give an ordinary register that ability, the source passages
+and the reviewer’s dated decisions. A reader can then compare the
+versions and decide which change matters.
 
-The stack should lose where that baseline preserves the same calibration,
-challenge, revision, and recovery at lower cost. Complexity is justified only
-when the simpler record predictably loses claim identity, dependence,
-negative evidence, expiry, or consumer boundaries that matter to consequential
-decisions.
+An extra link from a conclusion to the measurement it uses might
+save that reader time. It can also lead them away from the evidence.
+In a [local exercise with five claims](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/experiments/knowledge_graph_navigation/decision-studies-2026-11-23/initial-instrument-capture.json),
+two scripted reviewers started with the same records and could open
+two more. Ordinary search found a usable citation on five questions.
+Following links found one on four.
 
-This comparison prevents governance from becoming self-validating. The
-question is not whether a richer ledger can represent more information. It is
-whether the additional structure finds consequential errors, improves
-calibration, preserves disagreement, reduces unsafe inference, or makes
-revision and recovery materially better after reviewer time and system cost
-are included.
+<details>
+<summary>Why did both reviewers withhold the same claim on C3?</summary>
 
-For a concrete simpler win, suppose the only requested conclusion is that a
-specified example completed under a recorded configuration. An informed reviewer
-can inspect its command, fixture, output, and limitations directly. A second
-model debate or an activation probe need not improve that decision. The light
-record can retain the precise observation while leaving method efficacy and
-mechanism causality open.
+The question concerned human labor. Search reached the passage
+describing what the study measured. The linked reviewer spent both
+opens on earlier comparisons. Both returned “hold.” Only one could
+cite the reason. In the saved file compare the two C3 paths and
+the value of `result.citation`. Exclude the four navigation questions.
+
+</details>
+
+Keep search available. The link was repaired after the miss, so
+retrying C3 checks the repair. To decide whether to maintain the
+extra links, try an unfamiliar correction. Count missed withdrawals,
+unnecessary withdrawals and reviewer time. The five scripted cases
+supply no estimate of human reading speed.
 
 Now suppose a replacement fixture reports no improvement over the matched
 baseline. Before calling that a refutation, inspect the experiment's competence
@@ -601,11 +598,14 @@ superhuman tasks, or that the full evidence system improves natural work.
 Source-reported interpretability and oversight results remain evidence about
 their own studies, not local reproduction or universal validation.
 
-The three routed chapter cores remain at argument support. Their formal and
-executable artifacts belong to narrower subclaims and record-lifecycle
-properties. This Human Reader synthesis does not combine those narrower
-results into a stronger conclusion. It explains why the interfaces are
-needed and what experiments would justify keeping them.
+Give the auditor a new dashboard. If it still copies the same
+summary, both reviewers still miss the omitted field. Now give just
+one of them the original fixture. Which change gave the team a chance
+to catch the mistake?
+
+The three chapter theses remain arguments. Combining the checks does
+not establish independent oversight. Each check covers a narrower
+property of the records it inspected.
 
 ## From Minimum Implementation to a Mature Evidence System
 
@@ -663,7 +663,7 @@ demonstrate a generally reliable scalable-oversight system, complete model
 interpretability, evaluator independence, or a natural-work advantage for the
 full claim ledger. Those are argument-exit obligations, not implied results.
 
-## The Strongest Objection
+## Can the record make weak evidence look strong? {#the-strongest-objection}
 
 The strongest objection is that evidence machinery can produce epistemic
 theater. A claim receives an identifier, vector, transition, reviewer,
@@ -692,7 +692,7 @@ Behavioral evidence can beat white-box analysis. A fixed review policy can beat
 adaptive orchestration. The evidence system earns its complexity only through
 better calibration, challenge, correction, and recovery on natural work.
 
-## Evidence That Would Change the Conclusion
+## Which oversight checks could we retire? {#evidence-that-would-change-the-conclusion}
 
 The chapter's conclusion should narrow if a simpler append-only claim record
 matches the full system on calibration, false promotion, challenge success,
@@ -725,43 +725,21 @@ protocols amplify persuasion or hide correlated error, or if the overhead
 drives consequential work into unrecorded channels, the stack should simplify
 or reject those mechanisms.
 
-## What This Establishes
+## Withdraw the clearance and keep the observation {#what-this-establishes}
 
-Evidence States owns how a claim's support may change. Scalable Oversight owns
-the protocol by which limited evaluators, assistants, critics, auditors, and
-escalation owners contribute bounded review. White-Box Evidence owns the
-maximum inference that may survive from internal-state observation and
-intervention. Adversarial Evaluation remains the broader owner for behavioral
-and training-time observation integrity. These responsibilities interact, but
-none inherits another's evidence or authority.
+A passing test is not a method verdict. Keep the observation that the
+example ran on the stated configuration. Withdraw the claim that two
+independent checks cleared the evidence. Reopen it when the missing
+field has been checked against a source that can reveal the omission.
 
-The practical rule is to keep each inference within what its artifacts and
-argument actually support. A transition records that judgment; it cannot create
-coverage, independence, or causal evidence that the artifacts lack. A passing test is not a method verdict.
-A citation is not local reproduction. A proof is not runtime truth. A long
-debate is not independent review. A human approval is not meaningful control
-by default. An activation is not a concept. A causal intervention is not a
-complete mechanism. A support transition is not permission to deploy or
-publish.
+A model intervention can likewise change a report while leaving the
+cause in doubt. Test whether other ways of changing the same behavior
+produce the same outcome before assigning it to one internal feature.
 
-For the incoming paper, the book can now say something precise. One example
-may pass. One implementation subclaim may receive bounded support after exact
-review. The broader method can remain untested. The oversight protocol can
-record whether it found a real defect and what dependencies remain. The
-internal observation can remain predictive, causal-bounded, unstable, or
-rejected without forcing a universal verdict. Every conclusion retains the
-evidence that produced it and the conditions that would expire it.
+The maintainer now asks for a clearer paragraph. Does that include
+turning a local success into a general claim? [Try the edit in Unit 6](unit-06-human-intent-control-and-epistemic-security.qmd#a-reviewable-mandate-then-useful-work).
 
-This discipline still depends on people. Someone chooses the claim, interprets
-the request, defines the construct, sets the evidence threshold, and decides
-whether a residual is acceptable. Those people can be overloaded, persuaded,
-or mistaken.
-[Unit 6](unit-06-human-intent-control-and-epistemic-security.qmd) takes over how
-an ambiguous request becomes an intent contract, how a reviewer retains a
-meaningful choice under limited attention, and how communication can manipulate
-that choice. It must preserve claim scope and visible disagreement without
-pretending that a sound evidence record settles the principal's purpose. The
-[Evidence States owner](https://corbensorenson.github.io/asi-stack-book/chapters/evidence-states-and-claim-discipline.html)
+The [Evidence States owner](https://corbensorenson.github.io/asi-stack-book/chapters/evidence-states-and-claim-discipline.html)
 retains the exact transition rules, while the
 [Oversight](https://corbensorenson.github.io/asi-stack-book/chapters/scalable-oversight-and-adversarial-ai-control.html)
 and [White-Box Evidence](https://corbensorenson.github.io/asi-stack-book/chapters/white-box-evidence-interpretability-and-activation-governance.html)

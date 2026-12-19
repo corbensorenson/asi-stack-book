@@ -544,11 +544,11 @@ def validate_path(path: str, errors: list[str]) -> None:
         errors.append(f"Missing referenced path: {path}")
 
 
-def validate(args: argparse.Namespace) -> list[str]:
+def prepare_ledger(files, write: bool) -> list[str]:
     errors: list[str] = []
     registry = load_json(REGISTRY)
     if not isinstance(registry, list):
-        return ["experiments/phase5_harness_registry.json must contain a list."]
+        raise ValueError("experiments/phase5_harness_registry.json must contain a list.")
     if len(registry) != 22:
         errors.append(f"Expected 22 Phase 5 registry harnesses, found {len(registry)}.")
     if len(BOOK_GATE_CHECKS) != 49:
@@ -578,8 +578,8 @@ def validate(args: argparse.Namespace) -> list[str]:
             errors.append(f"Appendix E is missing required generated-test-spec fragment: {required_fragment}")
 
     expected = render_ledger()
-    if args.write:
-        LEDGER.write_text(expected, encoding="utf-8")
+    if write:
+        files.write(LEDGER, expected)
     elif not LEDGER.exists():
         errors.append(f"{rel(LEDGER)} is missing; run with --write.")
     elif LEDGER.read_text(encoding="utf-8") != expected:
@@ -598,7 +598,18 @@ def validate(args: argparse.Namespace) -> list[str]:
     for line in status_text.splitlines():
         if line.startswith("| Test harnesses |") and len(line) > 900:
             errors.append(f"{rel(STATUS)} Test harnesses row is still too long: {len(line)} characters.")
+    if errors:
+        raise ValueError("\n".join(errors))
     return errors
+
+
+def validate(args: argparse.Namespace) -> list[str]:
+    from source_refresh import STATUS_GROUPS, refresh
+    try:
+        return refresh(ROOT, STATUS_GROUPS, lambda files: prepare_ledger(files, args.write),
+                       write=args.write, destinations=(LEDGER,))
+    except (OSError, ValueError) as error:
+        return str(error).splitlines()
 
 
 def main() -> None:
@@ -612,7 +623,7 @@ def main() -> None:
             print(f" - {error}")
         sys.exit(1)
     total = len(load_json(REGISTRY)) + len(BOOK_GATE_CHECKS)
-    action = "wrote" if args.write else "validated"
+    action = "refreshed" if args.write else "validated"
     print(
         f"Test harness status ledger {action}: {total} wired checks "
         f"({len(load_json(REGISTRY))} Phase 5, {len(BOOK_GATE_CHECKS)} book-gate)."

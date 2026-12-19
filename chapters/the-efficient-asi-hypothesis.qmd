@@ -4,7 +4,7 @@ chapter_id: "the-efficient-asi-hypothesis"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "viea"
   - "rmi"
@@ -23,7 +23,7 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "The core claim has exact source-note mappings for all assigned sources in Appendix C; nine carry local raw-cache passage review and the complete authenticated `moecot` connector text is passage-reviewed, while runtime artifacts remain unimported."
+  - "The mapped evidence includes nine local cache reviews and the authenticated MoECOT text. Runtime artifacts remain unimported. The precision proposal describes a comparison that remains untested here."
   - "The costed_route_record fixture validates schema/example consistency only. `AsiStackProofs.Efficiency` now supplies an executable finite selector and proofs of listed-candidate membership, eligibility, and minimum complete seven-class modeled cost, plus cost algebra, absence completeness, a reachable witness, and cheaper unauthorized and failed-quality countermodels. The independent synthetic route-search probe agrees with that selector on two finite traces and retains six expected-invalid controls. The stronger `AsiStackProofs.ResourceEconomicsRefinement` lifecycle owns request-through-closure governance. Route-search completeness, cost-estimate accuracy, quality calibration, measured efficiency, benchmark performance, model quality, deployment, and downstream compression utility remain unimplemented."
   - "External grounding now includes source-noted comparators for sparse MoE systems, learned/query routing, prompt compression, speculative generation, and broad benchmarks; these are comparator records only, not reproduced efficiency evidence."
 ---
@@ -79,9 +79,14 @@ It inherits the stack boundary from the opening frame and asks the first design 
 ::: {.asi-human-only}
 ## Human Reading Path
 
-Use the [invoice trace](#a-concrete-failure-the-cheap-route-that-hid-its-repair-bill)
-to account for savings after verification and repair. The search comparison
-above shows how a measured win can change when the budget changes.
+**Concrete lens.** Imagine that a cheap invoice classifier misses a
+currency change and a clerk catches it before payment.
+
+The [invoice trace](#a-concrete-failure-the-cheap-route-that-hid-its-repair-bill)
+shows what happens when the error reaches payment. If the clerk already
+checks every currency, charge both routes for that check. If only one
+route sends extra invoices back, charge that route for the additional
+work. Counting the repair time that fell to another team can reverse the apparent saving.
 :::
 
 ## Problem
@@ -159,7 +164,7 @@ The claim remains at `argument` support. RMI supports residual escrow and ratche
 
 ### Claim-source mapping status
 
-Appendix C now maps this core claim to every assigned source note. Nine mappings also carry reviewed local raw-cache passage references in the manifest. The complete authenticated `moecot` connector text has been passage-reviewed; its private text is not published and runtime artifacts remain unimported. The mappings justify the design vocabulary, not measured efficiency.
+Would a more precise route pay for the work of choosing it? Count that work and the cost of repairing a bad choice. Nine of the fifteen mappings in [Appendix C](../appendices/C_claim_evidence_matrix.qmd) point to passages in local copies. The [opening chapter](asi-is-a-stack-not-a-model.qmd#claim-source-mapping-status) explains the separate review of the private `moecot` text. Its reported runs cannot fill either cost entry here. Measure both on the same requests as the ordinary route.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -220,7 +225,7 @@ candidate, not an axiom.
 ### Scaling laws, emergence, and capability forecasting
 
 Efficiency governance must reason about scale without turning an empirical fit
-into destiny. Kaplan et al. report power-law relationships between
+into destiny. [Kaplan et al., Figure 1](https://arxiv.org/pdf/2001.08361v1#page=3) report power-law relationships between
 cross-entropy loss, model size, data, and compute in a bounded language-model
 regime. Hoffmann et al. show why the allocation matters: within their studied
 family, a smaller model trained on substantially more data outperformed larger
@@ -228,6 +233,13 @@ undertrained systems under a comparable compute budget. The policy lesson is
 not one eternal parameter-to-token ratio. It is that model size, data quantity
 and quality, optimizer, architecture, training duration, and lifecycle cost
 must be planned jointly and re-fit when the regime changes.
+
+A smaller workload can masquerade as a better method. Suppose a simulator
+takes half as long after it stops updating half the rooms in a building.
+Ask whether anyone still needs the temperature in those rooms. The
+[scope term in the simulation draft](../papers/simulation_scaling.html#derivation-of-the-simulation-scaling-law) makes that question explicit.
+Even [under its simplifying assumptions](../papers/simulation_scaling.html#discussion-and-limitations), reducing the scope alone
+tells us little about efficiency on the original task.
 
 A **Scaling Forecast Record** should bind:
 
@@ -241,17 +253,29 @@ A **Scaling Forecast Record** should bind:
 - invalidation triggers for architecture, curriculum, post-training,
   retrieval, tool, routing, memory, or inference-time-compute changes.
 
-The distinction between loss and capability is essential. A smooth
-cross-entropy curve can coexist with a task metric that appears to turn on
-abruptly. Wei et al. catalogue such apparent emergent abilities. Schaeffer,
-Miranda, and Koyejo show that discontinuous or nonlinear scoring can create
-apparent emergence from smoothly changing outputs in studied settings. Both
-observations matter: the former warns that operational capabilities may cross
-useful or dangerous thresholds; the latter warns that the threshold may be a
-measurement artifact.
+**Buy another run or test the current one?** Suppose the probability
+of producing a complete correct answer is 1% on each independent
+question. What chance do you have of seeing even one success in 50
+tries? Would duplicating the results six times help?
 
-The stack therefore does not choose “emergence is real” or “emergence is a
-mirage” as a global position. It runs a threshold protocol:
+The chance of missing every success is $0.99^{50}$. Subtract from
+one to get a 39.5% chance of seeing at least one. The first sample
+size to reach 95% is 299 fresh questions. Six copies of the same 50
+outcomes still give you only 50 chances. These are invented inputs.
+Finding one success would say little about reliability.
+
+[Wei and colleagues](https://arxiv.org/pdf/2206.07682v2#page=19)
+found that loss improved before a clear gain in task scores on six
+selected BIG-Bench tasks. [Schaeffer, Miranda and Koyejo](https://proceedings.neurips.cc/paper_files/paper/2023/file/adc98a266f45005c403b8311ca7e8bd7-Paper-Conference.pdf#page=5)
+show two ways of finding earlier progress on arithmetic. They changed
+the score to count token edits. Separately they kept accuracy and
+collected more examples. If only a complete correct answer works,
+price a larger evaluation before buying another training run. A smaller
+edit distance can still mean a failed job.
+
+Include test costs in the forecast. [The compute estimate](../appendices/H_external_sources.qmd#reading-ext_scaling_laws_neural_language_models_2020)
+on a fitted curve leaves open how many hours the next run will take.
+Use the following checks before deciding what to buy.
 
 1. freeze the capability definition and operational consequence;
 2. report continuous, probabilistic, and decision-threshold metrics together;
@@ -317,7 +341,10 @@ Efficiency becomes meaningful only when the stack records what it chose not to s
 The concrete mechanism is a costed route ledger around a minimum-viable-intelligence decision.
 
 ```{mermaid}
+%%| fig-cap: "Proposed cost accounting. Both routes reach the verifier. Follow the return arrow before comparing prices, since the second attempt can erase the saving."
 flowchart LR
+  accTitle: Where a cheap attempt can add another bill
+  accDescr: Quality and permission constrain the route. A small model or an escalated reviewer produces an artifact. Verification can send it forward for possible reuse or return unfinished work to route selection. Count both attempts when the first fails.
   A["Task contract"] --> B["Quality predicate"]
   A --> C["Authority ceiling"]
   B --> D["Capability profile"]
@@ -357,13 +384,14 @@ These are not benchmark results. They are accounting states. They let a future i
 
 ### Functional precision as one routed resource
 
-The stack can route numerical precision just as it routes model capacity,
-context, search, deliberation, tools, and verification. A low-cost
-representation may be adequate for one protected contract and inadequate for
-another. The route may add residual precision, switch kernels, invoke the
-reference artifact, abstain, or escalate. This is architectural
-self-improvement only when the new route is qualified, observable, reversible,
-and cheaper on the joint quality-and-cost frontier.
+An invoice total falls close to a rounding boundary. Would a wider
+number format help more than a calculator? Sorenson’s
+[precision proposal](../papers/precision_contract.html#precision-escalation-as-metareasoning) weighs the benefit of refinement against its cost.
+Which obligations must hold regardless of cost? Compare
+the extra digits with [other ways to check the total](../papers/precision_contract.html#precision-should-coexist-with-other-adaptive-resources). A model that
+already lost a line item may compute the wrong sum with perfect precision.
+Count the cost of choosing the route. For this book, a replacement also
+needs an observable qualification test and a way to reverse the change.
 
 Bits per weight are therefore not the efficiency objective. The denominator
 includes complete executable description, moved bytes, decode work, latency,
@@ -390,24 +418,24 @@ Efficiency decisions travel through the Costed Route Record.
 
 Minimum fields:
 
-- `task_id`
-- `route_state`
-- `task_contract_ref`
-- `quality_predicate`
-- `authority_ceiling`
-- `candidate_routes`
-- `selected_route`
-- `rejected_lower_cost_routes`
-- `verification_result`
-- `outcome_state`
-- `cost_accounting`
-- `cost_classes`
-- `hidden_cost_checks`
-- `residual_obligations`
-- `fallback_route`
-- `promotion_candidate`
-- `support_state_effect`
-- `non_claims`
+- **What may the worker do to obtain a passing answer?** `task_id`,
+  `route_state`,
+  `task_contract_ref`,
+  `quality_predicate`,
+  `authority_ceiling`
+- **Why did the cheaper route lose?** `candidate_routes`,
+  `selected_route`,
+  `rejected_lower_cost_routes`
+- **Did the chosen route deliver an acceptable answer?** `verification_result`,
+  `outcome_state`
+- **Which costs might the comparison omit?** `cost_accounting`,
+  `cost_classes`,
+  `hidden_cost_checks`
+- **If work remains, where can it go?** `residual_obligations`,
+  `fallback_route`
+- **Does this result warrant a broader recommendation?** `promotion_candidate`,
+  `support_state_effect`,
+  `non_claims`
 
 Planning supplies the task contract and quality predicate. Routing proposes candidate routes. Governance checks authority ceilings. Execution produces the artifact. Evidence decides whether the cost/quality result is strong enough to compile into a tool, regression, memory, or capability field. Any open obligation remains attached to the route record.
 
@@ -447,19 +475,64 @@ Efficiency laundering is the central economic failure: the system chooses a fast
 
 ## Minimum Viable Implementation
 
-Start with a `costed_route_record` schema plus one valid fixture. It should not claim empirical efficiency. It should only prove that the book can represent the decision boundary it is asking future systems to test: task, route state, task contract, predicate, route choices, outcome state, cost accounting, cost classes, hidden-cost checks, verification result, residual obligations, fallback, support-state effect, and non-claims.
+Try the second example in the route selector. You have to shorten a
+summary and preserve its citations. Which would you choose if the
+model alone cost 14 units for compression and 31 for a checked edit?
 
-A three-route comparison is the first honest efficiency fixture: one cheap route rejected because verification fails, one expensive route accepted because it satisfies the predicate, and one compressed route blocked because repair burden exceeds savings. Lean now supplies an executable finite selector over seven explicit cost classes and proves that any selected route is listed, eligible, and minimum among the authored eligible candidates. The independent synthetic route-search probe agrees on two bounded traces and rejects lower-cost eligible route omission, hidden-cost class omission, erased residuals, compression-utility overclaim, authority bypass, and missing negative controls. Its scope is accounting and selection discipline only; candidate-set completeness and empirical truth of cost or quality declarations remain outside it.
+| Work in the synthetic example | Compress | Edit and check | Manual review |
+|---|---:|---:|---:|
+| Model and context | 15 | 36 | 74 |
+| Verification and repair | 54 | 16 | 18 |
+| Human review, regression checks and rollback | 5 | 6 | 36 |
+| Total modeled units | 74 | 58 | 128 |
 
-The minimum is useful when a rejected low-cost path remains as visible as the accepted path.
+Compression loses twice. The example declares that the compressed
+summary lost useful information. Even if we repaired that defect at
+no additional cost, the checked edit would still cost 16 units less.
+The checked edit leaves an obligation to review citations. Recording
+the obligation lets the selector consider that route. A contract that
+requires the review to finish before publication would need another
+check before release.
+
+Run the two examples from the repository root with the pinned Lean
+toolchain available.
+
+```sh
+python3 scripts/validate_efficiency_route_search_probe.py --write-result
+```
+
+Inspect `valid_selections` in `build/efficiency-route-search-current.json`.
+The Python check and Lean's `SelectMinimumEligible` compare the same
+ordered lists. Only the supplied routes enter the comparison. The first example selects a transformation with verification at 48
+units. The second selects the checked edit at 58. Each uses seven cost
+classes. The table combines classes for display. A `costed_route_record`
+can describe a decision, but the selector trusts the declared costs
+and the judgments about quality, permission and remaining obligations.
 
 ## Mature Research Target
 
-The beyond-SOTA target is a governed route economy for cognition, not a larger model, a cheaper model, or a single acceleration trick. Conditional-computation systems, model cascades, compression schemes, fast-generation methods, and broad benchmark suites each attack one cost surface. A mature Efficient ASI stack would make those surfaces comparable by forcing every route to carry the same contract: task predicate, authority ceiling, selected and rejected candidates, visible cost classes, verification result, fallback path, residual obligations, and support-state effect.
+Can a routing policy keep its advantage once a new invoice format
+arrives? A mature comparison would start by giving the proposed router
+and an ordinary model cascade the same templates, checks, larger model
+and access to a clerk. Have a separate person establish the correct
+payment fields before inspecting either policy's decisions. Keep all
+invoices from one supplier together when assigning cases so a repeated
+layout cannot masquerade as a new one.
 
-In that endpoint, capability grows because the system learns where expensive cognition is actually necessary and where prior work can be reused without losing the predicate. Repeated work becomes tools, memories, regressions, proofs, route policies, or capability-field candidates. Compressed work carries repair contracts. Specialist lanes compete under readiness gates. Benchmarks measure not only visible score but residual burden, hidden cost, fallback cost, and regression survival. A route that merely saves tokens is not efficient until it survives the whole accounting surface.
+Freeze both policies and the definition of a correct payment. Include
+cases the clerk could not resolve. Record how long those suppliers wait
+and how much work remains. A route that defers hard cases could look
+cheaper per accepted invoice while fewer suppliers get paid on time.
+Compare the number paid correctly by the deadline across the same set
+of invoices, then price the whole queue, including follow-up work.
+Count a shared review once on each side. Charge policy maintenance
+over the period in which it serves those invoices.
 
-That endpoint would outgrow both scale-only and cheap-route-only framings. Scale remains available when the contract requires it; smaller or faster routes earn use only when they preserve quality, authority, and residual honesty. The efficient-ASI claim remains at `argument` until route ledgers, lower-cost comparison traces, residual-accounting tests, hidden-cost audits, and quality/cost benchmarks show that cheaper cognition actually preserves the required predicates.
+Repeat the comparison on another period and inspect the losses by
+supplier. A large customer with a familiar layout could account for the
+entire saving. Keep the ordinary cascade if the advantage disappears
+for the workload you expect. Until those observations exist, the
+finite minimum leaves the practical routing question open.
 
 ## Codex test plan
 
@@ -482,7 +555,7 @@ That endpoint would outgrow both scale-only and cheap-route-only framings. Scale
 | `lean:efficiency.minimum_viable.operational_invariant` | `AsiStackProofs.Efficiency` | The executable finite selector returns only a listed eligible route whose complete seven-class modeled total is no greater than every eligible candidate; cheaper unauthorized and failed-quality routes cannot displace the bounded minimum. | implemented |
 | `lean:efficiency.minimum_viable.failure_blocks_promotion` | `AsiStackProofs.Efficiency` | A promoted result with open obligations and no residual record causes the finite residual-promotion predicate to fail. | implemented |
 | `lean:efficiency.claim_admission_lifecycle_route` | `AsiStackProofs.ResourceEconomicsRefinement` | A reachable nine-stage route-economy lifecycle requires scoped request identities, complete resource and hidden-cost accounting, protected capacity, fallback, actual spend, useful-outcome and resource-bill separation, verification, residual and recovery records, reconciliation, evidence transition, and closure without support or external-effect authority. | implemented |
-| `lean:efficiency.route_search.probe_fixture_bridge` | `AsiStackProofs.ResourceEconomicsRefinement` | The independent synthetic route-search consumer computes two valid and six expected-invalid outcomes over fourteen candidates, while the reachable lifecycle supplies the formal cost, verification, residual, fallback, reconciliation, and no-authority boundary; neither asset is treated as measured efficiency or complete search. | implemented |
+| `lean:efficiency.route_search.probe_fixture_bridge` | `AsiStackProofs.ResourceEconomicsRefinement` | Python and Lean agree on the selected position and modeled cost for both valid lists. The two valid traces contain eight candidate rows and the six rejected controls contain seven. The separate lifecycle covers cost, verification, fallback, residuals and reconciliation without granting authority. Neither check measures efficiency or establishes search completeness. | implemented |
 
 The formal and executable responsibilities are deliberately separated.
 `AsiStackProofs.Efficiency` owns complete seven-class cost addition and
@@ -538,22 +611,35 @@ The external comparator set is now wider than the original three-record anchor. 
 
 ### Manifest source assignment reconciliation
 
-These rows keep The Efficient ASI Hypothesis's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_scaling_laws_neural_language_models_2020` | Passage-reviewed comparator: Scaling Laws for Neural Language Models. Supplies empirical prior art for smooth loss scaling with model size, data, and compute inside the studied language-model family, establishing why route and capability planning should use fitted curves rather than scale folklore. | The reported relationships are metric-, architecture-, data-, and regime-bound; this repository has not reproduced the runs, and loss scaling is not a downstream-capability or safety forecast. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_chinchilla_compute_optimal_2022` | Passage-reviewed comparator: Training Compute-Optimal Large Language Models. Supplies the compute-allocation result that parameter count and training-token count must be optimized jointly, countering the assumption that the largest parameter count is automatically the most efficient use of a fixed budget. | The optimum is fitted within the authors' model, data, and compute regime; the repository has not reproduced the training campaign and does not treat the prescription as architecture-independent. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_emergent_abilities_2022` | Passage-reviewed comparator: Emergent Abilities of Large Language Models. Provides evidence that some benchmark scores appeared discontinuous across reported model scales, motivating threshold surveillance and held-out capability probes rather than assuming every measured ability improves smoothly. | The catalogued effects depend on model family, prompting, task, and metric and do not establish prospective predictability or abrupt underlying mechanism changes. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_emergence_mirage_2023` | Passage-reviewed comparator: Are Emergent Abilities of Large Language Models a Mirage?. Provides the necessary measurement counterweight: discontinuous scoring rules can transform smoothly improving outputs into apparently abrupt benchmark abilities. | The result explains studied apparent discontinuities but does not prove that every capability transition is smooth, measurement-induced, or operationally harmless. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `precision_contract` | Metadata-first comparator: [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Corben-authored July 2026 theoretical and systems paper replacing universal per-weight precision questions with a contract-relative functional rate-distortion problem over complete executable descriptions. It proposes representation canonicalization, protected-behavior contracts, precision fields, progressive base/residual encoding, dynamic routing, full physical and assurance-cost accounting, a Functional Precision Compiler, and scoped precision certificates. Existing chapters are upgraded first; no universal bit bound, implemented compiler, preserved-behavior result, efficiency result, certificate validity, support promotion, SOTA, AGI, or ASI claim is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_scaling_laws_neural_language_models_2020` | **External comparator** · Scaling Laws for Neural Language Models. The resource axis of a scaling curve needs a definition before comparing training plans. | A fitted compute budget is different from measured elapsed time, failed runs or the cost of serving a request. |
+| `ext_chinchilla_compute_optimal_2022` | **Source note only** · Training Compute-Optimal Large Language Models. Supplies the compute-allocation result that parameter count and training-token count must be optimized jointly, countering the assumption that the largest parameter count is automatically the most efficient use of a fixed budget. | The optimum is fitted within the authors' model, data, and compute regime; the repository has not reproduced the training campaign and does not treat the prescription as architecture-independent. |
+| `ext_emergent_abilities_2022` | **External comparator** · Emergent Abilities of Large Language Models. A training budget decision can depend on a different outcome from improvement in loss. | Six tasks selected for apparent emergence cannot estimate the frequency of such changes in an unselected workload. |
+| `ext_emergence_mirage_2023` | **External comparator** · Are Emergent Abilities of Large Language Models a Mirage? A flat accuracy plot can hide differences that a larger evaluation reveals. | Extra queries cost time. A better estimate of accuracy does not show that accepting approximate answers is worthwhile. |
+| `precision_contract` | **Author manuscript** · [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Compares the expected gain from more precision with its marginal cost, subject to mandatory constraints. A different resource could serve the same need. | This routing criterion is a proposal. The cost of deciding when to switch may erase a gain. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-The efficient path to advanced capability is an economy of cognition. Capability grows when work can move to the smallest adequate capability, solved work can be reused, lawful structure can be compressed without hiding repair cost, and fallback routes remain available when the cheap path is not enough.
+The cheapest listed route can lose before you compare prices. A draft
+that drops a required citation fails the task. A draft with an outstanding
+review can pass a drafting contract and still be ineligible for release.
+If both surviving routes deliver the same accepted work, compare the cost
+of finding, checking and repairing it, including work that falls to the
+next shift.
 
-The discipline is accounting. A route is not efficient because it is small, fast, or elegant. It is efficient when the record shows what quality predicate it satisfied, what it cost, which alternatives were rejected, what residual remains, and what fallback is available. That requirement keeps efficiency tied to evidence instead of aesthetic compression. It also keeps cheap cognition from becoming an authority leak. The stack may prefer a smaller model, cached proof, compressed artifact, specialist core, or generated reconstruction only when the surrounding record still shows permission, adequacy, verification burden, and rollback. Efficiency without those records is just hidden risk.
+Try changing one entry in the [summary example](#minimum-viable-implementation).
+Suppose you discover a further 70 units of review work on the checked
+edit. It now ties manual review at 128. One more unit would make manual
+review cheaper. A proof that the selector found a minimum still holds
+in each case. The inputs changed. An omitted route or an unpaid bill
+can change the practical answer without contradicting the proof.
+
+For the invoice service, keep the current cascade until a comparison
+on the same workload shows a saving at the required quality and deadline.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -590,8 +676,9 @@ Across 24 atoms, the terminal ledger records 19 `blocked_after_full_attempt`; 5 
 
 ## Handoff
 
-The efficiency denominator is incomplete until every candidate route knows
-where permission stops. **System Boundaries and Authority** therefore takes
-the route ledger's task, quality, fallback, and cost fields and binds them to a
-principal, grant, lease, scope, ceiling, and revocation state. A cheaper route
-that widens authority is an unsafe saving, not evidence for this hypothesis.
+Suppose the clerk can view an invoice but only the payments team can
+change the amount. Who can use the cheaper route now? Carry the invoice,
+the proposed change and the clerk’s grant into
+[System Boundaries and Authority](system-boundaries-and-authority.qmd#grant-to-effect-authority).
+Check the grant again when the change would take effect. A price
+comparison cannot settle that decision.

@@ -5,8 +5,8 @@
 | Source ID | `ext_openai_prompt_caching_docs_2026` |
 | Source title | Prompt Caching |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | Current official documentation inspected 2026-07-23, https://developers.openai.com/api/docs/guides/prompt-caching |
-| Ingestion basis | Official product and API documentation; no provider-internal implementation, bill, latency result, or cache behavior was independently reproduced. |
+| Source version / URL | Official documentation inspected 2026-07-23, https://developers.openai.com/api/docs/guides/prompt-caching |
+| Ingestion basis | Official documentation inspected in July and checked on 2026-12-12. No service or performance run. |
 
 ## Thesis
 
@@ -24,11 +24,17 @@ output.
 
 ## Evidence
 
-The documentation specifies current public API behavior. On the current
-GPT-5.6 family, cache creation and cache reads have distinct billing treatment;
-cached input is reported in usage metadata. Exact product multipliers, eligible
-models, thresholds, and lifetimes are time-sensitive. No repository artifact
-reproduces provider latency, cost, capacity, or isolation.
+The December 12 guide describes matching a reusable input prefix.
+It gives no guarantee that continuing a session will cause a hit.
+For the documented GPT-5.6 example, a 30-minute write is 1.25
+times ordinary input and a 12-hour write is 2.5 times ordinary
+input. Use the applicable rate once for each written token. Do
+not add the full write price to an ordinary charge for that same
+token. Read rates vary by model. Verify the exact schedule at use.
+
+Compare reported cached input, writes where available, the remaining
+ordinary input and the resulting output. No observed bill or request
+latency is implied.
 
 ## Failure Modes
 

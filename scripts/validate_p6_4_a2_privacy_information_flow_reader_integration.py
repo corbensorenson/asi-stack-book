@@ -2,8 +2,10 @@
 """Validate terminal P6.4-A2 source, proof, protocol, and reader integration."""
 
 from __future__ import annotations
-import copy, hashlib, json, re, subprocess
+import copy, hashlib, json, re
 from pathlib import Path
+
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTER_ID = "privacy-data-rights-and-information-flow-governance"
@@ -85,13 +87,19 @@ def errors(data: dict) -> list[str]:
 
 def main() -> None:
     data = {"audit": load(AUDIT), "structure": load(ROOT/"book_structure.json"), "sources": load(ROOT/"sources/source_inventory.json"), "proofs": load(ROOT/"proofs/proof_manifest.json"), "protocol": load(ROOT/"experiments/privacy_information_flow_argument_exit/preregistration.json"), "status": load(ROOT/"roadmap_records/post_v2_3_maintenance_transfer_and_publication_status.json"), "surfaces": {"index": (ROOT/"index.qmd").read_text(), "glossary": (ROOT/"appendices/B_glossary.qmd").read_text(), "outline": (ROOT/"docs/book_outline.md").read_text(), "roadmap": (ROOT/"docs/post_v2_3_maintenance_transfer_and_publication_roadmap.md").read_text(), "security": (ROOT/"chapters/security-kernel-and-digital-scifs.qmd").read_text(), "custody": (ROOT/"chapters/model-weight-custody-and-hardware-roots-of-trust.qmd").read_text()}}
-    failures = errors(data); baseline = set(failures)
+    failures = errors(data)
     mutations = [("decision", lambda v: v["audit"].__setitem__("decision", "reject")), ("role", lambda v: v["audit"]["source_roles"]["measurement_or_evaluation"].clear()), ("manifest", lambda v: next(p for p in v["structure"]["parts"] if any(c["id"] == CHAPTER_ID for c in p["chapters"]))["chapters"].pop(next(i for i,c in enumerate(next(p for p in v["structure"]["parts"] if any(x["id"] == CHAPTER_ID for x in p["chapters"]))["chapters"]) if c["id"] == CHAPTER_ID))), ("proof", lambda v: next(r for r in v["proofs"]["records"] if r["chapter_id"] == CHAPTER_ID).__setitem__("status", "planned")), ("campaign", lambda v: v["protocol"].__setitem__("state", "complete")), ("outcomes", lambda v: v["protocol"].__setitem__("protected_outcomes_opened", True)), ("competence", lambda v: v["protocol"]["competence_gates"].pop()), ("terminal", lambda v: v["status"]["quality_uplift_program"]["structural_completeness_tranche"]["second_tranche"]["terminal_candidate_dispositions"].pop(CHAPTER_ID)), ("A3", lambda v: v["status"]["execution_readiness"].__setitem__("immediate_book_packet", "P6.4-A2-reopened")), ("compliance", lambda v: v["audit"].__setitem__("legal_compliance_effect", "claimed"))]
-    for label, mutate in mutations:
-        c = copy.deepcopy(data); mutate(c)
-        if not set(errors(c)) - baseline: failures.append(f"negative mutation accepted: {label}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures: raise SystemExit("P6.4-A2 reader integration failed:\n- " + "\n- ".join(failures))
-    probe = subprocess.run(["python3", "scripts/validate_information_lifecycle_transaction.py"], cwd=ROOT, capture_output=True, text=True)
+    probe = replay_validator(
+        ROOT, "python3 scripts/validate_information_lifecycle_transaction.py",
+        timeout=510, record_rejection=True,
+    )
     if probe.returncode: raise SystemExit(probe.stdout + probe.stderr)
     print("P6.4-A2 reader integration passed: terminal argument chapter, nine-source four-role packet plus one bounded local implementation-pressure record, 2 targets/38 theorems, 6 arms/13 failures/15 competence gates unopened, 26 transaction mutations plus 11 lifecycle controls and 10 integration mutations, 84-chapter reconciliation with the later confidential-computation owner interposed, terminal no-queue admission and current evidence custody preserved, no compliance/support/release effect.")
 

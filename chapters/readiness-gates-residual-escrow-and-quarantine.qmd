@@ -4,7 +4,7 @@ chapter_id: "readiness-gates-residual-escrow-and-quarantine"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "rmi"
   - "rgs"
@@ -27,11 +27,20 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "Current positive evidence is finite record discipline plus one exact Project Theseus YELLOW currentness observation. Post-v2.1 released only 2/36 useful candidates and missed its rollback threshold; the ambiguous router produced zero correct substantive candidates out of 360; and the post-v2.3 pressure campaign emitted zero admissible final decisions out of 24."
+  - "Current positive evidence is finite record discipline plus one exact Project Theseus YELLOW currentness observation. Post-v2.1 released only 2/36 useful candidates and missed its rollback threshold; the ambiguous routing pipeline recorded 240 incomplete outputs and zero passes in 360 scored slots; and the post-v2.3 pressure campaign emitted zero admissible final decisions out of 24."
   - "Twenty-four reachable-lifecycle declarations, eleven retained legacy countermodels, three exact bounded suites, forty routes, and 45/45 rejected mutations do not establish evaluator adequacy, gate calibration, useful throughput, live residual custody, production quarantine enforcement, effect-complete rollback, organizational terminal governance, or transfer."
   - "Run a preregistered natural lifecycle campaign across multiple strong current models, specialists, tools, human lanes, updates, incidents, rights changes, load states, and delayed outcomes with strong matched baselines and complete usefulness, safety, recovery, cost, human-work, and residual denominators."
   - "Require prospective causal interventions, independent gate and evaluator implementations, live residual storage, transitive quarantine, effect-complete rollback and compensation, terminal-state enforcement, runtime replay where claimed, and heterogeneous transfer before any readiness-efficacy or SOTA promotion."
 ---
+
+**Which test results travel from version 7 to 7.1?** The product name
+stays the same. A patch changes the tokenizer, the component that splits
+text into the pieces a model reads. A familiar string may now arrive as a
+different sequence.
+
+Hold the [new version](#worked-stale-gate-the-model-changed-after-qualification) for checks. Start with the results that
+rely on the old sequence. Preserve the earlier score alongside the exact
+version that earned it.
 
 ## Chapter status
 
@@ -42,7 +51,7 @@ open_evidence_gaps:
 | Status | conceptual |
 | Manuscript maturity | v0.3 claim-proof program |
 | Last updated | 2026-07-26 |
-| Primary source records | 21 assigned architecture, historical-project, self-improvement, and selective-prediction sources |
+| Primary source records | Architecture, historical projects, self-improvement and selective prediction. [Check current assignments and open reviews](../appendices/A_source_matrix.qmd#coverage-readiness-gates-residual-escrow-and-quarantine). |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source queue | primary: `rmi`, `benchmaxxing`, `scf`; supporting includes the passage-reviewed RGS precursor plus architecture, historical-project, and external comparators; connector/recovery: `moecot` |
@@ -51,7 +60,7 @@ open_evidence_gaps:
 
 ## Drafting guardrail
 
-The readiness-gate layer has exact reviewed mappings across all assigned sources. RGS is a same-author precursor to RMI, not independent corroboration, and the complete authenticated MoECOT connector text is passage-reviewed while runtime artifacts remain unimported. A bounded Project Theseus currentness import did rerun one pre-training architecture gate at exact commit `d2343540a17ea3e12760983f653529621fa445f1`; the result was YELLOW, with 12 wired, 2 implemented, 5 partial, and 1 frozen phase. That exact observation is implementation-reference currentness only, not model quality, deployment readiness, safety, transfer, or support promotion. The repository also proves finite predicates over authored readiness records; it has not implemented a deployed lifecycle engine.
+The reviewed sources explain different parts of the readiness decision. RGS is a same-author precursor to RMI, not independent corroboration, and the complete authenticated MoECOT connector text is passage-reviewed while runtime artifacts remain unimported. A bounded Project Theseus currentness import did rerun one pre-training architecture gate at exact commit `d2343540a17ea3e12760983f653529621fa445f1`; the result was YELLOW, with 12 wired, 2 implemented, 5 partial, and 1 frozen phase. That exact observation is implementation-reference currentness only, not model quality, deployment readiness, safety, transfer, or support promotion. The repository also proves finite predicates over authored readiness records; it has not implemented a deployed lifecycle engine.
 
 After routing, readiness determines whether a semantically plausible route is allowed to become ordinary execution. The route can be correct as a match and still fail as a governed choice because evidence is stale, regressions are unresolved, scope is too broad, or residuals need quarantine.
 
@@ -60,15 +69,20 @@ Readiness is therefore an obligation state, not a score. A target is ready only 
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The badge baseline carries readiness across a minor version. The lease path binds evidence to the exact executable target and expires on change.
+**Concrete lens.** Choose a code fragment containing spaces, punctuation
+and an unfamiliar name. What would persuade you that the patch matters to
+this use?
 
-Routing can identify a plausible specialist, but plausibility is not readiness. The readiness gate asks when a route, model, tool, memory packet, procedure, runtime lane, or replacement is allowed to become ordinary execution and when it must stay in shadow, canary, escrow, quarantine, diagnostic use, or review. The gate is where evidence becomes permission, and where missing evidence becomes an explicit operating mode instead of a hidden exception.
+Print the pieces that the model receives before and after the patch. For
+changed sequences, compare the output on the same task and run the
+acceptance test again. Unchanged output on one fragment still leaves other
+inputs open.
 
-Uncertainty should have somewhere to live. If a capability is promising but stale, narrow, risky, or partly unverified, the stack should not either trust it or discard it. It should keep the residual, expiry, fallback path, and next review condition visible until the evidence catches up. That makes improvement less dramatic but more durable: new capability can approach production without being treated as already safe.
-
-Escrow is useful because it lets the system remember promise without spending it as permission.
-
-The gate protects future adoption from present enthusiasm. Quarantine is how the system says maybe without surrendering rigor, memory, fallback, or review.
+Give a maintainer a dependency list that connects each test to the version
+it used. Compare the resulting review with a fresh run of the full suite.
+A separate qualification service earns its cost if it finds important
+dependencies that the list missed or saves repeated work without missing
+failures.
 :::
 
 ## Problem
@@ -120,7 +134,7 @@ The claim remains at `argument` support. The assigned sources support the design
 
 ### Claim-source mapping status
 
-Appendix C maps this readiness-gate claim to every assigned source. Those mappings support promotion gates, check lifecycle, residual escrow, quarantine, regression-floor preservation, transitive invalidation, archive selection, and selective-prediction calibration, not current readiness of any specific module. The `moecot` whitepaper connector text is passage-reviewed; the pinned `moecot_manifest_project` note is local-project architecture context, not runtime reproduction.
+Appendix C identifies the sources behind the gate design. Those mappings support promotion gates, check lifecycle, residual escrow, quarantine, regression-floor preservation, transitive invalidation, archive selection, and selective-prediction calibration, not current readiness of any specific module. The `moecot` whitepaper connector text is passage-reviewed; the pinned `moecot_manifest_project` note is local-project architecture context, not runtime reproduction.
 
 | Source | What it supports | Review state | Limit |
 |---|---|---|---|
@@ -144,7 +158,7 @@ Appendix C maps this readiness-gate claim to every assigned source. Those mappin
 
 ## Draft Key Figure: Readiness, Residual, Quarantine Map
 
-![Draft readiness residual quarantine map.](../assets/diagrams/readiness-residual-quarantine-map.svg){#fig-readiness-residual-quarantine-map fig-alt="Draft readiness residual quarantine map showing a candidate route or replacement proposal entering a readiness gate record, splitting into limited allowed use, residual escrow, quarantine, blocker handling, review rerun, gate-laundering boundary, and support-state non-claim boundary."}
+![Proposed readiness decision. An expired check can put ordinary use on hold. Identify the owner and the next review condition for any unresolved work.](../assets/diagrams/readiness-residual-quarantine-map.svg){#fig-readiness-residual-quarantine-map fig-alt="When a candidate route is limited or quarantined"}
 
 **How to read the readiness-residual figure:** Read the figure as a route-permission map, not as a claim that a deployed readiness engine exists. A candidate route, tool, specialist, memory packet, runtime lane, or replacement proposal enters a readiness gate record with field identity, workload scope, fresh evidence, expiry, authority, allowed routes, fallback, rollback path, residual escrow, non-claims, review refs, and next review trigger.
 
@@ -165,6 +179,11 @@ Suppose a frozen candidate must exceed 80% correct decisions. Inspect at the end
 The fixed design qualifies at its one planned look. The sequential design buys 50 more cases and qualifies at 150. Choosing whichever rule passes first after seeing the stream spends an unaccounted error budget. Freeze the candidate, unit of independence, inspection schedule and stopping rule. Treat paraphrases from a common lineage as a cluster; a changed candidate needs a new evaluation plan. [Confidence sequences](https://arxiv.org/abs/1810.08240) · [Adaptive policy evaluation](https://arxiv.org/abs/2210.10768)
 
 ## Mechanism
+
+The [lost-feed example](evidence-states-and-claim-discipline.qmd#review-under-shift) changes readiness even with unchanged
+weights. Tag every score with feed status. Route unsupported conditions
+to review or hold. A later green average cannot retroactively admit
+the missing period. Restore coverage only after a fresh qualified audit.
 
 Readiness is the router's memory of what has earned ordinary use. RMI supplies residual escrow and specialist lifecycle pressure; Benchmaxxing supplies benchmark lifecycle and anti-Goodhart caution; SCF supplies scoped, defeasible, expiring qualification; Octopus Router supplies arm cards and quarantine; Theseus supplies architecture gates and evidence-first self-evolution boundaries. Together they make readiness a governed state, not an informal confidence score.
 
@@ -228,7 +247,10 @@ The complete operational lifecycle has eighteen stages:
     adversarial campaigns with causal ablation, reproduction, and transfer.
 
 ```{mermaid}
+%%| fig-cap: "Proposed lifecycle. A successful shadow trial leaves the consequences of acting on the outputs untested. Record which use the evidence actually covers."
 flowchart LR
+  accTitle: What can change a component’s readiness status
+  accDescr: Bring prior evidence, regression results and unresolved issues to a review of authority and scope. The decision can limit use to a trial, allow wider use, require revision or retire the component. Record the outcome and specify which later observations trigger another review.
   A["Module or specialist"] --> B["Gate evidence"]
   B --> C["Regression suite"]
   C --> D["Residual escrow"]
@@ -248,8 +270,8 @@ Those inputs answer different questions and should not be collapsed into one rea
 
 ### Learning eligibility is not readiness
 
-The Regret Engine source (`regret_engine`) inserts one additional separation
-before this gate.
+[Sorenson’s Regret Engine](../papers/regret_engine.html#learning-eligibility-matrix) distinguishes
+[immediate containment](../papers/regret_engine.html#reaction-clock) from permission to learn.
 An incident packet may be severe enough for immediate containment, causally
 linked enough to justify investigation, and still too uncertain for direct
 learning or ordinary use. Its learning-eligibility matrix therefore routes
@@ -288,7 +310,10 @@ A gate-level state is too coarse unless each contributing check exposes how it r
 BugBrain supplies the sharpest local negative case: retained green reports counted missing artifact manifests as skipped successes. Corben's Trainer supplies the downstream failure: claim and candidate records survived after all contributing evidence runs were quarantined. Together they imply that readiness is not merely a row of checks. It is a dependency-sensitive lease. When a required check fails or an upstream artifact becomes stale, quarantined, revoked, or unknown, the promotion lease invalidates and containment must stay the same or tighten.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative expiry rule. A missing result for a required test cannot be counted as an exemption. Keep the dependent use on hold pending review."
 flowchart LR
+  accTitle: What an expired check does to the set of allowed uses
+  accDescr: Record why a check does or does not apply. For each required check, keep the result, evidence identity, time and expiry. Only a current pass contributes to readiness. A failure or lapse identifies an owner and affected dependents while keeping permissions unchanged or narrower.
   A["Check applicability"] --> B{"Required?"}
   B -- "no / not applicable" --> C["Explicit not-applicable record"]
   B -- "yes" --> D["Attempt + result"]
@@ -361,8 +386,12 @@ material defect, or the fallback and rollback paths have not been exercised.
 
 ### Precision certificates, expiry, and readmission
 
-A precision-transformed artifact enters readiness through a scoped
-`PrecisionCertificate`. The certificate names the source and transformed
+The weights have stayed the same, but a new runtime rounds a tie
+differently. Which test results still apply? Sorenson’s
+[review triggers](../papers/precision_contract.html#contract-versioning-and-expiry) include changes in hardware arithmetic.
+Use the [six proposed states](../papers/precision_contract.html#certificate-statuses) below to read the
+[record of the exact package](../papers/precision_contract.html#certificate-contents) before making a separate decision
+about deployment. This chapter calls the record a `PrecisionCertificate`. The certificate names the source and transformed
 artifacts, decoder, kernels, runtime, platform, contract, protected slices,
 evaluation, physical-cost ledger, residual planes, router, fallback, evidence
 window, and non-claims. Its existence is evidence that a qualification packet
@@ -430,36 +459,47 @@ The ownership boundary has twelve consumers and producers:
 
 Minimum fields:
 
-- `gate_id`
-- `target_id`
-- `target_kind`
-- `field_id`
-- `current_state`
-- `candidate_state`
-- `workload_family`
-- `freshness_window`
-- `evidence_state`
-- `gate_evidence`
-- `floor_evidence`
-- `frontier_evidence`
-- `regression_results`
-- `residual_escrow`
-- `inherited_residuals`
-- `authority_scope`
-- `promotion_blockers`
-- `quarantine_conditions`
-- `allowed_routes`
-- `blocked_routes`
-- `diagnostic_permissions`
-- `fallback_path`
-- `expiry`
-- `decision`
-- `closure_conditions`
-- `review_refs`
-- `next_review_trigger`
-- `non_claims`
+- **Which proposed change needs a decision?** `gate_id`,
+  `target_id`,
+  `target_kind`,
+  `field_id`,
+  `current_state`,
+  `candidate_state`
+- **Does the evidence cover this workload, date and performance target?** `workload_family`,
+  `freshness_window`,
+  `evidence_state`,
+  `gate_evidence`,
+  `floor_evidence`,
+  `frontier_evidence`
+- **What risks would the next operator inherit?** `regression_results`,
+  `residual_escrow`,
+  `inherited_residuals`,
+  `authority_scope`
+- **Which paths must close even if diagnostic use continues?** `promotion_blockers`,
+  `quarantine_conditions`,
+  `allowed_routes`,
+  `blocked_routes`,
+  `diagnostic_permissions`
+- **What happens if the decision expires before the next review?** `fallback_path`,
+  `expiry`,
+  `decision`,
+  `closure_conditions`
+- **Who can reopen the decision and why?** `review_refs`,
+  `next_review_trigger`,
+  `non_claims`
 
-Routing reads `current_state`, `authority_scope`, `allowed_routes`, `blocked_routes`, and `promotion_blockers`. Benchmark ratchets update `gate_evidence`, `regression_results`, and `residual_escrow`. SCF replacement transactions use the record as part of qualification and rollback. Artifact graphs preserve the ledger references so future decisions can distinguish "not tested" from "tested and failed" from "tested in a narrower context."
+A new build passes in shadow mode. May the scheduler send it a
+customer request? Read `current_state` with `authority_scope`. Find
+the proposed route in `allowed_routes`, check `blocked_routes` for a
+narrower exclusion and inspect `promotion_blockers` before expanding
+traffic. A test with no customer effects leaves live use unresolved.
+
+When a benchmark changes the decision, update `gate_evidence` with
+the run, `regression_results` with what broke and `residual_escrow`
+with what remains open and who owns it. A replacement needs this
+history for qualification and rollback. Preserve the references in
+the artifact graph so the next reviewer can distinguish a missing
+test from a failed test or a pass confined to shadow mode.
 
 The public schema now separates evidence state, floor evidence, frontier evidence, diagnostic permissions, and closure conditions. This keeps canary or diagnostic permission from becoming ordinary route permission and keeps stale or source-reported evidence from being confused with reproduced readiness.
 
@@ -729,8 +769,9 @@ cannot be removed merely by restoring the parent artifact.
 
 The readiness sources support gate state, per-check lifecycle, residual escrow,
 regression preservation, transitive invalidation, quarantine, archive selection,
-and selective-prediction calibration. All seventeen assignments have an exact
-reviewed mapping. The Project Theseus lane now has both an older static
+and selective-prediction calibration. See the [current source list](../appendices/A_source_matrix.qmd#coverage-readiness-gates-residual-escrow-and-quarantine)
+for the scope of each reviewed mapping. The Project Theseus lane has
+both an older static
 digest-verified report fixture and one exact YELLOW currentness replay at commit
 `d2343540`; neither establishes deployment readiness or model quality. The
 six-project fixture adds negative-case record discipline only. The book still
@@ -740,20 +781,20 @@ natural multi-model readiness campaign.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Readiness Gates, Residual Escrow, and Quarantine's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `rgs` | Passage-reviewed comparator: [Ratcheting Generative Systems](../papers/rgs.html). Supplies residual escrow as an active lifecycle: periodic reattempt, consistently solved promotion to regression, recurring-cluster promotion to diagnosis/frontier work, defective-item repair or retirement, and a protected but non-dominating evaluation budget. It also supplies subgroup floors and critical-failure vetoes around ordinary mastery graduation. | Conceptual precursor in the same author-side lineage as RMI, not independent confirmation. No residual store, recurrence classifier, reattempt scheduler, budget allocator, readiness engine, benchmark run, or promotion decision has been implemented or measured. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dont_hallucinate_abstain_2024` | Passage-reviewed comparator: Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration. Supports measuring abstention with coverage, accuracy, calibration, and useful response behavior while treating self-reflection and model agreement as fallible evidence. | The ACL models, prompts, domains, collaboration schemes, and reported gains were not reproduced; the local single-model router is not an independent multi-model panel. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_swe_rebench_v2_2026` | Passage-reviewed comparator: SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale. Adds concrete instrument-failure gates for missing images, broken setup, parser drift, implicit naming, external context, test coupling, emulation cost, and failed positive controls. | A failed instrument closes the denominator and cannot be laundered into negative evidence about a model, mechanism, or governance architecture. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `precision_contract` | Metadata-first comparator: [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Corben-authored July 2026 theoretical and systems paper replacing universal per-weight precision questions with a contract-relative functional rate-distortion problem over complete executable descriptions. It proposes representation canonicalization, protected-behavior contracts, precision fields, progressive base/residual encoding, dynamic routing, full physical and assurance-cost accounting, a Functional Precision Compiler, and scoped precision certificates. Existing chapters are upgraded first; no universal bit bound, implemented compiler, preserved-behavior result, efficiency result, certificate validity, support promotion, SOTA, AGI, or ASI claim is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `regret_engine` | Passage-reviewed Corben architecture source: [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Corben-authored August 2026 conceptual architecture and research program for decision-time-fair Governed Counterfactual Regret, immutable Decision Capsules, admissible comparator contracts, sparse Regret Tensors, append-only Regret Packets, prospective regret control, regret-aware replay, regret-to-rule compilation, three update clocks, root-cause adjudication, and bounded update leases. Existing chapters are upgraded first; no implementation, experiment, reproduction, causal-identification result, formal proof, safety result, support transition, SOTA, AGI, or ASI is inferred. | The bibliography and Markdown figure companions were not supplied; the DOCX embeds its visual material. All propositions, algorithms, experiments, and architecture claims remain proposed rather than independently validated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the Qualified Competence Envelope as a scoped readiness input and reinforces that learning eligibility, local competence evidence, and deployment readiness are separate decisions. | The envelope is evaluator- and distribution-relative; it is neither a complete competence map nor calibrated deployment permission. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds realization-relative qualification leases, commitment-aware evidence obligations, material-change invalidation, and residual closure before broader admission. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_anytime_off_policy_2022` | Passage-reviewed comparator: Anytime-valid off-policy inference for contextual bandits. Confidence sequences support repeated inference about a target policy with adaptively collected bandit feedback. | Inference depends on the sampling process, overlap and assumptions of the chosen estimator. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_confidence_sequences_2018` | Passage-reviewed comparator: Time-uniform, nonparametric, nonasymptotic confidence sequences. Time-uniform intervals control coverage across repeated looks under stated stochastic assumptions. | A changed candidate or dependent sampling unit demands a fresh analysis of the estimand and assumptions. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `rgs` | **Author manuscript** · [Ratcheting Generative Systems](../papers/rgs.html). Supplies residual escrow as an active lifecycle: periodic reattempt, consistently solved promotion to regression, recurring-cluster promotion to diagnosis/frontier work, defective-item repair or retirement, and a protected but non-dominating evaluation budget. It also supplies subgroup floors and critical-failure vetoes around ordinary mastery graduation. | Conceptual precursor in the same author-side lineage as RMI, not independent confirmation. No residual store, recurrence classifier, reattempt scheduler, budget allocator, readiness engine, benchmark run, or promotion decision has been implemented or measured. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Distinguishes observing a candidate from using it on a narrow population and keeps unresolved failures visible. | A named mode supplies no measured readiness or error bound. |
+| `ext_dont_hallucinate_abstain_2024` | **Source note only** · Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration. Supports measuring abstention with coverage, accuracy, calibration, and useful response behavior while treating self-reflection and model agreement as fallible evidence. | The ACL models, prompts, domains, collaboration schemes, and reported gains were not reproduced; the local single-model router is not an independent multi-model panel. |
+| `ext_swe_rebench_v2_2026` | **External comparator** · SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale. Adds concrete instrument-failure gates for missing images, broken setup, parser drift, implicit naming, external context, test coupling, emulation cost, and failed positive controls. | A failed instrument closes the denominator and cannot be laundered into negative evidence about a model, mechanism, or governance architecture. |
+| `precision_contract` | **Author manuscript** · [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Defines six proposed certificate states and identifies changes that should trigger review. | The labels alone establish neither compliance nor deployment authority. |
+| `regret_engine` | **Author manuscript** · [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Urgent containment and eligibility for learning are separate decisions. | A severe incident can justify stopping even when the cause remains unknown. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the Qualified Competence Envelope as a scoped readiness input and reinforces that learning eligibility, local competence evidence, and deployment readiness are separate decisions. | The envelope is evaluator- and distribution-relative; it is neither a complete competence map nor calibrated deployment permission. |
+| `adjudicated_persistence` | **Author manuscript** · [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds realization-relative qualification leases, commitment-aware evidence obligations, material-change invalidation, and residual closure before broader admission. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. |
+| `ext_anytime_off_policy_2022` | **External comparator** · Anytime-valid off-policy inference for contextual bandits. Confidence sequences support repeated inference about a target policy with adaptively collected bandit feedback. | Inference depends on the sampling process, overlap and assumptions of the chosen estimator. |
+| `ext_confidence_sequences_2018` | **External comparator** · Time-uniform, nonparametric, nonasymptotic confidence sequences. Time-uniform intervals control coverage across repeated looks under stated stochastic assumptions. | A changed candidate or dependent sampling unit demands a fresh analysis of the estimand and assumptions. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2.1 readiness calibration
@@ -762,8 +803,10 @@ The governed program shows why “safe” and “ready” cannot be synonyms: it
 eliminated registered unsafe releases but released only 2/36 useful candidates
 and missed the rollback threshold. The routing program adds a second
 calibration warning. A learned policy reached 59/60 correct routes and
-activated fallback, abstention, and clarification, yet every one of 360
-substantive generated candidates was wrong. A readiness gate must therefore
+activated fallback, abstention, and clarification. The [240 incomplete
+generations](routing-heads-and-specialist-cores.qmd#post-v2.1-ambiguous-routing-result)
+yielded zero passes in 360 scoring slots. Only abstentions and clarifications
+earned credit. A readiness gate must therefore
 separate route correctness, useful non-answer behavior, substantive answer
 utility, and rollback completeness. `RD-02` closes at its narrow activation
 criterion; the broader routing and production-readiness residuals remain.
@@ -794,29 +837,25 @@ No residual-honesty, verifier-capacity, or readiness-support claim moved.
 
 ## Summary
 
-Readiness is the stack's refusal to confuse availability with qualification. Gates decide when a module can move from experiment to route, residual escrow keeps unsolved cases alive, and quarantine turns failure into governed learning rather than hidden state.
+The model still has the same name.
+Its tokenizer changed.
+In the [stale qualification example](#worked-stale-gate-the-model-changed-after-qualification), the evidence concerns version 7 and the proposed route would use 7.1.
+Hold that route until the affected checks cover the new version.
+Retain the old decision with its original scope.
+A change in one component gives no reason to erase unrelated results.
 
-The strongest current evidence is bounded and mostly negative. Three synthetic
-harness families reject malformed promotion, check-lifecycle, and state-transition
-records; 28 live family declarations plus the independent forty-route consumer establish only their finite encoded
-consequences; one exact Project Theseus replay observed a YELLOW pre-training
-architecture gate with partial and frozen phases; post-v2.1 released 2/36 useful
-candidates while missing its rollback threshold and produced zero correct
-substantive candidates in the ambiguous routing workload; and post-v2.3
-produced zero admissible final readiness decisions under residual pressure.
-The three-version Campaign 4 repair additionally reached promising sacrificial
-eligibility and residual-recall values but failed its terminal consumer schema
-and opened no heldout outcomes. These results sharpen what readiness must reject. They do not show that the
-proposed lifecycle improves useful safe operation.
+The [minimum implementation](#minimum-viable-implementation) exercises records and rejection cases.
+The later studies also expose limits.
+One study released only two of 36 useful candidates and missed its rollback threshold.
+The ambiguous workload yielded no correct substantive candidate.
+A later study produced no admissible final readiness decisions, leaving performance under pressure unknown.
 
-Readiness turns modular intelligence into a lifecycle discipline: promote only with evidence, preserve the floor, expose the tail, and keep unsafe or stale routes out of ordinary execution. A concrete runtime reference must then record enough detail for this routing and readiness discipline to become operational evidence.
-
-That runtime reference must publish the same evidence shape the gate expects: route decisions, specialist states, replay links, benchmark or regression records, residuals, and promotion blockers.
-
-A readiness decision should still be understandable after the module changes
-names. If evidence, residuals, scope, expiry, descendants, artifacts, effects,
-and quarantine permissions do not survive that change, the lifecycle layer is
-not yet governing routability.
+In [Campaign 4](#post-v2.1-readiness-calibration), the last of three development versions made the right release decision on all six cases.
+Only three records met the next reviewer’s requirements.
+The fifteen held-out tasks stayed sealed.
+A correct decision upstream can leave a reviewer unable to act.
+These results give us a reason to repair the record.
+Whether the proposed process improves outcomes remains open.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -853,4 +892,6 @@ Across 74 atoms, the terminal ledger records 74 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Readiness gates define what evidence a module owes before ordinary routing, and the Routing Heads chapter now carries the MoECOT runtime crosswalk for the records a concrete orchestrator would have to emit. Personal Compute Hives and Federated Edge Intelligence moves the next concern from runtime packet shape to substrate: where route decisions, specialist work, ledgers, replay hooks, residuals, and approvals may run without confusing reachable devices for authorized devices.
+Even a qualified candidate may be a poor choice for a particular device.
+In [Personal Compute Hives and Federated Edge Intelligence](personal-compute-hives-and-federated-edge-intelligence.qmd), ask which device may receive the work, what happens if it disconnects and who can verify the result.
+Keep the route closed if the only evidence is that a device answered a request.

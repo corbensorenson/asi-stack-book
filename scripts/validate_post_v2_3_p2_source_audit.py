@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import copy
 import json
-import re
 from pathlib import Path
+
+from build_post_v2_3_reader_v2_1 import verify as verify_reader
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,6 +85,10 @@ def semantic_errors(data: dict, *, inspect_files: bool = True) -> list[str]:
 def main() -> None:
     data = load(AUDIT)
     errors = semantic_errors(data)
+    try:
+        verify_reader(saved=True, write=False)
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        errors.append(f"v2.1 source custody failed: {error}")
     mutants = []
     x = copy.deepcopy(data); x["ten_chapter_audit"].pop(); mutants.append(("missing ten-chapter row", x))
     x = copy.deepcopy(data); x["tier_2_disposition_audit"].pop(); mutants.append(("missing Tier-2 row", x))

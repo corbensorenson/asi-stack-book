@@ -5,6 +5,8 @@ unit_id: "unit-14"
 
 ## The Patch That Remembered Too Much
 
+[Rebuild the corrected citation](https://corbensorenson.github.io/asi-stack-book/chapters/virtual-context-abi.html#corrected-citation) in the offline lab.
+
 Continue the hypothetical repair from the previous chapter. The candidate
 public page has been repaired, but has not been released. Its private
 filesystem path is gone, and the conclusion once again says that the
@@ -31,6 +33,46 @@ memory** is the versioned set of objects and relations the system may carry
 across tasks and restarts. Neither is truth. Neither is authority. Both need
 identity, provenance, freshness, rights, contradiction, taint, revocation,
 expiry, and residuals.
+
+### Which value can you still read? {#reader-slot-and-field}
+
+Imagine an eight-slot notebook. Number both slots and events from zero.
+For event 15, divide by eight. The remainder 7 gives its slot. The
+quotient 1 counts the completed turns through the notebook.
+
+| Event | Slot | Turn | Entry |
+|---|---:|---:|---|
+| 7 | 7 | 0 | SET A to 2 |
+| 15 | 7 | 1 | PREVIEW A at 5 |
+| 23 | 7 | 2 | SET B to 1 |
+| 31 | 7 | 3 | PREVIEW A at 6 |
+
+Only these four events mention A or B. Each new entry replaces the
+old one in its slot. An investigator requests event 7 after event 31.
+Can you supply it from this notebook? Now suppose you also have an
+authorized copy of the four original entries. Give the current committed
+and proposed values of A. What would you return for an unseen key C?
+
+<details>
+<summary>Check the address, then the field</summary>
+
+Slot 7 is occupied, but its turn is 3. The turn number detects the
+overwrite. The slot alone cannot recover event 7. With the separate
+history, scan backwards. Event 31 proposes 6 for A. For a committed
+value, skip the previews and the entry for B. Event 7 set A to 2.
+C is absent. Returning zero would invent a value the journal can store.
+
+Now omit event 7 from a history that you know is incomplete. Mark the
+commitment unknown. This differs from a complete journal with no entry
+for C. A larger search budget cannot recover a value absent from every
+store you may use.
+
+</details>
+
+The [typed reader experiment](https://corbensorenson.github.io/asi-stack-book/appendices/research-experiment-templates.html#typed-reader-study)
+uses the two field rules on complete synthetic histories. The overwrite
+above is an extra teaching case. [Unit 19](unit-19-routing-and-replaceable-cognitive-substrates.qmd#cyclic-memory-needs-residue-and-history)
+returns to the address. Now apply the distinction to the obsolete summary.
 
 The release-note worker should receive a new context transaction. That
 transaction asks for the current public trial result, its permitted evidence,
@@ -141,38 +183,32 @@ whether the extra calls earn their cost.
 
 ## Pages, Cells, and Certificates
 
-The Virtual Context ABI provides a shared record shape without requiring every
-memory backend to use one physical layout.
+Ask the editor for the public account of the gantry trial. Then ask
+why the trial stopped. Could you give both readers the same paragraph?
 
-A **page** groups context for a declared purpose and consumer. It has a stable
-page identity, version, lease, source basis, authority ceiling, adequacy target,
-and residual set. Pages can be mounted, superseded, invalidated, or released.
+A **page** in the Virtual Context ABI is a selection of information
+for a particular request. The editor can receive the public summary
+and its sources for the duration of the review. The investigator may
+need the instrument trace as well. The same backend can supply both
+pages while respecting different access limits.
 
-A **cell** is an addressable semantic item within or referenced by a page. It
-may hold an exact value, proposition, relation, source span, procedure,
-constraint, policy, observation, summary, or pointer. A cell records type,
-identity, origin, transformation, time, uncertainty, rights, taint, and known
-dependents. Its semantic identity remains distinct from its token position,
-embedding, storage address, or cache key.
+A **cell** is one item you can identify again after the page changes.
+Here one cell says that the instruments recorded oscillation. Another
+says the trial ended early. Retain where each came from, who may use
+it, how it was transformed and which summaries depend on it. Moving
+the first sentence to the end changes its position, not its source.
 
-A **certificate** binds a materialized page to the request it answers. It lists
-the resolver and version, source fingerprints, admitted and omitted cells,
-losses, freshness, conflict disposition, authority checks, adequacy checks,
-faults, costs, and lease. It may say that a page is structurally admissible for
-one consumer. It does not certify that every cell is true or that the model
-will use the page correctly.
+A **certificate** records how this page answered this request. It
+identifies the sources and their versions, what the resolver included
+or omitted, which checks passed and when the result expires. A missing
+trace may be acceptable for a sentence about timing. It matters for
+an investigation of cause. Even a complete list of the cells cannot
+supply the missing explanation.
 
-This distinction lets different substrates share context. A graph store can
-resolve relations, a vector index can propose related passages, a database can
-return exact records, and a long-context model can consume rendered text. They
-exchange pages, cells, and certificates while retaining their own storage and
-retrieval methods.
-
-The ABI should remain smaller than a universal ontology. It defines the fields
-needed to preserve identity, boundaries, and repair. Domain schemas define
-what a controller result, legal rule, biological observation, or financial
-position means. If the ABI tries to encode every domain, it becomes the brittle
-private language it was meant to avoid.
+That is the common interface. A graph can supply a relation, a database
+an exact value and a search index a candidate passage. The domain
+expert still has to say what counts as an adequate explanation of the
+stop. A change of storage engine cannot settle that question.
 
 ## Addresses Are Not Meaning
 
@@ -478,16 +514,82 @@ may be admitted, denied, quarantined, narrowed, or returned with unresolved
 alternatives. A high similarity score cannot override a denied purpose or open
 deletion duty.
 
-The strongest baseline is not an intentionally naive vector store. It includes
-competent databases, retrieval-augmented generation, graph retrieval, long
-context, ordinary caches, rerankers, source citations, access control, and
-human review. The governed layer must earn its extra state by improving useful
-outcomes, correction, provenance survival, contradiction handling, rights
-closure, or recovery after complete costs are counted.
+Make the ordinary lookup as good as you can. Give it the trial
+identifier, the revision, a search index, a way to rank the passages
+and the same access checks as the proposed system. If that fixes the
+missing correction, what would a graph buy you?
 
-Retrieval quality may dominate many tasks. If better indexing and reranking
-solve the observed failures, the semantic layer should contract. Governance is
-not an excuse to preserve a costly ontology that adds no decision value.
+### Which search finds everything you need? {#all-the-evidence}
+
+Four questions each need two passages. You have room to inspect
+five results per question. Here are the counts of required passages
+you find. The example is invented.
+
+| Search | First question | Second | Third | Fourth |
+|---|---:|---:|---:|---:|
+| A | 2 | 1 | 1 | 1 |
+| B | 2 | 2 | 0 | 0 |
+
+Which search recovers more of the eight passages? Which lets you
+start more answers if you need both pieces of evidence?
+
+<details>
+<summary>Change the unit you count</summary>
+
+A finds five of the eight passages. B finds four. But B completes
+two evidence sets and A completes only one. You still have to check
+whether each passage supports the proposed answer.
+
+Now compare two published systems. For each row, the percentage
+counts questions with every required passage in the first five
+results. The authors sampled 1,000 validation questions per dataset.
+[HippoRAG, Table 6](https://papers.nips.cc/paper_files/paper/2024/file/6ddc001d07ca4f319af96a3024f6dbd1-Paper-Conference.pdf#page=8)
+
+| Question set | ColBERTv2 | HippoRAG |
+|---|---:|---:|
+| MuSiQue | 16.1% | 22.4% |
+| 2Wiki | 37.1% | 75.7% |
+| HotpotQA | 59.0% | 57.9% |
+
+HippoRAG leads on average. ColBERTv2 has the higher point estimate
+on HotpotQA. What if almost all your questions resemble HotpotQA?
+[Change the mix](https://corbensorenson.github.io/asi-stack-book/chapters/durable-semantic-memory-and-knowledge-lattices.html#retrieval-and-context-assembly)
+before deciding which method to test first. The published figures
+alone cannot tell you how either system will handle your questions.
+
+</details>
+
+### Which answer arrives in time? {#memory-deadline}
+
+Suppose a lab screens three methods for a follow-up trial. It will
+choose the highest mean judge score among the methods that finish
+95% of answers within two seconds. The limit is invented. The
+measurements come from [Mem0, Table 2](https://arxiv.org/pdf/2504.19413v1#page=11).
+
+| Method | Search p95 (s) | Total p95 (s) | Mean judge score (%) |
+|---|---:|---:|---:|
+| Full conversation | — | 17.117 | 72.90 |
+| Mem0 | 0.200 | 1.440 | 66.88 |
+| Mem0 with a graph | 0.657 | 2.590 | 68.44 |
+
+The p95 is the 95th percentile. The dash means no separate search
+time was reported. Pick a method. Then give the lab one more second.
+Would you change your choice?
+
+<details>
+<summary>Check both deadlines</summary>
+
+At two seconds only Mem0 qualifies. The graph search takes less than
+a second, but the complete answer takes 2.590 seconds at p95. At
+three seconds the graph variant qualifies and its judge score is
+1.56 percentage points higher. The whole conversation leads on score
+but misses both deadlines. At one second, decline all three.
+
+These are measurements on conversations. The lab still needs to
+time its own release records and check which date or qualifier was
+actually used. [Test the budget](https://corbensorenson.github.io/asi-stack-book/chapters/resource-economics-and-token-budgets.html#memory-response-budget).
+
+</details>
 
 ### Two calls to recover Gantry-08
 
@@ -516,31 +618,34 @@ for the others.
 
 ## Forgetting Has Several Targets
 
-A request to forget can concern active context, a cache entry, durable storage,
-an index, a backup, a derived summary, a consumer belief, a model parameter, an
-external recipient, or future authority. Those targets are not interchangeable.
+Imagine that the team moves the publication date from Thursday to
+Friday. What should the planner say? What should an auditor say if
+asked which day the team expected **before** the change?
 
-The system begins with a known-copy and known-descendant inventory. It records
-what was requested, under which right or policy, which identities are in
-scope, which operations ran, what was verified, what could not be reached, and
-which residuals remain.
+The planner needs Friday. An authorized auditor reconstructing the
+earlier decision needs Thursday. A graph can keep a relationship
+and mark it obsolete, as in [Mem0’s graph update](https://arxiv.org/pdf/2504.19413v1#page=6).
+The system still has to choose the right version for each question.
 
-Removing the stale summary from the active context prevents immediate reuse.
-Retiring its durable object prevents ordinary retrieval. Deleting its storage
-copies changes retention. A new reliance disposition tells known consumers
-which uses are now blocked while preserving their historical receipts. None proves that every copy was found or that a
-model's learned influence disappeared.
+Try the planner again using a saved summary, a paraphrase and a
+restored session. Compare the answers with those from a fresh index
+of the corrected records. Ask about another report whose date stayed
+fixed. A system that refuses every question can hide a stale answer
+and still fail the unchanged case.
 
-Machine unlearning belongs beside, but not inside, this lifecycle. A parameter
-update can be evaluated for behavioral removal, influence, membership privacy,
-lineage, storage, backups, descendants, and utility. Improvement on one axis
-does not close the others. The memory ledger should preserve those separate
-outcomes rather than issuing one “forgotten” flag.
+A request to remove the earlier date from storage raises a different
+question. List the copies you can reach, including summaries, indexes
+and backups. Record which ones changed, which must be kept for an
+authorized purpose and which remain unexamined. A correct reply gives
+no inventory of those copies.
 
-Forgetting also has an epistemic cost. Deleting source material can make later
-claims harder to audit. Rights and retention policy may require deletion
-despite that cost. The architecture records the trade rather than silently
-retaining information because it might be useful.
+A learned memory can carry an earlier update into the next one.
+Suppose you reset the old weight to zero, keep half of the previous
+update of 2 and add no new signal. The next weight is 1. Clear the
+previous update too and it is zero. The [worked calculation](https://corbensorenson.github.io/asi-stack-book/chapters/durable-semantic-memory-and-knowledge-lattices.html#memory-reset-example)
+uses an invented scalar case of a rule from Titans. It shows where
+influence can persist. To find out which date the model would give,
+you still have to test it.
 
 ## Migration Must Preserve the Repair Path
 
@@ -612,7 +717,7 @@ proof of parameter, storage, backup, legal, and descendant erasure.
 **Unbounded context administration.** Provenance and certificates cost more
 than the decision warrants.
 
-## The Strongest Simpler Baseline
+## Would versioned retrieval catch the stale fact? {#the-strongest-simpler-baseline}
 
 The strongest ordinary design uses versioned source control, a transactional
 database, an object store, access control, exact and vector indexes, cache
@@ -637,7 +742,7 @@ speed, false admission, false denial, provenance survival, contradiction
 calibration, rights closure, deletion residuals, latency, storage, compute,
 energy, implementation complexity, and human burden.
 
-## What the Current Work Establishes
+## What can a fresh read establish? {#what-the-current-work-establishes}
 
 The three technical owners supply substantial finite record contracts, not a
 deployed memory system.
@@ -661,12 +766,21 @@ Its collision pairs show why a thin summary cannot identify contradiction
 state, and why storage deletion cannot identify learned influence. The
 canonical owners retain the exact theorem, fixture, and mutation inventories.
 
-None of these results transfers support among the owners. All three cores
-remain `Design rationale` at `argument`. They do not establish source truth,
+Try two searches for the title of the controller page. For an editor
+preparing a release note, finding the old summary first is a failure
+if the editor relies on it. For a reviewer authorized to investigate
+the earlier wording, that same result can be the clue that explains
+where “safely” came from. The ranking stays fixed while the permitted
+use changes.
+
+A storage check cannot establish permission to reuse a summary. The
+other checks cover separate decisions about context and transactions.
+All three chapter claims remain `Design rationale` at `argument`.
+Together the results leave open source truth,
 context adequacy, useful retrieval, transaction isolation, serializability,
 linearizability, crash durability, complete taint or deletion propagation,
-behavioral forgetting, natural model use, safety, deployment, reproduction, or
-transfer.
+behavioral forgetting, natural model use, safety, deployment, reproduction
+and transfer.
 
 ## From a Minimum Context Service to Durable Memory
 
@@ -703,7 +817,7 @@ say what it mounted, what it believed, why, under which policy and ontology,
 which contradictions survived, which consumers used it, what changed, and
 what could not be repaired or forgotten.
 
-## The Strongest Objection
+## Could memory amplify an error? {#the-strongest-objection}
 
 Structured context and semantic memory can amplify an early mistake. A wrong
 identity, relation, policy interpretation, or ontology mapping may propagate
@@ -728,7 +842,7 @@ memory machinery belongs only where shared identity, temporal revision,
 rights, contradiction, replay, or descendant repair changes consequential
 decisions.
 
-## Evidence That Would Change the Conclusion
+## Can simpler retrieval preserve the same history? {#evidence-that-would-change-the-conclusion}
 
 Simpler retrieval and memory systems matching provenance preservation,
 contradiction handling, forgetting, transfer, revocation, recovery, and total
@@ -748,34 +862,16 @@ useful outcomes, or if its governance burden exceeds the harms it prevents.
 One clean replay cannot establish semantic continuity, and one retrieval win
 cannot establish durable memory.
 
-## What This Establishes
+## Keep the old summary out of the release note {#what-this-establishes}
 
-Context is a temporary, typed, consumer-bound mount. Durable memory is a
-versioned history of qualified semantic objects and relations. Storage,
-context, belief, and authority remain distinct.
+Use the corrected public page for the note. If you find only the old
+summary, tell the editor which observation is missing. A cached title
+can help locate a source without establishing its current contents.
+A reader who needs the first attempt for diagnosis must also have
+permission to use it.
 
-Pages, cells, certificates, snapshots, transactions, taint, contradiction,
-supersession, retrieval receipts, migration packets, and deletion residuals
-give recorded failures addressable locations. Where retention permits, a stale
-summary can remain available for authorized diagnosis while being excluded
-from public use. Otherwise, removal and a permitted disposition record take
-precedence over complete replay. Unknown copies remain an explicit limit.
-
-The current finite proofs and fixtures show that these boundaries can be made
-machine-checkable for authored records. They do not show that the resulting
-system retrieves well, remembers truth, forgets completely, or works in
-deployment.
-
-When identity, authority, freshness, or contradiction cannot be resolved, the
-safe result is not an empty context disguised as confidence. The transaction
-returns the unresolved objects, denied operations, missing evidence, affected
-consumers, and next admissible checks, then holds consequential use. A later
-resolver can continue from that exact boundary without converting uncertainty
-into absence.
-
-Available information is not necessarily reviewable information. The next
-unit asks how finite reviewer attention, evidence, objections, formal proofs,
-runtime observations, and changing consumers can remain connected without any
-one artifact standing in for the rest.
+[Unit 15](unit-15-verification-bandwidth-claim-ledgers-and-proof.qmd)
+gives you one more check. Should you spend it on another reading of
+the same material or a different observation?
 
 {{< include ../generated/unit-14-status.qmd >}}

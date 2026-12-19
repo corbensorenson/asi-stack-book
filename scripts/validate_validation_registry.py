@@ -4,14 +4,17 @@
 from __future__ import annotations
 
 import copy
+import fnmatch
 import json
 import re
 from pathlib import Path
 import sys
 from typing import Any
 
-from build_validation_registry import OUTPUT, OVERRIDES, ROOT, authority_errors
-from validation_projection_plan import graph_errors
+from build_validation_registry import OUTPUT, OVERRIDES, ROOT, authority_errors, distinct_fields
+from validation_projection_plan import graph_errors, normalized_path
+from repository_custody import GIT_REQUIREMENT
+from run_validation_registry import nested_validators
 
 
 VALIDATE_BOOK = ROOT / "scripts" / "validate_book.py"
@@ -27,6 +30,10 @@ EXACT_FIELDS = (
 )
 
 
+def valid_budget(value: Any) -> bool:
+    return type(value) in (int, float) and 0 < value <= 86400
+
+
 def execution_errors(registry: dict[str, Any]) -> list[str]:
     errors = []
     defaults = registry.get("execution_defaults", {})
@@ -34,27 +41,62 @@ def execution_errors(registry: dict[str, Any]) -> list[str]:
               'timeout_seconds', 'depends_on'}
     if set(defaults) - fields:
         errors.append(f"execution defaults contain unknown fields: {sorted(set(defaults) - fields)}")
+    if not valid_budget(defaults.get("timeout_seconds")):
+        errors.append("execution defaults contain an invalid execution budget")
     ids = {unit.get("id") for unit in registry.get("units", [])} | {"base-gate"}
+    positions = {row["id"]: row["order"] for row in registry["units"]}
     for unit in registry.get("units", []):
-        if set(unit.get('execution', {})) - fields:
-            errors.append(f"{unit.get('id')}: unknown execution fields: {sorted(set(unit['execution']) - fields)}")
+        unknown = set(unit.get('execution', {})) - fields - {'disposable_copy', 'absent_inputs'}
+        if unknown:
+            errors.append(f"{unit.get('id')}: unknown execution fields: {sorted(unknown)}")
         contract = {**defaults, **unit.get("execution", {})}
         prefix = str(unit.get("id"))
+        if 'disposable_copy' in contract and (contract['disposable_copy'] is not True
+                or contract.get('side_effects') != 'ignored_outputs' or contract.get('network') not in ('none', 'loopback')
+                or unit.get('args') or contract.get('review_state') != 'reviewed'):
+            errors.append(f"{prefix}: disposable copy requires reviewed local, no-argument execution with ignored outputs")
+        absent = contract.get('absent_inputs', [])
+        if unit.get("script") in {"validate_p5_natural_task_admission.py", "validate_p5_natural_service_campaign_qualification.py"}:
+            from validate_p5_natural_task_admission import CUSTODY, JULY, RECEIPTS
+            required = {path.relative_to(ROOT).as_posix() for path in (CUSTODY, JULY, *RECEIPTS)}
+            if absent != ["experiments/governed_operations_argument_exit/intake_custody.json.admission.lock"] or not required.issubset(unit.get("input_artifacts") or []):
+                errors.append(f"{prefix}: preserve the task admission inventory and lock absence guard")
+        if ('absent_inputs' in contract and (not contract.get('disposable_copy') or not isinstance(absent, list)
+                or not absent or any(not isinstance(p, str) or p not in (unit.get('input_artifacts') or []) for p in absent))):
+            errors.append(f"{prefix}: required absences must be declared disposable replay inputs")
+        try:
+            nested_validators(registry, unit)
+        except (KeyError, TypeError, ValueError) as exc:
+            errors.append(f"{prefix}: invalid nested validator contract: {exc}")
         capabilities = contract.get("capabilities")
         if not isinstance(capabilities, list) or not capabilities or not all(isinstance(x, str) for x in capabilities):
             errors.append(f"{prefix}: execution capabilities must be explicit")
-        elif any(name not in {'python', 'unix_process_groups'} and not re.fullmatch(
+        elif any(name not in {'python', 'unix_process_groups', 'tool:/bin/echo', 'ipv4_loopback', 'local_git_fixture'} and not GIT_REQUIREMENT.fullmatch(name) and not re.fullmatch(
             r'(?:module|tool):[A-Za-z0-9_][A-Za-z0-9_.-]*', name
         ) for name in capabilities):
-            errors.append(f"{prefix}: unknown capability name or malformed module/tool capability")
+            errors.append(f"{prefix}: unknown capability or malformed module, tool or Git prerequisite")
         if contract.get("side_effects") not in {"read_only", "ignored_outputs", "owned_tracked_outputs", "unreviewed"}:
             errors.append(f"{prefix}: invalid side-effect contract")
         if contract.get("review_state") not in {"reviewed", "unreviewed"}:
             errors.append(f"{prefix}: invalid execution review state")
         if contract.get("review_state") == "reviewed" and contract.get("side_effects") == "unreviewed":
             errors.append(f"{prefix}: reviewed contract has unknown side effects")
-        budget = contract.get("timeout_seconds")
-        if isinstance(budget, bool) or not isinstance(budget, (int, float)) or not 0 < budget <= 86400:
+        inputs = unit.get("input_artifacts")
+        if not isinstance(inputs, list) or not inputs:
+            errors.append(f"{prefix}: validation command needs input selectors")
+        else:
+            for selector in inputs:
+                try:
+                    if not isinstance(selector, str) or selector == ".":
+                        raise ValueError
+                    normalized_path(selector)
+                except ValueError:
+                    errors.append(f"{prefix}: invalid input selector {selector!r}")
+        if contract.get("review_state") == "reviewed":
+            for key in ("network", "historical_mode"):
+                if contract.get(key) == "unreviewed":
+                    errors.append(f"{prefix}: reviewed contract has unknown {key}")
+        if not valid_budget(contract.get("timeout_seconds")):
             errors.append(f"{prefix}: invalid execution budget")
         deps = contract.get("depends_on")
         if not isinstance(deps, list) or not all(isinstance(x, str) for x in deps):
@@ -62,10 +104,14 @@ def execution_errors(registry: dict[str, Any]) -> list[str]:
             continue
         if any(dep not in ids or dep == prefix for dep in deps):
             errors.append(f"{prefix}: unknown or self dependency")
-        positions = {row['id']: row['order'] for row in registry['units']}
         if any(dep != 'base-gate' and positions.get(dep, 0) >= unit['order'] for dep in deps):
             errors.append(f"{prefix}: dependencies must precede the consumer")
-        if contract.get("network") not in {"none", "required", "unreviewed"}:
+        if isinstance(capabilities, list):
+            if ('ipv4_loopback' in capabilities) != (contract.get('network') == 'loopback'):
+                errors.append(f"{prefix}: loopback requires a matching capability and network contract")
+            if ('ipv4_loopback' in capabilities or 'local_git_fixture' in capabilities) and not contract.get('disposable_copy'):
+                errors.append(f"{prefix}: local service or Git fixtures require disposable execution")
+        if contract.get("network") not in {"none", "loopback", "required", "unreviewed"}:
             errors.append(f"{prefix}: invalid network contract")
         if contract.get("historical_mode") not in {"current", "retained_commit", "frozen_bytes", "mixed", "unreviewed"}:
             errors.append(f"{prefix}: invalid custody contract")
@@ -73,13 +119,31 @@ def execution_errors(registry: dict[str, Any]) -> list[str]:
 
 
 def load(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=distinct_fields)
 
 
 def semantic_errors(registry: dict[str, Any]) -> list[str]:
     errors = authority_errors(registry)
     errors.extend(execution_errors(registry))
-    errors.extend(graph_errors(registry))
+    graph = graph_errors(registry)
+    errors.extend(graph)
+    if not graph:
+        pr = {u["id"]: u for u in registry["units"] if u.get("execution_tier") == "pr"}
+        for owner in registry["current_projections"]:
+            selected = pr.keys() & set(owner["checks"])
+            if not selected:
+                errors.append(f"{owner['id']}: current projection needs a pull request check")
+                continue
+            # Disposable products are rebuilt inside the gate. Tracked files
+            # must be visible in the contracts of their pre-merge consumers.
+            if owner["mode"] == "ignored_output":
+                continue
+            selectors = {path for key in selected for path in (pr[key].get("input_artifacts") or [])
+                         if isinstance(path, str)}
+            for output in owner["outputs"]:
+                if not any(fnmatch.fnmatchcase(output, path) or output.startswith(path + "/")
+                           for path in selectors):
+                    errors.append(f"{owner['id']}: pull request checks omit {output}")
     units = registry.get("units", [])
     artifacts = registry.get("required_artifacts", [])
     summary = registry.get("summary", {})
@@ -204,6 +268,11 @@ def negative_controls(registry: dict[str, Any]) -> list[str]:
     for label, mutation in controls:
         if not semantic_errors(mutation):
             failures.append(f"negative control was incorrectly accepted: {label}")
+    from validation_runtime import report_check
+    report_check(finding="instrument_inadequacy" if failures else None,
+                 owner="scripts/validate_validation_registry.py",
+                 action="Check the accepted negative controls before relying on this validator." if failures else "",
+                 rejected=len(controls) - len(failures), residuals=len(failures))
     return failures
 
 
@@ -213,6 +282,10 @@ def main() -> None:
     if not errors:
         errors.extend(negative_controls(registry))
     else:
+        from validation_runtime import report_check
+        report_check(finding="invalid_input", owner="validation/registry.json",
+                     action="Correct the registry baseline and rerun the negative controls.",
+                     residuals=len(errors))
         print("Registry negative controls skipped: the canonical baseline is invalid.")
     if errors:
         print("Validation registry validation failed:")

@@ -1,0 +1,34 @@
+{
+  "amendment_sha256": "656b99e61ebad3d4d319cc161ba39df611040aa69eea839192391af025e5a7e4",
+  "interface_sha256": "e1610315fb0702fc9dfb6ead7c7c1bcdb2df9f400309b49acf148975f0406bb8",
+  "executed_at_utc": "2026-12-16T00:15:34.970034+00:00",
+  "rows": [
+    {
+      "output": "RESTORE",
+      "matched": true
+    },
+    {
+      "output": "BLOCK",
+      "matched": true
+    },
+    {
+      "output": "VERIFY",
+      "matched": true
+    },
+    {
+      "output": "CHECK",
+      "matched": true
+    },
+    {
+      "output": "DEDUPLICATE",
+      "matched": true
+    },
+    {
+      "output": "HOLD",
+      "matched": true
+    }
+  ],
+  "screen_passed": true,
+  "natural_tasks_run": 0,
+  "development_execution_authorized": false
+}

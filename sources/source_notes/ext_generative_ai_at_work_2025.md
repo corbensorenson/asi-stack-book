@@ -61,3 +61,7 @@ power, market concentration, welfare, or economy-wide productivity.
 - Do productivity gains persist, diffuse, or change bargaining and compensation?
 - Which workers gain skills and which become dependent or displaced?
 - How do firm-level gains alter prices, entry, concentration, and public welfare?
+
+## December 12, 2026 passage review
+
+The [published article](https://academic.oup.com/qje/article/140/2/889/7990658) gives an overall productivity estimate in the abstract and a breakdown by prior skill in §V.B.1 and Figure III, Panel A. Preserve the pre-access groups. Questions about discretion, time use and contested advice need separate evidence. The illustrative team that starts at twenty issues an hour is hypothetical.

@@ -10,17 +10,16 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import os
 import re
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from typing import Any
 
 from PIL import Image
+from review_capture import capture, format_review, review_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,10 +69,6 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def load_manifest() -> dict[str, Any]:
-    return json.loads(MANIFEST.read_text(encoding="utf-8"))
-
-
 def candidate_soffice_paths() -> list[str]:
     paths: list[str] = []
     for name in ("soffice", "libreoffice"):
@@ -94,8 +89,8 @@ def candidate_soffice_paths() -> list[str]:
     return list(dict.fromkeys(paths))
 
 
-def run(command: list[str], *, cwd: Path = ROOT, timeout: int = 300) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(command, cwd=cwd, text=True, capture_output=True, timeout=timeout)
+def run(command: list[str], *, timeout: int = 300, work: Path | None = None) -> subprocess.CompletedProcess[str]:
+    return capture(ROOT, command, timeout=timeout, work=work)
 
 
 def soffice_version(soffice: str) -> str:
@@ -124,7 +119,7 @@ def convert_docx_to_pdf(soffice: str, temp_root: Path) -> Path:
         str(output_dir),
         str(DOCX),
     ]
-    completed = run(command, timeout=300)
+    completed = run(command, timeout=300, work=temp_root)
     if completed.returncode:
         fail(
             [
@@ -178,7 +173,8 @@ def raster_pages(pdf_path: Path, output_dir: Path, dpi: int) -> list[Path]:
         fail(["pdftoppm is required for DOCX LibreOffice review."])
     output_dir.mkdir()
     prefix = output_dir / "page"
-    completed = run(["pdftoppm", "-png", "-r", str(dpi), str(pdf_path), str(prefix)], timeout=240)
+    completed = run(["pdftoppm", "-png", "-r", str(dpi), str(pdf_path), str(prefix)], timeout=240,
+                    work=output_dir.parent)
     if completed.returncode:
         fail([f"pdftoppm failed: {completed.stderr[-2000:]}"])
     return sorted(output_dir.glob("page-*.png"), key=page_number)
@@ -227,8 +223,7 @@ def observe() -> dict[str, Any]:
     soffice = soffice_paths[0]
     version = soffice_version(soffice)
 
-    with tempfile.TemporaryDirectory(prefix="asi-curated-docx-lo-") as temp_dir:
-        temp_root = Path(temp_dir)
+    with review_workspace(ROOT, office=True) as temp_root:
         pdf_path = convert_docx_to_pdf(soffice, temp_root)
         info = parse_pdfinfo(pdf_path)
         text = pdftotext(pdf_path)
@@ -379,38 +374,11 @@ def main() -> None:
     parser.add_argument("--write-manifest", action="store_true", help="write observed review into the curated format probe manifest")
     args = parser.parse_args()
 
-    manifest = load_manifest()
-    observed = observe()
-    report = {
-        "schema_version": "0.1",
-        "review_type": "curated_reader_docx_libreoffice_headless_pdf_review",
-        "manifest": observed,
-    }
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-
-    errors = validate_observed(observed)
-    if errors:
-        fail(errors)
-
-    if args.write_manifest:
-        commands = manifest.setdefault("source_commands", [])
-        if COMMAND not in commands:
-            commands.append(COMMAND)
-        refs = manifest.setdefault("local_report_refs", [])
-        if rel(REPORT) not in refs:
-            refs.append(rel(REPORT))
-        manifest["docx_libreoffice_review"] = observed
-        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    else:
-        recorded = manifest.get("docx_libreoffice_review")
-        if recorded != observed:
-            fail(
-                [
-                    "curated_format_probe_manifest.json docx_libreoffice_review is stale; "
-                    "run `python3 scripts/validate_curated_reader_docx_libreoffice_review.py --write-manifest`."
-                ]
-            )
+    observed = format_review(
+        ROOT, MANIFEST, DOCX, "docx_libreoffice_review", write=args.write_manifest,
+        observe=observe, validate=validate_observed, report=REPORT, command=COMMAND,
+        report_type="curated_reader_docx_libreoffice_headless_pdf_review",
+    )
 
     print(
         "Curated reader DOCX LibreOffice review passed: "
@@ -421,4 +389,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        raise SystemExit(str(error)) from error

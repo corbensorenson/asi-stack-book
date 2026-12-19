@@ -6,7 +6,7 @@
 | Source title | llama.cpp CLI Memory Mapping, Tensor Placement, and KV Offload Controls |
 | Ingestion date | 2026-07-23 |
 | Source version / URL | Current official CLI documentation inspected 2026-07-23, https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md |
-| Ingestion basis | Official implementation documentation inspected; no local build, model load, or performance run. |
+| Ingestion basis | July CLI documentation and the b13171 revision checked against selected passages on 2026-12-12. No local run. |
 
 ## Thesis
 
@@ -25,10 +25,19 @@ placement, KV offload, and KV data type are separate controls.
 
 ## Evidence
 
-- The official CLI documentation establishes the available control surface.
-- It explicitly notes pageout and load-time tradeoffs for memory mapping.
-- No local llama.cpp build, model, quality test, offload comparison, page-fault
-  trace, or throughput measurement was performed.
+The [pinned b13171 CLI table](https://github.com/ggml-org/llama.cpp/blob/88405c1afe4557e6e90e078650d94d61a3a568aa/tools/cli/README.md#L50-L70)
+describes KV offload and separate K and V storage types. It also
+describes loading the model and reading selected tensor rows on
+demand. In that version the documented automatic loading choice
+depends on device support. Explicit lazy reading requires memory
+mapping. A layer cap and a device split describe placement choices.
+
+The release tag and commit returned the same documentation blob on
+December 12, 2026. This is a versioned example. The July reading of
+the moving branch remains a separate observation. Neither identifies
+a user's installed binary. Record the requested settings and the
+observed allocation before comparing machines. No local executable
+or model was run.
 
 ## Failure Modes
 

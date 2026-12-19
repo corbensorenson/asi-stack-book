@@ -2,11 +2,11 @@
 
 Chapter ID: `runtime-adapters-tool-permissions-and-human-approval`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/runtime-adapters-tool-permissions-and-human-approval.qmd) · [Check the review](../../evidence_quality/claim_reviews/runtime-adapters-tool-permissions-and-human-approval.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -88,9 +88,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `runtime-adapters-tool-permissions-and-human-approval.formal.runtime-adapters-revocation-route-bridge` | `formal_target` | `formal` | `semantically_reviewed` | An accepted revocation clears active lease, approval, and dispatch state, advances the authority epoch, records the revoked lease, and prevents both same-lease preparation and dispatch until a distinct fresh lease is admitted; repository fixtures retain no-mutation and non-promotion boundaries. |
 | `runtime-adapters-tool-permissions-and-human-approval.formal.runtime-adapters-human-oversight-degradation-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | An independent human-oversight consumer computes low-fatigue, overload, automation-bias, and invalid-control outcomes; separately, retained runtime-adapter route theorems govern permission, approval, lease, sandbox, rollback, receipt, and revocation boundaries. Lean does not formalize reviewer cognition or copy the consumer summary. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

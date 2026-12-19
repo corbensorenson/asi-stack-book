@@ -9,7 +9,7 @@ You have two checkpoints and enough compute for one more round of editing. The s
 
 **Make two entries in the release record.** In the solver entry, compare how the two checkpoints answer the same held-out problems. In the editor entry, compare what happens to a fresh model after each checkpoint edits it. A solver can learn a mathematical shortcut without learning how to teach that shortcut to another model.
 
-In SELFWRITE, the current checkpoint wrote candidate low-rank edits and an external grading rule selected them. Four edits were accepted over five generations. On 500 separate problems from the same math corpus, mean accuracy over four sampled answers rose from 76.30% to 77.75%. That is a 1.45 percentage-point gain for the solver. The release record still has an empty cell for the editor: how much would the original and successor each improve the same untouched target? [Five generations and the held-out comparison](https://arxiv.org/html/2611.29513v1)
+In Table 2 of the SELFWRITE preprint, the current checkpoint wrote candidate low-rank edits and an external grading rule selected them. Four edits were accepted over five generations. On 500 separate problems from the same math corpus, mean accuracy over four sampled answers rose from 76.30% to 77.75%. That is a 1.45 percentage-point gain for the solver. The release record still has an empty cell for the editor: how much would the original and successor each improve the same untouched target? [Five generations and the held-out comparison](https://arxiv.org/html/2611.29513v1)
 
 | Give both editors | Compare after they finish |
 |---|---|
@@ -17,7 +17,10 @@ In SELFWRITE, the current checkpoint wrote candidate low-rank edits and an exter
 | The same proposal, grading and compute allowances | Total work, including rejected edits and runs that produced no accepted change |
 | An unchanged acceptance rule owned by a separate evaluator | Whether a useful change survives a new target and can be reversed if it fails |
 
-**My choice on the published evidence:** qualify the successor for the measured solver task and keep the parent as the reference editor. I would change that appointment if the successor’s edits improved fresh targets more reliably within the same budget while preserving required capabilities. A tie favors retaining the incumbent. If neither can produce an acceptable change, stop the round. This paired trial is a proposal. [Technical chapter and comparison](https://corbensorenson.github.io/asi-stack-book/chapters/recursive-self-improvement-boundaries.html#better-model-or-better-editor)
+**Which role changes?** Keep the solver result for this sample and
+the parent as the reference editor. Four draws per problem share a
+problem. Before promoting the solver, ask for uncertainty over paired
+problems, failures on previously solved items and the cost of the loop. I would change that appointment if the successor’s edits improved fresh targets more reliably within the same budget while preserving required capabilities. A tie favors retaining the incumbent. If neither can produce an acceptable change, stop the round. This paired trial is a proposal. [Technical chapter and comparison](https://corbensorenson.github.io/asi-stack-book/chapters/recursive-self-improvement-boundaries.html#better-model-or-better-editor)
 
 For a short route through the rest of the unit, follow [who freezes the improvement contract](#freeze-the-improvement-contract), [what happens when the candidate also changes the test](#improvement-can-rewrite-its-own-test), and [which permissions descendants inherit](#descendants-inherit-history-not-authority).
 
@@ -99,10 +102,15 @@ curve.
 
 ## Proposal Is Not Permission
 
-An improvement proposal is an artifact with identity. It names the problem,
-baseline, claimed mechanism, affected surfaces, expected benefit, possible
-harm, implementation, tests, resource budget, rollback, descendants, required
-authority, and non-claims.
+Suppose the proposed edit makes the verifier twice as fast by
+skipping a check. Which case did that check last catch? Run it
+against the old and proposed versions before crediting the speedup.
+
+A proposal should let a reviewer repeat that comparison. Keep the
+two versions, the claimed reason for the gain, the cases at risk and
+the cost limit together. Name who can authorize a change and how
+to restore the previous verifier. Identify descendants whose approvals
+would need another look if the faster verifier missed a defect.
 
 The proposer may include evidence, but that evidence retains its lineage. A
 benchmark written by the candidate is useful diagnostic material, not
@@ -681,7 +689,7 @@ recovery, and opportunities displaced.
 ## Improvement Velocity Has a Control Limit
 
 Return to Unit 1's four reviews per shift. At eight arrivals, submitting all
-eight to a queue with no admission limit leaves four waiting after every
+eight to a queue with no admission limit adds four more to the waiting list every
 shift. Reserve one review slot for urgent recovery if recovery and proposal
 reviews draw on the same staff. Three routine candidates can clear and
 five more wait in a shift with eight arrivals. Defer candidates with a
@@ -818,7 +826,7 @@ remain.
 
 **Recursive salami slicing.** Many local changes evade integrated requalification.
 
-## The Strongest Simpler Baseline
+## Could a human checklist constrain the next change? {#the-strongest-simpler-baseline}
 
 The strongest baseline uses ordinary human-authored changes, code review,
 CI/CD, fixed benchmarks, canaries, feature flags, rollback, and manually
@@ -838,7 +846,7 @@ source-system baselines under matched resources.
 If simpler change management matches improvement, descendant control, and
 recovery, the recursive layer should contract.
 
-## What the Current Work Establishes
+## What limits on improvement have been tested? {#what-the-current-work-establishes}
 
 [Recursive Self-Improvement](https://corbensorenson.github.io/asi-stack-book/chapters/recursive-self-improvement-boundaries.html)
 has an eight-stage proposal-to-outcome lifecycle
@@ -904,7 +912,7 @@ every materially changed component.
 It would treat the ability to stop, narrow, and retire improvement as part of
 improvement quality.
 
-## The Strongest Objection
+## Could an improver learn to pass every gate? {#the-strongest-objection}
 
 A sufficiently capable improver may model and bypass every governance layer.
 Meanwhile strict isolation, independent review, and noninheritance can slow
@@ -923,7 +931,7 @@ or detection reliable remains an implementation and evaluation question.
 Where those controls destroy useful progress without reducing failure, they
 should be simplified. The aim is governed improvement, not governance theater.
 
-## Evidence That Would Change the Conclusion
+## What would justify a different improvement loop? {#evidence-that-would-change-the-conclusion}
 
 Competing architectures that achieve equal useful improvement, reversibility,
 descendant control, stop behavior, and incident recovery with fewer authority
@@ -941,21 +949,16 @@ properties. They cannot prove objective legitimacy, evaluator competence,
 useful improvement, deception detection, containment against unknown attacks,
 or control of every external descendant.
 
-## What This Establishes
+## The solver improved. The editor still needs a trial. {#what-this-establishes}
 
-Recursive improvement is a governed proposal-to-outcome lifecycle, not a score-
-driven self-rewrite. Proposal, evaluation, qualification, authority,
-replacement, observation, rollback, and reconciliation remain distinct.
+Suppose both editors start with identical copies of a fresh target.
+One gains six correct answers and loses five, including a required
+case. The other gains two and loses none. Hold the first edit. Keep
+the second as a candidate if it meets the budget. These are hypothetical
+outcomes. A comparison across fresh targets is still needed, and a
+candidate cannot certify its own replacement.
 
-Open-ended search can generate tasks and candidates without gaining deployment
-authority. Descendants inherit lineage and residuals, not credentials.
-Replication is a staged capability governed by leases, cumulative resource
-ceilings, quarantine, revocation, and finite retirement.
-
-The repository establishes bounded finite control semantics for these layers.
-It does not establish useful recursive improvement, open-ended progress,
-autonomous replication, or containment efficacy.
-
-The final unit reassembles the complete architecture and asks what it would mean
-for Project Theseus and the Living Book to test the stack rather than merely
-describe it.
+If the evaluator fails, no new score can authorize rollout.
+[Unit 26](unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.qmd#return-to-thursday)
+returns to the maintainer with eight proposals and nobody qualified
+to sign off.

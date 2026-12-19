@@ -1,0 +1,147 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# When one machine becomes many {.unnumbered}
+
+One accelerator can hold the ticket model. A second is available.
+**Should you copy the model, split it or dedicate one machine to
+prompts?** Decide whether the immediate problem is a long queue,
+one slow reply or too little memory for the next checkpoint.
+
+## Draw what crosses the wire {#parallel-placements}
+
+| Placement | Split or replicate | Charge on the critical path |
+|---|---|---|
+| Replicas, often called data parallel serving | Full model on each device, different requests | Routing, imbalance and missed local prefix hits |
+| Tensor parallel | Parts of one layer on several devices | Activations exchanged or reduced at layer boundaries |
+| Pipeline parallel | Consecutive groups of layers | Transfers between stages and idle stages while the pipeline fills |
+| Sequence or context parallel | Positions or chunks of the same history | Gathering needed state or combining partial attention results |
+| Expert parallel | Experts on different devices | Dispatch, busiest expert, return and combination |
+| Separate prefill and decode | Different workers for prompt and continuation | Moving KV state and waiting in two queues |
+
+These choices compose. A replica can itself span several devices.
+Count memory **on each device**. Four 24 GiB devices do not give one
+ordinary unsharded process 96 GiB of local capacity.
+
+```{mermaid}
+flowchart TD
+  accTitle: Three competing uses for two devices
+  accDescr: Replication routes different passengers to independent copies. A layer split makes both devices exchange partial results for one passenger. A phase split transfers the entire prompt state to the decode worker.
+  A[Two devices] --> R[Replicate]
+  A --> S[Split each layer]
+  A --> P[Split by phase]
+  R --> R1[Different requests per copy]
+  S --> S1[Exchange partial results repeatedly]
+  P --> P1[Hand off prompt state once per request]
+```
+
+### The price of a collective
+
+Consider a layer split by columns of the input dimension. Each device
+multiplies its slice of the input by its slice of the weights. The
+resulting partial outputs must be summed. An **all-reduce** makes the
+sum available on every participant. Other layouts may gather pieces
+or leave the result partitioned for the next operation.
+
+In a simple ring of $n$ devices, split a message of $M$ bytes into
+$n$ pieces. A reduce-scatter takes $n-1$ rounds and an all-gather
+takes another $n-1$. Each round sends $M/n$ bytes per device and
+receives the same amount on a separate direction. Under a full-duplex
+model with a per-round start cost $a$ and payload rate $B$, estimate
+
+$$
+t=2(n-1)\left(a+\frac{M}{nB}\right).
+$$
+
+This assumes balanced links, no useful overlap with computation and
+a ring algorithm. A tree or a different collective changes the bill.
+
+**Calculate.** Four devices, a 16 MiB message, 50 GiB/s and 5 microseconds
+per round. A proposed layer split saves 0.40 ms of computation. Take it?
+
+<details>
+<summary>Follow one participant</summary>
+
+Each sends 24 MiB over six rounds. The payload takes
+$24/(50\times1024)$ seconds or 0.46875 ms. Add six starts costing
+0.03 ms total. One collective takes **0.49875 ms**. The split loses
+0.09875 ms if all the communication lies on the critical path. Measure
+the actual message sizes, collectives per layer and overlap. A model
+that cannot fit otherwise may still need the split.
+
+</details>
+
+### Pipeline bubbles and expert stragglers
+
+Two pipeline stages each take 4 ms per microbatch. With negligible
+transfer time, four independent microbatches finish at 8, 12, 16 and
+20 ms. They use 32 device-ms out of 40 available, or 80%. One lone
+microbatch still needs 8 ms. If the second stage takes 7 ms, the first
+completion moves to 11 ms and subsequent completions are 7 ms apart.
+The fourth lands at **32 ms**. Balancing parameter counts alone
+can leave this bottleneck intact.
+
+A mixture-of-experts layer has another way to get stuck. Suppose
+eight tokens select two experts each and four devices handle one
+expert apiece. Under equal cost per assignment a balanced load is
+four per device. A split of 8, 4, 3 and 1 leaves the busiest device
+doing twice that amount. Dispatch and return can also require
+all-to-all traffic. Count every copy when a token has two destinations.
+[Mixtral](https://arxiv.org/pdf/2401.04088#page=1) uses two experts
+per token at each layer. The routing counts here are invented. Sparse
+activation does not make the unselected weights disappear from storage.
+
+## When should prefill move? {#phase-split}
+
+Separating prefill and decode can protect active streams from a long
+prompt. It can also introduce an expensive transfer. Suppose the
+phase split removes 80 ms of interference from a request. Moving
+1 GiB of KV state costs 5 ms of setup plus the payload. The new
+worker adds 15 ms of queueing. **How fast must the link be?**
+
+<details>
+<summary>Turn the saving into a transfer budget</summary>
+
+Only 60 ms remains. The payload rate must exceed
+$1/0.060=16.67$ GiB/s, rounded. At 20 GiB/s the payload takes 50 ms
+and the net saving is 10 ms. If contention reduces the rate to
+10 GiB/s the design loses 40 ms. With overlap, include only the
+unhidden transfer on this request's critical path and still charge
+the occupied link to capacity.
+
+</details>
+
+[DistServe, page 3](https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf#page=3)
+separates first-token and per-output-token limits when defining
+per-device goodput. Reproduce the comparison by varying offered
+load on equal total resources. Give the colocated system an optimized
+chunking policy. Include routing, state transfer, worker failures and
+admission in the comparison. Separate phase times alone cannot establish
+a gain at the user's deadline.
+
+## Researcher's bench
+
+**Transfer.** You can fit a model by sharding it across two ordinary
+workstations. Neither has a fast accelerator interconnect. A colleague
+reports a good throughput result for many independent prompts. Is this
+enough for an interactive coding assistant?
+
+<details>
+<summary>Make the weak link visible</summary>
+
+List every transfer for one generated token. For a tensor split, count
+each synchronization. For a pipeline split, count each stage boundary
+and the return path for the new token. Compare a smaller resident model
+at the same task quality requirement. Test one active editor, a burst
+of editors and long shared files. Inject one slow worker and measure
+tails including failed requests. Keep proprietary code within its allowed
+placement. [The PaLM deployment](https://arxiv.org/pdf/2211.05102#page=8)
+makes the physical topology explicit. Replace its link values with your
+own measurements before applying its reasoning.
+
+</details>
+
+[Previous · scheduling](serving-a-queue.qmd) · [Course guide](guide.qmd) ·
+[Next · choosing extra computation](adaptive-inference.qmd)

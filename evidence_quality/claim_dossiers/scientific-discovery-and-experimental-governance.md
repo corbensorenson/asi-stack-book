@@ -2,11 +2,11 @@
 
 Chapter ID: `scientific-discovery-and-experimental-governance`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/scientific-discovery-and-experimental-governance.qmd) · [Check the review](../../evidence_quality/claim_reviews/scientific-discovery-and-experimental-governance.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -44,9 +44,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `scientific-discovery-and-experimental-governance.failure_mode.013` | `failure_mode` | `causal` | `semantically_reviewed` | For Scientific Discovery and Experimental Governance, a material failure mode is: claim drafting beyond the data |
 | `scientific-discovery-and-experimental-governance.formal.scientific-discovery-and-experimental-governance-admission-boundary` | `formal_target` | `formal` | `semantically_reviewed` | An eight-transition experiment review admits only dossiers that bind hypothesis ancestry, exploration versus confirmation, preregistered design, instrument authority, complete attempts, analysis, replication, correction, dual-use custody, expiry, and explicit non-authority. All 54 admission-axis mutations reject with exact repairs. Finite attempt identity composes and preserves every member, omitted attempts and outcome-exposed confirmatory branches reject completeness, expiry and denominator or replication gaps remain rejecting under adverse changes, seven scope changes invalidate receipts, significance cannot recover preregistration integrity, replication counts cannot recover independence, missing independent replication blocks Evidence States empirical promotion, and missing null results reject Benchmark Ratchet promotion. No theorem establishes hypothesis truth, causal identification, instrument accuracy, reproducibility, discovery, laboratory safety, support, release, or external effect. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

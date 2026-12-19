@@ -10,9 +10,46 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from book_rehearsal import workspace
 import generated_directory as transaction
 import build_product_projections as products
-from build_canonical_public_status import build_status
+from build_canonical_public_status import build_status, run_git
+
+
+class ReferenceNavigationTests(unittest.TestCase):
+    def setUp(self):
+        self.structure = products.load_json(products.STRUCTURE)
+
+    def test_grouping_preserves_every_destination(self):
+        route = products.reference_route(self.structure)
+        self.assertEqual(len(route["main"]),56)
+        self.assertEqual(len(route["titles"]),2)
+        children = [key for group in route["main"].values() for key in group]
+        self.assertEqual(len(children) - len(route["titles"]),18)
+        self.assertEqual([len(group) for group in route["groups"].values()],[7,5,1])
+        specialists = [key for group in route["groups"].values() for key in group]
+        canonical = products.canonical_chapters(self.structure)
+        self.assertCountEqual([*route["main"], *children, *specialists],
+                              [Path(row["source_file"]).stem for row in canonical])
+        self.structure.pop("reference_pairs")
+        self.assertEqual(len(products.reference_route(self.structure)["main"]),58)
+
+    def test_reused_or_unrelated_followup_is_rejected(self):
+        pairs = self.structure["reference_pairs"]
+        pairs.append(pairs[0].copy())
+        with self.assertRaises(ValueError):
+            products.reference_route(self.structure)
+        pairs.pop()
+        pairs[0]["followup"] = pairs[1]["lead"]
+        with self.assertRaises(ValueError):
+            products.reference_route(self.structure)
+
+    def test_different_reader_units_cannot_share_an_introduction(self):
+        successor = self.structure["reference_pairs"][0]["followup"]
+        row = next(c for p in self.structure["parts"] for c in p["chapters"] if c["id"]==successor)
+        row["human_reader_unit_id"] = "unit-01"
+        with self.assertRaises(ValueError):
+            products.reference_route(self.structure)
 
 
 class GeneratedDirectoryTests(unittest.TestCase):
@@ -253,24 +290,49 @@ t.install(Path(sys.argv[2]),family='product_fixture',payload={'index.html':b'new
 class ProductTransactionIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.status = build_status(timestamp="2026-10-02T00:00:00Z", source_commit_override="0" * 40,
+        # The semantic comparison reads the previous version from Git.
+        cls.status = build_status(timestamp="2026-10-02T00:00:00Z", source_commit_override=run_git("rev-parse", "HEAD"),
                                   source_tree_state_override="dirty")
 
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix="product-custody-fixture-", dir=products.ROOT / "build")
-        self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name).resolve()
+        self.root = self.enterContext(workspace(products.ROOT, product_check=True)) / "fixture"
+        self.root.mkdir()
         self.output = self.root / "products"
         self.status_path = self.root / "status.json"
         self.status_path.write_text(json.dumps(self.status))
         products.build_products(self.output, self.status_path)
         self.before = transaction.file_rows(self.output)
 
+    def fixture_times(self):
+        # Finder updates the fixture parent's metadata while the integration
+        # check runs. Keep every path inside the actual product assertion.
+        return {path: path.stat().st_mtime_ns for path in self.root.rglob("*")
+                if path != self.root / ".DS_Store"}
+
     def test_real_builder_complete_byte_check_is_pure_and_noop(self):
-        times = {path: path.stat().st_mtime_ns for path in self.root.rglob("*")}
+        times = self.fixture_times()
         products.build_products(self.output, self.status_path, check=True)
         products.build_products(self.output, self.status_path)
-        self.assertEqual(times, {path: path.stat().st_mtime_ns for path in self.root.rglob("*")})
+        self.assertEqual(times, self.fixture_times())
+
+    def test_disputed_claim_summary_cannot_replace_the_reviewed_products(self):
+        for section, key, value in (("digests", "claim_identity_graph_sha256", "0" * 64),
+                                    ("transition_counts", "accepted_blocks_promotion_decisions", 39)):
+            with self.subTest(field=key):
+                status = copy.deepcopy(self.status)
+                status[section][key] = value
+                self.status_path.write_text(json.dumps(status))
+                with self.assertRaisesRegex(ValueError, "supplied status"):
+                    products.build_products(self.output, self.status_path)
+                self.assertEqual(self.before, transaction.file_rows(self.output))
+
+        self.status_path.write_text(json.dumps(self.status))
+        inputs = products.ProductInputs(self.status_path)
+        added = products.ROOT / "evidence_transitions/new-decision.json"
+        with patch.object(products.status_builder, "identity_inputs", return_value=[*inputs.identity_paths, added]):
+            with self.assertRaisesRegex(ValueError, "claim identity inputs changed"):
+                inputs.guard()
+        self.assertEqual(self.before, transaction.file_rows(self.output))
 
     def test_domain_failure_stale_status_and_canonical_output_refuse(self):
         with patch.object(products, "build_reference", side_effect=ValueError("authored domain failure")):
@@ -302,11 +364,11 @@ class ProductTransactionIntegrationTests(unittest.TestCase):
         status = copy.deepcopy(self.status)
         with patch.object(products, "build_status", side_effect=lambda: dict(status)):
             products.build_products(self.output)
-            times = {path: path.stat().st_mtime_ns for path in self.root.rglob("*")}
+            times = self.fixture_times()
             status["build_timestamp"] = "2026-10-02T00:00:01Z"
             products.build_products(self.output, check=True)
             products.build_products(self.output)
-            self.assertEqual(times, {path: path.stat().st_mtime_ns for path in self.root.rglob("*")})
+            self.assertEqual(times, self.fixture_times())
 
 
 if __name__ == "__main__":

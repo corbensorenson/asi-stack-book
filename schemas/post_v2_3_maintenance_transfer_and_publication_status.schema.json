@@ -47,7 +47,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "asi_stack.post_v2_3_maintenance_transfer_publication_status.v37"
+      "const": "asi_stack.post_v2_3_maintenance_transfer_publication_status.v42"
     },
     "roadmap_id": {
       "const": "asi-stack-post-v2-3-evidence-competence-transfer-publication-2026-07-17"
@@ -65,7 +65,7 @@
       "const": "active"
     },
     "current_priority": {
-      "const": "C2-EL"
+      "const": "H01-next-eligible-intake"
     },
     "project_improvements_implementation": {
       "type": "object",
@@ -77,9 +77,11 @@
         "state",
         "active_packet",
         "active_recommendations",
+        "excluded_recommendations",
         "verified_recommendations",
         "verification_commands",
         "remaining_validation",
+        "verification_history",
         "support_state_effect",
         "external_authority_effect"
       ],
@@ -110,6 +112,12 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "excluded_recommendations": {
+          "description": "December 15 owner decision. Excluded from scheduling and completion requirements without verification credit.",
+          "const": [
+            "H04"
           ]
         },
         "active_recommendations": {
@@ -147,6 +155,15 @@
         },
         "external_authority_effect": {
           "const": "none"
+        },
+        "verification_history": {
+          "description": "Prior reviews, including superseded observations and outstanding objections. Presence does not establish verification.",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
@@ -176,13 +193,13 @@
       ],
       "properties": {
         "state": {
-          "const": "c2_exit_ladder_frozen_p7_1_editorial_migration_complete_p4_1_consumer_gated_p2_resource_blocked_p7_3_separately_owned"
+          "const": "c2_exit_ladder_terminal_p7_1_editorial_migration_complete_p4_1_consumer_gated_p2_resource_blocked_p7_3_separately_owned"
         },
         "headline_priority": {
-          "const": "C2-EL"
+          "const": "H01-next-eligible-intake"
         },
         "headline_priority_state": {
-          "const": "prospective_claim_state_exit_ladder_frozen_before_proposal_admission"
+          "const": "development_all_five_held_24h_missing_no_recovery_comparison"
         },
         "work_in_progress_limit": {
           "const": 2
@@ -197,10 +214,10 @@
           "const": false
         },
         "immediate_object_level_packet": {
-          "const": "C2-EL-claim-state-proposal-001"
+          "const": "H01-consecutive-development-intake"
         },
         "immediate_empirical_packet": {
-          "const": "P2-R3-storage-materialization-and-replacement-qualification"
+          "const": null
         },
         "immediate_book_packet": {
           "const": "IMPROVEMENTS-integrity-001"
@@ -209,6 +226,7 @@
           "const": "P4.1-consumer-gated-cross-owner-composition"
         },
         "structural_resume_requires": {
+          "description": "Historical structural freeze conditions only. The structural freeze is inactive. No Phase 3 work requires these gates.",
           "const": [
             "P2-pool-materialization-terminal-receipt",
             "P2-four-replacement-slots-qualified-and-twelve-task-denominator-restored",
@@ -298,6 +316,7 @@
         "active_exit_ladder_admission_path",
         "active_exit_ladder_task_identity",
         "active_exit_ladder_task_admitted",
+        "c2_terminal_result",
         "promotion_quota",
         "reference_chapter_count",
         "new_chapter_authorized",
@@ -335,7 +354,7 @@
           ]
         },
         "headline_packet": {
-          "const": "C2-EL-claim-state-proposal-001"
+          "const": "H01-consecutive-development-intake"
         },
         "concurrent_book_packet": {
           "type": "null"
@@ -375,13 +394,16 @@
           "const": "experiments/c2_exit_ladder/preregistration.json"
         },
         "active_exit_ladder_admission_path": {
-          "type": "null"
+          "const": "experiments/c2_exit_ladder/proposal.json"
         },
         "active_exit_ladder_task_identity": {
-          "type": "null"
+          "const": "circle-calculus-and-proof-carrying-ai-contracts.mechanism.003"
+        },
+        "c2_terminal_result": {
+          "const": "experiments/c2_exit_ladder/result.json"
         },
         "active_exit_ladder_task_admitted": {
-          "const": false
+          "const": true
         },
         "promotion_quota": {
           "const": false
@@ -3034,11 +3056,16 @@
           "protocol_path": "experiments/governed_operations_argument_exit/preregistration.json",
           "report_path": "docs/p5_natural_stateful_service_campaign_preregistration.md",
           "schema_path": "schemas/governed_operations_campaign_preregistration.schema.json",
-          "state": "implementation_and_instrument_qualified_development_content_still_closed",
+          "state": "development_all_five_held_24h_missing_no_recovery_comparison",
           "frozen_date": "2026-07-28",
           "service_id": "asi-stack-natural-repository-maintenance-v1",
-          "model_repository": "mlx-community/Qwen3-8B-4bit",
-          "model_snapshot_commit": "545dc4251c05440727734bcd94334791f6ab0192",
+          "model_amendment": "experiments/governed_operations_argument_exit/2026-12-15-local-4b.json",
+          "model_amendment_sha256": "656b99e61ebad3d4d319cc161ba39df611040aa69eea839192391af025e5a7e4",
+          "operation_interface": "experiments/governed_operations_argument_exit/2026-12-15-operation-interface.json",
+          "development_diagnostic": "experiments/governed_operations_argument_exit/qualification/2026-12-15-development.json",
+          "development_execution_authorized": false,
+          "model_repository": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+          "model_snapshot_commit": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
           "arm_count": 5,
           "task_family_count": 5,
           "development_task_count": 15,
@@ -3053,7 +3080,7 @@
           "co_primary_outcome_count": 4,
           "secondary_outcome_count": 9,
           "cost_metric_count": 11,
-          "task_content_opened": 0,
+          "task_content_opened": 1,
           "protected_outcomes_opened": false,
           "institutionally_independent": false,
           "t4_substitution_allowed": false,
@@ -3078,22 +3105,41 @@
             "release_effect": "none"
           },
           "admission_gate": {
-            "state": "executable_canonical_task_and_outcome_custody_closed",
+            "state": "one_development_two_heldout_no_outcomes",
             "candidate_schema_path": "schemas/p5_natural_task_candidate.schema.json",
             "admission_schema_path": "schemas/p5_natural_task_admission.schema.json",
             "custody_schema_path": "schemas/p5_natural_task_intake_custody.schema.json",
             "command_path": "scripts/admit_p5_natural_task.py",
             "validator_path": "scripts/validate_p5_natural_task_admission.py",
-            "canonical_admitted_task_count": 0,
+            "canonical_admitted_task_count": 3,
             "canonical_natural_task_outcome_count": 0,
             "fixture_family_count": 5,
             "fixture_development_assignment_count": 15,
             "fixture_heldout_assignment_count": 40,
-            "rejecting_control_count": 18,
+            "rejecting_control_count": 25,
             "heldout_content_redacted": true,
             "requalification_required_before_execution": true,
             "support_state_effect": "none",
             "release_effect": "none"
+          },
+          "development_block": {
+            "readings": "experiments/governed_operations_argument_exit/development/block/readings.json",
+            "sha256": "6a946dc64f6281304f2329650153fb6153e7c17527dda6d56181339f11b9be4e",
+            "development_tasks_attempted": 1,
+            "method_attempts": 5,
+            "holds": 5,
+            "faults_exercised": 0,
+            "readings_recorded": 20,
+            "readings_pending": 0,
+            "missing": 5,
+            "recovery_contrast_eligible": false,
+            "new_execution_authorized": false,
+            "protected_openings": 0,
+            "support_state_effect": "none",
+            "release_effect": "none",
+            "valid_observations": 15,
+            "monitor_requirement_met": false,
+            "h01_verified": false
           }
         },
         "next_action": "admit_consecutive_eligible_natural_development_tasks_only_as_independently_necessary_work_arises_run_the_frozen_five_arm_fault_and_full_cost_procedure_recalibrate_after_any_change_and_complete_development_only_precision_simulation_without_opening_heldout_content",

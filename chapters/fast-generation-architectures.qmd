@@ -4,7 +4,9 @@ chapter_id: "fast-generation-architectures"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-12-03"
+last_updated: "2026-12-19"
+source_reviewed_on: "2026-12-18"
+source_review_scope: "KV allocation, selective fetching, speculative decoding, shared caches, llama.cpp b13171, five cache service and engine guides, and Sybil Solutions’ benchmark timing and controls."
 primary_sources:
   - "cgs"
   - "cognitive_loop_closure"
@@ -65,11 +67,22 @@ open_evidence_gaps:
 
 ## Which generation mode should serve this request? {#choose-a-generation-mode}
 
-Start the lookup service trial at **one loop**. On one warmed Dory workstation, one, two and four visits to the shared block each returned all twelve exact lookup codes. With a local request p95 limit of 6.2 seconds and an 850 MiB reserved-cache limit, all three qualified. One loop took 2.55 seconds at p95 and reserved 306 MiB. Four took 6.09 seconds and reserved 816 MiB. The extra passes bought no additional accepted lookups. Before choosing a production default, measure exact acceptance, queue-inclusive p95 and peak serving memory on representative traffic. A missed gate reopens the choice. [Compact policy and measurements](../agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json)
+New to serving? [Follow one request through the inference course](../inference/guide.qmd).
+Work out [when a faster chip can help](../inference/inference-cost.qmd#roofline-arithmetic)
+and [test cached predictions](../inference/attention-and-state.qmd#cache-equivalence)
+before comparing generation modes. Then try to reconcile two descriptions
+of [the same departure-board trial](../inference/memory-and-reuse.qmd#board-trial).
+How could a ninefold gain for later passengers fall below fivefold for the group?
+
+Start the lookup service trial at **one loop**. On one warmed Dory workstation, one, two and four visits to the shared block each returned all twelve exact lookup codes. Sort the twelve request times at each depth. For the 95th percentile (p95), the study rounds 0.95 × 12 up to position 12. One slow request sets the figure. All three depths met the local limits of 6.2 seconds at p95 and 850 MiB of reserved cache. One loop took 2.55 seconds at p95 and reserved 306 MiB. Four took 6.09 seconds and reserved 816 MiB. The extra passes bought no additional accepted lookups. Before choosing a production default, measure exact acceptance, queue-inclusive p95 and peak serving memory on representative traffic. A missed gate reopens the choice. [Compact policy and measurements](../agent/passages/products/evidence-registry/dory-serving-depth/anchors/eligible-depth-policy.json)
 
 Now change the job to reconciling signed balances. The same three depths each returned **zero exact answers in twelve attempts**. Hold the model route and compare an exact arithmetic implementation on the same balances. This change of workload explains why the chapter begins with the consumer's acceptance test. Faster drafting can help only if the consumer gets an answer it can use.
 
 For a new generation scheme, start with the strongest ordinary decoder that fits the workload. Hold the checkpoint, hardware, load and quality floor fixed when the comparison allows it. Charge rejected drafts, verification, retries and fallback to the scheme that used them. The sections on [cache allocation](#loop-kv-serving) and [the local run](#fixed-checkpoint-depth-measurement) show how to measure those costs. [Chapter status](#chapter-status) and [claim-source mapping](#claim-source-mapping-status) give the editorial and evidentiary record.
+
+**Try the benchmark.** [Move the end of a stream](#stream-clocks)
+without changing when a single word appears. Then [decide whether
+a tuning result survives a second control](#tuning-trial).
 
 ::: {.asi-human-only}
 ## Human Reading Path
@@ -119,6 +132,14 @@ The claim remains at `argument`. It does not say that one acceleration family wi
 
 ## Mechanism
 
+### Time to the first useful pixel {#stroke-budget}
+
+For [the stroke generator](replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#two-strokes), a 16-step sweep touches at least
+$16(25)=400$ pixel positions per image. A streaming counter emits a
+complete mask in 25 ticks. Positions and ticks have different costs.
+Measure both time to first usable output and time to a verified full
+mask under the same display rule before comparing latency.
+
 Fast generation is the time-domain version of compact generation. The system is trying to produce useful verified output with less wall-clock, compute, or memory burden, but the same residual rule applies: proposed output is not accepted output, and accepted output is not useful work until task success, repair cost, fallback, and verification load are visible. CGS gives the generator/verifier frame, PlanForge supplies task-aware mode selection, Verification Bandwidth keeps the verifier bottleneck visible, TokenMana and PagedAttention-style serving work keep memory and load separate from quality, and Benchmaxxing supplies the promotion discipline.
 
 The generation-mode record is therefore a compression receipt for time. It records what the fast path proposed, what the verifier accepted, what work was rejected or repaired, what fallback ran, and whether the useful solution per second improved after the whole route was counted.
@@ -147,7 +168,10 @@ The governed lifecycle has eighteen stages:
 The operational boundary starts with mode selection around a draft-verify-accept loop.
 
 ```{mermaid}
+%%| fig-cap: "Proposed generation choices. All five arrows converge on a draft. A fast proposal can still lose if the verifier rejects it and a second attempt is costly."
 flowchart LR
+  accTitle: Five ways to propose an answer for verification
+  accDescr: The selector considers risk, context and resource limits. It can use a sequential baseline, a draft, a sketch, a serving optimization or a combination. Every path hands a candidate span to the verifier. This diagram ends before the decision to accept it.
   A["Goal and risk tier"] --> B["PlanForge mode selector"]
   C["VCM context packet"] --> B
   D["Latency, compute, memory budget"] --> B
@@ -169,7 +193,10 @@ The second boundary decides whether the proposed span becomes useful work,
 fallback work, or evidence against the route.
 
 ```{mermaid}
+%%| fig-cap: "Proposed speed comparison. A system can draft twice as fast and finish later if the verifier rejects most of the draft. Time the completed, accepted result."
 flowchart LR
+  accTitle: How rejected drafts affect a speed comparison
+  accDescr: A verifier applies the acceptance rule to each proposed span. Passing output reaches the artifact. Partial or failed attempts may need repair or a slower method. Count verification and rejected work alongside accepted output before judging speed and quality.
   K["Draft tokens or artifact span"] --> L["Verifier and acceptance predicate"]
   L -- "passes predicate" --> M["Accepted verified output"]
   L -- "fails or partial" --> N["Fallback, repair, or slower mode"]
@@ -269,6 +296,87 @@ greedy answers with textual reasoning off, and one warmed Apple M1 Metal
 slot. The trial times include loopback traffic and exclude model startup.
 [Run record and rescorer](../products/evidence-registry/dory-serving-depth.html)
 
+#### How many correct answers arrived in time? {#dory-deadline-replay}
+
+Try a different question on those same requests. Suppose a customer
+will wait 2.5 seconds. At one loop, **all twelve** balance calculations
+finished in time. Only **eleven** lookups did. Which service would
+you offer?
+
+Each cell below shows **finished in time / correct and in time**.
+There were twelve attempts per row. The deadlines were chosen after
+seeing the data. This is an exploratory recount of the existing trial.
+
+| Task and loop count | 2 s | 2.5 s | 3 s |
+|---|---:|---:|---:|
+| Lookup · 1 | 6 / 6 | 11 / 11 | 12 / 12 |
+| Lookup · 2 | 0 / 0 | 0 / 0 | 3 / 3 |
+| Lookup · 4 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Balance · 1 | 7 / 0 | 12 / 0 | 12 / 0 |
+| Balance · 2 | 0 / 0 | 0 / 0 | 7 / 0 |
+| Balance · 4 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+The apparent leader on punctuality at one loop and 2.5 seconds
+delivered **zero usable answers**. For lookups the extra half second
+from 2.5 to 3 changes one miss to a hit. For balances it cannot repair
+an arithmetic error. Test a calculator before buying more decoding time.
+
+<details><summary>Recount all 72 attempts without a model</summary>
+
+From the project root, run `python3 -B experiments/dory_serving_depth/audit.py`
+with Python 3.11 or later to check the original task and score records.
+Then try this in Python from the project root. Change a deadline
+and make a prediction before rerunning it.
+
+```python
+from pathlib import Path
+import json
+
+source = Path("experiments/dory_serving_depth/results.json")
+trials = json.loads(source.read_bytes())["trials"]
+for task in ("lookup", "reconciliation"):
+    for depth in (1, 2, 4):
+        group = [r for r in trials
+                 if r["workload"] == task and r["depth"] == depth]
+        assert len(group) == len({r["id"] for r in group}) == 12
+        for limit in (2, 2.5, 3):
+            early = [r for r in group if r["seconds"] <= limit
+                     and r["answer"] is not None]
+            right = sum(r["answer"].strip() == r["expected"] for r in early)
+            print(task, depth, limit, len(early), right)
+```
+
+These records time a complete response on one warmed server slot.
+They cannot recover the [first visible word](#stream-clocks), a
+concurrent arrival pattern or performance on future requests. For a
+prospective test, select the deadline from the user's decision, freeze
+it before collecting fresh tasks and count every attempted request.
+
+</details>
+
+### Can a second calculation pay for itself? {#conditional-computation-studies}
+
+A low-confidence prediction is worth revisiting when the second route
+can correct it. Both routes may be equally confused. [Jitkrittum and
+colleagues](../appendices/H_external_sources.qmd#ext_cascade_deferral_2023)
+analyze that distinction for cascades. [FlexQuant](../appendices/H_external_sources.qmd#ext_flexquant_2025)
+uses a moving entropy signal during decoding. An offline batch allows
+a different decision. In [a paired character prediction study](../inference/precision-and-quantization.qmd#rounding-study),
+accounting for rounding raised correctness by 0.158 percentage point
+over a raw margin at equal fallback count. Both policies lost to using
+the original head throughout on this CPU. Which cost would have to
+change for the extra decision to be worthwhile?
+
+A cache faces a similar choice before paying to save a prefix.
+[Recency](../appendices/H_external_sources.qmd#ext_prefix_recency_2026)
+is a strong starting point. A system that can read the content might
+estimate [whether a conversation will continue](../appendices/H_external_sources.qmd#ext_learned_prefix_caching_2025).
+A system that knows the link price can [charge for placement](../appendices/H_external_sources.qmd#ext_kvlearn_2026).
+With only public block histories we can test a narrower question.
+[Compare two admission rules](../inference/memory-and-reuse.qmd#residency-study)
+at the same capacity. Changing the price of a write reverses even the
+most favorable comparison for expanding from the current hit.
+
 ## Heterogeneous inference memory: residency, paging, and prediction
 
 A model can be too large for accelerator memory without being too large for the
@@ -290,23 +398,40 @@ collapses several objects whose lifetimes and correctness conditions differ:
 | Recurrent state | sequence, segment, or session | architecture-specific state schema, reset rule, and sequence identity | small state can still be latency-critical and cannot be treated as a Transformer KV page |
 | Draft/verifier state | speculative step or accepted span | draft and target identities, acceptance state, and rollback point | rejected proposals can waste compute and evict state needed by the exact target |
 
-That distinction separates seven mechanisms that are useful in different
-regions. **Layer streaming** loads a predictable layer or shard just before the
-forward pass needs it. AirLLM is a visible implementation of this idea.
-**Planned heterogeneous placement** chooses a steady assignment and transfer
-schedule across GPU, CPU, and disk; DeepSpeed Inference and FlexGen represent
-this systems family. **Ordinary demand paging** fetches an object once execution
-identifies it. **Virtual-memory KV management** changes how dynamically growing
-cache is allocated: PagedAttention uses non-contiguous physical blocks behind a
-paging abstraction, while vAttention preserves contiguous virtual addresses and
-maps physical GPU memory on demand. **Predictive KV prefetch** uses partial
-computation or a compact importance representation to fetch likely-needed host
-KV entries before they block a step, as in InfiniGen and SpeCache. **Hot/cold
-sparse placement** keeps frequently activated neurons or experts near compute
-and places colder state in a slower tier, as explored by PowerInfer and related
-systems. **Speculative-decoding-plus-offload** uses otherwise idle accelerator
-capacity for a draft model while target weights are being transferred, as in
-SpecOffload.
+Ask what the runtime predicts and what happens when it is wrong.
+Start with three ways to move weights. AirLLM streams the next
+layer in a known order. DeepSpeed Inference and FlexGen plan where
+state lives across devices. Ordinary demand paging waits for access.
+The [llama.cpp CLI](https://github.com/ggml-org/llama.cpp/blob/88405c1afe4557e6e90e078650d94d61a3a568aa/tools/cli/README.md#L50-L58) lists model loading separately
+from cache placement and the precision of keys and values. Vary
+those settings separately before trying combinations.
+
+**Where will the next cache page fit?** PagedAttention uses a table
+to find blocks. vAttention keeps the virtual address range contiguous
+while mapping physical pages as needed. In
+[Figure 12 and §7.6.1](https://arxiv.org/pdf/2405.04437v3#page=12), the caption gives 4K–8K context
+and the text gives 2K–3K prefill tokens. They may describe different
+stages. Reproducing the latency comparison requires the prompt
+length and active context at each measured step.
+
+**Which entries can the runtime afford to miss?** InfiniGen and
+SpeCache anticipate which keys and values to fetch. On WikiText-2
+with OPT 13B at the same 80% pool limit,
+[InfiniGen, Table 2](https://arxiv.org/pdf/2406.19707v1#page=11) reports perplexity of 30.99 for
+first-in, first-out eviction and 10.55 for a counter policy. A
+simpler recency rule also gives 10.55. On a different benchmark,
+[SpeCache, Table 4](https://arxiv.org/pdf/2503.16163v1#page=8) shows a two-bit configuration
+falling from 877 to 643 ms per step when fetching in advance.
+The average score falls from 42.6 to 42.5. If 42.50 is the required
+unrounded score, request more digits before declaring a pass.
+
+**Is the draft doing the work?** PowerInfer places frequently
+active neurons close to computation. SpecOffload uses spare capacity
+to draft tokens while target weights move. In the Mixtral 8×7B
+HumanEval comparison in [Table 11](https://arxiv.org/pdf/2505.10259v3#page=24), the full and
+no-speculation policies use decode batches of 256 and 192.
+Test the same batch size before crediting the draft. Count jobs
+that accepted none of its tokens.
 
 These mechanisms are composable, but they are not synonyms. Predicting a future
 physical page is speculative paging. Proposing future tokens and checking them
@@ -375,6 +500,13 @@ fetch, recompute, or take another explicit exact route; it cannot silently
 become approximation. An approximate arm must measure task quality and identify
 the workload region where the loss is accepted.
 
+A smaller checkpoint can still take longer to serve. Sorenson’s
+[resource account](../papers/precision_contract.html#resource-terms-belong-inside-not-outside-the-contract) includes conversion work. For the same
+request mix, [compare](../papers/precision_contract.html#experiment-6-static-versus-contract-routed-precision) one fixed width, a static mixture of widths
+and a [policy that chooses when to refine](../papers/precision_contract.html#precision-escalation-as-metareasoning). Record conversions,
+retries and unfinished requests as well as completed answers. Report
+latency at matched quality and load.
+
 A cache hit is valid only for the same object version, layout, precision,
 request or compatible sharing scope, authority, and revocation epoch. This is
 especially important in multi-tenant and adapter-heavy serving. A page whose
@@ -427,17 +559,39 @@ temperature, storage wear proxy, conversion amplification, interruption, and
 recovery. A route qualifies only for the region where it meets the requested
 quality, latency or throughput, memory, stability, and recovery contract.
 
-The current literature is a design map, not a local result. AirLLM, Accelerate,
-llama.cpp, and related tools show that disk- and host-backed execution is
-possible. FlexGen shows why batching and planned placement matter. LLM in a
-Flash and PowerInfer show how locality can reduce transferred bytes.
-PagedAttention and vAttention preserve a live layout choice rather than a
-settled universal answer. InfiniGen and SpeCache motivate predictive KV fetch;
-SpecOffload motivates composition with token speculation; ATSInfer adds a
-recent tensor-granular consumer-device comparator. None of those sources proves
-that this repository has a fast, exact, durable, or generally superior
-implementation. They tell us which mechanism distinctions a serious
-implementation and benchmark must preserve.
+Before using a published speedup, ask which part of a request got
+faster. AirLLM, Accelerate and llama.cpp offer ways to run with
+weights outside accelerator memory. Three comparisons help decide
+whether to try one.
+
+**What did the loader save?** For 16-bit OPT 6.7B on M1 Max,
+[LLM in a flash, Table 2](https://arxiv.org/pdf/2312.11514v3#page=7)
+puts the I/O time at 164 ms after prediction and windowing.
+Bundling brings it to 87 ms. Ask for the complete request time
+before promising a faster answer.
+
+**Who shares the machine?** [FlexGen, Table 2](https://arxiv.org/pdf/2303.06865v2#page=8)
+reports per-GPU rates for Petals even when a job spans several
+devices. On one V100, [ZeRO-Inference](https://arxiv.org/pdf/2207.00032v1#page=11)
+gets less benefit from prefetch at larger batch sizes.
+[PowerInfer, Figure 14](https://arxiv.org/pdf/2312.12456v2#page=11)
+compares Falcon 40B against llama.cpp on the high-end PC. The
+throughput gain at batch size 32 is smaller than the average for
+smaller batches. None of these rates tells a lone user how long
+an accepted answer will take.
+
+**How much delay could a scheduler prevent?** Suppose a token
+takes 50 ms when the machine is idle and 80 ms under load. Preventing
+38% of the extra 30 ms saves 11.4 ms. The total falls by 14.25%.
+The [ATSInfer load test](https://arxiv.org/pdf/2607.10183v2#page=11)
+reports that 38% reduction in the slowdown under 60% external GPU
+and interconnect load. The times in this example are invented.
+Measure each policy at idle and under load before choosing one.
+
+Keep the other comparisons separate. PagedAttention and vAttention
+address layout. InfiniGen and SpeCache motivate predictive KV fetch.
+SpecOffload combines offloading with token speculation. These papers
+suggest tests for this project. Its own service still needs to pass them.
 
 ### Does the Arc B390 clear 50 tokens/s? {#b390-decode-qualification}
 
@@ -456,6 +610,224 @@ The tuned recipe cleared 50 under the **single-user tuning median** and fell sho
 Check a proposed throughput ceiling with a batch small enough to price by hand. Assume a dense model reads **1 GB total per batch step** for weights shared by all streams. At a sustained **100 GB/s**, transferring those weights takes at least **0.01 s per step**. If each of four streams emits one accepted token per step, the batch emits four tokens. Its ideal aggregate ceiling is **4 / 0.01 = 400 tokens/s**, or 100 tokens/s per stream under these assumptions. With one stream the ceiling is 100 tokens/s.
 
 The general accounting is bandwidth × accepted tokens per batch step / bytes transferred per batch step. If bytes have already been divided by the number of accepted tokens across **all** streams, bandwidth divided by that per-token cost already gives the aggregate rate. The pinned calculator divides by the batch's accepted-token count and then multiplies by the stream count again. It returns **1,600 tokens/s** for this four-stream fixture. Real KV reads, draft work, compute and imperfect sharing can lower the attainable rate. The 400 figure is a hand-calculated upper bound for the fixture. The B390's 103 tokens/s above is a separate hardware measurement. [Calculator at the reviewed revision, lines 20–25](https://github.com/sybil-solutions/inference-optimisation-skill/blob/fda968e7fc1996aa23c67139c755fe541c9d4be0/skills/inference-optimisation/scripts/ceiling.py#L20-L25)
+
+### Which clock did the benchmark start? {#stream-clocks}
+
+You can make a server look faster by changing how you count its
+output. Try to catch the mistake **before** looking at a dashboard.
+
+Two configurations deliver the same 100 visible tokens, already checked
+for correctness. B also sends 40 reasoning tokens on a separate channel
+that the interface hides. In this **invented trace**, the usage counter
+includes both channels. All times are on one client clock, measured from
+submission. The last visible text is safe to read immediately. An
+automation waits for the end of the stream.
+
+| Event or count | A | B |
+|---|---:|---:|
+| First nonempty event on either channel | 400 ms | 100 ms |
+| First visible text | 400 ms | 200 ms |
+| Visible tokens in that first visible event | 1 | 10 |
+| Last visible text | 2,380 ms | 2,200 ms |
+| Stream ends | 2,400 ms | 2,600 ms |
+| Completion tokens reported by the server | 100 | 140 |
+
+**Which is faster?** [Sybil Solutions' benchmark, lines 72–97](https://github.com/sybil-solutions/inference-optimisation-skill/blob/fda968e7fc1996aa23c67139c755fe541c9d4be0/skills/inference-optimisation/scripts/bench.py#L72-L97)
+starts its interval on the first nonempty content or reasoning delta.
+It subtracts one from the reported completion count and stops after the
+stream loop. Reconstruct that statistic, then change the question.
+
+| Question | A | B |
+|---|---:|---:|
+| What rate does that calculation report? | 99 ÷ 2.00 = **49.5** | 139 ÷ 2.50 = **55.6** |
+| How many visible tokens arrive per second after the first visible event? | 99 ÷ 1.98 = **50** | 90 ÷ 2.00 = **45** |
+| When can a person read the full answer? | 2.38 s | **2.20 s** |
+| When can the automation proceed? | **2.40 s** | 2.60 s |
+
+B wins the first comparison, loses the second and still gives a reader
+the paragraph **180 ms earlier**. B starts sooner and delivers a larger
+first burst. Neither rate measures time inside a model kernel. The
+B390 results above come from different runs. Their cause remains open.
+
+#### Change only the delay after the answer
+
+Keep the last word fixed at 2.20 seconds. How much time can B spend
+finishing the stream and still beat A for the automation?
+
+```{=html}
+<div id="stream-lab" hidden style="padding:1rem;border:1px solid currentColor;border-radius:.5rem;margin-block:1rem">
+  <label for="stream-delay"><strong>B · delay after the last visible token</strong></label>
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <input type="range" id="stream-delay" min="0" max="800" step="10" value="400" style="min-width:0;flex:1;height:2.75rem">
+    <output for="stream-delay" id="stream-ms"></output>
+  </div>
+  <p style="font-size:.9em">Solid up to the last visible token, striped until the stream ends. Both tracks span three seconds.</p>
+  <div id="stream-tracks" aria-hidden="true"></div>
+  <p role="status" aria-live="polite" aria-atomic="true" style="margin-top:1em"></p>
+  <button type="button" style="padding:.55em .8em">Restore 400 ms</button>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById("stream-lab");
+  const slider = panel.querySelector("input");
+  const tracks = panel.querySelector("#stream-tracks");
+  function track(name, visible, end) {
+    const label = document.createElement("div");
+    label.style.marginTop = ".7rem";
+    label.textContent = name + " · " + (visible/1000).toFixed(2) + " s visible · " + (end/1000).toFixed(2) + " s closed";
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;height:1rem;border:1px solid currentColor;margin-top:.2rem";
+    const solid = document.createElement("span");
+    const tail = document.createElement("span");
+    solid.style.cssText = "background:currentColor;width:" + visible/30 + "%";
+    tail.style.cssText = "background:repeating-linear-gradient(120deg, currentColor 0 2px,transparent 2px 5px);width:" + (end-visible)/30 + "%";
+    bar.append(solid, tail);
+    tracks.append(label, bar);
+  }
+  function draw() {
+    const delay = slider.valueAsNumber;
+    const end = 2200 + delay;
+    panel.querySelector("output").value = delay + " ms";
+    slider.setAttribute("aria-valuetext", delay + " milliseconds");
+    tracks.replaceChildren();
+    track("A", 2380, 2400);
+    track("B", 2200, end);
+    const diff = end - 2400;
+    const verdict = diff === 0 ? "Both streams close together." :
+      (diff < 0 ? "B" : "A") + " closes " + Math.abs(diff) + " ms sooner.";
+    panel.querySelector('[role="status"]').textContent =
+      "B still finishes the text 180 ms sooner. " + verdict +
+      " B’s reported rate is " + (139000 / (end - 100)).toFixed(1) +
+      " tokens/s. Its visible delivery rate stays at 45 tokens/s.";
+  }
+  panel.querySelector("button").addEventListener("click", () => { slider.value = "400"; draw(); });
+  slider.addEventListener("input", draw);
+  draw();
+  panel.hidden = false;
+})();
+</script>
+```
+
+<details><summary>Find the crossover with a pencil</summary>
+
+B has 2,400 − 2,200 = **200 ms** to tie A. A strictly faster finish
+requires less than 200 ms. At 100 ms, B closes at 2.30 seconds. The
+benchmark statistic rises to 139 ÷ 2.20 ≈ **63.2 tokens/s**. Every
+visible token arrived at exactly the same time as before. Look for
+buffering, accounting or final checks before crediting the decoder.
+If a required check may veto the answer, time to approval matters too.
+
+</details>
+
+**What can the logs support?** Count output with the matching tokenizer
+or documented server counters. One streamed message can contain several
+tokens. Record the actual IDs or cumulative counts at event boundaries
+if you need the first burst size. Separately tokenizing each text fragment
+can change the count at the joins. Without the burst size, leave that
+rate unknown. With only one visible event there is no interval over which
+to measure the remaining text. A request that delivers no answer still
+belongs in the failure count.
+
+A companion trap involves the input. A 4,000-token prompt that takes
+0.8 seconds to yield text gives 5,000 prompt tokens per second of waiting.
+If 0.3 seconds were queueing and the other 0.5 were entirely prefill,
+the prefill stage processed 8,000 tokens/s. A client timestamp alone
+cannot establish that split. Separate cold starts, a ready server with
+an uncached prompt and a verified prefix hit. Log the matched prefix
+length. A changed prompt does not guarantee that the system prefix missed.
+
+#### Can you invert a latency to get throughput?
+
+Two people submit requests at the same instant. A short answer delivers
+10 tokens in two seconds. A long one delivers 90 tokens in nine seconds.
+What would you put on the server's throughput chart?
+
+<details><summary>Compare three plausible rates</summary>
+
+- **15 tokens/s** adds 10 ÷ 2 and 90 ÷ 9. The short request stopped
+  contributing seven seconds before the long one ended.
+- **6.67 tokens/s** inverts the mean of 2 ÷ 10 and 9 ÷ 90. That mean,
+  0.15 seconds per token, gives each request equal weight. See the
+  normalized latency definition in [Kwon and colleagues, p. 10](https://arxiv.org/pdf/2309.06180v1#page=10).
+- **11.11 tokens/s** divides the 100 delivered tokens by the nine
+  seconds the batch occupied. Use this rate for aggregate delivery
+  over that window. Report the two individual waits alongside it.
+
+Imagine the second request had arrived at second two instead. The
+individual latencies could stay the same while the combined rate fell
+to 100 ÷ 11 ≈ 9.09 tokens/s. Save the arrival times.
+
+</details>
+
+### How to challenge a tuning win {#tuning-trial}
+
+Suppose longer drafts look promising. Measure complete
+verification cycles, including drafting, verification and any correction.
+If a short draft commits 24 output tokens in ten cycles taking 400 ms
+in total, it delivers **60 tokens/s**. A longer draft that commits 30
+in ten cycles taking 600 ms delivers **50 tokens/s**. The latter needs
+less than 500 ms to win. Count tokens actually committed, including
+any extra target token, exactly once. Keep discarded work on the clock.
+
+For a model of the tradeoff, [Leviathan and colleagues, §3.3](https://arxiv.org/pdf/2211.17192v1#page=4)
+charge for the draft model and assume the target can evaluate the
+proposals in parallel in the time of one ordinary step. Measure that
+step at your actual batch size. A busy server may already be using
+the capacity that made verification cheap in an idle test.
+
+Try this small investigation before launching a search.
+
+1. **Name the decision.** For an interactive service, count correct
+   answers delivered by a deadline per minute at a fixed arrival rate.
+   Set the memory limit, acceptable quality loss and smallest worthwhile
+   improvement first. For a batch queue, measure total useful output
+   from the first submission to the last completion. Verify actual
+   overlap before claiming concurrency.
+2. **Find the expensive stage.** Compare the queue, prompt processing,
+   first visible text, subsequent gaps and final checks. If just 100 ms
+   of a one-second serial request is decoding, even removing all decoding
+   saves at most 10% under that decomposition. A new drafter is a poor
+   first bet for a 20% reduction. Check the [memory estimate](#concurrent-decode-ceiling)
+   when transfer time dominates.
+3. **Change one factor.** Fix weights, tokenizer, engine build, hardware,
+   power state, sampling policy, prompt mix and timed arrivals. Change
+   draft depth alone. Keep prompt identities paired across arms and
+   reset or reproduce cache state. Separate code from prose and short
+   prompts from near-limit prompts. Record the actual input lengths.
+4. **Bracket the candidate.** Repeat the incumbent on both sides of the
+   change. Vary the order across independent blocks to test for drift.
+   Log raw per-request results, cold runs, failures and excluded runs
+   with reasons. Compare paired differences across blocks. If estimating
+   uncertainty, resample whole independent blocks with their paired
+   arms. Neighboring requests sharing a batch are poor independent units.
+5. **Challenge the winner.** Freeze the selection and repeat on fresh
+   prompts in a clean build. Check answer quality, stalls and timeouts
+   under sustained concurrent load, including maximum supported context.
+   Test retrieval at several depths and include a task requiring two
+   distant facts. Matching a few codes cannot establish general long-context
+   competence. Record peak memory, sampling gaps and missing probes. A
+   missing peak leaves a memory promise unresolved.
+
+**Try a rejection.** In three successive one-minute windows, the incumbent,
+candidate and incumbent deliver 48, 51 and 54 correct answers before the
+deadline. The candidate appears to gain 6.25% against the first run.
+Would you keep it?
+
+<details><summary>Decide what to run next</summary>
+
+Hold the incumbent. The two controls differ by six answers and the
+candidate sits exactly halfway between them. Linear drift alone could
+explain the result. One block cannot establish either a gain or equality.
+Repeat with the order reversed and fresh paired requests. Keep this
+failed comparison in the record so the next person knows why you stopped.
+
+</details>
+
+[Sybil Solutions' measurement notes](https://github.com/sybil-solutions/inference-optimisation-skill/blob/fda968e7fc1996aa23c67139c755fe541c9d4be0/skills/inference-optimisation/references/methodology.md#noise)
+motivate the neighboring controls. The times and counts here are
+teaching examples. For a second exercise, use the
+[training lab's paired outcomes](../training/experimental-training-science.qmd#paired-results)
+to see why matching totals can hide a change in who received a correct answer.
 
 ## Inference reuse: prefix hits, KV reuse, and response caching
 
@@ -514,7 +886,17 @@ opaque, the application should record both the fields it supplied and the
 provider-reported cached-token count instead of claiming that it verified the
 internal key.
 
-vLLM's Automatic Prefix Caching makes the systems form concrete: completed KV
+The first useful observation is how much input the service read
+from cache. In the [OpenAI guide](https://developers.openai.com/api/docs/guides/prompt-caching), the next answer still
+has to be generated. A [Claude conversation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) can
+reuse a prefix and write an extension on the same turn. For
+[Gemini implicit caching](https://ai.google.dev/gemini-api/docs/caching#implicit-caching), keep eligible requests
+with zero reads in the comparison. Measure time to first token
+and completion separately.
+
+[vLLM v0.14.1](https://docs.vllm.ai/en/v0.14.1/design/prefix_caching/) caches complete blocks. Try a shared
+prefix one token short of a block and then complete it. Watch the
+number of reused blocks. In this design, completed KV
 blocks are chained through parent and token-block hashes, adapter and
 multi-modal identity can enter the hash, and unreferenced cached blocks are
 evicted under pressure. Its cache-salt option matters because shared-cache
@@ -524,7 +906,9 @@ does not supply authorization, freshness, deletion, or useful economics.
 
 ### Reuse is a scheduling and placement policy
 
-SGLang's RadixAttention treats shared prefixes as workload structure. Requests
+For a known batch whose longest request fits in the cache,
+[SGLang’s scheduling theorem](https://arxiv.org/pdf/2312.07104v2#page=6) gives an order that
+maximizes the fraction of prompt tokens reused. Requests
 or branches with a long shared prefix can occupy a radix tree, and a
 cache-aware scheduler can order work to preserve useful state. That expands the
 decision from “is this block present?” to “which admitted request should run
@@ -533,23 +917,35 @@ deadline, starving an unrelated request, or creating cross-tenant coupling.
 The scheduler therefore needs explicit fairness, risk, deadline, isolation,
 backpressure, and tail-latency constraints in addition to a reuse objective.
 
-Prompt Cache takes a more explicit route. It defines reusable prompt modules
+[Prompt Cache](https://arxiv.org/pdf/2311.04934v2#page=7) takes a more explicit route. It defines reusable prompt modules
 through a schema and preserves their positional meaning when composing a
 request. This can make reuse auditable: the caller names a versioned module
 rather than hoping an opaque prefix happens to match. It also creates a new
 contract. The module schema, positions, composition rules, source dependencies,
 and rights must remain compatible at use time.
 
-Mooncake pushes KV state beyond one worker, treating DRAM, SSD, network links,
-prefill workers, and decode workers as a distributed cache fabric. Persistent
-or disaggregated reuse is beneficial only when
+[Mooncake, Figure 10](https://www.usenix.org/system/files/fast25-qin.pdf#page=12) compares local and shared caches
+on ten prefill nodes. Each node holds three million tokens and the
+experiment limits the output to one token. The local scheduler
+already favors prefix matches. Sharing adds access across nodes
+and proactive migration. Measure the full response separately.
+
+For an eligible request on either path, let the queue adjustment
+be waiting time for recomputation minus waiting time for reuse.
+Charge only time on the critical path, counting overlaps once.
+Reuse saves time when
 
 \[
 t_{\text{lookup}} + t_{\text{transfer}} + t_{\text{validation}}
 < t_{\text{recompute}} + \Delta_{\text{queue}}
 \]
 
-under the same quality and lifecycle contract. A remote KV object can be
+For example, lookup, transfer and validation take 2, 6 and 1 ms
+in sequence. Recomputing would take 11 ms. With equal waits,
+reuse saves 2 ms. If reuse waits 3 ms longer, the right side falls
+to 8 ms and recomputation wins by 1 ms. These are invented times.
+
+A remote KV object can be
 numerically compatible yet slower to fetch than recompute, expired under a
 source correction, inaccessible to the current tenant, or costly to delete
 from every replica. Cross-worker reuse is distributed state management, not a
@@ -561,8 +957,11 @@ Retrieved documents and reusable instruction blocks do not always remain one
 unchanged prefix. An independently cached chunk was encoded at some position
 with some preceding context. Concatenating several such KV objects can omit the
 cross-attention that full prefill would have computed between the chunks.
-CacheBlend makes this failure explicit and selectively recomputes a subset of
-token state while overlapping that work with KV retrieval.
+[CacheBlend](https://arxiv.org/pdf/2405.16444v3#page=12) recomputes selected token states while retrieving
+others. Suppose a general rule comes first and its exception comes
+second. Would the model still apply the exception if the order changed?
+Compare each answer with a fresh computation in that order. Even a
+small change in the average score can hide a missed exception.
 
 The important lesson is not that selective recomputation is always enough. It
 is that arbitrary chunk reuse is not exact prefix reuse. Unless full
@@ -584,8 +983,7 @@ content-addressed transformation, or verified deterministic compilation. It is
 much narrower for personalized, dynamic, open-world, or side-effecting work.
 
 A semantic response cache goes further by treating embedding similarity as
-permission to reuse a prior answer. Microsoft's Azure policy documentation
-explicitly warns that a semantic hit can be incorrect, outdated, or unsafe.
+permission to reuse a prior answer. [The Azure policy guide](https://learn.microsoft.com/en-ie/azure/api-management/llm-semantic-cache-lookup-policy#attributes) warns that a semantic hit can be incorrect, outdated, or unsafe.
 This is approximate decision reuse, not numerical acceleration. It should be a
 named route with calibrated thresholds, tenant and policy partitions, risk
 admission, stale and poisoned-entry tests, disclosure, verification where
@@ -655,8 +1053,11 @@ verification cost. A dynamic policy is faster only if the complete workload
 distribution benefits after those costs. A strong tuned static mixed-precision
 policy is the minimum serious baseline.
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Proposed execution policy. The loop spends additional time each time it loads detail. A deadline can end the loop while the answer is still uncertain."
 flowchart LR
+  accTitle: When to spend more precision on one request
+  accDescr: Start with the base route. Use uncertainty, consequence and verification signals to decide whether to accept within the stated limits. Loading more precision returns to the same check. At the deadline an unresolved case needs a reference, abstention or escalation.
     A["Admitted request"] --> B["Base precision route"]
     B --> S["Uncertainty / consequence / verifier signals"]
     S --> D{"Contract likely satisfied?"}
@@ -668,21 +1069,35 @@ flowchart LR
 
 ### Dual-vocabulary generation separates reasoning from realization
 
-KERC proposes three logical code spaces: a rich surface vocabulary for input
-and output, a smaller canonical Kernel vocabulary for recurrent reasoning, and
-a pointer/control space for objects, handles, residuals, versions, and byte
-fallback. The proposed speedup does not come from calling the surface language
-unimportant. It comes from avoiding a large surface projection and its lexical
-competition at every internal step while retaining a separate high-fidelity
-realization path at the end.
+A model chooses symbols by scoring entries in a vocabulary. Suppose
+eight internal choices precede two final ones. At four cost units per
+choice, using the large vocabulary throughout costs 40. What could we
+spend on switching vocabularies before that saving disappears?
 
-The cleanest architecture uses a surface compiler, a large core reasoner over
+Sorenson’s [Kernel English proposal](../papers/kernel_english_residual_compiler.html#three-code-spaces) separates the vocabulary
+for input and output, a smaller one for internal reasoning and a set
+of references to objects and control information. Under the
+[output cost hypothesis](../papers/kernel_english_residual_compiler.html#output-head-cost), eight small choices at one unit each and
+two large ones at four cost 16. That leaves 24 units before a tie.
+Suppose input conversion costs eight, extra rendering work five,
+checking two and storage access three. Now the total is 34. A retry
+costing six spends the rest. Seven makes this route more expensive.
+
+Try a cheaper ordinary selector at two units for each internal choice.
+Its total is 24. It wins even before the retry. These numbers are
+invented and assume identical answers and equal shared work. In a
+real comparison count the steps each system actually takes and check
+[whether conversion dominates latency](../papers/kernel_english_residual_compiler.html#compiler-and-renderer-latency-may-dominate). The
+[storage example](resource-economics-and-token-budgets.qmd#the-kernel-ratecomputefidelity-ledger)
+asks a different question about the same proposal.
+
+One modular design uses a surface compiler, a large core reasoner over
 Kernel plus pointers, and a surface renderer with copy access to protected
 objects. A lower-parameter alternative shares a trunk while retaining distinct
 surface, Kernel, and copy heads. Full vocabulary tying is not assumed: surface
 and Kernel forms may share a stable concept base while adding code-specific or
-form-specific components. The shared-trunk design saves parameters but raises
-interference risk; the modular design simplifies replacement and multilingual
+form-specific components. Sharing a trunk may save parameters and introduce
+interference. The modular design simplifies replacement and multilingual
 rendering but can make compiler and renderer passes dominate latency.
 
 The output-head hypothesis is workload-specific. If a long internal trace has
@@ -767,23 +1182,23 @@ and accounting contracts.
 
 Minimum fields:
 
-- `task_id`
-- `risk_tier`
-- `latency_budget`
-- `compute_budget`
-- `memory_budget`
-- `context_packet_id`
-- `generation_mode`
-- `draft_source`
-- `verifier`
-- `acceptance_predicate`
-- `proposed_tokens_or_spans`
-- `accepted_tokens_or_spans`
-- `wall_clock_time`
-- `quality_or_pass_result`
-- `repair_or_fallback`
-- `promotion_decision`
-- `non_claims`
+- **How much delay, computation and memory can this request afford?** `task_id`,
+  `risk_tier`,
+  `latency_budget`,
+  `compute_budget`,
+  `memory_budget`
+- **Who drafts the answer and what must the checker accept?** `context_packet_id`,
+  `generation_mode`,
+  `draft_source`,
+  `verifier`,
+  `acceptance_predicate`
+- **Did the extra proposals save time at the required quality?** `proposed_tokens_or_spans`,
+  `accepted_tokens_or_spans`,
+  `wall_clock_time`,
+  `quality_or_pass_result`
+- **When should the service abandon or adopt this mode?** `repair_or_fallback`,
+  `promotion_decision`,
+  `non_claims`
 
 A generation-mode record is boring by design. It prevents a fast-generation chapter from becoming a pile of impressive methods without a route, verifier, fallback, or promotion rule.
 
@@ -848,6 +1263,45 @@ The current minimum is much narrower than a decoder benchmark: one not-run gener
 The current `generation_mode_record` fixture validates only the record shape: task, risk tier, budgets, context packet, mode, draft source, verifier, acceptance predicate, output accounting fields, promotion decision, measurement status, metric definitions, evidence references, and non-claims. It intentionally records `not_run`, `not measured`, and `not_evaluated` for the demo route. The Lean envelope adds bounded rejection cases for promotion candidates that omit accepted-output or verifier-cost evidence, failed accelerated drafts that keep promotion open without fallback or residual handling, and high-risk fast-mode selections that omit verifier, risk-override, or slower-fallback records.
 
 The Project Theseus generation-mode import adds the first public-safe implementation-reference slice for this boundary. The imported static gate summary records 18 modes, 13 comparisons, zero hard gaps, zero modes with missing report refs, five hard boundary gates passing, and zero promotable comparisons. Five comparisons saw accepted-span speed lift, but every candidate task-pass count stayed at zero and useful solution per second stayed at zero, so the import functions as negative evidence against raw-throughput promotion rather than as a speedup result. The digest-bound Python validator owns those exact report counts; Lean now owns the general reachable mode, fallback, raw-speed, promotion, accounting, and closure rules in `AsiStackProofs.FastGenerationRefinement`. That separation removes the old hand-copied summary bridge while preserving rejection of hard boundary-gate failure, missing-report-ref overclaim, raw-speed promotion, private-payload copying, and useful-speed overclaim. The Theseus support replay probe reruns the ASI-side generation-mode validator and the connected architecture-gate validator, then records command-output and artifact digests. It does not copy private task rows, candidate outputs, prompts, training rows, checkpoints, traces, or benchmark payloads, and it does not rerun Theseus.
+
+### Did the extra stream save time? {#theseus-task-comparison}
+
+Suppose a second stream solves one more task. Should a team with a
+deadline switch to it? First check whether it also lost a task the
+original stream solved. Then ask how long each route took to deliver
+work the team could accept.
+
+The separate Theseus calibration report
+`theseus_public_task_bundle_import_2026_07_03_local` covers
+64 public BigCodeBench metadata-only tasks. The import contains
+0 public training rows. It records counts and report identifiers.
+The prompts, tests and candidate programs stayed outside this repository.
+
+| Measure | Single stream | Multiple streams |
+|---|---:|---:|
+| Tasks that passed | 44 of 64 | 45 of 64 |
+| Reported pass rate | 68.75% | 70.3125% |
+
+The report records one gain and 0 task-level regressions. That pairing
+matters. A net gain of one could also mean two gains and one loss.
+The report counts 512 student candidates. Its quality check lists
+197 candidate attempts and 45 passes. A task can have several candidates.
+The two counts of 45 alone cannot tell us which candidate solved which task.
+
+Now work out the break-even time. If all accepted tasks are worth the same,
+the multiple streams must finish in less than $45/44$ times the baseline
+duration to deliver more accepted tasks per second. If the single stream
+took 44 seconds, the other route would have to finish in under 45 seconds.
+Those times are hypothetical. Include verification, retries and fallback
+in both clocks. The imported totals do not supply that comparison.
+
+The source checkout had local changes. Two advertised files were missing,
+so clean live Theseus replay remains unclaimed. This comparison does not prove model quality
+or a speed advantage. The decision in
+`evidence_transitions/v1_x_measured/theseus_public_task_bundle_import_no_change.json`
+leaves the chapter's claim at the argument level.
+
+### Four local accounting examples
 
 The Fast generation task bundle adds the first public-safe task-bundle accounting replay inside this repository. Result `fast_generation_task_bundle_2026_07_02_local` compares `route://autoregressive-reference`, `route://fast-template-verified`, and `route://latency-only-proxy` across four deterministic receipt tasks. The verified fast-template route passes the same 4/4 tasks as the baseline at 264 deterministic cost units instead of 632, while the cheaper latency-only proxy is rejected at 176 cost units because it fails verifier, fallback, residual, and support-state boundaries. The accepted no-promotion decision at `evidence_transitions/v1_x_measured/fast_generation_task_bundle_no_change.json` keeps that slice at `argument` and blocks model-speed, useful-solution-per-second model performance, serving-throughput, route-selector adequacy, benchmark, model-quality, deployed-routing, and chapter-core promotion claims. This is a no model-speed or deployment claim: it records route-accounting discipline and useful-solution-per-cost behavior for a local deterministic bundle, not an AI model useful-solution-per-second improvement, reproduced speculative decoder, MTP run, diffusion benchmark, KV-cache result, serving throughput result, or support-state promotion.
 
@@ -917,8 +1371,8 @@ It does not prove model generation speed, useful throughput, verifier adequacy, 
 | Part | Part III - Routing, Compression, Representation, and Substrates |
 | Status | conceptual |
 | Manuscript maturity | v0.3 claim-proof program |
-| Last updated | 2026-11-19 |
-| Primary source records | 47 assignments. See the source crosswalk for individual roles and limits. |
+| Last updated | 2026-12-18 |
+| Primary source records | Use the crosswalk to distinguish proposed speedups from measured ones. [Check current assignments and open reviews](../appendices/A_source_matrix.qmd#coverage-fast-generation-architectures). |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source queue | primary: `cgs`, `cognitive_loop_closure`, `benchmaxxing`; supporting: the local generation, verification, resource, context, residual, and architecture sources; variants/external literature: acceleration substrates, heterogeneous inference memory, exact-prefix and prompt-module caches, cache-aware scheduling, disaggregated and non-prefix KV reuse, current provider contracts, and semantic response caching |
@@ -935,21 +1389,21 @@ Coming after generate-verify-repair, fast generation is the time-domain version 
 
 ### Publication placement and preserved technical ownership
 
-This chapter is the stable technical-detail route beneath [Resource Economics
-and Token Budgets](resource-economics-and-token-budgets.qmd). The parent chapter
-compares the complete cost of accelerated generation, deliberation, direct
-generation, verification, repair, fallback, and displaced work. This chapter
-continues to own generation-family mechanisms, cache and paging objects,
-proposal/acceptance accounting, workload-specific qualification, matched
-baselines, and fallback behavior. Publication nesting transfers no claim,
-source, proof, test, evidence, or authority to Resource Economics, and it does
-not change this chapter's `argument` support ceiling or stable URL.
+Take the [twelve lookups](#choose-a-generation-mode) to
+[Resource Economics and Token Budgets](resource-economics-and-token-budgets.qmd).
+One loop returned every code. Four loops also met the local limits.
+Which other requests could have used the extra cache reservation?
+The timings alone cannot answer that question. The scheduler needs
+a trace of competing work. Cite this chapter for the measured case,
+proposal and acceptance counts, paging, matched baselines and fallback
+rules. The wider scheduling decision needs its own evidence. The case
+for this architecture remains at `argument`.
 
 ### Claim-source mapping status
 
 Appendix C carries exact bounded mappings for the original twenty-one assigned
-sources. Thirteen heterogeneous-memory records now add metadata-first drafting
-context and manuscript comparators without moving support. None supports a
+sources. The [current list](../appendices/A_source_matrix.qmd#coverage-fast-generation-architectures) distinguishes
+reviewed comparisons from additional reading assignments. None supports a
 local decoder, serving system, paging implementation, verifier-preserving speed
 result, hardware transfer, or promoted generation mode.
 
@@ -1007,54 +1461,76 @@ The external literature queue is now partially mined for the selected primary pa
 
 ### Manifest source assignment reconciliation
 
-These rows keep Fast Generation Architectures's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_airllm_2023` | Metadata-first comparator: AirLLM: Scaling Large Language Models on Low-End Commodity Computers. Official implementation comparator for layer-wise model sharding, one-layer accelerator residency, next-layer prefetch, optional storage compression, and original-versus-transformed model storage. Maintainer-reported fit and speed claims are not independently reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_deepspeed_inference_2022` | Metadata-first comparator: DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale. Primary heterogeneous-inference systems source spanning GPU, CPU, and NVMe for dense and sparse Transformer inference. Reported latency, throughput, scale, and model-fit results remain source-scoped and unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_flexgen_2023` | Metadata-first comparator: FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU. Primary planned-placement source for GPU/CPU/disk tensor storage and access, batching, and optional weight/cache compression under latency-insensitive workloads. Its throughput results are not interactive-latency or local evidence. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_hf_accelerate_big_model_inference_2026` | Metadata-first comparator: Hugging Face Accelerate: Loading Big Models into Memory. Official implementation documentation for automatic or explicit GPU/CPU/disk device maps and memory-mapped disk tensors. The documented sequential-dispatch, prefetch, and hard-drive-performance limitations make it a baseline, not a qualification result. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_llama_cpp_memory_mapping_2026` | Metadata-first comparator: llama.cpp CLI Memory Mapping, Tensor Placement, and KV Offload Controls. Official consumer-runtime documentation for model load modes, memory mapping, DirectIO, GPU-layer and tensor placement, MoE CPU placement, KV offload, and KV data types. No local model or performance result is implied. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_llm_in_flash_2024` | Metadata-first comparator: LLM in a Flash: Efficient Large Language Model Inference with Limited Memory. Primary flash-aware inference source for on-demand parameter loading, I/O cost modeling, transfer reduction, contiguous reads, windowing, and row-column bundling. Sparse/context-adaptive loading is not an exact dense paging result. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_powerinfer_2024` | Metadata-first comparator: PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU. Primary consumer-inference source for source-reported power-law neuron locality, hot-GPU/cold-CPU placement, adaptive predictors, and sparse operators. Architecture transfer and performance are not locally reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_vattention_2025` | Metadata-first comparator: vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention. Primary counterpoint to non-contiguous PagedAttention layouts: decouples virtual and physical GPU memory while retaining contiguous KV virtual addresses. Reported serving results remain source-scoped. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_infinigen_2024` | Metadata-first comparator: InfiniGen: Efficient Generative Inference of Large Language Models with Dynamic KV Cache Management. Primary speculative-KV-prefetch source using minimal rehearsal and partial next-layer state to select host-resident KV entries. Prediction, quality, miss, and fallback results are not locally reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_specache_2025` | Metadata-first comparator: SpeCache: Speculative Key-Value Caching for Efficient Generation of LLMs. Primary speculative-KV-prefetch source keeping complete KV state in CPU memory, a low-bit importance copy in VRAM, and predicted next-step KV transfers. Source-reported quality and memory results are unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_specoffload_2025` | Metadata-first comparator: SpecOffload: Unlocking Latent GPU Capacity for LLM Inference on Resource-Constrained Devices. Primary composition source for target-model offloading, draft-model placement, speculative decoding, and joint tensor/decoding planning. It is not speculative physical-page prediction, and reported results are unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_atsinfer_2026` | Metadata-first comparator: Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices. Very recent preprint comparator for tensor-granular static placement, load-aware dynamic transfer, and asynchronous CPU-GPU coordination on consumer devices. Only abstract/metadata were reviewed; reported results are provisional and unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_openai_prompt_caching_docs_2026` | Metadata-first comparator: Prompt Caching. Current official provider contract for exact-prefix prompt caching, cache-write and cache-read metering, usage receipts, retention, organization isolation, and rate-limit boundaries. Product behavior and prices are time-sensitive; inspected 2026-07-23. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_anthropic_prompt_caching_docs_2026` | Metadata-first comparator: Prompt caching. Current official provider contract for reusable prompt prefixes, explicit cache breakpoints, five-minute and one-hour lifetimes, cache creation and read metering, and prewarming. Product behavior and prices are time-sensitive; inspected 2026-07-23. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_gemini_context_caching_docs_2026` | Metadata-first comparator: Context caching. Current official provider contract for implicit and explicit context caching, common-prefix placement, cached-token usage reporting, time-to-live, and storage charges. Product behavior and prices are time-sensitive; inspected 2026-07-23. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_vllm_automatic_prefix_caching_2026` | Metadata-first comparator: Automatic Prefix Caching. Official vLLM design documentation for block-hash exact-prefix KV reuse, least-recently-used eviction, multi-modal and adapter identity, and tenant cache-salt protection against timing inference. No local serving benchmark was run. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_sglang_radixattention_2024` | Metadata-first comparator: SGLang: Efficient Execution of Structured Language Model Programs. Primary RadixAttention and cache-aware scheduling source for structured multi-call language-model programs. Source-reported throughput and theorem scope remain unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_prompt_cache_2024` | Metadata-first comparator: Prompt Cache: Modular Attention Reuse for Low-Latency Inference. Primary MLSys source for schema-defined reusable prompt modules, positional accuracy, and attention-state reuse across prompts. Source-reported latency remains unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mooncake_2025` | Metadata-first comparator: Mooncake: Trading More Storage for Less Computation — A KVCache-centric Architecture for Serving LLM Chatbot. Primary FAST 2025 source for a KV-cache-centric disaggregated serving architecture spanning prefill, decode, DRAM, SSD, and network resources. Production-trace and capacity results remain source-reported. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_cacheblend_2025` | Metadata-first comparator: CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion. Primary source for non-prefix and multi-chunk KV reuse with selective recomputation. It makes the cross-attention failure of naïve independent-chunk KV fusion explicit. Source-reported latency and quality remain unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_azure_llm_semantic_cache_2026` | Metadata-first comparator: Azure API Management LLM semantic cache lookup policy. Official semantic-response-cache policy documentation. It treats vector similarity as an approximate response-reuse decision and warns that a hit can return an incorrect, outdated, or unsafe answer. No local semantic-cache deployment was run. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `precision_contract` | Metadata-first comparator: [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Corben-authored July 2026 theoretical and systems paper replacing universal per-weight precision questions with a contract-relative functional rate-distortion problem over complete executable descriptions. It proposes representation canonicalization, protected-behavior contracts, precision fields, progressive base/residual encoding, dynamic routing, full physical and assurance-cost accounting, a Functional Precision Compiler, and scoped precision certificates. Existing chapters are upgraded first; no universal bit bound, implemented compiler, preserved-behavior result, efficiency result, certificate validity, support promotion, SOTA, AGI, or ASI claim is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dflash_2026` | Passage-reviewed comparator: DFlash: Block Diffusion for Flash Speculative Decoding. Predict a candidate block in one forward pass. The target checks its tokens before the next accepted prefix is established. | Preserving the target decoding distribution depends on the verification rule. Output correctness and service-level latency need their own measurements. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_d3d_2026` | Passage-reviewed comparator: D3D: Decoupled Diffusion Drafting for Asynchronous Speculative Decoding. Use a prefix-conditioned drafter to prepare successor blocks while the target verifies the current block. Reuse the successor matching the accepted path. | Table 2 measures aggregate decode throughput on the authors’ backend. It leaves the per-request latency distribution, queueing and other workloads open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_bridgekv_2026` | Passage-reviewed comparator: BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation. A large model processes the prompt, a learned map translates its attention cache, and a small model decodes. | The smaller decoder changes the output behavior. Quality, transfer costs and request latency need comparison on the same prompt mix. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dory_loop_budget_2026` | Passage-reviewed comparator: Dory1.0-4B: A Looped Normalized-GPT. A normalized transformer reuses its middle block at different inference depths and retains the last loop’s decoding cache. | The base accuracy table gives no workload-specific latency or cost per accepted answer. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mixture_of_recursions_2025` | Passage-reviewed comparator: Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation. A lightweight router assigns individual tokens to further passes and changes the set of cached keys and values. | Throughput depends on the batch, implementation and quality target. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_grammar_aligned_2024` | Passage-reviewed comparator: Grammar-Aligned Decoding. Local token masks can distort the model distribution conditioned on grammatical completion. | Sampling valid strings provides no assurance about the correctness of the selected action. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_structured_small_models_2026` | Passage-reviewed comparator: Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap. Five small models on 14 tasks reached 100% schema validity under constrained decoding while semantic errors persisted. | The study covers the tested model families and task suite. A deployment needs action-specific metrics. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_ornith_b390_qualification_2026` | Passage-reviewed comparator: Ornith-1.5-35B-A3B on Arc B390. On the tuned B390 recipe, the single-user tuning median was 53.0 tokens/s, the clean-build Lab measured 41.0 tokens/s, and four tuning streams produced 103 tokens/s in aggregate. | The Lab counted accepted tokens for 30 seconds after the first token. Neither the single-user median nor the aggregate establishes a per-user guarantee under mixed load. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_inference_optimisation_skill_2026` | Passage-reviewed comparator: Inference optimisation skill, decode ceiling calculator. For a dense model sharing 1 GB of weight reads per batch step at 100 GB/s, four accepted tokens per step imply a 400 tokens/s aggregate ceiling. The pinned calculator returns 1,600. | The arithmetic assumes full weight sharing, one accepted token per stream per step and zero other traffic. It describes an illustrative fixture, separate from the B390 hardware results. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_neural_text_degeneration_2020` | Passage-reviewed comparator: The Curious Case of Neural Text Degeneration. Compare decoding at fixed model weights and introduce nucleus sampling. | Open-ended text quality and repetition do not measure exact quotation and tool semantics. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Separates the vocabulary used for reasoning from the one used to render an answer. A long trace might then need fewer large projections. | The estimate counts positions for one hypothetical trace. Compilation and rendering can erase any saving. |
+| `ext_airllm_2023` | **External comparator** · AirLLM: Scaling Large Language Models on Low-End Commodity Computers. The documented overlap option supplies a concrete comparison for the supported model class. | An available option gives no measured speedup on this workload or on other model classes. |
+| `ext_deepspeed_inference_2022` | **External comparator** · DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale. Overlap depends on how much computation is available to hide a transfer. | This within-system comparison cannot predict the best scheduler under a different arrival process. |
+| `ext_flexgen_2023` | **External comparator** · FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU. The serving comparison changes with precision and the unit of throughput. | Per-GPU throughput on several devices cannot recover latency on one device. |
+| `ext_hf_accelerate_big_model_inference_2026` | **External comparator** · Hugging Face Accelerate: Loading Big Models into Memory. On-demand disk reads give a baseline for testing whether overlapping transfers changes response time. | A difference between packages could also reflect kernels, precision or batching. |
+| `ext_llama_cpp_memory_mapping_2026` | **External comparator** · llama.cpp CLI Memory Mapping, Tensor Placement, and KV Offload Controls. Changing KV precision and changing how model weights enter memory are separate interventions. | Several controls can interact. A list of flags cannot establish an achievable speedup or output equivalence. |
+| `ext_llm_in_flash_2024` | **External comparator** · LLM in a Flash: Efficient Large Language Model Inference with Limited Memory. The contribution of bundling is measurable against the configuration that already does less loading. | Comparing with a full reload bundles several changes together. Neither ratio measures the wait for a complete answer. |
+| `ext_powerinfer_2024` | **External comparator** · PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU. The useful range of a placement policy can change with concurrent demand. | The smaller-batch average is not a batch-one estimate. The figure alone cannot separate changes in sparsity and scheduling. |
+| `ext_vattention_2025` | **External comparator** · vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention. Allocation stalls can matter even when the attention kernel stays the same. | The ranges could refer to different stages. The text does not supply a per-iteration trace connecting them. |
+| `ext_infinigen_2024` | **External comparator** · InfiniGen: Efficient Generative Inference of Large Language Models with Dynamic KV Cache Management. The eviction rule can change output quality at a fixed memory limit. | A rounded perplexity match on one corpus does not prove equal answers or agreement on a different task. |
+| `ext_specache_2025` | **External comparator** · SpeCache: Speculative Key-Value Caching for Efficient Generation of LLMs. Beginning the fetch earlier can shorten a step while changing the answers. | The comparison uses maximum fitting batches with 2K context on a 48 GB A6000. The displayed averages do not establish equivalence. |
+| `ext_specoffload_2025` | **External comparator** · SpecOffload: Unlocking Latent GPU Capacity for LLM Inference on Resource-Constrained Devices. Draft acceptance and the chosen batch policy can both affect the gain attributed to speculative execution. | The system comparison does not isolate the effect of speculation at one fixed batch size. |
+| `ext_atsinfer_2026` | **External comparator** · Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices. A load-aware policy can mitigate an observed slowdown. | The denominator is the increase under load. The percentage cannot be applied to the full loaded time. |
+| `ext_openai_prompt_caching_docs_2026` | **External comparator** · Prompt Caching. The optimization changes prefill while generation still has work to do. | The guide supplies no latency guarantee for a specific prompt or output length. |
+| `ext_anthropic_prompt_caching_docs_2026` | **External comparator** · Prompt caching. A later turn can read older blocks and write a new suffix during one request. | Counting requests with any read hides how much input still needs processing. |
+| `ext_gemini_context_caching_docs_2026` | **External comparator** · Context caching. The useful benchmark groups requests by model, shared prefix and observed read volume. | Repeated text alone cannot supply the cache-hit denominator. |
+| `ext_vllm_automatic_prefix_caching_2026` | **External comparator** · Automatic Prefix Caching. An exact token prefix can contain an incomplete block that contributes no cached block. | This implementation rule does not determine the hit granularity of other engines. |
+| `ext_sglang_radixattention_2024` | **External comparator** · SGLang: Efficient Execution of Structured Language Model Programs. The order of requests can change how much shared computation survives. | The theorem gives no bound on how long an unrelated request will wait. |
+| `ext_prompt_cache_2024` | **External comparator** · Prompt Cache: Modular Attention Reuse for Low-Latency Inference. A module can have the right text and the wrong position in a composed prompt. | Position handling alone cannot establish that the composition preserves the answer. |
+| `ext_mooncake_2025` | **External comparator** · Mooncake: Trading More Storage for Less Computation — A KVCache-centric Architecture for Serving LLM Chatbot. Sharing state can reduce average prefill GPU work under the tested workload. | This comparison isolates prefill. It cannot determine latency for a long generated answer. |
+| `ext_cacheblend_2025` | **External comparator** · CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion. Selective recomputation permits a trade between answer quality and time to first token. | An aggregate score can hide individual reversals. These figures give no general equivalence guarantee. |
+| `ext_azure_llm_semantic_cache_2026` | **External comparator** · Azure API Management LLM semantic cache lookup policy. Skipping generation and accelerating prefill change different parts of the service. | Fast replies alone cannot demonstrate correct reuse. |
+| `precision_contract` | **Author manuscript** · [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Prices dequantization and routing work and proposes comparing adaptive precision against fixed choices. | A smaller stored checkpoint can take longer to serve. The manuscript gives no measured speedup here. |
+| `ext_dflash_2026` | **External comparator** · DFlash: Block Diffusion for Flash Speculative Decoding. Predict a candidate block in one forward pass. The target checks its tokens before the next accepted prefix is established. | Preserving the target decoding distribution depends on the verification rule. Output correctness and service-level latency need their own measurements. |
+| `ext_d3d_2026` | **External comparator** · D3D: Decoupled Diffusion Drafting for Asynchronous Speculative Decoding. Use a prefix-conditioned drafter to prepare successor blocks while the target verifies the current block. Reuse the successor matching the accepted path. | Table 2 measures aggregate decode throughput on the authors’ backend. It leaves the per-request latency distribution, queueing and other workloads open. |
+| `ext_bridgekv_2026` | **External comparator** · BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation. A large model processes the prompt, a learned map translates its attention cache, and a small model decodes. | The smaller decoder changes the output behavior. Quality, transfer costs and request latency need comparison on the same prompt mix. |
+| `ext_dory_loop_budget_2026` | **External comparator** · Dory1.0-4B: A Looped Normalized-GPT. A normalized transformer reuses its middle block at different inference depths and retains the last loop’s decoding cache. | The base accuracy table gives no workload-specific latency or cost per accepted answer. |
+| `ext_mixture_of_recursions_2025` | **External comparator** · Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation. A lightweight router assigns individual tokens to further passes and changes the set of cached keys and values. | Throughput depends on the batch, implementation and quality target. |
+| `ext_grammar_aligned_2024` | **External comparator** · Grammar-Aligned Decoding. Local token masks can distort the model distribution conditioned on grammatical completion. | Sampling valid strings provides no assurance about the correctness of the selected action. |
+| `ext_structured_small_models_2026` | **External comparator** · Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap. Five small models on 14 tasks reached 100% schema validity under constrained decoding while semantic errors persisted. | The study covers the tested model families and task suite. A deployment needs action-specific metrics. |
+| `ext_ornith_b390_qualification_2026` | **External comparator** · Ornith-1.5-35B-A3B on Arc B390. On the tuned B390 recipe, the single-user tuning median was 53.0 tokens/s, the clean-build Lab measured 41.0 tokens/s, and four tuning streams produced 103 tokens/s in aggregate. | The Lab counted accepted tokens for 30 seconds after the first token. Neither the single-user median nor the aggregate establishes a per-user guarantee under mixed load. |
+| `ext_inference_optimisation_skill_2026` | **External comparator** · Inference optimisation skill, decode ceiling calculator. For a dense model sharing 1 GB of weight reads per batch step at 100 GB/s, four accepted tokens per step imply a 400 tokens/s aggregate ceiling. The pinned calculator returns 1,600. | The arithmetic assumes full weight sharing, one accepted token per stream per step and zero other traffic. It describes an illustrative fixture, separate from the B390 hardware results. |
+| `ext_neural_text_degeneration_2020` | **External comparator** · The Curious Case of Neural Text Degeneration. Compare decoding at fixed model weights and introduce nucleus sampling. | Open-ended text quality and repetition do not measure exact quotation and tool semantics. |
+| `ext_min_p_2024` | **External comparator** · Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs. Min-p scales a probability floor with the most likely next token. | Creative generation preferences do not measure the probability of returning an exact ticket. |
+| `ext_scaling_transformer_inference_2022` | **External comparator** · Efficiently Scaling Transformer Inference. Sequence length, batch size and partitioning change the latency and cost tradeoff. | A placement tuned on a TPU topology supplies no latency measurement for a laptop or a GPU server. |
+| `ext_gqa_2023` | **External comparator** · GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints. Grouping query heads reduces the number of distinct key and value heads stored at inference. | A cache-size ratio cannot predict realized throughput or quality after changing a checkpoint. |
+| `ext_deepseek_v2_2024` | **External comparator** · DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model. Multi-head latent attention can store a compressed joint representation of keys and values. | The report changes several aspects of the model. End-to-end throughput cannot be attributed to latent attention alone. |
+| `ext_flashattention_2022` | **External comparator** · FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. Tiling exact attention can remove intermediate transfers to high-bandwidth memory. | Training kernel measurements cannot price an entire single-token serving request. |
+| `ext_awq_2023` | **External comparator** · AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration. Activation information can guide low-bit weight quantization. | The calibration distribution and deployed kernels matter. Compression alone establishes neither a speed gain nor preservation of exact identifiers. |
+| `ext_orca_serving_2022` | **External comparator** · Orca: A Distributed Serving System for Transformer-Based Generative Models. Serving decisions can be revisited between generation iterations. | The historical baseline cannot stand in for an optimized contemporary engine. |
+| `ext_sarathi_serve_2024` | **External comparator** · Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve. Dividing long prompt passes can protect ongoing generation from stalls. | A smaller chunk can increase prompt completion time. The tradeoff depends on traffic and hardware. |
+| `ext_distserve_2024` | **External comparator** · DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving. Separate prompt and generation workers can be provisioned against different latency constraints. | The published service objective does not score semantic correctness. Handoff cost depends on placement. |
+| `ext_flexquant_2025` | **External comparator** · FlexQuant: A Flexible and Efficient Dynamic Precision Switching Framework for LLM Quantization. An entropy signal can control precision changes during generation. | A sequential trigger does not give an exact allocation over a known batch of character contexts. |
+| `ext_cascade_deferral_2023` | **External comparator** · When Does Confidence-Based Cascade Deferral Suffice? Confidence in the initial prediction can miss the comparative value of deferral. | Classifier comparisons do not directly measure the value of correcting rounding in one fitted head. |
+| `ext_prefix_recency_2026` | **External comparator** · When Fancy Eviction Fails: Rethinking Cache Replacement For LLM Prefix Reuse. Recency is a strong baseline for prefix caching on the traces studied. | The objective can change once a separate pool charges for each placement. |
+| `ext_kvlearn_2026` | **External comparator** · To Keep or Not to Keep: Learning KV Cache Retention in Disaggregated LLM Serving Systems. Retention can depend on both a reuse estimate and a cost model. | An unpriced metadata directory in a trace simulation supplies no measurement of real network cost. |
+| `ext_learned_prefix_caching_2025` | **External comparator** · Learned Prefix Caching for Efficient LLM Inference. Conversation content can inform predictions about future turns. | Anonymous block traces cannot recover this content signal. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Fast Generation Architectures owns consumer- and request-specific admission of accelerated generation routes plus the complete end-to-end speed receipt. Its thesis is not “make tokens faster.” A route becomes useful only when it improves accepted, verified, delivered work under matched quality, safety, rights, latency, tail, resource, fairness, fallback, recovery, and total-burden gates.
+Choose one loop for the [twelve table lookups](#fixed-checkpoint-depth-measurement).
+One, two and four loops all returned twelve correct answers.
+The cost in seconds per accepted answer rose from 2.12 to 3.06 to 5.31.
+A longer run bought no additional correct answer on these requests.
 
-That makes fast generation a bridge between planning, context, routing, runtime, verification, artifact delivery, resource economics, evidence, and inference-acceleration research without absorbing their authority. Planning requests a route, VCM supplies context, Routing exposes qualified candidates, Fast Generation admits the exact mode, Runtime executes it, Verification returns a bounded verdict, Talos and Labor OS deliver artifacts, Benchmaxxing compares complete attempts, and Readiness or Claim Ledgers decide qualification. Speculative, MTP, Medusa/EAGLE-style, lookahead, early-exit, recurrent/state-space, KV-cache, diffusion, and hybrid systems remain comparators or research directions until real matched campaigns earn more.
+Read the tail numbers with the sample size in view.
+Order the twelve times from fastest to slowest.
+For nearest-rank p95, multiply 12 by 0.95 and round 11.4 up to position 12.
+The reported times of 2.55, 3.38 and 6.09 seconds are each the maximum at that depth.
+One slow request can set the entire figure.
 
-The bridge is intentionally conservative: speed becomes an architecture win only when the accepted-output ledger survives contact with verification bandwidth, memory pressure, fallback cost, and downstream task success.
-
-The Project Theseus public task-bundle import now adds an implementation-reference counterweight for Fast Generation without promoting speed. `theseus_public_task_bundle_import_2026_07_03_local` records 64 public BigCodeBench metadata-only tasks, 0 public training rows, 0 task-level regressions, 18 benchmark gates, and visible residual/artifact-gap boundaries from pinned report summaries. Its accepted no-promotion decision `evidence_transitions/v1_x_measured/theseus_public_task_bundle_import_no_change.json` blocks clean-live-replay, model-quality, benchmark-superiority, generation-speed, useful-solution-per-second, support-state, and chapter-core promotion claims. It is useful to Fast Generation because it preserves task quality, residual, and public-boundary fields beside generation-mode accounting; the clean live Theseus replay remains unclaimed, and it does not prove model quality, benchmark superiority, generation speed, or useful-solution-per-second improvement.
+For the separate reconciliation task, none of the twelve answers at any depth passed.
+Seconds per accepted answer is undefined there.
+These measurements describe one warmed machine and checkpoint.
+Recheck both quality and delay on the intended workload.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -1091,4 +1567,6 @@ Across 76 atoms, the terminal ledger records 76 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Fast generation reduces time pressure at the output boundary, but the stack must also decide when spending *more* time is warranted. Governed Deliberation and Test-Time Scaling takes that dual: it records search, revision, verifier scope, budget, stopping, and residual discipline before a slower reasoning result can reach planning. Only after that control plane has produced a bounded candidate does RankFold, NeuralFold, and Artifact Compression ask how reusable artifacts may become smaller without hiding loss, verification, fallback, utility, or cost.
+What would you buy with the time saved by dropping the extra loops?
+You could ask for another answer, examine a disputed assumption or stop.
+In [Governed Deliberation and Test-Time Scaling](governed-deliberation-and-test-time-scaling.qmd), decide which of those choices could uncover a mistake and which could turn an initially correct answer into a wrong one.

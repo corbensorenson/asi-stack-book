@@ -17,6 +17,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from admission_guard import canonical_access, ordinary
+from projection_files import file_identity, install_file_set
 from visual_chapter_source import canonical_chapter_text
 
 
@@ -157,10 +159,8 @@ def dump(data: Any) -> str:
 
 
 def chapters(structure: dict[str, Any]) -> list[dict[str, Any]]:
-    # P1 is a frozen 54-chapter activation-baseline audit. Later authorized
-    # structural additions are governed by their own intake/research packets
-    # and the active successor roadmap; regenerating P1 must not rewrite its
-    # historical completion truth or launder those additions as reviewed atoms.
+    # The working projection and original P1 receipt have different chapter sets.
+    # Supplemental reviews retain their own owners.
     return [
         chapter
         for part in structure["parts"]
@@ -288,7 +288,12 @@ def default_atom(chapter: dict[str, Any], role: str, ordinal: int, raw: str, *, 
         ],
         "evidence_refs": {
             "chapter": chapter["file"],
-            "manifest": f"book_structure.json#chapter:{chapter_id}/{role}:{ordinal}",
+            # Prose ordinals count scanner matches. The source line is in
+            # manifest_pointer, and the manifest owns only the chapter.
+            "manifest": (
+                f"book_structure.json#chapter:{chapter_id}" if role == "prose"
+                else f"book_structure.json#chapter:{chapter_id}/{role}:{ordinal}"
+            ),
             "source_mappings": f"book_structure.json#chapter:{chapter_id}/claim_source_mappings",
             "proof_targets": f"proofs/proof_manifest.json#chapter:{chapter_id}" if role in {"core", "invariant", "interface", "formal_target"} else None,
             "test_specs": f"appendices/E_codex_test_specs.qmd#chapter:{chapter_id}" if role in {"core", "mechanism", "interface", "invariant", "minimum", "formal_target"} else None,
@@ -394,8 +399,11 @@ def prose_candidates(chapter: dict[str, Any], manifest_texts: set[str]) -> list[
     for line, text in strip_nonprose(
         body, POST_ACTIVATION_PROSE_SECTION_HEADINGS.get(chapter["id"], set())
     ):
+        # A link can supply the subject or even the verb of a claim. Keep the
+        # visible words and omit the destination before splitting into sentences.
+        text = re.sub(r"\[([^\]\n]+)\]\((?:[^()\n]|\([^()\n]*\))*\)", r"\1", text)
         for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z`*])", text):
-            sentence = compact(re.sub(r"\[[^\]]+\]\([^\)]+\)", "", sentence))
+            sentence = compact(sentence)
             if len(sentence.split()) < 6 or len(sentence) > 800:
                 continue
             cues = sorted({match.group(0).casefold() for match in CLAIM_CUES.finditer(sentence)})
@@ -418,12 +426,37 @@ def prose_candidates(chapter: dict[str, Any], manifest_texts: set[str]) -> list[
     return result
 
 
+def render_challenges(entries: list[dict[str, Any]]) -> list[str]:
+    if not entries:
+        return []
+    lines = ["## Open scope questions", "",
+             "A recorded result and a challenge to its interpretation can coexist. "
+             "The review below preserves the original decision.", ""]
+    for item in entries:
+        lines.extend([
+            f"### {item['title']}", "",
+            f"Claim `{item['atom_id']}` · {item['recorded_on']} · "
+            f"[Accepted decision](../../{item['transition_path']})", "",
+            f"**What the decision covers.** {item['accepted_scope']}", "",
+            f"**Objection.** {item['objection']}", "", item["origin"], "",
+            f"**Who can judge it?** {item['reviewer_scope']}", "", item["missing_evidence"], "",
+            f"**Disposition.** {item['decision']}", "",
+            f"**What would change it?** {item['revisit']}", "",
+            f"Review owner · `{item['owner']}` · "
+            "[How to submit or revise a challenge](../../docs/living_update_workflow.md#keep-an-objection-with-a-result)", "",
+        ])
+    lines.extend(["## Chapter propositions", ""])
+    return lines
+
+
 def build() -> tuple[dict[str, Any], dict[str, Any], str, dict[str, str]]:
     structure = load(STRUCTURE)
     review_data = load(REVIEWS)
     chapter_defaults = review_data.get("chapter_defaults", {})
     atom_reviews = review_data.get("atom_reviews", {})
     prose_reviews = review_data.get("prose_candidate_dispositions", {})
+    review_paths = {}
+    challenges = {}
     for review_file in review_data.get("review_files", []):
         packet = load(ROOT / review_file)
         chapter_id = packet.get("chapter_id")
@@ -431,6 +464,8 @@ def build() -> tuple[dict[str, Any], dict[str, Any], str, dict[str, str]]:
             raise ValueError(f"{review_file}: missing chapter_id")
         if chapter_id in chapter_defaults:
             raise ValueError(f"{review_file}: duplicate chapter defaults for {chapter_id}")
+        challenges[chapter_id] = packet.get("scope_challenges", [])
+        review_paths[chapter_id] = review_file
         chapter_defaults[chapter_id] = packet.get("chapter_defaults", {})
         for atom_id, review in packet.get("atom_reviews", {}).items():
             if atom_id in atom_reviews:
@@ -571,16 +606,24 @@ def build() -> tuple[dict[str, Any], dict[str, Any], str, dict[str, str]]:
         ],
     }
 
+    total_chapters = sum(len(part["chapters"]) for part in structure["parts"])
+    reviewed = len(chapters(structure))
     report_lines = [
         "# Claim-Atom Registry",
         "",
-        "Status: P1 in progress; machine coverage generated, semantic review pending",
+        "Use this index to find a claim, check its review and follow the evidence that could change its status.",
         "",
-        "This is the readable projection of `evidence_quality/claim_atom_registry.json`. It does not promote any claim. Machine-generated atoms and prose candidates remain pending until their exact scope, assumptions, falsifier, lanes, contrary evidence, and gates are semantically reviewed in `evidence_quality/claim_atom_reviews.json`.",
+        f"This [registry](../evidence_quality/claim_atom_registry.json) and its [review files](../evidence_quality/claim_atom_reviews.json) "
+        f"cover **{reviewed} of the {total_chapters} current technical chapters**. An empty queue applies only to the scanned material.",
+        "",
+        f"Looking for one of the other {total_chapters - reviewed} chapters? "
+        "Use the [supplemental records and open questions](reader_manuscript_review.md#which-chapters-does-the-claim-registry-cover). "
+        "For the current conclusion of any Reader unit, open the [Reader crosswalk](../editions/reader_manuscript/current/conclusion_claim_crosswalk.json). "
+        "The [original P1 decision](post_v2_3_claim_proof_and_sota_challenge_roadmap.md) has its own historical scope.",
         "",
         "## Coverage summary",
         "",
-        f"- Chapters: {len(chapters(structure))}",
+        f"- Chapters in this registry: {reviewed}",
         f"- Structured manifest atoms: {len(all_atoms)}",
         f"- Machine candidates awaiting semantic atom review: {review_counts.get('machine_candidate', 0)}",
         f"- Prose-only candidates awaiting materiality adjudication: {candidate_counts.get('pending_materiality_adjudication', 0)}",
@@ -602,13 +645,15 @@ def build() -> tuple[dict[str, Any], dict[str, Any], str, dict[str, str]]:
     for chapter in chapters(structure):
         rows = dossier_atoms[chapter["id"]]
         pending = sum(row["review_state"] == "machine_candidate" for row in rows)
-        report_lines.append(f"| {chapter['title']} | {len(rows)} | {pending} | {prose_by_chapter[chapter['id']]} | `evidence_quality/claim_dossiers/{chapter['id']}.md` |")
+        report_lines.append(f"| {chapter['title']} | {len(rows)} | {pending} | {prose_by_chapter[chapter['id']]} | [Review](../evidence_quality/claim_dossiers/{chapter['id']}.md) |")
+        review_path = review_paths.get(chapter["id"], REVIEWS.relative_to(ROOT).as_posix())
         dossier = [
             f"# Claim Dossier: {chapter['title']}", "",
             f"Chapter ID: `{chapter['id']}`", "",
-            "Status: P1 semantic review pending", "",
+            f"Awaiting review in this chapter — {pending} structured candidates and {prose_by_chapter[chapter['id']]} prose candidates.", "",
             f"Core support state: `{chapter['evidence_level']}`", "",
-            "This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.", "",
+            f"[Read the chapter](../../{chapter['file']}) · [Check the review](../../{review_path}) · [Compare chapters](../../docs/claim_atom_registry.md)", "",
+            *render_challenges(challenges.get(chapter["id"], [])),
             "| Atom | Role | Type | Review | Proposition |",
             "|---|---|---|---|---|",
         ]
@@ -616,8 +661,8 @@ def build() -> tuple[dict[str, Any], dict[str, Any], str, dict[str, str]]:
             proposition = atom["proposition"].replace("|", "\\|")
             dossier.append(f"| `{atom['atom_id']}` | `{atom['role']}` | `{atom['proposition_type']}` | `{atom['review_state']}` | {proposition} |")
         dossier.extend([
-            "", "## Argument-exit state", "",
-            "No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.", "",
+            "", "## Check a proposition", "",
+            "Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.", "",
             "## Non-claims", "",
             "- This dossier does not establish semantic adequacy, implementation behavior, empirical benefit, transfer, safety, or SOTA status.",
             "- All support movement requires a separate accepted evidence-transition record.", "",
@@ -625,37 +670,74 @@ def build() -> tuple[dict[str, Any], dict[str, Any], str, dict[str, str]]:
         dossiers[chapter["id"]] = "\n".join(dossier)
     report_lines.extend([
         "", "## P1 completion boundary", "",
-        "P1 remains open while any structured atom is a `machine_candidate`, any prose candidate is pending, any chapter lacks a sentence-level semantic sweep, or any accepted material atom lacks exact scope, assumptions, counterclaim, falsifier, required lanes, contrary evidence, acceptance/narrowing/refutation/deprecation gates, promotion ceiling, owner, and residual. Counts are navigation, not evidence.", "",
+        "A zero count means the listed queue has no pending entries. The scanner can miss a claim or split one across lines. Check the chapter against its semantic review and inspect each material proposition’s scope, assumptions, rival explanation, falsifier, evidence and remaining uncertainty. Only an accepted evidence transition can change support.", "",
     ])
     return registry, queue, "\n".join(report_lines), dossiers
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
+# The current registry alone occupies about 53 MiB. This covers the queue,
+# report and chapter dossiers as well, without copying the whole repository.
+MAX_OUTPUT_BYTES = 80 * 1024 * 1024
+
+
+def candidate() -> tuple[dict[Path, str], str]:
     registry, queue, report, dossiers = build()
     expected = {REGISTRY: dump(registry), QUEUE: dump(queue), REPORT: report}
-    expected.update({DOSSIERS / f"{chapter_id}.md": body for chapter_id, body in dossiers.items()})
-    if args.check:
-        stale = [str(path.relative_to(ROOT)) for path, body in expected.items() if not path.exists() or path.read_text(encoding="utf-8") != body]
-        extra = []
-        if DOSSIERS.exists():
-            wanted = {path for path in expected if path.parent == DOSSIERS}
-            extra = [
-                str(path.relative_to(ROOT))
-                for path in DOSSIERS.glob("*.md")
-                if path not in wanted and path.stem not in POST_ACTIVATION_EXPANSION_IDS
-            ]
-        if stale or extra:
-            raise SystemExit(f"claim-atom artifacts stale: stale={stale[:10]} extra={extra[:10]}")
-        print(f"Claim-atom artifacts current: {registry['summary']['atom_count']} structured atoms, {queue['summary']['candidate_count']} prose candidates, {len(dossiers)} dossiers.")
+    for chapter_id, body in dossiers.items():
+        if not chapter_id or Path(chapter_id).name != chapter_id or chapter_id in {".", ".."}:
+            raise ValueError(f"invalid claim dossier name: {chapter_id}")
+        expected[DOSSIERS / f"{chapter_id}.md"] = body
+    extra = [str(path.relative_to(ROOT)) for path in DOSSIERS.glob("*.md")
+             if path not in expected and path.stem not in POST_ACTIVATION_EXPANSION_IDS]
+    if extra:
+        raise ValueError(f"unexpected claim dossiers require review: {extra[:10]}")
+    summary = (f"{registry['summary']['atom_count']} structured atoms, "
+               f"{queue['summary']['candidate_count']} prose candidates, {len(dossiers)} dossiers.")
+    return expected, summary
+
+
+def synchronize(check: bool, *, recover: bool = False) -> None:
+    from source_refresh import check_stages
+    check_stages(ROOT, "scaffold")
+    stage = ROOT / "build/.claim-census-incomplete"
+    ordinary(stage)
+    ordinary(DOSSIERS)
+    if recover:
+        from projection_recovery import resume
+        expected, summary = candidate()
+        count = resume(ROOT, stage, REGISTRY, expected, lambda: candidate()[0], limit=MAX_OUTPUT_BYTES)
+        print(f"Resumed {count} claim-atom files. {summary}")
         return
-    for path, body in expected.items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(body, encoding="utf-8")
-    print(f"Wrote claim-atom artifacts: {registry['summary']['atom_count']} structured atoms, {queue['summary']['candidate_count']} prose candidates, {len(dossiers)} dossiers.")
+    if stage.exists():
+        raise ValueError(f"inspect the interrupted claim registry at {stage} before using --resume")
+    paths = [REGISTRY, QUEUE, REPORT, *(p for p in DOSSIERS.glob("*.md")
+                                       if p.stem not in POST_ACTIVATION_EXPANSION_IDS)]
+    before = {path: file_identity(path, MAX_OUTPUT_BYTES) for path in paths}
+    expected, summary = candidate()
+    if check:
+        stale = [str(path.relative_to(ROOT)) for path, body in expected.items()
+                 if not before.get(path) or before[path][-1] != hashlib.sha256(body.encode()).hexdigest()]
+        if stale:
+            raise SystemExit(f"claim-atom artifacts stale: stale={stale[:10]}")
+        print(f"Claim-atom artifacts current: {summary}")
+        return
+    count = install_file_set(ROOT, stage, REGISTRY, expected, lambda: candidate()[0],
+                             expected=before, limit=MAX_OUTPUT_BYTES)
+    print(f"Updated {count} claim-atom files. {summary}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--resume", action="store_true", help="finish an interrupted matching refresh")
+    args = parser.parse_args()
+    with canonical_access(ROOT, write=not args.check):
+        synchronize(args.check, recover=args.resume)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Claim registry refresh refused: {error}") from error

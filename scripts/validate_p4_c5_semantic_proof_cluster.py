@@ -4,8 +4,8 @@ from __future__ import annotations
 import copy
 import json
 import re
-import subprocess
-import sys
+from run_validation_registry import declared_replays
+from validation_runtime import replay_validator
 from pathlib import Path
 from typing import Any
 
@@ -110,25 +110,19 @@ def errors(data: dict[str, Any]) -> list[str]:
     return out
 
 
-def run(command: list[str]) -> str | None:
-    result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if result.returncode:
-        return f"{' '.join(command)} failed: {(result.stdout + result.stderr).strip()}"
-    return None
-
-
 def main() -> None:
     data = {"audit": load(AUDIT), "status": load(STATUS), "manifest": load(MANIFEST)}
     failures = errors(data)
-    for command in (
-        [sys.executable, "scripts/validate_self_improvement_refinement.py"],
-        [sys.executable, "scripts/validate_open_ended_improvement_refinement.py"],
-        [sys.executable, "scripts/validate_readiness_refinement.py"],
-        [sys.executable, "scripts/validate_capability_threshold_refinement.py"],
-    ):
-        failure = run(command)
-        if failure:
-            failures.append(failure)
+    checks = declared_replays(__file__, [
+        "python3 scripts/validate_self_improvement_refinement.py",
+        "python3 scripts/validate_open_ended_improvement_refinement.py",
+        "python3 scripts/validate_readiness_refinement.py",
+        "python3 scripts/validate_capability_threshold_refinement.py",
+    ])
+    for command, seconds in checks:
+        result = replay_validator(ROOT, command, timeout=seconds, record_rejection=True)
+        if result.returncode:
+            failures.append(f"{command} failed: {(result.stdout + result.stderr).strip()}")
 
     mutations = [
         ("delete module", lambda value: value["audit"]["module_dispositions"].pop()),
@@ -144,12 +138,12 @@ def main() -> None:
         ("reopen status", lambda value: next(row for row in value["status"]["semantic_proof_cluster_inventory"]["clusters"] if row["id"] == "self_improvement_and_readiness").__setitem__("state", "strengthen")),
         ("erase cluster ceiling", lambda value: value["audit"].__setitem__("cluster_maximum_inference", "")),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P4-C5 semantic proof cluster failed:\n - " + "\n - ".join(failures))
     print(

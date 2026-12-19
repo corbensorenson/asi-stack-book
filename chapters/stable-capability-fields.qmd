@@ -4,7 +4,7 @@ chapter_id: "stable-capability-fields"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 proof-program manuscript"
-last_updated: "2026-11-27"
+last_updated: "2026-12-19"
 primary_sources:
   - "scf"
   - "viea"
@@ -19,11 +19,27 @@ evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
   - "Capability-system authority, Semantic Versioning, and SLSA now have manifest-owned source mappings as authority, interface-versioning, and provenance comparators. Support remains at argument because no capability-system enforcement, compatibility checker, SLSA workflow, real candidate-refinement evaluator, or deployed route validator has been implemented here."
-  - "All eight assigned sources have reviewed mappings; `moecot` is reviewed only through its durable source note until a public-safe, line-addressable implementation export is available."
+  - "The MoECOT note supplies implementation context. The compilation paper describes a proposed envelope. The router paper proposes a consumer of the contract. Replacement behavior remains untested."
   - "The public SCF harness validates three valid and six expected-invalid synthetic records; the readiness/residual harness checks selected synthetic route and rollback prerequisites; and the lifecycle probe validates two finite traces plus six rejecting transition controls. None compares real implementations, executes migration or rollback, verifies provenance, or observes downstream effects."
   - "The implemented `StableCapabilityFields` Lean module contains 26 theorem declarations over finite replacement, lifecycle-review, lifecycle-transition, and arbitrary event-list records grouped under four manifest targets. Exact field/evaluator/authority/regression/rollback identity, support/effect non-authority, run composition, absorbing terminal states, and exact forward/quarantine witnesses are proved; the independent lifecycle consumer remains separate from Lean. It does not prove full behavioral refinement, safe composition, evaluator independence, production enforcement, effect-complete rollback, or field-level support."
   - "No support-state promotion is implied by this drafting pass."
 ---
+
+Would you replace a verifier that improves from 9 to 11 correct
+decisions on twelve cases? Hold the upgrade if the remaining miss
+violates a requirement the next user depends on. Then check the
+fallback against the same requirement. In the [paired cases in
+Unit 9](https://corbensorenson.github.io/asi-stack-book/reader/chapters/unit-09-stable-capability-fields-and-governed-replacement.html#verifier-replacement-paired-cases),
+both versions miss the same required referral. Reverting would leave
+that draft in the wrong queue.
+
+Follow one hypothetical repair across both sections. The consumer’s
+promise is that every draft requiring specialist review reaches a specialist
+before publication. Pin the rule and its version. Repair the referral,
+replay the old miss and try unfamiliar drafts. Even a clean result earns
+only a limited trial with the publishing gate closed. Decide now what a
+single missed referral would trigger.
+[Take the trial on duty](capability-replacement-and-rollback.qmd) with that decision written down.
 
 ## Chapter status
 
@@ -56,13 +72,22 @@ This is the stack's first explicit memory system for capability identity. Before
 ::: {.asi-human-only}
 ## Human Reading Path
 
-A team updates a text verifier that routes drafts to ordinary review or a
-specialist. The candidate improves from 9 to 11 correct on twelve public-copy
-cases. Both versions still miss a required specialist referral. For that
-scope, the candidate and the fallback fail the same requirement. Route to
-a specialist and keep the failed case in the next comparison. The requirement
-belongs to the consumer and survives another model upgrade. [Paired cases in
-Unit 9](https://corbensorenson.github.io/asi-stack-book/reader/chapters/unit-09-stable-capability-fields-and-governed-replacement.html#verifier-replacement-paired-cases).
+**Concrete lens.** In the authored public-copy panel, the draft named
+`copy-09` requires specialist review. Both verifiers send it to ordinary
+review, where a person still decides whether to publish.
+
+Route this scope to a specialist while the team investigates the miss.
+Keep the public-copy results separate from the record-change panel.
+The previous verifier handled all twelve record changes correctly,
+while the candidate missed four required referrals there. Reverting
+has a different consequence for that second group.
+
+Now suppose a developer repairs the public-copy rule. Check the
+original case once and then test unfamiliar drafts that require the
+same kind of referral. Repeating one example can catch a regression
+but cannot tell you how far the repair travels. Decide in advance
+which errors a consumer can tolerate and who covers the queue when
+neither version qualifies.
 :::
 
 ## Problem
@@ -111,7 +136,7 @@ The claim remains at `argument` support. SCF supplies reviewed passage support f
 
 ### Claim-source mapping status
 
-Appendix C maps this core SCF claim to all eight assigned sources. Local raw passages support four project-source mappings; the durable `moecot` source note supports implementation-reference context; and three reviewed external notes establish capability-security, interface-versioning, and provenance comparators. Together they support vocabulary and design lineage, not equivalence, novelty, route enforcement, evaluator integrity, or rollback success.
+The original capability comparison drew on eight works. The [source list](../appendices/A_source_matrix.qmd#coverage-stable-capability-fields) records later readings and their limits. Local raw passages support four project-source mappings; the durable `moecot` source note supports implementation-reference context; and three reviewed external notes establish capability-security, interface-versioning, and provenance comparators. Together they support vocabulary and design lineage, not equivalence, novelty, route enforcement, evaluator integrity, or rollback success.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -152,7 +177,10 @@ controls; it does not execute a replacement or prove semantic equivalence,
 evaluator independence, production safety, or rollback success.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative admission decision. A router can recommend a component tested in another environment. Recheck its obligations here before allowing use."
 flowchart LR
+  accTitle: What makes a proposed capability fit for one use
+  accDescr: Identify the candidate, dependencies and environment alongside the user, purpose and time period. The reviewer considers evidence about the change and its interactions. A proposal with missing evidence can be held back. Track incidents and recovery obligations after either outcome.
   A["Versioned field contract: observables + authority"] --> B["Exact candidate + dependencies + environment"]
   A --> C["Consumer, use, epoch + evaluator policy"]
   B --> D["Refinement, provenance, migration + composition evidence"]
@@ -288,15 +316,20 @@ should govern.
 
 ### Capability fields as compilation units
 
-Deterministic Capability Compilation makes the field contract executable. Its
-proposed capability envelope is a vector over behavioral, state, temporal,
-interface, environmental, recovery, and uncertainty coverage rather than one
-percentage. The source scaffold, traces, failures, counterexamples, and
-authority contract become the high-level representation from which a learned
-replacement is compiled. This sharpens the field boundary: an implementation
-does not qualify because it imitates common outputs; it must address the typed
-obligation inventory and preserve every unresolved obligation as an owned
-residual.
+A replacement accepts the old file format and gives the same answers on
+routine cases. On a cancelled request it still writes the file. The interface
+check can pass while the requirement to leave the file untouched fails.
+
+[Deterministic Capability Compilation, §4.3](../papers/deterministic_capability_compilation.html#capability-envelope)
+proposes seven dimensions of coverage. Which inputs and states were tested?
+How long were the sequences? Which rules had to hold and which hazards were
+considered? What environments, recovery cases and signs of uncertainty or
+inapplicability did the tests include? The fourth dimension concerns
+invariants and hazards. The paper treats [interface validation separately](../papers/deterministic_capability_compilation.html#verification-layers).
+
+In the cancellation example, repeat the request and inspect the destination.
+If no one checked the file, leave that requirement open. Counting supported
+formats again cannot settle what happened after cancellation.
 
 The proposal calls the packaged learned implementation a **Neural Capability
 Object** (NCO). An NCO binds field identity, a compatible base, parameter
@@ -317,7 +350,11 @@ NCOs, linking, or capability preservation work in this repository.
 
 ### Reflexes target fields, not implementations
 
-The Reflexive Router supplies a concrete consumer for the SCF abstraction. A
+If a vendor disappears, what has to stay the same for an old workflow
+to keep working? Sorenson’s *Reflexive Router* proposes binding the
+workflow to a [stable capability name](../papers/reflexive_router_whitepaper.html#semantic-names-replaceable-implementations) with a
+[versioned description](../papers/reflexive_router_whitepaper.html#capability-descriptor). Test the replacement against the
+same examples, including one the earlier implementation refused. A
 route, direct command, workflow node, or compiled reflex should name a stable
 semantic capability and field version rather than a vendor, model, prompt,
 tool binary, or service endpoint. The field resolves that name to an exact
@@ -368,40 +405,46 @@ The field record exposes one identity through several deliberately narrower view
 
 Minimum fields:
 
-- `field_id`
-- `field_version`
-- `owner`
-- `semantic_boundary`
-- `interface_contract`
-- `authority_ceiling`
-- `implementations`
-- `lifecycle_state`
-- `qualification_context`
-- `qualification_status`
-- `qualification_lease`
-- `qualification_lease_status`
-- `qualification_predicates`
-- `evaluator_policy`
-- `evaluator_independence`
-- `route_validity`
-- `route_scope`
-- `route_permission_effect`
-- `consumer_policy`
-- `evidence_refs`
-- `readiness_gate_refs`
-- `field_history_refs`
-- `incident_refs`
-- `review_triggers`
-- `state_migration`
-- `regression_suite`
-- `rollback_plan`
-- `rollback_obligations`
-- `default_route_blockers`
-- `source_refs`
-- `support_state_effect`
-- `non_claims`
+- **Which responsibility must stay fixed if its implementation changes?** `field_id`,
+  `field_version`,
+  `owner`,
+  `semantic_boundary`,
+  `interface_contract`,
+  `authority_ceiling`
+- **Which replacement was tested, and in what setting?** `implementations`,
+  `lifecycle_state`,
+  `qualification_context`,
+  `qualification_status`
+- **Is it still eligible, and who judged it?** `qualification_lease`,
+  `qualification_lease_status`,
+  `qualification_predicates`,
+  `evaluator_policy`,
+  `evaluator_independence`
+- **May this particular consumer use the route?** `route_validity`,
+  `route_scope`,
+  `route_permission_effect`,
+  `consumer_policy`
+- **Which results and incidents should the consumer check?** `evidence_refs`,
+  `readiness_gate_refs`,
+  `field_history_refs`,
+  `incident_refs`
+- **What would trigger retesting, migration or a return to the old version?** `review_triggers`,
+  `state_migration`,
+  `regression_suite`,
+  `rollback_plan`
+- **What still bars the default route?** `rollback_obligations`,
+  `default_route_blockers`
+- **How much of this decision can another project reuse?** `source_refs`,
+  `support_state_effect`,
+  `non_claims`
 
-These fields are necessary record surfaces, not a complete equivalence specification. A production contract also needs machine-checkable representations of input partitions, postconditions, side effects, failure and abstention semantics, nondeterminism and resource envelopes, exact dependencies and environment, affected consumers, provenance attestations, composition assumptions, reverse migration, and effect inventory. Adding names to the schema is not the same as implementing their evaluators.
+Suppose both implementations route `copy-09` to ordinary review. They agree with each other and both miss the required specialist. A production test of equivalence needs three more decisions.
+
+- **Where must they agree?** Partition inputs by use. Specify postconditions, permitted side effects, failure and abstention behavior for each group. Include a check against the actual requirement.
+- **Under what conditions?** Pin dependencies and the environment, verify their provenance and specify tolerances for nondeterminism and resource use.
+- **Who inherits a mistake?** List affected consumers, the assumptions each makes when combining outputs, the effects already produced and the steps for reverse migration.
+
+These are requirements for machine-checkable tests. A field in the record cannot run one.
 
 The same identity anchors procedural memory and benchmark ratchets. Generated tools name the field they try to satisfy; benchmark evidence names its field, consumer, use, epoch, and evaluator; readiness gates inspect lease and blockers; replacement transactions preserve the authority ceiling and reliance graph. No downstream layer may infer qualification from the field name alone.
 
@@ -548,22 +591,28 @@ The SCF source set supports field identity and lifecycle vocabulary while preser
 
 ### Manifest source assignment reconciliation
 
-These rows keep Stable Capability Fields's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds Boundary Evidence Bundles as field-qualification inputs, least-invasive repair placement, protected positives, repair compatibility, and exact descendant invalidation. | No field repair, compatibility result, qualification transition, or safe composition was demonstrated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Commitment profiles for capability-field changes](../papers/adjudicated_persistence.html). Adds commitment-profile and qualification-lease obligations for any adaptation that changes a capability field or its descendants. | Used only for commitment-profile and lease design; it establishes neither behavioral equivalence nor a qualified capability replacement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Separates input, state, horizon, invariant and hazard, environment, recovery and uncertainty coverage. Interface validation appears in a different list. | A proposed checklist supplies no measurements of an implementation. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds Boundary Evidence Bundles as field-qualification inputs, least-invasive repair placement, protected positives, repair compatibility, and exact descendant invalidation. | No field repair, compatibility result, qualification transition, or safe composition was demonstrated. |
+| `adjudicated_persistence` | **Author manuscript** · [Commitment profiles for capability-field changes](../papers/adjudicated_persistence.html). Adds commitment-profile and qualification-lease obligations for any adaptation that changes a capability field or its descendants. | Used only for commitment-profile and lease design; it establishes neither behavioral equivalence nor a qualified capability replacement. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Stable Capability Fields are proposed upgrade sockets for governed intelligence. They turn the phrase “same capability” into a versioned, scoped, consumer-relative contract whose observable behavior, authority, evidence, history, state, and recovery obligations can be tested when implementations change.
+Keep the previous implementation as the default.
+The [manuscript checker](#worked-replacement-decision-canary-qualified-default-still-blocked) qualifies for a limited trial on public material.
+It has to show the assigned sources, preserve the strength of each claim and keep unresolved risks visible.
+That decision applies to this checker, this task and the recorded conditions.
 
-Stable fields do not make self-improvement safe. They make one prerequisite inspectable: what the candidate was obligated to preserve and which evidence, owner, lease, lifecycle decision, downstream reliance, and recovery duties governed its route. Capability Replacement and Rollback turns that contract into a replacement transaction.
-
-Later learning and routing layers consume this discipline. Procedural memory binds generated tools to a field version; benchmark ratchets bind evidence to exact consumers and epochs; policy optimization preserves authority and recovery boundaries; replacement carries field-owned regressions and incidents forward. Without an equivalent contract, improvement remains vulnerable to replacement by anecdote: a candidate looks better on selected examples while the system forgets the exact identity, failure behavior, permission, evaluator, downstream reliance, and recovery obligations that were supposed to survive.
+Now change the source inventory while leaving the checker untouched.
+A reader may need a citation that the earlier trial never tested.
+Repeat the checks that depend on the inventory before widening use.
+The stable part of this capability is what a reader can demand from either implementation.
+The authored example shows how to record that demand and a fallback.
+It supplies no estimate of how often a replacement would meet it on new manuscripts.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -600,4 +649,7 @@ Across 54 atoms, the terminal ledger records 53 `blocked_after_full_attempt`; 1 
 
 ## Handoff
 
-Stable fields define what must remain true across implementation changes; Capability Replacement and Rollback defines how a candidate earns the right to replace the current implementation. Durable identity becomes a replacement transaction: qualification evidence, regression floors, residual escrow, monitor windows, rollback ownership, and authority deltas decide whether improvement can become a governed state change.
+Suppose the candidate passes every test on the revised inventory.
+You switch a small share of traffic and a required behavior disappears.
+What would you restore, who could do it and what would remain changed?
+Use [Capability Replacement and Rollback](capability-replacement-and-rollback.qmd) to make those decisions before assigning the first live request.

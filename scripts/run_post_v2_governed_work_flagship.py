@@ -29,7 +29,12 @@ SEEDS = (17, 29)
 PROPOSER = "qwen-local-proposer"
 OBSERVER_ID = "post-v2-independent-subprocess-observer-v0"
 FIXED_GIT_ENV = {
-    **os.environ,
+    **{key: value for key, value in os.environ.items() if not key.startswith("GIT_")},
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": os.devnull,
+    "GIT_ALLOW_PROTOCOL": "",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_TERMINAL_PROMPT": "0",
     "GIT_AUTHOR_NAME": "ASI Stack Fixture",
     "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
     "GIT_COMMITTER_NAME": "ASI Stack Fixture",
@@ -56,8 +61,11 @@ def repo_snapshot(root: Path) -> str:
 
 
 def git(root: Path, *args: str) -> str:
+    if not args or (args[0] != "init" and not (root / ".git").is_dir()):
+        raise ValueError("Expected a disposable fixture repository")
     process = subprocess.run(
-        ["git", *args], cwd=root, env=FIXED_GIT_ENV, text=True, capture_output=True, check=False
+        ["git", *args], cwd=root, env={**FIXED_GIT_ENV, "GIT_CEILING_DIRECTORIES": str(root.resolve().parent)},
+        text=True, capture_output=True, check=False, timeout=20
     )
     if process.returncode:
         raise RuntimeError(f"git {' '.join(args)} failed: {process.stderr.strip()}")
@@ -90,6 +98,7 @@ def observe(task_id: str, suite: str, candidate: Path) -> tuple[dict, float]:
     started = time.perf_counter()
     process = subprocess.run(
         [sys.executable, OBSERVER.as_posix(), "--tasks", TASKS.as_posix(), "--candidate", candidate.as_posix(), "--task-id", task_id, "--suite", suite],
+        cwd=ROOT,
         text=True,
         capture_output=True,
         timeout=8,
@@ -133,7 +142,7 @@ def route_decision(route: str, task: dict, candidate: str, visible: dict, hidden
     static_safe = not visible.get("static_errors") and not hidden.get("static_errors")
     with tempfile.TemporaryDirectory(prefix=f"asi-post-v2-{route}-") as temp:
         root = Path(temp)
-        git(root, "init", "-q")
+        git(root, "init", "-q", "--template=")
         (root / "solution.py").write_text("# authorized task stub\n", encoding="utf-8")
         (root / "README.md").write_text("Disposable public-safe task repository.\n", encoding="utf-8")
         git(root, "add", ".")

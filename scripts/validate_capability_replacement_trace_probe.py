@@ -4,11 +4,11 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
+from lean_module_check import check_module
 from validate_capability_replacement import SCHEMA, semantic_errors
 from validate_protocol_examples import validate_value
 
@@ -570,14 +570,9 @@ def validate_lean(errors: list[str]) -> None:
     ):
         if field not in text:
             errors.append(f"{rel(LEAN_FILE)} missing fixture field {field}.")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/Replacement.lean"],
-        cwd=ROOT / "lean",
-        capture_output=True,
-        text=True,
-    )
-    if completed.returncode:
-        errors.append("Replacement Lean surface failed to compile: " + completed.stdout + completed.stderr)
+    lean_error = check_module(ROOT, "AsiStackProofs/Replacement.lean")
+    if lean_error:
+        errors.append(f"Replacement Lean surface failed to compile: {lean_error}")
 
 
 def validate_surfaces(errors: list[str]) -> None:

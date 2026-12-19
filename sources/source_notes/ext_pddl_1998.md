@@ -6,7 +6,7 @@
 | Source title | PDDL: The Planning Domain Definition Language |
 | Ingestion date | 2026-06-28 |
 | Source version / URL | Technical report PDF, https://www.cs.cmu.edu/~mmv/planning/readings/98aips-PDDL.pdf |
-| Citation label | McDermott et al. (1998), PDDL |
+| Citation label | AIPS-98 Planning Competition Committee (1998), PDDL v1.2, chaired by Drew McDermott |
 | Published / updated | 1998 / not recorded |
 | DOI | not recorded |
 | Ingestion basis | Primary technical-report PDF and bibliographic metadata inspected for the planning/control literature queue; report not vendored into this repository and no planner run reproduced. |
@@ -52,3 +52,10 @@ PDDL belongs in the planning and cognitive-compilation chapters as an external r
 - What is the smallest PlanForge-to-planning-language fixture that preserves authority and residual fields?
 - Which PDDL-like boundaries are useful for semantic IR without dropping governance metadata?
 - How should a planning-language adapter reject models that omit verification and rollback obligations?
+
+**Attribution check, December 12, 2026.** The [title page](https://www.cs.cmu.edu/~mmv/planning/readings/98aips-PDDL.pdf#page=1)
+credits the AIPS-98 Planning Competition Committee. It lists Malik
+Ghallab first and identifies Drew McDermott as chair. The earlier
+short credit used the chair's name. The export follows the committee
+list in the cited manual, separately from the authors of the earlier
+manual acknowledged on that page.

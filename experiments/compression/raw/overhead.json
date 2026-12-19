@@ -1,0 +1,159 @@
+{
+  "ns": {
+    "1": {
+      "build": 10167,
+      "read": 2333,
+      "direct": 750,
+      "check": 5708,
+      "payload_bytes": 894
+    },
+    "5": {
+      "build": 56042,
+      "read": 12167,
+      "direct": 3250,
+      "check": 30208,
+      "payload_bytes": 4695
+    },
+    "10": {
+      "build": 115292,
+      "read": 24083,
+      "direct": 6416,
+      "check": 62083,
+      "payload_bytes": 9552
+    },
+    "25": {
+      "build": 114333,
+      "read": 59417,
+      "direct": 15750,
+      "check": 62292,
+      "payload_bytes": 9552
+    },
+    "100": {
+      "build": 114416,
+      "read": 238417,
+      "direct": 64500,
+      "check": 61666,
+      "payload_bytes": 9552
+    }
+  },
+  "updates": {
+    "historical": {
+      "changed": [
+        0,
+        3
+      ],
+      "selective": 85375,
+      "rebuild": 114375,
+      "stale_build": 111875,
+      "read": 23125
+    },
+    "missing_limits": {
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "selective": 176500,
+      "rebuild": 114167,
+      "stale_build": 80541,
+      "read": 17583
+    }
+  },
+  "checks": {
+    "q4": {
+      "0preflight": 583,
+      "0retry": 166,
+      "1preflight": 583,
+      "1retry": 166,
+      "2preflight": 583,
+      "2retry": 166,
+      "3preflight": 583,
+      "3retry": 125,
+      "4preflight": 583,
+      "4retry": 166,
+      "5preflight": 583,
+      "5retry": 125,
+      "6preflight": 583,
+      "6retry": 125,
+      "7preflight": 583,
+      "7retry": 125,
+      "8preflight": 583,
+      "8retry": 166,
+      "9preflight": 583,
+      "9retry": 125
+    },
+    "g12": {
+      "0preflight": 583,
+      "0retry": 125,
+      "1preflight": 583,
+      "1retry": 166,
+      "2preflight": 583,
+      "2retry": 166,
+      "3preflight": 583,
+      "3retry": 125,
+      "4preflight": 583,
+      "4retry": 125,
+      "5preflight": 583,
+      "5retry": 125,
+      "6preflight": 583,
+      "6retry": 125,
+      "7preflight": 583,
+      "7retry": 125,
+      "8preflight": 583,
+      "8retry": 125,
+      "9preflight": 583,
+      "9retry": 125
+    },
+    "e2": {
+      "0preflight": 583,
+      "0retry": 167,
+      "1preflight": 583,
+      "1retry": 125,
+      "2preflight": 583,
+      "2retry": 167,
+      "3preflight": 583,
+      "3retry": 125,
+      "4preflight": 583,
+      "4retry": 125,
+      "5preflight": 583,
+      "5retry": 125,
+      "6preflight": 583,
+      "6retry": 125,
+      "7preflight": 583,
+      "7retry": 166,
+      "8preflight": 1708,
+      "8retry": 416,
+      "9preflight": 1708,
+      "9retry": 166
+    },
+    "e4": {
+      "0preflight": 583,
+      "0retry": 125,
+      "1preflight": 583,
+      "1retry": 125,
+      "2preflight": 583,
+      "2retry": 125,
+      "3preflight": 583,
+      "3retry": 125,
+      "4preflight": 583,
+      "4retry": 125,
+      "5preflight": 583,
+      "5retry": 125,
+      "6preflight": 583,
+      "6retry": 125,
+      "7preflight": 583,
+      "7retry": 125,
+      "8preflight": 583,
+      "8retry": 125,
+      "9preflight": 583,
+      "9retry": 125
+    }
+  }
+}

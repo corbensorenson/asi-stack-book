@@ -2,15 +2,20 @@
 from __future__ import annotations
 
 import copy
+from collections import Counter
 import json
 from pathlib import Path
+import re
 from typing import Any
+
+from research_bibliographies import heading_anchor
 
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests" / "fixtures" / "protocol_records" / "reflexive_dispatch_trace_record.valid.json"
 MANIFEST = ROOT / "book_structure.json"
 SOURCE_ID = "reflexive_router_whitepaper"
+PAPER = ROOT / "papers" / f"{SOURCE_ID}.qmd"
 CHAPTERS = {
     "routing-heads-and-specialist-cores",
     "intent-to-execution-contracts",
@@ -29,6 +34,35 @@ CHAPTERS = {
 
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def paper_sections(text: str) -> set[str]:
+    """Handle the numbered and repeated headings in this paper."""
+    counts = Counter()
+    sections = set()
+    for title in re.findall(r"^#+ (.+)$", text, re.MULTILINE):
+        slug = heading_anchor(title)
+        sections.add(f"{slug}-{counts[slug]}" if counts[slug] else slug)
+        counts[slug] += 1
+    return sections
+
+
+def citation_errors(text: str, sections: set[str]) -> list[str]:
+    metadata, separator, body = text.partition("\n---\n")
+    sources = re.search(r"^primary_sources:\s*\n((?:[ \t]+-[^\n]+\n?)+)", metadata, re.M)
+    if not separator or not sources or SOURCE_ID not in {
+        line.strip()[1:].strip().strip("\"'") for line in sources[1].splitlines()
+    }:
+        return ["missing Reflexive Router assignment in primary_sources"]
+    body = re.sub(r"<!--.*?-->|^```.*?^```[^\n]*", "", body, flags=re.S | re.M)
+    prose = "\n".join(line for line in body.splitlines() if not line.lstrip().startswith(("|", "#")))
+    link = re.compile(r"\[[^\]]+\]\(\.\./papers/" + SOURCE_ID + r"\.html#([^)]+)\)")
+    missing = set(link.findall(prose)) - sections
+    errors = [f"unknown Reflexive Router section: {name}" for name in sorted(missing)]
+    if not any(re.search(r"\bReflexive\s+Router\b", paragraph) and link.search(paragraph)
+               for paragraph in re.split(r"\n\s*\n", prose)):
+        errors.append("missing Reflexive Router attribution with a passage link in chapter prose")
+    return errors
 
 
 def semantic_errors(row: dict[str, Any]) -> list[str]:
@@ -113,11 +147,11 @@ def main() -> None:
     }
     if assigned != CHAPTERS:
         failures.append(f"manifest source assignment drift: {sorted(assigned)}")
-    for chapter_id in CHAPTERS:
+    sections = paper_sections(PAPER.read_text(encoding="utf-8"))
+    for chapter_id in sorted(CHAPTERS):
         chapter = next(chapter for part in manifest["parts"] for chapter in part["chapters"] if chapter["id"] == chapter_id)
         prose = (ROOT / chapter["file"]).read_text(encoding="utf-8")
-        if prose.count(SOURCE_ID) < 2 or "The Reflexive Router" not in prose:
-            failures.append(f"chapter lacks source metadata and prose integration: {chapter_id}")
+        failures.extend(f"{chapter_id}: {error}" for error in citation_errors(prose, sections))
 
     mutations: list[tuple[str, Any]] = [
         ("unauthenticated event", lambda row: row["event"].__setitem__("authenticated", False)),

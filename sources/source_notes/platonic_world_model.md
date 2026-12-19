@@ -29,7 +29,7 @@ silently merged.
 ## Core Object Distinctions
 
 - **Form family versus Form version.** The family is a stable lineage reference;
-  the version is immutable and sufficient for exact historical replay.
+  the version fixes the definition. Replay also requires its dependencies (§5.6).
 - **Lexeme versus concept.** Surface strings are many-to-many interfaces and
   never establish identity or authority by equality alone.
 - **Essence Contract versus recognizer.** A typed contract declares the selected
@@ -319,3 +319,18 @@ those owners without breaking their boundaries.
   representations, tools, and human interpretation?
 - How small can the trusted semantic kernel be while retaining recovery and
   amendment?
+
+## December 11, 2026 passage review
+
+The 24 chapter uses draw on one author proposal. Sections 5.4–5.6
+distinguish the roles of a statement, attestation, commitment and proof.
+An earlier definition can remain readable even if a dependency for
+rerunning the decision is gone. Appendix A.8 permits the replay field
+to be absent. Appendix A.10 also permits a packet without an expiry
+time. Chapters that require those fields impose a stronger contract.
+
+Section 20.3 proposes a test of meaning changes. Score the original
+decision and the revised decision separately. Section 23.7 warns that
+a dependency list may omit a consumer. Check against a second inventory.
+These are proposals for evaluation. No local result follows from the
+number of chapter citations.

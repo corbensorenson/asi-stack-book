@@ -1,0 +1,207 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Speculative and parallel generation {.unnumbered}
+
+The ticket machine has a new job. It prints a short itinerary before
+the final ticket. A cheap model can draft the itinerary while a larger
+one can check several positions in a single pass. **If the models
+disagree on the second move, can you keep their agreement on the
+third?**
+
+## Dependence survives parallelism {#draft-trace}
+
+Suppose the goal is to match the larger model's greedy output exactly.
+The cheap draft is `east west stay`. The target model receives the
+draft with a causal mask. It computes the following choices in parallel.
+
+| Prefix beyond the request | Draft token | Target argmax |
+|---|---|---|
+| Empty | east | east |
+| east | west | east |
+| east west | stay | stay |
+
+<details>
+<summary>Decide which tokens can leave the server</summary>
+
+Emit the first `east` and the target's correction `east`. Discard the
+third prediction. It used `east west`, a history the target never
+chose. Discard or invalidate the corresponding tentative cache entries
+too. The next step must condition on `east east`. If every guess had
+matched, the target's distribution after the entire draft could supply
+one extra token.
+
+</details>
+
+The target can evaluate those prefixes together because every proposed
+input is already known. Verification only establishes a relation to
+the target. An ordinary route checker still has to examine the
+destination. A one-token ticket with a hard one-token cap gives no room
+to amortize extra drafting.
+
+```{mermaid}
+flowchart TD
+  accTitle: A speculative cycle commits a prefix
+  accDescr: Propose a block, score each tentative prefix and test positions in order. At the first rejection discard later guesses and sample a correction. If every guess passes, take a bonus token. Stop at the first permitted end.
+  A[Committed history] --> B[Draft a block]
+  B --> C[Target scores all proposed prefixes]
+  C --> D{Every position accepted?}
+  D -->|No| E[Keep accepted prefix and correct one token]
+  D -->|Yes| F[Keep draft and add a target token]
+  E --> G[Respect the stop rule and commit]
+  F --> G
+```
+
+## Sampling without changing the target distribution {#residual-sampling}
+
+With random sampling, checking for the same most likely token is
+insufficient. The target and drafter must agree on the meaning of
+each outcome. Let $p$ be the desired target distribution at the
+current prefix and $q$ the actual proposal distribution. Include all
+temperature, filtering and grammar choices in those distributions.
+
+| Ticket | Target $p$ | Draft $q$ | Mass accepted directly |
+|---|---:|---:|---:|
+| `@2` | 0.30 | 0.80 | 0.30 |
+| `@3` | 0.70 | 0.20 | 0.20 |
+
+Draw a proposal $x$ from $q$. Accept it with probability
+$\min(1,p(x)/q(x))$. A proposed `@2` passes with probability
+$0.30/0.80=0.375$. A proposed `@3` always passes. The probability of
+direct acceptance is 0.50. **On rejection, why not draw afresh from
+the target?**
+
+<details>
+<summary>Account for all the paths to the wrong station</summary>
+
+A fresh target draw would give `@2` a total probability of
+$0.30+0.50(0.30)=0.45$. That is too high. The accepted proposals
+already supplied its entire quota. Every rejection here must yield
+`@3`, which receives $0.20+0.50=0.70$ in total.
+
+</details>
+
+For any token $x$, direct acceptance contributes $\min(p(x),q(x))$.
+On rejection sample from the **positive residual**. Put
+$w(x)=\max(0,p(x)-q(x))$ and normalize by $\sum_y w(y)$.
+That sum equals the rejection probability, because both original
+distributions sum to one. The total mass of token $x$ is therefore
+
+$$
+\min(p(x),q(x))+w(x)=p(x).
+$$
+
+When the distributions agree, the rejection branch is unreachable.
+A token with $q(x)=0$ is never proposed, but the residual can still
+supply it. Avoid division by zero. Applying the same argument conditional
+on every committed history gives the target law for successive tokens.
+This does not promise identical strings from the same seed. The random
+draws can be consumed in different orders. Check the target law and
+the stopping rule separately.
+
+## The price of a cycle {#draft-cycle}
+
+Let a block contain $k$ proposed tokens. In an illustrative model
+each next test passes with the same conditional probability $a$,
+given that every earlier position passed. Assume there is room for
+the entire block plus one token, with no early stop. The probability
+of reaching at least $i$ accepted guesses is $a^i$. A correction or
+bonus always adds one, so expected committed tokens are
+
+$$
+E[N]=1+a+a^2+\dots+a^k .
+$$
+
+For $k=3$ and $a=0.8$ this gives **2.952 tokens per cycle**. At 20 ms
+per ordinary target step the cycle must finish in less than **59.04 ms**
+to improve long-run decode throughput. Suppose drafting costs 5 ms per
+token and checking the block, repairing the cache and selecting the
+extra token together cost 35 ms. One cycle takes 50 ms, for an idealized
+$59.04/50$ or **1.18×** gain. Raising draft cost to 10 ms per token
+takes the cycle to 65 ms. Acceptance did not change.
+
+```{=html}
+<section class="infer-demo" data-inference-lab="draft" aria-label="Speculation budget" hidden></section>
+```
+
+{{< include _lab.md >}}
+
+**Check the endpoints.** At zero agreement the cycle commits just the
+target correction. At perfect agreement it can commit $k+1$ tokens.
+A real experiment should record the accepted prefix length distribution,
+the duration of every cycle and reasons for early stops. Divide total
+committed tokens by total time. A single pooled acceptance percentage
+can hide that errors cluster near the start of blocks.
+
+### Other ways to propose work
+
+| Proposal | What becomes parallel | What to charge |
+|---|---|---|
+| Several prediction heads | Future positions from shared features | Added training and head evaluation, inconsistent guesses |
+| A tree of continuations | Alternatives along several branches | All scored nodes, branch masks, cache copies and discarded paths |
+| Retrieved continuations | Repeated strings found in prior material | Lookup, stale candidates and verification |
+| Diffusion drafting | Proposals across a block | Denoising passes, conditioning and unused positions |
+
+For a tree, ensure that a node can attend to its ancestors and cannot
+see a sibling. For a learned multi-token head, distinguish the training
+objective from the rule used to accept outputs. Each proposal mechanism
+needs its own correctness argument. The single-chain proof above
+cannot simply be transferred to a new selection procedure.
+[Compare two diffusion drafting schedules](../chapters/fast-generation-architectures.qmd#when-can-the-next-draft-begin).
+
+## Catch the first rejection {#first-rejection}
+
+In the [CPU run](attention-and-state.qmd#itinerary-replay), the
+passenger starts at 0 and travels east three times. Open the first
+record's two cycles. The small draft has one layer and width 12.
+The target has two layers and width 32.
+
+| Cycle | Guesses | Target choices along the proposed path | Keep |
+|---|---|---|---|
+| 1 | `@0 @1` | `@1 @1 @2` | `@1` |
+| 2 | `@2 @3` | `@2 @3 <end>` | `@2 @3 <end>` |
+
+The first cycle rejects the very first guess. Keeping the second
+agreement would use a path starting at the wrong stop. The second
+cycle accepts both guesses and supplies a bonus end marker.
+
+Across 27 journeys, the verifier accepted **61 of 118 proposals** in
+62 cycles. The final output had 108 symbols including end markers.
+Why does adding 61 and 62 give too many? In the last cycle the
+four-slot cap can remove a bonus. Count the actual committed lists.
+The draft alone got four complete journeys right. Verification matched
+the target on all 27. The median speculative sweep still took 33.21 ms
+against 24.74 ms for full recomputation. This implementation recomputes
+prefixes for both models and records a trace. It measures one
+straightforward implementation, with no claim about optimized servers.
+
+## Researcher's bench
+
+[Leviathan and colleagues, Algorithm 1](https://arxiv.org/pdf/2211.17192v1#page=3)
+give the sequential acceptance and correction procedure. Compare their
+[wall-time model](https://arxiv.org/pdf/2211.17192v1#page=4) with the
+explicit cycle bill above. Test the two-ticket case by enumerating
+every branch. Then measure ordinary decoding at the same concurrency,
+including a tuned batch policy. The target can already be busy enough
+that extra verification work competes with other requests.
+
+**Transfer.** A code completion model shows long accepted runs on
+boilerplate and frequent first-position failures on unfamiliar APIs.
+What single number would you use to choose the draft size?
+
+<details>
+<summary>Decide what the number should optimize</summary>
+
+Use an explicit workload-weighted objective such as passing completions
+per second under a first-text deadline. Include failures, fallback and
+truncation. Preserve the results by workload as a guard against hiding
+a regression. Select the block size on development data. Compare it
+with ordinary decoding and a fixed short block on unseen repositories.
+Feed the target's own accepted output to the same tests in every arm.
+
+</details>
+
+[Previous · kernels](kernels-and-hardware.qmd) · [Course guide](guide.qmd) ·
+[Next · fitting and reusing a model](memory-and-reuse.qmd)

@@ -1,0 +1,130 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Train a model from scratch {.unnumbered}
+
+**How can a model issue 27 valid tickets and send 22 people to the
+wrong stop?** Build the model, change the signal it learns from,
+and find out where an apparently better score stops helping travellers.
+
+Imagine seven stops in a circle. From stop 6, going east takes you
+to 0. Going west from 0 takes you back to 6. Each request gives
+three moves. The machine must print exactly one ticket.
+
+```text
+ask 6 east stay stay
+```
+
+<details><summary>Choose a ticket before starting</summary>
+
+The traveller needs `@0`. Guessing the right number, writing a valid
+ticket and carrying out a correct sequence of moves are three different
+skills. Score them separately. An ordinary arithmetic rule solves this
+task perfectly. Our question is what the learner acquires from examples.
+
+</details>
+
+## Choose your route {#course-map}
+
+**Pretraining** asks the model to predict what comes next in a route.
+**Post-training** changes the job. First we show it how to answer a
+request, then which of two tickets to prefer, then whether a ticket
+it sampled got the passenger home. At each stage, keep the previous
+model. Ask what the new one can do and what it lost.
+
+**First visit · about 20 minutes.** Try [one weight update](how-neural-networks-learn.qmd#pencil-step),
+[find the easy tokens](pretraining-foundation-models.qmd#loss-by-position)
+and [check the tickets](instruction-tuning-and-adapters.qmd#sft-evidence).
+You need basic arithmetic. Open the folded answers only after predicting.
+The derivations use logs and derivatives and can wait for a second pass.
+
+**Hands on · about 45 minutes.** Use the [CPU lab](#journey-lab).
+Check a broken mask, reproduce the model, then follow the branches
+below. Count what improved and what regressed. No GPU is required.
+
+**Research audit · about an hour.** Start with [the paired comparison](experimental-training-science.qmd#paired-results).
+Inspect the rejected responses in [the preference objective](preference-learning-and-alignment.qmd#dpo-step),
+trace the sample budget through [the RL stage](reinforcement-learning-and-reasoning.qmd#sampled-tickets)
+and write down the missing control before reading the proposed one.
+These times are planning estimates.
+
+| Course chapter | Decision you will make |
+|---|---|
+| [1 · How neural networks learn](how-neural-networks-learn.qmd) | Did the update help if the printed answer stayed wrong? |
+| [2 · Pretraining foundation models](pretraining-foundation-models.qmd) | Which tokens earned the improvement in loss? |
+| [3 · Training recipes and optimization](training-recipes-and-optimization.qmd) | Can you recover the next update after a restart? |
+| [4 · Supervised fine-tuning and instruction learning](instruction-tuning-and-adapters.qmd) | What does training only 344 parameters save? |
+| [5 · Preference learning and alignment](preference-learning-and-alignment.qmd) | Does beating one rival produce the best answer? |
+| [6 · Reinforcement learning and reasoning](reinforcement-learning-and-reasoning.qmd) | Can the verifier reward the wrong action? |
+| [7 · Alternative learning paradigms](alternative-learning-rules.qmd) | Which skill survives a change of task? |
+| [8 · Experimental training science](experimental-training-science.qmd) | Do equal scores hide different failures? |
+
+## Choose a method {#choose-training}
+
+| What you have | Try first | Earn the extra complexity by checking |
+|---|---|---|
+| An exact rule or a current database | Calculation or retrieval | Time, exceptions, access and error cost against the trained alternative |
+| Unlabeled domain text | Continued pretraining on a licensed subset | Transfer to new domain tasks and retention of old ones |
+| Good answers to representative requests | Supervised fine-tuning | Correctness outside the template, against few-shot prompting |
+| Limited update memory | A small adapter | Peak memory and retained quality with the adapter active |
+| Relative judgments | A simple pairwise baseline or DPO | Independent quality of freely generated answers |
+| Cheap reliable outcome checks | Sampling and verification, then a policy update | Success at matched tool and token budgets |
+| A changing stream | A cache or a small replay experiment | Old and new performance separately, including cold starts |
+
+### Notation you will meet
+
+A token is a vocabulary item. A logit is its score before normalization.
+The symbol $p_\theta(y\mid x)$ means the probability the model with
+parameters $\theta$ assigns to answer $y$ given prompt $x$. A gradient
+points toward a local increase in the quantity being differentiated.
+$\eta$ sets a step size. Loss is minimized and reward is maximized.
+Logs are natural unless stated otherwise. **Nats per token** measure
+average surprise. **Exact tickets** count correct first choices out
+of 27 previously unseen journeys. The two measures need not agree.
+
+## Run the journey lab {#journey-lab}
+
+Use the [lab guide](../experiments/training_journeys/README.md)
+in the project folder `experiments/training_journeys` or save the
+following files together under their existing names.
+
+- **Design and observations** · [protocol.json](../experiments/training_journeys/protocol.json),
+  [results.json](../experiments/training_journeys/results.json),
+  [positions.json](../experiments/training_journeys/positions.json).
+- **Corpus and trainer** · [journeys.py](../experiments/training_journeys/journeys.py),
+  [train.py](../experiments/training_journeys/train.py).
+- **Checks and calculations** · [verify.py](../experiments/training_journeys/verify.py),
+  [test_lab.py](../experiments/training_journeys/test_lab.py),
+  [positions.py](../experiments/training_journeys/positions.py),
+  [steps.py](../experiments/training_journeys/steps.py).
+
+Run these commands in that folder with Python 3.9 or later. They
+need no third-party packages. The first checks the saved primary
+answers. The second separates the six pretraining targets. The third
+rebuilds the pencil examples and paired comparisons.
+
+```sh
+python3 -B verify.py
+python3 -B positions.py
+python3 -B steps.py
+python3 -B -m unittest test_lab.Data test_lab.Lessons
+```
+
+For a [fresh CPU run](experimental-training-science.qmd#reproduction),
+use a Unix environment with PyTorch and NumPy installed. The measured loop took about
+2.4 seconds on one Apple silicon machine. Allow extra time for imports.
+Process high water was about 278 MB. No external dataset, model download
+or online account is needed. Only the original experiment and its
+labeled follow-up on these journeys were run. Larger-scale comparisons,
+homework extensions and alternative training designs remain exercises.
+
+## Connect the course to the book
+
+Read the [Reader's checkpoint case](../reader/chapters/unit-20-governed-training-and-learning-compute-topology.html)
+or [choose where a lesson belongs](../reader/chapters/unit-21-adjudicated-persistence-generalization-feedback-continual-learning-and-unlearning.html#decision-exercise-where-should-the-lesson-live).
+For the technical contracts, follow [training and recovery](../chapters/governed-model-training-distributed-optimization-and-scaling.qmd),
+[learning from feedback](../chapters/policy-optimization-and-learning-from-feedback.qmd),
+[continual learning](../chapters/data-engines-continual-learning-and-unlearning.qmd#continual-learning-retention)
+and [failure diagnosis](../chapters/learning-theory-generalization-and-scaling-science.qmd#model-failure-diagnosis).

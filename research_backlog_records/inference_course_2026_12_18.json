@@ -1,0 +1,71 @@
+{
+  "backlog_id": "inference-course-2026-12-18",
+  "triage_state": "integrated",
+  "source_or_gap": "Route decoding, attention, quantization and serving mechanisms into Fast Generation and the course.",
+  "access_state": "source_note_available",
+  "source_storage_policy": "repo_public_note_only",
+  "public_safety_state": "public_safe",
+  "assigned_chapters": [
+    "fast-generation-architectures"
+  ],
+  "chapter_action_policy": "Add worked teaching comparisons under the existing generation owner.",
+  "chapter_decision_refs": [
+    "new_paper_triage_scenarios/inference_course_2026_12_18.json"
+  ],
+  "deduplication_state": "overlaps_existing_chapter",
+  "merge_or_split_policy": "Keep core authority and capability contracts with their existing owners.",
+  "boundary_decision_rationale": "The lessons teach decisions already owned by Fast Generation. No new architecture contract is needed.",
+  "source_note_state": "available",
+  "claim_mapping_state": "complete",
+  "passage_review_state": "partial",
+  "external_literature_need": [],
+  "proof_or_test_backlog": [
+    "Compare cached logits with full recomputation, hand-check filter boundaries and repeat the same timed arrivals across serving policies."
+  ],
+  "evidence_transition_precondition": [
+    "Any book claim-state movement requires a separate accepted transition with appropriate evidence and authority."
+  ],
+  "required_before_drafting": [
+    "Inspect the primary publication and identify the reported workload and limitations."
+  ],
+  "insertion_decision": "update_existing_chapter",
+  "source_refs": [
+    "ext_min_p_2024",
+    "https://arxiv.org/abs/2407.01082",
+    "ext_scaling_transformer_inference_2022",
+    "https://arxiv.org/abs/2211.05102",
+    "ext_gqa_2023",
+    "https://arxiv.org/abs/2305.13245",
+    "ext_deepseek_v2_2024",
+    "https://arxiv.org/abs/2405.04434",
+    "ext_flashattention_2022",
+    "https://arxiv.org/abs/2205.14135",
+    "ext_awq_2023",
+    "https://arxiv.org/abs/2306.00978",
+    "ext_orca_serving_2022",
+    "https://www.usenix.org/system/files/osdi22-yu.pdf",
+    "ext_sarathi_serve_2024",
+    "https://www.usenix.org/system/files/osdi24-agrawal.pdf",
+    "ext_distserve_2024",
+    "https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf"
+  ],
+  "support_state_effect": "none",
+  "promotion_blockers": [
+    "External results describe their original benchmarks and implementation."
+  ],
+  "residuals": [
+    "Creative generation preferences do not measure the probability of returning an exact ticket.",
+    "A placement tuned on a TPU topology supplies no latency measurement for a laptop or a GPU server.",
+    "A cache-size ratio cannot predict realized throughput or quality after changing a checkpoint.",
+    "The report changes several aspects of the model. End-to-end throughput cannot be attributed to latent attention alone.",
+    "Training kernel measurements cannot price an entire single-token serving request.",
+    "The calibration distribution and deployed kernels matter. Compression alone establishes neither a speed gain nor preservation of exact identifiers.",
+    "The historical baseline cannot stand in for an optimized contemporary engine.",
+    "A smaller chunk can increase prompt completion time. The tradeoff depends on traffic and hardware.",
+    "The published service objective does not score semantic correctness. Handoff cost depends on placement."
+  ],
+  "next_action": "Revisit the worked comparisons if their source protocol changes.",
+  "non_claims": [
+    "No compound claim of advantage across all tasks."
+  ]
+}

@@ -6,11 +6,10 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import subprocess
-import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from validation_runtime import replay_python
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -178,8 +177,8 @@ def validate(data: dict[str, object]) -> list[str]:
 
 
 def main() -> None:
-    process = subprocess.run([sys.executable, "scripts/build_post_v2_1_preregistration_inputs.py", "--check"], cwd=ROOT, text=True, capture_output=True)
-    errors = [] if process.returncode == 0 else [process.stdout + process.stderr]
+    replay_python(ROOT, "scripts/build_post_v2_1_preregistration_inputs.py", ["--check"], timeout=30)
+    errors = []
     data = {
         "prereg": load(f"{BASE}/preregistration.json"),
         "p1": load(f"{BASE}/p1/input/corpus.json"),

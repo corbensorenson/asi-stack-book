@@ -21,6 +21,60 @@
     "author": { "type": "string", "minLength": 1 },
     "site_url": { "type": "string", "minLength": 1 },
     "repo_url": { "type": "string", "minLength": 1 },
+    "reference_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "lead",
+          "followup",
+          "title"
+        ],
+        "properties": {
+          "lead": {
+            "type": "string",
+            "minLength": 1
+          },
+          "followup": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "inference_course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "guide", "chapters"],
+      "properties": {
+        "title": { "type": "string", "const": "Inference and Optimization" },
+        "guide": { "type": "string", "const": "inference/guide.qmd" },
+        "chapters": {
+          "type": "array",
+          "minItems": 12, "maxItems": 12, "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^inference/[a-z][a-z-]+[.]qmd$", "not": { "const": "inference/guide.qmd" } }
+        }
+      }
+    },
+    "training_course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "guide", "chapters"],
+      "properties": {
+        "title": { "type": "string", "const": "Learning and Training" },
+        "guide": { "type": "string", "const": "training/guide.qmd" },
+        "chapters": {
+          "type": "array",
+          "minItems": 8, "maxItems": 8, "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^training/[a-z][a-z-]+[.]qmd$", "not": { "const": "training/guide.qmd" } }
+        }
+      }
+    },
     "front_matter": {
       "type": "array",
       "minItems": 1,
@@ -254,6 +308,72 @@
                         "items": { "type": "string", "minLength": 1 }
                       },
                       "passage_review_note": { "type": "string", "minLength": 1 },
+                      "paper_review": {
+                        "type": "object",
+                        "required": ["checked_on", "paper_sha256"],
+                        "oneOf": [{"required": ["sections"]}, {"required": ["passages"]}],
+                        "properties": {
+                          "checked_on": { "type": "string", "format": "date" },
+                          "paper_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                          "passages": {
+                            "type": "array", "minItems": 1, "uniqueItems": true,
+                            "items": {
+                              "type": "object", "required": ["lines", "find"],
+                              "properties": {
+                                "lines": {"type": "string", "pattern": "^[1-9][0-9]*-[1-9][0-9]*$"},
+                                "find": {"type": "string", "minLength": 8, "maxLength": 100}
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "sections": {
+                            "type": "array", "minItems": 1, "uniqueItems": true,
+                            "items": { "type": "string", "pattern": "^(?:[0-9]+|[A-Z][.][0-9]+)(?:[.][0-9]+)*$" }
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "author_reading": {
+                        "type": "object",
+                        "required": ["checked_on", "basis", "location", "finding", "note_sha256"],
+                        "properties": {
+                          "checked_on": { "type": "string", "format": "date" },
+                          "basis": { "const": "author_note" },
+                          "location": { "type": "string", "minLength": 1 },
+                          "finding": { "type": "string", "minLength": 1 },
+                          "note_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+                        },
+                        "additionalProperties": false
+                      },
+                      "external_reading": {
+                        "type": "object",
+                        "required": ["checked_on", "basis", "location", "finding"],
+                        "properties": {
+                          "checked_on": { "type": "string", "format": "date" },
+                          "basis": { "enum": ["paper", "abstract", "publisher_summary", "standard", "documentation"] },
+                          "location": { "type": "string", "minLength": 1 },
+                          "finding": { "type": "string", "minLength": 1 }
+                        },
+                        "additionalProperties": false
+                      },
+                      "passage_correction": {
+                        "type": "object",
+                        "required": ["previous_revision", "previous_refs", "checked_on", "basis", "location", "finding"],
+                        "properties": {
+                          "previous_revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+                          "previous_refs": {
+                            "type": "array",
+                            "minItems": 1,
+                            "uniqueItems": true,
+                            "items": { "type": "string", "minLength": 1 }
+                          },
+                          "checked_on": { "type": "string", "format": "date" },
+                          "basis": { "enum": ["paper", "abstract", "publisher_summary", "standard", "documentation", "author_note"] },
+                          "location": { "type": "string", "minLength": 1 },
+                          "finding": { "type": "string", "minLength": 1 }
+                        },
+                        "additionalProperties": false
+                      },
                       "passage_review_state": { "type": "string", "minLength": 1 }
                     },
                     "additionalProperties": false

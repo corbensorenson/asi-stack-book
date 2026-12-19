@@ -4,7 +4,7 @@ chapter_id: "labor-os-and-typed-jobs"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "talos"
   - "viea"
@@ -19,11 +19,20 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All assigned sources are inspected and mapped at their actual boundaries: four local raw caches and the complete authenticated `moecot` connector text are passage-reviewed, `talos_md` remains a variant, and external workflow comparators are official-documentation or specification-note lineage rather than local runtime evidence."
+  - "The local texts and the Talos variant explain the job lifecycle. External documentation and specifications describe other systems. The compilation paper proposes job boundaries without demonstrating delivery."
   - "Current executable evidence is authored and zero-model: 3 valid/10 rejecting plan-execution fixtures, exact 2 valid/7 rejecting delivery and 2 valid/9 rejecting durable-lifecycle suites, plus one accepted no-promotion decision. The two exact suites now feed a seven-stage versioned execution/closure refinement with twenty-nine routes and 42/42 rejecting mutations. No scheduler, worker, workspace, secret broker, permission or approval service, adapter runner, external-effect observer, durable workflow engine, Temporal/Airflow/BPMN/Kubernetes integration, natural workload, useful advantage, causal campaign, reproduction, or transfer is represented."
   - "All five public targets now resolve to `AsiStackProofs.TypedJobRefinement`, whose thirty-two declarations prove stage-indexed one-step and arbitrary-run accounting, exact represented identity custody, rejection noninterference, terminal closure, zero support/external effects, typed countermodels, and a full witness. Three weak baseline declarations are physically retired and twenty-four exact approval, route, and durable countermodels remain bounded in `AsiStackProofs.TypedJobs`. None proves scheduler quality, task success, output truth, verification soundness, enforcement, recovery, delivery correctness, evidence readiness, usefulness, safety, or transfer."
   - "No core support transition is authorized."
 ---
+
+**Keep the job open.** A worker renders a chapter and exits successfully.
+There is a file on disk. The editor who requested it has yet to confirm
+which revision arrived. Should the system send another copy?
+
+Check with the editor first. The original may already be on the desk
+with its acknowledgment delayed. Sending it again can create two
+deliveries for one request. The [worked job](#worked-job-lifecycle-output-exists-acknowledgment-does-not) closes after a
+check of the file contents and acknowledgment of that exact version.
 
 ## Chapter status
 
@@ -59,17 +68,18 @@ separate evidence decision, not proof that the work is useful, safe, or true.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The process baseline calls exit code zero complete. The typed-job path requires identity, permission, artifact, verification, delivery, residual, and acknowledgment closure.
+**Concrete lens.** Suppose a receipt arrives for yesterday's draft while today's file is
+still waiting. Would the name of the chapter distinguish them?
 
-After planning, verification, and review, the stack has to turn accepted work into bounded execution. A Labor OS is the layer where tasks become typed jobs with lifecycle, parentage, inputs, outputs, approvals, isolation, logs, failure behavior, and completion criteria.
+Give an ordinary workflow the same file fingerprint and version check
+as the proposed typed job. Stop both workflows between delivery and
+confirmation. Ask each to recover after the interruption without losing
+the request or delivering it twice.
 
-This is where "agent" becomes less useful as a word. The architecture does not need a free-floating actor; it needs jobs that say what they are allowed to do, which gate can stop them, what evidence they must return, and how their work can be audited or replayed later. A job is small enough to govern and durable enough to inspect.
-
-Typed work turns execution from a personality problem into a recordkeeping and authority problem.
-
-That shift is what makes large-scale AI labor auditable rather than mysterious. The work item becomes something a team can inspect, replay, deny, or improve.
-
-Execution becomes safer when the smallest useful unit is a record rather than a persona, because typed work makes delegation reviewable before personality enters the story. Records precede delegation so execution remains bounded after handoff begins downstream.
+Count outstanding jobs as well as duplicate deliveries. A worker that
+never retries can look excellent on the second measure while leaving
+editors empty-handed. Keep the ordinary workflow if it recovers equally
+well for the same operating cost.
 :::
 
 ## Problem
@@ -97,9 +107,16 @@ Workflow and job systems already solve important adjacent problems. Temporal (`e
 
 GenesisCode reinforces the distinction: proposals and effects are different things. Effects require capability boundaries and replay logs. Software Magic adds that workflows need entry rules, exit rules, guards, loops, and recovery paths.
 
-Agent swarms often fail at this boundary. They start many plausible subtasks but lose the lifecycle state, permission scope, parent contract, or artifact trail that would let a reviewer know which work was authorized and which work merely happened. A Labor OS should make unauthorized work hard to start and unlogged work hard to hide.
+Replay the interrupted delivery with a single worker, then with two workers
+sharing the job. Suppose both find a completed file and neither can find a
+recipient acknowledgment. A second worker can read the same history and
+still have no additional evidence about delivery.
 
-The same failure can happen in a single-agent workflow. A model may create files, messages, patches, summaries, or decisions that look complete but lack approval state, effect receipts, or replay metadata. The unit of governance is therefore not the agent; it is the typed job record.
+Apply the [handoff rule](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+to the job. Identify the attempt, check who can resume it and ask the
+recipient which revision arrived. Give the ordinary workflow the same
+checks. An unresolved reply stays on the list of unfinished work even if
+every worker reports success.
 
 ## Core Claim
 
@@ -125,7 +142,7 @@ The claim remains at `argument` support. Talos supplies the labor-OS frame, cont
 
 ### Claim-source mapping status
 
-Appendix C maps the core claim to all ten assigned sources. Four local raw
+Appendix C identifies the sources behind the job lifecycle. Four local raw
 caches are passage-reviewed; `talos_md` remains source-note/connector bounded,
 the authenticated `moecot` text is passage-reviewed, and the four external workflow comparators have bounded
 official-documentation or specification notes. The mappings support execution-
@@ -227,7 +244,10 @@ mechanisms:
     faults, delayed outcomes, and total cost.
 
 ```{mermaid}
+%%| fig-cap: "Proposed job lifecycle. A finished plot may reach its reader even when the run lost the input revision. The plot alone cannot identify which data produced it."
 flowchart LR
+  accTitle: When a delivered job is ready to support a claim
+  accDescr: Bind the job to a plan, permissions and a limited lease. After execution, observe the effects. Reconcile them before retrying, record obligations on failure or deliver the artifact for judgment. Only a delivery with the required evidence fields can enter evidence review.
   A["Contract + dispatchable plan node"] --> B["Admit + lock typed job"]
   B --> C["Permissions + approvals + workspace"]
   C --> D["Queue + bounded lease"]
@@ -383,18 +403,18 @@ Ownership stays explicit across twelve interfaces:
 
 Minimum fields:
 
-- `job_id`
-- `contract_id`
-- `job_type`
-- `lifecycle_state`
-- `runtime_adapter`
-- `inputs`
-- `outputs`
-- `permissions`
-- `approval_state`
-- `failure_behavior`
-- `audit_events`
-- `replay_status`
+- **Which job is waiting and under which agreement?** `job_id`,
+  `contract_id`,
+  `job_type`,
+  `lifecycle_state`
+- **What should the worker receive and return?** `runtime_adapter`,
+  `inputs`,
+  `outputs`
+- **Is the worker cleared to proceed?** `permissions`,
+  `approval_state`
+- **What can another operator inspect or repeat after failure?** `failure_behavior`,
+  `audit_events`,
+  `replay_status`
 
 The current public schema is narrower than the expanded contract. It records
 basic job, contract, lifecycle, adapter, input/output, permission, approval,
@@ -405,18 +425,18 @@ residuals.
 
 The job should emit a completion receipt:
 
-- `parent_contract_id`
-- `plan_node_id`
-- `approval_record`
-- `permission_basis`
-- `runtime_adapter_ref`
-- `artifact_refs`
-- `verification_refs`
-- `audit_event_refs`
-- `residuals`
-- `replay_or_non_replay_reason`
-- `delivery_state`
-- `evidence_state`
+- **Which approved step does the result belong to?** `parent_contract_id`,
+  `plan_node_id`,
+  `approval_record`,
+  `permission_basis`
+- **Which outputs and checks can the recipient actually inspect?** `runtime_adapter_ref`,
+  `artifact_refs`,
+  `verification_refs`,
+  `audit_event_refs`
+- **Was the result delivered, and what still needs verification?** `residuals`,
+  `replay_or_non_replay_reason`,
+  `delivery_state`,
+  `evidence_state`
 
 This receipt records the boundary needed to detect completion laundering. It
 does not by itself establish that every effect was observed or that the
@@ -683,33 +703,29 @@ The labor-OS sources support typed execution discipline across lifecycle, permis
 
 ### Manifest source assignment reconciliation
 
-These rows keep Labor OS and Typed Jobs's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Divides training, evaluation and release responsibilities among jobs with separate inputs and decisions. | The proposed division supplies no job execution or delivery observations. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Labor OS and Typed Jobs owns admitted work lifecycle and terminal receipt
-custody. It keeps contract and plan parentage, authority, approvals,
-permissions, attempts, leases, workspace, adapter, observed effects, artifacts,
-costs, failures, delivery, evidence eligibility, compensation, and retirement
-attached to one bounded work history.
+The renderer exits successfully.
+A file appears at the requested path.
+In the [chapter job](#worked-job-lifecycle-output-exists-acknowledgment-does-not), the team still needs to verify the identity of the output and hear from the person or service expecting it.
+Keep the job open for acknowledgment.
 
-The present evidence is an authored zero-model scaffold: one schema, three
-fixture families, one no-promotion decision, and fifty-six finite
-declarations. It establishes record and route discipline only. A scheduler,
-runtime effects, recovery, useful advantage, causal contribution,
-reproduction, and transfer remain unshown.
+Imagine that a second render replaces the file just before the recipient opens it.
+Which version did the reviewer inspect?
+Ask for the identifier of the exact file received and compare it with the verified output.
+A reply that names only the path leaves the question open.
+This example assumes the parties can agree on the expected artifact.
+Even a precise acknowledgment of delivery leaves the scientific claims in the rendered file for a separate review.
 
-Produced artifacts and receipts pass next to Artifact Graphs. Labor OS records
-which attempt produced them and under what job state; Artifact Graphs determines
-their durable identity, provenance, replay grade, and evidential continuity.
-
-The useful boundary is accountable delivery: work may finish, fail, or expire
-without silently becoming evidence.
+The local examples test records and job states without running a model.
+They tell us little about whether a scheduler could deliver work to a waiting team on time.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -746,9 +762,7 @@ Across 76 atoms, the terminal ledger records 76 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Typed jobs give execution a bounded work unit. **From Chat to Organizations: AI Work Surfaces and Agent Harnesses** next asks what changes when the system
-absorbs a larger unit: answer, suggestion, task, project, role, team,
-organization, or network. It preserves the Labor OS boundary by treating each
-expansion as a separately admitted change in context, tools, authority,
-review, effects, and residual custody rather than as an automatic consequence
-of job completion.
+A shared board shows a green check beside the render.
+Someone takes that as permission to publish.
+What should the board have shown about the remaining review?
+In [From Chat to Organizations: AI Work Surfaces and Agent Harnesses](ai-work-surfaces-agent-harnesses-and-organizational-absorption.qmd), follow the job from the worker’s view to the person who will act on the result.

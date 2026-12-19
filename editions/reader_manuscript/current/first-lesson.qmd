@@ -31,6 +31,72 @@ of a known repair.
 You can stop here once you can explain what the test verified and what
 permission the reviewer still needed.
 
+## Did a better teacher hurt the student? {#teacher-scale}
+
+A small classifier learns to read handwritten digits. You can train it on
+correct labels alone or add a second task. Ask it to match the internal
+numbers of a larger network, called the teacher. Would you choose a trained
+teacher, the same network before training, or neither? Keep an ordinary
+logistic regression in the comparison. Write down your prediction.
+
+<details><summary>See what happened on the original 270 test images</summary>
+
+The teacher averaged 97.3% accuracy. The student averaged 96.3% with labels,
+87.4% when also matching the trained features and 96.7% with random features.
+Each mean covers five training seeds on the same images. Logistic regression
+got 266 of 270 right in one fit, or 98.5%. Keep it as a serious baseline.
+The difference between the students alone cannot tell us what went wrong.
+
+</details>
+
+Suppose a student predicts zero. One target is 5 and another is 0.1. Square
+each error. If the losses receive equal weights, will they pull equally hard?
+What would you change to test magnitude separately from teacher content?
+
+<details><summary>Try a scale exchange</summary>
+
+The squared errors are 25 and 0.01. The derivatives with respect to the
+prediction are −10 and −0.2. Equal weights leave a fiftyfold difference in
+this example. Inside a network, measure the gradients on the same student
+parameters because intermediate layers can change that ratio.
+
+On a new split **inside the original training data**, fit on 1,005 images
+and compare on 252. Multiply every random target by a common factor and
+divide every trained target by it. Choose the factor on fitting images so
+the two sets exchange their root mean square size. This changes the size
+of each vector while preserving its direction.
+
+| Hidden target | Larger scale | Smaller scale |
+|---|---:|---:|
+| Trained | 88.17% | 96.75% |
+| Random | 83.41% | 96.67% |
+
+The original pairing used large trained targets and small random ones.
+Labels alone averaged 96.83%. In seed 17 the trained feature loss had
+5.81 times the label loss's gradient norm on the first batch. After shrinking
+the targets that ratio was 0.47. Both types did better at the smaller scale
+in every seed. This exploratory result makes scale a plausible explanation.
+It leaves the effect of teacher knowledge under other recipes open.
+
+[Inspect the original scores and recipe](https://corbensorenson.github.io/asi-stack-book/appendices/research-experiment-templates.html#digits-teacher-signals) ·
+[Check each seed and gradient](https://corbensorenson.github.io/asi-stack-book/experiments/neural_architecture_diagnostics/digits/scale_probe_results.json) ·
+[Repeat the comparison](https://corbensorenson.github.io/asi-stack-book/experiments/neural_architecture_diagnostics/README.md)
+
+</details>
+
+**Transfer question.** A speech model trained to imitate a new encoder
+gets worse. Its targets are ten times larger. Would you discard the encoder?
+
+<details><summary>Design a fair comparison</summary>
+
+Keep labels alone. Compare both encoders at both target scales using identical
+student starts, batches and adapter capacity. Compute scale on training data.
+If the new encoder still loses at both scales, magnitude alone is a weaker
+explanation. Reserve new speakers for the final check. Reusing the examples
+that suggested the fix would overstate what you learned.
+
+</details>
+
 ## Where should the release check run? {#release-placement}
 
 You have paired traces in which direct used eight requests and 7,200 HTTP

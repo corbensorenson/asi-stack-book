@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import json
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -12,6 +11,7 @@ from typing import Any
 
 from build_resource_ci_cost_profile import (
     BRANCH,
+    checked_result,
     BUILD_COMMAND,
     NON_CLAIMS,
     PROFILE_ID,
@@ -41,10 +41,6 @@ def fail(errors: list[str]) -> None:
     for error in errors:
         print(f" - {error}")
     sys.exit(1)
-
-
-def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def parse_time(value: str) -> datetime:
@@ -310,7 +306,10 @@ def main() -> None:
     errors: list[str] = []
     if not RESULT.exists():
         fail([f"Missing {rel(RESULT)}. Run `{BUILD_COMMAND}` first."])
-    value = load_json(RESULT)
+    try:
+        value = checked_result()
+    except (OSError, ValueError) as error:
+        fail([str(error)])
     if not isinstance(value, dict):
         fail([f"{rel(RESULT)} must contain a JSON object."])
     validate_shape(value, errors)

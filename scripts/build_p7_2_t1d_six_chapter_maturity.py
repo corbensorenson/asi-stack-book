@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the P7.2-T1D six-chapter manuscript-maturity receipt.
+"""Compare the retained P7.2-T1D maturity receipt with current text, read-only.
 
 This packet records idea placement and implementation-test readiness. It does
 not execute a model experiment, validate a scientific mechanism, or move
@@ -112,7 +112,7 @@ CHAPTERS: list[dict[str, Any]] = [
         "field_anchor": "### Organizational transition: tasks, jobs, power, and public capacity",
         "distinctive_anchors": [
             "Organizational transition: tasks, jobs, power, and public capacity",
-            "responsible for a decision they could not inspect, change, stop, or appeal.",
+            "administrator can inspect the underlying log, and only the panel",
         ],
         "roles": {
             "mechanism_or_capability": ["ext_ai_decision_authority_2020", "ext_nist_ai_rmf_1_0_2023"],
@@ -466,11 +466,11 @@ the proposed mechanisms work.
 
 
 def main() -> None:
-    record = build()
-    OUT.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-    REPORT.write_text(report(record), encoding="utf-8")
+    from chapter_review_comparison import verify_maturity
+
+    verify_maturity(OUT, REPORT, build())
     print(
-        "P7.2-T1D maturity packet built: 6 chapters, 36 condition decisions, "
+        "P7.2-T1D July packet preserved, editorial comparison passed: 6 chapters, 36 condition decisions, "
         "12 chapter-specific anchors, 4 existing-owner repairs, 5 White-Box source records; "
         "support effect none."
     )

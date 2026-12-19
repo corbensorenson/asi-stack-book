@@ -13,8 +13,16 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
-import sys
+import re
 from typing import Any
+
+from admission_guard import canonical_access
+from build_reader_edition import source_snapshot
+from generated_directory import RECEIPT, VERSION
+from projection_files import file_identity, install_file_set
+from repository_custody import historical_files, offline_git_environment
+from source_refresh import check_stages
+from validate_reader_manuscript_manifest import validate_chapter_records, validate_curation_contract
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,10 +51,6 @@ def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def write_json(path: Path, value: Any) -> None:
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-
 def flatten_chapters(structure: dict[str, Any]) -> dict[str, dict[str, Any]]:
     chapters: dict[str, dict[str, Any]] = {}
     for part in structure.get("parts", []):
@@ -54,22 +58,20 @@ def flatten_chapters(structure: dict[str, Any]) -> dict[str, dict[str, Any]]:
             continue
         for chapter in part.get("chapters", []):
             if isinstance(chapter, dict) and isinstance(chapter.get("id"), str):
+                if chapter["id"] in chapters:
+                    raise ValueError(f"duplicate live chapter: {chapter['id']}")
                 chapters[chapter["id"]] = chapter
     return chapters
 
 
 def git_head() -> str:
-    try:
-        result = subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"],
-            cwd=ROOT,
-            check=True,
-            text=True,
-            capture_output=True,
-        )
-    except Exception:
-        return "git-head-unavailable"
-    return result.stdout.strip() or "git-head-unavailable"
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, text=True,
+        env=offline_git_environment(), timeout=30,
+    ).strip()
+    if not re.fullmatch("[a-f0-9]{40}", revision):
+        raise ValueError("missing live chapter revision")
+    return revision
 
 
 def relative(path: Path) -> str:
@@ -171,74 +173,103 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Overwrite an existing starter file or replace an existing manifest record.",
+        help="Allow an exact starter to be reused or a missing half restored. Preserve edits.",
     )
     return parser.parse_args()
 
 
+LIMIT = 16 * 1024 * 1024
+
+
+def checked_baseline(chapter: dict, head: str) -> Path:
+    name = chapter["file"]
+    path = generated_chapter_path(chapter)
+    receipt = GENERATED_DIR / RECEIPT
+    if not file_identity(receipt, LIMIT) or not (identity := file_identity(path, LIMIT)):
+        raise ValueError("missing generated baseline or receipt. Run scripts/build_reader_edition.py")
+    saved = load_json(receipt)
+    inputs = source_snapshot("reader_release")
+    matches = [row for row in saved["files"] if row["path"] == name]
+    if (saved["schema_version"] != VERSION or saved["family"] != "reader_edition"
+            or saved["input_sha256"] != inputs or len(matches) != 1
+            or matches[0]["sha256"] != identity[-1] or matches[0]["size"] != path.stat().st_size):
+        raise ValueError("stale or edited Reader baseline, preserve it and inspect the source changes")
+    if historical_files(head, [name], root=ROOT)[name] != (ROOT / name).read_bytes():
+        raise ValueError("the live chapter differs from its Git reference")
+    return path
+
+
+def initialize(chapter_id: str, *, write: bool, force: bool) -> None:
+    if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", chapter_id):
+        raise ValueError("invalid chapter ID")
+    with canonical_access(ROOT, write=write):
+        stage = check_stages(ROOT, "curated-starter", "reader-review")
+        manifest_id = file_identity(MANIFEST, LIMIT)
+        manifest = load_json(MANIFEST)
+        if (manifest.get("edition_scope") != "active_reader_draft"
+                or manifest.get("historical_spine_snapshot") is not None
+                or manifest.get("status") not in ("not_graduated", "drafting")):
+            raise ValueError("preserve the recorded Reader edition. Initialization requires an active draft")
+        structure_id = file_identity(STRUCTURE, LIMIT)
+        chapters = flatten_chapters(load_json(STRUCTURE))
+        chapter = chapters.get(chapter_id)
+        if not chapter or chapter.get("file") != f"chapters/{chapter_id}.qmd":
+            raise ValueError(f"unknown chapter or noncanonical source path: {chapter_id}")
+        head = git_head()
+        baseline = checked_baseline(chapter, head)
+        target = curated_chapter_path(chapter)
+        prior = file_identity(target, LIMIT)
+        entry = build_record(chapter, baseline, target, head, manifest)
+        text = starter_text(chapter, baseline, head)
+        records = manifest["chapter_records"]
+        if not isinstance(records, list):
+            raise ValueError("expected a list of chapter records")
+        previous = [row for row in records if row["chapter_id"] == chapter_id or row["file"] == relative(target)]
+        if (previous and previous != [entry]) or (prior and target.read_bytes() != text.encode()):
+            raise ValueError("preserve the existing Reader review or authored chapter")
+        if (previous or prior) and not force:
+            raise ValueError("starter already exists. Use --force only for an exact retry")
+        if not previous:
+            records.append(entry)
+        manifest["status"] = "drafting"
+        errors = []
+        contract_path = MANIFEST.with_name("curation_contract.json")
+        if manifest["curation_contract"].get("path") != relative(contract_path):
+            raise ValueError("unexpected Reader curation contract")
+        contract_id = file_identity(contract_path, LIMIT)
+        contract = validate_curation_contract(manifest, errors)
+        if not contract or not contract_id:
+            raise ValueError("missing Reader curation contract")
+        slots = {row["slot_id"] for row in manifest["reader_handoff_contract"]["corben_voice_pass_slots"]}
+        validate_chapter_records(manifest, chapters, contract, slots, errors,
+                                 proposed={relative(target): text})
+        if errors:
+            raise ValueError("\n".join(errors[:8]))
+        if not write:
+            print(json.dumps(entry, indent=2, ensure_ascii=False))
+            print("Dry run only. Both files are unchanged.")
+            return
+
+        outputs = {target: text, MANIFEST: json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"}
+
+        def verify():
+            if (git_head() != head or file_identity(STRUCTURE, LIMIT) != structure_id
+                    or file_identity(contract_path, LIMIT) != contract_id
+                    or starter_text(chapter, checked_baseline(chapter, head), head) != text):
+                raise ValueError("Reader inputs changed before installation")
+            return outputs
+
+        install_file_set(ROOT, stage, MANIFEST, outputs, verify,
+                         expected={target: prior, MANIFEST: manifest_id})
+        print(f"Verified draft starter and record for {chapter_id}. Reconciliation remains pending.")
+
+
 def main() -> None:
     args = parse_args()
-    structure = load_json(STRUCTURE)
-    manifest = load_json(MANIFEST)
-    if not isinstance(structure, dict) or not isinstance(manifest, dict):
-        print("book_structure.json and curated reader manifest must both contain objects.", file=sys.stderr)
-        sys.exit(1)
-
-    chapters = flatten_chapters(structure)
-    chapter = chapters.get(args.chapter_id)
-    if chapter is None:
-        print(f"Unknown chapter_id: {args.chapter_id}", file=sys.stderr)
-        sys.exit(1)
-
-    generated_path = generated_chapter_path(chapter)
-    if not generated_path.exists():
-        print(
-            f"Generated reader baseline not found: {relative(generated_path)}\n"
-            "Run `python3 scripts/build_reader_edition.py` before initializing curated source.",
-            file=sys.stderr,
-        )
-        sys.exit(1)
-
-    curated_path = curated_chapter_path(chapter)
-    head = git_head()
-    record = build_record(chapter, generated_path, curated_path, head, manifest)
-    records = manifest.get("chapter_records")
-    if not isinstance(records, list):
-        print("manifest chapter_records must be a list.", file=sys.stderr)
-        sys.exit(1)
-
-    existing_index = next(
-        (index for index, item in enumerate(records) if isinstance(item, dict) and item.get("chapter_id") == args.chapter_id),
-        None,
-    )
-    if existing_index is not None and not args.force:
-        print(
-            f"Curated chapter record already exists for {args.chapter_id}; use --force to replace it.",
-            file=sys.stderr,
-        )
-        sys.exit(1)
-    if curated_path.exists() and not args.force:
-        print(f"Curated chapter file already exists: {relative(curated_path)}; use --force to overwrite.", file=sys.stderr)
-        sys.exit(1)
-
-    if not args.write:
-        print(json.dumps(record, indent=2, ensure_ascii=False))
-        print("\nDry run only. Re-run with --write after review approves curated-reader drafting.")
-        return
-
-    CURATED_DIR.mkdir(parents=True, exist_ok=True)
-    curated_path.write_text(starter_text(chapter, generated_path, head), encoding="utf-8")
-    if existing_index is None:
-        records.append(record)
-    else:
-        records[existing_index] = record
-    if manifest.get("status") == "not_graduated":
-        manifest["status"] = "drafting"
-    write_json(MANIFEST, manifest)
-
-    print(f"Initialized curated reader chapter: {relative(curated_path)}")
-    print(f"Updated manifest record for {args.chapter_id}.")
-    print("Run `python3 scripts/validate_reader_manuscript_manifest.py` before committing.")
+    try:
+        initialize(args.chapter_id, write=args.write, force=args.force)
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        raise SystemExit(f"Reader chapter initialization refused: {error}") from error
 
 
 if __name__ == "__main__":

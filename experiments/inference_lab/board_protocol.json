@@ -1,0 +1,23 @@
+{
+  "version": "teaching-1",
+  "date": "2026-12-19",
+  "scope": "Prospective local teaching comparison. No population inference or evidence transition. Not an original research campaign.",
+  "design": "Sequential single-user queries against a fixed departure board. Each board has 32 unique service numbers, four occurrences of each gate A-H, and eight distinct lookups selected without replacement. New numbers on every board. Development and evaluation have disjoint services. No protected data.",
+  "prediction": "The repeated prompt pass dominates the decode cost for a short lookup. Carrying an exact shared prefix within one session should reduce second-through-eighth prompt time. Count the first request and all maintenance time in the comparison.",
+  "arms": "Fresh rebuilds all state per request. Reuse retains only the exact common token prefix from the previous request in this board, truncating the cache after decoding. Both run the same single-stream MLX loop. No intermediate answers or look-ahead across prompts. Discard state at each arm boundary.",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "weights_sha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+  "initial_board": 0,
+  "development": [1, 2],
+  "confirmation": [3, 4, 5, 6],
+  "repeats": 2,
+  "order": "First full control board on newly loaded process for a descriptive profile. In each paired phase alternate initial arm by board parity and reverse order on repeat. Same queries in the same order. All state starts empty in each arm. Count both orders separately.",
+  "sampling": "Literal user message via the installed template with generation prompt. Greedy argmax over full vocabulary, one token at a time through the first end marker inclusive or four selections. Trim surrounding whitespace only. Require exact match and an end marker. No retries.",
+  "max_tokens": 4,
+  "deadline_ms": 10000,
+  "timing": "Single synchronous client using monotonic nanoseconds. Total includes rendering, tokenizer, cache handling, prompt, decoding, detokenization and scoring. First model selection includes materialization. Report a separate first process load and first request, no claim of a cold OS file cache. Report active MLX peak per arm plus process high-water. No energy meter. Mark late completions, with no early cancellation. Keep incomplete runs separate after an execution error.",
+  "selection": "Select reuse only if pooled development total is over 10% lower, every output ID sequence matches the fresh control and neither arm has late or truncated responses. Lock once before confirmation and run both arms there even after a failed screen. Show first and later requests, per-board totals, variation, token changes and score all offered cases. No hardware-independent speed claim.",
+  "control": "After warm-up run both orders with identical requests. Check every reused prefix ID and position against session identity. Refuse any mismatch, stale tail or non-finite score. Reject changed inputs in the independent audit.",
+  "storage": "One local model loaded from existing weights. No network, checkpoints or saved KV tensors. Record compact request rows and digests only."
+}

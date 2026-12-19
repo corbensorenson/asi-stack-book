@@ -2,11 +2,11 @@
 
 Chapter ID: `mathematical-and-search-substrates`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/mathematical-and-search-substrates.qmd) · [Check the review](../../evidence_quality/claim_reviews/mathematical-and-search-substrates.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -85,9 +85,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `mathematical-and-search-substrates.formal.substrates-search-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | A substrate record marked qualified without passing evidence fails the finite core-adoption predicate. |
 | `mathematical-and-search-substrates.formal.substrates-search-adoption-trace-bridge` | `formal_target` | `formal` | `semantically_reviewed` | A reachable formal substrate-adoption classifier derives four accepted non-promoting states and eight exact rejecting controls from concrete trace inputs; consumer permission is reserved to measured-positive routes, while failed controls, theorem spillover, missing fallback, support promotion, and incomplete boundaries reject. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

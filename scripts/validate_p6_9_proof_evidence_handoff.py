@@ -3,19 +3,20 @@ from __future__ import annotations
 
 import copy
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 from typing import Any, Callable
 
 import jsonschema
 
+from admission_guard import canonical_access
+from projection_files import manifest_bytes
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT = ROOT / "evidence_quality/p6_9_proof_evidence_handoff.json"
 SCHEMA = ROOT / "schemas/p6_9_proof_evidence_handoff.schema.json"
 REPORT = ROOT / "docs/p6_9_proof_evidence_handoff.md"
-BUILDER = ROOT / "scripts/build_p6_9_proof_evidence_handoff.py"
 CONTRACT = ROOT / "evidence_quality/chapter_substance_contract.json"
 RAW_AUDIT = ROOT / "evidence_quality/p6_9_raw_scaffold_ownership_audit.json"
 W3 = ROOT / "evidence_quality/p7_1a_w3_inheritance_guard.json"
@@ -23,15 +24,6 @@ W3 = ROOT / "evidence_quality/p7_1a_w3_inheritance_guard.json"
 
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
-
-
-def load_builder() -> Any:
-    spec = importlib.util.spec_from_file_location("p6_9_handoff_builder", BUILDER)
-    if spec is None or spec.loader is None:
-        raise RuntimeError("cannot import P6.9 handoff builder")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def errors(value: dict[str, Any]) -> list[str]:
@@ -112,13 +104,28 @@ def errors(value: dict[str, Any]) -> list[str]:
     return sorted(set(out))
 
 
-def main() -> None:
-    value = load(ARTIFACT)
+def validate_candidate(value: dict) -> None:
     jsonschema.Draft202012Validator(load(SCHEMA)).validate(value)
     failures = errors(value)
-    if load_builder().build() != value:
-        failures.append("tracked handoff does not match a fresh deterministic rebuild")
-    report = " ".join(REPORT.read_text(encoding="utf-8").split())
+    if failures:
+        raise ValueError("P6.9 handoff rejected: " + ", ".join(failures))
+
+
+def main() -> None:
+    import build_p6_9_proof_evidence_handoff as builder
+
+    with canonical_access(ROOT):
+        builder.checked_stage(ROOT)
+        value = json.loads(manifest_bytes(ARTIFACT) or b"null")
+        try:
+            validate_candidate(value)
+        except (ValueError, jsonschema.ValidationError) as error:
+            raise SystemExit(f"P6.9 proof/evidence handoff failed: {error}") from error
+        failures = []
+        for path, text in builder.outputs(builder.build()).items():
+            if manifest_bytes(path) != text.encode():
+                failures.append(f"{path.name} differs from the deterministic rebuild")
+        report = " ".join(REPORT.read_text(encoding="utf-8").split())
     for phrase in (
         "terminal complete",
         "hands off **184** reviewed concepts",

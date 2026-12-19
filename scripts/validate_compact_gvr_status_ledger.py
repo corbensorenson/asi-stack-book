@@ -268,28 +268,34 @@ def compact_status_row(metrics: dict[str, Any] | None = None) -> str:
     )
 
 
+def prepare_ledger(files, write):
+    metrics, errors = collect()
+    if errors or not metrics:
+        fail(errors)
+    report = build_report(metrics, errors)
+    if write:
+        files.write(LEDGER, report)
+    elif not LEDGER.exists():
+        fail([f"{rel(LEDGER)} is missing; run with --write."])
+    elif LEDGER.read_text(encoding="utf-8").rstrip() != report.rstrip():
+        fail([f"{rel(LEDGER)} is stale; run `python3 scripts/validate_compact_gvr_status_ledger.py --write`."])
+    return metrics
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true", help=f"rewrite {rel(LEDGER)}")
     args = parser.parse_args()
 
-    metrics, errors = collect()
-    if not metrics:
-        fail(errors)
-    report = build_report(metrics, errors)
+    from source_refresh import STATUS_GROUPS, refresh
+    try:
+        metrics = refresh(ROOT, STATUS_GROUPS, lambda files: prepare_ledger(files, args.write),
+                          write=args.write, destinations=(LEDGER,))
+    except (OSError, ValueError) as error:
+        fail([str(error)])
     if args.write:
-        LEDGER.write_text(report, encoding="utf-8")
-        if errors:
-            fail(errors)
-        print(f"Wrote {rel(LEDGER)}")
+        print(f"Refreshed {rel(LEDGER)}")
         return
-
-    if errors:
-        fail(errors)
-    if not LEDGER.exists():
-        fail([f"{rel(LEDGER)} is missing; run with --write."])
-    if LEDGER.read_text(encoding="utf-8").rstrip() != report.rstrip():
-        fail([f"{rel(LEDGER)} is stale; run `python3 scripts/validate_compact_gvr_status_ledger.py --write`."])
     print(
         "Compact GVR status ledger validation passed: "
         f"{metrics['case_count']} receipts, {metrics['rejected_count']} controls rejected."

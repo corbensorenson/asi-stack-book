@@ -5,8 +5,8 @@
 | Source ID | `ext_atsinfer_2026` |
 | Source title | Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | arXiv:2607.10183v2, https://arxiv.org/abs/2607.10183 |
-| Ingestion basis | Very recent public arXiv abstract and metadata inspected; full paper, code, and results require later review. |
+| Source version / URL | arXiv:2607.10183v2, https://arxiv.org/abs/2607.10183v2 |
+| Ingestion basis | July metadata and abstract review, followed by selected primary-paper passages on 2026-12-11. No local inference run. |
 
 ## Thesis
 
@@ -24,11 +24,21 @@ transfer and asynchronous CPU-GPU coordination on consumer devices.
 
 ## Evidence
 
-- The July 2026 preprint reports prefill and decode throughput gains on
-  representative consumer platforms.
-- Only its public abstract and metadata were reviewed here.
-- Its recency and preprint status require full-paper review, implementation
-  inspection, and independent reproduction before empirical use.
+[Table 1 and §5.1, p. 9](https://arxiv.org/pdf/2607.10183v2#page=9)
+distinguish a laptop with a 6 GB RTX 3060 from a desktop with
+a 24 GB RTX 4090. The sustained test varies output length.
+The discussion of Figure 12 attributes increasing time per token
+on the laptop to throttling. Model compatibility also limits which
+baselines enter each comparison.
+
+[Figure 13 and §5.3, p. 11](https://arxiv.org/pdf/2607.10183v2#page=11)
+compare dynamic and manually tuned static policies. At the stated
+60% external load, the reported reductions in the increase in time
+per token are 13% for CPU contention and 38% for GPU and interconnect
+contention. Keep the unloaded values for both policies. The paper
+does not turn these ratios into a guarantee of lower absolute time
+on a new user's machine. Check the code and repeat the comparison
+independently before relying on the preprint for deployment.
 
 ## Failure Modes
 

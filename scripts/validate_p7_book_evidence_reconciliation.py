@@ -7,13 +7,14 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
-import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 
 import jsonschema
+
+from run_validation_registry import declared_replays
+from validation_runtime import replay_python
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,7 +97,6 @@ LIVE_GOVERNANCE_CHECKS = (
     "scripts/validate_source_appendices.py",
     "scripts/validate_source_evidence_audit.py",
     "scripts/validate_implementation_horizons.py",
-    "scripts/validate_book.py",
 )
 
 
@@ -351,12 +351,20 @@ def expected_test_rows(chapters: list[dict[str, Any]]) -> Counter[str]:
     return Counter(rows)
 
 
-def expected_horizon_rows(chapters: list[dict[str, Any]]) -> Counter[str]:
+def horizon_plans(text: str) -> Counter[str]:
+    """Preserve duplicates and compare only the five fields owned by the manifest."""
+    plans = re.findall(r'(^<details id="plan-[^>]*>.*?)^</details>$', text, re.M | re.S)
+    return Counter(plan.partition("\n\n[Return to the exercise]")[0].rstrip() for plan in plans)
+
+
+def expected_horizon_plans(chapters: list[dict[str, Any]]) -> Counter[str]:
+    """Check the current five manifest fields independently of the scaffold renderer."""
     return Counter(
-        f"| `{chapter['id']}` | {qmd_escape(chapter.get('title'))} | "
-        f"{qmd_escape(chapter.get('minimal_implementation'))} | "
-        f"{qmd_escape(chapter.get('beyond_state_of_art'))} | "
-        f"`{qmd_escape(chapter.get('evidence_level'))}` |"
+        f'<details id="plan-{chapter["id"]}" class="asi-implementation-plan">\n'
+        f"<summary>Compare plans for {qmd_escape(chapter.get('title'))}</summary>\n\n"
+        f"**Minimum build**\n\n{qmd_escape(chapter.get('minimal_implementation'))}\n\n"
+        f"**Long-term research target**\n\n{qmd_escape(chapter.get('beyond_state_of_art'))}\n\n"
+        f"Chapter `{chapter['id']}` · Current support `{qmd_escape(chapter.get('evidence_level'))}`"
         for chapter in chapters
     )
 
@@ -623,9 +631,8 @@ def current_errors(data: dict[str, Any]) -> list[str]:
     if actual_test_rows != expected_test_rows(chapters):
         out.append("current Appendix E chapter test rows disagree with the manifest")
 
-    actual_horizon_rows = Counter(line for line in appendix["K"].splitlines() if line.startswith("| `"))
     if (
-        actual_horizon_rows != expected_horizon_rows(chapters)
+        horizon_plans(appendix["K"]) != expected_horizon_plans(chapters)
         or f"Current generated coverage: {live_chapter_count} chapter implementation horizons." not in appendix["K"]
     ):
         out.append("current Appendix K implementation horizons disagree with the manifest")
@@ -666,12 +673,20 @@ def current_errors(data: dict[str, Any]) -> list[str]:
     return out
 
 
-def run_check(command: list[str]) -> str | None:
-    result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if result.returncode:
-        detail = (result.stdout + result.stderr).strip()
-        return f"{' '.join(command)} failed: {detail}"
-    return None
+def governance_failures() -> list[str]:
+    expected = ["python3 " + script for script in LIVE_GOVERNANCE_CHECKS]
+    plan = declared_replays(__file__, expected)
+    commands = [(cmd.removeprefix("python3 "), [], seconds) for cmd, seconds in plan]
+    # The base gate and the Reader builder are outside the no-argument registry.
+    commands.extend([("scripts/validate_book.py", [], 120),
+                     ("scripts/build_reader_edition.py", ["--check"], 180)])
+    failures = []
+    for script, args, seconds in commands:
+        result = replay_python(ROOT, script, args, timeout=seconds, record_rejection=True)
+        if result.returncode:
+            detail = (result.stdout + result.stderr).strip()
+            failures.append(f"{script} failed: {detail}")
+    return failures
 
 
 def run_mutation(
@@ -680,11 +695,10 @@ def run_mutation(
     label: str,
     mutation: Callable[[dict[str, Any]], None],
     failures: list[str],
-    baseline_errors: set[str],
 ) -> None:
     candidate = copy.deepcopy(base)
     mutation(candidate)
-    if not set(errors(candidate)) - baseline_errors:
+    if not errors(candidate):
         failures.append(f"negative mutation accepted: {label}")
 
 
@@ -719,13 +733,10 @@ def main() -> None:
         if not path.is_file() or sha(path) != digest:
             failures.append(f"immutable P7 dependency drifted: {relative}")
 
-    for script in LIVE_GOVERNANCE_CHECKS:
-        failure = run_check([sys.executable, script])
-        if failure:
-            failures.append(f"live governance check: {failure}")
-    reader_failure = run_check([sys.executable, "scripts/build_reader_edition.py", "--check"])
-    if reader_failure:
-        failures.append(f"reader projection check: {reader_failure}")
+    failures.extend(governance_failures())
+
+    if failures:
+        raise SystemExit("P7 book reconciliation failed:\n - " + "\n - ".join(failures))
 
     historical_mutations: list[tuple[str, Callable[[dict[str, Any]], None]]] = [
         ("drop activation chapter", lambda value: value["result"]["chapter_records"].pop()),
@@ -744,7 +755,6 @@ def main() -> None:
         ("rewrite terminal disposition", lambda value: value["terminal"]["dispositions"][0].__setitem__("terminal_disposition", "retained_after_full_attempt")),
         ("rewrite lineage lock", lambda value: value["lineage"]["activation"].__setitem__("source_count", AMENDMENT_SOURCE_COUNT)),
     ]
-    historical_baseline_errors = set(historical_errors(historical_bundle))
     for label, mutation in historical_mutations:
         run_mutation(
             historical_bundle,
@@ -752,7 +762,6 @@ def main() -> None:
             label,
             mutation,
             failures,
-            historical_baseline_errors,
         )
 
     amendment_mutations: list[tuple[str, Callable[[dict[str, Any]], None]]] = [
@@ -761,7 +770,6 @@ def main() -> None:
         ("invent amendment appendix", lambda value: value["result"]["appendix_digests"].__setitem__("README.md", "0" * 64)),
     ]
     amendment_error_fn = lambda value: amendment_errors(value, activation_result)
-    amendment_baseline_errors = set(amendment_error_fn(amendment_bundle))
     for label, mutation in amendment_mutations:
         run_mutation(
             amendment_bundle,
@@ -769,7 +777,6 @@ def main() -> None:
             label,
             mutation,
             failures,
-            amendment_baseline_errors,
         )
 
     historical_chapter_id = next(iter(current["historical_chapter_ids"]))
@@ -786,12 +793,13 @@ def main() -> None:
         ("erase Appendix C coverage", lambda value: value["appendix_texts"].__setitem__("C", value["appendix_texts"]["C"].replace("Current generated coverage:", "Erased coverage:", 1))),
         ("erase Appendix E test row", lambda value: value["appendix_texts"].__setitem__("E", value["appendix_texts"]["E"].replace(next(line for line in value["appendix_texts"]["E"].splitlines() if line.startswith("| `")), "", 1))),
         ("erase Appendix H source row", lambda value: value["appendix_texts"].__setitem__("H", value["appendix_texts"]["H"].replace(next(line for line in value["appendix_texts"]["H"].splitlines() if line.startswith("| `")), "", 1))),
-        ("erase Appendix K horizon row", lambda value: value["appendix_texts"].__setitem__("K", value["appendix_texts"]["K"].replace(next(line for line in value["appendix_texts"]["K"].splitlines() if line.startswith("| `")), "", 1))),
+        ("erase Appendix K minimum", lambda value: value["appendix_texts"].__setitem__(
+            "K", re.sub(r"(\*\*Minimum build\*\*\n\n).+", r"\1", value["appendix_texts"]["K"], count=1)
+        )),
         ("invent current core movement", lambda value: value["current_status"]["activation_truth"].__setitem__("chapter_core_promotion_count", 1)),
         ("promote current evidence vector", lambda value: value["vectors"]["vectors"][0].__setitem__("summary_support_state", "prototype-backed")),
         ("drift current chapter authority count", lambda value: value["current_status"]["activation_truth"].__setitem__("live_working_chapter_count", 1)),
     ]
-    current_baseline_errors = set(current_errors(current))
     for label, mutation in current_mutations:
         run_mutation(
             current,
@@ -799,7 +807,6 @@ def main() -> None:
             label,
             mutation,
             failures,
-            current_baseline_errors,
         )
 
     if failures:

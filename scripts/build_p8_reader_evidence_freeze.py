@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the P8 evidence-reconciled reader freeze and terminal format records."""
+"""Verify the retained P8 freeze or recover an absent copy of that exact edition."""
 
 from __future__ import annotations
 
@@ -11,9 +11,13 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from admission_guard import ordinary
+from book_rehearsal import budget, workspace
+from build_tested_site_bundle import install_directory_noreplace, sync_directory, sync_stage
+from validate_p8_reader_evidence_freeze import EDITION, TERMINAL, TERMINAL_SHA256, verify
+
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "editions/reader_manuscript/v2_2"
 SOURCE = ROOT / "build/p8_reader_evidence_freeze"
 SITE = SOURCE / "format_artifacts/html/_reader_site"
 EPUB = ROOT / "build/p8_reader_epub_retry/format_artifacts/epub/_reader_site/The-ASI-Stack.epub"
@@ -58,10 +62,8 @@ def tree_digest(records: list[dict[str, object]]) -> str:
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
-def copy_source() -> list[dict[str, object]]:
-    dest = OUT / "source"
-    if dest.exists():
-        shutil.rmtree(dest)
+def copy_source(dest: Path) -> list[dict[str, object]]:
+    dest.mkdir()
     excluded_roots = {".quarto", "_reader_site", "format_artifacts"}
     for path in sorted(p for p in SOURCE.rglob("*") if p.is_file()):
         rel = path.relative_to(SOURCE)
@@ -81,7 +83,8 @@ def deterministic_zip(source: Path, destination: Path) -> None:
             info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            zf.writestr(info, path.read_bytes())
+            with path.open("rb") as source_file, zf.open(info, "w") as target:
+                shutil.copyfileobj(source_file, target, length=1024 * 1024)
 
 
 def inspect_epub(path: Path) -> dict[str, object]:
@@ -116,31 +119,25 @@ def artifact_record(path: Path, rel: str) -> dict[str, object]:
     return {"path": rel, "bytes": path.stat().st_size, "sha256": sha256(path)}
 
 
-def main() -> None:
-    required = [SOURCE, SITE, EPUB, DOCX, PDF, *REPORTS.values()]
-    missing = [str(p.relative_to(ROOT)) for p in required if not p.exists()]
-    if missing:
-        raise SystemExit("Missing P8 input(s): " + ", ".join(missing))
+def assemble(stage: Path) -> None:
+    output = stage / EDITION
+    (output / "artifacts").mkdir(parents=True)
+    (output / "evidence").mkdir(parents=True)
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    (OUT / "artifacts").mkdir(parents=True)
-    (OUT / "evidence").mkdir(parents=True)
-
-    source_records = copy_source()
-    html_zip = OUT / "artifacts/asi-stack-reader-v2.2-html.zip"
+    source_records = copy_source(output / "source")
+    html_zip = output / "artifacts/asi-stack-reader-v2.2-html.zip"
     deterministic_zip(SITE, html_zip)
     targets = {
-        "epub": OUT / "artifacts/asi-stack-reader-v2.2.epub",
-        "docx": OUT / "artifacts/asi-stack-reader-v2.2.docx",
-        "pdf": OUT / "artifacts/asi-stack-reader-v2.2.pdf",
+        "epub": output / "artifacts/asi-stack-reader-v2.2.epub",
+        "docx": output / "artifacts/asi-stack-reader-v2.2.docx",
+        "pdf": output / "artifacts/asi-stack-reader-v2.2.pdf",
     }
     for src, dst in [(EPUB, targets["epub"]), (DOCX, targets["docx"]), (PDF, targets["pdf"])]:
         shutil.copy2(src, dst)
 
     copied_reports = {}
     for name, src in REPORTS.items():
-        dst = OUT / "evidence" / f"{name}.json"
+        dst = output / "evidence" / f"{name}.json"
         shutil.copy2(src, dst)
         copied_reports[name] = dst
 
@@ -237,7 +234,7 @@ def main() -> None:
         },
         "support_state_effect": "none",
     }
-    write_json(OUT / "format_review_matrix.json", format_matrix)
+    write_json(output / "format_review_matrix.json", format_matrix)
 
     release = {
         "schema_version": "asi_stack.p8_release_disposition.v1",
@@ -267,7 +264,7 @@ def main() -> None:
             "No chapter-core support state is promoted by this reader work.",
         ],
     }
-    write_json(OUT / "release_disposition.json", release)
+    write_json(output / "release_disposition.json", release)
 
     evidence = {
         "schema_version": "asi_stack.p8_reader_evidence_freeze.v1",
@@ -288,7 +285,7 @@ def main() -> None:
         },
         "artifacts": artifact_records,
         "evidence_reports": {
-            name: {"path": dst.relative_to(ROOT).as_posix(), "sha256": sha256(dst)}
+            name: {"path": dst.relative_to(stage).as_posix(), "sha256": sha256(dst)}
             for name, dst in copied_reports.items()
         },
         "format_review_matrix": "editions/reader_manuscript/v2_2/format_review_matrix.json",
@@ -296,7 +293,7 @@ def main() -> None:
         "canonical_claim_authority": "live book source and claim/evidence ledgers, not this reader derivative",
         "support_state_effect": "none",
     }
-    write_json(OUT / "evidence_freeze.json", evidence)
+    write_json(output / "evidence_freeze.json", evidence)
 
     manifest = {
         "schema_version": "asi_stack.curated_reader_manifest.v2_2",
@@ -311,7 +308,7 @@ def main() -> None:
         "publication_authority": "none",
         "support_state_effect": "none",
     }
-    write_json(OUT / "manifest.json", manifest)
+    write_json(output / "manifest.json", manifest)
     terminal_record = {
         "schema_version": "asi_stack.p8_terminal_release_record.v1",
         "record_type": "reader_evidence_freeze_no_public_release",
@@ -322,19 +319,19 @@ def main() -> None:
         "decision": release["decision"],
         "manifest": {
             "path": "editions/reader_manuscript/v2_2/manifest.json",
-            "sha256": sha256(OUT / "manifest.json"),
+            "sha256": sha256(output / "manifest.json"),
         },
         "evidence_freeze": {
             "path": "editions/reader_manuscript/v2_2/evidence_freeze.json",
-            "sha256": sha256(OUT / "evidence_freeze.json"),
+            "sha256": sha256(output / "evidence_freeze.json"),
         },
         "format_review_matrix": {
             "path": "editions/reader_manuscript/v2_2/format_review_matrix.json",
-            "sha256": sha256(OUT / "format_review_matrix.json"),
+            "sha256": sha256(output / "format_review_matrix.json"),
         },
         "release_disposition": {
             "path": "editions/reader_manuscript/v2_2/release_disposition.json",
-            "sha256": sha256(OUT / "release_disposition.json"),
+            "sha256": sha256(output / "release_disposition.json"),
         },
         "chapter_count": 55,
         "html_page_count": 60,
@@ -345,15 +342,69 @@ def main() -> None:
         "support_state_effect": "none",
         "non_claims": release["non_claims"],
     }
-    write_json(ROOT / "release_records/2026-07-16-post-v2-3-p8-evidence-freeze-ready-not-published.json", terminal_record)
-    print(json.dumps({
-        "edition": str(OUT.relative_to(ROOT)),
-        "source_files": len(source_records),
-        "chapters": reader_manifest["chapters"],
-        "html_pages": evidence["html_site"]["html_page_count"],
-        "artifacts": {k: v["sha256"] for k, v in artifact_records.items()},
-        "decision": release["decision"],
-    }, indent=2))
+    write_json(stage / TERMINAL, terminal_record)
+
+
+def check_inputs() -> None:
+    required = [SOURCE, SITE, EPUB, DOCX, PDF, *REPORTS.values()]
+    for path in required:
+        ordinary(path)
+        if not (path.is_dir() if path in (SOURCE, SITE) else path.is_file()):
+            raise ValueError(f"missing P8 input: {path}")
+    total = 0
+    for path in [*SOURCE.rglob("*"), EPUB, DOCX, PDF, *REPORTS.values()]:
+        if path.is_symlink() or not (path.is_dir() or path.is_file()):
+            raise ValueError(f"unexpected P8 input: {path}")
+        if path.is_file():
+            total += path.stat().st_size
+            if total > 256 * 1024 * 1024:
+                raise ValueError("P8 recovery inputs exceed 256 MiB")
+
+
+def require_verified(root: Path) -> None:
+    errors = verify(root)
+    if errors:
+        raise ValueError("P8 verification failed: " + "; ".join(errors[:5]))
+
+
+def recover(root: Path) -> bool:
+    """The July record is immutable. A later edition needs its own identity."""
+    output = root / EDITION
+    terminal = root / TERMINAL
+    ordinary(output)
+    ordinary(terminal)
+    if not terminal.is_file() or sha256(terminal) != TERMINAL_SHA256:
+        raise ValueError("restore the exact July P8 terminal record before recovery")
+    if output.exists():
+        require_verified(root)
+        return False
+    check_inputs()
+    with workspace(root) as stage:
+        (stage / "p8-recovery.incomplete").write_text(str(output), encoding="utf-8")
+        assemble(stage)
+        if budget(stage) > 128 * 1024 * 1024:
+            raise ValueError("P8 recovery payload exceeds 128 MiB")
+        candidate = stage / EDITION
+        sync_stage(candidate)
+        require_verified(stage)
+        if not (candidate / "artifacts/asi-stack-reader-v2.2-html.zip").is_file():
+            raise ValueError("P8 reconstruction did not produce the recorded HTML archive")
+        ordinary(terminal)
+        ordinary(output)
+        if sha256(terminal) != TERMINAL_SHA256:
+            raise ValueError("P8 terminal record changed before installation")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        install_directory_noreplace(candidate, output)
+        sync_directory(output.parent)
+    return True
+
+
+def main() -> None:
+    try:
+        restored = recover(ROOT)
+    except (ValueError, OSError, zipfile.BadZipFile) as error:
+        raise SystemExit(f"P8 freeze preserved. {error}") from error
+    print("Recovered the exact P8 edition." if restored else "Verified the existing P8 edition. No files replaced.")
 
 
 if __name__ == "__main__":

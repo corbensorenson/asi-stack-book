@@ -6,15 +6,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import subprocess
 import sys
-import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+from review_capture import capture, format_review, review_workspace
+
 
 ROOT = Path(__file__).resolve().parents[1]
+PDF = ROOT / "build/curated_reader_edition/format_artifacts/pdf/_reader_site/The-ASI-Stack.pdf"
 MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "curated_format_probe_manifest.json"
 REQUIRED_MARKERS = (
     "The ASI Stack",
@@ -30,13 +31,6 @@ def rel(path: Path) -> str:
     return str(path.relative_to(ROOT))
 
 
-def run(command: list[str]) -> None:
-    completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if completed.returncode:
-        sys.stderr.write(completed.stderr)
-        raise SystemExit(f"Command failed: {' '.join(command)}")
-
-
 def load_manifest() -> dict[str, Any]:
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
@@ -50,7 +44,7 @@ def sha256_file(path: Path) -> str:
 
 
 def bbox_metrics(path: Path, html_path: Path) -> dict[str, Any]:
-    run(["pdftotext", "-bbox", str(path), str(html_path)])
+    capture(ROOT, ["pdftotext", "-bbox", str(path), str(html_path)], work=html_path.parent, timeout=90)
     root = ET.parse(html_path).getroot()
     pages_checked = 0
     textless_pages = 0
@@ -91,7 +85,7 @@ def bbox_metrics(path: Path, html_path: Path) -> dict[str, Any]:
 
 
 def layout_metrics(path: Path, text_path: Path) -> dict[str, Any]:
-    run(["pdftotext", "-layout", str(path), str(text_path)])
+    capture(ROOT, ["pdftotext", "-layout", str(path), str(text_path)], work=text_path.parent, timeout=90)
     text = text_path.read_text(encoding="utf-8", errors="replace")
     long_lines = sum(1 for line in text.splitlines() if len(line) > LONG_LINE_LIMIT)
     present = [marker for marker in REQUIRED_MARKERS if marker in text]
@@ -108,11 +102,7 @@ def fail(errors: list[str]) -> None:
     sys.exit(1)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write-manifest", action="store_true", help="write observed PDF layout audit into the curated format probe manifest")
-    args = parser.parse_args()
-
+def observe() -> dict[str, Any]:
     manifest = load_manifest()
     audit = manifest.get("pdf_layout_audit", {})
     if not isinstance(audit, dict):
@@ -121,12 +111,13 @@ def main() -> None:
     source_artifact = audit.get("source_artifact")
     if not isinstance(source_artifact, str):
         fail(["pdf_layout_audit.source_artifact must be a string."])
-    pdf_path = ROOT / source_artifact
+    if source_artifact != rel(PDF):
+        fail(["Unexpected PDF source location."])
+    pdf_path = PDF
     if not pdf_path.exists():
         fail([f"Missing PDF artifact: {source_artifact}"])
 
-    with tempfile.TemporaryDirectory(prefix="asi-curated-pdf-audit-") as tmp:
-        tmpdir = Path(tmp)
+    with review_workspace(ROOT) as tmpdir:
         observed = {
             "status": "passed_full_text_bbox_probe",
             "source_artifact": source_artifact,
@@ -139,20 +130,16 @@ def main() -> None:
             "sampling, but it is not manual PDF page-by-page review and does not approve the PDF artifact for release."
         )
 
-    errors: list[str] = []
-    if args.write_manifest:
-        manifest["pdf_layout_audit"] = observed
-        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        audit = observed
+    return observed
 
-    for key, value in observed.items():
-        if audit.get(key) != value:
-            errors.append(f"pdf_layout_audit.{key} expected {value!r}, found {audit.get(key)!r}.")
-    boundary = audit.get("review_boundary", "")
-    if "not manual PDF page-by-page review" not in boundary or "does not approve the PDF artifact" not in boundary:
-        errors.append("pdf_layout_audit.review_boundary must preserve manual-review and release-approval boundaries.")
-    if errors:
-        fail(errors)
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-manifest", action="store_true", help="write observed PDF layout audit into the curated format probe manifest")
+    args = parser.parse_args()
+
+    observed = format_review(ROOT, MANIFEST, PDF, "pdf_layout_audit",
+                             write=args.write_manifest, observe=observe)
 
     print(
         "Curated reader PDF layout audit passed: "
@@ -163,4 +150,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        raise SystemExit(str(error)) from error

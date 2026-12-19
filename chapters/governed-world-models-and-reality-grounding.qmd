@@ -4,7 +4,7 @@ chapter_id: "governed-world-models-and-reality-grounding"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.4 integrated reader chapter"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "platonic_world_model"
   - "deterministic_capability_compilation"
@@ -35,6 +35,21 @@ open_evidence_gaps:
   - "The prior P4/M8 finite synthetic campaign remains adjacent bounded evidence and does not establish the chapter core; no support-state promotion is implied."
 ---
 
+**Which prediction did the outcome test?** An alarm forecasts high risk
+over the next hour under ordinary observation. Record the forecast time,
+the observations available then and the care assumed. If the input was
+already stale, repair the observation path. If the alarm changed care,
+a quiet hour answers a different question. [Follow the alarm into the next training set](reflexive-model-world-systems.qmd).
+First practise finding a contradiction in a setting where a second
+observer can independently check what was in the way.
+
+A forecast gives the warehouse robot five clear seconds. A new
+reading puts a pallet in its way. Stop within the controller's
+qualified limits and keep both records. The stop can be justified
+even if a later inspection finds a faulty reading.
+[Reconstruct the order of events](#worked-reconciliation-the-imagined-aisle-is-clear-the-sensor-sees-a-pallet)
+before deciding what to repair.
+
 ## Chapter status
 
 | Field | Value |
@@ -64,20 +79,22 @@ real-world grounding, safe deployment, or support-state movement.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** In a hypothetical warehouse, a forecast says the aisle is
-clear while a current qualified sensor reports an obstacle. A competent ordinary
-controller can stop and retain the disagreement. The proposed layer must earn
-its extra burden when longer predictions, competing models, or replacement make
-that comparison harder; it cannot certify sensor truth or grant motion
-permission.
+**Concrete lens.** Imagine that the pallet was moved into the aisle
+between the forecast and the next observation. An accurate picture
+of the empty aisle at the start would still be a poor reason to proceed.
 
-An intelligent system can rehearse many futures and still misunderstand the situation it inhabits. The danger begins when an internal trajectory is treated as an observation, when a planner exploits a prediction error, or when an updated model gains permission to drive actions.
+Compare the time of each observation with the interval the forecast
+actually covers. If the model predicted a clear aisle throughout that
+interval, independent evidence of the pallet during it would contradict
+the prediction. If a sensor replayed an old frame, the immediate task
+would be to restore a trustworthy view of the aisle. Keep the original
+prediction available for later assessment in either case.
 
-Governed prediction keeps several things apart: what sensors reported, what the system believes, what a model predicts, which branch a planner explores, what uncertainty surrounds that branch, what action was actually authorized, and what later observation revealed. Their disagreement is evidence to preserve, not noise to smooth away.
-
-Repeated observation turns imagination into a receding-horizon control aid rather than an oracle. Unfamiliar rollouts face tighter support tests, rare hazards persist, disagreement triggers re-estimation or fallback, and an attractive low-support future cannot authorize its own pursuit.
-
-The architectural promise is conditional. Predictive models earn operational influence only when matched baselines, interventions, calibration, recovery behavior, independent outcome checks, and resource costs show a favorable frontier. Until such evidence exists, branch records and gates make uncertainty inspectable while leaving the performance and safety hypothesis unresolved.
+Because an ordinary controller can already stop and record the disagreement,
+compare its recovery with the recovery proposed by the model. Give both routes
+the same observations and measure how often they find a usable alternative,
+how often they need help and how long the delay lasts. A faster detour
+still needs independent clearance and permission before the robot moves.
 :::
 
 ## Problem
@@ -264,7 +281,7 @@ establishes the joined governance mechanism or its empirical advantage.
 
 | Source | Mapped support | Limit at this boundary |
 |---|---|---|
-| `platonic_world_model` | plural qualified transition models, explicit world branches, grounding contracts, and protected actuality | conceptual architecture; no unique, causally correct, or safely deployed world model follows |
+| `platonic_world_model` | [Sorenson’s branch proposal](../papers/platonic_world_model.html#world-branches) keeps predictions distinct from observations. | The distinction gives no assurance that a prediction is correct. |
 | `deterministic_capability_compilation` | versioned contracts, dual-view prediction/measurement disagreement, authority ceilings, and recovery | predictive accuracy and learned-representation quality remain unestablished |
 | `qcsa_whitepaper` | stable object identity, provisional world instances, typed uncertainty, evidence-bearing certificates, and route/authority separation | the whitepaper is architectural, and its later synthetic program is not a world-model evaluation |
 | `simulation_scaling` | explicit scope, clockspeed, fidelity, resource, and bottleneck contracts for simulation | a theoretical scaling framework cannot establish calibrated long-horizon prediction |
@@ -275,6 +292,65 @@ establishes the joined governance mechanism or its empirical advantage.
 | `ext_v_jepa_2_2025` | source-reported action-free video pretraining, action-conditioned latent prediction, and model-predictive control | reported robot settings do not establish general causal modeling, long-horizon reliability, or safe transfer |
 
 ## Mechanism
+
+### Does review actually help? {#who-received-review}
+
+A supervisor sends hard citations to review. Reviewed replies succeed
+less often. Should the supervisor stop? Draw the assignment rule before
+subtracting two dashboard percentages.
+
+```text
+difficulty ──► review ──► supported release on time
+    └───────────────────► supported release on time
+```
+
+Here difficulty is recorded **before** assignment. Assume these are
+well-defined review policies, no interference between tickets, no other
+common causes after conditioning on difficulty and both choices possible
+in each stratum. A shared queue could violate the second assumption.
+
+| Difficulty | With review | Automatic |
+|---|---:|---:|
+| Easy | 9 of 10 | 72 of 90 |
+| Hard | 36 of 90 | 3 of 10 |
+
+Crude success is $45/100$ versus $75/100$. Within each stratum review
+is ten points ahead. For a target split evenly between strata, average
+each action’s two rates with the **same** weights. Review gives
+$(0.9+0.4)/2=0.65$ and automatic release $(0.8+0.3)/2=0.55$.
+Under the stated assumptions the standardized difference is +0.10.
+If expertise affects both assignment and outcomes within strata, the
+table cannot identify the intervention effect.
+
+**Reconstruct the logged policy.** Under the observed mix, an easy
+reviewed ticket stands for $1/0.1=10$ tickets and a hard one for
+$1/0.9$. Estimate success under universal review as
+$(9/0.1+36/0.9)/200=0.65$. The ten easy reviews carry half the total
+weight. Check their provenance before trusting the estimate.
+
+**Exercise.** Remove every easy review. Predict what breaks first.
+
+<details><summary>Find the empty cell</summary>
+
+An easy ticket has zero observed chance of review. Neither weighting
+nor standardization supplies its missing outcome. At the original
+50–50 target, the unknown success rate from zero to one puts universal
+review between 0.20 and 0.70, even holding the hard rate fixed. Report
+the hard-only contrast or obtain new authorized comparisons. A clipped
+weight cannot create the missing observations.
+
+</details>
+
+**Research question.** Would randomizing review capacity by shift
+identify a different effect from randomizing individual tickets?
+[Pearl](https://proceedings.mlr.press/r0/pearl95a.html) gives a calculus for
+reasoning about interventions given a causal structure. It cannot tell
+you that this sketch includes every cause. [Trace the resulting labels](reflexive-model-world-systems.qmd#the-eight-channel-audit)
+and [inspect the action probabilities](policy-optimization-and-learning-from-feedback.qmd#logged-review).
+
+[Download the Python lab](../experiments/decision_lab/investigations.py) and run
+`python3 investigations.py 6` with Python 3.10 or later. These inputs
+are invented. [Check your answers](../experiments/decision_lab/check.py) offline.
 
 The governed service begins from an admitted observation basis rather than raw
 input alone. Observation records carry source, capture time, arrival time,
@@ -344,6 +420,7 @@ interfaces, not an implemented controller or a truth guarantee.
 
 ::: {.asi-key-figure .world-reality-loop role="region" aria-label="Governed reality loop; scroll horizontally on narrow screens" tabindex="0"}
 ```{mermaid}
+%%| fig-cap: "Proposed model review. A forecast made before the room was rearranged may still describe the old layout. Check what has changed before relying on it."
 %%{init: {'themeVariables': {'fontSize': '20px'}}}%%
 flowchart TD
   accTitle: Governed reality loop
@@ -409,7 +486,7 @@ keeps the objective, architecture and checkpoint distinctions.
 
 Huh et al.'s [original hypothesis](https://arxiv.org/abs/2405.07987v5) and its
 2026 JEPA follow-up are external statistical-learning sources. Sorenson's
-*Platonic World Model* is a separate semantic-constitution proposal. Shared
+[*Platonic World Model*](../papers/platonic_world_model.html#causal-representation-and-world-models) proposes how to record what a model means. Shared
 terminology supplies no evidence that either external result implements or
 validates that proposal's semantic identities, governance or grounding.
 
@@ -523,6 +600,16 @@ and uses distribution weights. Merely refreshing timestamps does not establish
 those conditions. See Angelopoulos and Bates, [Sections 1, 3.1 and
 4.5–4.6](https://arxiv.org/html/2107.07511v6).
 
+**Which forecast would you use?** Suppose two schedulers each cover
+18 of 20 build times with their nominal 90% intervals. Four builds
+use generated files. Scheduler A misses two of those four. Scheduler B
+misses two of the sixteen other builds. On the generated builds, A
+covers 2/4 and B covers 4/4. On the others, A covers 16/16 and B covers
+14/16. If B gives a four-hour window and A a ten-minute window
+for the next generated build, which can help allocate the next hour? Compare the widths and the cost
+of a missed slot on fresh builds of the intended kind. These invented
+counts leave future coverage open.
+
 Every uncertainty receipt therefore names the target, unit, cohort, environment,
 scoring rule, calibration data, model family, dependence among estimators,
 coverage or calibration claim, consequence weighting, freshness, shift detector,
@@ -601,6 +688,7 @@ execution.
 
 ::: {.asi-key-figure .world-relation-use role="region" aria-label="Relation use and observation; scroll horizontally on narrow screens" tabindex="0"}
 ```{mermaid}
+%%| fig-cap: "Illustrative distinction. A timetable supports a prediction about a train. Recording its arrival requires a separate observation, even if the prediction is usually accurate."
 %%{init: {'themeVariables': {'fontSize': '20px'}}}%%
 flowchart TD
   accTitle: Relation use and observation
@@ -660,14 +748,12 @@ or effects, retained boundary state, environment and query family, uncertainty,
 known omissions, rights and authority that cannot be hidden, and triggers that
 force expansion.
 
-Soundness is query-relative. A molecule may be an adequate object for a fluid
-simulation and an invalid abstraction for a reaction analysis. A software
-service may be atomic for capacity planning and require expansion during an
-incident. A team may be a useful unit for scheduling while being impermissible
-for a decision about an individual's rights. The model therefore does not ask
-whether the macro-object is universally “real.” It asks whether the contracted
-boundary answers a declared family of questions within a declared error and
-governance envelope.
+“One pump failed” answers a staffing question if every failure needs one
+technician. Can you use it to dispatch a replacement part? Imagine that pump A
+needs a seal and pump B needs a motor. Either failure produces the same
+summary. The [questions the summary can answer](../papers/relational_dimension_compiler.html#query-relative-soundness) end here.
+[Reopen the maintenance record](../papers/relational_dimension_compiler.html#expansion-and-invalidation) and check which pump failed. If no
+one kept the identifier, request an inspection before ordering the part.
 
 Expansion is ordinary operation. It occurs when a query falls outside the
 certificate, the environment shifts, an internal anomaly crosses a threshold,
@@ -676,6 +762,12 @@ component, uncertainty grows, provenance or rights require finer inspection,
 or a model or schema change makes the certificate stale. The source subcomplex
 and its lineage remain addressable so the world model can reopen detail rather
 than silently inventing it after compression.
+
+Would running the summary for twice as many steps tell you which pump
+failed? Forecasting one more day cannot recover a discarded ID from this summary.
+Keep the [scope of the state and the simulated time rate](../papers/simulation_scaling.html#derivation-of-the-simulation-scaling-law) separate.
+The [resource approximation](../papers/simulation_scaling.html#discussion-and-limitations) leaves the accuracy of those predictions
+open. Spend the next unit of work on retrieving the maintenance record.
 
 This produces a recursive hierarchy of effective objects without making the
 hierarchy permanent. Signals may stabilize into features, features into objects,
@@ -1109,7 +1201,7 @@ record schema with defensible evidence.
 
 | Source ID | Inherited architecture | Boundary retained |
 |---|---|---|
-| `platonic_world_model` | explicit particulars, situations, events, world branches, plural transition models, qualified grounding, branch protection, disagreement, degradation, and rollback | conceptual architecture and research agenda; no philosophical grounding solution, semantic substrate, or world-model result |
+| `platonic_world_model` | [Sorenson’s model comparison](../papers/platonic_world_model.html#model-plurality-and-adjudication) asks when each transition model applies and how to handle disagreement. | The proposal supplies no measured advantage for a particular world model. |
 | `deterministic_capability_compilation` | dual-view prediction and bottom-up measurement, versioned contracts, authority ceilings, environmentalization, verification bandwidth, and effect-complete recovery | no foundry, learned expert, predictive-quality, preservation, or safety result |
 | `qcsa_whitepaper` | stable object/world-instance identity, provisional open-world objects, typed uncertainty, evidence-bearing certificates, and semantic-route/physical-authority separation | whitepaper claims remain architectural; the later synthetic program did not evaluate learned world dynamics |
 | `simulation_scaling` | scope, clockspeed, fidelity, bottleneck, and resource contracts for simulations and imagined search | theoretical framework with no local physical experiment or world-model benchmark |
@@ -1132,54 +1224,38 @@ by any one assigned source.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Governed World Models and Reality Grounding's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `relational_dimension_compiler` | Passage-reviewed comparator: [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). Adds typed entity, relation, field, branch, provenance, uncertainty, lifecycle, and reversible macro-object state plus explicit separation between proposed, qualified, believed, observed, executed, contradicted, and retired relations. | The architecture does not establish correct perception, grounding, relation truth, causal structure, branch calibration, contraction fidelity, or world-model advantage. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_toward_causal_representation_learning_2021` | Passage-reviewed comparator: Toward Causal Representation Learning. Grounds the bridge from low-level observations to high-level causal variables and connects causal structure to intervention, transfer, and generalization. | Research agenda and review; no general causal representation or local intervention result. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_causal_calculus_1995` | Passage-reviewed comparator: A Causal Calculus for Statistical Research. Provides the formal distinction between observational conditioning and intervention queries that a governed world model must preserve. | Do-calculus is sound relative to a correct causal graph and assumptions; it does not discover the graph, validate measurements, or guarantee transport to deployment. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_deep_ensembles_2017` | Passage-reviewed comparator: Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles. Provides a strong practical predictive-uncertainty and disagreement baseline. | Source-reported benchmark calibration is not distribution-free and can share common-mode blind spots. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_conformal_prediction_2021` | Passage-reviewed comparator: A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification. Grounds finite-sample prediction-set coverage under explicit assumptions and target definitions. | Coverage does not establish semantic correctness, causal adequacy, safety, or validity after assumption-breaking shift. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_wilds_2021` | Passage-reviewed comparator: WILDS: A Benchmark of in-the-Wild Distribution Shifts. Provides natural distribution-shift benchmarks across institutions, geography, time, and collection processes. | Ten benchmark datasets do not cover all OOD conditions or establish local robustness. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_leworldmodel_2026` | Passage-reviewed comparator: LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels. Supplies an action-conditioned latent-dynamics example alongside our representation-only JEPA discussion: pixel encoder, next-embedding predictor, Gaussian regularization and latent-space planning. | Uses offline action-labeled trajectories with coverage requirements and short planning horizons. Latent structure or surprise detection is not complete physical understanding or a safety certificate. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mirabench_2026` | Passage-reviewed comparator: MiraBench: Evaluating Action-Conditioned Reliability in Robotic World Models. Pair predictions from the same initial scene under different commands, including an action expected to fail. | Predicted episodes can expose errors in the simulator. Physical control needs separate closed-loop evidence. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `relational_dimension_compiler` | **Author manuscript** · [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). The author proposes a compressed state for a declared set of questions and environments. A request about an internal component can require expansion. | Reopening a summary cannot recover discarded state. The paper supplies no measurement of planning accuracy in a changing environment. |
+| `ext_toward_causal_representation_learning_2021` | **Source note only** · Toward Causal Representation Learning. Grounds the bridge from low-level observations to high-level causal variables and connects causal structure to intervention, transfer, and generalization. | Research agenda and review; no general causal representation or local intervention result. |
+| `ext_causal_calculus_1995` | **Source note only** · A Causal Calculus for Statistical Research. Provides the formal distinction between observational conditioning and intervention queries that a governed world model must preserve. | Do-calculus is sound relative to a correct causal graph and assumptions; it does not discover the graph, validate measurements, or guarantee transport to deployment. |
+| `ext_deep_ensembles_2017` | **Source note only** · Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles. Provides a strong practical predictive-uncertainty and disagreement baseline. | Source-reported benchmark calibration is not distribution-free and can share common-mode blind spots. |
+| `ext_conformal_prediction_2021` | **Source note only** · A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification. Grounds finite-sample prediction-set coverage under explicit assumptions and target definitions. | Coverage does not establish semantic correctness, causal adequacy, safety, or validity after assumption-breaking shift. |
+| `ext_wilds_2021` | **Source note only** · WILDS: A Benchmark of in-the-Wild Distribution Shifts. Provides natural distribution-shift benchmarks across institutions, geography, time, and collection processes. | Ten benchmark datasets do not cover all OOD conditions or establish local robustness. |
+| `ext_leworldmodel_2026` | **External comparator** · LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels. Supplies an action-conditioned latent-dynamics example alongside our representation-only JEPA discussion: pixel encoder, next-embedding predictor, Gaussian regularization and latent-space planning. | Uses offline action-labeled trajectories with coverage requirements and short planning horizons. Latent structure or surprise detection is not complete physical understanding or a safety certificate. |
+| `ext_mirabench_2026` | **External comparator** · MiraBench: Evaluating Action-Conditioned Reliability in Robotic World Models. Pair predictions from the same initial scene under different commands, including an action expected to fail. | Predicted episodes can expose errors in the simulator. Physical control needs separate closed-loop evidence. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-A governed world model is a versioned prediction service whose outputs remain
-branch-local hypotheses. Observation admission creates a defeasible basis;
-belief estimation preserves uncertainty and aliases; plural or alternative
-models generate action-conditioned branches; calibration and disagreement
-bound their allowed uses; Planning consumes qualified branch packets; and an
-independent runtime boundary retains effect authority. Later observations enter
-through a reality-residual record that preserves the earlier forecast,
-separates error families, invalidates affected branches, and forces a bounded
-re-estimation, replan, fallback, review, or safe-hold route when discrepancies
-are material.
+At the first observation the model expects an empty aisle for five seconds.
+Before movement begins, a recent reading places a pallet in the way.
+In this [hypothetical case](#worked-reconciliation-the-imagined-aisle-is-clear-the-sensor-sees-a-pallet), the reading comes from the relevant location and meets the quality requirements.
+The controller can stop under its existing authority.
+Take the stop and keep the discrepancy for investigation.
 
-The architecture is valuable only if predictive state improves consequential
-decisions after tail risk, recovery, interaction, compute, latency, observation,
-and governance costs are counted. Reactive, model-free, and ordinary predictive
-controllers remain required baselines. Held-out interventions, rare-hazard
-tests, shift, exploitation pressure, independent outcome truth, uncertainty,
-causal ablations, reproduction, and transfer define the research path out of
-architectural argument. Equal or better ordinary control at lower burden favors
-the ordinary implementation and narrows this proposal. Finishing the manuscript
-requires an honest account of that choice and its open evidence, not executing
-the entire future campaign. Until that program succeeds, source-reported world-
-model capabilities motivate the interface while leaving causal adequacy, safe
-control, real-world grounding, and a favorable governed frontier open.
+Now check the time of the reading.
+A delayed report from a different trip would change what the team could infer about the forecast.
+Preserve the prediction as it stood before the new evidence arrived.
+The example shows which assumptions matter when the two accounts disagree.
+Whether a deployed system can detect a bad forecast in time remains open.
+Measure the time from capture to a change of plan and compare it with the time available.
 
 ## Handoff
 
-Governed World Models leaves a qualified branch packet with predicted state,
-horizon, uncertainty, checkpoint, disagreement, reality residual, and an
-authority ceiling. Before downstream work treats later observation as an
-independent correction, [**Reflexive Model-World Systems**](reflexive-model-world-systems.qmd)
-asks whether prior deployment
-changed that observation, its measurement process, or the successor lineage that
-consumes it. It adds causal ancestry, target-regime, grounding, and
-persistence-aware rollback obligations without converting a prediction or
-observed on-policy outcome into independent evidence.
+Suppose the forecast leads a dispatcher to close the aisle.
+Later records show no collisions there.
+What would have happened if the aisle had stayed open?
+In [Reflexive Model-World Systems](reflexive-model-world-systems.qmd), trace how acting on a prediction changed the evidence available to the team that evaluates it.

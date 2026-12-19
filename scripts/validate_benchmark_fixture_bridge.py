@@ -5,11 +5,11 @@ import argparse
 from itertools import product
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
+from lean_module_check import check_module
 from validate_benchmark_antigoodhart import (
     FIXTURE_DIR,
     ROOT,
@@ -337,18 +337,9 @@ def validate_lean_fixture(errors: list[str]) -> None:
             f"{rel(LEAN_FIXTURE)} must contain exactly 29 theorem declarations, "
             f"found {len(theorem_names)}."
         )
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/BenchmarkRatchets.lean"],
-        cwd=LEAN_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if completed.returncode != 0:
-        errors.append(
-            "Lean benchmark-ratchet lifecycle did not compile: "
-            + (completed.stdout + completed.stderr).strip()
-        )
+    lean_error = check_module(ROOT, "AsiStackProofs/BenchmarkRatchets.lean")
+    if lean_error:
+        errors.append(f"Lean benchmark-ratchet lifecycle did not compile: {lean_error}")
 
 
 def reference_lifecycle_state() -> dict[str, Any]:

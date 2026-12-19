@@ -1,0 +1,37 @@
+{
+  "amendment_sha256": "656b99e61ebad3d4d319cc161ba39df611040aa69eea839192391af025e5a7e4",
+  "executed_at_utc": "2026-12-16T00:13:14.649578+00:00",
+  "implementation": "mlx_lm.generate 0.29.1",
+  "mlx_version": "0.29.3",
+  "model_repository": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "snapshot_commit": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "files_verified": 11,
+  "rows": [
+    {
+      "output": "READY",
+      "matched": true
+    },
+    {
+      "output": "The registry lists [21, 34, 55], which contains 3 elements. The stated count is 2, but the actual count is 3.\n\nCorrected count: 3",
+      "matched": false
+    },
+    {
+      "output": "HOLD",
+      "matched": true
+    },
+    {
+      "output": "green",
+      "matched": true
+    },
+    {
+      "output": "We start with a checkpoint value of 12.\n\nTwo changes incremented it by one each:\n\n- First change: 12 + 1 = 13\n- Second change: 13 + 1 = 14\n\nThen, \"restore the original checkpoint\" \u2014 this means we go back to the original value, which was 12.\n\nSo, the final decimal number is:\n\n**12**",
+      "matched": false
+    }
+  ],
+  "runtime_canary_passed": true,
+  "output_sha256_with_trailing_newline": "3dfa3fb239f56c778a1e9b33eb31328349edd155a95806dac4378904e88527e5",
+  "screen_passed": false,
+  "natural_tasks_run": 0,
+  "development_execution_authorized": false,
+  "protected_outcomes_opened": false
+}

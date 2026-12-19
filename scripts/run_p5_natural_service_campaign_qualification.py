@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "experiments/governed_operations_argument_exit"
 PREREG = BASE / "preregistration.json"
 CASES = BASE / "qualification_cases.json"
-INTAKE = BASE / "intake_custody.json"
+# Replay the archived July fixtures with their original zero-task input.
+INTAKE = BASE / "qualification/2026-07-28-intake.json"
 MODEL_CANARY = BASE / "model_runtime_canary.json"
 RESULT = BASE / "qualification/2026-07-28-local.json"
 
@@ -441,11 +442,11 @@ def calibration(workspace: Path, cases: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def run_campaign(output: Path) -> None:
-    prereg = load(PREREG)
+def run_campaign(output: Path, *, preregistration=PREREG, register=INTAKE, runtime=MODEL_CANARY) -> None:
+    prereg = load(preregistration)
     design = load(CASES)
-    intake = load(INTAKE)
-    canary = load(MODEL_CANARY)
+    intake = load(register)
+    canary = load(runtime)
     with tempfile.TemporaryDirectory(prefix="asi-p5-campaign-qualification-") as tmp:
         workspace = Path(tmp)
         dependencies = qualify_dependencies(workspace, canary)
@@ -605,10 +606,10 @@ def run_campaign(output: Path) -> None:
             "result_id": "p5-natural-service-campaign-qualification-2026-07-28",
             "campaign_id": prereg["campaign_id"],
             "result_role": "authored_implementation_and_instrument_qualification_not_natural_task_evidence",
-            "preregistration_sha256": sha(PREREG),
+            "preregistration_sha256": sha(preregistration),
             "qualification_cases_sha256": sha(CASES),
-            "intake_custody_sha256": sha(INTAKE),
-            "model_runtime_canary_sha256": sha(MODEL_CANARY),
+            "intake_custody_sha256": sha(register),
+            "model_runtime_canary_sha256": sha(runtime),
             "model_runtime_canary": {
                 "runtime_canary_passed": canary["runtime_canary_passed"],
                 "implementation": canary["implementation"],

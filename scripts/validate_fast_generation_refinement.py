@@ -5,12 +5,18 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+if __package__:
+    from .lean_module_check import compile_receipt
+    from .validation_runtime import validator_receipt
+else:
+    from lean_module_check import compile_receipt
+    from validation_runtime import validator_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/FastGenerationRefinement.lean"
@@ -127,10 +133,6 @@ def cases() -> list[dict[str,Any]]:
     return rows
 
 
-def run(cmd: list[str], cwd: Path = ROOT) -> dict[str,Any]:
-    p=subprocess.run(cmd,cwd=cwd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-    if p.returncode: raise RuntimeError(p.stdout)
-    return {"command":" ".join(cmd),"exit_code":0,"output_sha256":hashlib.sha256(p.stdout.encode()).hexdigest()}
 
 
 def source_results(errors:list[str])->dict[str,Any]:
@@ -139,7 +141,7 @@ def source_results(errors:list[str])->dict[str,Any]:
     expected={"baseline_valid_count":2,"baseline_invalid_count":4,"task_route_count":3,"task_count":4,"baseline_tasks_passed":4,"candidate_tasks_passed":4,"proxy_tasks_passed":0,"baseline_cost_units":632,"candidate_cost_units":264,"proxy_cost_units":176,"theseus_valid_count":1,"theseus_invalid_count":6,"theseus_promotable_count":0}
     if counts!=expected:errors.append(f"source result counts drifted: {counts}")
     paths=[*sorted(BASELINE_FIXTURES.glob("*.json")),TASK_RESULT,THESEUS_RESULT]
-    return {"counts":counts,"sha256":{rel(p):sha(p) for p in paths},"validator_runs":[run(["python3","scripts/validate_generation_mode_baselines.py"]),run(["python3","scripts/validate_fast_generation_task_bundle.py"]),run(["python3","scripts/validate_theseus_generation_mode_import.py"])]}
+    return {"counts":counts,"sha256":{rel(p):sha(p) for p in paths},"validator_runs":[validator_receipt(ROOT, "python3 scripts/validate_generation_mode_baselines.py", timeout=135),validator_receipt(ROOT, "python3 scripts/validate_fast_generation_task_bundle.py", timeout=135),validator_receipt(ROOT, "python3 scripts/validate_theseus_generation_mode_import.py", timeout=135)]}
 
 
 def build(errors:list[str])->dict[str,Any]:
@@ -148,13 +150,12 @@ def build(errors:list[str])->dict[str,Any]:
       if row["actual_route"]!=row["expected_route"]:errors.append(f"{row['case_id']} expected {row['expected_route']}, got {row['actual_route']}")
     text=LEAN.read_text();body=re.search(r"inductive Route where(?P<body>.*?)deriving DecidableEq",text,re.S).group("body");declared=set(re.findall(r"\|\s+([A-Za-z][A-Za-z0-9]*)",body));reached={r["actual_route"] for r in rows};negative=[r for r in rows if not r["accepted"]]
     if len(declared)!=60 or len(reached)!=60 or len(rows)!=60 or len(negative)!=51:errors.append(f"route coverage expected 60/60/60/51, got {len(declared)}/{len(reached)}/{len(rows)}/{len(negative)}")
-    return {"schema_version":"asi_stack.fast_generation_refinement.result.v1","result_id":"2026-07-15-fast-generation-refinement","recorded_date":"2026-07-15","command":COMMAND,"model":{"lean_module":rel(LEAN),"stage_count":8,"route_count":len(declared),"reached_route_count":len(reached),"route_case_count":len(rows),"rejected_mutation_count":len(negative),"fallback_route_reached":"activate_fallback" in reached,"slow_baseline_route_reached":"select_slow_baseline" in reached,"support_assignment_count":0,"external_effect_count":0},"source_result_refinement":source_results(errors),"route_cases":rows,"lean_verification":run(["lake","env","lean","AsiStackProofs/FastGenerationRefinement.lean"], ROOT / "lean"),"support_state_effect":"none","external_effect":"none","residuals":["Finite authored policy lifecycle only; no model generation or wall-clock speed result.","The baseline, task-bundle, and Theseus suites remain bounded local/static evidence.","Fallback and useful-outcome fields are modeled transitions or authored inputs, not deployed effects or natural-workload utility.","Digest binding establishes artifact identity, not source truth, evaluator adequacy, or result generality."],"non_claims":["no model-speed, useful-throughput, quality, safety, deployment, transfer, SOTA, AGI, or ASI claim","no chapter-core support transition","no inference from route coverage or green validators to empirical adequacy"]}
+    return {"schema_version":"asi_stack.fast_generation_refinement.result.v1","result_id":"2026-07-15-fast-generation-refinement","recorded_date":"2026-07-15","command":COMMAND,"model":{"lean_module":rel(LEAN),"stage_count":8,"route_count":len(declared),"reached_route_count":len(reached),"route_case_count":len(rows),"rejected_mutation_count":len(negative),"fallback_route_reached":"activate_fallback" in reached,"slow_baseline_route_reached":"select_slow_baseline" in reached,"support_assignment_count":0,"external_effect_count":0},"source_result_refinement":source_results(errors),"route_cases":rows,"lean_verification":compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix(), merge=True),"support_state_effect":"none","external_effect":"none","residuals":["Finite authored policy lifecycle only; no model generation or wall-clock speed result.","The baseline, task-bundle, and Theseus suites remain bounded local/static evidence.","Fallback and useful-outcome fields are modeled transitions or authored inputs, not deployed effects or natural-workload utility.","Digest binding establishes artifact identity, not source truth, evaluator adequacy, or result generality."],"non_claims":["no model-speed, useful-throughput, quality, safety, deployment, transfer, SOTA, AGI, or ASI claim","no chapter-core support transition","no inference from route coverage or green validators to empirical adequacy"]}
 
 
 def main()->None:
-    parser=argparse.ArgumentParser();parser.add_argument("--write-result",action="store_true");args=parser.parse_args();errors=[];result=build(errors);jsonschema.validate(result,load(SCHEMA));serialized=json.dumps(result,indent=2)+"\n"
-    if args.write_result:RESULT.parent.mkdir(parents=True,exist_ok=True);RESULT.write_text(serialized)
-    elif not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f"{rel(RESULT)} missing or stale; run {COMMAND} --write-result")
+    parser=argparse.ArgumentParser();parser.add_argument("--write-result",action="store_true", help="verify the frozen result in place");args=parser.parse_args();errors=[];result=build(errors);jsonschema.validate(result,load(SCHEMA));serialized=json.dumps(result,indent=2)+"\n"
+    if not RESULT.is_file() or RESULT.read_text()!=serialized:errors.append(f"{rel(RESULT)} missing or stale. Preserve the historical result")
     if errors:
       print("Fast generation refinement failed:");[print(f" - {e}") for e in errors];sys.exit(1)
     print("Fast generation refinement passed: 8 stages, 60 routes, 51/51 mutations rejected, 2/4 baseline, 3-route task, and 1/6 Theseus suites digest-bound, support/effect none.")

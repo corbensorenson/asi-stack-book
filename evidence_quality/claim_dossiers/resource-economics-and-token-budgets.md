@@ -2,11 +2,11 @@
 
 Chapter ID: `resource-economics-and-token-budgets`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/resource-economics-and-token-budgets.qmd) · [Check the review](../../evidence_quality/claim_reviews/resource-economics-and-token-budgets.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -93,9 +93,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `resource-economics-and-token-budgets.formal.resource-simulation-fidelity-theseus-receipt-suite-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The lifecycle digest-binds the sanitized five-scenario, six-receipt Theseus simulation result while preserving its seven invalid controls and excluding physical-feasibility, benchmark-transfer, native-parity, deployment, and support claims. |
 | `resource-economics-and-token-budgets.formal.resource-simulation-fidelity-theseus-rlds-minari-trace-export-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The lifecycle digest-binds the sanitized one-ready-export, three-format, seven-field Theseus trace result while preserving its seven invalid controls and excluding dataset-quality, replay-success, deployment, and support claims. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

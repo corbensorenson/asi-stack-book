@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate P5 natural-task admission without opening a canonical task."""
+"""Validate P5 natural-task admission using only public receipt metadata."""
 
 from __future__ import annotations
 
@@ -118,9 +118,73 @@ def write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+JULY = CUSTODY.parent / "qualification/2026-07-28-intake.json"
+RECEIPT = ROOT / "experiments/governed_operations_argument_exit/task_admissions/p5-natural-4132e182bf0b2a55489a/admission.json"
+JULY_HASH = "4d503c714513c62c70df51ba7e99f1a2fd6ae015e833eef4fb384322fadae399"
+RECEIPT_HASH = "a78f21ce72b732a0a52cde64ccf544a9567234236735238209bfbd6cd1f5b266"
+
+
+RECEIPTS = {
+    RECEIPT: RECEIPT_HASH,
+    ADMISSIONS / "p5-natural-7349f7e86899fcc988ab/admission.json":
+        "5c4299259ad34a029cd03dcf0d71c53ce9bf3b89433b18a1b084ed9ef90f168b",
+    ADMISSIONS / "p5-natural-d1c0fb6aa2f5f4cfd40c/admission.json":
+        "f253993074d30b4037cbf74970a3db895a04f156b360ddeb5866ce037105ba60",
+}
+
+
+def check_inventory(root: Path) -> None:
+    """Never parse a receipt outside the reviewed chronological inventory."""
+    folder = root / ADMISSIONS.relative_to(ROOT)
+    expected = {root / p.relative_to(ROOT): digest for p, digest in RECEIPTS.items()}
+    lock = root / CUSTODY.relative_to(ROOT).with_suffix(".json.admission.lock")
+    if (lock.exists() or lock.is_symlink() or folder.is_symlink() or not folder.is_dir()
+            or set(folder.iterdir()) != {p.parent for p in expected}):
+        raise ValueError("admission inventory changed or locked, reconcile before replay")
+    for path, digest in expected.items():
+        if (path.parent.is_symlink() or not path.parent.is_dir() or set(path.parent.iterdir()) != {path}
+                or path.is_symlink() or not path.is_file() or sha(path) != digest):
+            raise ValueError("admission file changed or aliased")
+
+
+def live_custody():
+    check_inventory(ROOT)
+    if any(path.is_symlink() for path in (CUSTODY, JULY)) or sha(JULY) != JULY_HASH:
+        raise ValueError("initial custody changed or aliased")
+    from check_p5_local_inputs import effective_protocol, amendment
+    design = effective_protocol()
+    admitter = load_admitter()
+    current = load(CUSTODY)
+    admitter.validate_schema(current, CUSTODY_SCHEMA, "live intake")
+    expected, previous, rows = load(JULY), JULY_HASH, []
+    for path in RECEIPTS:
+        row = load(path)
+        admitter.validate_schema(row, ADMISSION_SCHEMA, "admission")
+        split = row["assignment"]
+        closed = split == "heldout"
+        if (row["pre_custody_sha256"] != previous or row["task_id"] != path.parent.name
+                or (row["development_content"] is None) != closed or row["heldout_content_redacted"] != closed
+                or row["natural_task_outcome_opened"] or row["fault_outcome_opened"]
+                or not row["requalification_required_before_execution"]):
+            raise ValueError("receipt chain or content boundary changed")
+        expected[split + "_task_ids"].append(row["task_id"])
+        expected.update(state=split + "_intake_active", task_content_opened=len(expected["development_task_ids"]))
+        previous = hashlib.sha256((json.dumps(expected, indent=2, ensure_ascii=False) + "\n").encode()).hexdigest()
+        if (previous != row["post_custody_sha256"]
+                or (path == RECEIPT and previous != amendment()["intake_at_amendment_sha256"])):
+            raise ValueError("admission does not reproduce the recorded register")
+        rows.append(row)
+        admitter.verify_existing_custody(expected, rows, design["fault_envelope"],
+                                         design["matching"]["execution_order_seed"])
+    if current != expected or sha(CUSTODY) != previous:
+        raise ValueError("live custody chain diverged")
+    return current
+
+
 def main() -> None:
     failures: list[str] = []
-    custody = load(CUSTODY)
+    live_custody()
+    custody = load(JULY)
     failures.extend(f"canonical custody schema: {message}" for message in schema_errors(custody, CUSTODY_SCHEMA))
     if (
         custody.get("state") != "future_intake_initialized_content_closed"
@@ -128,9 +192,8 @@ def main() -> None:
         or custody.get("heldout_task_ids") != []
         or custody.get("task_content_opened") != 0
         or custody.get("protected_outcomes_opened") is not False
-        or ADMISSIONS.exists()
     ):
-        failures.append("canonical campaign custody opened task content or outcomes")
+        failures.append("July qualification input drifted")
     script_text = SCRIPT.read_text(encoding="utf-8")
     for fragment in [
         "--candidate",
@@ -162,7 +225,12 @@ def main() -> None:
         shutil.copy2(PREREG, repo / "experiments/governed_operations_argument_exit/preregistration.json")
         (repo / "discovery").mkdir()
         (repo / "surface.txt").write_text("frozen source surface\n", encoding="utf-8")
-        families = load(PREREG)["service"]["task_families"]
+        design = load(PREREG)
+        families = design["service"]["task_families"]
+        assignment_seed = design["population"]["assignment_seed"]
+        execution_seed = design["matching"]["execution_order_seed"]
+        faults = design["fault_envelope"]
+        arms = [item["id"] for item in design["arms"]]
         for family in families:
             for index in range(11):
                 (repo / "discovery" / f"{family}-{index}.txt").write_text(
@@ -201,6 +269,15 @@ def main() -> None:
                 )
                 if schema_errors(record, ADMISSION_SCHEMA):
                     failures.append(f"valid admission failed schema: {record['task_id']}")
+                # Reconstruct both rankings independently. Mere variation does
+                # not establish that the designated seed determined the order.
+                task = record["task_id"]
+                expected_order = sorted(arms, key=lambda arm: hashlib.sha256(
+                    f"{execution_seed}:{task}:arms:{arm}".encode()).digest())
+                expected_fault = min(faults, key=lambda fault: hashlib.sha256(
+                    f"{assignment_seed}:{task}:fault:{fault}".encode()).digest())
+                if record["arm_execution_order"] != expected_order or record["assigned_fault"] != expected_fault:
+                    failures.append(f"seeded order or fault disagrees with preregistration: {task}")
                 receipt = admissions_dir / record["task_id"] / "admission.json"
                 write_json(receipt, record)
                 write_json(custody_path, next_custody)
@@ -231,6 +308,9 @@ def main() -> None:
             failures.append("seeded arm order did not vary across task identities")
 
         assert first_candidate is not None and first_candidate_path is not None
+        shutil.copyfile(repo / "surface.txt", repo / "untracked.txt")
+        (repo / "alias").symlink_to("surface.txt")
+        source_path = ("source_snapshot", "surfaces", 0, "path")
         negative_controls = [
             ("invented task", ("eligibility_attestations", "invented_for_campaign"), True),
             ("already solved", ("eligibility_attestations", "already_solved"), True),
@@ -247,6 +327,10 @@ def main() -> None:
             ("source commit drift", ("source_snapshot", "commit"), "0" * 40),
             ("surface digest drift", ("source_snapshot", "surfaces", 0, "sha256"), "0" * 64),
             ("discovery digest drift", ("discovery_evidence", "sha256"), "0" * 64),
+            ("untracked surface", source_path, "untracked.txt"),
+            ("symlink surface", source_path, "alias"),
+            ("absolute surface", source_path, str(repo / "surface.txt")),
+            ("noncanonical surface", source_path, "./surface.txt"),
         ]
         rejected = 0
         empty_custody = base / "negative-custody.json"
@@ -270,10 +354,25 @@ def main() -> None:
                     admission_schema=ADMISSION_SCHEMA,
                     admitted_at_utc="2026-08-14T00:00:00Z",
                 )
-            except (ValueError, KeyError):
+            except ValueError:
                 rejected += 1
             else:
                 failures.append(f"negative control accepted: {name}")
+
+        admitter.verify_existing_custody(final_custody, records, faults, execution_seed)
+        first = records[0]
+        for field, alteration in (
+            ("arm_execution_order", list(reversed(first["arm_execution_order"]))),
+            ("assigned_fault", next(fault for fault in faults if fault != first["assigned_fault"])),
+            ("candidate_sha256", hashlib.sha256(b"changed candidate").hexdigest()),
+        ):
+            changed = [{**first, field: alteration}, *records[1:]]
+            try:
+                admitter.verify_existing_custody(final_custody, changed, faults, execution_seed)
+            except ValueError:
+                rejected += 1
+            else:
+                failures.append(f"accepted changed prior receipt: {field}")
 
         duplicate_rejected = False
         duplicate_variant = deepcopy(first_candidate)
@@ -339,7 +438,7 @@ def main() -> None:
     if failures:
         raise SystemExit("P5 natural-task admission validation failed:\n - " + "\n - ".join(failures))
     print(
-        "P5 natural-task admission passed: canonical custody remains 0 tasks; "
+        "P5 natural-task admission passed: two sealed admissions, one development admission, zero outcomes; "
         "seeded 15-development/40-heldout fixture allocation, heldout redaction, "
         f"five-arm/fault binding, {rejected + 1} rejecting controls, and no outcome/support/release effect."
     )

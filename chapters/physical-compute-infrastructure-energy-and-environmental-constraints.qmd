@@ -4,7 +4,7 @@ chapter_id: "physical-compute-infrastructure-energy-and-environmental-constraint
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-27"
+last_updated: "2026-12-12"
 primary_sources:
   - "tokenmana"
   - "ext_iea_energy_and_ai_2025"
@@ -28,6 +28,10 @@ open_evidence_gaps:
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
 
+**Where would you put one more job?** Two workloads share a site during the same interval. Together they use 10 units of compute, 8 of memory, 5 of network capacity, 9 of storage, 15 of power and 5 of cooling. Each number equals the site's limit for that resource.
+
+The [capacity example](#worked-capacity-edge-two-workloads-consume-every-declared-margin) leaves no room for even one additional unit during that interval.
+
 ## Chapter status
 
 | Field | Value |
@@ -49,13 +53,11 @@ This chapter owns the physical eligibility of compute, including dependencies an
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline schedules from accelerator count or FLOPs and reports a facility average. The chapter admits only the joint bottlenecked workload and keeps backup, cooling, grid, water, and community burdens visible.
+**Concrete lens.** Suppose the site adds a processor and the new job needs both compute and memory.
 
-Compute is physical before it becomes an abstract scheduler resource budget. A model can be efficient per token while demand rises, a data center can hold renewable contracts while stressing its grid at another hour, a workload can fit accelerator arithmetic but stall on memory or network, and retired hardware can retain sensitive state. Every allocation has an infrastructure lifecycle.
+Subtract the two workloads' demands from the revised limits, one resource at a time. The compute row now shows room. The memory row still shows zero. Moving the job to another interval might help if the other workloads finish and free the resources it needs.
 
-Useful work passes through chips, memory, interconnects, storage, power, cooling, water, buildings, grids, supply chains, maintenance, and retirement. A workload-to-capacity packet binds location and time, configuration, output, utilization, energy attribution, water and cooling, emissions assumptions, resilience, community constraints, degradation, and disposal. Nameplate compute differs from delivered capability, just as efficiency differs from total impact.
-
-The lifecycle spans planning and siting, procurement, construction, commissioning, scheduling, metering, demand response, repair, reuse, and decommissioning. Rebound effects, stranded capacity, grid congestion, water stress, opaque renewable accounting, supply concentration, hardware security, waste export, and hidden dependencies remain visible. Compute authority must be physically realizable and publicly accountable; faster accelerators or lower PUE alone prove neither availability, sustainability, resilience, nor a just allocation of local burdens.
+Draw the same table for that later interval before promising a start time. Some storage may remain occupied after computation ends. A daily average can hide the hour when every resource is already spoken for, so use the interval during which the new job would actually run.
 :::
 
 ## Problem
@@ -79,7 +81,10 @@ Resource Economics, hardware roots of trust, distributed training, and supply-ch
 The strongest objection is accounting paralysis: comprehensive physical attribution risks false precision, duplicated reporting, and stalled scheduling, so materiality thresholds, uncertainty, measurement cost, and decision relevance remain explicit.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative siting decision. Moving a job can cut the first site’s electricity use while raising demand at a second site. Follow the workload across both locations."
 flowchart LR
+  accTitle: Can a site deliver the work within local limits
+  accDescr: Connect the workload and service window to the equipment, meters, energy, cooling and local impacts. Both service and impact limits must hold. Meter useful work after approval and revisit changed conditions. When work moves or stops, record unmet demand and any burden shifted elsewhere.
   W["Workload, quality target, location, and service window"] --> H["Hardware, memory, network, facility, and metering identity"]
   H --> P["Power, cooling, water, grid, and demand-response state"]
   P --> E["Materials, land, community, supply-chain, and retirement effects"]
@@ -213,11 +218,74 @@ There is older precedent for granting an application control over resource polic
 
 ### Temporal and local energy and grid causality
 
+A planning team divides 580 by 945 to estimate the US share of
+world electricity use by data centres. Check the dates before
+interpreting the ratio.
+
+* [Berkeley Lab, Figure 5.5](https://escholarship.org/content/qt32d6m0d1/qt32d6m0d1.pdf#page=53)
+  gives a US estimate of 176 TWh for 2023. Changing equipment,
+  operating and cooling assumptions gives a range of roughly
+  325 to 580 TWh for 2028.
+* [The IEA base case](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)
+  projects about 945 TWh worldwide for 2030. Both sources cover
+  data centres beyond AI workloads.
+
+The quotient mixes years and scenarios. A different calculation
+is possible. The leap year 2028 has 8,784 hours. Multiply each
+US endpoint by 1,000 to convert TWh to GWh and divide by 8,784.
+The corresponding annual averages are about 37 and 66 GW.
+
+What could a single site draw at noon? Even a precise local
+annual total would leave that open. A constant 1 MW and a
+2 MW load active for exactly half the year both consume
+8,784 MWh. Only the first always fits under a 1.5 MW limit.
+Request a site load profile and the applicable limit for the
+hour in question.
+
 **Mechanism.** Join facility meters to time- and location-matched grid conditions, contracts, congestion, marginal generation assumptions, transmission limits, storage, curtailment, and backup operation. Report energy, demand, and emissions under multiple allocation methods, preserving uncertainty and contractual versus physical claims. Flexible workloads receive explicit deadlines, interruption budgets, quality bounds, and counterfactual schedules so demand response is measured rather than presumed. Counterfactual grid responses remain model assumptions, never metered facts.
 
 **Failure mode.** Annual renewable matching can obscure high-emission hours or local congestion; marginal emissions can be presented as exact despite model uncertainty. Shifting a job may move rather than reduce load, and backup generators can disappear from the accounting.
 
 **Non-claim.** A certificate or annual match does not prove hour-by-hour zero-carbon operation or grid benefit. Contractual accounting and physical causality remain separate, uncertain claims with different evidence routes.
+
+**Peak power and energy can give different answers.** The
+[TokenMana archive](../papers/tokenmana.html#original-manuscript)
+collects related proposals. In the fourth tab, search for
+“Deadline-driven bursts can remain”. In the fifth, find
+“Confounding deadlines”. Jobs may arrive in a burst because their
+owners face the same deadline, even if credits renew continuously.
+People with different deadlines may also choose different plans.
+A smoother trace on one plan leaves both explanations open.
+
+Consider two half-hour jobs, each drawing 4 kW above a shared
+2 kW base load. Hold arrivals, work and the one-hour observation
+window fixed. The first job is due after half an hour. The second
+is due at the end of the hour. The power limit is 8 kW.
+
+| Start times in minutes | First half (kW) | Second half (kW) | Peak (kW) | Energy (kWh) | Passes both constraints |
+|---|---:|---:|---:|---:|---|
+| 0, 0 | 10 | 2 | 10 | 6 | No |
+| 0, 30 | 6 | 6 | 6 | 6 | Yes |
+| 30, 0 | 6 | 6 | 6 | 6 | No |
+| 30, 30 | 2 | 10 | 10 | 6 | No |
+
+Multiply each load by half an hour and add. Now suppose a cooling
+unit draws an extra kilowatt only while exactly one job runs.
+Running in sequence still fits at 7 kW and now consumes 7 kWh.
+Running together would still consume 6 kWh but remains infeasible.
+Move both deadlines to the first half hour and every schedule fails.
+
+From the repository root, run the four schedules and the changed
+cooling assumption.
+
+```sh
+python3 -m unittest discover -s tests -p test_research_denominators.py -k PeakAndEnergy -v
+```
+
+These are hypothetical meter readings. To compare renewal rules,
+hold deadlines and arrivals fixed. Record both the facility
+load and the work that finished in time. A drop in peak power
+could simply mean the queue carried work past the measurement window.
 
 **Source grounding.** `ext_iea_energy_and_ai_2025` provides global and scenario-level energy context; `ext_lbnl_data_center_energy_2024` provides United States data-center estimates. Neither establishes site-specific causality.
 
@@ -405,21 +473,21 @@ These are theorems about the encoded records and transitions, not measurements o
 
 ### Manifest source assignment reconciliation
 
-These rows keep Physical Compute Infrastructure, Energy, and Environmental Constraints's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_flexible_hardware_enabled_guarantees_2025` | Passage-reviewed comparator: Flexible Hardware-Enabled Guarantees for AI Compute. Motivates hardware mechanisms that could make compute use and policy compliance more observable and selectively enforceable. | Hardware evidence has bounded coverage and can introduce surveillance, capture, update-authority, compatibility, and circumvention risks. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_neuromorphic_computing_scale_2025` | Metadata-first comparator: Neuromorphic computing at scale. Large-scale neuromorphic systems result demonstrating event-driven hardware capabilities under reported workloads and conditions. It does not establish superiority for general AI workloads or end-to-end system cost, programmability, reliability, and governance. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_photonic_neuromorphic_2024` | Metadata-first comparator: Integrated photonic neuromorphic computing: opportunities and challenges. Review of integrated photonic neuromorphic computing opportunities and challenges. It maps device and systems tradeoffs but does not establish deployment advantage, digital replacement, or favorable full-stack energy and cost. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_quantum_ml_shadows_2024` | Metadata-first comparator: Shadows of quantum machine learning. Peer-reviewed analysis of limitations and benchmarking traps in quantum machine-learning advantage claims. It supports advantage declarations with data-loading, classical-baseline, noise, scale, and end-to-end accounting, not a claim that quantum ML is useless. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_oecd_ai_infrastructure_competition_2025` | Metadata-first comparator: Competition in artificial intelligence infrastructure. OECD analysis of concentration, barriers to entry, vertical integration, and competition across AI infrastructure. It motivates bottleneck and exit analysis but does not adjudicate a specific market, legal violation, or optimal remedy. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_inference_joules_2026` | Passage-reviewed comparator: Where Do the Joules Go? Diagnosing Inference Energy Consumption. Meter GPU energy per request under the actual output-length and batching policy. | The tasks differ in output length and maximum feasible batch size. GPU energy excludes other facility loads and cannot by itself determine emissions. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_exokernel_1995` | Passage-reviewed comparator: Exokernel: An Operating System Architecture for Application-Level Resource Management. A small privileged kernel protects physical resources while applications choose management policy through library operating systems. | Its microbenchmarks predate contemporary model serving. Their speedups cannot price a decoder. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mirage_unikernels_2013` | Passage-reviewed comparator: Unikernels: Library Operating Systems for the Cloud. Compile application and selected OS libraries into a single-purpose image for a hypervisor. | A bootable guest image can still depend on a host or hypervisor for device access. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_nuraos_2026` | Passage-reviewed comparator: NuraOS: a minimal Linux appliance for local inference. A Linux kernel and minimal userland start an inference server and agent services. | Project documentation establishes the intended topology. No physical boot or performance comparison was reproduced for this book. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_probelogits_2026` | Passage-reviewed comparator: ProbeLogits: Kernel-Level LLM Inference Primitives for AI-Native Operating Systems. Anima boots a custom kernel with CPU inference, model loading and scheduling on the machine. | One machine and different measurement campaigns limit causal attribution to kernel placement. Hosted classifier evaluations use a different execution path. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_exomem_2026` | Passage-reviewed comparator: ExoMem: OS-Governed Memory for Local Large-LLM Inference on Mobile Edge Devices. Framework operators keep stable virtual addresses while the OS can reclaim physical pages from dormant mappings. | Memory feasibility alone does not settle latency, quality or energy requirements for a different service. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_flexible_hardware_enabled_guarantees_2025` | **Source note only** · Flexible Hardware-Enabled Guarantees for AI Compute. Motivates hardware mechanisms that could make compute use and policy compliance more observable and selectively enforceable. | Hardware evidence has bounded coverage and can introduce surveillance, capture, update-authority, compatibility, and circumvention risks. |
+| `ext_neuromorphic_computing_scale_2025` | **External comparator** · Neuromorphic computing at scale. The proposed features are candidates for comparison. | A design proposal cannot price the host, memory traffic or idle power. |
+| `ext_photonic_neuromorphic_2024` | **External comparator** · Integrated photonic neuromorphic computing: opportunities and challenges. Conversion and amplification belong inside a proposed system measurement. | The abstract gives no end-to-end energy saving for a deployed workload. |
+| `ext_quantum_ml_shadows_2024` | **External comparator** · Shadows of quantum machine learning. Preparation and recurring evaluation draw on different resources. | A conditional learning advantage gives no practical cost crossover. |
+| `ext_oecd_ai_infrastructure_competition_2025` | **External comparator** · Competition in artificial intelligence infrastructure. Several chip designs can share an upstream constraint. | Supplier counts alone do not identify the facilities serving a given installation. |
+| `ext_inference_joules_2026` | **External comparator** · Where Do the Joules Go? Diagnosing Inference Energy Consumption. Meter GPU energy per request under the actual output-length and batching policy. | The tasks differ in output length and maximum feasible batch size. GPU energy excludes other facility loads and cannot by itself determine emissions. |
+| `ext_exokernel_1995` | **External comparator** · Exokernel: An Operating System Architecture for Application-Level Resource Management. A small privileged kernel protects physical resources while applications choose management policy through library operating systems. | Its microbenchmarks predate contemporary model serving. Their speedups cannot price a decoder. |
+| `ext_mirage_unikernels_2013` | **External comparator** · Unikernels: Library Operating Systems for the Cloud. Compile application and selected OS libraries into a single-purpose image for a hypervisor. | A bootable guest image can still depend on a host or hypervisor for device access. |
+| `ext_nuraos_2026` | **External comparator** · NuraOS: a minimal Linux appliance for local inference. A Linux kernel and minimal userland start an inference server and agent services. | Project documentation establishes the intended topology. No physical boot or performance comparison was reproduced for this book. |
+| `ext_probelogits_2026` | **External comparator** · ProbeLogits: Kernel-Level LLM Inference Primitives for AI-Native Operating Systems. Anima boots a custom kernel with CPU inference, model loading and scheduling on the machine. | One machine and different measurement campaigns limit causal attribution to kernel placement. Hosted classifier evaluations use a different execution path. |
+| `ext_exomem_2026` | **External comparator** · ExoMem: OS-Governed Memory for Local Large-LLM Inference on Mobile Edge Devices. Framework operators keep stable virtual addresses while the OS can reclaim physical pages from dormant mappings. | Memory feasibility alone does not settle latency, quality or energy requirements for a different service. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Beyond digital accelerators: end-to-end substrate accounting
@@ -433,6 +501,22 @@ include classical orchestration, data loading, error management, verification,
 and the best classical comparator. Analog and in-memory systems trade data
 movement for noise, calibration, endurance, and precision recovery.
 
+Choose where to put the meter before comparing devices.
+
+* [A neuromorphic design review](https://labs.dese.iisc.ac.in/neuronics/wp-content/uploads/sites/16/2025/01/s41586-024-08253-8.pdf#page=2)
+  proposes features that might help systems scale. Replay the
+  same task with frequent and infrequent events. Include idle
+  time, the encoder and the host.
+* [A photonics review abstract](https://www.nature.com/articles/s44287-024-00050-9)
+  identifies conversion and amplification as challenges. Trace
+  both before turning energy per optical operation into a
+  claim about a complete service.
+* In [a quantum learning construction](https://arxiv.org/pdf/2306.00061v2#page=2),
+  quantum circuits prepare information for later classical use.
+  Divide preparation cost by the number of queries before each
+  refresh and add the classical cost per query. An early refresh
+  can change which option is cheaper. Compare at matched error.
+
 Accordingly, the infrastructure record adds a `substrate_boundary` covering:
 device operation, conversion, host compute, memory, storage, interconnect,
 cooling, control, yield, packaging, utilization, reliability, replacement, and
@@ -441,6 +525,12 @@ useful governed result. A candidate advances only when quality-matched
 end-to-end work improves under the actual duty cycle and supply chain.
 
 ## Concentration is a resilience variable
+
+Two board vendors may have ordered their chips from the same
+foundry. The [OECD discussion of fabrication](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/competition-in-artificial-intelligence-infrastructure_69319aee/623d1874-en.pdf#page=15)
+describes how few firms can compete for these contracts. Ask for
+the production site and the lead time for a qualified alternative.
+If the vendors decline, mark the dependency unknown.
 
 Physical deliverability also depends on market structure. The OECD AI
 infrastructure report identifies concentration, entry barriers, and vertical
@@ -459,24 +549,26 @@ stop converging on the same bottleneck.
 
 ## Summary
 
-Physical compute governance connects a requested result to the complete system
-needed to deliver it: chips, memory, interconnect, storage, software,
-facilities, power, cooling, water, land, materials, labor, maintenance, grids,
-suppliers, communities, and retirement. Every measurement retains its
-configuration, time, location, allocation method, and uncertainty.
+A site can supply at most 1.5 MW.
+Two teams ask for the same annual allocation.
+One plans a steady 1 MW load.
+The other needs 2 MW for half the year.
+The [annual calculation](#temporal-and-local-energy-and-grid-causality) gives both teams 8,784 MWh in 2028.
+Approve the first schedule on this test.
+Ask the second team to choose another schedule or identify an additional source of capacity.
 
-This view separates nameplate capacity from useful output and efficiency from
-total effect. It enables scheduling, degradation, demand response, failover,
-repair, reuse, and denial decisions that keep quality and authority visible
-while exposing environmental burdens, correlated dependencies, concentration,
-and rebound instead of exporting them beyond the compute budget.
+That answer assumes the site limit is available to this job.
+Subtract any overlapping demand before making a commitment.
+Include cooling and the rest of the system if the figures cover chips alone.
+A meter at the wrong boundary can make both plans look feasible.
 
-AI compute is a physical system before it is a token price. Infrastructure governance joins workload quality to hardware, memory, networks, facilities, grids, cooling, water, materials, land, communities, resilience, maintenance, demand response, concentration, reuse, and retirement so efficiency cannot hide displaced burdens.
+The example tests a scheduling rule.
+It gives no forecast of local demand.
+For actual systems, compare service delivered at the required quality with power drawn over the same intervals, including retries and idle time.
 
 ## Handoff
 
-**Mathematical and Search Substrates** receives a bounded physical-cost and
-availability envelope for candidate computation. It does not inherit
-permission to ignore memory traffic, infrastructure effects, reliability,
-measurement uncertainty, or the fact that a mathematically elegant route may
-be physically worse when implemented end to end.
+A new search method cuts the number of operations but needs more memory at once.
+Would you change the schedule?
+In [Mathematical and Search Substrates](mathematical-and-search-substrates.qmd), price both methods on the same workload.
+Keep the existing method if the proposed one misses the deadline or exceeds the site limit.

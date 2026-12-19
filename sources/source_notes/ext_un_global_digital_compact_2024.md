@@ -63,3 +63,7 @@ or legitimacy in affected communities. Those are separate empirical questions.
 - Which coordination commitments can be independently verified?
 - How should conflicting jurisdictions and unequal state capacity be represented?
 - What evidence can distinguish consultation from meaningful affected-party power?
+
+## December 12, 2026 passage review
+
+On the [Compact page](https://www.un.org/global-digital-compact/en), compare implementation mapping with the later review in the timeline. Track an actual reported change separately. A scheduled review supplies no result by itself.

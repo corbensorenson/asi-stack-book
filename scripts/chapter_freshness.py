@@ -8,9 +8,11 @@ from __future__ import annotations
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 import re
+from urllib.parse import urljoin
 
 import yaml
 
+MATURITY_LABEL = 'Manuscript maturity'
 REVISION_LABEL = 'Chapter revision'
 REVIEW_LABEL = 'Source review'
 SCOPE_LABEL = 'Source review scope'
@@ -61,6 +63,11 @@ def declarations(text: str, *, as_of: date | None = None) -> dict:
         return value
 
     result = {'last_updated': event('last_updated')}
+    if 'draft_maturity' in metadata:
+        maturity = metadata['draft_maturity']
+        if not isinstance(maturity, str) or not maturity.strip():
+            raise ValueError('draft_maturity requires a nonempty description')
+        result['draft_maturity'] = maturity.strip()
     has_date = 'source_reviewed_on' in metadata
     has_scope = 'source_review_scope' in metadata
     if has_date != has_scope:
@@ -83,6 +90,7 @@ class StatusTables(HTMLParser):
         self.table = None
         self.row = None
         self.cell = None
+        self.coverage_links = []
         self.hidden = 0
         self.stack = []
 
@@ -107,6 +115,8 @@ class StatusTables(HTMLParser):
             self.row = []
         elif tag in ('td','th') and self.row is not None:
             self.cell = []
+        elif tag == 'a' and self.cell is not None and self.row == ['Source coverage']:
+            self.coverage_links.append(attrs.get('href', ''))
 
     def handle_data(self, data):
         if self.in_status and not self.hidden and self.cell is not None:
@@ -129,7 +139,7 @@ class StatusTables(HTMLParser):
             self.in_status = self.sections.pop()
 
 
-def rendered_errors(html: str, expected: dict) -> list[str]:
+def rendered_errors(html: str, expected: dict, *, chapter_id: str | None = None) -> list[str]:
     parser = StatusTables()
     try:
         parser.feed(html)
@@ -138,8 +148,16 @@ def rendered_errors(html: str, expected: dict) -> list[str]:
     if len(parser.tables) != 1:
         return ['chapter-status requires exactly one visible metadata table']
     rows = parser.tables[0]
+    if chapter_id:
+        target = f'appendices/A_source_matrix.html#coverage-{chapter_id}'
+        routes = [urljoin(f'chapters/{chapter_id}.html', href) for href in parser.coverage_links]
+        if routes != [target] or [r for r in rows if r and r[0] == 'Source coverage'] != [
+                ['Source coverage', 'Check assignments, mappings and open reviews']]:
+            return ['source coverage must link once to the matching chapter in Appendix A']
     required = {REVISION_LABEL: expected['last_updated'],
                 REVIEW_LABEL: expected.get('source_reviewed_on', UNRECORDED_REVIEW)}
+    if 'draft_maturity' in expected:
+        required[MATURITY_LABEL] = ' '.join(expected['draft_maturity'].split())
     if 'source_review_scope' in expected:
         required[SCOPE_LABEL] = ' '.join(expected['source_review_scope'].split())
     errors = []
@@ -149,6 +167,8 @@ def rendered_errors(html: str, expected: dict) -> list[str]:
             errors.append(f'{label}: expected exactly one visible value {value!r}, observed {selected!r}')
     if any(row and row[0] == 'Last updated' for row in rows):
         errors.append('legacy Last updated row survived the canonical projection')
+    if MATURITY_LABEL not in required and any(row and row[0] == MATURITY_LABEL for row in rows):
+        errors.append('rendered manuscript maturity has no declaration')
     if SCOPE_LABEL not in required and any(row and row[0] == SCOPE_LABEL for row in rows):
         errors.append('rendered source-review scope has no declared review event')
     return errors

@@ -58,3 +58,7 @@ implementation or the book's proposed migration procedure.
 - Which artifacts need hybrid signatures during the transition?
 - How should revoked, retired, or cryptographically obsolete attestations be
   represented without erasing their historical state?
+
+## December 12, 2026 passage review
+
+The [August announcement](https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips) names FIPS 203 for key encapsulation and FIPS 204 and 205 for signatures. The date belongs to the announcement. A project’s transition needs its own evidence and date. This reading covers terminology and scope only.

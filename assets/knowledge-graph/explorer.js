@@ -18,13 +18,20 @@ const stopWords = new Set(
    "what when where which with").split(" ")
 );
 const recordKinds = {
+  historical_chapter: "Original numbered chapter", appendix: "Appendix",
   chapter: "Technical chapter", claim: "Claim", claim_record: "Retained claim record",
   concept: "Concept", part: "Part", proof_target: "Proof target", reader_unit: "Reader unit",
   source: "Source", study: "Study", study_run: "Study run", transition: "Evidence transition",
   evidence_passage: "Evidence passage",
-  evidence_case: "Paired case",
+  evidence_case: "Paired case", local_experiment: "Local model experiment",
 };
 const relations = {
+  practiced_in: ["Worked exercises", "Claims to practice"],
+  local_comparison: ["Local model results", "Question under test"],
+  historical_target: ["Original chapter targets", "Original source list"],
+  topic_today: ["Where to read today", "Earlier treatment"],
+  source_reading: ["Readings for earlier topics", "Earlier source topics"],
+  dependency_reading: ["Readings for earlier dependencies", "Earlier dependency labels"],
   assigned_to: ["Assigned chapters", "Assigned sources"],
   atom: ["Exact claim", "Exact evidence records"],
   case_of_run: ["Owning run", "Selected paired cases"],
@@ -225,6 +232,24 @@ function provenance(origin, heading = "Record location") {
   return detail;
 }
 
+function readingLinks(parent, q) {
+  if (!q.reading_url) return;
+  const sections = q.paper_sections || [];
+  const paths = sections.length ? sections : [q.reading_url];
+  const list = el("ul");
+  for (const path of paths) {
+    const url = localLink(path);
+    if (!url) continue;
+    const row = el("li");
+    const heading = new URL(url).hash.slice(1).replace(/-/g, " ");
+    const label = sections.length ? `Author proposal · ${heading}` : "Open the source review";
+    row.append(link(label, url));
+    list.append(row);
+  }
+  if (list.childElementCount) parent.append(list);
+  if (q.proposed_check) parent.append(el("p", q.proposed_check));
+}
+
 function passageList(parent, passages) {
   if (!passages || !passages.length) return;
   const detail = el("details");
@@ -241,7 +266,7 @@ function passageList(parent, passages) {
     }
     list.append(row);
   }
-  detail.append(el("summary", "Reviewed passage references"), list);
+  detail.append(el("summary", "Source locations"), list);
   parent.append(detail);
 }
 
@@ -257,7 +282,7 @@ function scopeDetails(scope) {
   return details;
 }
 
-function renderRelation(item) {
+function renderRelation(item, predicate) {
   const row = el("li");
   row.append(nodeLink(item.id, item.title));
   const q = item.qualifiers;
@@ -268,15 +293,28 @@ function renderRelation(item) {
     row.append(el("p", `Parent support effect · ${q.parent_support_state_effect}`, "metadata"));
   }
   if (q.scope && typeof q.scope === "object") row.append(scopeDetails(q.scope));
-  if (q.url && localLink(q.url)) row.append(link("Open the reader example", localLink(q.url)));
+  if (q.url && localLink(q.url)) {
+    const label = predicate === "practiced_in" ? "Try the exercise" : "Open the reader example";
+    row.append(link(label, localLink(q.url)));
+  }
   if (q.review_state) row.append(el("p", `Passage review · ${q.review_state}`, "metadata"));
+  if (q.review_origin) {
+    const reference = el("p", "Recorded label · ", "metadata");
+    reference.append(el("code", q.recorded_target));
+    row.append(reference, el("p", q.review_reason));
+    if (q.recorded_target.endsWith(".core")) {
+      row.append(el("p", "Related claim only. The original claim ID has no exact match.", "limit"));
+    }
+    row.append(provenance(q.review_origin, "Routing decision"));
+  }
   if (q.via_alias) {
     const legacy = el("p", "Legacy reference ", "metadata");
     legacy.append(el("code", q.recorded_target));
     row.append(legacy);
     if (q.alias_origin) row.append(provenance(q.alias_origin, "Chapter history"));
   }
-  passageList(row, q.passages);
+  readingLinks(row, q);
+  passageList(row, [...(q.passages || []), ...(q.note_ranges || [])]);
   row.append(provenance(item.origin, "Relationship source"));
   return row;
 }
@@ -374,7 +412,7 @@ function groupFilter(group, label, rows, controls) {
         return page[offset % pageSize];
       }));
       if (request !== token) return;
-      list.append(...hits.map(renderRelation));
+      list.append(...hits.map(item => renderRelation(item, group.predicate)));
       rows.hidden = controls.hidden = true;
       state.textContent = ranked.length ? `Showing ${shown.length} of ${ranked.length} matching links.` :
         "No links in this group match. Try a shorter title or an exact ID.";
@@ -392,9 +430,10 @@ function renderGroup(group, open) {
   const label = labels[group.direction === "out" ? 0 : 1];
   pane.append(el("summary", `${label} (${group.total})`));
   const list = el("ul");
-  list.append(...group.neighbors.map(renderRelation));
+  const render = item => renderRelation(item, group.predicate);
+  list.append(...group.neighbors.map(render));
   if (group.pages) {
-    const controls = pager(list, renderRelation, group.pages, group.total);
+    const controls = pager(list, render, group.pages, group.total);
     if (group.member_index) pane.append(...groupFilter(group, label, list, controls));
     pane.append(list, controls);
   } else {
@@ -423,7 +462,8 @@ function renderRecord(packet) {
   if (localLink(node.url)) record.append(link("Open in the book", localLink(node.url)));
   if (node.primary_url && /^https?:\/\//i.test(node.primary_url)) {
     const source = el("p");
-    source.append(link("Open the primary source", node.primary_url));
+    source.append(link(node.kind === "historical_chapter" ? "Read the original chapter" :
+      "Open the primary source", node.primary_url));
     record.append(source);
   }
   if (node.dictionary_url) record.append(link("Dictionary entry", localLink(node.dictionary_url)));

@@ -59,6 +59,26 @@ class ReaderSiteTransactionTests(unittest.TestCase):
         self.assertFalse((self.site / ".site.lock").exists())
         self.assertTrue((self.root / ".site.lock").is_file())
 
+    def test_finalized_check_still_rejects_payload_and_manifest_drift(self):
+        with self.assertRaisesRegex(ValueError, "requires --check"):
+            reader.install(self.site, finalized=True)
+        manifest = self.destination / reader.INSTALL_MANIFEST
+        expected = json.loads(manifest.read_bytes())
+        with patch.object(reader, "finalized_rows", return_value=expected["files"]):
+            reader.install(self.site, check=True, finalized=True)
+            extra = self.destination / "additional.json"
+            extra.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "changed"):
+                reader.install(self.site, check=True, finalized=True)
+            extra.unlink()
+            page = self.destination / "chapters/unit.html"
+            page.write_text(page.read_text() + "unexpected edit")
+            with self.assertRaisesRegex(ValueError, "changed"):
+                reader.install(self.site, check=True, finalized=True)
+            manifest.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "stale"):
+                reader.install(self.site, check=True, finalized=True)
+
     def test_source_copy_failure_keeps_complete_previous_reader(self):
         self.update()
         with patch.object(reader.shutil, "copytree", side_effect=OSError("copy interrupted")):

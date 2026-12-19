@@ -5,44 +5,28 @@ unit_id: "unit-08"
 
 ## The Patch Leaves the Repository
 
-Imagine the repository change becoming a shared dependency. It begins inside
-a boundary that seems manageable. A maintainer
-proposes it. Reviewers inspect it. Automated checks run. Someone with merge
-authority accepts or rejects it. Even when the decision is difficult, the roles
-can be named and the affected artifact can be identified.
+Leena’s ride to an appointment disappears from the dispatch list.
+The program that pays for the ride has just corrected her eligibility
+record. Which office should she call?
 
-Then the repository becomes infrastructure.
+In this fictional case the program can correct its own register.
+A partner schedules the vehicles. A third person can authorize a
+payment if the ride is lost. Imagine that each reports success on
+its own screen. What would you need to see before telling Leena that
+a vehicle is on the way?
 
-Other projects depend on its package. Several organizations rely on its release
-service. Volunteer maintainers, commercial users, public institutions, and
-people who never agreed to the project's governance are exposed to its
-behavior. A change that saves the original team an hour may transfer days of
-work to downstream operators. A security measure that protects one population
-may deny service to another. An emergency response that is lawful in one place
-may violate duties in another. A clean rollback may restore the code while
-leaving financial loss, inaccessible services, damaged records, or uncorrected
-public claims behind.
+This is what changes when our repository becomes a shared service.
+One team can restore an earlier software version. The partner may
+already have acted on the earlier message. Someone has to check the
+dispatch list, find out whether a driver can still arrive and follow
+up with Leena. [Try closing her case](#service-eligibility-remedy).
 
-The engineering problem has changed. The question is no longer only whether an
-authorized operator may modify an artifact. It is who can authorize effects
-across institutions, whose interests count, how disagreements cross
-jurisdictions, and what happens after prevention fails. Capability does not
-create mandate. Technical correctness does not create legitimacy. Stopping an
-incident does not by itself restore the people and institutions that absorbed
-its effects.
-
-This is where governance becomes more than a permission system. A governed AI
-stack needs institutions that can turn bounded evidence into contestable
-collective action, and it needs resilience mechanisms that continue after a
-decision, model, provider, or control has failed. Neither layer may borrow the
-other's conclusion. An institution can possess a mandate and still respond
-badly. A response network can restore a service and still lack lawful authority,
-representative standing, or an adequate remedy.
-
-The central design problem is therefore not to create one global approval bit.
-It is to preserve the differences among mandate, evidence, participation,
-enforcement, remedy, resistance, recovery, and adaptation while allowing them
-to compose under pressure.
+**Capability does not
+create mandate.** The team that can repair the system may lack the
+power to award compensation. The office empowered to award it may
+lack the evidence that anyone was paid. Follow both questions across
+the organizations involved, including people who had no say in the
+choice of software.
 
 ## Capability Is Not Mandate
 
@@ -232,6 +216,35 @@ new exposure and reopen containment. Adaptation can reduce one threat while
 creating a new concentration or access failure. A resilient system therefore
 does not force every incident through a neat linear pipeline. It preserves the
 state of each capacity and the residuals that keep the case open.
+
+### Did losses fall? {#reported-losses}
+
+In a fictional town, 20 of 1,000 applicants report a lost payment.
+The next year, 30 of 3,000 do. Each report identifies one verified
+loss for a different applicant. The office proposes closing a help
+desk because the rate fell. Do you agree?
+
+<details>
+<summary>Account for people who never reported</summary>
+
+The desk saw ten more cases. Reports per applicant fell from
+two in a hundred to one. With complete reporting in both years,
+the fraction of applicants affected fell.
+
+Now suppose everyone reported in the first year but only one
+in four affected people reported in the second. The same logs
+are consistent with 120 losses among 3,000 applicants, or four
+in a hundred. At one in two reporting, the loss rates tie.
+These are possible histories. The logs give no way to choose
+among them.
+
+Keep a way to report a missing payment. Before closing the desk,
+check a sample drawn from the applicant list, including people
+who never contacted it. Keep track of whom you could not reach.
+Even a real fall would leave a question about how much work the
+desk now has and who could use its replacement.
+
+</details>
 
 ## One Shared Service, Many Authorities
 
@@ -430,11 +443,63 @@ still says the appointment was missed. Remedy closes only after the officer
 verifies the promised action or issues a reasoned decision for the remaining
 loss. Reopening a reservation tomorrow cannot supply yesterday's service.
 
+Try closing the case yourself. The officer authorizes reimbursement.
+The payment never arrives. The appeals office sees a closed decision.
+Leena shows the coordinator that the transfer was returned. The program
+counts this as one successful remedy. Which count should change?
+
+<details>
+<summary>Check the decision against Leena’s experience</summary>
+
+Keep one corrected eligibility record and one missed ride. Record one
+approved payment and zero delivered payments. The officer reopens the
+payment, asks Leena which delivery method she can use and sets a time
+to confirm receipt. A reply from the same payment queue would repeat
+the original mistake. Even after payment reaches her, the missed
+appointment stays in the service history.
+
+Now give the operator a bonus for closing appeals quickly. Moving the
+finish line to authorization improves that number without delivering
+a single additional payment. Have a reviewer outside the operator’s
+team check delivery and ask who never made it into the appeals list.
+
+</details>
+
 Now suppose the only people in the program's remedy count are those who
 successfully filed an appeal. A resident who never received the notice may be
 missing completely. Compare the appeal records with the affected service
 roster within the program's access and privacy rules. Report how many cases
 remain unobserved alongside the remedy count.
+
+### Who can correct the record? {#correct-the-record}
+
+A grant applicant receives a rejection. The rejection says the
+application arrived late. The applicant has a receipt showing a
+submission before the deadline. A review panel can see the score
+but cannot inspect timestamps. An administrator can inspect the
+timestamps but cannot change the decision.
+
+Would adding a second reviewer help? What is the smallest change
+that would let the applicant challenge the result?
+
+<details>
+<summary>Follow the receipt to a decision</summary>
+
+Give the applicant one reachable contact. Ask the administrator
+to compare the receipt with the submission record and identify
+which clock and time zone each used. Send the finding and any
+remaining uncertainty to a panel member authorized to reopen the
+case. Tell the applicant the reason and how to challenge it.
+
+Now suppose the receipt marks the start of an upload, while the
+deadline applies to completion. The same evidence may support a
+different decision. Ask which event counts before changing the
+outcome.
+
+[Check the contact’s authority](https://corbensorenson.github.io/asi-stack-book/chapters/human-ai-organizations-delegation-and-accountability.html#accountability-causation-evidence-access-and-remedy).
+The exercise uses invented rules. It leaves any legal claim open.
+
+</details>
 
 ## Concentration and Gradual Loss of Human Influence
 
@@ -534,7 +599,7 @@ review skills, alternative providers, and local operating capacity decay. A
 periodic legitimacy and resilience review should examine option loss, not just
 incident counts.
 
-## The Strongest Simpler Baseline
+## Could a smaller institution hear the same appeal? {#the-strongest-simpler-baseline}
 
 The strongest alternative is not no governance. It is a compact arrangement:
 ordinary law and contracts, a competent regulator or accountable governing
@@ -592,11 +657,16 @@ record does not prove that people recovered. A fast response does not establish
 lawful or equitable remedy. A resilience packet does not authorize deployment,
 raise a claim's support state, or prove acceptable residual harm.
 
-This Human Reader synthesis does not combine the two finite reviews into a
-stronger theorem. The institutional chapter owns mandate, jurisdiction,
-participation, enforcement, and legitimacy. The resilience chapter owns the
-domain-specific resist, absorb, recover, and adapt network. Their composition is
-a design argument whose real-world performance remains untested here.
+Suppose the officer sends an identical payment order in two versions
+of Leena’s case. In one version the money arrives. In the other the
+bank returns it. The office could show the same authorization and the
+same response time in both versions. Only one payment reached Leena.
+
+The two reviews together cannot establish delivery. The institutional
+review identifies who owes the remedy. The recovery review asks what
+reached the affected person. Even a bank confirmation would leave open
+whether the payment made up for the missed appointment. How well the
+combined process works in practice remains untested here.
 
 The external sources mapped by the live chapters provide legal, standards,
 incident-response, AI-risk, and international-coordination comparators. They
@@ -606,14 +676,16 @@ the art in deployment.
 
 ## From a Minimum Packet to a Mature Governance Fabric
 
-The minimum viable implementation is a shared packet, not a new world
-government. For one cross-organizational service, record the decision or
-incident identity, participating institutions, claimed mandates, jurisdictions,
-affected populations, relevant instruments, evidence references, data-sharing
-limits, response roles, service dependencies, resistance and absorption state,
-recovery and remedy owners, disputes, expiry, and residuals. Give each actor a
-way to sign, reject, narrow, or annotate its portion without endorsing the
-whole.
+Start with one case shared by two organizations. Put the case number
+and deadline on both copies. Ask the program to identify the rule,
+the decision and who can challenge it. Ask the dispatcher what it
+received, when it acted and which service can still be restored.
+Share only what each side may see. Identify any missing participant
+or dispute about who has power to act.
+
+Each side can confirm or contest its own entry. If the ride is still
+missing, the record needs two names. Who is checking for a replacement?
+Who will follow the claim for a remedy if the appointment passes?
 
 Exercise the packet in a tabletop scenario before attaching it to live
 authority. Introduce conflicting jurisdictions, missing participants, a weak
@@ -649,7 +721,7 @@ It measures prevented and realized harm, continuity, remedy, adaptation,
 distributional burden, institutional capacity, privacy cost, response delay,
 and total governance work. No single metric controls admission.
 
-## The Strongest Objection
+## Who checks the institution? {#the-strongest-objection}
 
 Institutional machinery can become the problem it claims to solve. Large
 organizations can dominate standards and evidence. Incumbents can turn
@@ -674,7 +746,7 @@ that a schema can eliminate. The proposal is justified only if tested
 arrangements improve real coordination and recovery without imposing greater
 domination, surveillance, exclusion, or delay than their alternatives.
 
-## Evidence That Would Change the Conclusion
+## Which institutions could we do without? {#evidence-that-would-change-the-conclusion}
 
 The architecture should become smaller if leaner institutions preserve
 standing, jurisdiction, challenge, coordination, response, remedy, and recovery
@@ -691,27 +763,20 @@ outcomes, independent evaluation, cross-institution reproduction, and transfer
 across jurisdictions and threat classes. A successful fixture or formal record
 review is not enough.
 
-## What This Establishes
+## Who still owes Leena a remedy? {#what-this-establishes}
 
-Governance at institutional scale is not one larger permission system. It is a
-composition of mandates, jurisdictions, evidence, participation, enforcement,
-remedy, and resilience capacities that must remain distinct even while they
-coordinate.
+The coordinator owns the missed ride, the reviewer owns the corrected
+record and the remedy officer owns the failed payment. A new contractor
+can take over the service while all three duties remain visible. Ask for
+evidence of delivery from the person or institution able to observe it.
+Leave the loss unresolved if nobody can establish what happened.
 
-The practical rule is simple to state and hard to implement: no actor should
-gain public authority from technical capability, and no provider should declare
-societal recovery from the completion of its own response. Shared records can
-make those substitutions harder. Finite proofs can protect exact boundaries in
-the record logic. Neither supplies legitimacy or resilience by itself.
+A vendor offers a replacement that improves the average number of
+successful checks. Would you switch if it missed every returned payment?
+[Unit 9](unit-09-stable-capability-fields-and-governed-replacement.qmd)
+takes up that decision.
 
-Part I has now moved from the system boundary to the public institutions around
-it. Part II turns inward again. Its first question is how a capability can
-change behind these boundaries without inheriting readiness, authority, or
-support from the component it replaces.
-[Unit 9](unit-09-stable-capability-fields-and-governed-replacement.qmd) takes
-over that replacement boundary. It must retain the affected consumers, unresolved
-recovery duties, and authority conditions instead of describing a new component
-as ready because the old service was trusted. Detailed finite results remain
+Detailed finite results remain
 with the [institutional](https://corbensorenson.github.io/asi-stack-book/chapters/institutions-international-coordination-and-public-legitimacy.html)
 and [resilience](https://corbensorenson.github.io/asi-stack-book/chapters/societal-resilience-and-misuse-defense.html)
 owners.

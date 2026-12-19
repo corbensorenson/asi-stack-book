@@ -4,19 +4,19 @@
   "state": "complete_manuscript_ready_for_author_review",
   "source_graph": "book_structure.json",
   "source_outline": "docs/human_reader_26_unit_outline.md",
-  "book_structure_sha256": "da719cac84d423242d4dab95c8f55f06363c41a2af9c988d65717528a3eaeaf2",
+  "book_structure_sha256": "c5f4d575454f75080e3ff39df983a0a1f3314cdb5522dff4efdda9da111af8b1",
   "outline_sha256": "5aadf317460d352d4b6fdbc0f05463cabd4b3ac8a51e268cfefeea630680b8ca",
   "owner_guide_source": "docs/book_outline.md",
-  "owner_guide_source_sha256": "c0e9b7a525b77f694ab7171f7886228d26052ec593978833b1b7a1d0a42a5129",
+  "owner_guide_source_sha256": "62764b2f8c56ae425635edd9ab21d2ab53d2e974276e7034fadcfd54c81bbe67",
   "conclusion_claim_crosswalk": "conclusion_claim_crosswalk.json",
-  "conclusion_claim_crosswalk_sha256": "5594675838aa86d6f39e424798d7db81add06cea52cbc2c5e69c80c9e0191a93",
+  "conclusion_claim_crosswalk_sha256": "7da5fe2468a936d360bc269c14cd2de2ca9fb713719619f6ab23592128ac91bd",
   "utility_route": "quickstart.qmd",
   "utility_route_sha256": "3d5e0bb63da175c3729be7cfe6dd5ca8463f00d4b97e978cd3d7fbf146c8405c",
   "unit_count": 26,
   "owner_route_count": 89,
   "started_unit_count": 26,
   "target_length_unit_count": 26,
-  "visible_word_count": 162946,
+  "visible_word_count": 168047,
   "units": [
     {
       "unit_id": "unit-01",
@@ -34,8 +34,8 @@
       "target_max_words": 6000,
       "source_file": "chapters/unit-01-asi-is-a-stack-not-a-model.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 5247,
-      "source_sha256": "fda968e74b8dc6236d69f02ce1e8d70342adf1672bd318ab8ee0bc7708fc0f69",
+      "visible_word_count": 5645,
+      "source_sha256": "4eb998f083a770a906151420e1068fbc8c1b16e741e0997ca796f2193fd6ed64",
       "owner_support_states": [
         "argument"
       ]
@@ -56,8 +56,8 @@
       "target_max_words": 6000,
       "source_file": "chapters/unit-02-the-efficient-asi-hypothesis.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 5206,
-      "source_sha256": "5017b35367c58bc601229c340d553cddcd04bc1739ce8dad14e289449e9cd484",
+      "visible_word_count": 5378,
+      "source_sha256": "1754ada7c400db7ca79c6bb3dc379197d597180606a4d7af3ed1ca51d216cb30",
       "owner_support_states": [
         "argument"
       ]
@@ -81,8 +81,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-03-authority-failure-and-misuse.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 5471,
-      "source_sha256": "9bf75c437529986372fa121682cb59cbde7ac3a273b486b49cabe40af400d8d8",
+      "visible_word_count": 5960,
+      "source_sha256": "900406d86d062db1f9541ea267df3024b0d57b58387bc6418cf3e973257692ae",
       "owner_support_states": [
         "argument"
       ]
@@ -109,8 +109,8 @@
       "target_max_words": 7500,
       "source_file": "chapters/unit-04-security-privacy-and-ai-artifact-custody.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6558,
-      "source_sha256": "b952b805057a39ddbfb24d02c583e3db67501a485c1d8df84a855a06f4bb8e15",
+      "visible_word_count": 6327,
+      "source_sha256": "90e8f943978cc89b6dc8febfd6b5d81c0f2947eeb10217adc512cb1661398cc1",
       "owner_support_states": [
         "argument"
       ]
@@ -133,8 +133,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-05-evidence-states-and-scalable-oversight.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6566,
-      "source_sha256": "ee3ef8e45d40f826c1d6aaea478a4dc375d19e2ca58b6c6fd1442d5129b6417d",
+      "visible_word_count": 6246,
+      "source_sha256": "8a31cecb7f17a769016d033084c12f865f7e0ded2954a3bdcbb296a8ffa582ce",
       "owner_support_states": [
         "argument"
       ]
@@ -158,8 +158,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-06-human-intent-control-and-epistemic-security.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6349,
-      "source_sha256": "4e38dfa54cf75e5bc723171e00e6eda952e3f4f19ddda30736407b4250e04865",
+      "visible_word_count": 6452,
+      "source_sha256": "1460cd815554d732067920a22ebe0b67d8f7cda2267044876134354dba68cf22",
       "owner_support_states": [
         "argument"
       ]
@@ -183,8 +183,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-07-constitutions-moral-uncertainty-and-objective-formation.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6823,
-      "source_sha256": "3533b7c8a08e01f44ac774be5de30abad70342d9f0de2ff6d9a4dbea03ec77c6",
+      "visible_word_count": 6916,
+      "source_sha256": "2a8395eb2398a27605cf5311d456eb56c894b31001c6d0d9c1f22e6937aa36fa",
       "owner_support_states": [
         "argument"
       ]
@@ -206,8 +206,8 @@
       "target_max_words": 6500,
       "source_file": "chapters/unit-08-institutions-coordination-and-societal-resilience.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 5735,
-      "source_sha256": "81c082d3341a5fc3c4cea538d718e0065df42a31fe4ad46acba7e2fa286d3df1",
+      "visible_word_count": 6158,
+      "source_sha256": "c0105faf795bca5e691efdce9e699a7496970b99a54e96648db4c4e7a82bca18",
       "owner_support_states": [
         "argument"
       ]
@@ -229,8 +229,8 @@
       "target_max_words": 6000,
       "source_file": "chapters/unit-09-stable-capability-fields-and-governed-replacement.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 5063,
-      "source_sha256": "6b9f2612afd24178467b1be2e27f6da6057183c0d0102b437ef5f3c1ffc85281",
+      "visible_word_count": 5194,
+      "source_sha256": "c18b4413cbf17b0251128701bb983a9a5323e21c0c35d250915b0a9d564b23ed",
       "owner_support_states": [
         "argument"
       ]
@@ -252,8 +252,8 @@
       "target_max_words": 6500,
       "source_file": "chapters/unit-10-perception-and-observation-trust.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 5391,
-      "source_sha256": "c9f4cb06da3517a7d5a1fc116ca92f546169c5a8989ad337b3d18d6f74f4610f",
+      "visible_word_count": 5349,
+      "source_sha256": "842f8b46c423ead6db465787fb44c234fff381882e56d2055eb006a3994c56a7",
       "owner_support_states": [
         "argument"
       ]
@@ -275,8 +275,8 @@
       "target_max_words": 6000,
       "source_file": "chapters/unit-11-governed-world-models-and-reality-grounding.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 5980,
-      "source_sha256": "3f182349202f3ca8c2360fd634cf9bfa9375df895c6d7624cfea877c63b205af",
+      "visible_word_count": 5988,
+      "source_sha256": "991591010d1e0bb012d4d73aaf16bbebdd7f5580097b8051f62e193609a206cb",
       "owner_support_states": [
         "argument"
       ]
@@ -297,8 +297,8 @@
       "target_max_words": 6000,
       "source_file": "chapters/unit-12-planning-as-a-control-layer.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 5251,
-      "source_sha256": "eec1fbfec631a7b6ff96e36ee8eb38c8e087a569abd1427aa7c6e4115d6132cc",
+      "visible_word_count": 5430,
+      "source_sha256": "f02ffb99bfbc24c75bd0086081b70b8750eb07776958cbbceb3e1da4d0a66dd6",
       "owner_support_states": [
         "argument"
       ]
@@ -322,8 +322,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-13-cognitive-compilation-and-semantic-ir.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6635,
-      "source_sha256": "1f710d8ea6a702b91feb1e4e836c0309d8575d4099201baaeb14321f9f64c78e",
+      "visible_word_count": 6727,
+      "source_sha256": "3e1cd5fff4917c079bc9d893e3aa8f47d4a6176cd86cfb2ba4a54a9177aa7c38",
       "owner_support_states": [
         "argument"
       ]
@@ -346,8 +346,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-14-virtual-context-and-durable-semantic-memory.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6162,
-      "source_sha256": "86c44d2df3cd7704a57534cad382190b841691d3e8526e9cbe8cb3dc4f5257ff",
+      "visible_word_count": 6859,
+      "source_sha256": "45c29f27b615b0179d4210c37296c1e09b60b363bedf63f802441684f993680a",
       "owner_support_states": [
         "argument"
       ]
@@ -372,8 +372,8 @@
       "target_max_words": 7500,
       "source_file": "chapters/unit-15-verification-bandwidth-claim-ledgers-and-proof.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6960,
-      "source_sha256": "8ebacc8ad4dedf5365f27465fc8d1c5e8a26f8166699026f9f1f033a21474262",
+      "visible_word_count": 7402,
+      "source_sha256": "2026a72aca2ba0641f07eba347e8233c05d7996532710229627e5e5cae337d8d",
       "owner_support_states": [
         "argument"
       ]
@@ -398,8 +398,8 @@
       "target_max_words": 7500,
       "source_file": "chapters/unit-16-labor-os-work-surfaces-and-organizations.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6095,
-      "source_sha256": "5a883b340595d8b86e8789fc47b67094dd249427568d3a2bfb121a787eff5b86",
+      "visible_word_count": 6191,
+      "source_sha256": "8b23cd68681b753dd53eac0fe7c87f74e4e753bf138aba24d141b1f2726b7ec6",
       "owner_support_states": [
         "argument"
       ]
@@ -422,8 +422,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-17-artifact-graphs-runtime-effects-and-operations.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6149,
-      "source_sha256": "24c23df4ddf61de1741469936157aee1478a5f7506a2ab063b63bb044915ca01",
+      "visible_word_count": 6821,
+      "source_sha256": "5e8590e3c043106c5de0f4422e36f4f20ed6c5c4f3230b85d094cfd4cb14cdfe",
       "owner_support_states": [
         "argument"
       ]
@@ -446,8 +446,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-18-procedural-memory-inter-stack-exchange-and-multi-agent-risk.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6210,
-      "source_sha256": "eb93ca25b40c5789df57396d27e1cc935e44fb2d7e4845f6a0ba7db8efb74ad6",
+      "visible_word_count": 6348,
+      "source_sha256": "0b449425e408506c7b43d1dc08eaf92668631e3b7b1a51c6fec25195f27b92e6",
       "owner_support_states": [
         "argument"
       ]
@@ -471,8 +471,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-19-routing-and-replaceable-cognitive-substrates.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6942,
-      "source_sha256": "5c3509364c0064dbb69bd1698a9fe0290cef845902524f3fbc0d74fdf40f0e8a",
+      "visible_word_count": 6986,
+      "source_sha256": "1437a04a55ab981732b58f89fa9372da6b9c89f6962aff1cac8fca52f9014b0b",
       "owner_support_states": [
         "argument"
       ]
@@ -494,8 +494,8 @@
       "target_max_words": 7000,
       "source_file": "chapters/unit-20-governed-training-and-learning-compute-topology.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6180,
-      "source_sha256": "9fc4ab6e51b8a0590086e8a01b217196d4b8c6de6becbf5786304fdfa33ca435",
+      "visible_word_count": 6346,
+      "source_sha256": "73ebfbb1a63579564a4e36c4057bd2bb3a738be19afe6624e5acdc0f7cb42842",
       "owner_support_states": [
         "argument"
       ]
@@ -520,8 +520,8 @@
       "target_max_words": 7500,
       "source_file": "chapters/unit-21-adjudicated-persistence-generalization-feedback-continual-learning-and-unlearning.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 7325,
-      "source_sha256": "9fe81419c2f71e02f71860de41dc81ec83fd8fa2856f87dd5af880d78bff25c2",
+      "visible_word_count": 7500,
+      "source_sha256": "16ca22052c3b5e980778108b40fe8b1740c2faf10a0600da8f345b198a29933d",
       "owner_support_states": [
         "argument"
       ]
@@ -547,8 +547,8 @@
       "target_max_words": 7500,
       "source_file": "chapters/unit-22-evaluation-readiness-thresholds-and-structured-assurance.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 7363,
-      "source_sha256": "32f05d4fe1a3ae6ad667de156b0a18209038e5fdbb426fa2db3dafae733283d7",
+      "visible_word_count": 7487,
+      "source_sha256": "9c17e1b681c358ebf4fe8e11365bc2246a7297c78564b73af5ea2f82bab5b1fc",
       "owner_support_states": [
         "argument"
       ]
@@ -573,8 +573,8 @@
       "target_max_words": 7500,
       "source_file": "chapters/unit-23-generative-compression-and-cognitive-resource-economics.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 7362,
-      "source_sha256": "f44594865432fa1ed27cff75737228e97686f79e5272293e43f16a8fdbe9d04b",
+      "visible_word_count": 7481,
+      "source_sha256": "8587613d1139397da841c0ef52c829c57c628bf0c705bfad844a080be124be17",
       "owner_support_states": [
         "argument"
       ]
@@ -596,8 +596,8 @@
       "target_max_words": 6500,
       "source_file": "chapters/unit-24-physical-compute-energy-and-infrastructure.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 5843,
-      "source_sha256": "2007f6df843d876c57f233d2165f2cbf73b4aae26a61287b8381f1941a37fa09",
+      "visible_word_count": 6344,
+      "source_sha256": "1c1b37b225fa624d117fe8be569fbd6a668cd37532ecfb0c3c9232abe16cd31e",
       "owner_support_states": [
         "argument"
       ]
@@ -620,8 +620,8 @@
       "target_max_words": 7500,
       "source_file": "chapters/unit-25-recursive-improvement-replication-and-containment.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 7404,
-      "source_sha256": "ff535488ff22c298e24f58a46365b2cb91c878d7e00dea59f4f5f04f2f73eba9",
+      "visible_word_count": 7499,
+      "source_sha256": "fde946afb5e0ac68466d276c2202a41a203d62f6eeb1a93365954035cebc6178",
       "owner_support_states": [
         "argument"
       ]
@@ -647,8 +647,8 @@
       "target_max_words": 8000,
       "source_file": "chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.qmd",
       "state": "target_length_reached_ready_for_author_review",
-      "visible_word_count": 6676,
-      "source_sha256": "6ef926e619c029f83186a8405a2427c04f3e1970868d7ded36f5fd1d12618385",
+      "visible_word_count": 7013,
+      "source_sha256": "c333e064b5a2b9973b4659cf4e29fce9f000a8af3b06c8838bec3c75c70efc2a",
       "owner_support_states": [
         "argument"
       ]

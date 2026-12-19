@@ -9,6 +9,9 @@ import json
 from pathlib import Path
 import re
 
+from admission_guard import canonical_access
+from projection_files import install_text_set, manifest_bytes
+
 
 ROOT = Path(__file__).resolve().parents[1]
 STRUCTURE = ROOT / "book_structure.json"
@@ -97,7 +100,9 @@ def initialize_metadata(structure: dict, status: dict) -> None:
             parent_id = None
             visibility = "main_book"
 
-        chapter["publication"] = {
+        # Initialization fills absent metadata only. Later composition reviews
+        # own the recorded state and routes. Conflicts must fail validation.
+        chapter.setdefault("publication", {
             "role": role,
             "parent_id": parent_id,
             "visibility": visibility,
@@ -106,11 +111,11 @@ def initialize_metadata(structure: dict, status: dict) -> None:
             "claim_ownership": "preserved_local_no_inheritance",
             "editorial_state": "metadata_classified_prose_unchanged",
             "support_state_effect": "none",
-        }
-        chapter["human_reader_unit_id"] = unit_by_owner[chapter_id]
+        })
+        chapter.setdefault("human_reader_unit_id", unit_by_owner[chapter_id])
 
 
-def build_preview(structure: dict) -> dict:
+def build_preview(structure: dict, *, source: bytes | None = None) -> dict:
     all_chapters = chapters(structure)
     roles: dict[str, list[dict]] = {}
     for chapter in all_chapters:
@@ -134,7 +139,7 @@ def build_preview(structure: dict) -> dict:
         "product_id": "editorial-migration-metadata-preview",
         "state": "manuscript_complete_public_html_deployed",
         "sources": ["book_structure.json", "docs/human_reader_26_unit_outline.md"],
-        "book_structure_sha256": digest(STRUCTURE),
+        "book_structure_sha256": digest(STRUCTURE) if source is None else hashlib.sha256(source).hexdigest(),
         "human_reader_outline_sha256": digest(OUTLINE),
         "reference_owner_count": len(all_chapters),
         "main_book_owner_count": sum(
@@ -159,32 +164,61 @@ def build_preview(structure: dict) -> dict:
     }
 
 
+def synchronize(*, initialize: bool) -> dict:
+    from validate_editorial_migration import validate
+
+    def render(value):
+        return json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+
+    def proposed():
+        source = manifest_bytes(STRUCTURE)
+        if source is None:
+            raise ValueError("missing book structure")
+        structure = json.loads(source)
+        status = load(STATUS)
+        if not isinstance(structure, dict) or not isinstance(status, dict):
+            raise ValueError("book structure and roadmap status must contain objects")
+        outputs = {}
+        if initialize:
+            initialize_metadata(structure, status)
+            if structure != json.loads(source):
+                source = render(structure).encode()
+            outputs[STRUCTURE] = source.decode()
+        expected = build_preview(structure, source=source)
+        errors = validate(structure, status, expected, source=source)
+        if errors:
+            raise ValueError("editorial migration refused:\n - " + "\n - ".join(errors))
+        outputs[PREVIEW] = render(expected)
+        return outputs
+
+    with canonical_access(ROOT, write=True):
+        previous = {path: manifest_bytes(path) for path in (STRUCTURE, PREVIEW)}
+        outputs = proposed()
+        if any(manifest_bytes(path) != data for path, data in previous.items()):
+            raise ValueError("book structure or preview changed during preparation")
+        install_text_set(ROOT, ROOT / "build/.editorial-preview-incomplete",
+                         STRUCTURE if initialize else PREVIEW, outputs, proposed)
+        return json.loads(outputs[PREVIEW])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--initialize-metadata", action="store_true")
-    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--initialize-metadata", action="store_true", help="Fill missing publication metadata and routes")
+    parser.add_argument("--write", action="store_true", help="Refresh only the editorial preview")
     args = parser.parse_args()
-
-    structure = load(STRUCTURE)
-    if not isinstance(structure, dict):
-        raise SystemExit("book_structure.json must contain an object")
-    if args.initialize_metadata:
-        status = load(STATUS)
-        if not isinstance(status, dict):
-            raise SystemExit("roadmap status must contain an object")
-        initialize_metadata(structure, status)
-        STRUCTURE.write_text(json.dumps(structure, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    expected = build_preview(structure)
-    rendered = json.dumps(expected, indent=2, ensure_ascii=False) + "\n"
     if args.write or args.initialize_metadata:
-        PREVIEW.write_text(rendered, encoding="utf-8")
+        try:
+            expected = synchronize(initialize=args.initialize_metadata)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise SystemExit(str(error)) from error
         print(
-            f"Wrote editorial preview: {expected['reference_owner_count']} owners, "
+            f"Editorial preview synchronized: {expected['reference_owner_count']} owners, "
             f"{expected['main_book_owner_count']} main-book owners, "
             f"{expected['human_reader']['unit_count']} Human Reader units."
         )
         return
+    expected = build_preview(load(STRUCTURE))
+    rendered = json.dumps(expected, indent=2, ensure_ascii=False) + "\n"
     if not PREVIEW.exists() or PREVIEW.read_text(encoding="utf-8") != rendered:
         raise SystemExit("Editorial migration preview is stale; run with --write")
     print(

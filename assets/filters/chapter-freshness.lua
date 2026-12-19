@@ -32,6 +32,8 @@ end
 function Pandoc(doc)
   if not doc.meta.chapter_id then return doc end
   local revision = calendar_date(text(doc.meta.last_updated), 'last_updated')
+  local maturity = text(doc.meta.draft_maturity)
+  if maturity and not maturity:match('%S') then reject('empty draft_maturity') end
   local review = text(doc.meta.source_reviewed_on)
   local scope = text(doc.meta.source_review_scope)
   if (review ~= nil) ~= (scope ~= nil) or (scope and not scope:match('%S')) then
@@ -53,7 +55,7 @@ function Pandoc(doc)
   end
   if not metadata_table then
     -- Consolidated owners may use a prose-only status section. Generate just
-    -- the date table; retain every original prose block in its original order.
+    -- the metadata table; retain every original prose block in its original order.
     metadata_table = pandoc.read('| Field | Value |\n|---|---|\n| Chapter revision | placeholder |', 'markdown').blocks[1]
     doc.blocks:insert(status_index + 1, metadata_table)
   end
@@ -62,7 +64,7 @@ function Pandoc(doc)
     local kept = pandoc.List()
     for _, existing in ipairs(body.body) do
       local label = existing.cells[1] and text(existing.cells[1].contents)
-      if label ~= 'Last updated' and label ~= 'Chapter revision' and
+      if label ~= 'Manuscript maturity' and label ~= 'Last updated' and label ~= 'Chapter revision' and
          label ~= 'Source review' and label ~= 'Source review scope' then
         kept:insert(existing)
       end
@@ -70,8 +72,26 @@ function Pandoc(doc)
     body.body = kept
   end
   local rows = metadata_table.bodies[1].body
+  if maturity then rows:insert(row('Manuscript maturity', maturity)) end
   rows:insert(row('Chapter revision', revision))
   rows:insert(row('Source review', review or 'Not recorded in chapter metadata; see source records'))
   if scope then rows:insert(row('Source review scope', scope)) end
+  -- Keep Quarto's section anchor and heading. The same metadata and any
+  -- status prose remain readable without scripts. Leave print paths alone.
+  if FORMAT:match('html') then
+    local target = '../appendices/A_source_matrix.html#coverage-' .. text(doc.meta.chapter_id)
+    local link = pandoc.Link('Check assignments, mappings and open reviews', target)
+    rows:insert(1, pandoc.Row({cell('Source coverage'), pandoc.Cell({pandoc.Plain({link})})}))
+    local after = status_index + 1
+    while after <= #doc.blocks do
+      local current = doc.blocks[after]
+      if current.t == 'Header' and current.level <= 2 then break end
+      after = after + 1
+    end
+    doc.blocks:insert(after, pandoc.RawBlock('html', '</details>'))
+    doc.blocks:insert(status_index + 1, pandoc.RawBlock('html',
+      '<details class="chapter-record"><summary>Revision ' .. revision ..
+      ' · Evidence and source review</summary>'))
+  end
   return doc
 end

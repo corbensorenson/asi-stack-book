@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -13,6 +14,9 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "experiments/c2_exit_ladder/preregistration.json"
 SCHEMA = ROOT / "schemas/c2_exit_ladder_preregistration.schema.json"
+# First main commit containing the protocol: d85a1b14fd7f4277a0deb1db22b30f605f3579a8.
+# Keep this independent of editable status and locally available Git history.
+FROZEN_SHA256 = "baffe6010af6cb83dbb003b3f13430f11560d324e1128f6a2566bed0229551c7"
 EXPECTED_ROUTES = ["direct", "record_only", "full_governed"]
 EXPECTED_PATHS = {
     "natural_happy", "injected_identity_mismatch",
@@ -30,7 +34,7 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def failures(protocol: dict) -> list[str]:
+def structural_failures(protocol: dict) -> list[str]:
     out = [
         f"schema: {error.message}"
         for error in Draft202012Validator(load(SCHEMA)).iter_errors(protocol)
@@ -67,8 +71,21 @@ def failures(protocol: dict) -> list[str]:
     return out
 
 
+def failures(protocol: dict) -> list[str]:
+    """Check in-memory proposals using the original file's serialization."""
+    encoded = (json.dumps(protocol, ensure_ascii=False, indent=2) + "\n").encode()
+    if sha256(encoded).hexdigest() != FROZEN_SHA256:
+        return ["proposal protocol differs from the first main freeze"]
+    return structural_failures(protocol)
+
+
 def main() -> None:
-    protocol = load(PROTOCOL)
+    # Check the actual bytes before parsing. A duplicate JSON key could
+    # otherwise disappear and leave an apparently identical dictionary.
+    raw = PROTOCOL.read_bytes()
+    if sha256(raw).hexdigest() != FROZEN_SHA256:
+        raise SystemExit("C2-EL preregistration differs from the first main freeze")
+    protocol = json.loads(raw)
     out = failures(protocol)
     mutations = [
         ("proposal preadmitted", lambda value: value.__setitem__("proposal_admitted", True)),
@@ -85,14 +102,15 @@ def main() -> None:
     for label, mutate in mutations:
         candidate = deepcopy(protocol)
         mutate(candidate)
-        if not failures(candidate):
+        # Exercise the ten original controls independently of the digest.
+        if not structural_failures(candidate):
             out.append(f"negative control accepted: {label}")
     if out:
         raise SystemExit("C2-EL preregistration failed:\n - " + "\n - ".join(out))
     print(
-        "C2-EL preregistration passed: first eligible post-freeze claim-state proposal, "
+        "C2-EL preregistration passed: exact freeze, first eligible post-freeze claim-state proposal, "
         "3 matched routes, 1 natural plus 3 injected paths, 12 outcomes, "
-        "10 mutations rejected, proposal/protected/support/release state closed."
+        "10 mutations rejected, proposal closed at initial freeze, protected/support/release state unchanged."
     )
 
 

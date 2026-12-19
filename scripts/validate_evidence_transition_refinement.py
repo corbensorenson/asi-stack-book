@@ -4,15 +4,18 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+if __package__:
+    from .lean_module_check import compile_receipt
+else:
+    from lean_module_check import compile_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/EvidenceTransitionRefinement.lean"
@@ -286,26 +289,10 @@ def route_cases() -> list[dict[str, Any]]:
 
 
 def run_lean() -> dict[str, Any]:
-    # Build the named Lake target so this check is valid in a fresh checkout
-    # where imported modules do not yet have cached `.olean` artifacts.
-    command = ["lake", "build", "AsiStackProofs.EvidenceTransitionRefinement"]
-    completed = subprocess.run(
-        command,
-        cwd=ROOT / "lean",
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
+    return compile_receipt(
+        ROOT, LEAN.relative_to(ROOT / "lean").as_posix(),
+        imports=("AsiStackProofs/EvidenceStates.lean",), lake_target=True,
     )
-    if completed.returncode:
-        raise RuntimeError(completed.stdout)
-    return {
-        "command": " ".join(command),
-        "exit_code": 0,
-        # Lake's success output differs between a cold build and an up-to-date
-        # cache. Bind the receipt to the verified source instead of unstable
-        # progress text.
-        "source_sha256": hashlib.sha256(LEAN.read_bytes()).hexdigest(),
-    }
 
 
 def build(errors: list[str]) -> dict[str, Any]:
@@ -359,17 +346,16 @@ def build(errors: list[str]) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write-result", action="store_true")
+    parser.add_argument("--write-result", action="store_true", help="verify the frozen July result in place")
     args = parser.parse_args()
     errors: list[str] = []
     result = build(errors)
     jsonschema.validate(result, json.loads(SCHEMA.read_text()))
     serialized = json.dumps(result, indent=2) + "\n"
-    if args.write_result:
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(serialized)
-    elif not RESULT.exists() or RESULT.read_text() != serialized:
-        errors.append(f"{RESULT.relative_to(ROOT)} stale; run {COMMAND} --write-result")
+    if not RESULT.is_file() or RESULT.read_bytes() != serialized.encode("utf-8"):
+        errors.append(f"{RESULT.relative_to(ROOT)} differs from the frozen result. Preserve the July record.")
+    elif args.write_result and not errors:
+        print("The July result already matches. No files changed.")
     if errors:
         print("Evidence transition refinement failed:\n - " + "\n - ".join(errors))
         sys.exit(1)

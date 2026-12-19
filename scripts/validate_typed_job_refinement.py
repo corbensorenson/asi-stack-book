@@ -8,13 +8,18 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
 
 import jsonschema
 
+
+if __package__:
+    from .lean_module_check import compile_receipt
+    from .validation_runtime import replay_validator
+else:
+    from lean_module_check import compile_receipt
+    from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT / "experiments/typed_job_refinement/results/2026-07-15-local.json"
@@ -281,8 +286,7 @@ def mutations() -> list[tuple[str, list[dict[str, Any]]]]:
 
 
 def run_validator(name: str) -> None:
-    completed = subprocess.run([sys.executable, str(ROOT / "scripts" / name)], cwd=ROOT, capture_output=True, text=True)
-    if completed.returncode: raise AssertionError(f"{name} failed: {completed.stdout}{completed.stderr}")
+    replay_validator(ROOT, f"python3 scripts/{name}", timeout=135)
 
 
 def build_result() -> dict[str, Any]:
@@ -292,12 +296,7 @@ def build_result() -> dict[str, Any]:
         raise AssertionError("TypedJobRefinement exact theorem surface drifted")
     if re.search(r"\b(sorry|admit|axiom)\b", lean_text):
         raise AssertionError("TypedJobRefinement contains an unproved declaration")
-    compiled = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/TypedJobRefinement.lean"],
-        cwd=ROOT / "lean", capture_output=True, text=True,
-    )
-    if compiled.returncode:
-        raise AssertionError("TypedJobRefinement Lean compile failed: " + compiled.stdout + compiled.stderr)
+    compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix())
     run_validator("validate_typed_job_delivery_probe.py")
     run_validator("validate_typed_job_durable_lifecycle_probe.py")
     delivery = json.loads(DELIVERY_RESULT.read_text()); durable = json.loads(DURABLE_RESULT.read_text())
@@ -338,12 +337,10 @@ def build_result() -> dict[str, Any]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true"); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true", help="verify the frozen result in place"); args = parser.parse_args()
     result = build_result(); jsonschema.Draft202012Validator(json.loads(SCHEMA.read_text())).validate(result)
-    if args.write:
-        RESULT.parent.mkdir(parents=True, exist_ok=True); RESULT.write_text(json.dumps(result, indent=2) + "\n")
-    elif not RESULT.exists() or json.loads(RESULT.read_text()) != result:
-        raise SystemExit(f"{RESULT.relative_to(ROOT)} is missing or stale; rerun with --write")
+    if not RESULT.is_file() or json.loads(RESULT.read_text()) != result:
+        raise SystemExit(f"{RESULT.relative_to(ROOT)} is missing or stale. Preserve the historical result")
     print(f"Typed-job refinement passed: 32 Lean declarations, 2/7 delivery, 2/9 durable, 29 routes, 7 stages, {result['mutation_rejection_count']} mutations rejected, support effect none.")
 
 

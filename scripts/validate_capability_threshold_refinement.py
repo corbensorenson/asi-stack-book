@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, subprocess, sys
+import argparse, hashlib, json, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+
+from validation_runtime import validator_receipt
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/'lean/AsiStackProofs/CapabilityThresholdRefinement.lean'
@@ -55,11 +57,6 @@ def route(stage:str,kind:str,p:dict[str,Any],crossed:bool=True,last:int=0,curren
   if p[field] is bad:return answer
  return {'draft':'accept_scope','scoped':'accept_assessment','assessed':'accept_adjudication'}[stage]
 
-def run(command:str)->dict[str,Any]:
- p=subprocess.run(command.split(),cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {'command':command,'exit_code':p.returncode,'output_sha256':hashlib.sha256(p.stdout.encode()).hexdigest()}
-
 def build()->dict[str,Any]:
  cases=[]
  for i,stage in enumerate(STAGES,1):
@@ -94,7 +91,7 @@ def build()->dict[str,Any]:
   if field:p[field]=value
   mutations.append({'mutation_id':mid,'rejected':route(stage,kind,p) not in ACCEPTED})
  fixture=json.loads(FIXTURE.read_text())
- return {'schema_version':'asi_stack.capability_threshold_refinement.v1','result_id':'capability-threshold-refinement-2026-07-15-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'input_fixture':hashlib.sha256(FIXTURE.read_bytes()).hexdigest()},'input_suite':{'suite_id':'capability_threshold_commitment','case_count':len(fixture['cases']),'passed_count':8},'reachable_stage_count':6,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'command_receipts':[run('python3 scripts/validate_capability_threshold_commitment.py')],'witness':{'terminal_stage':'scoped','assessment_version':2,'receipt_count':6,'readiness_handoff_count':1,'reassessment_count':1,'support_assignment_count':0,'external_effect_count':0},'support_state_effect':'none','non_claims':['no real capability measurement','no threshold validity or crossing result','no evaluator-independence result','no safeguard, bypass, or rollback efficacy result','no exception approval or deployed invalidation','no readiness, safety, release, or support promotion']}
+ return {'schema_version':'asi_stack.capability_threshold_refinement.v1','result_id':'capability-threshold-refinement-2026-07-15-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'input_fixture':hashlib.sha256(FIXTURE.read_bytes()).hexdigest()},'input_suite':{'suite_id':'capability_threshold_commitment','case_count':len(fixture['cases']),'passed_count':8},'reachable_stage_count':6,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'command_receipts':[validator_receipt(ROOT, 'python3 scripts/validate_capability_threshold_commitment.py')],'witness':{'terminal_stage':'scoped','assessment_version':2,'receipt_count':6,'readiness_handoff_count':1,'reassessment_count':1,'support_assignment_count':0,'external_effect_count':0},'support_state_effect':'none','non_claims':['no real capability measurement','no threshold validity or crossing result','no evaluator-independence result','no safeguard, bypass, or rollback efficacy result','no exception approval or deployed invalidation','no readiness, safety, release, or support promotion']}
 
 def main()->None:
  a=argparse.ArgumentParser();a.add_argument('--write',action='store_true');args=a.parse_args();result=build();errors=[]

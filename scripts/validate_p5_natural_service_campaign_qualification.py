@@ -20,7 +20,8 @@ BASE = ROOT / "experiments/governed_operations_argument_exit"
 RESULT = BASE / "qualification/2026-07-28-local.json"
 PREREG = BASE / "preregistration.json"
 CASES = BASE / "qualification_cases.json"
-INTAKE = BASE / "intake_custody.json"
+# Replay the archived July fixtures with their original zero-task input.
+INTAKE = BASE / "qualification/2026-07-28-intake.json"
 CANARY = BASE / "model_runtime_canary.json"
 SCHEMA = ROOT / "schemas/governed_operations_campaign_qualification.schema.json"
 RUNNER = ROOT / "scripts/run_p5_natural_service_campaign_qualification.py"
@@ -287,9 +288,20 @@ def validate_surfaces(result: dict[str, Any]) -> list[str]:
     if qualification != expected:
         failures.append("roadmap status qualification receipt diverged")
     if campaign.get("state") != (
-        "implementation_and_instrument_qualified_development_content_still_closed"
+        "development_all_five_held_24h_missing_no_recovery_comparison"
     ):
         failures.append("roadmap status campaign state diverged")
+    block = campaign.get("development_block", {})
+    folder = BASE / "development/block"
+    readings = folder / "readings.json"
+    if (block.get("readings") != str(readings.relative_to(ROOT))
+            or block.get("sha256") != hashlib.sha256(readings.read_bytes()).hexdigest()
+            or block.get("readings_recorded") != json.loads(readings.read_bytes())["observations"]
+            or block.get("valid_observations") != 15 or block.get("missing") != 5
+            or block.get("monitor_requirement_met") is not False or block.get("h01_verified") is not False
+            or block.get("recovery_contrast_eligible") is not False
+            or block.get("new_execution_authorized") is not False):
+        failures.append("unbound development readings or invalid authority")
     return failures
 
 
@@ -350,15 +362,49 @@ def main() -> None:
     failures.extend(validate_surfaces(result))
     failures.extend(fresh_replay(result))
     failures.extend(mutation_controls(result))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from recheck_p5_development import replay, EXPECTED
+    if (sha256(EXPECTED) != "d60fe0f2a625da7b6d47152529955713dc92f2a997996f83e5789757899d0823"
+            or replay() != load(EXPECTED)):
+        failures.append("live diagnostic drifted")
+    evidence = BASE / "qualification/2026-12-15-source-model.json"
+    if sha256(evidence) != "f8c1f80ace88890e21d5f5617b8a3211fe2f26f9147533bdfaed254fe4df7947":
+        failures.append("source binding changed")
+    else:
+        from check_p5_local_inputs import effective_protocol
+        from validate_p5_natural_task_admission import live_custody, ADMISSIONS
+        source = load(evidence)
+        task_id, = live_custody()["development_task_ids"]
+        binding = load(ADMISSIONS / task_id / "admission.json")
+        model = effective_protocol()["service"]["model_custody"]
+        if source != dict(task_id=task_id, source=binding["source_snapshot"], verified_files=len(model["file_sha256"]),
+                          unverified_bytes=0, snapshot=model["snapshot_commit"],
+                          development_source_and_model_matched=True, natural_trials_run=0,
+                          live_execution_clearance=False, protected_outcomes_opened=False):
+            failures.append("source receipt does not match development register and model")
+    controls = BASE / "qualification/2026-12-15-crash-results.json"
+    crash = subprocess.run([sys.executable, "-I", "-B", ROOT / "tests/p5_crash_comparison.py"],
+                           capture_output=True, timeout=60, check=True)
+    if (sha256(controls) != "9026b84291bdb3fa1dbcccd7f7bd9c2001b2d998d99c3dd638f49042c7f7b3a0"
+            or json.loads(crash.stdout) != load(controls)):
+        failures.append("public crash calibration drifted")
+    rehearsal = subprocess.run([sys.executable, "-I", "-B", BASE / "development/validate.py"],
+                               cwd=ROOT, capture_output=True, timeout=90)
+    block = subprocess.run([sys.executable, "-I", "-B", BASE / "development/block/validate_block.py"],
+                           cwd=ROOT, capture_output=True, timeout=120)
+    if block.returncode:
+        failures.append("development audit failed: " + block.stderr.decode(errors="replace")[-500:])
+    if rehearsal.returncode:
+        failures.append("authored five-method rehearsal failed: " + rehearsal.stderr.decode(errors="replace")[-500:])
     if failures:
         raise SystemExit(
             "P5 natural-service campaign qualification validation failed:\n - "
             + "\n - ".join(failures)
         )
     print(
-        "P5 natural-service campaign qualification passed: 60 authored controls, "
+        "P5 July qualification replay passed: 60 authored controls, "
         "213 isolated launches, 24/24 evaluator cases, 14/14 gates, exact fresh "
-        "replay, and 17/17 rejecting mutations; natural and protected content closed."
+        "replay, and 17/17 rejecting mutations; live replay 13/14, separate crash calibration 24/24. One development block held before mutation in all five arms. 15 valid readings, five missing at 24 hours. No recovery credit or new execution clearance."
     )
 
 

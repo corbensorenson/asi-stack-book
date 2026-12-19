@@ -5,12 +5,13 @@ import argparse
 import copy
 import json
 import re
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 import build_proof_axiom_audit as axiom_audit
-from validation_runtime import execute_guarded, run_directory
+from admission_guard import canonical_access
+from projection_files import install_text_set, manifest_bytes
+from validation_runtime import execute_guarded, identity, remove_workspace, run_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 STRUCTURE = ROOT / "book_structure.json"
@@ -293,7 +294,29 @@ def proof_lease_state_from_transport(transport: dict[str, Any]) -> dict[str, Any
     return {field: copy.deepcopy(transport[field]) for field in PROOF_LEASE_FIELDS}
 
 
-def validate_proof_lease_lifecycle(errors: list[str]) -> dict[str, int]:
+def compile_envelope(errors: list[str]) -> None:
+    directory = run_directory(ROOT, "proof-envelope-compile")
+    owned = directory.lstat()
+    command = ["lake", "env", "lean", "AsiStackProofs/ProofEnvelope.lean"]
+    outcome = {"status": "running", "inner_command": command, "timeout_seconds": 300,
+               "log": str(directory / "compiler.log"), "scope": "exact ProofEnvelope compilation"}
+    (directory / "result.json").write_text(json.dumps(outcome, indent=2) + "\n")
+    compile_result = execute_guarded(command, source_root=ROOT, cwd=LEAN_ROOT,
+                                    log=directory / "compiler.log", timeout=300)
+    outcome.update(compile_result)
+    if outcome["status"] == "passed" and outcome["log_truncated"]:
+        outcome.update(status="failed", diagnostic_id="incomplete_output")
+    (directory / "result.json").write_text(json.dumps(outcome, indent=2) + "\n")
+    if outcome["status"] != "passed":
+        errors.append(
+            f"ProofEnvelope exact Lean compilation {outcome['status']} "
+            f"({outcome['diagnostic_id']}); inspect {directory / 'compiler.log'}"
+        )
+    else:
+        remove_workspace(directory, owned)
+
+
+def validate_proof_lease_lifecycle(errors: list[str], *, compile_module: bool = True) -> dict[str, int]:
     source = PROOF_ENVELOPE.read_text(encoding="utf-8", errors="ignore")
     theorem_names = set(re.findall(r"(?m)^theorem\s+([A-Za-z0-9_]+)", source))
     if theorem_names != REQUIRED_PROOF_ENVELOPE_THEOREMS:
@@ -302,21 +325,8 @@ def validate_proof_lease_lifecycle(errors: list[str]) -> dict[str, int]:
             f"expected {EXPECTED_PROOF_ENVELOPE_THEOREM_COUNT}, got {len(theorem_names)}."
         )
 
-    directory = run_directory(ROOT, "proof-envelope-compile")
-    command = ["lake", "env", "lean", "AsiStackProofs/ProofEnvelope.lean"]
-    outcome = {"status": "running", "inner_command": command, "timeout_seconds": 300,
-               "log": str(directory / "compiler.log"), "scope": "exact ProofEnvelope compilation"}
-    (directory / "result.json").write_text(json.dumps(outcome, indent=2) + "\n")
-    compile_result = execute_guarded(command, source_root=ROOT, cwd=LEAN_ROOT,
-                                    log=directory / "compiler.log", timeout=300)
-    outcome.update(compile_result)
-    (directory / "result.json").write_text(json.dumps(outcome, indent=2) + "\n")
-    print(f"ProofEnvelope compiler diagnostics: {directory}")
-    if compile_result["status"] != "passed":
-        errors.append(
-            f"ProofEnvelope exact Lean compilation {compile_result['status']} "
-            f"({compile_result['diagnostic_id']}); inspect {directory / 'compiler.log'}"
-        )
+    if compile_module:
+        compile_envelope(errors)
 
     initial = proof_lease_initial_state()
     trace = [
@@ -456,7 +466,7 @@ def validate_proof_lease_lifecycle(errors: list[str]) -> dict[str, int]:
     }
 
 
-def build_report() -> tuple[str, list[str]]:
+def build_report(*, saved: bool = False) -> tuple[str, list[str]]:
     structure = read_json(STRUCTURE)
     manifest = read_json(MANIFEST)
     triage = read_json(TRIAGE)
@@ -484,7 +494,17 @@ def build_report() -> tuple[str, list[str]]:
     target_count = len(records)
 
     errors: list[str] = []
-    expected_axioms = axiom_audit.build()
+    if saved:
+        # Check source bindings and recompute the inventory from the last
+        # query. Only deep validation obtains a fresh Lean environment.
+        raw = manifest_bytes(axiom_audit.OUTPUT)
+        if raw is None:
+            raise ValueError("missing saved axiom inventory")
+        expected_axioms = axiom_audit.assemble(json.loads(raw)["declarations"])
+        if raw != (json.dumps(expected_axioms, indent=2) + "\n").encode():
+            errors.append("saved axiom inventory or its input bindings are stale")
+    else:
+        expected_axioms = axiom_audit.build()
     if axiom_audit.OUTPUT.is_file():
         errors.extend(axiom_audit.errors(read_json(axiom_audit.OUTPUT), expected_axioms))
     else:
@@ -506,7 +526,7 @@ def build_report() -> tuple[str, list[str]]:
             errors.append(
                 f"{PROOF_ENVELOPE.relative_to(ROOT)} is missing retained theorem {theorem}."
             )
-    proof_lease_metrics = validate_proof_lease_lifecycle(errors)
+    proof_lease_metrics = validate_proof_lease_lifecycle(errors, compile_module=not saved)
 
     duplicate_tags = [tag for tag, count in Counter(record.get("tag") for record in records).items() if count > 1]
     for tag in sorted(str(tag) for tag in duplicate_tags):
@@ -737,35 +757,57 @@ not an independent assessment of compiler correctness or semantic adequacy.
     return report, errors
 
 
+def report_inputs() -> dict[str, str]:
+    paths = [STRUCTURE, MANIFEST, TRIAGE, RATIONALIZATION, APPENDIX_E, axiom_audit.OUTPUT,
+             Path(__file__).resolve(), *sorted((ROOT / "chapters").glob("*.qmd"))]
+    return identity(ROOT, axiom_audit.input_paths() + [str(p.relative_to(ROOT)) for p in paths])
+
+
+def install_report(report: str, before: dict[str, str], previous: bytes | None) -> int:
+    def verified():
+        if report_inputs() != before:
+            raise ValueError("proof inputs changed during the audit")
+        return {REPORT: report}
+
+    with canonical_access(ROOT, write=True):
+        if manifest_bytes(REPORT) != previous:
+            raise ValueError("proof report changed during the audit")
+        return install_text_set(ROOT, ROOT / "build/.proof-report-incomplete", REPORT, verified(), verified)
+
+
+def check_saved_projection() -> None:
+    """PR freshness only. This path cannot install a report or attest compilation."""
+    with canonical_access(ROOT):
+        before = report_inputs()
+        report, errors = build_report(saved=True)
+        if errors:
+            raise ValueError("\n".join(errors))
+        if before != report_inputs() or manifest_bytes(REPORT) != report.encode():
+            raise ValueError("proof inputs changed or the saved proof artifact report is stale")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true", help="Write docs/proof_artifact_audit.md.")
     args = parser.parse_args()
 
     try:
+        before = report_inputs()
+        previous = manifest_bytes(REPORT)
         report, errors = build_report()
+        if errors:
+            raise ValueError("\n - " + "\n - ".join(errors))
+        if args.write:
+            action = "wrote" if install_report(report, before, previous) else "unchanged"
+        else:
+            if before != report_inputs():
+                raise ValueError("proof inputs changed during the audit")
+            if manifest_bytes(REPORT) != report.encode("utf-8"):
+                raise ValueError(f"{REPORT.relative_to(ROOT)} is missing or stale. "
+                                 "Run scripts/validate_proof_artifact_audit.py --write")
+            action = "validated"
     except Exception as exc:
-        print(f"Proof artifact audit failed: {exc}")
-        sys.exit(1)
-
-    if args.write:
-        REPORT.write_text(report, encoding="utf-8")
-    elif not REPORT.exists():
-        print(f"{REPORT.relative_to(ROOT)} is missing; run scripts/validate_proof_artifact_audit.py --write")
-        sys.exit(1)
-    else:
-        current = REPORT.read_text(encoding="utf-8")
-        if current != report:
-            print(f"{REPORT.relative_to(ROOT)} is out of date; run scripts/validate_proof_artifact_audit.py --write")
-            sys.exit(1)
-
-    if errors:
-        print("Proof artifact audit failed:")
-        for error in errors:
-            print(f" - {error}")
-        sys.exit(1)
-
-    action = "wrote" if args.write else "validated"
+        raise SystemExit(f"Proof artifact audit failed: {exc}") from exc
     print(f"Proof artifact audit {action}: {len(read_json(MANIFEST)['records'])} targets.")
 
 

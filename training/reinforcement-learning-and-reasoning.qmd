@@ -1,0 +1,274 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Reinforcement learning and reasoning {.unnumbered}
+
+*What does a successful answer teach you about the steps that produced it?*
+
+A traveller starts at stop 6 and requests three moves, east, stay, stay.
+The model prints a beautifully formatted `@6`. A format checker gives
+it a point. A clerk walking the route gets stop 0 and refuses the ticket.
+Which checker should supply a training reward?
+
+Try a different failure. A model prints `@0` after explaining that
+east from 6 goes to 1 and a stay subtracts one. A correct final answer
+can accompany two wrong steps. Now the choice of checker depends on
+whether the product delivers a ticket, a trustworthy explanation, or both.
+
+## From feedback to action {#policy-loop}
+
+A **policy** assigns probabilities to actions given a state. In our lab
+the state is a five-token prompt and the action is a single token.
+In a longer episode the state might include the question, all previous
+tokens and observations from tools. An action changes what the model
+can observe next. A **rollout** is one sampled trajectory through
+those decisions.
+
+```{mermaid}
+flowchart TD
+  accTitle: Learning from an action
+  accDescr: The policy samples an action. An environment or verifier returns a reward and a new observation. Compare the result with an expected return, adjust action probabilities and repeat. Check task success and retention separately.
+  P["Current policy"] --> S["Sample an action"]
+  S --> E["Environment or verifier"]
+  E --> R["Reward and next observation"]
+  R --> B["Compare with an expected return"]
+  B --> U["Update sampled action probabilities"]
+  U --> P
+  U --> A["Independent task and retention tests"]
+```
+
+In supervised training, the dataset supplied the answer to increase
+in probability. Here the model samples an action and the environment
+scores it. The sample distribution therefore changes as we train.
+If a useful action has vanishingly small probability, the model may
+never discover it. A demonstration or an easier curriculum can make
+success observable.
+
+Let reward $r_t$ arrive after action $a_t$. The return
+$G_t=\sum_{k=t}^{T}\gamma^{k-t}r_k$ is the discounted reward remaining,
+with discount $\gamma$ between zero and one. A path that costs 0.1 now
+and earns one on the next step has return 0.8 at $\gamma=0.9$.
+Changing the discount can alter the preferred path. In a one-action
+episode return is simply its reward.
+
+## Derive one update {#reinforce}
+
+For one prompt, write $J=\sum_a p_\theta(a)r(a)$ with fixed rewards.
+Since $\nabla p=p\nabla\log p$ for positive probabilities,
+
+$$
+\nabla J=\mathbb E_{a\sim p_\theta}
+  [r(a)\nabla\log p_\theta(a)].
+$$
+
+This lets us estimate a gradient without differentiating the verifier.
+Subtract a baseline $b$ independent of the current action given the
+state. Its expected contribution vanishes because
+$\sum_a\nabla p_\theta(a)=\nabla 1=0$. A good baseline can cut
+variance. A bad one can increase it.
+
+In **REINFORCE** a convenient loss to minimize on a sampled action is
+$-(G_t-b_t)\log p_\theta(a_t\mid s_t)$. Treat the advantage
+$G_t-b_t$ as a fixed weight in this policy update. If you also
+train a baseline, give it its own target. Backpropagating through
+the advantage silently changes the estimator.
+
+### Trace a batch
+
+Four independent training rows receive rewards $(1,0,1,0)$. For
+each row average the other three rewards. The baselines are
+$(1/3,2/3,1/3,2/3)$ and advantages are
+$(2/3,-2/3,2/3,-2/3)$. The two winners get positive pressure.
+For a winner of probability 0.25 the derivative of its loss with
+respect to its own logit is $(2/3)(0.25-1)=-0.5$ before averaging.
+For an equally likely loser the sign reverses.
+
+The lab uses 45 independently sampled training rows and one response
+to each, with a leave-one-out **batch** mean. Prompts may differ.
+[Ahmadian and colleagues, §§2.2–2.3](https://arxiv.org/pdf/2402.14740#page=6)
+also discuss baselines from multiple completions for a given prompt.
+Those completions can control for prompt difficulty. Do not conflate
+the two sampling designs.
+
+If everyone fails, all 45 advantages are zero. This batch supplies
+no new reward gradient. An optimizer with stored momentum could still
+move the weights. Inspect reward diversity, gradient norms **and**
+parameter changes. The lab includes a test with every draw forced to
+the padding token. Inspect `test_lab.Updates.test_equal_rewards_no_signal`.
+
+## Why maintain a critic? {#actor-critic}
+
+An **actor** samples actions. A **critic** estimates expected future
+return from the current state. A one-step advantage estimate is
+
+$$
+\delta_t=r_t+\gamma V(s_{t+1})-V(s_t).
+$$
+
+For a terminal transition use zero next value. If the current value
+is 0.4 and a terminal reward is one, the surprise is 0.6. Using
+learned next values instead of waiting for full returns can give more
+frequent signals. Errors in those values can bias the update. Compare
+predicted values with realized returns, including hard prompts where
+the model seldom succeeds.
+
+### Reusing samples with PPO
+
+Suppose an old policy sampled a token with probability 0.2. Under
+the current policy it has probability 0.3. The probability ratio
+$\rho=0.3/0.2=1.5$ measures the change **for that action**.
+A common Proximal Policy Optimization (PPO) surrogate maximizes
+
+$$
+\min\big(\rho A,\;\mathrm{clip}(\rho,1-\epsilon,1+\epsilon)A\big).
+$$
+
+At $\epsilon=0.2$ and advantage $A=2$, the terms are 3 and 2.4.
+The smaller is 2.4. Reverse the sign of $A$ and the smaller is
+$-3$. Clipping the ratio alone and using $-2.4$ would hide an
+unfavorable increase in probability. See
+[Schulman and colleagues, §3](https://arxiv.org/pdf/1707.06347#page=3).
+
+The sampling policy used in this ratio and a frozen reference used
+for a KL penalty serve different purposes. Clipping the surrogate
+does not put a hard bound on every probability change. Retain old
+log probabilities, inspect actual drift, use a declared cap on data
+reuse and stop when the drift rule fires.
+
+### Comparing answers within one prompt
+
+Group Relative Policy Optimization (GRPO) estimates relative performance
+from a group of sampled responses. For a simple illustration, subtract
+the group mean reward and divide by the population standard deviation.
+Rewards $(0,0,1,1)$ give $(-1,-1,1,1)$. Four successes yield zero
+variance. Specify what happens then. The supplied helper returns zeros.
+
+[DeepSeek-R1, §2.1](https://arxiv.org/pdf/2501.12948#page=2) describes
+a group-relative objective. Group construction, token weighting, clipping
+and reference regularization also matter. A normalized reward vector
+alone is not a complete training algorithm. The journey trainer uses
+the earlier one-step REINFORCE loss. Run
+`python3 -B -m unittest test_lab.Lessons.test_policy` in the lab
+for the clipping and group arithmetic.
+
+## What can the verifier see? {#verifier-lab}
+
+**Reinforcement learning with verifiable rewards** (RLVR) uses a rule
+such as an executable test, a solver or an independently checked answer.
+The system optimizes the rule you wrote. Look for ways to satisfy it
+while disappointing the user.
+
+| Response for a trip to stop 0 | Contains the string `@0` | Valid single ticket | Exact ticket |
+|---|---|---|---|
+| `@6` | No | Yes | No |
+| `@0 or @6` | Yes | No | No |
+| `@0` | Yes | Yes | Yes |
+
+Try the malformed answer in `journeys.accepts`. The checker requires
+one vocabulary ticket and traverses the ring explicitly. The generator
+uses modular arithmetic instead. They share a specification. A mistaken
+definition of east could still affect both. The training reward and
+task metric here use the same correctness rule. They cannot validate
+the rule against real customers.
+
+**Outcome feedback** gives a return for the completed task. **Process
+feedback** judges intermediate moves. A step checker can locate an
+early wrong turn, but it may penalize a valid alternative path or
+reward a convincing story written after the fact. Intervene on a
+specific intermediate state and check the downstream decision. Even
+a successful intervention on displayed text may say little about
+unobserved computation.
+
+### Thinking and tool budgets
+
+A tool-using policy might look up a timetable, ask a clarifying question
+or issue a ticket. Give the lookup a cost, return a signed observation
+in a simulator and check the requested trip independently. Include
+missing, stale and conflicting observations. A tool call that parses
+can still request the wrong route. Keep a duplicate-issuance penalty
+visible as a separate failure count so an average reward cannot hide it.
+
+Longer reasoning, extra samples and better selection are three
+different interventions. If independent attempts each succeed with
+probability 0.2, the chance at least one of four works is
+$1-0.8^4=0.5904$. That calculation assumes independence and says
+nothing about whether a selector finds the good answer. Compare a
+single answer, a chosen answer from four and an oracle allowed to
+inspect all four. Charge all generated tokens, tool calls and verifier
+time. Match total cost when comparing against a longer single attempt.
+
+Entropy $-\sum_a p_a\log p_a$ measures spread. A uniform distribution
+over four actions has entropy $\log 4$, a deterministic one has zero.
+If entropy collapses while failures remain high, inspect exploration,
+the sampling temperature and any reward shortcuts. More randomness
+can reveal alternatives and can also waste scarce verifications.
+
+## Examine the actual run {#sampled-tickets}
+
+| Seed | Training hits in 2,700 sampled tickets | Test exact before RL, of 27 | Test exact after RL, of 27 | Old plain destinations before → after |
+|---|---:|---:|---:|---:|
+| 13 | 1,164 | 1 | 8 | 3 → 5 |
+| 37 | 1,347 | 1 | 4 | 1 → 2 |
+| 73 | 1,393 | 1 | 9 | 3 → 1 |
+
+Training hits accumulate across changing policies on training journeys.
+Test counts use one greedy choice from the final weights on different
+journeys. Dividing the two columns by their denominators does not make
+them comparable measures of generalization. Check `runs → 73 → rl`
+in `results.json`. This seed improved ticket accuracy and lost two
+old destination answers in the aggregate.
+
+The improvement follows 60 additional updates from an unusually poor
+preference checkpoint. It does not isolate the effect of RL. This
+experiment has no multi-step policy, critic, tool or reasoning trace.
+None of the numbers establish a gain in reasoning ability.
+
+## Check yourself
+
+**Predict.** All eight answers for a prompt receive reward one. Will
+the group-relative helper reinforce every token?
+
+<details><summary>Inspect the comparison group</summary>
+
+No. Every answer matches the mean. With the helper's zero-variance
+rule, no reward advantage remains. Other terms such as a reference
+penalty could still move the policy.
+
+</details>
+
+**Calculate.** The old probability was 0.5 and the new one 0.3.
+Advantage is $-2$. With radius 0.2, which PPO term is smaller?
+
+<details><summary>Keep the sign</summary>
+
+The ratio is 0.6. The two terms are $-1.2$ and $-1.6$.
+The latter limits the benefit credited to suppressing a bad action.
+
+</details>
+
+**Transfer.** An agent learns to call its verifier repeatedly until
+one call returns success. What belongs in your report?
+
+<details><summary>Account for repeated opportunities</summary>
+
+Count all failed calls and their costs. Report success on the first
+attempt, success under a fixed retry cap and independently audited
+correctness of the final action. Measure correlations and replay the
+same cap with a simpler policy. A flaky verifier can reward persistence
+even when the underlying work never improves.
+
+</details>
+
+## Researcher's bench
+
+Start the missing comparison from the same preference parents. Give
+one arm the current sampled update and one arm 60 steps of supervised
+imitation on the same prompt draws. Compare with the untouched parents.
+Keep the training set fixed, freeze fresh evaluations and report both
+the number of correct tickets and the old route loss. Account separately
+for access to full labels versus a one-bit checker. An equal number
+of updates cannot erase that information difference.
+
+[Course map and lab files](guide.qmd#journey-lab)

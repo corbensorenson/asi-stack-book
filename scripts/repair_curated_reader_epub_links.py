@@ -17,16 +17,17 @@ from __future__ import annotations
 
 import argparse
 import re
-import shutil
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from tempfile import NamedTemporaryFile
-from zipfile import ZIP_STORED, ZipFile, ZipInfo
+from zipfile import ZIP_STORED
+
+from review_capture import repair_archive
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_EPUB = ROOT / "build" / "curated_reader_edition" / "format_artifacts" / "epub" / "_reader_site" / "The-ASI-Stack.epub"
-RAW_QMD_HREF_RE = re.compile(r"""href=(["'])([^"']+\.qmd(?:#[^"']*)?)\1""")
+RAW_QMD_HREF_RE = re.compile(r"""(?<![\w:-])href\s*=\s*(["'])([^"']+\.qmd(?:#[^"']*)?)\1""")
 BARE_CLASS_ATTR_RE = re.compile(r"""<([A-Za-z][\w:.-]*)([^<>]*?)\sclass(?=(?:\s|/|>))([^<>]*?)>""")
 OPEN_FIGURE_PARAGRAPH_RE = re.compile(r"""<p>\s*<figure>\s*</p>""")
 CLOSE_FIGURE_PARAGRAPH_RE = re.compile(r"""<p>\s*</figure>\s*</p>""")
@@ -86,21 +87,8 @@ def fail(errors: list[str]) -> None:
     sys.exit(1)
 
 
-def clone_info(info: ZipInfo) -> ZipInfo:
-    cloned = ZipInfo(info.filename, date_time=info.date_time)
-    cloned.comment = info.comment
-    cloned.extra = info.extra
-    cloned.internal_attr = info.internal_attr
-    cloned.external_attr = info.external_attr
-    cloned.create_system = info.create_system
-    cloned.compress_type = ZIP_STORED if info.filename == "mimetype" else info.compress_type
-    return cloned
-
-
 def repair_epub(path: Path, check: bool = False) -> dict[str, object]:
-    if not path.exists():
-        fail([f"Missing EPUB artifact: {rel(path)}. Run `python3 scripts/render_curated_reader_formats.py --formats epub` first."])
-
+    path = path.absolute()
     replacements: list[str] = []
     bare_class_repairs: list[str] = []
     figure_paragraph_repairs: list[str] = []
@@ -109,23 +97,26 @@ def repair_epub(path: Path, check: bool = False) -> dict[str, object]:
     repaired_target_hits = 0
     bare_class_after = 0
     overflow_css_hits = 0
-    with ZipFile(path, "r") as source:
+    with repair_archive(ROOT, path, DEFAULT_EPUB, check=check) as (source, edits):
         infos = source.infolist()
         if not infos or infos[0].filename != "mimetype":
             fail(["EPUB mimetype entry must be first before link repair."])
-        rewritten_entries: list[tuple[ZipInfo, bytes]] = []
+        if infos[0].compress_type != ZIP_STORED or source.read("mimetype") != b"application/epub+zip":
+            fail(["EPUB mimetype must be uncompressed and identify an EPUB."])
+        anchors = set()
+        required = set()
         for info in infos:
-            data = source.read(info.filename)
+            if not info.filename.endswith((".css", ".xhtml")):
+                continue
+            data = original = source.read(info)
             if info.filename.endswith(".xhtml"):
-                text = data.decode("utf-8", errors="replace")
-                repaired_target_hits += sum(text.count(target) for target in REPAIR_MAP.values())
+                text = data.decode("utf-8")
 
                 def replace_href(match: re.Match[str]) -> str:
                     quote = match.group(1)
                     target = match.group(2)
                     replacement = REPAIR_MAP.get(target)
                     if replacement is None:
-                        raw_after.append(f"{info.filename} -> {target}")
                         return match.group(0)
                     replacements.append(f"{info.filename}: {target} -> {replacement}")
                     return f"href={quote}{replacement}{quote}"
@@ -146,9 +137,20 @@ def repair_epub(path: Path, check: bool = False) -> dict[str, object]:
                     figure_paragraph_repairs.append(
                         f"{info.filename}: {open_wrappers} opening wrapper(s), {close_wrappers} closing wrapper(s)"
                     )
+                page = ET.fromstring(text)
+                for elem in page.iter():
+                    if elem.get("id"):
+                        anchors.add((info.filename, elem.get("id")))
+                    target = elem.get("href", "")
+                    if target.split("#", 1)[0].endswith(".qmd"):
+                        raw_after.append(f"{info.filename} -> {target}")
+                    if target in REPAIR_MAP.values():
+                        repaired_target_hits += 1
+                        name, anchor = target.split("#", 1)
+                        required.add((str(Path(info.filename).with_name(name)), anchor))
                 data = text.encode("utf-8")
             elif info.filename.endswith(".css"):
-                text = data.decode("utf-8", errors="replace")
+                text = data.decode("utf-8")
                 if EPUB_OVERFLOW_CSS_MARKER in text:
                     overflow_css_hits += 1
                 elif info.filename == "EPUB/styles/stylesheet1.css":
@@ -156,28 +158,21 @@ def repair_epub(path: Path, check: bool = False) -> dict[str, object]:
                     stylesheet_repairs.append(info.filename)
                     overflow_css_hits += 1
                     data = text.encode("utf-8")
-            rewritten_entries.append((clone_info(info), data))
-
-    if raw_after:
-        fail(["unmapped raw .qmd href(s) remain after repair: " + "; ".join(raw_after[:10])])
-    if bare_class_after:
-        fail([f"bare class attribute(s) remain after repair: {bare_class_after}"])
-    if overflow_css_hits == 0:
-        fail(["EPUB overflow CSS repair marker was not present or added."])
-    if not replacements and repaired_target_hits == 0 and not bare_class_repairs and not figure_paragraph_repairs and not stylesheet_repairs:
-        fail(["expected a link repair target, already-repaired href, bare class repair, figure wrapper repair, or stylesheet repair, but none was found."])
-
-    if not check and (replacements or bare_class_repairs or figure_paragraph_repairs or stylesheet_repairs):
-        with NamedTemporaryFile("wb", delete=False, dir=str(path.parent), suffix=".epub") as handle:
-            temp_path = Path(handle.name)
-        try:
-            with ZipFile(temp_path, "w") as target:
-                for info, data in rewritten_entries:
-                    target.writestr(info, data)
-            shutil.move(str(temp_path), path)
-        finally:
-            if temp_path.exists():
-                temp_path.unlink()
+            if data != original:
+                edits[info.filename] = data
+        if repaired_target_hits < len(replacements):
+            fail(["EPUB link replacements do not match parsed hrefs"])
+        repaired_target_hits -= len(replacements)
+        if required - anchors:
+            fail(["missing EPUB appendix target or anchor after link repair"])
+        if raw_after:
+            fail(["unmapped raw .qmd href(s) remain after repair: " + "; ".join(raw_after[:10])])
+        if bare_class_after:
+            fail([f"bare class attribute(s) remain after repair: {bare_class_after}"])
+        if overflow_css_hits == 0:
+            fail(["EPUB overflow CSS repair marker was not present or added."])
+        if not replacements and repaired_target_hits == 0 and not bare_class_repairs and not figure_paragraph_repairs and not stylesheet_repairs:
+            fail(["expected a link repair target, already-repaired href, bare class repair, figure wrapper repair, or stylesheet repair, but none was found."])
 
     return {
         "epub": rel(path),
@@ -214,4 +209,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, KeyError, ET.ParseError, RuntimeError) as error:
+        raise SystemExit(f"Reader package repair refused: {error}") from error

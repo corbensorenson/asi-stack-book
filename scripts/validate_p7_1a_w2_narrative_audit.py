@@ -4,10 +4,12 @@ from __future__ import annotations
 import copy
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+from repository_custody import historical_files
+from validate_chapter_handoffs import HANDOFF_HEADING_RE, section_body_after
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "evidence_quality/p7_1a_w2_narrative_audit.json"
@@ -29,22 +31,27 @@ EXPECTED_ROLE_COUNTS = {
 }
 
 
+# These sentences identify the accepted W2 edit, whose successor chapter
+# order and examples have since changed. Keep the two tests independent.
+W2_REVISION = "493a3aa08308e66a342b550610b0ff9c9b31ea01"
+W2_HANDOFFS = {
+    "asi-is-a-stack-not-a-model": "falsifiable allocation question",
+    "the-efficient-asi-hypothesis": "widens authority is an unsafe saving",
+    "failure-modes-of-ungoverned-intelligence": "seeded detector pass",
+}
+
+
+def handoff(text: str) -> str:
+    matches = list(HANDOFF_HEADING_RE.finditer(text))
+    return section_body_after(text, matches[0]) if len(matches) == 1 else ""
+
+
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def manifest_rows(value: dict[str, Any]) -> list[dict[str, Any]]:
     return [chapter for part in value["parts"] for chapter in part["chapters"]]
-
-
-def baseline_text(commit: str, path: str) -> str:
-    result = subprocess.run(
-        ["git", "show", f"{commit}:{path}"], cwd=ROOT, text=True,
-        capture_output=True,
-    )
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or f"cannot read {path} at {commit}")
-    return result.stdout
 
 
 def preservation_set(pattern: re.Pattern[str], text: str) -> set[str]:
@@ -154,13 +161,21 @@ def errors(data: dict[str, Any]) -> list[str]:
     ):
         if phrase not in outline:
             out.append(f"outline role surface missing: {phrase}")
-    for chapter_id, phrase in {
-        "asi-is-a-stack-not-a-model": "falsifiable allocation question",
-        "the-efficient-asi-hypothesis": "widens authority is an unsafe saving",
-        "failure-modes-of-ungoverned-intelligence": "seeded detector pass",
-    }.items():
-        if phrase not in data["current_chapters"][chapter_id]:
-            out.append(f"{chapter_id}: refreshed handoff missing")
+    if audit.get("overview_and_handoffs", {}).get("handoff_chapter_ids") != list(W2_HANDOFFS):
+        out.append("historical W2 handoff owners changed")
+    successors = {row["id"]: following for row, following in zip(rows, rows[1:])}
+    for chapter_id, phrase in W2_HANDOFFS.items():
+        if phrase not in handoff(data["terminal_handoffs"][chapter_id]):
+            out.append(f"{chapter_id}: historical W2 handoff missing")
+        body = handoff(data["current_chapters"][chapter_id])
+        successor = successors.get(chapter_id)
+        if not successor:
+            out.append(f"{chapter_id}: missing current successor")
+            continue
+        label = re.escape(successor["title"])
+        target = re.escape(Path(successor["file"]).name)
+        if not re.search(rf"\[{label}\]\({target}(?:#[^\s)]+)?\)", body):
+            out.append(f"{chapter_id}: handoff must link to the current successor {successor['file']}")
     return out
 
 
@@ -169,10 +184,14 @@ def main() -> None:
     baseline = audit["baseline_commit"]
     structure = load(STRUCTURE)
     rows = manifest_rows(structure)
-    baseline_structure = json.loads(baseline_text(baseline, "book_structure.json"))
+    baseline_structure = json.loads(historical_files(baseline, ["book_structure.json"], root=ROOT)["book_structure.json"])
+    frozen_rows = manifest_rows(baseline_structure)
+    frozen = historical_files(baseline, [row["file"] for row in frozen_rows], root=ROOT)
     current_chapters = {row["id"]: (ROOT / row["file"]).read_text(encoding="utf-8") for row in rows}
-    baseline_chapters = {row["id"]: baseline_text(baseline, row["file"]) for row in manifest_rows(baseline_structure)}
+    baseline_chapters = {row["id"]: frozen[row["file"]].decode("utf-8") for row in frozen_rows}
+    terminal = historical_files(W2_REVISION, [f"chapters/{key}.qmd" for key in W2_HANDOFFS], root=ROOT)
     data = {
+        "terminal_handoffs": {key: terminal[f"chapters/{key}.qmd"].decode("utf-8") for key in W2_HANDOFFS},
         "audit": audit,
         "structure": structure,
         "baseline_structure": baseline_structure,
@@ -195,19 +214,27 @@ def main() -> None:
         ("erase overview", lambda value: value.__setitem__("index", value["index"].replace("## Chapter roles", "## Removed", 1))),
         ("precommit flagship", lambda value: value["audit"]["meaning_custody"].__setitem__("flagship_case_structure_precommitted", True)),
     ]
-    baseline_errors = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline_errors:
-            failures.append(f"negative mutation accepted: {label}")
+    first = next(iter(W2_HANDOFFS))
+    mutations.extend([
+        ("erase terminal handoff", lambda value: value["terminal_handoffs"].__setitem__(first, "")),
+        ("detach current handoff", lambda value: value["current_chapters"].__setitem__(
+            first, value["current_chapters"][first].replace("## Handoff", "## Other"))),
+        ("change current destination", lambda value: value["current_chapters"].__setitem__(
+            first, re.sub(r"\]\([^\s)]+\.qmd(?=[#)])", "](other.qmd", value["current_chapters"][first]))),
+    ])
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P7.1a W2 narrative audit failed:\n - " + "\n - ".join(failures))
     print(
         "P7.1a W2 narrative audit passed: 60 chapters classified "
         "(11 thesis, 31 reference, 7 implementation, 11 speculative/deferred); "
         "8 opening formulas -> 0; three central chapters deepened by "
-        "711/728/664 tokens; 9 mutations rejected; support effect none."
+        f"711/728/664 tokens; {len(mutations)} mutations rejected; support effect none."
     )
 
 

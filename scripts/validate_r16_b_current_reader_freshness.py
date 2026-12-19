@@ -35,7 +35,7 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def failures(record: dict[str, Any]) -> list[str]:
+def failures(record: dict[str, Any], files: dict[str, bytes]) -> list[str]:
     out: list[str] = []
     snapshot = record.get("source_snapshot", {})
     chapters = record.get("chapter_records", [])
@@ -60,7 +60,7 @@ def failures(record: dict[str, Any]) -> list[str]:
     if [row.get("manifest_order") for row in chapters] != list(range(1, 85)):
         out.append("manifest order drifted")
 
-    expected_book_bytes = builder.git_bytes("book_structure.json")
+    expected_book_bytes = files["book_structure.json"]
     if snapshot.get("book_structure_sha256") != sha256(expected_book_bytes):
         out.append("book-structure digest drifted")
     if snapshot.get("chapter_ids_sha256") != sha256(
@@ -75,8 +75,8 @@ def failures(record: dict[str, Any]) -> list[str]:
         chapter_id = row.get("chapter_id")
         source_path = row.get("source_path")
         try:
-            source_bytes = builder.git_bytes(source_path)
-        except (TypeError, ValueError):
+            source_bytes = files[source_path]
+        except (KeyError, TypeError, ValueError):
             out.append(f"source missing at frozen commit: {chapter_id}")
             continue
         source = source_bytes.decode("utf-8")
@@ -127,7 +127,7 @@ def failures(record: dict[str, Any]) -> list[str]:
         if row.get("path") != path:
             out.append(f"reader-surface path drifted: {name}")
             continue
-        if row.get("sha256") != sha256(builder.git_bytes(path)):
+        if row.get("sha256") != sha256(files[path]):
             out.append(f"reader-surface digest drifted: {name}")
     if set(freshness) != {
         "all_current_manifest_chapters",
@@ -148,7 +148,7 @@ def failures(record: dict[str, Any]) -> list[str]:
     historical_path = historical.get("manifest_path")
     if historical_path != builder.HISTORICAL_PATH:
         out.append("historical reader path drifted")
-    elif historical.get("manifest_sha256") != sha256(builder.git_bytes(historical_path)):
+    elif historical.get("manifest_sha256") != sha256(files[historical_path]):
         out.append("historical reader digest drifted")
     if historical.get("state") != "immutable_published_history_not_rewritten":
         out.append("historical reader immutability erased")
@@ -174,25 +174,17 @@ def failures(record: dict[str, Any]) -> list[str]:
     return out
 
 
-def mutate(
-    record: dict[str, Any], label: str, fn: Callable[[dict[str, Any]], None], baseline: set[str]
-) -> str | None:
-    candidate = copy.deepcopy(record)
-    fn(candidate)
-    return None if set(failures(candidate)) - baseline else f"negative mutation accepted: {label}"
-
-
 def main() -> None:
     record = load(ARTIFACT)
-    out = failures(record)
+    files = builder.frozen_sources()
+    out = failures(record, files)
     schema_errors = sorted(
         Draft202012Validator(load(SCHEMA)).iter_errors(record),
         key=lambda error: list(error.absolute_path),
     )
     out.extend(f"schema: {error.json_path}: {error.message}" for error in schema_errors)
-    if record != builder.build():
+    if record != builder.build(files):
         out.append("tracked packet is not the deterministic frozen-commit build")
-    baseline = set(failures(record))
     mutations: list[tuple[str, Callable[[dict[str, Any]], None]]] = [
         ("chapter deletion", lambda value: value["chapter_records"].pop()),
         ("chapter duplication", lambda value: value["chapter_records"].__setitem__(1, copy.deepcopy(value["chapter_records"][0]))),
@@ -211,10 +203,12 @@ def main() -> None:
         ("support promotion", lambda value: value.__setitem__("support_state_effect", "empirical-test-backed")),
         ("release invention", lambda value: value.__setitem__("release_effect", "published")),
     ]
-    for label, fn in mutations:
-        result = mutate(record, label, fn, baseline)
-        if result:
-            out.append(result)
+    if not out:
+        for label, fn in mutations:
+            candidate = copy.deepcopy(record)
+            fn(candidate)
+            if not failures(candidate, files):
+                out.append(f"negative mutation accepted: {label}")
     if out:
         raise SystemExit("R16-B reader freshness validation failed:\n - " + "\n - ".join(out))
     print(

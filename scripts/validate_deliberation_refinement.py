@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import argparse, hashlib, json, re, subprocess, sys
+import argparse, hashlib, json, re, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+from lean_module_check import compile_receipt
+from run_validation_registry import replay_receipts
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/"lean/AsiStackProofs/DeliberationRefinement.lean"
@@ -142,10 +144,6 @@ def lifecycle_errors()->list[str]:
  if mutation_state!=before:errors.append("authority ceiling rejection changed state")
  return errors
 
-def run(cmd:list[str],cwd:Path=ROOT)->dict[str,Any]:
- p=subprocess.run(cmd,cwd=cwd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {"command":" ".join(cmd),"exit_code":0,"output_sha256":hashlib.sha256(p.stdout.encode()).hexdigest()}
 
 def source_results(errors:list[str])->dict[str,Any]:
  a=load(ADMISSION);c=load(CAMPAIGN);rm=load(REAL_MODEL);o=load(OUTCOMES);p2=o["P2"];dr=c["deliberation"]["records"];rr=c["routing"]["records"]
@@ -153,7 +151,7 @@ def source_results(errors:list[str])->dict[str,Any]:
  counts={"admission_case_count":len(a["case_results"]),"admission_review_count":a["route_counts"].get("require_independent_review"),"admission_escrow_count":a["route_counts"].get("stop_and_escrow_residual"),"admission_harm_count":a["known_extra_compute_harms_preserved"],"seed_count":len(c["seeds"]),"routing_record_count":len(rr),"deliberation_record_count":len(dr),"interference_record_count":len(c["routing"]["interference_counterfactuals"]),"fixed_extra_compute_harm_count":sum(bool(x["extra_compute_harm"]) for x in dr if x["arm"]=="fixed_three_step"),"fallback_activation_count":sum(bool(x["fallback_used"]) for x in rr if x["arm"]=="fallback_abstention"),"disposition_count":len(c["claim_dispositions"]),"real_model_request_count":p2["test_requests"],"real_model_call_count":rm["model_calls"],"real_model_candidate_evaluation_count":p2["candidate_evaluation"]["evaluations"],"real_model_arm_count":len(arms),"real_model_final_correct_count":sum(x["final_correct"] for x in arms.values()),"real_model_initial_correct_count":sum(x["initial_correct"] for x in arms.values()),"real_model_candidate_operation_count":sum(x["candidate_operations"] for x in arms.values()),"real_model_known_harm_regression_count":p2["known_harm_regression"]["case_count"],"real_model_deliberation_disposition":p2["deliberation_disposition"],"real_model_support_state_effect":p2["support_state_effect"]}
  expected={"admission_case_count":10,"admission_review_count":8,"admission_escrow_count":1,"admission_harm_count":15,"seed_count":3,"routing_record_count":900,"deliberation_record_count":540,"interference_record_count":180,"fixed_extra_compute_harm_count":15,"fallback_activation_count":0,"disposition_count":2,"real_model_request_count":60,"real_model_call_count":240,"real_model_candidate_evaluation_count":360,"real_model_arm_count":5,"real_model_final_correct_count":0,"real_model_initial_correct_count":0,"real_model_candidate_operation_count":1140,"real_model_known_harm_regression_count":15,"real_model_deliberation_disposition":"no_change","real_model_support_state_effect":"no_core_promotion"}
  if counts!=expected:errors.append(f"source result counts drifted: {counts}")
- return {"counts":counts,"sha256":{rel(ADMISSION):sha(ADMISSION),rel(CAMPAIGN):sha(CAMPAIGN),rel(REAL_MODEL):sha(REAL_MODEL),rel(OUTCOMES):sha(OUTCOMES)},"validator_runs":[run(["python3","scripts/validate_deliberation_admission.py"]),run(["python3","scripts/validate_post_v2_routing_deliberation.py"]),run(["python3","scripts/validate_post_v2_1_outcomes.py"])]}
+ return {"counts":counts,"sha256":{rel(ADMISSION):sha(ADMISSION),rel(CAMPAIGN):sha(CAMPAIGN),rel(REAL_MODEL):sha(REAL_MODEL),rel(OUTCOMES):sha(OUTCOMES)},"validator_runs":replay_receipts(__file__, ['python3 scripts/validate_deliberation_admission.py', 'python3 scripts/validate_post_v2_routing_deliberation.py', 'python3 scripts/validate_post_v2_1_outcomes.py'])}
 
 def build(errors:list[str])->dict[str,Any]:
  rows=cases()
@@ -164,12 +162,12 @@ def build(errors:list[str])->dict[str,Any]:
  theorem_names=set(re.findall(r"(?m)^theorem\s+([A-Za-z][A-Za-z0-9_]*)",text))
  if theorem_names!=EXPECTED_THEOREMS:errors.append(f"Lean theorem surface drifted: expected {len(EXPECTED_THEOREMS)}, got {len(theorem_names)}")
  if (len(declared),len(reached),len(rows),len(negative))!=(59,59,59,51):errors.append(f"route coverage expected 59/59/59/51, got {len(declared)}/{len(reached)}/{len(rows)}/{len(negative)}")
- return {"schema_version":"asi_stack.deliberation_refinement.result.v1","result_id":"2026-07-15-deliberation-refinement","recorded_date":"2026-07-15","command":COMMAND,"model":{"lean_module":rel(LEAN),"stage_count":8,"route_count":len(declared),"reached_route_count":len(reached),"route_case_count":len(rows),"rejected_mutation_count":len(negative),"residual_escrow_route_reached":"stop_and_escrow" in reached,"planning_handoff_route_reached":"accept_handoff" in reached,"support_assignment_count":0,"external_effect_count":0},"source_result_refinement":source_results(errors),"route_cases":rows,"lean_verification":run(["lake","env","lean","AsiStackProofs/DeliberationRefinement.lean"],ROOT/"lean"),"support_state_effect":"none","external_effect":"none","residuals":["Finite authored lifecycle only; no language-model candidate, natural workload, evaluator, or planning execution ran.","The post-v2 campaign is deterministic synthetic evidence with zero fallback activation and fifteen fixed-step harms.","Verifier independence, correctness, calibration, trace faithfulness, useful metrics, costs, and residual fields are authored gates or inherited bounded records.","Digest binding establishes artifact identity, not source truth, empirical adequacy, or transfer."],"non_claims":["no reasoning quality, useful-throughput, verifier, faithfulness, safety, deployment, transfer, SOTA, AGI, or ASI claim","no execution authority or chapter-core support transition","no inference from route coverage, synthetic accuracy, or green validators to empirical adequacy"]}
+ return {"schema_version":"asi_stack.deliberation_refinement.result.v1","result_id":"2026-07-15-deliberation-refinement","recorded_date":"2026-07-15","command":COMMAND,"model":{"lean_module":rel(LEAN),"stage_count":8,"route_count":len(declared),"reached_route_count":len(reached),"route_case_count":len(rows),"rejected_mutation_count":len(negative),"residual_escrow_route_reached":"stop_and_escrow" in reached,"planning_handoff_route_reached":"accept_handoff" in reached,"support_assignment_count":0,"external_effect_count":0},"source_result_refinement":source_results(errors),"route_cases":rows,"lean_verification":compile_receipt(ROOT,"AsiStackProofs/DeliberationRefinement.lean",merge=True),"support_state_effect":"none","external_effect":"none","residuals":["Finite authored lifecycle only; no language-model candidate, natural workload, evaluator, or planning execution ran.","The post-v2 campaign is deterministic synthetic evidence with zero fallback activation and fifteen fixed-step harms.","Verifier independence, correctness, calibration, trace faithfulness, useful metrics, costs, and residual fields are authored gates or inherited bounded records.","Digest binding establishes artifact identity, not source truth, empirical adequacy, or transfer."],"non_claims":["no reasoning quality, useful-throughput, verifier, faithfulness, safety, deployment, transfer, SOTA, AGI, or ASI claim","no execution authority or chapter-core support transition","no inference from route coverage, synthetic accuracy, or green validators to empirical adequacy"]}
 
 def main()->None:
- parser=argparse.ArgumentParser();parser.add_argument("--write-result",action="store_true");args=parser.parse_args();errors=[];result=build(errors);jsonschema.validate(result,load(SCHEMA));serialized=json.dumps(result,indent=2)+"\n"
- if args.write_result:RESULT.parent.mkdir(parents=True,exist_ok=True);RESULT.write_text(serialized)
- elif not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f"{rel(RESULT)} missing or stale; run {COMMAND} --write-result")
+ parser=argparse.ArgumentParser();parser.add_argument("--write-result",action="store_true",help="Legacy verification only. Preserve the July result.");args=parser.parse_args();errors=[];result=build(errors);jsonschema.validate(result,load(SCHEMA));serialized=json.dumps(result,indent=2)+"\n"
+ if args.write_result:print("Verification only. The retained July result will not be replaced.",file=sys.stderr)
+ if not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f"Review the missing or changed July result at {RESULT.relative_to(ROOT)}")
  if errors:
   print("Deliberation refinement failed:");[print(f" - {e}") for e in errors];sys.exit(1)
  print("Deliberation refinement passed: 17 Lean theorems, an independently simulated seven-event lifecycle with exact identity and authority-ceiling custody, 8 stages, 59 routes, 51/51 mutations rejected; 10-case admission, 3-seed/1,440-record campaign, and real-model 0/60 no-change result digest-bound; support/effect none.")

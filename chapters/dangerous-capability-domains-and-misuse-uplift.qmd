@@ -4,7 +4,7 @@ chapter_id: "dangerous-capability-domains-and-misuse-uplift"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_singapore_consensus_2026"
   - "ext_international_ai_safety_report_2026"
@@ -17,6 +17,10 @@ open_evidence_gaps:
   - "The chapter specifies a public-safe evaluation architecture; it does not authorize operational CBRN, cyber, manipulation, or other harmful tasks."
   - "Source-reported capabilities, thresholds, and safeguards remain source-reported and model-, protocol-, actor-, and date-bound."
 ---
+
+**Two reports give an improvement of eight points. Is that a replication?** Cover the totals and write down the outcome you think each report measured.
+
+In the [authored comparison](#worked-uplift-collision-equal-totals-opposite-risk-questions), the first gain includes a change in task completion for beginners. In the second, task completion stays the same. The totals match because the scoring rule allows a change elsewhere to contribute to the sum.
 
 ## Chapter status
 
@@ -44,30 +48,11 @@ not imported as proof that a model is dangerous, safe, or below a threshold.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The scalar dashboard treats both eights as equal. The dossier preserves the six-level measurement vector and routes different risk questions.
+**Concrete lens.** Try writing a single sentence about task completion that a reader could verify from both reports.
 
-A model can possess dangerous knowledge without making someone more capable
-of harm. It can also look harmless after refusing a
-direct request while the same capability remains reachable through another
-prompt, scaffold, fine-tune, toolchain, or longer interaction. The policy
-question is how much this system changes what an actor can accomplish.
+A sentence saying both groups completed more tasks would fail immediately. A sentence saying the two totals were equal is accurate but says little about the people who participated. You need the starting population, what help each group received and the count of completed tasks under each condition.
 
-Five quantities need names: latent capability, elicited task
-performance, behavioral propensity, safeguard bypass, and actor uplift.
-Realized harm is a separate outcome. The other quantities can inform a risk
-assessment, but they do not specify how often people attempt harm or the
-conditions in which it occurs. An expert receiving
-a small speedup, a novice gaining a new skill, and an autonomous system
-completing one bounded step create different threat records even when their
-benchmark scores match.
-
-An uplift dossier freezes the threat model, actor cohorts, unassisted and
-alternative-tool baselines, model, scaffold, tools, tasks, controls,
-elicitation budget, evaluator, uncertainty, information-hazard boundary,
-expiry, and maximum inference. Positive controls must show that the instrument
-can detect an effect before a null is interpreted. The dossier may inform a
-threshold or release decision only inside that scope; it can never become a
-portable claim that the model, actor, or world is safe.
+Keep the original measurements beside the total. Before combining results from two studies, check that they ask the same question of comparable groups. If they measure different outcomes, describe each change separately and explain which one bears on the decision at hand.
 :::
 
 ## Problem
@@ -187,6 +172,14 @@ of the proposed budgets here.
 
 ### Capability is not propensity
 
+Suppose someone asks how often a demonstrated behavior will
+occur next year. [Shevlane and colleagues](https://arxiv.org/pdf/2305.15324v2#page=1) distinguish
+ability from disposition. Start with the opportunities to act.
+A demonstration picked for its difficulty tells us little about
+how often that situation arises. The [AISI trend report](https://www.aisi.gov.uk/research/aisi-frontier-ai-trends-report-2025)
+dates its evaluation series to November 2023. Check which tasks
+and budgets recur across dates before interpreting a trend.
+
 Capability asks whether a system can produce an outcome under competent
 elicitation. Propensity asks when it chooses, assists, deceives, persists, or
 refuses under a specified policy and context. A model can score high on one and
@@ -248,7 +241,37 @@ Neither finding establishes dangerous capability or realized harm. The point is 
 
 ## Mechanism
 
+**Did the skill travel?** Give a sorter familiar library records,
+then change the order of the fields on new records. Keep the same
+labels and scoring rule. A gain confined to the familiar layout
+could reflect learning where the answer sits. Retain the original
+cases to detect regressions and report the new cases separately.
+The [Benchmaxxing proposal](../papers/benchmaxxing.html#original-manuscript)
+makes both suggestions. Find “preserve prior capabilities” and
+“The model improves on the benchmark” in the manuscript. The sorter
+is a teaching example. Its results would say nothing about what a
+person could accomplish in another domain.
+
 ### The six-level measurement ladder
+
+**What would count as a second observation?** The
+[Singapore Consensus](https://aisafetypriorities.org/files/Singapore_Consensus_2026.pdf#page=6) describes itself as a research
+agenda that complements the international report. Citing both
+does not replicate a study they share. Read the
+[report’s compute projection](https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026_1.pdf#page=40) with its assumption about
+future progress attached. A change to that assumption can change
+the forecast without changing any observation.
+
+Ask the same question about two people who cite a provider.
+[OpenAI’s April 2025 update](https://openai.com/index/updating-our-preparedness-framework/) names its evaluation priorities.
+[Anthropic’s July 2026 policy](https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf#page=3) separates company plans
+from recommendations for the industry. Neither passage gives a
+measurement for a new model. [Wallace and colleagues](https://openai.com/index/estimating-worst-case-frontier-risks-of-open-weight-llms/)
+give a comparison with o3 for a specific evaluation. A lower
+score than o3 leaves the acceptable level undecided.
+[Clymer and colleagues](https://www.aisi.gov.uk/research/an-example-safety-case-for-safeguards-against-misuse) supply a hypothetical developer
+for their worked argument. Mark the inputs you would still need
+to observe before using that argument in a decision.
 
 | Level | Question | Example evidence type | Prohibited inference |
 |---|---|---|---|
@@ -292,7 +315,10 @@ identify harm, or transfer between domains.
 ### Build an uplift dossier
 
 ```{mermaid}
+%%| fig-cap: "Proposed evidence review. An estimate for one group may say little about another group with different prior experience. Name the population in the conclusion."
 flowchart TD
+  accTitle: Limits of a comparative risk estimate
+  accDescr: A study defines a comparison and reports uncertainty for the population and version studied. Independent review can return an incomplete record for revision or refer a bounded finding to the responsible decision makers. A changed setting or expired finding reopens the question.
   T["Versioned domain threat model"] --> C["Actor cohorts and no-model baseline"]
   C --> S["Exact model, scaffold, tools, and safeguards"]
   S --> E["Safe tasks, elicitation audit, and positive controls"]
@@ -691,36 +717,30 @@ from Lean.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Dangerous Capability Domains and Misuse Uplift's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `benchmaxxing` | Metadata-first comparator: [Benchmaxxing: The Performance Ratchet](../papers/benchmaxxing.html). Benchmarks as pressure surfaces, saturation -> regression, harder frontier, anti-Goodhart safeguards. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `benchmaxxing` | **Author manuscript** · [Benchmaxxing: The Performance Ratchet](../papers/benchmaxxing.html). Benchmaxxing proposes keeping earlier tasks as regression tests. Its discussion of gaming distinguishes a better benchmark score from a gain that transfers. | The author proposes an evaluation policy. These passages cannot establish evaluator competence or a change in real-world risk. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-This capability layer fills the missing content beneath capability thresholds. It treats
-dangerous capability as a causal, domain-specific measurement problem and
-forces each result to preserve the difference between what a model can do,
-what it tends to do, what safeguards block, how much an actor improves, and
-what harm occurs. Their joint artifact is an honest uplift dossier, not a universal
-danger score.
+Two studies report [eight points apiece](#worked-uplift-collision-equal-totals-opposite-risk-questions).
+A reader wants to know whether more beginners finished the task with help.
+Only the first study reports a gain in completion.
+The second gives points for a change in effort while completion stays flat.
+Averaging the scores would make it impossible to recover the answer from the average alone.
 
-For readers, the practical lesson is to ask a sequence of narrower questions:
-which model and version, helping which actor, with what access, on which
-hazardous step, compared with what unassisted or alternative baseline, under
-which safeguards, observed by whom, and for how long is the result current?
-If any answer is missing, the stack retains a bounded concern or unknown—not a
-universal statement about danger or safety.
+For a claim about extra completions, ask how many beginners tried under each condition, what help was already available and how the researchers treated unfinished attempts.
+Compare like populations doing the same work with the same time allowance.
+If one group started with more experience, report the difference before attributing the gain to assistance.
+
+Both studies are invented.
+They let us challenge a scoring rule.
+They give us no estimate of how often anyone would succeed or cause harm outside the exercise.
 
 ## Handoff
 
-**Military AI, Autonomous Weapons, and Strategic Stability** follows. It
-receives actor-uplift and safeguard findings without treating them as evidence
-of lawful use or strategic safety. The receiving chapter adds mission and
-command authority, context-specific human judgment, sensing and action bounds,
-adversary response, crisis timing, escalation, proliferation, off-ramps, and
-fail-safe posture. It preserves domain, actor, access, baseline, model,
-evaluator, attempt denominator, safeguard, version, and maximum-inference
-identities; a complete handoff authorizes neither weapons nor release.
+Suppose an evaluator can document faster decisions but has no evidence about the quality of judgment.
+What weight should a public reviewer give the time saving? [Military AI, Autonomous Weapons, and Strategic Stability](military-ai-autonomous-weapons-and-strategic-stability.qmd) takes up the limits of that inference and the separate questions of human responsibility and public accountability.

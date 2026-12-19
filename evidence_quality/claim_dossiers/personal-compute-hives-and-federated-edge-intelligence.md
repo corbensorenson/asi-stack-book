@@ -2,11 +2,11 @@
 
 Chapter ID: `personal-compute-hives-and-federated-edge-intelligence`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/personal-compute-hives-and-federated-edge-intelligence.qmd) · [Check the review](../../evidence_quality/claim_reviews/personal-compute-hives-and-federated-edge-intelligence.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -88,9 +88,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `personal-compute-hives-and-federated-edge-intelligence.formal.personal-hives-work-admission-lifecycle-route` | `formal_target` | `formal` | `semantically_reviewed` | The independent consumer recompiles the exact thirty-one-theorem surface, executes the six-event lifecycle, preserves thirteen-field custody and zero support/effect authority at every reachable state, checks all seven trace splits, preserves all forty-seven policy, selection, lease, partition, execution, reconciliation, recovery, revocation, and closure outcomes, rejects all post-closure event kinds, and rejects 144/144 mutations. |
 | `personal-compute-hives-and-federated-edge-intelligence.formal.personal-hives-partitioned-authority-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | Partitioned stale authority quarantines before mutation only with denial and no-mutation evidence; otherwise the lifecycle requests evidence and never infers deployed partition tolerance or support. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

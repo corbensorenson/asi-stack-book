@@ -7,12 +7,14 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
 
 import jsonschema
 
+
+from lean_module_check import compile_receipt
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/VerificationBandwidthRefinement.lean"
@@ -419,14 +421,7 @@ def lifecycle_mutations() -> list[tuple[str, list[dict[str, Any]]]]:
 
 
 def lean_surface(issues: list[str]) -> tuple[int, list[str]]:
-    completed = subprocess.run(
-        ["lake", "env", "lean", str(LEAN.relative_to(ROOT))],
-        cwd=ROOT,
-        text=True,
-        capture_output=True,
-    )
-    if completed.returncode:
-        issues.append("Lean compilation failed: " + completed.stdout + completed.stderr)
+    compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix())
     names = re.findall(r"^theorem\s+([A-Za-z0-9_']+)", LEAN.read_text(encoding="utf-8"), re.MULTILINE)
     missing = sorted(EXPECTED_THEOREMS - set(names))
     if len(names) != 35:
@@ -437,7 +432,7 @@ def lean_surface(issues: list[str]) -> tuple[int, list[str]]:
 
 
 def run_suite(name: str, validator: Path, expected_valid: int, expected_invalid: int, issues: list[str]) -> dict[str, Any]:
-    completed = subprocess.run(["python3", str(validator)], cwd=ROOT, text=True, capture_output=True)
+    completed = replay_validator(ROOT, "python3 " + validator.relative_to(ROOT).as_posix(), timeout=135, record_rejection=True)
     if completed.returncode:
         issues.append(f"{name} failed: {completed.stdout}{completed.stderr}")
     return {
@@ -561,16 +556,13 @@ def build() -> tuple[dict[str, Any], list[str]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--write", action="store_true", help="verify the frozen result in place")
     args = parser.parse_args()
     result, issues = build()
     if issues:
         raise SystemExit("Verification bandwidth refinement failed:\n - " + "\n - ".join(issues))
-    if args.write:
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    elif not RESULT.exists() or load(RESULT) != result:
-        raise SystemExit("Verification bandwidth refinement result stale; run --write")
+    if not RESULT.is_file() or load(RESULT) != result:
+        raise SystemExit("Verification bandwidth refinement result stale. Preserve the historical result")
     print(
         "Verification bandwidth refinement passed: "
         f"3/5 admission, 2/7 contradiction, 3/5 capacity, {result['route_case_count']} routes, "

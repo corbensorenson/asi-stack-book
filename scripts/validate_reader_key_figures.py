@@ -8,6 +8,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+from repository_custody import historical_bytes
+
+
+# The October 25 checkout contains the same v1.0 manifest and all ten
+# draft placements before the technical diagrams changed in November.
+REFERENCE = "98483b1cf0e0d830b7fbbcc12094e687edd757ce"
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "manifest.json"
@@ -67,21 +74,62 @@ def text_near_asset(text: str, asset_name: str, chars: int = 1500) -> str:
 
 
 def heading_anchor(path: Path, anchor: str) -> bool:
-    text = path.read_text(encoding="utf-8", errors="ignore")
+    return has_heading(path.read_text(encoding="utf-8"), anchor)
+
+
+def has_heading(text: str, anchor: str) -> bool:
+    hits = 0
     for line in text.splitlines():
-        if not line.startswith("#"):
+        if not re.match(r"^#{1,6}\s+", line):
             continue
         heading = line.lstrip("#").strip()
-        slug = re.sub(r"[^a-z0-9 -]", "", heading.lower())
-        slug = re.sub(r"\s+", "-", slug).strip("-")
-        if slug == anchor:
-            return True
-    return False
+        explicit = re.search(r"\{#([^\s}]+)(?:\s+[^}]*)?\}\s*$", heading)
+        if explicit:
+            slug = explicit[1]
+        else:
+            slug = re.sub(r"[^a-z0-9 -]", "", heading.lower())
+            slug = re.sub(r"\s+", "-", slug).strip("-")
+        hits += slug == anchor
+    return bool(anchor) and hits == 1
 
 
-def validate_svg(path: Path, owner: str, errors: list[str]) -> None:
+# Both assets have new labels. The old draft requirements still bind the
+# historical bytes, including their captions and the corresponding chapter.
+REVISED = {
+    "evidence-state-ladder.svg": ("draft visual asset", "not release-reviewed"),
+    "intent-to-artifact-trace.svg": ("proposed responsibilities", "not a live service"),
+}
+
+
+PORTRAIT = "assets/diagrams/intent-to-artifact-trace.svg"
+
+
+def draft_record(path: Path) -> bytes:
+    """An old report cannot silently become today's measurement."""
+    saved = historical_bytes(REFERENCE, rel(path))
+    if path.read_bytes() != saved:
+        raise ValueError(f"{rel(path)} differs from the draft record at {REFERENCE}")
+    return saved
+
+
+def figure_versions(path: Path, errors: list[str]) -> tuple[bytes, bytes]:
+    """Keep validating the live file even when the saved figure still passes."""
+    saved = historical_bytes(REFERENCE, rel(path))
+    current = path.read_bytes()
+    if current != saved and path.name not in REVISED:
+        errors.append(f"{rel(path)} changed without a current figure review")
+    validate_svg(path, "current figure", errors, current=current)
+    return saved, current
+
+
+def validate_svg(path: Path, owner: str, errors: list[str], *, original: bytes | None = None,
+                 current: bytes | None = None) -> None:
+    if original is not None and current is not None:
+        raise ValueError("Choose a single version of the SVG")
+    source = original if original is not None else current
+    revised = original is None and path.name in REVISED
     try:
-        root = ET.parse(path).getroot()
+        root = ET.fromstring(source if source is not None else path.read_bytes())
     except ET.ParseError as exc:
         errors.append(f"{owner}: {rel(path)} is not parseable SVG: {exc}.")
         return
@@ -100,12 +148,18 @@ def validate_svg(path: Path, owner: str, errors: list[str]) -> None:
     desc = root.find("{http://www.w3.org/2000/svg}desc")
     title_text = normalize(title.text or "") if title is not None else ""
     desc_text = normalize(desc.text or "") if desc is not None else ""
-    if len(words(title_text)) < 4 or "draft figure" not in title_text.lower():
+    if len(words(title_text)) < 4 or (not revised and "draft figure" not in title_text.lower()):
         errors.append(f"{owner}: {rel(path)} title must be a substantive draft-figure title.")
     if len(words(desc_text)) < 15:
         errors.append(f"{owner}: {rel(path)} desc must be a substantive text equivalent.")
     visible_text = " ".join((node.text or "") for node in root.iter())
-    if "Draft key figure" not in visible_text:
+    labels = normalize(" ".join(
+        "".join(node.itertext()) for node in root.iter("{http://www.w3.org/2000/svg}text")
+    ))
+    if revised:
+        if any(limit not in labels.lower() for limit in REVISED[path.name]):
+            errors.append(f"{owner}: {rel(path)} missing visible proposal or review limit.")
+    elif "Draft key figure" not in labels:
         errors.append(f"{owner}: {rel(path)} must visibly label itself as a draft key figure.")
     if "release-approved" in visible_text.lower():
         errors.append(f"{owner}: {rel(path)} must not claim release approval.")
@@ -116,6 +170,8 @@ def validate_live_surface(
     owner: str,
     asset_name: str,
     errors: list[str],
+    *,
+    original: str | None = None,
 ) -> None:
     ref = figure.get("text_equivalent_ref")
     if not isinstance(ref, str) or "#" not in ref:
@@ -126,13 +182,26 @@ def validate_live_surface(
     if not path.exists():
         errors.append(f"{owner}: text_equivalent_ref path missing: {text_path}.")
         return
-    if not heading_anchor(path, anchor):
+    text = path.read_text(encoding="utf-8") if original is None else original
+    if not has_heading(text, anchor):
         errors.append(f"{owner}: text_equivalent_ref anchor missing: {ref}.")
-    text = path.read_text(encoding="utf-8", errors="ignore")
     if asset_name not in text:
         errors.append(f"{owner}: live chapter does not embed {asset_name}.")
         return
     window = text_near_asset(text, asset_name).lower()
+    if original is None and asset_name in REVISED:
+        caption = next((line for line in text.splitlines() if f"/{asset_name})" in line), "")
+        if not caption.startswith("![Proposed ") or not re.search(r'fig-alt="[^"]*\w[^"]*"', caption):
+            errors.append(f"{owner}: proposal caption or descriptive alt text missing.")
+        if "how to read" not in window:
+            errors.append(f"{owner}: missing figure explanation.")
+        if asset_name == "evidence-state-ladder.svg":
+            bounded = "stronger wording alone leaves support unchanged" in caption.lower()
+        else:
+            bounded = "does not authorize dispatch" in window and "does not establish completion" in window
+        if not bounded:
+            errors.append(f"{owner}: missing scope limit for the revised diagram.")
+        return
     for phrase in ("fig-alt=", "how to read", "draft reader aid"):
         if phrase not in window:
             errors.append(f"{owner}: live chapter figure block missing {phrase!r}.")
@@ -485,7 +554,10 @@ def validate_companion_note(figures: list[dict[str, Any]], errors: list[str]) ->
 
 def main() -> None:
     errors: list[str] = []
-    manifest = load_json(MANIFEST)
+    original_manifest = historical_bytes(REFERENCE, rel(MANIFEST))
+    if MANIFEST.read_bytes() != original_manifest:
+        errors.append("v1.0 manifest differs from the retained draft record.")
+    manifest = json.loads(original_manifest)
     figures = manifest.get("reader_handoff_contract", {}).get("key_figure_targets")
     if not isinstance(figures, list) or len(figures) != EXPECTED_COUNT:
         errors.append(
@@ -525,6 +597,11 @@ def main() -> None:
             continue
         if asset not in asset_readme:
             errors.append(f"{owner}: {asset} missing from {rel(ASSET_README)}.")
+        draft = f"{owner} at {REFERENCE[:12]}"
+        chapter = figure["text_equivalent_ref"].split("#", 1)[0]
+        validate_svg(path, draft, errors, original=historical_bytes(REFERENCE, asset))
+        validate_live_surface(figure, draft, asset_name, errors,
+                              original=historical_bytes(REFERENCE, chapter).decode("utf-8"))
         validate_svg(path, owner, errors)
         validate_live_surface(figure, owner, asset_name, errors)
         validate_reader_surface(figure, owner, asset_name, errors)
@@ -543,10 +620,14 @@ def main() -> None:
         sys.exit(1)
     print(
         "Reader key-figure validation passed: "
-        f"{len(figures)} draft SVG assets checked for metadata, live placement, "
+        f"{len(figures)} draft SVG assets at {REFERENCE[:12]} and {len(figures)} current diagrams "
+        "checked for metadata, live placement, "
         "reader placement, alt text, captions, and non-claim boundaries."
     )
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"Reader key-figure validation failed: {exc}") from exc

@@ -1,0 +1,263 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# How to test an inference claim {.unnumbered}
+
+A team tries eight settings and selects one that delivers four more
+correct tickets on time out of 40. It also emits more tokens per
+second. **Would you switch the station to the new setting tonight?**
+
+Before you answer, ask which passengers changed, what the deadline
+meant, how many settings lost and whether the same 40 passengers
+were used to select the winner.
+
+## Recover the pairs {#inference-pairs}
+
+Here is an invented comparison. A success means an exact, authorized
+answer within a fixed deadline measured from the intended arrival.
+Every offered request enters the denominator. A refusal on a task
+where answering is required, a timeout and an incorrect answer are
+all failures. A task where refusal is the correct response would
+need a different scoring rule.
+
+| Same 40 requests | Candidate succeeds | Candidate fails | Total |
+|---|---:|---:|---:|
+| Baseline succeeds | 24 | 3 | 27 |
+| Baseline fails | 7 | 6 | 13 |
+| Total | 31 | 9 | 40 |
+
+**Calculate.** How many customers gained, how many lost and what
+would a report of just the two totals conceal?
+
+<details>
+<summary>Reconstruct the comparison</summary>
+
+Seven gained and three lost. The net gain is $(7-3)/40=0.10$,
+or ten percentage points. Ten outcomes changed. If all three losses
+are refund requests, a broad rollout may violate a subgroup requirement.
+Inspect errors individually before celebrating an average.
+
+</details>
+
+For an independent paired study with one **prespecified** comparison,
+code each difference as 1, −1 or 0. The standard error of the mean
+difference estimated from the sample variance is
+
+$$
+\sqrt{\frac{10-40(0.10)^2}{40(39)}}\approx 0.0784 .
+$$
+
+An illustrative normal interval extends about 15.4 percentage points
+either side of the 10-point estimate. The approximation is coarse.
+An exact two-sided sign test under independent, equally likely win
+directions conditional on ten discordant pairs gives
+$2(1+10+45+120)/1024=0.34375$. Neither calculation accounts for
+choosing the best of eight on these same requests. Treat the table
+as exploration. It does not establish a gain or equivalence.
+
+If journeys repeat within families, preserve the family as a cluster
+when resampling. If a scheduler affects the requests behind each job,
+randomize and repeat whole traffic windows. In that case 40 passengers
+on one schedule are not 40 independent trials of the scheduler.
+Preserve both arms of a pair in every resample.
+
+```{mermaid}
+flowchart TD
+  accTitle: A comparison that can survive tuning
+  accDescr: Explore on development traffic, freeze the candidate and baseline and retain the search history. Evaluate both on new traffic with an independent scorer. Review regressions, cost and uncertainty before deciding where the result applies.
+  A[Development traffic] --> B[Choose settings on both sides]
+  B --> C[Freeze policies and scoring rules]
+  C --> D[Replay fresh paired workloads]
+  D --> E[Count gains, losses, costs and uncertainty]
+  E --> F[Ship, restrict, retest or stop]
+```
+
+## Write a protocol another person can run {#inference-protocol}
+
+1. **Decision.** Name the deployment choice, eligible population,
+   minimum useful improvement and hard regression limits. Define the
+   counterexample that would change your mind. Give the ordinary
+   implementation the same chance to tune.
+2. **Workload.** Retain arrival times, prompt and answer lengths,
+   domain, cache opportunities, adversarially difficult but legitimate
+   cases and the unit of independence. Split by user, family or time
+   before selection. Record why each exclusion is necessary.
+3. **Identity.** Record model and tokenizer hashes, template and special
+   tokens, adapters, context, precision, sampler, seed policy, runtime,
+   compiler, device, power mode, memory pressure and software versions.
+   Use public fixtures or a shareable generator for sensitive requests.
+4. **Design.** Fix clocks, timeouts, warm-up, trials, ordering,
+   confidence procedure and stopping rule. Use pilot variation to justify
+   precision at the decision threshold. Predeclare how to handle extra
+   comparisons. Keep all attempts, including crashes.
+5. **Controls.** Introduce a known delay and a deliberately wrong ticket.
+   Verify the timers and scorer catch both. Test an identical route
+   against itself to expose drift. Counterbalance baseline-first and
+   candidate-first orders and isolate caches between arms unless sharing
+   is the intervention.
+6. **Readout.** Report per-case results, acceptance, latency distributions,
+   late correct answers, first visible text, longest streaming pauses,
+   retries, drops, peak allocation, costs and uncertainty. Name the
+   quantile convention. At 40 requests nearest-rank p99 is the single
+   largest observation.
+7. **Verification.** Rebuild the table with a separate scorer. Rerun
+   from a clean process on untouched inputs. Mark missing hardware or
+   unmeasured energy explicitly. An automated replay cannot establish
+   replication by another team.
+
+[Dwork and colleagues](https://arxiv.org/abs/1506.02629v2) study
+adaptive reuse of holdouts and mechanisms that control information
+release. Repeatedly reading a benchmark score to guide tuning can
+change the procedure being tested. Ordinary dashboards supply none
+of the paper's formal guarantees. Keep the final evaluation sealed
+until the choices above are frozen.
+
+## What does a correct answer cost? {#inference-bill}
+
+Two devices cost $1.20 each per hour. A job runs for 30 minutes
+including retries. Of 100 offered requests, 80 finish correctly in
+time. The rental price includes electricity. An external verifier
+charges $0.002 per attempt and the job made 110 attempts.
+**Predict the cost per success.**
+
+<details>
+<summary>Count the verifier calls that did not lead to a usable result</summary>
+
+Rental costs $1.20 and verification costs $0.22. Divide $1.42 by
+80 to get **$0.01775**. Dividing by 110 measures cost per attempt,
+a different decision. If no request succeeds, keep the cost and report
+the unit cost as undefined. For a machine you own, use a consistent
+equipment cost per hour and bill metered electricity separately.
+
+</details>
+
+```{=html}
+<section class="infer-demo" data-inference-lab="bill" aria-label="Useful answer cost" hidden></section>
+```
+
+## Change the architecture and the unit of work {#beyond-tokens}
+
+A word, an audio chunk and a video frame can each be a unit of output.
+They have very different dependencies. Start with a user-visible event
+and ask what state the next step needs.
+
+| System | Persistent state and possible parallel work | User clock and quality check |
+|---|---|---|
+| Autoregressive text | Cached keys and values, many prompt positions together, dependent output steps | First readable text, pauses and checked answer |
+| Recurrent or state-space text | A recurrent state per layer, sometimes a convolution buffer, parallel scans possible on known input | Time per update and retrieval accuracy at increasing distances |
+| Image diffusion | Noisy latent and conditioning, spatial work within a denoising step | Time to usable image at fixed size and adherence to the prompt |
+| Video diffusion | Spatiotemporal latents or window state, frame blocks processed together in some designs | Time to first usable clip, continuity and motion consistency over its full duration |
+| Streaming speech | Audio buffers and model state, chunks can overlap with capture | Time to a stable transcript, revision rate and word errors or time to intelligible audio for synthesis |
+
+For one illustrative dense attention layer, start with $n$ cached
+positions. Feed back $g$ more positions. Counting the current position
+in each step gives $gn+g(g+1)/2$ query-key pairs per head. A window
+of size $W$ caps each step at $W$ pairs. A fixed-state recurrence
+performs $g$ updates after its initial state is ready. An update and
+a query-key pair are **different operations**.
+
+**Calculate.** With 100 cached positions and four new inputs, count
+dense pairs, pairs under a window of 32 and recurrent updates.
+
+<details>
+<summary>Count the dependencies first</summary>
+
+Dense attention visits $101+102+103+104=410$ pairs per head.
+The window visits 128. A fixed-state model updates four times.
+The first visible token may already have come from prefill. These
+are four additional **inputs**, with no claim about the stop token.
+A window can omit a crucial fact and a recurrent state can lose it
+during compression. Compare accuracy on that fact before timing either.
+
+</details>
+
+```{=html}
+<section class="infer-demo" data-inference-lab="state" aria-label="Architecture comparison" hidden></section>
+```
+
+{{< include _lab.md >}}
+
+[Compare the actual carry state of a recurrent replacement](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#theseus-recurrent-replacement).
+For a diffusion experiment freeze the number of denoising steps,
+guidance, resolution and seeds, then change one variable. For speech,
+include silence and end-of-utterance detection. A fast first guess can
+be overwritten repeatedly. Measure stability where the listener needs it.
+
+## Recount two studies {#inference-studies}
+
+Try the two studies below as a reviewer. Read the design before opening
+the results. Write down which comparison matters and which outcome
+would change your mind. Check the answer with the supplied programs.
+
+In a checkout, start in `experiments/inference_research`. For individual
+downloads, create separate `precision` and `residency` directories.
+In each, save the two files marked `evidence/` in a subdirectory named
+`evidence`. Keep the other files beside the README. Preserve their names
+and bytes. From each study directory run `python3 -B audit.py`.
+This takes seconds with standard Python and uses no network. The README
+gives the full rerun using public inputs. The supplied records contain
+no weights or original trace paths.
+
+### A useful correction {#precision-files}
+
+[Decide which predictions to repeat](precision-and-quantization.qmd#rounding-study).
+Compare the answer-key ceiling with the original unrounded predictor.
+Which mistakes can the ceiling avoid that a live system cannot?
+
+| Step | Files |
+|---|---|
+| Start | [README.md](../experiments/inference_research/precision/README.md) · [audit.py](../experiments/inference_research/precision/audit.py) |
+| Design | [development.md](../experiments/inference_research/precision/development.md) · [protocol.md](../experiments/inference_research/precision/protocol.md) |
+| Verify | [development.sha256](../experiments/inference_research/precision/development.sha256) · [registration.sha256](../experiments/inference_research/precision/registration.sha256) · [outcome.sha256](../experiments/inference_research/precision/outcome.sha256) |
+| Development | [dev.json](../experiments/inference_research/precision/dev.json) · [profile_dev.py](../experiments/inference_research/precision/profile_dev.py) · [profile.txt](../experiments/inference_research/precision/profile.txt) |
+| Recompute | [study.py](../experiments/inference_research/precision/study.py) · [independent.py](../experiments/inference_research/precision/independent.py) · [data.py](../experiments/inference_research/precision/data.py) · [fit.py](../experiments/inference_research/precision/fit.py) · [rank.py](../experiments/inference_research/precision/rank.py) |
+| Recount | [evidence/results.json](../experiments/inference_research/precision/evidence/results.json) · [evidence/cases.bin.gz](../experiments/inference_research/precision/evidence/cases.bin.gz) |
+
+### A write that nobody reads {#residency-files}
+
+[Choose how much state to retain](memory-and-reuse.qmd#residency-study).
+Find the larger conversation pool in the results. Use the six prices
+to bracket the point at which the two rules exchange rank.
+
+| Step | Files |
+|---|---|
+| Start | [README.md](../experiments/inference_research/residency/README.md) · [audit.py](../experiments/inference_research/residency/audit.py) |
+| Design | [development.md](../experiments/inference_research/residency/development.md) · [protocol.md](../experiments/inference_research/residency/protocol.md) |
+| Verify | [development.sha256](../experiments/inference_research/residency/development.sha256) · [registration.sha256](../experiments/inference_research/residency/registration.sha256) · [outcome.sha256](../experiments/inference_research/residency/outcome.sha256) |
+| Development | [dev.json](../experiments/inference_research/residency/dev.json) |
+| Recompute | [study.py](../experiments/inference_research/residency/study.py) · [independent.py](../experiments/inference_research/residency/independent.py) · [inputs.py](../experiments/inference_research/residency/inputs.py) · [develop.py](../experiments/inference_research/residency/develop.py) · [model.py](../experiments/inference_research/residency/model.py) |
+| Recount | [evidence/results.json](../experiments/inference_research/residency/evidence/results.json) · [evidence/requests.csv.gz](../experiments/inference_research/residency/evidence/requests.csv.gz) |
+
+### What these checks establish
+
+The development choices and final protocols were recorded locally
+before their respective evaluation runs. The file hashes detect changes.
+They provide no independent timestamp. Separate implementations agreed
+on the decisions. Fresh local processes retrieved the pinned inputs and
+reproduced both result files and the case records byte for byte.
+The same project produced the experiments and the checks. Independent
+external replication remains open.
+
+## Researcher's bench
+
+**Transfer.** A larger model with a verifier misses a strict deadline,
+but makes fewer mistakes. A smaller model is cheaper. What should
+the team publish if neither dominates?
+
+<details>
+<summary>Show the choices a reader can make</summary>
+
+Plot cost against correct completions within each deadline, show
+uncertainty and label every policy. Keep all hard constraints visible.
+A frontier contains the choices that cannot improve one objective
+without sacrificing another under the observed conditions. Preserve
+the dominated runs too. They show where the search failed and let a
+reader test a different price or deadline. Avoid extrapolating to a
+new traffic mix without a new trace.
+
+</details>
+
+[Previous · adaptive inference](adaptive-inference.qmd) · [Course guide](guide.qmd) ·
+[Challenge an actual benchmark](../chapters/fast-generation-architectures.qmd#tuning-trial)

@@ -2,11 +2,11 @@
 
 Chapter ID: `learning-theory-generalization-and-scaling-science`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/learning-theory-generalization-and-scaling-science.qmd) · [Check the review](../../evidence_quality/claim_reviews/learning-theory-generalization-and-scaling-science.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -45,9 +45,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `learning-theory-generalization-and-scaling-science.failure_mode.014` | `failure_mode` | `causal` | `semantically_reviewed` | For Learning Theory, Generalization, and Scaling Science, a material failure mode is: failed-run censoring |
 | `learning-theory-generalization-and-scaling-science.formal.learning-theory-generalization-and-scaling-science-admission-boundary` | `formal_target` | `formal` | `semantically_reviewed` | A reachable six-transition forecast review admits only dossiers that bind claim, population, sample process, support, hypothesis, algorithm, optimization, architecture, metric, compute, prospective design, transfer boundaries, correction, expiry, residuals, and explicit non-authority. All 45 admission-axis mutations reject with exact repairs. Finite attempt identity composes and preserves every member, omitted attempts and unscored preregistered alternatives reject completeness, expiry and unsupported extrapolation remain rejecting under adverse changes, seven regime changes invalidate receipts, retrospective fit cannot recover prospective coverage, threshold metrics cannot recover mechanism change, and a missing prospective holdout rejects Benchmark Ratchet readiness promotion. No theorem establishes generalization, transfer, emergence, scaling accuracy, calibration, safety, deployment, support, or release. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

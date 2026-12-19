@@ -5,8 +5,8 @@
 | Source ID | `ext_gemini_context_caching_docs_2026` |
 | Source title | Context caching |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | Current official documentation inspected 2026-07-23, https://ai.google.dev/gemini-api/docs/caching |
-| Ingestion basis | Official product and API documentation; no provider-internal implementation, bill, latency result, or cache behavior was independently reproduced. |
+| Source version / URL | Official documentation inspected 2026-07-23, https://ai.google.dev/gemini-api/docs/caching |
+| Ingestion basis | Official documentation inspected in July and checked on 2026-12-12. No service or performance run. |
 
 ## Thesis
 
@@ -23,11 +23,16 @@ reuse, retention, and pricing separate decisions.
 
 ## Evidence
 
-The documentation describes current eligible models, token thresholds, usage
-fields, and lifetime semantics. Current Google pricing material reports a
-discounted cached-input meter and storage charges, but terms are model- and
-date-specific. No repository result reproduces hit rate, latency, billing, or
-retention behavior.
+On December 12 the implicit caching section distinguishes eligibility
+from observed reuse. The model table gives different minimum lengths.
+A matching prefix may still miss. Use returned usage metadata to
+check how many tokens were counted as cached.
+
+The guide distinguishes Gemini 4 implicit caching from explicit
+caching on earlier models. It announces changes for January 12, 2027.
+Keep future terms separate from December observations. Revisit this
+note at the effective date and preserve the dated historical schedule.
+No requests were sent to estimate savings.
 
 ## Failure Modes
 

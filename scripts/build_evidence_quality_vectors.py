@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from datetime import date
 import json
 from pathlib import Path
 from typing import Any
@@ -33,7 +34,10 @@ QCSA_REFS = [
     "experiments/qcsa_vertical_reference/results/vertical_result.json",
     "docs/qcsa_governed_vertical_reference_report.md",
 ]
-SNAPSHOT_DATE = "2026-07-13"
+
+
+# Preserve the original public IDs across corrections. This suffix is not a review date.
+VECTOR_ID_SUFFIX = "2026-07-13"
 
 
 def load(path: Path) -> Any:
@@ -47,6 +51,8 @@ def dimension(state: str, rationale: str, refs: list[str], residual: str) -> dic
 def build_registry() -> dict[str, Any]:
     policy = load(POLICY)
     dispositions = load(DISPOSITIONS)
+    # This is the date on the standing decisions, never a date of evidence review.
+    snapshot_date = date.fromisoformat(dispositions["date"]).isoformat()
     post_v2_1 = load(POST_V2_1_DISPOSITIONS) if POST_V2_1_DISPOSITIONS.exists() else {"decisions": []}
     post_v2_1_by_claim = {row["claim_id"]: row for row in post_v2_1.get("decisions", [])}
     qcsa_dispositions = load(QCSA_DISPOSITIONS) if QCSA_DISPOSITIONS.exists() else {"core_claim_decisions": []}
@@ -69,7 +75,7 @@ def build_registry() -> dict[str, Any]:
         if qcsa_row:
             common_refs.append(str(QCSA_DISPOSITIONS.relative_to(ROOT)))
         vector = {
-            "vector_id": f"{claim_id}.quality.{SNAPSHOT_DATE}",
+            "vector_id": f"{claim_id}.quality.{VECTOR_ID_SUFFIX}",
             "claim_id": claim_id,
             "chapter_id": row["chapter_id"],
             "chapter_file": chapter_file,
@@ -89,10 +95,10 @@ def build_registry() -> dict[str, Any]:
                     "Direct independent reproduction of the claim-bounded result is absent.",
                 ),
                 "recency": dimension(
-                    "repository_snapshot_current",
-                    f"The vector and active disposition were regenerated for the {SNAPSHOT_DATE} repository snapshot.",
+                    "unknown",
+                    "The standing decision identifies this claim. Its date does not date the evidence.",
                     common_refs,
-                    "Repository freshness does not establish empirical recency or protect against future drift.",
+                    "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes.",
                 ),
                 "coverage": dimension(
                     "claim_scope_unmeasured",
@@ -162,8 +168,8 @@ def build_registry() -> dict[str, Any]:
     return {
         "schema_version": "asi_stack.evidence_quality_vector_registry.v0",
         "policy_ref": str(POLICY.relative_to(ROOT)),
-        "snapshot_date": SNAPSHOT_DATE,
-        "scope": "All active chapter-core claims; vectors expose quality dimensions without changing the authoritative support summary.",
+        "snapshot_date": snapshot_date,
+        "scope": "All active chapter theses. The snapshot date identifies the standing disposition set. No evidence review date is inferred.",
         "summary": {
             "vector_count": len(vectors),
             "dimension_count": len(policy["dimension_order"]),

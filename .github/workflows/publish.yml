@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 45
     outputs:
       page_url: ${{ steps.deployment.outputs.page_url }}
+      observations: ${{ steps.verified.outputs.observations }}
     steps:
       - name: Check out tested source
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -55,8 +56,9 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify commit-bound artifact without rebuilding
+        id: verified
         if: steps.selection.outputs.eligible == 'true'
-        run: python3 scripts/validate_tested_site_bundle.py --bundle build/pages-tested --expected-commit "${{ github.event.workflow_run.head_sha }}"
+        run: python3 scripts/validate_tested_site_bundle.py --bundle build/pages-tested --expected-commit "${{ github.event.workflow_run.head_sha }}" --github-output "$GITHUB_OUTPUT"
 
       - name: Upload already-tested Pages artifact
         if: steps.selection.outputs.eligible == 'true'
@@ -88,6 +90,22 @@ jobs:
         id: final-selection
         run: python3 scripts/select_tested_site_deployment.py --candidate "${{ github.event.workflow_run.head_sha }}" --github-output "$GITHUB_OUTPUT"
 
+      - name: Record pending publication before requesting deployment
+        id: pending
+        if: steps.final-selection.outputs.eligible == 'true'
+        env:
+          TESTED_PAGES: ${{ steps.verified.outputs.observations }}
+          UPLOAD_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          pages = json.loads(os.environ["TESTED_PAGES"])
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"Publication uncertain until observation succeeds for {pages['commit']}, "
+                    f"tree {pages['tree']}, Pages upload {os.environ['UPLOAD_ID']}. "
+                    "If cancelled or interrupted, inspect the live site before retrying.", file=summary)
+          PYTHON
+
       - name: Deploy already-tested artifact
         if: steps.final-selection.outputs.eligible == 'true'
         id: deployment
@@ -96,10 +114,21 @@ jobs:
           artifact_name: github-pages-attempt-${{ github.run_attempt }}
           timeout: 600000
 
+      - name: Require a destination for observation
+        if: steps.final-selection.outputs.eligible == 'true'
+        env:
+          OBSERVE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          if [[ -z "$OBSERVE_URL" ]]; then
+            echo "Publication uncertain. The deployment returned no URL." >&2
+            exit 1
+          fi
+
   attest:
     name: Attest deployed Pages site
     runs-on: ubuntu-latest
     needs: deploy
+    timeout-minutes: 30
     if: needs.deploy.outputs.page_url != ''
     steps:
       - name: Check out tested source
@@ -117,10 +146,12 @@ jobs:
 
       - name: Crawl deployed status and chapter graph
         env:
-          GITHUB_SHA: ${{ github.event.workflow_run.head_sha }}
+          TESTED_PAGES: ${{ needs.deploy.outputs.observations }}
         run: |
           python3 scripts/validate_public_status_consistency.py \
             --url "${{ needs.deploy.outputs.page_url }}" \
             --require-clean \
             --attempts 12 \
-            --retry-delay 10
+            --retry-delay 10 \
+            --require-handoff
+          echo "Observed the tested status, landing page and chapter bytes for ${{ github.event.workflow_run.head_sha }}." >> "$GITHUB_STEP_SUMMARY"

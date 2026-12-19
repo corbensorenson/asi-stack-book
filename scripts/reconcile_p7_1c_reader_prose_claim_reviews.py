@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bind the P7.1c reader-prose additions to existing reviewed claim ownership.
+"""Replay the August P7.1c reconciliation without writing to live reviews.
 
 The reader-prose pass added short reader claims, operational rules, concrete
 lenses, and bounded worked scenes.  This reconciliation does not dismiss those
@@ -16,9 +16,10 @@ import collections
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
+
+from repository_custody import historical_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,27 +38,19 @@ STOP = {
 }
 
 
-def load(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+ORIGINAL = "7380b4bbdba05d55c27780d3fb7cf2d392dd905c"
+BEFORE = "068b080bff4c2e9514b5292fe68e1d88a08c3c90"
 
 
-def dump(path: Path, value: Any) -> None:
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+def snapshot(revision: str, paths: list[Path]) -> dict[Path, bytes]:
+    names = [p.relative_to(ROOT).as_posix() for p in paths]
+    files = historical_files(revision, names, root=ROOT, max_bytes=96 * 1024 * 1024)
+    return {ROOT / name: data for name, data in files.items()}
 
 
-def tracked_or_current(path: Path) -> Any:
-    """Prefer the tracked packet so a migration cannot erase prior review detail."""
-    relative = path.relative_to(ROOT).as_posix()
-    completed = subprocess.run(
-        ["git", "show", f"HEAD:{relative}"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if completed.returncode == 0:
-        return json.loads(completed.stdout)
-    return load(path)
+def require_original(path: Path, value: dict, original: bytes) -> None:
+    if (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode() != original:
+        raise ValueError(f"{path.name}: replay differs from the August reconciliation")
 
 
 def tokens(value: str) -> set[str]:
@@ -68,8 +61,8 @@ def tokens(value: str) -> set[str]:
     }
 
 
-def headings_and_sections(path: Path) -> tuple[list[tuple[int, str]], dict[str, str]]:
-    lines = path.read_text(encoding="utf-8").splitlines()
+def headings_and_sections(source: bytes) -> tuple[list[tuple[int, str]], dict[str, str]]:
+    lines = source.decode().splitlines()
     headings: list[tuple[int, str]] = []
     for number, line in enumerate(lines, 1):
         match = re.match(r"^#{2,6}\s+(.+?)\s*$", line)
@@ -148,22 +141,22 @@ def explicit_limit_report(sentence: str) -> bool:
 
 
 def main() -> None:
-    queue = load(QUEUE)
-    registry = load(REGISTRY)
-    pending = [
-        row for row in queue["candidates"]
-        if row.get("review_state") == "pending_materiality_adjudication"
-    ]
-    if len(pending) != EXPECTED_PENDING and OUT.is_file():
-        recorded_ids = {
-            str(candidate["candidate_id"])
-            for chapter in load(OUT).get("chapter_records", [])
-            for candidate in chapter.get("candidate_dispositions", [])
-        }
-        pending = [
-            row for row in queue["candidates"]
-            if str(row.get("candidate_id")) in recorded_ids
-        ]
+    # The current queue and HEAD include subsequent editorial decisions.
+    # Read both sides of the original migration, never the working copy.
+    saved = snapshot(ORIGINAL, [OUT])[OUT]
+    chapters = json.loads(saved)["chapter_records"]
+    paths = [QUEUE, REGISTRY]
+    reviews = []
+    for record in chapters:
+        paths.extend([ROOT / record["chapter_path"], ROOT / record["packet_path"]])
+        reviews.append(REVIEW_DIR / (record["chapter_id"] + ".json"))
+    files = snapshot(ORIGINAL, paths + reviews)
+    before = snapshot(BEFORE, reviews)
+    queue = json.loads(files.pop(QUEUE))
+    registry = json.loads(files.pop(REGISTRY))
+    recorded_ids = {candidate["candidate_id"] for chapter in chapters
+                    for candidate in chapter["candidate_dispositions"]}
+    pending = [row for row in queue["candidates"] if row["candidate_id"] in recorded_ids]
     if len(pending) != EXPECTED_PENDING:
         raise SystemExit(f"Expected {EXPECTED_PENDING} pending P7.1c candidates, found {len(pending)}")
 
@@ -183,20 +176,20 @@ def main() -> None:
         chapter_path = ROOT / chapter_rel
         packet_path = PACKET_DIR / f"{chapter_id}.json"
         review_path = REVIEW_DIR / f"{chapter_id}.json"
-        if not packet_path.is_file() or not review_path.is_file():
+        if packet_path not in files or review_path not in before:
             raise SystemExit(f"{chapter_id}: missing P7.1c packet or completed claim review")
-        packet = load(packet_path)
-        digest = hashlib.sha256(chapter_path.read_bytes()).hexdigest()
+        packet = json.loads(files[packet_path])
+        digest = hashlib.sha256(files[chapter_path]).hexdigest()
         if packet.get("chapter_sha256") != digest:
             raise SystemExit(f"{chapter_id}: P7.1c packet digest is stale")
-        headings, sections = headings_and_sections(chapter_path)
+        headings, sections = headings_and_sections(files[chapter_path])
         allowed = {
             "Core Claim",
             "Human Reading Path",
             str(packet["concrete_scene"]["heading"]),
             str(packet["worked_trace"]["heading"]),
         }
-        review = tracked_or_current(review_path)
+        review = json.loads(before[review_path])
         dispositions = review["prose_candidate_dispositions"]
         records: list[dict[str, Any]] = []
         for row in rows:
@@ -254,36 +247,27 @@ def main() -> None:
         review["semantic_sweep"]["prose_candidates_adjudicated"] = current_count
         review["semantic_sweep"]["unowned_material_claims"] = 0
         prior_review_note = str(review["semantic_sweep"].get("review_note", "")).rstrip()
-        note_addendum = (
-            "The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, "
-            "operational rule, concrete lens, worked-scene proposition, line-wrap fragment, "
-            "and explicit inference limit against the current chapter and digest-bound editorial "
-            "packet. Complete propositions map to existing reviewed atoms; fixture reports and "
-            "fragments remain separately classified. No support-state, evidence, release, SOTA, "
-            "AGI, or ASI promotion is introduced."
-        )
-        review["semantic_sweep"]["review_note"] = (
-            prior_review_note
-            if "The 2026-08-09 P7.1c pass" in prior_review_note
-            else f"{prior_review_note} {note_addendum}".strip()
+        # Keep the wording at ORIGINAL, including the later-corrected grammar.
+        review["semantic_sweep"]["review_note"] = prior_review_note + (
+            " The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, "
+            "operational rule, concrete lens, worked-scene proposition, "
+            "line-wrap fragment, and explicit inference limit is bound to the current chapter and "
+            "digest-bound editorial packet. Complete propositions map to existing reviewed atoms; "
+            "fixture reports and fragments remain separately classified. No support-state, evidence, "
+            "release, SOTA, AGI, or ASI promotion is introduced."
         )
         prior_time = str(review["chapter_defaults"]["scope"].get("time", "")).rstrip()
-        time_addendum = (
-            "Reader-facing claim prose and worked scenes were additionally reviewed on 2026-08-09; "
+        review["chapter_defaults"]["scope"]["time"] = prior_time + (
+            " Reader-facing claim prose and worked scenes were additionally reviewed on 2026-08-09; "
             "later material changes to those surfaces or their section ownership require reauthorization."
         )
-        review["chapter_defaults"]["scope"]["time"] = (
-            prior_time
-            if "Reader-facing claim prose and worked scenes were additionally reviewed on 2026-08-09" in prior_time
-            else f"{prior_time} {time_addendum}".strip()
-        )
-        dump(review_path, review)
+        require_original(review_path, review, files[review_path])
         chapter_records.append({
             "chapter_id": chapter_id,
             "chapter_path": chapter_rel,
             "chapter_sha256": digest,
             "packet_path": packet_path.relative_to(ROOT).as_posix(),
-            "packet_sha256": hashlib.sha256(packet_path.read_bytes()).hexdigest(),
+            "packet_sha256": hashlib.sha256(files[packet_path]).hexdigest(),
             "candidate_count": len(rows),
             "sections": [
                 {
@@ -316,9 +300,9 @@ def main() -> None:
             "No source-reported or bounded fixture result becomes general empirical support through this review.",
         ],
     }
-    dump(OUT, output)
+    require_original(OUT, output, saved)
     print(
-        f"Reconciled {len(pending)} P7.1c candidates across {len(chapter_records)} chapters: "
+        f"Replayed August 9 in memory for {len(pending)} P7.1c candidates across {len(chapter_records)} chapters: "
         f"{mapped} mapped propositions, {fragments} fragments, {limits} limit reports; support effect none."
     )
 

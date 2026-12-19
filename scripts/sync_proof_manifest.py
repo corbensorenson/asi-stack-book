@@ -131,17 +131,26 @@ def build_manifest(records: list[dict]) -> dict:
     }
 
 
-def write_manifest(manifest: dict, check: bool) -> None:
-    serialized = json.dumps(manifest, indent=2, sort_keys=False) + "\n"
+def current_manifest() -> dict:
+    records = parse_outline()
+    validate_records(records)
+    return build_manifest(records)
+
+
+def sync_manifest(*, check: bool) -> int:
+    from projection_files import install_manifest, manifest_bytes
+
+    previous = manifest_bytes(MANIFEST)
+    value = current_manifest()
     if check:
-        if not MANIFEST.exists():
+        if previous is None:
             raise ValueError(f"{MANIFEST.relative_to(ROOT)} does not exist")
-        current = MANIFEST.read_text(encoding="utf-8")
-        if current != serialized:
+        expected = (json.dumps(value, indent=2) + "\n").encode("utf-8")
+        if previous != expected:
             raise ValueError(f"{MANIFEST.relative_to(ROOT)} is out of date; run scripts/sync_proof_manifest.py")
-        return
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(serialized, encoding="utf-8")
+    else:
+        install_manifest(MANIFEST, previous, value, current_manifest)
+    return value["proof_target_count"]
 
 
 def main() -> None:
@@ -150,16 +159,13 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        records = parse_outline()
-        validate_records(records)
-        manifest = build_manifest(records)
-        write_manifest(manifest, check=args.check)
-    except ValueError as exc:
+        count = sync_manifest(check=args.check)
+    except (ValueError, OSError) as exc:
         print(exc)
         sys.exit(1)
 
-    action = "validated" if args.check else "wrote"
-    print(f"Proof manifest {action}: {len(records)} targets.")
+    action = "validated" if args.check else "synchronized"
+    print(f"Proof manifest {action}: {count} targets.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,293 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Pretraining foundation models {.unnumbered}
+
+*A model that knows where sentences end can still get lost*
+
+You have the budget for one more training run. In the first run the
+loss fell from 3.16 to 1.27 nats per token on journeys the model had
+never trained on. Should you spend the money on more of the same text?
+
+**Make a prediction.** Out of 27 journeys, how often do you think the
+model names the correct destination? How often does it predict the end
+of a sentence?
+
+<details><summary>Open the two scores</summary>
+
+One destination. All 27 endings. Both answers come from the same
+checkpoint, seed 13. The opening numbers compare a randomly initialized
+model with its pretrained descendant. The fall in loss is real.
+Inspect which predictions improved before you buy more data.
+
+</details>
+
+## What pretraining buys {#pretraining-basics}
+
+A foundation model is intended to supply reusable capabilities for
+many later tasks. **Pretraining** is the stage that learns a starting
+representation from a broad collection of examples. A later stage can
+adapt it to instructions, preferences or a narrower domain. Useful
+transfer has to be measured on those later tasks. Even a good predictor
+of the training distribution may be a poor starting point for one of them.
+
+Our model is small enough to inspect. It has 6,966 stored parameters
+and can see five tokens. It illustrates causal language modeling. It
+cannot tell us how much general knowledge a large model acquires.
+The way we separate training examples from evaluation and decide
+what counts as a prediction applies at either scale.
+
+## Make the corpus before you make the batches {#journey-split}
+
+```{mermaid}
+flowchart TD
+  accTitle: Assign journeys before writing examples
+  accDescr: Split 189 journeys into 135 for training, 27 for validation and 27 for testing. A journey stays in its original split when written as a route, request or detour.
+  J["7 starts × 27 move sequences"] --> S["Assign each journey once"]
+  S --> T["135 train"]
+  S --> V["27 validation"]
+  S --> E["27 test"]
+  T --> P["Route sentences"]
+  T --> A["Requests and tickets"]
+  T --> D["Detours"]
+```
+
+The 189 journeys are all the start positions and length-three move
+sequences on our ring. A journey's identity is its starting stop plus
+the three moves. For each sequence, one starting stop goes to test,
+the next goes to validation and the other five go to training. Number
+the move sequences from zero in the order east, stay, west at each
+position. Test gets the sequence number modulo seven as its start.
+The assignment is reproducible and systematic. It need not be
+representative of another split.
+
+**Find the leak.** Suppose one file contains
+`route 6 east stay stay 0` and another contains
+`ask 6 east stay stay @0`. A byte-for-byte duplicate check will
+keep both. If the first goes to training and the second to test,
+the model has already been shown the answer for that journey.
+Group by journey first. Only then turn each group into different
+kinds of text. In this lab both examples belong to training.
+
+In a real collection, the shared identity might be a legal case, a
+software repository, a patient or a family of translated documents.
+Choose the unit according to the claim. A new file from a familiar
+project and a project from a different organization test different things.
+
+| Corpus decision | What to retain | Failure to look for |
+|---|---|---|
+| Permission | Origin, collection date, allowed uses, restrictions, removal path | A publicly visible page has no recorded training permission |
+| Extraction | Original identifier, parser version and normalized text | Removing punctuation silently destroys code |
+| Filtering | Rule, threshold, examples on both sides and counts by group | A language filter drops short answers or minority dialects |
+| Deduplication | Exact hashes, near-duplicate clusters and sampled disagreements | Boilerplate collapses two distinct cases or a paraphrase crosses splits |
+| Contamination audit | Evaluation versions, matching criteria, overlap counts and uncertain matches | A published solution appears inside a worked tutorial |
+| Sampling | Domain, weight, actual token counts and repeat counts | Long documents dominate a supposedly balanced file mixture |
+
+The journey generator needs no scraped data. In a larger corpus, resolve
+access and use constraints before processing. Audit rejected examples
+as well as retained ones. A high average quality score says little about
+whether you have discarded every example of a rare, essential task.
+
+## From a sentence to six questions {#shifted-targets}
+
+Tokenization maps text into a sequence of discrete identifiers. Our
+grammar supplies a fixed vocabulary. Splitting on whitespace keeps
+`0` and `@0` distinct. The integer ID indexes an embedding table.
+ID 12 has no built-in numerical relationship to ID 13.
+
+A byte tokenizer can represent arbitrary byte strings using a small
+base alphabet. Frequent words may take many positions. A subword
+tokenizer can merge frequent adjacent pieces to shorten sequences.
+That enlarges the vocabulary and hence the embedding table and often the
+output layer. Fit a learned vocabulary on training data. Record the
+normalization, merge rules, special tokens and handling of unseen text.
+Check round trips on spaces, accents, code and scripts used by readers.
+A tokenizer can lose distinctions even when the neural model works.
+
+Start with `route 6 east stay stay 0 <end>`. Use a dot for a padding
+slot. For each token after `route`, ask the model to predict it from
+the preceding five slots.
+
+| Context given to the model | Next token scored |
+|---|---|
+| `· · · · route` | `6` |
+| `· · · route 6` | `east` |
+| `· · route 6 east` | `stay` |
+| `· route 6 east stay` | `stay` |
+| `route 6 east stay stay` | `0` |
+| `6 east stay stay 0` | `<end>` |
+
+This is **self-supervised learning**. The next item in the text supplies
+the target. Training conditions on the true prefix, a practice often
+called teacher forcing. At generation time a sampled mistake can become
+the next input. A good score under true prefixes can hide that failure.
+
+The lab constructs each row independently. A causal Transformer can
+score many rows together. At position $i$ its causal attention mask
+prevents reading positions $j>i$ and its target is token $i+1$.
+A **loss mask** controls which positions count toward the objective.
+A position can be visible to attention and still contribute no target.
+
+**Packing** puts several short sequences in a longer block to avoid
+paying for padding. Decide whether the new document may use the previous
+one. For independent records, block cross-document attention, handle
+position indices consistently and suppress the target that would teach
+the end of one document to predict the first token of the next. An end
+marker alone does not enforce that separation. Perturb only document A
+and check whether the logits for B change with dropout disabled.
+
+## Three ways to obtain a learning signal
+
+| Objective | Example question | What the model may see |
+|---|---|---|
+| Causal prediction | After these three moves, what comes next? | Earlier tokens |
+| Masked prediction | Which move was hidden in `6 ? stay stay 0`? | Both sides of a deliberately obscured item |
+| Contrastive learning | Which of several route descriptions belongs with this map? | A paired example and competing candidates |
+
+A simple contrastive loss gives the matched pair score $s_+$ and
+competing pair scores $s_k$. Normalize their exponentials over **all**
+candidates, including the match, after division by a positive temperature
+$\tau$. Minimize the negative log probability of the match. With scores
+2 and 1 at temperature 1, the match gets about 0.731. If the competitor
+describes the same journey in another language, this objective penalizes
+a valid association. The way you select negatives helps define the task.
+
+## Read the loss by position {#loss-by-position}
+
+For scored targets $y_i$ and probabilities $p_i$ assigned to them, mean
+loss is $L=-\sum_i \log(p_i)/N$ over the $N$ scored positions.
+Perplexity is $\exp(L)$, the reciprocal of the geometric mean probability
+of the observed targets. A perfect deterministic predictor would score
+one. A uniform guess among seven possibilities scores seven.
+
+Here is a **follow-up analysis** of the original checkpoint. We chose
+to separate positions after seeing the aggregate results. The analysis
+recreated the recorded parameter hashes before inspecting predictions.
+
+| Target, seed 13 | Correct out of 27 | Model nats | A rule using only the grammar, nats |
+|---|---:|---:|---:|
+| Start | 4 | 1.950 | 1.946 |
+| First move | 8 | 1.124 | 1.099 |
+| Second move | 5 | 1.172 | 1.099 |
+| Third move | 9 | 1.139 | 1.099 |
+| Destination | 1 | 2.236 | 1.946 |
+| End | 27 | 0.004 | 0 |
+| All 162 targets, mean | | **1.271** | **1.198** |
+
+The rule distributes probability uniformly over seven possible starts,
+three choices per move, seven destinations and one end marker.
+It uses the form of the sentence and never walks the route.
+Its mean loss is $(2\log 7+3\log 3)/6$. The model has to learn which
+tokens are allowed. That extra prior information is part of the rule's
+advantage. For actual navigation an arithmetic rule can do even better.
+
+The other seeds, 37 and 73, scored 1.287 and 1.266 nats. They named
+one and three correct destinations respectively. Across the three runs
+the model got 71, 71 and 85 training destinations right out of 135.
+This leaves room for both incomplete fitting and poor transfer. A claim
+that memorization alone caused the gap would need another comparison.
+
+**Try it.** In `experiments/training_journeys`, run
+`python3 -B positions.py` to check the saved means and destination counts.
+With the training environment, add `--replay` to recreate and score
+the checkpoints. The raw destination test uses plain digits. A later
+chapter separately scores tickets beginning with `@`.
+
+### A tokenizer can reverse a leaderboard
+
+Two reversible encodings of a 100-byte string yield 50 and 100 tokens.
+Suppose the respective total negative log probabilities are 60 and 80
+nats. The second has lower perplexity, $e^{0.8}$ versus $e^{1.2}$.
+The first spends fewer nats per byte, 0.60 versus 0.80. Compare the
+same underlying text, prefixes, boundaries and normalization. If
+one encoding deletes accents, checking only the shorter output quietly
+changes the problem.
+
+## Spend a fixed compute budget {#spend-tokens}
+
+For a first estimate of dense Transformer training, write $C\approx 6ND$
+floating-point operations for $N$ active non-embedding parameters and
+$D$ training tokens. This treats a multiply-add as two operations and
+allows about two backward matrix operations per forward matrix operation.
+Long-context attention, vocabulary projection, recomputation, sparsity
+and communication can change the budget. This estimate does not measure
+our five-slot CPU run.
+
+With $6\times10^{15}$ operations, a 10-million-parameter design could see
+about 100 million tokens. Doubling parameters halves the tokens at that
+budget. Which should you choose? Measure both on a common validation
+set at matched compute. Compare actual wall time and inference cost too.
+[Hoffmann and colleagues, §3.2 and Figure 3](https://arxiv.org/pdf/2203.15556#page=5)
+show how to compare loss along fixed-compute curves. A fitted optimum
+depends on the data, architecture and regime.
+
+Three interventions often get conflated.
+
+- **Mixture** changes how many tokens each source contributes.
+  At 20% code in a 100-million-token budget you buy 20 million code
+  tokens, possibly with repeats.
+- **Curriculum** changes their order. The same examples arriving after
+  the learning rate decays can have a different influence. Keep the
+  schedule fixed for an order comparison, then test the interaction.
+- **Continued pretraining** resumes a language objective on an existing
+  checkpoint, often with a domain shift. Compare the parent, more general
+  text and the new mixture at the same added budget. Retest both domains.
+
+[DoReMi, §2](https://arxiv.org/pdf/2305.10429#page=3) uses a smaller
+proxy and loss relative to a reference to choose domain weights.
+A domain can have high loss because it is noisy. High loss alone does
+not show how much can be learned. Validate a transferred mixture at
+the size you intend to use.
+
+## Check yourself
+
+**Predict.** If we omit just the end markers from the seed 13 evaluation,
+will the mean loss rise or fall?
+
+<details><summary>Compare denominators</summary>
+
+It rises. The easiest 27 predictions disappear. Using the displayed
+position means gives about 1.524 nats over 135 remaining targets.
+The model has not changed.
+
+</details>
+
+**Calculate.** The lab samples 45 journeys per step for 180 steps.
+How many next-token targets and how many unique training journeys
+are available?
+
+<details><summary>Count exposure</summary>
+
+There are 8,100 draws and 48,600 scored targets. Only 135 distinct
+training journeys exist. The equivalent of 60 passes in draw count
+does not guarantee 60 visits to each journey. Sampling uses replacement.
+
+</details>
+
+**Transfer.** A code model is tested on functions absent from training.
+The training set includes the same functions with renamed variables.
+Which result would you ask to see?
+
+<details><summary>Design a harder split</summary>
+
+Group related functions before splitting. Compare the original score
+with performance on a version or project held out as a unit. Check
+whether the harder split also changed language, function length or
+library versions. Any of those changes could contribute to the gap.
+
+</details>
+
+## Researcher's bench
+
+Does a model learn the ring better if it predicts each intermediate
+stop? Add those stops to training text in one arm. Give the control
+the same extra token positions containing fixed separators and score
+both on ordinary prompts without intermediate hints. Use the same
+number of updates and a context wide enough for both sequences.
+Choose the split, seeds and stopping step before scoring. Report
+destination accuracy, loss by position and total tokens. A win against
+a shorter baseline alone could just reflect the extra computation.
+
+[Course map and lab files](guide.qmd#journey-lab)

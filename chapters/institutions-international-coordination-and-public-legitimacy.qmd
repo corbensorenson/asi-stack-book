@@ -4,7 +4,7 @@ chapter_id: "institutions-international-coordination-and-public-legitimacy"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.4 concept-complete manuscript with bounded Lean refinement"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_un_global_digital_compact_2024"
   - "ext_council_europe_ai_convention_2024"
@@ -18,6 +18,10 @@ open_evidence_gaps:
   - "The minimum implementation and natural evaluation described below remain to be executed unless Appendix E records them separately."
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
+
+**Would you call this agreement representative?** The signatories have funded it, named an independent reviewer and agreed on enforcement. Before answering, list the people who could challenge a decision under it.
+
+In the [worked agreement](#worked-coordination-packet-three-affected-publics-are-still-missing), three affected groups are missing from the participation record. The signatures tell us who made a commitment. They leave the standing of those three groups unresolved.
 
 ## Chapter status
 
@@ -40,15 +44,11 @@ This chapter owns institutional authority, coordination, enforcement, and remedy
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** An agreement funds enforcement and has an independent
-review route. Its participation record still omits three affected groups.
-Ask which effects those groups bear and whether they can challenge the decision.
+**Concrete lens.** Take one person from the first missing group and follow an objection from filing to a decision.
 
-Technical assurance alone does not create legitimate social authority by itself. A sound control can be imposed by the wrong body, a lawful rule can be ineffective, a global agreement can exclude those bearing harm, and emergency powers can persist after justification expires. Preserving records and conflicts behind action makes legitimacy harder to counterfeit.
+Can the person find the rules in a language they read? Who accepts the complaint, who hears it and who has power to change the outcome? A seat on a committee may answer none of those questions.
 
-Audit logs, evaluations, and shutdown mechanisms support governance, but do not decide who may impose risk, who represents affected people, who may inspect confidential evidence, or how decisions can be appealed. An institutional commitment packet records authority, jurisdiction, duty holder, beneficiaries, evidence basis, disclosure boundary, review forum, enforcement, remedy, expiry, and unresolved conflict. International coordination adds verification, strategic competition, unequal capacity, regulatory arbitrage, and commitments.
-
-The lifecycle runs from stakeholder and jurisdiction mapping through negotiation, authorization, implementation, independent oversight, contest, remedy, and renewal. Legitimacy laundering, forum shopping, captured standards, unverifiable treaty language, participation without influence, and burdens shifted onto weaker communities remain visible. Evidence can inform collective authority, but it cannot manufacture consent, erase political conflict, or replace institutions capable of enforcing duties and repairing harms.
+Start with a list of the affected groups and the route available to each person filing a complaint. Now add a representative for the first group without changing who may appeal. You can now point to a complete entry for that group while its members still lack a voice in the appeal. To judge whether the remedy works, follow an actual complaint and look for the decision and its consequences for the person who filed it.
 :::
 
 ## Problem
@@ -79,10 +79,13 @@ A compliance checklist, technical standard, treaty text, risk framework, or corp
 Constitutional Alignment, governance rights, standards, safety cases, and inter-stack protocols form the strongest technical composition. It wins if it can also preserve jurisdiction, mandate, participation, representation, verification access, enforcement asymmetry, remedy, capacity, conflict, exit, and legitimacy residuals.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative institutional review. A signed agreement may leave affected people unable to contest a decision. Follow that failure to the remedy path before relying on the agreement."
 flowchart LR
-  J["Jurisdiction, mandate, affected publics, and standing"] --> P["Participation, evidence, law, and standards"]
-  P --> C["Coordination instrument with duties and verification"]
-  C --> V["Independent-enough access, monitoring, and dispute process"]
+  accTitle: When a coordination agreement needs a new mandate
+  accDescr: Check who has standing, what the institution may decide and whether people can contest it. A limited authorization still needs an audit. If the mandate fails, publish the dispute and the response. The responsible institution keeps the decision on hold until it can establish authority again.
+  J["Mandate, affected people and standing"] --> P["Participation, evidence and law"] --> C["Agreement and duties"]
+  Q -- "no" --> H["Institution keeps decision on hold and tracks remedy"]
+  C --> V["Independent review and dispute process"]
   V --> E{"Compliance, capacity, and legitimacy conditions hold?"}
   E -- "no" --> R["Remedy, escalation, renegotiation, suspension, or exit"]
   E -- "yes" --> O["Bounded institutional authorization"]
@@ -187,6 +190,25 @@ representative or remedy.
 
 ### Mandate, jurisdiction, and legal force
 
+Put four documents beside a proposed public service. Which
+question can each one answer?
+
+| Document | Question for the review |
+|---|---|
+| [UN Global Digital Compact timeline](https://www.un.org/global-digital-compact/en) | When does a commitment come back for review? Compare the implementation map with evidence of what changed. |
+| [Council of Europe overview](https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence) | What does an affected person receive to help them challenge a decision? Try following the complaint route. |
+| [European Commission guidance page](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems) | Who supplies the system and who uses it to present a result? Record each role. |
+| [Bertolini’s commissioned study](https://op.europa.eu/en/publication-detail/-/publication/79fb710d-6b5c-11f0-bf4e-01aa75ed71a1/language-en) | What would change if one operator bore responsibility in the proposed model for high-risk systems? |
+
+Read the [study abstract and author credit](https://www.europarl.europa.eu/RegData/etudes/STUD/2025/776426/IUST_STU%282025%29776426_EN.pdf).
+The proposal belongs to the author. Check the rules applicable
+to a particular service separately.
+
+Try a fifth document. The [ICRC introduction](https://www.icrc.org/sites/default/files/media_file/2025-10/ICRC-Position_Paper-Autonomous_Weapon_Systems_and_IHL-Selected_issues_Oct2025.pdf#page=2)
+identifies its audience and its purpose in deliberation.
+An institution can have standing to speak without having
+authority to decide. What record would show adoption?
+
 **Mechanism.** Before an institution can authorize, require, prohibit, inspect, or sanction, compile its source of authority, jurisdiction, subject, object, territorial and extraterritorial reach, delegation chain, conflicts, review route, expiry, and legal force. Distinguish treaty obligation, statute, regulation, contract, standard, guidance, voluntary commitment, and technical policy. The action record cites the exact provision and names parties for whom it is nonbinding. Conflicting authorities receive a forum and interim rule.
 
 **Failure mode.** A respected standard setter can be treated as a regulator, or a global principle as directly enforceable law. Overlapping jurisdictions can create contradictory duties; “international” participation can mask regional or private authority.
@@ -262,6 +284,14 @@ representative or remedy.
 **Failure mode.** Insurance can price only measurable losses and create moral hazard; liability can be evaded across supply chains or suppress beneficial entrants. Competition rhetoric can weaken necessary safety controls, while compliance costs can become an incumbent moat.
 
 **Non-claim.** A remedy path does not make harm reversible, and concentration does not by itself establish illegality. Formal availability may still be practically unreachable, delayed, inadequate, unequally distributed, unenforced, unaffordable, or unknown.
+
+Suppose one office corrects a report while a second is hearing an
+objection to it. Send the second office the latest report alone.
+Can it tell which sentence the person challenged? Try again with
+the disputed version, the objection and the name of the office that
+can act. The [Coherence Exchange proposal](../appendices/G_corben_source_corpus.qmd#reading-coherence_exchange)
+suggests keeping the claim and its review together. Even a complete
+record leaves open whether anyone has power to grant a remedy.
 
 **Source grounding.** `ext_eu_ai_civil_liability_2025` and `ext_oecd_ai_infrastructure_competition_2025` are jurisdiction- and time-scoped comparators, not universal legal conclusions. `ext_icrc_autonomous_weapons_ihl_2025` supplies a mandate-specific accountability perspective.
 
@@ -417,16 +447,16 @@ Implemented formalization route: `lean:institutions-international-coordination-a
 
 ### Manifest source assignment reconciliation
 
-These rows keep Institutions, International Coordination, and Public Legitimacy's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_flexible_hardware_enabled_guarantees_2025` | Passage-reviewed comparator: Flexible Hardware-Enabled Guarantees for AI Compute. Supplies a hardware-enabled-guarantee research agenda for making compute-governance claims more inspectable than voluntary reporting alone. | The proposal does not establish complete coverage, secure implementation, legitimate update authority, or resistance to hardware and governance abuse. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_legal_alignment_2026` | Passage-reviewed comparator: Legal Alignment for Safe and Ethical AI. Identifies law-following AI as a coordination problem across jurisdictions, interpretations, exceptions, institutions, and technical systems. | Does not supply a universally legitimate legal corpus, interpretation engine, compliance proof, or public mandate. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_eu_article_50_transparency_guidelines_2026` | Passage-reviewed comparator: Guidelines on Transparency Obligations for Providers and Deployers of AI Systems. Provides a current regulatory comparator for transparency duties around AI-generated and manipulated content. | Guidance is jurisdiction- and obligation-specific; transparency compliance alone does not establish safety, authenticity, legitimacy, or effective enforcement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_oecd_ai_infrastructure_competition_2025` | Metadata-first comparator: Competition in artificial intelligence infrastructure. OECD analysis of concentration, barriers to entry, vertical integration, and competition across AI infrastructure. It motivates bottleneck and exit analysis but does not adjudicate a specific market, legal violation, or optimal remedy. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_eu_ai_civil_liability_2025` | Metadata-first comparator: Artificial intelligence and civil liability. European Parliament research service study of AI and civil-liability questions. It supports explicit causation, evidence-access, insurance, compensation, and remedy analysis but is not legal advice or a globally settled liability rule. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_icrc_autonomous_weapons_ihl_2025` | Metadata-first comparator: Autonomous Weapon Systems and International Humanitarian Law: Selected Issues. ICRC legal and policy position on autonomous weapon systems and context-specific human judgment. It is authoritative for the ICRC position, not a universally settled legal interpretation, engineering validation, or authorization to design or deploy weapons. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_flexible_hardware_enabled_guarantees_2025` | **Source note only** · Flexible Hardware-Enabled Guarantees for AI Compute. Supplies a hardware-enabled-guarantee research agenda for making compute-governance claims more inspectable than voluntary reporting alone. | The proposal does not establish complete coverage, secure implementation, legitimate update authority, or resistance to hardware and governance abuse. |
+| `ext_legal_alignment_2026` | **Source note only** · Legal Alignment for Safe and Ethical AI. Identifies law-following AI as a coordination problem across jurisdictions, interpretations, exceptions, institutions, and technical systems. | Does not supply a universally legitimate legal corpus, interpretation engine, compliance proof, or public mandate. |
+| `ext_eu_article_50_transparency_guidelines_2026` | **External comparator** · Guidelines on Transparency Obligations for Providers and Deployers of AI Systems. An institutional record can name the parties involved at different stages. | The summary does not determine which rules apply to a particular use. |
+| `ext_oecd_ai_infrastructure_competition_2025` | **External comparator** · Competition in artificial intelligence infrastructure. A shared supplier can matter to an institutional comparison. | The examples are illustrative. They establish neither dependence for a particular pair of services nor misconduct. |
+| `ext_eu_ai_civil_liability_2025` | **External comparator** · Artificial Intelligence and Civil Liability: A European Perspective. The study supplies one candidate for allocating responsibility. | A commissioned proposal cannot settle which law governs an actual claim. |
+| `ext_icrc_autonomous_weapons_ihl_2025` | **External comparator** · Autonomous Weapon Systems and International Humanitarian Law: Selected Issues. A contribution to deliberation is evidence of participation. | The document records no vote on the book’s governance proposal and confers no authority on it. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Competition, liability, insurance, and remedy
@@ -452,6 +482,19 @@ The institutional packet adds:
   collective remedy, and long-tail monitoring; and
 - cross-border recognition, forum, enforcement, and insolvency.
 
+A public buyer receives bids from two service providers. One
+owns its own accelerator fleet. The other rents capacity from
+the first. Should the buyer count two independent options? Mark
+the decision each provider controls, then ask who could delay
+both bids. Compare the answer with two independently operated
+fleets using a common supplier.
+
+[OECD Figure 6 and the discussion below it](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/competition-in-artificial-intelligence-infrastructure_69319aee/623d1874-en.pdf#page=26)
+show how integration can help coordination and how it can
+disadvantage rivals. Test both accounts. In the example, compare
+time to bring new capacity online and the terms available to
+independent renters. A shared owner alone settles neither question.
+
 The OECD competition source supports the concentration and entry-barrier
 questions. The European Parliament civil-liability study supports explicit
 attention to evidence, causation, compensation, and remedy. The ICRC position
@@ -468,25 +511,19 @@ decision, enforce a duty, and obtain restoration when the system fails.
 
 ## Summary
 
-Institutional governance answers questions that architecture alone cannot:
-who may authorize public risk, which jurisdiction applies, who represents
-affected people, what evidence an independent reviewer can inspect, how duties
-are enforced, and how people obtain repair. These questions become typed,
-versioned records rather than prose surrounding a technical approval.
+The agreement has signatures, funding and a way to enforce its terms.
+Can the signatories say that the people who will live with the decision had a voice in it?
+The [participation record](#worked-coordination-packet-three-affected-publics-are-still-missing) lists three affected groups that were left out.
+Keep the implementation plan.
+Withdraw the claim of representative agreement.
 
-Keeping authority, law, science, conformance, effectiveness, and legitimacy
-separate is the central safeguard. A packet can therefore expose lawful but
-ineffective regulation, technically sound but unauthorized control, or
-well-intentioned coordination that excludes those bearing harm. Renewal
-depends on evidence and contestability, not institutional self-certification.
-
-Institutional governance is the layer that converts bounded evidence into contestable collective action. It keeps mandate, jurisdiction, participation, science, law, standards, verification, enforcement, capacity, remedy, conflict, expiry, and legitimacy separate so coordination does not become either technical theater or unaccountable rule.
+Now give one of the missing groups a translated copy.
+That changes who can read the terms.
+Can the group also challenge them, obtain a hearing and secure a remedy?
+Record which body can hear the challenge and whether it has power to act across the relevant borders.
+The example distinguishes the ability to implement a policy from the grounds for speaking on someone else’s behalf.
+Actual representation needs evidence from the people concerned.
 
 ## Handoff
 
-**Societal Resilience and Misuse Defense** receives bounded institutional
-duties, service commitments, escalation channels, disclosure constraints, and
-remedy routes. It does not inherit proof that institutions are legitimate or
-effective; resilience must observe whether those commitments resist, absorb,
-recover from, and learn after real stress across differently resourced
-communities.
+Keep all three missing groups visible when moving to [Societal Resilience and Misuse Defense](societal-resilience-and-misuse-defense.qmd). If someone from one of those groups reports a failure, who can hear the complaint and order a remedy? Take the duties, disclosure limits and service promises from the agreement. Check what each community actually receives when resources run short.

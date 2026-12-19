@@ -1,0 +1,22 @@
+{
+  "controls": {
+    "current": 2,
+    "stale": 4,
+    "reject": 10,
+    "abstain": 8
+  },
+  "baseline": {
+    "source": {
+      "commit": "bceff2901b70aabe66a4b4c40d831df2afae6c1a",
+      "tree": "3f6f2fa651839bb47d239494bc467044ddafb3bb",
+      "surface_count": 79,
+      "surfaces_sha256": "0e84fef1a347e44008b0bca044fa5b810715fecd931520f713df8f3a4f3998d4"
+    },
+    "reader": "048c487d238b6c2ff0b10ba50ca74ccbd690ebf2b739f092b89f00c7eb2fbc59",
+    "bindings": 59,
+    "artifacts": 8,
+    "before_repair": "stale",
+    "natural_outcomes": 0,
+    "clearance": false
+  }
+}

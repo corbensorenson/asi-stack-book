@@ -20,6 +20,9 @@ import re
 import subprocess
 from typing import Any
 
+import build_claim_identity_graph as identities
+import validate_evidence_transitions as transitions
+import validate_non_core_evidence_ledger as ledger
 from validate_external_sota_positioning import chapter_rows as external_positioning_rows
 from schema_validation import validate_value
 from projection_files import ProjectionFiles
@@ -43,13 +46,14 @@ GENERATED_STATUS_END = "<!-- canonical-status:generated-end -->"
 
 def public_status_summary_block(status: dict[str, Any]) -> str:
     counts = status["counts"]
+    arguments = status["claim_state_distribution"]["support_states"].get("argument", 0)
     promoted = status["transition_counts"]["promoted_core_claims"]
     identity = status["claim_identity"]
     return (
         f"{GENERATED_STATUS_BEGIN}\n"
         "_Current canonical metrics (generated from machine records): "
         f"**{counts['chapters']} manifest chapters; {counts['sources']} public-safe records; "
-        f"{counts['chapters']} chapter-core claims; "
+        f"{counts['chapters']} chapter-core claims; {arguments}/{counts['chapters']} at `argument`; "
         f"{counts['externally_positioned_chapters']}/{counts['chapters']} chapters externally positioned; "
         f"{promoted} promoted core claims; "
         f"{identity['resolved_transition_count']}/{identity['review_accepted_transition_count']} accepted transitions identity-resolved "
@@ -57,6 +61,50 @@ def public_status_summary_block(status: dict[str, Any]) -> str:
         f"{identity['proxy_relation_count']} proxy; {identity['parent_support_movements']} parent movements).**_\n"
         f"{GENERATED_STATUS_END}"
     )
+
+
+def current_claim_errors(surface: str, text: str, chapters: int,
+                         arguments: int | None = None) -> list[str]:
+    """Check the current support figures independently of surrounding editorial prose."""
+    headings = {
+        "README.md": "## 60-Second Trust Surface",
+        "index.qmd": "## Current status",
+        "docs/publication_readiness.md": "# Publication Readiness",
+        "docs/public_status_contract.md": "## Deployment Object",
+    }
+    heading = headings[surface]
+    expected = chapters if arguments is None else arguments
+    # An old release quotation or an example cannot supply today's claim counts.
+    visible = re.sub(r"^ {0,3}(```+|~~~+)[^\n]*\n.*?^ {0,3}\1[ \t]*$", "", text, flags=re.M | re.S)
+    start, end = GENERATED_STATUS_BEGIN, GENERATED_STATUS_END
+    visible = re.sub(
+        r"<!--.*?(?:-->|\Z)", lambda m: m[0] if m[0] in (start, end) else "", visible, flags=re.S,
+    )
+    headings_here = list(re.finditer(rf"^{re.escape(heading)}[ \t]*$", visible, re.M))
+    if len(headings_here) != 1:
+        return [f"{surface} needs one {heading} section for current support"]
+    body = re.split(r"^#{1,2}\s", visible[headings_here[0].end():], maxsplit=1, flags=re.M)[0]
+    if surface == "docs/public_status_contract.md":
+        # This contract also contains a deliberately historical example.
+        body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+        counts = re.findall(r"\b(\d+)/(\d+) chapter-core claims at `argument`", " ".join(body.split()))
+        if counts != [(str(expected), str(chapters))]:
+            return [f"{surface} deployment support differs from {expected}/{chapters} at argument"]
+        return []
+
+    parts = body.splitlines()
+    if (text.count(start) != 1 or text.count(end) != 1 or start not in parts
+            or end not in parts or parts.index(start) >= parts.index(end)):
+        return [f"{surface} needs one visible generated status block in {heading}"]
+    block = " ".join(" ".join(parts[parts.index(start) + 1:parts.index(end)]).split())
+    totals = re.findall(r"(?<![\w./+-])(\d+) chapter-core claims;", block)
+    support = re.findall(r"(?<![\w./+-])(\d+)/(\d+) at `([^`]+)`;", block)
+    promotions = re.findall(r"(?<![\w./+-])(\d+) promoted core claims;", block)
+    if (totals != [str(chapters)] or support != [(str(expected), str(chapters), "argument")]
+            or promotions != ["0"]):
+        return [f"{surface} expected {chapters} chapter-core claims, {expected}/{chapters} at argument "
+                "and zero promoted cores in the current status block"]
+    return []
 
 
 def load_json(path: Path) -> Any:
@@ -77,8 +125,10 @@ def validate_against_schema(value: Any, schema: dict[str, Any], path: str = "sta
 
 
 def run_git(*args: str) -> str:
+    from repository_custody import offline_git_environment
     completed = subprocess.run(
         ["git", *args],
+        env=offline_git_environment(),
         cwd=ROOT,
         check=True,
         text=True,
@@ -118,35 +168,59 @@ def public_path(source_path: str) -> str:
     return str(path.with_suffix(".html"))
 
 
+def identity_inputs() -> list[Path]:
+    return [CLAIM_IDENTITY_GRAPH, ROOT / "scripts/build_claim_identity_graph.py",
+            ROOT / "scripts/validate_evidence_transitions.py", transitions.SCHEMA,
+            ROOT / "scripts/validate_non_core_evidence_ledger.py", *ledger.CIRCLE_SCOPE_INPUTS,
+            identities.REGISTRY, *identities.ADDENDA, *identities.transition_paths()]
+
+
+def verified_identity() -> tuple[dict, str, tuple[int, int]]:
+    """Reject stale claim projections even when every aggregate count is unchanged."""
+    raw = CLAIM_IDENTITY_GRAPH.read_bytes()
+    graph = json.loads(raw, object_pairs_hook=identities.unique_fields)
+    registry = identities.load(identities.REGISTRY)
+    expected, accepted = identities.resolve(registry)
+    if json.dumps(graph, sort_keys=True) != json.dumps(expected, sort_keys=True):
+        raise ValueError("claim identity graph disagrees with current transitions or canonical claims")
+    schema = transitions.load_json(transitions.SCHEMA)
+    for path, row, _ in accepted:
+        problems = transitions.decision_errors(row, schema, path.name)
+        if problems:
+            raise ValueError("; ".join(problems[:4]))
+    atom, = (row for row in registry["atoms"] if row["atom_id"] == ledger.CIRCLE_ID)
+    decision, = (row for _, row, _ in accepted if row["claim_id"] == ledger.CIRCLE_ID)
+    ledger.check_circle_reproduction(atom, decision)
+    identity_summary = graph["summary"]
+    identity = {
+        "review_accepted_transition_count": int(identity_summary["review_accepted_transition_count"]),
+        "resolved_transition_count": int(identity_summary["resolved_transition_count"]),
+        "unresolved_transition_count": int(identity_summary["unresolved_transition_count"]),
+        "canonical_atom_count": int(identity_summary["canonical_atom_count"]),
+        "direct_atom_relation_count": int(identity_summary["relation_counts"]["atom"]),
+        "subclaim_relation_count": int(identity_summary["relation_counts"]["subclaim_of"]),
+        "proxy_relation_count": int(identity_summary["relation_counts"]["proxy_for"]),
+        "parent_support_movements": 0,
+    }
+    # The historical public counters refer to the two measured collections only.
+    measured = [row for path, row, _ in accepted if path.parent in TRANSITION_DIRS]
+    upward = sum(row["transition_effect"] == "upward" for row in measured)
+    blocks = sum(row["transition_effect"] == "no_change" and
+                 row["support_state_effect"] == "blocks_promotion" for row in measured)
+    return identity, sha256_bytes(raw), (upward, blocks)
+
+
 def accepted_transition_counts() -> tuple[int, int]:
-    upward = 0
-    blocks = 0
-    seen: set[str] = set()
-    for directory in TRANSITION_DIRS:
-        if not directory.exists():
-            continue
-        for path in sorted(directory.glob("*.json")):
-            record = load_json(path)
-            if not isinstance(record, dict):
-                raise TypeError(f"{path.relative_to(ROOT)} must contain an object")
-            identity = str(record.get("transition_id") or path.resolve())
-            if identity in seen:
-                continue
-            seen.add(identity)
-            accepted = (
-                record.get("transition_validity_state") == "review_accepted"
-                and record.get("review_status") == "accepted"
-            )
-            if not accepted:
-                continue
-            if record.get("transition_effect") == "upward":
-                upward += 1
-            if (
-                record.get("transition_effect") == "no_change"
-                and record.get("support_state_effect") == "blocks_promotion"
-            ):
-                blocks += 1
-    return upward, blocks
+    return verified_identity()[2]
+
+
+def check_supplied_identity(status: dict) -> None:
+    identity, digest, (upward, blocks) = verified_identity()
+    counts = status["transition_counts"]
+    if (status["claim_identity"] != identity or status["digests"]["claim_identity_graph_sha256"] != digest
+            or counts["accepted_non_core_upward_transitions"] != upward
+            or counts["accepted_blocks_promotion_decisions"] != blocks):
+        raise ValueError("supplied status disagrees with current claim identity or transition counts")
 
 
 def build_status(
@@ -159,15 +233,12 @@ def build_status(
     structure = load_json(STRUCTURE)
     inventory = load_json(INVENTORY)
     dispositions = load_json(DISPOSITIONS)
-    identity_graph = load_json(CLAIM_IDENTITY_GRAPH)
     if not isinstance(config, dict) or not isinstance(structure, dict):
         raise TypeError("public status config and book structure must contain objects")
     if not isinstance(inventory, list):
         raise TypeError("source inventory must contain a list")
     if not isinstance(dispositions, dict) or not isinstance(dispositions.get("summary"), dict):
         raise TypeError("core claim dispositions must contain a summary object")
-    if not isinstance(identity_graph, dict) or not isinstance(identity_graph.get("summary"), dict):
-        raise TypeError("claim identity graph must contain a summary object")
 
     chapters = [
         chapter
@@ -200,9 +271,8 @@ def build_status(
     if len(positioning_rows) != len(chapters):
         raise ValueError("external-positioning audit row count does not match manifest chapter count")
     externally_positioned = sum(1 for row in positioning_rows if row["status"] == "positioned")
-    upward, blocks = accepted_transition_counts()
+    identity, identity_digest, (upward, blocks) = verified_identity()
     summary = dispositions["summary"]
-    identity_summary = identity_graph["summary"]
     commit = source_commit_override or source_commit()
     tree_state = source_tree_state_override or source_tree_state()
     if len(commit) != 40 or any(ch not in "0123456789abcdef" for ch in commit):
@@ -242,23 +312,14 @@ def build_status(
             "accepted_non_core_upward_transitions": upward,
             "accepted_blocks_promotion_decisions": blocks,
         },
-        "claim_identity": {
-            "review_accepted_transition_count": int(identity_summary["review_accepted_transition_count"]),
-            "resolved_transition_count": int(identity_summary["resolved_transition_count"]),
-            "unresolved_transition_count": int(identity_summary["unresolved_transition_count"]),
-            "canonical_atom_count": int(identity_summary["canonical_atom_count"]),
-            "direct_atom_relation_count": int(identity_summary["relation_counts"]["atom"]),
-            "subclaim_relation_count": int(identity_summary["relation_counts"]["subclaim_of"]),
-            "proxy_relation_count": int(identity_summary["relation_counts"]["proxy_for"]),
-            "parent_support_movements": 0,
-        },
+        "claim_identity": identity,
         "digests": {
             "book_structure_sha256": sha256_file(STRUCTURE),
             "source_inventory_sha256": sha256_file(INVENTORY),
             "claim_dispositions_sha256": sha256_file(DISPOSITIONS),
             "release_profiles_sha256": sha256_file(RELEASE_PROFILES),
             "chapter_order_sha256": sha256_bytes(order_bytes),
-            "claim_identity_graph_sha256": sha256_file(CLAIM_IDENTITY_GRAPH),
+            "claim_identity_graph_sha256": identity_digest,
         },
         "chapter_order": chapter_order,
         "appendix_order": appendix_order,

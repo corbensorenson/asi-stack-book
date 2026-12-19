@@ -2,11 +2,37 @@
 
 Chapter ID: `circle-calculus-and-proof-carrying-ai-contracts`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd) · [Check the review](../../evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json) · [Compare chapters](../../docs/claim_atom_registry.md)
+
+## Open scope questions
+
+A recorded result and a challenge to its interpretation can coexist. The review below preserves the original decision.
+
+### Would an ordinary manifest work just as well?
+
+Claim `circle-calculus-and-proof-carrying-ai-contracts.mechanism.003` · 2026-12-12 · [Accepted decision](../../evidence_transitions/post_v2_3/p5_circle_named_target_receipt_prototype_backed.json)
+
+**What the decision covers.** The June record reports a build of one pinned Circle target. The July audit built the book’s local proof target. The batch validator checks a saved result. The local consumer accepted one receipt and rejected four altered examples.
+
+**Objection.** An ordinary manifest with versioned inputs, hashes and tests could lead a second consumer to the same decision at lower cost. The replay never compared the two methods.
+
+Editorial reading by Codex of the existing counterclaim. No external reviewer supplied this objection.
+
+**Who can judge it?** The author-directed local review can check the command and receipt against the recorded run. It cannot speak for a second consumer. The evaluator used the same selected target and authored cases. There is no evidence of blind adjudication or independent replication.
+
+A proof reviewer would need to check whether a received statement keeps its intended meaning. Consumer maintainers would need to judge whether they could use it and recover after a revision. The example supplies neither comparison.
+
+**Disposition.** Keep the bounded replay result. Leave comparative benefit open. A simpler method matching it would weaken the case for additional machinery without changing what the saved run did.
+
+**What would change it?** Give independent consumers the same inputs and ordinary checks. Compare wrong decisions, recovery after changes and total work, including failures. Record who selected cases, who scored them and which tools were shared. Reopen the replay itself if the receipt changes, the target fails to compile or a control stops rejecting its case.
+
+Review owner · `circle-calculus-and-proof-carrying-ai-contracts` · [How to submit or revise a challenge](../../docs/living_update_workflow.md#keep-an-objection-with-a-result)
+
+## Chapter propositions
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -86,9 +112,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `circle-calculus-and-proof-carrying-ai-contracts.formal.circle-contracts-public-consumer-gate-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | Any record satisfying the finite Circle public-consumer acceptance contract loses acceptance when promotion/deployed-transport overclaims or required mutation-control rejections are present; an independent replay validator separately computes one valid receipt and four invalid controls. |
 | `circle-calculus-and-proof-carrying-ai-contracts.formal.circle-contracts-versioned-transport-descendant-revocation` | `formal_target` | `formal` | `semantically_reviewed` | The finite versioned transport state machine preserves theorem, parent, consumer, support, and external-effect custody plus zero-authority and revocation coherence across arbitrary event lists; rejects invalid events without state change; composes traces; confines revoked descendants across arbitrary suffixes; and preserves unrelated-lineage availability. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

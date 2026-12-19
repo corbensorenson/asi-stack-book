@@ -4,7 +4,7 @@ chapter_id: "perception-sensor-fusion-and-observation-trust"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "ext_multimodal_machine_learning_taxonomy_2019"
   - "ext_imagebind_2023"
@@ -21,6 +21,10 @@ open_evidence_gaps:
   - "No observation contract has yet been tested on a natural consequential workload."
   - "The exact 32-theorem Lean surface and independent consumer establish only authored pair classification, finite-run custody, rejection noninterference, terminal invalidation, and pairwise-root information loss. They do not establish real dependence, calibration, environmental truth, robustness, safety, or useful fusion."
 ---
+
+**How many independent observations do you have?** Two channels agree. The records identify separate sources, numbered 7 and 9. Decide how much confidence to place in that agreement before tracing either channel upstream.
+
+The [two cases](#worked-fusion-boundary-roots-7-and-9-still-share-one-hidden-cause) have the same visible labels. In one case a common cause can explain both readings. A rule that sees only the pair will make the same decision in both cases.
 
 ## Chapter status
 
@@ -44,27 +48,11 @@ world model, or that a calibrated detector makes physical action safe.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline treats two agreeing modalities or distinct declared roots as two votes. The chapter keeps per-channel evidence and a global dependence residual because the same pair summary can hide a shared cause.
+**Concrete lens.** Sketch two lines back from the displays to the first place where the readings could have gone wrong together.
 
-The stack cannot begin with “the camera saw a person” as if that sentence were
-raw reality. A camera emitted time-stamped measurements through a lens,
-calibration, exposure, software, and data path. A detector
-transformed those measurements into a hypothesis. Other sensors may agree
-because they provide independent evidence, or because they share the same
-weather, alignment error, training data, or attacker.
+Suppose two reports of a delivery time come from the same clerk's entry. Each report may copy the time accurately even if the clerk entered yesterday's date. Checking one copy against the other would miss the error.
 
-Perception governance preserves that chain. Each observation
-states which modalities contributed, when and where they were measured, how
-they were calibrated and aligned, what was missing or occluded, how fusion
-changed the result, what uncertainty remains, and which new observation could
-resolve it. The output is trusted enough for a named use or it is not. It is
-never promoted to universal truth.
-
-A planner may use an estimate for a reversible step while refusing an
-irreversible sequence. A controller may slow when synchronization degrades. A
-world model may retain hypotheses rather than average away warnings.
-Observation trust is not a permanent sensor score; it is a bounded permission
-whose assumptions and unresolved disagreement remain visible to every consumer.
+A source diagram can settle this example cheaply. Count the original entry once and look for a separately recorded arrival. If the diagram stops at two vendors, ask where the vendors get their data. The unexplored part of either path still matters when an action requires independent confirmation.
 :::
 
 ## Problem
@@ -100,7 +88,10 @@ defense, and hardening one channel can harm another.
 | Embodied Control | Deadline-bound actuation and plant safety. | The observation and freshness envelope the controller is allowed to consume. |
 
 ```{mermaid}
+%%| fig-cap: "Illustrative observation rule. Two thermometers calibrated against the same faulty reference can agree closely while both miss the true temperature."
 flowchart LR
+  accTitle: When several measurements share one source of error
+  accDescr: Before combining channels, check their origins, alignment, coverage and common dependencies. Poor coverage or material disagreement can prompt another observation or a pause. Retain the separate readings. Downstream results feed back into the next assessment.
   S["Sensor and modality streams"] --> I["Identity, calibration, time, pose, provenance"]
   S --> C["Shared-cause, channel-dependence, and attack hypotheses"]
   C --> I
@@ -183,6 +174,64 @@ environmental truth, causal grounding, physical safety, support, readiness,
 release, transfer, nor SOTA.
 
 ## Mechanism
+
+If the camera disappears, [recheck the score bins](evidence-states-and-claim-discipline.qmd#review-under-shift) on missing-camera cases before carrying over a threshold.
+
+### Can the model read the platform number? {#read-the-sign}
+
+Cover the platform number on a sign. Can an image search still find
+the station? Can a traveller still board the right train? Predict which
+score will change.
+
+Split a tiny binary image into two $2\times2$ patches. Read each by
+rows. The first encodes the transport icon and the second the digit.
+
+```text
+rail    bus     seven   one
+1 1     0 0     1 1     0 1
+0 0     1 1     0 1     0 1
+```
+
+Map the icon’s row averages and the digit’s mean intensity into three
+coordinates. Rail seven becomes $(1,0,0.75)$ and bus one $(0,1,0.5)$.
+Give the captions “rail” and “bus” vectors $(1,0,0)$ and $(0,1,0)$.
+Take each image–text dot product divided by temperature 2. Images
+index rows and captions index columns.
+
+$$
+L=\begin{pmatrix}0.5&0\\0&0.5\end{pmatrix},
+\qquad -\log\frac{e^{0.5}}{e^{0.5}+1}=0.4741.
+$$
+
+The loss is the mean negative log probability of the correct caption.
+Symmetry happens to give the same answer in the other direction.
+The digit coordinate contributes exactly zero to both matches. A perfect
+top choice on this pair can coexist with complete blindness to platform
+number. Real contrastive training changes the encoders. Here they are
+fixed to expose that blind spot.
+
+**Exercise.** Feed the same rail icon with a clear seven, a crop, a stale
+seven and a fresh seven while the live feed says one. Which survives?
+
+<details><summary>Compare a character reader with a category match</summary>
+
+Match the digit bits against the two templates. Accept the clear, current
+seven with matching feed. The crop leaves no reading. The stale image
+has readable characters but fails the time check. The disagreement needs
+another observation. The lab also admits a fresh matching one, a control
+against always saying seven.
+
+</details>
+
+**Research question.** Would including identical icons with different
+numbers as hard negatives improve exact transcription on a new font?
+[Radford and colleagues](https://arxiv.org/abs/2103.00020) learn from
+paired images and text. Matching a caption cannot date the photograph.
+[Try the provenance check](content-authenticity-watermarking-and-synthetic-media-integrity.qmd#stale-platform).
+
+[Download the Python lab](../experiments/decision_lab/investigations.py) and run
+`python3 investigations.py 7` with Python 3.10 or later. These inputs
+are invented. [Check your answers](../experiments/decision_lab/check.py) offline.
 
 ### Worked fusion boundary: roots 7 and 9 still share one hidden cause
 
@@ -302,8 +351,11 @@ require active sensing, human inspection, or safe hold. The consumer receives
 the estimate together with estimator mode, coverage, age, and invalidating
 assumptions.
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Proposed observation rule. Two aligned channels can still copy the same mistake. The lower branches show what to do when the measurements cannot settle the question."
 flowchart LR
+  accTitle: When several measurements still leave the state uncertain
+  accDescr: Align the observations in time, position and meaning. Check whether they share errors. The estimator can report a bounded result only if the state is identifiable and uncertainty is calibrated. More sensing may help. Otherwise keep competing explanations open or abstain.
     S["Channel-local measurements"] --> A["Time / pose / semantic alignment"]
     A --> C["Dependence and corruption model"]
     C --> B["Bayesian or set-valued estimator"]
@@ -601,48 +653,42 @@ Theseus work; support remains `argument`.
 | `ext_3d_detection_corruptions_2023` | Natural corruption benchmark and tail pressure. | Source results not reproduced. |
 | `ext_adversarial_sensor_fusion_2022` | Cross-channel attacks and defense externalities. | Threat-model- and architecture-bound. |
 | `ext_gemini_robotics_2025` | Integrated perception/reasoning/action capability context. | No independent safety or local transfer result. |
-| `platonic_world_model` | Corben design lineage for separating observations, representations, and a revisable world state. | Speculative architecture source; no sensor-fusion, calibration, or trust result. |
+| `platonic_world_model` | [Sorenson’s perception proposal](../papers/platonic_world_model.html#perception-and-multimodal-models) records model version and calibration. Check whether two reports share an observation. | The paper supplies no sensor-fusion or calibration result. |
 
 ### Manifest source assignment reconciliation
 
-These rows keep Perception, Sensor Fusion, and Observation Trust's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_conformal_missing_modalities_2026` | Passage-reviewed comparator: Conformal Fusion Under Missing Modalities. Check prediction-set coverage and set size separately for each observed combination of input streams. | The guarantee assumes exchangeability within the pattern. The study did not measure deployment acquisition drift. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_conformal_missing_modalities_2026` | **External comparator** · Conformal Fusion Under Missing Modalities. Check prediction-set coverage and set size separately for each observed combination of input streams. | The guarantee assumes exchangeability within the pattern. The study did not measure deployment acquisition drift. |
+| `ext_clip_2021` | **External comparator** · Learning Transferable Visual Models From Natural Language Supervision. Paired text and images support transferable visual representations. | Matching a caption need not establish exact character recognition or when a sign was photographed. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Perception is the governed transition from physical or digital signals to
-task-relative observations. Its central discipline is to preserve identity,
-timing, calibration, coverage, dependence, disagreement, uncertainty, and
-expiry through fusion. The output is useful precisely because it is bounded:
-an observation may be adequate for one decision without becoming truth for
-every later consumer.
+The two channels agree.
+Their records name different origins, 7 and 9.
+Should that count as two independent observations?
+Compare the [two cases](#worked-fusion-boundary-roots-7-and-9-still-share-one-hidden-cause).
+In one there is no common cause in the model.
+In the other both readings depend on the same hidden source.
+The pair of labels looks exactly the same in both cases.
 
-The observation contract is task-relative because different decisions require
-different spatial, temporal, semantic, and consequence resolution. It preserves
-per-channel hypotheses and a causal dependence graph so several correlated
-signals cannot masquerade as independent confirmation. Conditional calibration,
-freshness, coverage, common-mode risk, and downstream authority travel with the
-observation instead of disappearing inside a fused confidence score.
-
-When evidence is stale, contradictory, unsupported, or too costly to repair in
-time, the system requests another view, changes modality, asks a person,
-degrades, abstains, or enters safe hold. Later outcomes update calibration and
-failure memory without rewriting what was known at the decision time. This
-creates a usable boundary between sensing, belief, planning, and control while
-preserving the central non-claim: an admitted observation is bounded evidence,
-not open-world truth.
+A reviewer with only those labels cannot tell which case they have.
+Look for a shared upstream measurement, preserve any disagreement and check when each reading was taken.
+If the decision needs independent evidence, seek another observation or wait.
+This constructed example exposes a limit of the two labels.
+It gives no estimate of how often real instruments share a cause.
+For example, two displays may use separate clocks while both read their values from one upstream gauge.
 
 ## Handoff
 
-The admitted, provenance-bearing observation contract hands off to **Planning as a Control Layer: DAGs and Intelligence Arbitrage**. Planning may request
-active sensing or use observations within their declared scope, but it may not
-erase disagreement, extend freshness, or turn perception confidence into
-execution authority. Every plan retains the observation lease and its
-degradation route.
+If the common source disappears, which parts of the plan can still go ahead?
+Give the planner the two readings, their shared cause, their age limit and any disagreement.
+It can request another observation or defer the dependent step.
+Agreement by itself grants no permission to act.
+Use this dependency to choose a branch in [Planning as a Control Layer: DAGs and Intelligence Arbitrage](planning-as-a-control-layer.qmd).
 
 ## Sources
 

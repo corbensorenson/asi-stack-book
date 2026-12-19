@@ -15,6 +15,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from repository_custody import historical_bytes
 from sync_manim_v2_production_ledger import build
 
 
@@ -47,14 +48,10 @@ def digest(path: Path) -> str:
 
 
 def git_blob(commit: str, relative_path: str) -> bytes | None:
-    completed = subprocess.run(
-        ["git", "show", f"{commit}:{relative_path}"],
-        cwd=ROOT,
-        capture_output=True,
-        check=False,
-        timeout=30,
-    )
-    return completed.stdout if completed.returncode == 0 else None
+    try:
+        return historical_bytes(commit, relative_path, root=ROOT)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
 
 
 def committed_source_context_digest(commit: str, chapter: dict) -> str | None:
@@ -65,6 +62,8 @@ def committed_source_context_digest(commit: str, chapter: dict) -> str | None:
         inventory_rows = json.loads(inventory_blob.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):
         return None
+    if not isinstance(inventory_rows, list):
+        return None
     inventory = {
         row["id"]: row for row in inventory_rows
         if isinstance(row, dict) and isinstance(row.get("id"), str)
@@ -72,6 +71,8 @@ def committed_source_context_digest(commit: str, chapter: dict) -> str | None:
     bindings = []
     for source_id in chapter.get("source_ids", []):
         relative = f"sources/source_notes/{source_id}.md"
+        if source_id not in inventory:
+            return None
         note = git_blob(commit, relative)
         if note is None:
             return None
@@ -83,6 +84,54 @@ def committed_source_context_digest(commit: str, chapter: dict) -> str | None:
         })
     body = json.dumps(bindings, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+
+def treatment_source_errors(entry: dict, treatment: dict, *,
+                            stale_inputs: list[str] | None = None) -> list[str]:
+    """Check current eligibility and original provenance independently."""
+    errors = []
+    chapter_id = entry["chapter_id"]
+    if treatment.get("chapter_id") != chapter_id:
+        errors.append("treatment belongs to a different chapter")
+    for field, name in (("chapter_sha256", "chapter"), ("source_context_sha256", "source context")):
+        if treatment.get(field) != entry.get(field):
+            if stale_inputs is not None:
+                stale_inputs.append(f"{chapter_id}.{field}")
+            errors.append(f"treatment differs from current {name}. Reopen treatment and downstream gates.")
+
+    commit = treatment.get("source_commit")
+    if not isinstance(commit, str) or len(commit) != 40:
+        return errors + ["missing or invalid treatment source commit"]
+    # Assignments (including their order) and paths must come from the same
+    # revision as the notes. Today's manifest can describe a different book.
+    structure = git_blob(commit, "book_structure.json")
+    if structure is None:
+        return errors + ["treatment source manifest unavailable"]
+    try:
+        manifest = json.loads(structure)
+        chapter, = (
+            row for part in manifest["parts"] for row in part["chapters"]
+            if row["id"] == chapter_id
+        )
+        path, ids = chapter["file"], chapter["source_ids"]
+        if not isinstance(path, str) or not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+            raise ValueError
+    except (KeyError, ValueError, TypeError):
+        return errors + ["cannot identify one chapter and its assignments in treatment source manifest"]
+
+    if path != entry.get("chapter_path"):
+        errors.append("chapter path differs from treatment source manifest")
+    original = git_blob(commit, path)
+    if original is None:
+        errors.append("chapter unavailable at treatment source commit")
+    elif hashlib.sha256(original).hexdigest() != treatment.get("chapter_sha256"):
+        errors.append("original chapter does not match treatment digest")
+    context = committed_source_context_digest(commit, chapter)
+    if context is None:
+        errors.append("source context unavailable at treatment source commit")
+    elif context != treatment.get("source_context_sha256"):
+        errors.append("original source context does not match treatment digest")
+    return errors
 
 
 def safe_repo_path(value: str) -> Path | None:
@@ -1733,7 +1782,7 @@ def review_contract_errors(
     return errors
 
 
-def semantic_errors(value: dict) -> list[str]:
+def semantic_errors(value: dict, *, stale_inputs: list[str] | None = None) -> list[str]:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     errors = [
         f"schema:{'.'.join(map(str, error.path))}: {error.message}"
@@ -1781,12 +1830,6 @@ def semantic_errors(value: dict) -> list[str]:
         errors.append(f"primitive-regression audit could not run: {exc}")
     claims_by_chapter = canonical_claim_ids()
     sources_by_chapter = chapter_source_ids()
-    structure = json.loads((ROOT / "book_structure.json").read_text(encoding="utf-8"))
-    chapter_records = {
-        chapter["id"]: chapter
-        for part in structure.get("parts", [])
-        for chapter in part.get("chapters", [])
-    }
     inventory_source_ids = {
         row.get("id")
         for row in json.loads((ROOT / "sources/source_inventory.json").read_text(encoding="utf-8"))
@@ -1860,25 +1903,9 @@ def semantic_errors(value: dict) -> list[str]:
                 f"{chapter_id}:treatment-schema:{'.'.join(map(str, error.path))}: {error.message}"
                 for error in Draft202012Validator(treatment_schema).iter_errors(treatment)
             )
-            if (
-                treatment.get("chapter_id") != chapter_id
-                or treatment.get("chapter_sha256") != entry.get("chapter_sha256")
-                or treatment.get("source_context_sha256") != entry.get("source_context_sha256")
-            ):
-                errors.append(f"{chapter_id}: treatment chapter or source-context identity drift")
-            source_commit = treatment.get("source_commit")
-            chapter_record = chapter_records.get(chapter_id, {})
-            if isinstance(source_commit, str) and len(source_commit) == 40:
-                committed_chapter = git_blob(source_commit, entry.get("chapter_path", ""))
-                if committed_chapter is None:
-                    errors.append(f"{chapter_id}: treatment source commit or chapter blob is unavailable")
-                elif hashlib.sha256(committed_chapter).hexdigest() != entry.get("chapter_sha256"):
-                    errors.append(f"{chapter_id}: treatment source commit does not reproduce the chapter")
-                committed_context = committed_source_context_digest(source_commit, chapter_record)
-                if committed_context is None:
-                    errors.append(f"{chapter_id}: treatment source commit cannot reproduce its source context")
-                elif committed_context != entry.get("source_context_sha256"):
-                    errors.append(f"{chapter_id}: treatment source commit does not reproduce its source context")
+            errors.extend(
+                f"{chapter_id}: {error}" for error in treatment_source_errors(entry, treatment, stale_inputs=stale_inputs)
+            )
             contract = treatment.get("content_contract", {})
             declared_claims = set(contract.get("chapter_claim_ids", [])) if isinstance(contract, dict) else set()
             declared_sources = set(contract.get("source_ids", [])) if isinstance(contract, dict) else set()
@@ -3139,7 +3166,8 @@ def negative_control_failures(value: dict) -> tuple[list[str], int]:
 
 def main() -> None:
     value = json.loads(LEDGER.read_text(encoding="utf-8"))
-    errors = semantic_errors(value)
+    stale_inputs: list[str] = []
+    errors = semantic_errors(value, stale_inputs=stale_inputs)
     negative_errors, rejecting_count = negative_control_failures(value)
     errors.extend(negative_errors)
     if rejecting_count != EXPECTED_REJECTING_CONTROL_COUNT:
@@ -3147,6 +3175,12 @@ def main() -> None:
             "rejecting-control inventory drift: "
             f"expected {EXPECTED_REJECTING_CONTROL_COUNT}, counted {rejecting_count}"
         )
+    from validation_runtime import report_check
+    if not errors or len(stale_inputs) == len(errors):
+        report_check(finding="stale_projection" if stale_inputs else None,
+                     owner="visual_edition/manim_v2_production_ledger.json",
+                     action="Review changed chapters and sources against original treatments." if stale_inputs else "",
+                     rejected=rejecting_count, residuals=len(stale_inputs))
     if errors:
         raise SystemExit("Manim generation-two production ledger validation failed:\n - " + "\n - ".join(errors))
     print(

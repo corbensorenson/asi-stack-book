@@ -5,10 +5,10 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
+
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "evidence_quality/p7_2_t1_white_box_reader_integration.json"
@@ -146,18 +146,18 @@ def main() -> None:
         ("invent support", lambda value: value["audit"].__setitem__("support_state_effect", "empirical-test-backed")),
         ("invent publication", lambda value: value["audit"].__setitem__("publication_effect", "published")),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
-    contract = subprocess.run(
-        [sys.executable, "scripts/validate_white_box_evidence_contract.py"],
-        cwd=ROOT, text=True, capture_output=True,
+    contract = replay_validator(
+        ROOT, "python3 scripts/validate_white_box_evidence_contract.py",
+        timeout=510, record_rejection=True,
     )
     if contract.returncode:
         failures.append("white-box contract consumer failed: " + (contract.stdout + contract.stderr).strip())
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P7.2-T1 reader integration failed:\n - " + "\n - ".join(failures))
     print(

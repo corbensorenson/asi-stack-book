@@ -45,3 +45,7 @@ architecture comparison exists.
 
 - When do relational inductive biases improve transfer rather than constrain it?
 - Can dynamic graph state be checkpointed, migrated, and revoked without semantic loss?
+
+## December 12, 2026 passage review
+
+In [v2, equations 1–3](https://arxiv.org/pdf/1704.01212v2#page=3) the readout maps a set of node states to a graph prediction. Permuting node labels consistently should leave that prediction unchanged. [The results discussion](https://arxiv.org/pdf/1704.01212v2#page=7) also describes sensitivity to the supplied molecular features and training regime. Keep those fixed in a comparison of message functions. Neither passage establishes an advantage for a general relational processor.

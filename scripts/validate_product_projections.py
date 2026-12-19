@@ -13,9 +13,9 @@ from html import escape, unescape
 import json
 from pathlib import Path
 import re
-import tempfile
 from urllib.parse import unquote, urlsplit
 
+from book_rehearsal import budget, workspace
 import release_trace_tool
 import scifact_certification
 import research_studies as research
@@ -45,6 +45,7 @@ from build_product_projections import (
 from build_reader_edition import (
     filter_structure_for_narrative_spine,
     generate as generate_reader,
+    source_snapshot,
     load_narrative_spine,
 )
 
@@ -91,7 +92,7 @@ def build_into(output: Path, status: dict) -> None:
     canonical = canonical_chapters(structure)
     assignments = {row["chapter_id"]: row for row in contribution_data["chapter_assignments"]}
     narrative = build_narrative(output, canonical, spine, assignments)
-    reference = build_reference(output, canonical, assignments)
+    reference = build_reference(output, canonical, assignments, structure=structure)
     evidence = build_evidence(output, status)
     root = {
         "schema_version": MANIFEST_SCHEMA_VERSION,
@@ -161,6 +162,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
     registry = output / "evidence-registry"
     manifest = json.loads(read(research.RECORDS))
     studies = research.studies_from(manifest, read)
+    for run in manifest["runs"]:
+        research.check_replay_inputs(run, read)
     paths = {
         "research-studies.json": json.dumps({
             "schema_version": manifest["schema_version"], "source_commit": source_commit,
@@ -372,6 +375,10 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                         errors.append("Compact SciFact diagnostics differ from retained run: " + field)
                 if scifact_certification.FOLLOW_UP not in packet["text"]:
                     errors.append("Compact SciFact diagnostics omit the prespecified comparison thresholds")
+                download = load(registry / "scifact-certification-failures.json")
+                if (scifact_certification.paired_summary(download) not in packet["text"]
+                        or download["paired_outcomes"] != diagnostics["certification_failures"]["paired_outcomes"]):
+                    errors.append("Compact SciFact flows differ from the paired download")
         dory_roles = dict(selection=agent_reading.BOOK + research.DORY_POLICY,
                           observations=agent_reading.BOOK + research.DORY_OBSERVATIONS)
         dory_policy = load(site / research.DORY_POLICY_EXPORT)
@@ -1141,11 +1148,12 @@ def main() -> None:
     if status["claim_state_distribution"]["support_states"] != {"argument": len(canonical)}:
         errors.append("product projection must preserve all chapter-core support states at argument")
 
-    with tempfile.TemporaryDirectory(prefix="asi-products-") as temp:
-        temp = str(Path(temp).resolve())  # Resolve the owned macOS /var temp alias.
-        output = Path(temp) / "products"
+    with workspace(ROOT, product_check=True) as temp:
+        output = temp / "products"
         output.mkdir(parents=True)
         build_into(output, status)
+        if budget(temp) > 128 * 1024 * 1024:
+            raise ValueError("Product check exceeded 128 MiB")
         root_manifest = load(output / "product-projections.json")
         errors.extend(validate_against_schema(root_manifest, projection_schema, "product-projections.json"))
         if {row["id"] for row in root_manifest["products"]} != {"narrative_book", "architecture_reference", "evidence_registry"}:
@@ -1186,8 +1194,13 @@ def main() -> None:
             if not (output / relative).is_file() and relative != "index.html":
                 errors.append(f"missing generated product page {relative}")
 
-        reader_output = Path(temp) / "narrative-reader"
+        reader_output = temp / "narrative-reader"
+        sources = source_snapshot("reader_release", SPINE)
         summary = generate_reader(reader_output, "reader_release", SPINE)
+        if source_snapshot("reader_release", SPINE) != sources:
+            raise ValueError("Reader inputs changed during the product check")
+        if budget(temp) > 128 * 1024 * 1024:
+            raise ValueError("Product check exceeded 128 MiB")
         if summary.get("chapters") != len(selected_ids) or summary.get("omitted_canonical_chapter_count") != len(canonical) - len(selected_ids):
             errors.append("bounded narrative reader summary count mismatch")
         if summary.get("selected_chapter_ids") != selected_ids:
@@ -1228,7 +1241,7 @@ def main() -> None:
         extra["chapter_id"] = extra_id
         extra["core_claim_ref"] = f"{extra_id}.core"
         too_wide["chapters"].append(extra)
-        too_wide_path = Path(temp) / "too-wide.json"
+        too_wide_path = temp / "too-wide.json"
         write_json(too_wide_path, too_wide)
         try:
             load_narrative_spine(too_wide_path)

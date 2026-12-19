@@ -55,3 +55,12 @@ trained ASI Stack model.
 - Which modern model properties admit meaningful finite-sample guarantees?
 - How should adaptive, non-iid deployment alter the contract?
 - What learning guarantees capture rare high-consequence failures?
+
+## Edition checked on December 12, 2026
+
+The [journal scan, pp. 1136–1137](https://courses.grainger.illinois.edu/ece544na/fa2014/valiant84.pdf#page=3)
+gives a one-sided definition and then discusses relaxing it. The
+distribution in the definition is over positives. The learned rule
+must avoid false positives everywhere on a successful run. The
+modern two-parameter example in the chapter illustrates a different
+form of the learning guarantee.

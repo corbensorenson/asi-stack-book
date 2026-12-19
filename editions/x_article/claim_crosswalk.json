@@ -2,7 +2,7 @@
   "schema_version": "asi_stack.x_article_claim_crosswalk.v1",
   "article": "editions/x_article/asi_stack_synopsis.md",
   "marker_contract": "Every substantive section-level claim is followed by an HTML comment of the form <!-- claim: XA-NN -->.",
-  "canonical_support_authority": "evidence_quality/claim_atom_registry.json and appendices/C_claim_evidence_matrix.qmd",
+  "canonical_support_authority": "evidence_quality/core_claim_vectors.json and appendices/C_claim_evidence_matrix.qmd for chapter theses, with evidence_quality/claim_atom_registry.json for reviewed atoms",
   "claims": [
     {
       "id": "XA-01",
@@ -215,14 +215,14 @@
     },
     {
       "id": "XA-20",
-      "summary": "The frozen activation-era ledger adjudicated 3,745 atoms—3,698 blocked, 36 retained, nine narrowed, and two bounded subordinate promotions—while all 80 current chapter cores remain at argument.",
+      "summary": "The frozen review of 55 chapters covered 3,745 claims, with 3,698 blocked, 36 retained, 9 narrowed and 2 subordinate promotions. All 89 current chapter theses remain at argument.",
       "claim_atom_id": "living-book-methodology.core",
       "chapter_id": "living-book-methodology",
       "support_state": "repository_audited_current_state",
       "evidence_lane": "repository_wide_claim_evidence_reconciliation",
       "artifacts": ["experiments/p7_book_evidence_reconciliation/result.json", "docs/p7_book_evidence_reconciliation.md", "evidence_quality/claim_atom_registry.json", "evidence_quality/core_claim_vectors.json"],
       "book_anchor": "chapters/living-book-methodology.qmd#core-claim",
-      "boundary": "The 3,745-atom disposition is an immutable activation-era denominator; the 80-core count is current. Neither count is evidence that the architecture works."
+      "boundary": "The frozen result counts individual claims in a historical review. Current coverage counts chapter theses. A subordinate promotion leaves the parent thesis unchanged."
     },
     {
       "id": "XA-21",

@@ -220,7 +220,12 @@ def validate_candidate_payload(candidate: dict, payload: dict[str, bytes], inspe
     clean = bundle_manifest.get("source_tree_state") == "clean" and bundle_manifest.get("build_context") == "tested_commit"
     if not allow_local and not clean:
         errors.append("publishable immutable archive must derive from a clean tested commit")
-    expected_state = "publishable_clean_candidate" if clean else "diagnostic_dirty_local_candidate"
+    diagnostic = bundle_manifest["assembly"]["allow_local"]
+    expected_state = "diagnostic_dirty_local_candidate"
+    if clean:
+        expected_state = "diagnostic_clean_local_candidate" if diagnostic else "publishable_clean_candidate"
+    if diagnostic and not allow_local:
+        errors.append("diagnostic bundle cannot supply a publishable archive")
     if candidate.get("candidate_state") != expected_state:
         errors.append("candidate state does not match tested bundle tree/build context")
     root_directory = str(candidate.get("archive", {}).get("root_directory", ""))

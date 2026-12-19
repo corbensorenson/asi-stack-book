@@ -15,11 +15,12 @@ import copy
 import hashlib
 import json
 import shutil
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from typing import Any
+
+from book_rehearsal import budget, workspace as rehearsal
+from validation_runtime import execute_guarded, run_directory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,18 +61,19 @@ def flatten_chapters(structure: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def run(workspace: Path, *args: str) -> str:
-    result = subprocess.run(
-        [sys.executable, *args],
-        cwd=workspace,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
+    folder = run_directory(ROOT, "dynamic-spine")
+    log = folder / "check.log"
+    result = execute_guarded(
+        [sys.executable, "-B", *args], source_root=ROOT, cwd=workspace, log=log,
+        timeout=180, max_log_bytes=1024 * 1024, check_resources=lambda: budget(workspace.parent),
     )
-    if result.returncode != 0:
-        raise RuntimeError(
-            f"{' '.join(args)} exited {result.returncode}:\n{result.stdout.strip()}"
-        )
-    return result.stdout
+    if result["status"] != "passed" or result["log_truncated"]:
+        cause = result["diagnostic_id"] if result["status"] != "passed" else "log_limit"
+        raise RuntimeError(f"{' '.join(args)} failed ({cause}). Inspect {log}")
+    output = log.read_text(encoding="utf-8")
+    log.unlink()
+    folder.rmdir()
+    return output
 
 
 def copy_source_tree(root: Path, workspace: Path) -> None:
@@ -81,6 +83,7 @@ def copy_source_tree(root: Path, workspace: Path) -> None:
     paths = admission.source_paths(root, registry)
     before = admission.snapshot(root, paths)
     source_git = admission.git_identity(root)
+    budget(workspace.parent, incoming=sum(row["bytes"] for row in before.values()))
     workspace.mkdir()
     for name in paths:
         admission.copy_file(admission.regular_file(root, name), workspace / name)
@@ -214,8 +217,8 @@ def assert_fixture_surfaces(workspace: Path, expected_chapter_count: int) -> Non
 
 def main() -> None:
     try:
-        with tempfile.TemporaryDirectory(prefix="asi-stack-dynamic-spine-") as temp_dir:
-            workspace = Path(temp_dir).resolve() / "workspace"
+        with rehearsal(ROOT) as work:
+            workspace = work / "workspace"
             copy_source_tree(ROOT, workspace)
             run(workspace, "scripts/sync_scaffold.py")
             baseline = snapshot(workspace)
@@ -254,13 +257,15 @@ def main() -> None:
             run(workspace, "scripts/validate_reader_manuscript_manifest.py")
             run(workspace, "scripts/sync_reader_chapter_review_matrix.py", "--check")
             run(workspace, "scripts/validate_reader_chapter_reconciliation_approval.py")
+            working_bytes = budget(work)
     except (AssertionError, FileNotFoundError, OSError, RuntimeError, TypeError, ValueError) as exc:
         fail(str(exc))
 
     print(
         "Dynamic spine validation passed: manifest insertion/removal exercised "
         f"{original_count} -> {original_count + 1} -> {original_count} chapters with "
-        "scaffold and reader derivation restored without manual count edits."
+        "scaffold and reader derivation restored without manual count edits. "
+        f"Removed {working_bytes} working bytes."
     )
 
 

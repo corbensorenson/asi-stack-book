@@ -49,8 +49,8 @@ the capability.
 1. **Capability charter and vector envelope.** A field declares input and
    output schemas, preconditions, postconditions, invariants, failure semantics,
    authority, cost, recovery, and observability. Coverage is a vector across
-   behavioral, state, temporal, interface, environmental, recovery, and
-   uncertainty dimensions rather than one percentage.
+   inputs, states, trajectories and horizons, invariants and hazards,
+   environments and distributions, recovery, and recognition of uncertainty or inapplicability. See §4.3. Interface validation is a separate check in §7.2.
 2. **Semantic decomposition with mass balance.** Decomposition follows the
    smallest semantically closed replaceable capability, not syntax. Every
    source obligation is marked preserved, revised, residualized, or rejected;
@@ -202,6 +202,19 @@ The section-family closure ledger is
 `docs/july_2026_two_paper_mining_completeness_audit.md`. It maps every
 top-level section, subsection family, appendix, and reference role to prose,
 source-note synthesis, research work, or an explicit boundary.
+
+## December 11, 2026 passage correction
+
+The [public manuscript](../../papers/deterministic_capability_compilation.qmd)
+defines the coverage vector in §4.3. The previous note incorrectly substituted
+interface coverage for invariants and hazards and called input coverage
+behavioral coverage. A compatible file format cannot settle whether a
+cancelled operation left the file untouched. See the [corrected example](../../chapters/stable-capability-fields.qmd#capability-fields-as-compilation-units).
+Section 7.2 retains the separate interface check. This correction changes
+the question a reviewer asks. The paper proposes a design and reports no
+new result for the example. Chapter-specific reviews in the manifest use
+the July 2026 public manuscript with SHA-256
+`d5fceea3d301187fcd2bc796588e6b111a5dc3bed26337ac938d178d1faa42ad`.
 
 ## Chapter Decision
 

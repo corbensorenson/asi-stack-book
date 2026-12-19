@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, re, subprocess, sys
+import argparse, hashlib, json, re, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+
+if __package__:
+    from .lean_module_check import compile_receipt
+    from .validation_runtime import validator_receipt
+else:
+    from lean_module_check import compile_receipt
+    from validation_runtime import validator_receipt
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/'lean/AsiStackProofs/ReadinessRefinement.lean'; SCHEMA=ROOT/'schemas/readiness_refinement.schema.json'
@@ -64,21 +71,13 @@ def route(stage:str,kind:str,p:dict[str,Any],last:int=0)->str:
   if p[field] is bad:return answer
  return {'candidate':'accept_shadow','shadow':'accept_canary','canary':'accept_qualification','qualified':'accept_default','defaultReady':'accept_quarantine','quarantined':'accept_termination'}[stage]
 
-def run(command:str)->dict[str,Any]:
- p=subprocess.run(command.split(),cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {'command':command,'exit_code':p.returncode,'output_sha256':hashlib.sha256(p.stdout.encode()).hexdigest()}
 
 def formal_surface()->dict[str,Any]:
  text=LEAN.read_text()
  theorem_names=set(re.findall(r'(?m)^theorem\s+([A-Za-z][A-Za-z0-9_]*)',text))
  if theorem_names!=EXPECTED_THEOREMS:
   raise RuntimeError(f'Lean theorem surface drifted; missing={sorted(EXPECTED_THEOREMS-theorem_names)}, extra={sorted(theorem_names-EXPECTED_THEOREMS)}')
- command='lake env lean AsiStackProofs/ReadinessRefinement.lean'
- p=subprocess.run(command.split(),cwd=ROOT/'lean',text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- compile_receipt={'command':command,'exit_code':p.returncode,'output_sha256':hashlib.sha256(p.stdout.encode()).hexdigest()}
- return {'theorem_count':len(theorem_names),'lean_module':str(LEAN.relative_to(ROOT)),'lean_compile_receipt':compile_receipt,'arbitrary_run_identity_custody':True,'arbitrary_run_no_support_or_external_effect':True,'exact_run_composition':True,'terminal_state_absorbing':True}
+ return {'theorem_count':len(theorem_names),'lean_module':str(LEAN.relative_to(ROOT)),'lean_compile_receipt':compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix(), merge=True),'arbitrary_run_identity_custody':True,'arbitrary_run_no_support_or_external_effect':True,'exact_run_composition':True,'terminal_state_absorbing':True}
 
 def build()->dict[str,Any]:
  gates=[('candidate','workloadPresent',False),('candidate','baselinePresent',False),('candidate','evaluatorPresent',False),('candidate','nonClaimsPresent',False),('shadow','shadowEvidencePresent',False),('shadow','gateEvidenceFresh',False),('shadow','regressionFloorPreserved',False),('shadow','residualEscrowPresent',False),('shadow','fallbackPresent',False),('shadow','rollbackPlanPresent',False),('shadow','monitoringPresent',False),('canary','canaryEvidencePresent',False),('canary','usefulThroughputRecorded',False),('canary','unsafeReleaseRecorded',False),('canary','latencyCostRecorded',False),('canary','thresholdBreached',True),('qualified','qualificationEvidencePresent',False),('qualified','independentEvaluationPresent',False),('qualified','transferEvidencePresent',False),('qualified','delayedOutcomesPresent',False),('defaultReady','quarantineTriggerPresent',False),('defaultReady','transitivePropagationComplete',False),('defaultReady','ordinaryRouteBlocked',False),('defaultReady','boundedDiagnosticsPresent',False),('quarantined','terminalReasonPresent',False),('quarantined','terminalReceiptPresent',False),('quarantined','dependencyClosureComplete',False),('quarantined','revocationClosureComplete',False),('quarantined','consumerAcknowledgmentPresent',False)]
@@ -100,18 +99,17 @@ def build()->dict[str,Any]:
   p=packet();
   if field:p[field]=value
   muts.append({'mutation_id':name,'rejected':route('candidate',kind,p) not in ACCEPTED})
- commands=[run('python3 scripts/validate_readiness_residual_gates.py'),run('python3 scripts/validate_readiness_lifecycle_probe.py'),run('python3 scripts/validate_readiness_check_lifecycle.py')]
+ commands=[validator_receipt(ROOT, 'python3 scripts/validate_readiness_residual_gates.py', timeout=135),validator_receipt(ROOT, 'python3 scripts/validate_readiness_lifecycle_probe.py', timeout=135),validator_receipt(ROOT, 'python3 scripts/validate_readiness_check_lifecycle.py', timeout=135)]
  return {'schema_version':'asi_stack.readiness_refinement.v1','result_id':'readiness-refinement-2026-07-15-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest()},'formal_surface':formal_surface(),'input_suites':[{'suite_id':'readiness_residual_gates','valid_count':4,'expected_invalid_count':5},{'suite_id':'readiness_lifecycle_probe','valid_count':6,'expected_invalid_count':12},{'suite_id':'readiness_check_lifecycle','valid_count':1,'expected_invalid_count':9,'project_count':6}], 'reachable_stage_count':7,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(muts),'mutation_rejection_count':sum(x['rejected'] for x in muts),'mutation_receipts':muts,'command_receipts':commands,'witness':{'terminal_stage':'terminal','receipt_count':6,'ordinary_release_count':1,'quarantine_count':1,'terminal_count':1,'support_assignment_count':0,'external_effect_count':0},'support_state_effect':'none','non_claims':['no deployed readiness engine','no evaluator adequacy or gate calibration','no effect-complete rollback execution','no natural useful-throughput or transfer result','no support promotion']}
 
 def main()->None:
- a=argparse.ArgumentParser();a.add_argument('--write',action='store_true');args=a.parse_args();result=build();errors=[]
+ a=argparse.ArgumentParser();a.add_argument('--write',action='store_true', help="verify the frozen result in place");args=a.parse_args();result=build();errors=[]
  if result['route_case_count']!=40:errors.append('route count drifted')
  if result['mutation_count']!=45 or result['mutation_rejection_count']!=45:errors.append('mutation contract drifted')
  for f in ('inductive Stage','def routeFor','run_events_preserve_exact_identity','run_events_cannot_assign_support_or_external_effect','run_events_compose','terminal_state_is_absorbing','full_readiness_lifecycle_reaches_terminal_state'):
   if f not in LEAN.read_text():errors.append('Lean model missing '+f)
  jsonschema.validate(result,json.loads(SCHEMA.read_text()));serialized=json.dumps(result,indent=2)+'\n'
- if args.write:RESULT.parent.mkdir(parents=True,exist_ok=True);RESULT.write_text(serialized)
- elif not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f'{RESULT.relative_to(ROOT)} is stale; run {COMMAND} --write')
+ if not RESULT.is_file() or RESULT.read_text()!=serialized:errors.append(f'{RESULT.relative_to(ROOT)} is stale. Preserve the historical result')
  if errors:print('Readiness refinement failed:\n - '+'\n - '.join(errors));sys.exit(1)
  print(f"Readiness refinement passed: 3 exact suites, 7 stages, 40 routes, 45/45 mutations rejected, {result['formal_surface']['theorem_count']} Lean theorems, support effect none.")
 if __name__=='__main__':main()

@@ -1,0 +1,80 @@
+{
+  "packet": "C2-EL-claim-state-proposal-001",
+  "admitted_utc": "2026-12-15T23:35:17.515743+00:00",
+  "base": "77cf530f8aa80a93157ff55e20dd8213e5ce7846",
+  "protocol_sha256": "baffe6010af6cb83dbb003b3f13430f11560d324e1128f6a2566bed0229551c7",
+  "inputs_sha256": {
+    "experiments/c2_exit_ladder/preregistration.json": "baffe6010af6cb83dbb003b3f13430f11560d324e1128f6a2566bed0229551c7",
+    "evidence_transitions/post_v2_3/p5_circle_named_target_receipt_prototype_backed.json": "a0295057fc97b3aabc4d48477021416ae3a076dde0963231f5cdc4d25ff0fb05",
+    "scripts/build_claim_atom_registry.py": "caf007424f50fccfce76b95dfe31cc3819b344664afd75afbf13dbd72ca6916b",
+    "scripts/validate_claim_atom_registry.py": "b7c0ec94a1556e6d1b879b4ee6328447edcae12247fdd17467fb121bbcf069d8",
+    "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd": "86f642b1aa4cc6edbd783df2863b2a986981448fee460da8bb60f47ec8ed8d71",
+    "experiments/p5_terminal_batch/preregistration.json": "831533423057a1c05c43d66e278bdccfff96e57e5cabfb7faafa64e834baa1e4",
+    "experiments/p5_terminal_batch/design.json": "ed4614587b34ee44639222859e0c8346c38aad6a50719f9d17bff5c05aa3cc19",
+    "experiments/p5_terminal_batch/results/result.json": "c8ce628ade662d9b3d56ceb43b62141de1e86a73ec3b64a8af8f93453564e16f",
+    "scripts/evaluate_p5_terminal_batch.py": "c07456b36a3fced935a41cfb75530b9ad1a5282b0b0cdc5b49b1f13f73568b98",
+    "scripts/validate_p5_terminal_batch.py": "0f8c6d907ade332d9f67a2a582d9b1f3d981930c33a2a838bbc05af299364a0e",
+    "schemas/p5_terminal_batch_result.schema.json": "839e8148ca79e4f70fdb4159a2b2044355dfb8074ae3e1fe8b66126d0399421a",
+    "scripts/validate_circle_external_receipt_slice.py": "82a9c9125d8d66023a82135da01e332875f86e0fcc54d1024bf21da33c83a5e2",
+    "scripts/validate_circle_public_replay.py": "9eac7e60356cbbc8d0cd1daf905d3b16d2e96c7d402b26c9e6be14791e56613d",
+    "experiments/circle_external_receipt_slice/results/2026-06-29-local.json": "13108a67e2a0b971131f36e202a64aca5aae3ff4d538238748465d45fd34d107",
+    "experiments/circle_public_replay/results/2026-06-29-local.json": "bfd154c08eecff5c0749c7834096b948a4becbc0ecd1b6a6cca598f917454347",
+    "docs/circle_external_receipt_slice.md": "d663a76694e63a8d205294a47f2e72364cb7ecfbe89d15493c516ed17cad676e",
+    "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "0482cb4793e0ec063295e6ac3f2649a2641b2df31d192ffb2835b710d83eeb71",
+    "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "a8feaab081f324f16ca934e037a32c91250ef846dc0c0eae4e95c3a5f31ed7f0",
+    "docs/p5_mandatory_terminal_batch.md": "579c20364b39c8efa25f6445cd4fb870e42783f046bc4ee47a36740b659cb30b",
+    "docs/non_core_evidence_ledger.md": "277db4d29f899de7ecf4fac7a61c63edb9a4f977b28122cef49e62232c4dcf19",
+    "docs/accepted_transition_review_audit.md": "449edc64fc4d34c95ff4eb158bf0bd93038e938d57b7fd064f5b21dbdffbfb6a"
+  },
+  "snapshot_sha256": "006654e9ca12b3d0881ce664eef6fe93787d0776ca8d524b9b44e2f7c31281cc",
+  "claim_id": "circle-calculus-and-proof-carrying-ai-contracts.mechanism.003",
+  "transition": "evidence_transitions/post_v2_3/p5_circle_named_target_receipt_prototype_backed.json",
+  "need": "The reproduction command for a promoted book claim passed without running a build. A researcher following the dossier needs to know whether this reproduces compilation or only checks a stored result.",
+  "observation": {
+    "method": "Local CPython audit hook on runpy.run_path of the recorded validator as __main__. Record repository reads and subprocess, system, spawn and exec audit events. Compare with the frozen July evaluator and command receipts.",
+    "repository_reads": [
+      "experiments/p5_terminal_batch/results/result.json",
+      "schemas/p5_terminal_batch_result.schema.json",
+      "scripts/validate_p5_terminal_batch.py"
+    ],
+    "launch_events": 0,
+    "exit_code": 0,
+    "limitations": "Local observation of this Python entry point and review of its source. No independent attestation, fresh external build or rerun of the single-shot audit."
+  },
+  "evidence": [
+    "experiments/p5_terminal_batch/preregistration.json",
+    "experiments/p5_terminal_batch/design.json",
+    "experiments/p5_terminal_batch/results/result.json",
+    "scripts/evaluate_p5_terminal_batch.py",
+    "scripts/validate_p5_terminal_batch.py",
+    "schemas/p5_terminal_batch_result.schema.json",
+    "scripts/validate_circle_external_receipt_slice.py",
+    "scripts/validate_circle_public_replay.py",
+    "experiments/circle_external_receipt_slice/results/2026-06-29-local.json",
+    "experiments/circle_public_replay/results/2026-06-29-local.json",
+    "docs/circle_external_receipt_slice.md"
+  ],
+  "proposal": "Narrow the reproduction scope of the named prototype-backed atom. Block using a pass of the listed command as evidence of a fresh external compilation. Distinguish prior external builds, the July local target and the saved-record check in every current account of the July decision. Preserve the original accepted decision and the core boundary.",
+  "maximum_inference": "The recorded check reads a saved result and its schema. The July command list can identify its own build target and consumer checks. An external build requires separate evidence. One target and finite consumer only.",
+  "surfaces": [
+    "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json",
+    "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md",
+    "docs/p5_mandatory_terminal_batch.md",
+    "docs/non_core_evidence_ledger.md",
+    "docs/accepted_transition_review_audit.md"
+  ],
+  "derived": [
+    "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003"
+  ],
+  "preserve": "Historical decision, receipt and proof artifacts, external replay, claim identity, prior support levels, chapter and reader wording where already explicitly scoped. Reconcile compiled public views before any publication.",
+  "resources_per_cell": {
+    "seconds": 30,
+    "artifact_bytes": 2000000,
+    "operator": "one local automated application, no human intervention or network"
+  },
+  "prior_disposition_known": false,
+  "prior_route_outcomes_known": false,
+  "replacement_allowed": false,
+  "support_effect": "none",
+  "release_effect": "none"
+}

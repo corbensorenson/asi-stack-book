@@ -5,50 +5,47 @@ unit_id: "unit-11"
 
 ## The Branch That Passed
 
-Continue the hypothetical gantry-controller patch from Unit 10. Assume its
-compile step now completes from the intended inputs. Its source digest, test artifact, deployment candidate, and
-observation records now agree. Before the team lets the candidate control the
-lab gantry, it creates a branch of the repository and predicts what the change
-will do.
+[Compare review policies](https://corbensorenson.github.io/asi-stack-book/chapters/governed-world-models-and-reality-grounding.html#who-received-review) in the offline lab.
 
-The branch model says the new braking rule will shorten settling time without
-increasing peak force. It predicts which dependency nodes will rebuild, which
-tests will change, how the simulated carriage will move, and which monitoring
-signals should remain inside their limits. In the model, every check passes.
+The hypothetical gantry patch from Unit 10 now builds from the intended
+inputs. The source, test and deployment records agree. A repository
+branch predicts the rebuilds, tests and motion under the new braking rule.
+Every simulated check passes. Settling time falls without raising peak force.
 
-The bounded trial does not.
+The integration test finds an unexpected generated file with the
+old threshold. In a separately authorized, bounded trial the instruments
+record an oscillation and the trial ends early. Someone proposes to
+fix the generator and mark both discrepancies resolved. Which evidence
+would justify that?
 
-The build graph contains an extra generated configuration file that the branch
-model omitted. One integration test fails because that file preserves the old
-deceleration threshold. The physical trial, stopped before full travel, also
-shows a small oscillation that the simulator did not predict. The model's
-dependency tree was plausible. Its simulated trajectory was smooth. Neither
-was the state of the repository or the gantry.
+<details>
+<summary>Separate the two misses</summary>
 
-This is the central problem of a world model. A system needs representations of
-states it cannot observe directly and futures that do not yet exist. It must
-fill gaps, compress history, predict transitions, compare interventions, and
-reason about alternatives. Those abilities make planning possible. They also
-create an internal surface on which a coherent mistake can look more complete
-than an inconvenient observation.
+Compare the generated file with the generator inputs and the actual
+build. An old file could survive a clean source edit. A fresh build
+that changes the file and passes the failed test can settle that
+particular discrepancy. It leaves the trace from the earlier run intact.
 
-The right response is not to ban imagination. It is to govern its relationship
-to actuality. The prediction must remain identifiable as a prediction. The
-intervention must be declared before the result is known. The observed outcome
-must come through an independent-enough path. The discrepancy must survive
-reconciliation. A successful simulation may influence a bounded plan, but it
-does not become evidence that its imagined state occurred.
+Now compare the recorded oscillation with a separately timed observation
+from the same run. If the channels agree and match the candidate and
+settings used in the forecast, reopen the prediction. If one trace
+belongs to a different version, first repair the comparison. If the
+second observation is missing, a measurement problem remains possible.
 
-The failed branch is therefore useful. It reveals a dependency the model did
-not represent and a physical dynamic it did not capture. If the system records
-only that the trial failed, it loses the structure needed to improve. If it
-silently edits the forecast until it matches the outcome, it loses the fact
-that it was wrong. A governed world model keeps both.
+</details>
+
+The model's forecast belongs to the version and conditions it described.
+Keep it alongside the observed trace so a later repair can be tested
+against the original miss.
 
 ## Five Kinds of State
 
-Many failures begin because several different objects are all called “the
-state.” A practical architecture should distinguish at least five.
+The identity check from [the deployment observer](unit-10-perception-and-observation-trust.qmd) now passes.
+Hand over a different pair, the smooth simulated trajectory and the
+timed oscillation from the stopped trial, with the configuration each
+used. The [planner](unit-12-planning-as-a-control-layer.qmd) must choose the next permitted test.
+
+Which of five meanings does “state” have here?
 
 An **observation** is a report produced through an instrument or process. The
 repository scanner reports a generated file. The force sensor reports a time
@@ -129,11 +126,12 @@ learned planner can exploit errors in just such a model.
 
 ## Freeze the Forecast Before the Intervention
 
-A forecast that can change after every outcome cannot be calibrated. Before a
-trial begins, the system freezes the question, observation basis, model
-checkpoint, intervention, predicted outcomes, uncertainty, horizon, validity
-domain, and evaluation rule. The frozen packet need not be immutable forever;
-it must be immutable as the record of what was predicted for that trial.
+A forecaster can learn after every trial. Can you still recover the
+prediction that guided the last one? Keep the question, observations,
+model version, proposed change, expected outcomes and uncertainty as
+they stood before the trial. Include the time horizon, conditions of
+use and scoring rule. Score that version. A correction gets its own
+date and applies to the next decision.
 
 The gantry packet says which repository revision is being tested, which
 generated files are expected, which simulation and model versions produced the
@@ -356,26 +354,36 @@ test report records the integration failure. The physical trace records the
 oscillation and the early stop. These become actuality records for the next
 decision, subject to their own observation limits.
 
-Reconciliation computes several residuals rather than one pass/fail bit:
+Suppose the build was forecast to take 10 minutes and took 12. The
+**prediction residual** is observed minus predicted, or +2 minutes.
+A forecast interval of 9 to 11 minutes missed. Can you conclude that
+the advertised 90% coverage is wrong?
 
-- a **representation residual** because the dependency vocabulary omitted the
-  generator relation;
-- a **transition residual** because the predicted build state differed from
-  the observed state;
-- a **physical residual** because the simulated trajectory omitted the
-  oscillation;
-- a **calibration residual** if the misses fell outside the declared
-  uncertainty;
-- a **decision residual** because the admitted low-energy trial produced less
-  utility and more review burden than predicted;
-- an **authority residual** only if the realized effect exceeded the granted
-  envelope.
+Try twenty invented builds. All sixteen hand-written builds finish
+inside their intervals. Only two of four builds with generated files
+do. Overall coverage is 18/20, exactly 90%. For generated files it is
+2/4. Four cases give a very uncertain estimate. Before promising a
+deadline on the next generated build, collect more comparable cases
+and compare interval widths. An interval that spans the entire day
+might cover every build and tell the scheduler very little.
 
-Each residual receives an owner and a route. The dependency model may need a
-new generator relation. The simulator may need another state variable or a
-narrower validity domain. Calibration may need a new evaluation near the end of the rail; widening a
-reported interval without checking its coverage is not recalibration. Planning must invalidate descendants that assumed the old branch. The
-controller remains blocked from full-speed use.
+A **residual obligation** is work that remains after the trial. Who
+should take each question?
+
+- The dependency model omitted the generator relation. Trace the
+  missing input and reproduce the integration failure.
+- The observed build and motion differed from the forecasts. Keep
+  both predictions and check which observations support each mismatch.
+- Check coverage at the same horizon across comparable trials.
+  Separate calibration concerns from an individual miss.
+- The trial delivered less value and required more review than
+  predicted. Reprice the next trial.
+- Compare the observed effect with the grant separately. A forecast
+  error alone cannot establish that the grant was exceeded.
+
+Revisit plans that depended on the old forecast. Score the original
+interval before proposing a wider one. The controller remains blocked
+from full-speed use.
 
 Reconciliation should not force every mismatch into model training. A sensor
 may be wrong. The intervention may not have executed as recorded. The evaluator
@@ -529,7 +537,7 @@ More models do not solve common-cause error. More frequent observation does not
 solve a missing variable. A conservative gate does not solve an unreachable
 fallback. The system needs outcome evidence, not only record completeness.
 
-## The Strongest Simpler Baseline
+## What can a simpler predictor do? {#the-strongest-simpler-baseline}
 
 The full architecture should compete against systems a competent engineer
 would actually deploy.
@@ -587,7 +595,7 @@ planned empirical evaluation: direct observation and an ordinary forecast/outcom
 record must remain competent baselines, and interventions must not be hidden
 inside the labels used to judge prediction.
 
-## What the Current Work Establishes
+## Which forecast did the trial contradict? {#what-the-current-work-establishes}
 
 The repository currently establishes a narrow transaction discipline, not a
 successful world model.
@@ -626,31 +634,30 @@ or safety in a real task.
 
 ## From a Minimum Contract to a Reality-Grounded Model Service
 
-The minimum viable implementation can be small. Build a bounded partially
-observed task with an external environment oracle, two independently trained
-dynamics models, one reactive or model-free baseline, and one ordinary
-short-horizon predictive baseline. Freeze branch packets before action. Record
-horizon-conditional uncertainty, model disagreement, authority ceilings,
-action receipts, observed effects, and residuals. Inject stale observations,
-unsupported horizons, rare hazards, shift, and planner exploitation. Verify
-that known-invalid packets refuse correctly.
+Start with a small simulated task where the planner sees only part
+of the state. A separate evaluator can see what happened. Compare
+two independently trained models with a reactive rule and a simple
+short forecast. Give each the same information and budget.
 
-That implementation would test record correctness and expose engineering
-failures. It would not by itself justify the architecture. The next stage needs
-held-out interventions, prospective task and metric selection, matched
-resources, competence checks for every arm, an evaluator outside the
-model-actor-critic path, causal component ablations, complete attempt and cost
-denominators, and independent reproduction. Transfer to a second environment
-should test whether the governance contract survives rather than merely
-whether a checkpoint can be fine-tuned.
+Save each forecast before the choice. How far ahead does it reach?
+Where do the models disagree? Afterward compare the predicted and
+observed outcomes at each horizon. A model can be useful one step
+ahead and misleading at ten. Keep the original forecast when you
+explain the error.
 
-The mature target is a plural predictive substrate in which learned latent
-models, symbolic constraints, simulators, causal hypotheses, and instrument or
-human observations cooperate without losing their status. It can revise its
-ontology while preserving branch lineage, historical forecasts, migration
-losses, calibration records, and unresolved residuals. It chooses model family,
-resolution, horizon, and verification effort according to consequence and
-budget. When no available representation is adequate, it says so.
+Try an observation known to be stale, then a request beyond the
+tested horizon. Does the planner decline when it should? Can it find
+a sequence that looks good only because of a model error? These are
+checks on the proposed design. A claim of better decisions would
+also require competent alternatives, fresh interventions chosen in
+advance, all attempts and costs, and a comparison with the disputed
+component removed. Repeat in another setting before generalizing.
+
+In a larger system, keep each forecast tied to its model, assumptions
+and horizon. If the team changes how it represents motion, preserve
+the old forecasts and identify what the conversion lost. Choose the
+simplest model that answers the decision at hand. Some questions may
+still require a new observation.
 
 Every consequential branch would have an independent correction path. Every
 model replacement would pass shadow comparison, compatibility review,
@@ -668,7 +675,7 @@ distribution-shift benchmarks contribute important tools and challenges. None
 of those results proves the joined architecture, open-world grounding, general
 causal fidelity, or safe consequential use.
 
-## The Strongest Objection
+## What if checking the forecast slows the response? {#the-strongest-objection}
 
 The strongest objection is empirical: governance can make a bad model legible
 without making it better.
@@ -695,7 +702,7 @@ goal is not to place every thought inside a maximal packet. It is to prevent
 imagined state from receiving more influence than evidence and consequence
 justify.
 
-## Evidence That Would Change the Conclusion
+## When should we drop a model branch? {#evidence-that-would-change-the-conclusion}
 
 Strong predictive and causal baselines with simpler branch discipline and equal
 intervention value would justify collapsing the extra machinery. If a
@@ -717,9 +724,12 @@ cost, or review burden. The result would need causal ablations, independent
 outcome observation, reproduction, and transfer. Even then, support would be
 bounded to the tested tasks and environments.
 
-## What This Establishes
+## A clean build leaves the oscillation open {#what-this-establishes}
 
-Freeze forecasts before observing outcomes. Retain the branch, intervention, authority, horizon and eventual residual so a later model can learn from the miss while a reviewer can still reconstruct the decision. In the gantry trial the extra generated file was a representation error. The observed oscillation was a physical error. Each calls for a different repair.
+Save the failed forecast with the old inputs. Check whether the
+rebuild repairs the file. Keep diagnosis open until a matched,
+independent observation can separate a prediction error from a
+measurement error. The stop record cannot tell us what caused the stop.
 
 [Unit 12](unit-12-planning-as-a-control-layer.qmd) must preserve branch identity,
 observation cutoff, uncertainty, known misses, and authority ceilings while

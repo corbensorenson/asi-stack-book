@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/safety-cases-and-structured-assurance.qmd",
     "structured_atoms_reviewed": 79,
-    "prose_candidates_adjudicated": 48,
+    "prose_candidates_adjudicated": 45,
     "unowned_material_claims": 0,
-    "review_note": "Reviewed the complete chapter, all four exact source mappings, the original two assurance schemas and eight-case/five-mutation route bridge, the six-stage/30-route/35-mutation SafetyCaseRefinement package, all eight proof targets, all eight legacy SafetyCases declarations, every manifest atom, every prose candidate, test plan, source crosswalk, summary, and handoff. The sweep made the deployment-context-, hazard-, claim-, strategy-, evidence-, assumption-, defeater-, safeguard-, threshold-, readiness-, authority-, release-path-, residual-, version-, and time-specific Assurance Argument Compilation Packet the distinct owner; preserved zero chapter-core effect; and froze the natural multi-hazard, seeded-fault, countercase, semantic/evidence, causal, institutional-reproduction, and transfer campaign."
+    "review_note": "Reviewed the complete chapter, all four exact source mappings, the original two assurance schemas and eight-case/five-mutation route bridge, the six-stage/30-route/35-mutation SafetyCaseRefinement package, all eight proof targets, all eight legacy SafetyCases declarations, every manifest atom, every prose candidate, test plan, source crosswalk, summary, and handoff. The sweep made the deployment-context-, hazard-, claim-, strategy-, evidence-, assumption-, defeater-, safeguard-, threshold-, readiness-, authority-, release-path-, residual-, version-, and time-specific Assurance Argument Compilation Packet the distinct owner; preserved zero chapter-core effect; and froze the natural multi-hazard, seeded-fault, countercase, semantic/evidence, causal, institutional-reproduction, and transfer campaign. December 11, 2026. The review tests the changed interface before relying on an older evaluation. The change leaves support and evidence ownership intact. Reviewed the closing example and next decision on 2026-12-12. The M7 review distinguishes complete reporting from observed behavior."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -142,14 +142,6 @@
     }
   },
   "prose_candidate_dispositions": {
-    "safety-cases-and-structured-assurance.prose.a62b245cecc1": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
-    },
-    "safety-cases-and-structured-assurance.prose.8302f6f519bf": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
-    },
     "safety-cases-and-structured-assurance.prose.82e787029889": {
       "state": "nonmaterial_explanation",
       "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
@@ -322,22 +314,72 @@
       "state": "nonmaterial_explanation",
       "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
     },
-    "safety-cases-and-structured-assurance.prose.0c040728acde": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
-    },
-    "safety-cases-and-structured-assurance.prose.8069feab2e7d": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
-    },
     "safety-cases-and-structured-assurance.prose.710c29da170f": {
       "state": "nonmaterial_explanation",
       "rationale": "Semantically reviewed as a line-wrapped lifecycle restatement of the already atomized invalidation obligation; it creates no independent claim or support effect."
+    },
+    "safety-cases-and-structured-assurance.prose.c8943126d0b8": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Leaves observed behavior open despite a complete hypothetical report."
     }
   },
   "non_claims": [
     "No graph, case status, review, acceptance, fixture, source mapping, or finite theorem establishes hazard completeness, argument validity, evidence adequacy, reviewer independence, control effectiveness, risk, safety, readiness, release authority, deployment, support, transfer, or SOTA.",
     "No real case, hazard analysis, threat model, countercase search, safeguard verification, independent institution, acceptance, readiness, release, deployment, incident, reproduction, or transfer is represented.",
     "The argument-exit campaign is a required attempt specification, not a completed assurance result."
+  ],
+  "prose_review_lineage": [
+    {
+      "retired_candidate_id": "safety-cases-and-structured-assurance.prose.8302f6f519bf",
+      "retired_source": "chapters/safety-cases-and-structured-assurance.qmd:60",
+      "retired_sentence": "decision should proceed, narrow its scope, or wait for more work.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
+      },
+      "retirement_reason": "The review tests the changed interface before relying on an older evaluation. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "safety-cases-and-structured-assurance.prose.a62b245cecc1",
+      "retired_source": "chapters/safety-cases-and-structured-assurance.qmd:49",
+      "retired_sentence": "Complex systems can accumulate evidence far faster than they accumulate understanding.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
+      },
+      "retirement_reason": "The review tests the changed interface before relying on an older evaluation. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "safety-cases-and-structured-assurance.prose.0c040728acde",
+      "retired_sentence": "It cannot certify a benchmark, validate a proof's modeling",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
+      },
+      "retirement_reason": "The M7 review distinguishes complete reporting from observed behavior.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/safety-cases-and-structured-assurance.qmd:618",
+      "replacement_candidate_ids": [
+        "safety-cases-and-structured-assurance.prose.c8943126d0b8"
+      ]
+    },
+    {
+      "retired_candidate_id": "safety-cases-and-structured-assurance.prose.8069feab2e7d",
+      "retired_sentence": "Learning should update behavior from a",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
+      },
+      "retirement_reason": "The M7 review distinguishes complete reporting from observed behavior.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/safety-cases-and-structured-assurance.qmd:625",
+      "replacement_candidate_ids": [
+        "safety-cases-and-structured-assurance.prose.c8943126d0b8"
+      ]
+    }
   ]
 }

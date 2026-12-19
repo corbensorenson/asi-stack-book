@@ -76,6 +76,20 @@ slots, sixty available slots, forty-eight completed jobs, and forty accepted
 results. Those numbers describe different populations and stages, not five
 interchangeable versions of throughput. None measures this project.
 
+The router sees 48 completions. Which denominator would you use to
+promise the next team a turnaround time? Forty of fifty requests
+succeeded within the window, an 80% yield. Forty of 48 completed jobs
+passed, about 83%. Forty of 80 nominal slots produced accepted results,
+50%. None of those ratios supplies the distribution of waiting times.
+
+Suppose you also timed twelve completed jobs. For a nearest-rank
+95th percentile, order the times from shortest to longest. Multiply
+12 by 0.95 to get 11.4 and round the rank up to 12. You have selected
+the slowest observation. Replacing just that one time changes the
+reported tail. A timeout excluded from the twelve could make the
+service look faster still. Retain timed-out jobs separately and collect
+more matched observations before promising a deadline.
+
 The map is time-bound. Available memory, temperature, battery, network, other
 loads, electricity conditions, and device health change. A profile qualified
 at idle can become invalid under concurrent work.
@@ -160,31 +174,26 @@ Two implementations can both fit in flash while only one can parse the longest i
 
 ## Measure Use Before Modeling Impact
 
-Physical accounting separates observed use from modeled consequence.
+A lab’s server meter records 12 kWh over one hour. Your job ran
+for fifteen minutes during that hour. Can you put 3 kWh in the
+report for the job?
 
-Observed quantities can include wall time, device utilization, memory traffic,
-network bytes, node power, facility energy, temperature, cooling operation, and
-failures. Each needs a meter identity, scope, interval, sampling policy,
-calibration, missing-data rule, and uncertainty.
+Only as an estimate under assumptions. Dividing 12 by four assigns
+one quarter of the total to that interval. Imagine the server used
+half the hour’s electricity in those fifteen minutes. The same
+hourly reading now conceals 6 kWh in your interval. Even a meter
+for that interval would include other jobs and the idle load.
 
-Modeled quantities translate observations into attribution, emissions, water,
-cost, or lifecycle impact. They add assumptions about facility overhead,
-electricity mix, marginal versus average generation, cooling, shared capacity,
-hardware allocation, and supply chain.
+Write down what the meter actually covered, its time resolution and
+any gaps. Then state your rule for sharing that total among jobs.
+An extra reading from an otherwise comparable idle server can help
+if the question concerns the additional energy the job required.
 
-The two should never be collapsed. A meter reading of server power does not
-directly measure the workload's global emissions. A regional average does not
-reveal the marginal source at that hour. A facility power-usage factor does not
-describe every cooling condition.
-
-The receipt can state:
-
-> During interval I, meter M observed energy E for node set N. Facility and
-> lifecycle impacts were estimated with model V under assumptions A, exclusions
-> X, and uncertainty U.
-
-This sentence is less dramatic than "the model used E clean energy," but it can
-be audited and revised.
+Cooling and backup power may lie outside the meter. To estimate
+emissions you also need a model of the electricity supply. The
+average mix over a region and the generator that responded to extra
+demand answer different questions. The numbers above are invented
+to show how much a single reading leaves open.
 
 Missing backup or cooling energy should remain missing, not silently become
 zero. Shared infrastructure requires an explicit allocation rule. The same
@@ -205,6 +214,32 @@ PUE of 1.2 gives 120 kWh of estimated facility electricity. Do not add another
 server’s energy was measured, the facility-wide factor and workload attribution
 remain additional assumptions. Cooling water and electricity-generation water
 need distinct scopes; neither is measured by this arithmetic.
+
+### Can both reports be right? {#compare-electricity}
+
+One report projects 325 to 580 terawatt-hours (TWh) of annual
+electricity use. Another projects about 945 TWh. A colleague asks
+whether the estimates conflict. Which labels would you look up
+before dividing the two numbers?
+
+<details>
+<summary>Restore the labels</summary>
+
+The [Berkeley Lab scenarios](https://escholarship.org/content/qt32d6m0d1/qt32d6m0d1.pdf#page=53)
+cover US data centres in 2028. The [International Energy Agency base case](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)
+covers data centres worldwide in 2030. Both include workloads beyond
+AI. The first range represents different assumptions about equipment,
+operation and cooling.
+
+Neither contradiction nor a US share follows from the figures.
+To estimate a share, find a US numerator and a world denominator
+for the same year, with compatible definitions and assumptions.
+
+[Convert the range to average power](https://corbensorenson.github.io/asi-stack-book/chapters/physical-compute-infrastructure-energy-and-environmental-constraints.html#temporal-and-local-energy-and-grid-causality).
+What evidence would you still need before promising capacity for
+a particular hour?
+
+</details>
 
 ## Useful Output Is the Denominator
 
@@ -256,6 +291,35 @@ Training can sometimes shift across hours or locations. Interactive inference,
 incident response, and human review have tighter deadlines. A flexible workload
 can pause or use a qualified lower-precision route when the grid is constrained; a safety monitor may
 not be allowed to disappear.
+
+### Can you lower the peak without saving energy? {#two-half-hours}
+
+You have two jobs, each lasting half an hour. The room draws
+2 kilowatts (kW) all hour, even when idle. Each running job adds
+4 kW. The room has an 8 kW limit. Both jobs are available now.
+One must finish in half an hour, the other within the hour.
+
+Would you start them together or one after the other? Which
+schedule uses less energy over the hour? What changes if both
+jobs are due in half an hour?
+
+<details>
+<summary>Check the meter and the clock</summary>
+
+Start the urgent job now and the other halfway through the hour.
+The meter reads 6 kW in each half. Starting both now would draw
+10 kW in the first half and 2 kW in the second, breaking the limit.
+The two schedules tie on energy. Each would use 6 kilowatt-hours
+(kWh) across the full hour.
+
+If both jobs are urgent, neither schedule works. Even a perfectly
+smooth allocation of access cannot make the second deadline feasible
+while meeting the power limit.
+
+The [calculation and test](https://corbensorenson.github.io/asi-stack-book/chapters/physical-compute-infrastructure-energy-and-environmental-constraints.html#temporal-and-local-energy-and-grid-causality)
+change the cooling cost and break the tie. The numbers are invented.
+
+</details>
 
 The run contract names deadline, interruptibility, checkpoint interval,
 recovery, minimum service, and degradation. A scheduler can prefer lower-impact
@@ -619,7 +683,7 @@ worker.
 **Novel-substrate exceptionalism.** Component results bypass end-to-end
 accounting.
 
-## The Strongest Simpler Baseline
+## Can one machine do the work? {#the-strongest-simpler-baseline}
 
 The strongest baseline runs the task on one well-administered local machine or
 one mature cloud provider. It uses ordinary monitoring, access control,
@@ -638,7 +702,7 @@ real failure and workload conditions.
 If a static placement and ordinary accounting match the outcomes at lower
 burden, use them.
 
-## What the Current Work Establishes
+## Which physical costs can we defend? {#what-the-current-work-establishes}
 
 [Personal Compute Hives](https://corbensorenson.github.io/asi-stack-book/chapters/personal-compute-hives-and-federated-edge-intelligence.html)
 currently has seven public record schemas, two valid and
@@ -691,7 +755,7 @@ and preserve the uncertainty between measured use and modeled impact.
 It would not maximize distributed compute. It would choose the smallest
 physical commitment that satisfies the task and its social contract.
 
-## The Strongest Objection
+## Can one footprint estimate travel between sites? {#the-strongest-objection}
 
 Physical-impact accounting is highly context-dependent. Grid conditions,
 facility allocation, supply chains, water, and community effects often lie
@@ -707,7 +771,7 @@ The narrower claim is operational: physical capacity and topology can change
 whether a cognitive plan fits, who controls it, how it fails, and what it costs.
 Those differences deserve explicit evidence when they affect a decision.
 
-## Evidence That Would Change the Conclusion
+## Which measurements would change the deployment site? {#evidence-that-would-change-the-conclusion}
 
 This layer should narrow if matched deployment studies show that physical
 constraints and topology do not materially affect accepted useful output,
@@ -727,22 +791,15 @@ Formal proofs can establish finite accounting and authority invariants. They
 cannot establish meter accuracy, grid effects, supply-chain truth, community
 benefit, privacy, useful scheduling, or resilience in deployment.
 
-## What This Establishes
+## Promise the work the team can actually deliver {#what-this-establishes}
 
-Cognitive budgets become physical demand through memory, storage, network,
-hardware, power, cooling, reliability, and human operations. Measured use and
-modeled impact are different evidence. Useful accepted output, not tokens alone,
-is the denominator.
+The team requested fifty results and received forty acceptable ones
+in time. Find out why two jobs missed the deadline and why eight
+completed jobs failed before buying more hardware. Compare energy and
+staff time per accepted result on the same workload. A meter can tell
+you what the measured equipment consumed. A claim about the wider
+environment needs a stated model and boundary.
 
-Central clusters, local machines, personal hives, and federated workers offer
-different ownership, locality, capacity, and failure properties. Policy and
-authority must filter placement before optimization. Partitions, revocation,
-dropout, and recovery are part of the architecture.
-
-The repository contains bounded finite controls for hive admission and physical
-accounting. It does not establish a deployed hive or an environmentally
-superior infrastructure.
-
-Once the stack can distribute work and modify its own mechanisms, physical
-capacity also becomes a channel for replication and self-expansion. Unit 25
-confronts recursive improvement, replication, and containment directly.
+The toy numbers leave the preferred infrastructure open. If a faster
+machine doubles the number of proposed changes, who reviews them?
+[Unit 25](unit-25-recursive-improvement-replication-and-containment.qmd) follows the queue.

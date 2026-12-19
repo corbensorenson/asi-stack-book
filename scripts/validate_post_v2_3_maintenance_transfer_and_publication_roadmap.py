@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import argparse
 import copy
+from functools import lru_cache
 import hashlib
 import json
 import re
@@ -12,6 +14,10 @@ from collections import Counter
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from validate_p5_natural_task_admission import live_custody
+from check_p5_local_inputs import AMENDMENT, AMENDMENT_HASH, INTERFACE, effective_protocol
+
+from repository_custody import historical_files, offline_git_environment
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -185,7 +191,8 @@ def load(path: Path) -> dict:
 
 def git_output(*args: str) -> str:
     return subprocess.run(
-        ["git", *args], cwd=ROOT, check=True, capture_output=True, text=True
+        ["git", *args], cwd=ROOT, check=True, capture_output=True, text=True,
+        timeout=30, env=offline_git_environment(),
     ).stdout.strip()
 
 
@@ -243,12 +250,17 @@ def inputs() -> dict:
         "p5_stateful_result": load(P5_STATEFUL_RESULT),
         "p5_u1_result": load(P5_U1_RESULT),
         "p5_natural_trace": load(P5_NATURAL_TRACE),
-        "p5_natural_campaign": load(P5_NATURAL_CAMPAIGN),
+        "p5_natural_campaign": effective_protocol(),
         "p5_natural_qualification": load(P5_NATURAL_QUALIFICATION),
+        "p5_live_intake": live_custody(),
         "c1_exit_protocol": load(C1_EXIT_PROTOCOL),
         "c1_exit_admission": load(C1_EXIT_ADMISSION),
         "c1_exit_failure": load(C1_EXIT_FAILURE),
         "c2_exit_protocol": load(C2_EXIT_PROTOCOL),
+        "c2_terminal_digests": {
+            name: hashlib.sha256((C2_EXIT_PROTOCOL.parent / name).read_bytes()).hexdigest()
+            for name in ("proposal.json", "snapshot.json", "adjudication.json", "run.py", "result.json")
+        },
         "reader_manifest": load(READER_MANIFEST),
         "reader_release_record": load(READER_RELEASE_RECORD),
         "human_reader_cutover": load(HUMAN_READER_CUTOVER),
@@ -301,7 +313,71 @@ def inputs() -> dict:
     }
 
 
-def errors(data: dict) -> list[str]:
+def work_order_coverage(catalog: str) -> dict[str, list[str]]:
+    """Expand the existing W01–W12 table without maintaining a second assignment list."""
+    section = catalog.partition("### Coverage of the existing improvement catalog")[2]
+    rows = re.findall(r"^\| (W\d{2}) \| ([^|\n]+) \|$", section.split("\n#", 1)[0], re.MULTILINE)
+    if Counter(key for key, _ in rows) != Counter(f"W{i:02}" for i in range(1, 13)):
+        raise ValueError("expected one coverage row for each of W01 through W12")
+    assignments = {}
+    for key, text in rows:
+        ids = []
+        for interval in text.split(","):
+            match = re.fullmatch(r"([A-N])(\d{2})(?:[–-]\1(\d{2}))?", interval.strip())
+            if match is None:
+                raise ValueError(f"invalid improvement range in {key}: {interval}")
+            letter, start, end = match.groups()
+            if end and end < start:
+                raise ValueError(f"reversed improvement range in {key}: {interval}")
+            ids.extend(f"{letter}{i:02}" for i in range(int(start), int(end or start) + 1))
+        assignments[key] = ids
+    return assignments
+
+
+ORIGINAL_PHASE_3 = {"E01", "E11", "M03", *(f"H{i:02d}" for i in range(1, 11))}
+
+
+def work_order_summary(data: dict) -> str:
+    """Show outstanding decisions from the validated catalog and the single book packet."""
+    work = data["status"]["project_improvements_implementation"]
+    assignments = work_order_coverage(data["improvement_catalog"])
+    verified = set(work["verified_recommendations"])
+    selected = set(work["active_recommendations"])
+    excluded = set(work["excluded_recommendations"])
+    research = ORIGINAL_PHASE_3 - excluded
+    remaining = sorted(research - verified)
+    lines = [
+        f"Book packet {work['active_packet'] or 'none'}",
+        f"Phase 3 · {len(research & verified)} of {len(research)} locally verified. "
+        f"Open · {', '.join(remaining) or 'none'}.",
+        f"Excluded without credit · {', '.join(sorted(excluded))}. P2 remains sealed.",
+        f"Original catalog · {len(verified)} of {len(work['recommendation_ids'])} recommendations locally verified.",
+        "Outstanding recommendations by package (* selected). Package acceptance is separate.",
+    ]
+    for name, items in assignments.items():
+        pending = [item + ("*" if item in selected else "") for item in items
+                   if item not in verified and item not in excluded]
+        lines.append(f"{name}  {' '.join(pending) or '—'}")
+    lines.extend(work["remaining_validation"])
+    return "\n".join(lines)
+
+
+def frozen_hash(commit: str) -> str:
+    path = "evidence_quality/negative_inference_surface_audit.json"
+    saved = historical_files(commit, [path], root=ROOT, max_bytes=4 * 1024 * 1024)
+    return hashlib.sha256(saved[path]).hexdigest()
+
+
+def is_ancestor(commit: str, head: str) -> bool:
+    if not all(isinstance(ref, str) and re.fullmatch(r"[0-9a-f]{40}", ref) for ref in (commit, head)):
+        return False
+    return subprocess.run(
+        ["git", "merge-base", "--is-ancestor", commit, head], cwd=ROOT,
+        capture_output=True, timeout=30, env=offline_git_environment(),
+    ).returncode == 0
+
+
+def errors(data: dict, *, snapshot_digest=frozen_hash, ancestry=is_ancestor) -> list[str]:
     out: list[str] = []
     status = data["status"]
     for err in sorted(
@@ -1049,17 +1125,10 @@ def errors(data: dict) -> list[str]:
     if rehabilitation_status.get("frozen_surface_count") != 75 or rehabilitation_status.get("frozen_chapter_surface_count") != 55:
         out.append("frozen negative-inference snapshot denominator drifted")
     try:
-        frozen = subprocess.run(
-            ["git", "show", f"{frozen_commit}:evidence_quality/negative_inference_surface_audit.json"],
-            cwd=ROOT,
-            check=True,
-            capture_output=True,
-        ).stdout
-    except subprocess.CalledProcessError:
-        out.append("frozen negative-inference snapshot commit is unavailable")
-    else:
-        if hashlib.sha256(frozen).hexdigest() != frozen_digest:
+        if not isinstance(frozen_commit, str) or snapshot_digest(frozen_commit) != frozen_digest:
             out.append("frozen negative-inference snapshot digest drifted")
+    except ValueError as error:
+        out.append(f"frozen negative-inference snapshot commit is unavailable: {error}")
 
     p2 = data["p2_selection"]
     p2_status = status.get("p2_frontier_selection", {})
@@ -1217,35 +1286,54 @@ def errors(data: dict) -> list[str]:
 
     quality_program = status.get("quality_uplift_program", {})
     execution_readiness = status.get("execution_readiness", {})
-    if status.get("current_priority") != "C2-EL":
-        out.append("roadmap status does not expose the second contribution exit-ladder attempt as current priority")
-    if execution_readiness.get("state") != "c2_exit_ladder_frozen_p7_1_editorial_migration_complete_p4_1_consumer_gated_p2_resource_blocked_p7_3_separately_owned":
-        out.append("execution board does not preserve active C2, completed editorial migration, consumer-gated P4.1, P2 resource block, and separate P7.3 ownership")
-    if execution_readiness.get("headline_priority") != "C2-EL" or execution_readiness.get("headline_priority_state") != "prospective_claim_state_exit_ladder_frozen_before_proposal_admission":
-        out.append("execution board obscures the frozen prospective claim-state exit-ladder attempt")
+    if status.get("current_priority") != "H01-next-eligible-intake":
+        out.append("roadmap status does not expose development requalification as current priority")
+    if execution_readiness.get("state") != "c2_exit_ladder_terminal_p7_1_editorial_migration_complete_p4_1_consumer_gated_p2_resource_blocked_p7_3_separately_owned":
+        out.append("execution board does not preserve terminal C2, completed editorial migration, consumer-gated P4.1, P2 resource block, and separate P7.3 ownership")
+    if execution_readiness.get("headline_priority") != "H01-next-eligible-intake" or execution_readiness.get("headline_priority_state") != "development_all_five_held_24h_missing_no_recovery_comparison":
+        out.append("execution board obscures pending requalification")
     if execution_readiness.get("work_in_progress_limit") != 2 or execution_readiness.get("blocked_lane_consumes_work_in_progress") is not False:
         out.append("execution board lost its bounded WIP or blocked-lane rule")
     if execution_readiness.get("protected_outcome_inspection_allowed") is not False:
         out.append("execution board permits protected-outcome inspection")
     if execution_readiness.get("structural_admission_freeze") is not False:
         out.append("execution board contradicts the superseding no-deferral manuscript policy")
-    if execution_readiness.get("immediate_object_level_packet") != "C2-EL-claim-state-proposal-001":
-        out.append("execution board does not activate the prospective claim-state task")
-    if execution_readiness.get("immediate_empirical_packet") != "P2-R3-storage-materialization-and-replacement-qualification":
-        out.append("execution board does not preserve P2-R3 as the protected natural empirical packet")
+    if execution_readiness.get("immediate_object_level_packet") != "H01-consecutive-development-intake":
+        out.append("execution board does not select natural maintenance screening")
+    if execution_readiness.get("immediate_empirical_packet") is not None:
+        out.append("execution board schedules an empirical run outside the revised research scope")
     improvements = status.get("project_improvements_implementation", {})
     catalog_ids = re.findall(r"^### ([A-N][0-9]{2})\.", data["improvement_catalog"], re.MULTILINE)
     if improvements.get("recommendation_ids") != catalog_ids or len(set(catalog_ids)) != 114:
         out.append("improvement adoption does not preserve the exact recommendation catalog")
+    try:
+        assignments = work_order_coverage(data["improvement_catalog"])
+        if Counter(item for ids in assignments.values() for item in ids) != Counter(catalog_ids):
+            out.append("work order must cover each original recommendation exactly once")
+    except ValueError as exc:
+        out.append(str(exc))
     if "## 2026-10-02 project-improvement implementation amendment" not in data["roadmap"]:
         out.append("improvement execution lacks its canonical roadmap amendment")
     if execution_readiness.get("immediate_book_packet") != improvements.get("active_packet"):
         out.append("improvement packet is not bound to the single book WIP slot")
-    for field in ("active_recommendations", "verified_recommendations"):
+    for field in ("active_recommendations", "verified_recommendations", "excluded_recommendations"):
         if not set(improvements.get(field, [])).issubset(catalog_ids):
             out.append(f"improvement {field} names an unknown recommendation")
+    excluded = set(improvements.get("excluded_recommendations", []))
+    active = set(improvements.get("active_recommendations", []))
+    verified = set(improvements.get("verified_recommendations", []))
+    if excluded != {"H04"} or excluded & (active | verified):
+        out.append("H04 must remain excluded without activation or verification credit")
+    remaining_research = ORIGINAL_PHASE_3 - excluded - verified
+    if remaining_research and active != remaining_research:
+        out.append("current research selection differs from the remaining Phase 3 criteria")
+    if "##### Current Phase 3 plan" not in data["roadmap"]:
+        out.append("current Phase 3 scope amendment is missing")
+    overlap = active & verified
+    if overlap:
+        out.append(f"improvements both active and verified: {', '.join(sorted(overlap))}")
     if improvements.get("state") == "complete" and (
-        set(improvements.get("verified_recommendations", [])) != set(catalog_ids)
+        verified != set(catalog_ids) - excluded
         or improvements.get("remaining_validation")
         or improvements.get("active_packet") is not None
         or improvements.get("active_recommendations")
@@ -1269,8 +1357,8 @@ def errors(data: dict) -> list[str]:
         out.append("execution board structural-resume gate set drifted")
 
     yield_amendment = status.get("object_level_yield_amendment", {})
-    if yield_amendment.get("headline_packet") != "C2-EL-claim-state-proposal-001":
-        out.append("object-level yield amendment lost the prospective claim-state task")
+    if yield_amendment.get("headline_packet") != "H01-consecutive-development-intake":
+        out.append("object-level yield amendment lost the current screening packet")
     if yield_amendment.get("concurrent_book_packet") is not None:
         out.append("object-level yield amendment retains a concurrent book packet after EM4 completion")
     if yield_amendment.get("contribution_exit_ladder_count") != 3 or yield_amendment.get("promotion_quota") is not False:
@@ -1283,11 +1371,20 @@ def errors(data: dict) -> list[str]:
     if (
         yield_amendment.get("active_exit_ladder_protocol_path")
         != "experiments/c2_exit_ladder/preregistration.json"
-        or yield_amendment.get("active_exit_ladder_admission_path") is not None
-        or yield_amendment.get("active_exit_ladder_task_identity") is not None
-        or yield_amendment.get("active_exit_ladder_task_admitted") is not False
+        or yield_amendment.get("active_exit_ladder_admission_path") != "experiments/c2_exit_ladder/proposal.json"
+        or yield_amendment.get("active_exit_ladder_task_identity") != "circle-calculus-and-proof-carrying-ai-contracts.mechanism.003"
+        or yield_amendment.get("active_exit_ladder_task_admitted") is not True
+        or yield_amendment.get("c2_terminal_result") != "experiments/c2_exit_ladder/result.json"
+        or "H03" not in verified
+        or data["c2_terminal_digests"] != {
+            "proposal.json": "28029f682fb3cdd9af3cb46dc0940fd2362930eabda65b217d3ff2a85d18f1f3",
+            "snapshot.json": "006654e9ca12b3d0881ce664eef6fe93787d0776ca8d524b9b44e2f7c31281cc",
+            "adjudication.json": "ca608b45a8f7174cd7097b6141b0c1c09c0b1f2b05a5d855cd274012c74a5d68",
+            "run.py": "b2e356f44d06fcba17a094a7a3a957bf094c8dc0f0da29aef38542b87a77fbf0",
+            "result.json": "72775f0aa418ef4481d80262a9cb5f09123950bc4e1847378a2ad24df537117d",
+        }
     ):
-        out.append("active C2-EL protocol or closed proposal-admission state drifted")
+        out.append("C2-EL admission, terminal replay or work-order decision drifted")
     if (
         yield_amendment.get("completed_exit_ladder_attempt_id")
         != "c1-el-quarto-render-db-open-001"
@@ -2861,6 +2958,10 @@ def errors(data: dict) -> list[str]:
         != "schemas/governed_operations_campaign_preregistration.schema.json"
         or p5_campaign.get("frozen_date") != campaign.get("frozen_date")
         or p5_campaign.get("service_id") != campaign.get("service", {}).get("service_id")
+        or p5_campaign.get("model_amendment") != str(P5_NATURAL_CAMPAIGN.with_name(AMENDMENT).relative_to(ROOT))
+        or p5_campaign.get("model_amendment_sha256") != AMENDMENT_HASH
+        or p5_campaign.get("operation_interface") != str(P5_NATURAL_CAMPAIGN.with_name(INTERFACE).relative_to(ROOT))
+        or p5_campaign.get("development_execution_authorized") is not False
         or p5_campaign.get("model_repository")
         != campaign.get("service", {}).get("model_custody", {}).get("repository")
         or p5_campaign.get("model_snapshot_commit")
@@ -2891,7 +2992,7 @@ def errors(data: dict) -> list[str]:
         or p5_campaign.get("cost_metric_count")
         != len(campaign.get("outcomes", {}).get("costs", []))
         or p5_campaign.get("task_content_opened")
-        != campaign.get("population", {}).get("task_content_opened")
+        != data["p5_live_intake"].get("task_content_opened")
         or p5_campaign.get("protected_outcomes_opened")
         != campaign.get("heldout", {}).get("protected_outcomes_opened")
         or p5_campaign.get("institutionally_independent")
@@ -2903,7 +3004,7 @@ def errors(data: dict) -> list[str]:
     ):
         out.append("P5 prospective natural campaign and roadmap status diverged")
     if (
-        p5_campaign.get("task_content_opened") != 0
+        campaign.get("population", {}).get("task_content_opened") != 0
         or p5_campaign.get("protected_outcomes_opened") is not False
         or p5_campaign.get("institutionally_independent") is not False
         or p5_campaign.get("t4_substitution_allowed") is not False
@@ -2944,19 +3045,32 @@ def errors(data: dict) -> list[str]:
     }
     if qualification_status != expected_qualification_status:
         out.append("P5 qualification result and roadmap status diverged")
+    live = data["p5_live_intake"]
+    if (live.get("state") != "development_intake_active" or len(live.get("development_task_ids", [])) != 1
+            or len(live.get("heldout_task_ids", [])) != 2 or live.get("task_content_opened") != 1
+            or live.get("protected_outcomes_opened") is not False):
+        out.append("P5 live admission count or closed evaluation boundary drifted")
+    block = p5_campaign.get("development_block", {})
+    if (block.get("method_attempts") != 5 or block.get("holds") != 5
+            or block.get("faults_exercised") != 0 or block.get("recovery_contrast_eligible") is not False
+            or block.get("new_execution_authorized") is not False or block.get("protected_openings") != 0
+            or block.get("readings_recorded") != 20 or block.get("readings_pending") != 0
+            or block.get("valid_observations") != 15 or block.get("missing") != 5
+            or block.get("monitor_requirement_met") is not False or block.get("h01_verified") is not False):
+        out.append("P5 development attempts, exposure or observation count drifted")
     expected_admission_status = {
-        "state": "executable_canonical_task_and_outcome_custody_closed",
+        "state": "one_development_two_heldout_no_outcomes",
         "candidate_schema_path": "schemas/p5_natural_task_candidate.schema.json",
         "admission_schema_path": "schemas/p5_natural_task_admission.schema.json",
         "custody_schema_path": "schemas/p5_natural_task_intake_custody.schema.json",
         "command_path": "scripts/admit_p5_natural_task.py",
         "validator_path": "scripts/validate_p5_natural_task_admission.py",
-        "canonical_admitted_task_count": 0,
+        "canonical_admitted_task_count": 3,
         "canonical_natural_task_outcome_count": 0,
         "fixture_family_count": 5,
         "fixture_development_assignment_count": 15,
         "fixture_heldout_assignment_count": 40,
-        "rejecting_control_count": 18,
+        "rejecting_control_count": 25,
         "heldout_content_redacted": True,
         "requalification_required_before_execution": True,
         "support_state_effect": "none",
@@ -2966,7 +3080,7 @@ def errors(data: dict) -> list[str]:
         out.append("P5 natural-task admission gate and roadmap status diverged")
     if (
         p5_campaign.get("state")
-        != "implementation_and_instrument_qualified_development_content_still_closed"
+        != "development_all_five_held_24h_missing_no_recovery_comparison"
         or p5_qualification.get("result_role")
         != "authored_implementation_and_instrument_qualification_not_natural_task_evidence"
         or p5_qualification.get("trial_count") != 60
@@ -2995,13 +3109,7 @@ def errors(data: dict) -> list[str]:
     attestation = status.get("attestation", {})
     if git["branch"] != "main" or attestation.get("required_branch") != "main":
         out.append("active book work must remain on main")
-    ancestor = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", attestation.get("attested_head", ""), git["head"]],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-    )
-    if ancestor.returncode != 0:
+    if not ancestry(attestation.get("attested_head", ""), git["head"]):
         out.append("attested custody checkpoint is not an ancestor of current main")
     if attestation.get("state") != "pushed_deployed_clean_ancestral_checkpoint":
         out.append("attestation must describe an ancestral checkpoint, not self-reference current HEAD")
@@ -3062,14 +3170,33 @@ def errors(data: dict) -> list[str]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work-order", action="store_true", help="Show pending work after validation")
+    args = parser.parse_args()
     base = inputs()
-    failures = errors(base)
-    mutations: list[tuple[str, dict]] = []
+    # Reuse only immutable commit facts within this invocation. A mutation
+    # changing either revision still performs its own lookup.
+    snapshot = lru_cache(maxsize=4)(frozen_hash)
+    ancestry = lru_cache(maxsize=4)(is_ancestor)
+    failures = errors(base, snapshot_digest=snapshot, ancestry=ancestry)
+    mutation_count = 0
+
+    class EditedRecords(dict):
+        """Give each edit its own copy of any top-level record it reads by key."""
+
+        def __missing__(self, key):
+            self[key] = copy.deepcopy(base[key])
+            return self[key]
 
     def mutate(label: str, edit) -> None:
-        candidate = copy.deepcopy(base)
-        edit(candidate)
-        mutations.append((label, candidate))
+        nonlocal mutation_count
+        # The checker reads the whole input without modifying it. Only the
+        # edit needs private records, and they can be released immediately.
+        changed = EditedRecords()
+        edit(changed)
+        mutation_count += 1
+        if not errors(base | changed, snapshot_digest=snapshot, ancestry=ancestry):
+            failures.append(f"negative mutation accepted: {label}")
 
     mutate("false publication", lambda c: c["status"].__setitem__("release_effect", "published"))
     mutate("support laundering", lambda c: c["status"].__setitem__("support_state_effect", "promoted"))
@@ -3099,6 +3226,10 @@ def main() -> None:
     mutate("P2 resource premature pass", lambda c: c["p2_resource"]["qualification_state"].__setitem__("resource_gate_passed", True))
     mutate("P2 resource claim laundering", lambda c: c["p2_resource"]["campaign_ceilings"].__setitem__("resource_exhaustion_effect", "claim_failure"))
     mutate("P5 protected task opening", lambda c: c["p5_natural_campaign"]["population"].__setitem__("task_content_opened", 1))
+    mutate("P5 lost model amendment", lambda c: c["p5_natural_campaign"]["service"]["model_custody"].update(repository="old"))
+    mutate("P5 missing development brief", lambda c: c["p5_live_intake"].update(development_task_ids=[]))
+    mutate("P5 concealed first receipt", lambda c: c["p5_live_intake"].update(heldout_task_ids=[]))
+    mutate("P5 premature opening", lambda c: c["p5_live_intake"].update(protected_outcomes_opened=True))
     mutate("P5 heldout denominator shrink", lambda c: c["p5_natural_campaign"]["population"].__setitem__("heldout_task_count", 20))
     mutate("P5 strong baseline deletion", lambda c: c["p5_natural_campaign"]["arms"].pop(2))
     mutate("P5 public effect widening", lambda c: c["p5_natural_campaign"]["matching"].__setitem__("public_effects_during_trials", True))
@@ -3150,8 +3281,27 @@ def main() -> None:
     mutate("Q1 outcome tuning leakage", lambda c: c["status"]["quality_uplift_program"]["empirical_lanes"].__setitem__("q1_outcomes_may_tune_q2_or_student", True))
     mutate("P7.1a artificial T4 blocker", lambda c: c["status"]["quality_uplift_program"]["narrative_quality_gate"].__setitem__("case_independent_compression_state", "blocked_by_T4"))
     mutate("improvement catalog omission", lambda c: c["status"]["project_improvements_implementation"]["recommendation_ids"].pop())
+    mutate("missing work order package", lambda c: c.__setitem__(
+        "improvement_catalog", re.sub(r"^\| W12 \| .*", "", c["improvement_catalog"], count=1, flags=re.MULTILINE)))
+    mutate("duplicated recommendation in work order", lambda c: c.__setitem__(
+        "improvement_catalog", c["improvement_catalog"].replace("| W01 | ", "| W01 | A06, ", 1)))
+    mutate("verified improvement still active", lambda c: c["status"]["project_improvements_implementation"]["active_recommendations"].append(
+        c["status"]["project_improvements_implementation"]["verified_recommendations"][0]))
     mutate("improvement packet detachment", lambda c: c["status"]["project_improvements_implementation"].__setitem__("active_packet", "unrelated"))
     mutate("improvement premature completion", lambda c: c["status"]["project_improvements_implementation"].__setitem__("state", "complete"))
+    mutate("excluded study rescheduled", lambda c: c["status"]["project_improvements_implementation"]["active_recommendations"].append("H04"))
+    mutate("excluded study credited", lambda c: c["status"]["project_improvements_implementation"]["verified_recommendations"].append("H04"))
+    mutate("unapproved scope reduction", lambda c: c["status"]["project_improvements_implementation"]["excluded_recommendations"].append("H03"))
+    mutate("altered C2 terminal result", lambda c: c["c2_terminal_digests"].update({"result.json": "0"*64}))
+    mutate("missing C2 proposal", lambda c: c["status"]["object_level_yield_amendment"].update(active_exit_ladder_task_admitted=False))
+    def omit_research_item(c):
+        work = c["status"]["project_improvements_implementation"]
+        for field in ("active_recommendations", "verified_recommendations"):
+            work[field] = [item for item in work[field] if item != "H01"]
+
+    mutate("open research item omitted", omit_research_item)
+    mutate("P2 automatic restart", lambda c: c["status"]["execution_readiness"].__setitem__(
+        "immediate_empirical_packet", "P2-R3-storage-materialization-and-replacement-qualification"))
     mutate("execution WIP expansion", lambda c: c["status"]["execution_readiness"].__setitem__("work_in_progress_limit", 9))
     mutate("blocked work consumes WIP", lambda c: c["status"]["execution_readiness"].__setitem__("blocked_lane_consumes_work_in_progress", True))
     mutate("protected outcome inspection", lambda c: c["status"]["execution_readiness"].__setitem__("protected_outcome_inspection_allowed", True))
@@ -3247,21 +3397,22 @@ def main() -> None:
     mutate("human-reader word-budget inflation", lambda c: c.__setitem__("human_reader_26_unit_outline", c["human_reader_26_unit_outline"].replace("**Target length.** 6,000-7,500 words.", "**Target length.** 6,000-70,000 words.", 1)))
     mutate("reader format history laundering", lambda c: c["status"]["activation_truth"].__setitem__("current_published_reader_formats", ["html"]))
 
-    for label, candidate in mutations:
-        if not errors(candidate):
-            failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit(
             "Evidence-competence roadmap validation failed:\n - " + "\n - ".join(failures)
         )
+    if args.work_order:
+        print(f"Roadmap validation passed. {mutation_count} mutations rejected.")
+        print(work_order_summary(base))
+        return
     print(
-        "Evidence-competence roadmap passed: P0 clean pushed/build/deploy ancestral custody checkpoint attested, P1/M1 complete, P2/M2 protected but resource-blocked, P5-U1 terminal at retrospective scope, C1-EL terminal inconclusive without replacement, active C2-EL, EM4/P7/M7 complete, and P4.1/M4 consumer-gated; 115 accepted transitions, "
+        "Evidence-competence roadmap passed: P0 clean pushed/build/deploy ancestral custody checkpoint attested, P1/M1 complete, P2/M2 protected but resource-blocked, P5-U1 terminal at retrospective scope, C1-EL terminal inconclusive without replacement, C2-EL terminal at one local proposal, H01 five holds with five missing final observations, EM4/P7/M7 complete, and P4.1/M4 consumer-gated; 115 accepted transitions, "
         "25 direct and 90 indirect identities resolved with zero unmapped; N0-N5 competence contract active and historical rehabilitation complete; "
         "90 accepted historical negatives classified as 1 N0, 15 N1, 74 N2, and 0 N3-N5; "
         "the frozen 75-surface rehabilitation snapshot including the then-live 55 chapters reconciled with zero overbroad negative language; "
         "P2 selected prospectively from five candidates; natural development preflight covers 1,117 post-snapshot tasks, 12 repositories, seven languages, and 12 image manifests; the fixed gold denominator is fully dispositioned as eight qualified and four N0 replacements across 62 verified arm logs and eight attempts; the corrected infrastructure/content boundary reinstates rank five as setup-retry-pending and keeps rank six closed; the historical 2026-07-22 capacity entry condition was met, while the latest exact 2026-08-13 receipt confirms both a below-floor host and unreachable Docker daemon without opening protected content; the complete 30-candidate sequential materialization remains unpassed; Q1 D1 and Theseus Q2 D2 remain disjoint and sealed; remeasurement, qualification, construct, and heldout gates remain closed; "
         "all six historical semantic proof clusters remain terminally adequate at bounded local scope, while P4.1 opens only for a named object-level consumer; the 2026-08-10 amendment activates a minimal useful governed vertical slice, three contribution exit ladders without promotion quotas, governance-rent tests, scope compression, a fifteen-minute utility route, and three task recipes without an external-human prepublication gate; the historical 66-chapter Round 18 freeze remains recorded, while the superseding no-deferral, taxonomy, and full-coverage transactions admit eighteen distinct manuscript owners into the then-current 84-chapter book at argument support, leave zero live candidate queue, add semantic review and current proof-triage custody, and remove structural deferral for manuscript ideas; the historical 84-entry role partition is exact at 11 thesis, 54 load-bearing reference, 7 implementation, and 12 speculative chapters; the C0-C8 convergence amendment preserves three defended contributions, and the 2026-08-03 amendment activates generated chapter status, claim-kind maturity, a 22-unit independent human narrative, composition invariants, a distributed fault matrix, concentrated natural evidence, and closest-prior-art synthesis without an external-human prepublication gate; P7.3 remains a separately owned derivative packet with five pilots, a current-manifest ManimCE target, YouTube binary hosting, Git/Pages binary exclusion, exact captions/transcripts/receipts, and zero fabricated completion; optimizer manuscript depth is terminal while its empirical campaign remains a nonblocking evidence residual; current proof and main-attestation baselines exact; no support/release effect; "
-        f"{len(mutations)}/{len(mutations)} mutations rejected."
+        f"{mutation_count}/{mutation_count} mutations rejected."
     )
 
 

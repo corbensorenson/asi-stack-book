@@ -291,7 +291,10 @@ COMPOSITION_SURFACES = {
         [
             "### Dynamic context state beneath the ABI",
             "(virtual-context-abi.qmd)",
-            "does not turn a packet certificate into transaction evidence",
+            "A packet certificate leaves serializability, durability, deletion closure, complete taint tracking and recovery\n"
+            "open.",
+            "A commit leaves the fidelity of the representation, source adequacy,\n"
+            "disclosure rights, model use, truth and usefulness open.",
         ],
     ),
     "ai-work-surfaces-agent-harnesses-and-organizational-absorption": (
@@ -307,7 +310,10 @@ COMPOSITION_SURFACES = {
         [
             "### Accountable organizations beneath evolving work surfaces",
             "(ai-work-surfaces-agent-harnesses-and-organizational-absorption.qmd)",
-            "does not let adoption, autonomy, or task coverage stand in",
+            "A team can adopt the tool across every office while nobody has authority\n"
+            "to reverse a disputed decision.",
+            "A charter alone leaves harness capability, observability, rollback, productivity,\n"
+            "adoption and safe integration untested.",
         ],
     ),
     "inter-stack-protocols-identity-and-economic-exchange": (
@@ -323,7 +329,11 @@ COMPOSITION_SURFACES = {
         [
             "### Population dynamics above valid inter-stack protocols",
             "(inter-stack-protocols-identity-and-economic-exchange.qmd)",
-            "does not turn protocol conformance into a claim about the",
+            "Message checks\n"
+            "leave collective intelligence, collusion, stability, welfare, fair allocation\n"
+            "and human agency open.",
+            "A population study cannot certify identity, authority,\n"
+            "meaning, settlement, dispute closure or permission to intervene.",
         ],
     ),
     "recursive-self-improvement-boundaries": (
@@ -363,7 +373,8 @@ COMPOSITION_SURFACES = {
         [
             "### Phase-unlock governance inside the implementation reference",
             "(prototype-roadmap.qmd)",
-            "The proposed semantic merge was therefore rejected by its own losslessness\ntest.",
+            "Repeatable run with an unmet dependency | Demonstrate in isolation",
+            "Integrate within that contract | Release needs a separate decision",
             "not establish safe dependency order",
         ],
     ),
@@ -388,6 +399,7 @@ def validate(
     status: dict,
     preview: dict,
     surface_texts: Optional[dict[str, str]] = None,
+    *, source: bytes | None = None,
 ) -> list[str]:
     errors: list[str] = []
     rows = chapters(structure)
@@ -462,7 +474,9 @@ def validate(
         errors.append("Human Reader outline does not cover all canonical owners")
     if sum(len(unit["owner_ids"]) for unit in outline) != len(ids):
         errors.append("Human Reader outline duplicates an owner route")
-    if preview != build_preview(structure):
+    if source is not None and json.loads(source) != structure:
+        errors.append("proposed metadata differs from the staged chapter structure")
+    if preview != build_preview(structure, source=source):
         errors.append("editorial migration preview is not its canonical derivation")
     if editorial.get("em0_count_reconciliation_complete") is not True:
         errors.append("EM0 count reconciliation is not complete")
@@ -567,8 +581,9 @@ def main() -> None:
         raise SystemExit("editorial migration inputs must contain objects")
     errors = validate(structure, status, preview)
 
+    if errors:
+        raise SystemExit("Invalid editorial baseline. Controls skipped.\n - " + "\n - ".join(errors))
     mutations = []
-    first = chapters(structure)[0]
     altered = copy.deepcopy(structure)
     chapters(altered)[0]["publication"]["support_state_effect"] = "promoted"
     mutations.append(("support promotion", altered))
@@ -579,7 +594,9 @@ def main() -> None:
     altered = copy.deepcopy(structure)
     chapters(altered)[nested_index]["publication"]["parent_id"] = None
     mutations.append(("parent erasure", altered))
+    controls = []
     for label, altered in mutations:
+        controls.append(label)
         if not validate(altered, status, build_preview(altered)):
             errors.append(f"negative control accepted: {label}")
     surfaces = {
@@ -590,18 +607,21 @@ def main() -> None:
     altered_surfaces["resource-economics-and-token-budgets"] = altered_surfaces[
         "resource-economics-and-token-budgets"
     ].replace("inherits another's claim support", "shares claim support")
+    controls.append("method-detail composition-boundary erasure")
     if not validate(structure, status, preview, altered_surfaces):
         errors.append("negative control accepted: composition-boundary erasure")
     altered_surfaces = dict(surfaces)
     altered_surfaces["model-weight-custody-and-hardware-roots-of-trust"] = altered_surfaces[
         "model-weight-custody-and-hardware-roots-of-trust"
     ].replace("without inheriting another's claim support", "while sharing claim support")
+    controls.append("security-custody composition-boundary erasure")
     if not validate(structure, status, preview, altered_surfaces):
         errors.append("negative control accepted: security-custody composition-boundary erasure")
     altered_surfaces = dict(surfaces)
     altered_surfaces["adversarial-evaluation-sandbagging-and-training-time-deception"] = altered_surfaces[
         "adversarial-evaluation-sandbagging-and-training-time-deception"
     ].replace("does not\ninherit a white-box mechanism", "inherits the white-box mechanism")
+    controls.append("white-box composition-boundary erasure")
     if not validate(structure, status, preview, altered_surfaces):
         errors.append("negative control accepted: white-box composition-boundary erasure")
     human_boundary_mutations = [
@@ -633,9 +653,46 @@ def main() -> None:
     for chapter_id, good, bad, label in human_boundary_mutations:
         altered_surfaces = dict(surfaces)
         altered_surfaces[chapter_id] = altered_surfaces[chapter_id].replace(good, bad)
+        controls.append(label)
         if not validate(structure, status, preview, altered_surfaces):
             errors.append(f"negative control accepted: {label}")
     composition_boundary_mutations = [
+        (
+            "context-transactions-snapshots-mounts-and-taint",
+            COMPOSITION_SURFACES["context-transactions-snapshots-mounts-and-taint"][1][2],
+            "A packet certificate guarantees serializability.",
+            "context-transactions-snapshots-mounts-and-taint parent to child",
+        ),
+        (
+            "context-transactions-snapshots-mounts-and-taint",
+            COMPOSITION_SURFACES["context-transactions-snapshots-mounts-and-taint"][1][3],
+            "A commit proves usefulness.",
+            "context-transactions-snapshots-mounts-and-taint child to parent",
+        ),
+        (
+            "human-ai-organizations-delegation-and-accountability",
+            COMPOSITION_SURFACES["human-ai-organizations-delegation-and-accountability"][1][2],
+            "Adoption guarantees a remedy.",
+            "human-ai-organizations-delegation-and-accountability parent to child",
+        ),
+        (
+            "human-ai-organizations-delegation-and-accountability",
+            COMPOSITION_SURFACES["human-ai-organizations-delegation-and-accountability"][1][3],
+            "A charter establishes safe integration.",
+            "human-ai-organizations-delegation-and-accountability child to parent",
+        ),
+        (
+            "multi-agent-dynamics-collective-intelligence-and-systemic-risk",
+            COMPOSITION_SURFACES["multi-agent-dynamics-collective-intelligence-and-systemic-risk"][1][2],
+            "Message checks certify stability.",
+            "multi-agent-dynamics-collective-intelligence-and-systemic-risk parent to child",
+        ),
+        (
+            "multi-agent-dynamics-collective-intelligence-and-systemic-risk",
+            COMPOSITION_SURFACES["multi-agent-dynamics-collective-intelligence-and-systemic-risk"][1][3],
+            "A population study certifies authority.",
+            "multi-agent-dynamics-collective-intelligence-and-systemic-risk child to parent",
+        ),
         (
             "virtual-context-abi",
             "The placement preserves a necessary asymmetry.",
@@ -658,6 +715,7 @@ def main() -> None:
     for chapter_id, good, bad, label in composition_boundary_mutations:
         altered_surfaces = dict(surfaces)
         altered_surfaces[chapter_id] = altered_surfaces[chapter_id].replace(good, bad)
+        controls.append(label)
         if not validate(structure, status, preview, altered_surfaces):
             errors.append(f"negative control accepted: {label}")
     final_boundary_mutations = [
@@ -683,16 +741,31 @@ def main() -> None:
     for chapter_id, good, bad, label in final_boundary_mutations:
         altered_surfaces = dict(surfaces)
         altered_surfaces[chapter_id] = altered_surfaces[chapter_id].replace(good, bad)
+        controls.append(label)
         if not validate(structure, status, preview, altered_surfaces):
             errors.append(f"negative control accepted: {label}")
 
+    contract, = [row for row in load(ROOT / "validation/unit_contract_overrides.json")["contracts"]
+                 if row["script"] == "validate_editorial_migration.py" and not row["args"]]
+    if controls != contract["negative_control_cases"]:
+        errors.append("editorial controls differ from the reviewed contract")
+    for assertion in (f"{len(chapters(structure))} canonical technical owners",
+                      f"{EXPECTED_ROLE_COUNTS['primary_architecture_owner']} primary architecture owners",
+                      f"{len(controls)} semantic mutations reject"):
+        if assertion not in contract["output_assertions"]:
+            errors.append(f"missing editorial contract assertion {assertion!r}")
     if errors:
         raise SystemExit("Editorial migration validation failed:\n - " + "\n - ".join(errors))
+    roles = preview["role_counts"]
+    reader = preview["human_reader"]
     print(
-        "Editorial migration validation passed: 87 owners, 54+2 main-book owners, "
-        "16 publication nests, 2 method-detail nests, 0 semantic candidates, "
-        "7 profiles, 5 dossier owners, 1 back-matter owner, 26 Human Reader routes, "
-        "and 16 rejecting controls."
+        f"Editorial migration validation passed: {preview['reference_owner_count']} owners, "
+        f"{preview['main_book_owner_count']} main-book owners, "
+        f"{roles['publication_nest']} publication nests, {roles['method_detail_nest']} method-detail nests, "
+        f"{roles['deployment_profile_owner']} profiles, {roles['research_dossier_owner']} dossier owners, "
+        f"{roles['generated_back_matter_owner']} back-matter owner, "
+        f"{reader['owner_route_count']} owner routes across {reader['unit_count']} Human Reader units, "
+        f"and {len(controls)} rejecting controls."
     )
 
 

@@ -13,11 +13,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from review_capture import capture, format_review
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "curated_format_probe_manifest.json"
 STRUCTURE = ROOT / "book_structure.json"
 REPORT = ROOT / "build" / "curated_reader_edition" / "curated_reader_pdf_reading_flow_report.json"
+PDF_SOURCE = "build/curated_reader_edition/format_artifacts/pdf/_reader_site/The-ASI-Stack.pdf"
 COMMAND = "python3 scripts/validate_curated_reader_pdf_reading_flow.py --write-manifest"
 REQUIRED_MARKERS = (
     "The ASI Stack",
@@ -66,10 +69,7 @@ def load_json(path: Path) -> Any:
 
 
 def run(command: list[str]) -> subprocess.CompletedProcess[str]:
-    completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if completed.returncode:
-        fail([f"command failed ({completed.returncode}): {' '.join(command)}\n{completed.stderr[-2000:]}"])
-    return completed
+    return capture(ROOT, command, timeout=30)
 
 
 def parse_pdfinfo(pdf_path: Path) -> dict[str, str]:
@@ -175,6 +175,8 @@ def observe() -> dict[str, Any]:
     source_artifact = pdf_audit.get("source_artifact")
     if not isinstance(source_artifact, str) or not source_artifact:
         fail(["pdf_layout_audit.source_artifact must be present before PDF reading-flow review."])
+    if source_artifact != PDF_SOURCE:
+        fail(["Unexpected historical Reader PDF path."])
     pdf_path = ROOT / source_artifact
     if not pdf_path.exists():
         fail([f"Missing PDF artifact: {source_artifact}"])
@@ -249,7 +251,7 @@ def validate_observed(observed: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     expected_exact = {
         "status": "passed_pdf_extracted_text_reading_flow_review",
-        "source_artifact": "build/curated_reader_edition/format_artifacts/pdf/_reader_site/The-ASI-Stack.pdf",
+        "source_artifact": PDF_SOURCE,
         "pdfinfo_pages": 513,
         "pdfinfo_title": "The ASI Stack",
         "pdfinfo_author": "Corben Sorenson",
@@ -302,43 +304,20 @@ def validate_observed(observed: dict[str, Any]) -> list[str]:
     return errors
 
 
+def check_flow(write: bool) -> dict:
+    return format_review(
+        ROOT, MANIFEST, ROOT / PDF_SOURCE, "pdf_reading_flow_review", write=write,
+        observe=observe, validate=validate_observed, report=REPORT, command=COMMAND,
+        report_type="curated_reader_pdf_extracted_text_reading_flow_review", needs_chapters=True,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-manifest", action="store_true", help="write observed review into the curated format probe manifest")
     args = parser.parse_args()
 
-    manifest = load_json(MANIFEST)
-    observed = observe()
-    report = {
-        "schema_version": "0.1",
-        "review_type": "curated_reader_pdf_extracted_text_reading_flow_review",
-        "manifest": observed,
-    }
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-
-    errors = validate_observed(observed)
-    if errors:
-        fail(errors)
-
-    if args.write_manifest:
-        commands = manifest.setdefault("source_commands", [])
-        if COMMAND not in commands:
-            commands.append(COMMAND)
-        refs = manifest.setdefault("local_report_refs", [])
-        if rel(REPORT) not in refs:
-            refs.append(rel(REPORT))
-        manifest["pdf_reading_flow_review"] = observed
-        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    else:
-        recorded = manifest.get("pdf_reading_flow_review")
-        if recorded != observed:
-            fail(
-                [
-                    "curated_format_probe_manifest.json pdf_reading_flow_review is stale; "
-                    "run `python3 scripts/validate_curated_reader_pdf_reading_flow.py --write-manifest`."
-                ]
-            )
+    observed = check_flow(args.write_manifest)
 
     print(
         "Curated reader PDF reading-flow review passed: "
@@ -349,4 +328,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        raise SystemExit(str(error)) from error

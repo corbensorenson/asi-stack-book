@@ -4,7 +4,7 @@ chapter_id: "artifact-steward-agents-and-living-project-governance"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.4 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "viea"
   - "talos"
@@ -38,6 +38,10 @@ open_evidence_gaps:
   - "No independent maintainer, contributor, treasurer, security evaluator, governance institution, project, or transfer environment has reproduced the record-level results or shown that stewardship improves continuity without ownership, evidence, funding, release, or governance capture."
 ---
 
+**What has the maintainer actually approved?** A repository assistant prepares a work assignment, a release review and a review of whether to wind the project down. Which of those records lets it publish a release?
+
+None of them. The [three examples](#worked-steward-trace-three-preparations-and-no-inherited-authority) describe separate routes. Preparing an assignment starts no worker, preparing a review publishes nothing, and opening the final review puts ordinary work on hold.
+
 ## Chapter status
 
 | Field | Value |
@@ -62,17 +66,11 @@ Policy updates keep learning inside gates. The same rule applies to projects the
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A repository bot that acts whenever CI is green is the simpler baseline, but it cannot preserve charter authority, tainted-event review, contribution separation, treasury policy, release evidence, rollback, or sunset obligations.
+**Concrete lens.** Imagine a maintainer who agreed to review a change before another contributor replaced one of its files.
 
-Policy learning changes behavior, but durable projects need continuity across revisions. Artifact stewardship asks how long-lived projects can be cared for without giving an AI steward ownership over the artifact, money, maintainers, or community. The steward is a bounded service layer, not a sovereign.
+Match the decision to the exact version of the file that the maintainer saw. A routine review queue may already distinguish a request for review from acceptance and show the exact files covered. If another file changed, ask whether the decision still applies to the new version.
 
-Continuity is the reason this matters. Real projects need issue triage, release memory, funding constraints, contributor records, and sunset criteria. A steward can help only if its powers are leased, audited, appealable, and tied to explicit work contracts.
-
-The promise is project memory that stays calmer under pressure. The steward should make responsibilities, evidence, money, and closure easier to inspect, while leaving ownership and final authority outside the AI service.
-
-A steward earns trust by making human governance easier to exercise, not by replacing it. The project should become more legible to its maintainers after the steward acts, with more accountable memory than before.
-
-The steward should leave a project easier to govern after every intervention. Its success is measured by governance residue, not helpful motion alone.
+Try a second question from the exercise. A task requests fifty dollars from a project that allows no autonomous spending. A complete description of the work can help a person decide whether to pay. It does not give the assistant permission to spend the money.
 :::
 
 ## Problem
@@ -85,9 +83,25 @@ An Artifact Steward Agent is the project-level answer to that lifecycle problem.
 
 ## Why existing approaches are insufficient
 
-Issue trackers remember tasks but not mission, evidence state, or authority. CI systems run tests but do not decide whether the tests are adequate for a release claim. Bots can label, summarize, or merge, but they often operate as narrow automations without a durable theory of project purpose. Funding pages can hold money but do not determine which work is evidentially important. Governance systems can vote but may not understand the artifact, the claim ledger, or the consequences of a change. Project-management tools can sequence tasks but rarely preserve source-to-claim discipline, proof obligations, release evidence, compute contracts, and death criteria in one place.
+Give the existing team a fair comparison. Put the mission and stopping
+rule in the project charter. Link each issue to a claim, its supporting
+test and the maintainer who may accept the change. Attach the test
+result to the exact revision. A tracker, a review queue and continuous
+integration can support that arrangement.
 
-This governance layer matters because the living book itself is an artifact that should be stewarded. So are source notes, schemas, proof modules, benchmark suites, public repositories, release editions, and future AI systems built from this architecture.
+Now replace a file after review. Ask the next maintainer to find the
+last reviewed revision, identify the conclusions that depended on it and
+hold the release until the new version is checked. The
+[handoff rule](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+also applies to funding. A vote to test a proposal can leave spending
+authority with the treasurer.
+
+Try the same handoff after the original maintainer leaves. Compare missed
+dependencies, unnecessary reviews, time spent by contributors and who
+inherits unfinished work if funding ends. If the existing workflow makes
+the same decisions at lower cost, keep it. This book supplies a candidate
+project for that comparison. The example supplies no measured advantage
+for an automated steward.
 
 ## Core Claim
 
@@ -107,7 +121,7 @@ The claim is a design claim. The current support state is `argument`. It does no
 
 ### Claim-source mapping status
 
-The core claim remains at `argument`. Appendix C now carries passage-reviewed mappings for all twenty-three assigned sources: internal architecture sources, one authenticated connector source, tracked local-project sources, official external documentation, and two arXiv abstracts. VIEA, Talos, PlanForge, VCM, Spinoza, Benchmaxxing, RMI, Cognitive Loop Closure, TokenMana, Coherence Exchange, Project Theseus, Hive Operator OS, SCF, and Field of God governance each support pieces of the design. External mappings ground event-driven repository automation, self-hosted CI, decentralized compute, on-chain governance machinery, fiscal-hosted transparent project finance, GitHub-native sponsorship, agentic workflow-injection risk, and DAO delegation concentration risk. The repository includes record-shape schemas, valid fixtures, narrow Lean predicates, and a deterministic public-safe Artifact steward lifecycle probe for fixture-composed route records, but no steward bot, treasury policy engine, event-taint workflow, contributor-ledger service, governance runner, release gate, project federation harness, sunset protocol, behavioral test, or legal/funding/capture-resistance review exists in this repository. The local browser note supplied author intent and terminology; it is not a source-derived evidence artifact.
+The core claim remains at `argument`. The earlier review mapped twenty-three sources, including internal architecture sources, one authenticated connector source, tracked local-project sources, official external documentation, and two arXiv abstracts. VIEA, Talos, PlanForge, VCM, Spinoza, Benchmaxxing, RMI, Cognitive Loop Closure, TokenMana, Coherence Exchange, Project Theseus, Hive Operator OS, SCF, and Field of God governance each support pieces of the design. External mappings ground event-driven repository automation, self-hosted CI, decentralized compute, on-chain governance machinery, fiscal-hosted transparent project finance, GitHub-native sponsorship, agentic workflow-injection risk, and DAO delegation concentration risk. The repository includes record-shape schemas, valid fixtures, narrow Lean predicates, and a deterministic public-safe Artifact steward lifecycle probe for fixture-composed route records, but no steward bot, treasury policy engine, event-taint workflow, contributor-ledger service, governance runner, release gate, project federation harness, sunset protocol, behavioral test, or legal/funding/capture-resistance review exists in this repository. The local browser note supplied author intent and terminology; it is not a source-derived evidence artifact.
 
 ### Publication placement and preserved technical ownership
 
@@ -178,7 +192,10 @@ The `Steward Action Decision` records what the steward did or proposed: triage a
 The `Sunset Review Record` prevents project continuity from becoming project immortality. It records value signal, active users, active maintainers, open risks, funds, dependencies, archival plan, fork or transfer path, and appeal path. If sunset criteria are met, the steward should open a sunset review before generating ordinary work.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative stewardship decision. A contributor can earn credit for a useful test even when the change it accompanies is deferred. Preserve both decisions."
 flowchart TD
+  accTitle: Who decides what becomes part of a maintained project
+  accDescr: A charter and project history guide intake and priorities. Assign a bounded piece of work and review the resulting artifact. Evidence and the approvals required by the charter meet at a decision. Record contributions separately from proposals to release, reverse, defer or retire the work.
   charter["Artifact Steward Charter\nmission, authority, budget, governance, sunset"] -- "bounds intake" --> intake["Intake\nissues, papers, PRs, failures, user goals"]
   vcm["Project memory\nsource refs, decisions, taint, open questions"] -- "adds history" --> intake
   intake -- "prioritize" --> plan["PlanForge roadmap and dependency plan"]
@@ -282,6 +299,14 @@ owner, acceptance tests, expiry, and rollback. If role classification is
 uncertain, the analyzer abstains instead of laundering uncertainty into a
 growth stop. Patch generation may remain stochastic; admission back to
 `GREEN` is deterministic under a frozen policy and independent-enough checks.
+
+Try the [technical debt proposal](../appendices/G_corben_source_corpus.qmd#reading-attd) on a file that began as
+generated code and now contains hand edits. Ask the owner to identify
+which changes would survive regeneration. If the answer is unknown,
+leave the classification open. If the authored region exceeds its
+limit, give the owner one review cycle to separate the edits and
+check the behavior after regenerating the file. Record who will
+reconsider the case at expiry.
 
 This mechanism is also a claim about evaluation design. A serious test needs
 long-horizon repositories and at least four matched arms: ungated changes, a
@@ -593,11 +618,11 @@ into empirical governance proof.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Artifact Steward Agents and Living Project Governance's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `attd` | Passage-reviewed comparator: Assembly-Theoretic Technical Debt: A Deterministic Outer Loop for Self-Improving Codebases. Full authenticated connector text section-audited. Adds historical, vector-valued structural-debt governance: artifact-class separation, intrinsic assembly burden, reuse failure, role entropy, lineage, rolling residue, debt pressure, verified simplification credit, local caps, growth guards, deterministic GREEN/YELLOW/RED admission, bounded maintenance packets, abstention, and four-arm long-horizon evaluation. | Assembly theory is design inspiration; no universal debt law, analyzer, threshold calibration, causal ablation, long-horizon maintenance result, or safe self-modification claim. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `attd` | **Project note only** · Assembly-Theoretic Technical Debt: A Deterministic Outer Loop for Self-Improving Codebases. Uncertain file roles call for review before a maintenance decision. | The note reports no calibration of limits or long-term test of defect prevention. |
 
 <!-- manifest-source-reconciliation:end -->
 ## External literature and tooling queue
@@ -606,9 +631,18 @@ Initial source records and conservative source notes now exist for repository ev
 
 ## Summary
 
-Artifact Steward Agents extend the living-book discipline from individual chapters to durable projects. They preserve mission, memory, work, evidence, resources, contributors, governance, and sunset criteria without granting the AI ownership. The central rule is that stewardship must make the artifact more inspectable and governable over time. If the steward becomes the only maintainer, the only memory, or the only authority path, it has violated the architecture it was meant to protect.
+Three requests reach three different decisions in the [local project exercise](#worked-steward-trace-three-preparations-and-no-inherited-authority).
+A complete work request can be prepared for dispatch.
+A complete release record can go to a reviewer.
+A project that meets its closing conditions needs a decision about winding down before ordinary work continues.
+No worker has been sent out and no release has been published.
 
-The argument then zooms back out to the integrated architecture. Stewardship is one governance surface inside the larger trace from intent to plan, context, claim, job, artifact, evidence, release, and bounded improvement. The mature steward is not a boss, owner, or oracle. It is an institutional memory and coordination layer with bounded permissions, transparent work queues, funding and governance limits, review duties, and explicit sunset criteria. It should make human contributors more able to inspect, fork, exit, audit, and improve the project. If it concentrates authority or hides project memory inside an agent's private state, it has become a governance failure rather than a governance tool.
+Change one detail.
+A contributor now asks to spend fifty dollars from a budget that permits no independent spending.
+Pass the request to the person who can approve it, even if the contributor prepared the work and supplied all the evidence.
+The exercise tests where the requests go.
+Whether the project has a reviewer with enough time to respond is a further question.
+A backlog can grow even when every request reaches the right queue.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -645,4 +679,7 @@ Across 78 atoms, the terminal ledger records 78 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Stewardship governs durable projects, but the book still needs one reference trace that composes every layer without losing authority, context, artifacts, evidence, residuals, and improvement gates. Integrated Reference Architecture supplies that trace. It turns the stack from a sequence of mechanisms into one inspectable path from human intent to bounded change, including the records that must exist before any claim hardens.
+Eight proposals arrive and four reviewers each have room for one case.
+Which four proposals should wait?
+Now take away the only reviewer qualified for one of the selected cases.
+In [Integrated Reference Architecture](integrated-reference-architecture.qmd), follow the request far enough to see whose work stops and who absorbs the delay.

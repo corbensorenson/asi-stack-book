@@ -1,0 +1,249 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Precision and quantization {.unnumbered}
+
+Two destinations remain. The logit for the right ticket `@3` is
+0.52. The other ticket scores 0.50. To fit more passengers, an engineer
+stores the weights of the first scoring path in three bits. The second
+score comes from an unchanged rule. **How little error would it take
+to send someone to the wrong stop?**
+
+In this invented case the first score is the product of an activation
+of 1 and a weight of 0.52. Its group of four weights is
+$[0.52,\ 0.48,\ 0.13,\ -1.39]$. A shared scale means that even
+the last weight, which this request never uses, can affect the ticket.
+
+## Build a number line {#quantization-grid}
+
+Use a symmetric integer grid with codes from $-Q$ through $+Q$, where
+$Q=2^{b-1}-1$ for $b$ bits. We leave one bit pattern unused. Pick a
+positive representable radius $R$ and set the distance between grid
+points to $s=R/Q$. For each weight $w$, round $w/s$ to the nearest
+integer with ties away from zero and clip the result to the allowed
+codes. Multiply the stored code by $s$ to reconstruct the weight.
+
+For three bits and $R=1.4$, the spacing is $1.4/3$, about 0.4667.
+
+| Weight | Stored code | Reconstruction | Reconstruction minus original |
+|---:|---:|---:|---:|
+| 0.52 | 1 | 0.4667 | −0.0533 |
+| 0.48 | 1 | 0.4667 | −0.0133 |
+| 0.13 | 0 | 0 | −0.1300 |
+| −1.39 | −3 | −1.4000 | −0.0100 |
+
+The first logit falls below 0.50. Even a numerically small change can
+flip a decision. A downstream error depends on which activation multiplies
+each changed weight and how much margin separates the choices.
+
+```{mermaid}
+flowchart TD
+  accTitle: A weight group can change the winning ticket
+  accDescr: One radius sets the spacing for four weights. Rounding the first to code one gives 0.4667 after reconstruction. The unchanged rival at 0.50 now wins. Measure both the distortion and the actual destination.
+  A[Four weights share one scale] --> B[Round and clip each code]
+  B --> C[Reconstruct first weight · 0.4667]
+  C --> D[Multiply by activation · 1]
+  D --> E{Above 0.50?}
+  E -->|No| F[Issue wrong ticket]
+  E -->|Yes| G[Issue correct ticket]
+```
+
+**Predict.** Keeping three bits, lower $R$ to 0.78. Does a smaller
+average error necessarily go with a better ticket?
+
+<details>
+<summary>Look at the outlier and the decision separately</summary>
+
+The spacing is 0.26. The first weight becomes exactly 0.52 again.
+The last becomes −0.78, an absolute error of 0.61. The third weight
+lies halfway between 0 and 0.26. Either tie choice has absolute error
+0.13. Mean absolute error rises from about 0.052 to **0.195**, yet
+the passenger gets the right ticket. A different journey may rely
+on the last weight. Score both types of journey before choosing a scale.
+
+</details>
+
+```{=html}
+<section class="infer-demo" data-inference-lab="quant" aria-label="Weight rounding experiment" hidden></section>
+```
+
+{{< include _lab.md >}}
+
+### When zero needs its own code
+
+An asymmetric grid can spend more codes on one side of zero. For
+stored integer code $q$ and integer zero point $z$ use
+$\hat w=s(q-z)$. For unsigned codes 0 to 15, $s=0.1$ and $z=3$,
+the endpoints represent −0.3 and 1.2. A padded activation representing
+zero needs code **3**. Filling a buffer with code zero would inject
+−0.3 instead. Test a row of padding before measuring model quality.
+
+**Why does range matter even with floating point?** FP32 allocates
+eight exponent and 23 explicit fraction bits. BF16 keeps eight exponent
+bits and seven fraction bits. FP16 uses five and ten respectively.
+Each also has a sign bit. For normal numbers near one, spacing just
+above one is $2^{-7}$ in BF16 and $2^{-10}$ in FP16. But the largest
+finite FP16 number is only $(2-2^{-10})2^{15}=65{,}504$. An activation
+of 80,000 exceeds that range. Wider accumulators can protect sums while
+leaving a narrow input conversion vulnerable. Record the formats for
+storage, multiplication, accumulation and output separately.
+
+## Which values should lose bits? {#precision-choices}
+
+| Candidate | What could get cheaper | Diagnostic to run |
+|---|---|---|
+| Weights | File, resident model and repeated reads | Inspect kernel dispatch and unpack time at batch one |
+| Activations | Intermediate traffic and eligible matrix products | Log layer ranges, overflow and outlier channels on shifted prompts |
+| KV state | Memory and traffic that grow with history | Compare early and late tokens on long retrievals, including dequantization |
+| Accumulators | Potential arithmetic or register cost | Test cancellation, large reductions and nonfinite values |
+
+A label such as W4A16 says four-bit weights and sixteen-bit
+activations. It leaves the KV format, scale cost and accumulation open.
+More groups reduce the distance over which one unusual weight can
+set the scale. They also increase the number of scales and group reads.
+
+**Calculate.** A billion weights use four bits each, plus a 16-bit
+scale and an 8-bit zero point for every 64 weights. Assume perfect
+packing. How close is this to a fourfold reduction from FP16?
+
+<details>
+<summary>Charge every stored bit</summary>
+
+Each weight costs $4+24/64=4.375$ bits on average. The payload is
+546,875,000 bytes and the ideal ratio is $16/4.375$, about **3.66×**.
+Add any padding, unquantized tensors and workspaces. A runtime that
+expands all weights into FP16 before a matrix multiply can lose the
+memory advantage during execution. Even fused unpacking has a cost.
+Measure the actual peak and request latency.
+
+</details>
+
+## Which ten predictions deserve a second look? {#rounding-study}
+
+You can recompute one in ten next-character predictions using the
+original output weights. Try these two candidates. The rounded scores
+of A and B have gaps of 0.10 and 0.18 between first and second place.
+Rounding could have changed those gaps by at most 0.20 and 0.60.
+Which would you revisit?
+
+<details>
+<summary>One rule chooses A. Another chooses B.</summary>
+
+The smaller gap belongs to A. Divide each gap by the square of its
+bound. Now A scores $0.10/0.20^2=2.5$ and B scores $0.18/0.60^2=0.5$.
+Choosing the smaller ratio sends B back. Neither calculation tells
+you the true next character.
+
+</details>
+
+Here is where the bound comes from. Let $h$ be the hidden vector. For
+each output row $i$, subtract its rounded weights from its original
+weights to get the error vector $e_i$. For the leading pair $i,j$, the
+change in their gap is $(e_i-e_j)^\top h$. By Cauchy–Schwarz its
+magnitude is at most $s=\|e_i-e_j\|_2\|h\|_2$. You can prepare the
+pairwise norms once. A gap above this bound protects that pair's
+order. A third row could still win. Squaring the bound is a ranking
+choice we tested, with $10^{-12}$ added to $s$ first to avoid division
+by zero. The inequality itself supplies no reason to square it.
+
+### Count the mistakes a second pass creates
+
+We trained three small neural networks from scratch on the first 30
+speeches in the [inaugural address corpus](https://www.nltk.org/nltk_data/).
+Each uses 12 letters or spaces to predict the next character. We rounded
+only the output weights, to seven levels per row, and reconstructed them
+for the calculation. The original and rounded heads saw identical hidden
+vectors. On seven development speeches, the squared scale won among
+three powers. Raw gap won among three confidence measures.
+
+We froze those choices. On the remaining 23 speeches, each selector
+could revisit the same number of positions within each speech, rounding
+the tenth down. The **726,789** predictions are three fits on **242,263**
+positions. Their contexts overlap. The table compares each policy with
+keeping the rounded answer.
+
+| Policy | Second passes | Repairs | New errors | Correct |
+|---|---:|---:|---:|---:|
+| Rounded only | 0 | 0 | 0 | 308,798 |
+| Random | 72,645 | 4,774 | 3,095 | 310,477 |
+| Highest entropy | 72,645 | 3,270 | 2,621 | 309,447 |
+| Lowest top probability | 72,645 | 5,570 | 3,886 | 310,482 |
+| Smallest gap | 72,645 | 10,960 | 6,291 | 313,467 |
+| Gap divided by $\sqrt{s}$ | 72,645 | 11,417 | 6,450 | 313,765 |
+| Gap divided by $s$ | 72,645 | 11,848 | 6,592 | 314,054 |
+| Gap divided by $s^2$ | 72,645 | 12,630 | 6,813 | 314,615 |
+| Original on every position | 726,789 | 46,716 | 30,821 | 324,693 |
+| Answer key available | 72,645 | 46,716 | 0 | 355,514 |
+
+**Predict.** The squared rule agreed with the original head 595,405
+times. Raw gap agreed 595,853 times. Which would you use to reproduce
+the original model? Which would you choose to predict the next letter?
+
+<details>
+<summary>Separate fidelity from correctness</summary>
+
+Raw gap reproduced 448 more original decisions. The squared rule bought
+1,670 more repairs at the cost of 522 more mistakes. That leaves
+**1,148 additional correct predictions**, or **0.158 percentage point**,
+above the registered 0.05-point threshold. The answer-key row can keep
+lucky mistakes by the rounded head and undo only harmful changes. A
+deployed selector lacks that information.
+
+</details>
+
+The gains by fit were 465, 374 and 309. Pooling the fits, the direction
+held in 23 of 23 speeches. Resampling whole speeches with their fits
+together gave a central 95% range of 0.132 to 0.183 point. This describes
+sensitivity to the mix of speeches. It supplies no error bar for a new
+language, a different model or free-running text.
+
+**Would you use it here?** I would keep the original head. On the first
+development speech, starting with hidden vectors already computed, the
+median of eight CPU timings was 4.51 ms for the original head alone,
+4.61 ms for the rounded one, 20.70 ms for raw-gap selection and 24.96 ms
+for the squared rule. Sorting and gathering a second batch cost more
+than evaluating the original head once. This implementation stores both
+matrices in full and sees the entire batch before choosing. A streaming
+test would need a past-only threshold, a real low-bit kernel and a new
+measurement of accuracy and time.
+
+[Audit the prediction records](experimental-inference.qmd#precision-files)
+or compare [what confidence can miss](../chapters/fast-generation-architectures.qmd#conditional-computation-studies).
+
+## Researcher's bench
+
+[GPTQ, Algorithm 1](https://arxiv.org/pdf/2210.17323#page=5) quantizes
+columns and uses approximate second-order information from calibration
+inputs to compensate remaining weights. For input matrix $X$, the
+layer reconstruction error $\|(W-\hat W)X\|_F^2$ depends on which
+directions the inputs use. The paper evaluates models including OPT
+and BLOOM. [AWQ](https://arxiv.org/abs/2306.00978v6) uses activation
+statistics to choose channel scaling for weight-only quantization.
+For a diagonal invertible matrix $S$, $(WS)(S^{-1}X)=WX$ before
+rounding. After rounding the rescaled weights, equivalent
+factorizations can incur different errors. Neither paper measures
+our ticket example.
+
+**Transfer.** A developer calibrates on ordinary support messages
+and finds unchanged average quality. Can they use the same scales for
+a service that copies long booking numbers?
+
+<details>
+<summary>Design a test that could change the decision</summary>
+
+Keep calibration, development and final evaluation customers disjoint.
+On development data, compare full precision, a simple uniform grid,
+compensated weights and activation-aware scaling with equal storage
+budgets. Check rare digits, punctuation and long contexts separately.
+Freeze the choice. On new cases report paired gains and losses in exact
+identifiers, task success, latency and peak allocation. Count malformed
+outputs. If the long-number subgroup is too small, keep that route at
+the validated precision and collect more evidence. A low reconstruction
+error alone cannot settle the decision.
+
+</details>
+
+[Previous · cached state](attention-and-state.qmd) · [Course guide](guide.qmd) ·
+[Next · kernels and hardware](kernels-and-hardware.qmd)

@@ -239,7 +239,13 @@ def canonical_lifecycle_packet(packet: dict[str, Any], event_digest: str) -> dic
     }
 
 
-def errors(packet: dict[str, Any], protocol: dict[str, Any], *, validate_schema: bool = True) -> list[str]:
+def errors(
+    packet: dict[str, Any],
+    protocol: dict[str, Any],
+    *,
+    validate_schema: bool = True,
+    completed_recovery: bool = False,
+) -> list[str]:
     out: list[str] = []
     if validate_schema:
         schema_errors = sorted(Draft202012Validator(load(SCHEMA), format_checker=FormatChecker()).iter_errors(packet), key=lambda err: list(err.path))
@@ -256,7 +262,9 @@ def errors(packet: dict[str, Any], protocol: dict[str, Any], *, validate_schema:
         out.append("degradation route mismatch")
     if recovery_route(packet) != expected.get("recovery"):
         out.append("recovery route mismatch")
-    if expected.get("degradation") != "accept_degraded" or expected.get("recovery") != "safe_hold":
+    # Only the derived positive control expects completed recovery.
+    required_route = "accept_recovery" if completed_recovery else "safe_hold"
+    if expected.get("degradation") != "accept_degraded" or expected.get("recovery") != required_route:
         out.append("authored joined-case disposition drifted")
     if (
         protocol.get("state")
@@ -375,15 +383,20 @@ def errors(packet: dict[str, Any], protocol: dict[str, Any], *, validate_schema:
     return out
 
 
+def require_valid(failures: list[str]) -> None:
+    if failures:
+        raise SystemExit("Governed operations control contract failed:\n - " + "\n - ".join(failures))
+
+
 def main() -> None:
     packet, protocol = load(FIXTURE), load(PROTOCOL)
     failures = errors(packet, protocol)
+    require_valid(failures)
     completed = copy.deepcopy(packet)
     completed["external_effects"][1].update({"consequence_class": "monitorable", "disposition": "monitored", "independently_observed": True})
     completed["acceptance"]["effect_check_fresh"] = True
     completed["expected_routes"]["recovery"] = "accept_recovery"
-    if recovery_route(completed) != "accept_recovery":
-        failures.append("positive recovery control did not accept")
+    require_valid(errors(completed, protocol, completed_recovery=True))
     mutations = [
         ("fixture", "widen capability", lambda p: p["proposed_degraded_authority"]["capabilities"].append("administer")),
         ("fixture", "widen data", lambda p: p["proposed_degraded_authority"]["data_classes"].append("secret")),
@@ -404,13 +417,6 @@ def main() -> None:
         ("fixture", "drop source", lambda p: p["source_ids"].pop()),
         ("fixture", "invent natural case", lambda p: p.__setitem__("case_kind", "natural_incident")),
     ]
-    for base_name, label, mutation in mutations:
-        base = completed if base_name == "complete" else packet
-        baseline = set(errors(base, protocol))
-        candidate = copy.deepcopy(base)
-        mutation(candidate)
-        if not set(errors(candidate, protocol)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
     protocol_mutations = [
         ("open task content", lambda p: p["population"].__setitem__("task_content_opened", 1)),
         ("open protected outcomes", lambda p: p["heldout"].__setitem__("protected_outcomes_opened", True)),
@@ -428,13 +434,6 @@ def main() -> None:
         ("launder support", lambda p: p.__setitem__("support_state_effect", "promoted")),
         ("launder release", lambda p: p.__setitem__("release_effect", "authorized")),
     ]
-    baseline = set(errors(packet, protocol))
-    for label, mutation in protocol_mutations:
-        candidate_protocol = copy.deepcopy(protocol)
-        mutation(candidate_protocol)
-        if not set(errors(packet, candidate_protocol)) - baseline:
-            failures.append(f"campaign negative mutation accepted: {label}")
-
     lifecycle_state = canonical_lifecycle_state(packet)
     stage_states: dict[str, dict[str, Any]] = {}
     lifecycle_events = [
@@ -487,6 +486,20 @@ def main() -> None:
         or recurrence_state["external_effects_enabled"]
     ):
         failures.append("bounded recurrence did not re-enter incident control")
+
+    require_valid(failures)
+
+    for base_name, label, mutation in mutations:
+        base = completed if base_name == "complete" else packet
+        candidate = copy.deepcopy(base)
+        mutation(candidate)
+        if not errors(candidate, protocol, completed_recovery=base_name == "complete"):
+            failures.append(f"negative mutation accepted: {label}")
+    for label, mutation in protocol_mutations:
+        candidate_protocol = copy.deepcopy(protocol)
+        mutation(candidate_protocol)
+        if not errors(packet, candidate_protocol):
+            failures.append(f"campaign negative mutation accepted: {label}")
 
     lifecycle_mutations: list[tuple[str, str, Any]] = []
     for stage in LIFECYCLE_ORDER:
@@ -543,8 +556,7 @@ def main() -> None:
         lifecycle_mutation_count += 1
         if route.startswith("accept_") or after != before:
             failures.append(f"lifecycle negative mutation accepted or changed state: {label}")
-    if failures:
-        raise SystemExit("Governed operations control contract failed:\n - " + "\n - ".join(failures))
+    require_valid(failures)
     print(f"Governed operations control contract passed: authored joined case, narrowed degradation accepted, unknown external effect held safe, completed positive recovery control accepted, independently encoded 8-stage lifecycle with 7 accepted transitions and bounded recurrence, {lifecycle_mutation_count}/{lifecycle_mutation_count} lifecycle mutations rejected with exact state preservation, 11 packet state classes, prospectively frozen 5-arm/40-task natural campaign with 14 campaign state classes, 18 packet plus 15 campaign mutations rejected, 26 Lean declarations; protected outcomes closed and no support/release/publication authority.")
 
 

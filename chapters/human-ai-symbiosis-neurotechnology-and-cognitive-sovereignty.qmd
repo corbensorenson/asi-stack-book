@@ -4,7 +4,7 @@ chapter_id: "human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_human_ai_team_meta_analysis_2024"
   - "ext_human_ai_feedback_loops_2025"
@@ -17,6 +17,10 @@ open_evidence_gaps:
   - "No universal complementarity, cognitive enhancement, medical efficacy, or cognitive-rights implementation claim is supported."
   - "The proposed coupled-system and cognitive-sovereignty contracts remain argument-level designs."
 ---
+
+**Did the partnership help?** A person working alone scores 5. Working with an AI, the same person scores 8. Write down which arrangement you would choose and which comparison is still missing.
+
+In the [authored example](#worked-complementarity-check-8-beats-the-human-and-loses-to-the-ai), the AI alone scores 9. Adding the AI helped the person by three points. Adding the person to the AI cost one point on this measure.
 
 ## Chapter status
 
@@ -42,28 +46,11 @@ claim follows from the conceptual coupling model.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline compares the pair only with the unaided human and calls 5-to-8 improvement synergy. The chapter compares with the stronger component, here the AI at 9, and separately audits longitudinal human outcomes.
+**Concrete lens.** A manager wants to claim that combining the two produces a result neither could achieve alone.
 
-Enter this layer when repeated interaction can change the human, the AI, or
-their relationship across time. Here, advice changes judgment,
-personalization changes future advice, a person restructures work around a
-tool, or sensing and stimulation create a closed loop.
+Put all three scores for the same task on a single line and cover the strongest one. The two remaining numbers can make the partnership look compelling. Uncover the third and ask what score would actually beat both alternatives. A tie at nine would still leave the manager's claim open.
 
-Evaluate trajectories rather than one impressive session. Compare a competent
-human alone, AI alone, and their combination so a mediocre team cannot be
-called synergistic for beating one weak component. Track calibration, skill,
-dependence, workload, well-being, subgroup effects, and performance after
-assistance ends. Feedback can improve access and agency, or amplify bias,
-deskill users, manipulate preferences, and make essential functions dependent
-on proprietary services.
-
-Treat neural signals and inferred mental states as especially sensitive
-without pretending every signal reveals a thought. Consent for assistance
-does not authorize unrelated training, employment, insurance, advertising, or
-surveillance use. Pause, reset, portability, rehabilitation, and exit must
-work even when someone relies on the system for communication or mobility.
-Carefully distinguish temporary assistance, durable complementarity, coercive dependence,
-clinical intervention, and cognitive capture with longitudinal evidence.
+The team could have another reason to involve the person, such as catching costly mistakes. Specify those mistakes before the next comparison and measure how many each arrangement catches. Include the person's time and ability to work unaided later in the decision.
 :::
 
 ## Problem
@@ -179,12 +166,20 @@ model.
 
 **Mechanism.** Compare human alone, AI alone, and the coupled configuration under matched information, time, training, incentives, and outcome definitions, then compare the pair with the stronger component rather than only with the unaided human. **Failure mode.** Calling any improvement over human-alone “synergy” can hide that AI alone was better, cheaper, or safer. **Non-claim.** A three-arm win on one task does not establish broad complementarity. **Source grounding.** The preregistered meta-analysis supplies this comparator discipline while remaining bounded to its studies and populations.
 
-Vaccaro, Almaatouq, and Malone's meta-analysis is a necessary correction to
-easy “centaur” stories. A human-plus-AI condition must be compared with both a
-competent human-alone condition and the AI alone. Beating the person does not
-establish complementarity if the model alone performs better; beating the model
-does not establish that coupling helps people if a competent person alone is
-better. The strongest component is the minimum performance baseline.
+Suppose you can predict the mean effect of pairing a person with a
+model. How confident should you be about a new task? Vaccaro,
+Almaatouq and Malone combined 370 estimates from 106 experiments
+in 74 papers. The [three-level analysis](https://www.nature.com/articles/s41562-024-02024-1)
+accounts for related estimates. In the results following Figure 1,
+the authors report substantial variation across comparisons. A
+pooled advantage over people alone can coexist with a loss to the
+better solo performer.
+
+Pick the stronger solo baseline on separate cases. Compare the pair
+with that choice on fresh cases and give an uncertainty interval for
+each task. Choosing the best score after seeing the test results can
+favor a lucky run. [Check the two comparisons](../appendices/H_external_sources.qmd#reading-ext_human_ai_team_meta_analysis_2024)
+before deciding which skill to practice.
 
 Use common outcomes the arms can all produce. If a person alone or an AI
 alone lacks the authority needed for the real task, compare their task
@@ -206,11 +201,20 @@ users, or making rare catastrophic errors more likely. Report at least:
 - who controls personalization and who captures the economic benefit; and
 - whether the person can contest, reset, port, or leave the system.
 
-Repeated-interaction evidence matters because human-AI feedback loops can alter
-judgment. The experimental findings in the assigned Nature Human Behaviour
-source do not establish one universal direction, but they do rule out treating
-the human as a fixed evaluator while the AI changes. Longitudinal evaluation is
-part of the mechanism, not an optional follow-up.
+**When did the person answer?** In [Experiment 1, Figure 1f](https://pmc.ncbi.nlm.nih.gov/articles/PMC11860214/),
+participants judged whether a group of faces looked happier or
+sadder. During interaction with biased AI, the share of initial
+“more sad” answers rose from 50.72% in the first block to 61.44%
+in the last. Those answers came before feedback on the current
+trial. The change was 10.72 percentage points. Counting how often
+someone accepted a suggestion would miss it.
+
+The [human partner comparison](../appendices/H_external_sources.qmd#reading-ext_human_ai_feedback_loops_2025)
+showed no clear trend across blocks. The advice itself could also
+differ. To isolate the effect of the label, give the same suggestions
+under different labels. To check persistence, bring people back
+later for fresh cases without advice and record who returns.
+The within-session change leaves that question open.
 
 ## A coupling ladder
 
@@ -272,6 +276,18 @@ data, labor, disability, competition, consumer, and research institutions.
 
 ## Neural data is not self-interpreting
 
+A communication aid suggests the last word of a sentence. Did the
+person select the word, did a predictor supply it, or did the person
+confirm a suggestion? Preserve the distinction in the record.
+
+The [WHO landscape overview](https://www.who.int/publications/i/item/9789240109049)
+places interfaces among several areas of neurotechnology. The
+[OECD discussion of convergence](https://www.oecd.org/en/publications/oecd-science-technology-and-innovation-outlook-2025_5fe57b90-en/full-report/technology-convergence-trends-prospects-and-policies_5902a07e.html)
+describes combinations with AI and other technologies. In a
+comparison using invented input, hold the signal fixed and vary
+the predictor. Check how much of the final text depends on it
+before attributing the words to a person.
+
 **Mechanism.** Separate raw neural signals, inferred mental attributes, diagnostic interpretations, control outputs, and downstream decisions; bind each transformation to purpose, authority, uncertainty, retention, and contestability. **Failure mode.** A probabilistic decoder can turn noisy signals into authoritative claims about intent, emotion, identity, or capacity. **Non-claim.** Neural measurement is not direct access to a mind and does not authorize secondary inference. **Source grounding.** WHO’s landscape distinguishes sensing, decoding, intervention, and use settings; it validates no decoder or interpretation.
 
 Neural signals are noisy, contextual, device-dependent measurements. An
@@ -319,7 +335,10 @@ compensation, and remedy.
 - Provide user-visible adaptation controls, pause, explanation, portability, device and service exit, rehabilitation or skill-restoration plans, incident response, and independent oversight.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative follow-up. An editor may finish drafts faster with suggestions yet miss more errors when working alone. Check both conditions over time."
 flowchart LR
+  accTitle: How short-term assistance and long-term skill can diverge
+  accDescr: Trace a person’s action through assistance to the combined result. Compare outcomes across groups and track skill, dependence and well-being over time. Revisit purpose and consent. When the terms fail, pause or exit, record continuing effects and provide independent review before considering renewed participation.
   C["Coupling purpose, level, and consent"] --> H["Human state and action"]
   H --> A["AI observation, advice, or adaptation"]
   A --> U["Combined outcome and subgroup measures"]
@@ -506,35 +525,24 @@ larger Project Theseus or domain-specific systems work.
 
 | Source ID | Title | Planned use |
 |---|---|---|
-| `ext_human_ai_team_meta_analysis_2024` | When combinations of humans and AI are useful: A systematic review and meta-analysis | Planned use from inventory/manifest: Preregistered synthesis of 106 experiments and 370 effect sizes using human-alone, AI-alone, and combined-system comparisons. The aggregate findings are task- and population-bound and do not establish universal human-AI synergy or longitudinal benefit. |
-| `ext_human_ai_feedback_loops_2025` | Human-AI feedback loops alter human perceptual, emotional and social judgements | Planned use from inventory/manifest: Experimental evidence that repeated human-AI interaction can create feedback dynamics in studied judgment tasks. It supports measuring coupled trajectories, not a universal claim about all users, systems, settings, or long-term clinical outcomes. |
+| `ext_human_ai_team_meta_analysis_2024` | When combinations of humans and AI are useful: A systematic review and meta-analysis | [Reviewed passage](../appendices/H_external_sources.qmd#reading-ext_human_ai_team_meta_analysis_2024) · The pooled comparison leaves room for differences between tasks and users. |
+| `ext_human_ai_feedback_loops_2025` | Human-AI feedback loops alter human perceptual, emotional and social judgements | [Reviewed passage](../appendices/H_external_sources.qmd#reading-ext_human_ai_feedback_loops_2025) · An answer recorded before the current suggestion may already reflect earlier exposure. |
 | `ext_oecd_neuro_ai_convergence_2025` | Technology convergence: Trends, prospects and policies | Planned use from inventory/manifest: OECD policy synthesis on converging technologies including AI and neurotechnology. It motivates cross-domain governance and anticipatory capacity but is not a clinical trial, technical validation, or proof of beneficial convergence. |
 | `ext_who_neurotechnology_landscape_2025` | Landscape analysis of the opportunities and challenges for neurotechnology in global health | Planned use from inventory/manifest: WHO landscape analysis of neurotechnology opportunities, risks, governance questions, and global-health distribution. It supports a rights and equity boundary, not device efficacy, individual medical advice, or authorization for neural-data collection. |
 
 ## Summary
 
-Human-AI symbiosis is neither automatic nor measured by a good demo. It is a
-longitudinal coupled system whose evaluation must include the human alone, the
-AI alone, and their combination; performance and calibration; skill and
-dependence; neural and inferred mental data; practical consent and exit;
-accessibility and distribution; and the much stronger obligations attached to
-clinical or stimulatory intervention. Cognitive sovereignty is the governing
-constraint that keeps improvement from becoming quiet capture. These are
-argument-level contracts, not evidence of beneficial symbiosis.
+Would you describe the human and AI as a better team?
+In the [illustration](#worked-complementarity-check-8-beats-the-human-and-loses-to-the-ai), the person scores 5 alone, the AI scores 9 alone and the pair scores 8.
+The pair gains three points over the person and loses one against the stronger alternative.
+The choice of comparison changes the answer even though every score stays fixed.
 
-The key design move is to conserve the human side of state. Technical records
-must connect to skill, dependence, preference, health, access, and remedy
-without claiming those experiences can be reduced to a device log. A coupling
-is admissible only within its declared purpose and level, and its benefit must
-survive comparison with the strongest component and less invasive
-alternatives.
+Run the same check when the person is the stronger participant.
+A tie with the stronger participant still leaves any benefit to explain.
+Ask what the person learns, what work they can still do alone, how much time the arrangement takes and whether they can leave it.
+The scores are invented.
+A durable benefit would need observations over time, including what happens when assistance is withdrawn.
 
 ## Handoff
 
-Coupling changes who receives capabilities, costs, control, and dependence.
-Continue from the individual trajectory to the social transition:
-[AI Deployment, Transition, Distribution, and Human Agency](ai-deployment-transition-distribution-and-human-agency.qmd).
-It receives explicit human, AI, and combination outcomes; skill and dependence
-trajectories; data and adaptation rights; subgroup denominators; exit capacity;
-and irreversible residuals. It does not inherit a claim of aggregate welfare,
-fair distribution, successful transition, or deployment authority.
+Keep 5, 9 and 8 attached to their three arrangements when you ask who gained and who paid. Who supplied the extra time for the joint score? Bring the evidence about skill, dependence and the ability to leave. The scores alone cannot tell us whether the people who did the work benefited. Trace the costs in [AI Deployment, Transition, Distribution, and Human Agency](ai-deployment-transition-distribution-and-human-agency.qmd).

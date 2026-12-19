@@ -54,3 +54,7 @@ clinical study or validation of a device or governance regime.
 
 - Which cross-regulatory institutions can act early without freezing beneficial
   research or allowing jurisdictional gaps?
+
+## December 12, 2026 passage review
+
+The [section on convergence in neurotechnology](https://www.oecd.org/en/publications/oecd-science-technology-and-innovation-outlook-2025_5fe57b90-en/full-report/technology-convergence-trends-prospects-and-policies_5902a07e.html) in chapter 5 discusses combinations with AI and other technologies. A communication aid can combine a person’s input with a model’s prediction. The example asks what evidence would distinguish suggestion from confirmation. It reports no device evaluation.

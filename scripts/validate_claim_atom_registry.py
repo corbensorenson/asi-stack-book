@@ -62,6 +62,69 @@ POST_ACTIVATION_ATOM_IDS = {
     "resource-economics-and-token-budgets.mechanism.019",
 }
 
+def challenge_errors(packet: dict, atoms: dict, transitions: dict) -> list[str]:
+    """Keep each objection tied to the version, decision and unresolved work it addresses."""
+    problems = []
+    seen = set()
+    owner = packet.get("chapter_id")
+    items = packet.get("scope_challenges", [])
+    if not isinstance(items, list):
+        return [f"{owner}: expected a list of scope challenges"]
+    for entry in items:
+        if not isinstance(entry, dict) or any(
+            not isinstance(entry.get(name), str) for name in ("id", "atom_id", "transition_path")
+        ):
+            problems.append(f"{owner}: malformed scope challenge reference")
+            continue
+        key = entry["id"]
+        if not key or key in seen:
+            problems.append(f"{owner}: duplicate or missing scope challenge")
+        seen.add(key)
+        atom = atoms.get(entry.get("atom_id"))
+        if not atom or atom["chapter_id"] != owner or entry.get("owner") != owner:
+            problems.append(f"{key}: scope challenge needs the claim owner")
+            continue
+        if hashlib.sha256(atom["proposition"].encode()).hexdigest() != entry.get("proposition_sha256"):
+            problems.append(f"{key}: reread the changed proposition")
+        if entry.get("support_state_effect") != "none":
+            problems.append(f"{key}: an objection cannot change support")
+        for field in ("accepted_scope", "objection", "origin", "reviewer_scope",
+                      "missing_evidence", "decision", "revisit"):
+            if not isinstance(entry.get(field), str) or not entry[field].strip():
+                problems.append(f"{key}: scope challenge needs {field}")
+        reference = transitions.get(entry.get("transition_path"))
+        if reference is None:
+            problems.append(f"{key}: scope challenge needs the reviewed transition")
+            continue
+        decision, digest = reference
+        if (entry.get("transition_sha256") != digest
+                or entry.get("transition_id") != decision.get("transition_id")
+                or decision.get("claim_id") != atom["atom_id"]
+                or decision.get("new_support_state") != atom.get("support_state")
+                or decision.get("transition_validity_state") != "review_accepted"
+                or decision.get("review_status") != "accepted"):
+            problems.append(f"{key}: check the exact decision and claim before carrying this objection forward")
+    return problems
+
+
+def challenge_transitions(packets: dict) -> dict:
+    # Never follow a path supplied by a review. Match existing public decision files.
+    wanted = {
+        entry["transition_path"]
+        for packet in packets.values() if isinstance(packet.get("scope_challenges"), list)
+        for entry in packet["scope_challenges"]
+        if isinstance(entry, dict) and isinstance(entry.get("transition_path"), str)
+    }
+    references = {}
+    if wanted:
+        for path in (ROOT / "evidence_transitions").glob("*/*.json"):
+            name = path.relative_to(ROOT).as_posix()
+            if name in wanted and not path.is_symlink() and not path.parent.is_symlink():
+                raw = path.read_bytes()
+                references[name] = json.loads(raw), hashlib.sha256(raw).hexdigest()
+    return references
+
+
 def accepted_upward_states() -> dict[str, str]:
     states: dict[str, str] = {}
     for path in (ROOT / "evidence_transitions").rglob("*.json"):
@@ -182,7 +245,9 @@ def errors(
         atoms_by_chapter.setdefault(str(atom.get("chapter_id")), []).append(atom)
     for candidate in candidates:
         candidates_by_chapter.setdefault(str(candidate.get("chapter_id")), []).append(candidate)
+    transitions = challenge_transitions(review_packets)
     for path, packet in review_packets.items():
+        out.extend(challenge_errors(packet, by_id, transitions))
         chapter_id = packet.get("chapter_id")
         sweep = packet.get("semantic_sweep", {})
         if any(not str(atom_id).startswith(f"{chapter_id}.") for atom_id in packet.get("atom_reviews", {})):
@@ -378,6 +443,15 @@ def generation_errors() -> list[str]:
 
 
 def main() -> None:
+    from admission_guard import canonical_access
+    from source_refresh import check_stages
+
+    with canonical_access(ROOT):
+        check_stages(ROOT, "claim-census", "scaffold")
+        validate_current()
+
+
+def validate_current() -> None:
     failures = generation_errors()
     base = snapshot()
     accepted_states = accepted_upward_states()

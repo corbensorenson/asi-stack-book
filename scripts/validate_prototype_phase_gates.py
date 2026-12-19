@@ -4,11 +4,11 @@ from __future__ import annotations
 import copy
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
+from lean_module_check import check_module
 from validate_protocol_examples import validate_value
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -581,15 +581,9 @@ def validate_formal_execution(errors: list[str]) -> dict[str, int]:
         errors.append(f"PrototypeRoadmap Lean module missing lifecycle theorem(s): {missing}")
     if len(theorem_names) != 37:
         errors.append(f"PrototypeRoadmap theorem count must be 37, observed {len(theorem_names)}")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/PrototypeRoadmap.lean"],
-        cwd=LEAN_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if completed.returncode != 0:
-        errors.append(f"PrototypeRoadmap Lean compilation failed: {completed.stdout}{completed.stderr}")
+    lean_error = check_module(ROOT, "AsiStackProofs/PrototypeRoadmap.lean")
+    if lean_error:
+        errors.append(f"PrototypeRoadmap Lean compilation failed: {lean_error}")
 
     if not (1 < 2 < 3):
         errors.append("prototype dependency strict-order witness failed")

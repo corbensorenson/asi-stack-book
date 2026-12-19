@@ -6,9 +6,10 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import subprocess
-import sys
 from pathlib import Path
+
+from admission_guard import ordinary
+from validation_runtime import replay_python
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,14 +17,18 @@ BASE = ROOT / "experiments/post_v2_3_evidence_protocol_renewal"
 PREREG = BASE / "preflight/preregistration.json"
 TASKS = BASE / "preflight/tasks.json"
 RESULT = BASE / "preflight/attempt_1_result.json"
+EVALUATOR = "scripts/post_v2_3_renewal_evaluator.py"
 
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def errors_for(result: dict | None) -> list[str]:
+def errors_for(result: dict | None, verified: dict | None = None) -> list[str]:
+    if verified is None:
+        verified = {}
     errors: list[str] = []
+    ordinary(ROOT / EVALUATOR)
     prereg = json.loads(PREREG.read_text())
     tasks = json.loads(TASKS.read_text())
     historical = prereg.get("historical_failure_binding", {})
@@ -39,26 +44,46 @@ def errors_for(result: dict | None) -> list[str]:
         errors.append("preflight result lost frozen input binding")
     rows = result.get("records", [])
     summary = result.get("summary", {})
-    if len(rows) != 4 or summary.get("tasks") != 4:
+    ids = {task["task_id"] for task in tasks["tasks"]}
+    if len(rows) != 4 or summary.get("tasks") != 4 or {row.get("task_id") for row in rows} != ids:
         errors.append("preflight denominator drifted")
+        return errors
     if summary.get("terminal_states_captured") != 4 or summary.get("cost_latency_records") != 4:
         errors.append("terminal or cost/latency capture incomplete")
     if any(len(row.get("planned_arm_capture", {})) != 4 or not all(row["planned_arm_capture"].values()) for row in rows):
         errors.append("planned arm capture incomplete")
     for row in rows:
-        for kind in ("reasoning", "final"):
-            artifact = ROOT / row.get(kind, {}).get("path", "")
-            if not artifact.is_file() or sha(artifact) != row[kind].get("sha256"):
-                errors.append(f"{row.get('task_id')} {kind} artifact binding failed")
-        spec = ROOT / row.get("evaluator", {}).get("spec_path", "")
-        raw = ROOT / row.get("final", {}).get("path", "")
-        proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts/post_v2_3_renewal_evaluator.py"), "--spec", str(spec), "--raw", str(raw)],
-            capture_output=True,
-            text=True,
-        )
-        if proc.returncode or json.loads(proc.stdout) != row.get("evaluator", {}).get("outcome"):
-            errors.append(f"{row.get('task_id')} evaluator replay drifted")
+        task = row["task_id"]
+        if Path(task).name != task:
+            errors.append("invalid preflight task name")
+            continue
+        evaluator = row.get("evaluator", {})
+        folder = BASE / "preflight/artifacts"
+        files = {
+            "reasoning": folder / f"{task}.reasoning.txt",
+            "final": folder / f"{task}.final.json",
+            "evaluator": folder / f"{task}.spec.json",
+        }
+        for kind, path in files.items():
+            ordinary(path)
+            prefix = "spec_" if kind == "evaluator" else ""
+            if (row.get(kind, {}).get(prefix + "path") != str(path.relative_to(ROOT))
+                    or not path.is_file() or sha(path) != row[kind].get(prefix + "sha256")):
+                errors.append(f"{task} {kind} artifact binding failed")
+        if evaluator.get("path") != EVALUATOR or evaluator.get("exit_code") != 0:
+            errors.append(f"{task} evaluator binding failed")
+        if errors:
+            continue
+        key = task, sha(ROOT / EVALUATOR), evaluator["spec_sha256"], row["final"]["sha256"]
+        if key not in verified:
+            proc = replay_python(ROOT, EVALUATOR, ["--spec", str(files["evaluator"]),
+                                 "--raw", str(files["final"])], timeout=10)
+            if key[1:] != (sha(ROOT / EVALUATOR), sha(files["evaluator"]), sha(files["final"])):
+                errors.append(f"{task} inputs changed during replay")
+                continue
+            verified[key] = json.loads(proc.stdout)
+        if verified[key] != evaluator.get("outcome"):
+            errors.append(f"{task} evaluator replay drifted")
     passed = (
         summary.get("parseable_final_outputs") == 4
         and summary.get("evaluator_subprocess_successes") == 4
@@ -73,8 +98,12 @@ def errors_for(result: dict | None) -> list[str]:
 
 
 def main() -> None:
+    script_hash = sha(ROOT / EVALUATOR)
     result = json.loads(RESULT.read_text()) if RESULT.exists() else None
-    errors = errors_for(result)
+    verified = {}
+    errors = errors_for(result, verified)
+    if errors:
+        raise SystemExit("Protocol preflight validation failed:\n - " + "\n - ".join(sorted(set(errors))))
     if result is not None:
         for label, mutate in [
             ("denominator", lambda x: x["summary"].__setitem__("tasks", 3)),
@@ -85,8 +114,10 @@ def main() -> None:
         ]:
             candidate = copy.deepcopy(result)
             mutate(candidate)
-            if not errors_for(candidate):
+            if not errors_for(candidate, verified):
                 errors.append(f"negative mutation accepted: {label}")
+    if sha(ROOT / EVALUATOR) != script_hash:
+        errors.append("The evaluator changed during the preflight")
     if errors:
         raise SystemExit("Protocol preflight validation failed:\n - " + "\n - ".join(sorted(set(errors))))
     if result is None:

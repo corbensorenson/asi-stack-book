@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/governed-deliberation-and-test-time-scaling.qmd",
     "structured_atoms_reviewed": 81,
-    "prose_candidates_adjudicated": 48,
+    "prose_candidates_adjudicated": 46,
     "unowned_material_claims": 0,
-    "review_note": "Re-reviewed the complete chapter through the 2026-08-02 deliberation proof refinement. The seventeen-declaration surface, arbitrary-run identity and non-authority invariants, composition, exact closure, authority-ceiling rejection, independent lifecycle simulation, and 0/60 empirical null remain bounded by existing formal and non-claim ownership. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. EM2 publication-composition additions were re-reviewed; new scanner deltas are line-wrapped ownership or uncertainty clauses, not new material claims."
+    "review_note": "Re-reviewed the complete chapter through the 2026-08-02 deliberation proof refinement. The seventeen-declaration surface, arbitrary-run identity and non-authority invariants, composition, exact closure, authority-ceiling rejection, independent lifecycle simulation, and 0/60 empirical null remain bounded by existing formal and non-claim ownership. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. EM2 publication-composition additions were re-reviewed; new scanner deltas are line-wrapped ownership or uncertainty clauses, not new material claims. December 11, 2026. The initial correct answer is compared with direct inspection of its dependency. The change leaves support and evidence ownership intact. Reviewed the closing example and next decision on 2026-12-12. The later patch is judged against the original requirement to keep a column. Reviewed the comparison and evidence limits on 2026-12-12. Replaced the general navigation disclaimer with the rollback dependency and the reviewer time it takes to check it. The support boundary remains local."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -142,16 +142,6 @@
     }
   },
   "prose_candidate_dispositions": {
-    "governed-deliberation-and-test-time-scaling.prose.140f7a151887": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates trace and score non-authority.",
-      "target_atom_id": "governed-deliberation-and-test-time-scaling.core"
-    },
-    "governed-deliberation-and-test-time-scaling.prose.aec8ef513926": {
-      "state": "duplicate_of_atom",
-      "rationale": "Candidate and cost retention is manifest-owned.",
-      "target_atom_id": "governed-deliberation-and-test-time-scaling.invariant.003"
-    },
     "governed-deliberation-and-test-time-scaling.prose.2397296eaeea": {
       "state": "duplicate_of_atom",
       "rationale": "Operational-use separation is manifest-owned.",
@@ -303,14 +293,6 @@
       "state": "historical_or_source_report",
       "rationale": "Exact non-estimable corruption and preserved-harm result."
     },
-    "governed-deliberation-and-test-time-scaling.prose.9b94ec29ed93": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Summary framing of the owned inference lease."
-    },
-    "governed-deliberation-and-test-time-scaling.prose.fe9d24a2fa2f": {
-      "state": "editorial_or_question",
-      "rationale": "Cross-chapter successor handoff framing."
-    },
     "governed-deliberation-and-test-time-scaling.prose.45d27ce030f0": {
       "state": "historical_or_source_report",
       "rationale": "Line-wrapped continuation of the explicit finite-model non-claim boundary."
@@ -342,22 +324,30 @@
       "rationale": "The line-wrapped rejection-noninterference statement is already governed by the structured minimum atom, formal targets, and finite-model non-claims.",
       "target_atom_id": "governed-deliberation-and-test-time-scaling.minimum.001"
     },
-    "governed-deliberation-and-test-time-scaling.prose.6eb83c8ebe11": {
-      "state": "duplicate_of_atom",
-      "rationale": "P7.1c semantic review maps this complete reader-facing proposition in `Human Reading Path` to existing reviewed atom `governed-deliberation-and-test-time-scaling.insufficiency.001`. The digest-bound packet preserves its actor, action, outcome, failed boundary, residual owner, simpler baseline, and inference ceiling; the prose does not create or promote a separate claim.",
-      "target_atom_id": "governed-deliberation-and-test-time-scaling.insufficiency.001"
-    },
-    "governed-deliberation-and-test-time-scaling.prose.9ae4362e7bf9": {
-      "state": "nonmaterial_explanation",
-      "rationale": "EM2 publication-composition semantic review identifies this scanner hit as a line-wrapped clause from an explicit ownership or uncertainty boundary, not a complete independent proposition. The surrounding chapter preserves local claim, source, proof, test, evidence, authority, and support ownership without creating a new support-bearing atom."
-    },
-    "governed-deliberation-and-test-time-scaling.prose.1a02c10826ac": {
-      "state": "historical_or_source_report",
-      "rationale": "Huginn and Dory report depth-dependent benchmark results on the evaluated checkpoints."
-    },
     "governed-deliberation-and-test-time-scaling.prose.bb3838a2752e": {
       "state": "nonmaterial_explanation",
       "rationale": "The stopping example explains why numerical convergence alone supplies no independent correctness check."
+    },
+    "governed-deliberation-and-test-time-scaling.prose.dc0a4db6cde7": {
+      "state": "duplicate_of_atom",
+      "rationale": "Invariant 003 preserves rejected candidates. Invariants 007, 009 and 011 cover verifier scope, cost and residuals in this same summary.",
+      "target_atom_id": "governed-deliberation-and-test-time-scaling.invariant.003"
+    },
+    "governed-deliberation-and-test-time-scaling.prose.90d5d13dae67": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Describes the possibility illustrated by the worked example without estimating a rate."
+    },
+    "governed-deliberation-and-test-time-scaling.prose.2c0df4b4db3c": {
+      "state": "historical_or_source_report",
+      "rationale": "Huginn and Dory report depth-dependent benchmark results on the evaluated checkpoints."
+    },
+    "governed-deliberation-and-test-time-scaling.prose.16e2d5664fad": {
+      "state": "editorial_or_question",
+      "rationale": "Directs the reader to the budget chapter for the cost of occupying a reviewer. The sentence chooses no workload or allocation."
+    },
+    "governed-deliberation-and-test-time-scaling.prose.b89fb750cd4f": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Distinguishes a correct answer in the rollback example from the unmeasured cost of work left waiting. No advantage is asserted."
     }
   },
   "prose_review_lineage": [
@@ -375,6 +365,104 @@
         "governed-deliberation-and-test-time-scaling.prose.45d27ce030f0"
       ],
       "recorded_on": "2026-07-15"
+    },
+    {
+      "retired_candidate_id": "governed-deliberation-and-test-time-scaling.prose.140f7a151887",
+      "retired_source": "chapters/governed-deliberation-and-test-time-scaling.qmd:68",
+      "retired_sentence": "cannot inherit authority from model confidence or a private score.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates trace and score non-authority.",
+        "target_atom_id": "governed-deliberation-and-test-time-scaling.core"
+      },
+      "retirement_reason": "The initial correct answer is compared with direct inspection of its dependency. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "governed-deliberation-and-test-time-scaling.prose.6eb83c8ebe11",
+      "retired_source": "chapters/governed-deliberation-and-test-time-scaling.qmd:57",
+      "retired_sentence": "**Concrete lens.** Direct generation is the strongest simpler baseline and matched adaptive stopping at 12/32 while beating fixed deliberation's 11/32; more compute must earn admission after corruption, verification, and total cost.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "P7.1c semantic review maps this complete reader-facing proposition in `Human Reading Path` to existing reviewed atom `governed-deliberation-and-test-time-scaling.insufficiency.001`. The digest-bound packet preserves its actor, action, outcome, failed boundary, residual owner, simpler baseline, and inference ceiling; the prose does not create or promote a separate claim.",
+        "target_atom_id": "governed-deliberation-and-test-time-scaling.insufficiency.001"
+      },
+      "retirement_reason": "The initial correct answer is compared with direct inspection of its dependency. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "governed-deliberation-and-test-time-scaling.prose.aec8ef513926",
+      "retired_source": "chapters/governed-deliberation-and-test-time-scaling.qmd:73",
+      "retired_sentence": "It must keep the cost, rejected",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Candidate and cost retention is manifest-owned.",
+        "target_atom_id": "governed-deliberation-and-test-time-scaling.invariant.003"
+      },
+      "retirement_reason": "The earlier extractor captured a fragment ending at a line break. The full sentence now links the same candidate accounting requirement to cost, verifier scope and unresolved questions.",
+      "replacement_candidate_ids": [
+        "governed-deliberation-and-test-time-scaling.prose.dc0a4db6cde7"
+      ],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "governed-deliberation-and-test-time-scaling.prose.9b94ec29ed93",
+      "retired_sentence": "inference is worth spending and when a result must remain a draft, a residual,",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Summary framing of the owned inference lease."
+      },
+      "retirement_reason": "The later patch is judged against the original requirement to keep a column.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/governed-deliberation-and-test-time-scaling.qmd:778",
+      "replacement_candidate_ids": [
+        "governed-deliberation-and-test-time-scaling.prose.90d5d13dae67"
+      ]
+    },
+    {
+      "retired_candidate_id": "governed-deliberation-and-test-time-scaling.prose.fe9d24a2fa2f",
+      "retired_sentence": "That successor carries forward the same requirement: an efficient representation must preserve enough provenance and fallback information for a later reviewer to understand what the system did not retain.",
+      "preserved_disposition": {
+        "state": "editorial_or_question",
+        "rationale": "Cross-chapter successor handoff framing."
+      },
+      "retirement_reason": "The later patch is judged against the original requirement to keep a column.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/governed-deliberation-and-test-time-scaling.qmd:826",
+      "replacement_candidate_ids": [
+        "governed-deliberation-and-test-time-scaling.prose.90d5d13dae67"
+      ]
+    },
+    {
+      "retired_candidate_id": "governed-deliberation-and-test-time-scaling.prose.1a02c10826ac",
+      "retired_sentence": "Use fixed-depth, equal-time token generation and verifier-first controls. demonstrates implicit depth scaling; show that the best observed depth changes with the task.",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "Huginn and Dory report depth-dependent benchmark results on the evaluated checkpoints."
+      },
+      "retirement_reason": "Restored the words of a Markdown link that the previous scan discarded. The original text and decision remain here for comparison.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/governed-deliberation-and-test-time-scaling.qmd:503",
+      "replacement_candidate_ids": [
+        "governed-deliberation-and-test-time-scaling.prose.2c0df4b4db3c"
+      ]
+    },
+    {
+      "retired_candidate_id": "governed-deliberation-and-test-time-scaling.prose.9ae4362e7bf9",
+      "retired_sentence": "nesting transfers no claim, source, proof, test, evidence, or authority, and it",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "EM2 publication-composition semantic review identifies this scanner hit as a line-wrapped clause from an explicit ownership or uncertainty boundary, not a complete independent proposition. The surrounding chapter preserves local claim, source, proof, test, evidence, authority, and support ownership without creating a new support-bearing atom."
+      },
+      "retirement_reason": "Replaced the general navigation disclaimer with the rollback dependency and the reviewer time it takes to check it. The support boundary remains local.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/governed-deliberation-and-test-time-scaling.qmd:142",
+      "replacement_candidate_ids": [
+        "governed-deliberation-and-test-time-scaling.prose.16e2d5664fad",
+        "governed-deliberation-and-test-time-scaling.prose.b89fb750cd4f"
+      ]
     }
   ],
   "non_claims": [

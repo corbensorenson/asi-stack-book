@@ -1,0 +1,291 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Attention and the KV cache {.unnumbered}
+
+A station has **6 GiB free after weights, working space and safety
+margin**. Eight passengers want to keep 8,192 tokens of history each.
+An engineer proposes sharing the model between all eight requests.
+Will they fit?
+
+You need one more piece of information. Even when everyone shares the
+weights, the machine may need a different memory of each conversation.
+
+## Why earlier entries can stay put {#grow-a-row}
+
+Imagine the prompt `ask 0 east`. In a causal model, changing a future
+token cannot affect an earlier hidden state. For a given layer, compute
+each prompt position's key and value vectors and keep them. The next
+position needs a **new query** and one new pair of vectors. It uses
+those along with the saved pairs. Earlier queries already did their job.
+
+```{mermaid}
+flowchart TD
+  accTitle: Reusing a three-position history
+  accDescr: Prefill saves the keys and values at positions zero through two. The chosen fourth symbol enters position three. Its new query attends to all four pairs. Only its own pair is appended to the cache.
+  A[Prefill · ask 0 east] --> B[Keep three key and value pairs]
+  C[Fourth symbol at position 3] --> D[One new pair]
+  B --> E[Four pairs in logical order]
+  D --> E
+  C --> F[New query]
+  E --> G[Mix values for position 3]
+  F --> G
+```
+
+For a scalar head let the two old keys be $0,\log 3$ with values 2
+and 6. The new query is 1 and the new pair is $(\log 2,8)$.
+**Predict the mixed value.** Can you average the previous head's
+output and 8?
+
+<details>
+<summary>Rebuild the row from three pairs</summary>
+
+The unnormalized weights are 1, 3 and 2. The new result is
+$(2+18+16)/6=6$. The previous mixture for a query of 1 was 5.
+A plain average of 5 and 8 gives 6.5. It treats the two groups as
+equally heavy. Change the query to zero and every key receives equal
+weight, giving $16/3$. Even a correctly weighted summary for the old
+query may be useless for the next one.
+
+</details>
+
+Caching saves recomputing old projections and earlier layers. Dense
+attention still reads a growing history. At a fixed head shape,
+one new query touches work proportional to context length. A long
+continuation can therefore accumulate a quadratic number of pairs.
+
+**Try it.** Go back to position 1. Changing the last value should leave the result at 5. Break the mask and check again.
+
+```{=html}
+<section class="infer-demo" data-inference-lab="attention" aria-label="Interactive example" hidden></section>
+```
+
+## Price the tensor, then the allocator {#kv-bytes}
+
+Count layers $L$, independent sequences $B$, live positions per sequence
+$T$, distinct key-value heads $H_{kv}$, elements per head $d$ and
+bytes per element $s$. For equal key and value widths, full history
+and no sharing, each of the two tensors holds $L B T H_{kv}d$
+elements. Together they occupy
+
+$$
+M_{\mathrm{KV}}=2 L B T H_{kv} d s \quad\text{bytes}.
+$$
+
+Suppose $L=32$, $H_{kv}=8$, $d=128$ and both tensors use two bytes
+per element. One token in one sequence needs
+$2\times32\times8\times128\times2=131{,}072$ bytes, or **128 KiB**.
+Multiply by the number of *cached* positions, including generated
+positions that have been fed back.
+
+| Positions per sequence | One sequence | Eight independent sequences |
+|---:|---:|---:|
+| 2,048 | 256 MiB | 2 GiB |
+| 8,192 | 1 GiB | 8 GiB |
+| 32,768 | 4 GiB | 32 GiB |
+| 131,072 | 16 GiB | 128 GiB |
+
+Eight full histories require **8 GiB**. The 6 GiB budget holds six
+at most, before any cache overhead. Equal shares would allow 6,144
+positions for each of eight passengers. Reserve space for future
+growth before admitting a long answer. A model may also have a
+shorter supported context than the memory calculation suggests.
+
+For different lengths replace $BT$ by the sum of live lengths.
+When allocating in pages of 16 entries, a sequence of 17 needs 32
+slots if it owns both pages. Shared physical pages count once. Include
+page tables, quantization scales, replication and transient buffers
+when estimating actual peak allocation. A dense preallocated tensor
+may occupy its maximum size while almost empty.
+[Place two entries in a block table](../chapters/virtual-context-abi.qmd#cache-block-trace).
+
+**Try it.** Start at eight passengers. Change only the capacity from 12 GiB to 13 GiB. Packed weights in this example use decimal billions of parameters. Put scales, allocator waste and temporary buffers under other allocations. These settings describe a budget and need not correspond to an available checkpoint.
+
+```{=html}
+<section class="infer-demo" data-inference-lab="fit" aria-label="Interactive example" hidden></section>
+```
+
+{{< include _lab.md >}}
+
+## Which heads can share? {#head-sharing}
+
+Keep 32 query heads in each of our 32 layers. Change how many
+independent sets of keys and values the **model** computes.
+
+| Architecture | KV heads | Queries sharing a KV head | State at 8,192 positions for one sequence |
+|---|---:|---:|---:|
+| Multi-head attention (MHA) | 32 | 1 | 4 GiB |
+| Grouped-query attention (GQA) | 8 | 4 | 1 GiB |
+| Multi-query attention (MQA) | 1 | 32 | 128 MiB |
+
+Each query can still assign different attention weights to the same
+set of keys. The sharing applies within a sequence. Two passengers
+asking about different routes still need their own history.
+
+[Ainslie and colleagues, page 2](https://arxiv.org/pdf/2305.13245#page=2)
+describe converting a multi-head checkpoint by averaging within groups
+and continuing training. Their comparison includes T5 models. Simply
+discarding seven eighths of a trained model's cache would change its
+computation. When comparing separately trained variants, test the task
+again and check whether the kernel actually reuses the shared reads.
+
+### Two ways the formula changes
+
+**Sliding windows.** If every layer needs only the last $W$ positions,
+a rolling buffer can replace $T$ by $\min(T,W)$ for logical storage.
+At $W=2{,}048$ the eight passengers would need 2 GiB in the example.
+A model trained for global attention could lose the passenger's first
+instruction if given this window. For a mix of windowed and global
+layers sum their costs separately. Preserve logical positions when
+physical slots wrap.
+
+**Latent attention.** Instead of storing complete key and value heads,
+a model can store a compressed representation used by both and a
+separate positional component. If those are the only per-token tensors,
+count their widths once each. In an invented layer with 512 latent and
+64 positional elements at two bytes each that is 1,152 bytes per token.
+[DeepSeek-V2, pages 7–8](https://arxiv.org/pdf/2405.04434#page=7)
+explains the difficulty of combining a low-rank representation with
+position-dependent rotations. Trace which transformations can be folded
+into weights and which state remains. Check workspace for materialized
+keys. The paper's whole-model comparison also changes other components.
+
+## Catch a cache that lies {#cache-equivalence}
+
+Take a deterministic model in evaluation mode. Turn off random sampling.
+For the same fixed sequence of IDs, compare the following paths.
+
+1. At each position run the entire current prefix with its causal mask.
+   Save the last real position's logits.
+2. Prefill once, then append each **same known token** to the cached path.
+   Record the corresponding logits and logical positions. Feeding the fixed
+   sequence keeps one changed choice from changing every later input.
+3. Compare maximum absolute differences, a declared relative tolerance
+   and the leading candidates. Calibrate tolerances against the numeric
+   format and known-equivalent kernels before testing the optimization.
+4. Shift a new position by one deliberately on a position-sensitive test.
+   If the comparison cannot see the fault, strengthen the test. Include
+   padded batches, a page boundary and two branches with a shared prefix.
+
+**Calculate.** The reference logits of the top two tickets are 3.000
+and 2.999. A kernel has absolute error at most 0.0006 per logit.
+Does this certify that the greedy ticket stays the same?
+
+<details>
+<summary>Use the worst direction for both errors</summary>
+
+The leader could fall to 2.9994 and the runner-up rise to 2.9996.
+A margin strictly greater than twice the error bound would preserve a
+unique winner against every competitor. Here the margin is only 0.001.
+Report token changes separately from numerical differences.
+
+</details>
+
+## Run the four-position check {#itinerary-replay}
+
+The first ticket machine in this course read five symbols and printed
+one. Give a second machine the same input and ask for every stop on
+the journey, followed by an end marker. For `ask 0 east east east`
+the correct four output IDs are **16, 17, 18, 1**. They stand for
+`@1 @2 @3 <end>`. A fixed four-slot readout exposes early end markers
+and scores premature stops as errors.
+
+The [CPU lab](guide.qmd#inference-lab) fits a separate causal Transformer
+on the original 135 training journeys. It has two layers, four heads
+per layer and width 32. The program uses learned absolute positions,
+one CPU thread and float32. The supervised targets now include the
+trajectory. Even a large improvement over the original single-ticket
+machine could come from that extra supervision. Keep the training
+and inference questions separate.
+
+**Predict.** An implementation gets the first ticket right in both
+modes. On the second pass it appends one token, but starts counting
+positions at the last old index. Could the first-ticket test catch it?
+
+<details>
+<summary>Follow the first passenger through the saved run</summary>
+
+No. The first ticket comes from the prompt pass. The bug is in the
+append. For each position we fed both implementations the correct
+history and compared all 22 logits with complete recomputation.
+Each entry below is the maximum absolute difference, rounded for display.
+
+| Selection | Correct position | Shift back one on append |
+|---|---:|---:|
+| First stop | 0 | 0 |
+| Second stop | 0.00000095 | 2.275 |
+| Third stop | 0.00000095 | 4.005 |
+| End marker | 0.00000048 | 15.126 |
+
+Look for `rows[0].errors` in the [record](../experiments/inference_lab/cpu_run.json).
+Across all 27 test journeys the largest normal discrepancy was about
+$4.77\times10^{-6}$. Every journey exposed the shifted position at
+least once. The predeclared absolute tolerance for this exercise was
+0.0001. A different numeric format requires its own checks.
+
+</details>
+
+### Which version would you time again?
+
+Now let the machines choose their own tokens. The targets in the table
+are complete four-symbol itineraries. Every sweep starts with the same
+27 encoded prompts. The table gives the median of eight warm sweeps
+on an Apple M1 CPU and their range. Execution order rotated between
+sweeps. Models were already loaded.
+
+| Path | Exact out of 27 | Median ms per sweep | Range in ms |
+|---|---:|---:|---:|
+| Full, one at a time | 27 | 24.74 | 22.69–30.91 |
+| Cached, one at a time | 27 | 24.39 | 21.15–29.10 |
+| Full, one batch | 27 | 3.02 | 2.81–4.18 |
+| Cached, one batch | 27 | 1.70 | 1.43–2.24 |
+| Smaller draft alone | 4 | 14.08 | 13.21–19.28 |
+| Draft with target verification | 27 | 33.21 | 30.05–46.68 |
+| Rounded linear weights | 27 | 25.65 | 23.14–32.94 |
+| Arithmetic rule | 27 | 0.018 | 0.018–0.020 |
+
+The single-request ranges overlap considerably. Be cautious about a
+0.35 ms difference between medians for 27 tiny jobs. Batching reduced
+the time for a whole prepared set. It might force the first passenger
+to wait if the other 26 have yet to arrive. The arithmetic rule is the
+obvious choice for this fully specified railway.
+
+All linear weight rows in the rounding experiment used a signed
+four-bit grid and were then reconstructed in float32. The answers
+stayed fixed on this small set. No packed kernel ran. The result
+cannot establish low-bit speed or quality on a harder task.
+
+**Try a second machine.** The [program](../experiments/inference_lab/itinerary.py)
+fits both models from scratch. It took about nine seconds per process
+in the original environment. Keep a new filename. The [comparison
+tool](../experiments/inference_lab/compare.py) checks each cycle and
+logit error while allowing timing to vary. A clean second process
+reproduced every saved prediction and error in this run. That is a
+repeat on one host.
+
+
+## Researcher's bench
+
+**Transfer.** Two code-completion sessions share a document. One
+switches adapters and edits a line near the top. Can it keep the
+cached suffix because the remaining source text is identical?
+
+<details>
+<summary>Audit the computation that produced the state</summary>
+
+Later positions can depend on the edit through every attention layer.
+A different adapter can also affect the unchanged prefix. Start from a
+full recomputation. Reuse only where token IDs, positions, mask, model,
+adapter, state format and authorized sharing context match the original
+computation or an equivalence argument covers the difference. Test
+suffix reuse and prefix reuse separately, compare logits before decoded
+strings, then measure saved time. A permission check is still necessary
+when the arithmetic matches.
+
+</details>
+
+[Previous · inference cost](inference-cost.qmd) ·
+[Course guide](guide.qmd) ·
+[Next · precision and quantization](precision-and-quantization.qmd)

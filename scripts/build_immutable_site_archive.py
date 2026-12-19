@@ -16,7 +16,7 @@ import tarfile
 from typing import Any, Iterable
 
 from build_canonical_public_status import ROOT, load_json
-from build_tested_site_bundle import MANIFEST_NAME, build_manifest, file_rows, ordinary_path, tree_sha256
+from build_tested_site_bundle import MANIFEST_NAME, file_rows, ordinary_path, recompute, tree_sha256
 from generated_directory import install as install_directory, relative
 from validate_tested_site_bundle import compare as bundle_errors
 
@@ -78,7 +78,7 @@ def inspect_bundle(bundle: Path, *, allow_local: bool) -> dict:
     manifest = json.loads(data[MANIFEST_NAME])
     if not isinstance(manifest, dict):
         raise ValueError("archive source bundle manifest must be an object")
-    errors = bundle_errors(manifest, build_manifest(bundle / "site", allow_local=allow_local), None)
+    errors = bundle_errors(manifest, recompute(bundle / "site", manifest, allow_local=allow_local), None)
     if errors:
         raise ValueError("archive source bundle failed integrity: " + "; ".join(errors))
     if file_rows(bundle) != rows:
@@ -180,7 +180,9 @@ def build_candidate(
     body = archive_bytes(members, root_directory)
     candidate = {
         "schema_version": "asi_stack.immutable_site_archive_candidate.v0",
-        "candidate_state": "publishable_clean_candidate" if clean else "diagnostic_dirty_local_candidate",
+        "candidate_state": ("diagnostic_dirty_local_candidate" if not clean else
+                            "diagnostic_clean_local_candidate" if bundle_manifest["assembly"]["allow_local"]
+                            else "publishable_clean_candidate"),
         "version": version,
         "source_commit": source_commit,
         "source_tree_state": bundle_manifest.get("source_tree_state"),

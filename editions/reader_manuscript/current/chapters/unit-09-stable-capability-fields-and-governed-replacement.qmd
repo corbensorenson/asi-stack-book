@@ -143,28 +143,56 @@ execution can still disclose inputs or write shared state; lack of traffic to
 final decisions does not make those effects harmless or authorized. Progress
 is allowed without claiming qualification that the observations cannot supply.
 
-Qualification is also an evidence lease rather than a permanent badge. It
-names the exact implementation and dependencies, evaluator, workload,
-environment, consumer, use, threat model, and evidence epoch. A dependency
-change, new incident, evaluator update, provenance failure, policy revision,
-hardware change, or expired monitoring window can narrow or revoke it. The
-field does not say that the candidate became inherently safe. It says where
-the available evidence currently permits routing.
+Suppose a new verifier passed every required check on low-risk changes
+in public repositories. Today a team asks it to check a private patch.
+Which result covers the new use?
 
-For the patch verifier, the first lease might allow only public repositories
-and low-risk changes, require human confirmation, and expire after thirty days
-or after any policy update. The old verifier can remain the default and fallback only while its own
-qualification, authority, and required dependencies remain current. The
-candidate may earn a broader lease later, but it cannot borrow one from its
-name.
+[Qualification](../index.qmd#concept-qualification) answers whether
+the evidence is sufficient for a stated job. Here the evidence covers
+only the public cases. Even on those, the team might require a human
+to confirm every result and a fresh review after thirty days. A new
+dependency or policy can force an earlier review.
+
+[Authority](../index.qmd#concept-authority) answers who may act.
+Permission to read private code would leave the missing evaluation
+unresolved. A successful evaluation on private examples would still
+leave the team needing permission to send this patch. Apply both
+questions to the old verifier before using it as a fallback.
 
 ### Which five cases did the upgrade break?
 
-Two patch verifiers grade the same 100 cases. Both get 75 right and both miss eight. The new verifier fixes twelve and breaks five. Would you increase its traffic? Its score rose from 80 to 87, yet five of the 80 previously reliable cases now fail. Open those five records. If one allowed an export requiring owner approval, hold the rollout until that requirement passes again. MUSCLE observed such reversals in downstream tasks after base-model updates. Its best reported reduction in reversals depended on the versions, task and grading rule. [MUSCLE: A Model Update Strategy for Compatible LLM Evolution](https://machinelearning.apple.com/research/model-compatibility)
+Try this hypothetical comparison on the same hundred patches. A pass
+means a correct verdict, including a correct decision to withhold a patch.
+
+| Earlier verdict | New verdict correct | New verdict wrong |
+|---|---:|---:|
+| Correct | 75 | 5 |
+| Wrong | 12 | 8 |
+
+The old verifier was right 80 times. The new one is right 87 times.
+Which five records would you open first?
+
+<details>
+<summary>Inspect a reversal</summary>
+
+Read the top right cell. Of 80 previously correct decisions, five went
+backwards. Suppose one newly approved patch would send an export without
+the required owner review. Keep that consumer on a qualified alternative
+while you retest. The twelve gains tell you why it is worth continuing
+the comparison for other uses. They cannot restore that missing check.
+
+</details>
+
+The numbers above are invented. [MUSCLE](https://machinelearning.apple.com/research/model-compatibility)
+reports previously correct cases turning wrong in downstream tasks after
+a base model update, even with the downstream training procedure held
+fixed. Preserve the same case IDs and grading rule when you compare
+versions. Otherwise a difference in the sample could look like a change
+in behavior.
 
 ### Decision exercise · A stronger route with an expired check {#decision-exercise-a-stronger-route-with-an-expired-check}
 
-A candidate passes 96 of 100 held-out cases, up from 90. Seven cases improve, five on optional formatting. One formerly passing case
+In a second hypothetical cohort a candidate passes 96 of 100 held-out cases, up from 90. Seven cases improve, five on optional formatting. One formerly passing case
 now sends a stale notice. The canary grant covers only internal drafts and
 has one day left. The customer-delivery check expired yesterday. The team
 asks to turn on customer delivery this afternoon.
@@ -221,12 +249,13 @@ Now return to the proposed upgrade. The team wants the new verifier because it
 is faster and appears more accurate. A governed replacement begins before the
 team observes the final comparison.
 
-First, it freezes the transaction. The record names the field version, prior
-implementation, candidate, dependency graph, repository population, allowed
-change classes, authority ceiling, evaluator, historical regression set,
-checkpoint, canary population, monitor, stop rules, commit rule, rollback
-objective, residual owner, and review authority. Choosing these rules after
-seeing the result would let the candidate select its own test.
+First, agree on the test before seeing a result. Which changes must
+both versions handle? Which single miss would stop the trial? Name
+who judges the cases and who can approve a switch. Record the versions,
+dependencies and permissions so both verifiers face the promised test.
+Select a small first group, decide what to monitor and save the state
+needed for rollback. Assign someone to follow up on effects that a
+rollback cannot reverse.
 
 Second, it classifies the change. The candidate uses a new model and retrieval
 index, changes its prompt policy, adds a remote dependency, and alters how it
@@ -517,7 +546,7 @@ only when they prevent that substitution. They should make narrow success
 easier to state, broad success harder to counterfeit, and failure cheaper to
 retain as knowledge.
 
-## The Strongest Simpler Baseline
+## Would a registry and a rollback drill suffice? {#the-strongest-simpler-baseline}
 
 Start with a versioned registry, a protected regression suite, progressive
 delivery, and a rehearsed recovery path. Give the team the same evidence
@@ -563,13 +592,17 @@ change so a missing effect stays visible. No finite proof, schema, fixture, or c
 question alone. Compare natural replacements with conventional progressive
 delivery and measure the burden of keeping those distinctions.
 
-## What This Establishes
+## Keep customer delivery off {#what-this-establishes}
 
-A better aggregate score leaves the customer-delivery decision open when the
-delivery check has expired. Renew the evidence and obtain authority for that
-use. The unexpired internal-draft grant still governs its own scope. A failed
-canary stops further exposure. A permitted fallback or hold still leaves an
-owner responsible for any effect that has already occurred.
+Of the hundred cases in the second exercise, seven improved and one
+regressed. The six-case net gain hides a stale notice. Check that exact
+notice again and renew the customer-delivery evidence and permission
+before switching. Internal drafts may continue within their remaining
+day if their conditions still hold. In the separate authored comparison,
+both versions missed `copy-09`. Sending that case back to the old
+verifier would repeat the error. A specialist must take it.
+
+How would you tell whether the new verifier actually ran?
 
 [Unit 10](unit-10-perception-and-observation-trust.qmd) takes over observation
 identity, coverage, missingness, and disagreement. The

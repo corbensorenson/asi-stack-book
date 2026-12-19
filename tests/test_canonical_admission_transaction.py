@@ -39,7 +39,7 @@ class CanonicalAdmissionTests(unittest.TestCase):
                        ("book_structure.json", "docs/adjacency.md", "chapters/candidate-owner.qmd", "validation/registry.json")}
 
     def install(self):
-        with patch.object(admission, "execute", side_effect=self.fixture.successful_report):
+        with patch.object(admission, "execute_guarded", side_effect=self.fixture.successful_report):
             return self.fixture.prepare(install=True)
 
     def interrupt_after_swap(self, name="docs/adjacency.md"):
@@ -78,6 +78,59 @@ class CanonicalAdmissionTests(unittest.TestCase):
         self.assertFalse((self.root / guard.ACTIVE).exists())
         self.assertTrue((self.stage / "transaction/before/book_structure.json").is_file())
         self.assertFalse((self.stage / "workspace/personal/unknown.txt").exists())
+        name = "chapters/candidate-owner.qmd"
+        chapter = self.root / name
+        self.assertEqual(chapter.stat().st_nlink, 1)
+        self.assertFalse((self.stage / "transaction/exchange" / name).exists())
+        (self.stage / "transaction/after" / name).write_text("edited staged copy")
+        self.assertEqual(chapter.read_bytes(), (self.candidate / name).read_bytes())
+
+    def test_interrupted_rollback_of_new_file_can_be_retried(self):
+        self.interrupt_after_swap("book_structure.json")
+        move = transaction.install_directory_noreplace
+
+        def stop(target, slot):
+            move(target, slot)
+            raise KeyboardInterrupt
+
+        with patch.object(transaction, "install_directory_noreplace", side_effect=stop), self.assertRaises(KeyboardInterrupt):
+            transaction.rollback(self.root)
+        self.assertTrue((self.root / guard.ACTIVE).exists())
+        transaction.rollback(self.root)
+        self.assert_original_objects()
+
+    def test_legacy_retained_links_can_still_be_rolled_back(self):
+        self.interrupt_after_swap("book_structure.json")
+        journal_path = self.stage / "transaction/journal.json"
+        journal = transaction.control(journal_path)
+        del journal["new_file_install"]
+        for row in journal["rows"]:
+            if row["before"] is None:
+                os.link(self.root / row["path"], self.stage / "transaction/exchange" / row["path"])
+        transaction.save(journal_path, journal)
+        transaction.rollback(self.root)
+        self.assert_original_objects()
+
+    def test_recovery_refuses_omitted_target_before_restoring_manifest(self):
+        self.interrupt_after_swap("book_structure.json")
+        journal_path = self.stage / "transaction/journal.json"
+        journal = transaction.control(journal_path)
+        journal["rows"].pop(0)
+        transaction.save(journal_path, journal)
+        with self.assertRaisesRegex(ValueError, "inspected patch"):
+            transaction.rollback(self.root)
+        self.assertEqual(self.fixture.candidate, json.loads((self.root / "book_structure.json").read_text()))
+        self.assertTrue((self.root / guard.ACTIVE).exists())
+
+    def test_recovery_space_is_reserved_before_any_transaction_file_or_swap(self):
+        with patch.object(transaction, "budget", side_effect=ValueError("recovery budget")) as reserve:
+            with self.assertRaisesRegex(ValueError, "recovery budget"):
+                self.install()
+        reserve.assert_called_once()
+        self.assertEqual(reserve.call_args.args, (self.stage,))
+        self.assertGreater(reserve.call_args.kwargs["incoming"], (self.candidate / "book_structure.json").stat().st_size)
+        self.assertFalse((self.stage / "transaction").exists())
+        self.assert_original_objects()
 
     def test_failed_or_incomplete_full_gate_cannot_begin_canonical_transaction(self):
         def incomplete(command, **kwargs):
@@ -85,7 +138,7 @@ class CanonicalAdmissionTests(unittest.TestCase):
             target = Path(command[command.index("--report") + 1])
             value = json.loads(target.read_text()); value["units"].pop(); target.write_text(json.dumps(value))
             return result
-        with patch.object(admission, "execute", side_effect=incomplete):
+        with patch.object(admission, "execute_guarded", side_effect=incomplete):
             with self.assertRaisesRegex(ValueError, "every selected full-deep gate"):
                 self.fixture.prepare(install=True)
         self.assert_original_objects()
@@ -108,7 +161,7 @@ class CanonicalAdmissionTests(unittest.TestCase):
             with self.subTest(mutation=mutate):
                 value = copy.deepcopy(baseline); mutate(value)
                 self.fixture.write(self.candidate, "validation/registry.json", value)
-                with patch.object(admission, "execute", side_effect=AssertionError("must reject before validation")):
+                with patch.object(admission, "execute_guarded", side_effect=AssertionError("must reject before validation")):
                     with self.assertRaises(ValueError):
                         self.fixture.prepare(install=True)
                 self.assertFalse(self.stage.exists())
@@ -146,7 +199,7 @@ class CanonicalAdmissionTests(unittest.TestCase):
             value["registry_sha256"]["validation/registry.json"] = admission.digest(self.root / "validation/registry.json")
             report.write_text(json.dumps(value))
             return result
-        with patch.object(admission, "execute", side_effect=wrong_registry):
+        with patch.object(admission, "execute_guarded", side_effect=wrong_registry):
             with self.assertRaisesRegex(ValueError, "every selected full-deep gate"):
                 self.fixture.prepare(install=True)
         self.assertFalse((self.stage / "transaction").exists())
@@ -157,7 +210,7 @@ class CanonicalAdmissionTests(unittest.TestCase):
             result = self.fixture.successful_report(command, **kwargs)
             (self.root / "chapters/candidate-owner.qmd").write_text("User-owned later file.\n")
             return result
-        with patch.object(admission, "execute", side_effect=create_unknown):
+        with patch.object(admission, "execute_guarded", side_effect=create_unknown):
             with self.assertRaisesRegex(ValueError, "repository object"):
                 self.fixture.prepare(install=True)
         self.assertEqual("User-owned later file.\n", (self.root / "chapters/candidate-owner.qmd").read_text())

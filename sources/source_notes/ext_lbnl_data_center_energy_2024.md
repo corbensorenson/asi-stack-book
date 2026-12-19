@@ -72,3 +72,7 @@ designed. This grounds Unit 24’s measurement-versus-model distinction, not
 a local footprint. Scope is limited to these passages; the full model, input
 data, facility meters, and newer report versions were not audited or reproduced.
 The original ingestion event remains historical.
+
+## December 12, 2026 passage review
+
+Read the [report at Figure 5.5](https://escholarship.org/content/qt32d6m0d1/qt32d6m0d1.pdf#page=53) for the historical US estimate, the 2028 range and the assumptions about equipment and cooling. The conversion to an annual average uses 8,784 hours in 2028. The separate 1 MW and 2 MW examples are invented. Neither report supplies an hourly site profile.

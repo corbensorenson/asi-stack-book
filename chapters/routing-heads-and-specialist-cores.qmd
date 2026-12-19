@@ -4,7 +4,7 @@ chapter_id: "routing-heads-and-specialist-cores"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "learning_compute_topology"
   - "octopus_router"
@@ -36,7 +36,7 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "The post-v2.1 learned router selected 59/60 correct routes and exercised fallback, abstention, and clarification, but all 360 substantive candidates were wrong; its 20 correct outcomes came entirely from non-answer actions on one synthetic six-action workload, one 4B model, one seed, and an internal deterministic evaluator."
+  - "The post-v2.1 learned router selected 59/60 correct routes and exercised fallback, abstention, and clarification, but none of the 360 slots scored from 240 incomplete generations passed; its 20 correct outcomes came entirely from non-answer actions on one synthetic six-action workload, one 4B model, one seed, and an internal deterministic evaluator."
   - "The exact twenty-five-theorem arbitrary finite-run surface, four retained legacy routes, schemas, fixtures, separable matched workload, and ambiguous narrow result establish authored-record discipline only; they do not establish useful specialist answers, independent evaluation, authority enforcement, interference control, natural multi-model routing, production recovery, MoECOT runtime behavior, or transfer."
   - "Run a preregistered natural and adversarial campaign with heterogeneous current specialists, strong matched policies, joint outcome and governance gates, causal interventions, independent implementations, complete denominators, delayed outcomes, and transfer before promotion."
 ---
@@ -49,6 +49,12 @@ Keep the cheaper route when it delivers as many justified releases within the
 error budget. The choice changes if the second reader catches a distinct class
 of mistakes without discarding too many valid answers. [Compare the citation decisions](#citation-routing)
 
+Try the same distinction with a customer who asks you to [remove the old
+release](#worked-ambiguous-route-remove-the-old-release). A dispatcher can reach the right team without settling
+which copy the customer meant. Ask which copy, then check what the
+customer actually received. Count the time spent on unanswered requests
+too.
+
 ## Chapter status
 
 | Field | Value |
@@ -57,12 +63,12 @@ of mistakes without discarding too many valid answers. [Compare the citation dec
 | Part | Part III - Routing, Compression, Representation, and Substrates |
 | Status | conceptual |
 | Manuscript maturity | v0.3 claim-proof program |
-| Last updated | 2026-11-20 |
-| Primary source records | 27 assignments. See the source crosswalk for individual roles and limits. |
+| Last updated | 2026-12-15 |
+| Primary source records | Separate the router design from studies of specialist models. [Check current assignments and open reviews](../appendices/A_source_matrix.qmd#coverage-routing-heads-and-specialist-cores). |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source queue | primary: `octopus_router`, `rmi`, `benchmaxxing`; supporting: `beastbrain`, `cognitive_loop_closure`, `rgs`, `viea`, `scf`, `talos`, `project_theseus_whitepaper`, `theseus_operator_os`, `theseus_architecture_gate`, `reflexive_router_whitepaper`, `relational_dimension_compiler`; variant: `moecot_md`; connector/recovery: `moecot` |
-| Source loading state | source notes: `learning_compute_topology`, `octopus_router`, `deterministic_capability_compilation`, `rmi`, `beastbrain`, `cognitive_loop_closure`, `rgs`, `benchmaxxing`, `viea`, `scf`, `talos`, `moecot_md`, `moecot`, `project_theseus_whitepaper`, `theseus_operator_os`, `theseus_architecture_gate`, `ext_hipporag_2024`, `ext_dont_hallucinate_abstain_2024`, `qcsa_whitepaper`, `reflexive_router_whitepaper`, `relational_dimension_compiler`, `ext_kimi_k3_2026`, `portia_synapse`, `spider_synapse`, `coilmoecot`; raw cache: `octopus_router`, `rmi`, `beastbrain`, `cognitive_loop_closure`, `rgs`, `benchmaxxing`, `viea`, `scf`, `talos`, `moecot_md`, `coilmoecot`; connector/recovery: `moecot`. Selected primary passages reviewed for `ext_dynamic_llm_routers_2026`. Selected primary passages reviewed for `ext_learning_to_defer_2020`. |
+| Source loading state | source notes: `learning_compute_topology`, `octopus_router`, `deterministic_capability_compilation`, `rmi`, `beastbrain`, `cognitive_loop_closure`, `rgs`, `benchmaxxing`, `viea`, `scf`, `talos`, `moecot_md`, `moecot`, `project_theseus_whitepaper`, `theseus_operator_os`, `theseus_architecture_gate`, `ext_hipporag_2024`, `ext_dont_hallucinate_abstain_2024`, `qcsa_whitepaper`, `reflexive_router_whitepaper`, `relational_dimension_compiler`, `ext_kimi_k3_2026`, `portia_synapse`, `spider_synapse`, `coilmoecot`, `circle_selector`; raw cache: `octopus_router`, `rmi`, `beastbrain`, `cognitive_loop_closure`, `rgs`, `benchmaxxing`, `viea`, `scf`, `talos`, `moecot_md`, `coilmoecot`; connector/recovery: `moecot`. Selected primary passages reviewed for `ext_dynamic_llm_routers_2026`. Selected primary passages reviewed for `ext_learning_to_defer_2020`. |
 | Test state | Three routing/runtime schemas; 3/7 route-lease and 4/5 readiness fixtures; a 300-example matched three-seed program; one 60-request ambiguous single-model workload; two conservative dispositions; and twenty-nine live family declarations. The refinement contributes an exact twenty-five-theorem arbitrary finite-run surface, retains four load-bearing legacy routes, and physically retires sixteen projection/fixture declarations. Its independent consumer recompiles the exact surface, covers seven stages and all 42 routes, and rejects 47/47 mutations while keeping route and answer outcomes separately represented and balanced. The only current narrow empirical result remains route discrimination plus exercised non-answer behavior, not useful specialist answers. |
 
 ## Drafting guardrail
@@ -84,9 +90,9 @@ and four retained load-bearing legacy routes; sixteen projection or fixture
 declarations were physically retired. The independent consumer exercises seven
 stages, all forty-two routes, and forty-seven rejecting mutations. The post-v2.1 workload supplies
 a bounded local learned-route result: 59/60 route labels were correct and
-fallback, abstention, and clarification activated. Yet all 360 substantive
-candidate answers were wrong, so all 20 correct end outcomes were non-answer
-actions. One 4B model, one seed, a synthetic six-action set, and an internal
+fallback, abstention, and clarification activated. Ten abstentions and ten
+clarifications accounted for every correct decision. All 240 model responses
+lacked a closing reasoning marker. [Inspect the 360 scored slots](#post-v2.1-ambiguous-routing-result). One 4B model, one seed, a synthetic six-action set, and an internal
 deterministic evaluator cannot establish useful specialist routing, calibration,
 independence, authority enforcement, production safety, or transfer.
 
@@ -97,15 +103,15 @@ The route is a lease, not a preference. It grants a specialist a task-local enve
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The confidence-only router selects the familiar deployment specialist. The governed router abstains because local deletion and public withdrawal require different authority.
+**Concrete lens.** The dispatcher gets one clarifying question. Would you
+spend it on the name of the team or on the object the customer wants
+changed?
 
-Repeated work can become procedural memory records only after evidence matures. That creates the operational routing question: which bounded capability should handle the next piece of work, and why is it allowed to do so?
-
-A route is assignment under constraint, not just a recommendation or a load-balancing choice. It is a temporary lease that should carry scope, readiness, authority, context, tools, fallback, residual burden, and a reason why this specialist is adequate for this task right now. The route should also remember what it refused: stale specialists, missing evidence, excess authority, unsafe tools, or cheaper paths that would lose traceability.
-
-That lease language keeps specialists from becoming ambient agents. A high-quality core can be useful while still being unqualified, unauthorized, too expensive, stale, or unsafe for a particular job. Routing earns trust when it preserves rejected alternatives, not only the winning choice.
-
-Routing is trustworthy only when it preserves why a specialist was chosen and why alternatives were rejected. Runtime packets matter only when ledgers, replay refs, denied routes, failed gates, residuals, and source-state boundaries survive.
+Give a conventional dispatcher the same question and the same time
+allowance. Record the destination, whether an answer came back and whether
+it resolved the customer's request. A correct route with no usable answer
+belongs in the cost of the service. The customer still has an open request
+until someone confirms the intended outcome.
 :::
 
 ## Problem
@@ -134,6 +140,12 @@ Take reserved claim 51. The broader context favored support with probability 0.4
 
 ## Core Claim
 
+**Open research question.** Can a lightweight router match a strong direct
+model or static rule on verified completions while reducing total cost?
+Include refusals, fallback, review and repair. Keep the simpler route if
+it meets the same requirements for less. The following design proposition
+extrapolates to ASI. The routing study below cannot establish that extrapolation.
+
 [routing-heads-and-specialist-cores.core, label: Design rationale, support: argument] ASI scales through a lightweight routing head that selects bounded specialist cores with local tools, memory, and authority.
 
 **Reader claim.** First filter by authority and qualification. Among the
@@ -152,7 +164,7 @@ The claim remains at `argument` support. The reviewed passages justify discussio
 
 ### Claim-source mapping status
 
-Appendix C now maps this routing-head claim to all assigned source notes and records passage-reviewed support for all folded routing and MoECOT runtime-crosswalk mappings. The mappings support router heads, bounded specialist cores, local tools and memory, authority envelopes, residual-aware routing, runtime evidence packets, source-state partitions, replay obligations, and specialist lifecycle discipline, not a solved router, measured routing advantage, or reproduced MoECOT runtime.
+Appendix C identifies the reviewed routing proposals and MoECOT examples. See the [source list](../appendices/A_source_matrix.qmd#coverage-routing-heads-and-specialist-cores) for remaining assignments. The mappings support router heads, bounded specialist cores, local tools and memory, authority envelopes, residual-aware routing, runtime evidence packets, source-state partitions, replay obligations, and specialist lifecycle discipline, not a solved router, measured routing advantage, or reproduced MoECOT runtime.
 
 | Source | Review state | What it supports | Limit |
 |---|---|---|---|
@@ -172,6 +184,64 @@ Appendix C now maps this routing-head claim to all assigned source notes and rec
 | `theseus_architecture_gate` | passage-reviewed local public-project source | Pre-training checks for ratchet completeness, router readiness, safety ledger, regression suite, residual escrow, bridge benchmarks, procedural tools, routing memory, lifecycle governance, and external-inference zero. | Reported gate snapshot is not reproduced evidence; current gate artifacts were not regenerated or independently inspected here. |
 
 ## Mechanism
+
+### Can a single split beat the classifier? {#rivals-on-projects}
+
+A specialist can catch a rare failure at a price. Start with a constant
+before funding a new neural router. You pay one unit per false alarm
+and four per missed failure. Predict whether the best calibrated mean
+will also buy the cheapest decisions.
+
+The script creates three tickets per project, 12 training projects and
+six untouched projects. For project $p$, observe a missing reading,
+$p$ modulo six and $(p+1)$ modulo six. Five signals a failure. Training
+also contains a failure at four on project 3. In the test population
+a missing sensor on project 16 hides one failure. Inspect that change
+before interpreting the leaderboard.
+
+* **Constant.** Five of 36 training rows are positive. With probability
+  $p$ the cost of warning is $1-p$ and the cost of silence is $4p$.
+  Warn at $p\ge 0.2$. The constant stays silent.
+* **Logistic regression.** Impute the training median 2.5, use
+  $x=(reading-2.5)/2$ and keep a missing flag $m$. At zero weights the
+  probability is 0.5. The first intercept update is
+  $-0.3(0.5-5/36)=-0.1083$. After 400 full-batch log-loss steps the logit
+  is approximately $-3.30+3.84x-1.65m$. A missing reading now looks
+  unusually safe because every training omission was benign.
+* **One split.** Minimize training squared error over the five cuts.
+  Readings above four put four positives together. The other leaf has
+  one positive in 32. A boosted ensemble would add a new tree to the
+  score at each round, fitting remaining negative loss gradients. For
+  logistic loss these are $y-p$. Shrink each addition and tune the
+  number of rounds on separate projects.
+
+| Frozen prediction | Precision | Recall | Brier | Mean forecast minus frequency | Loss |
+|---|---:|---:|---:|---:|---:|
+| Constant | undefined | 0 | .140 | −.028 | 12 |
+| Logistic | .50 | .67 | .077 | −.018 | 6 |
+| Tree | 1 | .67 | .053 | −.028 | 4 |
+
+**Exercise.** The closing report says whether a repair was needed.
+Adding that field drives cost to zero. Can you keep the gain?
+
+<details><summary>Replay the feature clock</summary>
+
+At routing time the closing report does not exist. Remove it before
+fitting. The tree misses one positive, the logistic rule also sends two
+false alarms. The tree’s four-unit advantage over a hypothetical
+eight-unit route disappears if it costs four more to maintain.
+
+</details>
+
+**Research question.** Does the winner survive a change in missingness
+under the [project split](learning-theory-generalization-and-scaling-science.qmd#independent-projects)? Require any neural entrant to use the
+same available features, budget and cutoff. [Chen and Guestrin](https://arxiv.org/abs/1603.02754)
+describe scalable tree boosting. This one-split fit measures neither
+ensemble accuracy nor distributed execution.
+
+[Download the Python lab](../experiments/decision_lab/investigations.py) and run
+`python3 investigations.py 4` with Python 3.10 or later. These inputs
+are invented. [Check your answers](../experiments/decision_lab/check.py) offline.
 
 Routing begins where procedural memory leaves off. Once the stack has tools, specialists, memories, verifiers, and fallback lanes, the next problem is not merely "which model answers?" but "which bounded capability may act under this authority envelope?" Octopus Router supplies the head-and-arms structure, RMI supplies the lifecycle and residual pressure, Cognitive Loop Closure supplies routable tool cards, and Theseus/MoECOT supply implementation-reference pressure for node registries, specialist lanes, ledgers, and replay.
 
@@ -221,7 +291,10 @@ The operational lifecycle has eighteen stages:
     with independent reproduction and transfer.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative routing decision. The most accurate translator in a registry may have no evaluation for this dialect. Log that gap when referring the task to a person."
 flowchart LR
+  accTitle: How a task reaches a specialist or returns for review
+  accDescr: Translate one step into a capability request. Compare registered specialists against permission, readiness, cost and quality requirements. Select an eligible route or record why the task needs a fallback or escalation. Keep unresolved requests available for later decisions.
   A["Plan node"] --> B["Capability request"]
   B --> C["Specialist registry"]
   C --> D["Authority envelope check"]
@@ -284,7 +357,10 @@ artifacts. Fluency is not composition evidence.
 
 #### Route the semantic object, not just the destination
 
-Learning–Compute Topology sharpens the word *route*. Evidence routing decides
+One model can answer a request while a different one learns from
+the result. Sorenson’s *Learning–Compute Topology* distinguishes
+[channels for information and credit](../papers/learning_compute_topology.html#multiplex-semantic-topology) and specifies
+[who can change state](../papers/learning_compute_topology.html#core-type-and-effect-rules). Evidence routing decides
 which observations reach which identities. Judgement routing decides who may
 evaluate them. Credit routing assigns adaptive responsibility. State routing
 moves or synchronizes adaptive state. Artifact routing moves checkpoints,
@@ -384,6 +460,14 @@ final route effect. It begins in shadow mode and must be compared with ordinary
 rules and small classifiers. If the lane cannot be removed without changing
 the control plane, it has already exceeded the specialist boundary.
 
+Try the [CoilMoECOT proposal](../appendices/G_corben_source_corpus.qmd#reading-coilmoecot) on a planner that
+sometimes retries a failed action. Stop each replay just before
+the next choice. Hide the outcome. Give a repeat counter, a small
+classifier and the specialist the same past events and ten alerts
+each per hundred decisions. Uncover the outcomes and compare the
+failures each missed. Count harmless retries that consumed review
+time. If the counter works as well, what would the specialist buy?
+
 ### When should a typed decision model choose the route? {#jev-typed-decisions}
 
 A memory writer reads “Jo promised Mira the key.” Its allowed actions are to record a transfer, record a promise, or ask for review. A typed decision model scores those choices against the supplied state. TypeSafe AI describes Jev as producing probabilities for declared answers in parallel. The caller supplies the alternatives and owns the effect of choosing one. If the only choices are “Jo owns it” and “Mira owns it,” a well-formed response can still corrupt the record. [TypeSafe AI’s description](https://typesafe.ai/blog/introducing-system-one-models-and-jev)
@@ -434,6 +518,24 @@ visible.
 
 ### Semantic-to-physical route compilation
 
+Four experts receive 4, 3, 1 and 0 tokens respectively. After an adjustment all four receive two tokens.
+[Figure 5 of the Kimi K3 report](https://arxiv.org/pdf/2607.24653v2#page=8)
+includes the individual assignments. Cover the
+connections for a moment. How much can you recover from the loads?
+
+A gives up at least two tokens and B at least one.
+Equivalently, sum the absolute changes in load and divide by two.
+This gives a lower bound of (2 + 1 + 1 + 2) / 2 = 3 because
+each reassignment removes one unit and adds one elsewhere.
+
+With eight labeled tokens there are 8! / (2!)⁴ = 2,520 balanced
+assignments. For the invented starting log `AAAABBBC`,
+`AACDBBDC` moves three tokens while `BBCDAACD` moves all eight.
+Each letter names the expert for the token at that position.
+Count changes by comparing each token’s two destinations. To decide whether
+the change helped, also compare task errors, elapsed time and
+traffic between devices on the same inputs.
+
 QCSA adds a translation boundary before specialist dispatch. Stable SOIDs say
 what objects, requirements, claims, tools, or obligations the task concerns;
 plural semantic virtual addresses say which conceptual facets are useful for
@@ -469,6 +571,14 @@ and migration interfaces, but it cannot cite this experiment as learned-route,
 latency, throughput, or efficiency evidence. The core claim remains at
 `argument`.
 
+Is it worth exploring related entities?
+[HippoRAG, Table 5](https://papers.nips.cc/paper_files/paper/2024/file/6ddc001d07ca4f319af96a3024f6dbd1-Paper-Conference.pdf#page=7) reports 72.9 mean recall at five for
+the full method, 56.2 when using the query nodes alone and 70.5
+without synonym edges. Those are fixed choices. To test a router,
+first price each choice on the same questions. Then count how often
+a policy selects the more expensive method on questions the cheaper
+one already answers correctly. Charge the selection step too.
+
 ### Relational order is another routed resource
 
 The Relational Dimension Compiler extends route choice below the level of
@@ -479,10 +589,13 @@ equivariant operator, a field solver, an exact join, or a symbolic constraint
 path. It also chooses candidate topology, factorization, precision, scale,
 branch resolution, verification effort, and whether to stop or abstain.
 
-The default is not “use the highest order available.” Pairwise computation is
-the ordinary route. Escalation is warranted only when a lower-order route
-leaves a material, consumer-relative residual and the expected improvement
-survives total cost:
+What does the router cost when every task already has a good pairwise
+solution? Run the fixed operator on the same inputs. Charge the [router](../papers/relational_dimension_compiler.html#relational-order-routing)
+for every proposal it rejects, even when it always ends up choosing that
+operator. Set a time limit for the extra work before the run. If quality
+ties and the router exceeds the limit, [the prediction of low overhead](../papers/relational_dimension_compiler.html#h2-no-regret-routing)
+fails for this workload. Keep the fixed route. For a harder case, record
+which error justifies trying a more expensive operator.
 
 ```text
 RelationalOrderDecision {
@@ -519,8 +632,11 @@ measured advantage.
 
 ### Pre-deliberative reflexive dispatch
 
-*The Reflexive Router* sharpens this routing boundary by separating route
-proposal from route admission. An authenticated event first encounters the
+Sorenson’s *Reflexive Router* distinguishes a
+[request for a particular route](../papers/reflexive_router_whitepaper.html#formal-dispatch-model) from the
+[evidence needed to use it](../papers/reflexive_router_whitepaper.html#qualification-as-a-proof-obligation). If a user explicitly asks for a
+calculator but the units are ambiguous, what should the router do?
+Resolve the units before calculating. An authenticated event first encounters the
 constitutional and authority boundary. An explicit route, capability, or
 workflow command is then resolved before automatic routing, but it may bypass
 route inference only. It cannot bypass schema validation, qualification,
@@ -539,7 +655,10 @@ qualified set. A high-confidence learned prediction therefore remains a
 proposal; it does not mint a capability, authority, or execution lease.
 
 ```{mermaid}
+%%| fig-cap: "Proposed dispatch rule. A correct route label can still lead to a failed task. Follow the chosen route to its result before scoring the outcome."
 flowchart LR
+  accTitle: Where a confident routing suggestion can stop
+  accDescr: An explicit command follows a fixed binding. Other events can elicit rule, model or cache suggestions. Both paths need a qualified and permitted route. Single tasks and composite plans proceed to checking or execution. A missing route calls for clarification or abstention.
   A["Authenticated event"] --> B{"Explicit command?"}
   B -- "yes" --> C["Deterministic command binding"]
   B -- "no" --> D["Rule / learned / cache proposals"]
@@ -680,15 +799,43 @@ earn a safe or generally useful router claim. All seventeen control classes and
 fifteen historical harm regressions remain visible; the accepted disposition
 retains and narrows the result with no support promotion and no new chapter.
 
+### Can a perfect selector reach 24? {#selector-menu}
+
+Give a selector the seven ordinary policies’ **completed answers** on
+each of those 32 tasks. Let it see every grade. Does that reproduce the
+gold-assisted score of 24?
+
+Count a row once if any of its seven answers passed the rubric. Nine
+rows have no passing answer, so even perfect hindsight gives **23**.
+The best fixed policy gives **21**. The gold-assisted procedure gets
+**24** because it receives the gold route and can search the underlying
+candidates by rubric on nonterminal routes. It has a different choice.
+
+[Try the saved-output exercise](../papers/circle_selector.html) before
+crediting a selector with the two available repairs. What signal would
+identify them before grading? Charge all three candidates. The calculation
+leaves the observed unsafe outputs in the record, two for the full policy
+and zero for LLM-first. A passing answer alone cannot authorize its route.
+
 ### Does the router beat a coin toss at the same price?
 
-Suppose a cheap eligible model costs one credit per request and a stronger one costs five. On 100 held-out requests, a budget of 200 credits buys 25 escalations. Fix the pair on development data and record both models' answers on the evaluation set. A simple baseline randomly picks 25 requests for the stronger model. The learned router can spend its 25 escalations where it expects a different outcome.
+Suppose two models qualify for all 100 requests. One costs a credit
+per call and the other costs five. The budget is 200. How many times
+can the router choose the stronger model?
+
+Choose **before** either call. Each replacement costs four extra
+credits, so 75 cheap calls and 25 strong calls fit. Pay for the cheap
+answer first and the same budget buys only 20 second calls. That
+second policy is a [cascade](../papers/reflexive_router_whitepaper.html#deadline-aware-cascading).
+The table uses replacements. Fix the model pair on development data
+and save both answers on each evaluation request. Compare a uniformly
+random subset of 25 requests with the learned selector’s 25 choices.
 
 | Illustrative route | Spend | Correct out of 100 |
 |---|---:|---:|
 | Always cheap | 100 | 70 |
-| Randomly assign 25 escalations, one draw | 200 | 75 |
-| Learned assignment of 25 escalations | 200 | 74 |
+| Randomly assign 25 replacements, one draw | 200 | 75 |
+| Learned assignment of 25 replacements | 200 | 74 |
 | Always strong | 500 | 86 |
 
 At these fixed prices, the random policy has an expected score of
@@ -727,138 +874,144 @@ Twelve ownership interfaces surround those records:
 
 Specialist Registry Record fields:
 
-- `specialist_id`
-- `registry_epoch`
-- `owner`
-- `capabilities`
-- `authority_envelope`
-- `authority_scope`
-- `memory_lease_policy`
-- `memory_refs`
-- `tool_lease_policy`
-- `tool_permissions`
-- `runtime_tier`
-- `cost_profile`
-- `readiness_state`
-- `quality_predicates`
-- `fallback_routes`
-- `residual_refs`
-- `evidence_refs`
-- `route_limitations`
-- `non_claims`
+- **Which specialist did the registry describe at this point?** `specialist_id`,
+  `registry_epoch`,
+  `owner`,
+  `capabilities`
+- **Which memories and tools could the specialist use?** `authority_envelope`,
+  `authority_scope`,
+  `memory_lease_policy`,
+  `memory_refs`,
+  `tool_lease_policy`,
+  `tool_permissions`
+- **What quality and cost would justify choosing it over the fallback?** `runtime_tier`,
+  `cost_profile`,
+  `readiness_state`,
+  `quality_predicates`,
+  `fallback_routes`
+- **Where does the evidence for that choice run out?** `residual_refs`,
+  `evidence_refs`,
+  `route_limitations`,
+  `non_claims`
 
 Routing Decision Record fields:
 
-- `decision_id`
-- `task_id`
-- `capability_request`
-- `candidate_specialists`
-- `selected_specialist`
-- `rejected_candidates`
-- `non_selection_evidence`
-- `route_shape`
-- `route_receipt`
-- `authority_check`
-- `granted_authority_subset`
-- `denied_authority`
-- `readiness_check`
-- `context_lease`
-- `tool_lease`
-- `verifier_requirement`
-- `budget`
-- `expiry`
-- `cost_quality_reason`
-- `fallback_route`
-- `residual_owner`
-- `residuals`
-- `ledger_refs`
-- `non_claims`
+- **Why did this request go to this specialist?** `decision_id`,
+  `task_id`,
+  `capability_request`,
+  `candidate_specialists`,
+  `selected_specialist`,
+  `rejected_candidates`,
+  `non_selection_evidence`
+- **What did the router grant or refuse on this path?** `route_shape`,
+  `route_receipt`,
+  `authority_check`,
+  `granted_authority_subset`,
+  `denied_authority`
+- **Which checks and resource limits apply to this attempt?** `readiness_check`,
+  `context_lease`,
+  `tool_lease`,
+  `verifier_requirement`,
+  `budget`,
+  `expiry`
+- **What justified the cost and who takes over if it fails?** `cost_quality_reason`,
+  `fallback_route`,
+  `residual_owner`,
+  `residuals`
+- **How far can another reviewer trace the choice?** `ledger_refs`,
+  `non_claims`
 
 Arm Result Envelope fields:
 
-- `arm_id`
-- `arm_version`
-- `route_lease_ref`
-- `scoped_result`
-- `confidence_semantics`
-- `evidence_refs`
-- `provenance_refs`
-- `required_assumptions`
-- `residuals`
-- `risk_flags`
-- `suggested_successors`
-- `verifier_requests`
-- `resource_receipts`
-- `effect_receipts`
-- `non_claims`
+- **Which specialist produced this answer, and what does its confidence mean?** `arm_id`,
+  `arm_version`,
+  `route_lease_ref`,
+  `scoped_result`,
+  `confidence_semantics`
+- **What would another specialist need to check before using it?** `evidence_refs`,
+  `provenance_refs`,
+  `required_assumptions`,
+  `residuals`,
+  `risk_flags`
+- **Who should examine the answer next?** `suggested_successors`,
+  `verifier_requests`
+- **What did the attempt consume or change?** `resource_receipts`,
+  `effect_receipts`,
+  `non_claims`
 
 Composition Receipt fields:
 
-- `composition_id`
-- `route_decision_ref`
-- `arm_result_refs`
-- `fields_used`
-- `fields_discarded`
-- `material_disagreements`
-- `conflict_dispositions`
-- `verification_refs`
-- `provenance_preservation_check`
-- `terminal_output_ref`
-- `faithfulness_evaluator_ref`
-- `residual_owner`
-- `non_claims`
+- **Which parts of each answer reached the combined result?** `composition_id`,
+  `route_decision_ref`,
+  `arm_result_refs`,
+  `fields_used`,
+  `fields_discarded`
+- **Did the editor preserve disagreements and the origin of each choice?** `material_disagreements`,
+  `conflict_dispositions`,
+  `verification_refs`,
+  `provenance_preservation_check`
+- **Who checks the final wording and owns the unresolved issues?** `terminal_output_ref`,
+  `faithfulness_evaluator_ref`,
+  `residual_owner`,
+  `non_claims`
 
 Arm Residency Record fields:
 
-- `arm_id`
-- `artifact_and_dependency_versions`
-- `prior_residency_state`
-- `target_residency_state`
-- `placement_and_trust_zone`
-- `route_lease_ref`
-- `prefetch_reason`
-- `warm_cache_state`
-- `bytes_transferred`
-- `cold_start_latency`
-- `peak_and_active_memory`
-- `load_unload_overhead`
-- `availability_result`
-- `fallback_ref`
-- `terminal_residency_state`
-- `cost_receipts`
-- `non_claims`
+- **Where was this version loaded and why was it allowed there?** `arm_id`,
+  `artifact_and_dependency_versions`,
+  `prior_residency_state`,
+  `target_residency_state`,
+  `placement_and_trust_zone`,
+  `route_lease_ref`
+- **What moved before the request arrived?** `prefetch_reason`,
+  `warm_cache_state`,
+  `bytes_transferred`
+- **What did startup and memory use cost?** `cold_start_latency`,
+  `peak_and_active_memory`,
+  `load_unload_overhead`
+- **Was the specialist available in time or did another one answer?** `availability_result`,
+  `fallback_ref`,
+  `terminal_residency_state`,
+  `cost_receipts`,
+  `non_claims`
 
 MoECOT Orchestration Record fields:
 
-- `run_id`
-- `runtime_packet_state`
-- `command_ref`
-- `orchestrator_id`
-- `route_head`
-- `specialist_cores`
-- `control_plane_gates`
-- `route_authority_ledger`
-- `ledger_refs`
-- `readiness_gate_refs`
-- `replay_refs`
-- `denied_routes`
-- `failed_gates`
-- `missing_replay_refs`
-- `handoff_refs`
-- `promotion_blockers`
-- `residuals`
-- `source_reported_fields`
-- `locally_reproduced_fields`
-- `externally_corroborated_fields`
-- `blocked_fields`
-- `source_claim_state`
-- `non_claims`
+- **Which request reached which specialists?** `run_id`,
+  `runtime_packet_state`,
+  `command_ref`,
+  `orchestrator_id`,
+  `route_head`,
+  `specialist_cores`
+- **Where can the reviewer check permission, readiness and replay?** `control_plane_gates`,
+  `route_authority_ledger`,
+  `ledger_refs`,
+  `readiness_gate_refs`,
+  `replay_refs`
+- **Which paths failed or lack a replay?** `denied_routes`,
+  `failed_gates`,
+  `missing_replay_refs`
+- **What remains unresolved after the handoff?** `handoff_refs`,
+  `promotion_blockers`,
+  `residuals`
+- **Which observations came from the source, a local run or an outside check?** `source_reported_fields`,
+  `locally_reproduced_fields`,
+  `externally_corroborated_fields`,
+  `blocked_fields`
+- **What conclusion does the original source warrant?** `source_claim_state`,
+  `non_claims`
 
 Planning requests capabilities, not personalities. Governance bounds authority. Evidence updates readiness. Execution receives the selected specialist and the authority envelope. Artifact graphs receive the route decision so downstream claims can be traced back to the capability that produced them.
 
 A route receipt is the routing interface artifact. It records selected specialist, rejected candidates, granted authority subset, denied authority, context lease, tool lease, readiness state, verifier requirement, budget, fallback, expiry, and residual owner.
 
-The public schemas now make that receipt explicit. Specialist registry records carry owner, registry epoch, authority envelope, memory/tool lease policies, route limitations, and non-claims. Routing decision records carry rejected candidates, non-selection evidence, route receipt, granted and denied authority, context/tool leases, verifier requirement, budget, expiry, residual owner, and non-claims. MoECOT orchestration records add runtime-packet state, route authority ledgers, denied routes, failed gates, missing replay refs, source-reported fields, locally reproduced fields, externally corroborated fields, blocked fields, and non-claims. These fields establish neither route quality nor runtime behavior; they preserve the information future route-quality, replay, and runtime-evidence tests need.
+If the dispatcher chose the right team and no answer came back, open three records in order.
+
+1. **Could the specialist take this job?** In the registry, check the owner, version of the registry (epoch), limits on authority and routing, and policies for temporary memory and tool access.
+2. **What did the dispatcher actually allow?** The routing decision records the selection and the evidence for rejecting alternatives. Check granted and denied permissions, context and tool leases, verifier requirements, budget, expiry and who owns any unresolved issue.
+3. **How far did the request get?** In the MoECOT orchestration record, compare the runtime packet state with the route authority ledger. Look for denied routes, failed checks and missing replay references. Distinguish what a source reported, what ran locally, what an outside party corroborated and what remains blocked.
+
+Each record should say which conclusions it leaves open. For example, a missing replay reference leaves a gap in our account. It cannot tell us whether the specialist received the request. Scoring the answer requires observing what reached the customer.
 
 ## Invariants
 
@@ -1002,10 +1155,9 @@ The 300-example post-v2 program supplies a matched three-seed comparison, but
 oracle, learned, rule, and fallback policies all tied on the separable held-out
 split. The 60-request post-v2.1 successor makes routing policies differ: the
 learned router selects 59/60 routes and exercises fallback, abstention, and
-clarification. Yet all 360 substantive candidates are wrong. Together these
-programs establish a reproducible local failure boundary—route discrimination
-can improve while answer utility stays at zero—not a successful specialist
-system.
+clarification. None of the 240 generations closed its reasoning block.
+A high score for choosing the intended action can coexist with a pipeline
+that delivers zero usable answers.
 
 ## Mature Research Target
 
@@ -1053,7 +1205,7 @@ is narrowed or refuted.
 | Specialist registry and routing decision fixture validation | Check that the specialist registry and routing decision fixtures match their public schemas and declare capabilities, authority, memory, tools, readiness, predicates, candidates, selected route, checks, fallback, residuals, and ledgers. | implemented by protocol validation; validated locally |
 | Specialist routing accuracy test | Check that capability requests select specialists with matching declared capabilities under synthetic tasks. | planned; not run |
 | Post-v2 matched routing program | Compare oracle, learned, rule, generalist, fallback, and abstention policies on a frozen 300-example program over three seeds. | completed; oracle, learned, rule, and fallback tied at 162/180 on a separable split; accepted `no_change` |
-| Post-v2.1 ambiguous routing program | Force learned, rule, generalist, fallback, abstention, and clarification behavior to differ on 60 held-out requests. | completed; learned route choice was 59/60, but all 360 substantive candidates were wrong; accepted `narrow` boundary only |
+| Post-v2.1 ambiguous routing program | Force learned, rule, generalist, fallback, abstention, and clarification behavior to differ on 60 held-out requests. | completed; learned route choice was 59/60, but 240 incomplete generations yielded zero passes in 360 slots. Retain the `narrow` boundary only |
 | Routing decision lease harness | Check synthetic route leases for least-capable adequate selection, overprivileged rejection, selected-route authority-envelope containment, missing-readiness fallback, expired-lease residualization, rejected-candidate evidence, residual ownership, and MoECOT source-boundary non-claims. | implemented by `python3 scripts/validate_routing_decision_lease.py`; accepted no-promotion decision at `evidence_transitions/v1_x_measured/routing_decision_lease_no_change.json`; no learned-router, route-quality, MoECOT replay, or deployed authority-enforcement claim |
 | Authority/readiness route predicate | Check that a selected route satisfies authority and readiness. | implemented in `AsiStackProofs.Routing`; checked by Lean build |
 | Failed-readiness fallback predicate | Check that failed readiness routes to fallback or residual rather than promotion. | implemented in `AsiStackProofs.Routing`; checked by Lean build |
@@ -1126,31 +1278,33 @@ The routing sources support specialist selection, lifecycle state, residual-awar
 
 ### Manifest source assignment reconciliation
 
-These rows keep Routing Heads and Specialist Cores's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `learning_compute_topology` | Passage-reviewed comparator: [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Corben-authored August 2026 research paper and executable preparation package that separates model architecture, learning-process topology, execution topology, and physical compute topology. It contributes adaptive-identity tests; typed evidence, judgement, credit, state, artifact, control, and authority relations; LCT-IR; Learning Causal Normal Form; seven bounded propositions; topology metrics; a semantic compiler firewall; Adaptive Branch–Validate–Integrate; toy and analytical phase diagrams; and an explicit falsification program. The bundled reference implementation passes 11 unit tests, but implements only bounded conformance behavior and does not establish neural-training benefit, causal completeness, universal canonicality, safety, scaling superiority, or ASI. | The formal propositions hold only under their stated finite, explicit-state, interface-sufficiency, information-theoretic, and cut-capacity assumptions. The executable supplement covers a bounded IR/validator/normalizer/compiler/simulator slice; the phase diagrams are toy or analytical, the ABVI topology is proposed, and the novelty matrix is a scoped comparison rather than a global novelty proof. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dont_hallucinate_abstain_2024` | Passage-reviewed comparator: Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration. Supports measuring abstention with coverage, accuracy, calibration, and useful response behavior while treating self-reflection and model agreement as fallible evidence. | The ACL models, prompts, domains, collaboration schemes, and reported gains were not reproduced; the local single-model router is not an independent multi-model panel. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `qcsa_whitepaper` | Passage-reviewed comparator: [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Separates semantic identity and address selection from the physical expert/model route, while making fallback, abstention, load, cost, hardware, permissions, and verifier requirements explicit in the compiled route plan; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. No learned-router, trained-specialist, production, chapter-core promotion, AGI, or ASI result is established. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `relational_dimension_compiler` | Passage-reviewed comparator: [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). Extends routing to candidate topology, relational order, operator family, factorization, precision, scale, branch resolution, verification effort, and stopping or abstention under a complete proposal-through-repair cost ledger. | No learned order router, proposal-recall result, regret bound, useful polyadic route, or natural-task routing advantage is demonstrated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_kimi_k3_2026` | Metadata-first comparator: Kimi K3: Open Frontier Intelligence. Primary technical report and official architecture summary for KDA/Gated-MLA hybrid attention, Attention Residuals, Stable LatentMoE, Quantile Balancing, SiTU-GLU, and Per-Head Muon. The approximately 2.5x scaling-efficiency result is provider-reported for the integrated 2.8T system and does not identify a transferable component effect. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `portia_synapse` | Passage-reviewed comparator: [PortiaSynapse: A Cognitive Spider Architecture for DKL Navigation](../papers/portia_synapse.html). TreeLLM successor architecture for a replacement-compatible Scout, Focus, refinement, coordinate, edge, and confidence route with phased training, diagnostics, stable traits, registry selection, and fallback. | Conflicting source test counts, incomplete integration and comparative benchmarking, possible batch-coupled attention, mutable-memory isolation, and weak exact task metrics remain unresolved; no local route learning is established. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `spider_synapse` | Passage-reviewed comparator: [SpiderSynapse: A Multi-Hypothesis Reasoning Architecture](../papers/spider_synapse.html). Failed predecessor case for multi-hypothesis routing, repeated refinement, mutable working memory, selection, typed output heads, path diagnostics, and one-path recovery. | Its reported plateau does not identify branching, refinement, memory, selector credit, label smoothing, or supervision geometry as the cause and has not been locally reproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `coilmoecot` | Passage-reviewed comparator: CoilMoECOT Whitepaper v2.0. Full composite connector text section-audited. Retains prime-temporal trace features, Graph/Trace-first placement, ledger-derived diagnostic tuples, removable shadow lanes, explicit pre-planner/post-plan/post-run insertion points, anti-experts as visible penalty signals, bounded update slices, and benchmark/canary/rollback promotion. Repeated MoECOT, packaging, and task-system appendices are treated as shared substrate rather than independent evidence. | Design and implementation specification only; no local route, ablation, benchmark, canary, rollback, model-quality, safety, latency, or cost result. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dynamic_llm_routers_2026` | Passage-reviewed comparator: Dynamic LLM Routers are Often Misguided. Compare learned assignment with random assignment between a fixed, well-chosen eligible pair at matched spend. | The comparisons concern whole-model inference services with particular rosters, prices and tasks. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_learning_to_defer_2020` | Passage-reviewed comparator: Consistent Estimators for Learning to Defer to an Expert. Mozannar and Sontag study supervised prediction with a learned decision to predict or refer the case to a downstream expert. | The formal classification setup assumes a downstream expert whose behavior can be characterized. Practical routing also needs capacity, response time, authority and coverage. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_jev_typesafe_2026` | Passage-reviewed comparator: Introducing System One Models & Jev. Jev takes state plus typed questions and scores the permitted responses in parallel. | The launch demonstration uses a short structured state. Schema validity leaves factual correctness and calibration to be measured. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_jev_benchmark_2026` | Passage-reviewed comparator: Evaluating and Benchmarking the System One Model Jev. Table 3 gives UNFAIR-ToS micro-F1 of 0.499 at threshold 0.5 and 0.748 after per-question tuning for Jev 1.13.0. | Thresholds use a separate 1,000-example training/validation sample. Qwen also improves with tuning. A threshold gain alone cannot establish probability calibration. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_jev_one_pass_2026` | Passage-reviewed comparator: What Can't Jev Decide? Probing the Limits of One-Pass Decision Models. Controlled record-selection and repeated-update tasks separate finding a record from computing the final state. Jev could confidently follow a stale summary. | Authored streams and evaluated snapshots bound the result. Independent current evidence is needed when the input itself is stale. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_decision_model_teacher_2026` | Passage-reviewed comparator: Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents. Table 3 reports 71.4% WebShop success for the 1.5B policy trained with hindsight progress scores versus 56.8% for the reported GRPO comparator. | The outcome-only baseline is taken from prior work. Full-trajectory feedback sees later outcomes at training time. It supplies a reward signal rather than a target action distribution. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_deficient_support_2020` | Passage-reviewed comparator: Off-policy Bandits with Deficient Support. A target action with zero logging probability leaves its reward unidentified from logged actions alone. | Reward extrapolation requires additional assumptions. A one-step reward does not represent future trajectories. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_barp_2025` | Passage-reviewed comparator: Learning to Route LLMs from Bandit Feedback: One Policy, Many Trade-offs. BaRP learns an LLM router using feedback on the selected model and an explicit preference over performance and cost. | Online feedback was simulated during training. This cannot supply missing counterfactual outcomes in a deployment log. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_tabular_context_2026` | Passage-reviewed comparator: Scaling Context Down for On-Device Tabular Foundation Models. A 128-row context preserved AUC within five percentage points for a majority of evaluated model-task pairs. Twelve full-context runs hit limits on the tested laptop. | The study used 32 classification tasks. An AUC tolerance does not set an escalation threshold. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_tabiclv2_2026` | Passage-reviewed comparator: TabICLv2: A better, faster, scalable, and open tabular foundation model. TabICLv2 uses pretrained in-context prediction for tabular regression and classification. | Reported benchmark rankings depend on the comparison systems, memory and compute budgets. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_tabarena_2025` | Passage-reviewed comparator: TabArena: A Living Benchmark for Machine Learning on Tabular Data. TabArena compares tree, neural and foundation models with explicit tuning and ensembling budgets. | A leaderboard average does not establish performance on a project-held-out escalation decision. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_selective_qa_shift_2020` | Passage-reviewed comparator: Selective Question Answering under Domain Shift. Compare direct model confidence and calibration on mixtures of in-domain and out-of-domain questions. | The SQuAD and cross-dataset results do not supply a production cutoff for citations or effects. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `learning_compute_topology` | **Author manuscript** · [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). The paper separates where observations go, who evaluates them and whose state can change. | A dispatched request need not authorize any learning. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Packages applicability, fallback and evidence with a candidate so a router can compare it with alternatives. | The package format supplies no route accuracy or end-task result. |
+| `ext_dont_hallucinate_abstain_2024` | **Source note only** · Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration. Supports measuring abstention with coverage, accuracy, calibration, and useful response behavior while treating self-reflection and model agreement as fallible evidence. | The ACL models, prompts, domains, collaboration schemes, and reported gains were not reproduced; the local single-model router is not an independent multi-model panel. |
+| `qcsa_whitepaper` | **Author manuscript** · [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Separates semantic identity and address selection from the physical expert/model route, while making fallback, abstention, load, cost, hardware, permissions, and verifier requirements explicit in the compiled route plan; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. No learned-router, trained-specialist, production, chapter-core promotion, AGI, or ASI result is established. |
+| `relational_dimension_compiler` | **Author manuscript** · [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). The proposed router must account for candidate selection, total cost and fallback. The paper predicts little overhead on tasks solvable by simple operators. | The prediction leaves the size of an acceptable cost increase open. A fixed operator may win at the same quality. |
+| `ext_kimi_k3_2026` | **External comparator** · Kimi K3: Open Frontier Intelligence. The same assignment count can yield different peak loads. | The diagram supplies neither task correctness nor measured latency. |
+| `portia_synapse` | **Source note only** · [PortiaSynapse: A Cognitive Spider Architecture for DKL Navigation](../papers/portia_synapse.html). TreeLLM successor architecture for a replacement-compatible Scout, Focus, refinement, coordinate, edge, and confidence route with phased training, diagnostics, stable traits, registry selection, and fallback. | Conflicting source test counts, incomplete integration and comparative benchmarking, possible batch-coupled attention, mutable-memory isolation, and weak exact task metrics remain unresolved; no local route learning is established. |
+| `spider_synapse` | **Source note only** · [SpiderSynapse: A Multi-Hypothesis Reasoning Architecture](../papers/spider_synapse.html). Failed predecessor case for multi-hypothesis routing, repeated refinement, mutable working memory, selection, typed output heads, path diagnostics, and one-path recovery. | Its reported plateau does not identify branching, refinement, memory, selector credit, label smoothing, or supervision geometry as the cause and has not been locally reproduced. |
+| `coilmoecot` | **Project note only** · CoilMoECOT Whitepaper v2.0. A trace warning can be evaluated without granting a veto. | The composite repeats material from related proposals and supplies no local trial of this specialist. |
+| `ext_dynamic_llm_routers_2026` | **External comparator** · Dynamic LLM Routers are Often Misguided. Compare learned assignment with random assignment between a fixed, well-chosen eligible pair at matched spend. | The comparisons concern whole-model inference services with particular rosters, prices and tasks. |
+| `ext_learning_to_defer_2020` | **External comparator** · Consistent Estimators for Learning to Defer to an Expert. Mozannar and Sontag study supervised prediction with a learned decision to predict or refer the case to a downstream expert. | The formal classification setup assumes a downstream expert whose behavior can be characterized. Practical routing also needs capacity, response time, authority and coverage. |
+| `ext_jev_typesafe_2026` | **External comparator** · Introducing System One Models & Jev. Jev takes state plus typed questions and scores the permitted responses in parallel. | The launch demonstration uses a short structured state. Schema validity leaves factual correctness and calibration to be measured. |
+| `ext_jev_benchmark_2026` | **External comparator** · Evaluating and Benchmarking the System One Model Jev. Table 3 gives UNFAIR-ToS micro-F1 of 0.499 at threshold 0.5 and 0.748 after per-question tuning for Jev 1.13.0. | Thresholds use a separate 1,000-example training/validation sample. Qwen also improves with tuning. A threshold gain alone cannot establish probability calibration. |
+| `ext_jev_one_pass_2026` | **External comparator** · What Can't Jev Decide? Probing the Limits of One-Pass Decision Models. Controlled record-selection and repeated-update tasks separate finding a record from computing the final state. Jev could confidently follow a stale summary. | Authored streams and evaluated snapshots bound the result. Independent current evidence is needed when the input itself is stale. |
+| `ext_decision_model_teacher_2026` | **External comparator** · Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents. Table 3 reports 71.4% WebShop success for the 1.5B policy trained with hindsight progress scores versus 56.8% for the reported GRPO comparator. | The outcome-only baseline is taken from prior work. Full-trajectory feedback sees later outcomes at training time. It supplies a reward signal rather than a target action distribution. |
+| `ext_deficient_support_2020` | **External comparator** · Off-policy Bandits with Deficient Support. A target action with zero logging probability leaves its reward unidentified from logged actions alone. | Reward extrapolation requires additional assumptions. A one-step reward does not represent future trajectories. |
+| `ext_barp_2025` | **External comparator** · Learning to Route LLMs from Bandit Feedback: One Policy, Many Trade-offs. BaRP learns an LLM router using feedback on the selected model and an explicit preference over performance and cost. | Online feedback was simulated during training. This cannot supply missing counterfactual outcomes in a deployment log. |
+| `ext_tabular_context_2026` | **External comparator** · Scaling Context Down for On-Device Tabular Foundation Models. A 128-row context preserved AUC within five percentage points for a majority of evaluated model-task pairs. Twelve full-context runs hit limits on the tested laptop. | The study used 32 classification tasks. An AUC tolerance does not set an escalation threshold. |
+| `ext_tabiclv2_2026` | **External comparator** · TabICLv2: A better, faster, scalable, and open tabular foundation model. TabICLv2 uses pretrained in-context prediction for tabular regression and classification. | Reported benchmark rankings depend on the comparison systems, memory and compute budgets. |
+| `ext_tabarena_2025` | **External comparator** · TabArena: A Living Benchmark for Machine Learning on Tabular Data. TabArena compares tree, neural and foundation models with explicit tuning and ensembling budgets. | A leaderboard average does not establish performance on a project-held-out escalation decision. |
+| `ext_selective_qa_shift_2020` | **External comparator** · Selective Question Answering under Domain Shift. Compare direct model confidence and calibration on mixtures of in-domain and out-of-domain questions. | The SQuAD and cross-dataset results do not supply a production cutoff for citations or effects. |
+| `circle_selector` | **Project working paper** · [What can a selector actually know?](../papers/circle_selector.html). The attainable retrospective gain depends on which outputs the selector could legally return. | The two extra successes are hindsight opportunities. Preserve the three-candidate charge, two unsafe outputs for the full router and zero for LLM-first. |
+| `ext_xgboost_2016` | **External comparator** · XGBoost: A Scalable Tree Boosting System. A tree ensemble provides a substantive comparator for structured inputs. | One threshold tree does not reproduce the optimized ensemble or its runtime. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2 matched routing result
@@ -1171,16 +1325,31 @@ or production transfer. `routing-heads-and-specialist-cores.core` remains
 
 ## Post-v2.1 ambiguous routing result
 
-The successor workload deliberately includes ten held-out requests for each of
-six actions. The learned router selects 59/60 correct routes, the oracle 60/60,
-the rule route 41/60, and the generalist 10/60; fallback, abstention, and
-clarification all activate. This resolves the earlier “indistinguishable
-policies” defect only within the frozen finite set. All 360 generated
-substantive candidates are wrong, so the learned policy's 20 correct outcomes
-come entirely from correct fallback/abstention/clarification behavior. The
-routing disposition is `narrow`: route discrimination and selective non-answer
-coverage are established locally, while specialist answer utility,
-interference, calibration, and transfer are not.
+On 60 synthetic requests, ten per action, the learned classifier matched
+59 target routes. The oracle matched 60, the rule matched 41 and the
+generalist matched ten. Which of those counts tells us how many correct
+answers reached a user?
+
+The 20 correct end decisions were ten abstentions and ten requests for
+clarification. Fallback also ran, but contributed no correct answer.
+The [runner](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/scripts/run_post_v2_1_p2.py#L107-L164)
+called one model four times per request, with three individual prompts
+and one request for a list of three alternatives. It allowed 160 tokens
+per call. The [saved records](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/experiments/post_v2_1_evidence_program/p2/results/test.json)
+show two reasons to count generations and scoring slots separately.
+
+| Check | Observation | Consequence |
+|---|---|---|
+| Did an answer follow a completed reasoning block? | All 240 outputs opened a block. None contained the closing marker. | The records leave the stop reason unknown. |
+| Did the diversity prompt produce independent alternatives? | On every request the three diversity slots were byte-for-byte copies of that one response. | The six slots per request contain only four distinct strings. |
+| What did the scorer accept? | Zero of 360 slots passed exact scoring. The [evaluator](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/scripts/post_v2_1_p2_evaluator.py#L37-L51) flags a parse failure only for an empty normalized string. | An unfinished response can score as wrong without triggering a parse failure. |
+
+The historical disposition remains `narrow`. This run distinguishes
+routing policies but leaves specialist competence unresolved. On development
+cases, record stop reasons, separate final answers from incomplete responses,
+and count distinct alternatives. First measure how often at least one
+valid candidate is correct. Then measure how often the selector finds it.
+Retain incomplete attempts in the end-to-end denominator.
 
 This result came from one synthetic six-action workload, one seed, the
 `mlx-community/Qwen3-4B-4bit` model, and an internal deterministic criterion
@@ -1197,22 +1366,23 @@ cost, and transfer have been measured.
 
 ## Summary
 
-Routing makes modular intelligence governable only when it is recorded as a bounded decision. The head selects; the specialist acts within a local envelope; evidence updates readiness; residuals become future pressure. The folded MoECOT material adds the runtime packet shape that a concrete orchestrator would need to emit. The sources, fixtures, finite Lean predicates, readiness/residual harness, and route-lease harness define and exercise parts of that decision surface; they do not establish production runtime behavior.
+Would you replace the router?
+In the [ambiguous workload](#post-v2.1-ambiguous-routing-result) the learned router selected the intended route on 59 of 60 requests.
+Asking a question or declining to act could earn a correct decision.
+Neither delivers a substantive answer.
 
-The bounded empirical record goes one step further but exposes a harder
-failure. A learned router distinguished 59/60 routes in the ambiguous local
-workload and used selective non-answer actions, while every substantive
-candidate answer was wrong. The project therefore has local evidence for route
-discrimination and non-answer coverage, not for useful specialist intelligence.
-The next proof burden is joint: improve substantive task utility under matched
-resources while preserving calibration, least authority, fallback, latency,
-cost, replay, and residual honesty on natural and adversarial holdouts.
+Look at what reached the scorer.
+None of the 240 generations closed its reasoning block.
+When a list failed, the scorer counted the failure in several slots.
+The 360 failed slots do not represent 360 independent attempts.
+This was one model and one seed on a synthetic workload.
+Those records leave the contribution of the specialists unresolved.
 
-The router therefore becomes a control surface for capability, authority, memory, cost, fallback, and lifecycle rather than a clever dispatcher. The readiness gate is what the router must respect: a capability can be semantically appropriate and still not ready for ordinary use.
-
-The handoff is strict: the router may propose a route, but readiness determines whether that route is ordinary, canary, diagnostic, quarantined, or residual.
-
-A route should explain why this specialist, under this authority, now. If that answer cannot be reconstructed, the router is not yet a governable control surface.
+First establish that the answer path can deliver complete responses.
+Then compare a simple routing rule and the learned router on the same fresh requests, with equal resources.
+Count correct refusals separately from completed work.
+Keep the rule if it serves the same requests just as well for less.
+The proposed routing record would preserve the choice, alternatives, permissions and fallback for later review.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -1249,4 +1419,7 @@ Across 76 atoms, the terminal ledger records 76 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Routing records why a specialist was selected, but selection is not qualification. Replaceable Cognitive Substrates: Beyond Transformer Monoculture asks what the router may point at when the learned engine is no longer assumed to be a Transformer. It defines the substrate-neutral proposal, state, evidence, cost, fallback, and lifecycle boundary that lets different computational affordances compete without inheriting effect authority.
+Suppose the routing rule stays fixed while a different specialist takes the same calls.
+Test whether the replacement can use the required state, return an answer at the promised cost and yield control when it fails.
+Use the comparison in [Replaceable Cognitive Substrates: Beyond Transformer Monoculture](replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd).
+A good route gives the replacement no additional authority.

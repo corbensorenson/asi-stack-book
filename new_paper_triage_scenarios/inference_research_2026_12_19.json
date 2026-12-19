@@ -1,0 +1,137 @@
+{
+  "scenario_id": "inference-research-2026-12-19",
+  "scenario_scope": "Compare selective numerical refinement and prefix admission with confidence and recency controls.",
+  "case_validity_state": "reviewed",
+  "cases": [
+    {
+      "case_id": "ext-flexquant-2025",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "An entropy signal can control precision changes during generation.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "A sequential trigger does not give an exact allocation over a known batch of character contexts."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-cascade-deferral-2023",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Confidence in the initial prediction can miss the comparative value of deferral.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Classifier comparisons do not directly measure the value of correcting rounding in one fitted head."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-prefix-recency-2026",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Recency is a strong baseline for prefix caching on the traces studied.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The objective can change once a separate pool charges for each placement."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-kvlearn-2026",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Retention can depend on both a reuse estimate and a cost model.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "An unpriced metadata directory in a trace simulation supplies no measurement of real network cost."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    },
+    {
+      "case_id": "ext-learned-prefix-caching-2025",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "fast-generation-architectures",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Conversation content can inform predictions about future turns.",
+      "required_before_drafting": [
+        "Read the primary publication outcome and evaluation scope."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Anonymous block traces cannot recover this content signal."
+      ],
+      "non_claims": [
+        "Source comparison supplies no independent local replication."
+      ]
+    }
+  ],
+  "validation_boundary": "Editorial routing of external evidence.",
+  "support_state_effect": "record_shape_only",
+  "non_claims": [
+    "External evidence is scoped to its reported workloads."
+  ]
+}

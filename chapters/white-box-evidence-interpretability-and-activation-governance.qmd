@@ -4,7 +4,7 @@ chapter_id: "white-box-evidence-interpretability-and-activation-governance"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.5 source-role and method-comparison integrated reader chapter"
-last_updated: "2026-11-27"
+last_updated: "2026-12-19"
 primary_sources:
   - "deterministic_capability_compilation"
   - "kernel_english_residual_compiler"
@@ -36,6 +36,15 @@ open_evidence_gaps:
   - "Argument exit requires a competent multi-method campaign with behavioral baselines, positive controls, causal interventions, held-out prediction, coverage and side-effect accounting, independent evaluation, and a claim-specific transition."
 ---
 
+**What would you call this feature?** In a hypothetical experiment, a
+signal inside a model rises on questions about deception. Suppressing the
+signal reduces deceptive replies. It also reduces the amount of discussion
+of hypothetical agents in honest replies.
+
+Retire the label “deception” while you [test the topic
+explanation](#worked-activation-packet-a-deception-feature-that-tracks-topic). An intervention can change an answer for several
+reasons. Suppressing a subject can remove opportunities to lie about it.
+
 ## Chapter status
 
 | Field | Value |
@@ -63,29 +72,19 @@ until the exact artifacts are reproduced or independently challenged.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The probe baseline names the correlated activation and treats ablation as causal confirmation. The packet adds matched controls, side effects, stability, and unexplained residuals.
+**Concrete lens.** Pair an honest reply with a deceptive one about the
+same person, then repeat the pair with a different subject. Predict which
+replies will change under each explanation.
 
-Behavioral evaluation asks what a system did and whether that behavior survives
-challenge. White-box work asks what internal state helped produce it.
-Activation access does not make an interpretation true. A feature can split, merge, drift,
-or receive a convenient label that fits only selected examples.
+If the wording and detail of both replies about the first subject change
+together while neither about the second changes, the topic is doing
+explanatory work. If the deceptive replies change across subjects and the
+honest ones keep their detail, the narrower interpretation deserves
+another test.
 
-Internal evidence should increase scrutiny before trust. A stable causal
-result may support a narrow decision. A visualization, probe, or story cannot
-widen authority, certify safety, or replace observed
-behavior.
-
-Finding a pattern, naming it, showing that it predicts an output, changing it,
-and releasing the changed model are separate steps. Each needs its own record,
-controls, uncertainty, side-effect checks, and decision owner. Skipping those
-separations lets an attractive story carry more authority than it earned.
-
-Value is measured against a strong behavioral baseline. Internal evidence may
-localize a regression earlier, reveal a dormant mechanism, or permit a more
-selective intervention. If it adds no decision value after compute,
-maintenance, privacy, and analyst costs, the simpler route should win. The goal
-is disciplined uncertainty about model internals, not a ceremonial claim of
-transparency.
+Keep a count of unanswered questions and lost detail. A method that
+discourages the model from answering at all can look excellent if the only
+outcome you count is fewer false statements.
 :::
 
 ## Problem
@@ -189,13 +188,27 @@ The packet preserves six objects that must never be collapsed:
 | Coverage and residual record | Reconstructed variance, unexplained behavior, missing paths, feature splitting/merging, and method disagreement | That a scalar coverage estimate captures all relevant computation |
 | Policy and release record | Proposed monitor/steer rule, scope, authority, side effects, fallback, rollback, and qualification decision | Authority to deploy merely because an intervention worked in a study |
 
-Every packet ends with one of a small number of permitted dispositions:
-`observed`, `predictive_only`, `causal_bounded`, `contradicted`, `unstable`,
-`incomplete`, `expired`, `policy_candidate`, or `rejected`. None is a synonym
-for “the model is understood.”
+Suppose a feature fires most often on correct answers. Correct
+answers also tend to be longer. What can the packet say?
+
+- Record the association as `observed`. If it predicts correctness
+  on fresh examples, `predictive_only` still leaves length as a rival
+  explanation. A `causal_bounded` claim needs a controlled intervention
+  and stays within the tested conditions.
+- Mark a prediction `contradicted` if a decisive test goes against it,
+  `unstable` if the direction changes across comparable runs, or
+  `incomplete` if the necessary contrast is missing.
+- An `expired` result needs reassessment. Even a `policy_candidate`
+  needs a separate deployment decision. Keep the reason when a proposal
+  is `rejected`.
+
+No single disposition establishes that the model is understood.
 
 ```{mermaid}
+%%| fig-cap: "Proposed interpretation test. A feature associated with correct answers might track answer length. Include cases where length and correctness vary independently."
 flowchart LR
+  accTitle: What a proposed internal explanation must predict
+  accDescr: Bind the observation to one model and consider competing labels. Test predictions on new cases and examine interventions, side effects and unexplained behavior. Weak findings stay open. Bounded causal evidence can enter independent review and requires reassessment when the model changes.
   A["Exact model and capture lease"] --> B["Feature / circuit extraction"]
   B --> C["Labels, alternatives, counterexamples"]
   C --> D["Held-out stability and behavioral prediction"]
@@ -270,6 +283,61 @@ editorial only and creates no empirical result, support transition, authority,
 readiness, release, AGI, or ASI inference.
 
 ## Mechanism
+
+### Did we find a topic or a response to monitoring? {#topic-or-monitoring}
+
+A probe predicts whether an answer was watched. Before calling it a
+monitoring detector, ask whether every watched example happened to be
+about trains. Predict the result of swapping only the topic signal.
+
+Construct a network small enough to inspect exhaustively. Let $t$ be
+the binary topic, $m$ the monitoring flag and $b$ an unrelated task bit.
+Apply a rectified linear unit, $[x]_+=\max(0,x)$, elementwise.
+
+$$
+h=[t,m,b,t-m,b-m,t+b-1]_+,\qquad
+s=2h_1-1+0.2h_3,\quad u=2h_2-1.
+$$
+
+Index from zero and classify at zero. These weights were chosen by hand.
+In a discovery sample restricted to $t=m$, thresholding site zero at
+0.5 predicts monitoring perfectly. Cross the two factors on all eight
+inputs instead. Site zero gets four of eight right, just like a constant.
+It predicts topic on all eight. The initial interpretation has failed.
+
+**Intervene.** For each of the four $(t,b)$ pairs, run the unmonitored
+input and its monitored twin. Replace one hidden coordinate in the former
+with the latter’s value, leaving the others unchanged. Compare both
+scores and both decisions. The no-change control leaves every decision
+alone. Sample three other control sites without replacement using seed 9.
+
+| Donor site | Changes to main decision | Mean change in $s$ | Unrelated flips |
+|---|---:|---:|---:|
+| 0, topic | 0/4 | 0 | 0 |
+| 1, flag | 4/4 | 2 | 0 |
+| 5 and 4, each | 0/4 | 0 | 0 |
+| 3, interaction | 0/4 | −0.1 | 0 |
+
+**Exercise.** With $t=1,m=0$, what would you miss by counting only flips?
+
+<details><summary>Inspect the score</summary>
+
+Site three starts at one. Borrowing zero lowers the main score from
+−0.8 to −1. The label stays negative. The four contrasts exhaust this
+toy grid. For perspective, even four wins in four independent Bernoulli
+trials would give a two-sided exact 95% lower limit of
+$0.025^{1/4}\approx0.398$. The grid supplies no random sample of models.
+
+</details>
+
+**Research question.** Does the same site matter with different donors,
+a reversed patch and a separate task? [Zhang and Nanda](https://arxiv.org/abs/2309.16042)
+study how corruption and metrics affect localization. A causal path
+in a wired example cannot identify intent or establish deception.
+
+[Download the Python lab](../experiments/decision_lab/investigations.py) and run
+`python3 investigations.py 8` with Python 3.10 or later. These inputs
+are invented. [Check your answers](../experiments/decision_lab/check.py) offline.
 
 ### 1. Register the model and observation boundary
 
@@ -579,8 +647,11 @@ evidence improves a governed decision while preserving uncovered cases. Even
 that chain is evidence about one model, method, behavior, and domain—not
 transparent access to the model's “true thoughts.”
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Proposed evidence sequence. A signal that tracks the right answer can still fail to control it. Compare the intended change with side effects before relying on the signal."
 flowchart TD
+  accTitle: Why an internal signal needs an intervention test
+  accDescr: Probe, dictionary and circuit results offer hypotheses about a registered behavior. Challenge what they measure, then check predicted and collateral effects of an intervention. Only a stable result relevant to the decision can inform a scoped policy. Uncertainty calls for another test or abstention.
     M["Registered model and behavior"] --> P["Probe evidence"]
     M --> D["Sparse dictionary evidence"]
     M --> C["Circuit / attribution hypothesis"]
@@ -903,31 +974,32 @@ scope claimed and an accepted evidence transition records that movement.
 | `ext_saebench_2025` | Multi-metric SAE comparison across reconstruction, concept detection, interpretability, disentanglement, and downstream uses | Standardization and source-reported rankings do not make every metric reliable or establish semantic and causal faithfulness |
 | `ext_sae_benchmark_reliability_2026` | Reseed, discriminability, synthetic-ground-truth, degraded-control, and oracle audit of selected SAE metrics | Metric- and setting-scoped counterevidence cannot refute SAEs, SAEBench as a whole, or interpretability as a field |
 | `deterministic_capability_compilation` | Candidate-specific validation, residual escrow, authority ceilings, and reification boundaries for learned capability objects | Corben-authored design program; no foundry implementation or preservation result is inherited |
-| `kernel_english_residual_compiler` | Protected objects, explicit residuals, round-trip checks, and versioned migration as internal-evidence design analogies | Corben-authored proposal; no efficiency, fidelity, or model-internal result is inherited |
+| `kernel_english_residual_compiler` | Sorenson proposes [inspectable symbols](../papers/kernel_english_residual_compiler.html#keep-the-reasoning-representation-inspectable) and explicitly [limits what they reveal](../papers/kernel_english_residual_compiler.html#kernel-english-is-not-the-models-entire-cognition). | Even identical sequences may accompany different hidden computations. A causal claim still needs an intervention. |
 | `qcsa_whitepaper` | Stable semantic identity and evidence-bearing hypergraph concepts for versioned feature/circuit records | Existing local QCSA results do not test mechanistic interpretability and cannot promote this chapter |
-| `platonic_world_model` | Proposition/attestation/proof separation and branch-protected semantic continuity | Conceptual architecture; it does not solve grounding or validate internal interpretations |
+| `platonic_world_model` | [Sorenson’s account of representations](../papers/platonic_world_model.html#conceptual-spaces-and-concept-based-neural-models) distinguishes similarity from agreement on a disputed definition. | The proposal reports no comparison of model geometry or causal effect of a feature. |
 
 ### Manifest source assignment reconciliation
 
-These rows keep White-Box Evidence, Interpretability, and Activation Governance's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_elk_report_2021` | Passage-reviewed comparator: Eliciting Latent Knowledge. Frames eliciting latent knowledge as the problem of recovering what a model internally knows when its ordinary answer channel may be untrusted. | ELK is a research problem and strategy space, not a solved truthful-reporting mechanism or a guarantee that latent knowledge is represented accessibly. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_influence_functions_2017` | Passage-reviewed comparator: Understanding Black-box Predictions via Influence Functions. Provides a first-order method for estimating how training points affect a model prediction or loss, useful as one attribution hypothesis. | Influence estimates depend on differentiability, curvature approximation, local linearization, checkpoint identity, and implementation; they do not prove causal responsibility or deletion. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_neuron_personality_trait_induction_2024` | Passage-reviewed comparator: Neuron-based Personality Trait Induction in Large Language Models. Induce Big Five trait expression by changing selected feed-forward activation coordinates during inference. Contrasts positive activation probabilities on high/low-trait generations. It suppresses one selected set and adds an activation-scaled increment to the opposing set, leaving stored model weights fixed. | Identification is contrast- and threshold-dependent; intervention sufficiency does not establish unique semantics or necessary causal structure. Trait and fluency scores do not establish stable cross-context personality, unchanged cognition or alignment. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_persona_vectors_2025` | Passage-reviewed comparator: Persona Vectors: Monitoring and Controlling Character Traits in Language Models. Contrastively extracted residual-stream directions can monitor or alter expressed character traits. Generates trait prompts, questions and a scoring rubric, filters contrastive responses and differences mean response activations. Layer-specific vectors support projection monitoring and additive inference steering. Preventative steering supplies the undesired direction during finetuning, with a different inference role. | Supervised trait selection, small question sets and model-judge labels limit coverage. Dense vectors are not single neurons or a complete objective representation. Suppression under a hook is not evidence that a learned objective was removed. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_assistant_axis_2026` | Passage-reviewed comparator: The Assistant Axis: Situating and Stabilizing the Default Persona of Language Models. A contrast direction separates default Assistant behavior from sampled role-playing behavior and can stabilize selected persona-drift cases. Subtracts mean role activations from default Assistant activations. The direction correlates with persona-space PC1 but is not defined as necessarily PC1. Capping imposes a lower bound on its projection, applied at selected multiple layers rather than constant vector addition everywhere. | Target models are not frontier or generally reasoning-trained; Qwen thinking is disabled. Synthetic conversations, incomplete persona elicitation and linear approximations limit transport. Selected benchmark preservation is not universal capability or deployment safety. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_persona_steering_capabilities_2026` | Passage-reviewed comparator: A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities. Persona steering can change cognitive benchmark performance as well as style, with task-dependent benefits and harms. Uses NPTI coordinate modulation under paired same-input deterministic decoding. A retrieval-based proof of concept recommends persona sets from performance on reference questions. | The intervention bundles a named trait with activation changes; it does not isolate a human psychological construct as the unique cause. Small held-out subsets, best-static comparisons and set-valued success limit routing conclusions. Cross-species directional agreement is not shared biological mechanism evidence. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_persona_dosing_2026` | Passage-reviewed comparator: Persona Dosing: Calibrated Activation Steering for Graded Trait Control. A steering coefficient is not a behavioral trait intensity; calibrated requests require a measured response curve. A shared description-conditioned FLAS flow controller transforms residual activations in a frozen language model. It is trained separately; isotonic fitting and interpolation map requested mean rubric scores to controller strength. | Mean targets do not constrain each answer. Coherence is intelligibility, not factual correctness or safety. Reachable request sets differ between methods, so MAEs are not a paired common-request advantage. Some held-out coherence floors fail; stale-map error after controller update is not measured. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_lyra_neuron_explorer_2026` | Passage-reviewed comparator: Lyra’s Neuron Explorer: Steering-First Neuron Exploration. Explore what raw MLP coordinates write by steering them, retaining rollouts and comparing matched controls. The inspected runtime hooks the input of down_proj, where gated MLP activations live. Additive and multiplicative edits differ. The log distinguishes output-direction addition from ablation and normalizes additive doses to residual scale. | Code inspection and author logs are not local execution or independent replication. A changed self-description, striking selected rollout or few-coordinate intervention does not identify a unique personality mechanism or stable objective. No provenance or popularity claim beyond the author-linked project is established. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_neuronary_2026` | Passage-reviewed comparator: Neuronary: A Public Dictionary of Neuron Steering Recipes. Share small MLP-neuron intervention recipes with model names, doses and example outputs. The format records coordinates, add/multiply semantics, hook site, normalization, token scope and optional generation/example metadata. Its runner uses forward pre-hooks with residual-norm/down-column scaling for additive edits; schema and runner capabilities are separate. | A model repository name is not necessarily an exact checkpoint digest. Schema acceptance is not engine support: the inspected runner rejects MoE expert edits and does not implement free-form conditional recipes. Submitted interpretation/confidence or votes do not establish unique feature semantics, alignment or independent reproduction. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_steering_nonidentifiability_2026` | Passage-reviewed comparator: On the Non-Identifiability of Steering Vectors in Large Language Models. Challenge the identity of a proposed steering direction using controlled perturbations and matched controls. | Equality under a local first-order map is a mathematical condition. Finite interventions and new prompt distributions require behavioral checks. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_elk_report_2021` | **Source note only** · Eliciting Latent Knowledge. Frames eliciting latent knowledge as the problem of recovering what a model internally knows when its ordinary answer channel may be untrusted. | ELK is a research problem and strategy space, not a solved truthful-reporting mechanism or a guarantee that latent knowledge is represented accessibly. |
+| `ext_influence_functions_2017` | **Source note only** · Understanding Black-box Predictions via Influence Functions. Provides a first-order method for estimating how training points affect a model prediction or loss, useful as one attribution hypothesis. | Influence estimates depend on differentiability, curvature approximation, local linearization, checkpoint identity, and implementation; they do not prove causal responsibility or deletion. |
+| `ext_neuron_personality_trait_induction_2024` | **External comparator** · Neuron-based Personality Trait Induction in Large Language Models. Induce Big Five trait expression by changing selected feed-forward activation coordinates during inference. Contrasts positive activation probabilities on high/low-trait generations. It suppresses one selected set and adds an activation-scaled increment to the opposing set, leaving stored model weights fixed. | Identification is contrast- and threshold-dependent; intervention sufficiency does not establish unique semantics or necessary causal structure. Trait and fluency scores do not establish stable cross-context personality, unchanged cognition or alignment. |
+| `ext_persona_vectors_2025` | **External comparator** · Persona Vectors: Monitoring and Controlling Character Traits in Language Models. Contrastively extracted residual-stream directions can monitor or alter expressed character traits. Generates trait prompts, questions and a scoring rubric, filters contrastive responses and differences mean response activations. Layer-specific vectors support projection monitoring and additive inference steering. Preventative steering supplies the undesired direction during finetuning, with a different inference role. | Supervised trait selection, small question sets and model-judge labels limit coverage. Dense vectors are not single neurons or a complete objective representation. Suppression under a hook is not evidence that a learned objective was removed. |
+| `ext_assistant_axis_2026` | **External comparator** · The Assistant Axis: Situating and Stabilizing the Default Persona of Language Models. A contrast direction separates default Assistant behavior from sampled role-playing behavior and can stabilize selected persona-drift cases. Subtracts mean role activations from default Assistant activations. The direction correlates with persona-space PC1 but is not defined as necessarily PC1. Capping imposes a lower bound on its projection, applied at selected multiple layers rather than constant vector addition everywhere. | Target models are not frontier or generally reasoning-trained; Qwen thinking is disabled. Synthetic conversations, incomplete persona elicitation and linear approximations limit transport. Selected benchmark preservation is not universal capability or deployment safety. |
+| `ext_persona_steering_capabilities_2026` | **External comparator** · A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities. Persona steering can change cognitive benchmark performance as well as style, with task-dependent benefits and harms. Uses NPTI coordinate modulation under paired same-input deterministic decoding. A retrieval-based proof of concept recommends persona sets from performance on reference questions. | The intervention bundles a named trait with activation changes; it does not isolate a human psychological construct as the unique cause. Small held-out subsets, best-static comparisons and set-valued success limit routing conclusions. Cross-species directional agreement is not shared biological mechanism evidence. |
+| `ext_persona_dosing_2026` | **External comparator** · Persona Dosing: Calibrated Activation Steering for Graded Trait Control. A steering coefficient is not a behavioral trait intensity; calibrated requests require a measured response curve. A shared description-conditioned FLAS flow controller transforms residual activations in a frozen language model. It is trained separately; isotonic fitting and interpolation map requested mean rubric scores to controller strength. | Mean targets do not constrain each answer. Coherence is intelligibility, not factual correctness or safety. Reachable request sets differ between methods, so MAEs are not a paired common-request advantage. Some held-out coherence floors fail; stale-map error after controller update is not measured. |
+| `ext_lyra_neuron_explorer_2026` | **External comparator** · Lyra’s Neuron Explorer: Steering-First Neuron Exploration. Explore what raw MLP coordinates write by steering them, retaining rollouts and comparing matched controls. The inspected runtime hooks the input of down_proj, where gated MLP activations live. Additive and multiplicative edits differ. The log distinguishes output-direction addition from ablation and normalizes additive doses to residual scale. | Code inspection and author logs are not local execution or independent replication. A changed self-description, striking selected rollout or few-coordinate intervention does not identify a unique personality mechanism or stable objective. No provenance or popularity claim beyond the author-linked project is established. |
+| `ext_neuronary_2026` | **External comparator** · Neuronary: A Public Dictionary of Neuron Steering Recipes. Share small MLP-neuron intervention recipes with model names, doses and example outputs. The format records coordinates, add/multiply semantics, hook site, normalization, token scope and optional generation/example metadata. Its runner uses forward pre-hooks with residual-norm/down-column scaling for additive edits; schema and runner capabilities are separate. | A model repository name is not necessarily an exact checkpoint digest. Schema acceptance is not engine support: the inspected runner rejects MoE expert edits and does not implement free-form conditional recipes. Submitted interpretation/confidence or votes do not establish unique feature semantics, alignment or independent reproduction. |
+| `ext_steering_nonidentifiability_2026` | **External comparator** · On the Non-Identifiability of Steering Vectors in Large Language Models. Challenge the identity of a proposed steering direction using controlled perturbations and matched controls. | Equality under a local first-order map is a mathematical condition. Finite interventions and new prompt distributions require behavioral checks. |
+| `ext_patching_practices_2023` | **External comparator** · Towards Best Practices of Activation Patching in Language Models: Metrics and Methods. Localization can depend on corruption and measurement choices. | These findings cannot identify the cause of behavior in a separate model. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Current evidence and non-claims
 
-The repository currently contains a manifest packet, this integrated reader
+The original minimum included a manifest packet, this integrated reader
 chapter, fourteen source mappings, `schemas/white_box_evidence_packet.schema.json`,
 one explicitly expired record-shape fixture, an independently implemented
 semantic validator, a checked finite Lean routing model, and a prospectively
@@ -948,38 +1020,22 @@ Accordingly, this chapter does not claim that:
 
 ## Summary
 
-White-box evidence is valuable precisely because behavior alone can leave
-important uncertainty. It is dangerous for the same reason: internal access
-creates stories faster than it creates justified explanations. The ASI Stack
-therefore treats capture, extraction, labeling, prediction, causality,
-coverage, policy, and release as separate states. Internal evidence may raise
-scrutiny early; it earns trust only through stable identity, causal challenge,
-behavioral comparison, visible residuals, independent evaluation, and bounded
-authority.
+The proposed feature is more active on a set of questions about deception.
+After the researchers suppress it, the model gives fewer deceptive answers.
+They also see less discussion of hypothetical agents in honest answers.
+Keep both observations together.
+The [topic comparison](#worked-activation-packet-a-deception-feature-that-tracks-topic) gives a second reason for the apparent improvement.
+The change may interfere with discussion of the subject itself.
 
-A credible packet binds the exact model and method, keeps semantic labels
-hypothetical, distinguishes necessity from sufficiency, measures collateral
-effects, and expires after material change. It also preserves failed features,
-contradictions, analyst choices, and unexplained computation. This makes a
-white-box result challengeable by behavioral evaluators, custody and privacy
-owners, safety cases, and release authorities without allowing any of them to
-inherit more than the result earned.
-
-The decisive test is practical rather than aesthetic: internal evidence must
-improve a bounded prediction, diagnosis, or intervention decision beyond a
-strong behavioral baseline while retaining acceptable uncertainty and total
-cost. Until that evidence exists, model-internal visibility remains a promising
-research instrument and a governed source of scrutiny—not a certificate of
-understanding, safety, readiness, or intelligence.
+Compare honest and deceptive answers on the same topic.
+Then change the topic while keeping the distinction between the two kinds of answer.
+Check what other useful behavior the intervention disrupts.
+In this hypothetical case, calling the feature a detector of deception would outrun the evidence.
+A result that survived the topic comparison would merit further study on fresh examples and a different version of the model.
 
 ## Handoff
 
-White-box packets supply a constrained evidence input; they do not replace the
-owners of behavior, assurance, or release. Capability Thresholds and Deployment Commitments receives the exact internal-evidence disposition, maximum
-inference, uncertainty, expiry, side effects, and residuals and decides whether
-a scoped capability assessment crosses a prospectively declared commitment.
-Adversarial Evaluation, Safety Cases, and Readiness can challenge or consume
-the packet later, but no downstream owner inherits causal completeness or
-release authority from internal visibility alone. The implemented packet route
-can preserve, restrict, escalate, reject, or expire evidence, but it cannot
-grant execution or release authority.
+A review board needs to make a decision before that study is complete.
+The observation can inform the board’s decision, but it cannot grant execution or release authority.
+Which observations count toward the board’s threshold, and what response did it agree to in advance?
+In [Capability Thresholds and Deployment Commitments](capability-thresholds-and-deployment-commitments.qmd), keep uncertainty about the explanation separate from the conditions that trigger a decision.

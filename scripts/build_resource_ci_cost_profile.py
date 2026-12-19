@@ -8,13 +8,15 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 import statistics
-import subprocess
-import sys
+import os
 from typing import Any
+
+from repository_custody import reviewed_record
 
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT / "experiments" / "resource_ci_cost_profile" / "results" / "2026-07-04-main.json"
+REVISION = "f27a6a8dffe03977969b6332d0e81314f29be052"
 PROFILE_ID = "resource-ci-cost-profile-2026-07-04-main"
 WORKFLOW = "Publish Quarto site"
 BRANCH = "main"
@@ -36,12 +38,16 @@ LEAN_THEOREMS = [
 
 
 def run_command(args: list[str]) -> str:
-    result = subprocess.run(args, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    if result.returncode != 0:
-        sys.stderr.write(result.stdout)
-        sys.stderr.write(result.stderr)
-        raise SystemExit(result.returncode)
-    return result.stdout
+    from review_capture import capture
+
+    return capture(ROOT, args, timeout=90, env={
+        **os.environ, "GH_PROMPT_DISABLED": "1", "GH_NO_UPDATE_NOTIFIER": "1",
+        "GH_PAGER": "cat", "GH_NO_EXTENSION_UPDATE_NOTIFIER": "1",
+    }).stdout
+
+
+def checked_result(*, restore: bool = False) -> dict:
+    return json.loads(reviewed_record(ROOT, RESULT, REVISION, restore=restore))
 
 
 def parse_time(value: str) -> datetime:
@@ -230,6 +236,8 @@ def build_record() -> dict[str, Any]:
         "databaseId,displayTitle,headSha,status,conclusion,createdAt,updatedAt,event,workflowName,url",
     ]
     raw_runs = json.loads(run_command(list_command))
+    if not isinstance(raw_runs, list) or not 1 <= len(raw_runs) <= RUN_LIMIT:
+        raise ValueError("expected one to eight workflow runs")
     runs = [normalize_run(raw) for raw in raw_runs]
     failure_events = []
     for run in runs:
@@ -299,17 +307,21 @@ def build_record() -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the Resource Economics CI cost profile.")
-    parser.add_argument("--write-result", action="store_true", help=f"write {RESULT.relative_to(ROOT)}")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write-result", action="store_true", help="restore the missing July record offline")
+    mode.add_argument("--check", action="store_true", help="verify the original result against local Git")
     args = parser.parse_args()
-
-    record = build_record()
-    text = json.dumps(record, indent=2, sort_keys=True) + "\n"
-    if args.write_result:
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(text, encoding="utf-8")
-        print(f"Wrote {RESULT.relative_to(ROOT)}")
-    else:
-        print(text, end="")
+    try:
+        if args.write_result or args.check:
+            record = checked_result(restore=args.write_result)
+            print(f"Verified {len(record['runs'])} saved workflow runs at {REVISION}.")
+        else:
+            record = build_record()
+            record["profile_id"] = "unreviewed-live-preview"
+            record["command"] = "python3 scripts/build_resource_ci_cost_profile.py"
+            print(json.dumps(record, indent=2, sort_keys=True))
+    except (OSError, ValueError, RuntimeError, KeyError) as error:
+        raise SystemExit(f"CI cost profile refused: {error}") from error
 
 
 if __name__ == "__main__":

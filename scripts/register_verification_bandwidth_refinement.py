@@ -25,7 +25,14 @@ ARTIFACTS = [
 
 def main() -> None:
     value = json.loads(REGISTRY.read_text())
-    value["units"] = [unit for unit in value["units"] if unit.get("script") != SCRIPT]
+    # This was a one-time installer. Re-appending an existing unit would
+    # renumber it and break readers that address its published ID.
+    matching = [u for u in value["units"] if u.get("script") == SCRIPT]
+    if matching:
+        if len(matching) != 1:
+            raise ValueError(f"Expected one registration for {SCRIPT}")
+        print(f"Already registered as {matching[0]['id']}")
+        return
     order = len(value["units"]) + 1
     value["units"].append({
         "id": f"validate_verification_bandwidth_refinement:{order}",
@@ -42,7 +49,7 @@ def main() -> None:
             "two valid and seven invalid contradiction traces",
             "three valid and five invalid capacity traces",
             "twelve routes and five reachable stages",
-            "thirty-one rejected mutations",
+            "87 rejected mutations across 31 route and 56 lifecycle cases",
             "no support-state effect",
         ],
         "claim_scope": "One finite authored plan/execution lifecycle and three existing bounded synthetic suites only.",

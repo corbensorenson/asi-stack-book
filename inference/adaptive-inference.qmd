@@ -1,0 +1,165 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# When to buy another attempt {.unnumbered}
+
+You have enough time to revisit **one** of three requests. A fare
+lookup looks easy. A transfer has two plausible routes. A balance
+calculation looks impossibly hard. Which gets the extra time?
+
+A second attempt can repair a mistake or damage a correct answer.
+The most difficult question may remain difficult after every additional
+pass. What matters is the change in the outcome you care about.
+
+## Estimate gains and losses {#repair-versus-harm}
+
+Here is an invented development set with 100 examples of each type.
+Both the initial answer and a revised answer were scored on each case.
+The type is visible from the requested operation before answering.
+Suppose a revision costs 40 ms and replaces the initial result.
+
+| Request type | Initially right | Wrong to right | Right to wrong | Right after revision |
+|---|---:|---:|---:|---:|
+| Lookup | 96 | 2 | 4 | 94 |
+| Transfer | 60 | 22 | 6 | 76 |
+| Balance | 20 | 5 | 3 | 22 |
+
+**Predict.** The next three requests have these same types, one of
+each. Which gets a revision? How many correct answers do you expect
+to gain over choosing uniformly at random?
+
+<details>
+<summary>Buy the expected change</summary>
+
+The observed changes are −2, +16 and +2 percentage points. Revising the
+transfer has the largest estimated benefit. Uniform choice gains
+$(-0.02+0.16+0.02)/3$, about 0.053 expected correct answers. Choosing
+the transfer gains 0.16. The estimated difference is **0.107 answers
+per trio**, with rounding. Those estimates came from the development
+cases. A new population can reverse the ranking.
+
+</details>
+
+For a current request with observable features $x$, one simple policy
+prices an action $a$ by its estimated gain in the probability of a
+correct, timely answer minus a charge for its marginal cost.
+If one unit of utility is one correct answer and time is in milliseconds,
+the time price must have units of expected correct answers per millisecond.
+
+$$
+V(a,x)=\Delta p(a,x)-\lambda\,\Delta t(a,x).
+$$
+
+Apply hard constraints first. An unauthorized tool, a route that
+cannot meet a hard deadline or an unverified action cannot become
+eligible just because it scores well. If the deadline is already
+represented in the success metric, charge extra time only for a
+separate cost such as consuming shared capacity. Avoid pricing the
+same harm twice.
+
+```{mermaid}
+flowchart TD
+  accTitle: Allocate extra effort using only available evidence
+  accDescr: Start with the current answer and remaining budget. Exclude ineligible actions. Compare predicted gain with harm and cost. Each purchase spends budget, and a separate check judges the emitted answer.
+  A[Current answer and remaining time] --> B[Filter eligible actions]
+  B --> C{Any worthwhile purchase?}
+  C -->|No| D[Return or abstain]
+  C -->|Yes| E[Spend budget and inspect result]
+  E --> A
+  D --> F[Independent evaluation]
+```
+
+## Give the tool a fair chance {#adaptive-actions}
+
+For balance requests consider two more hypothetical options. A check
+with selective repair costs 20 ms, repairs four of the 100 cases
+and spoils one. An authorized arithmetic tool with parsing and
+verification costs 60 ms and returns 97 correct results out of 100.
+Its three failures include input extraction mistakes. Do not assume
+that a correct arithmetic algorithm received the right expression.
+
+```{=html}
+<section class="infer-demo" data-inference-lab="adaptive" aria-label="Allocate a reasoning budget" hidden></section>
+```
+
+{{< include _lab.md >}}
+
+**Try it on paper.** At a price of 0.001 expected answers per ms,
+with 40 ms to spare, the check scores $0.03-0.020=0.010$ and revision
+scores $0.02-0.040=-0.020$. Stopping is worth zero incremental units.
+The tool cannot fit. With 60 ms available its score is
+$0.77-0.060=0.710$. If the tool is unavailable, keep it out of the
+comparison even when the time fits.
+
+### What can the system change?
+
+| Action | Evidence that might justify it | Cost or risk to count |
+|---|---|---|
+| Early exit at a trained intermediate head | Calibrated margins on similar held-out tasks | Later layers might have repaired a confident mistake |
+| Route to a larger model | Historical gains conditional on visible features | Repeated prompt work, transfer, extra queue |
+| Add recurrent depth or revise | Development cases in which extra passes helped | Changed answers, KV growth and lost time |
+| Search over candidates | Diverse proposals and a discriminating verifier | Correlated errors, rejected branches, selector cost |
+| Retrieve evidence | Missing or stale information | Irrelevant evidence, permissions, context pressure |
+| Use an exact tool | A well-specified operation with checked inputs | Parsing, failures, verification and authorization |
+
+Confidence is useful only to the extent that it predicts the relevant
+outcome in the intended population. A model can know that a reply
+looks syntactically plausible while being wrong about the route.
+Recalibrate when weights, quantization or task mix change.
+
+## The oracle trap {#oracle-trap}
+
+On the transfer examples, imagine an evaluator inspects the answer
+key, keeps all 60 initially correct answers and changes only the 22
+recoverable mistakes. It reports **82 correct**. Our always-revise
+policy gives 76. Is 82 evidence that a deployed selector will beat 76?
+
+<details>
+<summary>List what is available at decision time</summary>
+
+The key identifies both the 22 repairs and the six regressions. With
+these two saved candidates per case, 82 is an oracle ceiling. A real
+selector can inspect only permitted features and must pay for acquiring
+the revised answer if it uses it. Train or choose the selector elsewhere,
+freeze it and score it on fresh paired cases. Compare always-stop,
+always-revise and a matched random policy. Report their costs even when
+a fixed policy exceeds a particular deployment budget.
+
+</details>
+
+The [reported Dory lookup and balance experiment](../chapters/fast-generation-architectures.qmd#fixed-checkpoint-depth-measurement)
+gives a useful contrast to the invented table. Additional depth delivered
+no extra exact lookups and fixed none of the sampled balance answers.
+Those small groups cannot tell us that more depth never helps. They
+do tell us which comparisons need better tasks or an exact competitor.
+
+## Researcher's bench
+
+[Snell and colleagues, §3.2](https://arxiv.org/pdf/2408.03314#page=5)
+separate difficulty estimated with answer access from predicted
+difficulty. Their math experiments motivate comparing search and
+refinement. Try shifting the decision boundary when the difficulty
+predictor itself costs several samples.
+
+**Transfer.** A developer sends every low-confidence code patch to a
+second model. They label patches as hard whenever the first patch
+failed hidden tests. How would you test the deployed policy honestly?
+
+<details>
+<summary>Freeze the feature pipeline</summary>
+
+Compute confidence from scores available before hidden evaluation.
+Choose the threshold on development repositories. Lock both models,
+tests, deadline and maximum number of retries. Compare against random
+escalation at the same budget and a fixed strong route on unseen
+repositories. Keep failures and count regressions on patches that
+originally worked. If the new selector uses visible tests, charge
+those tests and keep a separate final evaluator.
+[Check a selector on fresh paths](../chapters/resource-economics-and-token-budgets.qmd#fresh-selector).
+
+</details>
+
+[Previous · many devices](distributed-inference.qmd) · [Course guide](guide.qmd) ·
+[Next · test an inference claim](experimental-inference.qmd)

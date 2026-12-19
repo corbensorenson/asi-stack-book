@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
 from copy import deepcopy
 from itertools import permutations
 from pathlib import Path
 from typing import Any
+
+from lean_module_check import check_module
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -325,18 +326,9 @@ def main() -> None:
             f"Lean theorem surface mismatch: missing={sorted(REQUIRED_THEOREMS - theorem_names)}, "
             f"extra={sorted(theorem_names - REQUIRED_THEOREMS)}"
         )
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/MultiAgentDynamics.lean"],
-        cwd=ROOT / "lean",
-        capture_output=True,
-        text=True,
-    )
-    if completed.returncode:
-        errors.append(
-            "Multi-agent Lean recompilation failed:\n"
-            + completed.stdout
-            + completed.stderr
-        )
+    lean_error = check_module(ROOT, "AsiStackProofs/MultiAgentDynamics.lean")
+    if lean_error:
+        errors.append(f"Multi-agent Lean recompilation failed: {lean_error}")
     if "import AsiStackProofs.MultiAgentDynamics" not in LEAN_ROOT.read_text(encoding="utf-8"):
         errors.append("root Lean module does not import MultiAgentDynamics")
     for forbidden in (

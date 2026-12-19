@@ -1,17 +1,14 @@
-## The ASI Stack {.unnumbered}
+## Choose a case {.unnumbered #the-asi-stack}
 
-The ASI Stack is Corben Sorenson's living technical book on governed AI
-systems. It asks when ordinary change control is enough and what extra
-controls earn their cost.
+::: {#research-start}
+- [Diagnose a model failure](reader/first-lesson.html#teacher-scale)
+- [Evaluate a paper](reader/chapters/unit-15-verification-bandwidth-claim-ledgers-and-proof.html#reader-citation-veto)
+- [Decide whether to ship an AI change](reader/chapters/unit-01-asi-is-a-stack-not-a-model.html#the-change-that-worked)
+:::
 
-A worker can fix a broken source link and pass its tests. The patch touches two
-files, but its grant covers one. Hold the full patch for a decision on scope.
-Once the grant covers both files, ordinary scoped Git was enough for the known
-repair. It matched the governed workflow's authorized outcomes in four local
-paths and saved fourteen receipt files. A handoff to an owner who cannot
-inspect or recover the effect would reopen the choice.
-
-A follow-up applied three historical Click documentation changes across separate producer and consumer repositories. Scoped Git and an additional governed handoff reached the same twelve dispositions, including three downstream repairs and three publisher rollbacks. [Cross-owner study and limits](chapters/system-boundaries-and-authority.qmd#cross-owner-git)
+Which AI controls earn their cost? Make a prediction before you open the
+answer. [Save a blank research note](assets/examples/private-research-note.txt)
+outside the project to keep your notes private.
 
 :::: {.living-dashboard #book-start}
 ::: {.book-route}
@@ -36,6 +33,19 @@ Find a relevant result, its limits, and a first test.
 [26-unit Human Reader](reader/index.html) ·
 [Find a technical contract](products/architecture-reference/index.html) ·
 [Agent entry points and topic lookups](llms.txt)
+
+<details><summary>What happened in the source-link and Click comparisons?</summary>
+
+A worker can fix a broken source link and pass its tests. The patch touches two
+files, but its grant covers one. Hold the full patch for a decision on scope.
+Once the grant covers both files, ordinary scoped Git was enough for the known
+repair. It matched the governed workflow's authorized outcomes in four local
+paths and saved fourteen receipt files. A handoff to an owner who cannot
+inspect or recover the effect would reopen the choice.
+
+A follow-up applied three historical Click documentation changes across separate producer and consumer repositories. Scoped Git and an additional governed handoff reached the same twelve dispositions, including three downstream repairs and three publisher rollbacks. [Cross-owner study and limits](chapters/system-boundaries-and-authority.qmd#cross-owner-git)
+
+</details>
 
 ### What the current comparisons found {#when-a-request-times-out-after-it-takes-effect}
 
@@ -67,15 +77,64 @@ For small models, start with the [whole-model cost finding](agent/findings/price
 
 ## Read the current book
 
+[Follow the 56 main entries](products/architecture-reference/index.html#main-route)
+or [browse all 89 chapters](products/architecture-reference/index.html#all-chapters).
+Numbers stay fixed so a citation takes you to the same place on either route.
+
+**[Learn how to train a model](training/guide.qmd)** · Work through one
+weight update, then follow a small language model from pretraining to
+reinforcement learning. Find out how it prints 27 valid tickets and
+sends 22 travellers to the wrong stop. The CPU lab runs offline.
+
+**[Learn how to run and optimize a model](inference/guide.qmd)** ·
+Follow a single ticket from prompt to prediction. See a sampling rule
+erase the correct answer, then work out how many travellers can share
+the machine before it runs out of memory.
+
 [Diagnose a model failure](chapters/learning-theory-generalization-and-scaling-science.qmd#model-failure-diagnosis) · [Compare mechanisms by observed failure](assets/examples/model-research-routes.json) · [Download an experiment template](appendices/research-experiment-templates.qmd#architecture-experiment-contract)
 
 [Look up an AI term](products/evidence-registry/knowledge-graph/dictionary.html) · [Browse the chapter subject index](terminology/subject-index.html) · [Explore the knowledge graph](products/evidence-registry/knowledge-graph/index.html)
 to follow a concept into claims, sources, and study runs.
-[Read the original papers and syntheses](papers/index.html) for the author’s
-source material and its chapter links.
-[Switch to Condensed view](index.html?view=human) for the technical prose.
+[Find a paper by mechanism or chapter](papers/index.html). The original
+collection of 59 includes 53 manuscripts and six derived syntheses.
+A working paper credited to the Answerability Atlas Project brings the
+total to 60. Repeated claims add no independent evidence.
+[Full reference](index.html?view=ai) · [Condensed reference](index.html?view=human) ·
+[Which ideas have prior work?](docs/contribution_novelty_ledger.md)
 
 [Choose a short decision](reader/quickstart.html#short-decisions) about release, observation or model replacement. [Read with an agent](products/evidence-registry/reader-skill.html), [open the agent index](agent-index.json), or [check a saved citation](products/evidence-registry/citation-history.html).
+
+### Nine small investigations {#decision-lab}
+
+Use one Python file and a pencil. Start with a prediction, then open the
+worked answer. Every investigation uses invented data and runs offline.
+
+1. [Which citation survives a correction?](chapters/virtual-context-abi.qmd#corrected-citation)
+2. [Can eight projects settle the release?](chapters/learning-theory-generalization-and-scaling-science.qmd#independent-projects)
+3. [Who gets the last review slot?](chapters/evidence-states-and-claim-discipline.qmd#review-under-shift)
+4. [Can a single split beat the classifier?](chapters/routing-heads-and-specialist-cores.qmd#rivals-on-projects)
+5. [Which train should take the long way?](chapters/planning-as-a-control-layer.qmd#pricing-the-track)
+6. [Does review actually help?](chapters/governed-world-models-and-reality-grounding.qmd#who-received-review)
+7. [Can the model read the platform number?](chapters/perception-sensor-fusion-and-observation-trust.qmd#read-the-sign)
+8. [Did we find a topic or a response to monitoring?](chapters/white-box-evidence-interpretability-and-activation-governance.qmd#topic-or-monitoring)
+9. [How many steps does a stroke need?](chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#two-strokes)
+
+[Download the examples](experiments/decision_lab/investigations.py) and
+[their checks](experiments/decision_lab/check.py). Save both together
+and run `python3 check.py` with Python 3.10 or newer.
+
+### One decision, four experiments {#review-experiments}
+
+A request says “approved” and the official record says “hold.”
+[Diagnose the same decision four ways](chapters/failure-modes-of-ungoverned-intelligence.qmd#four-reviews).
+Try to tell a bad memory from a bad instruction and a learned shortcut.
+Then price a compact system that gets every answer right.
+[Compare the four local models](chapters/failure-modes-of-ungoverned-intelligence.qmd#review-study)
+on 24 new requests. The replay includes the answers that failed.
+
+[When does a shorter evidence brief pay?](chapters/compact-generative-systems-and-residual-honesty.qmd#compression-study)
+Compare 100 checks with the full packet, two linked records and just
+their summaries. Price retries and try the offline replay.
 
 ## Core thesis
 
@@ -88,94 +147,180 @@ meets the same requirements. [Read the thesis chapter](chapters/asi-is-a-stack-n
 
 ![Layered conceptual architecture for the ASI Stack](assets/images/asi-stack-hero.png){#fig-asi-stack-hero fig-alt="A light technical illustration of a layered transparent systems stack with routing nodes, ledgers, and controlled feedback loops."}
 
+### What did the extra check buy? {#what-did-the-extra-check-buy}
+
+An obligation says what someone owes you. A test can show whether the code
+followed it in a particular case. To find out whether the rule helped,
+give the ordinary workflow the same information and a fair chance to recover.
+Each result below is narrower than the chapter’s central claim.
+[Read the evidence guide](docs/evidence_quality_vectors.md) (Markdown).
+
+<details><summary>Who may change a file? Scoped Git matched the four authorization and recovery decisions.</summary>
+
+The [authority rule](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/evidence_quality/claim_dossiers/system-boundaries-and-authority.md#L28) forbids a silent expansion of permission.
+A [finite model](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/evidence_transitions/post_v2_3/p5_authority_no_silent_expansion_synthetic_test_backed.json) rejected 38 changes that would have broken
+the rule. It assumes trustworthy identities and receipts. Who should
+grant access remains a separate question.
+
+In the [known repair](products/evidence-registry/study-scoped-git.html#run-git-retrospective),
+both workflows reached the same authorized outcomes. Scoped Git kept
+the original effect in branch history after compensation and saved
+14 receipt files. Use it here. Reconsider the extra handoff if a new
+maintainer recovers an unfamiliar task more reliably at an acceptable cost.
+
+</details>
+
+<details><summary>Can you defend a hold? The ordinary register found five citations and the linked one found four.</summary>
+
+The [review proposal](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/evidence_quality/claim_dossiers/evidence-states-and-claim-discipline.md#L13) asks for evidence tied to the precise
+claim. The [recorded review](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/evidence_transitions/v1_0_pilot/evidence_states_no_change.json) left the chapter at argument.
+Six examples came from one project lineage.
+
+Try [claim C3](products/evidence-registry/study-claim-review.html#run-claim-review-matched).
+Both scripted reviewers withheld a claim about labor. Only the ordinary
+register found the evidence needed to justify the hold within budget.
+The linked reviewer failed that question. Keep the simpler register
+for these five questions. Test the repaired links on a new correction
+and measure missed decisions and reviewer time.
+
+</details>
+
+<details><summary>Who should check a lost reply? Equal access gave both routes 80 verified closures in 288 cases.</summary>
+
+A [claim about the evidence trail](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/evidence_quality/claim_dossiers/artifact-graphs-audit-logs-and-replay.md#L50) distinguishes a report
+from an observation. A [replay exercise](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/evidence_transitions/v1_x_measured/artifact_record_reality_sequence_no_change.json) caught four
+deliberately invalid histories. A customer’s actual outcome still
+requires observation.
+
+In the [paired simulation](products/evidence-registry/study-crossed-receiver.html#run-receiver-availability),
+one status source let the ordinary route verify 48 cases. Giving both
+routes the same second source erased the gap. Checking at the gateway
+saved 192 caller requests and added 54,168 status bytes. Pick the cheaper
+placement for the actual workload. Try an independent observation when
+both sources could repeat the same stale report.
+
+</details>
+
 ## Architecture at a glance
 
-```{mermaid}
-flowchart LR
-  Intent["Human intent"] --> HumanControl["Human control-envelope check"]
-  HumanControl --> Constitution["Alignment and constitution"]
-  Constitution --> Authority["Governance and authority"]
-  Authority --> Plan["Planning and semantic IR"]
-  Plan --> WorldModel["Qualified world-model branches"]
-  WorldModel -. "prediction, uncertainty, discrepancy; no authority" .-> Plan
-  Plan --> Memory["Virtual context memory"]
-  Memory --> Route["Routing and specialist cores"]
-  Route --> Reason["Reasoning, claims, and verification"]
-  Reason --> Execute["Labor OS and runtime adapters"]
-  Execute --> Artifacts["Artifacts, audit logs, and replay"]
-  Execute --> Operations["Governed operations and incident control"]
-  Operations -. "degrade, hold, recover, or decommission" .-> Execute
-  Artifacts --> BehavioralEvidence["Behavioral evidence and benchmark ratchets"]
-  Reason -. "scoped internal observations" .-> WhiteBox["White-box evidence packets"]
-  BehavioralEvidence --> Evidence["Claim and evidence transition"]
-  WhiteBox -. "preserve, restrict, escalate, reject, or expire; never grant" .-> Evidence
-  Execute -. "independent observations" .-> RealityResidual["Reality-residual records"]
-  RealityResidual -. "re-estimate, replan, fallback, review, or hold" .-> WorldModel
-  Operations --> Evidence
-  Evidence --> Improve["Governed self-improvement"]
-  Improve --> Training["Governed training-run transaction"]
-  Training --> BehavioralEvidence
-  Training -. "identity-bound candidate; no release authority" .-> Evidence
-  Improve --> Authority
-  Authority --> Privacy["Purpose-bounded information use and data rights"]
-  Privacy -. "rights, privacy, and residual constraints" .-> Memory
+<noscript>
+<style>
+#architecture-at-a-glance pre.mermaid:not([data-processed]),
+#dependency-spine pre.mermaid:not([data-processed]),
+#chapter-roles pre.mermaid:not([data-processed]) { display: none; }
+</style>
+</noscript>
 
-  Authority -. "permission ceilings" .-> Execute
-  Memory -. "source-bound packets" .-> Reason
-  Evidence -. "promotion or rollback" .-> Route
-  Evidence -. "qualification records" .-> Improve
+```{mermaid}
+%%| fig-cap: "Proposed release decisions. Each arrow leads to the next check or action. A missing grant stops the release. A missing observation leaves an incident open."
+flowchart TD
+  accTitle: When to hold a release or keep an incident open
+  accDescr: The request owner holds a release without clear permission. After a permitted attempt the service owner checks the consumer's result. Operations keeps an unknown outcome open.
+  Plan["Proposed release"] --> Check{"Permitted<br/>now?"}
+  Check -->|unclear or no| Hold["Hold"]
+  Check -->|yes| Try["Attempt"]
+  Try --> Inspect["Check service"]
+  Inspect -->|unknown| Open["Keep open"]
+  Inspect -->|observed| Review["Review"]
 ```
 
-Every arrow is meant to become an interface, not just a metaphor. The book is organized so each chapter owns one boundary: what enters it, what artifact it emits, what invariants must hold, what can fail, and what evidence would justify stronger claims.
+**Read the map through one release.** Suppose an assistant proposes a dependency
+upgrade. A reviewer needs time and information to judge it. Policy limits
+what data the planner can use and which changes the team may make. A model
+predicts the result. The planner selects context and a route for checking
+the patch. If nobody can establish that a current grant covers the release,
+the request owner holds it before issuing the change.
 
-The human-control arrow is deliberately non-authorizing. Its packet can show
-that a named reviewer lacks information, comprehension opportunity, workable
-load, time, authority, alternatives, or an effective intervention path and can
-therefore force added capacity, reduced autonomy, safe hold, or abstention. It
-cannot infer a person's internal state, assign moral responsibility, approve an
-effect, or certify meaningful control.
+After an authorized attempt, the worker records what it tried. The
+service owner checks the request that a downstream customer actually makes. Two dashboards that copy the same log share its blind spot.
+If the service owner cannot tell what happened, operations keeps the incident
+open while the team checks whether another attempt could repeat the effect.
 
-The operations loop is equally non-promotional. Its control packet can narrow
-capability, data, tools, population, and duration; reconcile declared internal
-state and external-effect dispositions; expire emergency authority; and keep an
-unknown effect in safe hold. It cannot prove that the inventory is complete,
-that an effect was reversed, that fallback is useful, or that recovery is safe.
+Compare the observation with the prediction. A discrepancy can send the
+plan back for revision. Tests, internal measurements and incident reports
+can also justify reviewing a route or proposing a replacement. The team
+must check both the candidate’s performance and permission to deploy it.
+
+<details>
+<summary>Where do the other interfaces enter this decision?</summary>
+
+**Human control-envelope check.** Does the reviewer have the time,
+information and means to intervene? A [review of working conditions](chapters/human-factors-and-meaningful-control-in-oversight.qmd)
+can call for a second reviewer or a narrower task. It
+cannot infer a person's internal state or authorize the release.
+
+**Purpose-bounded information use and data rights.** A report might
+contain customer details. Check [which uses are permitted](chapters/privacy-data-rights-and-information-flow-governance.qmd)
+before placing it in memory or forwarding it to a specialist. The
+runtime checks the proposed change against the current grant.
+
+**Prediction and observation.** Qualified world-model branches describe
+what could happen under particular assumptions. Reality-residual records
+[compare a forecast with an observation](chapters/governed-world-models-and-reality-grounding.qmd).
+If the changed dependency breaks a downstream request, revise the plan
+and identify who still depends on the old behavior.
+
+**Governed operations and incident control.** Restoring an earlier version
+can leave a customer request unresolved. [Check the fallback](chapters/governed-operations-incident-command-and-graceful-degradation.qmd)
+and track outstanding effects after emergency permission expires.
+
+**Before a replacement.** White-box evidence packets describe internal
+measurements and their limits. They never grant permission. The
+operations loop is equally non-promotional. Closing an incident cannot
+qualify a replacement. A [Governed training-run transaction](chapters/governed-model-training-distributed-optimization-and-scaling.qmd)
+links a candidate to the run that produced it. The team must still test
+that candidate for its intended use and decide whether to release it.
+
+</details>
 
 ## Dependency spine
 
-The chapter list is dynamic, but the argument should remain stable when chapters are inserted, moved, split, or merged. The living spine is the dependency order below: governance defines what may happen, operational layers lower intent into work, evidence decides what can improve, and the release layer keeps the book itself honest.
+**Which earlier decision does a test depend on?** A claim about a more
+efficient model needs a stated task, a baseline and a definition of acceptable
+behavior. Start there before comparing implementations.
 
 ```{mermaid}
+%%| fig-cap: "A reading guide to the argument. Each step draws on earlier definitions. The return arrow asks which claim the results can support."
 flowchart TD
-  Unit["Stack as unit of analysis"] --> AuthorityModel["Boundaries, authority, and failures"]
-  AuthorityModel --> EvidenceLanguage["Evidence states and claim discipline"]
-  EvidenceLanguage --> IntentLayer["Human intent, constitution, agency, and value conflict"]
-  IntentLayer --> ChangeRights["Governance rights, stable fields, replacement, security, and RSI gates"]
-  ChangeRights --> ControlSpine["Intent contracts, commands, plans, semantic IR, and context ABI"]
-  ControlSpine --> EpistemicSpine["Context adequacy, claim ledgers, proof-carrying claims, and tribunal review"]
-  EpistemicSpine --> ExecutionSpine["Typed jobs, artifacts, adapters, and procedural memory"]
-  ExecutionSpine --> CapabilitySpine["Routing, replaceable substrates, governed training, readiness, and personal compute hives"]
-  CapabilitySpine --> EfficiencySpine["Compact generation, fast generation, deliberation, compression, and resource budgets"]
-  EfficiencySpine --> SubstrateSpine["Mathematical/search substrates, Circle contracts, coil memory, and cyclic mixers"]
-  SubstrateSpine --> EvidenceSpine["Executable specs, benchmarks, white-box evidence, thresholds, adversarial evaluation, safety cases, and operations"]
-  EvidenceSpine --> IntegrationSpine["Integrated reference architecture, Theseus reference path, prototype roadmap, living method, and research backlog"]
-  IntegrationSpine --> EvidenceLanguage
+  accTitle: How the argument returns from a test to a claim
+  accDescr: Define the system, permission and claim. Follow the intended work into its implementation and tests. Revisit the claim if a test misses a required behavior.
+  Unit["Define the system"] --> Scope["State the claim"]
+  Scope --> Work["Specify the work"]
+  Work --> Compare["Compare alternatives"]
+  Compare --> Test["Test the whole path"]
+  Test --> Scope
 ```
 
-Precision follows the same spine rather than becoming a hidden tensor setting.
-The compression owner defines a protected-behavior contract and complete
-executable package; generation routes base, residual, reference, or abstention;
-resource accounting closes physical and assurance costs; executable
-specifications bound transformations; custody binds derivatives and platforms;
-and readiness expires or revokes the resulting certificate. The live book
-therefore treats precision as a governed cross-layer resource, not a universal
-bits-per-weight fact.
+Begin with the system boundary, who may change it and what would count as
+evidence. Turn the request into a plan, define the information it needs
+and check the resulting work. Only then can you compare routes, training
+choices or representations under the same constraints. The later chapters bring together
+white-box evidence, thresholds, adversarial evaluation, safety cases, and operations.
+Use the integration case to check which part of the original claim the
+measurements actually support.
+
+**Try a precision change.** Suppose the original weights occupy 900 MiB
+in memory. Lower precision cuts that to 600 MiB, but the new route also
+needs a 500 MiB fallback for difficult requests. If both sets of weights
+stay resident together and share no storage, they occupy 1,100 MiB.
+The main weights shrank by a third while the total rose by 200 MiB.
+If one set can be unloaded before the other loads, adding them would
+overstate the peak.
+
+These are illustrative sizes. A deployment comparison still needs
+measurements of peak memory, loading time and the cost of checking that
+the answer meets the same standard. If the test never exercised the
+fallback, leave the full comparison open. Recheck the result when the
+package, platform or required behavior changes. A certificate for one
+version can expire or be revoked.
 
 ## Chapter roles
 
-Breadth does not mean that all 89 chapters make equally central or equally
-supported claims. The current reader-role audit assigns every chapter one
-primary job:
+The table groups all 89 working-manifest chapters by their primary job.
+A chapter's role tells you where to look. The evidence ledger tells you
+how much support a particular claim has.
+
+::: {.table-responsive role="region" aria-label="Chapter counts by role" tabindex="0"}
 
 | Role | Chapters | Reader contract |
 |---|---:|---|
@@ -183,24 +328,32 @@ primary job:
 | Load-bearing reference | 59 | Owns an interface, invariant, artifact, or failure family needed to implement or audit the thesis. |
 | Implementation case | 7 | Shows how contracts compose in artifacts, runtime effects, reference traces, prototypes, operations, or the living-book workflow. |
 | Speculative research | 12 | Preserves promising mechanisms and research programs in the current book without presenting argument-level possibilities as established architecture. |
+:::
 
 ```{mermaid}
-flowchart LR
-  Thesis["Thesis-bearing chapters<br/>why the architecture should exist"] --> Reference["Load-bearing reference<br/>what each boundary must own"]
-  Reference --> Cases["Implementation cases<br/>how boundaries compose and fail"]
-  Reference --> Research["Speculative research<br/>what must still earn stronger evidence"]
-  Cases --> Evidence["Observed effects, residuals, and revision"]
-  Research --> Evidence
-  Evidence --> Thesis
+%%| fig-cap: "Editorial roles. Follow a question from the thesis into a case or a research proposal, then bring the result back for review."
+flowchart TD
+  accTitle: Two ways to challenge the thesis
+  accDescr: A reference defines a boundary. A case can expose an unresolved effect. A research proposal can suggest a test. The thesis stays open to revision.
+  Thesis["Thesis"] --> Reference["Reference"]
+  Reference --> Cases["Case"]
+  Reference --> Research["Proposal"]
+  Cases --> Review["Review"]
+  Research --> Review
+  Review --> Thesis
 ```
 
-The role is editorial, not evidentiary. A thesis-bearing chapter is not thereby
-proved; a reference chapter is not secondary in implementation; an
-implementation case does not imply deployment; and a speculative chapter is
-not rejected or deferred from the manuscript. The complete current
-classification is recorded in
-`evidence_quality/current_chapter_role_map.json`; the P7.1a-W2 audit remains
-the immutable historical baseline for its 60-chapter editorial pass.
+**Follow a disputed result.** A thesis might say that checking the consumer
+catches failed releases. The reference defines what the consumer checks.
+A case can show that two checks drew on the same log. A research chapter
+can ask whether an independent check would change the decision. Two
+copies of a log leave that question open. Take it back to the thesis
+and ask what observation would change the argument.
+
+A prototype can illustrate a mechanism without establishing deployment.
+The current classification is recorded in
+`evidence_quality/current_chapter_role_map.json`. The P7.1a-W2 audit remains
+the historical record of the earlier 60-chapter review.
 
 ## Reading path
 
@@ -229,16 +382,43 @@ Every major claim should carry a support state. The default state is `argument`.
 
 ## Living status
 
+<p id="edition-build">This manuscript has no attached build record. Check the assembled edition before citing a revision.</p>
+
+Compare the [build record](status/canonical-public-status.json) with
+the edition you meant to cite. A local copy can include edits made
+after its base commit. The build timestamp records when the site was
+assembled. Check a deployment receipt before calling a revision public.
+
 The mutable root site and `/latest/` are the canonical current publication
-surfaces and contain all 89 manifest chapters. Versioned tags and GitHub
+surfaces. A build from this manifest should contain all 89 manifest chapters. Versioned tags and GitHub
 Releases are immutable historical snapshots for exact citation and
 reproduction; they do not override the current chapter count, order, source
 inventory, or claim state.
 
+<details>
+<summary>Which version belongs in my citation?</summary>
+
+For an immutable release, choose **v2.3.0** in the
+[release history](versions/index.json) and check its recorded digest.
+For a working chapter, use the [89-chapter architecture index](terminology/subject-index.html)
+and cite the chapter, passage and revision together. Check all 89 chapters
+against the manifest before treating the collection as complete.
+Check the [current status](#current-status) before citing a chapter thesis.
+An experiment can support a narrower statement while the thesis remains an argument.
+
+The [maintenance roadmap](docs/post_v2_3_maintenance_transfer_and_publication_roadmap.md)
+is the sole active successor. Check the corresponding file
+`roadmap_records/post_v2_3_maintenance_transfer_and_publication_status.json`
+in the same checkout. For the earlier research decisions, compare the
+[predecessor](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/docs/post_v2_3_claim_proof_and_sota_challenge_roadmap.md)
+with its [record at the review baseline](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/roadmap_records/post_v2_3_claim_proof_and_sota_challenge_status.json).
+
+</details>
+
 ## Current status
 
 <!-- canonical-status:generated-begin -->
-_Current canonical metrics (generated from machine records): **89 manifest chapters; 664 public-safe records; 89 chapter-core claims; 89/89 chapters externally positioned; 0 promoted core claims; 115/115 accepted transitions identity-resolved (25 direct, 61 subclaim, 29 proxy; 0 parent movements).**_
+_Current canonical metrics (generated from machine records): **89 manifest chapters; 694 public-safe records; 89 chapter-core claims; 89/89 at `argument`; 89/89 chapters externally positioned; 0 promoted core claims; 115/115 accepted transitions identity-resolved (25 direct, 61 subclaim, 29 proxy; 0 parent movements).**_
 <!-- canonical-status:generated-end -->
 
 ## Status and evidence {#60-second-trust-surface}
@@ -250,6 +430,60 @@ the bounded results and open questions that bear on them.
 - [Publication readiness](docs/publication_readiness.md) and [current roadmap](docs/post_v2_3_maintenance_transfer_and_publication_roadmap.md)
 - [Canonical public status](status/canonical-public-status.json) and [version channels](versions/index.json)
 - [Product contracts](docs/product_contracts.md)
+- [Author review policy](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/docs/external_review_status.md#current-policy). External review remains closed during manuscript preparation.
+
+<details id="report-a-problem">
+<summary>How can I flag a problem after publication?</summary>
+
+Keep a note for now. The author will have to open submissions separately.
+Save the page link, heading and [build identity](#living-status). Copy
+the disputed sentence or describe the first step that failed. What did
+you expect, and what did you see? Use only material you can share.
+
+If intake opens, choose the report that fits the discrepancy.
+
+- **Evidence update** for a conclusion the evidence does not warrant. What would change the decision?
+- **Source ingestion** for a wrong credit or reading. Give the source edition and passage.
+- **Proof or code** for a failed replay. Include the command, environment and differing output.
+- **Site quality** for an unclear explanation or a broken path. Give the starting point and first obstacle.
+
+For example, [the veto](chapters/verification-bandwidth-and-context-adequacy.qmd#verification-first-decision)
+released fewer unsupported answers. Did it reduce their *share* among
+releases? A challenge to that interpretation belongs with the claim.
+A run that gives different counts belongs with the code.
+
+The repository file `CONTRIBUTING.md` explains how the maintainer checks
+the original revision and records any correction. A report alone leaves
+the original result and claim rating in place.
+
+</details>
+
+<details>
+<summary>Why do the records show 14 gains, 25 gains and zero stronger chapter claims?</summary>
+
+Of 115 accepted review decisions, 25 accepted non-core upward evidence transitions are recorded in
+the [evidence ledger](https://github.com/corbensorenson/asi-stack-book/blob/main/docs/non_core_evidence_ledger.md).
+The public status field counts 14 of them in two measurement collections.
+The later research series adds eleven. Each gain applies to the claim
+that the study actually tested.
+
+The “25 direct” figure above answers a different question. It counts
+decisions mapped to the exact claim. Only two of those 25 moved upward.
+No result raised the support of a chapter thesis.
+
+The remaining 90 decisions left support unchanged or recorded a failed
+claim. The retrospective review classified them as 1 N0, 15 N1, 74 N2, and 0 N3–N5.
+One record was rated N0 because the instrument failed. Fifteen
+received N1 because the implementation had yet to demonstrate the
+required capability. Another 74 apply only to a restricted task or
+proxy. These ratings classify decisions. They cannot count every
+measurement failure. Two of the N1 campaigns also lacked a usable
+instrument, so their results cannot answer the research question.
+
+[Decide what to keep and what would justify a new test](appendices/research-experiment-templates.qmd#reopen-a-result).
+None of these records rules out a whole approach.
+
+</details>
 
 <!-- BEGIN MANAGED VISUAL PREVIEW ROSTER -->
 ## Visual edition preview

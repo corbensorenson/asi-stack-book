@@ -59,3 +59,7 @@ harm, or local reproduction.
 - How should trend breaks be distinguished from scaffold improvements?
 - What public evidence can support scrutiny without releasing harmful detail?
 - How can evaluation coverage keep pace with agentic and distributed use?
+
+## December 12, 2026 passage review
+
+The [AISI author list and abstract](https://www.aisi.gov.uk/research/aisi-frontier-ai-trends-report-2025) credit Abby D’Cruz and colleagues. The catalog keeps the institute as venue and uses the full contributor list in publisher order. November 2023 marks the start of evaluations. The abstract alone does not show that the tasks and budgets stayed constant.

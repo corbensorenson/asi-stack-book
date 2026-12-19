@@ -4,7 +4,9 @@ chapter_id: "context-transactions-snapshots-mounts-and-taint"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
+source_reviewed_on: "2026-12-12"
+source_review_scope: "Cache usage and response matching in OpenAI, Claude, Gemini, vLLM and Azure documentation."
 primary_sources:
   - "vcm_public"
   - "platonic_world_model"
@@ -33,12 +35,16 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All fifteen assigned source notes are mapped at their inspected boundaries; four local raw caches have passage review, `vcm_editable` remains connector/source-note mapped, and the external records remain bounded comparators rather than local reproduction evidence."
+  - "Local cache reviews and the VCM connector note explain the transaction design. The external comparisons leave the cache behavior of the proposed system untested."
   - "Current executable evidence is exact but authored: 3 valid/6 rejecting memory-store records, 2 valid/4 rejecting sequence records, and 1 bounded five-project restart lifecycle/10 rejecting mutations. No concurrent actor, deployed durable store, actual process crash, filesystem journal recovery, distributed commit, storage-wide deletion closure, or natural model-backed task is represented."
   - "The 52 Lean declarations under four targets comprise seventeen retained finite route and countermodel results plus 35 reachable-refinement declarations, including accepted-run identity, trace, composition, custody, closure, and materialization invariants. They do not prove serializability, linearizability, crash durability, truthful logs, multi-backend atomicity, taint or deletion completeness, useful advantage, safety, or transfer."
   - "No chapter-core support transition is authorized."
   - "No support-state promotion is implied by this drafting pass."
 ---
+
+**What can the recipient still read?** A team restores yesterday's working copy after discovering that a customer summary included information it lacked permission to share. The summary is gone from the working copy. It was also sent by email.
+
+The [rollback exercise](#worked-rollback-the-context-restores-the-email-remains-sent) leaves the delivered message outside the restored state. Report the local repair and keep the delivery assigned to someone who can follow it up.
 
 ## Chapter status
 
@@ -75,13 +81,11 @@ At this boundary, context stops being a bag of retrieved text and becomes state.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The rollback-flag baseline marks the whole action reversed. The transaction path separates restored context from the recipient's unchanged copy.
+**Concrete lens.** Try making a list of what the sender can change without asking anyone else for help.
 
-Typed context cells still need runtime semantics before use in memory. Context becomes a transactional view: it can be mounted, branched, tainted, committed, rolled back, expired, declassified, or denied. Without those semantics, even well-labeled memory can become stale, mixed across incompatible tasks, or derived from material that should no longer be used.
+The sender can remove the working summary and check whether later drafts copied it. Finding an empty folder provides evidence about that folder. It tells you nothing about a message already sitting in another person's mailbox.
 
-The human analogy is version control for what the model gets to see. If a future reviewer cannot tell which memory view was read, which branch it came from, what was private, what was tainted, and what derivatives now carry obligations, the system cannot honestly explain its own reasoning surface. Each transition should leave a receipt.
-
-Context should behave like accountable state, not like a pile of helpful snippets. The same discipline that protects code history has to protect cognitive history, because every later claim depends on knowing which context state was actually active. The transaction log gives memory a boundary that can be challenged, while taint lets downstream work inherit caution instead of laundering risky context across operational boundaries.
+An ordinary outbox can help distinguish a queued message from a sent one. If the message is still queued, verify that cancellation took effect. If it left the queue, find the delivery record and identify who handles the correction. Even a confirmed correction leaves open what the first recipient learned before it arrived.
 :::
 
 ## Problem
@@ -165,12 +169,22 @@ transfer.
 
 ### Claim-source mapping status
 
-Appendix C maps all fifteen assigned sources. Four local raw-cache mappings are
-passage-reviewed; `vcm_editable` remains bounded to its connector/source note;
-GraphRAG and Mem0 remain metadata-first comparators; CAP, TxFS, and Machine
-Unlearning remain primary-record or primary-paper note comparators; and the
-five historical projects remain pinned public-safe notes. None is imported as
-local transaction, durability, deletion, model-use, or usefulness evidence.
+The [current assignment list](../appendices/A_source_matrix.qmd#coverage-context-transactions-snapshots-mounts-and-taint)
+includes five service and engine guides. They explain
+what to record when the system reuses a prefix or an earlier answer.
+
+Consider two requests about a release date. An auditor asks what
+the team believed on Monday. A planner asks when to publish now.
+[Mem0’s graph update](https://arxiv.org/pdf/2504.19413v1#page=6)
+can retain an obsolete relationship and mark it invalid. Keeping the
+old date helps answer the auditor. Serving it to the planner after
+the correction would be a failure.
+
+Pause one reader on Monday’s snapshot. Commit the correction, then
+start a second reader. Ask each reader for the date, the version and
+the permitted use. Compare direct lookup with a query through the
+graph. The paper describes a way to retain history. The concurrent
+reader test is proposed here.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -180,7 +194,7 @@ local transaction, durability, deletion, model-use, or usefulness evidence.
 | `black_hole_context_manager` | Passage-reviewed: chunk records, embeddings, entropy, cached mass, timestamps, goal-vector state, lazy reweighting under goal drift, HMAC and multi-confirmation promotion gates, dormant cluster freezing, disk swap/thaw, tiered cache budgeting, mass-based eviction, TTL downgrade, hot/warm/cold cache framing, and a proposed drifting-needle scenario. | No package, local test run, freeze/evict fixture, benchmark, or production-behavior evidence exists here. |
 | `vcm_editable` | Connector/source-note mapped: stable addresses, mounts, snapshots, materializations, semantic paging, protected compilation, authority non-escalation, and transactional/governed memory vocabulary. | Connector-readable variant only; no local VCM-Bench, deployed memory-store conformance run, or model-facing result exists; the bounded synthetic memory-store fixtures do not validate this source variant. |
 | `ext_graphrag_2024` | Metadata-first comparator for mutable graph and community-summary state, provenance, update, invalidation, and deletion pressure. | No paper-passage result, graph build, transaction, update, deletion, fidelity audit, or reproduction. |
-| `ext_mem0_2025` | Metadata-first comparator for extraction, consolidation, retrieval, graph linking, latency, and token-cost trade-offs in persistent memory. | No LOCOMO reproduction, judge audit, update correctness, poisoning, privacy, retention, deletion, or production result. |
+| `ext_mem0_2025` | [Historical relationships](../appendices/H_external_sources.qmd#reading-ext_mem0_2025) can remain in the graph after invalidation. | No guarantee of consistent snapshots for concurrent readers. |
 | `ext_cap_theorem_gilbert_lynch_2002` | Primary-record comparator for partitions and consistency-versus-availability limits. | No distributed context store, consensus protocol, partition test, semantic mount, taint, or deletion result. |
 | `ext_txfs_2018` | Primary-paper-note comparator for explicit transactions, journal-bounded ACID behavior, conflict isolation, crash consistency, durability, and transaction-size limits. | TxFS was not installed or reproduced; its byte and filesystem scope does not establish semantic context transactions or external-effect rollback. |
 | `ext_bourtoule_machine_unlearning_2021` | Primary-paper-note comparator for structured deletion paths, retraining cost, accuracy trade-offs, and the limits of a generic forget claim. | No SISA run, parametric deletion, privacy result, context-store deletion, downstream erasure, or generic unlearning result. |
@@ -200,10 +214,19 @@ erasure categories before it can claim useful advantage.
 ## Draft Key Figure: Context Transaction Lifecycle
 
 ::: {.asi-key-figure}
-![Draft context transaction lifecycle.](../assets/diagrams/context-transaction-lifecycle.svg){#fig-context-transaction-lifecycle fig-alt="Draft context transaction lifecycle figure showing context ABI records, certificates, transaction records, snapshots, mount policies, branch or commit decisions, taint and deletion closure, materialized views, faults, quarantine, downstream artifact, adequacy, claim-ledger, and job handoff boundaries."}
+![Proposed transaction. If a source was withdrawn, check for derived copies before materializing the view. An unresolved copy can keep the request on hold.](../assets/diagrams/context-transaction-lifecycle.svg){#fig-context-transaction-lifecycle fig-alt="How a transaction determines which context a reader may use"}
 :::
 
 **How to read the context-transaction figure:** Read the figure as a state lifecycle, not a retrieval pipeline. A context ABI record and certificate enter a transaction record, which fixes the read set, write set, snapshot, mount policy, audit refs, and replay boundary. Branch or commit decisions do not erase taint or deletion obligations. Tainted, revoked, unauthorized, stale, or unclosed derivatives route to fault or quarantine instead of materialization. Downstream artifacts, adequacy records, claim ledgers, and jobs should cite the transaction that materialized their view. The figure is a draft reader aid, not proof of deployed memory-store behavior, branch isolation, resolver correctness, deletion closure, taint enforcement, side-channel safety, benchmark performance, support-state movement, or release approval.
+
+A team copies a supplier announcement into a newsletter. Both
+documents now say the same firm owns the warehouse.
+[GraphRAG, §3.1.3](https://arxiv.org/pdf/2404.16130v2#page=5) describes counting duplicate relationships
+when assigning edge weights. Two extractions can therefore reflect
+one announcement. Correct the newsletter and inspect the result.
+The edge might still be present, yet its weight and the summary
+derived from it may need to change. Compare the edited index with
+one rebuilt from the corrected documents.
 
 ### Dynamic context state beneath the ABI
 
@@ -216,17 +239,22 @@ read and write sets, snapshots, mounts, branches, merges, commits, aborts,
 rollback, restart recovery, taint and invalidation propagation, concurrency,
 cache invalidation, effect residuals, and closure.
 
-That placement does not turn a packet certificate into transaction evidence
-or a successful commit into context adequacy. This route retains its own
-claims, source queue, proof targets, tests, fixtures, failure modes, evidence
-exit, non-claims, support ceiling, identity, and legacy URL. The parent does
-not inherit serializability, durability, deletion closure, taint completeness,
-or recovery; this route does not inherit representation fidelity, source
-adequacy, authority to disclose, model use, truth, or usefulness. The nest
-creates no deployed storage, concurrency, context-quality, support, safety,
-release, AGI, or ASI result.
+Commit a perfectly copied price list after the supplier issues a correction.
+The transaction could succeed while the reader still sees an obsolete price.
+A packet certificate leaves serializability, durability, deletion closure, complete taint tracking and recovery
+open. A commit leaves the fidelity of the representation, source adequacy,
+disclosure rights, model use, truth and usefulness open. This chapter keeps
+its identity, old URL, source queue, claims, proof and test obligations, fixtures,
+failure cases and conditions for changing support. Apply the [shared rule](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+to both chapters. Placement alone gives no result on deployed storage,
+concurrency, context quality, safety, release readiness, AGI or ASI.
 
 ## Mechanism
+
+At 08:16 the assistant sends “six” from the [08:15 timetable packet](virtual-context-abi.qmd).
+Undo the mount and test a fresh read of revision 8. The sent message
+survives. Assign someone to send a correction, track delivery and leave
+unconfirmed readers open. Ask [which stored summaries could repeat the error](durable-semantic-memory-and-knowledge-lattices.qmd).
 
 A Context Transaction Record is the dynamic ledger for durable context-state
 change. It connects an observed pre-state to every attempted and observed
@@ -297,9 +325,13 @@ does not collapse several distinct state transitions into one convenient label.
     event-sourced designs, and human-managed state under matched conditions.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative transaction. Seeing a revised title on screen tells you what was visible at that moment. A restart can still recover the previous version."
 flowchart LR
-  A["Frozen request + observed pre-state"] --> B["Admit or typed fault"]
-  B --> C["Read / write / derive / delete"]
+  accTitle: From a proposed edit to a recoverable record
+  accDescr: Compare each change with the starting state. A conflict may end in an abort or separate review. A merge still needs a commit across participants, observed durability and visibility to readers. Replay after restart yields either an exact recovery record or an open fault.
+  A["Frozen request + observed pre-state"] --> B{"Request admitted?"}
+  B -- "no" --> X["Typed fault before mutation"]
+  B -- "yes" --> C["Read / write / derive / delete"]
   C --> D["Isolation + conflict check"]
   D --> E{"Branch outcome"}
   E -- "merge" --> F["Prepare commit"]
@@ -347,7 +379,11 @@ store, filesystem, or compactor behaves this way.
 
 ### Routing projections, caches, and temporal invalidation
 
-The Reflexive Router makes a context transaction visible to dispatch. A route
+A correction arrives after the router has read a summary. Which
+answer should the next request see? Sorenson’s *Reflexive Router*
+calls for rebuilding the [routing view](../papers/reflexive_router_whitepaper.html#reflex-context-frame) from the
+[context ledger](../papers/reflexive_router_whitepaper.html#context-ledger-and-projections). Compare it with a direct read of the
+corrected record. A route
 may depend on a compact projection of entity identity, current state, claim
 status, policy, authority, freshness, privacy, capability availability, and
 resource state, but the transaction layer remains the owner of the durable
@@ -394,8 +430,7 @@ would have returned the same text.
 
 A semantic cache weakens the match rule further. It embeds a new request,
 searches prior requests, and returns a stored answer when similarity clears a
-threshold. That is an approximate routing decision. Microsoft's Azure policy
-documentation warns directly that a semantic hit can be incorrect, outdated,
+threshold. That is an approximate routing decision. [Azure's lookup guide](https://learn.microsoft.com/en-ie/azure/api-management/llm-semantic-cache-lookup-policy) warns that a semantic hit can be incorrect, outdated,
 or unsafe. A high vector score does not establish the same user, time, legal
 regime, source state, requested granularity, negation, exception, or
 side-effect intent.
@@ -423,14 +458,18 @@ route that can return the answer. If a descendant cannot be reached or deleted,
 the transaction records an owned residual and blocks claims of complete
 removal.
 
-Provider-side prefix caches add an opacity boundary. OpenAI, Anthropic, and
-Gemini expose cached-token or cache-read/write usage and document current
-retention behavior, but the application may not observe the exact internal
-block identity or every eviction. The application receipt can state that the
-provider reported a hit, the request fields it supplied, the contract version
-it relied on, and the invalidation it requested. It cannot convert those facts
-into proof that all provider state was fresh, erased, isolated, or
-cryptographically identical.
+What belongs in a reuse receipt? Record the model, prefix revision
+and returned usage. [Keeping an OpenAI session](https://developers.openai.com/api/docs/guides/prompt-caching) does
+not guarantee a hit. For [Claude breakpoints](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), record
+how many tokens were read and how many were written. With
+[Gemini implicit reuse](https://ai.google.dev/gemini-api/docs/caching#implicit-caching), a repeated prompt is eligible
+for a lookup, but the prefix may already be gone. The service
+receipt cannot certify that the cited document is still current.
+
+Even with a local runtime, the suffix alone can be misleading.
+The [vLLM block example](https://docs.vllm.ai/en/v0.14.1/design/prefix_caching/) includes the preceding
+prefix when identifying a block. Change the first paragraph and
+ask whether the final paragraph still has the same context.
 
 Shared self-hosted caches need an additional confidentiality boundary. vLLM
 documents a request cache salt that prevents different trust groups from
@@ -466,8 +505,8 @@ fresh reasoning.
 
 ### Semantic basis, branch containment, and actuality promotion
 
-The Platonic World Model makes world branch and interpretation part of every
-context transaction. Actual, believed, predicted, planned, simulated,
+This chapter applies Sorenson’s [world branches](../papers/platonic_world_model.html#world-branches) to each context
+transaction. Actual, believed, predicted, planned, simulated,
 counterfactual, fictional, and normative claims may share terms without sharing
 write authority. A bridge rule names the assumptions, versions, direction,
 information loss, and authority under which a claim may cross contexts.
@@ -475,8 +514,10 @@ Simulation output cannot enter the actual-world ledger because it looks
 plausible; promotion requires an authorized execution, observation, or adoption
 event with its own attestation.
 
-Transactions also bind valid time, observation time, transaction time, and a
-semantic-basis manifest. Concurrent semantic edits name an immutable parent;
+The [proposed minimum](../papers/platonic_world_model.html#time-and-semantic-history) distinguishes when a claim applies from when
+it enters the record. Here we also record when someone observed the event
+and which definitions they used. An event on Monday may be seen on
+Tuesday and entered on Friday. Concurrent semantic edits name an immutable parent;
 noncommuting patches are rebased and revalidated or retained as separate
 branches. This supplies a semantic taint rule: unresolved version, grounding,
 mapping, defeater, or authority dependencies invalidate or explicitly degrade
@@ -484,9 +525,11 @@ the affected snapshot instead of silently refreshing its vocabulary.
 
 ### The interaction residual is transactional state
 
-KERC's interaction-global residual is compact precisely because later packets
-refer to earlier terminology, alias, unit, style, fidelity, and security
-choices. That makes it mutable shared state, not harmless tokenizer metadata.
+The first message defines a term. The second uses a short reference.
+A recipient who missed the first message has no definition to look up.
+Sorenson’s [recovery proposal](../papers/kernel_english_residual_compiler.html#synchronization-and-failure-recovery) allows the sender to expand the term.
+Charge for that extra message. The [shared dictionary](../papers/kernel_english_residual_compiler.html#residual-state-lifecycle) can change
+during the conversation.
 Its lifecycle is `INIT -> ACTIVE -> UPDATED -> CHECKPOINTED -> CLOSED`, with
 typed operations for defining realizations, setting style, binding aliases,
 locking terms, applying segment overrides, evicting entries, resetting scopes,
@@ -561,52 +604,52 @@ not collapse into that record:
 
 Minimum fields:
 
-- `transaction_id`
-- `transaction_state`
-- `transaction_validity_state`
-- `operation`
-- `principal_ref`
-- `consumer_ref`
-- `purpose_ref`
-- `participant_refs`
-- `attempt_id`
-- `idempotency_key`
-- `pre_state_ref`
-- `post_state_ref`
-- `transition_state`
-- `durability_model`
-- `recovery_model`
-- `conflict_policy`
-- `merge_policy`
-- `causal_parents`
-- `ordering_evidence`
-- `snapshot_id`
-- `snapshot_boundary`
-- `mounts`
-- `mount_policy`
-- `read_set`
-- `write_set`
-- `branch_policy`
-- `isolation_state`
-- `taint_labels`
-- `taint_propagation`
-- `deletion_obligations`
-- `rollback_or_deletion_closure`
-- `declassification_refs`
-- `derivative_refs`
-- `contradiction_refs`
-- `materialization_state`
-- `closure_state`
-- `faults`
-- `context_abi_refs`
-- `source_refs`
-- `audit_refs`
-- `consumer_policy`
-- `verification_refs`
-- `promotion_blockers`
-- `replay_boundary`
-- `support_state_effect`
-- `non_claims`
+- **Which operation is under review?** `transaction_id`,
+  `transaction_state`,
+  `transaction_validity_state`,
+  `operation`
+- **Who acted, for whom and for what purpose?** `principal_ref`,
+  `consumer_ref`,
+  `purpose_ref`,
+  `participant_refs`
+- **Is this another attempt at the same change?** `attempt_id`,
+  `idempotency_key`,
+  `pre_state_ref`,
+  `post_state_ref`,
+  `transition_state`
+- **Which changes can survive a crash or a conflicting write?** `durability_model`,
+  `recovery_model`,
+  `conflict_policy`,
+  `merge_policy`
+- **What order and snapshot did the reader rely on?** `causal_parents`,
+  `ordering_evidence`,
+  `snapshot_id`,
+  `snapshot_boundary`
+- **Which data could each branch see or alter?** `mounts`,
+  `mount_policy`,
+  `read_set`,
+  `write_set`,
+  `branch_policy`,
+  `isolation_state`
+- **Which restrictions or deletion duties follow the data?** `taint_labels`,
+  `taint_propagation`,
+  `deletion_obligations`,
+  `rollback_or_deletion_closure`,
+  `declassification_refs`
+- **What new copies, exceptions or contradictions did the change create?** `derivative_refs`,
+  `contradiction_refs`,
+  `materialization_state`,
+  `closure_state`
+- **What evidence justifies closing the transaction?** `faults`,
+  `context_abi_refs`,
+  `source_refs`,
+  `audit_refs`
+- **May this consumer rely on the replay?** `consumer_policy`,
+  `verification_refs`,
+  `promotion_blockers`,
+  `replay_boundary`
+- **Which claims about the result remain outside the evidence?** `support_state_effect`,
+  `non_claims`
 
 Typed conflict, denial, timeout, partial commit, crash, recovery, abort, and
 indeterminate states are ordinary interface results. Downstream packets and
@@ -845,7 +888,7 @@ natural outcomes, and accepted evidence transitions.
 | `ext_bourtoule_machine_unlearning_2021` | Machine Unlearning | deletion_boundary | Comparator separating structured deletion paths from model influence, privacy, behavioral forgetting, and downstream erasure. | source note available |
 | `cca_project`, `moecot_manifest_project`, `beastbrain_project`, `bugbrain_project`, `corbens_best_model_possible_project` | Historical project lineage | local_transaction_and_recovery_lineage | Freeze/thaw, tier persistence, graph/context state, generation and restart discipline, no-loss compaction, atomic index/content updates, and negative cases for simulated or nominal state transitions. | public-safe pinned notes reviewed; one hand-authored lifecycle only, no historical runtime replay or independent replication |
 
-All fifteen assigned sources have bounded mappings. They position semantic
+The reviewed comparisons position semantic
 transactions against retrieval, persistent memory, distributed limits,
 filesystem transactions, model-unlearning boundaries, security compartments,
 memory budgets, and historical project failures. They do not establish this
@@ -856,40 +899,34 @@ The result sharpens the required state surfaces while leaving transactional isol
 
 ### Manifest source assignment reconciliation
 
-These rows keep Context Transactions, Snapshots, Mounts, and Taint's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_openai_prompt_caching_docs_2026` | Metadata-first comparator: Prompt Caching. Current official provider contract for exact-prefix prompt caching, cache-write and cache-read metering, usage receipts, retention, organization isolation, and rate-limit boundaries. Product behavior and prices are time-sensitive; inspected 2026-07-23. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_anthropic_prompt_caching_docs_2026` | Metadata-first comparator: Prompt caching. Current official provider contract for reusable prompt prefixes, explicit cache breakpoints, five-minute and one-hour lifetimes, cache creation and read metering, and prewarming. Product behavior and prices are time-sensitive; inspected 2026-07-23. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_gemini_context_caching_docs_2026` | Metadata-first comparator: Context caching. Current official provider contract for implicit and explicit context caching, common-prefix placement, cached-token usage reporting, time-to-live, and storage charges. Product behavior and prices are time-sensitive; inspected 2026-07-23. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_vllm_automatic_prefix_caching_2026` | Metadata-first comparator: Automatic Prefix Caching. Official vLLM design documentation for block-hash exact-prefix KV reuse, least-recently-used eviction, multi-modal and adapter identity, and tenant cache-salt protection against timing inference. No local serving benchmark was run. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_azure_llm_semantic_cache_2026` | Metadata-first comparator: Azure API Management LLM semantic cache lookup policy. Official semantic-response-cache policy documentation. It treats vector similarity as an approximate response-reuse decision and warns that a hit can return an incorrect, outdated, or unsafe answer. No local semantic-cache deployment was run. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_coordination_avoidance_2014` | Passage-reviewed comparator: Coordination Avoidance in Database Systems. The authors formalize invariant confluence for a specified transaction set, merge operation and application invariant. | The condition depends on the named invariant and transaction/merge semantics. It does not grant permission to share data or excuse unmodeled concurrency effects. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Requires an explicit event to accept a prediction as an observation and distinguishes three times. | The paper allows two times in a minimal deployment. This chapter adopts a stricter rule. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Proposes a versioned record of definitions shared across messages. | The suggested fallback for a missing entry has no measured recovery rate. |
+| `ext_openai_prompt_caching_docs_2026` | **External comparator** · Prompt Caching. A session identifier cannot serve as an observation of cache reuse. | Aggregate usage cannot identify which particular application source remained valid. |
+| `ext_anthropic_prompt_caching_docs_2026` | **External comparator** · Prompt caching. A receipt should distinguish the intended checkpoint from actual usage. | A requested breakpoint does not establish a read. |
+| `ext_gemini_context_caching_docs_2026` | **External comparator** · Context caching. The application can record an attempt separately from an observed read. | A successful warm-up cannot certify availability for the next request. |
+| `ext_vllm_automatic_prefix_caching_2026` | **External comparator** · Automatic Prefix Caching. A matching text fragment alone cannot identify reusable prefix state. | This design describes one runtime version. It gives no evidence that a remote service reused a particular block. |
+| `ext_azure_llm_semantic_cache_2026` | **External comparator** · Azure API Management LLM semantic cache lookup policy. The application must check whether the prior answer is still appropriate to the current question. | Similarity cannot establish that a changed condition leaves the correct answer unchanged. |
+| `ext_coordination_avoidance_2014` | **External comparator** · Coordination Avoidance in Database Systems. The authors formalize invariant confluence for a specified transaction set, merge operation and application invariant. | The condition depends on the named invariant and transaction/merge semantics. It does not grant permission to share data or excuse unmodeled concurrency effects. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Context Transactions owns dynamic durable context-state change. It binds an
-exact pre-state and request to observed read, write, derive, branch, merge,
-abort, deletion, revocation, durability, visibility, crash, restart, fault,
-cost, and residual states. Static packet materialization, claim truth, model
-state, external effects, support, and release remain separately owned.
+The workspace is back at the previous version.
+The customer still has the email.
+In the [rollback example](#worked-rollback-the-context-restores-the-email-remains-sent), the team can remove the derived summary, invalidate cached copies and verify the restored state against its snapshot.
+That gives a precise answer about the workspace.
 
-The repository currently proves only finite record and route consequences and
-rejects authored mutations. It has not run a concurrent durable store or
-natural model-backed transaction campaign. The next proof step is therefore
-empirical and causal: real backends, strong transactional comparators,
-concurrency and crash injection, independent state observation, exact deletion
-categories, complete costs, reproduction, and transfer.
-
-A context operation that cannot establish its declared isolation, authority,
-durability, visibility, or closure state should fault or remain indeterminate.
-Even a valid transaction still does not establish that the resulting context
-is adequate evidence. That separate question belongs to Verification Bandwidth
-and Context Adequacy.
+Keep a second question open.
+What happened to the copy outside the workspace?
+Identify who can contact the recipient, what they may do and what observation would count as a remedy.
+A request to delete the message leaves the result uncertain.
+Even a confirmation from the first recipient covers only the copies that person knows about.
+The example draws a boundary around the state the team can restore.
+A stronger recovery claim would need evidence from the other side of that boundary, including any onward delivery.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -935,4 +972,6 @@ deployment, transfer, or support movement.
 
 ## Handoff
 
-Valid context operations are necessary, but they do not automatically give enough evidence for a claim. Verification Bandwidth and Context Adequacy separates coherent access from adequate understanding. It asks whether the system has enough time, comparison method, tools, reviewer bandwidth, and contradiction search for the claim at hand, so memory validity does not inflate into epistemic confidence.
+Suppose you have time to check one more record.
+Would you inspect a second copy of the restored workspace or look for evidence from the recipient?
+In [Verification Bandwidth and Context Adequacy](verification-bandwidth-and-context-adequacy.qmd), identify which observation could still change the conclusion and put that check first in the reviewer’s queue.

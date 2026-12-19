@@ -5,15 +5,30 @@ unit_id: "unit-02"
 
 ## The Expensive Answer That Looked Cheap
 
-Suppose your system has solved a set of routing problems and needs to choose
-what to reuse. Keep entire programs or extract shorter routines? In the
-five-bit synthesis study, whole programs verified 28 of 64 descriptive-query
-cells and routines verified 20 under the proposal cap. At the expanded-work
-cap the order reversed, four versus 16. Choose under the budget you actually
-have. The 256 cells reuse 16 authored tasks, and queue order also changes
-outcomes. [Inspect the comparison](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-forward-transfer.html#run-transfer-factorial)
+You have room in a search library for either whole programs or short
+routines. A whole program can solve a new problem in one proposal.
+It can also cost more work to check. Write down your choice under a
+limit of 96 proposals. Would you change it if the limit counted every
+operation inside the proposed program?
 
-Try that choice on eleven independently authored bit-vector tasks. A whole program counted as one search step solved five; charging its full size reduced that to four. Routines and the empty library each solved four under either schedule. The one extra solve came from the low-bit family. Treat the older 64-cell comparisons as repeated conditions, and these eleven as distinct tasks. [Open the task that changed the result](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-forward-transfer.html#task-hd-17).
+<details>
+<summary>See which choice survived each limit</summary>
+
+In the five-bit synthesis study, with the original queue order and the
+proposal limit, whole programs verified 28 of 64 descriptive-query
+cells and routines verified 20. Under the expanded-work limit, whole
+programs verified four and routines 16. The 256 cells across the
+[comparison](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-forward-transfer.html#run-transfer-factorial)
+reuse 16 authored tasks. Queue order also changes outcomes.
+
+On eleven independently authored bit-vector tasks, counting a whole
+program as one step yielded five solves. Charging its full size yielded
+four. Routines and an empty library each solved four under both
+schedules. Only [one low-bit task](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-forward-transfer.html#task-hd-17)
+separated the policies. The reversal in the first study became a win
+and a tie. Keep the empty library in the next comparison.
+
+</details>
 
 For a larger task, start with a conventional cascade that escalates difficult
 cases and reuses tested procedures. The adaptive system earns its place if it
@@ -284,20 +299,24 @@ That restraint is allocation.
 The pricing example becomes a routing decision once we know how often the
 adaptive route needs expensive recovery. [Calculate the break-even rate in Unit 19](unit-19-routing-and-replaceable-cognitive-substrates.qmd#when-the-direct-route-wins).
 
-Each decision needs a record that preserves the comparison. The route ledger
-binds task identity, quality predicate, authority ceiling, candidate routes,
-predicted costs, selected route, rejected cheaper routes, verification,
-fallback, actual costs, residuals, and final disposition.
+A small coding model produces a patch that passes unit tests but fails
+a check of the intended behavior. A stronger model repairs it. A human
+reviews the change and the integration suite passes. Which route gets
+the repair bill?
 
-The ledger is not valuable because it has many fields. It is valuable because
-it prevents the system from rewriting the denominator after seeing the result.
+Charge it to the choice that put the small model first. To see why,
+suppose that call cost one credit, the repair cost eight and review
+cost two. The task cost eleven credits. Starting with the stronger
+model at eight credits and paying the same two for review would cost
+ten **if** it succeeded on the first try. Only a matched comparison
+can tell us how often that happens.
 
-Suppose the adaptive policy selects a small coding model. The immediate patch
-passes unit tests but fails a semantic check. A stronger model repairs it, a
-human reviews the security implication, and the integration suite passes. The
-final artifact may be useful. The route was not as cheap as the first model
-call. The repair and review belong to the decision that selected the small
-route.
+A **route ledger** lets someone check that calculation later. Before
+choosing, write down the task, what counts as success and which routes
+have permission to try. Keep each price prediction and the reason for
+passing over a cheaper option. Afterward, attach checks, retries,
+outstanding work and the final outcome to that same task. Counting the
+repair as a new task would make the original route look cheaper.
 
 The ledger can classify several outcomes. These labels describe what the
 comparison can establish, rather than rank every successful patch.
@@ -354,11 +373,37 @@ focus the table and scroll horizontally to compare them.
 
 :::
 
-The middle route saves $50 on generation and context but costs $100 more in the
-priced total. Calling it efficient from its model invoice would reverse the
-conclusion. The rightmost route would save $75 if its reuse remains adequate;
-that is an assumption to test, not a measured improvement or a prediction that
-the middle route eventually becomes the rightmost one.
+Suppose half the updates can reuse the earlier work. Would you switch?
+What if three in four can reuse it? Assume each update ends in exactly
+one of the two adaptive outcomes and both meet the same quality bar.
+
+<details>
+<summary>Calculate the minimum reuse rate</summary>
+
+Start with the expensive outcome. Generation alone saves \$50 against
+the conventional route, yet repair and the rest of the bill leave us
+\$100 behind. Each successful reuse cuts \$175 from that expensive
+outcome. We must save more than \$100 per update on average.
+
+Let $r$ be the probability of successful reuse. In dollars, the expected
+bill is $275r + 450(1-r) = 450 - 175r$. To beat 350, solve
+$175r > 100$. At $r = 4/7$ the routes tie. Keep the conventional route
+there. A strict saving requires reuse more than about 57.1% of the time.
+
+At half reuse the expected bill is \$362.50. At three quarters it is
+\$318.75. Only the second case favors switching on price.
+[Unit 19](unit-19-routing-and-replaceable-cognitive-substrates.qmd#when-the-direct-route-wins)
+counts the complementary event. A reuse rate above four in seven means
+a repair rate below three in seven.
+
+</details>
+
+You now learn that reuse worked on six of the last ten updates. One
+team chose ten unusually similar repositories. Another drew ten at
+random from the coming workload. Both quote 60%. Which sample would
+you rely on? The random draw better represents that workload. Even
+there, changing just one success to a repair flips the price decision.
+Collect more matched cases before relying on the narrow saving.
 
 Suppose maintaining the adaptive route also requires an extra twenty minutes
 of operator attention that the price conversion did not cover. Report the
@@ -448,13 +493,11 @@ precision, and stronger verification can compete as different allocations of
 resources. No one technique receives efficiency credit merely for reducing its
 local meter.
 
-## Compression Moves Burden
+## Who pays for a smaller file? {#compression-moves-burden}
 
-Count a compression saving only after the intended user can recover the
-required behavior and after the cost of checking, repairing, or using a
-fallback is included. If the system repeatedly falls back at the same
-operating point, a larger checkpoint may complete the work more cheaply.
-[See the reconstruction and precision choices in Unit 23](unit-23-generative-compression-and-cognitive-resource-economics.qmd#compression-moves-burden).
+A sender saves storage once. A recipient may pay to reconstruct and
+verify every read. [Spend the last review slot](unit-23-generative-compression-and-cognitive-resource-economics.qmd#the-complete-bill)
+before counting the saving.
 
 ## Selective Deliberation
 
@@ -551,7 +594,7 @@ uses access that the task did not grant.
 Each failure is a reason to improve the experiment or narrow the hypothesis,
 not to protect the word "efficient."
 
-## The Strongest Objection
+## Can the accounting consume the saving? {#the-strongest-objection}
 
 Governance and routing may cost more than they save. A frontier model with good
 tools can preserve rich context, avoid translation losses, and solve a diverse
@@ -572,7 +615,7 @@ selected after all the results are known tells us the best we could have done
 with hindsight. A router has to decide earlier and pay for its mistakes,
 including late repair. Compare those costs over the same workload.
 
-## What the Current Work Establishes
+## Which costs have actually been measured? {#what-the-current-work-establishes}
 
 The live research chapter remains at `argument` support. Its internal and
 external sources provide design lineage for routing, residual escrow, compact
@@ -629,7 +672,7 @@ The destination is not minimum computation. It is maximum accepted useful work
 per constrained physical, cognitive, human, and institutional resources, with
 rights, authority, residuals, and recovery preserved.
 
-## Evidence That Would Change the Conclusion
+## When should we abandon the efficiency bet? {#evidence-that-would-change-the-conclusion}
 
 The hypothesis would gain bounded support if repeated, source-disjoint natural
 workloads showed that adaptive routing and reuse improve the joint frontier of
@@ -647,27 +690,20 @@ Evidence should remain local to the route and workload tested. A successful
 code-maintenance policy would not establish efficient scientific research,
 governance, or ASI.
 
-## What This Establishes
+## Who can authorize the cheaper route? {#what-this-establishes}
 
-Efficiency in a governed intelligence system is not synonymous with fewer
-tokens, a smaller model, faster decoding, or lower visible spend. It is accepted
-useful work divided by the complete lifecycle resources required to produce,
-verify, repair, maintain, and recover that work.
+Keep the conventional updater until the saving survives reviewer time,
+retries and delayed repairs at the same quality. The two-outcome bill
+gives a threshold to test. The finite selector can choose among the
+costs it receives. Neither tells you how often future teams will succeed
+at reuse. The [technical account](https://corbensorenson.github.io/asi-stack-book/chapters/the-efficient-asi-hypothesis.html)
+keeps that prediction at argument support.
+[Unit 23](unit-23-generative-compression-and-cognitive-resource-economics.qmd)
+returns to what happens when review capacity runs out.
 
-The Efficient ASI Hypothesis predicts that routing and durable reuse can improve
-that ratio on repeated workloads with multiple adequate routes. It remains an
-argument and measurement contract. The current formal and executable artifacts
-show how to preserve finite candidate, cost, quality, fallback, and residual
-relationships; they do not show that the system is efficient.
-
-Even a genuinely cheaper route is valid only inside authority. If the small
-worker can widen access, the cache can outlive consent, or the router can bypass
-review, the apparent saving is a governance failure. [Unit 3](unit-03-authority-failure-and-misuse.qmd) therefore takes over at the
-effect boundary: who may cause which change, and who owns the result when
-capability outruns permission? It must preserve the distinction between an
-eligible route and an authorized action. For the exact finite selector and
-current evidence, follow the [canonical efficiency chapter](https://corbensorenson.github.io/asi-stack-book/chapters/the-efficient-asi-hypothesis.html);
-for allocation and capacity constraints, continue later to
-[Unit 23](unit-23-generative-compression-and-cognitive-resource-economics.qmd).
+Suppose the cheaper route passes every test. Its owner withdraws permission
+to edit the lockfile while the change is waiting in a queue.
+[Unit 3](unit-03-authority-failure-and-misuse.qmd) asks what the worker
+must observe before it writes.
 
 {{< include ../generated/unit-02-status.qmd >}}

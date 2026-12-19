@@ -72,3 +72,7 @@ of its desired property.
   rediscovery risk be recorded as release residuals?
 - What independent adversarial testing would be needed before a narrower
   protected-release claim could be considered?
+
+## December 12, 2026 passage review
+
+The [revised abstract and comments](https://arxiv.org/abs/2506.19874v2) distinguish the formal definitions and identify corrections to author names and affiliations in version two. Keep the original submission date separate from the June 26 revision.

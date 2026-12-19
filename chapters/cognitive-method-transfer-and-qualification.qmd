@@ -4,7 +4,7 @@ chapter_id: "cognitive-method-transfer-and-qualification"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "integrated_argument_chapter"
-last_updated: "2026-11-20"
+last_updated: "2026-12-14"
 primary_sources:
   - "compiling_civilization_cmtq"
 evidence_level: "argument"
@@ -79,14 +79,17 @@ Ordinary prompt libraries and agent frameworks can address pieces of these gaps,
 [Cognitive Architectures for Language Agents](https://arxiv.org/abs/2309.02427) (`ext_coala_2024`) gives direct prior art for organizing language agents through modular memory, structured internal and external actions, and a generalized decision process. CMTQ accepts that architectural premise but owns an earlier admission problem that CoALA does not claim to solve: preserving the source method before implementation, testing whether its mechanism transports, compiling a target-specific protocol, qualifying that exact realization, and preventing qualification, execution assurance, and authority from substituting for one another. The difference is one of contract scope, not a claim that cognitive-architecture work is deficient or that CMTQ has already outperformed it.
 
 ```{mermaid}
+%%| fig-cap: "Proposed transfer review. A checklist that helps experienced editors may confuse novices. A result from the first group cannot settle use in the second."
 flowchart LR
-  S["Civilizational source method"] --> C["Cognitive Technology Record"]
-  C --> T["Functional transport analysis"]
+  accTitle: Who can expand the use of a borrowed method
+  accDescr: A source practice becomes a proposal for a particular setting. If it fails qualification, the method owner must revise it or set it aside. A qualified trial supplies evidence for independent review. The reviewer may expand, restrict or retire the method. A candidate cannot approve itself.
+  S["Source practice"] --> C["Method record"] --> T["Which functions transfer?"]
+  Q -- "no" --> H["Method owner revises or sets aside"]
   T --> P["Candidate Qualified Cognitive Protocol"]
-  P --> Q["Scoped qualification"]
-  Q --> R["Runtime routing and execution"]
+  P --> Q{"Qualified for a trial in this setting?"}
+  Q -- "yes" --> R["Trial under the approved conditions"]
   R --> E["Method-performance evidence"]
-  Q --> I["Independent evaluator"]
+  R -- "trial record" --> I["Independent evaluator"]
   I -. "bounded finding" .-> E
   E --> G["Independent promotion, restriction, or retirement"]
   G -. "versioned revision" .-> C
@@ -210,7 +213,30 @@ The system maintains two beliefs: beliefs about the world and beliefs about meth
 
 ### Method ecology and routing
 
-A large registry should not become a large prompt. Protocol relations include `requires`, `conflicts_with`, `specializes`, `subsumes`, `verifies`, `invalidates`, `must_precede`, `must_follow`, and `requires_independence_from`.
+An editor wants two independent readings of a paper. The review
+form shows the first verdict to the second reader. Should the
+router send that form? Check the relationships between methods
+before loading a whole registry into the prompt.
+
+- **Check prerequisites and conflicts.** A passage check `requires`
+  the cited version. Showing the first verdict in advance
+  `conflicts_with` a blind second reading.
+- **Avoid duplicate work.** A check for tables `specializes` a general
+  citation check. A procedure that already performs both checks
+  `subsumes` them for this task. Running the same procedure twice
+  under different names adds no independent reading.
+- **Name the result at stake.** A page comparison `verifies` the
+  quoted wording. Finding a different edition `invalidates` the
+  claim that this check covered the requested version.
+- **Order the work.** In this example, the second judgment
+  `must_precede` disclosure of the first verdict. Reconciliation
+  `must_follow` both judgments. If the reviewer
+  `requires_independence_from` the first team, check who selected
+  the excerpts too. Two hidden verdicts can share the same omission.
+
+Retrieve just the methods needed for those decisions. If both readers
+received the same incomplete excerpt, reopen the source before
+commissioning a third reading of that excerpt.
 
 Selection is a metareasoning problem: expected benefit must exceed resource cost, residual risk, and interaction cost after mandatory policy constraints. Method effects can be non-additive and order-dependent. Retrieval before ideation can ground or anchor. Criticism before exploration can narrow diversity. Exploration and validation should therefore occupy different epistemic regimes.
 
@@ -247,7 +273,11 @@ These examples demonstrate mechanism-preserving translation. They do not establi
 
 ## Interfaces
 
-The intake interface accepts a versioned source method, provenance, evidence record, domain and task description, candidate mechanism hypotheses, assumptions, normative dependencies, and known harms. The compiler emits a CTR, one or more candidate QCPs, typed obligations, verifier bindings, applicability and contraindication predicates, budgets, stopping rules, and unresolved translation residuals. Runtime returns execution receipts, outcome observations, assurance findings, authority decisions, and method-performance evidence to independent lifecycle owners.
+Follow the missing diagnostic through three handoffs.
+
+1. **From source to record.** Identify the method's version, origin, evidence, domain and task. In the Cognitive Technology Record (CTR), explain why the diagnostic might matter, which assumptions and value judgments it tests and what harm an omission could cause.
+2. **From record to procedure.** For each candidate Qualified Cognitive Protocol (QCP), specify when to use or avoid it. Bind the obligation to a verifier, set the budget and stopping rule and flag any part of the diagnostic that could not be translated.
+3. **From execution to review.** A receipt can show that the check ran. Compare the observed outcome with the expected one. Send performance evidence, assurance findings and the decision about permission to their respective owners. A failed diagnostic can be a good reason to stop even when the procedure ran perfectly.
 
 Registry queries operate over those exact identities rather than free-text method names. A router may request candidates for a task descriptor, but it receives applicability predicates, conflict edges, qualification scope, expiry, resource estimates, and authority ceilings alongside each protocol. Evaluators consume frozen protocol versions and matched-budget traces. Promotion consumes evaluator records through a separate authority interface, while memory stores both accepted and rejected realizations without treating retrieval as permission to execute.
 
@@ -346,20 +376,31 @@ The following targets are planned. They are deliberately limited to finite admis
 
 ### Manifest source assignment reconciliation
 
-These rows keep Cognitive Method Transfer and Qualification's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `compiling_civilization_cmtq` | Passage-reviewed comparator: [Compiling Civilization: Cognitive Method Transfer and Qualification for Artificial Intelligence](../papers/compiling_civilization_cmtq.html). Provides the CTR and QCP artifact contracts, five-gap decomposition, functional transport test, QCP-IR sketch, typed epistemic state, independent qualification/assurance/authority axes, three-loop lifecycle, method ecology, security model, cognitive-leverage benchmark, and explicit falsification conditions. | The framework, proposed levels, runtime, routing policy, benchmark, and post-human method science are not implemented or empirically validated. Package and schema conformance do not establish method efficacy, faithful realization, legitimacy, security, or authority. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_coala_2024` | Passage-reviewed comparator: Cognitive Architectures for Language Agents. Provides direct external context for modular memory, structured internal and external action spaces, and generalized decision cycles in language-agent cognitive architectures. | The source does not establish CMTQ's source records, functional transport test, typed qualified protocols, independent qualification/assurance/authority axes, supply-chain controls, or method efficacy. No surveyed result was reproduced locally. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `compiling_civilization_cmtq` | **Author manuscript** · [Compiling Civilization: Cognitive Method Transfer and Qualification for Artificial Intelligence](../papers/compiling_civilization_cmtq.html). Provides the CTR and QCP artifact contracts, five-gap decomposition, functional transport test, QCP-IR sketch, typed epistemic state, independent qualification/assurance/authority axes, three-loop lifecycle, method ecology, security model, cognitive-leverage benchmark, and explicit falsification conditions. | The framework, proposed levels, runtime, routing policy, benchmark, and post-human method science are not implemented or empirically validated. Package and schema conformance do not establish method efficacy, faithful realization, legitimacy, security, or authority. |
+| `ext_coala_2024` | **External comparator** · Cognitive Architectures for Language Agents. Provides direct external context for modular memory, structured internal and external action spaces, and generalized decision cycles in language-agent cognitive architectures. | The source does not establish CMTQ's source records, functional transport test, typed qualified protocols, independent qualification/assurance/authority axes, supply-chain controls, or method efficacy. No surveyed result was reproduced locally. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Civilization's methods are valuable candidate infrastructure, not automatic authority. Before a method governs an AI system, the stack must preserve its source assumptions, identify its mechanism, decide whether that mechanism transports, compile a typed realization, qualify it for a bounded target, verify its execution, constrain its effects, and keep failed or rejected methods in memory. Qualification, assurance, and authority remain independent throughout.
+Keep the method available for analysis.
+Stop this particular run.
+The [qualification example](#worked-trace-from-method-claim-to-qualified-protocol) describes a protocol for a particular environment.
+It still needs a check on whether the groups being compared could have received the alternatives under study.
+The required diagnostic is missing.
+The fact that a reviewer already approved the translation of the method cannot fill in the result.
 
-That pipeline turns methodological inheritance into an accountable experimental program. It also creates a route for methods that no human institution has named yet, provided they face the same provenance, falsification, independence, permission, and retirement rules. The supplied schemas establish that the proposed records can be represented; they do not establish that extraction is faithful or that compiled methods improve outcomes. Those questions remain planned empirical and formal work.
+Ask which assumption the missing check protects and what evidence would let the team proceed.
+Retain the rejected attempt so another group can see why the method stopped here.
+This example describes how to separate translation, qualification and use.
+To show that the translation preserves the original method, compare their decisions on unfamiliar cases, including cases where each should decline to answer.
 
 ## Handoff
 
-Once an inherited method is qualified and admitted, its runtime state still needs bounded context, typed evidence, freshness, taint, and certificate semantics. [The Virtual Context ABI: Typed Pages, Cells, and Certificates](virtual-context-abi.qmd) owns that memory and context boundary. It materializes only the context authorized by the admitted protocol and preserves omissions, loss, expiry, revocation, and adequacy residuals without inheriting authority to requalify the method.
+Suppose the diagnostic arrives in a long report.
+The summary includes its conclusion but omits which population the authors examined.
+Can the next worker still decide whether the check applies?
+In [The Virtual Context ABI: Typed Pages, Cells, and Certificates](virtual-context-abi.qmd), decide what a shorter account must carry forward and what to do if the worker cannot retrieve it.

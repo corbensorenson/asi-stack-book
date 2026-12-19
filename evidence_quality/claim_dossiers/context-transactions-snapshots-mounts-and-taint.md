@@ -2,11 +2,11 @@
 
 Chapter ID: `context-transactions-snapshots-mounts-and-taint`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/context-transactions-snapshots-mounts-and-taint.qmd) · [Check the review](../../evidence_quality/claim_reviews/context-transactions-snapshots-mounts-and-taint.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -84,9 +84,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `context-transactions-snapshots-mounts-and-taint.formal.vcm-transactions-memory-store-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The reachable model is consumed alongside the exact 3-valid/6-invalid memory-store suite and an independent exact-module checker that verifies 35 Lean declarations, 12 lifecycle controls, and 81 rejecting mutations. |
 | `context-transactions-snapshots-mounts-and-taint.formal.vcm-transactions-sequence-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The six-event ordered witness is consumed alongside the exact 2-valid/4-invalid sequence suite and rejects read-before-write and missing-replay faults. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

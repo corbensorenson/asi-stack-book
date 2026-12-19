@@ -1,6 +1,6 @@
 # CI Supply-Chain Pinning
 
-Last updated: 2026-10-10; all nine formal reviews expired October 8 and renewal remains pending.
+Reviewed December 14, 2026. [Local renewal and remaining checks](#december-14-local-review) cover all nine existing pins. The next review is due March 14, 2027.
 
 All GitHub Actions in the validation and Pages workflows are pinned to full
 commit SHAs. Human-readable major tags remain comments only. The current pins
@@ -38,11 +38,18 @@ archive members before execution. Lean remains separately pinned by
 `lean/lean-toolchain`; installation receives an explicit tool home and does not
 modify the shell profile.
 
+Each installation gets a fresh `build/lean-runtime-*/` log directory.
+Initialization and toolchain installation each have a 30-minute limit.
+Version probes get 30 seconds apiece. The installer ignores an inherited
+`ELAN_TOOLCHAIN`, selects the repository pin explicitly and rejects
+truncated output. A retry preserves earlier failure logs and removes
+only its own logs after both Lean and Lake report the expected versions.
+
 `ci/dependency_pin_inventory.json` is the machine authority for the eight
 GitHub Action commits and the Elan installer commit, URL, and digest. Every pin
 records its tag context, review date, review due date, review method, update
 authority, and residual trusted-computing-base boundary. Reviews expire after
-90 days and fail closed; the current inventory is due on 2026-10-08. CI uses
+90 days and fail closed. The current inventory is due on 2027-03-14. CI uses
 the UTC system date unless `ASI_PIN_REVIEW_AS_OF=YYYY-MM-DD` supplies an
 explicit audit date for deterministic replay.
 
@@ -303,6 +310,109 @@ identities, guard source, assertion reports and logs are retained under
 Current candidate qualification must resolve the transitive advisory finding
 as well as project compatibility. Adoption, formal review renewal and rollback
 still require the procedure below.
+
+### December 11 release comparison
+
+All nine October 8 deadlines remain expired. The current-date validator
+rejected every review. No workflow, installer, due date or authorization
+has changed. The local working-tree render and 133-job Lean build do not
+exercise the candidate Actions on a hosted runner.
+
+I compared the official release listings with the inventory, resolved
+each release tag with `git ls-remote` and inspected the upstream comparison
+file lists and available action manifest, package or changelog changes.
+For an annotated tag use its peeled commit. Counts below are commits ahead
+of the inventory pin, except for Elan where the comparison starts at the
+packaged runtime v4.2.4. Every compared release was zero commits behind.
+
+| Component and official notes | Resolved release commit | Decision pending compatibility checks |
+|---|---|---|
+| [Checkout 7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) | `3d3c42e5aac5ba805825da76410c181273ba90b1` | 12 ahead. Keep the October patch candidate. Recheck default and explicit source revisions and ordinary branch handling. |
+| [Python setup 7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0) | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | 24 ahead. The module format changed and the installer input changed. Pages installs its requirements in a separate step. Check that interpreter selection, install and cache restoration still agree on Python 3.11. |
+| [Node setup 7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0) | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` | 40 ahead. Module and version resolution changed. Test the explicit Node 22 request, lockfile install and both local browser consumers with the new action. |
+| [Quarto setup 2.2.0](https://github.com/quarto-dev/quarto-actions/releases/tag/v2.2.0) | `8a96df13519ee81fd526f2dfca5962811136661b` | Exact match. Retain for review with pinned Quarto 1.9.38. |
+| [Pages upload 5.0.0](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0) | `fc324d3547104276b827a68afc52ff2a11cc49c9` | Exact match. Preserve the archive inclusion checks. |
+| [Pages deploy 5.0.1](https://github.com/actions/deploy-pages/releases/tag/v5.0.1) | `368f82528645a54fb793d4d04e342629a3f51346` | 5 ahead. Polling changed. Check timeout behavior in the reviewed release workflow before adoption. No deployment was requested. |
+| [Artifact upload 7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | 4 ahead. Pair the updated artifact library with the download candidate. Retain exact bundle identity checks. |
+| [Artifact download 8.0.2](https://github.com/actions/download-artifact/releases/tag/v8.0.2) | `9000827ccba6bdab643e8b6fd33ac0654aef8333` | 5 ahead. Retry behavior changed. Check the selected run, restored archive and commit binding under both success and interruption. |
+| [Elan 4.5.0](https://github.com/leanprover/elan/releases/tag/v4.5.0) | `36ddaff586712bd1b667caf5ee2a55137eb5a89a` | 14 ahead of the runtime. Retain 4.2.4 pending platform archive review and the compiler and release checks. A release tag supplies no replacement platform digest. |
+
+The public project advisory listings for
+[checkout](https://github.com/actions/checkout/security/advisories),
+[Python](https://github.com/actions/setup-python/security/advisories),
+[Node](https://github.com/actions/setup-node/security/advisories),
+[Quarto](https://github.com/quarto-dev/quarto-actions/security/advisories),
+[Pages upload](https://github.com/actions/upload-pages-artifact/security/advisories),
+[Pages deploy](https://github.com/actions/deploy-pages/security/advisories),
+[artifact upload](https://github.com/actions/upload-artifact/security/advisories)
+and [Elan](https://github.com/leanprover/elan/security/advisories)
+showed no published entries at inspection. The
+[download advisory](https://github.com/actions/download-artifact/security/advisories/GHSA-cxww-7g56-2vh6)
+covers a v4 interval outside both compared v8 releases. These lists leave
+transitive dependencies and unreported issues unresolved.
+
+The next eligible change is a reviewed, coordinated pin update using the
+procedure below. Keep the table at the top as the rollback reference.
+This comparison alone does not renew the reviews.
+
+### December 14 local review
+
+The local decision is to retain the eight action commits and Elan 4.2.4.
+The July 10 reviews expired October 8. All three registry runs stopped at
+that gate before renewal. The new review dates use the December 14
+Chicago work date. The validator uses the UTC date, already December 15
+during these checks. No action, installer, workflow permission or archive
+digest changed for this renewal.
+
+I checked the [release tags and project advisories listed above](#december-11-release-comparison)
+again. All nine latest release commits matched the December 11 comparison.
+For each repository I resolved the pinned version and latest stable tag
+with `git ls-remote --tags`, using the peeled commit for annotated tags.
+The two matching actions were Quarto setup v2.2.0 and Pages upload v5.0.0.
+For the other seven, GitHub's commit comparisons still gave the same
+ahead counts and zero behind. Eight projects listed no public advisory.
+The [download action advisory](https://github.com/actions/download-artifact/security/advisories/GHSA-cxww-7g56-2vh6)
+concerns earlier releases than either v8 version. These checks leave
+transitive dependencies and unpublished issues open.
+
+I parsed the five workflows and shared composite action against each
+pinned and candidate action manifest. All 22 remote uses supplied the
+required inputs and used recognized names in both versions. Shared input
+defaults and runtime families matched. This checks the interface. The
+table records the remaining behavior to test before adopting a change.
+
+| Dependency | Why retain this pin now? | Check before changing it |
+|---|---|---|
+| [Checkout](https://github.com/actions/checkout/releases/tag/v7.0.1) | Six uses need full history or an exact revision. The patch changes handling of default inputs and branch whitespace. | Exercise both event checkout and explicit tested-revision checkout with the same history assertions. |
+| [Python](https://github.com/actions/setup-python/releases/tag/v7.1.0) | The four uses request Python 3.11. Separate steps install packages. The new mirror inputs and changed installation option add no needed capability here. | Verify interpreter and package locations on a fresh runner across the major-version change. |
+| [Node](https://github.com/actions/setup-node/releases/tag/v7.2.0) | Both uses select 22 explicitly. Neither requests prereleases or consumes the new cache outputs. | Check version resolution, lockfile installation and browser launch together. |
+| [Quarto](https://github.com/quarto-dev/quarto-actions/releases/tag/v2.2.0) | Both setup steps already use this commit with Quarto 1.9.38. | Recheck the renderer and Reader links if either version changes. |
+| [Pages upload](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0) | Already current. The selected directory and archive name are explicit. | Compare archive membership with the approved site, including the hidden-file policy. |
+| [Pages deployment](https://github.com/actions/deploy-pages/releases/tag/v5.0.1) | The candidate changes polling delays. The deployment step supplies a timeout. | Verify polling and timeout on an authorized delivery before changing it. |
+| [Artifact upload](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) | Five uses include diagnostics and tested outputs. The client library changes while our inputs remain stable. | Test upload and download together with the original retention and missing-file rules. |
+| [Artifact download](https://github.com/actions/download-artifact/releases/tag/v8.0.2) | The consumer specifies run ID, token, path and artifact name. Retry behavior changes. | Verify the same run identity, digest and interrupted retrieval under rate limiting. |
+| [Elan](https://github.com/leanprover/elan/releases/tag/v4.5.0) | The newer tool changes downloads and installation. Only 4.2.4 has reviewed archives for all four targets here. | Verify all replacement archives, run installer controls and rebuild with the pinned compiler. |
+
+I fetched the [retained installer source](https://raw.githubusercontent.com/leanprover/elan/6737edca3d2ca3dbaa1b47b87769b48b420633ae/elan-init.sh)
+without running it. Its 9,823 bytes matched the SHA-256 above. Fresh
+downloads of the four 4.2.4 archives matched every recorded size, digest
+and single-file extraction check. I discarded the extracted binaries.
+With the already installed macOS ARM64 compiler, a fresh copy excluding
+`.lake` completed all 133 jobs in 55.22 seconds. Lean reported 4.31.0 and
+Lake reported 5.0.0-src+68218e8 for Lean 4.31.0. This leaves cold Ubuntu
+provisioning, hosted workflow execution and release approval open.
+
+After renewal the inventory validator passed all eleven rejecting controls.
+The deployment validator passed twenty. The local PR, deep and release
+capability checks reported no missing declared capabilities. A clean macOS
+Python 3.11 environment passed 37 selected checks plus the base gate,
+including pins, workflow order, release metadata and deployment. These
+selections leave complete tier and runner qualification open.
+
+For rollback, the previous inventory used the same commits, URLs and hashes
+with July 10 and October 8 dates. Restoring those dates reactivates the
+expiry refusal. Keep that refusal if the decision is withdrawn. Any new
+executable version still requires coordinated review under the procedure below.
 
 ### Coordinated pin update
 

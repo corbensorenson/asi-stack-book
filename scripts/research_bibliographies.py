@@ -8,6 +8,173 @@ REPO = "https://github.com/corbensorenson/asi-stack-book/blob/"
 METADATA = "sources/bibliographic_metadata.json"
 
 
+def paper_role(record: dict) -> str:
+    """Keep project credit and book-derived work distinct from earlier inputs."""
+    if record.get("lineage_role") == "derived_book_synthesis":
+        return "Derived synthesis"
+    if record["source_id"] == "answerability_atlas_synthesis" or record.get("lineage_role") == "project_working_paper":
+        return "Project working paper"
+    return "Original author paper"
+
+
+# These are browsing groups for recorded descriptions. CSL publication types,
+# editorial priorities and claim-level evidence judgments have separate owners.
+FORM_GROUPS = {
+    "Preprints, arXiv and working papers": """
+        arxiv preprint research_preprint working_paper arxiv_and_official_project
+    """,
+    "Papers and articles": """
+        conference_paper conference_paper_pdf workshop_paper arxiv_and_conference
+        journal_article journal_paper paper_pdf research_paper research_article
+        peer_reviewed_research_article provider_research_paper author_research_paper
+    """,
+    "Books, surveys and reviews": """
+        book arxiv_book systematic_review systematic_review_and_meta_analysis
+        research_survey peer_reviewed_review
+    """,
+    "Reports and white papers": """
+        government_report government_research_report intergovernmental_health_report
+        intergovernmental_policy_report intergovernmental_report international_consensus_report
+        international_expert_report legislative_research_report official_research_report
+        peace_and_security_research_report report research_report technical_report
+        author_whitepaper author_architecture_whitepaper author_whitepaper_variant
+        author_governance_whitepaper author_synthesis_whitepaper technical_whitepaper
+    """,
+    "Standards and specifications": """
+        standard technical_standard government_standard draft_standard community_specification
+        technical_specification author_technical_specification
+    """,
+    "Policy, law and agreements": """
+        government_framework intergovernmental_agreement international_treaty law_primary
+        official_guidance official_regulatory_guidance provider_policy
+    """,
+    "Software, documentation and releases": """
+        official_docs official_documentation official_model_release official_product_documentation
+        official_project_site official_software_and_documentation official_technical_documentation
+        project_documentation software_repository vendor_documentation official_benchmark
+    """,
+    "Commentary, proposals and notices": """
+        research_agenda peer_reviewed_research_agenda position_paper research_blog industry_article
+        international_humanitarian_organization_position_paper official_standards_announcement
+        official_standards_program conference_talk informational_rfc official_technical_note
+    """,
+    "Project records and collections": """
+        local_project_record local_project_snapshot author_experiment_note author_supplied_conversation
+        author_architecture_composite author_architecture_family author_review_protocol_family
+        author_mechanism_and_human_outcomes_family author_technical_spec_family
+        author_security_architecture authorial_derived_synthesis
+    """,
+    "Other or unspecified": "acm external_literature",
+}
+SOURCE_FORMS = {kind: form for form, kinds in FORM_GROUPS.items() for kind in kinds.split()}
+
+
+def source_facets(row, paper, metadata):
+    """Keep original labels alongside facets, including missing values."""
+    kind = row.get("source_type")
+    if paper:
+        role = paper_role(paper)
+    elif row["priority"] == "external_literature":
+        role = "External reference"
+    else:
+        role = "Other author or local material"
+    return {
+        "form": SOURCE_FORMS.get(kind, "Other or unspecified"),
+        "role": role,
+        "source_type": kind,
+        "priority": row["priority"],
+        "inventory_venue": row.get("venue"),
+        "bibliography_venue": metadata.get("venue"),
+        "library_class": paper.get("document_class") if paper else None,
+        "author_credit": paper.get("author_credit") if paper else None,
+    }
+
+
+# Editorial links between named public catalog entries. Each description
+# follows the inventory note for the first member. Direction matters in
+# these descriptions, even when the two records link to one another.
+AUTHOR_RELATIONS = (
+    ("planforge_compiler_arch", "planforge", "Alternate PlanForge framing. Compare what each compiler must preserve."),
+    ("talos_md", "talos", "Markdown release of the same protocol family."),
+    ("vcm_editable", "vcm_public", "Editable and public accounts of the same context design."),
+    ("moecot_md", "moecot", "A format and terminology variant of the same architecture."),
+    ("rankfold_compressor", "rankfold_neuralfold", "Alternate account of the compression approach."),
+    ("bbvca_main", "bbvca_v9", "The main document predates v9. Keep claims with the version that made them."),
+    ("spinoza_composer", "spinoza", "Applied variant of the belief framework."),
+    ("field_of_god", "alignment_field", "Field of God preceded the Alignment Field drafts."),
+    ("ethica_mechanica", "alignment_field", "Related ethical proposals. Check each argument separately."),
+    ("eternal_code", "alignment_field", "Related alignment proposals. Compare the competing criteria."),
+    ("beastbrain_timeless", "beastbrain", "The standalone Timeless branch overlaps the larger notebook."),
+    ("portia_synapse", "spider_synapse", "Portia succeeds Spider. A proposed repair leaves the earlier plateau on record."),
+)
+
+
+def _matching_keys(row, citation):
+    """Direct public matches only. No title matching or transitive joins."""
+    if row["priority"] != "external_literature":
+        return
+    if url := citation.get("version_used") or row.get("edition_url"):
+        yield "edition_route", url
+    if url := row.get("url"):
+        yield "catalog_route", url
+    for entry in (row, citation):
+        if doi := entry.get("doi"):
+            yield "identifier", re.sub(r"^https?://(?:dx\.)?doi\.org/", "", doi.strip().lower())
+    if arxiv := row.get("arxiv_id"):
+        yield "identifier", "arxiv:" + re.sub(r"v\d+$", "", arxiv.strip().lower())
+    for name in citation.get("authors", []):
+        if name.count(", ") == 1:
+            family, given = name.split(", ")
+            name = given + " " + family
+        key = " ".join(name.casefold().split())
+        if key and key not in {"et al.", "et al", "anonymous", "unknown"}:
+            yield "byline", key
+
+
+def source_matches(inventory, metadata):
+    """An overlap is a reason to inspect dependencies, never an independence score."""
+    groups = {}
+    pairs = {key: {} for key in inventory}
+    for sid, row in inventory.items():
+        for match in set(_matching_keys(row, metadata.get(sid, {}))):
+            groups.setdefault(match, set()).add(sid)
+    for (kind, _), members in groups.items():
+        for key in members:
+            for other in members - {key}:
+                reasons = pairs[key].setdefault(other, {})
+                reasons[kind] = reasons.get(kind, 0) + 1
+    return pairs
+
+
+def source_relationships(inventory, metadata, papers):
+    matches = source_matches(inventory, metadata)
+    for first, second, note in AUTHOR_RELATIONS:
+        for key, other in ((first, second), (second, first)):
+            if key in matches and other in matches:
+                matches[key].setdefault(other, {})["author_lineage"] = note
+    for key, paper in papers.items():
+        if not paper.get("series_id") or paper.get("lineage_role") != "derived_book_synthesis":
+            continue
+        for other, sibling in papers.items():
+            if (key != other and sibling.get("series_id") == paper["series_id"]
+                    and sibling.get("lineage_role") == "derived_book_synthesis"):
+                matches[key].setdefault(other, {})["derived_series"] = paper["series_id"]
+    return {key: [{"id": "source:" + other, **{k: reasons[k] for k in sorted(reasons)}}
+                  for other, reasons in sorted(items.items())] for key, items in matches.items()}
+
+
+def source_index_facets(read):
+    papers = {p["source_id"]: p for p in json.loads(read("papers/paper_library.json"))["records"]}
+    metadata = {m["id"]: m for m in json.loads(read(METADATA))}
+    inventory = {r["id"]: r for r in json.loads(read("sources/source_inventory.json"))}
+    links = source_relationships(inventory, metadata, papers)
+    return {"source:" + key: dict(source_facets(row, papers.get(key), metadata.get(key, {})),
+                                 relationships=links[key], edition_url=metadata.get(key, {}).get("version_used")
+                                 or (row.get("edition_url") if row["priority"] == "external_literature" else None),
+                                 has_byline=bool(metadata.get(key, {}).get("authors")))
+            for key, row in inventory.items()}
+
+
 def issued(value):
     match = re.match(r"(\d{4})(?:[-/](\d{1,2}))?(?:[-/](\d{1,2}))?", value or "")
     return {"date-parts": [[int(v) for v in match.groups() if v]]} if match else None
@@ -36,7 +203,9 @@ def inventory_entry(source, metadata, commit):
         csl_type = "software"
     else:
         csl_type = "webpage"
-    note = f'Source note: {REPO}{commit}/sources/source_notes/{key}.md. Source used: {meta.get("version_used",source["url"])}.'
+    # A checked edition can be available before a byline is verified.
+    edition = meta.get("version_used") or source.get("edition_url") or source["url"]
+    note = f'Source note: {REPO}{commit}/sources/source_notes/{key}.md. Source used: {edition}.'
     if meta:
         note += " Bibliographic metadata: "+meta["metadata_url"]
     else:
@@ -99,6 +268,45 @@ def heading_anchor(title):
 def chapter_entries(chapter, text, sources, records, urls, originals, reviewed):
     anchors = {}
     coverage = {}
+    # A single paper can have several catalog IDs. Use the exact edition
+    # and page assigned here before looking up a URL without its fragment.
+    passages = {}
+    abstract_only = set()
+    cited = {}
+    for mapping in chapter.get("claim_source_mappings", []):
+        sid = mapping["source_id"]
+        paper = mapping.get("paper_review", {})
+        if (paper.get("passages") and sid in originals and sid in chapter["source_ids"]
+                and mapping.get("passage_review_state") == "reviewed"
+                and sources[sid]["priority"] != "external_literature"
+                and f"papers/{sid}.qmd#original-manuscript" in mapping.get("passage_refs", [])):
+            route = f"papers/{sid}.html#original-manuscript"
+            ranges = ", ".join(f"lines {item['lines']} · find “{item['find']}”" for item in paper["passages"])
+            label = f"Author manuscript, {ranges} (checked {paper['checked_on']}, SHA-256 {paper['paper_sha256'][:12]})"
+            for link in ("../" + route, BOOK + route):
+                passages.setdefault(link, {})[sid] = (BOOK + route, label, mapping["limits"])
+            continue
+        note = mapping.get("author_reading")
+        if (note and sid in chapter["source_ids"] and mapping.get("passage_review_state") == "reviewed"
+                and sources[sid]["priority"] != "external_literature" and note.get("basis") == "author_note"):
+            # Only the reviewed Appendix G route earns a public-note citation.
+            # Keep the graph record available and never export file paths.
+            route = "appendices/G_corben_source_corpus."
+            label = f"{note['location']} (checked {note['checked_on']}, SHA-256 {note['note_sha256'][:12]})"
+            for link in ("../" + route + "qmd", "../" + route + "html", BOOK + route + "html"):
+                passages.setdefault(link + "#reading-" + sid, {})[sid] = (BOOK + route + "html#reading-" + sid, label, mapping["limits"])
+            continue
+        review = mapping.get("passage_correction") or mapping.get("external_reading")
+        if (sid not in chapter["source_ids"] or not review
+                or sources[sid]["priority"] != "external_literature"
+                or mapping.get("passage_review_state") != "reviewed"):
+            continue
+        if (review.get("basis") == "abstract" and sources[sid].get("edition_url")
+                and mapping["passage_refs"] == [sources[sid].get("url")]):
+            abstract_only.add(sid)
+        for url in mapping["passage_refs"]:
+            if url.startswith("https://"):
+                passages.setdefault(url, {})[sid] = (url, review["location"], mapping["limits"])
     heading, anchor, fence = "Opening decision", "", ""
     lines = text.split("---\n", 2)[-1].splitlines()
     for line in lines:
@@ -116,8 +324,14 @@ def chapter_entries(chapter, text, sources, records, urls, originals, reviewed):
             anchor = slug if not count else f"{slug}-{count}"
         ids = set(re.findall(r"\bext_[a-zA-Z0-9_]+\b", line))
         ids.update(re.findall(r"`([a-z][a-z0-9_]+)`", line))
+        exact_readings = set()
         for link in re.findall(r"\]\(([^ )]+)", line):
-            if (sid := urls.get(normalize_url(link))):
+            if link in passages:
+                for sid, (target, label, limit) in passages[link].items():
+                    ids.add(sid)
+                    exact_readings.add(sid)
+                    cited.setdefault(sid, {})[target] = (label, limit)
+            elif (sid := urls.get(normalize_url(link))):
                 ids.add(sid)
             paper = re.search(r"(?:^|/)papers/([\w-]+)\.(?:html|qmd)", link)
             if paper and paper[1] in originals:
@@ -125,7 +339,11 @@ def chapter_entries(chapter, text, sources, records, urls, originals, reviewed):
         for sid in sorted(ids & sources.keys()):
             context = (heading + " " + line).lower()
             mapping = anchor in {"chapter-status","source-crosswalk","external-literature-queue","manifest-source-assignment-reconciliation","claim-source-mapping-status"}
-            if mapping:
+            if mapping and sid in exact_readings:
+                # A review paragraph can share a heading with the source table.
+                # Only its explicit edition and page establish a citation.
+                role = "Passage reference"
+            elif mapping:
                 role = "Source mapping"
             elif (sid, anchor) in reviewed:
                 role = "Reported evidence"
@@ -153,21 +371,38 @@ def chapter_entries(chapter, text, sources, records, urls, originals, reviewed):
         external = source["priority"] == "external_literature"
         if external:
             record = records[sid].copy()
+            if sid in abstract_only:
+                # Other chapters can now use the full paper without upgrading
+                # this reading. Do not mutate the shared catalog entry.
+                full = "Source used: " + source["edition_url"] + "."
+                abstract = "Source used: " + source["url"] + ". Abstract only."
+                record["note"] = record["note"].replace(full, abstract, 1)
         else:
             url = BOOK + ("papers/" + sid + ".html" if sid in originals else
                           "products/evidence-registry/knowledge-graph/?node=source:" + sid)
             record = dict(id=sid, title=source["title"], type="report" if sid in originals else "document",
                           URL=url, note="Book project paper or artifact.")
+            paper = originals.get(sid, {}) if isinstance(originals, dict) else {}
+            if paper.get("lineage_role") == "project_working_paper":
+                record["author"] = [{"literal": paper["author_credit"]}]
+                record["issued"] = issued(source["published"])
+                record["note"] = paper["status_note"]
         places = coverage.get(sid, {})
         substantive = any(role != "Source mapping" for _, role in places)
         kind = ("Book paper or artifact" if not external else
                 "Cited in passage" if substantive else "Assigned background" if sid in chapter["source_ids"] else "Source mapping")
+        if not external and sid in cited:
+            kind = ("Author manuscript" if BOOK + f"papers/{sid}.html#original-manuscript" in cited[sid]
+                    else "Public project note")
         label = f'<a href="{escape(record["URL"])}">{escape(record["title"])}</a>'
         links, notes = [], []
         for (slug, role), title in places.items():
             dest = BOOK + chapter["file"].replace(".qmd",".html") + ("#" + slug if slug else "")
             links.append(f'<a href="{escape(dest)}">{escape(title)}</a> ({role})')
             notes.append(f"{role}: {title} {dest}")
+        for url, (location, limit) in cited.get(sid, {}).items():
+            links.append(f'<a href="{escape(url)}">{escape(location)}</a> · {escape(limit)}')
+            notes.append(f"{location} {url} · {limit}")
         for (source, slug), details in reviewed.items():
             if source != sid:
                 continue
@@ -195,7 +430,7 @@ def export(read, emit, manifest, commit):
                 f'<a download href="{key}.bib">BibTeX</a> · <a download href="{key}.json">CSL-JSON</a></li>')
     sections.append("<h2>External sources</h2><ul>"+group("external","Complete external source inventory",inventory.values())+"</ul>")
     chapters = [c for p in json.loads(read("book_structure.json"))["parts"] for c in p["chapters"]]
-    originals = {r["source_id"] for r in json.loads(read("papers/paper_library.json"))["records"]}
+    originals = {r["source_id"]: r for r in json.loads(read("papers/paper_library.json"))["records"]}
     urls = {normalize_url(url):sid for sid, source in sources.items()
             for url in (source.get("url"), metadata.get(sid,{}).get("metadata_url")) if url}
     evidence = {}

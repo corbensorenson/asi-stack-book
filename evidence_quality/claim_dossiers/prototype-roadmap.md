@@ -2,11 +2,11 @@
 
 Chapter ID: `prototype-roadmap`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/prototype-roadmap.qmd) · [Check the review](../../evidence_quality/claim_reviews/prototype-roadmap.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -85,9 +85,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `prototype-roadmap.formal.roadmap-phases-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | Missing dependency completion, rollback, evaluator, acceptance, debt-retirement, evidence-transition, or non-claim gates reject without state change; integration, evidence review, and rollback are terminal under arbitrary finite suffixes. |
 | `prototype-roadmap.formal.roadmap-phases-fixture-gate-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The fixture bridge and independent consumer retain the public-safe route suite, reconstruct both transaction branches, and demonstrate that dependency and receipt counts alone cannot classify integration. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

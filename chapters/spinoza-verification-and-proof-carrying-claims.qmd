@@ -4,7 +4,7 @@ chapter_id: "spinoza-verification-and-proof-carrying-claims"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "spinoza"
   - "genesiscode"
@@ -27,11 +27,20 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All eighteen assigned sources are inspected and mapped at their actual boundaries: six local raw caches are passage-reviewed, `coherence_exchange` remains source-note/connector bounded, five historical projects have public-safe pinned notes, and six external comparators are source-note or full-paper-note lineage rather than local evaluation evidence."
+  - "The review draws on six local caches, the Coherence Exchange note, pinned project history and external comparisons. All current assignments have passage reviews. A source review cannot certify the local proof or the reviewer."
   - "Current executable evidence remains authored and zero-model: the exact 3-valid/5-invalid proof-carrying and 2-valid/7-invalid adversarial-dossier suites feed a six-stage target-to-writeback refinement with twenty-three routes and 36/36 rejecting mutations. The Tribunal refinement consumes the exact 3-valid/5-invalid review suite plus one-valid/eleven-invalid method/independence suite, reaches seven stages across twenty-eight routes, and rejects 45/45 lifecycle mutations; a related 3/6 epistemic-TCB fixture remains owned by Artifact Graphs. No natural target corpus, theorem/citation-validity campaign, semantic-equivalence evaluator, model judge, debate, multi-model tribunal, competence audit, useful advantage, reproduction, or transfer is represented."
   - "Three public targets resolve to `AsiStackProofs.ProofCarryingClaimsRefinement`, whose eighteen declarations prove exact arbitrary-run target and artifact custody, rejection noninterference, zero support/external effects, batch composition, terminal absorption, typed countermodels, and a full witness. Two Tribunal targets resolve to `AsiStackProofs.TribunalRefinement`, whose nineteen declarations prove exact arbitrary-run case/evidence/dossier/panel/policy/consumer/verdict-version custody, rejection noninterference, zero support/external effects, batch composition, absorbing appeal resolution, typed countermodels, and a full witness. Four weak Proof-Carrying Claims and ten weak Tribunal baseline declarations are physically retired; four small Proof-Carrying Claims lemmas and three Tribunal countermodels remain bounded. None proves target meaning, artifact truth, verifier soundness, reviewer competence or independence in fact, verdict correctness, usefulness, safety, or transfer."
   - "No core support transition is authorized."
 ---
+
+**Which part of an old verdict can you reuse?** Reviewers accepted an
+artifact for read-only work. One objection stayed open. A later version
+changes the way it calls a tool and arrives with additional evidence.
+
+Keep the [earlier decision](#worked-tribunal-reuse-the-evidence-changed-after-acceptance) attached to the version the reviewers
+saw. Reopen each conclusion that depended on the old interface. The new
+evidence may answer the objection, but someone still has to compare the
+two.
 
 ## Chapter status
 
@@ -80,28 +89,17 @@ verification event, not a truth machine.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The status-label baseline copies “accepted” forward. The proof-carrying envelope binds verdict to artifact, evidence, interpretation, probes, dissent, and expiry.
+**Concrete lens.** Take the sentence “the tool cannot change the record.”
+Underline the words that depend on what the tool actually does.
 
-Some claims are cheap enough to remain drafts while evidence matures. Other claims shape plans,
-permissions, releases, or safety boundaries. Those claims need more than a
-well-written paragraph.
+Ask one reviewer to compare versions and trace the consequences of each
+change. Ask another to review the whole decision from scratch. Include the
+original objection in both packets. If the first reviewer misses a changed
+premise, a fast review has bought the wrong answer for the new release.
 
-The first upgrade is a proof-carrying or justification-carrying envelope. The
-system chooses a tier: formal proof, citation dossier, executable procedure,
-replay log, benchmark artifact, tribunal review, or downgrade route. It records
-the mapping from the human-language claim to the artifact that was checked, and
-it records the limits of that check.
-
-When the claim is contested, high-risk, or mismatched, adversarial review is
-the next escalation. A tribunal-style record defines a dossier, assigns roles,
-runs probes, preserves dissent, and issues scoped actions. The result goes
-back to the claim ledger as a bounded effect: no change, downgrade, block,
-revise, accept within scope, or escalate.
-
-The reader-level point is simple: stronger claims should leave stronger
-evidence trails, and failed review should be remembered. A proof, citation,
-benchmark, replay, or tribunal verdict earns its place when later readers can
-see what it covered, what it missed, who challenged it, and what changed.
+A plain version comparison may already identify every affected conclusion.
+Compare the time it takes with the time needed to maintain a separate
+history for every premise, including the cost of resolving disagreements.
 :::
 
 ## Problem
@@ -125,29 +123,27 @@ treating fluent certainty as verified standing.
 
 ## Why existing approaches are insufficient
 
-Neural generation, one-pass self-critique, and informal review can produce
-plausible justification language without preserving proof scope, verifier
-result, evidence dossier, dissent, failed attempts, verdict constraints, or
-downgrade routes.
+Suppose the proof covers a function that returns its input record unchanged.
+The tool calls that function, then writes a revision through a separate
+component. The theorem can remain correct while the sentence “the tool
+cannot change the record” fails. Ask which component performed the write
+and whether it appears in the formal target.
 
-A model can explain why a claim sounds right without checking it. A proof can
-verify the wrong formalization. A citation can support a nearby statement but
-not the target inference. A reviewer can agree without independent evidence. A
-tribunal can be rerun until it accepts unchanged evidence. If the record does
-not preserve those failures, review becomes a confidence-laundering machine.
+A small review can settle this example. Pair the statement with the
+function it names, compare that function with the path the tool took
+and preserve the objection when the two diverge. Repeating a favorable
+verdict about the function adds no coverage of the later write. The
+[scope of a result](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+determines which part of the sentence survives.
 
-External comparators help position the boundary but do not prove it.
-Proof-carrying-code literature, Lean theorem-proving materials,
-autoformalization work, debate, LLM-as-judge evaluation, and contestable-AI
-design all illuminate adjacent parts of the problem. Proof-carrying code
-shows why evidence should travel with an artifact and remain scoped to a
-consumer policy. Lean grounds the proof-assistant vocabulary. Autoformalization
-sharpens the interpretation risk between prose and formal target. Debate and
-LLM-as-judge work show why scalable review needs judge limits, adversarial
-pressure, bias controls, and human-calibration records. Contestable-AI design
-grounds the challenge, appeal, audit, and dissent surface. The ASI Stack uses
-them as comparators while asking a systems question: what record should exist
-before a claim receives stronger standing?
+The comparison with proof-carrying code concerns what a consumer checks
+before accepting an artifact. Lean can check a formal statement. Work on
+autoformalization raises a prior question about the translation from prose.
+For a disputed translation, compare debate and LLM-as-judge evaluations
+on shared errors and calibration against human judgments. Contestable-AI
+design adds a question for the reviewer. Who can reopen the verdict when
+new evidence arrives? These comparisons motivate the review record.
+Its additional value over an ordinary review remains to be measured.
 
 ## Core Claim
 
@@ -188,7 +184,7 @@ synthesis context rather than verifier evidence.
 
 ### Claim-source mapping status
 
-Appendix C maps the core claim to all eighteen assigned sources. Six local raw
+The proof review uses a subset of the assigned works. Six local raw
 caches are passage-reviewed; `coherence_exchange` remains source-note/connector
 bounded; the five historical projects have public-safe pinned notes; and all
 six external comparators have bounded source notes, with the debate paper
@@ -214,6 +210,12 @@ design case therefore needs semantic, competence, outcome, safety, and total
 cost comparisons rather than method labels, agreement, or internal consistency.
 
 ## Mechanism
+
+**Can both clients rely on “read only”?** A proof covers a transition
+that preserves a table when mode equals read. Record the table, model
+version and precondition in the claim. Client A sends read explicitly.
+Client B omits the mode. Before signing for B, [move the theorem](circle-calculus-and-proof-carrying-ai-contracts.qmd)
+then [inspect the adapter’s default](executable-specifications-and-lean-proof-envelope.qmd).
 
 The verification event begins only after an exact target and adequacy request
 exist. Its first half fixes the target, declares eligible modes, chooses the
@@ -290,7 +292,10 @@ promotion. The full contract has eighteen mechanisms:
     resources, authority, complete failures, delayed outcomes, and total cost.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative proof review. A proof about positive sample sizes leaves the case of an empty sample open. A reviewer must check which cases the application allows."
 flowchart LR
+  accTitle: What a verifier can pass on to a decision maker
+  accDescr: Define the target and the kind of check in advance. Map the artifact to the intended meaning and retain all attempts. A disputed interpretation enters a review with room for dissent. Either path proposes a consequence to the responsible party, who can narrow or refuse it.
   A["Frozen target + adequacy request"] --> B["Eligible modes + prospective route"]
   B --> C["Interpretation mapping + artifact contract"]
   C --> D["Trusted verifier + complete attempts"]
@@ -416,14 +421,16 @@ non-claims. The receipt does not prove equivalence; it makes candidate-specific
 translation validation and later challenge reproducible. `pass`, `fail`, and
 `unknown` remain distinct verdicts.
 
-The Platonic World Model adds the semantic validity conditions for a proof. A
-proof or justification names immutable Form and relation versions, context,
-world branch, assumptions, inference rules, attestations, tools, calibration,
-defeaters, and replay environment. A proof can remain historically replayable
-while becoming invalid under the current preferred basis or unauthorized for a
-present action. Formal deduction, statistical synthesis, measurement procedure,
-and review dossier are different proof-object types and cannot borrow one
-another's certainty.
+Can another reader inspect the reasoning? Can they run it again?
+Sorenson’s [proposed justification record](../papers/platonic_world_model.html#proof-and-justification-objects) identifies the claim,
+versions, context, branch, assumptions, rules, evidence, tools and
+possible objections. The [proof schema](../papers/platonic_world_model.html#a.8-proof-object) makes
+`seeds_and_environment: ReplaySpec?` optional. A reviewer may be able
+to read the steps yet lack the environment to repeat them. Even a
+successful replay under the original rules leaves two questions in the
+[validity review](../papers/platonic_world_model.html#proof-validity-conditions). Would the conclusion hold under today’s
+definitions? Who could act on it? A deduction, statistical estimate,
+measurement and review dossier each need their own standard of support.
 
 ### What a bounded verification loop converges to
 
@@ -506,12 +513,34 @@ Ownership stays explicit across twelve interfaces:
     contestability sources supply design lineage and comparators, not local
     verifier-quality evidence.
 
-Minimum proof-carrying and tribunal fields include:
+Imagine a checker that looks for a signature field on each return.
+A reviewer takes a pass to mean that the signer could approve the refund.
+Which step introduced the stronger claim? Compare the sentence with
+the condition the checker tested. Then look for a reviewer who
+questioned that translation. Even unanimous agreement about the
+result leaves the signer's authority unresolved.
 
-| Record family | Representative fields |
-|---|---|
-| Proof-carrying claim | `proof_claim_id`, `claim_id`, `claim_scope`, `required_tier`, `justification_type`, `interpretation_mapping`, `interpretation_confidence`, `justification_artifact`, `artifact_validity_state`, `semantic_adequacy`, `verifier`, `verifier_result`, `verifier_artifact_refs`, `failed_attempt_refs`, `formal_scope`, `limitations`, `consumer_requirements`, `downgrade_rule`, `claim_validity_effect`, `residual_route`, `tribunal_ref`, `ledger_update`, `source_refs`, `support_state_effect`, `non_claims` |
-| Tribunal review record | `review_id`, `target_ref`, `review_state`, `risk_class`, `dossier_boundary`, `dossier_refs`, `reviewer_independence`, `reviewer_roles`, `adversarial_probes`, `cycle_cap`, `prior_review_refs`, `unchanged_evidence_guard`, `retrieval_expansion_policy`, `findings`, `evidence_refs`, `dissent`, `unresolved_issues`, `verdict`, `required_actions`, `constraint_effects`, `human_adjudication`, `non_claims` |
+Use these proposed fields to reconstruct the two decisions.
+
+**Proof-carrying claim**
+
+- **Which statement, scope and required standard are under review?** `proof_claim_id`, `claim_id`, `claim_scope`, `required_tier`
+- **What kind of support is offered? How confident are we in the translation?** `justification_type`, `interpretation_mapping`, `interpretation_confidence`
+- **Is the artifact valid? Does it address the question?** `justification_artifact`, `artifact_validity_state`, `semantic_adequacy`
+- **Who checked it, what happened and which attempts failed?** `verifier`, `verifier_result`, `verifier_artifact_refs`, `failed_attempt_refs`
+- **Where does the result apply, and when must a user narrow it?** `formal_scope`, `limitations`, `consumer_requirements`, `downgrade_rule`
+- **What changed for the claim, and where did unresolved work go?** `claim_validity_effect`, `residual_route`, `tribunal_ref`, `ledger_update`
+- **Which sources bear on the rating, and what remains outside it?** `source_refs`, `support_state_effect`, `non_claims`
+
+**Tribunal review record**
+
+- **Which review is this, what is its status and what is at stake?** `review_id`, `target_ref`, `review_state`, `risk_class`
+- **Which material was eligible, and which items were included?** `dossier_boundary`, `dossier_refs`
+- **Who reviewed it, how independent were they and what did they challenge?** `reviewer_independence`, `reviewer_roles`, `adversarial_probes`
+- **When must review stop, and what would justify searching again?** `cycle_cap`, `prior_review_refs`, `unchanged_evidence_guard`, `retrieval_expansion_policy`
+- **Which evidence supports the findings? Who disagreed, and what remains open?** `findings`, `evidence_refs`, `dissent`, `unresolved_issues`
+- **What was decided, and which actions or restrictions follow?** `verdict`, `required_actions`, `constraint_effects`
+- **What did a person decide, and what lies beyond the review?** `human_adjudication`, `non_claims`
 
 The current public schemas do not yet represent every field in the expanded
 contract, including prospective route portfolios, exact dependency dimensions,
@@ -700,23 +729,9 @@ causal ablation, clean reproduction, or transfer. The schemas also lack parts
 of the expanded contract. Green local checks establish finite record discipline
 and route behavior only.
 
-The next honest minimum must prospectively freeze natural high-value claims and
-high-risk artifacts across mathematical, software, scientific, policy, and
-mixed-evidence tasks. It must include accepted natural/formal mappings, source
-truth and entailment labels, actual proof or countermodel checking, executable
-procedures and replay, benchmark outputs, adversarial dossiers, reviewer and
-judge dependence, affected-party and appeal cases, and delayed outcomes. Strong
-direct, self-critique, citation-only, proof-only, replay-only, benchmark-only,
-model-judge, debate, accountable-human, and abstention routes must receive
-matched information, resources, authority, and time.
+A reviewer asks whether a procedure always terminates. The proof covers only inputs below a fixed size. Would the verifier accept the broader claim? Before testing any route, freeze naturally occurring high-value claims and high-risk artifacts from mathematics, software, science, policy and mixed-evidence tasks. Record the accepted mappings from natural language to formal targets, source truth and entailment labels, checked proofs or countermodels, executed procedures and replays, benchmark outputs, adversarial dossiers, reviewer and judge dependencies, affected parties, appeals and delayed outcomes. Give strong direct, self-critique, citation-only, proof-only, replay-only, benchmark-only, model-judge, debate, accountable-human and abstention routes the same information, resources, authority and time.
 
-Independent evaluators must score interpretation error, artifact and source
-validity, theorem-target fidelity, false acceptance, false refusal, missed
-help, attack discovery, calibrated ignorance, dissent and appeal preservation,
-action follow-through, delayed harm and usefulness, latency, privacy, human
-burden, and total cost. Reproduction from locks and transfer to a second model,
-domain, language, formal system, evaluator implementation, organization,
-threat, and time period precede any promotion.
+Score the theorem and its fit to the question separately. An evaluator might accept the proof and refuse the broader inference. Independent evaluators should record interpretation errors, artifact and source validity, false acceptances and refusals, missed help, attacks found, calibrated ignorance, preservation of dissent and appeals, action taken, delayed harm and usefulness, latency, privacy, human effort and total cost. Before changing support, reproduce the result from the locked inputs. Test transfer across models, domains, languages, formal systems, evaluator implementations, organizations, threats and time periods.
 
 ## Mature Research Target
 
@@ -837,33 +852,29 @@ review surfaces while preserving the claim-support boundary.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Proof-Carrying Claims and Adversarial Review's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Describes a training record that includes failed attempts, data provenance and the scope of supported claims. | A record of the process does not prove that the trained output is good. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Distinguishes replay, validity under two versions and current permission to act. | The example schema allows the replay environment to be absent. A recorded justification alone cannot certify reproducibility. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Proof-Carrying Claims and Adversarial Review owns the route from a frozen target
-to a reconstructable bounded verification event. It records prospective mode
-selection, interpretation mapping, artifacts, verifier trust, attempts,
-dossiers, dependence, attacks, ignorance, dissent, verdicts, constraints,
-appeals, residuals, and writeback requests.
+Keep the earlier verdict with the version the reviewers saw.
+It allowed a narrow use in a setting where the system could only read.
+One reviewer still disagreed.
+The [successor](#worked-tribunal-reuse-the-evidence-changed-after-acceptance) changes the tool interface and brings new evidence.
+Reopen the affected checks and carry the objection forward so the next reviewers can see whether the change addresses it.
 
-The boundary remains narrow. Verification Bandwidth owns adequacy; formal and
-empirical evaluators own their exact mode results; Claim Ledgers own identity
-and history; Evidence States owns support; accountable humans own adjudication
-and redress; execution layers own action; readiness owners own release. A proof
-or verdict crosses those boundaries only through an accepted scoped record.
-
-The present evidence is an authored zero-model scaffold: finite schemas,
-fixtures, route consequences, and negative controls. Its value is exact
-anti-laundering discipline, not demonstrated verifier quality. Natural matched
-campaigns, causal ablations, reproduction, and transfer remain the gates between
-that discipline and any stronger claim.
+Start by naming the property the verdict covered.
+Which assumptions about the old interface did the argument use?
+A proof that never depended on that interface may still help.
+Its application to the new artifact needs a separate check.
+This example describes a review procedure.
+It leaves open how often reviewers would catch a consequential change.
+A new verdict would still need a separate decision before anyone could act on it.
 
 ## Provenance and consolidation history
 
@@ -908,9 +919,6 @@ Across 76 atoms, the terminal ledger records 75 `blocked_after_full_attempt`; 1 
 
 ## Handoff
 
-The next layer turns accepted constraints, blocked states, and required actions
-into work. Once a verification event narrows a claim, blocks a route, requires
-source fetch, demands human sign-off, or creates residual work, the execution
-system needs typed jobs that preserve those constraints.
-
-That is the job of **Labor OS and Typed Jobs**.
+A reviewer asks for a new check and a worker produces a file.
+Who will confirm that the worker tested the intended version and that the right person received the result?
+In [Labor OS and Typed Jobs](labor-os-and-typed-jobs.qmd), turn that request into a job with an explicit condition for completion.

@@ -5,6 +5,14 @@ unit_id: "unit-26"
 
 ## One Change Through the Whole Stack
 
+On Thursday, the customer’s request still fails. The old dependency
+is running again. Do you upgrade the second service? Try the customer’s
+request with the old and new defaults under the same downstream
+configuration. Until you can explain the difference, hold the second
+upgrade. Keep that [imagined incident](unit-01-asi-is-a-stack-not-a-model.qmd) beside the next two
+comparisons. One tests the scope of a write, the other tests what a
+caller can observe after a timeout. Neither ran the customer’s request.
+
 The Quickstart repair needs two files. The worker's grant covers one. Hold the
 write until the intended scope is authorized. For the same four local replay
 paths, ordinary scoped Git and the governed workflow accepted the same two
@@ -83,7 +91,10 @@ using the comparison to justify a rollout.
 
 ## The Reference Path
 
-The integrated architecture can be read as fourteen control boundaries.
+Take the timeout from the opening. Which step lets you say that a
+write was allowed? Which tells you whether it happened? Use the
+fourteen boundaries below as an index. Stop when you find the first
+question the team cannot answer.
 
 1. **Purpose and principal.** Establish whose objective is being served and
    which institution can authorize it.
@@ -114,33 +125,23 @@ The integrated architecture can be read as fourteen control boundaries.
 14. **Stewardship and research.** Maintain artifacts, claims, sources, proofs,
     experiments, prose, and open questions as one corrigible project.
 
-The boundaries are logical, not necessarily network services. A small system
-can implement several inside one process if their records and authorities remain
-distinct. A large system may distribute one boundary across institutions.
+Step 6 can establish permission. A successful return at step 7
+still leaves the question at step 8. If you cannot observe the
+receiver, preserve the request identity and keep the outcome open.
+A new request might repeat an effect that already happened.
 
-The reference path is not a demand for maximum machinery. Each layer earns its
-place by controlling a failure that matters for the use. Low-risk drafting may
-need context and artifact lineage but no elaborate effect lease. Production
-migration needs much more.
+These are [logical responsibilities](../index.qmd#concept-layer).
+One service can hold the permission and read the receiver. Two
+services can still depend on the same stale report. To decide whether
+a separate observer is worth its cost, ask what it can see that the
+first service cannot.
 
-The same path can be compressed into six research questions. Who may authorize
-an effect, and whose rights constrain it? How does accepted intent become an
-independently observed change? Which semantic, contextual, and evidentiary state
-may the task rely on? What lesson, if any, follows from the outcome, where
-should it persist, and does it help later work? What changes when the proposed
-lesson modifies the machinery that judges future lessons? Which representation
-and resource route preserves the required behavior at the lowest complete
-cost?
-
-These questions form a cycle rather than a ladder. Constitutional authority
-bounds execution. Execution returns observations to the evidence system.
-Evidence can motivate adaptation. Qualified adaptation can propose replacement.
-Representation and resource choices serve every stage. The consequences return
-to constitutional review. No answer inherits the status of the next: agreement
-does not grant authority, context does not become truth, success does not name
-the lesson, adaptation does not approve its successor, and cheapness does not
-waive the protected product. The shorter map is useful only because it preserves
-those boundaries.
+Then follow the failure backward. Was the request ambiguous? Did
+the worker see an expired permission? Did a missing observation get
+reported as success? Each diagnosis suggests a different repair. If
+you change the evaluator, keep the earlier cases and ask who will
+judge the new one. Those questions connect the last steps of the
+list back to the first.
 
 ## A Minimal Trusted Kernel
 
@@ -767,7 +768,7 @@ smoke-test pass as release permission; it does not show that a conventional
 workflow with competent authorization and release checks would fail. It is not
 a general superiority claim.
 
-## The Strongest Simpler Baseline
+## What would scoped Git recover? {#the-strongest-simpler-baseline}
 
 For the two-file case, choose a scoped writer, current approval and an
 independent read of the two touched files if they cover the obligation. Now
@@ -822,6 +823,48 @@ remains argument-only.
 
 The logical conclusion is not that every layer will survive. It is that every
 layer has a falsifiable job.
+
+### Back to Thursday {#return-to-thursday}
+
+Return to the [Monday upgrade](unit-01-asi-is-a-stack-not-a-model.qmd#the-change-that-worked).
+The customer still gets the wrong result. Eight proposals arrive this
+shift. Four address the incident. They would restore the earlier default,
+repair affected data, update the downstream check and change the
+rollout rule. Two proposals improve speed and two tidy the documentation.
+Assume each needs one review before release. There are four places.
+
+Which four earn review? Now the only qualified reviewer becomes
+unavailable before the shift starts. The service owner can pause the
+rollout and repeat the customer’s request, but cannot approve changes.
+What work can still happen? Which receipt would you remove?
+
+<details>
+<summary>Compare the two shifts</summary>
+
+With four places, start by checking the proposed restoration against
+the failed request. Have the data owner establish whether any affected
+records exist before considering the repair. Review the downstream
+check and the rollout rule against the dependency that escaped on
+Monday. Review can rule out a change. If the data are intact, release
+that place to the next eligible proposal. With all four places used,
+the two speed changes and two documentation changes wait. The team
+waiting for faster service and the people maintaining the old instructions
+bear those costs.
+
+With no qualified reviewer, all eight release decisions wait. The owner
+pauses the second rollout, records what the affected service returns
+and gives the customer a time for the next update. The team can prepare
+drafts and repeat permitted checks. The incident lead seeks a qualified
+substitute and reports any missed deadline. The customer still bears
+the outage. An empty release log cannot count as recovery.
+
+Omit a second copy of the publisher’s success report. Keep the
+downstream observation and its owner. Once a permitted repair is
+made, repeat the customer’s request against the version actually
+served and check the affected data. Report what recovered, what
+remains untested and who will handle any remaining loss.
+
+</details>
 
 ## Keep the simplest workflow that can account for the effect {#what-this-establishes}
 

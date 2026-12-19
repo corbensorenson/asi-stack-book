@@ -5,8 +5,8 @@
 | Source ID | `ext_anthropic_prompt_caching_docs_2026` |
 | Source title | Prompt caching |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | Current official documentation inspected 2026-07-23, https://platform.claude.com/docs/en/build-with-claude/prompt-caching |
-| Ingestion basis | Official product and API documentation; no provider-internal implementation, bill, latency result, or cache behavior was independently reproduced. |
+| Source version / URL | Official documentation inspected 2026-07-23, https://platform.claude.com/docs/en/build-with-claude/prompt-caching |
+| Ingestion basis | Official documentation inspected in July and checked on 2026-12-12. No service or performance run. |
 
 ## Thesis
 
@@ -24,10 +24,18 @@ side effect.
 
 ## Evidence
 
-The official documentation currently prices a five-minute write at 1.25 times
-base input, a one-hour write at 2 times base input, and a hit at 0.1 times base
-input. Those ratios and eligible models are time-sensitive provider terms, not
-universal cache economics. No local workload reproduces them.
+The July example used a read price of 0.1 times base input. The
+December 12 pricing table lists that standard multiplier and also
+gives lower read multipliers for particular models. For example,
+the table footnotes list 0.05 for Claude Sonnet 5.5. The five-minute
+and one-hour writes in the table are 1.25 and 2 times ordinary
+input respectively. Confirm model, tier, lifetime and modifiers
+before applying them to an invoice.
+
+In the multi-turn example, a single request can reuse a prefix and
+write an extension. Keep creation and read counts separate. The
+documentation is evidence of the contract. No local invoice or
+controlled latency comparison was obtained.
 
 ## Failure Modes
 

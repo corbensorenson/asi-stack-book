@@ -4,7 +4,7 @@ chapter_id: "safety-cases-and-structured-assurance"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "ext_gsn_community_standard_2011"
   - "ext_evaluations_safety_cases_scheming_2024"
@@ -17,6 +17,10 @@ open_evidence_gaps:
   - "Exercise semantic and evidence-adequacy review, real safeguards, reviewer dependency and conflict controls, override, invalidation, redaction, fallback, rollback, retirement, and joint false-clear/false-block, latency, burden, cost, and residual measures."
   - "Run causal component ablations, independent institutional reproduction, and heterogeneous transfer before considering any case-quality, hazard-coverage, control-effectiveness, safety, readiness, support, or SOTA promotion."
 ---
+
+**Would you accept the argument for version 7?** All the links work. The key result comes from a test on version 6. A reviewer points out that a new adapter might change what the test can observe.
+
+The [synthetic case](#worked-trace-a-stale-control-result-and-an-unresolved-defeater) preserves that objection. A link to an earlier result can point to the right file while the argument about the new version still needs evidence.
 
 ## Chapter status
 
@@ -44,25 +48,11 @@ correct, that a control works, that a system is safe, or that anyone may deploy.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The connected-graph baseline treats compilation as acceptance. The assurance packet separates compilation, challenge, review, and decision.
+**Concrete lens.** Imagine looking at the same report with a reviewer who thinks the change was purely cosmetic.
 
-Complex systems can accumulate evidence far faster than they accumulate understanding.
-There may be test results, model cards, policy documents, proof files, incident
-notes, and approval records, yet no clear answer to a simple question: what is
-the argument for allowing this particular system to do this particular thing in
-this particular setting? A safety case makes that question visible instead of
-answering it with a folder full of artifacts.
+Ask each of you to name an observation that would change your mind. One useful comparison would feed the same example through each version and record what reaches the evaluator, including the fields named in the objection. If an important field disappears, the earlier test leaves a gap. If the field survives, check whether it still has the same meaning.
 
-The case links a claim to its reasons, evidence, assumptions, and conditions.
-It also records the reasons the claim may fail: an untested threat, a stale
-evaluation, a disputed inference, or a safeguard whose effectiveness has not
-been verified. These are not embarrassing footnotes. They determine whether a
-decision should proceed, narrow its scope, or wait for more work.
-
-What remains is an argument that can be inspected and revised. It is not a
-mathematical proof of safety or a substitute for judgment. Its value lies in
-making disagreement, missing evidence, and residual risk impossible to hide
-inside an impressive-looking release decision.
+A version register can flag the mismatch without resolving the dispute. Keep the original evaluation attached to version 6 and record what happened to the reviewer's objection when the new evidence arrived.
 :::
 
 ## Problem
@@ -151,6 +141,13 @@ underlying scientific uncertainty remains.
 **Operational rule.** Bind each claim to exact deployment context, evidence version, assumptions, countercases, defeaters, safeguards, thresholds, reviewers, and residual owners. Stale evidence or an unresolved defeater blocks only the affected route and can advance at most to readiness review, never directly to release.
 
 ## Mechanism
+
+Hold [C’s threshold decision](capability-thresholds-and-deployment-commitments.qmd) fixed. Compare two evidence
+packets, one with a rollback plan and one with a timed restore that
+also checks downstream queues. Only the latter tests the recovery
+assumption under those conditions. Neither repairs a failed threshold.
+If rollback leaves an irreversible message, narrow the proposed use
+or require an independent remedy.
 
 ### Eighteen-stage assurance lifecycle
 
@@ -262,7 +259,10 @@ The compiled case would have to earn any advantage on those outcomes or on
 review time.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative assurance review. An expired test can leave one branch unsupported even if every other branch has current evidence. Identify which use depends on that branch."
 flowchart LR
+  accTitle: Which objections can keep an assurance case open
+  accDescr: For one deployment, link claims and arguments to evidence, assumptions, acceptance criteria and contrary cases. Review all four together. An unresolved objection can block an affected use. A supported case still passes to the responsible decision makers. Record dissent on either branch.
   B["Deployment, hazard, and authority boundary"] --> C["Versioned case graph"]
   C --> G["Scoped claims and strategies"]
   C --> E["Evidence and provenance references"]
@@ -618,22 +618,17 @@ lifecycle and local consumer.
 
 ## Summary
 
-Safety cases make an argument inspectable. They connect a bounded claim to the
-reasoning, evidence, assumptions, threat model, countercases, and residuals
-that the claim depends on. That connection is valuable because a complex
-system's artifacts rarely speak for themselves, especially when their limits
-and disagreements point in different directions.
+The [proposed assurance case](#worked-trace-a-stale-control-result-and-an-unresolved-defeater) concerns model M7 over a period of thirty days.
+The result offered in support comes from M6.
+Both records give the tool profile the same name.
+A reviewer raises a specific objection about what the new interface lets the observer see.
+Keep the earlier result with M6 and leave the claim about M7 open.
 
-The case adds discipline without taking ownership away from the systems that
-produce its inputs. It cannot certify a benchmark, validate a proof's modeling
-choice, approve a safeguard, or authorize a release. It can expose where a
-proposed conclusion relies on one of those acts and stop an affected path when
-the dependency remains unresolved.
-
-Policy Optimization and Learning from Feedback can then consume only feedback
-and argument status that remain bounded by their source evidence, unresolved
-defeaters, and authority conditions. Learning should update behavior from a
-reviewable case state, not from a convenient narrative about safety.
+Identify the assumption that lets the argument travel from one version to the other.
+What observation could settle the objection?
+If a new check covers only part of the proposed use, narrow the conclusion to that part and record the rest separately.
+This constructed example tests whether the evidence matches the claim.
+Completing every field in the report would still leave the actual behavior of M7 to measure.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -670,16 +665,7 @@ Across 79 atoms, the terminal ledger records 79 `blocked_after_full_attempt`.
 
 ## Handoff
 
-For deployed assurance, **Governed Operations, Incident Command, and Graceful Degradation**
-consumes invalidations, incident evidence, recovery obligations, and residual
-owners without inheriting authority to declare the case complete.
-
-Safety Cases and Structured Assurance compiles the claims, evidence,
-assumptions, countercases, residuals, and decision boundaries that constrain a
-release. **Content Authenticity, Watermarking, and Synthetic Media Integrity**
-follows by applying that discipline to the generation-to-distribution
-lifecycle: provenance, watermark evidence, detector calibration, semantic
-truth, consent, transformations, disclosure, and remedy remain separate. It
-inherits assurance limits and residual owners, not a claim that signed content
-is true, unlabeled content is synthetic, a detector generalizes, or a
-publication channel will preserve the evidence.
+A public report illustrates the decision with a picture assembled from several sources.
+An editor can verify the history of one photograph in it.
+Which part of the finished picture does that history cover?
+Use [Content Authenticity, Watermarking, and Synthetic Media Integrity](content-authenticity-watermarking-and-synthetic-media-integrity.qmd) to test whether the evidence survived the edit.

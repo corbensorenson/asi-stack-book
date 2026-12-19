@@ -15,10 +15,12 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+from review_capture import capture, review_workspace
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "curated_format_probe_manifest.json"
@@ -148,7 +150,7 @@ def fail(errors: list[str]) -> None:
 
 
 def pdfinfo_pages(path: Path) -> int:
-    output = subprocess.check_output(["pdfinfo", str(path)], text=True)
+    output = capture(ROOT, ["pdfinfo", str(path)]).stdout
     match = re.search(r"^Pages:\s+(\d+)", output, re.MULTILINE)
     if not match:
         fail(["pdfinfo output did not include a Pages row."])
@@ -191,37 +193,22 @@ def screenshot_difference_percent(first: Path, second: Path) -> float:
     return round(changed / (a.width * a.height) * 100, 3)
 
 
-def run_browser_capture() -> dict[str, Any]:
+def run_browser_capture(work: Path) -> dict[str, Any]:
     if not PDF.exists():
         fail([f"Missing curated reader PDF artifact: {rel(PDF)}. Run render_curated_reader_formats first."])
-    SCREENSHOT_DIR.mkdir(parents=True, exist_ok=True)
-    for existing in SCREENSHOT_DIR.glob("*.png"):
-        existing.unlink()
-    completed = subprocess.run(
-        [
-            "node",
-            "-e",
-            NODE_CAPTURE,
-            str(ROOT),
-            str(PDF),
-            str(SCREENSHOT_DIR),
-            str(VIEWPORT["width"]),
-            str(VIEWPORT["height"]),
-        ],
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        check=False,
-        env={**os.environ, "LANG": "en_US.UTF-8", "LC_ALL": "en_US.UTF-8"},
-    )
-    if completed.returncode != 0:
-        fail([f"Headed Chromium PDF viewer capture failed: {completed.stderr[-2000:]}"])
+    shots = work / "screenshots"
+    shots.mkdir()
+    completed = capture(ROOT, ["node", "-e", NODE_CAPTURE, str(ROOT), str(PDF), str(shots),
+                               str(VIEWPORT["width"]), str(VIEWPORT["height"])],
+                        timeout=90, work=work, env={**os.environ, "LANG": "en_US.UTF-8", "LC_ALL": "en_US.UTF-8"})
     try:
-        capture = json.loads(completed.stdout)
+        observation = json.loads(completed.stdout)
     except json.JSONDecodeError as exc:
         fail([f"Headed Chromium PDF viewer capture did not emit JSON: {exc}; stdout={completed.stdout[-1000:]!r}"])
-    screenshots = [Path(item) for item in capture.get("screenshots", [])]
-    if len(screenshots) != 2:
+    screenshots = [Path(item) for item in observation.get("screenshots", [])]
+    expected = [shots / "page-1-viewer.png", shots / "page-down-viewer.png"]
+    if (screenshots != expected or set(shots.iterdir()) != set(expected)
+            or any(path.is_symlink() or not path.is_file() for path in expected)):
         fail(["Headed Chromium PDF viewer capture must produce two screenshots."])
     return {
         "status": "passed_chromium_pdf_viewer_smoke_review",
@@ -234,11 +221,11 @@ def run_browser_capture() -> dict[str, Any]:
         "viewport_height": VIEWPORT["height"],
         "pdfinfo_pages": pdfinfo_pages(PDF),
         "viewer_url_scheme": "file",
-        "viewer_shell_detected": bool(capture.get("pdf_embedder_css_present")),
-        "viewer_dom_body_text_characters": int(capture.get("body_text_characters", 0)),
-        "viewer_html_shell_characters": int(capture.get("html_shell_characters", 0)),
-        "user_agent": str(capture.get("user_agent", "")),
-        "screenshots": [screenshot_metrics(path) for path in screenshots],
+        "viewer_shell_detected": bool(observation.get("pdf_embedder_css_present")),
+        "viewer_dom_body_text_characters": int(observation.get("body_text_characters", 0)),
+        "viewer_html_shell_characters": int(observation.get("html_shell_characters", 0)),
+        "user_agent": str(observation.get("user_agent", "")),
+        "screenshots": [dict(screenshot_metrics(path), path=rel(SCREENSHOT_DIR / path.name)) for path in screenshots],
         "page_down_changed_pixel_percent": screenshot_difference_percent(screenshots[0], screenshots[1]),
         "review_boundary": (
             "This headed Chromium PDF viewer smoke review verifies that the ignored local PDF opens in a real "
@@ -318,6 +305,65 @@ def validate_observed(observed: dict[str, Any], manifest: dict[str, Any]) -> lis
     return errors
 
 
+def install_review(manifest):
+    from copy import deepcopy
+    from admission_guard import canonical_access, ordinary
+    from build_tested_site_bundle import install_directory_noreplace
+    from projection_files import file_identity, install_file_set
+
+    stage = ROOT / "build/.viewer-review-incomplete"
+    ordinary(stage)
+    if stage.exists():
+        raise ValueError(f"inspect the interrupted viewer review at {stage}")
+    ordinary(SCREENSHOT_DIR)
+    ordinary(PDF)
+    if SCREENSHOT_DIR.exists():
+        fail([f"Preserve the previous capture at {SCREENSHOT_DIR} before requesting another review."])
+    limit = 16 * 1024 * 1024
+    before = {p: file_identity(p, limit) for p in (MANIFEST, REPORT)}
+    if load_json(MANIFEST) != manifest:
+        raise ValueError("viewer manifest changed before capture")
+    manifest = deepcopy(manifest)
+    with review_workspace(ROOT) as work:
+        source = sha256_file(PDF)
+        observed = run_browser_capture(work)
+        if errors := validate_observed(observed, manifest):
+            fail(errors)
+        for key, value in (("source_commands", COMMAND), ("local_report_refs", rel(REPORT))):
+            if value not in manifest.setdefault(key, []):
+                manifest[key].append(value)
+        manifest["pdf_viewer_review"] = observed
+        report = {"schema_version": "0.1", "review_type": "curated_reader_pdf_chromium_viewer_smoke_review",
+                  "manifest": observed}
+        data = {REPORT: (json.dumps(report, indent=2) + "\n").encode(),
+                MANIFEST: json.dumps(manifest, indent=2) + "\n"}
+        shots = work / "screenshots"
+        fingerprints = {p.name: file_identity(p, limit) for p in shots.iterdir()}
+
+        def verify():
+            if source != sha256_file(PDF) or validate_observed(observed, manifest):
+                raise ValueError("PDF or viewer evidence changed during capture")
+            if {p.name: file_identity(p, limit) for p in SCREENSHOT_DIR.iterdir()} != fingerprints:
+                raise ValueError("viewer screenshots changed during capture")
+            return data
+
+        with canonical_access(ROOT, write=True):
+            if (stage.exists() or any(file_identity(p, limit) != old for p, old in before.items())
+                    or sha256_file(PDF) != source):
+                raise ValueError("viewer inputs or destinations changed before installation")
+            install_directory_noreplace(shots, SCREENSHOT_DIR)
+            try:
+                verify()
+                install_file_set(ROOT, stage, MANIFEST, data, verify, export=REPORT, expected=before)
+            except BaseException:
+                # Only move back the exact files just installed. A conflict
+                # stays beside the report for inspection, never deleted.
+                if not stage.exists() and {p.name: file_identity(p, limit) for p in SCREENSHOT_DIR.iterdir()} == fingerprints:
+                    install_directory_noreplace(SCREENSHOT_DIR, shots)
+                raise
+    return observed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-manifest", action="store_true", help="run headed Chromium and write the manifest entry")
@@ -328,25 +374,7 @@ def main() -> None:
         fail([f"{rel(MANIFEST)} must contain a JSON object."])
 
     if args.write_manifest:
-        observed = run_browser_capture()
-        report = {
-            "schema_version": "0.1",
-            "review_type": "curated_reader_pdf_chromium_viewer_smoke_review",
-            "manifest": observed,
-        }
-        REPORT.parent.mkdir(parents=True, exist_ok=True)
-        REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        errors = validate_observed(observed, manifest)
-        if errors:
-            fail(errors)
-        commands = manifest.setdefault("source_commands", [])
-        if COMMAND not in commands:
-            commands.append(COMMAND)
-        refs = manifest.setdefault("local_report_refs", [])
-        if rel(REPORT) not in refs:
-            refs.append(rel(REPORT))
-        manifest["pdf_viewer_review"] = observed
-        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        observed = install_review(manifest)
     else:
         observed = manifest.get("pdf_viewer_review")
         if not isinstance(observed, dict):
@@ -357,10 +385,13 @@ def main() -> None:
 
     print(
         "Curated reader PDF viewer review passed: "
-        f"{manifest.get('pdf_viewer_review', observed)['pdfinfo_pages']} pages, "
-        f"{len(manifest.get('pdf_viewer_review', observed)['screenshots'])} viewer screenshots."
+        f"{observed['pdfinfo_pages']} pages, "
+        f"{len(observed['screenshots'])} viewer screenshots."
     )
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError) as error:
+        raise SystemExit(str(error)) from error

@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from build_canonical_public_status import current_claim_errors
+
 import copy
 import json
 import re
@@ -201,12 +203,13 @@ def validate(data: dict[str, object]) -> list[str]:
     if re.search(r"^doi\s*:", citation, re.MULTILINE | re.IGNORECASE):
         errors.append("CITATION.cff invents a DOI")
 
-    live_claim_identity = f"{live_chapter_count}/{live_chapter_count} chapter-core claims at `argument`"
-    live_claim_sentence = f"All {live_chapter_count} live chapter-core claims remain at `argument`"
+    for path, field in (("README.md", "readme"), ("index.qmd", "index"),
+                        ("docs/publication_readiness.md", "publication"),
+                        ("docs/public_status_contract.md", "public_contract")):
+        errors.extend(current_claim_errors(path, str(data[field]), live_chapter_count))
     current_live_fragments = [
         f"all {live_chapter_count} chapters",
         f"{live_chapter_count}-chapter architecture index",
-        live_claim_identity,
         "mutable root site and `/latest/` are the canonical current publication",
         "Versioned tags and GitHub",
     ]
@@ -222,16 +225,15 @@ def validate(data: dict[str, object]) -> list[str]:
                 ACTIVE_CURRENT,
                 ACTIVE_CURRENT_STATUS,
                 f"all {live_chapter_count} manifest chapters",
-                live_claim_sentence,
                 "mutable root site and `/latest/` are the canonical current publication",
                 "Versioned tags and GitHub Release assets are immutable historical snapshots",
                 "sole active roadmap",
             ],
         ),
         "index.qmd": (str(data["index"]), [VERSION, NEXT_SUCCESSOR, NEXT_SUCCESSOR_STATUS, ACTIVE_CURRENT, ACTIVE_CURRENT_STATUS, *current_live_fragments, "sole active successor"]),
-        "docs/publication_readiness.md": (str(data["publication"]), [VERSION, NEXT_SUCCESSOR, NEXT_SUCCESSOR_STATUS, ACTIVE_CURRENT, ACTIVE_CURRENT_STATUS, COMMIT, DIGEST, live_claim_sentence, "root site and `/latest/` are mutable", "Active canonical successor roadmap"]),
+        "docs/publication_readiness.md": (str(data["publication"]), [VERSION, NEXT_SUCCESSOR, NEXT_SUCCESSOR_STATUS, ACTIVE_CURRENT, ACTIVE_CURRENT_STATUS, COMMIT, DIGEST, "root site and `/latest/` are mutable", "Active canonical successor roadmap"]),
         "docs/release_reproducibility.md": (str(data["reproducibility"]), [VERSION, COMMIT, DIGEST, "root and `/latest/` are mutable", "Historical v1.0.0 citation"]),
-        "docs/public_status_contract.md": (str(data["public_contract"]), [f"`active_version` currently reports" , active_version, NEXT_SUCCESSOR, NEXT_SUCCESSOR_STATUS, ACTIVE_CURRENT, ACTIVE_CURRENT_STATUS, "sole active successor", live_claim_identity, "root or `/latest/` commits remain mutable"]),
+        "docs/public_status_contract.md": (str(data["public_contract"]), [f"`active_version` currently reports" , active_version, NEXT_SUCCESSOR, NEXT_SUCCESSOR_STATUS, ACTIVE_CURRENT, ACTIVE_CURRENT_STATUS, "sole active successor", "root or `/latest/` commits remain mutable"]),
     }
     for name, (text, fragments) in required_by_surface.items():
         for fragment in fragments:

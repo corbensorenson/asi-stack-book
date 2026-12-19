@@ -121,6 +121,7 @@ def workflow_selection_errors(build: str, deploy: str) -> list[str]:
         errors.append("download, verification and upload must all occur between eligibility checks")
     if deploy_value["jobs"].get("attest", {}).get("if") != "needs.deploy.outputs.page_url != ''":
         errors.append("a skipped deployment must not imply an attestation")
+    errors.extend(handoff_errors(deploy_value["jobs"], steps, by_id))
     render_steps = [step for step in build_steps if step.get("name") == "Render clean HTML"]
     guarded_renders = [
         ["python3", "scripts/admission_guard.py", "--run", "quarto", "render", "--to", "html"],
@@ -152,6 +153,56 @@ def workflow_selection_errors(build: str, deploy: str) -> list[str]:
              and step.get("if") != "always()"):
         errors.append("browser report acceptance must precede bundling and artifact upload")
     return errors
+
+
+def handoff_errors(jobs: dict, steps: list, by_id: dict) -> list[str]:
+    """Follow the tested bytes through upload, pending notice and observation."""
+    try:
+        verified_index, verified = by_id["verified"]
+        pending_index, pending = by_id["pending"]
+        upload_index, upload = by_id["upload"]
+        deploy_index, deployment = by_id["deployment"]
+        download_index, = [i for i, step in enumerate(steps) if "download-artifact@" in step.get("uses", "")]
+        attest = jobs["attest"]
+        crawl, = [s for s in attest["steps"] if "validate_public_status_consistency.py" in s.get("run", "")]
+        target, = [s for s in steps if "OBSERVE_URL" in s.get("env", {})]
+        command, summary = crawl["run"].replace("\\\n", " ").strip().splitlines()
+        tested = "${{ github.event.workflow_run.head_sha }}"
+        outputs = "${{ steps.verified.outputs.observations }}"
+        verify_args = shlex.split(verified["run"])
+        observe_args = shlex.split(command)
+        valid = (
+            download_index < verified_index < upload_index < by_id["final-selection"][0] < pending_index < deploy_index
+            and steps[download_index]["with"]["run-id"] == "${{ github.event.workflow_run.id }}"
+            and steps[download_index]["with"]["name"] == "pages-tested-" + tested
+            and steps[download_index]["with"]["path"] == "build/pages-tested"
+            and verify_args == ["python3", "scripts/validate_tested_site_bundle.py", "--bundle", "build/pages-tested",
+                                "--expected-commit", tested, "--github-output", "$GITHUB_OUTPUT"]
+            and upload["with"]["path"] == "build/pages-tested/site"
+            and upload["with"]["name"] == deployment["with"]["artifact_name"]
+            and pending["if"] == deployment["if"]
+            and pending["env"]["TESTED_PAGES"] == jobs["deploy"]["outputs"]["observations"] == outputs
+            and pending["env"]["UPLOAD_ID"] == "${{ steps.upload.outputs.artifact_id }}"
+            and all(x in pending["run"] for x in ("GITHUB_STEP_SUMMARY", "Publication uncertain", "UPLOAD_ID"))
+            and steps.index(target) > deploy_index and target["if"] == deployment["if"]
+            and target["env"]["OBSERVE_URL"] == "${{ steps.deployment.outputs.page_url }}"
+            and "exit 1" in target["run"]
+            and jobs["deploy"]["outputs"]["page_url"] == "${{ steps.deployment.outputs.page_url }}"
+            and all([s["with"]["ref"] for s in group if "actions/checkout@" in s.get("uses", "")] == [tested]
+                    for group in (steps, attest["steps"]))
+            and attest["needs"] == "deploy" and 1 <= attest["timeout-minutes"] <= 30
+            and "if" not in crawl
+            and crawl["env"]["TESTED_PAGES"] == "${{ needs.deploy.outputs.observations }}"
+            and observe_args == ["python3", "scripts/validate_public_status_consistency.py", "--url",
+                                 "${{ needs.deploy.outputs.page_url }}", "--require-clean", "--attempts", "12",
+                                 "--retry-delay", "10", "--require-handoff"]
+            and "GITHUB_STEP_SUMMARY" in summary
+            and not any(s.get("continue-on-error", False) for s in (
+                steps[download_index], verified, upload, pending, deployment, target, crawl, attest, jobs["deploy"]))
+        )
+    except (ValueError, IndexError, KeyError, TypeError, AttributeError):
+        valid = False
+    return [] if valid else ["expected one verified upload, pending publication notice and bounded observation"]
 
 
 def negative_controls(build: str, deploy: str) -> list[str]:

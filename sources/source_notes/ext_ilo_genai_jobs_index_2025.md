@@ -59,3 +59,7 @@ outcomes, forecasts of employment, or measures of wellbeing.
 - Which exposure scores predict actual changes under different institutions?
 - How should informal, unpaid, care, and newly created work be measured?
 - Which transition policies preserve capability, bargaining power, and access?
+
+## December 12, 2026 passage review
+
+In the [working paper summary](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure), the broad category covers roughly one worker in four. The highest exposure category covers 3.3% of employment worldwide. These categories classify exposure. Estimating actual displacement calls for evidence on what happened to workers over time.

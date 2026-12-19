@@ -2,11 +2,11 @@
 
 Chapter ID: `virtual-context-abi`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/virtual-context-abi.qmd) · [Check the review](../../evidence_quality/claim_reviews/virtual-context-abi.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -86,9 +86,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `virtual-context-abi.formal.vcm-certificates-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | Derived authority cannot exceed represented source authority, and a support-promotion request cannot be admitted without a distinct evidence-transition receipt. |
 | `virtual-context-abi.formal.vcm-certificates-lifecycle-admission-route` | `formal_target` | `formal` | `semantically_reviewed` | The original fifteen lifecycle routes are consumed alongside a five-event reachable refinement and independent 12-certificate/8-scenario/64-mutation consumer. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

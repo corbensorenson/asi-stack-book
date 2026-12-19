@@ -6,9 +6,15 @@ import hashlib
 import json
 import sys
 from copy import deepcopy
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from repository_custody import historical_bytes, historical_files
+
+# This revision contains the exact four receipts retained here, the result
+# and every referenced digest input. A date on a record is not a Git pin.
+RECEIPT_REVISION = "5ae6da1ef0b653d1248f83ca633e7658ac13dc4e"
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT / "experiments" / "receipt_repository_audit" / "results" / "2026-07-03-local.json"
@@ -100,6 +106,31 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+@dataclass(frozen=True)
+class ReceiptSnapshot:
+    receipts: dict[str, dict[str, Any]]
+    digests: dict[str, str]
+
+
+def historical_snapshot() -> ReceiptSnapshot:
+    """Read the retained files from one commit. Never fill holes from the working tree."""
+    receipts = {}
+    refs = set()
+    originals = historical_files(RECEIPT_REVISION, [spec["path"] for spec in AUDITED_RECEIPTS])
+    for spec in AUDITED_RECEIPTS:
+        path = spec["path"]
+        saved = originals[path]
+        if (ROOT / path).read_bytes() != saved:
+            raise ValueError(f"Retained receipt differs from {RECEIPT_REVISION}: {path}")
+        data = json.loads(saved)
+        receipts[path] = data
+        refs.update(data.get("artifact_refs", []))
+        refs.update(item["path"] for item in data.get("tracked_artifacts", []))
+    artifacts = historical_files(RECEIPT_REVISION, sorted(refs))
+    digests = {path: hashlib.sha256(data).hexdigest() for path, data in artifacts.items()}
+    return ReceiptSnapshot(receipts, digests)
+
+
 def text_blob(value: Any) -> str:
     if isinstance(value, dict):
         return "\n".join(f"{key}: {text_blob(child)}" for key, child in value.items()).lower()
@@ -136,7 +167,7 @@ def chapter_core_effect(data: dict[str, Any]) -> str:
     return str(data.get("chapter_core_support_effect", "none"))
 
 
-def artifact_ref_errors(data: dict[str, Any]) -> list[str]:
+def artifact_ref_errors(data: dict[str, Any], *, snapshot: ReceiptSnapshot | None = None) -> list[str]:
     errors: list[str] = []
     refs = data.get("artifact_refs", [])
     if not isinstance(refs, list) or not refs:
@@ -145,12 +176,13 @@ def artifact_ref_errors(data: dict[str, Any]) -> list[str]:
         if not isinstance(ref, str) or not ref:
             errors.append("artifact_ref_invalid")
             continue
-        if not (ROOT / ref).exists():
+        exists = ref in snapshot.digests if snapshot is not None else (ROOT / ref).exists()
+        if not exists:
             errors.append(f"artifact_ref_missing={ref}")
     return errors
 
 
-def tracked_artifact_errors(data: dict[str, Any], expect_tracked: bool) -> tuple[list[str], int]:
+def tracked_artifact_errors(data: dict[str, Any], expect_tracked: bool, *, snapshot: ReceiptSnapshot | None = None) -> tuple[list[str], int]:
     errors: list[str] = []
     tracked = data.get("tracked_artifacts", [])
     if not expect_tracked:
@@ -168,13 +200,14 @@ def tracked_artifact_errors(data: dict[str, Any], expect_tracked: bool) -> tuple
             errors.append("tracked_artifact_path_missing")
             continue
         path = ROOT / path_value
-        if not path.exists():
+        exists = path_value in snapshot.digests if snapshot is not None else path.exists()
+        if not exists:
             errors.append(f"tracked_artifact_missing={path_value}")
             continue
         if not isinstance(expected_sha, str) or not expected_sha:
             errors.append(f"tracked_artifact_sha_missing={path_value}")
             continue
-        actual_sha = sha256(path)
+        actual_sha = snapshot.digests[path_value] if snapshot is not None else sha256(path)
         if actual_sha != expected_sha:
             errors.append(f"tracked_artifact_sha_mismatch={path_value}")
             continue
@@ -204,7 +237,7 @@ def circle_fingerprint_errors(data: dict[str, Any]) -> tuple[list[str], int]:
     return errors, fingerprints
 
 
-def receipt_rejection_reasons(spec: dict[str, Any], data: dict[str, Any]) -> list[str]:
+def receipt_rejection_reasons(spec: dict[str, Any], data: dict[str, Any], *, snapshot: ReceiptSnapshot | None = None) -> list[str]:
     reasons: list[str] = []
     expected_effect = str(spec["expected_support_state_effect"])
     actual_effect = support_effect(data)
@@ -241,23 +274,23 @@ def receipt_rejection_reasons(spec: dict[str, Any], data: dict[str, Any]) -> lis
         if data.get("verification_result") != "pass":
             reasons.append("external_receipt_verification_not_pass")
     else:
-        reasons.extend(artifact_ref_errors(data))
+        reasons.extend(artifact_ref_errors(data, snapshot=snapshot))
         tracked_errors, _tracked_count = tracked_artifact_errors(
             data,
-            expect_tracked=spec.get("expect_tracked_artifacts") is True,
+            expect_tracked=spec.get("expect_tracked_artifacts") is True, snapshot=snapshot,
         )
         reasons.extend(tracked_errors)
 
     return sorted(set(reasons))
 
 
-def audit_receipt(spec: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+def audit_receipt(spec: dict[str, Any], *, snapshot: ReceiptSnapshot | None = None) -> tuple[dict[str, Any], list[str]]:
     path = ROOT / str(spec["path"])
-    data = load_json(path)
-    reasons = receipt_rejection_reasons(spec, data)
+    data = snapshot.receipts[spec["path"]] if snapshot is not None else load_json(path)
+    reasons = receipt_rejection_reasons(spec, data, snapshot=snapshot)
     tracked_errors, tracked_count = tracked_artifact_errors(
         data,
-        expect_tracked=spec.get("expect_tracked_artifacts") is True,
+        expect_tracked=spec.get("expect_tracked_artifacts") is True, snapshot=snapshot,
     )
     _fingerprint_errors, fingerprint_count = circle_fingerprint_errors(data) if spec.get("receipt_id") == "circle_external_rope_receipt_slice" else ([], 0)
     commands = command_records(data, str(spec["command_field"]))
@@ -279,81 +312,56 @@ def audit_receipt(spec: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     return row, tracked_errors
 
 
-def mutation_controls(specs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def mutation_controls(specs: list[dict[str, Any]], *, snapshot: ReceiptSnapshot | None = None) -> list[dict[str, Any]]:
     controls: list[dict[str, Any]] = []
     first_spec = specs[0]
-    first_data = load_json(ROOT / str(first_spec["path"]))
+    first_data = (snapshot.receipts[first_spec["path"]] if snapshot is not None
+                  else load_json(ROOT / str(first_spec["path"])))
+
+    def reject(control_id: str, changed: dict[str, Any]) -> None:
+        reasons = receipt_rejection_reasons(first_spec, changed, snapshot=snapshot)
+        controls.append({"control_id": control_id, "rejected": bool(reasons), "rejection_reasons": reasons})
 
     missing_artifact = deepcopy(first_data)
     missing_artifact["artifact_refs"] = ["docs/does-not-exist-for-receipt-audit.md"]
-    controls.append(
-        {
-            "control_id": "invalid_missing_artifact_ref",
-            "rejected": bool(receipt_rejection_reasons(first_spec, missing_artifact)),
-            "rejection_reasons": receipt_rejection_reasons(first_spec, missing_artifact),
-        }
-    )
+    reject("invalid_missing_artifact_ref", missing_artifact)
 
     digest_mismatch = deepcopy(first_data)
     if isinstance(digest_mismatch.get("tracked_artifacts"), list) and digest_mismatch["tracked_artifacts"]:
         digest_mismatch["tracked_artifacts"][0]["sha256"] = "0" * 64
-    controls.append(
-        {
-            "control_id": "invalid_tracked_digest_mismatch",
-            "rejected": bool(receipt_rejection_reasons(first_spec, digest_mismatch)),
-            "rejection_reasons": receipt_rejection_reasons(first_spec, digest_mismatch),
-        }
-    )
+    reject("invalid_tracked_digest_mismatch", digest_mismatch)
 
     failed_command = deepcopy(first_data)
     if isinstance(failed_command.get("command_records"), list) and failed_command["command_records"]:
         failed_command["command_records"][0]["exit_code"] = 1
-    controls.append(
-        {
-            "control_id": "invalid_failed_command_replay",
-            "rejected": bool(receipt_rejection_reasons(first_spec, failed_command)),
-            "rejection_reasons": receipt_rejection_reasons(first_spec, failed_command),
-        }
-    )
+    reject("invalid_failed_command_replay", failed_command)
 
     missing_non_claims = deepcopy(first_data)
     missing_non_claims["non_claims"] = []
-    controls.append(
-        {
-            "control_id": "invalid_missing_non_claims",
-            "rejected": bool(receipt_rejection_reasons(first_spec, missing_non_claims)),
-            "rejection_reasons": receipt_rejection_reasons(first_spec, missing_non_claims),
-        }
-    )
+    reject("invalid_missing_non_claims", missing_non_claims)
 
     support_promotion = deepcopy(first_data)
     support_promotion["support_state_effect"] = "promote_chapter_core"
     support_promotion["chapter_core_support_effect"] = "promoted"
     support_promotion["evidence_transition_created"] = True
-    controls.append(
-        {
-            "control_id": "invalid_support_promotion_overclaim",
-            "rejected": bool(receipt_rejection_reasons(first_spec, support_promotion)),
-            "rejection_reasons": receipt_rejection_reasons(first_spec, support_promotion),
-        }
-    )
+    reject("invalid_support_promotion_overclaim", support_promotion)
 
     return controls
 
 
-def build_result(errors: list[str]) -> dict[str, Any]:
+def build_result(errors: list[str], *, snapshot: ReceiptSnapshot | None = None) -> dict[str, Any]:
     audited_rows: list[dict[str, Any]] = []
     for spec in AUDITED_RECEIPTS:
         path = ROOT / str(spec["path"])
-        if not path.exists():
+        if snapshot is None and not path.exists():
             errors.append(f"Missing audited receipt {spec['path']}.")
             continue
-        row, _tracked_errors = audit_receipt(spec)
+        row, _tracked_errors = audit_receipt(spec, snapshot=snapshot)
         audited_rows.append(row)
         if not row["accepted"]:
             errors.append(f"{spec['receipt_id']} rejected: {', '.join(row['rejection_reasons'])}.")
 
-    controls = mutation_controls(AUDITED_RECEIPTS)
+    controls = mutation_controls(AUDITED_RECEIPTS, snapshot=snapshot)
     for control in controls:
         if not control["rejected"]:
             errors.append(f"{control['control_id']} mutation control was not rejected.")
@@ -427,17 +435,14 @@ def build_result(errors: list[str]) -> dict[str, Any]:
     }
 
 
-def validate_result(expected: dict[str, Any], write_result: bool, errors: list[str]) -> None:
-    serialized = json.dumps(expected, indent=2, sort_keys=True) + "\n"
-    if write_result:
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(serialized, encoding="utf-8")
-        return
-    if not RESULT.exists():
-        errors.append(f"Missing {rel(RESULT)}; run {COMMAND} --write-result.")
-        return
-    if RESULT.read_text(encoding="utf-8") != serialized:
-        errors.append(f"{rel(RESULT)} is stale; run {COMMAND} --write-result.")
+def validate_result(expected: dict[str, Any], errors: list[str], *, historical: bool) -> None:
+    serialized = (json.dumps(expected, indent=2, sort_keys=True) + "\n").encode()
+    retained = RESULT.read_bytes()
+    if historical and retained != historical_bytes(RECEIPT_REVISION, rel(RESULT)):
+        errors.append(f"{rel(RESULT)} differs from the retained audit at {RECEIPT_REVISION}.")
+    if retained != serialized:
+        errors.append(f"{rel(RESULT)} differs from this comparison. Preserve the audit and "
+                      "inspect each changed input before creating a successor.")
 
 
 def require_fragment(owner: str, text: str, fragment: str, errors: list[str]) -> None:
@@ -593,19 +598,28 @@ def validate_lean_shape(errors: list[str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write-result", action="store_true")
+    parser.add_argument("--historical", action="store_true",
+                        help="recompute the saved repository audit at the pinned revision only")
     args = parser.parse_args()
 
     errors: list[str] = []
-    expected = build_result(errors)
-    validate_result(expected, args.write_result, errors)
-    if not args.write_result:
+    try:
+        snapshot = historical_snapshot() if args.historical else None
+        expected = build_result(errors, snapshot=snapshot)
+        validate_result(expected, errors, historical=args.historical)
+    except (OSError, ValueError) as error:
+        fail([str(error)])
+    if not args.historical:
         validate_surfaces(errors)
         validate_ledger_json(errors)
         validate_book_structure(errors)
         validate_lean_shape(errors)
     if errors:
+        if not args.historical:
+            errors.append(f"Use {COMMAND} --historical for the separate saved comparison.")
         fail(errors)
+    if args.historical:
+        print(f"Historical files at {RECEIPT_REVISION} only. No live comparison or command rerun.")
     print(
         "Receipt repository audit validation passed: "
         f"{expected['trace_summary']['accepted_receipt_count']} receipt record(s), "

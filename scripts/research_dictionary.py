@@ -54,26 +54,42 @@ def link_evidence(graph):
         graph.edge(term, relation, target, EVIDENCE_LINKS, f"/{position}", evidence_effect="none", **metadata)
 
 
-def shell(title, intro, body, *, rendered_index=False):
+def shell(title, intro, body, *, rendered_index=False, facets=""):
+    extra_style = ("""body{overflow-wrap:anywhere}
+    #source-filters{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin-top:.75rem}
+    #source-filters label{max-width:100%;min-width:0}
+    #source-filters select,#source-filters button{display:block;font:inherit;max-width:100%;padding:.45rem}
+    #source-filters[hidden]{display:none}
+    input,select,button{box-sizing:border-box} :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+    article:target{border-inline-start:4px solid currentColor;padding-inline-start:.75rem}
+    """ if facets else "")
     book = "../" if rendered_index else "../../../"
     graph = book + DIRECTORY if rendered_index else ""
     indexes = "" if rendered_index else book + "terminology/"
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title} · The ASI Stack</title><style>body{{font:1.05rem/1.55 system-ui,sans-serif;max-width:65rem;margin:auto;padding:1.5rem}}'
             'a{color:#165687} input{font:inherit;padding:.45rem;width:min(96%,28rem)} nav a{margin-right:.65rem} article{border-top:1px solid #aaa;padding:.4rem 0}'
-            'h3{margin-bottom:.3rem} p{margin:.3rem 0 .8rem} :target{scroll-margin:1.5rem} [hidden]{display:none}</style>'
+            'h3{margin-bottom:.3rem} p{margin:.3rem 0 .8rem} :target{scroll-margin:1.5rem} [hidden]{display:none}'+extra_style+'</style>'
             f'<main><nav><a href="{book}index.html">Book</a><a href="{graph}index.html">Knowledge graph</a><a href="{graph}dictionary.html">Dictionary</a>'
-            f'<a href="{indexes}subject-index.html">Subject index</a><a href="{indexes}concordance.html">Term occurrences</a><a href="{graph}works.html">Sources</a></nav><h1>{title}</h1><p>{intro}</p><label for="filter">Filter entries</label><br>'
-            '<input id="filter" type="search"><p role="status" id="count"></p>'+body+'</main>'
+            f'<a href="{indexes}subject-index.html">Subject index</a><a href="{indexes}concordance.html">Term occurrences</a><a href="{graph}works.html">Sources</a></nav><h1>{title}</h1><p>{intro}</p><div id="entry-controls" hidden><label for="filter">Filter entries</label><br>'
+            '<input id="filter" type="search">'+facets+'</div><p role="status" id="count"></p>'+body+'</main>'
             '<script>const input=document.getElementById("filter"), rows=Array.from(document.querySelectorAll("[data-entry]"));'
-            'function filter(){const q=input.value.trim().toLocaleLowerCase();let n=0;for(const r of rows){r.hidden=!!q&&!r.textContent.toLocaleLowerCase().includes(q);if(!r.hidden)n++}'
+            'const facets=Array.from(document.querySelectorAll("[data-facet]"));'
+            'function filter(){const q=input.value.trim().toLocaleLowerCase();let n=0;for(const r of rows){'
+            'r.hidden=facets.some(f=>f.value&&f.value!==r.dataset[f.dataset.facet])||!!q&&!(r.querySelector("[data-search-body]")||r).textContent.toLocaleLowerCase().includes(q);'
+            'if(!r.hidden)n++}'
             'for(const s of document.querySelectorAll("[data-group]"))s.hidden=!s.querySelector("[data-entry]:not([hidden])");'
-            'document.getElementById("count").textContent=n+" matching entries"}input.addEventListener("input",filter);filter();'
+            'document.getElementById("count").textContent=n+" matching entries"}input.addEventListener("input",filter);'
+            'function resetFilters(){input.value="";for(const f of facets)f.value="";filter()}'
+            'for(const f of facets)f.addEventListener("change",filter);'
+            'if(facets.length){document.getElementById("clear-sources").addEventListener("click",resetFilters);'
+            'document.getElementById("source-filters").hidden=false}'
+            'filter();document.getElementById("entry-controls").hidden=false;'
             'function openDestination(){const el=document.getElementById(location.hash.slice(1));if(!el)return;if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView()}'
-            'window.addEventListener("hashchange",()=>{input.value="";filter();openDestination()});openDestination();</script></html>')
+            'window.addEventListener("hashchange",()=>{resetFilters();openDestination()});openDestination();</script></html>')
 
 
-def dictionary_files(graph):
+def dictionary_files(graph, facets):
     nodes = {n["id"]: n for n in graph["nodes"]}
     owners = defaultdict(list)
     examples = defaultdict(list)
@@ -120,12 +136,70 @@ def dictionary_files(graph):
     body += ''.join(f'<section data-group id="letter-{escape(k)}"><h2>{escape(k)}</h2>{"".join(v)}</section>' for k,v in letters.items())
     html = shell("AI dictionary", f'{len(rows)} definitions from the book and its technical vocabulary. Search a term, abbreviation or definition. '
                  '<a href="dictionary.json" download>Download the dictionary</a>. The subject index also lists topics without a standalone definition.', body)
-    works = works_index(graph, nodes)
+    works = works_index(graph, nodes, facets)
     return {"dictionary.html":html.encode(), "dictionary.json":(json.dumps(dict(source_commit=graph["source_commit"],terms=rows),ensure_ascii=False)+"\n").encode(),
             **works}
 
 
-def works_index(graph, nodes):
+def source_controls(records):
+    def select(key, label, default):
+        values = sorted({r[key] for r in records})
+        options = "".join(f'<option>{escape(name)}</option>' for name in values)
+        return (f'<label>{label}<select data-facet="{key}"><option value="">{default}</option>'
+                f'{options}</select></label>')
+
+    return ('<div id="source-filters" hidden>'
+            + select("form", "Document group", "All groups")
+            + select("role", "Source role", "All roles")
+            + '<button type="button" id="clear-sources">Clear filters</button></div>')
+
+
+def source_description(record):
+    """Show both descriptions if a catalog entry and a citation refer to different venues."""
+    parts = [record["role"], record["form"]]
+    if record["author_credit"]:
+        parts.append(record["author_credit"])
+    fields = [("Original type", record["source_type"] or "unspecified"),
+              ("Library class", record["library_class"]),
+              ("Inventory venue", record["inventory_venue"]),
+              ("Bibliography venue", record["bibliography_venue"])]
+    labels = " · ".join(f"{label} — {escape(value)}" for label, value in fields if value)
+    reading = ""
+    if record["role"] == "External reference":
+        if route := record.get("edition_url"):
+            reading += f'<p>Recorded edition · <code>{escape(route)}</code></p>'
+        if not record.get("has_byline"):
+            reading += '<p>Byline comparison unavailable for this entry.</p>'
+    return '<p>' + " · ".join(map(escape, parts)) + '</p><p>' + labels + '</p>' + reading
+
+
+def source_links(info, nodes):
+    related = info["relationships"]
+    if not related:
+        return ""
+    items = []
+    for link in related:
+        key = link["id"]
+        reasons = []
+        if link.get("edition_route"):
+            reasons.append("Same recorded edition URL. Check the version and passage.")
+        elif link.get("identifier"):
+            reasons.append("Shared work identifier. Compare the editions before reusing a result.")
+        elif link.get("catalog_route"):
+            reasons.append("Same catalog address. It may lead to different versions.")
+        if count := link.get("byline"):
+            reasons.append(f"{count} matching byline {'strings' if count != 1 else 'string'}. Check identities and data reuse.")
+        if link.get("derived_series"):
+            reasons.append("Another synthesis in this series. Trace the underlying material.")
+        if note := link.get("author_lineage"):
+            reasons.append(note)
+        items.append(f'<li><a href="#{escape(key)}">{escape(nodes[key]["title"])} '
+                     f'<code>{escape(key)}</code></a><p>{escape(" ".join(reasons))}</p></li>')
+    return (f'<details><summary>Check overlap with {len(items)} other '
+            f'{"records" if len(items) != 1 else "record"}</summary><ul>{"".join(items)}</ul></details>')
+
+
+def works_index(graph, nodes, facets):
     chapter_ids = defaultdict(set)
     for edge in graph["edges"]:
         if edge["predicate"] == "assigned_to":
@@ -134,10 +208,12 @@ def works_index(graph, nodes):
             chapter_ids[edge["to"]].add(edge["from"])
     records, entries = [], []
     sources = sorted((n for n in nodes.values() if n["kind"] == "source"), key=lambda n: (n["title"].casefold(), n["id"]))
+    if set(facets) != {s["id"] for s in sources}:
+        raise ValueError("Source classifications must cover exactly the graph inventory")
     for node in sources:
         key = node["id"]
         records.append({"id": key, "title": node["title"], "source_record": node["url"],
-                        "primary_url": node.get("primary_url"), "chapters": sorted(chapter_ids[key])})
+                        "primary_url": node.get("primary_url"), "chapters": sorted(chapter_ids[key]), **facets[key]})
         links = [f'<a href="../../../{escape(node["url"])}">Book source record</a>',
                  f'<a href="index.html?node={quote(key)}">Graph record</a>']
         if node.get("primary_url"):
@@ -145,12 +221,19 @@ def works_index(graph, nodes):
         chapters = [f'<a href="../../../{escape(nodes[c]["url"])}">{escape(nodes[c]["title"])}</a>'
                     for c in sorted(chapter_ids[key])]
         destinations = f'<p>Chapter assignments · {" · ".join(chapters)}</p>' if chapters else ''
-        entries.append(f'<article data-entry id="{escape(key)}"><h3>{escape(node["title"])}</h3>'
-                       f'<p>{escape(key)}</p><p>{" · ".join(links)}</p>{destinations}</article>')
+        info = facets[key]
+        entries.append(f'<article data-entry data-form="{escape(info["form"])}" data-role="{escape(info["role"])}" '
+                       f'id="{escape(key)}"><div data-search-body><h3>{escape(node["title"])}</h3>{source_description(info)}'
+                       f'<p>{escape(key)}</p><p>{" · ".join(links)}</p>{destinations}</div>{source_links(info, nodes)}</article>')
     intro = (f'{len(records)} sources from the book’s inventory. Find a paper or project by title, identifier or assigned chapter. '
-             'Chapter assignments describe editorial placement. Each chapter bibliography provides its citation context. '
+             'Group by document description or by the role a source plays in the book. '
+             'Neither filter establishes peer review, independent evidence or support for a claim. '
+             'Expand an overlap to compare records. Matching names can refer to different people. '
+             'Missing metadata and shared data can hide dependencies even where no link appears. '
+             'Earlier and later editions may have different venues. Check the version in the '
+             '<a href="../bibliographies/index.html">chapter bibliography</a>. '
              '<a href="works.json" download>Download the source index</a>.')
-    return {"works.html": shell("Index of sources", intro, "".join(entries)).encode(),
+    return {"works.html": shell("Index of sources", intro, "".join(entries), facets=source_controls(records)).encode(),
             "works.json": (json.dumps(dict(source_commit=graph["source_commit"], works=records), ensure_ascii=False)+"\n").encode()}
 
 
@@ -213,6 +296,19 @@ class Headings(HTMLParser):
 CHAPTER_INDEX_DIRECTORY = "agent/chapter-index"
 
 
+def terminology_links(contents, identity, path):
+    marker = '<nav aria-label="Terminology lookup">'
+    prefix = '../' * (len(path.split('/'))-1)
+    links = (marker+f'<a href="{prefix}{DIRECTORY}dictionary.html">AI dictionary</a> · '
+             f'<a href="{prefix}terminology/subject-index.html#{escape(identity)}">Index of this chapter</a> · '
+             f'<a href="{prefix}{CHAPTER_INDEX_DIRECTORY}/{escape(identity)}.json">Compact section index</a></nav>')
+    if '</main>' not in contents:
+        raise ValueError(path)
+    projected = (re.sub(re.escape(marker)+r'.*?</nav>', lambda _: links, contents, count=1, flags=re.S)
+                 if marker in contents else contents.replace('</main>', links+'</main>', 1))
+    return projected
+
+
 def subject_index(site, volumes, files, commit):
     sections, data = [], []
     terms = json.loads((site/DIRECTORY/"dictionary.json").read_bytes())["terms"]
@@ -241,15 +337,7 @@ def subject_index(site, volumes, files, commit):
         data.append(dict(id=identity,title=title,path=path,headings=parser.items))
         items = ''.join(f'<li data-entry><a href="../{path}#{escape(anchor)}">{escape(text)}</a></li>' for anchor,text in parser.items)
         sections.append(f'<section data-group id="{escape(identity)}"><h2>{escape(title)}</h2><ul>{items}</ul></section>')
-        marker = '<nav aria-label="Terminology lookup">'
-        prefix = '../' * (len(path.split('/'))-1)
-        links = (marker+f'<a href="{prefix}{DIRECTORY}dictionary.html">AI dictionary</a> · '
-                 f'<a href="{prefix}terminology/subject-index.html#{escape(identity)}">Index of this chapter</a> · '
-                 f'<a href="{prefix}{CHAPTER_INDEX_DIRECTORY}/{escape(identity)}.json">Compact section index</a></nav>')
-        if '</main>' not in contents:
-            raise ValueError(path)
-        projected = (re.sub(re.escape(marker)+r'.*?</nav>', lambda _: links, contents, count=1, flags=re.S)
-                     if marker in contents else contents.replace('</main>', links+'</main>', 1))
+        projected = terminology_links(contents, identity, path)
         if projected != contents:
             files.write(page, projected)
     groups = []

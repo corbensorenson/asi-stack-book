@@ -4,7 +4,7 @@ chapter_id: "evidence-states-and-claim-discipline"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-11-27"
+last_updated: "2026-12-19"
 primary_sources:
   - "benchmaxxing"
   - "spinoza"
@@ -20,6 +20,12 @@ open_evidence_gaps:
   - "Source-noted external comparators now position the evidence-state method against model cards, datasheets, ML reproducibility-review practice, proof-carrying-code lineage, and mechanistic-interpretability work on transformer circuits and monosemantic feature decomposition; this is methodological positioning only, not a reproduced model-card, datasheet, external-review, proof-carrying-code implementation, circuit analysis, sparse-autoencoder run, model-transparency result, or support-state promotion."
   - "No support-state promotion is implied by this drafting pass."
 ---
+
+A failed implementation can settle a purchasing decision while leaving
+a research question open. Keep the failure visible. Reject the tested
+configuration when it misses the agreed threshold. Before ruling out the
+method, ask whether the test gave it a fair chance to work.
+[Follow the original result and the narrower judgment](#worked-evidence-transition-kerc-fails-then-the-refutation-narrows).
 
 ## Chapter status
 
@@ -59,20 +65,26 @@ The reachable transition lifecycle freezes three views of the same claim atom be
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The result-label baseline reads “refuted” upward through the claim hierarchy. The transition ledger keeps the raw failure but narrows its usable scope after competence review.
+**Concrete lens.** A search returns a record marked “refuted.” A colleague
+wants to cite it as a reason to stop funding a family of methods.
 
-After naming failure modes, the architecture needs a discipline for how strong each sentence is allowed to sound. The evidence layer makes a simple promise: a claim's wording, label, and support state should not drift apart.
+Read the exact proposition beside the result before accepting that
+recommendation. In the compression example, the stored package lost
+on size. The classifiers identified every requested action but missed
+every negation. Scoring the action and its polarity together concealed
+that difference. The training set included no negated examples. Changing that class would create a new comparison.
+Leave the old score attached to the old inputs.
 
-That promise is central to the living-book format. The manuscript can improve every day, but clearer prose must not silently become stronger evidence. If a claim is only an argument, it should read as an argument. If later evidence raises it, the record must move with it, so the reader can distinguish better exposition from stronger support. Better wording should invite better testing, not smuggle in stronger certainty.
+An [artifact graph](artifact-graphs-audit-logs-and-replay.qmd) can
+recover those inputs. A [verifier](spinoza-verification-and-proof-carrying-claims.qmd)
+can check a proposition about them. The person responsible for the
+claim must still choose the strongest wording those checks justify.
+Apply the [noninheritance rule](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+in reverse too. Narrowing the criticism supplies no positive evidence
+that the next version will succeed.
 
-The chapter consumes a scoped claim version and evidence with declared roles;
-it returns a bounded transition recommendation and its blockers or residuals.
-[Artifact graphs](artifact-graphs-audit-logs-and-replay.qmd) retain lineage,
-[verification](spinoza-verification-and-proof-carrying-claims.qmd) evaluates
-propositions, and the named ledger authority records accepted support changes.
-These are different jobs even when one process implements them. The opening
-[noninheritance rule](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
-explains the common boundary; this chapter specifies the claim-review decision.
+A colleague with an independent implementation could challenge this
+decision by matching quality and counting every byte under the same budget.
 :::
 
 ## Problem
@@ -127,9 +139,24 @@ different records.
 
 ### Worked evidence transition: KERC fails, then the refutation narrows
 
-The KERC campaign prospectively asked whether a configured complete packet could beat a simple total-description baseline at tied task quality. The result was unfavorable: task quality was `0.500000`, complete packets averaged `714.0` bytes, and the best simple representation averaged `73.25` bytes. The repository correctly retained the raw result and its historical `refuted` transition rather than hiding the failure.
+The KERC campaign asked whether a complete packet could beat a simple
+representation at matched task quality. The scores tied at `0.500000`.
+Packets averaged `714.0` bytes against `73.25` for the smallest simple
+representation, which used known labels. Keep the original `refuted`
+decision attached to this comparison.
 
-A later competence audit examined what the run could actually test. Chance-level task performance, a missing adversarial-polarity training class, small linear cores, a jointly authored compiler and verifier, redundant residual storage, and uncalibrated energy meant the implementation was inadequate for a mechanism- or architecture-level refutation. The usable conclusion narrowed to N1: this frozen implementation failed its configured broad-efficiency test; Kernel English, learned compilation, hierarchical residuals, and the broader architecture remain untested. The transition history does not change, but the maximum inference does. That is claim discipline working, not failure laundering.
+What did a score of one half mean? The test paired eight actions with
+two polarities. A reply had to get both right. Each classifier got
+32 of 32 ordinary items and zero of 32 negated items right. A classifier
+that guessed uniformly among all sixteen labels would average one in
+sixteen. A rule that knew the action and always predicted the ordinary
+form would score exactly one half on these cases.
+[Check the predictions and byte costs](compact-generative-systems-and-residual-honesty.qmd#kerc-paired-score).
+
+The later competence audit identified the missing training labels,
+small linear cores, a jointly authored compiler and verifier, redundant
+residual storage and uncalibrated energy. Those limitations prevent a
+mechanism-wide refutation. The usable conclusion narrowed to N1: this frozen implementation failed its configured broad-efficiency test; Kernel English, learned compilation, hierarchical residuals, and the broader architecture remain untested. The transition history does not change, but the maximum inference does. That is claim discipline working, not failure laundering.
 
 The claim remains at `argument` support. Appendix C records claim-level source-note mappings for the original sources and for the six historical projects as one related local implementation lineage. Those mappings make the evidence bridge more inspectable, but they do not promote the claim. Promotion still requires an accepted evidence transition with evidence whose method, independence, causal effect, and scope match the claim.
 
@@ -148,7 +175,7 @@ The claim remains at `argument` support. Appendix C records claim-level source-n
 ## Draft Key Figure on Claim Review {#draft-key-figure-evidence-state-ladder}
 
 ::: {.asi-key-figure}
-![Draft diagram of claim review and support changes.](../assets/diagrams/evidence-state-ladder.svg){#fig-evidence-state-ladder fig-alt="Claim label and current support are separate. Review maps evidence to an exact claim and can strengthen, retain, narrow or reduce support. The public ledger records the decision and its scope."}
+![Proposed review outcomes. Review maps evidence to an exact claim and can strengthen, retain, narrow or reduce support. Stronger wording alone leaves support unchanged.](../assets/diagrams/evidence-state-ladder.svg){#fig-evidence-state-ladder fig-alt="Claim labels and support can change independently"}
 :::
 
 **How to read the figure.** The label describes the kind of assertion. The
@@ -170,6 +197,63 @@ actual Atlas correction in one open. [Inspect the cases and the two frozen compa
 
 ## Mechanism
 
+### Who gets the last review slot? {#review-under-shift}
+
+The [citation checker](virtual-context-abi.qmd#corrected-citation) offers 95% confidence. Would you waive
+review? Ask how often comparable claims survived inspection before
+turning a number into a decision. The event here is a **supported answer**.
+
+Use one batch to fit a two-bin recalibration map, then freeze it. The
+two score bins have one and three successes in four cases. A separate
+eight-case audit happens to have the same counts. Each block in this
+reliability plot represents one audited answer out of four.
+
+```text
+score       observed fraction supported       fitted estimate
+0.05        █░░░   0.25                       0.25
+0.95        ███░   0.75                       0.75
+```
+
+For binary outcomes the Brier score averages $(p-y)^2$. The low bin
+contributes $(0.95^2+3(0.05^2))/4=0.2275$ before adjustment and
+$(0.75^2+3(0.25^2))/4=0.1875$ after. Symmetry gives the same overall
+scores. If a correction feed disappears and the bins now contain zero
+and one success, the adjusted score worsens to 0.25. An always-negative
+forecast scores 0.125 on that shifted sample. It also misses every
+success at a positive threshold. Never select it retrospectively and
+report that same sample as confirmation.
+
+**An interval answers a different question.** For a separate classifier,
+reserve nine independent calibration examples. Sort one minus the assigned
+mass of the true class. For 80% split-conformal coverage take item
+$\lceil(9+1)0.8\rceil=8$, here 0.55. Include each class whose score is
+at most 0.55. A 50–50 prediction retains both labels. The guarantee is
+marginal under exchangeability of calibration and future scores with the
+predictor fixed. It gives no individual assurance for the missing feed.
+
+**Exercise.** Review costs one unit and perfectly prevents a bad release.
+Only one reviewer remains. The notice, fare and map have support chances
+0.75, 0.50 and 0.25 and failure losses 12, 3 and 2 units. Predict which
+request wins if all three would otherwise be eligible for release.
+
+<details><summary>Allocate the queue</summary>
+
+Expected avoided loss less review cost is 2, 0.5 and 0.5. Check the
+notice. A mandatory hold overrides this ranking. With only half of errors
+caught, the notice still gains 0.5 and the others lose 0.25 each.
+
+</details>
+
+**Research question.** Does ranking by avoidable loss still beat
+uncertainty sampling if review quality changes by depot? Compare
+[Guo and colleagues](https://proceedings.mlr.press/v70/guo17a.html)
+on temperature scaling. A fitted temperature rescales logits. It cannot
+supply missing observations, and our tiny bin map is a different estimator.
+
+[Download the Python lab](../experiments/decision_lab/investigations.py) and run
+`python3 investigations.py 3` with Python 3.10 or later. These inputs
+are invented. [Check your answers](../experiments/decision_lab/check.py) offline.
+
 Evidence discipline is the stack's anti-inflation mechanism. Benchmaxxing keeps benchmark pressure tied to lifecycle, wall diagnosis, anti-Goodhart safeguards, and regression duties. Spinoza separates claim tiers, verification, contradiction, and downgrade behavior. VIEA keeps claims, artifacts, residuals, feedback, and regression coverage durable. UAT adds retrieval-bounded proposition review and human adjudication checkpoints. Coherence Exchange contributes contestability language but remains speculative where it exceeds implemented evidence flow. Verification Bandwidth blocks the shortcut from "loaded enough context" to "verified the claim."
 
 As a methodology, the layer turns those ingredients into a repeatable discipline. A claim can be drafted in prose, mapped to a source, checked by a proof, tested by a fixture, challenged by a reviewer, rejected by a negative result, or retired after contradiction. The support state changes only when the transition record says exactly which event occurred and which part of the claim it touches.
@@ -177,6 +261,7 @@ As a methodology, the layer turns those ingredients into a repeatable discipline
 A support-state transition gate makes that anti-inflation rule operational.
 
 ```{mermaid}
+%%| fig-cap: "Proposed claim review. A test may confirm that a record is well formed while its central assertion remains disputed. Keep the prior support level until the reviewer resolves the dispute."
 flowchart TD
   accTitle: Proposed claim-specific evidence review
   accDescr: A versioned claim retains separate label and support fields. Source, proof, test, and adverse evidence enter an exact claim binding and competence review. A named transition authority can accept a bounded support change, narrow or refute, hold, reject, or retain no change. Accepted decisions update the public projection; artifact validation alone has no path to promotion.
@@ -244,6 +329,18 @@ An evidence cell therefore carries five coupled controls:
 4. **Honest missingness** classifies absent evidence as `unknown`, `not_attempted`, `not_required`, or `waived`, with a blocker or waiver authority. Missing evidence cannot default to passed, independent, hardware-observed, or real.
 5. **Ownership/capability separation** records whether a component is first-party, third-party, mixed, or unknown separately from whether its mechanism was exercised, produced an observed runtime effect, or was independently evaluated.
 
+A paper, a chart in a briefing and a news article all report the
+same result. Trace the three numbers. If the chart redraws the
+paper’s table and the article quotes the chart, how many observations
+did the later publications add? None. If the chart has no recorded
+source, leave its origin open. Missing lineage earns no extra vote.
+
+[The W3C provenance vocabulary](https://www.w3.org/TR/2013/REC-prov-o-20130430/)
+lets a reader connect a derived entity to its source even when the
+activity that produced it is unknown. Record what is known and
+request the inputs that would distinguish copying from a fresh
+measurement.
+
 PROV-O supplies interoperable vocabulary for entity, activity, agent,
 derivation, attribution, delegation, revision, and invalidation, but a
 provenance assertion remains a separate object from evidence truth,
@@ -252,7 +349,10 @@ records both surfaces so a well-formed lineage graph cannot silently become a
 claim that the represented event occurred or that its producer was authorized.
 
 ```{mermaid}
+%%| fig-cap: "Proposed evidence rule. A named owner tells you whom to ask. If nobody can identify the evaluated checkpoint, the result cannot establish what the update did."
 flowchart LR
+  accTitle: How an evaluation becomes evidence for one claim
+  accDescr: Connect data, objective and code to the state that actually changed. Trace its output into an evaluation with a known method and degree of independence. Explain each missing link. Only a complete chain within scope reaches a review of the claim.
   D["Data + objective + code"] --> U["Actually updated state"]
   U --> R["Runtime output"]
   R --> V["Evaluation"]
@@ -281,63 +381,69 @@ Record through four exact handoffs:
 
 Minimum claim record fields:
 
-- `claim_id`
-- `text`
-- `claim_scope`
-- `claim_label`
-- `support_state`
-- `lifecycle_state`
-- `source_mapping_status`
-- `source_mapping_refs`
-- `evidence_readiness_state`
-- `source_handles`
-- `surface_refs`
-- `tests`
-- `uncertainty`
-- `contradictions`
-- `contradiction_state`
-- `review_status`
-- `revision_history_refs`
-- `required_next_evidence`
-- `promotion_blockers`
-- `support_state_effect`
-- `non_claims`
+- **Which exact statement is at issue?** `claim_id`,
+  `text`,
+  `claim_scope`
+- **How is it classified and where does its support stand?** `claim_label`,
+  `support_state`,
+  `lifecycle_state`
+- **Can a reviewer locate the evidence?** `source_mapping_status`,
+  `source_mapping_refs`,
+  `evidence_readiness_state`,
+  `source_handles`
+- **Where is the statement used and how uncertain is it?** `surface_refs`,
+  `tests`,
+  `uncertainty`
+- **What objections or revisions could change the reading?** `contradictions`,
+  `contradiction_state`,
+  `review_status`,
+  `revision_history_refs`
+- **What would justify stronger wording?** `required_next_evidence`,
+  `promotion_blockers`,
+  `support_state_effect`,
+  `non_claims`
 
 Minimum evidence transition fields:
 
-- `transition_id`
-- `claim_id`
-- `claim_surface_refs`
-- `claim_record_refs`
-- `old_support_state`
-- `new_support_state`
-- `transition_effect`
-- `transition_validity_state`
-- `scope_boundary`
-- `evidence_roles`
-- `transition_reason`
-- `required_artifacts`
-- `artifact_refs`
-- `evidence_packet_refs`
-- `source_mapping_refs`
-- `verification_command`
-- `verification_result`
-- `negative_results`
-- `negative_evidence_refs`
-- `downgrade_triggers`
-- `promotion_burden`
-- `limitations`
-- `review_status`
-- `reviewer_refs`
-- `reviewer_independence`
-- `acceptance_blockers`
-- `changelog_ref`
-- `support_state_effect`
-- `non_claims`
+- **Which version and which public passages could change?** `transition_id`,
+  `claim_id`,
+  `claim_surface_refs`,
+  `claim_record_refs`
+- **What change in support is proposed, and is it valid?** `old_support_state`,
+  `new_support_state`,
+  `transition_effect`,
+  `transition_validity_state`
+- **Why does this evidence bear on that scope?** `scope_boundary`,
+  `evidence_roles`,
+  `transition_reason`
+- **Which required materials can the reviewer actually open?** `required_artifacts`,
+  `artifact_refs`,
+  `evidence_packet_refs`,
+  `source_mapping_refs`
+- **What happened on verification, including failures?** `verification_command`,
+  `verification_result`,
+  `negative_results`,
+  `negative_evidence_refs`
+- **When would you weaken the claim or decline to strengthen it?** `downgrade_triggers`,
+  `promotion_burden`,
+  `limitations`
+- **Who reviewed the change and what could block acceptance?** `review_status`,
+  `reviewer_refs`,
+  `reviewer_independence`,
+  `acceptance_blockers`
+- **Where can readers check what actually changed?** `changelog_ref`,
+  `support_state_effect`,
+  `non_claims`
 
 Drafting updates claim text and labels. Source ingestion adds source notes and source-to-claim mappings. Proof and code work adds commands, fixtures, modules, and results. The changelog records meaningful evidence movement. Appendix C remains the public ledger that keeps those transitions visible.
 
-Evidence roles must stay separate: lineage, motivation, terminology, direct support, contradiction, failed support, reproduced result, source-reported result, local fixture, formal predicate, mechanistic interpretability artifact, and empirical measurement. A single artifact can play one role without playing all of them.
+What does “refuted” attach to? Write the proposition next to the artifact before giving the artifact an evidence role.
+
+- **Why ask this question?** Lineage, motivation and terminology tell us where the compression proposal came from.
+- **What bears on the answer?** A size measurement can directly support or contradict a size claim. A missing measurement leaves the claim without that support. It gives no verdict on classification accuracy.
+- **Who obtained the result, and how?** Distinguish a source report from a local reproduction. Say whether you checked a fixture, proved a formal predicate, inspected a mechanistic interpretability artifact or measured empirical performance.
+
+A local copy of the authors' size table is still their report. To claim a reproduction, show how you rebuilt and measured the package.
 
 ## Invariants
 
@@ -481,24 +587,32 @@ The crosswalk names the evidence vocabulary loaded for the evidence-state layer.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Evidence States and Claim Discipline's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_unlearning_benchmarks_weak_2024` | Passage-reviewed comparator: Position: LLM Unlearning Benchmarks are Weak Measures of Progress. Supports treating unlearning benchmark validity, target ambiguity, forget/retain dependence, and benign perturbation robustness as separate evidence burdens. | The position paper raises the interpretation standard but does not validate the local workload or establish influence, privacy, legal erasure, or storage erasure. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_embedded_agency_2019` | Passage-reviewed comparator: Embedded Agency. Motivates separating finite record-level guarantees from claims about the complete embedded agent, environment, self-model, or future descendants. | The paper is an informal obstacle survey, not a solved theory; the ASI Stack's finite records and proofs do not solve logical uncertainty, self-reference, robust delegation, subsystem alignment, or open-world embedded agency. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the Qualified Competence Envelope as a versioned, distribution-, time-, region-, and evaluator-relative evidence claim rather than an assertion of competence truth. | The source does not promote any evidence state or establish envelope completeness. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [The six-object persistence transaction](../papers/adjudicated_persistence.html). Adds persistence disposition, realization, qualification, and authority as separate downstream objects so evidence support cannot be laundered into a durable update. | Used only to separate evidentiary support from disposition, realization, qualification, and authority; it supplies no implemented transaction or validated support promotion. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_unlearning_benchmarks_weak_2024` | **Source note only** · Position: LLM Unlearning Benchmarks are Weak Measures of Progress. Supports treating unlearning benchmark validity, target ambiguity, forget/retain dependence, and benign perturbation robustness as separate evidence burdens. | The position paper raises the interpretation standard but does not validate the local workload or establish influence, privacy, legal erasure, or storage erasure. |
+| `ext_embedded_agency_2019` | **External comparator** · Embedded Agency. Motivates separating finite record-level guarantees from claims about the complete embedded agent, environment, self-model, or future descendants. | The paper is an informal obstacle survey, not a solved theory; the ASI Stack's finite records and proofs do not solve logical uncertainty, self-reference, robust delegation, subsystem alignment, or open-world embedded agency. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the Qualified Competence Envelope as a versioned, distribution-, time-, region-, and evaluator-relative evidence claim rather than an assertion of competence truth. | The source does not promote any evidence state or establish envelope completeness. |
+| `adjudicated_persistence` | **Author manuscript** · [The six-object persistence transaction](../papers/adjudicated_persistence.html). Adds persistence disposition, realization, qualification, and authority as separate downstream objects so evidence support cannot be laundered into a durable update. | Used only to separate evidentiary support from disposition, realization, qualification, and authority; it supplies no implemented transaction or validated support promotion. |
+| `ext_calibration_guo_2017` | **External comparator** · On Calibration of Modern Neural Networks. Predictive confidence can disagree with observed accuracy. | Temperature scaling on one population gives no guarantee after a sensor fails. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Evidence States and Claim Discipline is the book's anti-inflation layer and one half of its methodological contribution with Living Book Methodology. It lets the manuscript be ambitious without pretending that design rationales, source notes, schemas, Lean proofs, benchmarks, and empirical results are the same thing.
+Keep the ordinary register for the [five scripted decisions](#when-a-linked-register-missed-the-citation).
+It supplied a usable citation on all five.
+The linked register supplied four.
+On the remaining question the reviewer opened two earlier runs and exhausted the allowance before reaching the passage that named the missing costs.
+Both approaches withheld the labor claim.
+Only one supplied the deciding passage within budget.
+Both later found the Atlas correction in one open.
 
-The layer is deliberately conservative. Source-note coverage improves drafting readiness, but stronger claim support requires exact mappings or artifacts, satisfied gates,
-and an accepted decision. The evidence cell now makes that rule concrete for the mined project lineage: architecture ownership, trainable interfaces, internal checks, and durable records remain separate from an observed end-to-end capability chain. The path next tests the same discipline where it becomes operationally difficult: whether a limited supervisor may interpret stronger system behavior without a protocol record, an outcome audit, or an escalation route.
-
-A reader should be able to ask "why is this claim allowed to sound this strong?" and find a precise answer. If the answer is only confidence, fluency, or proximity to a source, the claim is speaking past its evidence.
+The repaired link helps the next reader.
+It leaves the original score intact.
+Repeating the question can show that the repair works for this question.
+To learn which policy to use elsewhere, choose a new correction and record the time and the passages each reviewer needs.
+A stronger claim still needs a decision based on the evidence for that exact claim.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -535,21 +649,11 @@ Across 46 atoms, the terminal ledger records 39 `blocked_after_full_attempt`; 7 
 
 ## Handoff
 
-Evidence discipline governs what a record may justify; Scalable Oversight and Adversarial AI Control governs how a limited supervisor may inspect a stronger system without turning a role label or a persuasive transcript into evidence. That oversight boundary then carries into the human principal's formal goal, means, authority grant, stop condition, and ambiguity rules.
-**Finite records do not close the embedded world.**
+Suppose a reviewer has time to open just two records.
+Both repeat a conclusion drawn from the same missing observation.
+Where would a third look help?
 
-`ext_embedded_agency_2019` supplies a limit that applies to every evidence
-state: the system producing, checking, and storing a record is part of the
-world the record describes. Its model is bounded, its verifier can share blind
-spots, and its subsystems can disagree or coordinate. A schema-valid artifact
-may be necessary for a claim transition while remaining radically incomplete
-as a model of the embedded system.
-
-Each evidence cell therefore names observation scope, trusted components,
-recursion stop, external or independent observation route, ontology/model
-version, and outside-model residuals. The ledger may prove that a finite
-predicate holds over declared records. It may not infer whole-agent
-correctness, complete causal influence, open-world receipt faithfulness, or
-future-descendant behavior from record completeness.
-
-| `ext_embedded_agency_2019` | Metadata-first comparator: Embedded Agency. Primary informal survey of the obstacles that arise when agents are physical parts of the worlds they model, must use smaller internal models, and reason about modifiable internal parts. It supplies a foundations boundary; the book's finite records, authority ceilings, and proofs do not solve embedded agency. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+The reviewer and the record keeper can share a blind spot (`ext_embedded_agency_2019`).
+Identify the observer, what they could see, the version they checked and the point where checking stopped.
+A proof about those entries leaves anything outside the record open.
+In [Scalable Oversight and Adversarial AI Control](scalable-oversight-and-adversarial-ai-control.qmd), decide which question deserves the reviewer’s remaining time.

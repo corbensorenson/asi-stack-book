@@ -1,0 +1,15 @@
+{
+  "version": "itinerary-1",
+  "date": "2026-12-19",
+  "scope": "Inspectable CPU exercise. Original course split and one new supervised output format. No held-out research claim or winner selection.",
+  "task": "Every five-token ask prompt maps to the ticket after each of three successive moves and an end marker. Decode exactly four slots even after a premature end, scored wrong. Record full-vocabulary greedy outputs including malformed strings. Score exact itineraries and third tickets separately. Unlike the saved fixed-window SFT task this is a sequence.",
+  "train": "Original 135 training journeys only, same held-out 27 test journeys for illustration. One seed per role. CPU float32, one thread. Learned token and absolute position embeddings, causal pre-norm attention, GELU residual MLP, final normalization. Teacher force on four answer slots only. Full batch AdamW, zero decay. No checkpoint search.",
+  "target": {"seed": 41, "width": 32, "layers": 2, "heads": 4, "steps": 300},
+  "draft": {"seed": 43, "width": 12, "layers": 1, "heads": 2, "steps": 120},
+  "lr": 0.005,
+  "comparisons": "Single-request full recomputation, incremental per-layer KV cache with correct positions, full-batch recomputation and full-batch cache, greedy speculative verification of two smaller-model guesses per cycle against the same full target, standalone draft, target with all linear weight matrices rounded to a signed symmetric 4-bit row grid and restored to float32, exact arithmetic rule. Disclose time spent rebuilding draft and target prefixes and no packed-kernel claim.",
+  "checks": "Save max absolute logit differences at each of four positions per journey on identical forced prefixes. Require finite values and abs difference <= 0.0001 for full versus cached. Require same greedy output IDs for full, cached, both batch layouts and speculation. Negative control shifts each increment's absolute position back one. Require sensitivity in all journeys. Test masks, a fork and incorrect tokens separately.",
+  "atol": 0.0001,
+  "timing": "Time complete sweeps of 27 requests from encoded inputs to emitted IDs using perf_counter_ns. One unrecorded warm-up per mode. Rotate the first mode for each of eight sweeps so every mode starts once. Keep every duration, including overhead, outside deterministic comparisons. No preparation or model training inside the timed interval.",
+  "draft_length": 2
+}

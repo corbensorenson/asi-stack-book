@@ -4,7 +4,7 @@ chapter_id: "system-boundaries-and-authority"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-10-11"
+last_updated: "2026-12-12"
 primary_sources:
   - "viea"
   - "scf"
@@ -21,12 +21,19 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "The core claim has exact source-note mappings for all assigned sources in Appendix C, including six public-safe historical-project notes treated as one related lineage; five original mappings carry local raw-cache passage review and the complete authenticated `moecot` connector text is passage-reviewed."
+  - "Six public historical project notes share a lineage. The five original local reviews and the authenticated MoECOT text leave additional external assignments unmapped."
   - "Source-noted external security comparators now position the authority layer against least-privilege and complete-mediation principles, capability-based authority references, and Hardy's confused-deputy problem; none of those sources is treated as deployed ASI Stack enforcement."
   - "The authority transition harness validates synthetic authority-transition gate semantics for scoped allow, over-ceiling denial, approval escalation, missing receipts, permission-class collapse, and confused-deputy shortcuts. The executed grant-to-effect and delegation refinements check three effect traces, one two-hop delegation trace, twenty-six total batch compositions, sixty-seven state-noninterfering semantic mutations, one lossy-summary authority collision, and twenty complete-transport mutations while binding the existing local effect, denial, revocation, and governed-repository records. Deployed authorization enforcement, authentic identity and receipts, concurrent or distributed delegation/revocation, complete observation, live runtime adapters, and tool-wrapper security remain unimplemented."
   - "`AsiStackProofs.AuthorityEffectRefinement` still owns all four proof targets through an exact thirty-one-theorem grant-to-effect surface. The exact 59-declaration authority surface now includes a transitive delegation-chain refinement with arbitrary-run custody, attenuation, epoch/expiry continuity, non-authority, composition, a two-hop witness, closed substitutions, summary-loss impossibility, and complete transport, beside the original finite ceiling and lifecycle routes. One projection-only declaration was physically retired. Neither module proves deployed authorization enforcement or production security."
   - "No support-state promotion is implied by this drafting pass."
 ---
+
+A maintainer can edit two sites. A request covers one. Repair the
+named site and report the other broken link. If a standing grant
+covers both repairs, check its scope before opening a second request.
+The account’s ability to write tells you which edits can run.
+The [two-site example](#worked-authority-check-a-scope-widens-between-plan-and-effect)
+shows which ones the caller may ask it to run.
 
 ## Chapter status
 
@@ -53,23 +60,24 @@ It follows the efficiency chapter because the cheapest adequate route is useful 
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** In a hypothetical maintenance case, one credential can edit
-two repositories but the caller's grant covers only one. The second edit is
-ineligible unless another applicable grant admits it. A standing policy or an
-already authorized session can supply that grant; helpfulness alone cannot.
+**Concrete lens.** Suppose the second site belongs to a different team.
+Its maintainer authorized last week’s migration, which has now ended.
 
-This chapter owns the permission decision: a requested operation and current
-grant/policy state enter; scoped admission, denial, or escalation with a bound
-record leaves. [Runtime adapters](runtime-adapters-tool-permissions-and-human-approval.qmd)
-own execution and observation; [operations](governed-operations-incident-command-and-graceful-degradation.qmd)
-own recovery after an effect. Those neighbors cannot turn a well-formed grant
-into evidence that enforcement or recovery actually occurred.
+Check the proposed edit against the target, purpose and time in the
+grant. Even a perfect repair could exceed the terms of that migration.
+The [noninheritance rule](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+applies when a planner can call a worker with wider access. Selecting
+that worker leaves the caller’s limit in place.
 
-The common [noninheritance rule](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
-is taught in the opening chapter. Here its specific consequence is that route
-selection must not borrow an executor's ambient power. Correct refusal is a
-useful control outcome, while an incorrect refusal is still a defect to count.
-A denial record alone proves neither classification accuracy nor enforcement.
+Now give the second team a current maintenance agreement that covers
+exactly this repair. Refusing again would delay a permitted edit.
+Test both cases and look at the files afterward. Compare the observed files with the promised result because a refusal
+record alone cannot tell you whether the site changed.
+
+[Runtime adapters](runtime-adapters-tool-permissions-and-human-approval.qmd)
+check the request at execution and observe the result.
+[Operations](governed-operations-incident-command-and-graceful-degradation.qmd)
+takes over if an unexpected change needs recovery under a separate grant.
 :::
 
 ## Problem
@@ -133,7 +141,10 @@ adapter. The adapter must resolve whether the grant applies at commit.
 The observer can learn about the committed effect later.
 
 ```{mermaid}
+%%| fig-cap: "Local database example. Read the branch labels at the time of the write. Seeing an old row after revocation cannot tell you when permission was checked."
 flowchart TD
+  accTitle: When the same command is accepted or withheld
+  accDescr: A command to hold a public copy for an editor carries revision 1. At tick 1 the active grant permits a row. Revocation or expiry before the write prevents it. Operations can observe the earlier row after the grant has changed.
   A["Authority reads active public-copy revision 1"] --> B["Command binds hold-for-editor and revision 1"]
   B --> C{"Runtime checks grant at commit"}
   C -->|"Revision 1 current at tick 1"| D["One authorized hold recorded"]
@@ -165,6 +176,19 @@ In a fresh-operator follow-up, each condition recovered correctly in all six ses
 
 ### Worked authority check: a scope widens between plan and effect
 
+**Which jobs changed?** The [first CaMeL abstract](https://arxiv.org/abs/2503.18813v1)
+reports 67% on AgentDojo.
+In the second version, the authors report 77% under their stated guarantee and 84% for the comparison system. Compare the [revised abstract](https://arxiv.org/abs/2503.18813v2) with the original.
+Keep the earlier citation with the earlier number. Before
+attributing ten points to an improvement, check the task list,
+model, exclusions and scoring in both versions. Even on identical
+jobs, a higher total could hide the loss of a job that mattered.
+
+The [OWASP project description](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) tells us who helped choose
+the questions. It supplies no count of legitimate work refused.
+For the following request, decide which edit the user approved
+before counting either completion as a success.
+
 In the hypothetical case, a maintenance agent is granted permission to update generated HTML under one repository’s publication directory. During execution it discovers a stale link in a neighboring repository and proposes to repair both sites with the same credential. The second edit is technically possible and arguably helpful, but its target is outside the active grant. The authority layer allows the first exact operation, emits its effect receipt, and denies the widened target without mutating it. If broader work is desirable, first check whether another current grant already
 admits that repository and operation. Obtain new authorization only where the
 applicable scope is genuinely missing.
@@ -175,7 +199,7 @@ The claim remains at `argument` support. VIEA, SCF, Talos, Ladon/Manhattan, and 
 
 ### Claim-source mapping status
 
-Appendix C now records exact source-note mappings for this core authority claim, including the six historical projects as one related local lineage rather than independent confirmation. Five original mappings also carry reviewed local raw-cache passage references in the manifest. The complete authenticated `moecot` connector text has been passage-reviewed, while its private text is not published and runtime artifacts remain unimported. The mappings show convergent architecture support for typed bounded authority, while the support state stays `argument` because deployed enforcement is not present.
+Would another project description change the decision about the neighboring repository? The six historical projects in [Appendix C](../appendices/C_claim_evidence_matrix.qmd) share a lineage. Counting them as six independent demonstrations would overstate the evidence. The five local passage reviews above and the [separately reviewed](asi-is-a-stack-not-a-model.qmd#claim-source-mapping-status) private `moecot` text describe ways to limit effects. None shows a deployed adapter refusing this edit. The chapter stays at `argument`.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -190,7 +214,7 @@ Appendix C now records exact source-note mappings for this core authority claim,
 ## Draft Key Figure: Authority to Effect Path
 
 ::: {.asi-key-figure}
-![Draft authority-to-effect path.](../assets/diagrams/authority-to-effect-path.svg){#fig-authority-to-effect-path fig-alt="Draft authority-to-effect path figure showing a requester, permission-class check, authority ceiling, scoped approval, authorized adapter handoff, external effect, effect receipt, denial or escalation path, rollback, and incident handling."}
+![Proposed permission check. A tool can be available even when approval has expired. Follow the denial branch before looking for an effect receipt.](../assets/diagrams/authority-to-effect-path.svg){#fig-authority-to-effect-path fig-alt="A request can stop before an external effect"}
 :::
 
 **How to read the authority-to-effect figure:** Follow a requested operation from left to right. Capability is not enough: the permission class, caller ceiling, active grant, expiry, and review route must agree before a runtime adapter may create an external effect. The lower path is just as important as the allowed path: missing authority, over-ceiling delegation, expired grants, or unsafe effects produce denial, escalation, rollback, incident review, residual custody, and no support-state promotion. The figure is a draft reader aid, not deployed enforcement evidence, security validation, external review, or release approval.
@@ -217,6 +241,7 @@ A receipt can contain or reference those observations; its name or signature
 does not independently establish them.
 
 ```{mermaid}
+%%| fig-cap: "Proposed admission rule. Either check can send a denial to the ledger. An entry in that ledger alone cannot tell you that the requested change occurred."
 flowchart TD
   accTitle: Proposed authority admission gate
   accDescr: A requested operation first checks its caller ceiling. Failure denies the request. Only a passing ceiling proceeds to a current matching grant check. Grant failure also denies the request. Both must pass before executor handoff; use or denial records feed the evidence ledger. This logical map does not establish runtime enforcement or revocation ordering.
@@ -254,7 +279,10 @@ relation rather than requiring a repeated approval ritual.
 Authority has a lifecycle:
 
 ```{mermaid}
+%%| fig-cap: "Proposed grant lifecycle. Arrows describe possible changes of state. Delegation leaves the expiry and revocation checks in force."
 stateDiagram-v2
+  accTitle: When a delegated grant stops working
+  accDescr: A request may be denied immediately or granted within its scope. The holder can delegate a narrower grant. A permitted use yields a receipt. Revocation can intervene before or after delegation and leads to denial on a later attempt.
   [*] --> Requested
   Requested --> Denied: over ceiling or missing grant
   Requested --> Granted: applicable scoped grant
@@ -289,7 +317,10 @@ be a standing grant. Possession of a source-domain grant is not automatic
 authority in the target.
 
 ```{mermaid}
+%%| fig-cap: "Proposed handoff. Follow the same request across the boundary. If the target owner has withdrawn permission, the source record cannot carry the request through."
 flowchart LR
+  accTitle: Whose approval counts at a domain crossing
+  accDescr: The source records the requester, scope and trace. The target checks its own approval. A denial ends the handoff without an effect. A permitted handoff narrows scope and records the grant, trace and epoch for replay.
   R["Requester tuple<br/>principal + grant + scope"] --> S["Source domain<br/>owner + budget + trace"]
   S --> H{"Cross-domain handoff<br/>target-owner approval?"}
   H -- "no / revoked" --> D["Deny + revocation receipt<br/>no effect"]
@@ -314,25 +345,25 @@ Authority changes are recorded through an Authority Transition Record.
 
 Minimum fields:
 
-- `transition_id`
-- `principal`
-- `source_layer`
-- `target_boundary`
-- `requested_operation`
-- `permission_class`
-- `grant_lifecycle_state`
-- `caller_ceiling`
-- `authority_ceiling`
-- `target_required_authority`
-- `grant_id`
-- `delegation_chain`
-- `expiry_or_review`
-- `revocation_epoch`
-- `decision`
-- `denial_reason`
-- `effect_receipt`
-- `audit_refs`
-- `non_claims`
+- **Who wants to do what, and where?** `transition_id`,
+  `principal`,
+  `source_layer`,
+  `target_boundary`,
+  `requested_operation`
+- **Do the caller and the grant cover the operation the target requires?** `permission_class`,
+  `grant_lifecycle_state`,
+  `caller_ceiling`,
+  `authority_ceiling`,
+  `target_required_authority`
+- **Is that delegated permission still in force?** `grant_id`,
+  `delegation_chain`,
+  `expiry_or_review`,
+  `revocation_epoch`
+- **Why allow or refuse this request?** `decision`,
+  `denial_reason`
+- **What can the record establish about the effect?** `effect_receipt`,
+  `audit_refs`,
+  `non_claims`
 
 Governance issues ceilings and grants. Planning and routing may request handoffs but do not thereby authorize them. Execution checks permissions before side effects. Evidence records denials, confused-deputy attempts, revocations, and authorized effects. SCF replacement later reuses the same interface: a new implementation can enter a stable field only through a transition that preserves the field's authority ceiling.
 
@@ -400,20 +431,28 @@ The historical-project packet adds `schemas/authority_tuple_lifecycle_record.sch
 
 ## Mature Research Target
 
-System authority needs a type system for the stack. Every model, tool, memory cell, field, artifact, human, project, and runtime route would carry explicit capability bounds so the architecture can distinguish what a component can do from what it may do.
+How long after cancellation could a second worker still write? In the
+[local example](#grant-to-effect-authority), one database orders both
+changes. Now send a request from a regional office to a service that
+stores its own copy of the grant. An office log can tell us when the
+owner cancelled. The service must also tell us which version it used
+when the change took effect.
 
-Authority becomes typed, bounded, revocable, durable, and attached to concrete principals, layers, fields, tools, artifacts, and routes. The type system defines principals, authorities, ceilings, grants, revocations, and handoff contracts; separates knowledge access from action authority; and treats missing authority as a detectable failure rather than implicit permission.
+Design a comparison with the same requests, deadlines and permissions.
+One service asks the owner before each write. A second uses a local
+copy until a stated deadline. Include ordinary permitted requests during
+an outage. A service that refuses everything could avoid every late
+write at the expense of the people who needed it. Count both late writes
+and permitted changes held beyond their deadline. Identify whose work
+was delayed and how long reconciliation took.
 
-Governance issues ceilings, execution checks permissions, and evidence records authority-related failures. Authority never expands silently, read permission is not write permission, and tool execution requires an explicit grant. Authority creep, confused-deputy tool calls, and memory access treated as action approval should become denied handoffs, approval escalation, audit records, or rollback triggers that preserve the caller, requested operation, expired or missing grant, and affected route.
-
-In a mature deployment, denial receipts matter as much as grants because missing authority must leave an inspectable trail.
-
-This authority type system remains an architectural target. Synthetic harnesses
-and local effect traces exercise the named bounded gates; they do not qualify
-a deployed adapter or distributed revocation service. Stronger claims need
-claim-specific enforcement, timing, and observation evidence plus an accepted
-transition. Neither a type declaration nor deployment alone moves core support
-from `argument`.
+A mature deployment would specify which clock controls the deadline,
+how the service orders cancellation against a write, and who can stop
+new work when that order is uncertain. Save the revision used at the
+service and the owner’s cancellation event. If their possible time
+intervals overlap and no common ordering record exists, leave that case
+unresolved. Until we can make those observations at separate services,
+the local result says little about the cost or delay of remote revocation.
 
 ## Codex test plan
 
@@ -474,9 +513,23 @@ The crosswalk names the source family for authority control, but it is not itsel
 
 ## Summary
 
-Governance becomes operational only when authority is a transition system rather than a mood. A layer may propose, read, transform, execute, approve, or deploy only when the matching grant exists and remains within the active ceiling. Everything else is a denial, escalation, or missing-authority record.
+An editor withdraws permission at noon. At 12:01 you see a row in
+the database. Should you undo it? The time you saw the row leaves
+two histories open. The worker could have written it at 11:59 under
+a valid grant. Or it could have relied on a copy that was already
+out of date at the write.
 
-This boundary is what keeps the efficient stack from becoming a permission leak. Routing can choose a worker, planning can request a handoff, memory can expose context, and GenesisCode-like systems can propose effects, but authority moves only through typed transitions that can be audited, revoked, tested, and later formalized. The boundary also gives later proof and schema work a useful target: not a vague proof that the system is safe, but local invariants about who may do what, under which lease, with which evidence, and with which failure record. Without those transitions, context boundaries, evaluator boundaries, and residual records, the stack fails in predictable ways.
+In the [four local schedules](#grant-to-effect-authority) the decisive
+record belongs to the transaction. When cancellation intervened,
+checking the current grant prevented a stale write. When time alone
+advanced, checking the deadline mattered. A serialized receipt and
+an ordinary record gave the same decisions. Keep the simpler record
+for this case.
+
+Preserve an authorized earlier effect. Investigate a late one. If a
+correction would overwrite a colleague’s subsequent edit, ask the owner
+to approve the new change against the current version. Cancellation
+alone gives no authority to erase the intervening work.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -513,4 +566,9 @@ Across 35 atoms, the terminal ledger records 26 `blocked_after_full_attempt`; 8 
 
 ## Handoff
 
-Once authority is explicit, the architecture needs a map of what breaks when authority is missing, vague, or exceeded. Failure Modes of Ungoverned Intelligence turns the boundary rules into a failure radar: authority creep, context pollution, evaluator capture, evidence inflation, and unbounded execution become detectable architectural problems rather than vague safety concerns. The sequence moves from the positive type system to the negative map that every later layer must answer.
+Give the on-call maintainer the two histories and hide the time of
+the write. Which alarm would fire, who would receive it and how could
+they decide what to do? [Failure Modes of Ungoverned Intelligence](failure-modes-of-ungoverned-intelligence.qmd#worked-trace-from-boundary-event-to-learning-path)
+asks how a successful job can leave the next shift with a stale queue.
+Carry forward the disputed observation and the name of the person
+who can check it.

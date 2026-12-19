@@ -1,0 +1,140 @@
+{
+  "arm": "baseline",
+  "panel": "atlas",
+  "revision": "73b6cbfc8817b43be3447e117c24390ece5d056d",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283374,
+      "sha256": "48904b734cea8787d4407e9c21b1a0c91ccb1a19520fb9aac5e2607118cdd008",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "c967911eef3e8b11bfe1866c9d2948c299735ad42e9c3b782d18023c2667e339"
+    },
+    {
+      "route": "agent/topics/atlas.json",
+      "focus": [],
+      "canonical_route": "agent/topics/atlas.json",
+      "bytes": 2312,
+      "sha256": "5c1720d83f85d80a894ec1f09d654e91835d7670943dcc20c1d4bda109c40433",
+      "displayed_bytes": 2312,
+      "displayed_sha256": "5c1720d83f85d80a894ec1f09d654e91835d7670943dcc20c1d4bda109c40433"
+    },
+    {
+      "route": "agent/compact/evidence/evidence_passage/atlas-corrected-decision.json",
+      "focus": [],
+      "canonical_route": "agent/compact/evidence/evidence_passage/atlas-corrected-decision.json",
+      "bytes": 5326,
+      "sha256": "8c7e9e0705a1cf96441e0134711b45fdd4214cb596727478045bb78c9206b428",
+      "displayed_bytes": 5326,
+      "displayed_sha256": "8c7e9e0705a1cf96441e0134711b45fdd4214cb596727478045bb78c9206b428"
+    },
+    {
+      "route": "agent/compact/evidence/evidence_passage/atlas-headroom-methods.json",
+      "focus": [],
+      "canonical_route": "agent/compact/evidence/evidence_passage/atlas-headroom-methods.json",
+      "bytes": 5380,
+      "sha256": "6c48bc86a65002234384f0eb0fa3d7008e2d2fde2f239249b44683af845d1a5f",
+      "displayed_bytes": 5380,
+      "displayed_sha256": "6c48bc86a65002234384f0eb0fa3d7008e2d2fde2f239249b44683af845d1a5f"
+    },
+    {
+      "route": "agent/passages/papers/answerability_atlas_synthesis/anchors/completing-the-comparator-pool.json",
+      "focus": [],
+      "canonical_route": "agent/passages/papers/answerability_atlas_synthesis/anchors/completing-the-comparator-pool.json",
+      "bytes": 4430,
+      "sha256": "422fbe208a73f247e32ae6a23c7dcc2af47cf26ed1048dff451a424f6887a706",
+      "displayed_bytes": 4430,
+      "displayed_sha256": "422fbe208a73f247e32ae6a23c7dcc2af47cf26ed1048dff451a424f6887a706"
+    },
+    {
+      "route": "papers/answerability_atlas_synthesis.html",
+      "focus": [
+        "transport"
+      ],
+      "canonical_route": "papers/answerability_atlas_synthesis.html",
+      "bytes": 124749,
+      "sha256": "b01394c3ccfadbee95ce98b34620b03d49189b2abc81c4539aa9563c7bdb9045",
+      "displayed_bytes": 2344,
+      "displayed_sha256": "5a9551c5b05414b6fab20adc66181221240f36f9323dca1db14e33519963b789"
+    },
+    {
+      "route": "agent/lookup.json",
+      "focus": [
+        "--batch",
+        "Transport and affordability controls",
+        "Atlas minus transport",
+        "claim matching"
+      ],
+      "canonical_route": "agent/lookup.json",
+      "bytes": 43973,
+      "sha256": "21b2eb915b980176477155a9c23f615425e7368c6229517e72178c9db856d160",
+      "displayed_bytes": 2463,
+      "displayed_sha256": "f1ea318e47de6c9aa0e19ba73ea92bbd92036fa89de19d4fbec599b0f586c0fb"
+    },
+    {
+      "route": "papers/answerability_atlas_synthesis.html",
+      "focus": [],
+      "canonical_route": "papers/answerability_atlas_synthesis.html",
+      "bytes": 124749,
+      "sha256": "b01394c3ccfadbee95ce98b34620b03d49189b2abc81c4539aa9563c7bdb9045",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "0a6b2ab48543ac4bb0c299ddd8a11877ee0bf74079c4199a923ed07d94bc8d33"
+    },
+    {
+      "route": "agent-index.json",
+      "focus": [],
+      "canonical_route": "agent-index.json",
+      "bytes": 1904,
+      "sha256": "319f502bc53c0abbf4d1bf8ba70a1a0670aba7bf214b2b0fdaa4c7f4069e119c",
+      "displayed_bytes": 1904,
+      "displayed_sha256": "319f502bc53c0abbf4d1bf8ba70a1a0670aba7bf214b2b0fdaa4c7f4069e119c"
+    },
+    {
+      "route": "agent/sections.json",
+      "focus": [
+        "--batch",
+        "Transport and affordability controls",
+        "answerability_atlas_synthesis"
+      ],
+      "canonical_route": "agent/sections.json",
+      "bytes": 695701,
+      "sha256": "a0f39fade2f14e14ed8bd85a60be7b0c79db4705b4473b9244d01b4e6e2dee9c",
+      "error": "KeyError"
+    },
+    {
+      "route": "papers/source/answerability_atlas_synthesis.md",
+      "focus": [
+        "transport"
+      ],
+      "canonical_route": "papers/source/answerability_atlas_synthesis.md",
+      "bytes": 55386,
+      "sha256": "ac2abad5a5f426665281f91905c9e1255809305b92be38e66703b326449d9bdd",
+      "displayed_bytes": 2496,
+      "displayed_sha256": "79dd6aae4af3a31ee38575570baafc78d52b8478ad053e2518c66dac1084390a"
+    },
+    {
+      "route": "papers/source/answerability_atlas_synthesis.md",
+      "focus": [
+        "matching"
+      ],
+      "canonical_route": "papers/source/answerability_atlas_synthesis.md",
+      "bytes": 55386,
+      "sha256": "ac2abad5a5f426665281f91905c9e1255809305b92be38e66703b326449d9bdd",
+      "displayed_bytes": 2891,
+      "displayed_sha256": "26f81eb83315b8a202b4885191070a4e927c7e81ba8b020aa34a3543a2c0832f"
+    },
+    {
+      "route": "papers/source/answerability_atlas_synthesis.md",
+      "focus": [
+        "64 units"
+      ],
+      "canonical_route": "papers/source/answerability_atlas_synthesis.md",
+      "bytes": 55386,
+      "sha256": "ac2abad5a5f426665281f91905c9e1255809305b92be38e66703b326449d9bdd",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "fdc110bc3bf4a1f93a25b58ba1f0f83d4ccda3fa68a2750c84b8f61ec2274b1c"
+    }
+  ]
+}

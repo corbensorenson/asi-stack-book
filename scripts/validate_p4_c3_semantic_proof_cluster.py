@@ -4,10 +4,10 @@ from __future__ import annotations
 import copy
 import json
 import re
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
+
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "proofs/semantic_cluster_audits/authority_effect_rollback_and_corrigibility.json"
@@ -107,28 +107,21 @@ def errors(data: dict[str, Any]) -> list[str]:
     return out
 
 
-def run(command: list[str]) -> str | None:
-    result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if result.returncode:
-        return f"{' '.join(command)} failed: {(result.stdout + result.stderr).strip()}"
-    return None
-
-
 def main() -> None:
     data = {"audit": load(AUDIT), "status": load(STATUS), "manifest": load(MANIFEST)}
     failures = errors(data)
     checks = [
-        [sys.executable, "scripts/validate_authority_effect_refinement.py"],
-        [sys.executable, "scripts/validate_capability_replacement.py"],
-        [sys.executable, "scripts/validate_capability_replacement_trace_probe.py"],
-        [sys.executable, "scripts/validate_intent_governed_replacement_bridge.py"],
-        [sys.executable, "scripts/validate_intent_execution_vertical_refinement.py"],
-        [sys.executable, "scripts/validate_intent_execution_handoff_probe.py"],
+        ("python3 scripts/validate_authority_effect_refinement.py", 855),
+        ("python3 scripts/validate_capability_replacement.py", 135),
+        ("python3 scripts/validate_capability_replacement_trace_probe.py", 495),
+        ("python3 scripts/validate_intent_governed_replacement_bridge.py", 135),
+        ("python3 scripts/validate_intent_execution_vertical_refinement.py", 495),
+        ("python3 scripts/validate_intent_execution_handoff_probe.py", 135),
     ]
-    for command in checks:
-        failure = run(command)
-        if failure:
-            failures.append(failure)
+    for command, timeout in checks:
+        result = replay_validator(ROOT, command, timeout=timeout, record_rejection=True)
+        if result.returncode:
+            failures.append(f"{command} failed: {(result.stdout + result.stderr).strip()}")
     mutations = [
         ("delete module", lambda value: value["audit"]["module_dispositions"].pop()),
         ("downgrade corrigibility", lambda value: value["audit"]["module_dispositions"][3].__setitem__("disposition", "reclassify")),
@@ -141,12 +134,12 @@ def main() -> None:
         ("invent support", lambda value: value["audit"].__setitem__("support_state_effect", "promotion")),
         ("reopen status", lambda value: next(row for row in value["status"]["semantic_proof_cluster_inventory"]["clusters"] if row["id"] == "authority_effect_rollback_and_corrigibility").__setitem__("state", "strengthen")),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P4-C3 semantic proof cluster failed:\n - " + "\n - ".join(failures))
     print(

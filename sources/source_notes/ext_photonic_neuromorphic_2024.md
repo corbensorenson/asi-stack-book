@@ -51,3 +51,7 @@ deployment result or general superiority finding.
 
 - When do conversion, memory, precision, packaging, thermal, training, and
   control costs erase or preserve the component gain?
+
+## December 12, 2026 passage review
+
+The [publisher abstract](https://www.nature.com/articles/s44287-024-00050-9) describes the placement of conversions and the difficulty of implementing nonlinear operations and amplification. This reading stops at the abstract. Measure the complete path before inferring service-level accuracy or energy savings.

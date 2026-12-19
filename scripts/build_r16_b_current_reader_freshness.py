@@ -10,9 +10,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
+
+from repository_custody import historical_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,19 +34,13 @@ SURFACES = {
 }
 
 
-def git_bytes(path: str) -> bytes:
-    result = subprocess.run(
-        ["git", "show", f"{SOURCE_COMMIT}:{path}"],
-        cwd=ROOT,
-        capture_output=True,
-    )
-    if result.returncode:
-        raise ValueError(result.stderr.decode(errors="replace").strip() or f"missing {path}")
-    return result.stdout
-
-
-def load_at_commit(path: str) -> Any:
-    return json.loads(git_bytes(path).decode("utf-8"))
+def frozen_sources() -> dict[str, bytes]:
+    """One run owns one verified snapshot. No cache crosses an invocation."""
+    files = historical_files(SOURCE_COMMIT, ["book_structure.json"], root=ROOT)
+    book = json.loads(files["book_structure.json"])
+    paths = [row["file"] for part in book["parts"] for row in part["chapters"]]
+    files.update(historical_files(SOURCE_COMMIT, [*paths, *SURFACES.values(), HISTORICAL_PATH], root=ROOT))
+    return files
 
 
 def digest(data: bytes) -> str:
@@ -69,20 +64,22 @@ def projection(source: str) -> str:
     return text.strip() + "\n"
 
 
-def build() -> dict[str, Any]:
-    book_bytes = git_bytes("book_structure.json")
+def build(files: dict[str, bytes] | None = None) -> dict[str, Any]:
+    if files is None:
+        files = frozen_sources()
+    book_bytes = files["book_structure.json"]
     book = json.loads(book_bytes)
     rows = [(part, chapter) for part in book["parts"] for chapter in part["chapters"]]
     ids = [chapter["id"] for _, chapter in rows]
     if len(ids) != 84 or len(ids) != len(set(ids)):
         raise ValueError("source commit does not contain 84 unique chapters")
 
-    role_map = load_at_commit("evidence_quality/current_chapter_role_map.json")
+    role_map = json.loads(files[SURFACES["chapter_role_classification"]])
     role_ids = [chapter_id for members in role_map["roles"].values() for chapter_id in members]
     if len(role_ids) != 84 or set(role_ids) != set(ids):
         raise ValueError("chapter-role map does not cover the exact 84-chapter manifest")
 
-    narrative = load_at_commit("products/narrative_unit_crosswalk.json")
+    narrative = json.loads(files[SURFACES["narrative_route"]])
     routed_ids = [chapter_id for unit in narrative["units"] for chapter_id in unit["chapter_ids"]]
     if len(routed_ids) != 84 or set(routed_ids) != set(ids):
         raise ValueError("22-unit narrative route does not cover the exact manifest")
@@ -90,7 +87,7 @@ def build() -> dict[str, Any]:
     chapter_records = []
     bundle_hasher = hashlib.sha256()
     for index, (part, chapter) in enumerate(rows):
-        source_bytes = git_bytes(chapter["file"])
+        source_bytes = files[chapter["file"]]
         source = source_bytes.decode("utf-8")
         derived = projection(source)
         for heading in ("## Human Reading Path", "## Summary", "## Handoff"):
@@ -122,10 +119,10 @@ def build() -> dict[str, Any]:
 
     surface_records = {}
     for name, path in SURFACES.items():
-        data = git_bytes(path)
+        data = files[path]
         surface_records[name] = {"path": path, "sha256": digest(data)}
 
-    historical_bytes = git_bytes(HISTORICAL_PATH)
+    historical_bytes = files[HISTORICAL_PATH]
     return {
         "schema_version": "asi_stack.r16_b_current_reader_freshness.v1",
         "packet_id": "P6.5-R16-B-current-84-chapter-reader-freshness-2026-07-26",

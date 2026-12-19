@@ -7,12 +7,14 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
 
 import jsonschema
 
+
+from lean_module_check import compile_receipt
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/ClaimLedgerRefinement.lean"
@@ -265,7 +267,7 @@ def mutations() -> list[tuple[str, list[dict[str, Any]]]]:
 
 
 def run_suite(name: str, validator: Path, valid: int, invalid: int, issues: list[str]) -> dict[str, Any]:
-    completed = subprocess.run(["python3", str(validator)], cwd=ROOT, text=True, capture_output=True)
+    completed = replay_validator(ROOT, "python3 " + validator.relative_to(ROOT).as_posix(), timeout=135, record_rejection=True)
     if completed.returncode: issues.append(f"{name} failed: {completed.stdout}{completed.stderr}")
     return {"suite_id": name, "valid_count": valid, "expected_invalid_count": invalid, "suite_passed": completed.returncode == 0, "validator_sha256": sha256(validator)}
 
@@ -277,12 +279,7 @@ def validate_lean_surface(issues: list[str]) -> None:
         issues.append(f"Lean theorem surface mismatch: expected {len(LEAN_THEOREMS)}, observed {len(observed)}")
     if re.search(r"\b(sorry|admit|axiom)\b", source):
         issues.append("Lean source contains a forbidden placeholder or axiom")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/ClaimLedgerRefinement.lean"],
-        cwd=ROOT / "lean", text=True, capture_output=True,
-    )
-    if completed.returncode:
-        issues.append(f"Lean compilation failed: {completed.stdout}{completed.stderr}")
+    compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix())
 
 
 def build() -> tuple[dict[str, Any], list[str]]:
@@ -343,13 +340,11 @@ def build() -> tuple[dict[str, Any], list[str]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true"); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true", help="verify the frozen result in place"); args = parser.parse_args()
     result, issues = build()
     if issues: raise SystemExit("Claim Ledger refinement failed:\n - " + "\n - ".join(issues))
-    if args.write:
-        RESULT.parent.mkdir(parents=True, exist_ok=True); RESULT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    elif not RESULT.exists() or load(RESULT) != result:
-        raise SystemExit("Claim Ledger refinement result stale; run --write")
+    if not RESULT.is_file() or load(RESULT) != result:
+        raise SystemExit("Claim Ledger refinement result stale. Preserve the historical result")
     print(f"Claim Ledger refinement passed: {len(LEAN_THEOREMS)} Lean declarations, 5/7 revision fixtures, 1/11 historical lifecycle, {result['route_case_count']} routes, 5 stages, {result['mutation_rejection_count']} mutations rejected, support effect none.")
 
 

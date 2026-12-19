@@ -22,6 +22,74 @@ project:
     - chapters/planforge-dags-and-intelligence-arbitrage.html
     - chapters/semantic-representation-and-tree-structured-models.html
     - docs/three_defended_contributions.md
+    - docs/contribution_novelty_ledger.md
+    - assets/examples/private-research-note.txt
+    - experiments/decision_lab/check.py
+    - experiments/decision_lab/four_failures.py
+    - experiments/decision_lab/investigations.py
+    - experiments/review_study/review-study.zip
+    - experiments/compression/compression.zip
+    - experiments/inference_lab/README.md
+    - experiments/inference_lab/audit.py
+    - experiments/inference_lab/board.py
+    - experiments/inference_lab/board_protocol.json
+    - experiments/inference_lab/board_run.json
+    - experiments/inference_lab/check_tokens.py
+    - experiments/inference_lab/compare.py
+    - experiments/inference_lab/cpu_protocol.json
+    - experiments/inference_lab/cpu_run.json
+    - experiments/inference_lab/itinerary.py
+    - experiments/inference_lab/repeat.json
+    - experiments/inference_lab/repeat.py
+    - experiments/inference_lab/serve.py
+    - experiments/inference_lab/test_lab.py
+    - experiments/inference_research/precision/README.md
+    - experiments/inference_research/precision/audit.py
+    - experiments/inference_research/precision/data.py
+    - experiments/inference_research/precision/dev.json
+    - experiments/inference_research/precision/development.md
+    - experiments/inference_research/precision/development.sha256
+    - experiments/inference_research/precision/evidence/cases.bin.gz
+    - experiments/inference_research/precision/evidence/results.json
+    - experiments/inference_research/precision/fit.py
+    - experiments/inference_research/precision/independent.py
+    - experiments/inference_research/precision/outcome.sha256
+    - experiments/inference_research/precision/profile.txt
+    - experiments/inference_research/precision/profile_dev.py
+    - experiments/inference_research/precision/protocol.md
+    - experiments/inference_research/precision/rank.py
+    - experiments/inference_research/precision/registration.sha256
+    - experiments/inference_research/precision/study.py
+    - experiments/inference_research/residency/README.md
+    - experiments/inference_research/residency/audit.py
+    - experiments/inference_research/residency/dev.json
+    - experiments/inference_research/residency/develop.py
+    - experiments/inference_research/residency/development.md
+    - experiments/inference_research/residency/development.sha256
+    - experiments/inference_research/residency/evidence/requests.csv.gz
+    - experiments/inference_research/residency/evidence/results.json
+    - experiments/inference_research/residency/independent.py
+    - experiments/inference_research/residency/inputs.py
+    - experiments/inference_research/residency/model.py
+    - experiments/inference_research/residency/outcome.sha256
+    - experiments/inference_research/residency/protocol.md
+    - experiments/inference_research/residency/registration.sha256
+    - experiments/inference_research/residency/study.py
+    - experiments/training_journeys/README.md
+    - experiments/training_journeys/journeys.py
+    - experiments/training_journeys/positions.json
+    - experiments/training_journeys/positions.py
+    - experiments/training_journeys/protocol.json
+    - experiments/training_journeys/results.json
+    - experiments/training_journeys/steps.py
+    - experiments/training_journeys/test_lab.py
+    - experiments/training_journeys/train.py
+    - experiments/training_journeys/verify.py
+    - experiments/neural_architecture_diagnostics/README.md
+    - experiments/neural_architecture_diagnostics/verify.py
+    - experiments/neural_architecture_diagnostics/teaching_inputs.json
+    - experiments/neural_architecture_diagnostics/digits/scale_probe.py
+    - experiments/neural_architecture_diagnostics/digits/scale_probe_results.json
     - docs/defended_contribution_prior_art_positioning.md
     - assets/examples/memory-writer-routes.csv
     - assets/examples/model-research-routes.json
@@ -124,6 +192,28 @@ project:
     - chapters/prototype-roadmap.qmd
     - chapters/living-book-methodology.qmd
     - chapters/open-research-agenda-and-bibliography-plan.qmd
+    - training/guide.qmd
+    - training/how-neural-networks-learn.qmd
+    - training/pretraining-foundation-models.qmd
+    - training/training-recipes-and-optimization.qmd
+    - training/instruction-tuning-and-adapters.qmd
+    - training/preference-learning-and-alignment.qmd
+    - training/reinforcement-learning-and-reasoning.qmd
+    - training/alternative-learning-rules.qmd
+    - training/experimental-training-science.qmd
+    - inference/guide.qmd
+    - inference/from-prompt-to-prediction.qmd
+    - inference/choosing-an-output.qmd
+    - inference/inference-cost.qmd
+    - inference/attention-and-state.qmd
+    - inference/precision-and-quantization.qmd
+    - inference/kernels-and-hardware.qmd
+    - inference/speculative-generation.qmd
+    - inference/memory-and-reuse.qmd
+    - inference/serving-a-queue.qmd
+    - inference/distributed-inference.qmd
+    - inference/adaptive-inference.qmd
+    - inference/experimental-inference.qmd
     - appendices/A_source_matrix.qmd
     - appendices/B_glossary.qmd
     - appendices/C_claim_evidence_matrix.qmd
@@ -248,6 +338,32 @@ book:
         - chapters/prototype-roadmap.qmd
         - chapters/living-book-methodology.qmd
         - chapters/open-research-agenda-and-bibliography-plan.qmd
+    - part: "Learning and Training"
+      chapters:
+        - training/guide.qmd
+        - training/how-neural-networks-learn.qmd
+        - training/pretraining-foundation-models.qmd
+        - training/training-recipes-and-optimization.qmd
+        - training/instruction-tuning-and-adapters.qmd
+        - training/preference-learning-and-alignment.qmd
+        - training/reinforcement-learning-and-reasoning.qmd
+        - training/alternative-learning-rules.qmd
+        - training/experimental-training-science.qmd
+    - part: "Inference and Optimization"
+      chapters:
+        - inference/guide.qmd
+        - inference/from-prompt-to-prediction.qmd
+        - inference/choosing-an-output.qmd
+        - inference/inference-cost.qmd
+        - inference/attention-and-state.qmd
+        - inference/precision-and-quantization.qmd
+        - inference/kernels-and-hardware.qmd
+        - inference/speculative-generation.qmd
+        - inference/memory-and-reuse.qmd
+        - inference/serving-a-queue.qmd
+        - inference/distributed-inference.qmd
+        - inference/adaptive-inference.qmd
+        - inference/experimental-inference.qmd
   appendices:
     - appendices/A_source_matrix.qmd
     - appendices/B_glossary.qmd

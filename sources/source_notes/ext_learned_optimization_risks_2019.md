@@ -53,3 +53,7 @@ This source belongs in the failure-mode, recursive self-improvement, and policy-
 - Which ASI Stack records should carry a "possible internal optimizer" residual?
 - What fixture can distinguish external policy compliance from hidden learned-objective risk without overclaiming?
 - Which evaluator-independence or self-improvement gate should block changes when learned-objective evidence is missing?
+
+## December 12, 2026 passage review
+
+Use [v3, the two research questions](https://arxiv.org/pdf/1906.01820v3#page=4) to distinguish the presence of optimization from the objective it might pursue. A [description of behavior in terms of reward](https://arxiv.org/pdf/1906.01820v3#page=6) gives one possible explanation of observed actions. The [proxy example](https://arxiv.org/pdf/1906.01820v3#page=8) suggests a test where an incidental cue changes. The library and scheduling cases are local illustrations. Neither gives an incidence estimate.

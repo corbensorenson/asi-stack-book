@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import ast
 import json
 import re
 import sys
@@ -84,6 +85,40 @@ def load_harness_scripts() -> set[str]:
     return scripts
 
 
+def calls_graph_validator(registry: dict[str, Any], source: str) -> bool:
+    """Recognize the graph check inside the registered product command.
+
+    Declaring a module as an input or importing its helpers is insufficient.
+    Require a direct main call and test failure propagation separately.
+    """
+    if not any(
+        unit.get("script") == "validate_product_projections.py"
+        and "scripts/validate_book_knowledge_graph.py" in unit.get("input_artifacts", [])
+        for unit in registry.get("units", []) if isinstance(unit, dict)
+    ):
+        return False
+    tree = ast.parse(source)
+    aliases = {
+        item.asname or item.name
+        for statement in tree.body if isinstance(statement, ast.Import)
+        for item in statement.names if item.name == "validate_book_knowledge_graph"
+    }
+    for fn in tree.body:
+        if not isinstance(fn, ast.FunctionDef) or fn.name != "main":
+            continue
+        for statement in fn.body:
+            if isinstance(statement, (ast.Return, ast.Raise)):
+                break
+            if not isinstance(statement, ast.Expr) or not isinstance(statement.value, ast.Call):
+                continue
+            call = statement.value
+            if (isinstance(call.func, ast.Attribute) and call.func.attr == "main"
+                    and isinstance(call.func.value, ast.Name) and call.func.value.id in aliases
+                    and not call.args and not call.keywords):
+                return True
+    return False
+
+
 def main() -> None:
     workflow_text = "\n".join(
         path.read_text(encoding="utf-8", errors="ignore")
@@ -97,6 +132,9 @@ def main() -> None:
         for unit in registry.get("units", [])
         if isinstance(unit, dict) and isinstance(unit.get("script"), str)
     }
+    owner = SCRIPTS_DIR / "validate_product_projections.py"
+    if owner.is_file() and calls_graph_validator(registry, owner.read_text(encoding="utf-8")):
+        registry_scripts.add("validate_book_knowledge_graph.py")
     base_script = Path(registry.get("base_gate", {}).get("script", "")).name
     if base_script:
         registry_scripts.add(base_script)

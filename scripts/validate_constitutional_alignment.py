@@ -6,10 +6,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 from typing import Any
 
+from lean_module_check import check_module
 from validate_protocol_examples import validate_value
 
 
@@ -187,16 +187,9 @@ def compile_and_check_lean_surface() -> list[str]:
         errors.append(f"Lean lifecycle theorem surface is missing: {missing}.")
     if len(theorem_names) != 73:
         errors.append(f"Lean theorem surface drifted: expected 73, found {len(theorem_names)}.")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/Alignment.lean"],
-        cwd=LEAN_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if completed.returncode != 0:
-        detail = (completed.stdout + completed.stderr).strip()
-        errors.append(f"Lean lifecycle model did not compile: {detail}")
+    lean_error = check_module(ROOT, "AsiStackProofs/Alignment.lean")
+    if lean_error:
+        errors.append(f"Lean lifecycle model did not compile: {lean_error}")
     return errors
 
 

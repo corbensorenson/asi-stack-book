@@ -310,15 +310,43 @@ def validate_corben_connector_closure(inventory_ids: set[str], errors: list[str]
             errors.append(f"connector source `{source_id}` has invalid variant_of `{variant_of}`")
 
 
+def note_ids(required: set[str]) -> set[str]:
+    """Check each note once, including required notes missing from disk."""
+    return required | {
+        path.stem for path in NOTES_DIR.glob("*.md")
+        if path.name not in {"README.md", "_template.md"}
+    }
+
+
+def populated_sections(text: str) -> set[str]:
+    """Accept qualified headings such as 'Evidence and Limits' with a body."""
+    result = set()
+    section = None
+    fence = None
+    for line in text.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}\s*", line):
+                fence = None
+            continue
+        if opening := re.match(r" {0,3}(`{3,}|~{3,})", line):
+            fence = opening[1]
+        elif re.match(r"^#{1,2}\s", line):
+            section = next((s for s in REQUIRED_SECTIONS if re.match(s + r"\b", line)), None)
+        elif section and line.strip() and not re.match(r"^#{3,6}\s", line):
+            result.add(section)
+    return result
+
+
 def validate_note(source_id: str, errors: list[str]) -> None:
     path = NOTES_DIR / f"{source_id}.md"
     if not path.exists():
         errors.append(f"`{source_id}`: missing {path.relative_to(ROOT)}")
         return
     text = path.read_text(encoding="utf-8", errors="ignore")
+    populated = populated_sections(text)
     for section in REQUIRED_SECTIONS:
-        if section not in text:
-            errors.append(f"`{source_id}`: missing section {section}")
+        if section not in populated:
+            errors.append(f"`{source_id}`: missing or empty section {section}")
     actual_id = frontmatter_field(text, "Source ID")
     if actual_id != f"`{source_id}`":
         errors.append(f"`{source_id}`: Source ID field is {actual_id!r}")
@@ -346,7 +374,7 @@ def main() -> None:
     assigned = assigned_source_ids(structure)
     inventory_ids = inventory_source_ids()
     required_set = set(required)
-    notes_to_validate = required_set | assigned
+    notes_to_validate = note_ids(required_set | assigned)
 
     errors: list[str] = []
     raw_receipts = validate_corben_raw_source_receipts(errors)
@@ -358,11 +386,6 @@ def main() -> None:
 
     for source_id in sorted(notes_to_validate):
         validate_note(source_id, errors)
-
-    for path in sorted(NOTES_DIR.glob("*.md")):
-        if path.name in {"README.md", "_template.md"}:
-            continue
-        validate_note(path.stem, errors)
 
     for chapter in flatten_chapters(structure):
         if chapter.get("evidence_level") in SUPPORT_REQUIRING_NOTES:
@@ -378,14 +401,7 @@ def main() -> None:
             print(f" - {error}")
         sys.exit(1)
 
-    checked = len(
-        {
-            path.stem
-            for path in NOTES_DIR.glob("*.md")
-            if path.name not in {"README.md", "_template.md"}
-        }
-        | notes_to_validate
-    )
+    checked = len(notes_to_validate)
     print(f"Source-note validation passed: {len(required)} required backbone notes, {len(assigned)} assigned source notes, {checked} total notes checked.")
 
 

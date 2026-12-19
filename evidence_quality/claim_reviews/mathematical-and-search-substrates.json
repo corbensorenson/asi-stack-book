@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/mathematical-and-search-substrates.qmd",
     "structured_atoms_reviewed": 74,
-    "prose_candidates_adjudicated": 58,
+    "prose_candidates_adjudicated": 51,
     "unowned_material_claims": 0,
-    "review_note": "Re-reviewed the complete chapter through the 2026-08-01 reachable substrate-adoption classifier expansion. Every newly scanned sentence is covered by an exact section digest and bounded existing claim ownership, or classified as status text or a non-independent line-wrap fragment. Source-reported results remain source reports. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced."
+    "review_note": "Re-reviewed the complete chapter through the 2026-08-01 reachable substrate-adoption classifier expansion. Every newly scanned sentence is covered by an exact section digest and bounded existing claim ownership, or classified as status text or a non-independent line-wrap fragment. Source-reported results remain source reports. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. December 11, 2026. The coil illustration keeps a structural demonstration separate from the proposed search test. The change leaves support and evidence ownership intact. Reviewed the closing example and next decision on 2026-12-12. The cyclic representation receives a separate decision for each proposed use. Reviewed the interface questions on 2026-12-12. Grouped existing interface fields by the questions they help answer. These prompts make no new factual claims. Reviewed the comparison and evidence limits on 2026-12-13. Negative cases and adoption records remain distinct from a measured comparison on the same workload."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -144,21 +144,6 @@
       "state": "duplicate_of_atom",
       "rationale": "Explains lease routing and retirement effects.",
       "target_atom_id": "mathematical-and-search-substrates.mechanism.015"
-    },
-    "mathematical-and-search-substrates.prose.f86554e68489": {
-      "state": "duplicate_of_atom",
-      "rationale": "Explains prospective adoption requirements.",
-      "target_atom_id": "mathematical-and-search-substrates.core"
-    },
-    "mathematical-and-search-substrates.prose.10fb519e8990": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates finite optionality and falsification.",
-      "target_atom_id": "mathematical-and-search-substrates.invariant.017"
-    },
-    "mathematical-and-search-substrates.prose.df34d3c0df5c": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates matched comparison and visible failure.",
-      "target_atom_id": "mathematical-and-search-substrates.invariant.007"
     },
     "mathematical-and-search-substrates.prose.7e348767bcaf": {
       "state": "duplicate_of_atom",
@@ -316,14 +301,6 @@
       "rationale": "Fragment of heterogeneous transfer requirement.",
       "target_atom_id": "mathematical-and-search-substrates.mechanism.017"
     },
-    "mathematical-and-search-substrates.prose.afdc1db5f4fd": {
-      "state": "historical_or_source_report",
-      "rationale": "States planned-test rather than result status."
-    },
-    "mathematical-and-search-substrates.prose.7fe47784bace": {
-      "state": "editorial_or_question",
-      "rationale": "Is a future documentation maintenance instruction."
-    },
     "mathematical-and-search-substrates.prose.e206bd0c40f0": {
       "state": "historical_or_source_report",
       "rationale": "Reports the narrowed finite-record rejection meaning of the operational hook."
@@ -343,26 +320,6 @@
     "mathematical-and-search-substrates.prose.fb5b3d8ac9cf": {
       "state": "historical_or_source_report",
       "rationale": "States the structural JEPA source boundary."
-    },
-    "mathematical-and-search-substrates.prose.acb56fc17d23": {
-      "state": "duplicate_of_atom",
-      "rationale": "Summarizes adoption record obligations.",
-      "target_atom_id": "mathematical-and-search-substrates.core"
-    },
-    "mathematical-and-search-substrates.prose.24ef5dfc1c01": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates finite and falsifiable optionality.",
-      "target_atom_id": "mathematical-and-search-substrates.invariant.017"
-    },
-    "mathematical-and-search-substrates.prose.b8bc0ba02a34": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates preregistered falsification.",
-      "target_atom_id": "mathematical-and-search-substrates.mechanism.004"
-    },
-    "mathematical-and-search-substrates.prose.e6b592570197": {
-      "state": "duplicate_of_atom",
-      "rationale": "Summarizes candidate lease contents and fallback.",
-      "target_atom_id": "mathematical-and-search-substrates.core"
     },
     "mathematical-and-search-substrates.prose.4795676afb58": {
       "state": "nonmaterial_explanation",
@@ -405,11 +362,140 @@
     "mathematical-and-search-substrates.prose.5e40260668f8": {
       "state": "nonmaterial_explanation",
       "rationale": "P7.1c semantic review identifies this scanner hit as a line-wrapped clause rather than a complete independent proposition. The exact digest-bound scene and its evidence boundary remain in `evidence_quality/reader_prose_quality_packets/mathematical-and-search-substrates.json`."
+    },
+    "mathematical-and-search-substrates.prose.eb14f6a70a08": {
+      "state": "editorial_or_question",
+      "rationale": "Directs the reader to the comparator and control design. It states no measured advantage."
+    },
+    "mathematical-and-search-substrates.prose.83e46c3d269c": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Clarifies the evidence limit on existing negative cases. The named workload comparison remains an exercise."
     }
   },
   "non_claims": [
     "Completing this sweep does not establish substrate usefulness, model quality, efficiency, safety, deployment, transfer, or SOTA.",
     "The schema, trace, and nineteen retained theorem declarations remain finite authored-record evidence only.",
     "No chapter-core support, release, AGI, or ASI state changes through this review."
+  ],
+  "prose_review_lineage": [
+    {
+      "retired_candidate_id": "mathematical-and-search-substrates.prose.10fb519e8990",
+      "retired_source": "chapters/mathematical-and-search-substrates.qmd:71",
+      "retired_sentence": "The stack can explore unusual mathematics without letting novelty become permission, but each elegant substrate still has to answer what work it improves, what risk it adds, and what result would stop adoption.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates finite optionality and falsification.",
+        "target_atom_id": "mathematical-and-search-substrates.invariant.017"
+      },
+      "retirement_reason": "The coil illustration keeps a structural demonstration separate from the proposed search test. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "mathematical-and-search-substrates.prose.df34d3c0df5c",
+      "retired_source": "chapters/mathematical-and-search-substrates.qmd:71",
+      "retired_sentence": "Promotion comes through comparison, not aesthetic force, and comparison must leave failure visible enough for the next candidate to learn from it.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates matched comparison and visible failure.",
+        "target_atom_id": "mathematical-and-search-substrates.invariant.007"
+      },
+      "retirement_reason": "The coil illustration keeps a structural demonstration separate from the proposed search test. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "mathematical-and-search-substrates.prose.f86554e68489",
+      "retired_source": "chapters/mathematical-and-search-substrates.qmd:69",
+      "retired_sentence": "It needs a task boundary, baseline, negative control, evidence packet, failure mode, and reason why it improves the governed system rather than merely adding a beautiful internal story.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Explains prospective adoption requirements.",
+        "target_atom_id": "mathematical-and-search-substrates.core"
+      },
+      "retirement_reason": "The coil illustration keeps a structural demonstration separate from the proposed search test. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "mathematical-and-search-substrates.prose.24ef5dfc1c01",
+      "retired_sentence": "A substrate should become easier to reject as it becomes more interesting.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates finite and falsifiable optionality.",
+        "target_atom_id": "mathematical-and-search-substrates.invariant.017"
+      },
+      "retirement_reason": "The cyclic representation receives a separate decision for each proposed use.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/mathematical-and-search-substrates.qmd:614",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "mathematical-and-search-substrates.prose.acb56fc17d23",
+      "retired_sentence": "They should carry baselines, proof boundaries, falsification conditions, evidence requirements, and readiness states.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Summarizes adoption record obligations.",
+        "target_atom_id": "mathematical-and-search-substrates.core"
+      },
+      "retirement_reason": "The cyclic representation receives a separate decision for each proposed use.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/mathematical-and-search-substrates.qmd:610",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "mathematical-and-search-substrates.prose.b8bc0ba02a34",
+      "retired_sentence": "If the record cannot say what would falsify adoption, the mechanism is not ready to influence architecture.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates preregistered falsification.",
+        "target_atom_id": "mathematical-and-search-substrates.mechanism.004"
+      },
+      "retirement_reason": "The cyclic representation receives a separate decision for each proposed use.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/mathematical-and-search-substrates.qmd:614",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "mathematical-and-search-substrates.prose.e6b592570197",
+      "retired_sentence": "A candidate substrate should name the workloads it might help, the baselines it must beat, the proof facts it can honestly carry, the empirical facts it still lacks, and the fallback path if it fails.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Summarizes candidate lease contents and fallback.",
+        "target_atom_id": "mathematical-and-search-substrates.core"
+      },
+      "retirement_reason": "The cyclic representation receives a separate decision for each proposed use.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/mathematical-and-search-substrates.qmd:614",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "mathematical-and-search-substrates.prose.7fe47784bace",
+      "retired_sentence": "When a substrate test is implemented, this chapter should link to the command, fixture, environment notes, workload, and result summary, and Appendix E should be regenerated or updated accordingly.",
+      "preserved_disposition": {
+        "state": "editorial_or_question",
+        "rationale": "Is a future documentation maintenance instruction."
+      },
+      "retirement_reason": "Negative cases and adoption records remain distinct from a measured comparison on the same workload.",
+      "recorded_on": "2026-12-13",
+      "retired_source": "chapters/mathematical-and-search-substrates.qmd:518",
+      "replacement_candidate_ids": [
+        "mathematical-and-search-substrates.prose.83e46c3d269c"
+      ]
+    },
+    {
+      "retired_candidate_id": "mathematical-and-search-substrates.prose.afdc1db5f4fd",
+      "retired_sentence": "The remaining rows require concrete workloads, baselines, negative controls, and run artifacts; they are not reported substrate results.",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "States planned-test rather than result status."
+      },
+      "retirement_reason": "Negative cases and adoption records remain distinct from a measured comparison on the same workload.",
+      "recorded_on": "2026-12-13",
+      "retired_source": "chapters/mathematical-and-search-substrates.qmd:518",
+      "replacement_candidate_ids": [
+        "mathematical-and-search-substrates.prose.83e46c3d269c"
+      ]
+    }
   ]
 }

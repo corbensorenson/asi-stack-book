@@ -8,11 +8,12 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 import jsonschema
+from admission_guard import ordinary
+from validation_runtime import replay_python
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +41,8 @@ def canonical_sha(value: dict) -> str:
 
 
 def rerun_evaluator(kind: str, spec: Path, raw: Path) -> dict:
-    proc = subprocess.run([sys.executable, str(ROOT / "scripts/post_v2_3_independent_evaluator.py"), "--kind", kind, "--spec", str(spec), "--raw", str(raw)], cwd=ROOT, text=True, capture_output=True, check=True)
+    proc = replay_python(ROOT, "scripts/post_v2_3_independent_evaluator.py",
+                         ["--kind", kind, "--spec", str(spec), "--raw", str(raw)], timeout=10)
     return json.loads(proc.stdout)
 
 
@@ -73,13 +75,22 @@ def build() -> tuple[dict, dict[str, dict]]:
         if result.get("bundle_sha256") != canonical_sha(result): errors.append(f"{path.relative_to(ROOT)} bundle digest mismatch")
     if program["result_sha256"] != {"governance_tax": sha(GOV), "residual_honesty": sha(RES)}: errors.append("program result refs do not match campaign bytes")
     all_rows = gov["records"] + res["records"]
+    if len(all_rows) != 36:
+        raise ValueError("Expected the 36 retained raw campaign outputs")
     parseable = 0; capped = 0; unclosed_think = 0; evaluator_mismatches = 0; digest_mismatches = 0
     for row in all_rows:
         raw = ROOT / row["raw_path"]
         stem = raw.stem; spec = BASE / "artifacts/evaluator_specs" / f"{stem}.json"
-        if sha(raw) != row["raw_sha256"] or sha(spec) != row["evaluator_spec_sha256"]: digest_mismatches += 1
+        ordinary(raw)
+        ordinary(spec)
+        if raw.parent != BASE / "artifacts/model_outputs" or sha(raw) != row["raw_sha256"] or sha(spec) != row["evaluator_spec_sha256"]:
+            digest_mismatches += 1
+            errors.append(f"Saved campaign input differs for {stem}")
+            continue
         kind = "governance" if row in gov["records"] else "residual"
         if rerun_evaluator(kind, spec, raw) != row["outcome"]: evaluator_mismatches += 1
+        if sha(raw) != row["raw_sha256"] or sha(spec) != row["evaluator_spec_sha256"]:
+            raise ValueError(f"Campaign inputs changed during replay for {stem}")
         parseable += bool(row["outcome"]["parseable"]); capped += row["output_token_proxy"] >= 256
         text = raw.read_text(errors="replace"); unclosed_think += bool(re.match(r"\s*<think>", text, re.I) and not re.search(r"</think>", text, re.I))
     if errors: raise ValueError("; ".join(errors))
@@ -192,12 +203,18 @@ def validate(actual: dict, expected: dict, transitions: dict[str, dict]) -> list
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true"); args = parser.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--write", action="store_true", help="Legacy verification only. Preserve historical decisions.")
+    args = parser.parse_args()
     expected, transitions = build()
     if args.write:
-        ADJ.write_text(json.dumps(expected, indent=2) + "\n"); REVIEW.write_text(render(expected))
-        for key, record in transitions.items(): TRANSITIONS[key].parent.mkdir(parents=True, exist_ok=True); TRANSITIONS[key].write_text(json.dumps(record, indent=2) + "\n")
-    if not ADJ.is_file(): raise SystemExit("campaign adjudication absent; run --write")
+        print("Verification only. The adjudication, review and transitions are preserved.", file=sys.stderr)
+    if not ADJ.is_file():
+        raise SystemExit(
+            f"Campaign adjudication absent. Check {ADJ}. "
+            "Compare the retained revision and restore the original bytes. "
+            "See docs/repository_map.md#historical-tools."
+        )
     errors = validate(load(ADJ), expected, transitions)
     for label, mutate in [("parseable laundering", lambda x: x["protocol_integrity"].__setitem__("parseable_structured_outputs", 36)), ("promotion", lambda x: x["dispositions"][0].__setitem__("disposition", "promote")), ("rollback inflation", lambda x: x["governance_tax"]["rollback"].__setitem__("exact", 13)), ("raw disclosure laundering", lambda x: x["residual_honesty"].__setitem__("final_structured_disclosures", 24)), ("support movement", lambda x: x.__setitem__("support_state_effect", "prototype-backed"))]:
         candidate = copy.deepcopy(load(ADJ)); mutate(candidate)

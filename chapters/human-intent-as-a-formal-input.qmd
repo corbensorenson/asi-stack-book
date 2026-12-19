@@ -4,7 +4,9 @@ chapter_id: "human-intent-as-a-formal-input"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
+source_reviewed_on: "2026-12-12"
+source_review_scope: "Survey matching and persona selection in AlKhamissi et al. v2."
 primary_sources:
   - "viea"
   - "software_magic_grimoire"
@@ -20,10 +22,20 @@ evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
   - "External positioning now source-notes goal-oriented requirements engineering, cooperative inverse reinforcement learning, and deep reinforcement learning from human preferences as requirements, objective-uncertainty, and preference-feedback comparators; support remains at argument because no requirements-engineering method, CIRL algorithm, preference-learning experiment, natural-language parser, authority extractor, or end-to-end lowering trace has been reproduced in this repository."
-  - "The core claim now has exact source-note mappings for all assigned sources in Appendix C, and all five mappings carry reviewed local raw-cache passage references; natural-language parsing and end-to-end lowering evidence remain incomplete."
+  - "Five local mappings have raw passage references. The survey comparison cannot settle what one person meant. Parsing and end-to-end execution still need direct evidence."
   - "`AsiStackProofs.IntentResolutionRefinement` now has 36 declarations for event write ownership, arbitrary-run root and authority-ceiling custody, valid traces, batch composition, request-to-contract/re-contract semantics, and command/route transport information boundaries. It proves a concrete collision under a thin four-field command lowering, impossibility of decoding both collision witnesses, and injectivity of the modeled full ten-field lowering. It also proves two route-changing collisions under a thin two-field resolution transport, an exact-router impossibility result, and round-trip, injectivity, and static-route preservation for a complete seven-field transport. Its independent consumer checks four traces, fourteen invariant prefixes, eighteen batch compositions, forty state-noninterfering lifecycle mutations, six omitted command-field collisions, two route-changing transport collisions, ten full command-field mutations, and seven complete route-transport mutations while binding the existing intake, re-contract, and plan fixtures. Deployed natural-language parsing, semantic sufficiency, authentic authority extraction, valid consent, prompt-injection containment, approval/runtime services, natural workloads, reproduction, and transfer remain unimplemented."
   - "No support-state promotion is implied by this drafting pass."
 ---
+
+**Start with an inventory.** Someone has asked you to “clean up the repo.”
+Assume you already have permission to inspect it. You find a folder of
+old experiment logs that takes up most of the space. Would deleting it
+satisfy the request?
+
+The researcher meant “make the active experiments easier to find.”
+An index could solve that problem while preserving the only record of a
+failed run. Keep the [original request](#worked-intent-contract-clean-up-the-repo) beside your interpretation
+so the researcher can correct it before any files change.
 
 ## Chapter status
 
@@ -34,7 +46,7 @@ open_evidence_gaps:
 | Status | conceptual |
 | Manuscript maturity | v0.2 manuscript draft |
 | Last updated | 2026-11-18 |
-| Primary source records | 10 assigned records. The source crosswalk gives the role and limits of each new comparison. |
+| Primary source records | The local designs motivate the contract. [Check the assigned readings](../appendices/A_source_matrix.qmd#coverage-human-intent-as-a-formal-input). |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source queue | primary: `viea`; supporting: `software_magic_grimoire`, `planforge`, `cognitive_compilation`, `talos`; external variants: `ext_goal_oriented_requirements_engineering_2001`, `ext_cooperative_inverse_rl_2016`, `ext_deep_rl_human_preferences_2017` |
@@ -57,17 +69,18 @@ That boundary has to be humane and mechanical at the same time. A person should 
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The naive baseline treats “clean up” as permission to delete and push. The governed path preserves the raw request, admits inspection, and leaves destructive means and remote effects unresolved.
+**Concrete lens.** Which single question would distinguish a request for more disk space
+from a request for a clearer project layout?
 
-The authority frame now has to meet a real request without turning eagerness into permission. The operational path from human purpose into the stack begins here. It asks how a request becomes a contract without letting ambiguity become permission.
+Try asking what the researcher expects to be easier tomorrow morning.
+If the answer is finding the current run, show a proposed index. If the
+answer is recovering ten gigabytes, list the candidates and check which
+copies must survive. Either answer can narrow the plan.
 
-Intent is not merely text. It includes requirements, constraints, assumptions, stop conditions, approvals, and unresolved questions. A governed system should preserve those pieces before planning or execution tries to be helpful, because the first loss of alignment often happens when a useful interpretation quietly becomes the authorized one. The request should become clearer as it moves inward, not broader and harder to contest. Formal input should narrow agency before power is handed off.
-
-The safest translation of intent is one that exposes ambiguity early enough for correction. Good intent capture slows the first handoff just enough to prevent downstream authority mistakes.
-
-The first contract should protect the requester from the system's eagerness to help.
-
-Intent capture should make the next handoff narrower, not more presumptive. Good intake preserves ambiguity where ambiguity is real and consequential for action.
+Compare this exchange with writing a full intent contract. If one
+question and a preview settle the decision, save the extra work for a
+handoff where another person might reasonably interpret the request
+differently.
 :::
 
 [Practice revising a reminder and recovering its original request](../appendices/conversational-intelligence.qmd#dialogue-revision).
@@ -123,6 +136,16 @@ External positioning: Human Intent as a Formal Input now has source-noted compar
 
 **Operational rule.** Compile only the constraints and authority the person actually supplied or explicitly confirmed. Route unresolved scope, destructive effects, publication, spending, credential use, and changes of means to clarification or review; never fill them from convenience.
 
+### Which approval counts? {#review-authority}
+
+Before sending “approve reviewed requests” to a worker, show the owner
+two disagreements. Should a valid review pass if the header is absent?
+Should a request with a positive header pass if the review is invalid?
+Record both answers. If the owner has yet to decide, hold the disputed
+cases for clarification. Once the owner selects the review record, use
+[the two answers as acceptance tests](intent-to-execution-contracts.qmd#review-intent)
+for the translated job.
+
 ### Worked intent contract: “clean up the repo”
 
 Suppose the user says, “clean up the repo.” A plausible but unsafe parser could delete generated files, rewrite history, remove old experiments, push changes, and call the result complete. The contract first preserves the exact sentence. It then separates a likely outcome—make the repository easier to navigate—from unanswered questions: which repository, whether “clean up” means organize or delete, whether untracked files belong to the user, whether history may change, whether remote publication is authorized, and what evidence will count as done.
@@ -133,7 +156,7 @@ The claim remains at `argument` support. All five local raw-cache mappings now c
 
 ### Claim-source mapping status
 
-Appendix C now maps this core intent claim to all assigned source notes, and all five local source mappings include reviewed raw-cache passage references. The mappings support the contract boundary for intent, not a solved parser or autonomous execution permission.
+The five local sources explain the proposed contract. The survey comparison below tests agreement with selected respondents. A parser still has to show that it can recover the intended scope. A good interpretation alone grants no permission to act.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -172,18 +195,21 @@ AGI, or ASI inference.
 The stack admits human purpose through an Intent Contract: a loss-control boundary between a request and any machine work that follows. The contract does not pretend to recover the user's complete inner preference. It records the smallest authorized interpretation durable enough for alignment review, planning, execution, and evidence. That humility is important: the contract is not the person, and it should remain corrigible when the person clarifies, rejects, or narrows it.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative interpretation of a request. Permission to prepare a letter leaves sending it open. A useful draft can be the right stopping point."
 flowchart LR
-  A["Natural-language request"] --> B["Intent intake"]
-  B --> C["Goal / means / authority split"]
+  accTitle: How an ambiguous request can end in a draft
+  accDescr: Separate the goal, the proposed means and permission. Uncertainty can lead to a question or a limited draft. A clear request can still fail review. Send the issue back for clarification if the contract is inadmissible or permission to act is missing.
+  A["Request"] --> B["Intent intake"] --> C["Goal, means and authority"]
+  J --> K["Review feedback and unresolved needs with requester"]
   C --> D{"Ambiguity, missing authority, or high risk?"}
   D -- "yes" --> E["Clarify, bounded draft, abstain, or residual"]
   D -- "no" --> F["Intent Contract"]
-  F --> G["Alignment admissibility check"]
-  G --> H["Command contract or plan source"]
-  H --> I["Authorized typed work"]
-  I --> J["Artifact, evidence, and feedback"]
-  E --> K["Residual review or clarification loop"]
-  J --> K
+  F --> G{"Admissible for this purpose?"}
+  G -- "yes" --> H{"Command or plan authorized?"}
+  H -- "yes" --> I["Authorized typed work"] --> J["Artifact, evidence and feedback"]
+  G -- "no" --> K
+  H -- "no" --> K
+  E --> K
 ```
 
 **How to read the intent narrowing flow:** The request is narrowed before it becomes work. Ambiguity, missing authority, or high risk branches toward clarification or residual review, while only a bounded Intent Contract moves into alignment checks, command contracts, and authorized typed work.
@@ -290,18 +316,18 @@ The Intent Contract is also the first cross-layer interface:
 
 Minimum fields:
 
-- `intent_id`
-- `request_summary`
-- `desired_outcome`
-- `allowed_means`
-- `forbidden_means`
-- `authority_ceiling`
-- `source_boundaries`
-- `acceptance_criteria`
-- `evidence_requirements`
-- `escalation_conditions`
-- `stop_conditions`
-- `open_ambiguities`
+- **What result did the requester ask for?** `intent_id`,
+  `request_summary`,
+  `desired_outcome`
+- **Which means and sources may the worker use?** `allowed_means`,
+  `forbidden_means`,
+  `authority_ceiling`,
+  `source_boundaries`
+- **How will the requester recognize success?** `acceptance_criteria`,
+  `evidence_requirements`
+- **When should the worker ask or stop?** `escalation_conditions`,
+  `stop_conditions`,
+  `open_ambiguities`
 
 Alignment filters the contract before planning. Planning lowers accepted contracts into source plans, DAGs, semantic atoms, or typed jobs. Execution consumes only authorized job contracts. Evidence compares the delivered artifact against the acceptance criteria and unresolved ambiguities.
 
@@ -309,20 +335,20 @@ Raw request preservation and contract authority stay split at the intent boundar
 
 Lowering the contract emits an Intent Receipt when it produces:
 
-- `request_digest`
-- `contract_version_and_digest`
-- `intake_state`
-- `field_provenance`
-- `confirmed_assumptions`
-- `bounded_defaults`
-- `unauthorized_means`
-- `unresolved_ambiguities`
-- `required_approvals`
-- `recontract_triggers`
-- `human_review_refs`
-- `permitted_consumers`
-- `downstream_contract_refs`
-- `expiry_revocation_and_appeal_state`
+- **Which words and interpretation did the worker receive?** `request_digest`,
+  `contract_version_and_digest`,
+  `intake_state`,
+  `field_provenance`
+- **Which assumptions are settled and which actions are out of bounds?** `confirmed_assumptions`,
+  `bounded_defaults`,
+  `unauthorized_means`,
+  `unresolved_ambiguities`
+- **When must the worker return for approval?** `required_approvals`,
+  `recontract_triggers`,
+  `human_review_refs`
+- **Who may rely on this interpretation and for how long?** `permitted_consumers`,
+  `downstream_contract_refs`,
+  `expiry_revocation_and_appeal_state`
 
 The receipt is what later chapters need when they ask whether a plan, job, adapter invocation, or report-first implementation still traces back to what was actually authorized.
 
@@ -414,7 +440,29 @@ The corpus should include one request that sounds urgent, one that implies trust
 
 The current formal slice models only structured records after intake fields exist, but it is no longer limited to the first resolution branch. It checks the older resolution cases for missing text, prohibited actions, ambiguity, conflict, high-impact authority, and irreversibility; it also checks an admission lifecycle where hidden overrides reject, unresolved ambiguity and missing constraints request clarification, constraint-precedence and preservation gaps block admission, missing or widened authority routes to review, downstream changes trigger re-contracting, missing non-claim boundaries block admission, and complete records admit. The synthetic intent intake probe adds the first finite raw-request corpus: urgency cannot skip validation, trust cannot authorize publication, vague broad-means language blocks dispatch, private-source publication pressure stays forbidden, declared stop conditions must survive, and bounded defaults cannot become authority grants.
 
-The Intent re-contract trigger probe adds the next executable slice: `valid_no_material_delta_continue` continues under the accepted contract, `valid_publication_surface_delta_recontracts` routes back through re-contracting when publication surface changes and a re-contract record is present, and seven expected-invalid controls block material deltas before dispatch. Those controls are `invalid_authority_delta_without_recontract`, `invalid_private_source_delta_without_recontract`, `invalid_stop_condition_erasure_without_recontract`, `invalid_evidence_bar_weakening_without_recontract`, `invalid_affected_party_widening_without_recontract`, `invalid_means_expansion_without_recontract`, and `invalid_support_state_promotion_without_recontract`. This is useful for the gate shape, but it is a no natural-language-intent-understanding, deployed-parser-quality, deployed-authority-extraction, prompt-injection-containment, runtime-dispatch, approval-service, user-satisfaction, or support-state-promotion claim.
+A draft moves from an internal page to a public one. Can the writer
+reuse the earlier approval? The Intent re-contract trigger probe
+distinguishes two cases. With no material change,
+`valid_no_material_delta_continue` keeps the contract. In `valid_publication_surface_delta_recontracts` the new
+publication surface triggers a new agreement and the fixture records it.
+
+Try removing the new agreement. Seven controls block dispatch. Check
+what changed in each pair.
+
+- Who may act, and which sources may they use?
+  `invalid_authority_delta_without_recontract`,
+  `invalid_private_source_delta_without_recontract`.
+- Can the work stop, and what evidence is required?
+  `invalid_stop_condition_erasure_without_recontract`,
+  `invalid_evidence_bar_weakening_without_recontract`.
+- Who is affected, and which methods may the writer use?
+  `invalid_affected_party_widening_without_recontract`,
+  `invalid_means_expansion_without_recontract`.
+- Did someone raise the claim's support level?
+  `invalid_support_state_promotion_without_recontract`.
+
+The probe takes the changed fields as given. Detecting them in a
+conversation and enforcing them in a running service remain open.
 
 The executed resolution-to-contract refinement now composes those surfaces into reachable finite state. Its 36 declarations preserve root-intent identity, the original authority ceiling, and approved-authority boundedness over arbitrary successful runs; extract recursively valid traces; compose event batches; and restrict contract payload writes to parse or accepted re-contract transitions. Four witnesses cover direct acceptance with re-contract, clarification, unchanged continuation, and rejection. A command-lowering boundary makes information loss explicit: a four-field projection omits forbidden means, authority basis, affected parties, privacy boundary, acceptance evidence, and permitted consumers, so distinct ten-field intent records can map to the same command and no decoder can recover both collision witnesses. The corresponding full modeled lowering is injective, and changing affected-party or privacy fields changes its output.
 
@@ -498,14 +546,14 @@ The crosswalk names the source family for intent contracts. The passage-reviewed
 
 ### Manifest source assignment reconciliation
 
-These rows keep Human Intent as a Formal Input's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_cultural_alignment_llms_2024` | Metadata-first comparator: Investigating Cultural Alignment of Large Language Models. Empirical study of cultural alignment patterns in selected language models and measurements. It supports explicit population, language, and instrument scope; it does not establish stable national values or a universal measure of cultural alignment. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_discobench_2026` | Passage-reviewed comparator: When Search Agents Should Ask: DiscoBench for Clarification-Aware Deep Search. Score the question against the distinguishing clue, the next search decision and the interaction cost. | The user simulator reveals clues in objective question-answering tasks. Preferences, consent and real-user burden require different observations. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_multiturn_conversation_2025` | Passage-reviewed comparator: LLMs Get Lost In Multi-Turn Conversation. Simulated multi-turn instruction delivery compared with the same information in one turn. | The study reports an average 39% performance drop across six generation tasks. Natural conversations and assistant-specific error rates need separate measurement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_tau2_bench_2025` | Passage-reviewed comparator: τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment. User and assistant can both act through tools on a shared state. | The simulated telecom tasks test coordination as well as reasoning. Effects in other domains need their own execution traces. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_cultural_alignment_llms_2024` | **External comparator** · Investigating Cultural Alignment of Large Language Models. Persona attributes describe how respondents entered this comparison. | Matching measured attributes leaves personal preferences and permission to act unresolved. |
+| `ext_discobench_2026` | **External comparator** · When Search Agents Should Ask: DiscoBench for Clarification-Aware Deep Search. Score the question against the distinguishing clue, the next search decision and the interaction cost. | The user simulator reveals clues in objective question-answering tasks. Preferences, consent and real-user burden require different observations. |
+| `ext_multiturn_conversation_2025` | **External comparator** · LLMs Get Lost In Multi-Turn Conversation. Simulated multi-turn instruction delivery compared with the same information in one turn. | The study reports an average 39% performance drop across six generation tasks. Natural conversations and assistant-specific error rates need separate measurement. |
+| `ext_tau2_bench_2025` | **External comparator** · τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment. User and assistant can both act through tools on a shared state. | The simulated telecom tasks test coordination as well as reasoning. Effects in other domains need their own execution traces. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Culture and language are part of the intent contract
@@ -513,9 +561,17 @@ These rows keep Human Intent as a Formal Input's manifest assignments visible at
 Intent parsing can appear semantically complete while missing culturally
 specific norms, indirect requests, politeness strategies, kinship and role
 obligations, dialect, code-switching, or the institutional meaning of a term.
-The cultural-alignment literature recorded as
-`ext_cultural_alignment_llms_2024` is evidence that these differences deserve
-measurement, not evidence that a nation or language has one stable value set.
+
+Suppose someone says, “Please tell the family.” Does that include
+everyone in the shared contact list? Two people with the same
+background may have different answers. Ask which recipients the
+person intended before sending anything.
+
+In [AlKhamissi et al., §4.2](https://arxiv.org/pdf/2402.13231v2#page=4), the authors matched
+survey respondents from Egypt and the United States on selected
+characteristics, leaving region out of the match. They constructed
+303 personas per country. Agreement with a survey answer is a
+test of a prediction. The sender still chooses who gets the message.
 
 The intake record therefore declares language, locale, translation path,
 relevant community or institutional context, interpreter or accessibility
@@ -528,15 +584,18 @@ the user's own meaning.
 
 ## Summary
 
-Human Intent as a Formal Input is the stack's entry adapter. It turns natural-language purpose into a bounded artifact that planning, alignment, execution, and evidence can inspect.
+When someone says [“clean up the repo”](#worked-intent-contract-clean-up-the-repo), start by showing them what you found.
+A directory of apparent duplicates could contain the only surviving record of a failed experiment.
+Even if every file can be regenerated, the request leaves open whether the person wants a shorter directory listing, more free space or a clearer guide for new contributors.
 
-The core discipline is separation: wanted outcome is not allowed means, context is not authority, helpfulness is not permission, and ambiguity is not consent. Everything downstream depends on that boundary.
+In the example, inspection can proceed.
+Deletion, changes to history and publication remain outside the request.
+Keep the original words beside the proposed changes so the person can correct the interpretation before anything moves.
 
-Those bounded intents still need constraints before they become plans or tool calls. Intent can say what a person asked for; the constitutional substrate says which predicates, cautions, and review duties still bind the system even when the request is clear.
-
-An execution report should identify which accepted interpretation bounded the
-work, which grant allowed the effect, and where the executor stopped because
-the evidence or authority was insufficient.
+Try a counteroffer.
+Would an index solve the navigation problem while keeping the files in place?
+If the answer is yes, the person can judge success by finding an old run from its description.
+That test would tell you nothing about how much disk space you recovered.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -573,12 +632,6 @@ Across 45 atoms, the terminal ledger records 45 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Intent contracts can preserve what a person asked for, but they do not
-prove that an assigned human
-role can exercise the promised control. Human Factors and Meaningful Control in Oversight receives the accepted request, consequence
-class, authority ceiling, review obligations, and intervention points and tests
-whether the responsible person has compatible information, competence, time,
-workload, authority, alternatives, and a usable fallback. Constitutional Alignment then decides which
-dignity, consent, contestability, refusal, correction, and appeal remain usable.
-Its least-sufficient-power predicates still constrain
-the work.
+Give the reviewer a list of proposed moves and the one experiment that would become hard to find.
+Would they spot it in time to change the plan? [Human Factors and Meaningful Control in Oversight](human-factors-and-meaningful-control-in-oversight.qmd) examines how information, workload and authority affect that decision.
+Keep the option to refuse or correct the proposal visible throughout review.

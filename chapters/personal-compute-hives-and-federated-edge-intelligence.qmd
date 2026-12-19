@@ -4,7 +4,9 @@ chapter_id: "personal-compute-hives-and-federated-edge-intelligence"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.4 hardware-profile integration"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
+source_reviewed_on: "2026-12-12"
+source_review_scope: "Selected llama.cpp b13171 documentation on model and tensor loading."
 primary_sources:
   - "beastbrain"
   - "field_of_god_ai_constitution"
@@ -48,6 +50,10 @@ open_evidence_gaps:
   - "Any efficacy, security, privacy, availability, efficiency, or state-of-the-art claim remains blocked until an independently implemented evaluator reproduces the campaign and transfer tests; adjacent substrate sources and the CAP theorem remain comparators, not implementation evidence."
 ---
 
+**Which device can take the job?** A rented machine offers to render a draft in three minutes. Your home computer needs fifteen. The draft is private and the job includes a check of the file structure. Choose a machine before looking at the clock again.
+
+In the [device comparison](#worked-hive-placement-the-three-minute-rented-gpu-loses), the rental accepts only public notes and synthetic data. The home computer can do both parts of the job once you approve it on your phone.
+
 ## Chapter status
 
 | Field | Value |
@@ -56,7 +62,7 @@ open_evidence_gaps:
 | Part | Part III - Routing, Compression, Representation, and Substrates |
 | Status | conceptual |
 | Last updated | 2026-11-19 |
-| Primary source records | 33 assignments. See the source crosswalk for individual roles and limits. |
+| Primary source records | The source crosswalk distinguishes device constraints from coordination claims. [Check current assignments and open reviews](../appendices/A_source_matrix.qmd#coverage-personal-compute-hives-and-federated-edge-intelligence). |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source loading state | source notes: `beastbrain`, `field_of_god_ai_constitution`, `scf`, `talos`, `vcm_public`, `planforge`, `octopus_router`, `rmi`, `tokenmana`, `project_theseus_whitepaper`, `theseus_operator_os`, `ladon_manhattan`, `ext_tailscale_docs_2025`, `ext_kubernetes_overview_docs`, `ext_k3s_docs_2026`, `ext_nomad_docs`, `ext_ray_core_docs_2026`, `ext_boinc_home_2026`, `ext_syncthing_home`, `ext_ipfs_docs`, `ext_akash_docs_2026`, `ext_golem_docs_2025`, `ext_github_self_hosted_runners_docs`, `ext_cap_theorem_gilbert_lynch_2002`, `ext_airllm_2023`, `ext_deepspeed_inference_2022`, `ext_flexgen_2023`, `ext_hf_accelerate_big_model_inference_2026`, `ext_llama_cpp_memory_mapping_2026`, `ext_llm_in_flash_2024`, `ext_powerinfer_2024`, `ext_atsinfer_2026`; raw cache: `beastbrain`, `scf`, `talos`, `vcm_public`, `planforge`, `octopus_router`, `rmi`, `tokenmana`, `ladon_manhattan`. Selected primary passages reviewed for `ext_who_trains_matters_2026`. |
@@ -71,19 +77,11 @@ After routing and the folded MoECOT runtime crosswalk define the evidence packet
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** Latency-first scheduling selects the three-minute rented GPU, but that route violates local-only private-data and tool boundaries; policy filtering makes it ineligible before optimization begins.
+**Concrete lens.** Suppose you need the finished copy in twenty minutes and your phone is in another room.
 
-Runtime orchestration asks what an orchestrator should emit for review before placement. The placement problem follows immediately: where can such orchestration safely live? A personal compute hive is not every device the system can reach; it is a governed federation of portals, workers, storage, rented nodes, family surfaces, and project machines.
+The estimate for the home computer leaves five minutes for approval, file preparation and any work outside the estimate. Time those steps. If they take six minutes, neither offer meets the full request. The rental's speed leaves the rule about private material unchanged.
 
-The governing question is consent joined to containment. Edge intelligence deserves placement only when work respects data locality, owner policy, family roles, cost, privacy, rollback, approval, and authority boundaries instead of treating personal hardware as free ambient compute. The hive should feel less like borrowed background machinery and more like a governed household/workshop operating surface.
-
-Personal compute becomes part of the stack only when stewardship is as explicit as scheduling.
-
-The edge should extend agency and control, not quietly absorb private machines.
-
-The accountable hive is one a household or project can inspect, pause, and reclaim.
-
-Shared compute should deepen stewardship before it expands power, and the hive earns use only if accountability scales with capacity. Capacity must answer stewardship before it can safely become shared infrastructure.
+An ordinary filter for permitted data and required tools may settle the choice before any scheduling calculation. Try again with a public sample and check the available tools separately. Permission to receive the sample still leaves the validation step to be accounted for.
 :::
 
 ## Problem
@@ -118,9 +116,9 @@ The claim is architectural, not empirical. The current support state is `argumen
 The core claim has not been promoted above `argument`. Appendix C carries exact
 reviewed mappings for the original 23 sources: eleven internal or tracked local
 architecture sources and twelve external comparator sources, including Gilbert
-and Lynch for the bounded partition-pressure warning. Eight newly assigned
-heterogeneous-memory sources supply metadata-first drafting context for worker
-admission only. The internal mappings support pieces of the design: VCM for
+and Lynch for the bounded partition-pressure warning. The eight memory readings explain which
+loading modes and transfer costs to check. Their published conditions
+cannot qualify a particular worker. The internal mappings support pieces of the design: VCM for
 governed context and taint, Talos for typed jobs and audit, Octopus/RMI for
 routed specialists and lifecycle state, TokenMana for resource budgets,
 Project Theseus and Hive Operator OS for trusted-machine node registries and
@@ -171,7 +169,10 @@ dropout recovery remains a named residual instead of being smuggled into the
 passing admission record.
 
 ```{mermaid}
+%%| fig-cap: "Proposed placement decision. The cheapest laptop may belong to a family member who declined this use. Exclude it before ranking bids."
 flowchart TD
+  accTitle: Which devices can bid for a shared job
+  accDescr: Combine the job and permitted context with device capabilities and consent limits. Record why a device was excluded before comparing costs among eligible bids. Obtain any required approval, limit execution to the agreed slot and return the artifact, revocation record and outstanding issues to memory.
   intent["Human or project intent"] -- "compiled request" --> plan["PlanForge / Talos job lowering"]
   plan -- "job boundary" --> contract["Hive Job Contract"]
   vcm["VCM context packet\nsource, taint, adequacy, revocation"] -- "permitted context" --> contract
@@ -390,6 +391,26 @@ latency-insensitive, the source data may remain local, and the full lifecycle
 fits the worker. A remote or rented accelerator may be cheaper, but it is
 ineligible when data, model-weight, or authority constraints do not permit the
 transfer.
+
+Check the host first. The [FlexGen machine](https://arxiv.org/pdf/2303.06865v2#page=7)
+paired one GPU with 208 GB of host memory. In [ZeRO-Inference](https://arxiv.org/pdf/2207.00032v1#page=11),
+fitting a model on a workstation and serving large offline batches
+are separate results. How long will one person wait for an edit?
+
+First check the path the worker used. With [automatic loading](https://github.com/ggml-org/llama.cpp/blob/88405c1afe4557e6e90e078650d94d61a3a568aa/tools/cli/README.md#L57-L60),
+two builds can take different paths if their devices differ in what
+they support. Record the build, request and observed loading mode.
+
+Try the same edit on the laptop in four conditions. Start with a
+cool machine, once alone and once with a second application using
+memory. Repeat both after a sustained workload. Keep the input,
+model and cache policy fixed, vary the run order across repeats and
+record [time per token as the device warms up](https://arxiv.org/pdf/2607.10183v2#page=11).
+The [flash study](https://arxiv.org/pdf/2312.11514v3#page=7) disabled OS caching.
+Report the setting you actually use. If a runtime cannot use the
+chosen precision, as in the [PowerInfer INT4 comparison](https://arxiv.org/pdf/2312.12456v2#page=11),
+list it separately. Compare wait times, energy and accepted edits
+for the configurations that ran.
 
 This creates a two-level bid. The node offers a physical envelope; the
 model-memory route offers a predicted quality, latency, throughput, energy,
@@ -643,22 +664,22 @@ The family now contains 52 live declarations: 31 reachable-lifecycle declaration
 
 ### Manifest source assignment reconciliation
 
-These rows keep Personal Compute Hives and Federated Edge Intelligence's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `beastbrain` | Passage-reviewed comparator: [BeastBrain Cognitive Architecture](../papers/beastbrain.html). Passage-reviewed Mimic lineage for adapting execution to the actual host: hardware and memory-topology discovery, device-specific runtime profiles, thermal and power pressure, memory-tier policy, background-work shedding, and conservative fallback. The book turns this into a versioned HardwareProfileDecision with staged measurement, explicit rejected profiles, expiry, hysteresis, and state-safe transitions. | The source does not implement or validate hardware probing, direct SSD-to-accelerator paths, Apple Neural Engine access, thermal protection, paging, profile switching, sub-five-second adaptation, device safety, useful performance, or transfer. Low-level probes cannot expand data rights, tool authority, or execution authority. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_airllm_2023` | Metadata-first comparator: AirLLM: Scaling Large Language Models on Low-End Commodity Computers. Official implementation comparator for layer-wise model sharding, one-layer accelerator residency, next-layer prefetch, optional storage compression, and original-versus-transformed model storage. Maintainer-reported fit and speed claims are not independently reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_deepspeed_inference_2022` | Metadata-first comparator: DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale. Primary heterogeneous-inference systems source spanning GPU, CPU, and NVMe for dense and sparse Transformer inference. Reported latency, throughput, scale, and model-fit results remain source-scoped and unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_flexgen_2023` | Metadata-first comparator: FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU. Primary planned-placement source for GPU/CPU/disk tensor storage and access, batching, and optional weight/cache compression under latency-insensitive workloads. Its throughput results are not interactive-latency or local evidence. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_hf_accelerate_big_model_inference_2026` | Metadata-first comparator: Hugging Face Accelerate: Loading Big Models into Memory. Official implementation documentation for automatic or explicit GPU/CPU/disk device maps and memory-mapped disk tensors. The documented sequential-dispatch, prefetch, and hard-drive-performance limitations make it a baseline, not a qualification result. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_llama_cpp_memory_mapping_2026` | Metadata-first comparator: llama.cpp CLI Memory Mapping, Tensor Placement, and KV Offload Controls. Official consumer-runtime documentation for model load modes, memory mapping, DirectIO, GPU-layer and tensor placement, MoE CPU placement, KV offload, and KV data types. No local model or performance result is implied. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_llm_in_flash_2024` | Metadata-first comparator: LLM in a Flash: Efficient Large Language Model Inference with Limited Memory. Primary flash-aware inference source for on-demand parameter loading, I/O cost modeling, transfer reduction, contiguous reads, windowing, and row-column bundling. Sparse/context-adaptive loading is not an exact dense paging result. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_powerinfer_2024` | Metadata-first comparator: PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU. Primary consumer-inference source for source-reported power-law neuron locality, hot-GPU/cold-CPU placement, adaptive predictors, and sparse operators. Architecture transfer and performance are not locally reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_atsinfer_2026` | Metadata-first comparator: Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices. Very recent preprint comparator for tensor-granular static placement, load-aware dynamic transfer, and asynchronous CPU-GPU coordination on consumer devices. Only abstract/metadata were reviewed; reported results are provisional and unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_who_trains_matters_2026` | Passage-reviewed comparator: Who Trains Matters: Federated Learning under Enrollment and Participation Selection Biases. Separate enrollment in the reachable pool from participation in an individual training round. | Inference for the target population needs suitable measured selection factors and positive inclusion probabilities. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_te_comp_2026` | Passage-reviewed comparator: te-comp: A Complete MLIR Compiler Generating Self-Contained C Inference Engines for MCUs. A Cortex-M7 demonstration runs an 8.3M-parameter TinyStories model at about one token per second with 249 KB SRAM and 3.62 MB flash. | The quantization, vocabulary, KV cache, firmware and board are specific to the demonstration. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mlperf_tiny_2021` | Passage-reviewed comparator: MLPerf Tiny Benchmark. MLPerf Tiny specifies embedded inference workloads with quality targets and comparable latency and energy measurements. | The benchmark workloads do not provide measurements for an arithmetic controller or memory writer. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `beastbrain` | **Author manuscript** · [BeastBrain Cognitive Architecture](../papers/beastbrain.html). Passage-reviewed Mimic lineage for adapting execution to the actual host: hardware and memory-topology discovery, device-specific runtime profiles, thermal and power pressure, memory-tier policy, background-work shedding, and conservative fallback. The book turns this into a versioned HardwareProfileDecision with staged measurement, explicit rejected profiles, expiry, hysteresis, and state-safe transitions. | The source does not implement or validate hardware probing, direct SSD-to-accelerator paths, Apple Neural Engine access, thermal protection, paging, profile switching, sub-five-second adaptation, device safety, useful performance, or transfer. Low-level probes cannot expand data rights, tool authority, or execution authority. |
+| `ext_airllm_2023` | **External comparator** · AirLLM: Scaling Large Language Models on Low-End Commodity Computers. A candidate device needs room for the layer files as well as working memory. | A small accelerator footprint alone cannot establish that a household device can finish the job. |
+| `ext_deepspeed_inference_2022` | **External comparator** · DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale. The ability to execute a model and the ability to respond to one local user require separate tests. | A workstation result leaves laptop memory pressure and interactive delay unmeasured. |
+| `ext_flexgen_2023` | **External comparator** · FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU. A specification that names only the accelerator hides the host footprint of the comparison. | One accelerator does not imply that a laptop can serve the job. |
+| `ext_hf_accelerate_big_model_inference_2026` | **External comparator** · Hugging Face Accelerate: Loading Big Models into Memory. Storage speed can constrain which device finishes a task on time. | The manual supplies neither a household workload nor a deadline success rate. |
+| `ext_llama_cpp_memory_mapping_2026` | **External comparator** · llama.cpp CLI Memory Mapping, Tensor Placement, and KV Offload Controls. Two workers given the same request can use different loading paths. | The presence of an option supplies no observation of a particular device or current binary. |
+| `ext_llm_in_flash_2024` | **External comparator** · LLM in a Flash: Efficient Large Language Model Inference with Limited Memory. A device comparison needs its own storage, working set and reuse conditions. | A controlled read benchmark cannot predict sustained latency or battery cost under competing local jobs. |
+| `ext_powerinfer_2024` | **External comparator** · PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU. Device and software compatibility jointly restrict the alternatives a local user can run. | An unavailable comparator supplies no measured latency. Neither PC is evidence about a household fleet. |
+| `ext_atsinfer_2026` | **External comparator** · Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices. The duration of a local job belongs in a test of sustained performance. | The laptop and desktop also differ in memory, processor and graphics hardware. Comparing the two does not isolate temperature. |
+| `ext_who_trains_matters_2026` | **External comparator** · Who Trains Matters: Federated Learning under Enrollment and Participation Selection Biases. Separate enrollment in the reachable pool from participation in an individual training round. | Inference for the target population needs suitable measured selection factors and positive inclusion probabilities. |
+| `ext_te_comp_2026` | **External comparator** · te-comp: A Complete MLIR Compiler Generating Self-Contained C Inference Engines for MCUs. A Cortex-M7 demonstration runs an 8.3M-parameter TinyStories model at about one token per second with 249 KB SRAM and 3.62 MB flash. | The quantization, vocabulary, KV cache, firmware and board are specific to the demonstration. |
+| `ext_mlperf_tiny_2021` | **External comparator** · MLPerf Tiny Benchmark. MLPerf Tiny specifies embedded inference workloads with quality targets and comparable latency and energy measurements. | The benchmark workloads do not provide measurements for an arithmetic controller or memory writer. |
 
 <!-- manifest-source-reconciliation:end -->
 ## External literature and tooling queue
@@ -667,9 +688,19 @@ Initial source records and conservative source notes now exist for the most impo
 
 ## Summary
 
-Personal Compute Hives propose an owned placement substrate without pretending every reachable machine is safe to use. Their distinct responsibility is consumer-specific job admission and placement across separately owned portals, workers, stores, authority services, and external providers. The operational center is exact: freeze the job and authority boundary, attest roles, compile task-local leases, reject unlawful nodes before optimization, choose the least-authority adequate route, enforce the lease, and preserve complete artifact, effect, resource, recovery, and residual receipts.
+Choose the home desktop for the [private draft](#worked-hive-placement-the-three-minute-rented-gpu-loses), subject to the owner’s approval.
+It estimates fifteen minutes.
+The rented device estimates three but accepts only public notes and synthetic inputs.
+This job has to stay local.
+The twelve minutes between the estimates buy no exception to that condition.
 
-The present evidence is deliberately narrower: seven schemas, 2 valid and 8 invalid admission fixtures, 3 valid and 6 invalid partition records, one no-change transition, and 26 finite Lean declarations. It proves neither useful hive behavior nor security, privacy, availability, efficiency, federation safety, or state-of-the-art performance. Those claims require the natural/adversarial, matched-baseline, causal, independent-reproduction, and transfer campaign defined above. That honesty matters because a hive can create pressure for compact generation, but compression is useful only when residual burden, verification cost, fallback, and displaced human work remain visible.
+Read the approval again before sending the next job.
+It covers this render on the local device.
+It leaves a later transfer for a separate decision.
+For a new task using public material, first check which devices can perform the required work.
+Then include the time spent preparing inputs, transferring them, verifying the result and recovering after a failure.
+The figures in the example are bids.
+To decide how well the scheduler predicts completion, compare bids with actual turnaround on eligible jobs.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -706,4 +737,7 @@ Across 77 atoms, the terminal ledger records 77 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Federated compute creates pressure to make work smaller, cheaper, and more local, but smaller work is not automatically better work. Compact Generative Systems: Generate, Verify, Repair, and Residual Honesty gives that pressure an evidence boundary. It asks whether a compact core has merely moved complexity into verification, repair, review, fallback, or governance, and it requires those burdens to remain visible before compactness can count as efficiency.
+The local machine now has to hold a large draft and several working copies.
+A smaller stored version might help.
+What would the next reader need to reconstruct and check it?
+In [Compact Generative Systems: Generate, Verify, Repair, and Residual Honesty](compact-generative-systems-and-residual-honesty.qmd), price everything that has to travel with the compact representation before choosing it.

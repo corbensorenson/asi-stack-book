@@ -1,0 +1,180 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Choosing an output {.unnumbered}
+
+A passenger starts at 0 and travels east three times. The correct ticket
+is `@3`. Imagine the machine has narrowed the choice to four tickets.
+
+| Ticket in descending score order | Probability | Running total |
+|---|---:|---:|
+| `@2` | 0.50 | 0.50 |
+| `@4` | 0.24 | 0.74 |
+| `@3` | 0.16 | 0.90 |
+| `@6` | 0.10 | 1.00 |
+
+A colleague says, “Keep three quarters of the probability. That should
+get rid of the silly answers.” **Can the machine still print the right
+ticket? What if you keep 74% instead?** These are invented probabilities.
+Keep the same weights throughout the experiment.
+
+<details>
+<summary>Locate the decision boundary</summary>
+
+At 0.75, nucleus sampling needs the third ticket to reach the threshold.
+It keeps **0.90** of the mass. The chance of the correct ticket after
+renormalizing is $0.16/0.90$, about **17.78%**. At 0.74 the first two
+tickets suffice. The chance of getting home falls to **zero**. This
+example uses exact decimals, includes the crossing token and breaks
+ties by token ID. Finite precision near the boundary deserves a test.
+
+</details>
+
+## Edit the distribution, then draw {#sampling-order}
+
+A *decoder* chooses what to emit from the model's scores. Greedy decoding
+chooses a maximum and needs a tie rule. Sampling needs a probability
+distribution and a source of randomness. The following order is one
+fully specified policy. Check the order your serving software actually uses.
+
+```{mermaid}
+flowchart TD
+  accTitle: From raw scores to one decision
+  accDescr: A grammar restricts candidates before temperature and a single filter. Renormalize the retained values, draw once, and stop or extend. Empty legal sets go to an explicit error path.
+  A[Model scores] --> B{Any legal token?}
+  B -->|No| X[Report failure]
+  B -->|Yes| C[Apply mask and temperature]
+  C --> D[Choose a filter and normalize]
+  D --> E[Use one uniform draw]
+  E --> F{Done?}
+  F -->|Yes| G[Check the answer]
+  F -->|No| A
+```
+
+Start with legal tokens and positive temperature $T$. Convert logits
+$z_i$ to probabilities proportional to $\exp(z_i/T)$. Given the original
+probabilities $p_i$ at temperature one, this is equivalent to using
+$p_i^{1/T}$ and dividing by their sum. At $T=0.5$, square the four
+probabilities. Their sum of squares is 0.3432. The first two now carry
+$0.3076/0.3432$, about **89.63%**. A 0.75 nucleus loses the correct
+ticket. Cooling sharpened the machine's existing mistake.
+
+Temperature above one flattens positive probabilities. A masked token
+with probability zero stays excluded. To get a greedy choice, explicitly
+select a maximum. Substituting zero into the division by $T$ is undefined.
+
+Rewind to temperature one. Apply **one** rule at a time.
+
+| Rule | Retain | Chance of `@3` |
+|---|---|---:|
+| Greedy | First ticket only | 0 |
+| Top-k with $k=2$ | Two highest scores | 0 |
+| Top-p with $p=0.75$ | Shortest ranked prefix reaching 0.75 | 0.16 / 0.90 |
+| Min-p with fraction 0.32 | Individual probabilities at least $0.32\times0.50=0.16$ | 0.16 / 0.90 |
+| No filter | Every ticket | 0.16 |
+
+Top-k fixes the size, top-p fixes a lower bound on the retained mass,
+and min-p sets a floor relative to the leader. They coincide on some
+rows. On a flat distribution over four symbols, min-p at 0.32 retains
+all four while top-p at 0.75 retains three under our tie policy.
+
+To draw from the nucleus above, put the three intervals next to each
+other in table order. Their right endpoints are $0.50/0.90$,
+$0.74/0.90$ and 1. A uniform draw of 0.80 selects `@4`. With no filter
+the **same draw** gives `@3`. A shared seed can help compare policies,
+but library versions, candidate ordering and the number of draws also
+matter. Retain the realized draws for a small replay. For a performance
+claim sample multiple seeds and report variation across requests.
+
+**Try it.** At temperature one, set top-p to 0.74, then to 0.75. Does the selected ticket have to change for the correct answer to become possible? Only the threshold for the selected policy applies. Top-p at zero keeps the first legal token. Try the end-only and empty grammar settings too.
+
+```{=html}
+<section class="infer-demo" data-inference-lab="tickets" aria-label="Interactive example" hidden></section>
+```
+
+{{< include _lab.md >}}
+
+## Why a good first token can lose {#beam-fork}
+
+Now the printer needs two symbols. It first chooses a line and then
+a stop. Both strings terminate after the second symbol. A width-two
+beam keeps the two highest scoring partial strings across all parents,
+using sums of log probabilities to rank products.
+
+| Line | First probability | Conditional stop probabilities | Best complete probability |
+|---|---:|---|---:|
+| A | 0.60 | 1 at 0.55, 2 at 0.45 | $0.60\times0.55=0.33$ |
+| B | 0.40 | 1 at 0.95, 2 at 0.05 | $0.40\times0.95=0.38$ |
+
+Greedy takes A1. Width two finds B1. A narrower beam could have discarded
+B forever. Even B1 could be the wrong journey. For variable lengths,
+specify the end marker, length normalization, pruning and maximum length
+before comparing search results. Count expanded branches and the memory
+they occupy. A beam spends extra work on a likelihood objective whose
+connection to usefulness needs testing.
+
+## Stopping is part of the answer {#stopping-the-printer}
+
+A printer must emit exactly one ticket followed by an end marker. A
+grammar can mask every illegal continuation before sampling and leave
+only the end marker after the ticket. If the grammar and a “never emit
+end” setting conflict, surface that impossible state. Silently restoring
+all tokens can issue an invalid ticket. For multi-piece tokens test the
+decoded bytes against the grammar state and handle a partial prefix
+across stream boundaries.
+
+A repeated line can be a loop or a valid duplicate order. A hard ban
+on repeating `east` would corrupt a perfectly ordinary itinerary.
+Compare a token cap, a repeated-span detector and a score penalty on
+examples containing both real loops and legitimate repeats. Report false
+stops and missing suffixes alongside time saved. Track whether decoding
+ended normally, hit a limit, lost the client or failed a constraint.
+[Try the book's fixed-weight comparison](../chapters/fast-generation-architectures.qmd#decoding-quality-at-fixed-weights).
+
+## Check yourself
+
+**Calculate.** A grammar forbids `@2`. With the original table, apply
+top-p at 0.75 before masking and then reverse the order. Does it matter?
+
+<details>
+<summary>Try the arithmetic before you compare</summary>
+
+Filter first and `@2`, `@4` and `@3` survive. Remove `@2` and the correct
+ticket has probability $0.16/0.40=0.40$. Mask first and the legal
+probabilities become 0.48, 0.32 and 0.20. The first two exceed 0.75,
+so the final answer is again 0.40. A single matching test can hide a
+bug. Repeat at **0.70**. Filter first and only `@4` remains after masking.
+Mask first and `@3` still has a 40% chance.
+
+</details>
+
+**Transfer.** A coding assistant produces five candidates. The report
+compares “any of five passes tests” with “first answer works.” What
+must you add to decide which service to offer?
+
+<details>
+<summary>Price the selection rule</summary>
+
+Specify how the service would pick one candidate without access to
+hidden tests. Count the drafts, visible test runs and selection time.
+Use untouched tests to score the chosen candidate, recording the
+first-answer baseline and an equal-budget competitor. Report any-of-five
+separately as a ceiling for selectors restricted to those candidates.
+
+</details>
+
+## Researcher's bench
+
+[Holtzman and colleagues, §3.1](https://arxiv.org/pdf/1904.09751#page=3)
+study truncation for open-ended text. [Nguyen and colleagues, page 3](https://arxiv.org/pdf/2407.01082#page=3)
+set the min-p floor relative to the strongest candidate. Reconstruct both
+pools from the same saved logits, then repeat on one uncertain and one
+peaked prompt. Compare concentration with a fixed-size shortlist.
+A preference for more varied stories gives little evidence about
+copying identifiers. Score those by exact match, and inspect the cases
+where a filter eliminated the correct continuation before the draw.
+
+[Previous · the first prediction](from-prompt-to-prediction.qmd) ·
+[Course guide](guide.qmd) · [Next · where time goes](inference-cost.qmd)

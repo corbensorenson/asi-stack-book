@@ -21,8 +21,8 @@ Mem0 is a comparator for extracting, consolidating, retrieving, and graph-linkin
 
 ## Evidence
 
-- This note preserves the inventory’s scoped description only.
-- LOCOMO and LLM-judge results require passage review and separate local tests before any evidence transition.
+- The original intake used inventory metadata. The December 12 review below adds direct readings.
+- LOCOMO and LLM-judge results still require separate local tests before any evidence transition.
 
 ## Failure Modes
 
@@ -45,3 +45,19 @@ Mem0 is a comparator for extracting, consolidating, retrieving, and graph-linkin
 ## Open Questions
 
 - What memory admission, deletion, and poisoned-retrieval fixtures would fairly test the claimed trade-offs?
+
+## When a correction leaves the old value available
+
+Reviewed December 12, 2026 against the first preprint version. In the
+[ordinary update](https://arxiv.org/pdf/2504.19413v1#page=4) a model can
+request removal of an entry. The [graph variant](https://arxiv.org/pdf/2504.19413v1#page=6)
+can retain an invalidated relationship for historical questions. Ask for
+today’s answer and the answer as of yesterday separately. A stored routine
+might still have yesterday’s value even after a successful lookup.
+
+[Table 2](https://arxiv.org/pdf/2504.19413v1#page=11) separates the time
+spent searching from the time until an answer is complete. When deciding
+whether to add a graph, budget for the latter. Check the [excluded
+question category](https://arxiv.org/pdf/2504.19413v1#page=7) before using a
+judge score to decide whether the system can abstain. The six chapter
+uses share the same study. None supplies a local replication.

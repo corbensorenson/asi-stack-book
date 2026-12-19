@@ -1,6 +1,6 @@
 # Immutable Site Archive Pipeline
 
-Last updated: 2026-10-10
+Updated December 12, 2026
 
 An immutable site archive is derived only from the exact tested Pages bundle.
 It is not rebuilt from Quarto source, does not substitute a moving Pages path,
@@ -15,6 +15,26 @@ the historical site would create false artifact identity. The source tag and
 release remain valid history; the policy row remains `not_published` and names
 the explicit no-backfill decision. Immutable full-site publication begins with
 the next eligible clean tag-bound tested bundle.
+
+## Which assembly am I checking?
+
+Use the [commit and site tree recorded by the builder](living_update_workflow.md#did-i-receive-the-same-render).
+The v1 tested-site manifest records the assembly script hash and mode.
+The archive includes that manifest, so the same site tree packaged by a
+different builder can produce a different archive. The [archive tests](../tests/test_immutable_archive_transaction.py)
+exercise identical clean site bytes in both modes.
+
+| Bundle presented | Candidate when local inspection is permitted |
+|---|---|
+| Clean tested commit assembled in ordinary publication mode | `publishable_clean_candidate` |
+| Same clean inputs assembled with `--allow-local` | `diagnostic_clean_local_candidate` |
+| Local worktree bundle | `diagnostic_dirty_local_candidate` |
+
+Only the first can pass the ordinary publication checks. All three
+still require a policy-eligible version and exact artifact review.
+Archive inspection permits no reclassification. Keep v0 bundles with
+their original assembly revision. Use a fresh destination for a new
+manifest. Neither procedure creates a missing historical artifact.
 
 ## Deterministic candidate
 
@@ -92,7 +112,7 @@ python3 scripts/validate_immutable_site_archive.py \
 ```
 
 Without `--allow-local`, both builder and validator require
-`source_tree_state=clean` and `build_context=tested_commit`.
+`source_tree_state=clean` and `build_context=tested_commit`, with local assembly disabled.
 
 Add `--check` to the builder with the same bundle, version, policy and output
 arguments to check its installed receipt without writes or timestamp changes.

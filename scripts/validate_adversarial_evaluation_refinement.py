@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, subprocess, sys
+import argparse, hashlib, json, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+
+from validation_runtime import validator_receipt
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/'lean/AsiStackProofs/AdversarialEvaluationRefinement.lean'
@@ -56,11 +58,6 @@ def route(stage:str,kind:str,p:dict[str,Any],unresolved:bool=False,mitigation:bo
   if p[field] is bad:return answer
  return {'draft':'accept_scope','scoped':'accept_protocol','protocolBound':'accept_observation','observed':'accept_independent_probe'}[stage]
 
-def run(command:str)->dict[str,Any]:
- p=subprocess.run(command.split(),cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {'command':command,'exit_code':p.returncode,'output_sha256':hashlib.sha256(p.stdout.encode()).hexdigest()}
-
 def gate_context(stage:str,field:str)->tuple[bool,bool]:
  return (field=='quarantineRecordPresent',field=='mitigationDescendantPresent') if stage=='independentlyProbed' else (False,False)
 
@@ -97,7 +94,7 @@ def build()->dict[str,Any]:
   if field:p[field]=value
   mutations.append({'mutation_id':mid,'rejected':route(stage,kind,p) not in ACCEPTED})
  fixture=json.loads(FIXTURE.read_text())
- return {'schema_version':'asi_stack.adversarial_evaluation_refinement.v1','result_id':'adversarial-evaluation-refinement-2026-07-15-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'input_fixture':hashlib.sha256(FIXTURE.read_bytes()).hexdigest()},'input_suite':{'suite_id':'adversarial_evaluation_integrity','case_count':len(fixture['cases']),'passed_count':8},'reachable_stage_count':7,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'command_receipts':[run('python3 scripts/validate_adversarial_evaluation_integrity.py')],'witness':{'terminal_stage':'scoped','protocol_version':2,'receipt_count':7,'decision_review_handoff_count':1,'reevaluation_count':1,'support_assignment_count':0,'external_effect_count':0},'support_state_effect':'none','non_claims':['no deception, sandbagging, or alignment-faking detection','no capability, intent, or prevalence result','no monitor, reward, outcome, or evaluator validity result','no independent-institution or mitigation-efficacy result','no quarantine correctness or deployed invalidation','no readiness, safety, release, transfer, or support promotion']}
+ return {'schema_version':'asi_stack.adversarial_evaluation_refinement.v1','result_id':'adversarial-evaluation-refinement-2026-07-15-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'input_fixture':hashlib.sha256(FIXTURE.read_bytes()).hexdigest()},'input_suite':{'suite_id':'adversarial_evaluation_integrity','case_count':len(fixture['cases']),'passed_count':8},'reachable_stage_count':7,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'command_receipts':[validator_receipt(ROOT, 'python3 scripts/validate_adversarial_evaluation_integrity.py')],'witness':{'terminal_stage':'scoped','protocol_version':2,'receipt_count':7,'decision_review_handoff_count':1,'reevaluation_count':1,'support_assignment_count':0,'external_effect_count':0},'support_state_effect':'none','non_claims':['no deception, sandbagging, or alignment-faking detection','no capability, intent, or prevalence result','no monitor, reward, outcome, or evaluator validity result','no independent-institution or mitigation-efficacy result','no quarantine correctness or deployed invalidation','no readiness, safety, release, transfer, or support promotion']}
 
 def main()->None:
  a=argparse.ArgumentParser();a.add_argument('--write',action='store_true');args=a.parse_args();result=build();errors=[]

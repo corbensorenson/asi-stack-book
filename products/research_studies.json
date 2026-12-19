@@ -130,6 +130,9 @@
       "protocol": "experiments/nov20_instrument_audit/authority_effect_ordering_protocol.md",
       "result_sha256": "e0dbe2360ae27044c50be9ec365cb4225b49a5924fd555e240c4e8fc440b819e",
       "protocol_sha256": "cee38db019ad79211c43df01014b5ee559aee01aac38308e484dc0bb9149b67d",
+      "input_blobs": {
+        "experiments/nov20_instrument_audit/check_authority_effect_ordering.py": "1b549728552de4f42a6278d52524e6fd8957582f"
+      },
       "source_commit": "bc705e8eb7c1a7026b6d6909ce901a8a4c131277"
     },
     {
@@ -143,6 +146,10 @@
         "scripts/compare_repository_change_workflows.py",
         "experiments/p5_u1_governed_repository_change/design.json"
       ],
+      "input_blobs": {
+        "experiments/p5_u1_governed_repository_change/design.json": "0471c239ae182b8ba9faee023f2193b3c806e9da",
+        "scripts/compare_repository_change_workflows.py": "d719fefc3553c2750f3188bb361ee38185699aa8"
+      },
       "source_commit": "21a8b4eab72edd9593f5de9c982fecaf51f639d8",
       "id": "git-retrospective",
       "study": "scoped-git",
@@ -165,6 +172,11 @@
         "experiments/p5_u1_governed_repository_change/crossed_receiver_lock.json",
         "scripts/compare_crossed_receiver_workflows.py"
       ],
+      "input_blobs": {
+        "experiments/p5_u1_governed_repository_change/crossed_receiver_lock.json": "7815d47b44a5d934355f1fd88a4328203c293841",
+        "experiments/p5_u1_governed_repository_change/crossed_receiver_protocol.md": "de53f341f8dd5ba2bfd39084aa09b0f04c1fabc2",
+        "scripts/compare_crossed_receiver_workflows.py": "b7a91814c9347d3738bdb98d1a0f8f69546403a5"
+      },
       "source_commit": "21a8b4eab72edd9593f5de9c982fecaf51f639d8",
       "id": "receiver-crossed",
       "study": "crossed-receiver",
@@ -190,6 +202,11 @@
         "experiments/verifier_replacement_comparison/input_lock.json",
         "scripts/compare_verifier_replacements.py"
       ],
+      "input_blobs": {
+        "experiments/verifier_replacement_comparison/input_lock.json": "c640db38b922720a765e8f87d733f23555aaf918",
+        "experiments/verifier_replacement_comparison/protocol.md": "7274de036ea5496402e95648cd685751edea9f10",
+        "scripts/compare_verifier_replacements.py": "c526238d46d9568836f0feee18b5c5392f056940"
+      },
       "source_commit": "21a8b4eab72edd9593f5de9c982fecaf51f639d8",
       "id": "verifier-paired",
       "study": "verifier-rollout",
@@ -212,6 +229,11 @@
         "experiments/forward_transfer_pilot/input_lock.json",
         "experiments/forward_transfer_pilot/results/2026-11-20-timing.json"
       ],
+      "input_blobs": {
+        "experiments/forward_transfer_pilot/input_lock.json": "171eaa26f5aa48994ab5985fc1b17e873cf6efdb",
+        "experiments/forward_transfer_pilot/protocol.md": "57e8916a291bfe1fc0344312162715d5928bbe4f",
+        "experiments/forward_transfer_pilot/results/2026-11-20-timing.json": "927ddc944343c4b706c6a9392427e862724b6849"
+      },
       "source_commit": "ba85f30ebd59cbbce91bdd2e30240e18f8c23474",
       "id": "transfer-pilot",
       "study": "forward-transfer",
@@ -241,6 +263,11 @@
         "experiments/forward_transfer_factorial/input_lock.json",
         "experiments/forward_transfer_factorial/results/2026-11-20-timing.json"
       ],
+      "input_blobs": {
+        "experiments/forward_transfer_factorial/input_lock.json": "7af658a8394397895394d67f5c3746f51ba8aa21",
+        "experiments/forward_transfer_factorial/protocol.md": "7e77ef40741f29160d571304be3f8c346d3cf392",
+        "experiments/forward_transfer_factorial/results/2026-11-20-timing.json": "5625eb7812b0cd13c098eab0f891756d5ef4d944"
+      },
       "source_commit": "e9ee7d0f7e6f58294de860149d0bbd1c8b5bf0c9",
       "protocol_sha256": "e6f2d97d8f7e55553d1e692d4b55447f753b1314ddfedcf152a5ce6c1bb4100b"
     },
@@ -263,6 +290,10 @@
         "experiments/nov20_instrument_audit/input_lock.json",
         "experiments/nov20_instrument_audit/run_receiver.py"
       ],
+      "input_blobs": {
+        "experiments/nov20_instrument_audit/input_lock.json": "5d1d4ba8adaae958b1a3a110ecd077cdfd901060",
+        "experiments/nov20_instrument_audit/run_receiver.py": "a446b0e7213b51eb9c4c1a33ecb85cb8899efe49"
+      },
       "source_commit": "420775ef7b7b2db2112f3949ab63aa0ed572254d"
     },
     {
@@ -289,6 +320,11 @@
         "experiments/p5_u1_governed_repository_change/run_prospective_receiver_availability.py",
         "experiments/p5_u1_governed_repository_change/prospective_receiver_availability_results.md"
       ],
+      "input_blobs": {
+        "experiments/p5_u1_governed_repository_change/prospective_receiver_availability_inputs.json": "53e2b1ae33f82d5db72d29575f81c3b6d9578ce3",
+        "experiments/p5_u1_governed_repository_change/prospective_receiver_availability_results.md": "c5d6461967f474c067b855ed40acc993396b1614",
+        "experiments/p5_u1_governed_repository_change/run_prospective_receiver_availability.py": "d9350f410662b6f62863e607282ed32f382fabed"
+      },
       "source_commit": "904201c2a8ff64044996480e7d081ade4e2b2617"
     },
     {
@@ -312,6 +348,12 @@
         "experiments/nov20_instrument_audit/verifier_profiles.json",
         "experiments/nov20_instrument_audit/results/verifier-timing-2026-11-20.json"
       ],
+      "input_blobs": {
+        "experiments/nov20_instrument_audit/input_lock.json": "5d1d4ba8adaae958b1a3a110ecd077cdfd901060",
+        "experiments/nov20_instrument_audit/results/verifier-timing-2026-11-20.json": "1e3a1801dc804efd421a40cd8958e250046415bb",
+        "experiments/nov20_instrument_audit/run_verifier.py": "b8a85b04b20bbd817cd9bfd6ac13a70c7b0e93a5",
+        "experiments/nov20_instrument_audit/verifier_profiles.json": "432ac322a44c01d7c2072c65fd1d4f865202b866"
+      },
       "source_commit": "420775ef7b7b2db2112f3949ab63aa0ed572254d"
     },
     {
@@ -344,6 +386,14 @@
         "experiments/nov20_instrument_audit/run_verifier.py",
         "experiments/nov20_instrument_audit/verifier_profiles.json"
       ],
+      "input_blobs": {
+        "experiments/nov20_instrument_audit/check_verifier_regression_intake.py": "4c389fa0868687fb239ec65b63e59dd9b7af1dbe",
+        "experiments/nov20_instrument_audit/check_verifier_revision_freshness.py": "6b2c7c58438206c7b4c1f19b7a24f69fcb131252",
+        "experiments/nov20_instrument_audit/input_lock.json": "5d1d4ba8adaae958b1a3a110ecd077cdfd901060",
+        "experiments/nov20_instrument_audit/locked.py": "75bb2b9e3337ef0484181964b8b21d0f8c5e598b",
+        "experiments/nov20_instrument_audit/run_verifier.py": "b8a85b04b20bbd817cd9bfd6ac13a70c7b0e93a5",
+        "experiments/nov20_instrument_audit/verifier_profiles.json": "432ac322a44c01d7c2072c65fd1d4f865202b866"
+      },
       "source_commit": "089840a7d17a733d8b9344f54fea968e6fc8755f"
     },
     {
@@ -378,6 +428,15 @@
         "experiments/nov20_instrument_audit/run_verifier.py",
         "experiments/nov20_instrument_audit/verifier_profiles.json"
       ],
+      "input_blobs": {
+        "experiments/nov20_instrument_audit/check_verifier_process_boundary.py": "056289ce4d6b7eb2598560b8410d60cf233bd3c1",
+        "experiments/nov20_instrument_audit/check_verifier_regression_intake.py": "4c389fa0868687fb239ec65b63e59dd9b7af1dbe",
+        "experiments/nov20_instrument_audit/check_verifier_revision_freshness.py": "6b2c7c58438206c7b4c1f19b7a24f69fcb131252",
+        "experiments/nov20_instrument_audit/input_lock.json": "5d1d4ba8adaae958b1a3a110ecd077cdfd901060",
+        "experiments/nov20_instrument_audit/locked.py": "75bb2b9e3337ef0484181964b8b21d0f8c5e598b",
+        "experiments/nov20_instrument_audit/run_verifier.py": "b8a85b04b20bbd817cd9bfd6ac13a70c7b0e93a5",
+        "experiments/nov20_instrument_audit/verifier_profiles.json": "432ac322a44c01d7c2072c65fd1d4f865202b866"
+      },
       "source_commit": "089840a7d17a733d8b9344f54fea968e6fc8755f"
     },
     {
@@ -399,6 +458,10 @@
         "experiments/nov20_instrument_audit/input_lock.json",
         "experiments/nov20_instrument_audit/run_schedulers.py"
       ],
+      "input_blobs": {
+        "experiments/nov20_instrument_audit/input_lock.json": "5d1d4ba8adaae958b1a3a110ecd077cdfd901060",
+        "experiments/nov20_instrument_audit/run_schedulers.py": "e3aa44efe56989e9e5f65160ba9458c9d1d8d09b"
+      },
       "source_commit": "420775ef7b7b2db2112f3949ab63aa0ed572254d"
     },
     {
@@ -425,6 +488,11 @@
         "experiments/p5_u1_governed_repository_change/public_distribution_observation/run.py",
         "experiments/p5_u1_governed_repository_change/public_distribution_observation/result.md"
       ],
+      "input_blobs": {
+        "experiments/p5_u1_governed_repository_change/public_distribution_observation/cohort.json": "d48e6b8924687d224b9129d1c93f5c4b88695c6b",
+        "experiments/p5_u1_governed_repository_change/public_distribution_observation/result.md": "87a438865eec3061ef35c146e01412be5d0fffb3",
+        "experiments/p5_u1_governed_repository_change/public_distribution_observation/run.py": "cde960749c59f16b31ce415c345f2ad5af4175e1"
+      },
       "source_commit": "a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f",
       "follow_up_to": "receiver-availability"
     },
@@ -452,6 +520,11 @@
         "experiments/p5_u1_governed_repository_change/public_distribution_observation/run_transport.py",
         "experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-result.md"
       ],
+      "input_blobs": {
+        "experiments/p5_u1_governed_repository_change/public_distribution_observation/run_transport.py": "a21ecb042d4d80645cbe959f3cecadfe2dbdf0b8",
+        "experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-cohort.json": "9a2c87a5feb21e929b901cd9166bb65c66ab3588",
+        "experiments/p5_u1_governed_repository_change/public_distribution_observation/transport-result.md": "1ac833e485395871deb92d8bd150d2935ea52914"
+      },
       "source_commit": "a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f",
       "follow_up_to": "receiver-distribution"
     },
@@ -475,6 +548,11 @@
         "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/run.cjs",
         "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/results.md"
       ],
+      "input_blobs": {
+        "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/results.md": "48698f79c41a4f4c53829e1106c17339ec300c6f",
+        "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/run.cjs": "02f5eedd09fc2eac8adad3a23378cfc970ecd02f",
+        "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/tasks.json": "7d4ed80210de7eada9ff7828d564dce5db08ae6e"
+      },
       "source_commit": "a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f"
     },
     {
@@ -497,6 +575,11 @@
         "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/run.cjs",
         "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/results.md"
       ],
+      "input_blobs": {
+        "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/results.md": "48698f79c41a4f4c53829e1106c17339ec300c6f",
+        "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/run.cjs": "02f5eedd09fc2eac8adad3a23378cfc970ecd02f",
+        "experiments/knowledge_graph_navigation/decision-studies-2026-11-23/tasks-atlas-supersession.json": "15d6b41fb772c9e99151141702efc60f2101e5a0"
+      },
       "source_commit": "a3e9a06203978c6c3b9c5bbeb8d1f1acd640762f",
       "follow_up_to": "claim-review-matched"
     },
@@ -522,6 +605,13 @@
         "experiments/knowledge_graph_navigation/revision-retrieval/extract.py",
         "assets/evidence-search.js"
       ],
+      "input_blobs": {
+        "assets/evidence-search.js": "f7ddc797d26bd096a9907fac0cf9d29c828171f2",
+        "experiments/knowledge_graph_navigation/revision-retrieval/corpus.json": "b54db906fb9d3f0378856b4b7b998bc9be567d19",
+        "experiments/knowledge_graph_navigation/revision-retrieval/extract.py": "636544bbfcb8f2690f974bd4d4f6e9d7f68c4215",
+        "experiments/knowledge_graph_navigation/revision-retrieval/run.cjs": "2a9accc1d0f48dc4b9108952a3635ef4d7844c8e",
+        "experiments/knowledge_graph_navigation/revision-retrieval/tasks.json": "dd18bff0133f7223816fb6b3f9e261ba62e2b65f"
+      },
       "source_commit": "aace49dcf014d42f86fcb2821c6b00f5878152f3",
       "follow_up_to": "claim-review-atlas"
     },
@@ -543,6 +633,9 @@
       "inputs": [
         "experiments/verification_bandwidth_capacity/arrival-study/run.py"
       ],
+      "input_blobs": {
+        "experiments/verification_bandwidth_capacity/arrival-study/run.py": "29753ba602312f87fbdf4d205c37ed7036fa0942"
+      },
       "source_commit": "aace49dcf014d42f86fcb2821c6b00f5878152f3",
       "aliases": [
         "checking cannot keep up with new work",
@@ -576,6 +669,14 @@
         "experiments/scifact_citation_check/reserved.jsonl",
         "experiments/scifact_citation_check/thresholds.json"
       ],
+      "input_blobs": {
+        "experiments/scifact_citation_check/development.jsonl": "32514e507df727d6a4d3e3c98281ab93f61e7051",
+        "experiments/scifact_citation_check/predict.py": "96e99cfea6ab697b908b41aa8456f52d8279d743",
+        "experiments/scifact_citation_check/requirements.txt": "780515bbde6de58cbfd2e84ea6589fb18c8f6e92",
+        "experiments/scifact_citation_check/reserved.jsonl": "9b2d7caf3ab967d7bac4f2033374b5dbb1373e03",
+        "experiments/scifact_citation_check/score.py": "8edf57565b3870f6e6da20309b0845902422264d",
+        "experiments/scifact_citation_check/thresholds.json": "a5e7a4ab59ea0b2d1235788f68af9fb133fc43aa"
+      },
       "source_commit": "6e782c3b914451609f9f73bd063071e70bb440dc"
     },
     {
@@ -604,6 +705,16 @@
         "experiments/scifact_citation_check/reserved.jsonl",
         "experiments/scifact_citation_check/protocol.md"
       ],
+      "input_blobs": {
+        "experiments/scifact_citation_check/development.jsonl": "32514e507df727d6a4d3e3c98281ab93f61e7051",
+        "experiments/scifact_citation_check/predict.py": "96e99cfea6ab697b908b41aa8456f52d8279d743",
+        "experiments/scifact_citation_check/protocol.md": "7cfb145e47970530d7534622f89822c9bdbe8164",
+        "experiments/scifact_citation_check/requirements.txt": "780515bbde6de58cbfd2e84ea6589fb18c8f6e92",
+        "experiments/scifact_citation_check/reserved.jsonl": "9b2d7caf3ab967d7bac4f2033374b5dbb1373e03",
+        "experiments/scifact_retrieval_followup/cases.json": "f6c5ce8d051298850e6efcadefc5247838487694",
+        "experiments/scifact_retrieval_followup/run.py": "333ee84ac8798f6aece91dfcd78a5c0b1e002ecf",
+        "experiments/scifact_retrieval_followup/score.py": "8302be565949e114b6ba17300c6d52cfbb8e3325"
+      },
       "source_commit": "6635c1e1b605e5fb426a44e8a47ad3a01dca1a46"
     },
     {
@@ -627,6 +738,23 @@
         "experiments/matched_publication_boundary/run.py",
         "experiments/matched_publication_boundary/cohort.json"
       ],
+      "input_blobs": {
+        "experiments/matched_publication_boundary/cohort.json": "c82d099945070a59d116e1bd75f250798a8959b6",
+        "experiments/matched_publication_boundary/observations.json": "932e5704942cc67bd1ee14798526fd6d52e1d54a",
+        "experiments/matched_publication_boundary/run.py": "3a80cbe7e9296f22a8496d564f8089b25ad84d9f",
+        "experiments/matched_publication_boundary/score.py": "256e29fda05505c668a83dc1d2290632c22d0b21"
+      },
+      "replay_review": {
+        "id": "paired-release-observers",
+        "source_commit": "b25d23654a07db46d9d86a213307076995e92979",
+        "command": "python3 experiments/matched_publication_boundary/score.py",
+        "path": "experiments/matched_publication_boundary/score.py",
+        "before_blob": "256e29fda05505c668a83dc1d2290632c22d0b21",
+        "after_blob": "05c3c85ce67f9de537f767ba4c167b679c733dcc",
+        "result_sha256": "180c77cdac22970ccf56c9d0d4189adb090a71b19342af537f5d64efea3ffd1f",
+        "protocol_sha256": "9278efef493dec7b7c8befc2b04b7c34f195fed6dc97cb583a8cb5bde04e45b9",
+        "scope": "The updated scorer reproduced the 96 saved cases byte for byte. It also checks each closure against the observed status and expected digest. The earlier scorer accepted a conflicting closure flag in a copy of one case. The updated scorer rejected it. This check covers replay of these observations only. No new service observations were collected."
+      },
       "source_commit": "b25d23654a07db46d9d86a213307076995e92979"
     },
     {
@@ -645,6 +773,13 @@
       "command": "python3 experiments/sygus_forward_transfer/report.py",
       "result": "experiments/sygus_forward_transfer/results.json",
       "result_sha256": "d684de246308863cc317846a528e0ad6fa82847687250bfe743a3a1e79c38bc9",
+      "input_blobs": {
+        "experiments/sygus_forward_transfer/families.json": "e130aa7415f0937e79760f5902dff04b9d798a97",
+        "experiments/sygus_forward_transfer/inputs.json": "fc48679b9c74d1bb1964a8bc1e0c84a093fed942",
+        "experiments/sygus_forward_transfer/library.json": "d1e5aff116f09ed53f0ef3d4577812347a32af97",
+        "experiments/sygus_forward_transfer/report.py": "25ed32572c9c69150e94e861af552a63a39bac6d",
+        "experiments/sygus_forward_transfer/run.py": "2b257ea376869a2e03340d9000f8e17fa27dda6f"
+      },
       "source_commit": "7c34af73b33448608aed888f74538c21cc1dec44",
       "inputs": [
         "experiments/sygus_forward_transfer/inputs.json",
@@ -681,6 +816,12 @@
       ],
       "result_sha256": "39b014878d373a90b179cf01a98fe4917e090b1fb19de656d898b094451a9a25",
       "protocol_sha256": "052d49e79b4431f5a9f4d7311cdd040eda810255d6dc2e4457602c7cf6c27f88",
+      "input_blobs": {
+        "experiments/matched_publication_boundary/multi_caller/run.py": "0c09c1d30bb53e37e1e476dbe81d607881548900",
+        "experiments/matched_publication_boundary/multi_caller/sensitivity.csv": "74c764607dc5154e000273d54526a775ac9ad38f",
+        "experiments/matched_publication_boundary/multi_caller/sensitivity.md": "b254bbb24f2f162d869f718c2c9370ae8e338eb8",
+        "experiments/matched_publication_boundary/multi_caller/sensitivity.py": "1dcdf6d6cce3b500ecb818e3873c5383c80a112a"
+      },
       "source_commit": "ca5cc78a484bf3ad254194c965ed072a40b29116",
       "follow_up_to": "paired-release-observers"
     },
@@ -718,6 +859,18 @@
         "experiments/matched_publication_boundary/crossover/plot.py",
         "experiments/matched_publication_boundary/crossover/crossover.png"
       ],
+      "input_blobs": {
+        "experiments/matched_publication_boundary/crossover/analyze.py": "1765d3db3df38da7fd907f3e9dc582ad1b5fc90e",
+        "experiments/matched_publication_boundary/crossover/audit.py": "259b3f4657e50458a8c3ab49a69d341dbe6fb10b",
+        "experiments/matched_publication_boundary/crossover/crossover.png": "cfa8324f91ef9800292b7194996dd2796e914385",
+        "experiments/matched_publication_boundary/crossover/environment.json": "8d2cb70c090c2c7ba4e2eb542a1b494994da1171",
+        "experiments/matched_publication_boundary/crossover/example-analysis.json": "86f1302c0095de0671c9fc52a0df19752e535345",
+        "experiments/matched_publication_boundary/crossover/example.jsonl": "b026317483b26566c1e68d9aac0462129b731d1c",
+        "experiments/matched_publication_boundary/crossover/observations.jsonl": "035d0af8e38eaae44a1f90470a9432fd64e34fd0",
+        "experiments/matched_publication_boundary/crossover/plot.py": "ff315628c693b97376eec0663a07e7080674526d",
+        "experiments/matched_publication_boundary/crossover/run.py": "385f5327477dd7c3cd22b5c745a1d16d87ebcc50",
+        "experiments/matched_publication_boundary/crossover/trace-guide.md": "90e7bc52003f405ae60ffc80f89a8facf8b847df"
+      },
       "source_commit": "d76c98b0103f356b1e57960dd51b54fa3e7d683d",
       "follow_up_to": "release-multi-caller"
     },
@@ -730,6 +883,12 @@
       "aliases": ["SciFact three paper selection", "first paper versus three papers", "213 SciFact Open claims"],
       "protocol": "experiments/scifact_three_papers/protocol.md",
       "protocol_sha256": "42fc49941f08df9398034145299c147237faefe5ae46a3f27affbdaef813e1ef",
+      "input_blobs": {
+        "experiments/scifact_retrieval_followup/score.py": "8302be565949e114b6ba17300c6d52cfbb8e3325",
+        "experiments/scifact_three_papers/observations.json": "a580c36e813e6eb91e7a4cf629ff2d5dd2783826",
+        "experiments/scifact_three_papers/run.py": "6b7cbb608586cf71ca40053b71f05d972dee15f8",
+        "experiments/scifact_three_papers/score.py": "a45ff1a243784b3994191cd248d250067ebcdf9e"
+      },
       "source_commit": "c965253fceea696df439dbd60bf8fbe54220d725",
       "result": "experiments/scifact_three_papers/results.json",
       "result_sha256": "cdc7dcdc97f0db428cdede74e1779732309f1d2d8fe92ca9457a45aad1e1970d",

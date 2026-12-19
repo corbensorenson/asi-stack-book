@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/fast-generation-architectures.qmd",
     "structured_atoms_reviewed": 76,
-    "prose_candidates_adjudicated": 87,
+    "prose_candidates_adjudicated": 101,
     "unowned_material_claims": 0,
-    "review_note": "Re-reviewed the complete chapter through the 2026-07-31 P6.10 paper and connector-source mining expansion. Every newly scanned sentence is covered by an exact section digest and bounded existing claim ownership, or classified as status text or a non-independent line-wrap fragment. Source-reported results remain source reports. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. 2026-10-11 scoped interface reconciliation: claim identity and belief history, bounded verification, artifact custody, accepted support, current-use eligibility, job dispatch, grants, and actual effects retain distinct owners. This review covers the corrected interface passages and sixteen existing manifest rules; it is not a full chapter/source/proof review, implementation result, support transition, or publication approval."
+    "review_note": "Re-reviewed the complete chapter through the 2026-07-31 P6.10 paper and connector-source mining expansion. Every newly scanned sentence is covered by an exact section digest and bounded existing claim ownership, or classified as status text or a non-independent line-wrap fragment. Source-reported results remain source reports. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. 2026-10-11 scoped interface reconciliation: claim identity and belief history, bounded verification, artifact custody, accepted support, current-use eligibility, job dispatch, grants, and actual effects retain distinct owners. This review covers the corrected interface passages and sixteen existing manifest rules; it is not a full chapter/source/proof review, implementation result, support transition, or publication approval. December 11, 2026. Matched paper passages replace a list of systems. The scheduling example distinguishes the slowdown from the total time. The earlier claim and its support remain unchanged. December 12, 2026. The revised discussion of placement distinguishes static and predictive choices. The new readings explain workload matching and the sign of the queue adjustment. The earlier claim and its support remain unchanged. Reviewed the closing example and next decision on 2026-12-12. The measured lookup and reconciliation denominators remain separate. Reviewed the interface questions on 2026-12-12. Grouped existing interface fields by the questions they help answer. These prompts make no new factual claims. Reviewed the comparison and evidence limits on 2026-12-12. Distinguished the observed timings from a decision about other requests. Reviewed the July task comparison on 2026-12-13. The task rates, recorded pairing and candidate counts come from the public calibration fixture. The clock example is a conditional calculation. December 19, 2026. Reviewed the changed candidate lines against their examples and retained the existing claim boundaries."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -297,19 +297,6 @@
       "state": "historical_or_source_report",
       "rationale": "Reports the incomplete external-literature inspection boundary."
     },
-    "fast-generation-architectures.prose.161ab1c7d7e3": {
-      "state": "duplicate_of_atom",
-      "rationale": "Summary restatement of the core joint-gate claim.",
-      "target_atom_id": "fast-generation-architectures.core"
-    },
-    "fast-generation-architectures.prose.bb213b8e67f2": {
-      "state": "historical_or_source_report",
-      "rationale": "Bounded Project Theseus import and non-claim report."
-    },
-    "fast-generation-architectures.prose.a7258a16dc2e": {
-      "state": "editorial_or_question",
-      "rationale": "Cross-chapter handoff framing rather than a new material claim."
-    },
     "fast-generation-architectures.prose.0536d0e73a59": {
       "state": "historical_or_source_report",
       "rationale": "Explicit finite-model non-claim boundary; it does not promote the chapter core."
@@ -327,11 +314,6 @@
       "rationale": "Correctly scopes compilation and route coverage to the finite authored lifecycle."
     },
     "fast-generation-architectures.prose.5f090d1d4858": {
-      "state": "duplicate_of_atom",
-      "rationale": "Round 18 or infrastructure-expansion prose elaborates a manifest-owned chapter obligation; it adds no independent load-bearing atom.",
-      "target_atom_id": "fast-generation-architectures.core"
-    },
-    "fast-generation-architectures.prose.6b18673076ab": {
       "state": "duplicate_of_atom",
       "rationale": "Round 18 or infrastructure-expansion prose elaborates a manifest-owned chapter obligation; it adds no independent load-bearing atom.",
       "target_atom_id": "fast-generation-architectures.core"
@@ -400,18 +382,6 @@
       "state": "duplicate_of_atom",
       "rationale": "Round 18 or infrastructure-expansion prose elaborates a manifest-owned chapter obligation; it adds no independent load-bearing atom.",
       "target_atom_id": "fast-generation-architectures.core"
-    },
-    "fast-generation-architectures.prose.31f2e60017fa": {
-      "state": "historical_or_source_report",
-      "rationale": "Bounded source, measurement, or explicit non-claim report; it adds no independent load-bearing atom."
-    },
-    "fast-generation-architectures.prose.4b18b80b461d": {
-      "state": "historical_or_source_report",
-      "rationale": "Bounded source, measurement, or explicit non-claim report; it adds no independent load-bearing atom."
-    },
-    "fast-generation-architectures.prose.53677f1e9c8f": {
-      "state": "historical_or_source_report",
-      "rationale": "Bounded source, measurement, or explicit non-claim report; it adds no independent load-bearing atom."
     },
     "fast-generation-architectures.prose.b6e172508aa8": {
       "state": "duplicate_of_atom",
@@ -510,10 +480,6 @@
       "rationale": "The matched-workload requirement applies the existing route-comparison contract.",
       "target_atom_id": "fast-generation-architectures.core"
     },
-    "fast-generation-architectures.prose.827b0f33b7cf": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Cross-reference to the corrected ProbeLogits hardware comparison."
-    },
     "fast-generation-architectures.prose.eb2325c00512": {
       "state": "historical_or_source_report",
       "rationale": "Bounded report of the retained Dory serving-depth study over authored prompts on one host."
@@ -522,10 +488,6 @@
       "state": "duplicate_of_atom",
       "target_atom_id": "fast-generation-architectures.core",
       "rationale": "The target traffic check applies the existing workload-specific admission rule."
-    },
-    "fast-generation-architectures.prose.98583da8beda": {
-      "state": "editorial_or_question",
-      "rationale": "Navigation to the measurements and source mapping."
     },
     "fast-generation-architectures.prose.44251fbb21e4": {
       "state": "editorial_or_question",
@@ -571,6 +533,98 @@
       "state": "duplicate_of_atom",
       "target_atom_id": "fast-generation-architectures.core",
       "rationale": "The worked decoder comparison applies the existing task-specific acceptance and failure-cost rule."
+    },
+    "fast-generation-architectures.prose.02b18209ac73": {
+      "state": "editorial_or_question",
+      "rationale": "The question introduces an illustrative 50 and 80 ms calculation. The following source supplies only the relative change in slowdown."
+    },
+    "fast-generation-architectures.prose.04601e2c865d": {
+      "state": "editorial_or_question",
+      "rationale": "This instruction asks for four measurements to test the two policies."
+    },
+    "fast-generation-architectures.prose.2daec1623060": {
+      "state": "editorial_or_question",
+      "rationale": "The figure and prose give different length descriptions. This instruction asks the reader to recover both before repeating the comparison."
+    },
+    "fast-generation-architectures.prose.f20a1c19edaa": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The times are invented inputs to the existing inequality. They make no speed claim about a runtime."
+    },
+    "fast-generation-architectures.prose.c3ca066d1fa1": {
+      "state": "editorial_or_question",
+      "rationale": "Navigation to the measurements and source mapping."
+    },
+    "fast-generation-architectures.prose.b6e99220025a": {
+      "state": "historical_or_source_report",
+      "rationale": "The next line completes the description of a configuration and its time per step in Table 4. The comparison is specific to the reported benchmark."
+    },
+    "fast-generation-architectures.prose.af083f95afdc": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Cross-reference to the corrected ProbeLogits hardware comparison."
+    },
+    "fast-generation-architectures.prose.141cc1201860": {
+      "state": "editorial_or_question",
+      "rationale": "Asks for the comparison between wall time and acceptance. No speedup is asserted."
+    },
+    "fast-generation-architectures.prose.3cc358c6147b": {
+      "state": "editorial_or_question",
+      "rationale": "Asks for the source of proposals and the acceptance condition. It specifies no decoder behavior."
+    },
+    "fast-generation-architectures.prose.efa3c9ca1779": {
+      "state": "editorial_or_question",
+      "rationale": "Poses the adoption question without recommending promotion."
+    },
+    "fast-generation-architectures.prose.abe2679e06ee": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The surrounding passage limits the use of twelve request timings. It reports no new result about competing requests."
+    },
+    "fast-generation-architectures.prose.90a5250e3a79": {
+      "state": "historical_or_source_report",
+      "rationale": "The July import reports a public calibration summary. It leaves model quality and speed open. The accepted no-change decision still applies."
+    },
+    "fast-generation-architectures.prose.9ad4e3cee0ee": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The inequality follows by comparing 45 / T_multiple with 44 / T_single for positive times and equally useful tasks. It describes a hypothetical crossover, without reporting an elapsed time."
+    },
+    "fast-generation-architectures.prose.f41d28c3e91f": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Two aggregate counts cannot identify the assignment of individual candidates to tasks. The import omits the underlying submissions."
+    },
+    "fast-generation-architectures.prose.a8f205482b2f": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The proposed stroke comparison defines two clocks for a future measurement."
+    },
+    "fast-generation-architectures.prose.7d6b1449d411": {
+      "state": "editorial_or_question",
+      "rationale": "The table header defines how to read each cell."
+    },
+    "fast-generation-architectures.prose.fbf6dc292d88": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The reported aggregate omits the first visible output time."
+    },
+    "fast-generation-architectures.prose.9d255033ab86": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The paragraph timing example distinguishes wall time from kernel time."
+    },
+    "fast-generation-architectures.prose.c2812eb1f489": {
+      "state": "nonmaterial_explanation",
+      "rationale": "This is a conditional measurement choice when approval blocks release."
+    },
+    "fast-generation-architectures.prose.85146fe04e38": {
+      "state": "nonmaterial_explanation",
+      "rationale": "A changed suffix can leave the cached prefix unchanged in the example."
+    },
+    "fast-generation-architectures.prose.08a795ebc3a6": {
+      "state": "nonmaterial_explanation",
+      "rationale": "This line specifies a batch reporting unit."
+    },
+    "fast-generation-architectures.prose.750dcff68e53": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The short codes illustrate the explicit limit of the context check."
+    },
+    "fast-generation-architectures.prose.a91d55dad2d7": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The example admits a linear drift explanation, leaving the comparison unresolved."
     }
   },
   "prose_review_lineage": [
@@ -657,6 +711,120 @@
         "fast-generation-architectures.prose.faafd3c99381"
       ],
       "recorded_on": "2026-07-15"
+    },
+    {
+      "retired_candidate_id": "fast-generation-architectures.prose.31f2e60017fa",
+      "retired_source": "chapters/fast-generation-architectures.qmd:440",
+      "retired_sentence": "llama.cpp, and related tools show that disk- and host-backed execution is",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "Bounded source, measurement, or explicit non-claim report; it adds no independent load-bearing atom."
+      },
+      "retirement_reason": "Matched paper passages replace a list of systems. The scheduling example distinguishes the slowdown from the total time.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "fast-generation-architectures.prose.4b18b80b461d",
+      "retired_source": "chapters/fast-generation-architectures.qmd:441",
+      "retired_sentence": "FlexGen shows why batching and planned placement matter.",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "Bounded source, measurement, or explicit non-claim report; it adds no independent load-bearing atom."
+      },
+      "retirement_reason": "Matched paper passages replace a list of systems. The scheduling example distinguishes the slowdown from the total time.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "fast-generation-architectures.prose.53677f1e9c8f",
+      "retired_source": "chapters/fast-generation-architectures.qmd:442",
+      "retired_sentence": "Flash and PowerInfer show how locality can reduce transferred bytes.",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "Bounded source, measurement, or explicit non-claim report; it adds no independent load-bearing atom."
+      },
+      "retirement_reason": "Matched paper passages replace a list of systems. The scheduling example distinguishes the slowdown from the total time.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "fast-generation-architectures.prose.6b18673076ab",
+      "retired_source": "chapters/fast-generation-architectures.qmd:298",
+      "retired_sentence": "**Planned heterogeneous placement** chooses a steady assignment and transfer",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Round 18 or infrastructure-expansion prose elaborates a manifest-owned chapter obligation; it adds no independent load-bearing atom.",
+        "target_atom_id": "fast-generation-architectures.core"
+      },
+      "retirement_reason": "The revised discussion of placement distinguishes static and predictive choices. The new readings explain workload matching and the sign of the queue adjustment.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-12"
+    },
+    {
+      "retired_candidate_id": "fast-generation-architectures.prose.161ab1c7d7e3",
+      "retired_sentence": "Its thesis is not “make tokens faster.” A route becomes useful only when it improves accepted, verified, delivered work under matched quality, safety, rights, latency, tail, resource, fairness, fallback, recovery, and total-burden gates.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Summary restatement of the core joint-gate claim.",
+        "target_atom_id": "fast-generation-architectures.core"
+      },
+      "retirement_reason": "The measured lookup and reconciliation denominators remain separate.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/fast-generation-architectures.qmd:1139",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "fast-generation-architectures.prose.a7258a16dc2e",
+      "retired_sentence": "Fast generation reduces time pressure at the output boundary, but the stack must also decide when spending *more* time is warranted.",
+      "preserved_disposition": {
+        "state": "editorial_or_question",
+        "rationale": "Cross-chapter handoff framing rather than a new material claim."
+      },
+      "retirement_reason": "The measured lookup and reconciliation denominators remain separate.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/fast-generation-architectures.qmd:1182",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "fast-generation-architectures.prose.bb213b8e67f2",
+      "retired_sentence": "It is useful to Fast Generation because it preserves task quality, residual, and public-boundary fields beside generation-mode accounting; the clean live Theseus replay remains unclaimed, and it does not prove model quality, benchmark superiority, generation speed, or useful-solution-per-second improvement.",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "Bounded Project Theseus import and non-claim report."
+      },
+      "retirement_reason": "The measured lookup and reconciliation denominators remain separate.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/fast-generation-architectures.qmd:1145",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "fast-generation-architectures.prose.98583da8beda",
+      "retired_sentence": "The sections on and show how to measure those costs. and give the editorial and evidentiary record.",
+      "preserved_disposition": {
+        "state": "editorial_or_question",
+        "rationale": "Navigation to the measurements and source mapping."
+      },
+      "retirement_reason": "Restored the words of a Markdown link that the previous scan discarded. The original text and decision remain here for comparison.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/fast-generation-architectures.qmd:74",
+      "replacement_candidate_ids": [
+        "fast-generation-architectures.prose.c3ca066d1fa1"
+      ]
+    },
+    {
+      "retired_candidate_id": "fast-generation-architectures.prose.827b0f33b7cf",
+      "retired_sentence": "The shows how model size, worker count and the date of the Linux baseline change a hardware throughput claim.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Cross-reference to the corrected ProbeLogits hardware comparison."
+      },
+      "retirement_reason": "Restored the words of a Markdown link that the previous scan discarded. The original text and decision remain here for comparison.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/fast-generation-architectures.qmd:802",
+      "replacement_candidate_ids": [
+        "fast-generation-architectures.prose.af083f95afdc"
+      ]
     }
   ],
   "non_claims": [

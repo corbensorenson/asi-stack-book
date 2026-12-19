@@ -1,0 +1,1193 @@
+{
+ "path": "products/evidence_passages.json",
+ "sha256": "8a7901d41fb6a5dbf0c3157656e8b209520fefcbb3ad613a1025b5c57d9c6507",
+ "prior": "653719c9edd7c6ad0918be3f830e25a3e80bb371",
+ "records": {
+  "0": {
+   "id": "atlas-corrected-decision",
+   "title": "Answerability Atlas baseline correction at budget 128",
+   "summary": "Expanding the comparator pool from six to eight by including expand_all (buy all) and random_expand reduced mean paid-oracle headroom from 0.052142 to 0.035299 at budget 128. The mean fell below the 0.04 continuation threshold, changing the decision to stop.",
+   "limit": "The correction reused 24 authored worlds and fixed seeds after outcomes were inspected. The ordinary interval remains positive and includes 0.04. The result does not establish zero benefit or supply fresh confirmation.",
+   "extra": [
+    "atlas-corrected-decision",
+    "Answerability Atlas baseline correction at budget 128",
+    "current",
+    "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#atlas-baseline-correction",
+    "Why did the Atlas stop after adding the buy-all baseline?",
+    "Retain the stop decision under the declared screen and predeclare the strongest feasible comparators in each budget regime before a fresh comparison.",
+    "Failed declared threshold",
+    "Same-seed rescoring after completing the feasible comparator pool.",
+    "Answerability Atlas, Section 8.2 and Table 5.",
+    "['buy all baseline', 'Atlas comparator correction', '0.035299', 'headroom threshold', 'buying more context', 'paid oracle headroom', 'Atlas E18']",
+    "[{'predicate': 'supersedes_decision', 'target': 'evidence_passage:atlas-original-proceed-decision'}, {'predicate': 'explained_by', 'target': 'evidence_passage:atlas-headroom-methods'}, {'predicate': 'discusses_claim', 'target': 'claim:benchmark-ratchets-and-anti-goodhart-evidence.core'}, {'predicate': 'cites_source', 'target': 'source:answerability_atlas_synthesis'}]",
+    "[{'label': 'Corrected comparator pool and Table 5', 'url': 'papers/answerability_atlas_synthesis.html#completing-the-comparator-pool'}, {'label': 'Reader decision', 'url': 'reader/chapters/unit-22-evaluation-readiness-thresholds-and-structured-assurance.html#benchmarks-need-ratchets'}]",
+    "[{'url': 'chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#atlas-baseline-correction', 'paragraphs': ['Before opening the next holdout']}, {'url': 'papers/answerability_atlas_synthesis.html#a-policy-headroom-screen-not-a-theorem', 'paragraphs': ['The prewritten rule']}, {'url': 'papers/answerability_atlas_synthesis.html#completing-the-comparator-pool', 'paragraphs': ['Adding comparators cannot make the same rule easier to pass'], 'table': 0}, {'url': 'papers/answerability_atlas_synthesis.html#availability-construction-and-selection', 'paragraphs': ['Figure 2. Expand-all deployment funnel', 'At budgets 32, 64 and 128']}]",
+    "What advantage would the paid oracle have on new worlds?"
+   ]
+  },
+  "1": {
+   "id": "atlas-headroom-methods",
+   "title": "Answerability Atlas inference units and headroom estimator",
+   "summary": "The world is the inference unit. Average fixed optimizer seeds within each world, resample worlds jointly across conditions, and select the largest comparator mean within each draw. The charged reference reduces the key-oracle policy's available budget.",
+   "limit": "The reported percentile intervals condition on the generator and fixed optimizer seeds. A hypothetical key oracle does not supply an actual probe's later observations or bound every possible diagnostic policy.",
+   "extra": [
+    "atlas-headroom-methods",
+    "Answerability Atlas inference units and headroom estimator",
+    "papers/answerability_atlas_synthesis.html#independent-units-and-inference-status",
+    "What gets averaged within a world, how does the Atlas bootstrap choose the comparator, and what does the oracle charge represent?",
+    "Exploratory estimator and scope",
+    "Answerability Atlas, Sections 2.2 and 8.1 and Appendix B.",
+    "['Atlas inference unit', 'Atlas headroom methods', 'Atlas bootstrap seed', 'paired-world resampling', 'Appendix B estimator', 'hypothetical information charge', 'oracle limitations']",
+    "[{'predicate': 'cites_source', 'target': 'source:answerability_atlas_synthesis'}]",
+    "[{'url': 'papers/answerability_atlas_synthesis.html#independent-units-and-inference-status', 'paragraphs': ['The principal inference unit']}, {'url': 'papers/answerability_atlas_synthesis.html#a-policy-headroom-screen-not-a-theorem', 'paragraphs': ['The final exploratory question', 'Two qualifications prevent an overclaim']}, {'url': 'papers/answerability_atlas_synthesis.html#appendix-b.-estimator-and-operational-decision', 'paragraphs': ['Let Y(w,m,B)', 'H_c(B)', 'For each bootstrap draw', 'The final operational rule']}]",
+    "How much would a real diagnostic probe improve results on independent worlds or new optimizer seeds?"
+   ]
+  },
+  "2": {
+   "id": "atlas-original-proceed-decision",
+   "title": "Answerability Atlas original proceed decision (superseded)",
+   "summary": "The original six-comparator screen passed at budget 128 with mean H4 of 0.052142 and ordinary 95% lower limit of 0.031653. The correction superseded the proceed decision.",
+   "limit": "The historical screen omitted two available comparators. The eight-comparator decision E18 governs interpretation. The original record E16 is retained.",
+   "extra": [
+    "atlas-original-proceed-decision",
+    "Answerability Atlas original proceed decision (superseded)",
+    "superseded",
+    "papers/answerability_atlas_synthesis.html#appendix-a.-artifact-references-and-historical-reading-order",
+    "What did the original six-comparator Atlas screen report?",
+    "Superseded decision",
+    "Answerability Atlas, Appendix A (E16 and E18) and Table 5 (original and corrected means).",
+    "['Atlas six-comparator screen', 'Atlas original proceed decision', 'Atlas E16']",
+    "[{'predicate': 'cites_source', 'target': 'source:answerability_atlas_synthesis'}]",
+    "[{'label': 'Original and corrected results in Table 5', 'url': 'papers/answerability_atlas_synthesis.html#completing-the-comparator-pool'}]"
+   ]
+  },
+  "3": {
+   "id": "shipment-shared-observation",
+   "title": "Two shipment receipts from a shared webhook",
+   "summary": "The dashboard mirrors the supplier webhook. The two displays establish one reported event. A dock observation tied to this shipment and cutoff could establish receipt independently.",
+   "limit": "This is an authored exercise about observation lineage. It provides no field estimate of error correlation or the benefit of independent audits.",
+   "extra": [
+    "shipment-shared-observation",
+    "Two shipment receipts from a shared webhook",
+    "reader/chapters/unit-15-verification-bandwidth-claim-ledgers-and-proof.html#what-this-establishes",
+    "Do two receipts from one webhook independently verify delivery?",
+    "Retain the narrower reported-event claim and seek a separate observation of arrival.",
+    "Authored exercise",
+    "Trace each receipt to its originating observation.",
+    "['shipment', 'shared webhook', 'two logs agree', 'independent corroboration', 'shared observation']",
+    "[{'predicate': 'explained_by', 'target': 'reader_unit:unit-15'}, {'predicate': 'discusses_claim', 'target': 'claim:verification-bandwidth-and-context-adequacy.core'}]",
+    "[{'label': 'Try the decision exercise', 'url': 'reader/chapters/unit-15-verification-bandwidth-claim-ledgers-and-proof.html#decision-exercise-two-logs-agree-on-a-shipment'}]"
+   ]
+  },
+  "4": {
+   "id": "grant-at-effect",
+   "title": "Grant at commit and delayed observation",
+   "summary": "The effect at tick 1 used the active grant. A later observation of that journal row after revision 2 did not invalidate the earlier write. Both checked transactions withheld a write after expiry or revocation.",
+   "limit": "Four ordered schedules in a shared local database under one operator. A partitioned remote sink, production enforcement, and distributed failure behavior remain outside the comparison.",
+   "extra": [
+    "grant-at-effect",
+    "Grant at commit and delayed observation",
+    "chapters/system-boundaries-and-authority.html#grant-to-effect-authority",
+    "Was the write unauthorized if it was observed after revocation?",
+    "Check the grant at commit and cite the observation of the exact effect separately.",
+    "['grant may change', 'revocation delayed effect', 'late observation', 'grant-to-effect trace']",
+    "[{'predicate': 'discusses_claim', 'target': 'claim:system-boundaries-and-authority.core'}, {'predicate': 'explained_by', 'target': 'chapter:system-boundaries-and-authority'}, {'predicate': 'examines_run', 'target': 'study_run:authority-commit-ordering'}]",
+    "[{'label': 'Command handoff', 'url': 'chapters/intent-to-execution-contracts.html#grant-to-effect-command'}, {'label': 'Runtime handoff', 'url': 'chapters/runtime-adapters-tool-permissions-and-human-approval.html#grant-to-effect-runtime'}, {'label': 'Recovery handoff', 'url': 'chapters/governed-operations-incident-command-and-graceful-degradation.html#grant-to-effect-recovery'}]"
+   ]
+  },
+  "5": {
+   "id": "receiver-matched-access",
+   "title": "Receiver gateway with matched status access",
+   "summary": "Both second-source designs verified 80 of 288 closures. Primary-only status verified 48. Relaying status through a gateway saved 192 caller requests and added 54,168 status payload bytes.",
+   "limit": "Four authored tasks and controlled projections under local same-owner services. Incident frequencies, independent faults and active operator time remain open.",
+   "extra": [
+    "receiver-matched-access",
+    "Receiver gateway with matched status access",
+    "reader/quickstart.html#matched-receiver-access",
+    "Does one gateway close more requests when both routes have a second status source?",
+    "Retain primary-only status where its evidence is sufficient. Compare end-to-end costs and actual availability before choosing a second-source placement.",
+    "['receiver availability', 'gateway versus caller', 'two status sources', 'matched receiver']",
+    "[{'predicate': 'examines_run', 'target': 'study_run:receiver-availability'}, {'predicate': 'discusses_claim', 'target': 'claim:artifact-graphs-audit-logs-and-replay.core'}]"
+   ]
+  },
+  "6": {
+   "id": "verifier-measurement-boundary",
+   "title": "Verifier revision checks and measured work",
+   "summary": "The 30- and 38-checkpoint runs matched ordinary memoization on the expected routes. The latter measured the same 164 pipe messages and 16,816 payload bytes per arm. The serialized arm encoded 1,616 additional local cache bytes.",
+   "limit": "Authored public-copy cases with a supplied or same-owner revision. No active operator time was measured. The 38-checkpoint diagnostic also excludes framing, work-counter collection and startup.",
+   "extra": [
+    "verifier-measurement-boundary",
+    "Verifier revision checks and measured work",
+    "chapters/stable-capability-fields.html?view=ai#verifier-measurement-boundary",
+    "How many minutes of operator time did serialized verifier handoff save in production?",
+    "Keep ordinary memoization at this boundary and measure labor and end-to-end cost in a separately operated workload.",
+    "Outside measurement for operator time",
+    "['active operator time', 'production labor savings']",
+    "Matched local revision and process-boundary checks.",
+    "['verifier operator time', 'production operator minutes', 'verifier revision freshness', 'serialized handoff work']",
+    "[{'predicate': 'discusses_claim', 'target': 'claim:stable-capability-fields.core'}, {'predicate': 'qualifies_study', 'target': 'study:verifier-rollout'}, {'predicate': 'examines_run', 'target': 'study_run:verifier-revision-freshness'}, {'predicate': 'examines_run', 'target': 'study_run:verifier-process-boundary'}]",
+    "[{'label': 'Decision about staff hours', 'url': 'chapters/stable-capability-fields.html#verifier-labor-decision'}]",
+    "How much staff time or payroll expense did the handoff save?"
+   ]
+  },
+  "7": {
+   "id": "h-net-serving",
+   "title": "H-Net dynamic chunking and batched serving cost",
+   "summary": "Learned chunking can shorten the deep sequence. Variable chunk counts change batching and memory, and the paper's matched data and FLOP comparisons do not determine wall time.",
+   "limit": "The paper reports implementation-dependent slowdown and batching difficulties. Mixed-length serving throughput at a shared quality target remains an adoption test.",
+   "extra": [
+    "h-net-serving",
+    "H-Net dynamic chunking and batched serving cost",
+    "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#h-net-learns-the-sequence-hierarchy",
+    "Do fewer deep-stage positions make H-Net cheaper to serve?",
+    "Compare verified outputs per unit of elapsed time on matched raw inputs and mixed-length batches, including fallback and peak memory.",
+    "Source-reported comparison",
+    "H-Net, Sections 2.1–2.4 (hierarchy), 3 (comparisons) and 4 (efficiency limitations).",
+    "['H-Net serving', 'dynamic chunking', 'deep-stage byte positions', 'batched latency']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_h_net_2025'}, {'predicate': 'explained_by', 'target': 'chapter:replaceable-cognitive-substrates-beyond-transformer-monoculture'}]"
+   ]
+  },
+  "8": {
+   "id": "jepa-alignment-boundary",
+   "title": "Platonic JEPA alignment and downstream competence",
+   "summary": "The paper measures specified representation alignment. Its conditional theorem uses an identity predictor. Task-preserving replacement calls for a separate downstream comparison.",
+   "limit": "The source-reported alignment comparison does not qualify a controller or a deployed reasoner. Action-conditioned prediction requires its own evidence.",
+   "extra": [
+    "jepa-alignment-boundary",
+    "Platonic JEPA alignment and downstream competence",
+    "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#jepa-is-a-prediction-objective-not-a-complete-agent",
+    "Does JEPA alignment establish action-conditioned prediction or reasoning ability?",
+    "Keep the downstream consumer fixed and test whether the representation preserves the differences that determine the task.",
+    "Source-reported comparison",
+    "Platonic JEPA, Sections 2.1–2.3 (theorem and conditions), 4.2–4.3 (alignment) and 7 (limits).",
+    "['Platonic JEPA', 'good views', 'identity predictor', 'actions after representation alignment']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_platonic_representation_jepa_2026'}, {'predicate': 'explained_by', 'target': 'chapter:replaceable-cognitive-substrates-beyond-transformer-monoculture'}]"
+   ]
+  },
+  "9": {
+   "id": "conformal-coverage-unit",
+   "title": "Conformal coverage with missing sensors during a maneuver",
+   "summary": "Modality-conditioned conformal coverage uses exchangeability within the sensor pattern. Frame-level coverage does not quantify whole-maneuver coverage when failures and observations are correlated.",
+   "limit": "The source supplies a conditional coverage result. The vibration example is a deployment condition to test, with representative episodes as the unit.",
+   "extra": [
+    "conformal-coverage-unit",
+    "Conformal coverage with missing sensors during a maneuver",
+    "chapters/perception-sensor-fusion-and-observation-trust.html#how-often-is-the-true-state-inside-the-prediction-set",
+    "Does frame coverage apply to a maneuver with vibration-driven sensor loss?",
+    "Evaluate by sensor availability pattern and by the actual decision unit.",
+    "['missing modalities', 'frame coverage', 'within-pattern exchangeability', 'maneuver coverage']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_conformal_missing_modalities_2026'}, {'predicate': 'explained_by', 'target': 'chapter:perception-sensor-fusion-and-observation-trust'}]"
+   ]
+  },
+  "10": {
+   "id": "persona-steering-attribution",
+   "title": "Persona steering and neuron-level attribution",
+   "summary": "A successful activation intervention can demonstrate a behavioral change for the tested prompts. Persona-level control can be distributed, and several directions can exhibit similar effects.",
+   "limit": "Model revision, layer, intervention magnitude, prompt distribution and behavioral tests constrain attribution. A local steering effect does not establish a universal personality coordinate.",
+   "extra": [
+    "persona-steering-attribution",
+    "Persona steering and neuron-level attribution",
+    "chapters/white-box-evidence-interpretability-and-activation-governance.html#personality-and-persona-steering",
+    "Does changing a model persona identify one personality neuron?",
+    "Test matched and random controls, prompts outside the steering set, and unintended changes before relying on a steering policy.",
+    "Source-reported perturbation experiment",
+    "Steering non-identifiability, Figure 1 and Appendices B and C.",
+    "['personality steering', 'persona control', 'personality neuron', 'steering non-identifiability']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_steering_nonidentifiability_2026'}, {'predicate': 'explained_by', 'target': 'chapter:white-box-evidence-interpretability-and-activation-governance'}]"
+   ]
+  },
+  "11": {
+   "id": "emeans-retrieval-rebuild",
+   "title": "e-means and the release-note retrieval index rebuild",
+   "summary": "Compare clusterers on the same documents and retrieval tasks. Keep stable source identities, authority and expiry metadata, and evidence for whether protected or uncommon notes remain retrievable.",
+   "limit": "The release-note rebuild is a worked comparison design. A clustering benchmark does not establish reliable retrieval for this collection.",
+   "extra": [
+    "emeans-retrieval-rebuild",
+    "e-means and the release-note retrieval index rebuild",
+    "chapters/virtual-context-abi.html#release-note-index-rebuild",
+    "What should survive an e-means release-note index rebuild?",
+    "Treat the cluster index as a replaceable retrieval aid and verify prompt-independent access to the underlying authoritative notes.",
+    "Authored comparison design",
+    "e-means, Table 4 (fitting) and Appendix L (retrieval recall at fixed selectivity).",
+    "['e-means', 'release-note index', 'clustering alternatives', 'retrieval index rebuild', 'index lost the correction', 'cheaper index missed the corrected passage', 'how do I know if my index lost the correction']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_emeans_2026'}, {'predicate': 'explained_by', 'target': 'chapter:virtual-context-abi'}]",
+    "[{'label': 'Clustering method comparison', 'url': 'chapters/virtual-context-abi.html#clustering-the-retrieval-index'}]",
+    "Which solver finds every revised document on an unseen corpus?"
+   ]
+  },
+  "12": {
+   "id": "receiver-placement-decision",
+   "title": "When a second hop pays for itself",
+   "summary": "The local gateway saved 192 caller requests at a cost of 54,168 status-payload bytes. When the primary was known unavailable before dispatch, both placements used eight caller requests on eight package lineages and the gateway added about 2,033 response bytes per verified fallback.",
+   "limit": "Local status cells and remote package reads have different failure schedules and byte boundaries. Operator time and outage frequency were unmeasured.",
+   "extra": [
+    "receiver-placement-decision",
+    "When a second hop pays for itself",
+    "chapters/resource-economics-and-token-budgets.html#receiver-break-even",
+    "When is the second hop worth it?",
+    "Price the avoided requests in the actual workload. Use direct fallback when skipping the unavailable primary saves the same calls.",
+    "['second hop', 'cost of an extra relay', 'gateway break even', 'caller already knows to skip primary', 'when is the second hop worth it']",
+    "How often do the two delivery services fail independently in production?",
+    "[{'predicate': 'examines_run', 'target': 'study_run:receiver-live-transport'}, {'predicate': 'examines_run', 'target': 'study_run:receiver-availability'}]"
+   ]
+  },
+  "13": {
+   "id": "cram-replacement-decision",
+   "title": "Should a faster puzzle fit replace the maze solver?",
+   "summary": "A CRAM maze variant matched 999 of 1,000 labeled paths but left an extra branch in the repeated error. A warm training fit leaves the downstream path check and fallback unpaid.",
+   "limit": "Source-reported puzzle fits and authored task structure. End-to-end service latency at matched path quality remains unmeasured.",
+   "extra": [
+    "cram-replacement-decision",
+    "Should a faster puzzle fit replace the maze solver?",
+    "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#cram-learned-constraint-search",
+    "Should we switch to the learned solver after a fast training run?",
+    "Retain breadth-first search until the candidate delivers more legal shortest paths under the same serving budget.",
+    "['fast puzzle training', 'maze solving speed', 'CRAM versus breadth first search', 'warm fit versus inference']",
+    "How much production serving time does CRAM save on my graphs?",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_cram_2026'}]"
+   ]
+  },
+  "14": {
+   "id": "weight-program-transfer",
+   "title": "Should we copy a weight edit or rerun the program?",
+   "summary": "WeightCode reran ten programs on five independently trained vision transformers. Recomputing an edit from destination weights and examples preserved much more of the original gain than copying the numerical delta.",
+   "limit": "Same architecture and bounded calibration and retention conditions. Portability to different architectures and the full search cost remain open.",
+   "extra": [
+    "weight-program-transfer",
+    "Should we copy a weight edit or rerun the program?",
+    "chapters/cognitive-compilation-and-semantic-ir.html#weight-program-transfer",
+    "Which weight-space programming artifact transfers across checkpoints?",
+    "Keep the editing program with its calibration requirements and retest each destination against its original checkpoint.",
+    "Source-reported comparison",
+    "['weight space programming', 'weight-space programming', 'weight edits', 'WeightCode', 'ROME Tracr', 'FWSP', 'copy a weight patch', 'weight editing program transfer']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_weightcode_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_fwsp_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_wsp_icl_2026'}]",
+    "[{'label': 'Reader decision', 'url': 'reader/chapters/unit-13-cognitive-compilation-and-semantic-ir.html#reader-weight-program'}]"
+   ]
+  },
+  "15": {
+   "id": "better-model-or-better-editor",
+   "title": "Did self-editing produce a better editor?",
+   "summary": "In SELFWRITE, four updates over five generations raised average held-out math accuracy by 1.45 percentage points. The edited solver also authored the next candidates.",
+   "limit": "One 500-problem test from the same math corpus. The comparison leaves performance of the original and updated editors on matched fresh targets open.",
+   "extra": [
+    "better-model-or-better-editor",
+    "Did self-editing produce a better editor?",
+    "chapters/recursive-self-improvement-boundaries.html#better-model-or-better-editor",
+    "Does recursive self-improvement produce better future editors?",
+    "Separate solver performance from editor performance and compare fresh targets under equal history and compute.",
+    "Source-reported comparison",
+    "['RSI', 'self improvement', 'recursive self improvement', 'SELFWRITE', 'better editor', 'AIDE squared', 'RSI-Env', 'RecurSciBench']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_selfwrite_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_rsi_env_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_recurscibench_2026'}]",
+    "[{'label': 'Reader decision', 'url': 'reader/chapters/unit-25-recursive-improvement-replication-and-containment.html#reader-better-editor'}]"
+   ]
+  },
+  "16": {
+   "id": "inference-kernel-placement",
+   "title": "Does bare-metal inference outperform Linux?",
+   "summary": "The corrected Anima table reports 1,344 versus 1,301 tokens/s on 135M at eight workers or threads, and 12.73 versus 15.0 on 7B under the reported comparison.",
+   "limit": "Single Ryzen machine. Linux and bare-metal measurements came from different campaigns, with sustained load on the 7B bare-metal run. No matched Pi energy or recovery result.",
+   "extra": [
+    "inference-kernel-placement",
+    "Does bare-metal inference outperform Linux?",
+    "chapters/physical-compute-infrastructure-energy-and-environmental-constraints.html#inference-kernel-placement",
+    "Should the inference engine replace Linux on this appliance?",
+    "Keep a minimal Linux baseline and measure the service deadline, energy per accepted answer and recovery on the intended device.",
+    "Source-reported comparison",
+    "['bare metal inference', 'inference engine as operating system', 'inference OS', 'Anima OS', 'ProbeLogits', 'boot straight into inference', 'BugBrain Linux comparison', 'inference kernel']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_probelogits_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_exomem_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_nuraos_2026'}]",
+    "[{'label': 'Reader decision', 'url': 'reader/chapters/unit-24-physical-compute-energy-and-infrastructure.html#reader-inference-kernel'}]"
+   ]
+  },
+  "17": {
+   "id": "citation-release-thresholds",
+   "title": "When should a scientific verdict leave the review queue?",
+   "summary": "On 299 reserved SciFact claims, pooling released 37 verdicts with a complete rationale and 50 unsupported verdicts. A mandatory agreement rule delivered 22 and 30. Both missed the triage review budget.",
+   "limit": "A fixed retrieval and sentence budget, one frozen inference model and a partial annotation standard. The publication policy held every case.",
+   "extra": [
+    "citation-release-thresholds",
+    "When should a scientific verdict leave the review queue?",
+    "chapters/verification-bandwidth-and-context-adequacy.html#citation-release-thresholds",
+    "How do citation checks change the threshold for releasing a scientific verdict?",
+    "Keep pooling as the comparison and test retrieval coverage before increasing the checking budget.",
+    "Local paired study on external data",
+    "['SciFact', 'scientific claim verification', 'citation threshold', 'scientific verdicts', 'scientific claim checked against a paper']",
+    "[{'predicate': 'examines_run', 'target': 'study_run:scifact-release'}, {'predicate': 'discusses_claim', 'target': 'claim:verification-bandwidth-and-context-adequacy.core'}, {'predicate': 'cites_source', 'target': 'source:ext_scifact_2020'}]",
+    "[{'label': 'Paired release decisions', 'url': 'products/evidence-registry/study-scientific-citation.html#run-scifact-release'}, {'label': 'Routing disagreement', 'url': 'chapters/routing-heads-and-specialist-cores.html#citation-routing'}, {'label': 'Cost and utility', 'url': 'chapters/the-efficient-asi-hypothesis.html#citation-efficiency'}]"
+   ]
+  },
+  "18": {
+   "id": "fresh-citation-retrieval",
+   "title": "Which retrieval change recovers the citation?",
+   "summary": "In 65 SciFact-Open claims, the original ranking delivered four justified verdicts. Replacing the document ranker delivered two and changing only sentence selection delivered three.",
+   "limit": "Human-highlight credit in a fixed candidate catalog with incomplete judgments. Every arm had the same model-call budget and token ceiling. Actual token counts varied.",
+   "extra": [
+    "fresh-citation-retrieval",
+    "Which retrieval change recovers the citation?",
+    "chapters/verification-bandwidth-and-context-adequacy.html#fresh-citation-retrieval",
+    "Would a new ranker or a different pair of sentences recover more justified answers on fresh papers?",
+    "Keep the original ranking as the experimental reference. Both single changes lost justified releases.",
+    "Paired study on external data",
+    "['fresh citation retrieval', 'SciFact Open', 'SciFact-Open', 'fresh paper ranking', 'BM25 citation selection']",
+    "[{'predicate': 'examines_run', 'target': 'study_run:fresh-citation-retrieval'}, {'predicate': 'cites_source', 'target': 'source:ext_scifact_open_2022'}]",
+    "[{'label': 'Four rankings on claim 833', 'url': 'products/evidence-registry/study-citation-retrieval.html#run-fresh-citation-retrieval--case-833'}, {'label': 'Original threshold experiment', 'url': 'chapters/verification-bandwidth-and-context-adequacy.html#citation-release-thresholds'}]"
+   ]
+  },
+  "19": {
+   "id": "energy-per-response",
+   "title": "From a token meter to an answer bill",
+   "summary": "The reported maximum batches of 512 and 128 used 95 and 2,192 GPU joules per response respectively.",
+   "limit": "One B200 and Qwen3-32B. The output lengths and batch sizes differed. Facility energy is outside the measurement.",
+   "extra": [
+    "energy-per-response",
+    "From a token meter to an answer bill",
+    "chapters/physical-compute-infrastructure-energy-and-environmental-constraints.html#from-a-token-meter-to-an-answer-bill",
+    "What is GPU energy per response at the reported batch sizes?",
+    "Compare request energy at the required quality and latency.",
+    "Source-reported result",
+    "['energy per response', 'GPU joules', '2,192 joules per response']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_inference_joules_2026'}]"
+   ]
+  },
+  "20": {
+   "id": "reader-editor-choice",
+   "title": "Who gets to write the next edit?",
+   "summary": "A solver gained 1.45 percentage points on 500 held-out math problems. Editing an untouched target is a separate comparison.",
+   "limit": "Same math corpus and four sampled answers per problem. The successor editor comparison remains open.",
+   "extra": [
+    "reader-editor-choice",
+    "Who gets to write the next edit?",
+    "reader/chapters/unit-25-recursive-improvement-replication-and-containment.html#reader-better-editor",
+    "Which checkpoint gets the editor’s job?",
+    "Retain the parent as editor pending fresh target evidence.",
+    "Source-reported result",
+    "['next editor', 'editor appointment']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_selfwrite_2026'}]"
+   ]
+  },
+  "21": {
+   "id": "kmeans-seeding",
+   "title": "What does the k-means++ approximation guarantee cover?",
+   "summary": "Theorem 1.1 bounds expected squared-distance cost by 8(ln k + 2) times optimum.",
+   "limit": "Expectation over random seeding. A particular run can exceed the bound.",
+   "extra": [
+    "kmeans-seeding",
+    "What does the k-means++ approximation guarantee cover?",
+    "chapters/virtual-context-abi.html#clustering-the-retrieval-index",
+    "How good are the initial centers in expectation?",
+    "Choose the distance and k before comparing clusterings.",
+    "Source-reported result",
+    "['k-means++ seeding guarantee']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_kmeans_plus_plus_2007'}]"
+   ]
+  },
+  "22": {
+   "id": "search-transfer-report",
+   "title": "Can a different clue reach the same evidence?",
+   "summary": "First place on eight of eight reserved lookups after the update, two before.",
+   "limit": "Eight authored questions across four targets. Human review time was unmeasured.",
+   "extra": [
+    "search-transfer-report",
+    "Can a different clue reach the same evidence?",
+    "products/evidence-registry/search-transfer.html",
+    "How well did ordinary search recover the intended section?",
+    "Research reference",
+    "['reserved ordinary search results', 'search transfer report']",
+    "[{'predicate': 'explained_by', 'target': 'study:claim-review'}]"
+   ]
+  },
+  "23": {
+   "id": "research-bibliographies",
+   "title": "Export a research bibliography",
+   "summary": "Chapter and study downloads in BibTeX and CSL-JSON.",
+   "limit": "An inventory entry or citation does not by itself support a claim.",
+   "extra": [
+    "research-bibliographies",
+    "Export a research bibliography",
+    "products/evidence-registry/bibliographies/index.html",
+    "Where can I download chapter and study citations?",
+    "Research reference",
+    "['external.bib', 'external.json', 'bibliography downloads']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:open-research-agenda-and-bibliography-plan'}]"
+   ]
+  },
+  "24": {
+   "id": "byteflow-boundary-budget",
+   "title": "ByteFlow with a fixed learned boundary budget",
+   "summary": "ByteFlow chooses boundary positions within a fixed budget. One of three useful splits is dropped when only two fit. Table 3 compares chunking rules at the same 0.6B architecture and 50B-token training scale.",
+   "limit": "The training comparison reports bits per byte and downstream scores. Test literal identifier recovery and semantic fidelity on the intended workload separately.",
+   "extra": [
+    "byteflow-boundary-budget",
+    "ByteFlow with a fixed learned boundary budget",
+    "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#a-fixed-budget-for-learned-byte-boundaries",
+    "What happens to useful splits under top-K byte chunking, and what did ByteFlow measure?",
+    "Source-reported comparison",
+    "ByteFlow, Table 3.",
+    "['ByteFlow', 'ByteFlow Table 3', 'adaptive byte compression', 'fixed budget for learned byte boundaries', 'top-K byte boundaries']",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_byteflow_2026'}]"
+   ]
+  },
+  "25": {
+   "id": "scifact-scoring-ceiling",
+   "title": "How many claims could the benchmark certify?",
+   "summary": "38 of 65 under the catalog, annotation and sentence budget; four justified baseline releases.",
+   "limit": "A retrospective scoring ceiling under the original evidence rule.",
+   "extra": [
+    "scifact-scoring-ceiling",
+    "How many claims could the benchmark certify?",
+    "chapters/verification-bandwidth-and-context-adequacy.html#citation-scoring-ceiling",
+    "What was the two-sentence scoring ceiling?",
+    "Research reference",
+    "['two sentence scoring ceiling', 'certifiable papers', 'SciFact Open scoring ceiling', 'retrospective two sentence ceiling']",
+    "[{'predicate': 'explained_by', 'target': 'study_run:fresh-citation-retrieval'}]"
+   ]
+  },
+  "26": {
+   "id": "release-observer-total-work",
+   "title": "Total request cost of the matched release observer",
+   "summary": "Direct fallback made 144 total requests and the gateway made 240 for the same 24 verified closures.",
+   "limit": "Controlled single-caller conditions with a shared filesystem.",
+   "extra": [
+    "release-observer-total-work",
+    "Total request cost of the matched release observer",
+    "chapters/integrated-reference-architecture.html#matched-release-observers",
+    "Which release observer used fewer total requests?",
+    "Research reference",
+    "['status requests across all hops']",
+    "[{'predicate': 'explained_by', 'target': 'study_run:paired-release-observers'}]"
+   ]
+  },
+  "27": {
+   "id": "dory-depth-table",
+   "title": "Choose a Dory loop count for MATH-500 or GSM8K",
+   "summary": "Four loops gave 69.40% on MATH-500. Two loops already tied the highest GSM8K score.",
+   "limit": "Base checkpoint, two tasks. The score table leaves time per correct answer unmeasured.",
+   "extra": [
+    "dory-depth-table",
+    "Choose a Dory loop count for MATH-500 or GSM8K",
+    "reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#choose-loop-depth",
+    "['Dory', 'MATH-500', 'GSM8K', 'Dory MATH-500', 'Dory Table 1', 'loop depth']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_dory_loop_budget_2026'}, {'predicate': 'explained_by', 'target': 'evidence_passage:loop-serving-cost'}]"
+   ]
+  },
+  "28": {
+   "id": "release-sharing-comparison",
+   "title": "Compare direct caller sharing and gateway reuse",
+   "summary": "Direct and gateway reuse verified 1,974 and 1,764, falsely closed 0 and 116, and held 74 and 168, with 1,310 and 3,128 total requests. The gateway earned placement in 0 of 256 modeled scenarios.",
+   "limit": "Logical-clock simulation on eight recurring synthetic lineages. It coalesced within each direct cache group, with no distributed direct-side lock or measured service times. The separate ideal-overlap calculation omits refresh, contention, expiry and update races.",
+   "extra": [
+    "release-sharing-comparison",
+    "Compare direct caller sharing and gateway reuse",
+    "products/evidence-registry/study-matched-release.html#release-sharing-comparison",
+    "Measured under stated conditions",
+    "['grouped release lookup', 'shared direct lock', 'ideal-overlap gateway break-even', 'release-multi-caller comparison']",
+    "[{'predicate': 'examines_run', 'target': 'study_run:release-multi-caller'}]"
+   ]
+  },
+  "29": {
+   "id": "release-crossover-decision",
+   "title": "When a measured gateway earns its hop",
+   "summary": "Direct qualified in 10 of 24 strata and the gateway in 8. Placement stayed unresolved in 6. On stable simultaneous bursts with 16 isolated caller caches, both verified 128 requests. The gateway used 144 HTTP requests and 64,768 HTTP bytes, compared with 256 and 141,312 for direct.",
+   "limit": "Separate primary, observer and gateway subprocesses with independent in-memory stores and localhost HTTP. One machine and clock, controlled unavailability and skew, and eight repeatedly measured lineages. Counts include HTTP request and response start lines, headers and bodies across both hops. TLS, setup and operator time are outside the comparison.",
+   "extra": [
+    "release-crossover-decision",
+    "When a measured gateway earns its hop",
+    "products/evidence-registry/study-matched-release.html#release-crossover-decision",
+    "Measured under stated conditions",
+    "['observed crossover', 'isolated versus shared direct cache', '16 callers', 'HTTP crossover']",
+    "[{'predicate': 'examines_run', 'target': 'study_run:release-crossover'}]"
+   ]
+  },
+  "30": {
+   "id": "scifact-certification-failures",
+   "title": "Why SciFact releases fail citation certification",
+   "summary": "The one-versus-three-paper comparison partitions failed certification into unjudged selected papers, pooled agreement, incomplete citation highlights, and disagreement with an available label.",
+   "limit": "The cohort contains 213 previously unscored claims from SciFact-Open. Paper exposure can overlap earlier experiments. Evidence quality remains undetermined for unjudged papers. Wall time, energy, and human work were unmeasured.",
+   "extra": [
+    "scifact-certification-failures",
+    "Why SciFact releases fail citation certification",
+    "products/evidence-registry/study-citation-retrieval.html#citation-certification-failures",
+    "Diagnostic partition of the original outcome",
+    "['SciFact diagnostics', 'unjudged paper', 'citation certification', 'pooled agreement']",
+    "[{'predicate': 'examines_run', 'target': 'study_run:three-paper-selection'}]"
+   ]
+  },
+  "31": {
+   "id": "release-crossover-sensitivity",
+   "title": "Which release placements depend on the latency allowance?",
+   "summary": "At 0 ms, direct qualified in 10 strata and gateway in 2. At the original 3 ms, direct qualified in 10 and gateway in 8. At 5 ms, direct qualified in 10 and gateway in 9. Omitting one lineage at 3 ms changed one stable eight-caller isolated-cache cell from unresolved to gateway.",
+   "limit": "Exploratory recalculation of the original eight repeated synthetic lineages. Margin and omission results describe decision sensitivity on these data.",
+   "extra": [
+    "release-crossover-sensitivity",
+    "Which release placements depend on the latency allowance?",
+    "products/evidence-registry/study-matched-release.html#release-crossover-sensitivity",
+    "Exploratory sensitivity analysis",
+    "['release observer p95 margin', 'gateway break-even latency', 'lineage omission', 'p95 sensitivity']",
+    "[{'predicate': 'examines_run', 'target': 'study_run:release-crossover'}]"
+   ]
+  },
+  "32": {
+   "id": "compare-your-release-trace",
+   "title": "Compare release observers on your own trace",
+   "summary": "Run the downloadable analyzer with the scheduler and commit ledger and cite this policy. Reserve untouched release lineages before tuning. Compare direct coalescing at matched access with gateway placement and apply paired closure, safety, both-hop HTTP work, and queue-inclusive p95 gates separately in every frozen workload stratum.",
+   "limit": "The analyzer uses a prespecified 3 ms latency allowance and paired closure and work gates. Supply a separate scheduler roster and authoritative commit timeline. Trace-only input yields a descriptive choice and leaves placement unresolved. Ledger checking depends on source integrity.",
+   "extra": [
+    "compare-your-release-trace",
+    "Compare release observers on your own trace",
+    "products/evidence-registry/study-matched-release.html#compare-your-release-trace",
+    "Design rationale",
+    "['bring your own trace', 'release trace analyzer', 'paired trace JSON Lines', 'unknown inner hop']",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:release-crossover-decision'}]"
+   ]
+  },
+  "33": {
+   "id": "dory-eligible-depth-policy",
+   "title": "Choose the shallowest eligible serving depth",
+   "summary": "Freeze workload-specific quality, queue-inclusive p95 and peak-memory gates. Select the shallowest measured depth passing all three, and report cost per accepted answer separately.",
+   "limit": "Proposed serving policy for a minimum-depth objective. The nearby trial measures one checkpoint and host. A deployment needs its own comparable measurements to establish eligibility.",
+   "extra": [
+    "dory-eligible-depth-policy",
+    "Choose the shallowest eligible serving depth",
+    "products/evidence-registry/dory-serving-depth.html#eligible-depth-policy",
+    "Design rationale",
+    "['shallowest', 'shallowest eligible depth', 'depth eligibility', 'serving depth default']",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:dory-local-serving'}]"
+   ]
+  },
+  "34": {
+   "id": "dory-local-serving",
+   "title": "Fixed-checkpoint loop depth on local lookup and reconciliation",
+   "summary": "One, two and four loops each passed 12 of 12 exact lookups. Lookup p95 was 2.55, 3.38 and 6.09 s; seconds per accepted answer were 2.12, 3.06 and 5.31. Reserved KV was 306, 476 and 816 MiB at 4,096-token capacity. All depths failed all 12 exact reconciliation cases per depth.",
+   "limit": "One quantized checkpoint on one warmed batch-one Apple M1 Metal slot, with greedy answers and textual reasoning off. Times include loopback and exclude startup. Concurrent multi-device p95 remains unmeasured.",
+   "extra": [
+    "dory-local-serving",
+    "Fixed-checkpoint loop depth on local lookup and reconciliation",
+    "chapters/fast-generation-architectures.html#fixed-checkpoint-depth-measurement",
+    "Measured under stated conditions",
+    "['Dory local serving', 'exact reconciliation', 'seconds per accepted answer']",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:dory-depth-table'}]"
+   ]
+  },
+  "35": {
+   "id": "loop-serving-cost",
+   "title": "Per-loop caching with speculative decoding in Dory Table 7",
+   "summary": "Dory compares per-loop and last-loop caches. A separate per-loop-cache experiment drafted four tokens at one loop and verified at four, reporting 1.11–1.53× mean prefill-plus-decode speedups against ordinary four-loop decoding on six benchmarks.",
+   "limit": "The speedups exclude initialization, queueing, tools and evaluator time. This comparison varies the decoding strategy; a depth-only effect and concurrent end-to-end p95 need separate measurements.",
+   "extra": [
+    "loop-serving-cost",
+    "Per-loop caching with speculative decoding in Dory Table 7",
+    "chapters/fast-generation-architectures.html#loop-kv-serving",
+    "['last-loop KV caching', 'four-token drafting', 'per-loop KV', 'Dory Table 7']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_dory_loop_budget_2026'}, {'predicate': 'explained_by', 'target': 'evidence_passage:dory-depth-table'}]"
+   ]
+  },
+  "36": {
+   "id": "scifact-unjudged",
+   "title": "Unjudged papers and the two-sentence ceiling",
+   "summary": "Twelve of fifteen unsupported baseline releases returned unjudged papers.",
+   "limit": "The missing label prevents benchmark credit. Scientific validity needs further evidence.",
+   "extra": [
+    "scifact-unjudged",
+    "Unjudged papers and the two-sentence ceiling",
+    "products/evidence-registry/study-citation-retrieval.html#ceiling-unsupported",
+    "['unjudged paper', 'unsupported SciFact releases']",
+    "Worked comparison",
+    "[{'predicate': 'examines_run', 'target': 'study_run:fresh-citation-retrieval'}]"
+   ]
+  },
+  "37": {
+   "id": "repair-cost-threshold",
+   "title": "115.2-unit break-even repair price",
+   "summary": "A verified route costs 14.2 units and manual review costs 43.0. At a one-in-four repair rate the break-even repair price is 115.2 units per repair.",
+   "limit": "Illustrative sensitivity calculation in a synthetic fixture. Every job eventually yields one accepted outcome, and the manual price stays fixed.",
+   "extra": [
+    "repair-cost-threshold",
+    "115.2-unit break-even repair price",
+    "chapters/resource-economics-and-token-budgets.html#repair-cost-threshold",
+    "What does the 115.2-unit repair price mean in the affordability example?",
+    "['115.2', '115.2 units', '14.2 + pR', 'repair cost break-even', 'one repair in four', 'affordability example']",
+    "At a 25% repair rate, expected cost is 14.2 + 0.25R. A repair price of 115.2 ties the fixed 43-unit manual route if each job yields one accepted outcome.",
+    "Worked sensitivity calculation",
+    "[{'predicate': 'explained_by', 'target': 'chapter:resource-economics-and-token-budgets'}]"
+   ]
+  },
+  "38": {
+   "id": "cross-owner-git",
+   "title": "Recover a downstream documentation consumer after its publisher moves a path",
+   "summary": "Across three historical Click changes and twelve cases per arm, scoped Git and the governed workflow each verified three compatible changes, repaired three consumers, reverted three publishers and held three unobservable cases. Each made 27 consumer checks. The handoff added twelve receipts and 2,993 bytes.",
+   "limit": "Historical publisher changes with constructed downstream repositories, owners and grants. Both workflows had the same evidence, permissions and recovery logic. Human recovery time and independently operated deployments remain open.",
+   "extra": [
+    "cross-owner-git",
+    "Recover a downstream documentation consumer after its publisher moves a path",
+    "chapters/system-boundaries-and-authority.html#cross-owner-git",
+    "Does scoped Git still suffice when a second owner reads the old path?",
+    "Measured under stated conditions",
+    "aa645c08d7cf121cc3fd962a4e6d20ec1cb6c6b0",
+    "Check the published document through the consumer, then repair its reference with its owner's grant or revert the publisher where authorized.",
+    "['consumer still reads old docs', 'separate downstream owner', 'cross-owner recovery', 'renamed documentation path']",
+    "[{'predicate': 'qualifies_study', 'target': 'study:scoped-git'}, {'predicate': 'discusses_claim', 'target': 'claim:system-boundaries-and-authority.core'}]"
+   ]
+  },
+  "39": {
+   "id": "reference-disagreement",
+   "title": "Hold an exact-answer recommendation on a required reference conflict",
+   "summary": "First check whether each route satisfies the exactness requirement on every input. A shared reference mismatch holds both recommendations. Compare savings when both qualify. With independently confirmed fresh answers, a cache-specific fault can disqualify the cache while the ordinary route still qualifies.",
+   "limit": "The matched Boolean follow-up tested shared mismatches under an exact-answer policy. It did not measure subjective annotation policy or route-specific faults.",
+   "extra": [
+    "reference-disagreement",
+    "Hold an exact-answer recommendation on a required reference conflict",
+    "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#reference-disagreement",
+    "When should a reference discrepancy suspend a cache recommendation?",
+    "Research reference",
+    "['same wrong answer', 'exact evaluator mismatch', 'subjective annotation disagreement', 'cached answer differs from fresh answer', 'hold before savings']",
+    "[{'predicate': 'discusses_claim', 'target': 'claim:benchmark-ratchets-and-anti-goodhart-evidence.core'}]"
+   ]
+  },
+  "40": {
+   "id": "english58-complete-model-cost",
+   "title": "Count English58's learned tables and score its n-gram separately",
+   "summary": "In one same-checkpoint replay the extracted n-gram had lower character loss than the full mixer on 93 of 96 documents, with 6,112 scored targets. The extracted compact JSON was 887,999 bytes versus 56,865,135 original memory JSON bytes. The mixer evaluated all 20 experts even though its trace showed the top two.",
+   "limit": "Archived English58 checkpoint and a shared 81-character alphabet. Excludes 32 out-of-alphabet targets, runtime code and resident memory. Overlap with checkpoint training documents is unknown.",
+   "extra": [
+    "english58-complete-model-cost",
+    "Count English58's learned tables and score its n-gram separately",
+    "chapters/compact-generative-systems-and-residual-honesty.html#english58-complete-model-cost",
+    "What did the 58 frozen scalars buy once the learned tables and expert work were counted?",
+    "Measured under stated conditions",
+    "Score TinyStories and WikiText-2 raw validation documents on the same checkpoint and verify extracted-table parity with the original n-gram expert.",
+    "['MoECOTLM English58', 'ultra-low-parameter language model', 'hidden learned state', 'count the complete artifact', 'packed n-gram', 'top-two trace']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:compact-generative-systems-and-residual-honesty'}]"
+   ]
+  },
+  "41": {
+   "id": "adder-state-and-encoding",
+   "title": "Distinguish proved recurrent carry from one-scalar benchmark qualification",
+   "summary": "RecursiveAdder uses one carry bit and a hand-designed two-ReLU transition. The digit invariant proves exact nonnegative ASCII decimal addition in its domain. LS1Art reported 10,010 correct binary additions, but the leaderboard declined admission because the encoder paired bits and the attention was fixed averaging.",
+   "limit": "The carry invariant establishes arithmetic correctness for the declared input domain. The LS1Art count is submitter-reported and the admission decision is specific to AdderBoard. Neither result measures a speed or resident-memory gain.",
+   "extra": [
+    "adder-state-and-encoding",
+    "Distinguish proved recurrent carry from one-scalar benchmark qualification",
+    "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#adder-state-and-encoding",
+    "How can a researcher tell what a tiny exact adder does versus what its encoder does?",
+    "Research reference",
+    "Trace input alignment, carry computation, constants and decoding, then compare with conventional arithmetic at matching I/O.",
+    "['RecursiveAdder', 'LS1Art', 'AdderBoard', 'one-parameter adder', 'two ReLUs', 'hand-coded weights', 'one-bit carry']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:replaceable-cognitive-substrates-beyond-transformer-monoculture'}]"
+   ]
+  },
+  "42": {
+   "id": "matched-calculator-controller",
+   "title": "Hold exact solvers fixed when testing a small calculator controller",
+   "summary": "At six seconds per case Apex scored 55 of 72 and Ultra 65 of 72. Six integration and four ANSI graph cases account for the increase. Both timed out on the same six solve cases. The full track revision changed deterministic routines and presentation as well as registered scalars.",
+   "limit": "Local historical track replay with some substring-based predicates. It cannot identify the selector's effect. The proposed matched-controller experiment remains unrun.",
+   "extra": [
+    "matched-calculator-controller",
+    "Hold exact solvers fixed when testing a small calculator controller",
+    "chapters/routing-heads-and-specialist-cores.html#matched-calculator-controller",
+    "Did the calculator's small controller cause the observed improvement?",
+    "Measured under stated conditions",
+    "The proposed follow-up holds exact solvers, parser, verifier and time budget fixed, and varies only the selection policy.",
+    "['MoECOT420Ultra', 'Apex calculator', 'small solver controller', 'orchestration ablation', 'fixed solver portfolio']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:routing-heads-and-specialist-cores'}]"
+   ]
+  },
+  "43": {
+   "id": "small-model-shared-depth-comparison",
+   "title": "Compare weight sharing and untied depth under separate budgets",
+   "summary": "The proposed comparison trains an untied model, a strict shared block at one, two and four fixed visits, and shared depth with a pass embedding or adapter. Match artifact bytes and inference work in separate comparisons and keep the fixed-checkpoint serving sweep separate.",
+   "limit": "Experiment design only. The book's Dory observations come from one larger fixed checkpoint and do not establish the tiny-model training result.",
+   "extra": [
+    "small-model-shared-depth-comparison",
+    "Compare weight sharing and untied depth under separate budgets",
+    "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#small-model-shared-depth-comparison",
+    "How should a parameter-golf or tiny language model project test shared depth?",
+    "Research reference",
+    "Freeze training data, tokenizer and budgets. Compare against conventional models and confirm any gain at another training budget and after export.",
+    "['parameter golf', 'ultra-low-parameter shared depth', 'tied blocks', 'looped tiny model', 'matched artifact bytes', 'pass-specific adapter']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:replaceable-cognitive-substrates-beyond-transformer-monoculture'}]"
+   ]
+  },
+  "44": {
+   "id": "ulp-index-transfer",
+   "title": "When a generation-tagged index pays for 64 records",
+   "summary": "With 64 live records, median read p95 across five M1 workers was 18.209 microseconds for the deque and 4.708 for the ring. Median paired write p95 grew 21.8%, inside the original 25% ceiling. The index added 1,760 project bytes. Both implementations matched ordered citations and answers across 1,028 fresh queries.",
+   "limit": "Two same-author projects, typed queries, a 64-record bound, and synthetic streams. The 257-admission follow-up tested semantics only. At three records the median read p95 difference was below one microsecond.",
+   "extra": [
+    "ulp-index-transfer",
+    "When a generation-tagged index pays for 64 records",
+    "chapters/coil-attention-cyclic-memory-and-recurrence-contracts.html#ulp-index-transfer",
+    "Should a small versioned store scan or index its retained facts?",
+    "Measured under stated conditions",
+    "Fix the writer and solver, distinguish source events from admitted writes, compare both arms to the last 64 admissions and price index maintenance.",
+    "['generation-tagged ring', 'bounded memory index', 'stale handle', 'scan a deque', 'Circle Math ULP transfer']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:coil-attention-cyclic-memory-and-recurrence-contracts'}]"
+   ]
+  },
+  "45": {
+   "id": "jev-typed-decisions",
+   "title": "When can a typed decision head write to memory?",
+   "summary": "On UNFAIR-ToS, Jev 1.13.0 micro-F1 rose from 0.499 at threshold 0.5 to 0.748 after per-question tuning. The tuned Qwen comparator reached 0.757.",
+   "limit": "Table 3 uses separately tuned thresholds for each model. F1 does not establish calibration or freshness of a deployed state.",
+   "extra": [
+    "jev-typed-decisions",
+    "When can a typed decision head write to memory?",
+    "chapters/routing-heads-and-specialist-cores.html#jev-typed-decisions",
+    "When can a typed decision head write to memory?",
+    "Source-reported comparison",
+    "Compare a rule, a classifier and constrained option scores. Freeze thresholds before measuring false writes and coverage.",
+    "['Jev', 'typed decision model', 'System One model', 'calibrated decisions']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:routing-heads-and-specialist-cores'}, {'predicate': 'cites_source', 'target': 'source:ext_jev_benchmark_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_jev_one_pass_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_decision_model_teacher_2026'}]"
+   ]
+  },
+  "46": {
+   "id": "distillation-targets",
+   "title": "Choose what a student learns from its teacher",
+   "summary": "Match distributions when teacher probabilities are available. Saved teacher outputs permit sequence-level training. Action preferences support policy distillation, while retrospective reward scores supply reinforcement-learning feedback.",
+   "limit": "These are different training targets. A student may inherit teacher errors and reach states its teacher rarely visits. The book proposes a matched writer test.",
+   "extra": [
+    "distillation-targets",
+    "Choose what a student learns from its teacher",
+    "chapters/compact-generative-systems-and-residual-honesty.html#distillation-targets",
+    "Choose what a student learns from its teacher",
+    "Research reference",
+    "Keep the student and input data fixed. Compare gold labels, hard teacher labels and soft teacher probabilities, pricing supervision and fallback.",
+    "['knowledge distillation', 'soft targets', 'policy distillation', 'sequence-level distillation', 'on-policy distillation']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:compact-generative-systems-and-residual-honesty'}, {'predicate': 'cites_source', 'target': 'source:ext_knowledge_distillation_2015'}, {'predicate': 'cites_source', 'target': 'source:ext_policy_distillation_2015'}, {'predicate': 'cites_source', 'target': 'source:ext_sequence_distillation_2016'}, {'predicate': 'cites_source', 'target': 'source:ext_minillm_distillation_2023'}]"
+   ]
+  },
+  "47": {
+   "id": "router-log-support",
+   "title": "Can the old router log qualify automatic writes?",
+   "summary": "Two clear requests were automated with probability one half. One succeeded. The four-row clear-stratum IPS estimate is 0.50. Both ambiguous requests were reviewed with probability one.",
+   "limit": "Six authored rows. The automatic ambiguous outcome and the full-policy value are unmeasured.",
+   "extra": [
+    "router-log-support",
+    "Can the old router log qualify automatic writes?",
+    "chapters/routing-heads-and-specialist-cores.html#router-log-support",
+    "Can the old router log qualify automatic writes?",
+    "Illustrative calculation",
+    "Run both routes in shadow on fresh ambiguous families with independent labels.",
+    "['off-policy evaluation', 'logging propensity', 'inverse propensity scoring', 'policy overlap']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:routing-heads-and-specialist-cores'}, {'predicate': 'cites_source', 'target': 'source:ext_deficient_support_2020'}, {'predicate': 'cites_source', 'target': 'source:ext_barp_2025'}]"
+   ]
+  },
+  "48": {
+   "id": "tiny-board-budget",
+   "title": "Does a memory writer earn its place on a microcontroller?",
+   "summary": "te-comp reports 249 KB SRAM, 3.62 MB flash and about one token/s for one TinyStories Cortex-M7 build.",
+   "limit": "The proposed comparison of a rule and writer has no local board measurements.",
+   "extra": [
+    "tiny-board-budget",
+    "Does a memory writer earn its place on a microcontroller?",
+    "chapters/personal-compute-hives-and-federated-edge-intelligence.html#tiny-board-budget",
+    "Does a memory writer earn its place on a microcontroller?",
+    "External research and proposed comparison",
+    "Match hardware, cases and quality floor. Compare flash, peak SRAM, cold and warm latency and energy per correct decision.",
+    "['TinyML', 'MLPerf Tiny', 'MCU firmware', 'joules per correct decision']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:personal-compute-hives-and-federated-edge-intelligence'}, {'predicate': 'cites_source', 'target': 'source:ext_te_comp_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_mlperf_tiny_2021'}]"
+   ]
+  },
+  "49": {
+   "id": "auditing-an-automated-judge",
+   "title": "Audit an imperfect judge against human labels",
+   "summary": "In the illustrative 1,000-answer pool the judge flagged 20%. A 100-answer audit estimates 19% failures directly and 24% after paired correction; the corrected upper bound is about 30%.",
+   "limit": "Invented labels, simple random audit and approximate finite-population intervals. Human error rates in the book’s studies remain unmeasured.",
+   "extra": [
+    "auditing-an-automated-judge",
+    "Audit an imperfect judge against human labels",
+    "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#auditing-an-automated-judge",
+    "Audit an imperfect judge against human labels",
+    "Illustrative calculation",
+    "Use paired human-minus-judge residuals to correct the known judge rate.",
+    "['prediction-powered inference', 'judge bias', 'human audit']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:benchmark-ratchets-and-anti-goodhart-evidence'}, {'predicate': 'cites_source', 'target': 'source:ext_prediction_powered_2023'}, {'predicate': 'cites_source', 'target': 'source:ext_noisy_but_valid_2026'}]"
+   ]
+  },
+  "50": {
+   "id": "grammar-action-correctness",
+   "title": "Does a grammar produce the correct action?",
+   "summary": "Five small models on 14 structured-output tasks reached 100% schema validity with constrained decoding while some semantic errors persisted.",
+   "limit": "No result for promise-versus-transfer actions on the proposed writer.",
+   "extra": [
+    "grammar-action-correctness",
+    "Does a grammar produce the correct action?",
+    "chapters/fast-generation-architectures.html#grammar-action-correctness",
+    "Does a grammar produce the correct action?",
+    "External research and proposed comparison",
+    "Compare free decoding, constrained generation and a classifier, counting parse failures and false writes.",
+    "['grammar-constrained decoding', 'schema validity', 'grammar-aligned decoding']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:fast-generation-architectures'}, {'predicate': 'cites_source', 'target': 'source:ext_grammar_aligned_2024'}, {'predicate': 'cites_source', 'target': 'source:ext_structured_small_models_2026'}]"
+   ]
+  },
+  "51": {
+   "id": "repeated-readiness-looks",
+   "title": "When may repeated inspection qualify a release?",
+   "summary": "At 47 successes per 50 independent cases, a fixed 100-case lower bound clears 80%. The example repeated-look lower bound first clears it at 150.",
+   "limit": "Authored stream, frozen candidate and specified one-sided 5% error spending at scheduled looks.",
+   "extra": [
+    "repeated-readiness-looks",
+    "When may repeated inspection qualify a release?",
+    "chapters/readiness-gates-residual-escrow-and-quarantine.html#repeated-readiness-looks",
+    "When may repeated inspection qualify a release?",
+    "Illustrative calculation",
+    "Predeclare inspections and compare a fixed-sample lower bound to simultaneous bounds.",
+    "['confidence sequence', 'optional stopping', 'alpha spending']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:readiness-gates-residual-escrow-and-quarantine'}, {'predicate': 'cites_source', 'target': 'source:ext_confidence_sequences_2018'}, {'predicate': 'cites_source', 'target': 'source:ext_anytime_off_policy_2022'}]"
+   ]
+  },
+  "52": {
+   "id": "ulp-training-mixture",
+   "title": "Does a proxy-selected training mixture transfer across sizes?",
+   "summary": "RegMix and DoReMi use smaller proxy runs to select training mixtures for larger models.",
+   "limit": "Mixture rankings for controllers with hundreds of parameters are unmeasured.",
+   "extra": [
+    "ulp-training-mixture",
+    "Does a proxy-selected training mixture transfer across sizes?",
+    "chapters/governed-model-training-distributed-optimization-and-scaling.html#ulp-training-mixture",
+    "Does a proxy-selected training mixture transfer across sizes?",
+    "External research and proposed comparison",
+    "Hold tokens fixed, reserve problem families, repeat mixtures at two sizes and charge search compute.",
+    "['RegMix', 'DoReMi', 'training data mixtures']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:governed-model-training-distributed-optimization-and-scaling'}, {'predicate': 'cites_source', 'target': 'source:ext_regmix_2024'}, {'predicate': 'cites_source', 'target': 'source:ext_doremi_2023'}]"
+   ]
+  },
+  "53": {
+   "id": "tabular-escalation",
+   "title": "How much row context should an escalation model buy?",
+   "summary": "On 32 TabArena classification tasks, twelve full-context runs hit laptop limits; most model-task pairs remained within five AUC points at 128 rows.",
+   "limit": "The workload is external and AUC does not determine escalation misses at a fixed threshold.",
+   "extra": [
+    "tabular-escalation",
+    "How much row context should an escalation model buy?",
+    "chapters/routing-heads-and-specialist-cores.html#tabular-escalation",
+    "How much row context should an escalation model buy?",
+    "External research and proposed comparison",
+    "Hold out projects and future windows. Compare rule, logistic regression, trees and a tabular foundation model.",
+    "['TabICL', 'TabArena', 'tabular foundation model', 'row context']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:routing-heads-and-specialist-cores'}, {'predicate': 'cites_source', 'target': 'source:ext_tabular_context_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_tabiclv2_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_tabarena_2025'}]"
+   ]
+  },
+  "54": {
+   "id": "training-curriculum-order",
+   "title": "When should a model learn each skill?",
+   "summary": "Wen et al. found that changing the learning-rate schedule reversed the preferred placement of specialist data at fixed compute and specialist-token budget.",
+   "limit": "The reversal concerns specialist loss. The assistant conversation and tool comparison is a proposed experiment.",
+   "extra": [
+    "training-curriculum-order",
+    "When should a model learn each skill?",
+    "chapters/governed-model-training-distributed-optimization-and-scaling.html#training-curriculum-order",
+    "Should language, conversation and tool examples be staged or interleaved?",
+    "External study and proposed order-only control",
+    "Replay the same windows, loss masks and per-family exposure in forward, reverse and mixed orders. Score transfer, retention and final skill at the same update counts.",
+    "['training curriculum', 'pretraining and post-training', 'order of operations for training', 'tool learning order', 'data schedule and learning rate', 'interleaved dialogue training']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:governed-model-training-distributed-optimization-and-scaling'}, {'predicate': 'cites_source', 'target': 'source:ext_data_lr_schedules_2026'}, {'predicate': 'cites_source', 'target': 'source:ext_skill_it_2023'}, {'predicate': 'cites_source', 'target': 'source:ext_pretraining_learning_dynamics_2026'}]"
+   ]
+  },
+  "55": {
+   "id": "b390-decode-qualification",
+   "title": "Does the Intel Arc B390 clear 50 tokens/s?",
+   "summary": "On the tuned B390 recipe, the single-user tuning median was 53.0 tokens/s, the clean-build Lab measured 41.0 tokens/s, and four tuning streams produced 103 tokens/s in aggregate.",
+   "limit": "The Lab counted accepted tokens for 30 seconds after the first token. Neither the single-user median nor the aggregate establishes a per-user guarantee under mixed load.",
+   "extra": [
+    "b390-decode-qualification",
+    "Does the Intel Arc B390 clear 50 tokens/s?",
+    "chapters/fast-generation-architectures.html#b390-decode-qualification",
+    "Does Ornith on the B390 meet a single-user 50 tokens/s requirement?",
+    "External tuning median and client-counted Lab window",
+    "Compare 1,230 accepted tokens in 30 seconds with the 1,500 required. Declare the window, concurrency and workload before qualification.",
+    "['Intel Arc B390', 'B390 50 tokens/s', 'Ornith 53 vs 41', 'registry lab 1230 tokens', '103 tokens/s aggregate']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:fast-generation-architectures'}, {'predicate': 'cites_source', 'target': 'source:ext_ornith_b390_qualification_2026'}]"
+   ]
+  },
+  "56": {
+   "id": "concurrent-decode-ceiling",
+   "title": "How do you count concurrent streams in a decode ceiling?",
+   "summary": "For a dense model sharing 1 GB of weight reads per batch step at 100 GB/s, four accepted tokens per step imply a 400 tokens/s aggregate ceiling. The pinned calculator returns 1,600.",
+   "limit": "The arithmetic assumes full weight sharing, one accepted token per stream per step and zero other traffic. It describes an illustrative fixture, separate from the B390 hardware results.",
+   "extra": [
+    "concurrent-decode-ceiling",
+    "How do you count concurrent streams in a decode ceiling?",
+    "chapters/fast-generation-architectures.html#concurrent-decode-ceiling",
+    "What aggregate bandwidth ceiling follows from four streams sharing one weight read?",
+    "Hand calculation and pinned software comparison",
+    "Divide 1 GB per batch step by 100 GB/s. Four accepted tokens every 0.01 seconds give 400 tokens/s. With one stream both calculations give 100.",
+    "['concurrent decode ceiling', 'four-stream bandwidth calculation', '400 vs 1600 tokens/s', 'double-counted concurrency', 'accepted tokens per batch step']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:fast-generation-architectures'}, {'predicate': 'cites_source', 'target': 'source:ext_inference_optimisation_skill_2026'}]"
+   ]
+  },
+  "57": {
+   "id": "theseus-recurrent-replacement",
+   "title": "Can a recurrent replacement learn what attention was doing?",
+   "summary": "WikiText-103 perplexity for the recurrent target was 119.44 with direct training, 50.58 with progressive CKA and 47.44 with D-MNN. The guide reached 37.50.",
+   "limit": "128-token sequences. Long-context recall and decode latency need separate measurements.",
+   "extra": [
+    "theseus-recurrent-replacement",
+    "Can a recurrent replacement learn what attention was doing?",
+    "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#theseus-recurrent-replacement",
+    "['Network of Theseus', 'architecture conversion', 'progressive replacement', 'GPT-2 to RNN', 'representational alignment']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_network_of_theseus_2025'}]"
+   ]
+  },
+  "58": {
+   "id": "theseus-distillation",
+   "title": "Which teacher signal should train the replacement?",
+   "summary": "On WikiText-103 a trained-guide linear hidden-state adapter beat both progressive alignment and output-logit distillation in Table 9. Perplexities were 45.18, 48.60 and 58.19 respectively.",
+   "limit": "Trained guide, appendix protocol. Compare accuracy separately on vision tasks.",
+   "extra": [
+    "theseus-distillation",
+    "Which teacher signal should train the replacement?",
+    "chapters/compact-generative-systems-and-residual-honesty.html#theseus-distillation",
+    "['Network of Theseus adapter', 'hidden-state alignment', 'logit distillation', 'Table 9']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_network_of_theseus_2025'}]"
+   ]
+  },
+  "59": {
+   "id": "theseus-image-service",
+   "title": "Would either image model qualify?",
+   "summary": "Neither candidate qualifies at 78% top-1 and at most 0.90 ms. The guide misses latency and the converted target misses accuracy.",
+   "limit": "Hypothetical service limits. Latency is a ten-run single-image forward mean.",
+   "extra": [
+    "theseus-image-service",
+    "Would either image model qualify?",
+    "reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#theseus-image-service",
+    "['Network of Theseus latency', 'Patch-MLP', 'RTX 3090 image service', 'DINOv2 conversion']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_network_of_theseus_2025'}]"
+   ]
+  },
+  "60": {
+   "id": "model-failure-diagnosis",
+   "title": "Diagnose the failure before increasing the model",
+   "summary": "Supply missing intermediate inputs one at a time and jointly, and compare with the ordinary pipeline.",
+   "limit": "A supplied-input repair measures headroom on the evaluated workload.",
+   "extra": [
+    "model-failure-diagnosis",
+    "Diagnose the failure before increasing the model",
+    "chapters/learning-theory-generalization-and-scaling-science.html#model-failure-diagnosis",
+    "['why does my model fail', 'model keeps asking questions', 'candidate recall ceiling', 'data or model capacity', 'split evidence', 'split chunks', 'chunk boundaries', 'two conditions', 'joint evidence recall', 'both required facts', 'document QA', 'answer checker', 'second checker', 'retrieval generation failures', 'gold evidence', 'evidence missing from context', 'retrieve both supporting spans', 'multi-hop retrieval recall', 'retrieval versus reader', 'missing prerequisite', 'policy clause split', 'chunks separate required facts', 'retrieval stage ceiling']",
+    "Worked comparison",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:supervision-audit'}, {'predicate': 'explained_by', 'target': 'evidence_passage:selective-answering-at-matched-coverage'}, {'predicate': 'explained_by', 'target': 'evidence_passage:typed-reader-study'}, {'predicate': 'explained_by', 'target': 'evidence_passage:scifact-scoring-ceiling'}]",
+    "Are both required facts available to the reader before comparing a stronger answer checker?",
+    "[{'url': 'chapters/learning-theory-generalization-and-scaling-science.html#model-failure-diagnosis', 'paragraphs': ['When a question needs two facts']}, {'url': 'chapters/verification-bandwidth-and-context-adequacy.html#citation-scoring-ceiling', 'paragraphs': ['The primary result remains'], 'table': 0}]"
+   ]
+  },
+  "61": {
+   "id": "dialogue-revision",
+   "title": "Follow a revision through a restart",
+   "summary": "Test revision, ambiguity, previews and exact readback using each model’s own prior replies.",
+   "limit": "An observable change and a proposed change require separate checks.",
+   "extra": [
+    "dialogue-revision",
+    "Follow a revision through a restart",
+    "appendices/conversational-intelligence.html#dialogue-revision",
+    "['dialogue state tracking', 'user changes their mind', 'hypothetical versus authorized edit', 'conversational repair']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_multiturn_conversation_2025'}, {'predicate': 'cites_source', 'target': 'source:ext_tau2_bench_2025'}, {'predicate': 'explained_by', 'target': 'evidence_passage:spoken-turn-interruption'}, {'predicate': 'explained_by', 'target': 'evidence_passage:new-skill-transfer'}]"
+   ]
+  },
+  "62": {
+   "id": "spoken-turn-interruption",
+   "title": "Interrupt a spoken turn before an effect",
+   "summary": "Trace what the user said, what recognition revised and what actually committed.",
+   "limit": "Speech timings do not settle whether a tool effect was authorized.",
+   "extra": [
+    "spoken-turn-interruption",
+    "Interrupt a spoken turn before an effect",
+    "appendices/conversational-intelligence.html#spoken-turn-interruption",
+    "['voice assistant', 'barge in', 'turn taking', 'cancel queued action']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_full_duplex_bench_2025'}, {'predicate': 'explained_by', 'target': 'evidence_passage:dialogue-revision'}]"
+   ]
+  },
+  "63": {
+   "id": "new-skill-transfer",
+   "title": "Learn to use a skill installed after training",
+   "summary": "Freeze weights and compare skill instructions, tool schemas and a post-installation example.",
+   "limit": "Keep tools and authority matched and include paired missing-tool cases.",
+   "extra": [
+    "new-skill-transfer",
+    "Learn to use a skill installed after training",
+    "appendices/conversational-intelligence.html#new-skill-transfer",
+    "['unfamiliar tools', 'new skill installed after training', 'schema conditioning', 'SkillsBench']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_skillsbench_2026'}, {'predicate': 'explained_by', 'target': 'evidence_passage:dialogue-revision'}, {'predicate': 'explained_by', 'target': 'evidence_passage:architecture-experiment-contract'}]"
+   ]
+  },
+  "64": {
+   "id": "capacity-budget",
+   "title": "Put the whole system on the resource bill",
+   "summary": "Compare capacity, compute, training, context and runtime under one task and resource contract.",
+   "limit": "Count the work delegated to the environment and storage.",
+   "extra": [
+    "capacity-budget",
+    "Put the whole system on the resource bill",
+    "appendices/capacity-constrained-intelligence.html#capacity-budget",
+    "['tiny model', 'ultra-low parameters', 'weight budget', 'parameter capacity ladder']",
+    "Worked comparison",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:typed-reader-study'}, {'predicate': 'explained_by', 'target': 'evidence_passage:model-failure-diagnosis'}]"
+   ]
+  },
+  "65": {
+   "id": "token-budget-parity",
+   "title": "Keep the language fixed when measuring a tokenizer",
+   "summary": "Compare token use and task success on equivalent requests across languages.",
+   "limit": "Check equivalence and report per-language denominators.",
+   "extra": [
+    "token-budget-parity",
+    "Keep the language fixed when measuring a tokenizer",
+    "appendices/capacity-constrained-intelligence.html#token-budget-parity",
+    "['multilingual tokenizer cost', 'token parity', 'code switching']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_parity_bpe_2026'}, {'predicate': 'explained_by', 'target': 'evidence_passage:capacity-budget'}]"
+   ]
+  },
+  "66": {
+   "id": "selective-answering-at-matched-coverage",
+   "title": "Choose how much work to accept automatically",
+   "summary": "Select the operating point using calibration families and estimate both error types under the target mix.",
+   "limit": "Count unresolved reviews and shifts in unanswerability.",
+   "extra": [
+    "selective-answering-at-matched-coverage",
+    "Choose how much work to accept automatically",
+    "chapters/routing-heads-and-specialist-cores.html#selective-answering-at-matched-coverage",
+    "['abstention calibration', 'wrong quotations', 'precision at coverage', 'risk coverage curve']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_selective_qa_shift_2020'}, {'predicate': 'explained_by', 'target': 'evidence_passage:model-failure-diagnosis'}]"
+   ]
+  },
+  "67": {
+   "id": "supervision-audit",
+   "title": "Audit whether the training label expresses the decision",
+   "summary": "Audit the labels and cross balanced supervision with a fixed decoding comparison.",
+   "limit": "Keep family splits and count effect errors.",
+   "extra": [
+    "supervision-audit",
+    "Audit whether the training label expresses the decision",
+    "chapters/governed-model-training-distributed-optimization-and-scaling.html#supervision-audit",
+    "['model always asks questions', 'supervision imbalance', 'transactional label', 'preview training data']",
+    "Worked comparison",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:decoding-quality-at-fixed-weights'}, {'predicate': 'explained_by', 'target': 'evidence_passage:dialogue-revision'}]"
+   ]
+  },
+  "68": {
+   "id": "continual-learning-retention",
+   "title": "Check what later learning erased",
+   "summary": "Evaluate every earlier capability after every training stage.",
+   "limit": "A final score can hide a regression on an earlier task.",
+   "extra": [
+    "continual-learning-retention",
+    "Check what later learning erased",
+    "chapters/data-engines-continual-learning-and-unlearning.html#continual-learning-retention",
+    "['catastrophic forgetting', 'backward transfer', 'replay versus interleaving']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_trace_continual_2023'}, {'predicate': 'explained_by', 'target': 'evidence_passage:typed-reader-study'}]"
+   ]
+  },
+  "69": {
+   "id": "decoding-quality-at-fixed-weights",
+   "title": "Compare output selection at fixed weights",
+   "summary": "Measure quality and cost by changing output selection on the same checkpoint.",
+   "limit": "Text fluency, span fidelity and tool semantics require distinct metrics.",
+   "extra": [
+    "decoding-quality-at-fixed-weights",
+    "Compare output selection at fixed weights",
+    "chapters/fast-generation-architectures.html#decoding-quality-at-fixed-weights",
+    "['nucleus sampling', 'beam search', 'greedy vs sampling', 'minimum Bayes risk decoding', 'decoder repetition', 'line repetition', 'repeated lines', 'repetition loops', 'repetition loop', 'loop suppression', 'degenerate decode', 'false stops', 'early stop', 'premature stops', 'temperature boost', 'temperature change', 'decoding degeneration', 'repetition penalty', 'endless repetition', 'repetition intervention', 'repeat generated text', 'legitimate repetition', 'repeat loop', 'decoder gets stuck', 'decoding termination', 'repeating same line']",
+    "Worked comparison",
+    "[{'predicate': 'cites_source', 'target': 'source:ext_neural_text_degeneration_2020'}, {'predicate': 'explained_by', 'target': 'evidence_passage:supervision-audit'}]",
+    "Does a fixed-checkpoint stop rule or sampling change end a repetition loop without truncating a valid answer?",
+    "[{'url': 'chapters/fast-generation-architectures.html#decoding-quality-at-fixed-weights', 'paragraphs': ['A decoder sometimes repeats', 'Record the number of candidates']}]"
+   ]
+  },
+  "70": {
+   "id": "architecture-experiment-contract",
+   "title": "Before collecting results",
+   "summary": "Choose a decision, freeze families and success criteria, and report which outcome would remain inconclusive.",
+   "limit": "A finite comparator only supports the frozen workload and scope.",
+   "extra": [
+    "architecture-experiment-contract",
+    "Before collecting results",
+    "appendices/research-experiment-templates.html#architecture-experiment-contract",
+    "['experiment protocol template', 'architecture baseline control', 'freeze test families']",
+    "Worked comparison",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:model-failure-diagnosis'}, {'predicate': 'explained_by', 'target': 'evidence_passage:typed-reader-study'}]"
+   ]
+  },
+  "71": {
+   "id": "typed-reader-study",
+   "title": "Does exact state rescue a tiny recurrent reader?",
+   "summary": "Matched GRU runs compare raw event history with an exact projection and staged batches with shuffled interleaving.",
+   "limit": "Synthetic structured events, explicitly computed index and five seeds.",
+   "extra": [
+    "typed-reader-study",
+    "Does exact state rescue a tiny recurrent reader?",
+    "appendices/research-experiment-templates.html#typed-reader-study",
+    "['typed journal vs recurrent memory', 'tiny GRU', 'staged versus interleaved', 'neural architecture experiment']",
+    "Measured under stated conditions",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:capacity-budget'}, {'predicate': 'explained_by', 'target': 'evidence_passage:continual-learning-retention'}]"
+   ]
+  },
+  "72": {
+   "id": "digits-teacher-signals",
+   "title": "Does a convolutional guide help a fixed-size student?",
+   "summary": "A fixed-size MLP reached 96.3% with labels, 94.6% with guide logits and 87.4% with trained hidden-state alignment. Logistic regression reached 98.5%.",
+   "limit": "Fixed stratified test split of 270 digit images. Five seeds reuse the split. One recipe without tuning of the alignment weight.",
+   "extra": [
+    "digits-teacher-signals",
+    "Does a convolutional guide help a fixed-size student?",
+    "appendices/research-experiment-templates.html#digits-teacher-signals",
+    "['distillation loss', 'fixed size student', 'random guide control', 'digits architecture experiment']",
+    "Measured under stated conditions",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:theseus-distillation'}, {'predicate': 'explained_by', 'target': 'evidence_passage:architecture-experiment-contract'}]"
+   ]
+  },
+  "73": {
+   "id": "mixed-prefill-tail-latency",
+   "title": "Do short requests meet their deadline during a long prefill?",
+   "summary": "Replay the same mixed arrivals and check queue-inclusive short-request first-token latency and quality before adoption.",
+   "limit": "D3D reports aggregate decode rates for its own model, workloads and batch sizes. The mixed-arrival test is a proposed local qualification.",
+   "extra": [
+    "mixed-prefill-tail-latency",
+    "Do short requests meet their deadline during a long prefill?",
+    "chapters/fast-generation-architectures.html#mixed-prefill-tail-latency",
+    "Will an aggregate throughput gain help an interactive request that arrives during a long uncached prefill?",
+    "['backend sampling', 'long prefill', 'short requests', 'short request latency', 'interactive latency', 'time to first token', 'queue inclusive TTFT', 'queueing latency', 'head of line blocking', 'mixed prompt lengths', 'continuous batching', 'prefill decode interference', 'tail latency', 'multi-slot throughput', 'interactive serving latency', 'chunked prefill', 'sampling backend', 'uncached prefill', 'mixed workloads', 'TTFT under load', 'decode stall during prefill', 'long prompt blocks short request']",
+    "Worked comparison",
+    "[{'predicate': 'explained_by', 'target': 'evidence_passage:concurrent-decode-ceiling'}]"
+   ]
+  },
+  "74": {
+   "id": "ambiguous-routing-denominators",
+   "title": "What did 59 correct routes deliver?",
+   "summary": "The learned router matched 59/60 targets. Ten abstentions and ten clarifications earned all 20 correct decisions. Fallback earned none. All 240 generations lacked a closing reasoning marker. Zero of 360 scored slots passed. With no completed answers, accuracy conditional on completion is undefined.",
+   "limit": "The saved text leaves the stop reason unknown. One synthetic six-action workload, one model, one seed and an internal scorer cannot establish specialist ability or scaling to ASI.",
+   "extra": [
+    "ambiguous-routing-denominators",
+    "What did 59 correct routes deliver?",
+    "chapters/routing-heads-and-specialist-cores.html#post-v2.1-ambiguous-routing-result",
+    "How could the routing pipeline report zero parse failures and no correct answers?",
+    "Measured under stated conditions",
+    "Each request used four generations. Three diversity slots repeated one response on every request. Only empty normalized text triggered a parse failure.",
+    "['ambiguous routing', 'zero parse failures', 'duplicate diversity slots', 'routing accuracy', '59/60']",
+    "[{'predicate': 'explained_by', 'target': 'chapter:routing-heads-and-specialist-cores'}, {'predicate': 'discusses_claim', 'target': 'claim:routing-heads-and-specialist-cores.core'}]"
+   ]
+  }
+ },
+ "earlier": {
+  "0": {
+   "id": "atlas-corrected-decision",
+   "title": "Answerability Atlas baseline correction at budget 128",
+   "summary": "Adding two available comparators, including expand all, reduced mean paid-oracle headroom from 0.052142 to 0.035299 at budget 128. The mean fell below the 0.04 continuation threshold, changing the decision to stop.",
+   "limit": "The correction reused 24 authored worlds and fixed seeds after outcomes were inspected. The ordinary interval remains positive and includes 0.04. The result does not establish zero benefit or supply fresh confirmation."
+  },
+  "35": {
+   "id": "loop-serving-cost",
+   "title": "Last-loop KV caching and measured request time",
+   "summary": "Dory compares per-loop and last-loop cache policies. A separate speculative experiment timed requests with per-loop caching.",
+   "limit": "The 1.11–1.53× speedups use four-loop decoding as the baseline and exclude initial queueing and tool execution."
+  }
+ }
+}

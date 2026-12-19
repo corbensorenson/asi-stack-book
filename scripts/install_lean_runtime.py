@@ -7,16 +7,16 @@ import argparse
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
 import re
-import sys
 import tarfile
 import tempfile
 import time
 from urllib.request import urlopen
 
-from validation_runtime import execute
+from validation_runtime import execute_guarded, remove_workspace, run_directory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -151,39 +151,39 @@ def main() -> None:
             toolchain = (ROOT / "lean/lean-toolchain").read_text(encoding="utf-8").strip()
             if not re.fullmatch(r"leanprover/lean4:v[0-9]+\.[0-9]+\.[0-9]+", toolchain):
                 raise ValueError("Lean toolchain must be an exact stable repository pin")
-            logs = ROOT / "build/lean_runtime"
-            version = execute([str(binary), "--version"], cwd=ROOT, log=logs / "elan-version.log", timeout=30)
-            if version["status"] != "passed" or not version_matches((logs / "elan-version.log").read_text(), record):
-                raise ValueError("verified Elan executable does not report the governed version")
-            # An argv-only exec shim sets the tool-specific home without
-            # changing HOME or the user's shell profile. The common executor
-            # still owns process-group termination and bounded retained logs.
-            shim = "import os,sys; os.environ['ELAN_HOME']=sys.argv[1]; os.execv(sys.argv[2],sys.argv[2:])"
-            result = execute([sys.executable, "-c", shim, str(args.elan_home.resolve()), str(binary),
-                              "-y", "--no-modify-path", "--default-toolchain", toolchain],
-                             cwd=ROOT, log=logs / "elan-install.log", timeout=1800)
-            if result["status"] != "passed":
-                raise ValueError(f"Elan installation {result['status']}; inspect {result['log']}")
-            # Elan initialization only sets the default. Provision the actual
-            # compiler here rather than charging its download to the first gate.
-            installed_elan = args.elan_home.resolve() / "bin/elan"
-            provision = execute([sys.executable, "-c", shim, str(args.elan_home.resolve()),
-                                 str(installed_elan), "toolchain", "install", toolchain],
-                                cwd=ROOT, log=logs / "lean-toolchain-install.log", timeout=1800)
-            if provision["status"] != "passed":
-                raise ValueError(f"Lean toolchain provisioning {provision['status']}; inspect {provision['log']}")
+            logs = run_directory(ROOT, "lean-runtime")
+            owned = logs.lstat()
+            home = args.elan_home.resolve()
+            env = {**os.environ, "ELAN_HOME": str(home)}
+            env.pop("ELAN_TOOLCHAIN", None)
+
+            def run(command, name, *, timeout=30, cwd=ROOT):
+                log = logs / f"{name}.log"
+                outcome = execute_guarded(command, source_root=ROOT, cwd=cwd, environment=env,
+                                          log=log, timeout=timeout)
+                if outcome["status"] != "passed" or outcome["log_truncated"]:
+                    reason = outcome["status"] if outcome["status"] != "passed" else "output truncated"
+                    raise ValueError(f"{name} {reason}. Inspect {log}")
+                return log
+
+            version = run([str(binary), "--version"], "elan-version")
+            if not version_matches(version.read_text(), record):
+                raise ValueError(f"verified Elan executable does not report the governed version. Inspect {version}")
+            run([str(binary), "-y", "--no-modify-path", "--default-toolchain", toolchain],
+                "elan-install", timeout=1800)
+            # Setting the default alone does not install the compiler.
+            elan = str(home / "bin/elan")
+            run([elan, "toolchain", "install", toolchain], "lean-toolchain-install", timeout=1800)
             pinned_version = toolchain.rsplit(":v", 1)[1]
             for tool, pattern in (
                 ("lean", rf"\bLean \(version {re.escape(pinned_version)}(?:,|\))"),
                 ("lake", rf"\bLean version {re.escape(pinned_version)}\)"),
             ):
-                # `run` without --install refuses missing toolchains. Its
-                # explicit selection also ignores ambient toolchain overrides.
-                checked = execute([sys.executable, "-c", shim, str(args.elan_home.resolve()),
-                                   str(installed_elan), "run", toolchain, tool, "--version"],
-                                  cwd=ROOT / "lean", log=logs / f"{tool}-version.log", timeout=30)
-                if checked["status"] != "passed" or not re.search(pattern, (logs / f"{tool}-version.log").read_text()):
-                    raise ValueError(f"{tool} does not report the pinned Lean {pinned_version}; inspect {checked['log']}")
+                # Explicit 'run' without --install refuses missing toolchains.
+                checked = run([elan, "run", toolchain, tool, "--version"], f"{tool}-version", cwd=ROOT / "lean")
+                if not re.search(pattern, checked.read_text()):
+                    raise ValueError(f"{tool} does not report the pinned Lean {pinned_version}. Inspect {checked}")
+            remove_workspace(logs, owned)
         print(json.dumps({"version": record["version"], "target": target, "sha256": artifact["sha256"],
                           "installed": args.install, "scope": "Exact artifact identity; no claim of benign code, fresh Linux qualification or reproducible scientific dependencies."}))
 

@@ -13,11 +13,12 @@ import json
 import re
 import statistics
 import sys
-import tempfile
 from pathlib import Path
 from typing import Any
 
 import build_reader_edition
+from admission_guard import canonical_access
+from projection_files import install_text_set, manifest_bytes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -352,11 +353,31 @@ def render_report(audit: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def build_audit() -> dict[str, Any]:
-    with tempfile.TemporaryDirectory(prefix="asi-reader-continuity-") as temp_dir:
-        output_dir = Path(temp_dir)
-        summary = build_reader_edition.generate(output_dir, "reader_release")
-        return analyze_reader_source(output_dir, summary)
+def build_audit(*, write: bool = False, check: bool = False) -> dict[str, Any]:
+    previous = manifest_bytes(DEFAULT_REPORT)
+    with build_reader_edition.checked_workspace(
+        "reader_release", extra=("scripts/audit_reader_continuity.py",)
+    ) as (directory, summary, _, guard):
+        audit = analyze_reader_source(directory, summary)
+        report = render_report(audit)
+        for phrase in REQUIRED_REPORT_PHRASES:
+            if phrase not in report:
+                raise ValueError(f"Reader continuity audit missing required non-claim phrase: {phrase}")
+
+        def verified():
+            guard()
+            return {DEFAULT_REPORT: report}
+
+        with canonical_access(ROOT, write=write):
+            if manifest_bytes(DEFAULT_REPORT) != previous:
+                raise ValueError("Reader continuity report changed during generation")
+            outputs = verified()
+            if write:
+                install_text_set(ROOT, ROOT / "build/.reader-continuity-incomplete",
+                                 DEFAULT_REPORT, outputs, verified)
+            elif check and previous != report.encode():
+                raise ValueError("Reader continuity audit is missing or stale. Run scripts/audit_reader_continuity.py --write")
+        return audit
 
 
 def parse_args() -> argparse.Namespace:
@@ -368,17 +389,14 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    audit = build_audit()
-    report = render_report(audit)
-
-    for phrase in REQUIRED_REPORT_PHRASES:
-        if phrase not in report:
-            raise SystemExit(f"Reader continuity audit missing required non-claim phrase: {phrase}")
+    try:
+        audit = build_audit(write=args.write, check=args.check)
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error)) from error
 
     if args.write:
-        DEFAULT_REPORT.write_text(report, encoding="utf-8")
         print(
-            "Reader continuity audit written: "
+            "Reader continuity audit synchronized: "
             f"{DEFAULT_REPORT.relative_to(ROOT)} "
             f"({audit['summary']['chapters']} chapters, "
             f"{audit['summary']['priority_counts']['high']} high-priority heuristic review chapter(s))."
@@ -386,13 +404,6 @@ def main() -> None:
         return
 
     if args.check:
-        if not DEFAULT_REPORT.exists():
-            raise SystemExit(f"Reader continuity audit missing: {DEFAULT_REPORT.relative_to(ROOT)}")
-        current = DEFAULT_REPORT.read_text(encoding="utf-8")
-        if current != report:
-            raise SystemExit(
-                "Reader continuity audit is stale. Run `python3 scripts/audit_reader_continuity.py --write`."
-            )
         print(
             "Reader continuity audit validated: "
             f"{audit['summary']['chapters']} chapters, "

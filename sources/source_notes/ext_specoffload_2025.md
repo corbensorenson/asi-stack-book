@@ -5,8 +5,8 @@
 | Source ID | `ext_specoffload_2025` |
 | Source title | SpecOffload: Unlocking Latent GPU Capacity for LLM Inference on Resource-Constrained Devices |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | arXiv:2505.10259v3, https://arxiv.org/abs/2505.10259 |
-| Ingestion basis | Public arXiv abstract and metadata inspected; code and reported results not reproduced locally. |
+| Source version / URL | arXiv:2505.10259v3, https://arxiv.org/abs/2505.10259v3 |
+| Ingestion basis | July abstract review. Selected primary passages checked on 2026-12-12. No local run. |
 
 ## Thesis
 
@@ -24,11 +24,18 @@ and draft execution.
 
 ## Evidence
 
-- The paper reports GPU-utilization and inference-throughput gains against its
-  selected baseline.
-- The result remains source-reported and combines several mechanisms.
-- No planner, draft model, acceptance trace, offload pipeline, quality result,
-  or throughput result was reproduced.
+[Table 11 and §A.4, p. 24](https://arxiv.org/pdf/2505.10259v3#page=24)
+provide two reasons to retain unsuccessful trials. In the Mixtral
+8×7B HumanEval row the selected decode batch is 256 with all
+optimizations and 192 without speculative decoding. This comparison
+changes the system configuration along with the draft. The authors
+also warn that multiple batches may accept no draft tokens. This is
+a possible failure mode. Its frequency is unknown from the table.
+
+For a component comparison, freeze the target and batch before
+changing the draft. For a deployment comparison, allow both policies
+the same search budget, charge for that search and retain all
+zero-acceptance jobs. Table 13 gives different settings on SAMSum.
 
 ## Failure Modes
 

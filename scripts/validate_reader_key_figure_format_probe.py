@@ -7,12 +7,14 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 from zipfile import ZipFile
+
+
+from review_capture import archive_entries, capture, review_pair
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,7 +118,7 @@ def inspect_epub(figures: list[dict[str, Any]]) -> dict[str, Any]:
     if not EPUB.exists():
         fail([f"missing EPUB artifact: {rel(EPUB)}"])
     with ZipFile(EPUB) as archive:
-        names = archive.namelist()
+        names = archive_entries(archive)
         svg_entries = sorted(name for name in names if name.endswith(".svg"))
         xhtml_text = "\n".join(
             archive.read(name).decode("utf-8", errors="replace")
@@ -169,7 +171,7 @@ def inspect_docx(figures: list[dict[str, Any]]) -> dict[str, Any]:
     if not DOCX.exists():
         fail([f"missing DOCX artifact: {rel(DOCX)}"])
     with ZipFile(DOCX) as archive:
-        names = archive.namelist()
+        names = archive_entries(archive)
         document_xml = archive.read("word/document.xml").decode("utf-8", errors="replace")
         rels_xml = archive.read("word/_rels/document.xml.rels").decode("utf-8", errors="replace")
         relationships = docx_relationships(rels_xml)
@@ -200,7 +202,7 @@ def inspect_docx(figures: list[dict[str, Any]]) -> dict[str, Any]:
 def inspect_pdf(figures: list[dict[str, Any]]) -> dict[str, Any]:
     if not PDF.exists():
         fail([f"missing PDF artifact: {rel(PDF)}"])
-    result = subprocess.run(["pdftotext", str(PDF), "-"], check=True, text=True, stdout=subprocess.PIPE)
+    result = capture(ROOT, ["pdftotext", str(PDF), "-"])
     text = result.stdout
     normalized_text = normalize_words(text)
     per_figure = [
@@ -340,7 +342,7 @@ def validate_result(result: dict[str, Any]) -> list[str]:
     return errors
 
 
-def write_doc(result: dict[str, Any]) -> None:
+def render_doc(result: dict[str, Any]) -> str:
     lines = [
         "# Reader Key-Figure Format Probe",
         "",
@@ -395,14 +397,10 @@ def write_doc(result: dict[str, Any]) -> None:
             "",
         ]
     )
-    DOC.write_text("\n".join(lines), encoding="utf-8")
+    return "\n".join(lines)
 
 
-def validate_doc(errors: list[str]) -> None:
-    if not DOC.exists():
-        errors.append(f"{rel(DOC)} is missing.")
-        return
-    text = DOC.read_text(encoding="utf-8")
+def validate_doc(text: str, errors: list[str]) -> None:
     required = [
         "Reader Key-Figure Format Probe",
         "python3 scripts/validate_reader_key_figure_format_probe.py --write-manifest --write-doc",
@@ -423,30 +421,15 @@ def validate_doc(errors: list[str]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-manifest", action="store_true", help="write observed probe to the tracked manifest")
-    parser.add_argument("--write-doc", action="store_true", help="rewrite the tracked markdown review doc from the manifest/result")
+    parser.add_argument("--write-doc", action="store_true", help="restore a missing review document from the validated result")
     args = parser.parse_args()
 
-    if args.write_manifest:
-        result = observe()
-        errors = validate_result(result)
-        if errors:
-            fail(errors)
-        RESULT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    else:
-        if not RESULT.exists():
-            fail([f"{rel(RESULT)} is missing; run with --write-manifest."])
-        result = load_json(RESULT)
-        errors = validate_result(result)
-        if errors:
-            fail(errors)
-
-    if args.write_doc:
-        write_doc(result)
-
-    errors = validate_result(result)
-    validate_doc(errors)
-    if errors:
-        fail(errors)
+    result = review_pair(
+        ROOT, RESULT, DOC, observe=observe, validate_result=validate_result,
+        render_doc=render_doc, validate_doc=validate_doc,
+        sources=lambda: (FORMAT_PROBE, EPUB, DOCX, PDF), write_manifest=args.write_manifest,
+        write_doc=args.write_doc,
+    )
     print(
         "Reader key-figure format probe validation passed: "
         f"{result['figure_count']} figures across EPUB/DOCX/PDF package probes."
@@ -454,4 +437,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError) as error:
+        raise SystemExit(str(error)) from error

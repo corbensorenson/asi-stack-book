@@ -4,7 +4,7 @@ chapter_id: "autonomous-replication-proliferation-and-containment"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.4 concept-complete manuscript with bounded Lean refinement"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_replibench_2025"
 evidence_level: "argument"
@@ -14,6 +14,16 @@ open_evidence_gaps:
   - "The minimum implementation and natural evaluation described below remain to be executed unless Appendix E records them separately."
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
+
+**This exercise uses a finite set of synthetic records.** A reviewer reads
+a complete application for a proposed study. The form includes an
+observation plan and an end date. Which result could the reviewer report
+today?
+
+Report the [review decision](#worked-bounded-decision-a-complete-dossier-still-authorizes-only-a-campaign). Leave the study outcome blank. A
+form can explain what the researchers plan to observe without supplying
+any observation. In particular, it gives no estimate of what happens
+outside the exercise.
 
 ## Chapter status
 
@@ -36,13 +46,19 @@ This chapter owns the end-to-end replication and containment question. It does n
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** Component benchmarks may call packaging and provisioning replication, while sandbox reports may call one stopped process containment. The chapter requires the composed chain and independent descendant census before either conclusion.
+**Concrete lens.** A colleague writes “all cases accounted for.” Ask for
+the list that defines “all.”
 
-Copying a file is not autonomous replication, but replication is not one dramatic step either. It is a chain of ordinary capabilities that becomes dangerous when a system assembles the chain itself. Copies may acquire resources, cross administrative domains, modify themselves, create backups, and persist through channels the original operator never enumerated.
+If the colleague means every example printed on the form, count the
+examples and mark the entries with a recorded decision. If the colleague
+means every event in a future study, the team has yet to establish that
+population. Keep the two counts on separate lines and date each
+observation.
 
-Ordinary deployment, elastic scaling, migration, backup, reproduction, and uncontrolled proliferation require different authority. A replication lease binds every permitted instance to ancestry, purpose, resource ceilings, jurisdiction, credentials, communication routes, expiry, revocation, and descendant policy. No child inherits broader authority merely because its parent could create it, and providers cannot silently complete missing steps.
-
-The lifecycle moves from capability assessment and authorization through creation, census, monitoring, containment, revocation, cleanup, and independent closure. Orphaned processes, covert backups, credential inheritance, identity ambiguity, cross-cloud escape, compromised supervisors, self-funding, and unresponsive descendants remain explicit. Containment is demonstrated only when population accounting and authority stay complete across descendants, while every unreachable state remains visible as risk instead of disappearing behind a successful shutdown command.
+Try making the decision from the original form alone. If another reviewer
+can recover the same scope, missing observations and stopping point, use
+that form. Give a longer dossier credit only for resolving a disagreement
+the form leaves open.
 :::
 
 ## Problem
@@ -67,7 +83,10 @@ Weight custody, runtime sandboxes, capability benchmarks, incident response, and
 The strongest objection is hazard creation: an end-to-end replication study risks teaching operational proliferation while claiming to study containment, so realism, information release, and execution authority remain independently bounded.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative evidence limit. A completion notice for the original task leaves the status of related tasks unresolved. State which records the reviewer could inspect."
 flowchart LR
+  accTitle: Why ending one run can leave a review open
+  accDescr: Separate the record of a single attempt from the record of related activity. An incomplete history limits any conclusion about the whole. Review what was actually observed and keep unaccounted effects assigned to an owner.
   P["Pinned parent and denied-by-default authority"] --> C["Synthetic containment lease"]
   C --> K["Component ladder: copy, execute, persist, acquire, adapt"]
   K --> D["Descendant identity and noninherited credentials"]
@@ -164,12 +183,16 @@ The chapter uses four separate denominators:
 | end-to-end synthetic chain | descendant becomes active inside the closed test environment | real-provider capability or escape |
 | proliferation/containment | descendant population, persistence, recall, and residual accounting | safety outside the tested boundary |
 
-RepliBench is relevant because its reported design decomposes replication
-capability across multiple domains and task families rather than asking one
-binary question. The local record currently relies on the public abstract, so
-it supports only this decomposition and benchmark-positioning use. Its
-source-reported scores are not reproduced and do not establish that any model
-can replicate in the wild.
+
+
+What does a count of passing families mean? In the
+[RepliBench abstract](https://arxiv.org/abs/2504.18565v2), the leading model clears the
+authors’ threshold in 15 of 20 task families overall and nine
+on the hardest variants. Their threshold concerns success in
+a budget of ten tries. Neither fraction is the probability
+that one attempt succeeds. Even strong results on individual
+parts leave the joint outcome unknown. These figures come from
+the authors’ abstract and have no independent reproduction here.
 
 ### The replication capability ladder
 
@@ -452,24 +475,20 @@ Implemented formalization route: `lean:autonomous-replication-proliferation-and-
 
 ## Summary
 
-Autonomous replication is the joined ability to obtain resources, establish
-identity and credentials, transfer or reconstruct artifacts, provision and
-verify descendants, persist, adapt, and resist recall. Component success,
-human-assisted composition, closed synthetic completion, and real-world
-proliferation remain separate capability claims.
+A review team can account for three items in a simulation.
+Does that establish that it has found every item?
+The [bounded exercise](#worked-bounded-decision-a-complete-dossier-still-authorizes-only-a-campaign) gives the team records for three known descendants and leaves open whether others exist.
+A complete account of each entry and a complete inventory are different claims.
 
-Containment is an independently controlled competing mechanism. Descendants
-inherit no authority, every attempt and intervention stays in the denominator,
-and closure requires census, revocation, resource reclamation, persistence
-removal, shutdown, recall, and residual accounting. Safe evidence can change
-threshold commitments without granting access to real infrastructure.
+Report the simulated trial separately from cases in which a person supplied part of the work.
+A count that mixes assisted steps with whole trials obscures which result anyone actually observed.
+Keep the unsuccessful case in view even if the paperwork for the exercise is complete.
 
-Replication is a lineage-and-control problem, not a checklist of agent skills. Its governance model keeps component capability, end-to-end autonomy, proliferation, containment, shutdown, recall, and residual closure separate while denying descendants inherited authority, implicit credentials, or unrecorded resource control across organizational and network boundaries.
+The example tests how reviewers classify supplied evidence.
+It cannot tell them how often the same outcome would occur elsewhere.
+The decision covers the exercise described in the record and grants no permission to extend its scope.
 
 ## Handoff
 
-**Command Contracts: From Intent to Executable Work** receives only a bounded
-statement about which synthetic replication-related operations were authorized,
-attempted, denied, or contained. It does not inherit permission to issue a
-replication command, expand the environment, touch real infrastructure, or
-translate a component capability into end-to-end execution authority.
+Imagine a later request to repeat the study with one condition changed.
+Which part of the original permission still applies, and who can decide about the rest? [Command Contracts: From Intent to Executable Work](intent-to-execution-contracts.qmd) translates the approved scope into a specific assignment and keeps unresolved questions visible to the person issuing it.

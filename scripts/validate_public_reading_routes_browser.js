@@ -3,7 +3,9 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { chromium } = require("playwright");
+const { chromium } = require(require.resolve("playwright", {
+  paths: [path.join(__dirname, "..", "ci", "browser")],
+}));
 
 const live = process.argv[2] === "--live";
 const site = path.resolve(process.argv[2] || "_site");
@@ -30,6 +32,79 @@ async function serveCandidate(context) {
     if (!fs.statSync(target, { throwIfNoEntry: false })?.isFile()) return route.fulfill({ status: 404 });
     return route.fulfill({ path: target });
   });
+}
+
+async function checkSourceIndex(context) {
+  const page = await context.newPage();
+  try {
+    await page.setViewportSize({width: 320, height: 840});
+    await page.goto(root + "products/evidence-registry/knowledge-graph/works.html");
+    const group = page.getByLabel("Document group");
+    const role = page.getByLabel("Source role");
+    const rows = page.locator("article:not([hidden])");
+    const count = await rows.count();
+    await role.selectOption("Derived synthesis");
+    assert.equal(await rows.count(), 6);
+    await group.selectOption("Standards and specifications");
+    assert.equal(await rows.count(), 0);
+    await page.getByRole("button", {name: "Clear filters"}).press("Enter");
+    assert.equal(await rows.count(), count);
+    await page.getByLabel("Filter entries").fill("ext_deepseek_r1_2025");
+    assert.equal(await rows.count(), 1);
+    assert.match(await rows.innerText(), /Inventory venue — Nature/);
+    assert.match(await rows.innerText(), /Bibliography venue — arXiv/);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  } finally {
+    await page.close();
+  }
+}
+
+async function checkPaperLibrary(context) {
+  const page = await context.newPage();
+  try {
+    await page.setViewportSize({ width: 320, height: 830 });
+    await page.goto(root + "papers/index.html");
+    const form = page.locator("#paper-filters");
+    const results = page.locator(".paper-entry:visible");
+    const kind = form.getByLabel("Source role");
+    const terms = form.getByRole("searchbox");
+    const owner = form.getByLabel("Owner chapter");
+    const total = await results.count();
+    const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "../papers/paper_library.json"), "utf8"));
+    assert.equal(total, manifest.records.length);
+    await terms.fill("compression");
+    assert(await results.count() > 0 && await results.count() < total);
+    await terms.fill("");
+    await kind.selectOption("Derived synthesis");
+    const derived = manifest.records.filter(row => row.lineage_role === "derived_book_synthesis");
+    assert.deepEqual((await results.locator("h3 a:first-child").evaluateAll(
+      links => links.map(a => a.href.split("/").pop()).sort()
+    )), derived.map(row => row.source_id + ".html").sort());
+    await kind.selectOption("Project working paper");
+    await terms.fill("Circle Math");
+    const drafts = manifest.records.filter(row => row.author_credit === "Circle Math");
+    assert.equal(drafts.length, 8);
+    assert.deepEqual(await results.locator("h3 a:first-child").evaluateAll(
+      links => links.map(a => a.href.split("/").pop()).sort()
+    ), drafts.map(row => row.source_id + ".html").sort());
+    await owner.selectOption("../chapters/resource-economics-and-token-budgets.html");
+    assert.deepEqual(await results.locator(".paper-id").allTextContents(),
+      ["circle_hindsight", "circle_observation"]);
+    await terms.fill("Answerability Atlas");
+    assert.equal(await results.count(), 1);
+    assert.match(await results.innerText(), /Answerability Atlas Project/);
+    await results.locator("summary").press("Enter");
+    assert(await results.locator('details a[href$="/resource-economics-and-token-budgets.html"]').isVisible());
+    await terms.fill("no-such-manuscript");
+    assert.equal(await results.count(), 0);
+    assert.match(await form.getByRole("status").innerText(), /No matches/);
+    await form.getByRole("button", { name: "Clear filters" }).press("Enter");
+    await form.getByText(`Showing ${total} of ${total} papers.`).waitFor();
+    assert.equal(await results.count(), total);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  } finally {
+    await page.close();
+  }
 }
 
 async function search(browser, root, query, expected) {
@@ -101,6 +176,9 @@ async function checkCompactResearchLinks(context) {
         const deciding = payload.evidence.find(row => row.id === "evidence_passage:scifact-certification-failures");
         assert.equal(deciding.certification_failures.totals.three.unjudged_paper, 57);
         assert.equal(deciding.comparison.totals.three.unsupported, 81);
+        const flows = deciding.certification_failures.paired_outcomes;
+        assert.equal(flows.held.justified, 2);
+        assert.equal(flows.unjudged_paper.justified, 1);
         assert(payload.text.includes("at most zero additional failed certifications"));
       } else {
         assert.equal(payload.citation_roles.selection, payload.url);
@@ -320,15 +398,69 @@ async function checkKnowledgeGraph(context, root) {
     await group.getByRole("button", { name: "Clear" }).click();
     await group.getByText(/^Showing 20 of \d+$/).waitFor();
 
+    // A graph edge can exist without a usable location. Check the rendered
+    // controls independently from the archive, including the local note path.
+    for (const [source, target] of [
+      ["ext_ml_reproducibility_program_2021", null],
+      ["relational_dimension_compiler", "papers/relational_dimension_compiler.html#"],
+      ["ext_openai_prompt_caching_docs_2026", "appendices/H_external_sources.html#reading-ext_openai_prompt_caching_docs_2026"],
+    ]) {
+      await page.goto(route + "?node=" + encodeURIComponent("source:" + source));
+      const summary = page.locator("#record .relations > details > summary").filter({ hasText: /^Chapter mappings \(/ });
+      await summary.waitFor();
+      const mappings = summary.locator("..");
+      if (!(await mappings.evaluate(node => node.open))) await summary.press("Enter");
+      if (target) {
+        const passage = mappings.locator(`a[href*="${target}"]`).first();
+        await passage.waitFor({ state: "visible" });
+        assert((await passage.getAttribute("href")).startsWith(root + target));
+      } else {
+        const interval = new RegExp(source + "\\.md#L[0-9]+-L[0-9]+");
+        const note = mappings.locator("details").filter({ hasText: interval }).first();
+        await note.locator("summary").press("Enter");
+        await note.getByText(interval).first().waitFor({ state: "visible" });
+      }
+    }
+
     await page.goto(route + "?node=source%3Aviea");
-    await page.getByText("Unresolved references (4)", { exact: true }).click();
-    await page.getByRole("button", { name: "Load references" }).click();
-    await page.getByText("no corroborated current chapter", { exact: true }).first().waitFor();
+    async function openGroup(name) {
+      const summary = page.locator("#record .relations > details > summary").filter({hasText:name});
+      await summary.waitFor();
+      const panel = summary.locator("..");
+      if (!(await panel.evaluate(node => node.open))) await summary.press("Enter");
+      return panel;
+    }
+    const original = await openGroup(/^Original chapter targets \(4\)$/);
+    await original.locator('a[data-node="historical_chapter:07"]').click();
+    await page.getByRole("heading", {name:"Original chapter 07 · Virtual Context Memory"}).waitFor();
+    const archive = page.getByRole("link", {name:"Read the original chapter"});
+    assert.match(await archive.getAttribute("href"), /\/blob\/[a-f0-9]{40}\/chapters\/07_virtual_context_memory\.qmd$/);
+    const today = await openGroup(/^Where to read today/);
+    await today.locator('a[data-node="chapter:virtual-context-abi"]').click();
+    await page.getByRole("heading", {name:/The Virtual Context ABI/}).first().waitFor();
+
+    await page.goto(route+"?node=claim%3Afailure-modes-of-ungoverned-intelligence.failure_mode.002");
+    const measured = await openGroup(/^Local model results/);
+    assert.equal(await measured.locator('a[data-node="local_experiment:review-memory"]').count(), 1);
+    const exercise = await openGroup(/^Worked exercises/);
+    assert.match(await exercise.getByRole("link", {name:"Try the exercise"}).getAttribute("href"),
+      /chapters\/durable-semantic-memory-and-knowledge-lattices\.html#review-memory$/);
+    await exercise.getByText(/No change to claim support/).waitFor();
+    const related = await openGroup(/^Readings for earlier dependencies/);
+    await related.getByText("memory-engineering-vcm.core", {exact:true}).waitFor();
+    await related.getByText(/original claim ID has no exact match/).waitFor();
+    assert.equal(await related.locator('a[data-node="claim:virtual-context-abi.core"]').count(),1);
+
+    await page.goto(route+"?node=claim_record%3Aclaim_atom_registry%3Ainter-stack-protocols-identity-and-economic-exchange.core");
+    const duties = await openGroup(/^Readings for earlier dependencies \(3\)$/);
+    assert.equal(await duties.getByText("human-collaboration-and-dispute-resolution", {exact:true}).count(),2);
+    await duties.getByText("privacy-rights-and-legal-constraints", {exact:true}).waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     assert(requests.some(pathname => /\/nodes\/[0-9a-f]{2}\.json$/.test(pathname)));
     assert(requests.some(pathname => /\/relationships\/\d+\.json$/.test(pathname)));
     assert(!requests.some(pathname => pathname.endsWith("/graph.json.gz")), "lookup downloaded the complete graph");
     assert.deepEqual(errors, []);
-    console.log("Knowledge graph search, evidence trail, full relationships, unresolved references, and shareable links passed.");
+    console.log("Knowledge graph search, evidence trail, full relationships, reviewed references, and shareable links passed.");
   } finally {
     await page.close();
   }
@@ -361,6 +493,105 @@ async function checkStudyCases(context) {
   }
 }
 
+async function checkHomeFigures(page, javaScriptEnabled) {
+  for (const id of ["architecture-at-a-glance", "dependency-spine", "chapter-roles"]) {
+    const figure = page.locator(`#${id} .cell-output-display figure`);
+    assert(await figure.locator("figcaption").isVisible(), id);
+    if (!javaScriptEnabled) {
+      assert(!await figure.locator("pre.mermaid").isVisible(), id + " exposes diagram code");
+      continue;
+    }
+    // Wait for the shared ID rewrite. A reference can work before it runs and break afterward.
+    const chart = figure.locator("svg[data-asi-ids-namespaced]");
+    await chart.waitFor({ state: "visible" });
+    const state = await chart.evaluate(svg => {
+      const region = svg.closest(".cell-output-display");
+      const resolves = attribute => {
+        const ids = (svg.getAttribute(attribute) || "").trim().split(/\s+/);
+        return ids.every(id => {
+          const node = document.getElementById(id);
+          return node && svg.contains(node) && node.textContent.trim().length > 0;
+        });
+      };
+      return { name: resolves("aria-labelledby"), description: resolves("aria-describedby"),
+        fits: region.scrollWidth <= region.clientWidth + 1 };
+    });
+    assert.deepEqual(state, { name: true, description: true, fits: true }, id);
+  }
+}
+
+async function checkResearchStarts(browser) {
+  const cases = [
+    ["Diagnose a model failure", "teacher-scale", "See what happened", /97.3%/],
+    ["Evaluate a paper", "reader-citation-veto", "Work out the price", /prevents 20 failures/],
+    ["Decide whether to ship an AI change", "the-change-that-worked", "Check the recovery", /Pause the second rollout/],
+  ];
+  for (const javaScriptEnabled of [false, true]) {
+    const context = await browser.newContext({ javaScriptEnabled });
+    try {
+      await serveCandidate(context);
+      const page = await context.newPage();
+      for (const [width, height] of [[320, 640], [390, 844]]) {
+        await page.setViewportSize({ width, height });
+        for (const url of [root, root + "reader/"]) {
+          assert((await page.goto(url)).ok());
+          if (url === root) await checkHomeFigures(page, javaScriptEnabled);
+          const start = page.locator("#research-start");
+          assert.deepEqual(await start.getByRole("link").allTextContents(), cases.map(([label]) => label));
+          for (const [label, anchor] of cases) {
+            const link = start.getByRole("link", { name: label, exact: true });
+            const box = await link.boundingBox();
+            assert(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= width + 1 &&
+              box.y + box.height <= height, JSON.stringify({ url, width, javaScriptEnabled, label, box }));
+            assert((await link.getAttribute("href")).endsWith("#" + anchor));
+          }
+        }
+      }
+      await page.emulateMedia({ forcedColors: "active" });
+      await page.setViewportSize({ width: 320, height: 640 });
+      assert((await page.goto(root + "appendices/B_glossary.html")).ok());
+      const invoice = page.getByRole("region", { name: "Six decisions about one invoice" });
+      await invoice.focus();
+      assert(await invoice.evaluate(node => node === document.activeElement));
+      assert.equal(await invoice.locator("tbody tr").count(), 6);
+      await invoice.press("ArrowRight");
+      // Poll from the test runner so this check also works without page scripts.
+      const deadline = Date.now() + 5000;
+      while (Date.now() < deadline && !await invoice.evaluate(node => node.scrollLeft > 0)) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+      assert(await invoice.evaluate(node => node.scrollLeft > 0), "Invoice table did not scroll");
+      const example = page.locator("#invoice-decisions a[href$='#concept-qualification']");
+      await example.press("Enter");
+      await page.waitForURL(url => url.hash === "#concept-qualification");
+      assert(await page.locator("#concept-qualification").isVisible());
+      await page.goBack();
+      await invoice.waitFor({ state: "visible" });
+      for (const [label, anchor, prompt, answer] of cases) {
+        await page.goto(root + "reader/");
+        const link = page.locator("#research-start").getByRole("link", { name: label });
+        await link.focus();
+        await link.press("Enter");
+        await page.waitForURL(url => url.hash === "#" + anchor);
+        const section = page.locator("#" + anchor);
+        const summary = section.locator("summary").filter({ hasText: prompt });
+        const verdict = section.locator("details p").filter({ hasText: answer }).first();
+        assert.equal(await verdict.count(), 1);
+        assert(!await verdict.isVisible(), label);
+        await summary.focus();
+        assert(await summary.evaluate(node => node === document.activeElement));
+        await summary.press("Enter");
+        await verdict.waitFor({ state: "visible" });
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), anchor);
+        await page.goBack();
+        await page.locator("#research-start").waitFor();
+      }
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 async function checkEditorialRoutes(context) {
   const page = await context.newPage();
   try {
@@ -370,7 +601,10 @@ async function checkEditorialRoutes(context) {
     const labels = ["Read the argument", "Inspect the experiment", "Mine this for your project"];
     const primaryLinks = entry.locator(".book-route strong a");
     assert.deepEqual(await primaryLinks.allTextContents(), labels);
-    const intro = (await page.locator("main").innerText()).split("What the current comparisons found")[0];
+    const disclosure = page.locator("details").filter({ hasText: "What happened in the source-link" }).first();
+    assert.equal(await disclosure.getAttribute("open"), null);
+    await disclosure.locator("summary").press("Enter");
+    const intro = await disclosure.innerText();
     assert.match(intro, /grant covers one/);
     assert.match(intro, /four local paths/);
     const routes = await primaryLinks.evaluateAll(links => links.map(link => link.href));
@@ -449,6 +683,259 @@ async function checkFirstLesson(context) {
   }
 }
 
+async function assertReaderFocus(page, selector) {
+  const result = await page.evaluate(selector => {
+    const link = document.activeElement;
+    if (!link.matches(selector)) return link.outerHTML.slice(0, 110);
+    // A wrapped link's bounding box includes the gap between its lines.
+    const lines = [...link.getClientRects()].filter(r => r.width && r.height);
+    if (!lines.length) return "empty focus target";
+    for (const rect of lines) {
+      const top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (!top || !link.contains(top)) return "line " + JSON.stringify(rect) + " behind " + top?.outerHTML.slice(0, 100);
+    }
+    return "";
+  }, selector);
+  assert(!result, page.url() + " expected focus on " + selector + ", got " + result);
+}
+
+async function checkCurrentUnits(browser) {
+  const map = JSON.parse(fs.readFileSync(path.join(site, "reader/route-map.json")));
+  const units = [...new Set(map.routes.map(row => row.reader_path))].sort();
+  assert.equal(units.length, 26);
+  for (const [width, javaScriptEnabled] of [[320, false], [390, true], [1280, true]]) {
+    const context = await browser.newContext({
+      javaScriptEnabled, viewport: {width, height: 810}, forcedColors: "active", reducedMotion: "reduce",
+    });
+    await serveCandidate(context);
+    try {
+      const page = await context.newPage();
+      for (const [i, unit] of units.entries()) {
+        const url = root + "reader/" + unit;
+        assert((await page.goto(url)).ok(), url);
+        await page.keyboard.press("Tab");
+        await assertReaderFocus(page, ".asi-reader-skip");
+        await page.keyboard.press("Enter");
+        assert(await page.locator("main").evaluate(node => node === document.activeElement), unit);
+        await page.keyboard.press("Tab");
+        await assertReaderFocus(page, "[data-asi-research-edition]");
+        if (!javaScriptEnabled) {
+          await page.keyboard.press("Tab");
+          await assertReaderFocus(page, ".asi-edition-switch a[href='../index.html']");
+        }
+
+        // Check the actual disclosure order and whether the sticky heading covers focus.
+        const status = page.locator("details.research-status");
+        assert.equal(await page.locator("main :is(#source-crosswalk, #claim-ledger, #implementation-exercise)").count(), 0, unit);
+        const summary = status.locator("summary");
+        assert(!(await status.evaluate(node => node.open)), unit);
+        await summary.focus();
+        await page.keyboard.press("Space");
+        assert(await status.evaluate(node => node.open), unit);
+        await page.keyboard.press("Tab");
+        await assertReaderFocus(page, ".research-status a[href]");
+        await page.keyboard.press("Shift+Tab");
+        await assertReaderFocus(page, ".research-status summary");
+        await page.keyboard.press("Enter");
+        assert(!(await status.evaluate(node => node.open)), unit);
+        await page.keyboard.press("Tab");
+        assert.equal(await status.locator("a:focus").count(), 0, unit);
+
+        const nav = page.locator(".page-navigation a.pagination-link");
+        const expected = [i ? units[i - 1] : "quickstart.html", units[i + 1]].filter(Boolean);
+        assert.deepEqual(await nav.evaluateAll(links => links.map(a => a.href)),
+          expected.map(p => root + "reader/" + p), unit);
+        await nav.first().focus();
+        if (expected.length === 2) await page.keyboard.press("Tab");
+        await assertReaderFocus(page, ".page-navigation a.pagination-link");
+        await page.keyboard.press("Enter");
+        await page.waitForURL(root + "reader/" + expected.at(-1));
+      }
+      if (width === 390) await checkReaderSearch(page, units[1]);
+      if (width !== 1280) await checkChapterReflow(page, units, javaScriptEnabled);
+      console.log("Reader skip, status, focus and chapter navigation", width, javaScriptEnabled, units.length);
+    } finally {
+      await context.close();
+    }
+  }
+}
+
+async function checkReaderSearch(page, unit) {
+  await page.goto(root + "reader/" + unit);
+  for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+  await assertReaderFocus(page, ".quarto-search-button");
+  await page.keyboard.press("Enter");
+  await page.locator("input.aa-Input:visible").first().waitFor();
+  await assertReaderFocus(page, "input.aa-Input");
+  await page.keyboard.type("MATH-500");
+  const result = page.locator("li.aa-Item a.search-result-link").first();
+  await result.waitFor();
+  assert.match(await result.getAttribute("href"), /unit-19-[^#]+#choose-loop-depth$/);
+  if (!await page.locator('li.aa-Item[aria-selected="true"]').count()) await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(url => url.hash === "#choose-loop-depth");
+  await page.waitForFunction(() => document.querySelector("[data-asi-research-edition]")?.hash === "#shared-depth-choices");
+  await page.locator("[data-asi-research-edition]").press("Enter");
+  await page.waitForURL(url => url.hash === "#shared-depth-choices");
+  await page.waitForFunction(() => document.querySelector("[data-asi-reader-edition]")?.hash === "#choose-loop-depth");
+  await page.locator("[data-asi-reader-edition]").press("Enter");
+  await page.waitForURL(url => url.pathname.includes("/reader/") && url.hash === "#choose-loop-depth");
+  assert(await page.locator("#choose-loop-depth").isVisible());
+}
+
+async function checkChapterReflow(page, units, javaScriptEnabled) {
+  const routes = [
+    "reader/" + units[0], "reader/" + units[1], "reader/" + units[9],
+    "chapters/the-efficient-asi-hypothesis.html?view=ai",
+    "chapters/verification-bandwidth-and-context-adequacy.html?view=ai",
+  ];
+  for (const [width, scale] of [[390, 1], [320, 1], [320, 2]]) {
+    await page.setViewportSize({width, height: 810});
+    for (const route of routes) {
+      assert((await page.goto(root + route)).ok(), route);
+      const reader = route.startsWith("reader/");
+      if (javaScriptEnabled && !reader) await page.locator(".asi-reading-mode").waitFor();
+      const metrics = await page.evaluate(async scale => {
+        const doc = document.documentElement;
+        if (scale === 2) doc.style.setProperty("font-size", "200%", "important");
+        document.querySelectorAll("main details").forEach(node => { node.open = true; });
+        await document.fonts.ready;
+        const visible = selector => [...document.querySelectorAll(selector)].filter(n => n.clientWidth);
+        const trouble = [];
+        const controls = visible(".asi-edition-switch a, .asi-reading-mode button, .asi-reading-mode a");
+        const text = visible("main h1, main h2, main p, main summary, main figcaption").filter(n => n.clientHeight && !n.closest("svg, table, .asi-reader-diagram"));
+        for (const n of [...text, ...controls]) {
+          const box = n.getBoundingClientRect();
+          if (box.left < -2 || box.right > doc.clientWidth + 2 || n.scrollWidth > n.clientWidth + 3) {
+            trouble.push(n.outerHTML.slice(0, 85));
+          }
+        }
+        // Page width alone misses labels that wrap one letter per line.
+        const headers = visible("main table th").filter(n => n.textContent.trim().length > 7);
+        for (const n of headers) {
+          const css = getComputedStyle(n);
+          const width = n.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+          if (width < 4 * parseFloat(css.fontSize)) trouble.push(n.textContent.slice(0, 60));
+        }
+        return {overflow: doc.scrollWidth - doc.clientWidth, text: text.length, headings: headers.length,
+          controls: controls.length, font: parseFloat(getComputedStyle(doc).fontSize), trouble: trouble.slice(0, 4)};
+      }, scale);
+      const where = route + " " + width + "px at " + scale + "× " + JSON.stringify(metrics);
+      assert(metrics.text && metrics.overflow <= 2 && !metrics.trouble.length, where);
+      if (scale === 2) assert(metrics.font >= 32, where);
+      if (reader || javaScriptEnabled) assert(metrics.controls > 0, where);
+      if (route === routes[0]) {
+        const diagram = page.locator(".asi-reader-diagram").first();
+        const description = await diagram.getAttribute("aria-describedby");
+        assert(description && await page.locator("#" + description).isVisible(), where);
+        if (javaScriptEnabled) await diagram.locator("svg").first().waitFor();
+      } else {
+        assert(metrics.headings > 0, where);
+      }
+      if (route === routes[1] && width === 320 && scale === 2) {
+        const frame = page.getByRole("region", {name: "Hypothetical priced costs for three update routes"});
+        await frame.focus();
+        await assertReaderFocus(page, ".asi-reader-table");
+        const remaining = () => frame.evaluate(el => el.scrollWidth - el.clientWidth - el.scrollLeft);
+        assert(await remaining() > 0, where);
+        // Consecutive keys can coalesce during smooth keyboard scrolling.
+        const deadline = Date.now() + 10000;
+        while (await remaining() > 1 && Date.now() < deadline) {
+          await page.keyboard.press("ArrowRight", {delay: 40});
+        }
+        assert(await remaining() <= 1, where);
+      }
+    }
+  }
+  console.log("Chapter reflow and last cost column", javaScriptEnabled, routes.length);
+}
+
+async function checkEditionRecovery(browser) {
+  const chapter = root + "chapters/the-efficient-asi-hypothesis.html";
+  const unit = root + "reader/chapters/unit-02-the-efficient-asi-hypothesis.html";
+  const pairs = JSON.parse(fs.readFileSync(path.join(site, "passage-editions.json"))).pairs;
+  const context = await browser.newContext({viewport: {width: 390, height: 810}, reducedMotion: "reduce"});
+  await serveCandidate(context);
+  // Neither side should depend on a second request to choose the right passage.
+  const requests = [];
+  await context.route(/\/(route-map|passage-editions)\.json(?:\?|$)/, route => {
+    requests.push(route.request().url());
+    return route.fulfill({status: 404});
+  });
+  await context.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() { throw new DOMException("Storage disabled", "SecurityError"); },
+    });
+  });
+  try {
+    const page = await context.newPage();
+    const check = async (mode, hash) => {
+      await page.waitForFunction(mode => document.documentElement.dataset.asiReadingMode === mode, mode);
+      const url = new URL(page.url());
+      assert.equal(url.searchParams.get("view"), mode);
+      assert.equal(url.searchParams.get("case"), "revisit");
+      assert.equal(url.hash, hash);
+      const pressed = page.locator('[data-asi-reading-choice][aria-pressed="true"]');
+      assert.equal(await pressed.getAttribute("data-asi-reading-choice"), mode);
+      assert.equal(await page.locator("#source-crosswalk").isVisible(), mode === "ai");
+      assert.equal(await page.locator("[data-asi-reader-edition]").getAttribute("href"), unit);
+      assert(await page.locator(hash || "#core-claim").isVisible());
+    };
+    await page.goto(chapter + "?case=revisit&view=human#core-claim");
+    await check("human", "#core-claim");
+    await page.evaluate(() => { location.hash = "source-crosswalk"; });
+    await check("ai", "#source-crosswalk");
+    await page.goBack();
+    await check("human", "#core-claim");
+    await page.goForward();
+    await check("ai", "#source-crosswalk");
+    await page.locator('[data-asi-reading-choice="human"]').press("Enter");
+    await check("human", "");
+    await page.reload();
+    await check("human", "");
+    await page.goto(chapter + "?case=revisit&view=human#chapter-status");
+    await check("ai", "#chapter-status");
+    assert(await page.locator("details.chapter-record").evaluate(node => node.open));
+    await page.goto(chapter + "?case=revisit&view=ai#human-reading-path");
+    await check("human", "#human-reading-path");
+
+    for (const {reader, technical} of pairs) {
+      await page.goto(root + technical);
+      const section = page.locator("#" + technical.split("#")[1]);
+      assert(await section.isVisible(), technical);
+      if (technical.startsWith("chapters/")) {
+        assert.equal(await page.locator("[data-asi-reader-edition]").getAttribute("href"), root + reader, technical);
+      } else {
+        assert(await section.evaluate((n, url) => [...n.querySelectorAll("a")].some(a => a.href === url), root + reader), technical);
+      }
+      await page.goto(root + reader);
+      assert(await page.locator("#" + reader.split("#")[1]).isVisible(), reader);
+      const reverse = page.locator("[data-asi-research-edition]");
+      assert.equal(await reverse.getAttribute("href"), root + technical, reader);
+    }
+    assert.deepEqual(requests, []);
+    console.log("History, storage disabled and paired passages", pairs.length);
+  } finally {
+    await context.close();
+  }
+
+  const plain = await browser.newContext({javaScriptEnabled: false, viewport: {width: 320, height: 810}});
+  await serveCandidate(plain);
+  try {
+    const page = await plain.newPage();
+    await page.goto(chapter + "?view=human#source-crosswalk");
+    assert(await page.locator("#source-crosswalk").isVisible());
+    const note = page.locator("#edition-link");
+    assert.match(await note.innerText(), /full technical chapter.*evidence limits/);
+    await note.locator("a").press("Enter");
+    await page.waitForURL(unit);
+    await page.locator(".research-status summary").press("Enter");
+    assert(await page.locator(".research-status").getByText(/Current boundary/).first().isVisible());
+  } finally {
+    await plain.close();
+  }
+}
+
 async function checkReaderAccess(context) {
   const page = await context.newPage();
   const registry = root + "products/evidence-registry/";
@@ -479,6 +966,82 @@ async function checkReaderAccess(context) {
       await page.locator("#history-output h2").filter({hasText:title}).waitFor();
       assert.equal(new URL(page.url()).searchParams.get("record"), record);
     }
+    await page.getByLabel("Record ID").fill("evidence_passage:emeans-retrieval-rebuild");
+    await page.getByLabel("What changed in your intended use?").selectOption("consumer");
+    await page.getByRole("button", {name:"Compare revisions"}).press("Enter");
+    await page.getByRole("heading", {name:"Hold this inference"}).waitFor();
+    assert.match(await page.locator("#history-output").innerText(), /Consumer or decision changed/);
+    assert.equal(new URL(page.url()).searchParams.has("setting"), false);
+    await page.getByLabel("What changed in your intended use?").selectOption("");
+    await page.getByRole("button", {name:"Compare revisions"}).press("Enter");
+    await page.getByRole("heading", {name:"Keep the recorded scope"}).waitFor();
+  } finally {
+    await page.close();
+  }
+}
+
+async function checkReplayDownload(archive, filename) {
+  const payload = await archive.evaluate(async link => {
+    const data = await (await fetch(link.href)).arrayBuffer();
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");
+  });
+  const local = fs.readFileSync(path.resolve(__dirname, "../experiments", filename));
+  assert.equal(payload, require("node:crypto").createHash("sha256").update(local).digest("hex"));
+}
+
+async function checkCompressionStudy(page) {
+  await page.goto(root + "#review-experiments");
+  await page.locator('#review-experiments a[href$="#compression-study"]').click();
+  const study = page.locator("#compression-study");
+  await study.waitFor();
+  assert.equal(await study.locator("table tbody tr").count(), 4);
+  await checkReplayDownload(study.locator('a[href$="compression.zip"]'), "compression/compression.zip");
+  for (const id of ["compression-boundary", "compression-refresh", "compression-handoff"]) {
+    await study.locator('a[href$="#' + id + '"]').click();
+    const example = page.locator("#" + id);
+    await example.waitFor();
+    assert(await example.locator("table tbody tr").count() >= 2);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
+    await example.locator('a[href$="#compression-study"]').click();
+    await study.waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
+  }
+}
+
+async function checkFourReviews(context) {
+  const page = await context.newPage();
+  try {
+    const hub = "chapters/failure-modes-of-ungoverned-intelligence.html#four-reviews";
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({width, height: 844});
+      await page.goto(root + "#review-experiments");
+      await page.locator('#review-experiments a[href$="#four-reviews"]').click();
+      await page.locator("#four-reviews").waitFor();
+      await checkReplayDownload(page.locator('#review-study a[href$="review-study.zip"]'),
+        "review_study/review-study.zip");
+      const download = page.locator('#four-reviews a[href$="four_failures.py"]');
+      const resource = await download.evaluate(link => link.href);
+      assert.equal(resource, root + "experiments/decision_lab/four_failures.py");
+      const source = await page.evaluate(async url => (await fetch(url)).text(), resource);
+      assert.equal(source, fs.readFileSync(path.resolve(__dirname, "../experiments/decision_lab/four_failures.py"), "utf8"));
+      for (const anchor of ["review-memory", "review-intent", "review-learning", "review-cost"]) {
+        await page.locator(`#four-reviews a[href$="#${anchor}"]`).click();
+        const example = page.locator("#" + anchor);
+        await example.waitFor();
+        const measured = example.locator("#" + anchor + "-observed");
+        await measured.waitFor();
+        assert(await measured.locator("table tbody tr").count() >= 3);
+        assert.equal(await measured.locator('a[href$="#review-study"]').count(), 1);
+        assert(await example.evaluate(el => el.getBoundingClientRect().right <= innerWidth + 2),
+          `Exercise ${anchor} extends outside the ${width}px viewport`);
+        await example.locator('a[href$="#four-reviews"]').first().click();
+        await page.locator("#four-reviews").waitFor();
+        assert(page.url().includes(hub.split("#")[0]));
+      }
+      await checkCompressionStudy(page);
+    }
+    console.log("Four reviews, compression routes, return links and exact downloads passed on phone and desktop.");
   } finally {
     await page.close();
   }
@@ -489,8 +1052,26 @@ async function main() {
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined,
   });
   try {
+    if (process.argv[2] === "--probe-browser") {
+      const page = await browser.newPage();
+      await page.setContent("<title>Local rehearsal</title>");
+      assert.equal(await page.title(), "Local rehearsal");
+      console.log("Local rehearsal browser", browser.version());
+      return;
+    }
     const context = await browser.newContext();
-    if (!live) await serveCandidate(context);
+    if (!live) {
+      await serveCandidate(context);
+      if (process.argv[3] === "--graph-only") {
+        await checkKnowledgeGraph(context, root);
+        return;
+      }
+      await checkFourReviews(context);
+      if (process.argv[3] === "--exercises-only") return;
+      await checkResearchStarts(browser);
+      await checkCurrentUnits(browser);
+      await checkEditionRecovery(browser);
+    }
     await checkReaderAccess(context);
     if (!live || process.env.ASI_CHECK_FIRST_LESSON === "1") await checkFirstLesson(context);
     if (!live || process.env.ASI_CHECK_COMPACT_RESEARCH === "1") await checkCompactResearchLinks(context);
@@ -517,6 +1098,8 @@ async function main() {
         /replaceable-cognitive-substrates-beyond-transformer-monoculture\.html[^#]*#h-net-learns-the-sequence-hierarchy$/);
       await search(context, root + "papers/", "0.035299",
         /answerability_atlas_synthesis\.html[^#]*#completing-the-comparator-pool$/);
+      await checkPaperLibrary(context);
+      await checkSourceIndex(context);
       await checkKnowledgeGraph(context, root);
       await checkStudyCases(context);
       await checkEditorialRoutes(context);

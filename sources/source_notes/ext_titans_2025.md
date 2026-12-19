@@ -44,3 +44,18 @@ model, memory update, or benchmark has run.
 
 - Can mutable memory be selectively revoked or influence-unlearned?
 - Which exact records must accompany neural-memory checkpoints?
+
+## What carries over after a reset?
+
+Reviewed December 12, 2026 against the first preprint version. In
+[equations 13 and 14](https://arxiv.org/pdf/2501.00663v1#page=6), follow
+the previous memory and the previous update separately. Reducing the
+first to zero still leaves a term from the second. The scalar example
+in the memory chapter illustrates this dependency. It cannot identify
+which facts survive in a trained system.
+
+[Table 2](https://arxiv.org/pdf/2501.00663v1#page=14) compares retrieval
+at several lengths. The model replacement chapter uses the 16K word
+column. A migration test would also need a recorded initial state, a
+correction and a comparison after restore. Both readings belong to the
+same paper.

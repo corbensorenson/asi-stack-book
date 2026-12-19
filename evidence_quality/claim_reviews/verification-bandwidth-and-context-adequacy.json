@@ -5,19 +5,19 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/verification-bandwidth-and-context-adequacy.qmd",
     "structured_atoms_reviewed": 73,
-    "prose_candidates_adjudicated": 54,
+    "prose_candidates_adjudicated": 53,
     "unowned_material_claims": 0,
-    "review_note": "Re-reviewed the complete chapter through the 2026-08-02 verification-transaction refinement. Every newly scanned sentence is covered by an exact section digest and bounded existing claim ownership, or classified as status text or a non-independent line-wrap fragment. Source-reported results remain source reports. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope."
+    "review_note": "Re-reviewed the complete chapter through the 2026-08-02 verification-transaction refinement. Every newly scanned sentence is covered by an exact section digest and bounded existing claim ownership, or classified as status text or a non-independent line-wrap fragment. Source-reported results remain source reports. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope. December 11, 2026. Rechecked the edited passages against the retained routing results and distinguished future measurements from observed outcomes. Support unchanged. December 11, 2026. A shared change in modality can survive a round trip. Comparing with the original reveals it. The earlier claim and its support remain unchanged. Reviewed the closing example and next decision on 2026-12-12. An unattempted search differs from a search that found no match. Retain the missing question. December 12, 2026. Separated the 14 original declarations from the ten retained and the distinct 35-theorem refinement. Preserved the prospective sampling, comparator and transfer requirements. No change to the decision about support. Compared the original module at 5eddb15d5, the first refinement at f27a6a8df and the expanded transaction at 7df5cabc1. Replayed the 87 cases and reconciled the current 20 assignments. This correction confers no new authorization. Reviewed the interface questions on 2026-12-12. Grouped existing interface fields by the questions they help answer. These prompts make no new factual claims. December 15, 2026 editorial check of the Circle Math example and its source mapping increased the reviewed prose count from 52 to 53. The earlier review above covers its original text. The additions carry no support change."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
     "scope": {
       "population": "Claim-specific verification attempts for bounded natural, executable, formal, empirical, causal, reproduction, and transfer propositions, including accepted, rejected, narrowed, abstained, escalated, failed, disputed, infeasible, and unattempted obligations.",
-      "environment": "Sixteen reviewed assigned sources; three valid and five rejecting admission records; two valid and seven rejecting contradiction traces; three valid and five rejecting capacity traces; one 12-unit/66-obligation/18-checked/48-residual record; one 24-obligation decomposition including six boundary checks; fourteen finite Lean declarations; the post-v2.1 zero-of-360 substantive-candidate result; and a future prospectively frozen natural multi-domain, multi-model, multi-evaluator campaign. No current natural verification campaign, independent evaluator, deployed ledger, useful advantage, or transfer result is represented.",
+      "environment": "Twenty current source assignments; three valid and five rejecting admission records; two valid and seven rejecting contradiction traces; three valid and five rejecting capacity traces; one 12-unit/66-obligation/18-checked/48-residual record; one 24-obligation decomposition including six boundary checks; ten retained baseline theorems and 35 separate refinement theorems; the post-v2.1 zero passes in 360 slots from 240 incomplete generations; and a future prospectively frozen natural multi-domain, multi-model, multi-evaluator campaign. No current natural verification campaign, independent evaluator, deployed ledger, useful advantage, or transfer result is represented.",
       "model": "A prospective obligation-to-capacity contract over an exact claim, requested support effect, positive and negative obligations, actual source units, eligible verification modes, evaluator-dependence graph, authority, rights, resources, horizon, stop rule, execution attempts, artifacts, outcomes, costs, residuals, expiry, and causal-use observations; current implementations are authored records, deterministic validators, and finite route theorems rather than a model of cognition or deployed verifier.",
       "authority": "The Virtual Context ABI owns packet conformance; Context Transactions owns coherent state; Intent, Compilation, and Planning own purpose and request; Scalable Oversight owns reviewer competence and review-system governance; Spinoza and Claim Ledgers own evidence and support; formal and executable tools own declared property semantics; security, privacy, rights, and licensing own eligible access and modes; Artifact Graphs owns lineage; Runtime owns effects; Resource Economics owns cost; Evidence and Readiness own support and release. Verification Bandwidth may declare adequacy, narrowing, abstention, blocking, or escalation for the exact attempt but cannot promote support, widen authority, or release.",
       "time": "Semantic review current through 2026-07-31; material changes to evidence, authority, population, model, environment, ontology, consumer, source-mined concept prose, or section ownership require reauthorization. Reader-facing claim prose and worked scenes were additionally reviewed on 2026-08-09; later material changes to those surfaces or their section ownership require reauthorization.",
-      "artifact": "Chapter and manifest contract; sixteen source mappings; context-admission, contradiction, and capacity records; fourteen declarations in lean/AsiStackProofs/VerificationBandwidth.lean; the post-v2.1 evaluator result; future natural attempt ledgers, independent labels, causal ablations, reproduction locks, and transfer artifacts."
+      "artifact": "Chapter and manifest contract; twenty source mappings; context-admission, contradiction, and capacity records; ten retained declarations in VerificationBandwidth.lean and four public targets in VerificationBandwidthRefinement.lean; the post-v2.1 evaluator result; future natural attempt ledgers, independent labels, causal ablations, reproduction locks, and transfer artifacts."
     },
     "current_disposition": "retain_argument_pending_claim_specific_natural_multi_domain_multi_model_multi_evaluator_campaign",
     "assumptions": [
@@ -84,14 +84,17 @@
       "contradiction_result": "experiments/verification_bandwidth/results/2026-07-02-local.json",
       "capacity_result": "experiments/verification_bandwidth_capacity/results/2026-07-03-local.json",
       "lean": "lean/AsiStackProofs/VerificationBandwidth.lean",
-      "post_v2_1_result": "chapters/verification-bandwidth-and-context-adequacy.qmd#post-v21-evaluator-adequacy-result"
+      "post_v2_1_result": "chapters/verification-bandwidth-and-context-adequacy.qmd#post-v21-evaluator-adequacy-result",
+      "refinement_lean": "lean/AsiStackProofs/VerificationBandwidthRefinement.lean",
+      "refinement_record": "experiments/verification_bandwidth_refinement/results/2026-07-15-local.json",
+      "refinement_check": "scripts/validate_verification_bandwidth_refinement.py"
     },
     "contrary_evidence": [
       "Long-context models, direct and graph RAG, hierarchical retrieval, compression, citation systems, behavioral suites, hard benchmarks, property-specific formal verification, abstention, model panels, and human review already implement substantial pieces without this separate layer.",
       "The current admission evidence consists only of three valid and five rejecting authored records; the contradiction evidence consists only of two valid and seven rejecting deterministic traces.",
       "The capacity evidence consists only of three valid and five rejecting authored traces; the 12-unit/66-obligation count is an explicit conservative all-pairwise example, not a cognition law or a universal verification strategy.",
-      "The fourteen Lean declarations contain three assumption-restating predicate or summary declarations and eleven finite witness or route consequences; they do not prove obligation completeness, evaluator competence or independence, formal-model fidelity, model attention, calibrated adequacy, useful error reduction, safety, or transfer.",
-      "The post-v2.1 evaluator found zero of 360 substantive candidates adequate for its answer criterion while route actions could still be correct, demonstrating that routing adequacy, candidate adequacy, and evaluator adequacy can diverge rather than validating this chapter's proposed contract.",
+      "The original module retained ten of fourteen declarations. The separate 35-theorem refinement preserves the identity of a supplied record and limits its effect to a request for evidence review. These theorems do not prove obligation completeness, evaluator competence or independence, formal-model fidelity, model attention, calibrated adequacy, useful error reduction, safety, or transfer.",
+      "The post-v2.1 evaluator found zero passes in 360 slots from 240 incomplete generations while route actions could still be correct, demonstrating that routing adequacy, candidate adequacy, and evaluator adequacy can diverge rather than validating this chapter's proposed contract.",
       "A conservative layer can reduce observed unsafe acceptance through abstention or blocking while worsening false refusal, missed help, delay, privacy exposure, human burden, opportunity cost, or total usefulness.",
       "Obligation decompositions and independence labels can be incomplete, culturally narrow, outcome-informed, correlated, or optimized to the evaluator."
     ],
@@ -138,7 +141,7 @@
     },
     "non_claims": [
       "Adequacy is purpose-relative sufficiency of a declared verification program under stated premises; it is not claim truth, model cognition, source correctness, formal-model fidelity, usefulness, safety, support promotion, or release.",
-      "The current 3/5 admission, 2/7 contradiction, 3/5 capacity records, 12/66/18/48 example, 24-obligation decomposition, zero-of-360 substantive-candidate result, and fourteen theorem declarations establish only their exact authored, finite, negative, and no-promotion boundaries.",
+      "The current 3/5 admission, 2/7 contradiction, 3/5 capacity records, 12/66/18/48 example, 24-obligation decomposition, zero passes in 360 slots from 240 incomplete generations, and the 35 theorems in the refinement module establish only their exact authored, finite, negative, and no-promotion boundaries.",
       "No context, memory, oversight, evidence, authority, rights, runtime, support, release, publication, AGI, or ASI claim changes through this semantic review."
     ]
   },
@@ -172,7 +175,7 @@
       "strongest_counterclaim": "Authored fixtures and finite routes are too weak to count as an implementation at all.",
       "falsifier": "Any stated count, route, proof classification, or non-claim is inaccurate, irreproducible, or presented as natural evidence.",
       "acceptance_criteria": [
-        "Keep the current 3/5, 2/7, 3/5, 12/66/18/48, 24/6, and 14-declaration accounting exact; require the full natural campaign before promotion."
+        "Match the 3/5, 2/7 and 3/5 fixture counts. Keep the 12/66/18/48 and 24/6 plans distinct. Check the ten remaining baseline declarations separately from the 35 refinement theorems and the 31 + 56 rejected cases. Require the full natural campaign before promotion."
       ]
     },
     "verification-bandwidth-and-context-adequacy.beyond_sota.001": {
@@ -426,31 +429,6 @@
       "rationale": "Fragment of obligation-deletion failure.",
       "target_atom_id": "verification-bandwidth-and-context-adequacy.failure_mode.003"
     },
-    "verification-bandwidth-and-context-adequacy.prose.afe686bfdeee": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the eleven finite witness and route consequences.",
-      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
-    },
-    "verification-bandwidth-and-context-adequacy.prose.24479cbdcfb7": {
-      "state": "duplicate_of_atom",
-      "rationale": "Introduces the next honest natural minimum.",
-      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
-    },
-    "verification-bandwidth-and-context-adequacy.prose.b4d2cafec2b3": {
-      "state": "duplicate_of_atom",
-      "rationale": "Continues reproduction and transfer requirements.",
-      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
-    },
-    "verification-bandwidth-and-context-adequacy.prose.569b27b7ffa2": {
-      "state": "duplicate_of_atom",
-      "rationale": "Completes the promotion boundary for reproduction and transfer.",
-      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
-    },
-    "verification-bandwidth-and-context-adequacy.prose.80a900d2553a": {
-      "state": "duplicate_of_atom",
-      "rationale": "Fragment of the mature obligation program.",
-      "target_atom_id": "verification-bandwidth-and-context-adequacy.beyond_sota.001"
-    },
     "verification-bandwidth-and-context-adequacy.prose.082aafdc699b": {
       "state": "duplicate_of_atom",
       "rationale": "Restates the finite route proof's narrow authority.",
@@ -471,48 +449,14 @@
       "rationale": "Completes the formal non-claim boundary.",
       "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
     },
-    "verification-bandwidth-and-context-adequacy.prose.478431e40fc0": {
-      "state": "historical_or_source_report",
-      "rationale": "Bounded interpretation of the post-v2.1 zero-of-360 result.",
-      "target_atom_id": null
-    },
     "verification-bandwidth-and-context-adequacy.prose.0579171a15ec": {
       "state": "duplicate_of_atom",
       "rationale": "Restates the refined route envelope for missing negative-search or artifact obligations.",
       "target_atom_id": "verification-bandwidth-and-context-adequacy.formal.verification-bandwidth-adequacy-route-envelope"
     },
-    "verification-bandwidth-and-context-adequacy.prose.5ada3ce28b71": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the exact finite authored-evidence ceiling after lifecycle refinement.",
-      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
-    },
-    "verification-bandwidth-and-context-adequacy.prose.11a9ef6914fe": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the absence of model-cognition or natural-quality evidence.",
-      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
-    },
-    "verification-bandwidth-and-context-adequacy.prose.a86635415f75": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates causal, cost, reproduction, and transfer requirements.",
-      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
-    },
-    "verification-bandwidth-and-context-adequacy.prose.074e1df06cd5": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates that adequacy cannot move support.",
-      "target_atom_id": "verification-bandwidth-and-context-adequacy.interface.005"
-    },
-    "verification-bandwidth-and-context-adequacy.prose.0970fb2f5367": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Handoff description of the next chapter's responsibility.",
-      "target_atom_id": null
-    },
     "verification-bandwidth-and-context-adequacy.prose.3e412656c22b": {
       "state": "nonmaterial_explanation",
       "rationale": "Line-wrapped mature-endpoint or current-result boundary already governed by structured chapter atoms; it adds no independent material claim."
-    },
-    "verification-bandwidth-and-context-adequacy.prose.35e9afbd19e4": {
-      "state": "nonmaterial_explanation",
-      "rationale": "P6.10 section-level semantic review identifies this scanner hit as a line-wrapped clause rather than a complete independent claim. Its substance is bounded by section `Verify the semantic contract without trusting the compression loop` and reviewed owner atoms `verification-bandwidth-and-context-adequacy.beyond_sota.001`, `verification-bandwidth-and-context-adequacy.minimum.001`, `verification-bandwidth-and-context-adequacy.core`."
     },
     "verification-bandwidth-and-context-adequacy.prose.f8d144faec69": {
       "state": "duplicate_of_atom",
@@ -579,11 +523,257 @@
     "verification-bandwidth-and-context-adequacy.prose.a285d88b477a": {
       "state": "nonmaterial_explanation",
       "rationale": "Assigns follow-up work according to the observed reason a citation lacked credit."
+    },
+    "verification-bandwidth-and-context-adequacy.prose.46e7df4fde51": {
+      "state": "nonmaterial_explanation",
+      "rationale": "The incomplete generations leave the effect of context on completed answers unresolved. No improvement is asserted."
+    },
+    "verification-bandwidth-and-context-adequacy.prose.6880333a61a3": {
+      "state": "editorial_or_question",
+      "rationale": "Asks which entries the next reviewer would update after finding a contradiction."
+    },
+    "verification-bandwidth-and-context-adequacy.prose.ee461654a76e": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Explains the branch of this exercise in which a contrary passage is found. No result of the missing search is asserted."
+    },
+    "verification-bandwidth-and-context-adequacy.prose.025224b7ef48": {
+      "state": "duplicate_of_atom",
+      "rationale": "Explains why counting six checks across groups does not demonstrate that the decomposition is adequate.",
+      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+    },
+    "verification-bandwidth-and-context-adequacy.prose.02a74bf95364": {
+      "state": "editorial_or_question",
+      "rationale": "Asks whether prioritizing the next check would outperform working down a list. The comparison has no assumed winner."
+    },
+    "verification-bandwidth-and-context-adequacy.prose.1f7999353122": {
+      "state": "duplicate_of_atom",
+      "rationale": "Restates the limits on support and external effects of the supplied handoff example.",
+      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+    },
+    "verification-bandwidth-and-context-adequacy.prose.a25ca6ce4d37": {
+      "state": "duplicate_of_atom",
+      "rationale": "Names prospective tests of the mature design, including cost, reproduction and transfer.",
+      "target_atom_id": "verification-bandwidth-and-context-adequacy.beyond_sota.001"
+    },
+    "verification-bandwidth-and-context-adequacy.prose.a4b554a754bf": {
+      "state": "duplicate_of_atom",
+      "rationale": "Restates the missing natural sample with a nonzero opportunity to verify a claim.",
+      "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+    },
+    "verification-bandwidth-and-context-adequacy.prose.a904fdf40384": {
+      "state": "editorial_or_question",
+      "rationale": "Points to the stopping and revalidation criteria. It sets no new threshold."
+    },
+    "verification-bandwidth-and-context-adequacy.prose.e212178ba938": {
+      "state": "editorial_or_question",
+      "rationale": "Asks for the target and scope of the evaluation. It asserts no generalization."
     }
   },
   "non_claims": [
     "Completing the semantic sweep does not promote the core claim or convert source mappings, authored fixtures, a zero-of-360 result, validators, or finite theorems into natural verification evidence.",
     "The 12-unit/66-obligation example is a conservative authored all-pairwise model, not a universal capacity or cognition law; the named 24-obligation decomposition does not establish completeness.",
     "No context, memory, oversight, evidence, authority, rights, runtime, support, release, publication, AGI, or ASI state changes through this review."
+  ],
+  "prose_review_lineage": [
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.478431e40fc0",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:865",
+      "retired_sentence": "show that five low-quality candidates provide more verifiable information than",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "Bounded interpretation of the post-v2.1 zero-of-360 result.",
+        "target_atom_id": null
+      },
+      "retirement_reason": "The December routing correction replaced this scanner fragment. The earlier disposition remains historical.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.35e9afbd19e4",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:276",
+      "retired_sentence": "Kernel packet preserve the distinctions required by this consumer—entities,",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "P6.10 section-level semantic review identifies this scanner hit as a line-wrapped clause rather than a complete independent claim. Its substance is bounded by section `Verify the semantic contract without trusting the compression loop` and reviewed owner atoms `verification-bandwidth-and-context-adequacy.beyond_sota.001`, `verification-bandwidth-and-context-adequacy.minimum.001`, `verification-bandwidth-and-context-adequacy.core`."
+      },
+      "retirement_reason": "A shared change in modality can survive a round trip. Comparing with the original reveals it.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.074e1df06cd5",
+      "retired_sentence": "Even a claim-specific adequate program cannot move support by itself.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates that adequacy cannot move support.",
+        "target_atom_id": "verification-bandwidth-and-context-adequacy.interface.005"
+      },
+      "retirement_reason": "An unattempted search differs from a search that found no match. Retain the missing question.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:910",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.6880333a61a3",
+        "verification-bandwidth-and-context-adequacy.prose.ee461654a76e"
+      ]
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.0970fb2f5367",
+      "retired_sentence": "Claim Ledgers and Belief Revision turns those limits into claim identity, evidence state, contradiction links, revision history, uncertainty, and required promotion conditions.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Handoff description of the next chapter's responsibility.",
+        "target_atom_id": null
+      },
+      "retirement_reason": "An unattempted search differs from a search that found no match. Retain the missing question.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:949",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.6880333a61a3",
+        "verification-bandwidth-and-context-adequacy.prose.ee461654a76e"
+      ]
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.11a9ef6914fe",
+      "retired_sentence": "does not measure model cognition or natural verification quality.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the absence of model-cognition or natural-quality evidence.",
+        "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+      },
+      "retirement_reason": "An unattempted search differs from a search that found no match. Retain the missing question.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:905",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.6880333a61a3",
+        "verification-bandwidth-and-context-adequacy.prose.ee461654a76e"
+      ]
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.5ada3ce28b71",
+      "retired_sentence": "The current repository proves only authored record, lifecycle, and route consequences.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the exact finite authored-evidence ceiling after lifecycle refinement.",
+        "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+      },
+      "retirement_reason": "An unattempted search differs from a search that found no match. Retain the missing question.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:904",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.6880333a61a3",
+        "verification-bandwidth-and-context-adequacy.prose.ee461654a76e"
+      ]
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.a86635415f75",
+      "retired_sentence": "causal ablations, complete costs, reproduction, and transfer.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates causal, cost, reproduction, and transfer requirements.",
+        "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+      },
+      "retirement_reason": "An unattempted search differs from a search that found no match. Retain the missing question.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:908",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.6880333a61a3",
+        "verification-bandwidth-and-context-adequacy.prose.ee461654a76e"
+      ]
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.24479cbdcfb7",
+      "retired_sentence": "The next honest minimum must prospectively sample natural claims with nonzero",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Introduces the next honest natural minimum.",
+        "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+      },
+      "retirement_reason": "Separated the 14 original declarations from the ten retained and the distinct 35-theorem refinement. Preserved the prospective sampling, comparator and transfer requirements. No change to the decision about support.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:726",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.025224b7ef48",
+        "verification-bandwidth-and-context-adequacy.prose.02a74bf95364",
+        "verification-bandwidth-and-context-adequacy.prose.1f7999353122",
+        "verification-bandwidth-and-context-adequacy.prose.a25ca6ce4d37",
+        "verification-bandwidth-and-context-adequacy.prose.a4b554a754bf"
+      ]
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.569b27b7ffa2",
+      "retired_sentence": "evaluator implementation are required before promotion.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Completes the promotion boundary for reproduction and transfer.",
+        "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+      },
+      "retirement_reason": "Separated the 14 original declarations from the ten retained and the distinct 35-theorem refinement. Preserved the prospective sampling, comparator and transfer requirements. No change to the decision about support.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:735",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.025224b7ef48",
+        "verification-bandwidth-and-context-adequacy.prose.02a74bf95364",
+        "verification-bandwidth-and-context-adequacy.prose.1f7999353122",
+        "verification-bandwidth-and-context-adequacy.prose.a25ca6ce4d37",
+        "verification-bandwidth-and-context-adequacy.prose.a4b554a754bf"
+      ]
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.80a900d2553a",
+      "retired_sentence": "counterexample, causal, outcome, cost, reproduction, and transfer obligations.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Fragment of the mature obligation program.",
+        "target_atom_id": "verification-bandwidth-and-context-adequacy.beyond_sota.001"
+      },
+      "retirement_reason": "Separated the 14 original declarations from the ten retained and the distinct 35-theorem refinement. Preserved the prospective sampling, comparator and transfer requirements. No change to the decision about support.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:742",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.025224b7ef48",
+        "verification-bandwidth-and-context-adequacy.prose.02a74bf95364",
+        "verification-bandwidth-and-context-adequacy.prose.1f7999353122",
+        "verification-bandwidth-and-context-adequacy.prose.a25ca6ce4d37",
+        "verification-bandwidth-and-context-adequacy.prose.a4b554a754bf"
+      ]
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.afe686bfdeee",
+      "retired_sentence": "eleven construct a finite witness or prove finite route consequences.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the eleven finite witness and route consequences.",
+        "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+      },
+      "retirement_reason": "Separated the 14 original declarations from the ten retained and the distinct 35-theorem refinement. Preserved the prospective sampling, comparator and transfer requirements. No change to the decision about support.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:720",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.025224b7ef48",
+        "verification-bandwidth-and-context-adequacy.prose.02a74bf95364",
+        "verification-bandwidth-and-context-adequacy.prose.1f7999353122",
+        "verification-bandwidth-and-context-adequacy.prose.a25ca6ce4d37",
+        "verification-bandwidth-and-context-adequacy.prose.a4b554a754bf"
+      ]
+    },
+    {
+      "retired_candidate_id": "verification-bandwidth-and-context-adequacy.prose.b4d2cafec2b3",
+      "retired_sentence": "Reproduction from locks and transfer to a second model, domain, and",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Continues reproduction and transfer requirements.",
+        "target_atom_id": "verification-bandwidth-and-context-adequacy.minimum.001"
+      },
+      "retirement_reason": "Separated the 14 original declarations from the ten retained and the distinct 35-theorem refinement. Preserved the prospective sampling, comparator and transfer requirements. No change to the decision about support.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/verification-bandwidth-and-context-adequacy.qmd:734",
+      "replacement_candidate_ids": [
+        "verification-bandwidth-and-context-adequacy.prose.025224b7ef48",
+        "verification-bandwidth-and-context-adequacy.prose.02a74bf95364",
+        "verification-bandwidth-and-context-adequacy.prose.1f7999353122",
+        "verification-bandwidth-and-context-adequacy.prose.a25ca6ce4d37",
+        "verification-bandwidth-and-context-adequacy.prose.a4b554a754bf"
+      ]
+    }
   ]
 }

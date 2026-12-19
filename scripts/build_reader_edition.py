@@ -10,12 +10,12 @@ from __future__ import annotations
 
 import argparse
 import copy
-from datetime import datetime, timezone
+from contextlib import contextmanager
 import hashlib
 import json
+import posixpath
 import re
 import shutil
-import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -960,7 +960,6 @@ def write_reader_delta_report(
         "## Source",
         "",
         f"- Profile: `{profile.get('id', 'reader_release')}`",
-        f"- Generated at UTC: `{datetime.now(timezone.utc).isoformat()}`",
         f"- Overlay configured: `{str(overlay_summary.get('configured', False)).lower()}`",
         f"- Overlay manifest: `{overlay_summary.get('manifest_path') or 'not configured'}`",
         f"- Overlay manifest id: `{overlay_summary.get('manifest_id') or 'not configured'}`",
@@ -1113,6 +1112,86 @@ def write_reader_delta_report(
 
     (output_dir / report_path).write_text("\n".join(lines), encoding="utf-8")
     return report_path
+
+
+def reader_anchors(text: str) -> set[str]:
+    """Recognize explicit IDs and simple headings used by the technical reference."""
+    result = set(re.findall(r'\{#([\w.-]+)', text))
+    result.update(re.findall(r'\bid="([\w.-]+)"', text))
+    for line in text.splitlines():
+        if match := HEADING_RE.match(line):
+            title = normalize_heading_title(match[2])
+            result.add("-".join(re.sub(r"[^\w. -]", "", title).split()))
+    return result
+
+
+def route_reader_links(output_dir: Path, site_url: str) -> int:
+    """Route omitted technical material after overlays and optional chapter selection."""
+    pages = {path.relative_to(output_dir).as_posix(): path
+             for pattern in ("*.qmd", "chapters/*.qmd", "appendices/*.qmd")
+             for path in output_dir.glob(pattern)}
+    anchors = {key: reader_anchors(path.read_text(encoding="utf-8")) for key, path in pages.items()}
+    original: dict[str, set[str]] = {}
+    # Match ordinary inline destinations. Leave examples, images and absolute links alone.
+    inline = re.compile(r"`+[^`\n]*`+|(?<!!)\[([^\[\]\n]*(?:\n[^\[\]\n]+)*)\]\(([^\s()]+)\)")
+    public_dirs = {"agent", "appendices", "chapters", "docs", "papers", "products", "reader", "terminology"}
+    total = 0
+    if not site_url:
+        return 0
+    for key, page in pages.items():
+        def replace(match: re.Match[str]) -> str:
+            nonlocal total
+            raw = match[2]
+            if not raw or raw.startswith("/") or "\\" in raw or ":" in raw.split("/", 1)[0]:
+                return match[0]
+            path, separator, tail = raw.partition("#")
+            path, query, params = path.partition("?")
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(key), path)) if path else key
+            if target.partition("/")[0] not in public_dirs:
+                return match[0]
+            if target in pages:
+                if not tail or tail in anchors[target]:
+                    return match[0]
+                # Never turn a typo into a plausible-looking public citation.
+                if target not in original:
+                    source = ROOT / target
+                    original[target] = reader_anchors(source.read_text(encoding="utf-8")) if source.is_file() else set()
+                if tail not in original[target]:
+                    return match[0]
+            elif (output_dir / target).is_file():
+                return match[0]
+            elif target.endswith(".qmd") and not (ROOT / target).is_file():
+                return match[0]
+            if target.endswith(".qmd"):
+                target = target[:-4] + ".html"
+            total += 1
+            return f"[{match[1]}]({site_url.rstrip('/')}/{target}{query}{params}{separator}{tail})"
+
+        text = page.read_text(encoding="utf-8")
+        # A link label can wrap across several lines in a paragraph.
+        chunks: list[str] = []
+        paragraph: list[str] = []
+        fence = ""
+        for line in text.splitlines(keepends=True):
+            marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+            if not fence and not marker and line.strip() and not line.startswith(("    ", "\t")):
+                paragraph.append(line)
+                continue
+            if paragraph:
+                chunks.append(inline.sub(replace, "".join(paragraph)))
+                paragraph.clear()
+            chunks.append(line)
+            if fence:
+                closing = line.strip()
+                if closing.startswith(fence) and not closing.strip(fence[0]):
+                    fence = ""
+            elif marker:
+                fence = marker[1]
+        chunks.append(inline.sub(replace, "".join(paragraph)))
+        revised = "".join(chunks)
+        if revised != text:
+            page.write_text(revised, encoding="utf-8")
+    return total
 
 
 def clean_file(
@@ -1593,18 +1672,63 @@ def write_reader_manifest(
 def copy_assets(output_dir: Path) -> None:
     src = ROOT / "assets"
     dst = output_dir / "assets"
-    if dst.exists():
-        remove_tree(dst)
     shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".DS_Store"))
 
 
-def remove_tree(path: Path) -> None:
-    try:
-        shutil.rmtree(path)
-    except OSError:
-        for residue in path.rglob(".DS_Store"):
-            residue.unlink(missing_ok=True)
-        shutil.rmtree(path)
+MAX_SOURCE_BYTES = 64 * 1024 * 1024
+
+
+def source_snapshot(profile_id: str, spine: Path | None = None, *,
+                    extra=(), curated: bool = False) -> dict[str, str]:
+    """Bound and fingerprint the sources shared by Reader projections."""
+    from admission_guard import ordinary
+
+    paths = {"book_structure.json", "preface.qmd", "editions/release_profiles.json",
+             "scripts/build_reader_edition.py", *extra,
+             "editions/reader_manuscript/v1_0/companion_note_routing.json"}
+    directories = ["chapters", "appendices", "assets", "editions/reader_overlays/v1_0"]
+    if curated:
+        paths.add("editions/reader_manuscript/v1_0/manifest.json")
+        directories.append("editions/reader_manuscript/v1_0/chapters")
+    for name in directories:
+        ordinary(ROOT / name)
+        for path in (ROOT / name).rglob("*"):
+            if path.is_symlink():
+                raise ValueError(f"linked reader input: {path}")
+            if not path.is_dir() and path.name != ".DS_Store":
+                paths.add(path.relative_to(ROOT).as_posix())
+    structure = load_json(STRUCTURE_PATH)
+    profiles = load_release_profiles()
+    profile = find_profile(profile_id)
+    # A configured source must belong to the inventory whose bytes we guard.
+    required = [*structure["front_matter"],
+                *(row["file"] for part in flatten_parts(structure) for row in part["chapters"]),
+                *profile.get("include_appendices", []), profile.get("reader_overlay_manifest"),
+                profiles["companion_material_policy"].get("routing_manifest")]
+    for name in required:
+        if name not in (None, "index.qmd") and name not in paths:
+            raise ValueError(f"reader input outside the source inventory: {name}")
+    for section, key in (("reader_manuscript_policy", "generated_checklist_path"),
+                         ("companion_material_policy", "reader_companion_path")):
+        name = profiles[section].get(key)
+        if name is not None and normalized_relative_path(name, key) != name:
+            raise ValueError(f"unsafe reader destination: {name}")
+    result = {}
+    total = 0
+    sources = {name: ROOT / name for name in paths}
+    if spine is not None:
+        path = ROOT / spine
+        name = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else "external/narrative-spine.json"
+        sources[name] = path
+    for name, path in sorted(sources.items()):
+        ordinary(path)
+        if not path.is_file():
+            raise ValueError(f"expected regular reader input: {name}")
+        total += path.stat().st_size
+        if total > MAX_SOURCE_BYTES:
+            raise ValueError("reader inputs exceed the 64 MiB source staging limit")
+        result[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return result
 
 
 def generate(
@@ -1645,8 +1769,15 @@ def generate(
     if narrative_spine is not None:
         filter_overlay_context_for_structure(overlay_context, structure)
 
-    if output_dir.exists():
-        remove_tree(output_dir)
+    # In-process callers own their scratch space. Never erase a prior build.
+    if output_dir.is_symlink() or (output_dir.exists() and any(output_dir.iterdir())):
+        raise ValueError(f"Reader generation requires a fresh directory: {output_dir}")
+    for name in [*structure.get("front_matter", []), *profile.get("include_appendices", []),
+                 *(row["file"] for part in flatten_parts(structure) for row in part["chapters"]),
+                 reader_policy.get("generated_checklist_path", "READER_RELEASE_CHECKLIST.md"),
+                 companion_policy.get("reader_companion_path", "companion_notes.md")]:
+        if normalized_relative_path(name, "Reader output") != name:
+            raise ValueError(f"unsafe Reader output: {name}")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     copy_assets(output_dir)
@@ -1710,6 +1841,7 @@ def generate(
                     removed_totals[key] = removed_totals.get(key, 0) + count
 
     finalize_reader_overlay_context(overlay_context)
+    reference_links = route_reader_links(output_dir, structure.get("site_url", ""))
     write_quarto(output_dir, structure, profile)
     overlay_summary = reader_overlay_summary(overlay_context)
     companion_routing = load_companion_routing(companion_policy)
@@ -1729,6 +1861,7 @@ def generate(
         "selected_chapter_ids": selected_chapter_ids,
         "omitted_canonical_chapter_count": canonical_chapter_count - chapter_count,
         "files": copied_files,
+        "links_to_technical_site": reference_links,
         "removed_sections": removed_totals,
         "stripped_heading_count": sum(
             count
@@ -1819,68 +1952,144 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def validate_workspace(output_dir: Path, summary: dict, strip_headings: set) -> None:
+    violations = scan_for_stripped_headings(output_dir, strip_headings)
+    violations.extend(scan_for_view_block_markers(output_dir))
+    violations.extend(scan_for_reader_scaffold_terms(output_dir))
+    if violations:
+        print("Reader edition still contains stripped headings, live view markers, or scaffold terms:")
+        for violation in violations:
+            print(f" - {violation}")
+        raise SystemExit(1)
+    if not (output_dir / "READER_RELEASE_CHECKLIST.md").exists():
+        raise SystemExit("Reader edition check failed: missing READER_RELEASE_CHECKLIST.md.")
+    checklist_text = (output_dir / "READER_RELEASE_CHECKLIST.md").read_text(encoding="utf-8")
+    if "Handoff" not in checklist_text or "next manifest chapter title" not in checklist_text:
+        raise SystemExit("Reader edition check failed: checklist missing Handoff continuity review.")
+    profile_data = load_release_profiles()
+    companion_policy = profile_data.get("companion_material_policy", {})
+    companion_path = str(
+        companion_policy.get("reader_companion_path", "companion_notes.md")
+        if isinstance(companion_policy, dict)
+        else "companion_notes.md"
+    )
+    if not (output_dir / companion_path).exists():
+        raise SystemExit(f"Reader edition check failed: missing {companion_path}.")
+    companion_text = (output_dir / companion_path).read_text(encoding="utf-8")
+    if (
+        isinstance(companion_policy, dict)
+        and companion_policy.get("routing_manifest")
+        and "Chapter-Level Routing Decisions" not in companion_text
+    ):
+        raise SystemExit("Reader edition check failed: companion notes missing routing decisions.")
+    delta_report_path = output_dir / str(summary.get("reader_delta_report", DEFAULT_DELTA_REPORT))
+    if not delta_report_path.exists():
+        raise SystemExit("Reader edition check failed: missing reader_delta_report.md.")
+    manifest_path = output_dir / "reader_manifest.json"
+    if not manifest_path.exists():
+        raise SystemExit("Reader edition check failed: missing reader_manifest.json.")
+    manifest = load_json(manifest_path)
+    if not isinstance(manifest, dict):
+        raise SystemExit("Reader edition check failed: reader_manifest.json must contain an object.")
+    if not isinstance(manifest.get("reader_overlay"), dict):
+        raise SystemExit("Reader edition check failed: manifest missing reader_overlay.")
+    if manifest.get("reader_delta_report") != str(summary.get("reader_delta_report", DEFAULT_DELTA_REPORT)):
+        raise SystemExit("Reader edition check failed: manifest reader_delta_report mismatch.")
+    if (
+        isinstance(companion_policy, dict)
+        and companion_policy.get("routing_manifest")
+        and not isinstance(manifest.get("companion_note_routing"), dict)
+    ):
+        raise SystemExit("Reader edition check failed: manifest missing companion_note_routing.")
+    if not isinstance(manifest.get("reader_spine_validation"), dict):
+        raise SystemExit("Reader edition check failed: manifest missing reader_spine_validation.")
+    handoff_review = manifest.get("handoff_continuity_review")
+    if not isinstance(handoff_review, dict) or handoff_review.get("required") is not True:
+        raise SystemExit("Reader edition check failed: manifest missing required Handoff review.")
+
+
+@contextmanager
+def checked_workspace(profile_id: str, spine: Path | None = None, *, extra=()):
+    """Validate a disposable projection before exposing it to an installer."""
+    from book_rehearsal import budget, workspace
+
+    with workspace(ROOT) as work:
+        inputs = source_snapshot(profile_id, spine, extra=extra)
+
+        def guard():
+            if source_snapshot(profile_id, spine, extra=extra) != inputs:
+                raise ValueError("Reader inputs changed during generation")
+
+        directory = work / "source"
+        summary = generate(directory, profile_id, spine)
+        if budget(work) > MAX_SOURCE_BYTES:
+            raise ValueError("Reader source exceeded 64 MiB")
+        validate_workspace(directory, summary, profile_strip_headings(find_profile(profile_id)))
+        guard()
+        yield directory, summary, inputs, guard
+
+
+def check_destination(output: Path) -> None:
+    from generated_directory import RECEIPT, ordinary
+
+    ordinary(output)
+    target = output.resolve()
+    work = ROOT / "build/.book-rehearsal"
+    if target.is_relative_to(work) or work.is_relative_to(target):
+        raise ValueError("Reader destination overlaps its disposable workspace")
+    if any(target.is_relative_to(ROOT / folder) for folder in
+           ("chapters", "appendices", "assets", "editions", "scripts", ".git")):
+        raise ValueError("Reader output would modify repository inputs")
+    if output.exists():
+        marker = output / RECEIPT
+        ordinary(marker)
+        if not marker.is_file() or (output / "format_artifacts").exists():
+            raise ValueError(f"preserving unowned or rendered Reader output at {output}. Choose a fresh --output")
+        if json.loads(marker.read_bytes()).get("family") != "reader_edition":
+            raise ValueError(f"not an owned Reader destination: {output}")
+
+
+def install_workspace(output: Path, directory: Path, summary: dict, inputs: dict, guard,
+                      *, rendered: bool = False) -> None:
+    from book_rehearsal import budget
+    from build_tested_site_bundle import file_rows
+    from generated_directory import install
+
+    check_destination(output)
+    work = directory.parent.resolve()
+    if output.resolve().is_relative_to(work) or work.is_relative_to(output.resolve()):
+        raise ValueError("Reader destination overlaps its disposable workspace")
+    rows = file_rows(directory)
+    size = sum(row["size"] for row in rows)
+    if size > (4 if rendered else 1) * MAX_SOURCE_BYTES:
+        raise ValueError("Reader payload exceeds installation budget")
+    budget(work, incoming=size)
+    payload = {row["path"]: (directory / row["path"]).read_bytes() for row in rows}
+    if any(hashlib.sha256(payload[row["path"]]).hexdigest() != row["sha256"] for row in rows):
+        raise ValueError("Reader staging changed during inspection")
+    manifest = json.loads(payload["reader_manifest.json"])
+    if manifest["output_dir"] != summary["output_dir"] or summary["output_dir"] != str(directory):
+        raise ValueError("Reader manifest points outside its staging area")
+    manifest["output_dir"] = str(output)
+    payload["reader_manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
+
+    def protect_rendered(previous):
+        if (previous / "format_artifacts").exists():
+            raise ValueError("preserving existing render snapshots. Choose a fresh --output")
+
+    if output.exists():
+        print(f"Checking existing Reader output for safe replacement at {output}")
+    install(output, family="reader_edition", inputs=inputs, guard=guard, payload=payload,
+            accept_previous=protect_rendered)
+
+
 def main() -> None:
     args = parse_args()
-    profile = find_profile(args.profile)
-    strip_headings = profile_strip_headings(profile)
-
-    if args.check:
-        with tempfile.TemporaryDirectory(prefix="asi-reader-edition-") as temp_dir:
-            output_dir = Path(temp_dir)
-            summary = generate(output_dir, args.profile, args.narrative_spine)
-            violations = scan_for_stripped_headings(output_dir, strip_headings)
-            violations.extend(scan_for_view_block_markers(output_dir))
-            violations.extend(scan_for_reader_scaffold_terms(output_dir))
-            if violations:
-                print("Reader edition still contains stripped headings, live view markers, or scaffold terms:")
-                for violation in violations:
-                    print(f" - {violation}")
-                raise SystemExit(1)
-            if not (output_dir / "READER_RELEASE_CHECKLIST.md").exists():
-                raise SystemExit("Reader edition check failed: missing READER_RELEASE_CHECKLIST.md.")
-            checklist_text = (output_dir / "READER_RELEASE_CHECKLIST.md").read_text(encoding="utf-8")
-            if "Handoff" not in checklist_text or "next manifest chapter title" not in checklist_text:
-                raise SystemExit("Reader edition check failed: checklist missing Handoff continuity review.")
-            profile_data = load_release_profiles()
-            companion_policy = profile_data.get("companion_material_policy", {})
-            companion_path = str(
-                companion_policy.get("reader_companion_path", "companion_notes.md")
-                if isinstance(companion_policy, dict)
-                else "companion_notes.md"
-            )
-            if not (output_dir / companion_path).exists():
-                raise SystemExit(f"Reader edition check failed: missing {companion_path}.")
-            companion_text = (output_dir / companion_path).read_text(encoding="utf-8")
-            if (
-                isinstance(companion_policy, dict)
-                and companion_policy.get("routing_manifest")
-                and "Chapter-Level Routing Decisions" not in companion_text
-            ):
-                raise SystemExit("Reader edition check failed: companion notes missing routing decisions.")
-            delta_report_path = output_dir / str(summary.get("reader_delta_report", DEFAULT_DELTA_REPORT))
-            if not delta_report_path.exists():
-                raise SystemExit("Reader edition check failed: missing reader_delta_report.md.")
-            manifest_path = output_dir / "reader_manifest.json"
-            if not manifest_path.exists():
-                raise SystemExit("Reader edition check failed: missing reader_manifest.json.")
-            manifest = load_json(manifest_path)
-            if not isinstance(manifest, dict):
-                raise SystemExit("Reader edition check failed: reader_manifest.json must contain an object.")
-            if not isinstance(manifest.get("reader_overlay"), dict):
-                raise SystemExit("Reader edition check failed: manifest missing reader_overlay.")
-            if manifest.get("reader_delta_report") != str(summary.get("reader_delta_report", DEFAULT_DELTA_REPORT)):
-                raise SystemExit("Reader edition check failed: manifest reader_delta_report mismatch.")
-            if (
-                isinstance(companion_policy, dict)
-                and companion_policy.get("routing_manifest")
-                and not isinstance(manifest.get("companion_note_routing"), dict)
-            ):
-                raise SystemExit("Reader edition check failed: manifest missing companion_note_routing.")
-            if not isinstance(manifest.get("reader_spine_validation"), dict):
-                raise SystemExit("Reader edition check failed: manifest missing reader_spine_validation.")
-            handoff_review = manifest.get("handoff_continuity_review")
-            if not isinstance(handoff_review, dict) or handoff_review.get("required") is not True:
-                raise SystemExit("Reader edition check failed: manifest missing required Handoff review.")
+    output_dir = Path(args.output)
+    if not args.check:
+        check_destination(output_dir)
+    with checked_workspace(args.profile, args.narrative_spine) as (directory, summary, inputs, guard):
+        if args.check:
             print(
                 "Reader edition check passed: "
                 f"{summary['chapters']} chapters, {summary['files']} files, "
@@ -1890,11 +2099,10 @@ def main() -> None:
             )
             return
 
-    output_dir = Path(args.output)
-    summary = generate(output_dir, args.profile, args.narrative_spine)
+        install_workspace(output_dir, directory, summary, inputs, guard)
     print(
         "Reader edition generated: "
-        f"{summary['output_dir']} "
+        f"{output_dir} "
         f"({summary['chapters']} chapters, formats: {', '.join(summary['formats'])})."
     )
     print("Render specific formats from the generated directory only after reviewing the manuscript.")

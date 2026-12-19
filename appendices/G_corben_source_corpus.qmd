@@ -10,6 +10,8 @@ It is not a claim that every source has been ingested, summarized, citation-norm
 
 External and third-party sources are not the second half of Appendix G. They live in their own top-level appendix: [Appendix H, External Sources by Other Authors](H_external_sources.qmd).
 
+[Trace two design ideas to their author notes](#read-author-notes)
+
 ## Source Ownership Boundary
 
 This page is the Corben-side source appendix. It should be read as Appendix G only; the external-source appendix is Appendix H.
@@ -127,6 +129,80 @@ This page is the Corben-side source appendix. It should be read as Appendix G on
 | `governed_intelligence_representation_resources` | [Contract-Aware Representation and Resource Optimization: Functional Rate-Distortion, Residual Accounting, and Adaptive Compute Allocation](../papers/governed_intelligence_representation_resources.html) | `supplemental` | `derived_governed_intelligence_synthesis` | [source](../papers/governed_intelligence_representation_resources.html) | Unassigned in current structure | source note available; exact author manuscript readable in the live-book paper library |
 | `governed_intelligence_constitutional_governance` | [Constitutional Governance for Advanced AI: Value Uncertainty, Meaningful Human Control, Contestability, and Moral Status](../papers/governed_intelligence_constitutional_governance.html) | `supplemental` | `derived_governed_intelligence_synthesis` | [source](../papers/governed_intelligence_constitutional_governance.html) | Unassigned in current structure | source note available; exact author manuscript readable in the live-book paper library |
 | `answerability_atlas_synthesis` | [What an Answerability Atlas Can and Cannot Do: An Audited Synthesis of Computational Design Experiments](../papers/answerability_atlas_synthesis.html) | `supplemental` | `audited_computational_design_research` | [source](../papers/answerability_atlas_synthesis.html) | resource-economics-and-token-budgets (Resource Economics and Token Budgets); benchmark-ratchets-and-anti-goodhart-evidence (Benchmark Ratchets and Anti-Goodhart Evidence); scientific-discovery-and-experimental-governance (Scientific Discovery and Experimental Governance) | source note available; exact author manuscript readable in the live-book paper library |
+| `circle_selector` | [What can a selector actually know?](../papers/circle_selector.html) | `supplemental` | `routing_and_selection` | [source](../papers/circle_selector.html) | routing-heads-and-specialist-cores (Routing Heads and Specialist Cores) | source note available; exact author manuscript readable in the live-book paper library |
+| `circle_rankings` | [A cap threshold for simultaneous majority failures in fixed rankings](../papers/circle_rankings.html) | `supplemental` | `deployment_commitments` | [source](../papers/circle_rankings.html) | capability-thresholds-and-deployment-commitments (Capability Thresholds and Deployment Commitments) | source note available; exact author manuscript readable in the live-book paper library |
+| `circle_certificates` | [When one extra error costs arbitrarily many labels](../papers/circle_certificates.html) | `supplemental` | `benchmark_label_certificates` | [source](../papers/circle_certificates.html) | benchmark-ratchets-and-anti-goodhart-evidence (Benchmark Ratchets and Anti-Goodhart Evidence) | source note available; exact author manuscript readable in the live-book paper library |
+| `circle_decisions` | [When a better estimate makes a worse decision](../papers/circle_decisions.html) | `supplemental` | `deliberation_and_estimation` | [source](../papers/circle_decisions.html) | governed-deliberation-and-test-time-scaling (Governed Deliberation and Test-Time Scaling) | source note available; exact author manuscript readable in the live-book paper library |
+| `circle_hindsight` | [How much of an adaptive inference oracle is hindsight?](../papers/circle_hindsight.html) | `supplemental` | `adaptive_inference_cost` | [source](../papers/circle_hindsight.html) | resource-economics-and-token-budgets (Resource Economics and Token Budgets) | source note available; exact author manuscript readable in the live-book paper library |
+| `circle_feedback` | [The price of feedback with unequal probe costs and shared faults](../papers/circle_feedback.html) | `supplemental` | `verification_cost_and_memory` | [source](../papers/circle_feedback.html) | verification-bandwidth-and-context-adequacy (Verification Bandwidth and Context Adequacy) | source note available; exact author manuscript readable in the live-book paper library |
+| `circle_observation` | [When should an agent buy a fallible observation?](../papers/circle_observation.html) | `supplemental` | `value_of_information` | [source](../papers/circle_observation.html) | resource-economics-and-token-budgets (Resource Economics and Token Budgets) | source note available; exact author manuscript readable in the live-book paper library |
+| `circle_screening` | [How many answers must we inspect before ruling out a router?](../papers/circle_screening.html) | `supplemental` | `stochastic_router_screening` | [source](../papers/circle_screening.html) | verification-bandwidth-and-context-adequacy (Verification Bandwidth and Context Adequacy) | source note available; exact author manuscript readable in the live-book paper library |
+
+## Where the design came from {#read-author-notes}
+
+These public notes identify an idea’s origin. The suggested checks ask
+what additional observation would establish that the idea worked. A second
+version of the same proposal supplies no independent evidence.
+
+### The Coherence Exchange {#reading-coherence_exchange}
+
+**Public note, lines 13–20, 24–26** · The proposal links claims to reviewable records and names audit, exit and contest rights. The note identifies speculative elements.
+
+- [Institutions, International Coordination, and Public Legitimacy](../chapters/institutions-international-coordination-and-public-legitimacy.qmd) — Transfer an open objection between offices. Can the second office identify the disputed version, evidence and next decision maker? [Claim and limits](C_claim_evidence_matrix.qmd#institutions-international-coordination-and-public-legitimacy.core)
+
+- [AI Deployment, Transition, Distribution, and Human Agency](../chapters/ai-deployment-transition-distribution-and-human-agency.qmd) — Move a mock account while a correction is pending. Can its owner obtain a ruling after access to the old service ends? [Claim and limits](C_claim_evidence_matrix.qmd#ai-deployment-transition-distribution-and-human-agency.core)
+
+### Sorenson (2026), The Capability Ratchet {#reading-capability_ratchet_whitepaper}
+
+**Public note, lines 13–24, 28–30** · The proposal separates changes to tests, reusable procedures and architecture. It charges for keeping a procedure usable and puts architecture changes late in the sequence.
+
+- [Capability Replacement and Rollback](../chapters/capability-replacement-and-rollback.qmd) — After rollback, compare a change to the procedure with replacing the component. Replay the broken cases and the cases the incumbent handled. [Claim and limits](C_claim_evidence_matrix.qmd#capability-replacement-and-rollback.core)
+
+- [Recursive Self-Improvement Boundaries](../chapters/recursive-self-improvement-boundaries.qmd) — Freeze the failing task and grader. Try correcting the input and changing the procedure separately before crediting a new architecture. [Claim and limits](C_claim_evidence_matrix.qmd#recursive-self-improvement-boundaries.core)
+
+- [Procedural Memory and Cognitive Loop Closure](../chapters/procedural-memory-and-cognitive-loop-closure.qmd) — Count verified uses and charge for upkeep. Recompute the break-even point if the interface changes twice as often. [Claim and limits](C_claim_evidence_matrix.qmd#procedural-memory-and-cognitive-loop-closure.core)
+
+- [Benchmark Ratchets and Anti-Goodhart Evidence](../chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd) — Score both versions under both grading rules. Check whether the apparent improvement also appears with the system held fixed. [Claim and limits](C_claim_evidence_matrix.qmd#benchmark-ratchets-and-anti-goodhart-evidence.core)
+
+### Sorenson (2026), MoECOT Manifest (pinned local project snapshot) {#reading-moecot_manifest_project}
+
+**project note · Evidence, Context and Non-claims** · The project note describes explicit context and provenance records. Its closing section limits what can be inferred about implementation.
+
+- [Security Kernel and Digital SCIFs](../chapters/security-kernel-and-digital-scifs.qmd) — Treat this as the author’s proposed design. A record that a check was planned cannot establish that the check occurred. [Claim and limits](C_claim_evidence_matrix.qmd#security-kernel-and-digital-scifs.core)
+
+### Sorenson (2026), Assembly-Theoretic Technical Debt {#reading-attd}
+
+**Public note, lines 13–24, 28–31** · The proposed debt check separates code by role, limits growth in individual regions and credits verified simplification. The note describes four comparison groups.
+
+- [Recursive Self-Improvement Boundaries](../chapters/recursive-self-improvement-boundaries.qmd) — Append generated output while leaving the affected function untouched. Its debt assessment should stay fixed. [Claim and limits](C_claim_evidence_matrix.qmd#recursive-self-improvement-boundaries.core)
+
+- [Benchmark Ratchets and Anti-Goodhart Evidence](../chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd) — Run the same maintenance tasks with no gate, one aggregate score, local checks without simplification credit and the full policy. Track regressions after deletions. [Claim and limits](C_claim_evidence_matrix.qmd#benchmark-ratchets-and-anti-goodhart-evidence.core)
+
+- [Artifact Steward Agents and Living Project Governance](../chapters/artifact-steward-agents-and-living-project-governance.qmd) — Give a maintainer an ambiguous file. Record the decision after classification, who can resolve it and when the proposed repair expires. [Claim and limits](C_claim_evidence_matrix.qmd#artifact-steward-agents-and-living-project-governance.core)
+
+### Talos_Protocol_v1.0.md {#reading-talos_md}
+
+**Talos note · Thesis, Mechanisms, Evidence and Open Questions** · The author’s release note names a five-phase lifecycle and flags the reported benchmarks as unverified.
+
+- [Labor OS and Typed Jobs](../chapters/labor-os-and-typed-jobs.qmd) — Use the release for terminology. Compare the same job on a conventional queue before attributing any improvement to the five phases. [Claim and limits](C_claim_evidence_matrix.qmd#labor-os-and-typed-jobs.core)
+
+### Sorenson (2026), CoilMoECOT Whitepaper v2.0 {#reading-coilmoecot}
+
+**Public note, lines 13–23, 27–29** · The trace specialist would record a warning without changing a decision. The proposal calls for a comparison with simpler rules and classifiers before giving it influence.
+
+- [Routing Heads and Specialist Cores](../chapters/routing-heads-and-specialist-cores.qmd) — Replay identical trace prefixes with a simple rule, a classifier and the proposed specialist. At the same review budget compare missed failures and false alerts. [Claim and limits](C_claim_evidence_matrix.qmd#routing-heads-and-specialist-cores.core)
+
+### Sorenson (2026), ORCP–MoECOT {#reading-orcp_moecot}
+
+**Public note, lines 13–25, 29–31** · The encoder may search for a plan. The decoder needs the chosen instructions. A refinement must save more bits than its update packet costs.
+
+- [Compact Generative Systems: Generate, Verify, Repair, and Residual Honesty](../chapters/compact-generative-systems-and-residual-honesty.qmd) — Decode from the complete message alone. Compare total bytes against the incumbent after charging once for any shared format update. [Claim and limits](C_claim_evidence_matrix.qmd#compact-generative-systems-and-residual-honesty.core)
+
+### Sorenson (2026), Temporal Coil Research {#reading-temporal_coil_research}
+
+**Public note, lines 13–21, 25–30** · The summary reports different winners across variants. Most separation came from a composite measure of collapse while pass, reward and holdout measures stayed flat.
+
+- [Benchmark Ratchets and Anti-Goodhart Evidence](../chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd) — Repeat selection with the collapse term omitted. Check each winner on fresh tasks and keep ties visible. [Claim and limits](C_claim_evidence_matrix.qmd#benchmark-ratchets-and-anti-goodhart-evidence.core)
 
 ## Citation Policy
 

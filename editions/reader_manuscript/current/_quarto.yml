@@ -2,6 +2,8 @@
 project:
   type: book
   output-dir: _book
+  post-render:
+    - position_skip.py
 
 book:
   title: "The ASI Stack"

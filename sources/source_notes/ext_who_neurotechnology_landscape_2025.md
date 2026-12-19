@@ -53,3 +53,7 @@ challenges. It is not evidence of individual device efficacy or safety.
 
 - How can benefits, evidence, governance capacity, and remedy extend beyond
   wealthy health systems and dominant-language populations?
+
+## December 12, 2026 passage review
+
+The [WHO overview](https://www.who.int/publications/i/item/9789240109049) dated June 30, 2025 names four subcategories, including neuroimaging and brain–computer interfaces. Check the category and original purpose of a record before comparing tasks. The taxonomy alone supplies no permission, clinical outcome or proof of a person’s intention.

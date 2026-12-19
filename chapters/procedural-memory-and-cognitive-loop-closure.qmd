@@ -4,7 +4,7 @@ chapter_id: "procedural-memory-and-cognitive-loop-closure"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-20"
+last_updated: "2026-12-14"
 primary_sources:
   - "cognitive_loop_closure"
   - "rmi"
@@ -36,6 +36,14 @@ open_evidence_gaps:
   - "Campaign 5 observes bounded quiescent consolidation, support/contradiction lineage, and exact replacement/rollback in two finite authored simulators; it does not establish deployed memory, neural consolidation, open-ended loop closure, or this chapter core."
 ---
 
+**Which occurrence would you replace?** A chapter links to an old
+filename. A historian quotes the same filename in a sentence about the
+first edition. A proposed repair changes both. The link works again.
+
+Reject the [repair as written](#worked-loop-closure-the-shortcut-fails-outside-its-precondition). The quotation now misstates the
+history. The mistake is easy to miss if every earlier example contained
+only a link. Keep this counterexample beside the examples that worked.
+
 ## Chapter status
 
 | Field | Value |
@@ -45,7 +53,7 @@ open_evidence_gaps:
 | Status | conceptual |
 | Manuscript maturity | v0.3 claim-proof program |
 | Last updated | 2026-08-02 |
-| Primary source records | 23 assigned records with 19 exact mappings, including governed compilation of recurring relational programs while retaining the slow path |
+| Primary source records | The recurring-program comparison keeps the slow path available. [Check current assignments and open reviews](../appendices/A_source_matrix.qmd#coverage-procedural-memory-and-cognitive-loop-closure). |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source loading state | source notes: `cognitive_loop_closure`, `deterministic_capability_compilation`, `platonic_world_model`, `rmi`, `rgs`, `benchmaxxing`, `talos`, `moecot`, `project_theseus_whitepaper`, `theseus_self_evolution_system`, `theseus_operator_os`, `cca_project`, `moecot_manifest_project`, `beastbrain_project`, `corbens_trainer_project`, `ext_memgpt_2023`, `ext_toolformer_2023`, `ext_voyager_2023`, `ext_dreamcoder_2020`, `ext_mem0_2025`, `reflexive_router_whitepaper`, `kernel_english_residual_compiler`, `relational_dimension_compiler`, `capability_ratchet_whitepaper`, `regret_engine`, `ext_hermes_agent_2026`, `ext_openclaw_agent_runtime_2026`; raw cache: `cognitive_loop_closure`, `rmi`, `rgs`, `benchmaxxing`, `talos`; connector/recovery: `moecot` |
@@ -53,7 +61,7 @@ open_evidence_gaps:
 
 ## Drafting guardrail
 
-Procedural memory is a governed promotion path from traces to reusable execution structure. All nineteen exact source mappings are bounded, and their reported results remain external context. The executable surface is two exact suites, an arbitrary finite-run lifecycle over seven reachable stages, thirty-two routes, 33 rejecting mutations, and thirty-five live declarations across the refinement and legacy modules. The exact twenty-one-theorem refinement surface preserves nine identity fields and zero support/effect authority, rejected events preserve complete state, event batches compose, and retirement absorbs every suffix. Five weak declarations were retired; fourteen legacy countermodels remain. None proves deployed trace mining, causal abstraction, parameter discovery, generated-tool correctness, natural usefulness, safe routing, recovery, or transfer.
+Procedural memory is a governed promotion path from traces to reusable execution structure. The nineteen mappings in the earlier review document the sources of the design. Results reported elsewhere remain external context. The executable surface is two exact suites, an arbitrary finite-run lifecycle over seven reachable stages, thirty-two routes, 33 rejecting mutations, and thirty-five live declarations across the refinement and legacy modules. The exact twenty-one-theorem refinement surface preserves nine identity fields and zero support/effect authority, rejected events preserve complete state, event batches compose, and retirement absorbs every suffix. Five weak declarations were retired; fourteen legacy countermodels remain. None proves deployed trace mining, causal abstraction, parameter discovery, generated-tool correctness, natural usefulness, safe routing, recovery, or transfer.
 
 Execution history becomes future execution capacity only after review. The loop-closure layer does not assume that every successful trace deserves automation; it asks which repeated, bounded, verified patterns are mature enough to become routable tools.
 
@@ -62,15 +70,18 @@ That makes procedural memory different from habit. A habit repeats because it wo
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The repetition baseline compiles the most common action. The governed closure retains negative cases and quarantines the overbroad shortcut.
+**Concrete lens.** A colleague offers a standard Markdown parser that
+edits link destinations. What would a learned repair have to do better?
 
-Repeated work creates a question the execution layer cannot avoid: what should the stack learn from traces that keep recurring? Procedural memory is the path from comparable traces to a reusable tool, checklist, workflow, or capability candidate, after the evidence and boundaries are mature enough.
+Prepare a page with a broken link, an accurate quotation and a code
+example containing the old name. Before running either method, mark the
+single location that may change. Compare the full documents afterwards and
+follow the repaired link.
 
-Automation should be earned. A repeated reasoning loop should not be improvised forever, but it also should not become default behavior just because it worked once. Promotion gates let memory become capability without becoming unchecked habit. That is how self-improvement starts as operational memory rather than as a vague urge to automate everything.
-
-Loop closure is progress only when the closed loop remains inspectable. A reusable procedure should make future work clearer, not merely easier to repeat. It should preserve promotion traces, limiting failures, regression checks, and retirement paths under changed conditions.
-
-Memory becomes capability when reuse carries the reason it was allowed. The loop should close around evidence, not habit. Procedural memory turns repetition into a governed candidate for toolmaking, routing, or delegation while keeping residuals visible.
+Count a wrong change even when every link opens. If the parser preserves
+the quotation and the example at lower cost, keep it. Save the more
+difficult cases that need an editorial choice for a separate test,
+including a page where the intended destination itself is uncertain.
 :::
 
 [Evaluate transfer to a newly installed skill](../appendices/conversational-intelligence.qmd#new-skill-transfer).
@@ -125,7 +136,7 @@ The claim remains at `argument` support. Cognitive Loop Closure supplies traject
 
 ### Claim-source mapping status
 
-Appendix C now maps this procedural-memory claim to all assigned source notes and records passage-reviewed support for eight mappings. The mappings support loop closure as a governed promotion path from repeated traces into verified parameterized tools, not a working loop detector, tool synthesizer, or autonomous self-improvement result.
+The initial procedural-memory comparison drew on eight passage reviews. The mappings support loop closure as a governed promotion path from repeated traces into verified parameterized tools, not a working loop detector, tool synthesizer, or autonomous self-improvement result.
 
 | Source | Review state | What it supports | Limit |
 |---|---|---|---|
@@ -240,7 +251,10 @@ The operational lifecycle has eighteen stages:
     failure lessons, and invalidate affected descendants when qualification fails.
 
 ```{mermaid}
+%%| fig-cap: "Proposed reuse test. A formatter learned from last month’s files may drop a newly added column. Include an unfamiliar schema before recommending reuse."
 flowchart LR
+  accTitle: From repeated work to a reusable procedure
+  accDescr: Group traces with a common structure, then separate the steps that stay fixed from the inputs that vary. Test the proposed tool against examples where it should fail. Qualification permits routing within scope. Keep failed candidates and monitor for changes that call for another test or retirement.
   A["Candidate traces"] --> B["Loop cluster"]
   B --> C["Invariant abstraction"]
   C --> D["Parameter discovery"]
@@ -258,7 +272,20 @@ flowchart LR
 
 The loop-closure path starts with safe traces that preserve provenance, failures, residuals, and replay limits. Comparable traces justify detection; detection leads to invariant abstraction, parameter discovery, preconditions, postconditions, and then candidate synthesis. Verification, regressions, monitoring, and retirement criteria decide whether the candidate becomes routable, remains in quarantine, returns to revision, or is retired.
 
-The state machine should be explicit enough for a future implementation to refuse reuse. A trace starts as a `candidate_trace`, becomes a `loop_cluster` only when there are comparable cases, becomes a `tool_candidate` only after the invariant and parameters are named, becomes `verified_reuse` only after checks and negative examples bound the envelope, becomes `routable` only through an SCF/readiness gate, and can later be `quarantined` or `retired`. The existing public fixture validates the smaller `procedural_tool_record` shape; these states define the fuller procedure-qualification discipline the next harness should implement.
+A procedure worked twice. May the router send it a third case?
+Compare the cases before turning the repetition into a rule.
+
+- Save one run as a `candidate_trace`. Form a `loop_cluster` only from
+  comparable cases. A `tool_candidate` names what stays fixed and what
+  the caller can vary.
+- To claim `verified_reuse`, test examples inside the proposed limits
+  and counterexamples outside them. Becoming `routable` also requires
+  the stable capability field and readiness decision for this use.
+- A failure can leave the procedure `quarantined` for diagnosis.
+  Keep its history if the procedure is later `retired`.
+
+These are proposed decisions. The public fixture checks the smaller
+`procedural_tool_record` structure. It cannot tell whether the third case falls inside the tested limits.
 
 A tool card should name source traces, invariant structure, parameters, preconditions, postconditions, verification result, risk tier, runtime tier, monitoring plan, residuals, regressions, lifecycle state, and retirement criteria.
 
@@ -308,7 +335,21 @@ and requires a passing regression suite plus a rehearsed rollback route.
 
 ### Governed trace-to-reflex compilation
 
-The Reflexive Router makes the loop-closure product broader than a tool card.
+In Sorenson’s *Reflexive Router*, a repeated task may become a
+[reusable procedure](../papers/reflexive_router_whitepaper.html#what-can-be-compiled). Before adopting it, find a similar case
+where it should stay idle. Keep that [exception](../papers/reflexive_router_whitepaper.html#guard-synthesis-and-negative-space) in the
+[replay comparison](../papers/reflexive_router_whitepaper.html#replay-and-differential-testing) even if the new procedure handles every
+original example.
+
+When would the procedure repay its author? Suppose a manual check
+takes six minutes and verifying the automatic result takes two.
+Building the procedure costs 40 minutes and one interface repair
+costs 12. Thirteen uses save 52 minutes and just cover the bill.
+A second repair raises the break-even point to 16 uses. Count only
+successful uses here and add time spent recovering from failures
+to the bill. The inputs are invented. The [Capability Ratchet note](../appendices/G_corben_source_corpus.qmd#reading-capability_ratchet_whitepaper)
+supplies the reason to include upkeep.
+
 A verified recurring trace may compile into a deterministic rule, query,
 semantic-cache plan, workflow, program, solver template, or bounded specialist
 policy. Representation is chosen only after the invariant, parameters,
@@ -354,7 +395,7 @@ No compiler or recurrence reduction has been demonstrated.
 
 ### Compile relational programs without deleting the slow path
 
-The Relational Dimension Compiler generalizes a repeated trace into a
+The Relational Dimension Compiler proposes turning a repeated trace into a
 **relation-construction program**. The slow path may propose entities and role
 bindings, choose an operator, run counterfactual and invariance checks, admit a
 relation, and decide whether a subcomplex can be contracted. When that path
@@ -377,19 +418,21 @@ resolvable, and unresolved effects remain in the ledger. A fast recognizer
 that cannot reopen its source structure or route disputed cases through the
 qualified slow path is cache optimization, not governed loop closure.
 
-The paper makes this a falsifiable program. Compilation has value only when
-measured savings exceed monitoring, requalification, invalidation, and rollback
-cost while role binding, calibration, branch separation, and shifted holdouts
-stay inside the declared envelope. No such result is imported here.
+Suppose a review takes 10 ms and a [specialized check](../papers/relational_dimension_compiler.html#relation-compilation) takes 4 ms.
+With 7 ms per case for monitoring and fallback, the shortcut takes 11 ms.
+At equal quality, extra work must average less than 6 ms to save time.
+These are illustrative numbers. [Test the saving](../papers/relational_dimension_compiler.html#h7-compilation-gain) again after an
+input format changes. Count repairs, requalification and rollback. Keep the
+old procedure on a tie or if the shortcut misses a changed role, crosses
+branches or loses calibration.
 
 ### Kernel macros are instruction-set changes, not tokenizer trivia
 
-KERC identifies two reusable structures that may emerge from repeated work:
-local residual entries that predict a stable realization, and repeated Kernel
-sequences that behave like typed procedures. The first may become a scoped
-dictionary or terminology rule; the second may become a grammar macro, local
-instruction, tool template, or globally trained token. Frequency is proposal
-evidence only. The candidate must still name the expanded sequence, typed
+A [shared dictionary](../papers/kernel_english_residual_compiler.html#shared-residual-dictionaries) records a preferred wording. A
+[Kernel macro](../papers/kernel_english_residual_compiler.html#grammar-aware-macro-fusion) expands to a typed sequence. Sorenson proposes
+both. This chapter asks a further question. When could a recurring
+sequence become a procedure that works on a new case? Test a rare
+exception against the expanded procedure before promoting the shortcut. The candidate must still name the expanded sequence, typed
 signature, semantic identity, applicable domains, protected boundaries,
 authority effects, expected savings, negative cases, and slower expansion
 route.
@@ -463,9 +506,11 @@ governed discovery -> revised explicit artifact. False reification is a first-
 class failure mode and must preserve the original disagreement, evaluator,
 authority, rollback, and dissent.
 
-The Regret Engine source (`regret_engine`) supplies a more selective trigger
-for this path.
-Repeated failures become a repair cluster only when their decision-time
+[Sorenson’s Regret Engine](../papers/regret_engine.html#compilation-pipeline) starts with
+[patterns across episodes](../papers/regret_engine.html#from-episodes-to-patterns).
+A fix can
+[generalize too far](../papers/regret_engine.html#negative-transfer-and-overgeneralization). A ban on retries after an error could
+block a legitimate recovery. Repeated failures become a repair cluster only when their decision-time
 capsules, admitted comparators, causal features, and uncertainty regimes are
 meaningfully comparable. A high-confidence cluster should preserve a
 **contrastive repair pair**: the inferior trajectory, an admissible better
@@ -487,13 +532,14 @@ This sharpens loop closure without validating autonomous rule discovery,
 causal clustering, transfer, or recurrence reduction. Those remain empirical
 and formal work.
 
-The Platonic World Model contributes a smaller runtime residue before full
-reification. Each task can retain the concepts and versions used, new entities,
-propositions accepted or rejected, proof handles, world branch, unresolved
-ambiguity, proposed semantic changes, and packet dependencies. This semantic
-residue supports long-horizon memory without preserving every token, but it is
-not automatically a canonical Form, fact, policy, or skill. Promotion still
-passes the appropriate epistemic, semantic, and procedural gates.
+After a task, which details will the next reviewer need? Sorenson
+proposes a [compact record](../papers/platonic_world_model.html#semantic-residue) of concepts and versions, new entities,
+accepted and rejected claims, evidence references, branch, unresolved
+questions, proposed changes and dependencies. Test it against a short
+log and the full history. Can a new reviewer recover the exception
+that stopped the last run? Count lookup time and missed exceptions.
+The proposed fields alone tell us little about recall. Adopting an
+entry as a fact, general rule or skill takes a separate review.
 
 ### “Verified tool” is a vector, not one maturity badge
 
@@ -601,37 +647,43 @@ interfaces around the Procedural Tool Record:
 12. **Data Engines, Continual Learning, and Unlearning** owns dataset and model-
     state updates; procedure reuse is not weight learning or erasure.
 
-A fuller Procedure Qualification Packet should sit around the record when the tool is being promoted. It should include the candidate trace set, rejected traces, near misses, abstraction rationale, parameter-discovery notes, precondition and postcondition evidence, SCF target, benchmark floor, risk tier, authority requirement, monitoring signal, retirement trigger, and explicit non-claims. The packet is not a success badge; it is the material a gate needs in order to say yes, no, quarantine, or retire.
+Before promoting the link repair, ask for a Procedure Qualification Packet that would let someone reject it.
+
+- **Why generalize this edit?** Show the candidate traces alongside rejected repairs and near misses. Explain how you identified the parameter that varies and the rule that stays fixed.
+- **What must survive?** Name the Stable Capability Field (SCF) and benchmark floor. Show evidence for the input conditions and the promised output, including the unchanged quotation and code example.
+- **When should we stop using it?** State the risk tier, required permission and limits of the claim. Name a signal to monitor, such as a change outside the destination, and say what would trigger quarantine or retirement.
+
+With those answers a reviewer can accept the tool for a limited use or keep the ordinary parser.
 
 Minimum fields:
 
-- `tool_id`
-- `source_traces`
-- `eligible_trace_universe`
-- `rejected_and_negative_traces`
-- `invariant_structure`
-- `parameters`
-- `unknown_assumptions`
-- `active_probe_refs`
-- `preconditions`
-- `postconditions`
-- `generation_determinism`
-- `model_and_selection_lineage`
-- `verification_result`
-- `verification_scope_and_expiry`
-- `risk_tier`
-- `runtime_tier`
-- `latency_class`
-- `authority_and_permissions`
-- `allowed_side_effects`
-- `fallback_mode`
-- `monitoring_plan`
-- `dependency_versions`
-- `effect_receipts`
-- `residuals`
-- `regressions`
-- `lifecycle_state`
-- `retirement_criteria`
+- **Which examples did the tool builder leave out?** `tool_id`,
+  `source_traces`,
+  `eligible_trace_universe`,
+  `rejected_and_negative_traces`
+- **What stays fixed across examples, and which assumptions need a test?** `invariant_structure`,
+  `parameters`,
+  `unknown_assumptions`,
+  `active_probe_refs`
+- **Could someone regenerate the tool under the same conditions?** `preconditions`,
+  `postconditions`,
+  `generation_determinism`,
+  `model_and_selection_lineage`
+- **When does the check expire, and where can this version run?** `verification_result`,
+  `verification_scope_and_expiry`,
+  `risk_tier`,
+  `runtime_tier`,
+  `latency_class`
+- **Which effects require monitoring or a fallback?** `authority_and_permissions`,
+  `allowed_side_effects`,
+  `fallback_mode`,
+  `monitoring_plan`
+- **What changed during use, including regressions?** `dependency_versions`,
+  `effect_receipts`,
+  `residuals`,
+  `regressions`
+- **When should the maintainer withdraw the tool?** `lifecycle_state`,
+  `retirement_criteria`
 
 Artifact graphs supply traces. Routing selects verified tools. Evidence tests utility and regressions. Readiness gates decide promotion, quarantine, revision, or retirement.
 
@@ -822,16 +874,23 @@ completeness, generalization, or transfer.
 
 ## From Repetition to Adjudicated Procedure
 
-Repeated cognition is evidence for a possible reusable procedure, not automatic
-permission to create one. Before loop closure, the Adaptive Commit Boundary
-asks whether the pattern is a stable lesson, whether a procedure or tool is the
-least-commitment sufficient locus, which edge cases require a deliberative
-fallback, and who may authorize the new behavior.
+The release team normally sends a reminder one day before a report
+appears. The report moves from Thursday to Friday. A question about the
+release date now gets the right answer. When will the reminder go out?
 
-The resulting procedure remains a realization under a qualification lease. A
-passed compilation test does not establish that it should become a default, and
-novelty or contradiction must still reach a maintained slower path. This keeps
-loop closure from turning local repetition into brittle global habit.
+[Mem0’s update phase](https://arxiv.org/pdf/2504.19413v1#page=4)
+can change a stored fact after comparing it with retrieved neighbors.
+The paper leaves our reminder question open. A routine that copied
+Wednesday into its schedule will still run on Wednesday. One that reads
+the current release date and subtracts a day can move to Thursday.
+
+Run both versions without sending anything. Check the proposed day and
+the revision each used. Repeat with an unchanged report, then with a
+missing release date. If the routine silently falls back to the old
+date, keep the decision with the scheduler. Repetition alone gives no
+reason to automate that fallback. At the Adaptive Commit Boundary,
+record who can authorize the routine, when that approval expires and
+which exceptions return to a person.
 
 ## Source crosswalk
 
@@ -855,47 +914,47 @@ loop closure from turning local repetition into brittle global habit.
 | `ext_toolformer_2023` | Toolformer: Language Models Can Teach Themselves to Use Tools | learned_tool_use | External comparator for learning when and how to call tools while separating skill from authority, replay, regression, and evidence. | source note available |
 | `ext_voyager_2023` | Voyager: An Open-Ended Embodied Agent with Large Language Models | executable_skill_library | Full-paper-derived comparator for curriculum, executable skills, feedback, self-verification, ablations, transfer, costs, and failures. | source note available |
 | `ext_dreamcoder_2020` | DreamCoder | program_library_learning | External comparator for synthesis, reusable library induction, interpretable abstraction, and later search reduction. | source note available |
-| `ext_mem0_2025` | Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory | agent_long_term_memory | External comparator for extraction, consolidation, graph linkage, cross-session retrieval, latency, and token-cost pressure while distinguishing conversational memory from procedures. | source note available |
+| `ext_mem0_2025` | [Mem0](../appendices/H_external_sources.qmd#reading-ext_mem0_2025) | agent_long_term_memory | Compare a fact update with a change to a routine that used the fact. | Paper, p. 4. The reminder test is an illustration. |
 
 The source set covers loop closure, memory tiers, learned tool use, skill and
-program libraries, ratchets, regressions, and operator-visible governance. All
-nineteen exact mappings cover the assigned sources at their recorded review depth;
-reported external performance and historical runtime behavior are not imported.
+program libraries, ratchets, regressions, and operator-visible governance.
+The earlier review covered nineteen mappings. Additional assignments remain
+open. The review imports no performance or runtime results.
 No mapping establishes a working loop-closure pipeline.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Procedural Memory and Cognitive Loop Closure's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `relational_dimension_compiler` | Passage-reviewed comparator: [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). Adds a slow-path-to-specialist lifecycle in which repeatedly qualified relation programs become monitored recognizers, indexes, rules, kernels, macro-objects, or specialists while retaining scope, counterexamples, expiry, requalification, rollback, and the original slow route. | No relation program was compiled, no specialist equivalence or cost saving was measured, and no shift detector or rollback path was exercised. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `capability_ratchet_whitepaper` | Passage-reviewed comparator: The Capability Ratchet. Full authenticated connector text section-audited. Synthesizes benchmark, procedural, and structural ratchets; benchmark and tool lifecycles; an intervention ladder; interpreter/compiled/reflex runtime modes; total-cost tool compilation; and anti-Goodhart controls. Same-author synthesis, not independent evidence for Benchmaxxing, Cognitive Loop Closure, RGS, or RMI. | No independent benchmark campaign, tool compiler, architecture-selection study, or measured capability improvement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `regret_engine` | Passage-reviewed Corben architecture source: [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Corben-authored August 2026 conceptual architecture and research program for decision-time-fair Governed Counterfactual Regret, immutable Decision Capsules, admissible comparator contracts, sparse Regret Tensors, append-only Regret Packets, prospective regret control, regret-aware replay, regret-to-rule compilation, three update clocks, root-cause adjudication, and bounded update leases. Existing chapters are upgraded first; no implementation, experiment, reproduction, causal-identification result, formal proof, safety result, support transition, SOTA, AGI, or ASI is inferred. | The bibliography and Markdown figure companions were not supplied; the DOCX embeds its visual material. All propositions, algorithms, experiments, and architecture claims remain proposed rather than independently validated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_hermes_agent_2026` | Passage-reviewed comparator: Hermes Agent: Learning, Memory, Tools, and Security Architecture. Supplies a current implementation comparator for progressive-disclosure skills, agent-managed create/patch/edit/delete operations, post-session review, and an optional durable write-approval queue that separates a proposed procedure mutation from its application. | Official software and documentation review only; no learned procedure was replayed, independently tested, promoted, rolled back, or measured for utility, safety, transfer, or regression. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_openclaw_agent_runtime_2026` | Passage-reviewed comparator: OpenClaw Gateway, Agent Runtime, ACP, and Self-Learning Architecture. Supplies a current implementation comparator for isolated trajectory review, bounded evidence exposure, one-mutation pending proposals, exact-target hash binding, stale-target rejection, security rescanning, rollback metadata, abstention, and skill lifecycle aging. | Official software and documentation review only; reviewer isolation and proposal controls do not establish procedure correctness, evaluator independence, held-out transfer, safe default routing, or beneficial recursive improvement, and no local result was reproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds a route for compiling mature exception families into tests, guards, procedures, tools, and recovery routines while preserving evidence, protected positives, expiry, and reactivation triggers. | No compiler, recurrence reduction, safe consolidation, or efficiency gain was implemented or measured. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds the prior adjudication step that determines whether a repeated cognitive pattern is eligible to become a procedure or tool. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `forward_transfer_program_synthesis` | Passage-reviewed comparator: [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Adds the verified forward-transfer intervention as the admission test for reusable procedures, with four-value separation, an R0-R7 reuse ladder, frozen knowledge versions, matched controls, and later-round admission. | Framework and experimental blueprint only; no candidate procedure, synthesis benchmark, forward-transfer effect, cost advantage, or support transition was produced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_skillsbench_2026` | Passage-reviewed comparator: SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks. Compare agent task completion with and without supplied procedural skills. | Curated tasks and deterministic verifiers define the comparison. Evaluate newly installed schemas under the product harness separately. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Proposes turning a recurring learned correction into a reusable procedure and warns that an extracted rule can fit the sample for the wrong reason. | A plausible rule is not an established cause or a measured saving. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Lists a compact record of the decisions, unresolved questions and dependencies left after a task. | The list supplies no measured recall or recovery advantage. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Distinguishes a dictionary of word choices from sequences that expand to typed instructions. | Learning a reusable procedure from that sequence is an additional hypothesis in this chapter. |
+| `relational_dimension_compiler` | **Author manuscript** · [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). A repeated procedure may become a specialized recognizer that still requires periodic checks. | The stated reasons to abandon compilation include missed changes and monitoring that costs more than it saves. No such saving was measured here. |
+| `capability_ratchet_whitepaper` | **Project note only** · The Capability Ratchet. A reusable procedure needs a cost comparison across its lifetime. | This is a synthesis of the author’s work. The note supplies no measured comparison of interventions. |
+| `regret_engine` | **Author manuscript** · [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Repeated errors can suggest a rule. Nearby cases can expose an overly broad repair. | Evidence for recalling an exception can be weaker than the evidence needed to automate it. |
+| `ext_hermes_agent_2026` | **Source note only** · Hermes Agent: Learning, Memory, Tools, and Security Architecture. Supplies a current implementation comparator for progressive-disclosure skills, agent-managed create/patch/edit/delete operations, post-session review, and an optional durable write-approval queue that separates a proposed procedure mutation from its application. | Official software and documentation review only; no learned procedure was replayed, independently tested, promoted, rolled back, or measured for utility, safety, transfer, or regression. |
+| `ext_openclaw_agent_runtime_2026` | **Source note only** · OpenClaw Gateway, Agent Runtime, ACP, and Self-Learning Architecture. Supplies a current implementation comparator for isolated trajectory review, bounded evidence exposure, one-mutation pending proposals, exact-target hash binding, stale-target rejection, security rescanning, rollback metadata, abstention, and skill lifecycle aging. | Official software and documentation review only; reviewer isolation and proposal controls do not establish procedure correctness, evaluator independence, held-out transfer, safe default routing, or beneficial recursive improvement, and no local result was reproduced. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds a route for compiling mature exception families into tests, guards, procedures, tools, and recovery routines while preserving evidence, protected positives, expiry, and reactivation triggers. | No compiler, recurrence reduction, safe consolidation, or efficiency gain was implemented or measured. |
+| `adjudicated_persistence` | **Author manuscript** · [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds the prior adjudication step that determines whether a repeated cognitive pattern is eligible to become a procedure or tool. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. |
+| `forward_transfer_program_synthesis` | **Author manuscript** · [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Adds the verified forward-transfer intervention as the admission test for reusable procedures, with four-value separation, an R0-R7 reuse ladder, frozen knowledge versions, matched controls, and later-round admission. | Framework and experimental blueprint only; no candidate procedure, synthesis benchmark, forward-transfer effect, cost advantage, or support transition was produced. |
+| `ext_skillsbench_2026` | **External comparator** · SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks. Compare agent task completion with and without supplied procedural skills. | Curated tasks and deterministic verifiers define the comparison. Evaluate newly installed schemas under the product harness separately. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Procedural Memory and Cognitive Loop Closure governs the transition from repeated
-traces to reusable execution structure. It separates memory domains, demands
-real source and effect receipts, preserves failures, tests comparability,
-parameters, causal alternatives, regressions, authority, routing, recovery, and
-retirement, and keeps support and release outside its authority. The current
-evidence remains one schema, twenty valid-or-mutated record cases across two
-harnesses, and thirty-five finite declarations—not a working procedure foundry.
+Keep the first shortcut out of routine use.
+It repairs live links but also changes a quoted filename in a historical passage.
+The [failed example](#worked-loop-closure-the-shortcut-fails-outside-its-precondition) gives the team a new requirement.
+A repair may change the destination of a link while leaving the quoted text intact.
 
-The discipline is closure with evidence. A repeated pattern becomes procedural memory only when the stack can state what was learned, where it applies, how it was verified, and when it should stop being used. That is the hinge into Part III: once procedures and specialists exist, the next problem is routing them without hiding residuals or letting capability outrun readiness.
-
-The same discipline returns in Part IV as benchmark ratchets. A procedure that becomes easier to run must also become easier to test, regress, retire, and explain. Otherwise memory increases capability faster than governance can remember why it trusted the capability in the first place.
+Inspect the proposed edits before accepting them.
+Try a page that contains both uses of the same filename.
+If the procedure cannot distinguish them, send that page back for individual review.
+Passing the case that exposed the fault is a useful regression check.
+To justify reuse, try unfamiliar pages and include the time spent checking suggestions, undoing mistakes and handling exceptions.
+A faster edit can still cost the reviewer more work.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -932,4 +991,8 @@ Across 73 atoms, the terminal ledger records 73 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Procedural memory completes the planning, memory, reasoning, and execution loop, but verified procedures are not useful by themselves unless the system can choose among them under bounded authority and readiness evidence. Routing Heads and Specialist Cores opens that next layer. It treats tools, procedures, and specialist workers as candidates for governed routing rather than as ambient capabilities available to every task.
+Two procedures now advertise link repair.
+One handles ordinary links quickly.
+The other can inspect unusual formatting but takes longer.
+Can you tell which pages require the slower one before paying for both?
+In [Routing Heads and Specialist Cores](routing-heads-and-specialist-cores.qmd), count useful answers and the cost of sending a page to the wrong procedure.

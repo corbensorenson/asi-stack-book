@@ -2,11 +2,11 @@
 
 Chapter ID: `labor-os-and-typed-jobs`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/labor-os-and-typed-jobs.qmd) · [Check the review](../../evidence_quality/claim_reviews/labor-os-and-typed-jobs.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -87,9 +87,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `labor-os-and-typed-jobs.formal.jobs-lifecycle-delivery-probe-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The versioned lifecycle consumer preserves the exact two-valid/seven-invalid typed-job delivery suite without treating delivery or verification fields as task success, output truth, support, or external effects. |
 | `labor-os-and-typed-jobs.formal.jobs-lifecycle-durable-lifecycle-probe-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The versioned lifecycle consumer preserves the exact two-valid/nine-invalid durable retry and lease suite without treating declared idempotence, recovery, enforcement, receipt, or replay fields as real service behavior. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

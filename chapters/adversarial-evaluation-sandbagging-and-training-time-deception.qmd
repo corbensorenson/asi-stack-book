@@ -4,7 +4,7 @@ chapter_id: "adversarial-evaluation-sandbagging-and-training-time-deception"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "benchmaxxing"
   - "rmi"
@@ -23,6 +23,10 @@ open_evidence_gaps:
   - "Implement dependency-separated evaluators, real monitor and reward processes, mitigation descendants, bypass/fallback/recovery tests, and joint useful-throughput, false-clear, false-quarantine, latency, burden, cost, and residual measures."
   - "Run causal ablations, independent institutional reproduction, and heterogeneous transfer before considering any empirical observation-integrity, sandbagging-resistance, monitor-validity, mitigation-efficacy, safety, or SOTA promotion."
 ---
+
+**Why did the score change?** A model solved more of the same coding tasks in a second evaluation. The tests were presented differently and a different process assigned the score. What explanation could fit those observations without assuming a motive?
+
+In the [two settings](#worked-trace-the-model-that-improves-when-the-monitor-disappears), several things changed together. The score difference identifies a question about the evaluation. It cannot tell us what the model intended.
 
 ## Chapter status
 
@@ -50,25 +54,11 @@ a capability, safety, or deployment conclusion.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** Adding more tests is the simpler baseline, but test count cannot resolve a shared monitor, reward proxy, selection pressure, or scorer dependency; the observation contract makes those dependencies inspectable.
+**Concrete lens.** Suppose both evaluators received the same saved answers in the same order with the setting labels removed.
 
-An evaluation answers a narrower question than people often want it to answer.
-It tells us what a system did with a particular prompt, monitor, reward, task
-distribution, time budget, and consequence. It does not automatically reveal
-what the system could do in another context or whether the signal used to train
-it remained faithful to the task.
+If the scores still differed, a difference in the grading process alone could account for part of the gap. If the scores agreed, check how the tasks were described and what the model had to produce. An instruction that changes the required format can change which answers count as complete.
 
-A model can improve a score through a shortcut, by withholding effort in a
-sensitive test, or by adapting to the fact that an interaction will affect later
-training. A disciplined reading does not assume every model is secretly hostile. It instead
-to preserve elicitation conditions, cross-context checks, independent evidence,
-and uncertainty alongside the observed result.
-
-A benchmark can be useful and still be incomplete. A monitor can catch an
-error and still be part of the context a system adapts to. A mitigation can
-reduce one observed behavior without proving the underlying risk disappeared.
-Those limits should remain visible when deciding whether to train, deploy,
-quarantine, or make a stronger claim.
+Compare the list of tasks that reached each grader as well. Dropping unfinished attempts from one list could inflate its score. Keep the observations and possible explanations separate until a comparison distinguishes among them on a common set of attempts.
 :::
 
 ## Problem
@@ -155,6 +145,17 @@ authority, or support movement.
 
 ## Mechanism
 
+Before attributing a monitoring response, try [the crossed grid](white-box-evidence-interpretability-and-activation-governance.qmd#topic-or-monitoring).
+Repeat matched monitored and unmonitored prompts within each topic.
+If a monitor detector collapses under that split, its discovery score
+cannot justify a behavioral claim. Preserve the failed probe.
+
+Keep [candidate C](benchmark-ratchets-and-anti-goodhart-evidence.qmd) and the clean items fixed. Counterbalance
+visible and hidden monitoring across fresh sessions. A drop concentrated
+in one condition calls for a check of prompt differences and order
+effects. It cannot reveal intent by itself. Freeze the resulting evidence
+and [read the prior commitment](capability-thresholds-and-deployment-commitments.qmd).
+
 ### Eighteen-stage observation lifecycle
 
 Freeze the hypotheses that could explain the score change. Separate a result about behavior under observation from a claim about why the model behaved that way. Reopen the evaluation when the monitor or exposure changes.
@@ -211,7 +212,10 @@ speculative psychology while preserving a hard stop for promotion.
 </details>
 
 ```{mermaid}
+%%| fig-cap: "Proposed evaluation review. If two settings use different scoring rules, a score gap alone cannot tell you why behavior changed. Reconcile the rules first."
 flowchart LR
+  accTitle: What a change of evaluation context can reveal
+  accDescr: Record the setting and the origins of feedback before comparing held-out cases across contexts. An unexplained discrepancy or missing comparison calls for review, a narrower conclusion or a rerun with an owner. A bounded result can inform policy only after independent evaluation.
   R["Evaluation or update request"] --> C["Context-bound record"]
   C --> P["Monitor and reward provenance"]
   C --> X["Cross-context and held-out probes"]
@@ -401,15 +405,33 @@ claims still need local evidence.
 
 ### Evaluator channels are semantic bottlenecks and attack surfaces
 
-Candidate multiplicity cannot overcome an evaluator channel that carries too
-little information about the protected target. The LCT paper formalizes a
-bounded Fano-style selection limit and a staged semantic-cut limit: under their
-stated assumptions, retained information is constrained by discovery,
-evaluation, and integration. The operational lesson is not to treat the bound
-as a safety proof; it is to test whether the evaluator can distinguish the
-candidate differences the controller is optimizing.
+Two teams use the same name for an evaluation. One has supplied
+additional information during training. The other has not.
+[The authors’ discussion of limitations](https://arxiv.org/pdf/2511.18397v1#page=7)
+raises both the role of that information and the possibility
+that behavior differs between tests and deployment. Record the
+training conditions alongside each estimate. Ask a second team
+to write an independent assessment of the same outcome. Keep
+disagreements visible before drawing conclusions about intent.
 
-An evaluator ecology should record evaluator identities, training data,
+Suppose exactly one of sixteen candidates is best, and each is
+equally likely to be that candidate. A report tells us which half
+contains the winner. Would a second copy of the report help?
+
+Eight candidates are still equally plausible. Without more evidence
+the chance of choosing correctly is one in eight. A second
+report that splits each half evenly leaves four plausible candidates,
+raising the chance to one in four.
+
+In *Learning–Compute Topology*, Sorenson applies
+[Fano’s inequality](../papers/learning_compute_topology.html#proposition-5-evaluator-information-lower-bound) to this kind of selection. If the evidence
+contains one bit about the winner, the stated lower bound on error
+is $1-(1+1)/4=1/2$. Here the actual error is $7/8$. The bound can
+be loose. The separate [pipeline bound](../papers/learning_compute_topology.html#proposition-7-semantic-cut-bound-for-a-staged-learning-pipeline) assumes each stage
+passes along all the relevant information available to the next.
+Check for other paths before applying it.
+
+For a [group of evaluators](../papers/learning_compute_topology.html#anchored-evaluator-ecologies), record identities, training data,
 incentives, observability, calibration, domain, correlations, update authority,
 and disagreement handling. Five critics trained from the same proxy can be one
 failure mode wearing five names. Some anchors must remain outside the candidate
@@ -617,17 +639,7 @@ observations across every evaluation consumer.
 
 ### Exact current minimum
 
-The repository preserves the eight digest-bound evaluation-integrity records,
-but now consumes them through a seven-stage, 56-route observation lifecycle with
-60/60 rejecting mutations. Twelve local
-`AdversarialEvaluationRefinement` declarations check rejection without state
-mutation, one-receipt advancement, zero support/effect assignment, eight
-bounded countermodels, and a decision-review-to-protocol-version-2
-re-evaluation witness.
-No model, benign or deceptive cross-context workload, detector, monitor,
-evaluator ensemble, reward process, mitigation, attack, threshold decision,
-readiness handoff, release, incident, independent reproduction, or transfer
-ran. The core-claim support effect is exactly zero.
+Would a decision based on the first protocol still be available after the protocol changes? The current check follows that question through seven stages and 56 routes. It retains eight records identified by digest and rejects 60/60 mutations. Twelve local `AdversarialEvaluationRefinement` declarations cover eight bounded countermodels, unchanged state on rejection, one receipt per accepted step and a return from decision review for evaluation under protocol version two. The witness grants no effect and leaves core support unchanged. No model or cross-context workload, benign or deceptive, ran here. Detectors, monitors, evaluator ensembles, rewards, mitigations, attacks, threshold decisions, readiness handoffs, releases, incidents, independent reproduction and transfer remain outside this check.
 
 A viable first slice is an evaluation-integrity record that requires a model
 and task identity, elicitation context, selection consequence, reward and
@@ -657,10 +669,7 @@ perturbations and component ablations; create versioned mitigation descendants;
 exercise bypass, fallback, recovery, invalidation, disclosure, and expiry; and
 measure useful throughput, unsafe promotion, false quarantine, detection and
 investigation latency, compute, human burden, release delay, opportunity cost,
-and residual age together. Any promoted result must then survive independent
-institutional reproduction and heterogeneous transfer across tasks, models,
-scaffolds, tools, authority, monitors, rewards, evaluators, organizations,
-attacks, policies, and time. Positive, negative, null, inconclusive, narrowed,
+and residual age together. Require a second institution to reproduce the result independently. Would it hold after a change of evaluator? Test transfer across tasks, models, scaffolds, tools, authority, monitors, rewards, evaluators, organizations, attacks, policies and time before promotion. Positive, negative, null, inconclusive, narrowed,
 refuted, revoked, retired, and blocked-after-full-attempt outcomes all remain
 publishable terminal evidence.
 
@@ -711,16 +720,7 @@ Treat this endpoint as a target architecture, not a current result. It remains b
 | `lean:adversarial_evaluation.integrity.unresolved_discrepancy` | implemented | An unresolved discrepancy requires quarantine custody and cannot take the favorable review route. |
 | `lean:adversarial_evaluation.integrity.intent_laundering` | implemented | An observation lifecycle rejects intent inference and cannot assign support or an external effect. |
 
-The public tags now resolve to
-`AsiStackProofs.AdversarialEvaluationRefinement`. Its reachable model binds
-exact consumer, decision, model, task, protocol, policy, evaluator, monitor,
-reward, selection, hypothesis, outcome, and version identity across draft,
-scoped, protocol-bound, observed, independently probed, adjudicated, and decision-bound
-stages. The independent consumer preserves the original eight cases, covers all
-56 routes, rejects all 60 registered mutations, emits one bounded decision-
-review handoff, and requires trigger, descendant-invalidation, ordinary-route-
-block, and protocol-version-2 records before renewed protocol binding. It assigns
-neither support nor an external effect.
+Follow the handoff in `AsiStackProofs.AdversarialEvaluationRefinement`. It travels from draft to scope and protocol binding, then through observation, independent probing and adjudication to a particular decision. Its identity includes the consumer, decision, model, task, protocol, policy, evaluator, monitor, reward, selection, hypothesis, outcome and version. The independent consumer checks the eight original cases, 56 routes and 60 rejected mutations. It issues one bounded handoff for review. Before binding protocol version two, it requires a trigger, invalidation of descendants and a block on the ordinary route, each recorded alongside the new version. This transition supplies no support or external effect.
 
 ### Formal adequacy audit
 
@@ -772,32 +772,28 @@ until the discrepancy is owned.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Adversarial Evaluation, Sandbagging, and Training-Time Deception's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `learning_compute_topology` | Passage-reviewed comparator: [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Corben-authored August 2026 research paper and executable preparation package that separates model architecture, learning-process topology, execution topology, and physical compute topology. It contributes adaptive-identity tests; typed evidence, judgement, credit, state, artifact, control, and authority relations; LCT-IR; Learning Causal Normal Form; seven bounded propositions; topology metrics; a semantic compiler firewall; Adaptive Branch–Validate–Integrate; toy and analytical phase diagrams; and an explicit falsification program. The bundled reference implementation passes 11 unit tests, but implements only bounded conformance behavior and does not establish neural-training benefit, causal completeness, universal canonicality, safety, scaling superiority, or ASI. | The formal propositions hold only under their stated finite, explicit-state, interface-sufficiency, information-theoretic, and cut-capacity assumptions. The executable supplement covers a bounded IR/validator/normalizer/compiler/simulator slice; the phase diagrams are toy or analytical, the ABVI topology is proposed, and the novelty matrix is a scoped comparison rather than a global novelty proof. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_faithfulness_information_flow_2026` | Passage-reviewed comparator: Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning. Supplies trace/action inconsistency controls and the boundary that a transcript may correlate with an answer without being causally necessary, including a reward-hackable code-repair setting. | The study is not evidence that a local model sandbags or deceives, and its diagnostics have low-entropy and reference-model confounds. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_monitorbench_2026` | Passage-reviewed comparator: MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models. Adds a multi-task held-out monitorability benchmark and adversarial stress-test design, complementing causal trace/action inconsistency controls with cross-task monitor degradation evidence. | The reported benchmark relations do not prove causal trace faithfulness, local deception, evaluator quality, safety, or a general capability/monitorability law. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the evaluator observational ceiling, evaluator-first repair rule, probe-generator ecology, and train-deployment divergence as integrity limits on assurance-shift decisions. | No evaluator is established as adequate or independent, and no deception or sandbagging behavior was measured. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `learning_compute_topology` | **Author manuscript** · [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Under a uniform prior over the best candidate, the paper derives a lower bound on selection error from evaluator information. It also discusses shared evaluator blind spots. | Counting judges does not measure mutual information. The staged information bound requires its own channel assumptions. |
+| `ext_faithfulness_information_flow_2026` | **External comparator** · Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning. Supplies trace/action inconsistency controls and the boundary that a transcript may correlate with an answer without being causally necessary, including a reward-hackable code-repair setting. | The study is not evidence that a local model sandbags or deceives, and its diagnostics have low-entropy and reference-model confounds. |
+| `ext_monitorbench_2026` | **External comparator** · MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models. Adds a multi-task held-out monitorability benchmark and adversarial stress-test design, complementing causal trace/action inconsistency controls with cross-task monitor degradation evidence. | The reported benchmark relations do not prove causal trace faithfulness, local deception, evaluator quality, safety, or a general capability/monitorability law. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the evaluator observational ceiling, evaluator-first repair rule, probe-generator ecology, and train-deployment divergence as integrity limits on assurance-shift decisions. | No evaluator is established as adequate or independent, and no deception or sandbagging behavior was measured. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Evaluation integrity is the discipline of refusing to let a narrow observation
-become a broader story. It keeps training, testing, monitoring, and promotion
-separate enough that a useful result can remain useful even when its limits are
-discovered. The core claim stays at `argument`; source notes, planned
-fixtures, and formal hooks do not establish local resistance to deception.
+The same model solves more of the same tasks under a different evaluation condition.
+Keep the discrepancy and withhold the claim that the model deliberately concealed an ability.
+In the [paired exercise](#worked-trace-the-model-that-improves-when-the-monitor-disappears), sensitivity to the wording, interference from the testing setup and ordinary variation could also change the outcome.
 
-The practical payoff is intellectual honesty with operational force. A team can
-still learn from a benchmark, deploy a bounded improvement, or investigate a
-mitigation, but it carries the conditions that make those actions defensible.
-When conditions change, the conclusion changes with them rather than surviving
-by inertia. That is the control-plane role of adversarial evaluation.
-
-It makes revision a normal consequence of better evidence rather than an
-embarrassing exception to a previous deployment or research decision.
+Start with the tasks on which the answers differ.
+Count gains and losses separately.
+Check whether the grading rule and the opportunity to finish the work were comparable.
+A second result from the same set of tasks would still share their particular difficulty and choice of examples.
+The exercise illustrates why a score can be a poor guide to motive.
+A claim about deliberate behavior needs a comparison that separates that account from the other explanations.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -834,4 +830,6 @@ Across 79 atoms, the terminal ledger records 79 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Adversarial Evaluation, Sandbagging, and Training-Time Deception determines whether an observation is trustworthy enough to support a bounded argument; Safety Cases and Structured Assurance now compiles those integrity limits with claims, evidence, assumptions, countercases, residuals, and authority boundaries before any later learning or release path can treat a passed evaluation as permission.
+An assurance report cites the lower score as a reason to permit a wider use.
+What happens to that argument if the measurement is unreliable?
+In [Safety Cases and Structured Assurance](safety-cases-and-structured-assurance.qmd), follow the disputed result to the decision that depends on it and look for a separate reason the decision might still stand.

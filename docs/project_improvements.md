@@ -4,11 +4,239 @@ Prepared for Corben Sorenson on October 2, 2026.
 
 **Status: advisory proposal.** This document collects improvements for author and maintainer decisions. It is not an active roadmap, a completion declaration, an evidence transition, a release gate, or authorization to publish, spend, contact reviewers, open protected tasks, or change a frozen campaign. Selected recommendations enter the existing active roadmap through its normal amendment process. This proposal does not change any chapter claim label or support state.
 
+[December 11 research credibility and usefulness work order](#research-credibility-and-usefulness-work-order) · [First delivery](#first-delivery) · [Coverage of all 114 recommendations](#coverage-of-the-existing-improvement-catalog)
+
 The [post-publication audit](#post-publication-audit-of-astras-revisions) checks the revised book at its live commit and prioritizes the remaining evidence, reading, and navigation problems.
 
 The [November 18 editorial review](#november-18-2026-editorial-review) identifies four reproducible reader-facing problems and prioritizes revisions to the argument. The [November 2 review](#november-2-2026-missing-content-review) retains the full unit-by-unit editorial map.
 
 The baseline reviewed was commit `5ae6da1ef0b653d1248f83ca633e7658ac13dc4e`. The preceding detailed review exercised all 475 registered validation units in split batches and targeted rechecks: 460 passed and 15 remained failing. Lean built successfully; the technical book, Human Reader and paper library rendered; strict browser checks passed across 234 page/viewport pairs. Those results are dated observations, not a permanently current health declaration. Additional investigation for this proposal inspected admission tools, bundle construction, deployment ordering, registry metadata, formal trust dependencies, reader length distributions and existing planning owners, and consulted the primary technical references cited below.
+
+## Research credibility and usefulness work order
+
+**December 11, 2026 · Commissioned for Corben Sorenson · Proposed scope for The ASI Stack**
+Baseline [`77cf530f8`](https://github.com/corbensorenson/asi-stack-book/tree/77cf530f8aa80a93157ff55e20dd8213e5ce7846) covers 89 reference chapters and 26 Human Reader units.
+
+**Deliver a research resource that helps someone decide what to believe, reproduce the decisive observation, and design a test that could overturn the conclusion.** Keep the technical reference intact while improving the route through it. Start by correcting two interpretations that can mislead a reader even when every stored score is accurate.
+
+| Who needs it | Practical test of the finished work |
+|---|---|
+| Corben investigating an unfamiliar paper | Save a prediction, locate the closest prior work, choose a discriminating test, and return later to see which assumption changed. |
+| A researcher assessing a claim | Recover its exact wording, comparator, input population, uncertainty, failure cases and reproducible calculation from a stable citation. |
+| A technically curious reader | Work through an example, explain the mechanism in plain language, then solve a different case where the obvious answer is wrong. |
+| A builder deciding what to ship | Identify the simplest sufficient design and the observed failure that would justify paying for another component. |
+
+### First delivery
+
+**Assign W01 first.** Give the research editor and experiment maintainer the routing and citation records named below. Return a narrowly scoped correction with before-and-after wording, two executable checks and a list of affected reader, reference and machine-readable passages. Use retained records only. A new training run, human study or infrastructure change would add delay without settling either historical count.
+
+Next, finish W02 and use W03 to review the claims behind three short lessons. Deliver those lessons through W04–W07 before rewriting the remaining units. Use the first delivery to decide which changes deserve repetition. Keep longer experiments on their existing schedules.
+
+| Delivery | Included work | Evidence required to move on |
+|---|---|---|
+| A · Trustworthy corrections | W01 and W02 | Both historical counts replay, visible metadata has a defined meaning, and the documented planning command succeeds. |
+| B · Useful on the first visit | W03–W07 on the three pilot cases | A reader can decide before seeing the answer. A researcher can follow each case to its exact score and reproduce the calculation. |
+| C · Coverage and transfer | Extend W03–W07 across the book, apply W11 | Each of 89 chapters and 26 units has a reviewed disposition. Record actual learning evidence separately from editorial review. |
+| D · Stronger research evidence | W08 and W09 when their existing prerequisites allow | Each question has a justified decision, a bounded inconclusive result or a named blocker. A blocker leaves the research open. |
+| Ongoing maintenance | W10 and W12 at each affected delivery | Earlier citations remain usable. Current views agree. No silent change to a historical result or claim’s support. |
+
+**Roles denote responsibilities.** Corben owns editorial choices and research priorities. A maintainer can cover several roles. Where independence matters, disclose any shared author, grader, data source or implementation. A second process on the same inputs alone cannot establish independent replication.
+
+The [active roadmap](post_v2_3_maintenance_transfer_and_publication_roadmap.md) and [machine record](../roadmap_records/post_v2_3_maintenance_transfer_and_publication_status.json) continue to own execution. W01–W12 are handles for this brief. The crosswalk below covers the existing 114 recommendations. At the reviewed revision, 30 were marked verified and seven were listed as active. Preserve verified work and retest specific risks. The active editorial items are J02, J06, J07, K01, L02, J05 and I04. This brief adds no completion, evidence, release or outreach decision.
+
+### W01 · Correct the routing and citation accounts
+
+**Lead — research editor with experiment maintainer. Start from retained observations.**
+
+**Routing.** Trace [the chapter](../chapters/routing-heads-and-specialist-cores.qmd), [deliberation](../chapters/governed-deliberation-and-test-time-scaling.qmd), the [historical summary](post_v2_1_empirical_results.md), [runner](../scripts/run_post_v2_1_p2.py), [evaluator](../scripts/post_v2_1_p2_evaluator.py) and [test record](../experiments/post_v2_1_evidence_program/p2/results/test.json). Distinguish the six-way classifier from the prompted answerers.
+
+- Recompute the denominator from file hashes and request IDs. The learned route matched 59 of 60 target labels. Four calls per request produced 240 generations and 360 scored slots. On all 60 requests the three diversity slots repeated the raw response. All 240 generations opened a reasoning block without a recorded closing marker. None of the 360 slots passed exact scoring. The 20 successful decisions were ten abstentions and ten clarifications.
+- Explain why the evaluator could report zero parse failures. It treated only an empty normalized string as a parse failure. Distinguish a missing final answer, a malformed list, a duplicate candidate and a completed wrong answer. The saved text alone cannot identify the stop reason.
+- Keep the original score. Replace the inference about 360 substantive failures with a description of the failed answer pipeline. Put the claim that a lightweight router can scale to ASI in the research questions. First ask whether routing beats a strong direct model and a static rule at matched useful completion and full cost.
+- Add controls for a valid list, malformed list, incomplete output, repeated answer, correct final answer and wrong final answer. Show both the end-to-end denominator and performance conditional on valid answers. Apply any changed scoring policy prospectively.
+
+**Citation search.** Recompute the [three-paper comparison](../experiments/scifact_three_papers/score.py) on its 213 paired claims. Bring [Unit 15](../editions/reader_manuscript/current/chapters/unit-15-verification-bandwidth-claim-ledgers-and-proof.qmd) and [the reference](../chapters/verification-bandwidth-and-context-adequacy.qmd) up to the precision of the [first lesson](../editions/reader_manuscript/current/first-lesson.qmd).
+
+| Mutually exclusive disposition | One paper | Choose among three |
+|---|---:|---:|
+| Certified | 21 | 24 |
+| Unjudged paper | 33 | 57 |
+| Agreed with a pooled label but lacked required citation provenance | 6 | 12 |
+| Agreed on the label but missed required highlights | 8 | 8 |
+| Disagreed with an available label | 5 | 4 |
+| Held | 140 | 108 |
+
+Explain the 29 additional certification failures and the 24-paper net increase in unjudged selections. Of the 32 previously held cases released by wider search, two became certified. The third gain came from a previously unjudged release. Preserve the 426 versus 1,278 readings, the original uncertainty interval and the decision to keep the first-paper rule. A future blind assessment of unjudged selections would address a different question.
+
+**Accept when** both ledgers reconstruct from retained inputs, tests catch a missing or duplicated row, and the narrative, summaries, graph, download and agent answers preserve the same limits. Leave historical files intact. If counts fail to reconcile, record the disagreement and withhold the affected interpretation.
+
+### W02 · Fix the contributor path and reconcile maturity labels
+
+**Lead — tooling maintainer. Run alongside editorial correction where capacity permits.**
+
+- Reproduce `python3 scripts/book.py html --site build/project_improvements_site --local --plan`. At the baseline it rejects `validate_book.py` as an unreviewed HTML interface. [The adapter](../scripts/book.py) scans pre-render checks in [the Pages workflow](../.github/workflows/build-pages-artifact.yml). Delimit the relevant steps, handle the positional site argument for the public reading routes check and preserve strict rejection of unknown, conditional or weakened required checks.
+- Keep A06’s [rendered date policy](living_update_workflow.md#chapter-revision-and-source-review-dates). All 89 archived chapter pages passed the revision and source-review check. The 66 differing legacy date strings among 75 comparable source rows do not establish a display defect. Avoid rewriting dates.
+- Resolve eight maturity wording differences among 71 comparable pairs. Inspect dangerous capability, perception, embodied agency, multi-agent dynamics, learning-compute topology, learning theory, physical compute and adjudicated persistence. Distinguish substantive version drift from deliberate display summaries. Specify the source for each display and the treatment of the other 18 chapters without a comparable pair.
+
+**Accept when** the documented plan enumerates the intended checks, a fixture with an unrecognized required check fails, and all 89 rendered status sections match the documented policy. Include a regression for a v0.3 declaration displayed as v0.2.
+
+### W03 · Give each consequential claim a challenge
+
+**Lead — research editor. Start with the three contributions and the pilot cases.**
+
+For each [proposed contribution](three_defended_contributions.md), write the strongest case for an ordinary alternative, the smallest proposed improvement, why it might work, what would invalidate it, and the decision following a tie. Then inspect all 89 core claims and the numerical or causal statements that carry their conclusions. Prioritize public summaries, high-impact claims, recent preprints, surprising results and passages that imply transfer.
+
+1. State the question and scope first. Distinguish a design obligation, an observation, a literature finding, a theorem and a prediction. Keep the official claim label separate from its support state. All 89 core claims start at argument support in this baseline.
+2. Link the exact claim to the passage, table, proof or executable record that supports it. Give the unit of analysis, population, strongest comparator, cost, uncertainty, failed attempts, conflicts, dependence and missing observations. Show whether each result bears directly on the claim, a narrower proposition or a proxy.
+3. Trace influential citations to the relevant version and passage. Record the strongest counterevidence and at least one plausible rival explanation. Check revisions, corrections, duplicate variants, author overlap and access limits. Label author-originated ideas and separate them from outside corroboration. Use the existing [source intake workflow](living_update_workflow.md#bring-in-a-new-ai-paper).
+4. Compare each claimed contribution with the closest prior work. State what was borrowed, recombined, independently implemented or newly tested. Withdraw unsupported novelty or superiority wording. If a source cannot be reviewed, narrow the prose and identify the missing passage.
+
+**Accept when** each consequential statement in the release scope has a checkable basis or an explicit unresolved status. Demonstrate a correction that changes a dependent conclusion while leaving an unrelated one and its prior citation intact. Use the existing claim matrix and transition process for substantive changes. No support promotion follows from completing an edit.
+
+### W04 · Build three short investigations before scaling the rewrite
+
+**Lead — learning editor with experiment maintainer. Depends on the corresponding W01 and W03 checks.**
+
+Each investigation should ask for a prediction, show the smallest useful mechanism, change one condition, reveal the outcome, then present an unfamiliar transfer question. Give an answer key explaining why a tempting alternative fails. Make the policy decision visible before introducing the project’s terminology.
+
+| Pilot | What to build | What a reader should be able to do |
+|---|---|---|
+| An upgrade passed but the customer still sees a failure | Start with the hypothetical Monday upgrade and Thursday incident. Contrast a version check with repeating the failed request. Then introduce the separate scoped Git and downstream Click studies. Show which extra receipt the maintainer can omit. | Distinguish authorization, technical success and customer recovery. Name the observation that would justify another handoff. |
+| Did the better teacher hurt the student? | Start with the [digits recipe](../experiments/neural_architecture_diagnostics/digits/replay.py). Compare labels alone, trained and random features, and logistic regression. Show the squared error for targets of 5 and 0.1 at prediction zero. Compare gradient norms and exchange the scales of both teachers’ hidden targets. | Explain why equal loss weights can exert unequal pressure. Design a control that tests content separately from scale. |
+| Should a second reader get a veto? | Use the 20 prevented failures versus 15 lost justified releases. Derive the break-even value before charging referral costs. Then show W01’s separate retrieval comparison and restore the cost of human review. | Change the decision as costs change. Distinguish a wrong label from missing evidence and a zero-release policy from demonstrated low error. |
+
+The scale comparison is an exploratory teaching proposal. Preserve the original held-out result. To reconstruct the diagnostic, split only the 1,257 original training images into 1,005 fitting and 252 comparison images, stratified with seed 411. Use the original five training seeds. Within each seed keep batches, student initialization, schedule, adapter and loss weight fixed. Match target root mean square on fitting images in both directions. Include the two original-scale arms and labels alone. If the diagnostic is adopted, retain code, per-seed counts and limitations before quoting its measurements. A confirmatory study requires fresh independent evaluation.
+
+**Accept when** the reader can make a choice before encountering the verdict, inspect the data behind each number and reverse the decision under a stated change. Keep hypothetical cases, published results and new exploratory work visibly distinct. Include text equivalents for diagrams and update only the media directly affected by a changed conclusion.
+
+### W05 · Revise the narrative and the technical reference together
+
+**Lead — manuscript editor. Expand after the pilots work.**
+
+Use the [26-unit outline](human_reader_26_unit_outline.md), [existing editorial map](#unit-by-unit-editorial-map) and [manuscript review](reader_manuscript_review.md). Record a specific keep, edit, move or retire decision for every unit and reference chapter. Preserve stable IDs, original citations, redirects and ownership. Shorten repetitive prose before considering structural consolidation.
+
+| Units | Required revision and reader exercise |
+|---|---|
+| 1–3 | Move the opening answer below the decision. Work through the $350 conventional route and the $450 repair or $275 reuse alternatives. Under those two adaptive outcomes, derive the reuse probability needed to win. Revoke the grant between plan and effect. |
+| 4–8 | Separate reading, running and sharing a paper package. Trace two dashboards to a single source. Contrast reversible drafts with disputed user intent. Give both sides of an appeal credible costs and follow the affected person through an unsuccessful remedy. |
+| 9–13 | Compare a verifier’s average gain with a lost critical behavior. Align timestamps, separate a stale build from a faulty prediction, replan only the invalid branch and let the reader repair the public-page translation before testing transfer to another domain. |
+| 14–18 | Work the slot-7 overwrite and SET/PREVIEW memory traces. Use the citation pilot, identify who can still diagnose a delegated failure, trace a timed-out request to its observed effect and test whether two teams share a source of error. |
+| 19–22 | Separate route accuracy from task success. Show one numerical optimizer update with different saved state. Compare staged and interleaved learning, then ask what decision changes when equal error fractions cover different populations. |
+| 23–26 | Reprice verification, idle time and retries. Compare a better solver with a better editor on identical fresh targets. Return to the opening incident with eight proposals, four review slots and then no qualified reviewer. State which work waits, who bears the cost and which component can be removed. |
+
+For the reference, put a short answer and a counterexample ahead of inventories. Separate the smallest executable mechanism from a mature proposal. Move repeated status material behind an accessible expansion while retaining exact technical contracts. Replace repeated concluding headings with a changed decision, a losing alternative or an open question that drives the next unit.
+
+Teach prerequisites at first use. Include a small worked probability and calibration example, an attention or key/value cache trace, the difference between retrieval and generation errors, a loss and gradient calculation, a held-out scaling forecast against a last-value baseline and a coverage-versus-error table. Explain why nearest-rank p95 on twelve trials is the maximum. Identify assumptions, uncertainty and missing measurements. Cross-link the [dictionary](../products/ai_dictionary.json) and [model failure guide](../chapters/learning-theory-generalization-and-scaling-science.qmd#model-failure-diagnosis) where a reader needs them.
+
+**Accept when** a reviewer can locate the mechanism, the competing explanation and the decision-changing observation for each revised unit. Reconcile all 89 chapter routes and 26 conclusions with the underlying evidence. Keep a justified shorter chapter short. Revise any conflicting length rule through its owner before applying the edit broadly.
+
+### W06 · Support daily research and a first visit
+
+**Lead — reader experience maintainer with Corben.**
+
+- On [the homepage](../index.qmd) and [Reader index](../editions/reader_manuscript/current/index.qmd), offer three plainly labeled routes near the top. Diagnose a model failure, evaluate a paper, or decide whether to ship an AI-assisted change. Each starts with a decision, opens a worked example and ends at the record or code. Keep machine downloads next to a readable explanation. Name the narrative, full reference and condensed reference consistently.
+- Make a reusable private research note from the [experiment templates](../appendices/research-experiment-templates.qmd). Include question, versioned citation, initial prediction, closest ordinary alternative, assumption, distinguishing test, result, cost, what changed, remaining doubt and revisit trigger. Link back to the cited version and the current correction history. Keep personal notes outside public builds.
+- Support research by symptom, standard terminology, author terminology, method, dataset and negative or inconclusive result. Return a citable section rather than an undifferentiated long chapter. Test search aliases, back navigation, edition switching, saved citations and a deprecated result.
+- Check keyboard operation and focus, screen-reader names and reading order, narrow reflow at 320 and 390 pixels, zoom, table access, diagram descriptions, high contrast and core routes without JavaScript. Preserve a usable text path for every decision.
+
+**Accept when** all three starts are discoverable on the first phone screen at normal text size, with no answer revealed before the question. Each reaches a worked case within two selections. Corben can resume an old research question, recover its original source and explain what changed. Verify navigation and accessibility separately from comprehension.
+
+### W07 · Make the decisive calculation reproducible
+
+**Lead — research software maintainer. Ship with each pilot.**
+
+Provide a short reproduction block per featured study. Pin the revision, inputs and digests, data permissions, environment, model and evaluator versions, seeds, expected resources, commands, output paths and tolerances. Distinguish scoring saved responses, regenerating predictions, retraining and testing transfer. Give a small CPU or retained-data path where possible. If inputs cannot be shared, say exactly which conclusion others can verify.
+
+Start with W01, digits and [typed memory](../experiments/neural_architecture_diagnostics/replay.py). Split the staged arm’s midpoint evaluation out of the training timer before interpreting runtime. Preserve earlier timing records. State that the direct keyed lookup solves the typed task by construction. Compare learning schedules separately from supplying exact records. Retain paired per-seed counts, failed runs and unavailable measurements.
+
+**Accept when** a clean checkout can reproduce the stated counts using documented public inputs, and a modified input or missing case is detected. Record package and hardware differences. Treat timings as environment-specific. If replication requires the original author’s machine or private files, expose that dependency and limit the reproduction claim. Provide a stable link to the result, method and correction history from each lesson.
+
+### W08 · Test the three contributions against credible alternatives
+
+**Lead — experiment designer and evaluator. Conditional on the existing research program.**
+
+Respect the [competence standard](claim_bearing_experiment_competence_standard.md). Resolve the existing C2-EL attempt or record its actual blocker before starting another flagship. Preserve the frozen natural-task comparisons and disjoint admission and student evaluations. P2’s recorded resource blocker is an infrastructure condition. Do not open protected tasks, invent replacements, resume Docker testing or change frozen criteria through this editorial brief.
+
+| Proposed contribution | Comparison for the next eligible study | Decision rule to specify before outcomes |
+|---|---|---|
+| Governed handoffs | Ordinary scoped change control with the same permissions, observations, retries and recovery options versus the added contract. Give another operator an unfamiliar interrupted task. | Retain added steps only if they improve correct recovery or fault localization enough to pay for coordination and delay without increasing unacceptable effects. |
+| Claim-state discipline | A simple versioned correction note, a one-page claim table and the full graph on the same unfamiliar correction. | Measure missed reversals, mistaken withdrawals, exact citations and review time. Prefer the simpler record if it meets the same requirements. |
+| Record versus reality | Vary the availability of a genuinely independent observation separately from where the check runs. Include duplicate dashboards sourced from one stale report. | Count unresolved and repeated effects, time to resolution, operator work and transport. Remove the extra component where access alone explains the gain. |
+
+For new work, freeze the minimum useful difference, uncertainty method, independent sampling unit, paired comparisons, exclusions, missing data, full cost, quality floor, stopping conditions and finite tuning budget. Preflight on development cases with known correct and incorrect outcomes. Include ablations and a test that can detect loss of the intended mechanism. Keep final cases sealed until eligible. Distinguish too little sensitivity, a defective implementation, a tie within a stated margin and evidence against the hypothesis. A nonsignificant difference alone cannot establish equivalence.
+
+**Accept when** every completed comparison has a decision under its original rule, usable denominators and an explicit limit on transfer. Preserve null and adverse results. For a surviving result, define a fresh task family, independent implementation or outside replication target. Record who actually checked what. Stop or simplify when the conventional method meets the same needs more cheaply.
+
+### W09 · Connect the proofs to one running system
+
+**Lead — systems maintainer and formal reviewer. Build on the existing [integrated reference](../chapters/integrated-reference-architecture.qmd).**
+
+Follow one bounded task from intent through observed effect, interruption, retry, recovery and proposed learning. Reuse the existing service examples. Identify every trusted input, enforcement point, time assumption, observer and recovery owner. Add a model-generated proposal only where an existing approved experiment allows it. Show exactly which steps are scripted.
+
+Require a successful action and refusal cases covering changed authority, stale observation, partial execution, duplicate delivery, lost acknowledgement, incomplete state restoration and an evaluator judging its own successor. Separate safe degradation, rollback, compensation and irreversible loss. Compare full continuation state with weights-only restoration. Show what fails when the observer and actor rely on the same stale data.
+
+For each proof used to justify the trace, give the plain-language proposition, assumptions, concrete input mapping, enforcement or observation, positive witness, counterexample beyond scope and remaining trusted components. Prioritize a composition failure that an existing consumer encounters. Defer extra theorem counts without a decision they would change.
+
+**Accept when** an independent checker can trace the same request to a real observed effect or a justified hold, and removing a required check breaks a corresponding test. Run the applicable Lean build and implementation tests. State precisely what remains unproved about the runtime.
+
+### W10 · Maintain the book without multiplying overhead
+
+**Lead — tooling and release maintainer. Work incrementally when an affected path changes.**
+
+Keep one authoritative source for ordering, claims, references, status and derivative inputs. Use the [update workflow](living_update_workflow.md) and [repository map](repository_map.md). Preserve historical receipts separately from current checks. Verify atomic chapter changes, dependency-driven regeneration, safe staging, fallback on interrupted writes and retention of only the evidence needed for replay.
+
+Review dependency pins against their actual review dates. Make validation prerequisites, time limits, side effects and skipped checks explicit. Test a valid case, representative invalid cases and sequences of changes. Prefer checks of behavior and meaning over exact prose. Compare maintenance time and generated churn for a small edit before and after changing the tooling.
+
+**Accept when** a prose edit, a corrected claim and a source revision each select the required checks, preserve unrelated records and regenerate all affected human and machine views. Verify the tested artifact and its referenced source revision together. If publication is separately authorized, check the observed public revision, redirects and citations before describing anything as live.
+
+### W11 · Test whether the book teaches transferable judgment
+
+**Lead — learning evaluator. Separate author testing, automated checks and optional human studies.**
+
+Start with a private author exercise. Apply the same four questions to an unfamiliar paper now and to a different paper a week later. What changed? What else could explain it? Which observation would separate the explanations? What would I do if the simplest alternative tied? Record time, uncertainty and the decision that changed.
+
+Use the [existing agent suite](../experiments/knowledge_graph_navigation/agent-regression/README.md) for lookup quality, citation accuracy and reading cost. Preserve hidden reversal cases. Keep agent results separate from human learning.
+
+For a later, separately authorized reader pilot, recruit both technically curious newcomers and practicing researchers. Compare current and revised lessons on matched unfamiliar cases. Counterbalance order, blind scoring to edition where feasible and repeat on a delayed case. Score each response for correct decision, correct reason, decisive evidence, justified uncertainty and a test that could reverse the decision. Report item-level errors, time, unsupported inferences and attrition. Set a meaningful success threshold and sample plan before testing. If a simpler checklist performs as well, keep it.
+
+**Accept when** the exercises and scoring key can be used on a fresh example and findings lead to a keep, revise or remove decision. Until human results exist, label human transfer untested. External review and outreach remain subject to [author policy](external_review_status.md) and are separate from manuscript completion.
+
+### W12 · Close the work with evidence
+
+**Lead — Corben and the maintainer responsible for the change.**
+
+For each batch record the exact revision, affected passages, old and new decision, strongest remaining objection, tests actually run, failures, cost, unresolved items and trigger for revisiting them. Use the existing owner for each record. Keep private inputs, transient logs and working notes outside the publication. Update the changelog when the manuscript, sources, claims, evidence or publication changes.
+
+| Checkpoint | Acceptance evidence |
+|---|---|
+| Research integrity | Both W01 reconciliations, a correct dependency update, no unexplained changes to original scores, support states or prior citations. |
+| Reader usefulness | Three working routes, three prediction-first investigations, reviewed dispositions for 26 units and 89 owners, a reusable private note and a transfer exercise. |
+| Researcher usefulness | Exact citations, strongest comparators, reproducible pilot calculations, limits on inferential scope, and a correction trail that survives a revised release. |
+| Technical quality | Relevant [change checks](../CONTRIBUTING.md), current Reader and reference renders, generated-view consistency, browser checks, targeted experiment tests and Lean checks where applicable. |
+| Outstanding research | For each open study, record the decision it could change, the next eligible action, prerequisite and stop condition. Do not turn a blocked study into a negative finding. |
+
+**Stop expanding scope** when another chapter, validator, diagram, proof or experiment would leave the reader’s decision unchanged. Correct a misleading statement immediately when the evidence permits it. Keep an honest open question when it does not.
+
+### Coverage of the existing improvement catalog
+
+The ranges below assign each existing recommendation to one primary work package for review. Cross-cutting checks still apply. These ranges preserve the original criteria and do not reset items already verified.
+
+| Package | Existing recommendations |
+|---|---|
+| W01 | G03–G04, G06–G07 |
+| W02 | A06, D05 |
+| W03 | G01–G02, G05, G08, I01–I05, L01–L06 |
+| W04 | K02–K04, M01–M05 |
+| W05 | J01–J08, K01 |
+| W06 | A05, A07, K05–K09 |
+| W07 | B08–B09 |
+| W08 | H01–H10 |
+| W09 | E01–E11, F01–F09 |
+| W10 | A01–A04, A08, B01–B07, C01–C10, D01–D04, D06–D08, N04 |
+| W11 | N05 |
+| W12 | N01–N03, N06–N08 |
+
+[Original recommendation index](#navigation) · [Adoption history](#implementation-adoption-and-progress) · [Editorial map](#unit-by-unit-editorial-map)
 
 ## November 18, 2026 editorial review
 

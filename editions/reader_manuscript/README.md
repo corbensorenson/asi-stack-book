@@ -1,19 +1,56 @@
-# Curated Reader Manuscript
+# Which Reader am I editing?
 
-This directory preserves tracked human-reader derivative snapshots. The
-canonical current reader path is generated from the live manifest with
-`scripts/build_reader_edition.py`; it currently derives all 89 chapters, then
-applies the tracked semantic overlays. No tracked historical directory is a
-current-spine authority.
+The [current Human Reader](current/index.qmd) is the manuscript for
+`/reader/`. Edit a [unit](current/chapters/) or the
+[first lesson](current/first-lesson.qmd) there. The
+[outline](../../docs/human_reader_26_unit_outline.md) sets the jobs of
+the 26 units. Trace a conclusion through the
+[owner crosswalk](current/conclusion_claim_crosswalk.json) to the
+technical reference before changing its scope. Sources, support
+decisions, proofs and implementation limits stay with their owners.
 
-`v2_0/` and the other versioned directories are immutable derivative history
-for their named source commits. Their approvals and residuals apply only to
-their digest-bound artifacts. They are not current public-book identity,
-independent external-human or screen-reader review, WCAG certification, a
-license grant, approval of new EPUB/DOCX/PDF/audio artifacts, or a support-state
-change.
+From the repository root, check the derivatives and current manuscript
+without writing either.
 
-Validate the v2.0 successor with:
+```sh
+python3 scripts/build_human_reader_current.py
+python3 scripts/validate_human_reader_current.py
+```
+
+If a generated page falls behind, use the
+[Reader change plan](../../docs/living_update_workflow.md#where-does-a-reader-edit-show-up).
+It identifies the outputs affected by a unit, lesson or outline change.
+A render in `current/_book/` can still be needed to check or package
+the assembled site. Retain it with the review that used it.
+
+## Why are there two chapter counts?
+
+The separate [reference-derived draft](../../scripts/build_reader_edition.py)
+currently derives all 89 chapters from the technical book with overlays.
+Its default destination is `build/reader_edition/`. A change there
+does not update the authored units. Use that draft to inspect a
+transformation of the technical source. Use `current/` to change the
+story a Reader visitor sees.
+
+## How do I check an older decision?
+
+The dated and versioned directories preserve earlier inputs, reviews,
+format trials and release records. Inspect the named artifact at its
+recorded revision. Retain unresolved warnings and the exact bytes that
+a decision covered. No earlier approval transfers to a new format,
+version or release. The [historical tools guide](../../docs/repository_map.md#historical-tools)
+explains how to handle missing inputs. Keep these directories out of
+routine Reader regeneration.
+
+### Check the v2.0 successor and its HTML record
+
+The HTML inspection uses Beautiful Soup. In an isolated Python
+environment, install the parser version pinned in
+[the full replay profile](../../ci/post_v2_requirements.txt) if missing.
+
+```sh
+python3 -m pip install "$(grep '^beautifulsoup4==' ci/post_v2_requirements.txt)"
+```
 
 ```bash
 python3 scripts/validate_post_v2_3_reader_successor.py
@@ -21,36 +58,33 @@ python3 scripts/validate_post_v2_3_reader_html_artifact.py
 python3 scripts/build_post_v2_3_reader_html_release_record.py
 ```
 
-The current v1.0 state is `drafting`. `v1_0/manifest.json` records a frozen
-forty-four-chapter historical snapshot at its blocked-candidate source commit,
-plus forty-four curated chapter records: zero drafting and forty-four
-reconciled for prose meaning. It also records a machine-checked reader handoff
-contract: one book-level thesis, four
-part arcs, ten recurring signature ideas, ten key-figure targets with
-validator-checked draft assets and placements, twelve optional Corben author-enrichment prompts converted into
-`v1_0/author_enrichment_queue.json`, and per-chapter stakes/payoff fields. None are release-approved, and none are
-equal authority beside the live book. The live Quarto book, generated reader
-edition, and reader overlays remain the active release path until format artifact
-review and an edition release record actually exist; curated-reader prose
-reconciliation is complete at the chapter level but not release-approved.
-The historical snapshot remains source-valid if the live book later gains,
-removes, or merges chapters, but it must not be rendered from a divergent live
-spine. A later active reader edition needs its own tracked directory and
-release record.
-The curated manuscript now has a tracked local format probe manifest at
-`v1_0/curated_format_probe_manifest.json`: HTML, EPUB, and DOCX render and pass
-structural inspection, while EPUB/DOCX release approval remains blocked and the
-DOCX render records ten unresolved SVG-conversion warnings.
+All three commands above inspect the retained record with their
+default arguments. Leave writing options off.
 
-The v1.0 companion-note routing manifest at
-`v1_0/companion_note_routing.json` records chapter-level reader, e-reader, and
-audio companion decisions for dense proof/governance chapters. Draft companion
-notes may live under `v1_0/companion_notes/`. They are review support only, not
-reader release records or artifact approvals.
+### Reconstruct the v1.0 draft review
 
-When the curated manuscript does graduate, it remains a parallel derivative source for narrative prose only. It may improve pacing, chapter flow, examples, transitions, and relaxed reading, but it is not an equal source for claims, support states, source boundaries, proof/test status, implementation horizons, or release records.
+The [v1.0 manifest](v1_0/manifest.json) freezes 44 chapters at the
+blocked candidate. The record marks their meaning as reconciled while the
+manuscript remained in `drafting`. The handoff covers one thesis, four
+part arcs, ten recurring ideas, ten key figures, twelve optional prompts
+and the stakes and payoff of each chapter. It grants no release approval.
 
-Validate the manifest with:
+The [format trial](v1_0/curated_format_probe_manifest.json) records
+structural checks of HTML, EPUB and DOCX. EPUB and DOCX approval remained
+blocked. The DOCX render recorded ten SVG conversion warnings.
+[Companion routing](v1_0/companion_note_routing.json) records how the
+notes support reading and listening.
+
+The [figure check](../../scripts/validate_reader_key_figures.py) requires
+Git history including `98483b1cf0e0d830b7fbbcc12094e687edd757ce`. That
+October 25 revision preserves the same draft manifest and predates the
+two November diagram changes. The check reads the ten earlier diagrams
+and their placements at that revision, then checks today's illustrations
+and text separately. The claim review and action sequence diagrams carry
+their own scope limits. Keep both historical and current descriptions
+available. A missing Git object leaves the comparison open.
+
+Inspect the retained manifest and review decisions with these checks.
 
 ```bash
 python3 scripts/validate_reader_manuscript_manifest.py
@@ -59,21 +93,9 @@ python3 scripts/validate_reader_key_figures.py
 python3 scripts/sync_reader_chapter_review_matrix.py --check
 ```
 
-The handoff metadata is not a substitute for Corben's review. The author
-enrichment queue marks optional places where author-supplied first-person
-experience, project history, conviction, or final cadence could later enrich the
-book; it is not a manuscript gap, not a release blocker, and not permission for
-agent-written prose to impersonate approved authorial voice.
-
-Generated reader files under `build/reader_edition/` are still disposable. Do not copy or hand-edit them here as a release shortcut. The durable reader-review queue is `v1_0/chapter_review_matrix.json`, with a public summary at `docs/reader_chapter_review_matrix.md`; run `python3 scripts/sync_reader_chapter_review_matrix.py --write` after chapter, overlay, or review-decision changes. A curated chapter belongs here only after a review decision says overlays are too small for the intended human-reader edit and the chapter has a reconciliation record back to the live manifest chapter.
-
-Use the initializer when that decision exists:
-
-```bash
-python3 scripts/build_reader_edition.py
-python3 scripts/init_curated_reader_chapter.py --chapter-id <manifest-chapter-id>
-python3 scripts/init_curated_reader_chapter.py --chapter-id <manifest-chapter-id> --write
-python3 scripts/validate_reader_manuscript_manifest.py
-```
-
-The dry run prints the manifest record that would be added. The write step starts a drafting record with release blockers still active; it does not approve a reader release or make the curated chapter equal to the live book.
+The [v1.0 review matrix](v1_0/chapter_review_matrix.json) and
+[author enrichment queue](v1_0/author_enrichment_queue.json) preserve
+questions for Corben. A prompt for a personal example supplies no
+testimony or endorsement. Leave those records intact. The historical
+chapter initializer and matrix writer belong to that earlier workflow.
+They are unnecessary for editing a current unit.

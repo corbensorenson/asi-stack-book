@@ -31,6 +31,50 @@ cross-field invariants that JSON Schema cannot express compactly, including
 chapter/order agreement, claim-distribution totals, and external-positioning
 bounds.
 
+## Can a claim change without changing a count?
+
+Yes. Substituting a different claim for one decision can leave every
+number on the page unchanged. On December 15 the old compiler also
+ignored a duplicate transition ID in an isolated copy. A graph with
+a different parent and a wider conclusion still compiled. Its digest
+changed, but the summary stayed the same. The separate graph validator
+already checked those relationships.
+
+The [status builder](../scripts/build_canonical_public_status.py) now
+reconstructs the graph from the reviewed assignments, the canonical
+propositions and the accepted decisions. Each decision and its digest
+come from one read. The saved graph must agree with the reconstruction.
+Even a matching graph cannot rescue a promotion with failed verification,
+a recorded blocker, missing artifacts or omitted negative results. The
+builder applies the [existing review rules](../scripts/validate_evidence_transitions.py)
+to those same decisions. A supplied status file must also match the
+graph digest, identity summary and the two historical counters before
+the product builder can replace an earlier output.
+
+Keep two populations separate. The graph maps 115 accepted decisions
+across six collections. The historical counters use only
+`v1_0_measured` and `v1_x_measured`. Together those collections have
+14 upward decisions and 40 that block promotion. Two administrative
+records are outside the accepted population. Neither denominator
+counts newly promoted chapter cores.
+
+Run the checks below before treating a refreshed page as current.
+Inspect disagreements before rebuilding. The core ledger check also
+compares the evidence summaries with Appendix C. A changed number of
+sources does not by itself change a disposition.
+
+```sh
+python3 -B scripts/validate_evidence_transitions.py
+python3 -B scripts/validate_v1_x_core_claim_dispositions.py
+python3 -B scripts/validate_claim_identity_graph.py
+python3 -B scripts/validate_public_status_consistency.py
+python3 -B -m unittest tests.test_projection_plan.AcceptedClaimInputs
+```
+
+These checks detect inconsistencies among local records. They cannot
+establish that a reviewer judged the evidence correctly, that a proposed
+decision was unknown at intake or that the live site carries this build.
+
 ## Deployment Object
 
 Release automation writes the generated record to

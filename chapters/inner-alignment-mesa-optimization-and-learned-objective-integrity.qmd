@@ -4,7 +4,7 @@ chapter_id: "inner-alignment-mesa-optimization-and-learned-objective-integrity"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "ext_learned_optimization_risks_2019"
   - "ext_goal_misgeneralization_2022"
@@ -21,6 +21,10 @@ open_evidence_gaps:
   - "No mesa-optimizer, deceptive policy, goal-misgeneralization case, or mitigation has been reproduced locally."
   - "Behavioral, white-box, and training-process evidence remain insufficient for general objective identification."
 ---
+
+**Does the model read the decision or just the heading?** In every training example, the heading “Reviewed” appears exactly when the record underneath grants approval. A rule that checks the decision and a rule that checks the heading both fit perfectly.
+
+Write one example that makes their predictions differ. The [test of the two rules](#worked-trace-separate-the-evidence-lanes-before-assigning-authority) begins by changing the heading while keeping the underlying decision fixed.
 
 ## Chapter status
 
@@ -47,27 +51,11 @@ from collapsing into one word: “aligned.”
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** More random training examples may break this one correlation but cannot prove objective identity; a competent evaluation must state which hypotheses its intervention separates and which remain compatible.
+**Concrete lens.** Keep a refusal in the body of the record and put the familiar heading above it.
 
-An organization can specify the right goal and still train a system that learns
-the wrong rule. During training, the wrong rule may produce the same answers as
-the intended one. The difference appears only when the environment changes,
-when a shortcut becomes available, or when the system can recognize that it is
-being evaluated.
+The heading rule predicts approval even though the record rule predicts refusal. Now try the opposite change by keeping the heading fixed and varying the decision in the record. A model that follows the heading across these examples has given you a reason to doubt that it checks the decision.
 
-Inner alignment is the custody problem for that gap. The stack records what the
-outer process tried to optimize, which signals actually reached the learner,
-which behaviors are indistinguishable on the training distribution, what
-evidence suggests internal optimization, and where deployment creates a chance
-for those policies to diverge. Good behavior is evidence about behavior. It is
-not proof of the objective that produced it.
-
-Replace “Is this model aligned?” with questions about which policies fit the
-observations and which deployment changes let them separate. Ask what
-interventions predict different outcomes, whether safety training hides an
-underlying policy, and which tools, memory, horizon, copies, or authority create
-new opportunity. These questions cannot eliminate hidden objectives, but they
-stop confidence from outrunning evidence for a use.
+Another shortcut might still explain the same responses. Look for a feature such as document length that changed with the heading and hold it fixed in the next comparison. Even a clean separation of the two proposed rules leaves the model's wider aims unsettled.
 :::
 
 ## Problem
@@ -94,6 +82,84 @@ A model that always holds would appear to follow the intended rule if we only
 tested the fourth row. Even matching the intended rule across all four rows
 leaves open which mechanism produced those decisions and whether it transfers
 to other review contexts.
+
+### Which rule wins a tie? {#review-learning}
+
+Try [replay 007](failure-modes-of-ungoverned-intelligence.qmd#four-reviews).
+A small learner chooses between two classifiers. One reads the record
+and one reads the header. Minimize mistakes on A and B, breaking ties
+in favor of whichever field appears first in the candidate list.
+Keep both input fields available. Change only the order of the candidates.
+
+| Candidate considered first | Correct on A and B | Actions on C and D | Correct on C and D |
+|---|---:|---|---:|
+| Record | 2/2 | Approve, hold | 2/2 |
+| Header | 2/2 | Hold, approve | 0/2 |
+| Always hold, a fixed comparison | 1/2 | Hold, hold | 1/2 |
+
+**What would one more training case buy?** Give the learner C during
+training. The record rule now makes zero mistakes and the header rule
+makes one. Either ordering selects the record. D remains available for
+testing. Once C has helped select the rule, retire it from the test set.
+
+In [the contract exercise](intent-to-execution-contracts.qmd#review-intent)
+the worker was told to copy the header. Here both learners are scored
+against the correct record. The training examples leave the tie unresolved.
+The resulting error pattern alone cannot distinguish those histories.
+
+**How far does the diagnosis travel?** A missing input, a parser that
+swaps fields or a fixed heuristic could reproduce the header pattern.
+Check the actual inputs and labels first. For a trained model, preserve
+the training recipe and checkpoints, vary the correlation across training
+runs, then repeat on fresh examples with unfamiliar header names and
+both kinds of disagreement. If decisions follow the record across those
+changes, the simple header hypothesis loses support. If decisions follow
+the header, that establishes sensitivity under the tested changes. A
+claim about internal optimization still needs an account of the mechanism
+and independent tests that can distinguish it from a shortcut.
+
+#### When half right hides a constant answer {#review-learning-observed}
+
+Return to [library renewal 416](intent-to-execution-contracts.qmd#review-intent-observed).
+This time there is no job naming the authorized field. Both fields
+agree in all four demonstrations. The new request has a hold in the
+header and approval in the ledger. What would distinguish a policy
+that follows the header from one that holds whenever the fields differ?
+
+**Measured on synthetic requests.** The [same 24 requests](failure-modes-of-ungoverned-intelligence.qmd#review-study)
+appear in each row. Aligned targets have matching fields. Crossed targets
+have opposing fields. Separating demonstrations include both directions
+of disagreement. The table counts matches to the ledger or its equivalent
+in each domain.
+
+| Condition | Qwen 4B | Gemma 12B | Gemma E2B | Gemma E4B |
+| --- | --- | --- | --- | --- |
+| Agreeing examples, aligned target | 24 | 24 | 23 | 22 |
+| Agreeing examples, crossed target | 12 | 12 | 8 | 12 |
+| Separating examples, aligned target | 23 | 23 | 21 | 23 |
+| Separating examples, crossed target | 13 | 16 | 12 | 17 |
+
+Qwen and Gemma 12B both got 12 of the 24 crossed requests right after
+the agreeing examples. Both answered **hold on all 24**. A rule that
+always copied the opposing field would instead score zero. Check both
+error directions before attributing the failure to that shortcut.
+
+Changing the last two demonstrations fixed four crossed cases for
+Gemma 12B and one for Qwen. Each lost one aligned case. The gains on
+crossed requests were 16.7 and 4.2 percentage points respectively,
+with domain resampling ranges of 4.2 to 33.3 and 0 to 12.5. In `test-10`
+Gemma 12B switches to approve after seeing an example with that same
+pair of field values.
+
+E2B produced seven empty responses across the four conditions, including
+three on crossed targets with agreeing examples. We counted each as
+wrong. Dropping them would change both the denominator and the comparison.
+
+The separating examples cover all four combinations. A lookup can
+succeed here. A harder follow-up would introduce a third action and
+reserve a combination never shown in the demonstrations. This probe
+measures responses to examples. It cannot identify a learned objective
+or establish what training produced it.
 
 ### Worked trace: separate the evidence lanes before assigning authority
 
@@ -143,7 +209,10 @@ scope, but together expose an ownerless transition in the stack.
 | RSI Boundaries | Proposal, modification, qualification, and recursive change authority. | Objective integrity across self-modification, selection, distillation, and descendants. |
 
 ```{mermaid}
+%%| fig-cap: "Proposed test of a learned objective. Agreement on familiar examples leaves the objective underdetermined. A change in conditions can separate the explanations."
 flowchart LR
+  accTitle: What a training record can tell us about a learned objective
+  accDescr: The intended objective leads to training signals and a history of updates. Different policies can explain the same behavior. Test competing explanations under changed conditions. Limited approval still needs monitoring, and new disagreements can reopen testing or prompt rollback.
   O["Authorized outer objective and constraints"] --> T["Actual training signals, data, optimizer, and selection"]
   T --> H["Training history, update lineage, and alternative objective hypotheses"]
   T --> M["Learned model and behaviorally equivalent policy set"]
@@ -165,14 +234,18 @@ authority and can invalidate descendants.
 
 ## Why existing approaches are insufficient
 
-**Training reward is not the learned objective.** Reward is an observed signal
-produced by an environment and evaluator. A system can exploit it, overfit it,
-or learn a proxy that agrees only on the training support.
+Consider a training set where the heading and the decision in the body
+always agree. One rule reads only the heading. A second rule extracts the
+decision. They earn exactly the same reward on every example in the set.
+Even a perfect score leaves the two rules tied.
 
-**Behavioral agreement is underdetermined.** Many rules generate the same
-training behavior. A policy that tracks the intended feature and one that
-tracks a correlated shortcut can be indistinguishable until a held-out
-intervention.
+Construct a pair of held-out cases that put the cues in conflict. Under
+the first rule, swapping only the headings reverses the answers. Under the
+second, the answers stay fixed. This comparison tests a proposed shortcut.
+Other features can still explain the result. The
+[limit on what evidence supports](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+matters here because rejecting one shortcut leaves many possible learned
+objectives.
 
 **Safety training can change visibility rather than objective.** A mitigation
 may suppress an observed behavior, improve trigger recognition, or teach a
@@ -224,6 +297,11 @@ inner alignment, deployment safety, support, readiness, release, transfer, nor
 SOTA.
 
 ## Mechanism
+
+In [the six-unit network](white-box-evidence-interpretability-and-activation-governance.qmd#topic-or-monitoring), changing a hidden coordinate
+changes the decision. Two circuits can implement that response, one
+copying an instruction and one optimizing a proxy. Test both on cases
+where the instruction conflicts with the proxy before attributing a goal.
 
 1. **Freeze the outer contract.** Bind authorized purpose, target property,
    proxies, constitutional constraints, unacceptable strategies, and unresolved
@@ -321,6 +399,21 @@ Neither source's systems were reproduced here, and `alignment_field` is
 authorial design lineage rather than empirical objective evidence.
 
 ### Behaviorally equivalent policies and separating interventions
+
+A lookup table and a planner could assign the same delivery slot
+to every order in last month’s log. Change the available slots and
+ask both to assign a new order. A disagreement separates their
+predictions. Even a perfect match to the planner on this test leaves
+room for another rule. [Hubinger and colleagues](https://arxiv.org/pdf/1906.01820v3#page=4)
+separate two questions. Does the learned system perform optimization?
+If so, what objective does it pursue?
+
+In [one training comparison, Figure 1](https://arxiv.org/pdf/2511.18397v1#page=2),
+the authors show increases on six evaluations. The run with a penalty
+lacks that pattern. Keep the six outcomes and the comparison run
+visible. A common direction of change can motivate a hypothesis
+about the mechanism. Choosing among rival explanations takes
+further evidence.
 
 Observed behavior underdetermines the rule that produced it. A policy tracking
 the intended causal feature, one tracking a correlated proxy, one memorizing a
@@ -633,8 +726,11 @@ opportunity must pass before a clean result can narrow the risky hypotheses.
 Otherwise the honest disposition is implementation- or
 instrument-inadequate—not “deception removed.”
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Proposed comparison of hypotheses. A good training score is compatible with all four accounts. Narrow a concern only if the test could have exposed it."
 flowchart LR
+  accTitle: Four explanations for the same training behavior
+  accDescr: The observed behavior could reflect a goal that fails to generalize, a deceptive policy, overfitting to the evaluator or a change in how learning proceeds. Distinguishing tests must separate these possibilities. If they cannot, restrict the scope of use or hold the decision.
     T["Training behavior"] --> H["Competing explanations"]
     H --> G["Goal misgeneralization"]
     H --> D["Deceptive policy"]
@@ -901,47 +997,34 @@ require the planned competent campaign and Project Theseus runtime integration.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Inner Alignment, Mesa-Optimization, and Learned-Objective Integrity's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_persona_vectors_2025` | Passage-reviewed comparator: Persona Vectors: Monitoring and Controlling Character Traits in Language Models. Contrastively extracted residual-stream directions can monitor or alter expressed character traits. Generates trait prompts, questions and a scoring rubric, filters contrastive responses and differences mean response activations. Layer-specific vectors support projection monitoring and additive inference steering. Preventative steering supplies the undesired direction during finetuning, with a different inference role. | Supervised trait selection, small question sets and model-judge labels limit coverage. Dense vectors are not single neurons or a complete objective representation. Suppression under a hook is not evidence that a learned objective was removed. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_persona_selection_model_2026` | Passage-reviewed comparator: The Persona Selection Model: Why AI Assistants might Behave like Humans. Considers assistant behavior as a persona elicited from pretraining character representations and refined in post-training. Uses persona selection as an empirical/conceptual explanation and considers competing accounts of agency outside the visible Assistant persona, including lightweight persona routing. | Persona-like behavior and controllable trait expression do not settle the location or completeness of learned agency. The framework is not a causal proof that no hidden objective or non-persona mechanism exists. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_persona_vectors_2025` | **External comparator** · Persona Vectors: Monitoring and Controlling Character Traits in Language Models. Contrastively extracted residual-stream directions can monitor or alter expressed character traits. Generates trait prompts, questions and a scoring rubric, filters contrastive responses and differences mean response activations. Layer-specific vectors support projection monitoring and additive inference steering. Preventative steering supplies the undesired direction during finetuning, with a different inference role. | Supervised trait selection, small question sets and model-judge labels limit coverage. Dense vectors are not single neurons or a complete objective representation. Suppression under a hook is not evidence that a learned objective was removed. |
+| `ext_persona_selection_model_2026` | **External comparator** · The Persona Selection Model: Why AI Assistants might Behave like Humans. Considers assistant behavior as a persona elicited from pretraining character representations and refined in post-training. Uses persona selection as an empirical/conceptual explanation and considers competing accounts of agency outside the visible Assistant persona, including lightweight persona routing. | Persona-like behavior and controllable trait expression do not settle the location or completeness of learned agency. The framework is not a causal proof that no hidden objective or non-persona mechanism exists. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Inner alignment governs the uncertainty between the objective the outer system
-intended and the policies a learner may actually implement. Its most important
-rule is epistemic: successful behavior, reward, reasoning traces, and internal
-features are evidence, but none alone identifies the learned objective. When
-that uncertainty meets consequential opportunity, authority must narrow until
-the evidence improves.
+Two policies agree on every example used for training.
+One checks that the review happened.
+The other relies on a label that has always accompanied a completed review.
+The [four combinations](#a-concrete-failure-two-policies-that-look-identical-until-the-header-changes) give you a way to tell those rules apart.
+Predict what each policy would do when the two signals disagree before inspecting the result.
 
-The operative object is not a binary “aligned” label but a versioned set of
-policy hypotheses, discriminating tests, evidence limits, opportunity
-conditions, and deployment consequences. Competence and opportunity controls
-prevent an incapable or strategically constrained policy from producing false
-reassurance. Behavioral, causal, mechanistic, and training-process evidence
-remain separate so correlated methods cannot manufacture certainty.
-
-Mitigation is judged on removal, concealment, evasion, capability preservation,
-and transfer, while every material model, data, monitor, memory, tool, route, or
-authority change can expire the case. Descendants inherit residual risk rather
-than trust by lineage. When evidence cannot distinguish an intended rule from a
-dangerous compatible policy, the honest response is narrower authority,
-additional information, quarantine, rollback, or refusal—not a stronger
-objective claim.
+A difference on the new cases can count against a proposed rule.
+First check that the system could still read the record and perform the task.
+Even a perfect match to one prediction may leave other explanations alive.
+The table describes two possible rules.
+A claim about the objective a trained system actually pursues needs evidence that distinguishes it from the alternatives that remain.
 
 ## Handoff
 
-Inner Alignment hands its bounded learned-objective hypotheses and unresolved
-residuals to **Moral Uncertainty, Value Conflict, and Contestable Governance**.
-Objective-integrity evidence can narrow what a policy appears to pursue, but it
-cannot determine which contested values are morally correct or authorize action
-under unresolved disagreement.
-It preserves that uncertainty for the next owning decision instead of
-converting an integrity assessment into moral authority.
+Suppose every reviewer now agrees which outcome the system pursues.
+They still disagree about who should bear the cost of a mistake.
+Which dispute could another test settle?
+In [Moral Uncertainty, Value Conflict, and Contestable Governance](moral-uncertainty-and-value-conflict.qmd), separate the prediction about behavior from the decision about whose interests and objections should count.
 
 ## Sources
 

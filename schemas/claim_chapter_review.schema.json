@@ -22,6 +22,102 @@
     },
     "chapter_defaults": {"type": "object"},
     "atom_reviews": {"type": "object", "additionalProperties": {"type": "object"}},
+    "scope_challenges": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "atom_id",
+          "proposition_sha256",
+          "transition_path",
+          "transition_id",
+          "transition_sha256",
+          "owner",
+          "recorded_on",
+          "accepted_scope",
+          "objection",
+          "origin",
+          "reviewer_scope",
+          "missing_evidence",
+          "decision",
+          "revisit",
+          "support_state_effect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 6
+          },
+          "atom_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+$"
+          },
+          "proposition_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "transition_path": {
+            "type": "string",
+            "pattern": "^evidence_transitions/[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+[.]json$"
+          },
+          "transition_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          },
+          "transition_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "recorded_on": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "accepted_scope": {
+            "type": "string",
+            "minLength": 20
+          },
+          "objection": {
+            "type": "string",
+            "minLength": 20
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 20
+          },
+          "reviewer_scope": {
+            "type": "string",
+            "minLength": 20
+          },
+          "missing_evidence": {
+            "type": "string",
+            "minLength": 20
+          },
+          "decision": {
+            "type": "string",
+            "minLength": 20
+          },
+          "revisit": {
+            "type": "string",
+            "minLength": 20
+          },
+          "support_state_effect": {
+            "const": "none"
+          }
+        }
+      }
+    },
     "prose_candidate_dispositions": {
       "type": "object",
       "additionalProperties": {

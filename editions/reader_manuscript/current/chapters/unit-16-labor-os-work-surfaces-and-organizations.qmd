@@ -5,18 +5,17 @@ unit_id: "unit-16"
 
 ## Every Worker Reports Success
 
-Consider a hypothetical repository security update, not an observed release.
-The request sounds small: update one dependency, repair the affected code, run
-the tests, and publish the change.
-An organization assigns the work across a human maintainer, a planning agent,
-a coding agent, a review model, a continuous-integration service, and a release
-operator.
+Everyone marked the security update complete. The package still
+contains the vulnerable dependency. In this hypothetical release,
+you have time to inspect one thing before the next build.
 
-The planner decomposes the request. The coding agent edits the manifest and
-source. The review model approves the diff. Continuous integration reports
-green. The release operator sees every assigned task marked complete.
+The planner assigned the jobs. A coding agent edited the manifest
+and the affected code. A second model reviewed the diff. Continuous
+integration reported green. Would you reopen the diff, rerun those
+tests or inspect the package the release operator is about to ship?
 
-The production package is still vulnerable.
+<details>
+<summary>Follow the dependency into the package</summary>
 
 The coding agent updated a workspace dependency, but the release job builds
 from a separately pinned lockfile. The review model inspected the source diff,
@@ -25,21 +24,22 @@ before the update. The release operator had authority to publish but no
 obligation to compare the resulting artifact with the requested version. Each
 worker returned a locally accurate result. No one owned the joined outcome.
 
-Calling this an “agent failure” is too vague. The human, agents, and services
-were all workers in one socio-technical process. The process lacked a durable
-identity for the job, typed handoffs, explicit acceptance criteria, a custody
-chain for unresolved obligations, and an accountable owner for the final
-effect.
+Give one person responsibility for comparing the version inside
+the package with the version the update promised. They can do that
+with the existing build tools. Would another agent reviewing the
+same diff have caught the discrepancy?
 
-A Labor OS is the coordination layer that makes such work explicit. It does
-not mean an operating system that replaces employees. It means a system of
-typed jobs, identities, contracts, acknowledgments, authority, evidence,
-handoffs, escalation, remedy, and closure across human and machine workers.
-Work Surfaces are the interfaces through which those workers perceive and act.
-Human-AI Organization design assigns decision rights and residual duties.
-Cognitive Sovereignty protects the person's ability to understand, refuse,
-exit, and recover. Deployment Transition Governance asks who gains, who bears
-the cost, and who can obtain remedy as the organization changes.
+</details>
+
+The book calls the coordination of people, tools and assignments a
+**Labor OS**. Here its first job is simple. Keep the request open
+until someone checks the package. Make that check visible to the
+release operator and give them power to stop the release. A dashboard
+that displays an unchecked result as “done” can defeat both changes.
+
+Who has to absorb the extra review? Who can object to a new duty?
+Where can they take a problem they cannot fix? These questions
+connect the design of a work surface to the organization behind it.
 
 These concerns belong together because automation does not merely complete
 tasks. It changes where work is represented, who can see it, which layer owns
@@ -127,16 +127,15 @@ passed. A consumer can acknowledge receipt and usability. An observer can
 report the actual state after execution. An accountable owner can close the
 job after residuals are resolved or explicitly transferred.
 
-The security patch therefore moves through a lifecycle such as proposed,
-contracted, admitted, scheduled, executing, produced, delivered, verified,
-observed, accepted, and closed. It may also wait, dispute, retry, expire,
-cancel, fail, degrade, compensate, escalate, or retire.
+Try three entries for the patch. “Build finished” lets someone
+inspect the package. “Version confirmed” lets the release operator
+consider it for publication. “Package served” requires a check of
+what users received. If the second check fails, send the build back
+to its owner. If the last check is missing, keep delivery open.
 
-These are not universal labels. A particular job family should define the
-smallest lifecycle that protects its outcome. What matters is that transitions
-have preconditions and custody consequences. A report of execution cannot
-jump directly to closure when delivery, verification, or actual-state
-observation is required.
+Use the fewest stages that preserve these decisions. Combine two
+only if doing so leaves the next person with the same evidence,
+authority and responsibility for unfinished work.
 
 Acknowledgment binds an identity, version, role, time, and meaning. “Received”
 does not mean “accepted.” “Verified” does not mean “released.” Silence does not
@@ -517,7 +516,35 @@ requires correspondingly stronger limits.
 
 ### Who can diagnose the next failure?
 
-One team receives a fix for an unfamiliar library error. Another predicts what the code will do before seeing a fix. Include a documentation-only group and time the assisted task. Then give everyone a fresh error to diagnose alone. In the published randomized study, AI access lowered the follow-up quiz score by 4.15 points out of 27 on average. The comparison of prompting styles here would need its own randomized trial. Staff the on-call shift using the second task as well as the first. [How AI Impacts Skill Formation](https://arxiv.org/html/2601.20245v2)
+Imagine two maintainers who both finish the assisted repair. Tomorrow
+one is on call alone. Give each a new failure with the same symptom
+and a different cause. The manifest names the new library, the build
+record confirms it and the running worker still reports the old one.
+One maintainer repeats yesterday’s edit. The other asks which worker
+handled the request. Whose diagnosis would you trust first?
+
+<details>
+<summary>Test the diagnosis</summary>
+
+Ask for the running version on the worker that served the failing
+request. An old worker would explain how the edit and build both
+succeeded while the symptom persisted. If it reports the new version,
+reopen the diagnosis. Do not give credit for naming a stale worker
+without specifying what would rule it out.
+
+</details>
+
+In [How AI Impacts Skill Formation](https://arxiv.org/html/2601.20245v2),
+52 Python users completed the main randomized study, 26 per condition.
+After working with the Trio library, the group with AI access averaged
+4.15 fewer points on the 27-point quiz. Figure 6 reports no statistically
+significant time advantage. The quiz tested learning soon after the task.
+It did not test this shift or establish the effect of a prompting style.
+
+To test how the help is given, randomly assign a direct fix, a requirement
+to predict before seeing the fix, or documentation alone. Keep time,
+access and tasks comparable. Score the next unaided diagnosis and its
+reason before staffing a shift on the basis of the original completion.
 
 ## One Repository Change, One Accountable Route
 
@@ -629,7 +656,7 @@ unremedied harms.
 **Nominal reversibility.** The organization retains a rollback button after
 the people and infrastructure needed for the old workflow are gone.
 
-## The Strongest Simpler Baseline
+## Would an issue tracker do the job? {#the-strongest-simpler-baseline}
 
 The strongest baseline uses ordinary issue tracking, explicit owners, clear
 acceptance criteria, role-based access control, branch protections, code
@@ -653,7 +680,7 @@ The system should consolidate types, roles, and acknowledgments when they do
 not change a decision. Organizational clarity is the aim; bureaucracy is a
 failure mode.
 
-## What the Current Work Establishes
+## Which handoffs have been checked? {#what-the-current-work-establishes}
 
 The five technical owners have uneven, bounded evidence. Their combination in
 this chapter does not promote any core claim.
@@ -729,7 +756,7 @@ inspect how assistance changes their work, refuse or exit in practice, and
 reach remedy when outcomes diverge. The system would be judged by useful,
 accountable outcomes rather than activity volume.
 
-## The Strongest Objection
+## When does coordination turn into surveillance? {#the-strongest-objection}
 
 A Labor OS could bureaucratize ordinary work, intensify surveillance, and make
 responsibility harder to see. Rich job records can become managerial telemetry.
@@ -751,7 +778,7 @@ it should not turn all human judgment into machine-readable compliance.
 If ordinary coordination practice achieves equal continuity, accountability,
 agency, and recovery with less burden, the architecture should shrink.
 
-## Evidence That Would Change the Conclusion
+## When should we stop typing jobs? {#evidence-that-would-change-the-conclusion}
 
 Natural studies showing that typed jobs add delay and monitoring without
 reducing missed handoffs, unauthorized effects, completion laundering, or
@@ -773,25 +800,18 @@ liability, tacit knowledge, or physical constraints do not yield to interface
 integration. Those outcomes should narrow the projected path rather than be
 explained away as temporary resistance.
 
-## What This Establishes
+## Hand off the diagnosis as well as the fix {#what-this-establishes}
 
-Work across humans and machines needs a stable outcome identity, typed local
-contracts, scoped authority, distinct acknowledgments, evidence-bearing
-handoffs, residual custody, accountable ownership, and reachable remedy.
+The receiving maintainer should be able to name the worker, test the
+running version and explain what would overturn the diagnosis. Keep
+someone who can do that available while a new operator learns. Charge
+that person’s time to the change.
 
-Agent work surfaces have expanded from conversations and suggestions toward
-project, workflow, and role-level action. That trajectory increases both
-usefulness and the need for organizational boundaries. A harness can
-coordinate tools; it cannot create legitimacy. Delegation can move work; it
-cannot erase residual duty. Assistance can expand agency; it can also create
-dependence and coercion. Deployment gains do not settle distribution.
-
-The current repository establishes finite record and lifecycle properties for
-parts of this design. It does not establish beneficial organizational,
-economic, legal, clinical, or deployment outcomes.
-
-Typed work eventually reaches a runtime and changes the world. Unit 17 follows
-that boundary through artifact graphs, effect leases, actual-state receipts,
-incident command, graceful degradation, and recovery.
+A harness can
+coordinate tools; it cannot create legitimacy. The finite records can
+track responsibility for a handoff. Whether people retain the skill to
+intervene calls for a separate observation. In [Unit 17](unit-17-artifact-graphs-runtime-effects-and-operations.qmd)
+the receiving service stops replying. What can the operator establish
+before retrying?
 
 {{< include ../generated/unit-16-status.qmd >}}

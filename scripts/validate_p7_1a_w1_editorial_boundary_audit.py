@@ -5,10 +5,11 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 from collections import defaultdict
 from pathlib import Path
 from typing import Callable
+
+from repository_custody import historical_files
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "evidence_quality/p7_1a_w1_editorial_boundary_audit.json"
@@ -126,12 +127,11 @@ def main() -> None:
     historical = load(HISTORICAL_STATUS)
     chapter_ids = [row["chapter_id"] for row in historical["chapter_claim_program"]]
     baseline_commit = audit["baseline_commit"]
+    baseline_files = historical_files(
+        baseline_commit, [f"chapters/{key}.qmd" for key in chapter_ids], root=ROOT,
+    )
     baseline_metric = repeated_metric(
-        chapter_ids,
-        lambda chapter_id: subprocess.check_output(
-            ["git", "show", f"{baseline_commit}:chapters/{chapter_id}.qmd"],
-            cwd=ROOT, text=True,
-        ),
+        chapter_ids, lambda key: baseline_files[f"chapters/{key}.qmd"].decode("utf-8"),
     )
     chapter_texts = {
         chapter_id: (ROOT / "chapters" / f"{chapter_id}.qmd").read_text(encoding="utf-8")
@@ -159,12 +159,12 @@ def main() -> None:
         ("invent support effect", lambda value: value["audit"].__setitem__("support_state_effect", "promotion")),
         ("erase packet field", lambda value: value["chapter_texts"].__setitem__(chapter_ids[0], value["chapter_texts"][chapter_ids[0]].replace("| Maximum inference |", "| Missing maximum |", 1))),
     ]
-    baseline_errors = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline_errors:
-            failures.append(f"negative mutation accepted: {label}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P7.1a W1 editorial-boundary audit failed:\n - " + "\n - ".join(failures))
     print(

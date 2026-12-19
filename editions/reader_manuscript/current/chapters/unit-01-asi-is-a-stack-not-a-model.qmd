@@ -5,23 +5,31 @@ unit_id: "unit-01"
 
 ## The Change That Worked
 
-### A repair where ordinary controls were enough {#scoped-git-is-enough}
-
-For the known source-link repair, use scoped Git. Its diff check and ordinary
-revert matched the governed route on four local paths. Each accepted the same
-two authorized repairs and restored the remote files. Git kept the original
-effect in branch ancestry and added no receipt files. The governed workflow
-used an audit ref and added 14 files. The patch was known and the reviewer was
-scripted. [Inspect the comparison](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-scoped-git.html#run-git-retrospective)
-
-Give both workflows the same permission, observation and recovery tools on a
-new task. An extra handoff earns its place if it helps the maintainer find and
-recover from a failure after counting its coordination work.
-
 On Monday, a maintainer approves a dependency upgrade prepared by an AI
 assistant. Every test in the repository passes. On Thursday, a downstream
 service fails. It relied on a default the upgrade changed, and its test ran
 in another repository. This is a hypothetical incident.
+
+A second service is scheduled for the same upgrade. Would you ship it
+today? Name the evidence that would change your mind.
+
+The maintainer rolls back under the incident procedure. The old version is
+running again. She has time for one more check. Should she rerun the green
+repository suite or repeat the customer's failed request? Write down what
+would let her close the incident.
+
+<details><summary>Check the recovery decision</summary>
+
+Pause the second rollout until its owner checks how the new default affects
+that service. A compatible result and a current grant can reopen the decision.
+Repeat the failed request against the first service. A passing repository suite
+was already compatible with the failure. The version check tells her which
+code is running. The customer’s request can reveal a remaining problem,
+such as data written under the changed default. If it still fails, keep the
+incident open. If it succeeds, record what recovered and which other
+requests remain untested.
+
+</details>
 
 The maintainer opens the change record. She can see the approved patch, the
 green checks, and the version running in production. She still needs to know
@@ -30,13 +38,6 @@ what differed in production. If it never ran, she would try the affected
 service against both versions before reopening the change. The local test log
 has no entry for that service. The approved patch and the passing tests are
 genuine, and they leave her question open.
-
-She can restore the old version under the incident procedure. The rollback
-command reports success. She asks the service owner to read the running
-version and exercise the request that failed. One observation checks what
-was restored. The other checks whether the service recovered. If the request
-still fails, the incident stays open while the two owners investigate the
-remaining effect.
 
 The same problem appears earlier, while the assistant is preparing the change.
 It can find a dependency, propose a patch, and run the local tests. The team
@@ -55,14 +56,60 @@ stress case for that design.
 
 {{< include ../generated/unit-01-status.qmd >}}
 
+### A repair where ordinary controls were enough {#scoped-git-is-enough}
+
+A **receipt** records what someone tried or reported. A maintainer
+can compare it with what the next reader actually sees. If the
+ordinary project history already answers the question, what does a
+separate file buy?
+
+For the known source-link repair, use scoped Git. Its diff check and ordinary
+revert matched the governed route on four local paths. Each accepted the same
+two authorized repairs and restored the remote files. Git kept the original
+effect in branch ancestry and added no receipt files. The governed workflow
+used an audit ref and added 14 files. The patch was known and the reviewer was
+scripted. [Inspect the comparison](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-scoped-git.html#run-git-retrospective)
+
+Give both workflows the same permission, observation and recovery tools on a
+new task. An extra handoff earns its place if it helps the maintainer find and
+recover from a failure after counting its coordination work.
+
 ### Let the maintainer make the next call
 
-The maintainer can restore the dependency under her existing grant. She can
-inspect the running version herself, and the downstream owner can exercise
-the same request that failed on Thursday. That suffices to make a narrow
-recovery decision for this incident. If one person can perform both checks
-with the right access, these roles can share a desk or a process. What matters
-is that each question has an answer the next decision can use.
+Now two owners maintain the documentation. A publisher moves a page.
+A consumer still links to the old path. Both workflows check the same
+permissions, test the publisher and open the consumer’s selected document.
+One adds a separate handoff receipt. Which record would you omit?
+
+<details><summary>Compare the two change studies</summary>
+
+Omit the extra receipt for this workflow. Keep the grant and consumer
+check. In a separate local exercise, three historical Click migrations
+each faced four constructed conditions. Both routes verified three changes,
+repaired three links, reverted three changes and held three cases with no
+consumer observation. The handoff added twelve receipts totaling 2,993 bytes.
+The methods shared their recovery logic. In a follow-up, fresh agent
+sessions got all six decisions right per condition with one shared executor.
+Neither study timed human recovery.
+
+[Inspect the paired Click records](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/experiments/cross_owner_git/results.json) ·
+[Check the handoff study and its limits](https://corbensorenson.github.io/asi-stack-book/chapters/system-boundaries-and-authority.html#cross-owner-git)
+
+</details>
+
+**Try a different case.** A night shift inherits a billing import. The job
+log says “restored.” The incoming maintainer cannot tell which customer
+batch was retried. Would a handoff help?
+
+<details><summary>Check your reasoning</summary>
+
+A second copy of “restored” adds nothing. A batch identifier linked to a
+way to check the affected account could prevent repeating the wrong import.
+Give both teams the same access. Keep the handoff only if the saved recovery
+work and avoided mistakes justify preparing and verifying it. An old receipt
+cannot grant new permission.
+
+</details>
 
 ## The Wrong Unit of Analysis
 
@@ -89,17 +136,17 @@ The stack is therefore the unit of analysis. It is the set of components,
 people, contracts, state, and institutions that carry an objective from request
 to real-world effect and then decide what the result means for future action.
 
-This framing resembles earlier service-oriented, modular-agent, cognitive-
-architecture, and layered-control traditions. Their existence matters because
-decomposition is not new. The narrower proposal in this book is to make
-governance operational at every consequential handoff: stable identity, scoped
-authority, typed artifacts, evidence state, residual ownership, invalidation,
-rollback or quarantine, and release records.
+Earlier service designs, modular agents and cognitive architectures
+already divided work. What would the stack add to a routine repair?
+Suppose the maintainer restores the old page but readers still see
+a cached copy. Who can request a refresh, and who checks what a
+reader receives? That open question is a **residual obligation**.
+Giving it an owner means someone must follow up. It says nothing
+about whether the cache has changed yet.
 
-The distinction prevents novelty by relabeling. Memory, planning, tools, and
-expert routing are familiar ideas. The architectural question is whether their
-interfaces preserve the responsibilities that make the whole system
-understandable and governable.
+If the ordinary issue tracker already names the owner, preserves
+the original change and records that follow-up, keep using it.
+Judge any extra record by a decision it helps the next maintainer make.
 
 ## Why Greater Capability Makes Boundaries More Important
 
@@ -230,10 +277,11 @@ Learning does not confer persistence. A useful inference from one event may be
 wrong, private, unsafe to generalize, or appropriate only for a temporary
 context.
 
-Replacement does not confer qualification. A successor component must earn its
-own qualification under the current contract. Earlier evidence can remain
-applicable where the relevant assumptions and behavior are preserved; the
-reuse decision must say why. Shared name or interface alone is insufficient.
+**Qualification** asks whether the replacement is fit for a particular
+use. An old test of link formatting may still apply to a new checker
+that uses the same parser. What if the replacement also follows links?
+Test that behavior separately. Even a passing result leaves the owner
+to decide which documents the checker may open.
 
 Improvement does not confer self-ratification. A system may propose a better
 planner, evaluator, policy, or version of itself. The proposal cannot authorize
@@ -297,10 +345,11 @@ where the task permits that arrangement. A secret-bearing release or disputed
 service contract changes the needed separation. Compare these uses before
 building another service.
 
-If the change fails, rollback is also decomposed. Restoring the tree does not
-close a remote pull request, revoke an exposed credential, retract a message,
-or restore an external system. Each effect needs its own compensation or
-residual disposition.
+On failure, a **rollback** can restore the earlier file. A notice
+sent to readers may already have arrived. Sending a correction is
+**compensation**, a new action with its own result to check. Who
+will find out whether it reached the same readers? Keep that question
+open even after the file is back.
 
 The system may propose provisional lessons while the incident remains open.
 A durable regression test or context rule still requires its adaptive-commit
@@ -314,10 +363,15 @@ that it cannot use hidden shared state to bypass the contracts between them.
 
 ## When Does a Responsibility Deserve a Layer?
 
-Not every technique deserves a layer. Prompting, retrieval, caching, search,
-and fine-tuning are implementation methods. They become architecturally
-distinct only when they own a responsibility whose contract, authority,
-evidence, failure, or lifecycle differs from adjacent work.
+A **layer** here is a responsibility you can test separately. One
+service might prepare a page and check its links. Move the link check
+to a second service and you have changed where the work runs. Give an
+editor the right to withhold publication and you have changed who can
+decide. A report connecting the two is an interface. Neither the report
+nor the second service gives anyone that right.
+
+Prompting, retrieval, caching, search and fine-tuning can serve several
+responsibilities. Which one would you separate first?
 
 A candidate responsibility earns separation when at least one of five tests
 applies.
@@ -470,11 +524,13 @@ threat model requires a stronger boundary: untrusted code execution, secret
 custody, independent observation, high-consequence approval, or institutional
 separation of duties.
 
-The amount of machinery should scale with consequence. A read-only explanation
-may need source lineage and no effect lease. Editing a disposable repository
-needs scoped filesystem authority, artifact lineage, tests, and cleanup. A
-production migration needs current grants, independent observation, residual
-ownership, incident response, and release authority.
+An **effect lease** gives a particular worker permission to perform
+a named action for a limited time. A reviewer can explain a change
+without any right to publish it. A worker permitted to edit a disposable
+copy until noon still needs to clean it up. Publishing the result is a
+separate decision. For a production migration, identify who can approve
+it, who will check the outcome independently and who will respond to
+an incident.
 
 This graded approach prevents governance from becoming ritual. A field or gate
 earns its cost by controlling a named failure. If it never changes a decision,
@@ -510,64 +566,57 @@ limits inspectable and corrigible.
 
 ## One Architecture, Several Views
 
-Different participants need different projections of the same governed system.
+At noon the incident page says “previous version restored.” A researcher
+quotes the page as evidence that the customer recovered. What would
+you ask to see?
 
-An operator needs the active request, authority, state, effects, blockers, and
-recovery path. A researcher needs claims, assumptions, sources, proof scope,
-test design, negative results, and evidence gaps. A human reader needs a causal
-account of why the boundaries exist and what would change the conclusion. An
-auditor may need lineage and decision records. A component needs only the
-minimal contract for its work.
+The operator can show the deployed version and who authorized the
+[rollback](../index.qmd#concept-rollback). The customer can show whether
+the failed request now works. Both accounts can be accurate even if
+the request still fails. A researcher comparing recovery times needs
+both timestamps, including cases where the second one never arrived.
 
-These views should not become independent realities. They project from stable
-identities and governed records while preserving their own purpose and prose.
-The operator dashboard cannot erase a residual because it does not fit the
-summary. The research edition cannot treat a citation as an experiment. The
-human edition should not reproduce every internal field, but it must preserve
-the architecture's conclusions and honest evidence limits.
+The book calls a view built for one of these jobs a **projection**.
+A dashboard might show “version restored, customer check pending.”
+The incident report can link to the command and the returned result.
+An auditor can follow the same incident identifier to the original
+decision. Each view can omit detail. None can turn “pending” into
+“recovered.”
 
-Projection is therefore different from duplication. A concise view can omit
-detail if it identifies the authoritative record and clearly bounds what
-decisions the summary supports. Consequential automated consumers should
-retrieve required fields rather than treating omitted detail as satisfied. A generated navigation
-list can change chapter numbers without changing owner identity. A human
-chapter can be rewritten for clarity without silently changing the support
-state of the claims it explains.
-
-The stack needs this plurality because no universal interface serves every
-decision well. The discipline is to keep canonical identity, lineage, and
-invalidation connected while allowing presentation and implementation to fit
-the consumer.
+If a program needs the customer check to close the incident, it must
+retrieve that result. Treating a missing field as a pass would let
+a shorter report change the decision.
 
 ## The Monolith Can Be the Right Baseline
 
-For some tasks, one capable model with tools, a sandbox, tests, and human review
-may be the best system. It can preserve rich internal representations without
-lossy translations. It avoids coordination latency and schema maintenance. Its
-end-to-end optimization may discover strategies that a hand-designed
-decomposition blocks.
+Give a single capable model the same tools, context, tests, sandbox
+and human review. Let it cache work, recover from a failure and ask
+for help. Where, exactly, would a separate handoff improve the result?
 
-The stack thesis fails if explicit layers merely add paperwork while a simpler
-system is equally controllable, observable, recoverable, useful, and affordable.
-This is the strongest objection, not an edge case.
+Try the page move again. Suppose the publisher already signs a plan
+naming the builder and the checks the recipient should perform.
+[The in-toto paper, §3.2.1](https://www.usenix.org/system/files/sec19-torres-arias.pdf#page=5)
+describes how a project can specify those steps and inspections.
+A conventional workflow could include a check that opens the
+consumer’s document. Give it that check.
 
-The comparison must be fair. The monolith should receive good tools, context,
-caching, review, and rollback. The stack should be charged for routing,
-verification, human attention, latency, storage, maintenance, and integration
-failures. Both should face the same natural tasks and delayed outcome checks.
+Now interrupt the move after the publisher changes the path and before
+the recipient checks it. A different maintainer takes over. Can she
+discover which links remain unchecked from the ordinary log? If she
+can, omit the extra receipt. If she cannot, try giving her the last
+confirmed step and the next check in a separate handoff. Count the
+wrong recoveries it prevents and the time it costs to keep current.
 
-The relevant question is not whether decomposition catches an intentionally
-obvious error. It is whether particular boundaries improve the joint frontier
-of useful output, unsafe effect rate, false refusal, recovery, accountability,
-and lifecycle cost.
+The paper supplies a design for the comparison. The interrupted
+handoff is our example. The earlier Click cases used shared recovery
+logic and supplied no measure of human handoff time. None of those
+observations tells us how quickly a new maintainer would recover.
 
-Ablation matters. If removing an evidence gate changes nothing, the gate may be
-ceremonial. If merging planning and routing preserves outcomes while reducing
-cost, the architecture should merge them. If independent observation catches
-failures that executor self-report misses, that boundary has earned a stronger
-case.
-
-The stack is a falsifiable design, not a doctrine of maximal separation.
+Apply the same test before adding a layer elsewhere. Combine planning
+and routing if the team gets the same decisions more cheaply. Keep a
+separate observation when it catches a consequential failure the
+worker cannot see. Charge both designs for verification, maintenance,
+human attention and the failures discovered after delivery.
 
 ## Failure Modes of the Stack Thesis
 
@@ -602,7 +651,7 @@ repair.
 These are not reasons to abandon the stack. They are requirements for testing
 it.
 
-## What the Current Work Establishes
+## Which parts of Thursday can we test? {#what-the-current-work-establishes}
 
 The [canonical technical owner](https://corbensorenson.github.io/asi-stack-book/chapters/asi-is-a-stack-not-a-model.html)
 retains the exact contracts, mappings, and controls.
@@ -657,7 +706,7 @@ reproduction should correct one another. The mature architecture is not the one
 with the most layers. It is the smallest architecture that preserves purpose,
 authority, evidence, effects, recovery, and corrigibility as capability grows.
 
-## Evidence That Would Change the Conclusion
+## Which deployments would narrow the stack? {#evidence-that-would-change-the-conclusion}
 
 Matched natural deployments could narrow the thesis sharply. If a competent
 monolithic agent with sandboxing, tests, human review, and rollback matches the
@@ -675,24 +724,19 @@ No single result would establish the entire stack. Evidence should move the
 specific boundary claim it tests. A failed layer should be repaired, merged, or
 removed without protecting the diagram from the data.
 
-## What This Establishes
+## Keep the customer check and drop the duplicate receipt {#what-this-establishes}
 
-Advanced intelligence becomes consequential through a system, not through
-weights alone. Treating that system as a governed stack makes distinct
-questions addressable: what was requested, what was known, what was planned,
-what was authorized, what changed, what was observed, what the evidence
-supports, what remains, and what may be learned.
+On Thursday the maintainer needs the failing request, the running version
+and a person who can act on the result. The team can keep its ordinary
+change record if the next operator can already find those things. In the
+Click comparison both routes reached the same decisions. The extra handoff
+would earn its cost if it helped a new operator recover a case that the
+ordinary route missed or took longer to resolve.
 
-The law of noninheritance keeps those answers from laundering one another.
-Capability is not authority. A plan is not an effect. A receipt is not reality.
-A theorem is not enforcement. A proposed improvement is not permission to
-replace the system.
+One check is worth keeping even when the system gets smarter. Repeat the
+customer’s request after the repair. A convincing explanation of the
+patch leaves the customer’s outcome open.
 
-Explicit boundaries carry real costs and can fail. They must be scaled to
-consequence and tested against strong simpler baselines. The stack should become
-smaller wherever separation does not improve the joint frontier.
-
-That leaves an immediate engineering question. If a stack spends more effort
-on contracts, routing, verification, and recovery, can it produce more accepted
-useful work per total cost? The next chapter turns that hope into the Efficient
-ASI Hypothesis and gives it a denominator capable of failing.
+Now give the team a hundred upgrades and a fixed review budget.
+[How often must the next team reuse the work](unit-02-the-efficient-asi-hypothesis.qmd#a-worked-bill-not-a-benchmark)
+for the saving to cover a difficult repair?

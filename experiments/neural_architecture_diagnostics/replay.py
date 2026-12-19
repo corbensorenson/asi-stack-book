@@ -122,7 +122,9 @@ def run(spec):
             torch.manual_seed(seed)
             model = Reader(train["state_width"])
             optimizer = torch.optim.Adam(model.parameters(), lr=train["learning_rate"])
-            start, midpoint = time.perf_counter(), None
+            midpoint = None
+            evaluation_seconds = 0.0
+            start = time.perf_counter()
             for step, item in enumerate(order, 1):
                 journal, index, query, target = events[item]
                 optimizer.zero_grad(set_to_none=True)
@@ -130,11 +132,15 @@ def run(spec):
                 loss.backward()
                 optimizer.step()
                 if name == "journal-staged" and step == 600:
+                    evaluation_start = time.perf_counter()
                     midpoint = evaluate(model, panels, indexed, batch)
-            seconds = time.perf_counter() - start
+                    evaluation_seconds = time.perf_counter() - evaluation_start
+            # Earlier results included the staged-only evaluation in this interval.
+            seconds = time.perf_counter() - start - evaluation_seconds
             weights = sum(parameter.numel() for parameter in model.parameters())
             results.append(dict(arm=name, seed=seed, parameters=weights, fp32_tensor_bytes=weights * 4,
-                                active_training_seconds=round(seconds, 3), midpoint=midpoint,
+                                active_training_seconds=round(seconds, 3),
+                                midpoint_evaluation_seconds=round(evaluation_seconds, 6), midpoint=midpoint,
                                 final=evaluate(model, panels, indexed, batch)))
             print(seed, name, results[-1]["final"]["24/0"]["exact"], flush=True)
     return results

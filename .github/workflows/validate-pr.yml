@@ -19,7 +19,7 @@ jobs:
       - name: Run PR validation tier
         env:
           PYTHONPATH: ${{ github.workspace }}/ci/linux_mlx_preflight_stubs
-        run: python3 scripts/run_validation_registry.py --tier pr
+        run: python3 scripts/run_validation_registry.py --tier pr --ci-runtime
 
       - name: Preserve validation diagnostics
         if: always()

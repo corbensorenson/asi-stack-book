@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/capability-thresholds-and-deployment-commitments.qmd",
     "structured_atoms_reviewed": 79,
-    "prose_candidates_adjudicated": 55,
+    "prose_candidates_adjudicated": 56,
     "unowned_material_claims": 0,
-    "review_note": "Reviewed the complete chapter, all six exact source mappings, both commitment schemas, the inherited eight-case suite, the six-stage/43-route/48-mutation CapabilityThresholdRefinement package, all eight proof targets, all eight legacy CapabilityThresholds declarations, every manifest atom, every current prose candidate, test plan, source crosswalk, reconciliation rows, summary, and handoff. The sweep made the domain-, threat-, assessment-, policy-version-, safeguard-package-, release-path-, authority-, exception-, residual-, and time-specific Capability-to-Deployment Commitment the distinct owner; expanded it to eighteen mechanisms, twelve interfaces, eighteen invariants, and eighteen failure modes; preserved zero chapter-core effect; and froze the natural/adversarial assessment, safeguard exercise, exception, institutional, causal, reproduction, and transfer campaign."
+    "review_note": "Reviewed the complete chapter, all six exact source mappings, both commitment schemas, the inherited eight-case suite, the six-stage/43-route/48-mutation CapabilityThresholdRefinement package, all eight proof targets, all eight legacy CapabilityThresholds declarations, every manifest atom, every current prose candidate, test plan, source crosswalk, reconciliation rows, summary, and handoff. The sweep made the domain-, threat-, assessment-, policy-version-, safeguard-package-, release-path-, authority-, exception-, residual-, and time-specific Capability-to-Deployment Commitment the distinct owner; expanded it to eighteen mechanisms, twelve interfaces, eighteen invariants, and eighteen failure modes; preserved zero chapter-core effect; and froze the natural/adversarial assessment, safeguard exercise, exception, institutional, causal, reproduction, and transfer campaign. December 11, 2026. Scope, population and date replace an abstract readiness comparison in the opening. The change leaves support and evidence ownership intact. Reviewed the closing example and next decision on 2026-12-12. The worked decision applies the declared rule and leaves its validity open. December 15, 2026 editorial check of the Circle Math example and its source mapping increased the reviewed prose count from 53 to 56. The earlier review above covers its original text. The additions carry no support change."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -139,10 +139,6 @@
   },
   "prose_candidate_dispositions": {
     "capability-thresholds-and-deployment-commitments.prose.3c23fdf3d1db": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
-    },
-    "capability-thresholds-and-deployment-commitments.prose.ddf08d4acb9b": {
       "state": "nonmaterial_explanation",
       "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
     },
@@ -346,22 +342,77 @@
       "state": "nonmaterial_explanation",
       "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
     },
-    "capability-thresholds-and-deployment-commitments.prose.10a065f2885b": {
+    "capability-thresholds-and-deployment-commitments.prose.7b1b2b815d6d": {
       "state": "nonmaterial_explanation",
-      "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
+      "rationale": "Limits the exercise to interpreting a stated rule."
     },
-    "capability-thresholds-and-deployment-commitments.prose.18c6f3ff39e1": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
-    },
-    "capability-thresholds-and-deployment-commitments.prose.7b35ed6edb22": {
+    "capability-thresholds-and-deployment-commitments.prose.f086f95c4b2a": {
       "state": "editorial_or_question",
-      "rationale": "Incoming white-box handoff fragment preserving the chapter's existing non-authority boundary; it adds no new threshold claim."
+      "rationale": "Asks readers to compare alternative explanations for two scores."
     }
   },
   "non_claims": [
     "No threshold score, crossing, non-crossing, fixture, source mapping, or finite theorem establishes general capability, dangerousness, safeguard efficacy, safety, readiness, deployment, support, transfer, or SOTA.",
     "No real assessment, safeguard exercise, independent verification, exception, release, deployment, incident, reproduction, or transfer is represented.",
     "The argument-exit campaign is a required attempt specification, not a completed evaluation."
+  ],
+  "prose_review_lineage": [
+    {
+      "retired_candidate_id": "capability-thresholds-and-deployment-commitments.prose.ddf08d4acb9b",
+      "retired_source": "chapters/capability-thresholds-and-deployment-commitments.qmd:56",
+      "retired_sentence": "around the result, the safeguards required at the threshold, and the person or",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
+      },
+      "retirement_reason": "Scope, population and date replace an abstract readiness comparison in the opening. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "capability-thresholds-and-deployment-commitments.prose.10a065f2885b",
+      "retired_sentence": "what the test can and cannot show, what uncertainty remains, which safeguards",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
+      },
+      "retirement_reason": "The worked decision applies the declared rule and leaves its validity open.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/capability-thresholds-and-deployment-commitments.qmd:672",
+      "replacement_candidate_ids": [
+        "capability-thresholds-and-deployment-commitments.prose.7b1b2b815d6d",
+        "capability-thresholds-and-deployment-commitments.prose.f086f95c4b2a"
+      ]
+    },
+    {
+      "retired_candidate_id": "capability-thresholds-and-deployment-commitments.prose.18c6f3ff39e1",
+      "retired_sentence": "must be verified, who can approve an exception, and which release path is",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Semantically reviewed as bounded explanation, source or fixture report, lifecycle restatement, scanner fragment, or explicit non-claim; the complete material obligation is already atomized and no independent promoted atom is created."
+      },
+      "retirement_reason": "The worked decision applies the declared rule and leaves its validity open.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/capability-thresholds-and-deployment-commitments.qmd:673",
+      "replacement_candidate_ids": [
+        "capability-thresholds-and-deployment-commitments.prose.7b1b2b815d6d",
+        "capability-thresholds-and-deployment-commitments.prose.f086f95c4b2a"
+      ]
+    },
+    {
+      "retired_candidate_id": "capability-thresholds-and-deployment-commitments.prose.7b35ed6edb22",
+      "retired_sentence": "reject, or escalate review; they cannot establish a threshold crossing, prove a",
+      "preserved_disposition": {
+        "state": "editorial_or_question",
+        "rationale": "Incoming white-box handoff fragment preserving the chapter's existing non-authority boundary; it adds no new threshold claim."
+      },
+      "retirement_reason": "The worked decision applies the declared rule and leaves its validity open.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/capability-thresholds-and-deployment-commitments.qmd:724",
+      "replacement_candidate_ids": [
+        "capability-thresholds-and-deployment-commitments.prose.7b1b2b815d6d",
+        "capability-thresholds-and-deployment-commitments.prose.f086f95c4b2a"
+      ]
+    }
   ]
 }

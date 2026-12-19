@@ -1,0 +1,1009 @@
+{
+  "controls": {
+    "cold_suffix": {
+      "none-0": {
+        "hits": 0,
+        "writes": 0,
+        "unused": 0,
+        "eligible": 60,
+        "net": 0.0
+      },
+      "lru-0": {
+        "hits": 18,
+        "writes": 42,
+        "unused": 40,
+        "eligible": 60,
+        "net": 0.125
+      },
+      "cap-1": {
+        "hits": 9,
+        "writes": 1,
+        "unused": 0,
+        "eligible": 60,
+        "net": 0.145833333
+      },
+      "step-1": {
+        "hits": 17,
+        "writes": 10,
+        "unused": 8,
+        "eligible": 60,
+        "net": 0.241666667
+      },
+      "ghost-1": {
+        "hits": 17,
+        "writes": 11,
+        "unused": 9,
+        "eligible": 60,
+        "net": 0.2375
+      },
+      "grow-1": {
+        "hits": 17,
+        "writes": 27,
+        "unused": 25,
+        "eligible": 60,
+        "net": 0.170833333
+      }
+    },
+    "repeat": {
+      "none-0": {
+        "hits": 0,
+        "writes": 0,
+        "unused": 0,
+        "eligible": 20,
+        "net": 0.0
+      },
+      "lru-0": {
+        "hits": 10,
+        "writes": 10,
+        "unused": 0,
+        "eligible": 20,
+        "net": 0.375
+      },
+      "cap-1": {
+        "hits": 1,
+        "writes": 1,
+        "unused": 0,
+        "eligible": 20,
+        "net": 0.0375
+      },
+      "step-1": {
+        "hits": 1,
+        "writes": 2,
+        "unused": 1,
+        "eligible": 20,
+        "net": 0.025
+      },
+      "ghost-1": {
+        "hits": 1,
+        "writes": 10,
+        "unused": 9,
+        "eligible": 20,
+        "net": -0.075
+      },
+      "grow-1": {
+        "hits": 1,
+        "writes": 3,
+        "unused": 2,
+        "eligible": 20,
+        "net": 0.0125
+      }
+    },
+    "fork": {
+      "none-0": {
+        "hits": 0,
+        "writes": 0,
+        "unused": 0,
+        "eligible": 63,
+        "net": 0.0
+      },
+      "lru-0": {
+        "hits": 5,
+        "writes": 20,
+        "unused": 18,
+        "eligible": 63,
+        "net": 0.0
+      },
+      "cap-1": {
+        "hits": 4,
+        "writes": 4,
+        "unused": 3,
+        "eligible": 63,
+        "net": 0.047619048
+      },
+      "step-1": {
+        "hits": 7,
+        "writes": 5,
+        "unused": 3,
+        "eligible": 63,
+        "net": 0.091269841
+      },
+      "ghost-1": {
+        "hits": 7,
+        "writes": 5,
+        "unused": 3,
+        "eligible": 63,
+        "net": 0.091269841
+      },
+      "grow-1": {
+        "hits": 7,
+        "writes": 5,
+        "unused": 3,
+        "eligible": 63,
+        "net": 0.091269841
+      }
+    }
+  },
+  "synthetic": {
+    "512": {
+      "arms": {
+        "none-0": {
+          "hits": 0,
+          "writes": 0,
+          "unused": 0,
+          "eligible": 117884,
+          "net": 0.0
+        },
+        "lru-0": {
+          "hits": 5789,
+          "writes": 112095,
+          "unused": 107365,
+          "eligible": 117884,
+          "net": -0.188615503
+        },
+        "cap-1": {
+          "hits": 1604,
+          "writes": 1282,
+          "unused": 855,
+          "eligible": 117884,
+          "net": 0.010887822
+        },
+        "cap-2": {
+          "hits": 2521,
+          "writes": 3140,
+          "unused": 2258,
+          "eligible": 117884,
+          "net": 0.014726341
+        },
+        "cap-4": {
+          "hits": 3470,
+          "writes": 7592,
+          "unused": 5916,
+          "eligible": 117884,
+          "net": 0.013335143
+        },
+        "cap-8": {
+          "hits": 4281,
+          "writes": 16842,
+          "unused": 14359,
+          "eligible": 117884,
+          "net": 0.000598046
+        },
+        "cap-16": {
+          "hits": 4960,
+          "writes": 33929,
+          "unused": 30702,
+          "eligible": 117884,
+          "net": -0.029878949
+        },
+        "cap-32": {
+          "hits": 5259,
+          "writes": 64396,
+          "unused": 60437,
+          "eligible": 117884,
+          "net": -0.091954803
+        },
+        "cap-64": {
+          "hits": 6039,
+          "writes": 94498,
+          "unused": 89873,
+          "eligible": 117884,
+          "net": -0.149176309
+        },
+        "step-1": {
+          "hits": 3615,
+          "writes": 2823,
+          "unused": 1587,
+          "eligible": 117884,
+          "net": 0.024678922
+        },
+        "step-2": {
+          "hits": 4181,
+          "writes": 5485,
+          "unused": 3657,
+          "eligible": 117884,
+          "net": 0.023834872
+        },
+        "step-4": {
+          "hits": 4590,
+          "writes": 10531,
+          "unused": 8017,
+          "eligible": 117884,
+          "net": 0.016603186
+        },
+        "step-8": {
+          "hits": 5248,
+          "writes": 20151,
+          "unused": 16865,
+          "eligible": 117884,
+          "net": 0.001783533
+        },
+        "step-16": {
+          "hits": 5111,
+          "writes": 37543,
+          "unused": 33777,
+          "eligible": 117884,
+          "net": -0.036262343
+        },
+        "step-32": {
+          "hits": 5827,
+          "writes": 66814,
+          "unused": 62314,
+          "eligible": 117884,
+          "net": -0.092264429
+        },
+        "step-64": {
+          "hits": 6101,
+          "writes": 95689,
+          "unused": 90997,
+          "eligible": 117884,
+          "net": -0.151176156
+        },
+        "ghost-1": {
+          "hits": 5412,
+          "writes": 7001,
+          "unused": 3816,
+          "eligible": 117884,
+          "net": 0.031062315
+        },
+        "ghost-2": {
+          "hits": 5519,
+          "writes": 9439,
+          "unused": 6093,
+          "eligible": 117884,
+          "net": 0.026799651
+        },
+        "ghost-4": {
+          "hits": 5677,
+          "writes": 14080,
+          "unused": 10462,
+          "eligible": 117884,
+          "net": 0.018297649
+        },
+        "ghost-8": {
+          "hits": 5839,
+          "writes": 22985,
+          "unused": 18965,
+          "eligible": 117884,
+          "net": 0.00078679
+        },
+        "ghost-16": {
+          "hits": 5571,
+          "writes": 39183,
+          "unused": 34907,
+          "eligible": 117884,
+          "net": -0.035838197
+        },
+        "ghost-32": {
+          "hits": 6000,
+          "writes": 67291,
+          "unused": 62614,
+          "eligible": 117884,
+          "net": -0.091808473
+        },
+        "ghost-64": {
+          "hits": 6102,
+          "writes": 95689,
+          "unused": 90996,
+          "eligible": 117884,
+          "net": -0.151167673
+        },
+        "grow-1": {
+          "hits": 4750,
+          "writes": 5504,
+          "unused": 3232,
+          "eligible": 117884,
+          "net": 0.028621357
+        },
+        "grow-2": {
+          "hits": 4747,
+          "writes": 8310,
+          "unused": 5686,
+          "eligible": 117884,
+          "net": 0.022645143
+        },
+        "grow-4": {
+          "hits": 5255,
+          "writes": 13323,
+          "unused": 10163,
+          "eligible": 117884,
+          "net": 0.01632325
+        },
+        "grow-8": {
+          "hits": 5492,
+          "writes": 22985,
+          "unused": 19211,
+          "eligible": 117884,
+          "net": -0.002156781
+        },
+        "grow-16": {
+          "hits": 5283,
+          "writes": 39449,
+          "unused": 35357,
+          "eligible": 117884,
+          "net": -0.03884539
+        },
+        "grow-32": {
+          "hits": 5975,
+          "writes": 67434,
+          "unused": 62756,
+          "eligible": 117884,
+          "net": -0.09232381
+        },
+        "grow-64": {
+          "hits": 6130,
+          "writes": 95689,
+          "unused": 90968,
+          "eligible": 117884,
+          "net": -0.150930152
+        }
+      },
+      "unlimited": 77740
+    },
+    "4096": {
+      "arms": {
+        "none-0": {
+          "hits": 0,
+          "writes": 0,
+          "unused": 0,
+          "eligible": 117884,
+          "net": 0.0
+        },
+        "lru-0": {
+          "hits": 30994,
+          "writes": 86890,
+          "unused": 69921,
+          "eligible": 117884,
+          "net": 0.07864935
+        },
+        "cap-1": {
+          "hits": 1761,
+          "writes": 1125,
+          "unused": 729,
+          "eligible": 117884,
+          "net": 0.012552594
+        },
+        "cap-2": {
+          "hits": 3509,
+          "writes": 2152,
+          "unused": 1371,
+          "eligible": 117884,
+          "net": 0.025202742
+        },
+        "cap-4": {
+          "hits": 6998,
+          "writes": 4064,
+          "unused": 2520,
+          "eligible": 117884,
+          "net": 0.0507448
+        },
+        "cap-8": {
+          "hits": 12623,
+          "writes": 8500,
+          "unused": 5327,
+          "eligible": 117884,
+          "net": 0.089053646
+        },
+        "cap-16": {
+          "hits": 18479,
+          "writes": 20410,
+          "unused": 14138,
+          "eligible": 117884,
+          "net": 0.113471718
+        },
+        "cap-32": {
+          "hits": 23579,
+          "writes": 46076,
+          "unused": 35218,
+          "eligible": 117884,
+          "net": 0.10230396
+        },
+        "cap-64": {
+          "hits": 27994,
+          "writes": 72543,
+          "unused": 58083,
+          "eligible": 117884,
+          "net": 0.083626701
+        },
+        "step-1": {
+          "hits": 6732,
+          "writes": 2774,
+          "unused": 1105,
+          "eligible": 117884,
+          "net": 0.051224085
+        },
+        "step-2": {
+          "hits": 12319,
+          "writes": 5124,
+          "unused": 2057,
+          "eligible": 117884,
+          "net": 0.09363442
+        },
+        "step-4": {
+          "hits": 19181,
+          "writes": 9365,
+          "unused": 4195,
+          "eligible": 117884,
+          "net": 0.142850175
+        },
+        "step-8": {
+          "hits": 23499,
+          "writes": 17483,
+          "unused": 9538,
+          "eligible": 117884,
+          "net": 0.162263327
+        },
+        "step-16": {
+          "hits": 26799,
+          "writes": 31434,
+          "unused": 20498,
+          "eligible": 117884,
+          "net": 0.160670659
+        },
+        "step-32": {
+          "hits": 28283,
+          "writes": 54690,
+          "unused": 41001,
+          "eligible": 117884,
+          "net": 0.123939636
+        },
+        "step-64": {
+          "hits": 30152,
+          "writes": 75563,
+          "unused": 60188,
+          "eligible": 117884,
+          "net": 0.095528231
+        },
+        "ghost-1": {
+          "hits": 27894,
+          "writes": 14974,
+          "unused": 5827,
+          "eligible": 117884,
+          "net": 0.204866649
+        },
+        "ghost-2": {
+          "hits": 28155,
+          "writes": 16669,
+          "unused": 7108,
+          "eligible": 117884,
+          "net": 0.203486054
+        },
+        "ghost-4": {
+          "hits": 28229,
+          "writes": 19883,
+          "unused": 9814,
+          "eligible": 117884,
+          "net": 0.197297767
+        },
+        "ghost-8": {
+          "hits": 28752,
+          "writes": 25845,
+          "unused": 14574,
+          "eligible": 117884,
+          "net": 0.189090547
+        },
+        "ghost-16": {
+          "hits": 29217,
+          "writes": 36886,
+          "unused": 24543,
+          "eligible": 117884,
+          "net": 0.169620135
+        },
+        "ghost-32": {
+          "hits": 28462,
+          "writes": 57370,
+          "unused": 43503,
+          "eligible": 117884,
+          "net": 0.119774524
+        },
+        "ghost-64": {
+          "hits": 29901,
+          "writes": 76802,
+          "unused": 61521,
+          "eligible": 117884,
+          "net": 0.090771436
+        },
+        "grow-1": {
+          "hits": 19868,
+          "writes": 9331,
+          "unused": 3227,
+          "eligible": 117884,
+          "net": 0.148750042
+        },
+        "grow-2": {
+          "hits": 23158,
+          "writes": 11966,
+          "unused": 4778,
+          "eligible": 117884,
+          "net": 0.171070714
+        },
+        "grow-4": {
+          "hits": 25688,
+          "writes": 16567,
+          "unused": 7912,
+          "eligible": 117884,
+          "net": 0.182775016
+        },
+        "grow-8": {
+          "hits": 27529,
+          "writes": 23579,
+          "unused": 12960,
+          "eligible": 117884,
+          "net": 0.183521513
+        },
+        "grow-16": {
+          "hits": 28976,
+          "writes": 35752,
+          "unused": 23500,
+          "eligible": 117884,
+          "net": 0.169980659
+        },
+        "grow-32": {
+          "hits": 28804,
+          "writes": 56271,
+          "unused": 42152,
+          "eligible": 117884,
+          "net": 0.125006362
+        },
+        "grow-64": {
+          "hits": 30085,
+          "writes": 75955,
+          "unused": 60623,
+          "eligible": 117884,
+          "net": 0.09412855
+        }
+      },
+      "unlimited": 77740
+    }
+  },
+  "dev": {
+    "512": {
+      "arms": {
+        "none-0": {
+          "hits": 0,
+          "writes": 0,
+          "unused": 0,
+          "eligible": 124968,
+          "net": 0.0
+        },
+        "lru-0": {
+          "hits": 5125,
+          "writes": 119843,
+          "unused": 119716,
+          "eligible": 124968,
+          "net": -0.198736877
+        },
+        "cap-1": {
+          "hits": 4999,
+          "writes": 1,
+          "unused": 0,
+          "eligible": 124968,
+          "net": 0.04000024
+        },
+        "cap-2": {
+          "hits": 6254,
+          "writes": 3191,
+          "unused": 2425,
+          "eligible": 124968,
+          "net": 0.043661177
+        },
+        "cap-4": {
+          "hits": 6264,
+          "writes": 11146,
+          "unused": 10195,
+          "eligible": 124968,
+          "net": 0.027827124
+        },
+        "cap-8": {
+          "hits": 5557,
+          "writes": 26144,
+          "unused": 25703,
+          "eligible": 124968,
+          "net": -0.007834006
+        },
+        "cap-16": {
+          "hits": 5289,
+          "writes": 48846,
+          "unused": 48569,
+          "eligible": 124968,
+          "net": -0.055394181
+        },
+        "cap-32": {
+          "hits": 5115,
+          "writes": 76589,
+          "unused": 76472,
+          "eligible": 124968,
+          "net": -0.112286745
+        },
+        "cap-64": {
+          "hits": 5125,
+          "writes": 99779,
+          "unused": 99652,
+          "eligible": 124968,
+          "net": -0.158598601
+        },
+        "step-1": {
+          "hits": 6929,
+          "writes": 4388,
+          "unused": 3365,
+          "eligible": 124968,
+          "net": 0.046667947
+        },
+        "step-2": {
+          "hits": 6760,
+          "writes": 8413,
+          "unused": 7244,
+          "eligible": 124968,
+          "net": 0.037263539
+        },
+        "step-4": {
+          "hits": 6197,
+          "writes": 16017,
+          "unused": 15215,
+          "eligible": 124968,
+          "net": 0.017546492
+        },
+        "step-8": {
+          "hits": 5544,
+          "writes": 29776,
+          "unused": 29322,
+          "eligible": 124968,
+          "net": -0.015203892
+        },
+        "step-16": {
+          "hits": 5276,
+          "writes": 51284,
+          "unused": 51020,
+          "eligible": 124968,
+          "net": -0.060375456
+        },
+        "step-32": {
+          "hits": 5117,
+          "writes": 77856,
+          "unused": 77737,
+          "eligible": 124968,
+          "net": -0.11480539
+        },
+        "step-64": {
+          "hits": 5125,
+          "writes": 100209,
+          "unused": 100082,
+          "eligible": 124968,
+          "net": -0.159458821
+        },
+        "ghost-1": {
+          "hits": 7260,
+          "writes": 4495,
+          "unused": 3411,
+          "eligible": 124968,
+          "net": 0.04910257
+        },
+        "ghost-2": {
+          "hits": 6984,
+          "writes": 8505,
+          "unused": 7286,
+          "eligible": 124968,
+          "net": 0.038871951
+        },
+        "ghost-4": {
+          "hits": 6284,
+          "writes": 16084,
+          "unused": 15219,
+          "eligible": 124968,
+          "net": 0.018108636
+        },
+        "ghost-8": {
+          "hits": 5576,
+          "writes": 29838,
+          "unused": 29352,
+          "eligible": 124968,
+          "net": -0.015071858
+        },
+        "ghost-16": {
+          "hits": 5276,
+          "writes": 51338,
+          "unused": 51074,
+          "eligible": 124968,
+          "net": -0.060483484
+        },
+        "ghost-32": {
+          "hits": 5117,
+          "writes": 77872,
+          "unused": 77753,
+          "eligible": 124968,
+          "net": -0.114837398
+        },
+        "ghost-64": {
+          "hits": 5125,
+          "writes": 100209,
+          "unused": 100082,
+          "eligible": 124968,
+          "net": -0.159458821
+        },
+        "grow-1": {
+          "hits": 7177,
+          "writes": 9621,
+          "unused": 8351,
+          "eligible": 124968,
+          "net": 0.038183775
+        },
+        "grow-2": {
+          "hits": 6782,
+          "writes": 13156,
+          "unused": 12081,
+          "eligible": 124968,
+          "net": 0.027951155
+        },
+        "grow-4": {
+          "hits": 6061,
+          "writes": 20098,
+          "unused": 19361,
+          "eligible": 124968,
+          "net": 0.008294123
+        },
+        "grow-8": {
+          "hits": 5527,
+          "writes": 33125,
+          "unused": 32666,
+          "eligible": 124968,
+          "net": -0.022039642
+        },
+        "grow-16": {
+          "hits": 5272,
+          "writes": 53606,
+          "unused": 53346,
+          "eligible": 124968,
+          "net": -0.065052653
+        },
+        "grow-32": {
+          "hits": 5119,
+          "writes": 79053,
+          "unused": 78932,
+          "eligible": 124968,
+          "net": -0.117183999
+        },
+        "grow-64": {
+          "hits": 5125,
+          "writes": 100600,
+          "unused": 100473,
+          "eligible": 124968,
+          "net": -0.160241022
+        }
+      },
+      "unlimited": 43278
+    },
+    "4096": {
+      "arms": {
+        "none-0": {
+          "hits": 0,
+          "writes": 0,
+          "unused": 0,
+          "eligible": 124968,
+          "net": 0.0
+        },
+        "lru-0": {
+          "hits": 11484,
+          "writes": 113484,
+          "unused": 108431,
+          "eligible": 124968,
+          "net": -0.135130593
+        },
+        "cap-1": {
+          "hits": 4999,
+          "writes": 1,
+          "unused": 0,
+          "eligible": 124968,
+          "net": 0.04000024
+        },
+        "cap-2": {
+          "hits": 6720,
+          "writes": 2725,
+          "unused": 1786,
+          "eligible": 124968,
+          "net": 0.048322371
+        },
+        "cap-4": {
+          "hits": 9631,
+          "writes": 7779,
+          "unused": 5256,
+          "eligible": 124968,
+          "net": 0.061505745
+        },
+        "cap-8": {
+          "hits": 12940,
+          "writes": 18761,
+          "unused": 14128,
+          "eligible": 124968,
+          "net": 0.0660149
+        },
+        "cap-16": {
+          "hits": 14960,
+          "writes": 39175,
+          "unused": 32650,
+          "eligible": 124968,
+          "net": 0.041340583
+        },
+        "cap-32": {
+          "hits": 14742,
+          "writes": 66962,
+          "unused": 59880,
+          "eligible": 124968,
+          "net": -0.015992094
+        },
+        "cap-64": {
+          "hits": 13485,
+          "writes": 91419,
+          "unused": 85140,
+          "eligible": 124968,
+          "net": -0.074977194
+        },
+        "step-1": {
+          "hits": 8602,
+          "writes": 4363,
+          "unused": 2707,
+          "eligible": 124968,
+          "net": 0.060105387
+        },
+        "step-2": {
+          "hits": 11416,
+          "writes": 8214,
+          "unused": 5251,
+          "eligible": 124968,
+          "net": 0.074919179
+        },
+        "step-4": {
+          "hits": 14222,
+          "writes": 15190,
+          "unused": 10661,
+          "eligible": 124968,
+          "net": 0.083417355
+        },
+        "step-8": {
+          "hits": 16253,
+          "writes": 27487,
+          "unused": 21323,
+          "eligible": 124968,
+          "net": 0.075069218
+        },
+        "step-16": {
+          "hits": 16189,
+          "writes": 46680,
+          "unused": 39516,
+          "eligible": 124968,
+          "net": 0.036161257
+        },
+        "step-32": {
+          "hits": 14869,
+          "writes": 71070,
+          "unused": 63984,
+          "eligible": 124968,
+          "net": -0.023193938
+        },
+        "step-64": {
+          "hits": 13421,
+          "writes": 92955,
+          "unused": 86878,
+          "eligible": 124968,
+          "net": -0.078562112
+        },
+        "ghost-1": {
+          "hits": 13619,
+          "writes": 7982,
+          "unused": 4602,
+          "eligible": 124968,
+          "net": 0.093011811
+        },
+        "ghost-2": {
+          "hits": 15197,
+          "writes": 11394,
+          "unused": 7114,
+          "eligible": 124968,
+          "net": 0.098813296
+        },
+        "ghost-4": {
+          "hits": 16203,
+          "writes": 17914,
+          "unused": 12414,
+          "eligible": 124968,
+          "net": 0.093820018
+        },
+        "ghost-8": {
+          "hits": 16903,
+          "writes": 29729,
+          "unused": 23060,
+          "eligible": 124968,
+          "net": 0.075785401
+        },
+        "ghost-16": {
+          "hits": 16561,
+          "writes": 48152,
+          "unused": 40709,
+          "eligible": 124968,
+          "net": 0.036193265
+        },
+        "ghost-32": {
+          "hits": 15150,
+          "writes": 71692,
+          "unused": 64451,
+          "eligible": 124968,
+          "net": -0.022189681
+        },
+        "ghost-64": {
+          "hits": 13336,
+          "writes": 93280,
+          "unused": 87290,
+          "eligible": 124968,
+          "net": -0.079892452
+        },
+        "grow-1": {
+          "hits": 14818,
+          "writes": 12611,
+          "unused": 8155,
+          "eligible": 124968,
+          "net": 0.093345897
+        },
+        "grow-2": {
+          "hits": 15436,
+          "writes": 16360,
+          "unused": 11222,
+          "eligible": 124968,
+          "net": 0.090791243
+        },
+        "grow-4": {
+          "hits": 16400,
+          "writes": 22731,
+          "unused": 16830,
+          "eligible": 124968,
+          "net": 0.085759955
+        },
+        "grow-8": {
+          "hits": 16468,
+          "writes": 33694,
+          "unused": 26998,
+          "eligible": 124968,
+          "net": 0.064372479
+        },
+        "grow-16": {
+          "hits": 16320,
+          "writes": 50927,
+          "unused": 43536,
+          "eligible": 124968,
+          "net": 0.028713351
+        },
+        "grow-32": {
+          "hits": 14961,
+          "writes": 73017,
+          "unused": 65879,
+          "eligible": 124968,
+          "net": -0.026352746
+        },
+        "grow-64": {
+          "hits": 13292,
+          "writes": 93807,
+          "unused": 87820,
+          "eligible": 124968,
+          "net": -0.081298812
+        }
+      },
+      "unlimited": 43278
+    }
+  },
+  "arms": [
+    "none-0",
+    "lru-0",
+    "cap-2",
+    "step-2",
+    "ghost-1",
+    "grow-1"
+  ],
+  "comparator": "ghost-1"
+}

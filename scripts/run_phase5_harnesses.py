@@ -3,16 +3,17 @@ from __future__ import annotations
 
 import argparse
 import json
-import shlex
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from validation_runtime import replay_validator
+
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "experiments" / "phase5_harness_registry.json"
+VALIDATION = ROOT / "validation" / "registry.json"
 REPORT = ROOT / "docs" / "phase5_harness_runner.md"
 
 
@@ -40,26 +41,33 @@ def load_registry() -> list[dict[str, Any]]:
     registry = read_json(REGISTRY)
     if not isinstance(registry, list):
         raise TypeError("experiments/phase5_harness_registry.json must contain a list.")
+    validation = read_json(VALIDATION)
+    units = {"scripts/" + u["script"]: u for u in validation["units"] if not u["args"]}
+    owner = units["scripts/run_phase5_harnesses.py"]
+    declared = {**validation["execution_defaults"], **owner["execution"]}
     rows: list[dict[str, Any]] = []
     for index, row in enumerate(registry):
         if not isinstance(row, dict):
             raise TypeError(f"phase5_harness_registry[{index}] must be an object.")
-        for field in ("id", "command", "result_summary", "result_record"):
+        for field in ("id", "script", "command", "result_summary", "result_record"):
             if not isinstance(row.get(field), str) or not row[field].strip():
                 raise TypeError(f"{row.get('id', index)!r}: missing non-empty {field}.")
-        rows.append(row)
+        child = units.get(row["script"])
+        if not child or row["command"] != "python3 " + row["script"] or child is owner:
+            raise ValueError(f"{row['id']}: expected a registered validator without arguments")
+        contract = {**validation["execution_defaults"], **child.get("execution", {})}
+        if (contract["review_state"] != "reviewed" or contract["network"] != "none"
+                or contract["side_effects"] not in {"read_only", "ignored_outputs"}
+                or set(child["input_artifacts"]) - set(owner["input_artifacts"])
+                or set(contract["capabilities"]) - set(declared["capabilities"])):
+            raise ValueError(f"{row['id']}: review Phase 5 inputs, effects and capabilities before replay")
+        rows.append({**row, "timeout_seconds": contract["timeout_seconds"]})
     return rows
 
 
 def run_harness(row: dict[str, Any]) -> HarnessResult:
     command = str(row["command"])
-    result = subprocess.run(
-        shlex.split(command),
-        cwd=ROOT,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
+    result = replay_validator(ROOT, command, timeout=row["timeout_seconds"], merge=True, record_rejection=True)
     output = result.stdout.strip()
     expected_summary = str(row["result_summary"]).strip()
     return HarnessResult(

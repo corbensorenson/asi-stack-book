@@ -10,6 +10,8 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
+from projection_files import install_manifest, manifest_bytes
+
 from visual_chapter_source import canonical_chapter_sha256
 
 
@@ -43,7 +45,7 @@ def digest(path: Path) -> str:
 
 
 def git_head() -> str:
-    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=30).strip()
 
 
 def build() -> dict:
@@ -164,8 +166,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true', help='Verify source bindings without changing tracked files')
     args = parser.parse_args()
+    prior = manifest_bytes(OUT)
+    previous = json.loads(prior) if prior is not None else None
     value = build()
-    previous = json.loads(OUT.read_text()) if OUT.is_file() else None
     comparable = dict(value)
     if previous:
         for key in ('generated_at_utc', 'source_commit_at_generation'):
@@ -174,7 +177,7 @@ def main() -> None:
     if args.check and changed:
         raise SystemExit('Visual-edition manifest is stale; review source/lifecycle differences and run without --check.')
     if not args.check and changed:
-        OUT.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+        install_manifest(OUT, prior, value, build, clock_field="generated_at_utc")
     counts = value['counts']
     print(
         f"{'Checked' if args.check else 'Reconciled'} visual-edition manifest: {len(value['chapters'])} chapters, {counts['packets_present']} packets, "

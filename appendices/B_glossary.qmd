@@ -1,34 +1,33 @@
 # Glossary
 
-These are owned working definitions. A term is either assigned to one active
-chapter that controls its interface and failure boundary, or marked as a
-source-lineage label that carries no normative architectural authority.
+Start with **Essential vocabulary** for words that several chapters use.
+Follow the technical links for the rules that apply to your case, or open the
+Human Reader for an example. The two paths can lead to different chapters.
 
 [Look up a term or abbreviation in the AI dictionary](../products/evidence-registry/knowledge-graph/dictionary.html) · [Find a subject in the technical or Reader edition](../terminology/subject-index.html)
 
 ## Essential vocabulary
 
-The same word can appear in a plan, a running service, a proof, and an
-institutional decision. The object and consumer must travel with it. These
-definitions describe the book's engineering vocabulary; domain owners retain
-their stricter contracts and evidence limits. Narrative links lead back to
-examples in the current independent reader, while the technical links retain
-the contract and evidence owner.
+Ask what the word describes and who will rely on it. A lease on computing
+time reserves capacity. An effect lease limits when a worker may act. For
+an example, follow [one invoice through six decisions](#invoice-decisions) or [compare four meanings of residual](#which-residual).
 
+::: {.asi-glossary-table role="region" aria-label="Shared terms and technical explanations" tabindex="0"}
 | Term | Meaning in this book | What it does not establish | Canonical explanation |
 |---|---|---|---|
-| [Contract]{#term-contract} | An explicit agreement about an object's identity, inputs, permitted transformations, outputs, obligations, and failure behavior. Domain contracts specialize this common idea. | A schema alone does not enforce the agreement or show that its obligations are adequate. | [Intent-to-Execution Contracts](../chapters/intent-to-execution-contracts.qmd); [Contract in the Human Reader](../reader/index.html#concept-contract) |
-| [Lease]{#term-lease} | A scoped decision or reservation for a named holder and object, with a declared lifetime and release, expiry, or revocation rules. Say **effect lease**, **resource allocation lease**, **purpose lease**, or **source admission lease** when their different powers matter. | Holding resources or a source lock does not grant permission to execute an effect. A purpose claim does not establish legitimate information use. | [System Boundaries and Authority](../chapters/system-boundaries-and-authority.qmd); [Resource Economics](../chapters/resource-economics-and-token-budgets.qmd); [Privacy and Information Flow](../chapters/privacy-data-rights-and-information-flow-governance.qmd); [Lease in the Human Reader](../reader/index.html#concept-lease) |
+| [Contract]{#term-contract} | An explicit agreement about an object's identity, inputs, permitted transformations, outputs, obligations, and failure behavior. Domain contracts specialize this common idea. | A schema alone does not enforce the agreement or show that its obligations are adequate. | [Command Contracts: From Intent to Executable Work](../chapters/intent-to-execution-contracts.qmd); [Contract in the Human Reader](../reader/index.html#concept-contract) |
+| [Lease]{#term-lease} | A scoped decision or reservation for a named holder and object, with a declared lifetime and release, expiry, or revocation rules. Say **effect lease**, **resource allocation lease**, **purpose lease**, or **source admission lease** when their different powers matter. | Holding resources or a source lock does not grant permission to execute an effect. A purpose claim does not establish legitimate information use. | [System Boundaries and Authority](../chapters/system-boundaries-and-authority.qmd); [Resource Economics and Token Budgets](../chapters/resource-economics-and-token-budgets.qmd); [Privacy, Data Rights, and Information-Flow Governance](../chapters/privacy-data-rights-and-information-flow-governance.qmd); [Lease in the Human Reader](../reader/index.html#concept-lease) |
 | [Receipt]{#term-receipt} | A retained record of an attempted or reported event, binding the actor, object, method, time, result, and declared limits. A receipt may contain an observation or refer to one. | Receipt existence, signatures, or internal consistency do not make the reported effect true or complete. | [Artifact Graphs, Audit Logs, and Replay](../chapters/artifact-graphs-audit-logs-and-replay.qmd); [Receipt in the Human Reader](../reader/index.html#concept-receipt) |
 | [Qualification]{#term-qualification} | A bounded eligibility decision for a particular object, consumer, operating envelope, evidence requirement, and period. Route, instrument, checkpoint, and release qualification are different decisions. | A qualified component does not automatically qualify its replacement, composition, experiment, or deployment. | [Readiness Gates, Residual Escrow, and Quarantine](../chapters/readiness-gates-residual-escrow-and-quarantine.qmd); [Qualification in the Human Reader](../reader/index.html#concept-qualification) |
 | [Assurance]{#term-assurance} | An organized argument that named claims are adequately supported for a stated use, with assumptions, evidence, defeaters, and unresolved obligations. | Confidence, argument structure, or a safety-case document does not establish safety or authorize use. | [Safety Cases and Structured Assurance](../chapters/safety-cases-and-structured-assurance.qmd); [Assurance in the Human Reader](../reader/index.html#concept-assurance) |
 | [Authority]{#term-authority} | Permission held by a named principal to cause a bounded action or decision under a current policy. **Canonical-source authority** instead names which representation controls a data projection; it is not action permission. | Capability, a high score, an authoritative-looking source, or a consistent record does not create a grant. | [System Boundaries and Authority](../chapters/system-boundaries-and-authority.qmd); [Authority in the Human Reader](../reader/index.html#concept-authority) |
-| [Observation]{#term-observation} | A result acquired by a named method from a named target at a stated time, with coverage and missingness limits. It can concern bytes, service state, behavior, or a physical measurement. | A command status is not observation of every consequence. Another process need not be an independent observer if it reads the same upstream report. | [Perception and Observation Trust](../chapters/perception-sensor-fusion-and-observation-trust.qmd); [Artifact Graphs](../chapters/artifact-graphs-audit-logs-and-replay.qmd); [Observation in the Human Reader](../reader/index.html#concept-observation) |
+| [Observation]{#term-observation} | A result acquired by a named method from a named target at a stated time, with coverage and missingness limits. It can concern bytes, service state, behavior, or a physical measurement. | A command status is not observation of every consequence. Another process need not be an independent observer if it reads the same upstream report. | [Perception, Sensor Fusion, and Observation Trust](../chapters/perception-sensor-fusion-and-observation-trust.qmd); [Artifact Graphs, Audit Logs, and Replay](../chapters/artifact-graphs-audit-logs-and-replay.qmd); [Observation in the Human Reader](../reader/index.html#concept-observation) |
 | [Evidence]{#term-evidence} | An observation, artifact, argument, or result considered in relation to a specific proposition through a declared method and maximum inference. Its relevance and strength depend on that relation. | An evidence reference does not independently prove truth, competence, causation, or a stronger support state. | [Evidence States and Claim Discipline](../chapters/evidence-states-and-claim-discipline.qmd); [Evidence in the Human Reader](../reader/index.html#concept-evidence) |
-| [Residual]{#term-residual} | A named unresolved obligation, uncertainty, difference, or consequence left relative to a contract or claim, with scope, custody, and a disposition route. | Recording or assigning an owner does not discharge it; accepting a bounded residual does not erase history or grant unrelated authority. | [Readiness Gates and Residual Escrow](../chapters/readiness-gates-residual-escrow-and-quarantine.qmd); [Residual in the Human Reader](../reader/index.html#concept-residual) |
-| [Rollback]{#term-rollback} | Restoration of specified controllable state to a declared earlier baseline, checked over a named effect inventory. | Restoring a pointer, file, or checkpoint does not establish reversal of external history, disclosed information, or every downstream effect. | [Governed Operations and Recovery](../chapters/governed-operations-incident-command-and-graceful-degradation.qmd); [Rollback in the Human Reader](../reader/index.html#concept-rollback) |
-| [Compensation]{#term-compensation} | A new action that addresses an earlier effect that cannot simply be reversed, retaining both the original event and the response. Its success is scoped and separately observed. | A compensating event is not erasure of the original effect or proof that every affected party or copy has been reached. | [Governed Operations and Recovery](../chapters/governed-operations-incident-command-and-graceful-degradation.qmd); [Compensation in the Human Reader](../reader/index.html#concept-compensation) |
-| [Layer]{#term-layer} | A logical responsibility by default. A runtime service is an implementation location; an artifact interface is a data boundary; an institutional role assigns accountable decision power. Name the sense when crossing between them. | A box in a diagram need not be a separate process, model, service, or institution. More boxes do not establish better separation. | [ASI Is a Stack, Not a Model](../chapters/asi-is-a-stack-not-a-model.qmd); [Layer in the Human Reader](../reader/index.html#concept-layer) |
+| [Residual]{#term-residual} | In a review, an unresolved obligation or consequence with a scope, owner and next decision. In a calculation, name the quantity and reference. A neural residual stream carries activations. | Recording or assigning an owner does not discharge it; accepting a bounded residual does not erase history or grant unrelated authority. | [Readiness Gates, Residual Escrow, and Quarantine](../chapters/readiness-gates-residual-escrow-and-quarantine.qmd); [Residual in the Human Reader](../reader/index.html#concept-residual) |
+| [Rollback]{#term-rollback} | Restoration of specified controllable state to a declared earlier baseline, checked over a named effect inventory. | Restoring a pointer, file, or checkpoint does not establish reversal of external history, disclosed information, or every downstream effect. | [Governed Operations, Incident Command, and Graceful Degradation](../chapters/governed-operations-incident-command-and-graceful-degradation.qmd); [Rollback in the Human Reader](../reader/index.html#concept-rollback) |
+| [Compensation]{#term-compensation} | A new action that addresses an earlier effect that cannot simply be reversed, retaining both the original event and the response. Its success is scoped and separately observed. | A compensating event is not erasure of the original effect or proof that every affected party or copy has been reached. | [Governed Operations, Incident Command, and Graceful Degradation](../chapters/governed-operations-incident-command-and-graceful-degradation.qmd); [Compensation in the Human Reader](../reader/index.html#concept-compensation) |
+| [Layer]{#term-layer} | A responsibility in the stack, a computational stage in a neural network. A runtime service says where work runs, an artifact interface says what crosses a boundary and an institutional role says who can decide. | A box in a diagram need not be a separate process, model, service, or institution. More boxes do not establish better separation. | [ASI Is a Stack, Not a Model](../chapters/asi-is-a-stack-not-a-model.qmd); [Layer in the Human Reader](../reader/index.html#concept-layer) |
+:::
 
 ### Three distinctions to keep at a handoff
 
@@ -51,8 +50,73 @@ the earlier release. A remaining cached copy can be an owned residual. The
 recovery decision must name which of these objects it closed instead of
 letting the word *recovered* stand for all of them.
 
+### One invoice, six decisions {#invoice-decisions}
+
+At 10:57 a checker flags a duplicate line on a supplier invoice. Its permission
+to read the file ends at 11:00. At 11:02 a corrected copy arrives in a new
+format. The team has booked computing time until 11:30. Can it run the check
+again and release payment?
+
+Pause the run. Check who may open the new copy, whether the checker can read
+the new format, and who can pay. Each link in the first column leads to the
+chapter that explains the decision.
+
+::: {.asi-glossary-table role="region" aria-label="Six decisions about one invoice" tabindex="0"}
+Distinction                                       What the team knows                                What it cannot infer
+------------------------------------------------  -------------------------------------------------  -------------------------------------------------
+[Mandate][mandate] and [permission][grant]        Purchasing manages supplier invoices.              Any clerk can release payment.
+[Resource lease][budget] and [grant][grant]       The machine is booked until 11:30.                 It may still read the invoice at 11:02.
+[Qualification][ready] and [authority][grant]     The checker passed a new format test.              It may process the new copy.
+[Artifact][record] and [effect][operation]        A correction request was saved.                    The ledger changed.
+[Evidence][proof] and [claim][proof]              A later ledger check still shows two charges.      Accepting that finding means the fix worked.
+[Readiness][ready] and [residual][ready]          A tested patch is ready for a new trial.           The duplicate charge has been reversed.
+:::
+
+[mandate]: ../chapters/institutions-international-coordination-and-public-legitimacy.qmd
+[grant]: ../chapters/system-boundaries-and-authority.qmd
+[budget]: ../chapters/resource-economics-and-token-budgets.qmd
+[ready]: ../chapters/readiness-gates-residual-escrow-and-quarantine.qmd
+[record]: ../chapters/artifact-graphs-audit-logs-and-replay.qmd
+[operation]: ../chapters/runtime-adapters-tool-permissions-and-human-approval.qmd
+[proof]: ../chapters/evidence-states-and-claim-discipline.qmd
+
+**Change one fact.** Suppose the checker passes a test with items split
+across pages in the new format. That can support
+[qualification](../reader/index.html#concept-qualification) for that layout
+while leaving the [read permission](../reader/index.html#concept-lease)
+expired. Suppose a later, authorized attempt fails. An independent check
+can support the [claim](../reader/index.html#concept-evidence) that both
+charges remained at the time of inspection. The team can accept that finding
+and keep the correction open.
+
+### Which residual do you mean? {#which-residual}
+
+Suppose three people say “the residual is two.” What would you ask
+each of them to produce?
+
+- The forecaster predicted ten minutes and measured twelve. Subtract
+  predicted from observed to get **+2 minutes**. Check the clocks
+  before revising the [forecast](../chapters/governed-world-models-and-reality-grounding.qmd).
+- The decoder returned 98 for an invoice total of 100. A **+2 correction**
+  can restore the number. Count the correction and its address in the
+  [message size](../chapters/compact-generative-systems-and-residual-honesty.qmd).
+- The reviewer still has **two disputed charges**. Ask who will check
+  each charge and what would [close the dispute](#invoice-decisions).
+  Fixing a displayed total leaves both questions open.
+
+In a neural network, a **residual stream** carries values between
+computations. Try the [two-coordinate addition](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd#residual-topology-and-depth-routing).
+The word alone tells you nothing about how far a prediction missed.
+
 ## Architecture and source terms
 
+Here each row names one chapter responsible for the definition. Read the
+status alongside it. A familiar term such as *rollback* has a specific scope
+in this book. *Residual escrow* names a proposed way to assign and track
+unfinished obligations. A source-lineage label such as *PlanForge* tells you
+where an idea came from. Use the linked chapter for the current mechanism.
+
+::: {.asi-glossary-table role="region" aria-label="Chapter owners and sources of terms" tabindex="0"}
 | Term | Working definition | Owner | Status |
 |---|---|---|---|
 | ASI stack | A proposed substrate-neutral governed architecture of logical responsibility and authority boundaries across alignment, governance, planning, memory, reasoning, execution, routing, compression, evidence, and improvement. A monolithic model, modular service graph, hybrid system, or human/AI process may instantiate the boundaries; the term does not require one model or physical module per layer. | `asi-is-a-stack-not-a-model` [chapter](../chapters/asi-is-a-stack-not-a-model.qmd) | normative architecture definition |
@@ -106,3 +170,4 @@ letting the word *recovered* stand for all of them.
 | Operational continuity contract | A versioned contract for one exact deployed service that joins identity, observability limits, incident classes, command leases, containment, degraded and fallback modes, state/effect reconciliation, recovery, disclosure, and decommissioning. | `governed-operations-incident-command-and-graceful-degradation` [chapter](../chapters/governed-operations-incident-command-and-graceful-degradation.qmd) | owned post-deployment control interface |
 | Effect-complete recovery | A recovery claim that separately reconciles required internal state, descendants, external effects, residual acceptance, fresh independent checks, qualified fallback, and emergency-authority expiry. A loaded checkpoint alone is insufficient. | `governed-operations-incident-command-and-graceful-degradation` [chapter](../chapters/governed-operations-incident-command-and-graceful-degradation.qmd) | recovery-gate definition; no efficacy claim |
 | Ceremonial approval | An approval event for which one or more necessary control conditions—relevant evidence, comprehension opportunity, authority, time, viable alternatives, effective intervention, or reachable safe state—were absent or unresolved. The label is a bounded operational diagnosis, not a judgment of the person. | `human-factors-and-meaningful-control-in-oversight` [chapter](../chapters/human-factors-and-meaningful-control-in-oversight.qmd) | owned human-control failure definition |
+:::

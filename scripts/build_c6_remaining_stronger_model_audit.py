@@ -6,9 +6,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import subprocess
 from collections import Counter
 from pathlib import Path
+
+from repository_custody import historical_bytes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,12 +24,7 @@ def sha256(path: Path) -> str:
 
 
 def baseline_overlay_bytes() -> bytes:
-    return subprocess.run(
-        ["git", "show", f"{BASELINE_COMMIT}:proofs/proof_semantic_depth_overlay.json"],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-    ).stdout
+    return historical_bytes(BASELINE_COMMIT, "proofs/proof_semantic_depth_overlay.json", root=ROOT)
 
 
 def disposition(row: dict) -> tuple[str, str, str, int]:

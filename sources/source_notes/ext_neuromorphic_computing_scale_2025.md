@@ -53,3 +53,7 @@ workloads and conditions. No general-AI or end-to-end advantage was reproduced.
 
 - Which natural AI workloads retain useful sparsity and quality after complete
   host, conversion, memory, and software costs are included?
+
+## December 12, 2026 passage review
+
+Read [the introduction](https://labs.dese.iisc.ac.in/neuronics/wp-content/uploads/sites/16/2025/01/s41586-024-08253-8.pdf#page=1) for the role of event timing and [Key neuromorphic computing features](https://labs.dese.iisc.ac.in/neuronics/wp-content/uploads/sites/16/2025/01/s41586-024-08253-8.pdf#page=2) for what the authors propose to test at scale. The linked copy carries the Nature article. Neither timing-sensitive equivalence nor cost on a local workload follows from the design features.

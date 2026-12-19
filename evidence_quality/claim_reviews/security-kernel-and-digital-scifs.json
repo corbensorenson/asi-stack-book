@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/security-kernel-and-digital-scifs.qmd",
     "structured_atoms_reviewed": 66,
-    "prose_candidates_adjudicated": 69,
+    "prose_candidates_adjudicated": 64,
     "unowned_material_claims": 0,
-    "review_note": "Re-reviewed the complete chapter through the 2026-08-03 canonical descendant-revocation proof increment. The exact 56-theorem surface now includes rejected-state noninterference, arbitrary-run descendant-inventory and trace custody, terminal revocation, twelve state-preserving rejecting controls, six inventory permutations, and a count-only impossibility result. Every newly scanned sentence remains owned by an existing formal target or explicit non-claim boundary. No new support atom, runtime-security inference, evidence transition, release decision, or publication claim was introduced. The security/custody EM2 publication-composition additions were re-reviewed; scanner deltas are line-wrapped ownership or non-inference clauses, and the composition adds no new material or support-bearing claim. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope."
+    "review_note": "Re-reviewed the complete chapter through the 2026-08-03 canonical descendant-revocation proof increment. The exact 56-theorem surface now includes rejected-state noninterference, arbitrary-run descendant-inventory and trace custody, terminal revocation, twelve state-preserving rejecting controls, six inventory permutations, and a count-only impossibility result. Every newly scanned sentence remains owned by an existing formal target or explicit non-claim boundary. No new support atom, runtime-security inference, evidence transition, release decision, or publication claim was introduced. The security/custody EM2 publication-composition additions were re-reviewed; scanner deltas are line-wrapped ownership or non-inference clauses, and the composition adds no new material or support-bearing claim. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope. December 11, 2026. The new opening limits the observation to the two authored outputs. The change leaves support and evidence ownership intact. Reviewed the closing example and next decision on 2026-12-12. The disclosure example distinguishes an authored response from a prediction about a model. Reviewed the comparison and evidence limits on 2026-12-13. The longer list of possible lease states and the eleven required fields now support a comparison of two intended destinations. The check reads the schema and local fixture only."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -241,14 +241,6 @@
       "rationale": "Human-path restatement of the core transaction boundary.",
       "target_atom_id": "security-kernel-and-digital-scifs.core"
     },
-    "security-kernel-and-digital-scifs.prose.d3c4e86ecb57": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Reader-path explanation of visible authority evidence, owned more precisely by the interfaces."
-    },
-    "security-kernel-and-digital-scifs.prose.6e3d2df5c92f": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Metaphorical human-path phrasing, not a distinct operational claim."
-    },
     "security-kernel-and-digital-scifs.prose.a5587d1bc937": {
       "state": "duplicate_of_atom",
       "rationale": "Example of undeclared shared isolation surfaces.",
@@ -310,11 +302,6 @@
       "rationale": "Restates joint frontier accounting.",
       "target_atom_id": "security-kernel-and-digital-scifs.mechanism.014"
     },
-    "security-kernel-and-digital-scifs.prose.f417ff754f01": {
-      "state": "duplicate_of_atom",
-      "rationale": "Illustrates the owned lifecycle mechanism.",
-      "target_atom_id": "security-kernel-and-digital-scifs.mechanism.010"
-    },
     "security-kernel-and-digital-scifs.prose.cc4f901922d7": {
       "state": "duplicate_of_atom",
       "rationale": "Restates the explicit non-inference boundary.",
@@ -329,15 +316,6 @@
       "state": "duplicate_of_atom",
       "rationale": "Restates declared mediation inventory and finite-evidence ceiling.",
       "target_atom_id": "security-kernel-and-digital-scifs.mechanism.005"
-    },
-    "security-kernel-and-digital-scifs.prose.9a19947158b9": {
-      "state": "historical_or_source_report",
-      "rationale": "Exact current-schema gap observation retained in the minimum boundary."
-    },
-    "security-kernel-and-digital-scifs.prose.952f0cc91b88": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the finite record non-claim.",
-      "target_atom_id": "security-kernel-and-digital-scifs.invariant.015"
     },
     "security-kernel-and-digital-scifs.prose.3262b47821af": {
       "state": "duplicate_of_atom",
@@ -450,16 +428,6 @@
       "state": "editorial_or_question",
       "rationale": "Scanner fragment created by a line break; the complete sentence is retained elsewhere."
     },
-    "security-kernel-and-digital-scifs.prose.21aa8ddf56ed": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the current minimum evidence disposition.",
-      "target_atom_id": "security-kernel-and-digital-scifs.minimum.001"
-    },
-    "security-kernel-and-digital-scifs.prose.97ace20a97b3": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the minimum non-claims.",
-      "target_atom_id": "security-kernel-and-digital-scifs.minimum.001"
-    },
     "security-kernel-and-digital-scifs.prose.8ccfea94eb82": {
       "state": "nonmaterial_explanation",
       "rationale": "Line-wrapped mature-endpoint or current-result boundary already governed by structured chapter atoms; it adds no independent material claim."
@@ -467,10 +435,6 @@
     "security-kernel-and-digital-scifs.prose.270ea9ecb81b": {
       "state": "historical_or_source_report",
       "rationale": "Reports the frozen Campaign 6 attack failure and its exact non-claim boundary; it adds no independent security proposition."
-    },
-    "security-kernel-and-digital-scifs.prose.8fa6cd2c2ff5": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Line-wrapped cross-chapter handoff fragment; the complete boundary is owned by existing structured atoms and creates no independent support-bearing claim."
     },
     "security-kernel-and-digital-scifs.prose.02385b451d00": {
       "state": "nonmaterial_explanation",
@@ -523,6 +487,19 @@
     "security-kernel-and-digital-scifs.prose.9b2198b3919e": {
       "state": "historical_or_source_report",
       "rationale": "This limits the unlink probe to the path observation. It supplies no recoverability result."
+    },
+    "security-kernel-and-digital-scifs.prose.01d82c63ddef": {
+      "state": "historical_or_source_report",
+      "rationale": "The worked example uses two authored outputs. This describes the inputs of the local exercise only."
+    },
+    "security-kernel-and-digital-scifs.prose.50a4ead6cb25": {
+      "state": "historical_or_source_report",
+      "rationale": "Reviewed the eleven required keys in schemas/authority_use_receipt.schema.json. The example exercises recipient identity and shows why syntactically present fields leave enforcement unverified."
+    },
+    "security-kernel-and-digital-scifs.prose.819ce3051402": {
+      "state": "duplicate_of_atom",
+      "rationale": "Applies the finite schema limit to the recipient example. The local test compares a hypothetical approval with a field and observes no actual delivery.",
+      "target_atom_id": "security-kernel-and-digital-scifs.invariant.015"
     }
   },
   "prose_review_lineage": [
@@ -555,6 +532,115 @@
         "security-kernel-and-digital-scifs.prose.ba444f22e393"
       ],
       "recorded_on": "2026-08-03"
+    },
+    {
+      "retired_candidate_id": "security-kernel-and-digital-scifs.prose.6e3d2df5c92f",
+      "retired_source": "chapters/security-kernel-and-digital-scifs.qmd:72",
+      "retired_sentence": "The protected path must remain narrower than the system's curiosity and usefulness, and a secure handle is valuable precisely because it reveals less than the model might want.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Metaphorical human-path phrasing, not a distinct operational claim."
+      },
+      "retirement_reason": "The new opening limits the observation to the two authored outputs. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "security-kernel-and-digital-scifs.prose.d3c4e86ecb57",
+      "retired_source": "chapters/security-kernel-and-digital-scifs.qmd:70",
+      "retired_sentence": "A system should not handle secrets, approvals, or protected memory unless the access path, clearance, receipt, and denial behavior are visible.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Reader-path explanation of visible authority evidence, owned more precisely by the interfaces."
+      },
+      "retirement_reason": "The new opening limits the observation to the two authored outputs. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "security-kernel-and-digital-scifs.prose.21aa8ddf56ed",
+      "retired_sentence": "The current repository proves only finite record and route consequences plus one bounded fail-closed negative result.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the current minimum evidence disposition.",
+        "target_atom_id": "security-kernel-and-digital-scifs.minimum.001"
+      },
+      "retirement_reason": "The disclosure example distinguishes an authored response from a prediction about a model.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/security-kernel-and-digital-scifs.qmd:632",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "security-kernel-and-digital-scifs.prose.8fa6cd2c2ff5",
+      "retired_sentence": "poisoning, backdoors, extraction, inversion, transfer, adaptive, multimodal, or",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Line-wrapped cross-chapter handoff fragment; the complete boundary is owned by existing structured atoms and creates no independent support-bearing claim."
+      },
+      "retirement_reason": "The disclosure example distinguishes an authored response from a prediction about a model.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/security-kernel-and-digital-scifs.qmd:679",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "security-kernel-and-digital-scifs.prose.97ace20a97b3",
+      "retired_sentence": "It does not prove isolation, complete mediation, prompt-injection containment, semantic non-disclosure, effect-complete revocation, side-channel safety, privacy, or production security.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the minimum non-claims.",
+        "target_atom_id": "security-kernel-and-digital-scifs.minimum.001"
+      },
+      "retirement_reason": "The disclosure example distinguishes an authored response from a prediction about a model.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/security-kernel-and-digital-scifs.qmd:632",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "security-kernel-and-digital-scifs.prose.952f0cc91b88",
+      "retired_sentence": "Schema validity must not be confused with an enforced security transaction.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the finite record non-claim.",
+        "target_atom_id": "security-kernel-and-digital-scifs.invariant.015"
+      },
+      "retirement_reason": "The longer list of possible lease states and the eleven required fields now support a comparison of two intended destinations. The check reads the schema and local fixture only.",
+      "recorded_on": "2026-12-13",
+      "retired_source": "chapters/security-kernel-and-digital-scifs.qmd:405",
+      "replacement_candidate_ids": [
+        "security-kernel-and-digital-scifs.prose.50a4ead6cb25",
+        "security-kernel-and-digital-scifs.prose.819ce3051402"
+      ]
+    },
+    {
+      "retired_candidate_id": "security-kernel-and-digital-scifs.prose.9a19947158b9",
+      "retired_sentence": "Its eleven required fields—`handle_id`, `principal`, `purpose`, `destination`, `allowed_action`, `clearance`, `approval_record`, `scif_lifecycle`, `sanitized_output`, `residual_leak_risk`, and `revocation_path`—do not yet encode a complete threat model, exact policy/evaluator identity, data and taint scope, nonce and use count, isolation grade, actual effects, telemetry completeness, declassification authority, descendants, external effects, or incident closure.",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "Exact current-schema gap observation retained in the minimum boundary."
+      },
+      "retirement_reason": "The longer list of possible lease states and the eleven required fields now support a comparison of two intended destinations. The check reads the schema and local fixture only.",
+      "recorded_on": "2026-12-13",
+      "retired_source": "chapters/security-kernel-and-digital-scifs.qmd:405",
+      "replacement_candidate_ids": [
+        "security-kernel-and-digital-scifs.prose.50a4ead6cb25",
+        "security-kernel-and-digital-scifs.prose.819ce3051402"
+      ]
+    },
+    {
+      "retired_candidate_id": "security-kernel-and-digital-scifs.prose.f417ff754f01",
+      "retired_sentence": "A lease should move through explicit states such as `requested`, `denied`, `scoped`, `active`, `used`, `declassified`, `committed`, `aborted`, `expired`, `revoked`, `recovered`, `compensated`, and `residual_open`.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Illustrates the owned lifecycle mechanism.",
+        "target_atom_id": "security-kernel-and-digital-scifs.mechanism.010"
+      },
+      "retirement_reason": "The longer list of possible lease states and the eleven required fields now support a comparison of two intended destinations. The check reads the schema and local fixture only.",
+      "recorded_on": "2026-12-13",
+      "retired_source": "chapters/security-kernel-and-digital-scifs.qmd:244",
+      "replacement_candidate_ids": [
+        "security-kernel-and-digital-scifs.prose.50a4ead6cb25",
+        "security-kernel-and-digital-scifs.prose.819ce3051402"
+      ]
     }
   ],
   "non_claims": [

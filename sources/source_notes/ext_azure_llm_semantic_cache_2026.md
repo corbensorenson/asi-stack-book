@@ -5,8 +5,8 @@
 | Source ID | `ext_azure_llm_semantic_cache_2026` |
 | Source title | Azure API Management LLM semantic cache lookup policy |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | Current official documentation inspected 2026-07-23, https://learn.microsoft.com/en-ie/azure/api-management/llm-semantic-cache-lookup-policy |
-| Ingestion basis | Official product documentation; no local semantic-cache deployment or quality result. |
+| Source version / URL | Official documentation inspected 2026-07-23, https://learn.microsoft.com/en-ie/azure/api-management/llm-semantic-cache-lookup-policy |
+| Ingestion basis | Official documentation inspected in July and checked on 2026-12-12. No service or performance run. |
 
 ## Thesis
 
@@ -24,9 +24,16 @@ hit can be incorrect, outdated, or unsafe.
 
 ## Evidence
 
-The documentation specifies policy behavior and a correctness warning. It does
-not establish a universally safe similarity threshold, semantic equivalence,
-freshness, or cost benefit.
+The overview distinguishes reuse of an existing answer from saving
+prompt work. In the attributes table, lower threshold values demand
+a closer match. The lookup uses an embeddings backend. The
+documentation cautions that a similar request can receive an
+outdated or incorrect answer.
+
+Test near-identical requests for which the correct answers differ.
+Count wrong reuse before estimating saved model calls. Charge for
+embedding and lookup on misses as well as hits. The guide supplies
+no measured threshold for a new application.
 
 ## Failure Modes
 

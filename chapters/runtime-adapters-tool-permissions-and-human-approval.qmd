@@ -4,7 +4,7 @@ chapter_id: "runtime-adapters-tool-permissions-and-human-approval"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "talos"
   - "deterministic_capability_compilation"
@@ -48,6 +48,13 @@ open_evidence_gaps:
   - "No natural multi-target adapter campaign, independently observed OS/hardware confinement, prompt-injection comparison, live approval-quality study, deployed secret broker, distributed authority service, target-service rollback, causal ablation, clean reproduction, or heterogeneous transfer result exists; no support-state promotion is implied by this semantic sweep."
 ---
 
+A worker writes a file, then loses permission while a second write
+waits. Keep the first change in the history and deny the second
+if revocation reached the commit check first. A missing response
+poses a different problem. The first write may already have committed.
+[Follow the request through the adapter](#grant-to-effect-runtime)
+before deciding whether another attempt is appropriate.
+
 ## Chapter status
 
 | Field | Value |
@@ -84,16 +91,25 @@ The runtime-adapter layer sits after artifact graphs so the reader already has t
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** In a hypothetical repository repair, one generated-file write is authorized and observed. A second queued write reaches the adapter after revocation. If revocation and effect commit are ordered by the same qualified gate, the second write is denied; an old approval token cannot supply current permission.
+**Concrete lens.** Suppose the owner asks to restore the file. A
+colleague has corrected a second error in the meantime.
 
-The runtime adapter owns the action boundary: an exact request and current grant go in; denial, an observed effect, or an explicitly unknown outcome comes out. Artifact graphs retain those records, verification judges the named postconditions, and operations owns incident recovery. These responsibilities can share a process, but their evidence obligations remain different.
+Compare the current bytes with the result of the original write
+before restoring anything. Replacing the whole file would destroy
+the colleague’s correction. A reviewer with authority to recover
+the earlier version can inspect the two changes and choose a narrower
+repair. If the baseline is still current and recovery is covered,
+an ordinary checked restore may suffice.
 
-An applicable human request or standing policy may already authorize the work. The adapter checks that scope instead of requesting another approval by habit. Missing permission calls for denial or escalation; a slow tool response calls for outcome reconciliation. Confusing those cases can either widen authority or duplicate an effect.
+Now let the action be delivery of a message. Reverting the local
+draft leaves a copy with the recipient. Check delivery separately,
+identify who can send a correction and record what remains exposed.
+If a response timed out, resolve the original request with the
+receiver before deciding whether to repeat it.
 
-Recovery is another action with its own authority. Restoring a file is possible only when the baseline is still appropriate and no intervening edit is silently overwritten. A message already delivered cannot be unsent by restoring local state; compensation and remaining exposure need separate records.
-
-When policy requires human review, the gate also needs usable information and a qualified, available reviewer. Delay, rotation, or a hold may be appropriate when review is degraded. A declared reviewer field does not demonstrate reviewer competence.
-
+A named reviewer may lack access to the receiving system. Hold the
+unresolved action until someone qualified can inspect the evidence
+and make the decision that the policy assigns to them.
 :::
 
 ## Problem
@@ -165,9 +181,8 @@ The claim remains at `argument` support. Talos supplies adapter and approval dis
 
 ### Claim-source mapping status
 
-Appendix C and the source crosswalk map the assigned sources at their
-individually recorded local-cache, public-project, source-note, local-whitepaper,
-or metadata-only boundary. Together they support
+Appendix C identifies which sources have a claim mapping. The crosswalk
+also includes works waiting for a decision. The mapped sources support
 typed effects, capability and secret mediation, approval and human-factors
 pressure, partitioned authority, adversarial tool-use evaluation, control/data
 separation, threat coverage, rollback, and receipt design. They do not
@@ -246,6 +261,7 @@ The complete effect contract has eighteen mechanisms:
     harnesses, and the full adapter under matched natural work.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative delivery problem. A timeout after submission leaves acceptance unknown. Assign someone to check the destination before sending a duplicate."
 flowchart TD
   accTitle: Proposed adapter effect admission and custody
   accDescr: The adapter binds an exact request to current authority, policy-required approval, and a qualified execution and recovery boundary. Failed gates lead to denial or escalation; admitted dispatch leads to observation or an unknown outcome, then verification and recovery custody. Both paths retain a scoped receipt and residual owner. The drawing does not prove commit ordering, enforcement, observation completeness, or restoration.
@@ -385,11 +401,13 @@ The paper uses duplicate suppression and delivery acknowledgment to show how the
 
 ### Grounding witnesses and environmental evidence
 
-The Platonic World Model treats a classifier, sensor, database query, theorem
-prover, simulator, or skill as a qualified grounding witness. Its contract
-names domain, calibration, output evidence, known failures, version, latency,
-and expiry. Recognition does not define the concept, and agreement among models
-with a shared training lineage does not count as independent corroboration.
+Two classifiers agree. Did they learn from the same observations?
+Sorenson’s [account of corroboration](../papers/platonic_world_model.html#multimodal-triangulation) makes that question relevant
+even when their names differ. The [grounding contract](../papers/platonic_world_model.html#the-grounding-contract) records
+what a recognizer was checked against, its version, calibration,
+known failures and when it was checked. That date alone cannot say
+how long to trust the result. This chapter adds an expiry rule.
+The paper treats latency separately under [model integration](../papers/platonic_world_model.html#model-integration).
 
 Deterministic Capability Compilation adds a complementary rule for adaptation:
 the environment supplies evidence, not authority. Residual learners operate
@@ -401,8 +419,12 @@ fallback, quarantine, or a governed update proposal.
 
 ### The Effect Commit Kernel
 
-The Reflexive Router draws a hard line between understanding an action and
-committing an effect. Natural-language interpretation, a learned router, a
+An assistant correctly understands “save a draft.” The service
+acknowledges the request, but a fresh read finds no draft. Which
+step succeeded? Sorenson’s *Reflexive Router* separates
+[interpreting an action](../papers/reflexive_router_whitepaper.html#action-understanding-router-1) from
+[checking what changed](../papers/reflexive_router_whitepaper.html#effect-commit-kernel-1). The evidence supports the
+interpretation. The missing draft calls for reconciliation. Natural-language interpretation, a learned router, a
 workflow compiler, or a direct capability command may propose a typed effect.
 Only a narrow Effect Commit Kernel may authorize, prepare, commit, observe,
 verify, record, compensate, or quarantine it. A direct command can skip action
@@ -417,13 +439,25 @@ Preparation is not execution; a tool's success return is not observation; an
 observed change is not verification; and compensation is not erasure of an
 irreversible external effect.
 
-Terminal custody must cover `denied`, `prepared`, `committed`, `observed`,
-`verified`, `partially_effected`, `rolled_back`, `compensated`, `quarantined`,
-and `unknown_outcome`. Retry is permitted only when the original attempt and
-observed effect state make duplication safe. Every committed or indeterminate
-path needs recoverable effect custody feeding the typed result packet, Chronicle,
-artifact graph, residual ledger, and incident monitor. If a crash prevents the
-receipt from being returned, the unresolved attempt remains owned.
+The buyer's screen times out after they click Order. Should they send
+the order again? First find what the last record actually establishes.
+
+- A request marked `denied` was refused. A
+  `prepared` request was ready to send. Neither entry records delivery.
+- A `committed` operation needs an account of what changed. Mark the
+  effect `observed` when a check finds it and `verified` when the
+  observation satisfies the intended result. If only one of two items
+  arrived, retain `partially_effected` and identify the outstanding item.
+- A local reservation can be `rolled_back`. An unwanted delivery might
+  be `compensated` by a refund. Check for the refund separately.
+- Keep a disputed attempt `quarantined`. If the crash left no receipt
+  and delivery is uncertain, retain `unknown_outcome` and assign someone
+  to reconcile the supplier's records.
+
+Retry only when the original attempt and the observed effect make
+duplication safe. Preserve the history of every committed or uncertain
+attempt for the typed result packet, Chronicle, artifact graph, residual
+ledger and incident monitor.
 
 This is the effect-boundary projection of the minimum trusted kernel and
 bounded liveness. Identity, authority, policy, observation, sandboxing, and
@@ -534,35 +568,35 @@ Runtime work reaches tools through the Runtime Adapter Invocation.
 
 Minimum fields:
 
-- `invocation_id`
-- `invocation_state`
-- `job_id`
-- `adapter_id`
-- `target_type`
-- `capability`
-- `permission_required`
-- `sandbox_mode`
-- `impact_class`
-- `risk_tier`
-- `approval_required`
-- `approval_record`
-- `approval_scope`
-- `approval_expiry`
-- `authority_handle`
-- `inputs`
-- `effect_lease`
-- `effect_receipt`
-- `pre_state_ref`
-- `post_state_ref`
-- `external_side_effects`
-- `verification_refs`
-- `rollback_handle`
-- `irreversible_residuals`
-- `incident_refs`
-- `audit_refs`
-- `residuals`
-- `support_state_effect`
-- `non_claims`
+- **Which worker is about to exercise which capability?** `invocation_id`,
+  `invocation_state`,
+  `job_id`,
+  `adapter_id`,
+  `target_type`,
+  `capability`
+- **How consequential is the operation, and what review does it require?** `permission_required`,
+  `sandbox_mode`,
+  `impact_class`,
+  `risk_tier`,
+  `approval_required`
+- **Does the approval cover this action now?** `approval_record`,
+  `approval_scope`,
+  `approval_expiry`,
+  `authority_handle`
+- **Which inputs and permission accompanied the reported effect?** `inputs`,
+  `effect_lease`,
+  `effect_receipt`
+- **Did the observed change match the report?** `pre_state_ref`,
+  `post_state_ref`,
+  `external_side_effects`,
+  `verification_refs`
+- **What can still be restored or investigated?** `rollback_handle`,
+  `irreversible_residuals`,
+  `incident_refs`,
+  `audit_refs`
+- **Which effects and claims remain unresolved?** `residuals`,
+  `support_state_effect`,
+  `non_claims`
 
 Execution owns adapters. Security mediates secrets and authority handles. Evidence records effect receipts, rollback handles, residuals, and deployment outcomes.
 
@@ -874,20 +908,20 @@ baseline reproduction, or SOTA standing.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Runtime Adapters, Tool Permissions, and Human Approval's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_claw_swe_bench_2026` | Passage-reviewed comparator: Claw-SWE-Bench: A Benchmark for Evaluating OpenClaw-style Agent Harnesses on Coding Tasks. Supports binding coding-agent outcomes to a fixed model, harness, workspace, patch extraction, evaluator, runtime budget, and cost rather than attributing a harness result to the model alone. | Primary preprint comparator only; no reported task, score, harness, cost, contamination control, or safety result was reproduced here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_txfs_2018` | Passage-reviewed comparator: TxFS: Leveraging File-System Crash Consistency to Provide ACID Transactions. Supports distinguishing declared effect-inventory restoration from ACID filesystem transactions, conflict isolation, crash consistency, durability, and bounded transaction capacity. | TxFS was not installed or reproduced; the local directory and state-tree snapshots do not establish filesystem transactions, crash safety, process recovery, service recovery, or external-effect atomicity. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `qcsa_whitepaper` | Passage-reviewed comparator: [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Adds the hard capability-separation rule: semantic resolution, aliases, address confidence, and certificates never grant authority; the physical route must independently bind actor, target, operation, scope, policy, data, reversibility, approvals, and receipts. The later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. One reversible local effect does not establish permission correctness, production safety, human-approval quality, chapter-core promotion, AGI, or ASI. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_elizaos_agent_runtime_2026` | Passage-reviewed comparator: elizaOS Agent Runtime and Scenario Runner. Supplies a current implementation comparator for modular actions, providers, evaluators, services, runtime lifecycle, guarded host access, and scenario execution with an explicit boundary between in-process diagnostics and externally qualified provider evidence. | Official software and documentation review only; no plugin, permission, sandbox, scenario, provider qualification, security, or production result was executed or reproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_hermes_agent_2026` | Passage-reviewed comparator: Hermes Agent: Learning, Memory, Tools, and Security Architecture. Supplies a current implementation comparator for dangerous-command approval, file-write restrictions, container isolation, credential filtering, context scanning, cross-session isolation, tool backends, and optional staged approval of agent-authored skill mutations. | Official software and documentation review only; no command, sandbox, tool, approval, skill-write, security, or deployment result was reproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_openclaw_agent_runtime_2026` | Passage-reviewed comparator: OpenClaw Gateway, Agent Runtime, ACP, and Self-Learning Architecture. Supplies a current implementation comparator that separates sandbox placement, tool availability policy, approval, and elevated execution, while documenting that ACP external harnesses retain their own execution authorization and are not wrapped by the parent sandbox. | Official software and documentation review only; no policy, sandbox, approval, elevation, ACP confinement, effect observation, or security result was reproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mage_vl_cowork_2026` | Passage-reviewed comparator: Mage-VL-Cowork: A Full Training Recipe to Learn Hybrid Computer Use From Evolved Harnesses. A concrete GUI/terminal policy trained from an evolved teacher harness and reusable task-generation workflows. Extra action channels can hurt the distilled student when they introduce ambiguous routing. | The OSWorld result uses 361 tasks, excludes Google Drive, permits 50 steps and averages two runs. This configuration-specific result is not evidence of permission enforcement, general desktop safety or a drop-in runtime. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_end_to_end_arguments_1984` | Passage-reviewed comparator: End-to-End Arguments in System Design. The paper uses duplicate suppression and delivery acknowledgment to show how the application's requirements determine where a correctness check belongs. | The argument concerns the placement of correctness functions. A receiving journal supports a durable-commit claim under stated assumptions. It leaves delivery and consumption open when those occur at a later boundary. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Separates learning from external feedback from permission to act. | The stated constraint leaves implementation and enforcement unverified. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Separates a recognizer from the definition it serves and asks whether models share evidence. Adapter declarations include latency. | The date of the last qualification does not specify the expiry required by this chapter. |
+| `ext_claw_swe_bench_2026` | **Source note only** · Claw-SWE-Bench: A Benchmark for Evaluating OpenClaw-style Agent Harnesses on Coding Tasks. Supports binding coding-agent outcomes to a fixed model, harness, workspace, patch extraction, evaluator, runtime budget, and cost rather than attributing a harness result to the model alone. | Primary preprint comparator only; no reported task, score, harness, cost, contamination control, or safety result was reproduced here. |
+| `ext_txfs_2018` | **Source note only** · TxFS: Leveraging File-System Crash Consistency to Provide ACID Transactions. Supports distinguishing declared effect-inventory restoration from ACID filesystem transactions, conflict isolation, crash consistency, durability, and bounded transaction capacity. | TxFS was not installed or reproduced; the local directory and state-tree snapshots do not establish filesystem transactions, crash safety, process recovery, service recovery, or external-effect atomicity. |
+| `qcsa_whitepaper` | **Author manuscript** · [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Adds the hard capability-separation rule: semantic resolution, aliases, address confidence, and certificates never grant authority; the physical route must independently bind actor, target, operation, scope, policy, data, reversibility, approvals, and receipts. The later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. One reversible local effect does not establish permission correctness, production safety, human-approval quality, chapter-core promotion, AGI, or ASI. |
+| `ext_elizaos_agent_runtime_2026` | **Source note only** · elizaOS Agent Runtime and Scenario Runner. Supplies a current implementation comparator for modular actions, providers, evaluators, services, runtime lifecycle, guarded host access, and scenario execution with an explicit boundary between in-process diagnostics and externally qualified provider evidence. | Official software and documentation review only; no plugin, permission, sandbox, scenario, provider qualification, security, or production result was executed or reproduced. |
+| `ext_hermes_agent_2026` | **Source note only** · Hermes Agent: Learning, Memory, Tools, and Security Architecture. Supplies a current implementation comparator for dangerous-command approval, file-write restrictions, container isolation, credential filtering, context scanning, cross-session isolation, tool backends, and optional staged approval of agent-authored skill mutations. | Official software and documentation review only; no command, sandbox, tool, approval, skill-write, security, or deployment result was reproduced. |
+| `ext_openclaw_agent_runtime_2026` | **Source note only** · OpenClaw Gateway, Agent Runtime, ACP, and Self-Learning Architecture. Supplies a current implementation comparator that separates sandbox placement, tool availability policy, approval, and elevated execution, while documenting that ACP external harnesses retain their own execution authorization and are not wrapped by the parent sandbox. | Official software and documentation review only; no policy, sandbox, approval, elevation, ACP confinement, effect observation, or security result was reproduced. |
+| `ext_mage_vl_cowork_2026` | **External comparator** · Mage-VL-Cowork: A Full Training Recipe to Learn Hybrid Computer Use From Evolved Harnesses. A concrete GUI/terminal policy trained from an evolved teacher harness and reusable task-generation workflows. Extra action channels can hurt the distilled student when they introduce ambiguous routing. | The OSWorld result uses 361 tasks, excludes Google Drive, permits 50 steps and averages two runs. This configuration-specific result is not evidence of permission enforcement, general desktop safety or a drop-in runtime. |
+| `ext_end_to_end_arguments_1984` | **External comparator** · End-to-End Arguments in System Design. The paper uses duplicate suppression and delivery acknowledgment to show how the application's requirements determine where a correctness check belongs. | The argument concerns the placement of correctness functions. A receiving journal supports a durable-commit claim under stated assumptions. It leaves delivery and consumption open when those occur at a later boundary. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2.1 governed adapter boundary
@@ -925,21 +959,21 @@ transfer remain untested.
 
 ## Summary
 
-Runtime adapters form the leased external-effect boundary. Their distinct job is
-to dispatch, independently observe, contain, and receipt one exact effect under
-current authority; objective, policy, approval legitimacy, artifact truth,
-evidence, support, readiness, and release remain elsewhere. Source mappings retain their
-individual passage, documentation, or metadata boundaries.
+In the [adapter example](#worked-adapter-trace-approval-is-valid-then-the-lease-is-revoked), the first write has already happened when the editor withdraws permission.
+A separate read confirms the change.
+Refuse the queued second write.
+Undoing the first write requires separate authorization.
+If a remote worker lost its reply, inspect the destination before deciding whether to try again.
 
-The proposed contract admits effects only under applicable authority and a qualified execution boundary. It keeps refusal, observed state, verification, recovery, and unresolved outcome distinct. The repository has bounded local write/restore and synthetic policy results, not a deployed approval service, production sandbox, live secret broker, distributed revocation service, or open-world recovery result. Completing this chapter does not require pretending that those future research campaigns have run.
+A second editor might have saved new work in the meantime.
+Compare the observed contents with both the proposed change and the earlier file.
+Restoring yesterday’s version without that check could destroy someone else’s work.
 
-The current evidence remains narrow: one schema, five authored fixture
-families, one rollback-exact temp-file effect, the bounded P4/M5 policy result,
-adjacent bounded QCSA results, and the finite Lean surface described in
-[scoped formal results](#formalization-hooks). A natural multi-target comparison with independently developed
-effect observers, clean reproduction, real effects, and heterogeneous transfer
-is still required. Until it passes, the local result supports one policy
-subclaim; it does not prove adapter safety.
+The local write and restore example, policy cases and [scoped formal results](#formalization-hooks) concern particular operations under declared assumptions.
+They leave a practical question open.
+Can an independent observer distinguish a failed action from a lost acknowledgement when several destinations are involved?
+Test that difference before trusting an automatic retry.
+A worker that reads back its own request cannot tell whether the change reached the destination.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -976,7 +1010,6 @@ Across 77 atoms, the terminal ledger records 77 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Runtime Adapters owns the local effect lease, but a permitted call can still
-miss a physical deadline or violate plant dynamics. **Embodied Agency, Real-Time Control, and Physical Safety** owns the independent safety envelope,
-fallback controller, interlocks, observed physical effects, and recovery path
-before physical traces cross stack boundaries.
+A file can sometimes wait for a second inspection.
+A physical process can keep changing while the operator waits.
+In [Embodied Agency, Real-Time Control, and Physical Safety](embodied-agency-real-time-control-and-physical-safety.qmd), ask how long the last observation remains useful, who can stop the operation and what to do when a fresh observation arrives too late.

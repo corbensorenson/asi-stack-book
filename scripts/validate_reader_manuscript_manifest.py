@@ -17,6 +17,9 @@ import re
 import sys
 from typing import Any
 
+from admission_guard import canonical_access, ordinary
+from source_refresh import check_stages
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "manifest.json"
@@ -1262,6 +1265,7 @@ def validate_chapter_records(
     contract: dict[str, Any] | None,
     voice_slot_ids: set[str],
     errors: list[str],
+    *, proposed: dict[str, str] | None = None,
 ) -> None:
     records = data.get("chapter_records")
     if not isinstance(records, list):
@@ -1291,12 +1295,14 @@ def validate_chapter_records(
             errors.append(f"{owner}: title must match book_structure.json title {expected_title!r}.")
 
         file_path = record.get("file")
-        if not isinstance(file_path, str) or not file_path.startswith("editions/reader_manuscript/v1_0/chapters/"):
+        if not isinstance(file_path, str) or file_path != f"editions/reader_manuscript/v1_0/chapters/{chapter_id}.qmd":
             errors.append(f"{owner}: file must be under editions/reader_manuscript/v1_0/chapters/.")
-        elif not (ROOT / file_path).exists():
+        elif file_path not in (proposed or {}) and not (ROOT / file_path).exists():
             errors.append(f"{owner}: curated chapter file does not exist: {file_path}")
         else:
-            curated_text = (ROOT / file_path).read_text(encoding="utf-8", errors="ignore")
+            ordinary(ROOT / file_path)
+            curated_text = (proposed[file_path] if proposed and file_path in proposed
+                            else (ROOT / file_path).read_text(encoding="utf-8", errors="ignore"))
             if curated_text.count("\n## Minimum Viable Implementation") != 1:
                 errors.append(
                     f"{owner}: curated chapter must contain exactly one canonical "
@@ -1445,7 +1451,7 @@ def validate_docs_reference_manifest(errors: list[str]) -> None:
             errors.append(f"{rel(path)} must mention {needle}.")
 
 
-def main() -> None:
+def check_manifest() -> None:
     errors: list[str] = []
     data = load_json(MANIFEST)
     if not isinstance(data, dict):
@@ -1475,6 +1481,15 @@ def main() -> None:
         "Reader manuscript manifest validation passed: "
         f"{data.get('status')} with {len(data.get('chapter_records', []))} curated chapter record(s)."
     )
+
+
+def main() -> None:
+    try:
+        with canonical_access(ROOT):
+            check_stages(ROOT, "curated-starter", "reader-review")
+            check_manifest()
+    except (ValueError, OSError) as error:
+        raise SystemExit(f"Reader manuscript check refused: {error}") from error
 
 
 if __name__ == "__main__":

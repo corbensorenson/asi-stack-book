@@ -9,6 +9,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+from validate_reader_key_figures import PORTRAIT, draft_record, figure_versions
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "manifest.json"
@@ -77,7 +79,7 @@ def fail(errors: list[str]) -> None:
 
 
 def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(draft_record(path))
 
 
 def normalize_hex(value: str) -> str | None:
@@ -167,13 +169,48 @@ def rounded(value: float) -> float:
     return round(value, 2)
 
 
-def analyze_figure(figure: dict[str, Any], errors: list[str]) -> dict[str, Any]:
+def check_portrait(root: ET.Element, errors: list[str]) -> None:
+    """The live trace inherits ink from the text rule, with three panel fills."""
+    prefix = "intent_to_artifact_trace"
+    styles = root.findall(".//{*}style")
+    css = styles[0].text or "" if len(styles) == 1 else ""
+    rules = parse_style(root)
+    ink_match = re.search(r"\btext\s*\{[^}]*?\bfill:\s*(#[a-fA-F0-9]+)\s*[;}]", css)
+    ink = normalize_hex(ink_match[1]) if ink_match else None
+    background = root.find("{*}rect")
+    canvas = normalize_hex(background.get("fill", "")) if background is not None else None
+    panels = ("stage", "gate", "observation")
+    fills = [style_color(rules, key, "fill") for key in panels]
+    edges = [style_color(rules, key, "stroke") for key in panels]
+    arrow = style_color(rules, "arrow", "stroke")
+    markers = marker_fill_colors(root)
+    if not (ink and canvas and arrow and all(fills + edges) and markers):
+        errors.append(f"{prefix}: missing foreground, panel, line or marker colors")
+        return
+    if (rules.get("arrow", {}).get("marker-end") != "url(#arrow)"
+            or root.find(".//{*}marker[@id='arrow']/{*}path") is None):
+        errors.append(f"{prefix}: missing arrowhead binding")
+    for node in root.findall("{*}text"):
+        key = node.get("class", "")
+        size = font_size_px(rules, key)
+        if key not in {"title", "label", "detail"} or not size or size < MIN_TEXT_SIZE_PX:
+            errors.append(f"{prefix}: small or unknown font class {key}")
+        if "fill" in rules.get(key, {}) or node.get("fill"):
+            errors.append(f"{prefix}: text overrides the checked ink")
+    if min(contrast_ratio(ink, fill) for fill in [canvas, *fills]) < TEXT_CONTRAST_MIN:
+        errors.append(f"{prefix}: insufficient text contrast")
+    pairs = [(line, canvas) for line in [arrow, *markers, *edges]] + list(zip(edges, fills))
+    if min_ratio(pairs) < GRAPHIC_CONTRAST_MIN:
+        errors.append(f"{prefix}: insufficient connector or panel contrast")
+
+
+def analyze_figure(figure: dict[str, Any], errors: list[str], source: bytes) -> dict[str, Any]:
     asset = str(figure.get("draft_asset_path", ""))
     figure_id = str(figure.get("id", ""))
     path = ROOT / asset
     owner = figure_id or asset
     try:
-        root = ET.parse(path).getroot()
+        root = ET.fromstring(source)
     except ET.ParseError as exc:
         errors.append(f"{owner}: {rel(path)} is not parseable SVG: {exc}.")
         return {"figure_id": figure_id, "asset_path": asset, "passed": False}
@@ -274,7 +311,7 @@ def analyze_figure(figure: dict[str, Any], errors: list[str]) -> dict[str, Any]:
     }
 
 
-def build_expected(errors: list[str]) -> dict[str, Any]:
+def build_expected(errors: list[str], live_errors: list[str]) -> dict[str, Any]:
     manifest = load_json(MANIFEST)
     figures = manifest.get("reader_handoff_contract", {}).get("key_figure_targets")
     if not isinstance(figures, list) or len(figures) != EXPECTED_COUNT:
@@ -294,7 +331,12 @@ def build_expected(errors: list[str]) -> dict[str, Any]:
         if not path.exists():
             errors.append(f"Missing key figure asset {asset}.")
             continue
-        figure_results.append(analyze_figure(figure, errors))
+        saved, current = figure_versions(path, live_errors)
+        figure_results.append(analyze_figure(figure, errors, saved))
+        if asset == PORTRAIT:
+            check_portrait(ET.fromstring(current), live_errors)
+        elif saved != current:
+            analyze_figure(figure, live_errors, current)
 
     text_min = min((record["minimum_text_contrast_ratio"] for record in figure_results), default=0)
     flow_min = min((record["minimum_flow_line_contrast_ratio"] for record in figure_results), default=0)
@@ -335,16 +377,10 @@ def build_expected(errors: list[str]) -> dict[str, Any]:
     }
 
 
-def validate_result(expected: dict[str, Any], write_result: bool, errors: list[str]) -> None:
+def validate_result(expected: dict[str, Any], errors: list[str]) -> None:
     serialized = json.dumps(expected, indent=2, sort_keys=True) + "\n"
-    if write_result:
-        RESULT.write_text(serialized, encoding="utf-8")
-        return
-    if not RESULT.exists():
-        errors.append(f"Missing {rel(RESULT)}; run {COMMAND} --write-result.")
-        return
-    if RESULT.read_text(encoding="utf-8") != serialized:
-        errors.append(f"{rel(RESULT)} is stale; run {COMMAND} --write-result.")
+    if draft_record(RESULT) != serialized.encode():
+        errors.append(f"{rel(RESULT)} differs from the historical contrast replay.")
 
 
 def require_fragment(owner: str, text: str, fragment: str, errors: list[str]) -> None:
@@ -404,7 +440,7 @@ def validate_surfaces(expected: dict[str, Any], errors: list[str]) -> None:
         for fragment in fragments:
             require_fragment(owner, text, fragment, errors)
 
-    review_text = REVIEW.read_text(encoding="utf-8") if REVIEW.exists() else ""
+    review_text = draft_record(REVIEW).decode("utf-8") if REVIEW.exists() else ""
     for record in expected.get("figure_results", []):
         asset = record.get("asset_path")
         figure_id = record.get("figure_id")
@@ -416,19 +452,22 @@ def validate_surfaces(expected: dict[str, Any], errors: list[str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write-result", action="store_true")
-    args = parser.parse_args()
+    parser.add_argument("--write-result", action="store_true", help="retired for frozen Reader evidence")
+    if parser.parse_args().write_result:
+        parser.error("The v1.0 record is frozen. Run without --write-result to replay it.")
 
     errors: list[str] = []
-    expected = build_expected(errors)
-    validate_result(expected, args.write_result, errors)
-    if not args.write_result:
-        validate_surfaces(expected, errors)
+    live_errors: list[str] = []
+    expected = build_expected(errors, live_errors)
+    errors.extend(live_errors)
+    validate_result(expected, errors)
+    draft_record(REVIEW)
+    validate_surfaces(expected, errors)
     if errors:
         fail(errors)
     summary = expected["summary"]
     print(
-        "Reader key-figure contrast validation passed: "
+        "Reader key-figure contrast validation passed for current sources and v1.0 replay. Historical metrics: "
         f"{expected['figure_count']} figure(s), "
         f"minimum text contrast {summary['minimum_text_contrast_ratio']}, "
         f"minimum flow-line contrast {summary['minimum_flow_line_contrast_ratio']}, "

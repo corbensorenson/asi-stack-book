@@ -5,12 +5,16 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+if __package__:
+    from .lean_module_check import compile_receipt
+else:
+    from lean_module_check import compile_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/CompactGenerationRefinement.lean"
@@ -433,11 +437,6 @@ def validate_source_results(errors: list[str]) -> dict[str, Any]:
     }
 
 
-def run(command: list[str], cwd: Path) -> dict[str, Any]:
-    completed = subprocess.run(command, cwd=cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if completed.returncode:
-        raise RuntimeError(completed.stdout)
-    return {"command": " ".join(command), "exit_code": 0, "output_sha256": hashlib.sha256(completed.stdout.encode()).hexdigest()}
 
 
 def portable_result(payload: dict[str, Any]) -> dict[str, Any]:
@@ -582,7 +581,7 @@ def build(errors: list[str]) -> dict[str, Any]:
         "mutation_receipts": mutations,
         "witness": witness,
         "verification": {
-            "lean": run(["lake", "env", "lean", "AsiStackProofs/CompactGenerationRefinement.lean"], ROOT / "lean"),
+            "lean": compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix(), merge=True),
             "result": "pass",
         },
         "support_state_effect": "none",
@@ -603,7 +602,7 @@ def build(errors: list[str]) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write-result", action="store_true")
+    parser.add_argument("--write-result", action="store_true", help="verify the frozen result in place")
     args = parser.parse_args()
     errors: list[str] = []
     result = build(errors)
@@ -628,11 +627,8 @@ def main() -> None:
             errors.append(f"model.{key} must be {value}, got {model.get(key)!r}.")
     jsonschema.validate(result, load(SCHEMA))
     serialized = json.dumps(result, indent=2) + "\n"
-    if args.write_result:
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(serialized, encoding="utf-8")
-    elif not RESULT.exists():
-        errors.append(f"{rel(RESULT)} is missing; run {COMMAND} --write-result.")
+    if not RESULT.is_file():
+        errors.append(f"{rel(RESULT)} is missing. Preserve the historical result.")
     else:
         recorded = load(RESULT)
         jsonschema.validate(recorded, load(SCHEMA))
@@ -640,7 +636,7 @@ def main() -> None:
         # platform/toolchain diagnostics, so that console digest is retained as
         # historical custody but excluded from semantic cross-platform drift.
         if portable_result(recorded) != portable_result(result):
-            errors.append(f"{rel(RESULT)} is stale; run {COMMAND} --write-result.")
+            errors.append(f"{rel(RESULT)} is stale. Preserve the historical result.")
     if errors:
         fail(errors)
     print(

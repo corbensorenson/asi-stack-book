@@ -4,10 +4,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 from typing import Any
 
+from lean_module_check import check_module
 from validate_protocol_examples import validate_value
 
 
@@ -390,18 +390,9 @@ def validate_lifecycle(errors: list[str]) -> dict[str, int]:
         errors.append(f"Lean cyclic-memory lifecycle surface is missing: {missing}")
     if len(theorem_names) != 34:
         errors.append(f"Lean cyclic-memory theorem count must be 34, observed {len(theorem_names)}")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/CoilAttentionMemory.lean"],
-        cwd=LEAN_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if completed.returncode != 0:
-        errors.append(
-            "Lean cyclic-memory lifecycle model did not compile: "
-            + (completed.stdout + completed.stderr).strip()
-        )
+    lean_error = check_module(ROOT, "AsiStackProofs/CoilAttentionMemory.lean")
+    if lean_error:
+        errors.append(f"Lean cyclic-memory lifecycle model did not compile: {lean_error}")
 
     address_zero = {"residue": 7, "winding": 0}
     address_one = {"residue": 7, "winding": 1}

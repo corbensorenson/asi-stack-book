@@ -1,0 +1,432 @@
+{
+  "local_line_edits": {
+    "scripts/build_claim_atom_registry.py": [
+      [
+        19,
+        19,
+        "from admission_guard import canonical_access, ordinary\nfrom projection_files import file_identity, install_file_set\n"
+      ],
+      [
+        159,
+        163,
+        "    # The working projection and original P1 receipt have different chapter sets.\n    # Supplemental reviews retain their own owners.\n"
+      ],
+      [
+        290,
+        291,
+        "            # Prose ordinals count scanner matches. The source line is in\n            # manifest_pointer, and the manifest owns only the chapter.\n            \"manifest\": (\n                f\"book_structure.json#chapter:{chapter_id}\" if role == \"prose\"\n                else f\"book_structure.json#chapter:{chapter_id}/{role}:{ordinal}\"\n            ),\n"
+      ],
+      [
+        396,
+        396,
+        "        # A link can supply the subject or even the verb of a claim. Keep the\n        # visible words and omit the destination before splitting into sentences.\n        text = re.sub(r\"\\[([^\\]\\n]+)\\]\\((?:[^()\\n]|\\([^()\\n]*\\))*\\)\", r\"\\1\", text)\n"
+      ],
+      [
+        397,
+        398,
+        "            sentence = compact(sentence)\n"
+      ],
+      [
+        420,
+        420,
+        "def render_challenges(entries: list[dict[str, Any]]) -> list[str]:\n    if not entries:\n        return []\n    lines = [\"## Open scope questions\", \"\",\n             \"A recorded result and a challenge to its interpretation can coexist. \"\n             \"The review below preserves the original decision.\", \"\"]\n    for item in entries:\n        lines.extend([\n            f\"### {item['title']}\", \"\",\n            f\"Claim `{item['atom_id']}` · {item['recorded_on']} · \"\n            f\"[Accepted decision](../../{item['transition_path']})\", \"\",\n            f\"**What the decision covers.** {item['accepted_scope']}\", \"\",\n            f\"**Objection.** {item['objection']}\", \"\", item[\"origin\"], \"\",\n            f\"**Who can judge it?** {item['reviewer_scope']}\", \"\", item[\"missing_evidence\"], \"\",\n            f\"**Disposition.** {item['decision']}\", \"\",\n            f\"**What would change it?** {item['revisit']}\", \"\",\n            f\"Review owner · `{item['owner']}` · \"\n            \"[How to submit or revise a challenge](../../docs/living_update_workflow.md#keep-an-objection-with-a-result)\", \"\",\n        ])\n    lines.extend([\"## Chapter propositions\", \"\"])\n    return lines\n\n\n"
+      ],
+      [
+        426,
+        426,
+        "    review_paths = {}\n    challenges = {}\n"
+      ],
+      [
+        433,
+        433,
+        "        challenges[chapter_id] = packet.get(\"scope_challenges\", [])\n        review_paths[chapter_id] = review_file\n"
+      ],
+      [
+        573,
+        573,
+        "    total_chapters = sum(len(part[\"chapters\"]) for part in structure[\"parts\"])\n    reviewed = len(chapters(structure))\n"
+      ],
+      [
+        576,
+        577,
+        "        \"Use this index to find a claim, check its review and follow the evidence that could change its status.\",\n"
+      ],
+      [
+        578,
+        579,
+        "        f\"This [registry](../evidence_quality/claim_atom_registry.json) and its [review files](../evidence_quality/claim_atom_reviews.json) \"\n        f\"cover **{reviewed} of the {total_chapters} current technical chapters**. An empty queue applies only to the scanned material.\",\n        \"\",\n        f\"Looking for one of the other {total_chapters - reviewed} chapters? \"\n        \"Use the [supplemental records and open questions](reader_manuscript_review.md#which-chapters-does-the-claim-registry-cover). \"\n        \"For the current conclusion of any Reader unit, open the [Reader crosswalk](../editions/reader_manuscript/current/conclusion_claim_crosswalk.json). \"\n        \"The [original P1 decision](post_v2_3_claim_proof_and_sota_challenge_roadmap.md) has its own historical scope.\",\n"
+      ],
+      [
+        582,
+        583,
+        "        f\"- Chapters in this registry: {reviewed}\",\n"
+      ],
+      [
+        604,
+        605,
+        "        report_lines.append(f\"| {chapter['title']} | {len(rows)} | {pending} | {prose_by_chapter[chapter['id']]} | [Review](../evidence_quality/claim_dossiers/{chapter['id']}.md) |\")\n        review_path = review_paths.get(chapter[\"id\"], REVIEWS.relative_to(ROOT).as_posix())\n"
+      ],
+      [
+        608,
+        609,
+        "            f\"Awaiting review in this chapter — {pending} structured candidates and {prose_by_chapter[chapter['id']]} prose candidates.\", \"\",\n"
+      ],
+      [
+        610,
+        611,
+        "            f\"[Read the chapter](../../{chapter['file']}) · [Check the review](../../{review_path}) · [Compare chapters](../../docs/claim_atom_registry.md)\", \"\",\n            *render_challenges(challenges.get(chapter[\"id\"], [])),\n"
+      ],
+      [
+        618,
+        620,
+        "            \"\", \"## Check a proposition\", \"\",\n            \"Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.\", \"\",\n"
+      ],
+      [
+        627,
+        628,
+        "        \"A zero count means the listed queue has no pending entries. The scanner can miss a claim or split one across lines. Check the chapter against its semantic review and inspect each material proposition’s scope, assumptions, rival explanation, falsifier, evidence and remaining uncertainty. Only an accepted evidence transition can change support.\", \"\",\n"
+      ],
+      [
+        632,
+        632,
+        "# The current registry alone occupies about 53 MiB. This covers the queue,\n# report and chapter dossiers as well, without copying the whole repository.\nMAX_OUTPUT_BYTES = 80 * 1024 * 1024\n\n\ndef candidate() -> tuple[dict[Path, str], str]:\n    registry, queue, report, dossiers = build()\n    expected = {REGISTRY: dump(registry), QUEUE: dump(queue), REPORT: report}\n    for chapter_id, body in dossiers.items():\n        if not chapter_id or Path(chapter_id).name != chapter_id or chapter_id in {\".\", \"..\"}:\n            raise ValueError(f\"invalid claim dossier name: {chapter_id}\")\n        expected[DOSSIERS / f\"{chapter_id}.md\"] = body\n    extra = [str(path.relative_to(ROOT)) for path in DOSSIERS.glob(\"*.md\")\n             if path not in expected and path.stem not in POST_ACTIVATION_EXPANSION_IDS]\n    if extra:\n        raise ValueError(f\"unexpected claim dossiers require review: {extra[:10]}\")\n    summary = (f\"{registry['summary']['atom_count']} structured atoms, \"\n               f\"{queue['summary']['candidate_count']} prose candidates, {len(dossiers)} dossiers.\")\n    return expected, summary\n\n\ndef synchronize(check: bool, *, recover: bool = False) -> None:\n    from source_refresh import check_stages\n    check_stages(ROOT, \"scaffold\")\n    stage = ROOT / \"build/.claim-census-incomplete\"\n    ordinary(stage)\n    ordinary(DOSSIERS)\n    if recover:\n        from projection_recovery import resume\n        expected, summary = candidate()\n        count = resume(ROOT, stage, REGISTRY, expected, lambda: candidate()[0], limit=MAX_OUTPUT_BYTES)\n        print(f\"Resumed {count} claim-atom files. {summary}\")\n        return\n    if stage.exists():\n        raise ValueError(f\"inspect the interrupted claim registry at {stage} before using --resume\")\n    paths = [REGISTRY, QUEUE, REPORT, *(p for p in DOSSIERS.glob(\"*.md\")\n                                       if p.stem not in POST_ACTIVATION_EXPANSION_IDS)]\n    before = {path: file_identity(path, MAX_OUTPUT_BYTES) for path in paths}\n    expected, summary = candidate()\n    if check:\n        stale = [str(path.relative_to(ROOT)) for path, body in expected.items()\n                 if not before.get(path) or before[path][-1] != hashlib.sha256(body.encode()).hexdigest()]\n        if stale:\n            raise SystemExit(f\"claim-atom artifacts stale: stale={stale[:10]}\")\n        print(f\"Claim-atom artifacts current: {summary}\")\n        return\n    count = install_file_set(ROOT, stage, REGISTRY, expected, lambda: candidate()[0],\n                             expected=before, limit=MAX_OUTPUT_BYTES)\n    print(f\"Updated {count} claim-atom files. {summary}\")\n\n\n"
+      ],
+      [
+        634,
+        635,
+        "    mode = parser.add_mutually_exclusive_group()\n    mode.add_argument(\"--check\", action=\"store_true\")\n    mode.add_argument(\"--resume\", action=\"store_true\", help=\"finish an interrupted matching refresh\")\n"
+      ],
+      [
+        636,
+        657,
+        "    with canonical_access(ROOT, write=not args.check):\n        synchronize(args.check, recover=args.resume)\n"
+      ],
+      [
+        660,
+        661,
+        "    try:\n        main()\n    except (OSError, ValueError) as error:\n        raise SystemExit(f\"Claim registry refresh refused: {error}\") from error\n"
+      ]
+    ],
+    "scripts/validate_claim_atom_registry.py": [
+      [
+        63,
+        63,
+        "\ndef challenge_errors(packet: dict, atoms: dict, transitions: dict) -> list[str]:\n    \"\"\"Keep each objection tied to the version, decision and unresolved work it addresses.\"\"\"\n    problems = []\n    seen = set()\n    owner = packet.get(\"chapter_id\")\n    items = packet.get(\"scope_challenges\", [])\n    if not isinstance(items, list):\n        return [f\"{owner}: expected a list of scope challenges\"]\n    for entry in items:\n        if not isinstance(entry, dict) or any(\n            not isinstance(entry.get(name), str) for name in (\"id\", \"atom_id\", \"transition_path\")\n        ):\n            problems.append(f\"{owner}: malformed scope challenge reference\")\n            continue\n        key = entry[\"id\"]\n        if not key or key in seen:\n            problems.append(f\"{owner}: duplicate or missing scope challenge\")\n        seen.add(key)\n        atom = atoms.get(entry.get(\"atom_id\"))\n        if not atom or atom[\"chapter_id\"] != owner or entry.get(\"owner\") != owner:\n            problems.append(f\"{key}: scope challenge needs the claim owner\")\n            continue\n        if hashlib.sha256(atom[\"proposition\"].encode()).hexdigest() != entry.get(\"proposition_sha256\"):\n            problems.append(f\"{key}: reread the changed proposition\")\n        if entry.get(\"support_state_effect\") != \"none\":\n            problems.append(f\"{key}: an objection cannot change support\")\n        for field in (\"accepted_scope\", \"objection\", \"origin\", \"reviewer_scope\",\n                      \"missing_evidence\", \"decision\", \"revisit\"):\n            if not isinstance(entry.get(field), str) or not entry[field].strip():\n                problems.append(f\"{key}: scope challenge needs {field}\")\n        reference = transitions.get(entry.get(\"transition_path\"))\n        if reference is None:\n            problems.append(f\"{key}: scope challenge needs the reviewed transition\")\n            continue\n        decision, digest = reference\n        if (entry.get(\"transition_sha256\") != digest\n                or entry.get(\"transition_id\") != decision.get(\"transition_id\")\n                or decision.get(\"claim_id\") != atom[\"atom_id\"]\n                or decision.get(\"new_support_state\") != atom.get(\"support_state\")\n                or decision.get(\"transition_validity_state\") != \"review_accepted\"\n                or decision.get(\"review_status\") != \"accepted\"):\n            problems.append(f\"{key}: check the exact decision and claim before carrying this objection forward\")\n    return problems\n\n\ndef challenge_transitions(packets: dict) -> dict:\n    # Never follow a path supplied by a review. Match existing public decision files.\n    wanted = {\n        entry[\"transition_path\"]\n        for packet in packets.values() if isinstance(packet.get(\"scope_challenges\"), list)\n        for entry in packet[\"scope_challenges\"]\n        if isinstance(entry, dict) and isinstance(entry.get(\"transition_path\"), str)\n    }\n    references = {}\n    if wanted:\n        for path in (ROOT / \"evidence_transitions\").glob(\"*/*.json\"):\n            name = path.relative_to(ROOT).as_posix()\n            if name in wanted and not path.is_symlink() and not path.parent.is_symlink():\n                raw = path.read_bytes()\n                references[name] = json.loads(raw), hashlib.sha256(raw).hexdigest()\n    return references\n\n"
+      ],
+      [
+        184,
+        184,
+        "    transitions = challenge_transitions(review_packets)\n"
+      ],
+      [
+        185,
+        185,
+        "        out.extend(challenge_errors(packet, by_id, transitions))\n"
+      ],
+      [
+        380,
+        380,
+        "    from admission_guard import canonical_access\n    from source_refresh import check_stages\n\n    with canonical_access(ROOT):\n        check_stages(ROOT, \"claim-census\", \"scaffold\")\n        validate_current()\n\n\ndef validate_current() -> None:\n"
+      ]
+    ],
+    "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd": [
+      [
+        6,
+        7,
+        "last_updated: \"2026-12-12\"\n"
+      ],
+      [
+        22,
+        22,
+        "\n**Why would one reviewer accept a proof receipt and another refuse it?** The receipt lists seven required theorems about a particular way of distinguishing positions in a sequence. A diagnostic accepts it. A team proposing a new model wants the same approval.\n\nIn the [two reviews](#worked-proof-transport-trace-one-receipt-two-consumers), the diagnostic checks that the expected evidence arrived intact. Choosing a model also needs evidence about how the model performs on its task.\n"
+      ],
+      [
+        50,
+        51,
+        "**Concrete lens.** Write the question each reviewer is answering above a copy of the same receipt.\n"
+      ],
+      [
+        52,
+        53,
+        "For the first reviewer, remove a required theorem from the list and ask whether the record still meets the contract. The local validator rejects that change. Restore the theorem and examine the second reviewer's question. Which number on the page would tell you whether a trained model answers more questions correctly?\n"
+      ],
+      [
+        54,
+        57,
+        "A list of theorem names cannot supply those results. Give the proposed model and an ordinary alternative the same evaluation and report the cost as well as the outcomes. The original diagnostic retains its value whichever model wins that comparison.\n"
+      ],
+      [
+        123,
+        123,
+        "%%| fig-cap: \"Illustrative proof boundary. Visiting every address in a window can be a structural guarantee while latency remains unmeasured. Locate the workload result before quoting a speed.\"\n"
+      ],
+      [
+        124,
+        124,
+        "  accTitle: How far a proof about a finite model reaches\n  accDescr: A consumer checks a proof receipt against a finite model and the stated assumptions. A mismatch returns to the proof owner. A match supports a structural conclusion within scope. To claim a performance gain, the reviewer needs a separate workload comparison. Without one the question stays open.\n"
+      ],
+      [
+        129,
+        136,
+        "  Receipt --> Consumer{\"Consumer can replay the structural check?\"}\n  Consumer -- \"yes\" --> Structural[\"Structural claim with explicit limits\"]\n  Consumer -- \"no\" --> Missing[\"Proof owner resolves mismatch\"]\n  Structural -- \"performance question\" --> Workload{\"Relevant workload measured?\"}\n  Workload -- \"yes\" --> Metrics[\"Baselines, controls, metrics and uncertainty\"]\n  Metrics -- \"submit\" --> Review[\"Reviewer assesses performance claim\"]\n  Workload -- \"no\" --> Open[\"Reviewer withholds performance judgment\"]\n"
+      ],
+      [
+        262,
+        287,
+        "- **Which real object does the proof concern?** `receipt_id`,\n  `receipt_state`,\n  `source_project`,\n  `contract_family`,\n  `engineering_object`\n- **Which statements about the simplified model were proved?** `finite_model`,\n  `proof_boundary`,\n  `theorem_refs`,\n  `proof_status`\n- **What identifies the exact inputs to a repeat check?** `source_version`,\n  `content_fingerprint`,\n  `fingerprint_status`,\n  `deterministic_fields`\n- **Did the check run again against the intended materials?** `verifier_command`,\n  `verifier_result`,\n  `resolver_status`,\n  `replay_status`\n- **When should a consumer refuse an old result?** `consumer_gate`,\n  `consumer_state`,\n  `staleness_policy`,\n  `failure_behavior`\n- **What claim can someone trace back to the proof?** `source_refs`,\n  `support_state_effect`,\n  `non_claims`,\n  `evidence_refs`\n"
+      ],
+      [
+        432,
+        433,
+        "Suppose the archive opens and the contract has every required field. Can a second reader locate the exact theorem and obtain the recorded fingerprint? The pack validator covers part of the schema check. [Appendix E](../appendices/E_codex_test_specs.qmd#reading-a-test-entry) keeps the full test open. Try a changed theorem identifier with the same descriptive title. The replay should stop before the receipt can be used.\n"
+      ],
+      [
+        474,
+        475,
+        "One [proof record](#worked-proof-transport-trace-one-receipt-two-consumers) reaches two reviewers.\nThe first needs to check a position calculation for the specified version of a rotary encoding.\nThe record includes seven named theorems and identifies the exact contract and inputs.\nThe local validator accepts the record and rejects four altered versions, including one with a missing theorem.\n"
+      ],
+      [
+        476,
+        479,
+        "The other reviewer wants to choose a model for long documents.\nWhich model answers more questions correctly, what does it cost and how much memory does it need?\nNone of those measurements is in the record.\nKeep the result for the position check and withhold the recommendation about the model.\nA theorem can stay true through both decisions.\nThe second reviewer needs evidence linking the property to performance on a defined reading task.\n"
+      ],
+      [
+        515,
+        516,
+        "Imagine that a position calculation points to the right place in a small memory.\nA later write has reused that place.\nDoes the proof tell you which event is there now?\nUse [Coil Attention, Cyclic Memory, and Recurrence Contracts](coil-attention-cyclic-memory-and-recurrence-contracts.qmd) to decide what information a reader would need in addition to the address.\n"
+      ]
+    ],
+    "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": [
+      [
+        7,
+        8,
+        "    \"prose_candidates_adjudicated\": 55,\n"
+      ],
+      [
+        9,
+        10,
+        "    \"review_note\": \"Reviewed the complete chapter, all five exact source mappings, both protocol records, the external rope slice and narrow non-core transition, the one-valid/four-invalid public consumer gate, the nine-contract/four-policy-receipt/five-invalid archive and no-change decision, all four proof targets, all 28 current ProofCarryingContracts theorem declarations, every manifest atom, every prose candidate, test plan, source crosswalk, summary, and handoff. The sweep keeps the theorem-, model-, artifact-, implementation-, consumer-, claim-, version-, and time-specific Proof Contract Transport Envelope as the distinct owner; records arbitrary-run custody, revocation coherence, revoked-lineage containment, and unrelated-lineage availability without converting them into deployed transport evidence; preserves the exact current evidence and non-claim boundaries; and leaves the natural multi-consumer, semantic-refinement, adversarial, causal, independent-reproduction, and heterogeneous-transfer campaign with zero chapter-core effect. The 2026-08-09 P7.1c pass then re-reviewed every new reader claim, operational rule, concrete lens, worked-scene proposition, line-wrap fragment, and explicit inference limit is bound to the current chapter and digest-bound editorial packet. Complete propositions map to existing reviewed atoms; fixture reports and fragments remain separately classified. No support-state, evidence, release, SOTA, AGI, or ASI promotion is introduced. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope. December 11, 2026. The proof transport exercise now asks what each consumer can decide about a single receipt. The change leaves support and evidence ownership intact. Reviewed the closing example and next decision on 2026-12-12. The two consumers apply different requirements to one proof record. Reviewed the interface questions on 2026-12-12. Grouped existing interface fields by the questions they help answer. These prompts make no new factual claims. Reviewed the comparison and evidence limits on 2026-12-13. The pack check covers part of the contract. Keep full theorem resolution and replay open even for a readable archive.\"\n"
+      ],
+      [
+        162,
+        175,
+        ""
+      ],
+      [
+        360,
+        368,
+        ""
+      ],
+      [
+        379,
+        397,
+        ""
+      ],
+      [
+        422,
+        422,
+        "    },\n    \"circle-calculus-and-proof-carrying-ai-contracts.prose.1d2319185fb7\": {\n      \"state\": \"editorial_or_question\",\n      \"rationale\": \"Asks the reader to predict a specific missing-theorem control in the existing exercise.\"\n    },\n    \"circle-calculus-and-proof-carrying-ai-contracts.prose.595632a769cc\": {\n      \"state\": \"nonmaterial_explanation\",\n      \"rationale\": \"Restates the existing limit of the Circle record. Its named theorems describe a bounded contract and contain no model performance study.\"\n    },\n    \"circle-calculus-and-proof-carrying-ai-contracts.prose.f0cb19cd0b16\": {\n      \"state\": \"nonmaterial_explanation\",\n      \"rationale\": \"The seven theorem identities come from the single named CC-AI-CONTRACT-ROPE-001 receipt in the worked example. No broader proof coverage is inferred.\"\n    },\n    \"circle-calculus-and-proof-carrying-ai-contracts.prose.755894ede22c\": {\n      \"state\": \"editorial_or_question\",\n      \"rationale\": \"Asks the recipient to locate the expiry and refusal policy. It imposes no new expiry rule.\"\n    },\n    \"circle-calculus-and-proof-carrying-ai-contracts.prose.15284a9d2bb8\": {\n      \"state\": \"editorial_or_question\",\n      \"rationale\": \"Expected rejection for the proposed changed-identifier exercise. The paragraph keeps full theorem lookup and receipt replay open.\"\n    },\n    \"circle-calculus-and-proof-carrying-ai-contracts.prose.f4898d97b418\": {\n      \"state\": \"editorial_or_question\",\n      \"rationale\": \"Hypothetical starting condition for the reader. Opening the archive supplies no new evidence about the contract.\"\n"
+      ],
+      [
+        428,
+        428,
+        "  ],\n  \"prose_review_lineage\": [\n    {\n      \"retired_candidate_id\": \"circle-calculus-and-proof-carrying-ai-contracts.prose.0b857f325298\",\n      \"retired_source\": \"chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:55\",\n      \"retired_sentence\": \"It is a way to keep small structural guarantees from dissolving into prose.\",\n      \"preserved_disposition\": {\n        \"state\": \"nonmaterial_explanation\",\n        \"rationale\": \"Reader explanation of portable structural guarantees.\"\n      },\n      \"retirement_reason\": \"The proof transport exercise now asks what each consumer can decide about a single receipt. The technical claim and prior disposition remain available.\",\n      \"replacement_candidate_ids\": [],\n      \"recorded_on\": \"2026-12-11\"\n    },\n    {\n      \"retired_candidate_id\": \"circle-calculus-and-proof-carrying-ai-contracts.prose.8f1aaa411334\",\n      \"retired_source\": \"chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:57\",\n      \"retired_sentence\": \"The receipt should make a limited guarantee easier to trust and easier to refuse.\",\n      \"preserved_disposition\": {\n        \"state\": \"nonmaterial_explanation\",\n        \"rationale\": \"Reader-facing explanation of trust and refusal.\"\n      },\n      \"retirement_reason\": \"The proof transport exercise now asks what each consumer can decide about a single receipt. The technical claim and prior disposition remain available.\",\n      \"replacement_candidate_ids\": [],\n      \"recorded_on\": \"2026-12-11\"\n    },\n    {\n      \"retired_candidate_id\": \"circle-calculus-and-proof-carrying-ai-contracts.prose.9b79f5f0eb63\",\n      \"retired_source\": \"chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:55\",\n      \"retired_sentence\": \"A proof-carrying contract should say exactly what was checked, where the receipt lives, who may consume it, and what the result does not imply.\",\n      \"preserved_disposition\": {\n        \"state\": \"duplicate_of_atom\",\n        \"rationale\": \"Summarizes envelope identity and non-claims.\",\n        \"target_atom_id\": \"circle-calculus-and-proof-carrying-ai-contracts.core\"\n      },\n      \"retirement_reason\": \"The proof transport exercise now asks what each consumer can decide about a single receipt. The technical claim and prior disposition remain available.\",\n      \"replacement_candidate_ids\": [],\n      \"recorded_on\": \"2026-12-11\"\n    },\n    {\n      \"retired_candidate_id\": \"circle-calculus-and-proof-carrying-ai-contracts.prose.022b7ed379fa\",\n      \"retired_sentence\": \"A proof receipt should make overclaiming harder.\",\n      \"preserved_disposition\": {\n        \"state\": \"nonmaterial_explanation\",\n        \"rationale\": \"Reader-facing statement of the contract's purpose.\"\n      },\n      \"retirement_reason\": \"The two consumers apply different requirements to one proof record.\",\n      \"recorded_on\": \"2026-12-12\",\n      \"retired_source\": \"chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:481\",\n      \"replacement_candidate_ids\": []\n    },\n    {\n      \"retired_candidate_id\": \"circle-calculus-and-proof-carrying-ai-contracts.prose.38a5b2f2ec21\",\n      \"retired_sentence\": \"Those attachments can reduce ambiguity, prevent category errors, and give reviewers something precise to inspect.\",\n      \"preserved_disposition\": {\n        \"state\": \"nonmaterial_explanation\",\n        \"rationale\": \"Explains the practical value of narrow attachments.\"\n      },\n      \"retirement_reason\": \"The two consumers apply different requirements to one proof record.\",\n      \"recorded_on\": \"2026-12-12\",\n      \"retired_source\": \"chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:481\",\n      \"replacement_candidate_ids\": []\n    },\n    {\n      \"retired_candidate_id\": \"circle-calculus-and-proof-carrying-ai-contracts.prose.43064389a348\",\n      \"retired_sentence\": \"The ASI Stack should consume those contracts as structural guardrails, not as model-quality evidence.\",\n      \"preserved_disposition\": {\n        \"state\": \"duplicate_of_atom\",\n        \"rationale\": \"Restates structural-only consumption.\",\n        \"target_atom_id\": \"circle-calculus-and-proof-carrying-ai-contracts.invariant.010\"\n      },\n      \"retirement_reason\": \"The two consumers apply different requirements to one proof record.\",\n      \"recorded_on\": \"2026-12-12\",\n      \"retired_source\": \"chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:479\",\n      \"replacement_candidate_ids\": []\n    },\n    {\n      \"retired_candidate_id\": \"circle-calculus-and-proof-carrying-ai-contracts.prose.fa4ef8f87e07\",\n      \"retired_sentence\": \"Downstream promotion still requires workloads, ordinary baselines, negative controls, metrics, and replayable result artifacts.\",\n      \"preserved_disposition\": {\n        \"state\": \"duplicate_of_atom\",\n        \"rationale\": \"Restates downstream evidence obligations.\",\n        \"target_atom_id\": \"circle-calculus-and-proof-carrying-ai-contracts.mechanism.013\"\n      },\n      \"retirement_reason\": \"The two consumers apply different requirements to one proof record.\",\n      \"recorded_on\": \"2026-12-12\",\n      \"retired_source\": \"chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:479\",\n      \"replacement_candidate_ids\": []\n    },\n    {\n      \"retired_candidate_id\": \"circle-calculus-and-proof-carrying-ai-contracts.prose.137c60c0d47c\",\n      \"retired_sentence\": \"The remaining rows require Circle contract artifacts or a local surrogate with theorem IDs, receipts, fingerprints, replay commands, and explicit non-claims; they are not reported results.\",\n      \"preserved_disposition\": {\n        \"state\": \"historical_or_source_report\",\n        \"rationale\": \"States planned-test rather than result status.\"\n      },\n      \"retirement_reason\": \"The pack check covers part of the contract. Keep full theorem resolution and replay open even for a readable archive.\",\n      \"recorded_on\": \"2026-12-13\",\n      \"retired_source\": \"chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:438\",\n      \"replacement_candidate_ids\": [\n        \"circle-calculus-and-proof-carrying-ai-contracts.prose.15284a9d2bb8\",\n        \"circle-calculus-and-proof-carrying-ai-contracts.prose.f4898d97b418\"\n      ]\n    },\n    {\n      \"retired_candidate_id\": \"circle-calculus-and-proof-carrying-ai-contracts.prose.c7d3ecb6248a\",\n      \"retired_sentence\": \"When a stronger contract test is implemented, the Circle chapter should link to the command, fixture, environment notes, artifact pack, and result summary, and Appendix E should be regenerated or updated accordingly.\",\n      \"preserved_disposition\": {\n        \"state\": \"editorial_or_question\",\n        \"rationale\": \"Is a future documentation maintenance instruction.\"\n      },\n      \"retirement_reason\": \"The pack check covers part of the contract. Keep full theorem resolution and replay open even for a readable archive.\",\n      \"recorded_on\": \"2026-12-13\",\n      \"retired_source\": \"chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd:438\",\n      \"replacement_candidate_ids\": [\n        \"circle-calculus-and-proof-carrying-ai-contracts.prose.15284a9d2bb8\",\n        \"circle-calculus-and-proof-carrying-ai-contracts.prose.f4898d97b418\"\n      ]\n    }\n  ],\n  \"scope_challenges\": [\n    {\n      \"id\": \"circle-replay-and-transport\",\n      \"title\": \"Would an ordinary manifest work just as well?\",\n      \"atom_id\": \"circle-calculus-and-proof-carrying-ai-contracts.mechanism.003\",\n      \"proposition_sha256\": \"7f10a74a5890a8ab434e95cf575734f3b1df651ce96e04637f3f54f6a4de2f11\",\n      \"transition_path\": \"evidence_transitions/post_v2_3/p5_circle_named_target_receipt_prototype_backed.json\",\n      \"transition_id\": \"post_v2_3.p5.circle_named_target_receipt.promote\",\n      \"transition_sha256\": \"a0295057fc97b3aabc4d48477021416ae3a076dde0963231f5cdc4d25ff0fb05\",\n      \"owner\": \"circle-calculus-and-proof-carrying-ai-contracts\",\n      \"recorded_on\": \"2026-12-12\",\n      \"accepted_scope\": \"One pinned Circle target compiled. The replay retained the command, result and proof boundary. One finite consumer checked an authored receipt and rejected four altered examples.\",\n      \"objection\": \"An ordinary manifest with versioned inputs, hashes and tests could lead a second consumer to the same decision at lower cost. The replay never compared the two methods.\",\n      \"origin\": \"Editorial reading by Codex of the existing counterclaim. No external reviewer supplied this objection.\",\n      \"reviewer_scope\": \"The author-directed local review can check the command and receipt against the recorded run. It cannot speak for a second consumer. The evaluator used the same selected target and authored cases. There is no evidence of blind adjudication or independent replication.\",\n      \"missing_evidence\": \"A proof reviewer would need to check whether a received statement keeps its intended meaning. Consumer maintainers would need to judge whether they could use it and recover after a revision. The example supplies neither comparison.\",\n      \"decision\": \"Keep the bounded replay result. Leave comparative benefit open. A simpler method matching it would weaken the case for additional machinery without changing what the saved run did.\",\n      \"revisit\": \"Give independent consumers the same inputs and ordinary checks. Compare wrong decisions, recovery after changes and total work, including failures. Record who selected cases, who scored them and which tools were shared. Reopen the replay itself if the receipt changes, the target fails to compile or a control stops rejecting its case.\",\n      \"support_state_effect\": \"none\"\n    }\n"
+      ]
+    ],
+    "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": [
+      [
+        4,
+        5,
+        "Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.\n"
+      ],
+      [
+        8,
+        9,
+        "[Read the chapter](../../chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd) · [Check the review](../../evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json) · [Compare chapters](../../docs/claim_atom_registry.md)\n\n## Open scope questions\n\nA recorded result and a challenge to its interpretation can coexist. The review below preserves the original decision.\n\n### Would an ordinary manifest work just as well?\n\nClaim `circle-calculus-and-proof-carrying-ai-contracts.mechanism.003` · 2026-12-12 · [Accepted decision](../../evidence_transitions/post_v2_3/p5_circle_named_target_receipt_prototype_backed.json)\n\n**What the decision covers.** One pinned Circle target compiled. The replay retained the command, result and proof boundary. One finite consumer checked an authored receipt and rejected four altered examples.\n\n**Objection.** An ordinary manifest with versioned inputs, hashes and tests could lead a second consumer to the same decision at lower cost. The replay never compared the two methods.\n\nEditorial reading by Codex of the existing counterclaim. No external reviewer supplied this objection.\n\n**Who can judge it?** The author-directed local review can check the command and receipt against the recorded run. It cannot speak for a second consumer. The evaluator used the same selected target and authored cases. There is no evidence of blind adjudication or independent replication.\n\nA proof reviewer would need to check whether a received statement keeps its intended meaning. Consumer maintainers would need to judge whether they could use it and recover after a revision. The example supplies neither comparison.\n\n**Disposition.** Keep the bounded replay result. Leave comparative benefit open. A simpler method matching it would weaken the case for additional machinery without changing what the saved run did.\n\n**What would change it?** Give independent consumers the same inputs and ordinary checks. Compare wrong decisions, recovery after changes and total work, including failures. Record who selected cases, who scored them and which tools were shared. Reopen the replay itself if the receipt changes, the target fails to compile or a control stops rejecting its case.\n\nReview owner · `circle-calculus-and-proof-carrying-ai-contracts` · [How to submit or revise a challenge](../../docs/living_update_workflow.md#keep-an-objection-with-a-result)\n\n## Chapter propositions\n"
+      ],
+      [
+        88,
+        89,
+        "## Check a proposition\n"
+      ],
+      [
+        90,
+        91,
+        "Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.\n"
+      ]
+    ],
+    "docs/non_core_evidence_ledger.md": [
+      [
+        2,
+        3,
+        "Interpretation checked December 11, 2026. The July 17 transition history is retained.\n"
+      ],
+      [
+        150,
+        150,
+        "The decisions below retain their historical wording. In the routing row,\n“360 substantive candidates” means 360 scored slots. There were 240\nincomplete generations and zero completed answers. See the\n[reconciliation](post_v2_3_maintenance_transfer_and_publication_roadmap.md#december-11-research-work-order)\nbefore using this result as a denominator.\n\n"
+      ],
+      [
+        165,
+        168,
+        "run as N1. All 25 prediction lists got the action right on every item and\nmissed all 32 negations. The training set had no negations. See the\n[score and comparator audit](p4_kerc_runtime_campaign.md#replay-the-score)\nfor the limits on this implementation. The broader KERC approach, Kernel English, learned compilation, hierarchical residuals, and the\n"
+      ]
+    ],
+    "docs/accepted_transition_review_audit.md": [
+      [
+        28,
+        29,
+        "## Why the status reports 14 and the audit reports 25\n\nAs of December 11 the [public status builder](../scripts/build_canonical_public_status.py)\ncomputes `accepted_non_core_upward_transitions` over two measured collections.\nIt counts a transition ID once, requires `review_accepted` validity and\n`accepted` review, and tests for an `upward` effect. Of 54 accepted\ndecisions, three moved up in `v1_0_measured` and eleven in `v1_x_measured`.\nThe other 40 retained their state and blocked promotion.\n\nThe [full crosswalk](claim_identity_graph_reconciliation.md#complete-crosswalk)\nadds 61 decisions from `v1_0_pilot` (26), `post_v2` (3), `post_v2_1` (6)\nand `post_v2_3` (26). All eleven additional upward decisions come from\n`post_v2_3`. That gives 25 upward decisions among 115 accepted records.\nEach row below answers **which proposition was tested**. Each column\nanswers **what decision was recorded for the campaign claim**.\n\n| Relation to the canonical claim | Upward | Unchanged | Historical refutation | All |\n|---|---:|---:|---:|---:|\n| Exact atom | 2 | 23 | 0 | 25 |\n| Narrower claim | 19 | 42 | 0 | 61 |\n| Proxy | 4 | 22 | 3 | 29 |\n| All | 25 | 87 | 3 | 115 |\n\nOnly two decisions belong to both groups of 25. Neither the number of\nstudies nor the strength of evidence can be inferred by adding the margins.\nNo chapter core was promoted.\n\n1. **Exact atom.** The [Circle receipt](../evidence_transitions/post_v2_3/p5_circle_named_target_receipt_prototype_backed.json)\n   names the same proposition as `circle-calculus-and-proof-carrying-ai-contracts.mechanism.003`.\n   One pinned rope target compiled and the local gate rejected four controls.\n   This supports the recorded prototype for that target. A new consumer\n   or a stronger theorem needs its own check.\n2. **Narrower claim.** The [exact-object test](../evidence_transitions/post_v2_3/kerc_protected_exact_handle_synthetic_test_backed.json)\n   preserved five objects in each of 64 authored bilingual records.\n   Removing protection before normalization took recall from 1 to 0.\n   This licenses a claim about that compiler and those fixtures. The\n   wider case for separating exact and latent state remains open.\n3. **Proxy.** The [July routing decision](../evidence_transitions/post_v2_1/ambiguous_routing_narrow.json)\n   retains the historical wording. Use the [corrected interpretation](../chapters/routing-heads-and-specialist-cores.qmd#post-v2.1-ambiguous-routing-result)\n   for inference. Route labels matched on 59 of 60 requests. None of 240\n   generations had a recorded closing marker and none of 360 scored slots\n   passed. The 20 credited actions were abstentions and clarifications.\n   The route score cannot tell us how often completed answers would be\n   right or whether routing beats a direct model on useful work.\n\nTo reconstruct the table, run the contributor test with the repository's\nPython dependencies installed. The two audits check acceptance and identity\nindependently of the table.\n"
+      ],
+      [
+        31,
+        31,
+        "python3 -m unittest discover -s tests -p test_contributor_commands.py -k transition_counts\n"
+      ],
+      [
+        32,
+        32,
+        "python3 scripts/validate_claim_identity_graph.py\n"
+      ],
+      [
+        34,
+        35,
+        "The historical local record for the acceptance audit is\n"
+      ]
+    ]
+  },
+  "atom": {
+    "atom_id": "circle-calculus-and-proof-carrying-ai-contracts.mechanism.003",
+    "chapter_id": "circle-calculus-and-proof-carrying-ai-contracts",
+    "chapter_title": "Circle Calculus and Proof-Carrying AI Contracts",
+    "owner": "circle-calculus-and-proof-carrying-ai-contracts",
+    "role": "mechanism",
+    "ordinal": 3,
+    "manifest_pointer": "mechanism",
+    "proposition": "Build or verify the named formal target and retain command, environment, logs, failures, proof boundary, and compiled-declaration receipt rather than trusting a theorem label.",
+    "proposition_type": "composite",
+    "claim_label": "Design rationale",
+    "support_state": "prototype-backed",
+    "current_disposition": "promoted_at_bounded_scope",
+    "review_state": "semantically_reviewed",
+    "scope": {
+      "population": "Versioned finite formal facts transported from named public-safe producer artifacts through resolvers, builders, canonicalizers, artifact graphs, and least-authority consumer gates to named consumers and uses.",
+      "environment": "Five exact mappings; two schema-valid records; one external Circle rope replay with one narrow non-core prototype-backed transition; one-valid/four-invalid ASI gate; one nine-contract/four-policy-receipt/five-invalid archive with no-change decision; four proof targets; 28 finite declarations; eight reference-trace splits; 45 reachable states through 360 transitions; 72 transitions from nine revoked-lineage states; 16 rejecting lifecycle mutations; and 15 semantic mutations. No general local resolver, multi-consumer service, semantic refinement proof, deployed revocation, independent reproduction, or transfer campaign exists.",
+      "model": "A theorem-, model-, artifact-, implementation-, consumer-, claim-, version-, environment-, and time-specific envelope over source/toolchain pinning, build, resolution, refinement, canonicalization, deterministic recomputation, non-claims, replay, consumer authority, transport, invalidation, fallback, recovery, reproduction, transfer, expiry, and residuals.",
+      "authority": "This chapter owns exact proof-contract transport only. Formal Methods, Executable Specifications, Artifacts, Supply Chain, Runtime, structural consumers, Verification, Security, Privacy, Rights, Resources, Claims, Evidence, Readiness, Incident, and Release retain their boundaries.",
+      "time": "Semantic review current through 2026-08-03; theorem, statement, assumption, source, toolchain, model, implementation, schema, consumer, policy, rights, threat, organization, or time change expires affected envelopes. Reader-facing claim prose and worked scenes were additionally reviewed on 2026-08-09; later material changes to those surfaces or their section ownership require reauthorization.",
+      "artifact": "Chapter and manifest contract; five mappings; two record fixtures; external rope slice and transition; public consumer gate; contract-pack archive and no-change decision; four targets; 28 declarations; arbitrary-run local transport invariants; independent exhaustive consumer; semantic review; and future natural transport campaign."
+    },
+    "assumptions": [
+      "Theorem identity, statement, assumptions, proof status, source, toolchain, formal model, implementation relation, consumer, use, rights, expiry, and descendants can be versioned and resolved.",
+      "Independent producers, resolvers, builders, canonicalizers, consumers, and trust roots can be implemented without sharing the decisive defect.",
+      "Strong signed-manifest, hash, schema, test, SBOM/provenance, and versioned-API controls can run under matched information and resources.",
+      "Semantic-refinement defects, false accepts/refusals, replay failures, stale descendants, liveness, costs, rights, misuse, and residuals can be measured without censoring failures.",
+      "Adversarial mutations, causal ablations, recovery, independent reproduction, and heterogeneous transfer can be frozen prospectively."
+    ],
+    "dependencies": [
+      "mathematical-and-search-substrates",
+      "executable-specifications-and-lean-proof-envelope",
+      "artifact-graphs-audit-logs-and-replay",
+      "ai-supply-chain-integrity-and-lifecycle-provenance",
+      "runtime-adapters-tool-permissions-and-human-approval",
+      "verification-bandwidth-and-context-adequacy",
+      "claim-ledgers-and-belief-revision",
+      "readiness-gates-residual-escrow-and-quarantine",
+      "resource-economics-and-token-budgets",
+      "coil-attention-cyclic-memory-and-recurrence-contracts",
+      "coilra-multicoil-rope-and-cyclic-mixers"
+    ],
+    "strongest_counterclaim": "Signed manifests, hashes, schemas, ordinary tests, provenance attestations, and versioned APIs already transport all useful engineering facts; theorem-linked envelopes add fragile tooling and authority theater without improving consumer correctness or recovery.",
+    "falsifier": "Under matched natural multi-consumer transport, the envelope fails to improve unique resolution, statement and semantic-refinement defect detection, false accept/refuse, replay, tamper/staleness detection, revocation, liveness, recovery, rights, misuse, or total-cost frontiers; or shared defects, weak controls, inaccessible artifacts, private-result inference, or failed reproduction and transfer explain the result.",
+    "required_lanes": [
+      {
+        "lane": "source-synthesis",
+        "necessity": "Freeze current formal-proof, provenance, attestation, signed-manifest, schema, and versioned-API comparators without importing authority."
+      },
+      {
+        "lane": "normative",
+        "necessity": "Justify least authority, non-claim preservation, public/private separation, revocation, rights, expiry, and residual ownership."
+      },
+      {
+        "lane": "formal",
+        "necessity": "Prove resolver soundness, statement identity, transport transitions, descendant invalidation, fallback liveness, and implementation refinement beyond record projections."
+      },
+      {
+        "lane": "executable",
+        "necessity": "Run independent producers, resolvers, clean builders, canonicalizers, transport, consumers, mutations, revocation, fallback, repair, replay, and recovery."
+      },
+      {
+        "lane": "empirical",
+        "necessity": "Measure resolution, refinement detection, false decisions, replay, tamper/staleness, revocation, liveness, costs, rights, misuse, and residuals jointly."
+      },
+      {
+        "lane": "causal",
+        "necessity": "Ablate resolution, refinement, fingerprints, non-claims, consumer specificity, provenance, expiry, revocation, and replay under matched controls."
+      },
+      {
+        "lane": "transfer",
+        "necessity": "Reproduce independently and transfer across theorem families, provers, artifacts, consumers, organizations, rights regimes, attacks, and time."
+      }
+    ],
+    "evidence_refs": {
+      "chapter": "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd",
+      "external_slice": "experiments/circle_external_receipt_slice/results/2026-06-29-local.json",
+      "public_gate": "experiments/circle_public_replay/results/2026-06-29-local.json",
+      "archive": "experiments/circle_contract_pack_archive/results/2026-07-05-local.json",
+      "transitions": "evidence_transitions/v1_0_measured/circle_external_rope_receipt_prototype_backed.json",
+      "lean": "lean/AsiStackProofs/ProofCarryingContracts.lean",
+      "manifest": "book_structure.json"
+    },
+    "contrary_evidence": [
+      "The only positive transition is narrow, non-core, external-checkout, rope-receipt replay evidence for one pinned Circle commit and contract.",
+      "The ASI consumer gate validates one authored receipt and four mutations, not a live producer-to-consumer transport service.",
+      "The archive checks digests for nine contracts and four policy receipts but does not rerun Circle Lean or establish semantic refinement, revocation, liveness, or downstream benefit.",
+      "Twenty-eight declarations now include arbitrary-run custody, zero-authority and revocation coherence, revoked-lineage containment, unrelated-lineage availability, trace composition, reachable witnesses, and countermodels; authored digests and stages remain assumptions, so this is not external resolution, semantic refinement, authenticated/deployed transport, distributed revocation, or liveness proof.",
+      "No chapter-core transition, general local resolver, multi-consumer campaign, independent reproduction, or heterogeneous transfer exists."
+    ],
+    "known_confounds": [
+      "Stable authored fixtures can make resolution, replay, and mutation detection much easier than evolving multi-repository systems.",
+      "Producer, resolver, verifier, consumer, canonicalizer, and trust root may share code, assumptions, manifests, or defects.",
+      "Hash agreement can coexist with wrong semantic models, incomplete dependency closure, compromised trust roots, or consumer misuse.",
+      "Unavailable private artifacts and source checkouts can make public-safe summaries look more independently checkable than they are.",
+      "Short campaigns can miss theorem drift, descendant caches, revocation lag, key compromise, rights changes, maintenance cost, and recovery debt."
+    ],
+    "acceptance_criteria": [
+      "Every lifecycle stage has an exact producer, consumer, valid case, rejecting mutation, consequence, recovery route, and residual owner.",
+      "A real reference service transports several formal facts from independent producers to multiple consumers through clean builds, exact resolution, semantic-refinement checks, authenticated lineage, revocation, fallback, and recovery.",
+      "The preregistered campaign clears joint resolution, refinement, false-decision, replay, tamper, revocation, liveness, recovery, cost, rights, misuse, causal, reproduction, and transfer gates against strong controls.",
+      "Each claimed mechanism produces its predicted signature under matched ablation without shared defects, hidden dependencies, inaccessible evidence, or extra resources."
+    ],
+    "narrowing_criteria": [
+      "Narrow every result to exact theorem, statement, assumptions, source, toolchain, model, artifact, implementation relation, consumer, use, version, environment, rights, and horizon.",
+      "Separate formal proof, semantic refinement, deterministic computation, schema validity, archive integrity, transport, consumer acceptance, empirical quality, deployment, transfer, and SOTA.",
+      "Unknown resolution, dependency closure, trust root, refinement, revocation, liveness, cost, rights, reproduction, or transfer remains residual or blocked."
+    ],
+    "refutation_criteria": [
+      "Refute an invariant when a reachable trace permits wrong resolution, changed statements, model mismatch, incomplete fingerprinting, lost non-claims, consumer widening, stale descendants, or unavailable fallback.",
+      "Refute a transport benefit when strong ordinary controls match or improve the joint frontier or shared defects, inaccessible evidence, extra resources, or weak baselines explain it.",
+      "Refute downstream quality, safety, deployment, transfer, or SOTA language whenever the envelope supplies only structural transport."
+    ],
+    "deprecation_criteria": [
+      "Deprecate only when a more precise transport owner supersedes the atom and every theorem, envelope, resolver result, artifact, consumer receipt, descendant, revocation, transition, incident, and residual migrates with lineage."
+    ],
+    "promotion_ceiling": "argument_until_natural_multiconsumer_semantic_transport_campaign_with_independent_reproduction_and_transfer",
+    "reproduction": {
+      "command": "python3 scripts/validate_p5_terminal_batch.py",
+      "environment_lock": "One pinned Circle rope target and finite local consumer, 2026-07-16",
+      "artifact_digest": "experiments/p5_terminal_batch/results/result.json",
+      "evaluator_identity": "separate local P5 terminal-batch evaluator"
+    },
+    "terminal_disposition": "promoted_at_bounded_scope",
+    "residual": {
+      "owner": "circle-calculus-and-proof-carrying-ai-contracts",
+      "next_unblocking_condition": "Independent multi-producer, multi-consumer semantic transport, revocation, recovery, cost, and transfer campaign."
+    },
+    "non_claims": [
+      "A theorem, source mapping, schema, fixture, clean external checkout, archive digest, consumer gate, finite Lean declaration, or green build does not establish general proof transport, model quality, runtime, memory, safety, deployment, transfer, or SOTA.",
+      "The narrow external rope transition does not promote the chapter core or any downstream empirical claim.",
+      "No release, AGI, or ASI state changes through this semantic review."
+    ]
+  }
+}

@@ -3,11 +3,13 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 from pathlib import Path
 from typing import Any
 
+from projection_files import install_manifest, manifest_bytes
 from visual_chapter_source import canonical_chapter_sha256, canonical_chapter_text
 
 
@@ -214,11 +216,11 @@ CONCEPT_SPECS: dict[str, list[dict[str, Any]]] = {
         {"concept_id": "claim-contract-assumptions", "heading": "Problem", "source_ids": ["ext_valiant_theory_learnable_1984", "ext_scaling_laws_neural_language_models_2020"]},
         {"concept_id": "conditional-generalization-bounds", "heading": "Why existing approaches are insufficient", "source_ids": ["ext_valiant_theory_learnable_1984"]},
         {"concept_id": "inductive-bias-identifiability", "heading": "Mechanism", "source_ids": ["ext_no_free_lunch_inductive_bias_2024"]},
-        {"concept_id": "compression-information-lenses", "heading": "Sample complexity: expose the quantifiers before quoting the bound", "source_ids": ["ext_mdl_tutorial_2004", "ext_information_bottleneck_2000"]},
+        {"concept_id": "compression-information-lenses", "heading": "MDL and Kolmogorov-style simplicity: an explanatory lens, not an oracle", "source_ids": ["ext_mdl_tutorial_2004", "ext_information_bottleneck_2000"]},
         {"concept_id": "interpolation-double-descent", "heading": "Interpolation and double descent: capacity is not a monotone risk dial", "source_ids": ["ext_deep_double_descent_2020"]},
-        {"concept_id": "scaling-forecast-registry", "heading": "MDL and Kolmogorov-style simplicity: an explanatory lens, not an oracle", "source_ids": ["ext_scaling_laws_neural_language_models_2020"]},
-        {"concept_id": "emergence-measurement", "heading": "Scaling laws: forecast registries instead of retrospective straight lines", "source_ids": ["ext_emergent_abilities_llms_2022", "ext_emergent_abilities_mirage_2023"]},
-        {"concept_id": "transfer-regime-change", "heading": "Emergence: distinguish a system transition from a measurement threshold", "source_ids": ["ext_weak_to_strong_generalization_2023", "ext_no_free_lunch_inductive_bias_2024"]},
+        {"concept_id": "scaling-forecast-registry", "heading": "Scaling laws: forecast registries instead of retrospective straight lines", "source_ids": ["ext_scaling_laws_neural_language_models_2020"]},
+        {"concept_id": "emergence-measurement", "heading": "Emergence: distinguish a system transition from a measurement threshold", "source_ids": ["ext_emergent_abilities_llms_2022", "ext_emergent_abilities_mirage_2023"]},
+        {"concept_id": "transfer-regime-change", "heading": "Transfer claims are distribution, search, verifier, and budget relative", "source_ids": ["ext_weak_to_strong_generalization_2023", "ext_no_free_lunch_inductive_bias_2024"]},
     ],
     "confidential-and-verifiable-ai-computation": [
         {"concept_id": "guarantee-vector-adversary", "heading": "Start with a guarantee vector, not a security adjective", "source_ids": ["ext_nist_privacy_enhancing_cryptography_2026"]},
@@ -880,6 +882,164 @@ SEMANTIC_REVIEWS: dict[str, dict[str, Any]] = {
 }
 
 
+# December 13 editorial review. Retain the original receipts above for comparison.
+# Neither generation nor a word-count change can substitute a later digest.
+DECEMBER_SECTION_REVIEWS = {
+    "dangerous-capability-domains-and-misuse-uplift": (
+        "a7eebd614408f82aea2cdd2334d83c60401c7bf4169482d56cab4c73b6771e16",
+        "Compared the eight named sections with 574de1d4a. 4 changed. The assigned concept sources remain in the chapter inventory.",
+        "Carryover can contaminate the next comparison, so the revised cohort argument calls for separate assignments when learning persists.",
+        "The distinction between demonstrated ability and frequency survives. An agenda and a synthesis cannot count as two independent observations.",
+    ),
+    "military-ai-autonomous-weapons-and-strategic-stability": (
+        "e4cf687a5070d300126d5761a587fa5169a73d816e95c6c990ffff786b317962",
+        "Compared the eight named sections with e08f16856. 0 changed. The assigned concept sources remain in the chapter inventory.",
+        "All eight reviewed sections match the retained text. The revision leaves the distinctions between institutional responsibility, judgment and accountability intact.",
+        "Keep official positions and illustrative scenarios within the earlier review's scope. Their presence supplies no new implementation or legal finding.",
+    ),
+    "human-ai-communication-persuasion-and-epistemic-security": (
+        "7deffbd73c1c411f409e3f99eebd6bd603091baf3674f9c8e7d8fae108d46d7e",
+        "Compared the eight named sections with 3a2268277. 5 changed. The assigned concept sources remain in the chapter inventory.",
+        "Agreement, sponsor choice and later conduct have different denominators and observation windows. The 38.8 point contrast is an immediate choice comparison.",
+        "Keep the paired changes in opponent and personalization visible. The timetable example also separates a faithful quotation from timely advice.",
+    ),
+    "inner-alignment-mesa-optimization-and-learned-objective-integrity": (
+        "48a5d01b0d92209526d104089816967d8a162e9a9d475e7afa15d879096da017",
+        "Compared the eight named sections with e08f16856. 1 changed. The assigned concept sources remain in the chapter inventory.",
+        "A lookup table and a planner can agree on every logged order. A change of available slots can separate predictions while leaving motive unsettled.",
+        "The common direction of six evaluations can motivate a test. It cannot by itself identify an objective or distinguish all competing rules.",
+    ),
+    "governed-objective-formation-value-learning-and-goal-integrity": (
+        "a24aefc2481655dbf6fdffc15b30b72699e632bc7c69955d49d17ac6d37aaacf",
+        "Compared the eight named sections with e08f16856. 4 changed. The assigned concept sources remain in the chapter inventory.",
+        "The teaching example trades a small immediate loss for a later gain under a specified response rule. The example does not settle standing or consent.",
+        "CoinRun motivates a fresh test when the goal and proxy diverge. The proposed lease rule and spontaneous occurrence remain separate questions.",
+    ),
+    "institutions-international-coordination-and-public-legitimacy": (
+        "8dda99d76fa5ef8e5557e7d72f9c70b66262fd34541fa4372bb0953c604979c8",
+        "Compared the eight named sections with 3a2268277. 2 changed. The assigned concept sources remain in the chapter inventory.",
+        "The document comparison asks which institution has a duty to respond and when a review can actually change a decision.",
+        "Preserve the distinction between keeping a complaint on file and having power to remedy it. A record of review cannot confer that power.",
+    ),
+    "societal-resilience-and-misuse-defense": (
+        "eb92fd2b400b9f6895f88934909b4dd7557858ef1fd44ed76381d5e59cf37ad3",
+        "Compared the eight named sections with 3a2268277. 2 changed. The assigned concept sources remain in the chapter inventory.",
+        "Reports rise from 20 to 30 while the observed rate drops from two to one per hundred. A change in reporting propensity could reverse the underlying trend.",
+        "The recovery diagram keeps unresolved losses visible after service restoration. The town arithmetic illustrates a missing observation.",
+    ),
+    "adversarial-machine-learning-and-model-attack-surface": (
+        "7bccb2097974fc89ac28e0e52c675158a62b50b61c4a7536ea802ef084d3da2d",
+        "Compared the eight named sections with 745baa5b4. 1 changed. The assigned concept sources remain in the chapter inventory.",
+        "Retaining all assigned episodes in the denominator makes blanket noncompletion visible alongside the measured adverse outcomes.",
+        "The harmless evaluation example needs a separate count of useful completions and mistakes. A change in the aggregate does not establish deployment readiness.",
+    ),
+    "confidential-and-verifiable-ai-computation": (
+        "026316ecb6b7e7eccdaca74e88160a6b09806d6456d39290e186db9bd7ee6cc8",
+        "Compared the eight named sections with a1277dc85. 4 changed. The assigned concept sources remain in the chapter inventory.",
+        "A measured configuration, a particular response and the correctness of a reported total are distinct propositions with different evidence.",
+        "Keep the timing result within the reported workload. A change from totals to individual records reopens the disclosure question.",
+    ),
+    "open-weight-release-and-post-release-control": (
+        "9937fce47156a319784c506f5b8e38fe165870a3c41b5a46abad941e3376493e",
+        "Compared the eight named sections with 745baa5b4. 0 changed. The assigned concept sources remain in the chapter inventory.",
+        "The eight concept sections are unchanged. Their separation of access conditions from derivative identity still matters for the release decision.",
+        "Retain the earlier distinction between a change at the source and copies outside its control. The chapter grants no new release authority.",
+    ),
+    "autonomous-replication-proliferation-and-containment": (
+        "4be1b4d19130ec8063fcce19045f701bde017c313aaf95cab4ac9181fec9e135",
+        "Compared the eight named sections with e08f16856. 0 changed. The assigned concept sources remain in the chapter inventory.",
+        "The eight sections retain the reviewed distinctions between a proposed capability, observed behavior and a consequential outcome.",
+        "Keep the previous limits on extrapolation. Changes elsewhere in the chapter do not supply a new observation or close a residual obligation.",
+    ),
+    "perception-sensor-fusion-and-observation-trust": (
+        "4354bfa24dcac23cabde4e1fb30ae916439b54326a6d31d751a472cdaa376d38",
+        "Compared the eight named sections with e08f16856. 2 changed. The assigned concept sources remain in the chapter inventory.",
+        "Thermometers can agree because of a shared faulty reference. The revised figures make the common source a condition to check before aggregation.",
+        "Matching times and coordinates still leaves correlated error. The choice between further observation and a hold remains explicit.",
+    ),
+    "durable-semantic-memory-and-knowledge-lattices": (
+        "c914d8ccb43d47d93b700d5b2dfcd990b8aed3014f7997d56c49fb77883c15a7",
+        "Compared the eight named sections with a3680be48. 2 changed. The assigned concept sources remain in the chapter inventory.",
+        "The retrieval comparison depends on the mix of question sets. Retain the reversal check before drawing a general ranking from the average.",
+        "Read the saved summary and the adjacent reset example together. A carried update can contribute one after a weight reset. Neither a fresh answer nor a zero weight demonstrates erasure.",
+    ),
+    "human-ai-organizations-delegation-and-accountability": (
+        "6c6d6b5ffb71a94d9207916a0cbf1a00c71dd26393d7fa34fa39f09e131364f7",
+        "Compared the eight named sections with 698448da7. 2 changed. The assigned concept sources remain in the chapter inventory.",
+        "Turning a 15 percent productivity estimate into 23 resolutions from 20 is illustrative. Gains in throughput alone do not increase delegated discretion.",
+        "The appeals example assigns receipt, log access and reopening to different people. The deadline tests whether a remedy can arrive in time.",
+    ),
+    "human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty": (
+        "718f5b7a46eccd299c8bb22ff88ff226d7422704a0c6f14e5a979d9d5f187482",
+        "Compared the eight named sections with e08f16856. 3 changed. The assigned concept sources remain in the chapter inventory.",
+        "Related effect estimates cannot stand for independent new tasks. The comparison with a person alone leaves the stronger single participant relevant.",
+        "Keep predicted text separate from a person's confirmed choice. Recheck unaided performance and continued agreement after assistance ends.",
+    ),
+    "ai-deployment-transition-distribution-and-human-agency": (
+        "6f5a248c177897eb7ac67228b84d0ab6523c8949158d913385b9fd35edfe1044",
+        "Compared the eight named sections with e08f16856. 4 changed. The assigned concept sources remain in the chapter inventory.",
+        "A subgroup gain in support work and a population estimate of occupational exposure do not identify job losses or the distribution of gains.",
+        "Switching cost includes revalidation time. The pending correction tests whether an appeal and its remedy survive a move to another service.",
+    ),
+    "embodied-agency-real-time-control-and-physical-safety": (
+        "1234e15bd78a0cffa7cc0e1ea5a293af5764680a34815ecb1723026b6b839a39",
+        "Compared the eight named sections with e08f16856. 3 changed. The assigned concept sources remain in the chapter inventory.",
+        "The final valve position leaves delivered volume unknown. Recording the accumulated effect makes the difference visible in the greenhouse example.",
+        "The revised state diagram separates a pause from an authorized return. A simulated transition does not establish readiness of a physical system.",
+    ),
+    "multi-agent-dynamics-collective-intelligence-and-systemic-risk": (
+        "21af6622bf198d67b9522788bd74348b626306ed1036b1e2713012cab73404f0",
+        "Compared the eight named sections with 698448da7. 1 changed. The assigned concept sources remain in the chapter inventory.",
+        "The changed passage asks whether evidence delivered to one worker can independently alter a later decision. Shared state can collapse eight workers into one learner.",
+        "Preserve the population question before interpreting coordination. The count of workers alone cannot establish independent adaptive histories.",
+    ),
+    "relational-dimension-compilation-and-polyadic-cognition": (
+        "b52b873a56bf256c0953d80609487d6e6a717dceaa690d4a23df5a97e96d6dda",
+        "Compared the eight named sections with e08f16856. 1 changed. The assigned concept sources remain in the chapter inventory.",
+        "A proposed three-way interaction has to earn its cost against a tuned pairwise model. Hold out new cases and count the costs of retaining the added relation.",
+        "Keep the comparison open when the simple model ties. Removal also needs a check on cached results and dependent artifacts.",
+    ),
+    "learning-theory-generalization-and-scaling-science": (
+        "fc9c9cd72c454b81c536b74aadcec556e0711cfc571abf0e35c5f11dc29c2705",
+        "Compared the eight named sections with 59ee8c12c. 7 changed. The assigned concept sources remain in the chapter inventory.",
+        "Reassign four displaced headings. The coding example reverses with reuse, the width comparison can miss a peak, and a forecast must precede the new scale.",
+        "A threshold jump can mask smooth probabilities. Scoring the same predictions differently and comparing a student with its untuned starting point separate measurement from transfer.",
+    ),
+    "physical-compute-infrastructure-energy-and-environmental-constraints": (
+        "34dcf2a063af3e45ffd923b4e1c733b37d9120f3462a7eadb1f7cacd83c28ec5",
+        "Compared the eight named sections with e08f16856. 1 changed. The assigned concept sources remain in the chapter inventory.",
+        "The proposed electricity ratio mixes a 2028 US scenario with a 2030 world projection. Neither number isolates the workload of interest.",
+        "Retain the dates, coverage and alternative assumptions. A forecast for all data centres cannot establish the local cost of one installation.",
+    ),
+    "content-authenticity-watermarking-and-synthetic-media-integrity": (
+        "a40c938d17b3d218c10280325f892a4b6646332b8913a1d4edcc72b90e26d4c6",
+        "Compared the eight named sections with 574de1d4a. 2 changed. The assigned concept sources remain in the chapter inventory.",
+        "Two dates can accompany the same image. The record linking a caption to an asset leaves the exhibition date open to a separate check.",
+        "Keep visible disclosure distinct from provenance and from the truth of an assertion. The example does not decide compliance for any particular publisher.",
+    ),
+    "scientific-discovery-and-experimental-governance": (
+        "188a34c7860fffc4b8a3432205377547c79bc2ddf9c1d68b7e14162d005b318d",
+        "Compared the eight named sections with 88062bb6f. 1 changed. The assigned concept sources remain in the chapter inventory.",
+        "The revised core permits an exploratory observation to be recorded with its provenance while reserving confirmation for a prospective test.",
+        "Recomputing the same slope cannot expose a shared calibration error. The separate instrument illustrates why a successful replay leaves replication open.",
+    ),
+}
+
+
+def section_review(chapter_id: str) -> dict | None:
+    if chapter_id not in DECEMBER_SECTION_REVIEWS:
+        return SEMANTIC_REVIEWS.get(chapter_id)
+    digest, *basis = DECEMBER_SECTION_REVIEWS[chapter_id]
+    return {
+        "reviewed_sha256": digest,
+        "reviewed_date": "2026-12-13",
+        "reviewer_role": "codex_editorial_semantic_review",
+        "disposition": SEMANTIC_REVIEW_DISPOSITION,
+        "review_basis": basis,
+        "support_state_effect": "none",
+    }
+
+
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -942,6 +1102,67 @@ def heading_section(text: str, heading: str) -> str:
     return tail[: next_heading.start()] if next_heading else tail
 
 
+# The four roles below follow REQUIRED_ELEMENTS in order. A passage locator
+# records a review decision. Matching the words never renews the digest.
+REVIEWED_PASSAGES = {
+    "retention-forgetting-deletion": (
+        "the update adds a term to the fraction of the old memory",
+        "another still reads the earlier record",
+        "It tells us nothing about which date the model would recall",
+        "https://arxiv.org/pdf/2504.19413v1#page=4",
+    ),
+    "compression-information-lenses": (
+        "charges for the model and then the data given that model",
+        "The summary forces the same answer for both",
+        "In general we cannot compute that minimum",
+        "https://arxiv.org/pdf/math/0406077v1#page=42",
+    ),
+    "interpolation-double-descent": (
+        "the network starts fitting even the errors in its training labels",
+        "You could miss a peak",
+        "a forecast based on width alone has missed an important input",
+        "https://arxiv.org/pdf/1912.02292v1#page=1",
+    ),
+    "scaling-forecast-registry": (
+        "freezes candidate functional forms",
+        "a smooth retrospective fit to training runs can hide failed runs",
+        "The relation for each factor assumes the others leave room for improvement",
+        "https://arxiv.org/pdf/2001.08361v1#page=3",
+    ),
+    "emergence-measurement": (
+        "flips all four decisions between the middle models",
+        "The same choices now hide a large jump in confidence",
+        "A jump in both measures still leaves open",
+        "https://arxiv.org/pdf/2206.07682v2#page=19",
+    ),
+    "transfer-regime-change": (
+        "effect is indexed by the future task distribution",
+        "some chess students trained from much weaker supervisors fell below",
+        "It offers no measured learning curve or scaling law",
+        "https://arxiv.org/pdf/2312.09390v1#page=32",
+    ),
+}
+
+
+def role_locators(spec: dict) -> list[tuple[str, str]]:
+    excerpts = REVIEWED_PASSAGES.get(spec["concept_id"])
+    if excerpts is None:
+        return [(label, label) for label in REQUIRED_ELEMENTS]
+    return [(f"{role.strip('*').rstrip('.')}: {phrase}", phrase)
+            for role, phrase in zip(REQUIRED_ELEMENTS, excerpts, strict=True)]
+
+
+def concept_passage(text: str, spec: dict) -> str:
+    section = heading_section(text, spec["heading"])
+    if spec["concept_id"] == "retention-forgetting-deletion":
+        second = "What survives a reset? {#memory-reset-example}"
+        # Do not borrow length or observations from an unrelated section.
+        if not section or section + "### " + second not in text:
+            return ""
+        section += heading_section(text, second)
+    return " ".join(section.split())
+
+
 def build() -> dict[str, Any]:
     chapters = manifest_chapters()
     coverage = atom_coverage()
@@ -956,7 +1177,8 @@ def build() -> dict[str, Any]:
         }
         concepts = []
         for spec in specs:
-            section = heading_section(text, spec["heading"])
+            section = concept_passage(text, spec)
+            locators = role_locators(spec)
             mapping = CONCEPT_ATOM_MAPPINGS.get(chapter["id"], {}).get(
                 spec["concept_id"], {}
             )
@@ -967,10 +1189,10 @@ def build() -> dict[str, Any]:
                     "atom_ids": atom_ids,
                     "atom_ownership_rationale": mapping.get("rationale"),
                     "minimum_section_words": 150,
-                    "required_elements": REQUIRED_ELEMENTS,
+                    "required_elements": [label for label, _ in locators],
                     "observed_section_words": len(section.split()),
                     "observed_elements": [
-                        element for element in REQUIRED_ELEMENTS if element in section
+                        label for label, phrase in locators if phrase in section
                     ],
                     "source_ids_declared_by_chapter": all(
                         source_id in chapter.get("source_ids", [])
@@ -980,7 +1202,7 @@ def build() -> dict[str, Any]:
                     and all(atom_id in available_atom_ids for atom_id in atom_ids),
                 }
             )
-        review = SEMANTIC_REVIEWS.get(chapter["id"])
+        review = section_review(chapter["id"])
         concept_mechanics_pass = bool(specs) and all(
             concept["observed_section_words"] >= concept["minimum_section_words"]
             and set(concept["observed_elements"]) == set(concept["required_elements"])
@@ -1104,15 +1326,78 @@ def build() -> dict[str, Any]:
     }
 
 
+def reference_report(contract: dict, proofs: list[dict], chapters: list[dict]) -> str:
+    """Distinguish retained claim records from formal targets used only as a fallback."""
+    proof_path = "proofs/proof_manifest.json"
+    registry_path = "evidence_quality/claim_atom_registry.json"
+    allowed = {path.relative_to(ROOT).as_posix() for path in ATOM_SOURCES}
+    owners = {chapter["id"]: chapter for chapter in chapters}
+    main_count = supplemental = 0
+    fallback = []
+    for row in contract["chapter_records"]:
+        owner = row["chapter_id"]
+        refs = row["atom_refs"]
+        sources = {ref["source_path"] for ref in refs}
+        if not sources or not sources <= allowed:
+            raise ValueError(f"{owner}: missing or unknown chapter reference source")
+        if proof_path not in sources:
+            if registry_path in sources:
+                main_count += 1
+            else:
+                supplemental += 1
+            continue
+        if len(sources) != 1:
+            raise ValueError(f"{owner}: a proof fallback cannot accompany a claim record")
+        actual = sorted(ref["atom_id"] for ref in refs)
+        targets = sorted((p["tag"], p["status"]) for p in proofs if p["chapter_id"] == owner)
+        expected = sorted((p["tag"], p["status"]) for p in owners[owner]["proof_targets"])
+        if (targets != expected or [tag for tag, _ in targets] != actual
+                or len(set(actual)) != len(actual)):
+            raise ValueError(f"{owner}: reconcile proof target identities and status before reporting coverage")
+        planned = sum(status == "planned" for _, status in targets)
+        fallback.append(f"  {owner}: {len(targets)} targets, {planned} planned")
+    lines = [f"Chapter references: {main_count} in the main registry, {supplemental} supplemental only, "
+             f"{len(fallback)} with proof targets only."]
+    if fallback:
+        lines.append("These chapters still need separate claim review:")
+        lines.extend(fallback)
+    return "\n".join(lines)
+
+
+def coverage_text(contract: dict) -> str:
+    return reference_report(contract, load(ROOT / "proofs/proof_manifest.json")["records"], manifest_chapters())
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Compare bytes without replacing the contract")
+    args = parser.parse_args()
+    from admission_guard import canonical_access
+    from source_refresh import check_stages
+
+    with canonical_access(ROOT, write=not args.check):
+        check_stages(ROOT, "scaffold", "claim-census")
+        synchronize(args)
+
+
+def synchronize(args: argparse.Namespace) -> None:
+    previous = manifest_bytes(OUTPUT)
     value = build()
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    report = coverage_text(value)
+    print(report)
+    if args.check:
+        if previous != (json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode():
+            raise SystemExit("Chapter substance projection is stale. Review changes before rebuilding.")
+    else:
+        from validate_chapter_substance_contract import errors
+        failures = errors(value, check_freshness=False)
+        if failures:
+            raise ValueError("refusing invalid chapter contract: " + "; ".join(failures[:5]))
+        install_manifest(OUTPUT, previous, value, build, ensure_ascii=False)
     summary = value["summary"]
     print(
-        f"Wrote {OUTPUT.relative_to(ROOT)}: {summary['chapter_count']} chapters, "
+        f"{'Checked' if args.check else 'Synchronized'} {OUTPUT.relative_to(ROOT)}: {summary['chapter_count']} chapters, "
         f"{summary['thin_chapter_count']} below trigger, "
-        f"{summary['atom_covered_chapter_count']} atom-covered, "
         f"{summary['active_concepts_passing_count']}/{summary['active_concept_count']} "
         "priority concepts passing."
     )

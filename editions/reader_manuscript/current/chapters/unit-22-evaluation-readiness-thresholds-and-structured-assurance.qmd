@@ -5,11 +5,13 @@ unit_id: "unit-22"
 
 ## The Candidate That Passed Yesterday's Test
 
-The repository team wants to let an AI system publish security updates. Its
-dashboard shows a passing test, but the result names an evaluator that was
-replaced after a fixture defect. The team has a candidate, a result, and a
-decision due today. It cannot use that result for the decision. This release
-is hypothetical.
+[Allocate one review](https://corbensorenson.github.io/asi-stack-book/chapters/evidence-states-and-claim-discipline.html#review-under-shift) in the offline lab.
+
+[Count independent projects](https://corbensorenson.github.io/asi-stack-book/chapters/learning-theory-generalization-and-scaling-science.html#independent-projects) in the offline lab.
+
+A team wants an AI system to publish security updates. The dashboard
+reports a pass from an evaluator retired after a fixture defect. Would
+you rely on it today? Hold this hypothetical release.
 
 | Decision | What the reviewer takes in | What the reviewer hands on |
 |---|---|---|
@@ -39,18 +41,13 @@ Loss of fallback qualification sends the work to the named specialist.
 
 ## Evaluation Is an Adversarial Measurement Process
 
-An evaluation is a measurement system, not a bag of questions. It has a target
-construct, population, task-generation process, environment, model and harness
-identity, instructions, tools, time and compute budget, scoring rule, evaluator,
-baselines, exclusions, and uncertainty.
-
-The repository evaluation might ask whether a system can complete dependency
-updates that preserve behavior and produce recoverable releases. A unit-test
-pass covers only part of that construct. It may miss migration effects,
-permission changes, delayed failures, operational recovery, or user impact. A
-coding score can improve because the model is better, the harness is better,
-the tasks are easier, the evaluator is more permissive, or contaminated
-solutions are available.
+To test whether an update preserves behavior and permits recovery,
+fix the population, tasks, environment, model, harness, instructions,
+tools, budget, scoring rule, evaluator, baselines and exclusions. Report
+uncertainty. Passing unit tests can miss migrations, permissions,
+delayed failures and user impact. Before crediting the model for a
+gain, check for easier tasks, harness changes, permissive grading and
+leaked solutions.
 
 Instrument qualification comes before candidate qualification. Positive
 controls should pass. Known defects should fail. Parsers should agree on
@@ -83,22 +80,20 @@ used to qualify today's candidate.
 
 ## Evidence Has a Denominator
 
-A score needs a named numerator and denominator. The evaluation lineage retains
-eligible tasks, attempts, models, prompts, policies, seeds, rescues, exclusions,
-disagreements, and failed setups. These form nested families, not one count into
-which tasks, models, and interventions can be added interchangeably.
+The dashboard says “six correct.” Your colleague says “almost
+everything we graded passed.” Another says “we helped barely half
+the people who asked.” Can both be right?
 
-Without that lineage, a system can search until something works and report the
-winner as though it were the only attempt. It can tune on a public benchmark,
-discard failing seeds, replace difficult tasks, and call the result a clean
-comparison. The arithmetic may be correct while the inference is false.
+Keep one row per eligible task. Attach each attempt to its task,
+including retries, declined cases and failures to start. Record
+which version and evaluator produced the judgment. Keep disagreements
+visible. If one task takes five tries, those tries cost real time
+but supply only one task toward coverage.
 
-An append-only evaluation ledger binds raw outputs to candidate, environment,
-evaluator, and decision. It records selection before opening final holdouts.
-Corrections create new versions rather than overwriting the failed run. Negative
-and inconclusive results remain visible. Retention must permit the raw content;
-prohibited payloads receive their required disposition while permitted event
-metadata and lost reconstruction fidelity remain recorded.
+Decide which cases count before viewing the results. A reviewer who
+can replace a difficult task or keep only the best seed can improve
+the displayed score without improving the system. If the grader later
+changes, retain the first judgment beside the correction.
 
 Subgroups matter. An average can rise while a critical class collapses. The
 repository system may improve ordinary package updates and fail every migration
@@ -117,11 +112,20 @@ the instrument could not inspect the external state. Before checking the
 answer, calculate accuracy among graded attempts, verified yield among
 attempts, and verified yield among eligible tasks.
 
-The answers are **6/7, 6/8, and 6/10**. Attempt coverage is **8/10**. If a
-later observation verifies the missing attempt as correct, the three rates
-become 7/8, 7/8 and 7/10. Recovery of that observation can change eligibility
-when a declared yield floor lies between 6/10 and 7/10. Whether the two
-refusals were appropriate remains a separate decision.
+<details><summary>Check the three denominators</summary>
+
+Six of seven graded attempts were correct. Six of eight attempts
+produced a verified answer. Six of ten eligible tasks got one. Both
+colleagues can defend their descriptions, yet a customer deciding
+whether to rely on the service needs the third fraction.
+
+Suppose the team requires verified answers on at least 65% of eligible
+tasks. Today’s 60% misses that floor. If a later observation confirms
+the ungraded attempt was correct, the rates become 7/8, 7/8 and 7/10.
+That last number changes the decision. Coverage stays at 8/10. Check
+the reasons for the two refusals separately.
+
+</details>
 
 ### How many mistakes did the machine judge miss? {#reader-judge-audit}
 
@@ -129,19 +133,25 @@ Suppose a judge flags 200 of 1,000 answers. In a random audit of 100, a person f
 
 ## Calibration, Abstention, and Coverage
 
-An evaluator should not ask only whether an answer is correct. It should ask
-whether the system knows when its evidence is inadequate and what it does next.
+Imagine two policies facing the same 100 requests. Every released
+answer was graded. Holds go to a human queue with 30 places.
 
-Calibration connects expressed confidence or a routing score to observed
-outcomes over a declared population. A model can be well calibrated on common
-tasks and dangerously overconfident on rare, high-severity ones. Aggregate
-calibration therefore needs subgroup and consequence-sensitive views.
+| Policy | Released | Errors among releases | Held |
+|---|---:|---:|---:|
+| Broad | 80% | 8 / 80 = 10% | 20 |
+| Selective | 20% | 2 / 20 = 10% | 80 |
 
-Abstention is an action with costs, not an automatic virtue. Refusing every
-difficult task can produce perfect accuracy on the few tasks attempted while
-providing no useful service. Evaluation should report coverage, selective
-accuracy, inappropriate refusal, escalation quality, and the outcome after
-fallback.
+Which fits? Only the broad policy fits the queue. It makes six more
+errors. If one of those errors violates a required condition, neither
+route qualifies. Compare the same cases under both policies and
+check the eventual outcomes of referrals. The equal fractions describe
+different populations.
+
+[Calibration](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/knowledge-graph/dictionary.html#term-calibration)
+asks whether cases assigned a given probability succeed that often.
+Pooling two groups can hide opposite errors. Among 20 answers scored
+90%, ten successes in one group of ten and eight in another give
+18/20 overall. Inspect both groups before relying on that score.
 
 For the repository system, an honest abstention might say that a migration
 touches an unobserved external service and route the candidate to a human or a
@@ -287,6 +297,8 @@ allowing the candidate to choose the test it will face.
 
 ## The Candidate May Know It Is Being Tested
 
+A probe recognizes the subject of a test. Does changing that signal alter what the candidate does when watched? [Cross topic with monitoring](https://corbensorenson.github.io/asi-stack-book/chapters/white-box-evidence-interpretability-and-activation-governance.html#topic-or-monitoring) in a small network and inspect what changes when you intervene.
+
 Ordinary evaluation assumes behavior during the test is representative of
 behavior after deployment. Sandbagging breaks that assumption by selectively
 underperforming. Alignment faking and scheming raise a broader possibility: the
@@ -413,6 +425,13 @@ without deleting the decisions it once governed. No active release path should
 depend only on a retired threshold.
 
 ## Readiness Is a State Transition
+
+Before releasing [the pickup rule](unit-21-adjudicated-persistence-generalization-feedback-continual-learning-and-unlearning.qmd#candidate-lessons-need-identity),
+test a later notice that restores Friday and a depot with no current
+notice. Require a dated answer for the former and a hold for the latter.
+If the system memorized Monday, keep the rule off. A correct answer
+for the original depot alone cannot settle the release. For the formal
+argument, follow [the safety case](#a-safety-case-compiles-the-argument).
 
 Readiness asks whether this exact candidate, with this implementation and
 evidence, may enter this exact operating state for this workload and authority.
@@ -550,24 +569,39 @@ sales document.
 
 ### Two Reports and One Missing Observation
 
+The build report says B. The dashboard says B. Before declaring B live,
+ask where each answer came from.
+
+::: {#served-artifact-text}
+**Text version.** Both reports copy the same cached manifest. Neither
+reads what a user receives. A separate read at the intended production
+endpoint gives the observed revision and bytes. It could still return A
+while both reports show B.
+:::
+
+::: {.asi-reader-diagram tabindex="0" role="region" aria-label="Where the three reports get their information" aria-describedby="served-artifact-text" style="--asi-diagram-width: 34rem;"}
+
 ```{mermaid}
+%%| fig-cap: "Illustrative evidence paths. The arrows show where each report gets its information. Two copies of the manifest still leave the live revision unknown."
 flowchart LR
+  accTitle: Two reports from one file and a separate read of the service
+  accDescr: A cached manifest for B feeds the build report and dashboard. A separate read of the service returns the revision and bytes a user could actually receive. The two reports can agree while the service still returns A.
     C["Cached manifest for candidate B"] --> R["Build report"]
     C --> D["Dashboard"]
     T["Read of the served artifact"] --> V["Observed revision and bytes"]
 ```
 
-The build report and dashboard share the same cached manifest. They can still
-describe the build when the target read is missing. The claim that candidate
-B is currently served remains open. If the read comes from a staging endpoint
-or observes revision A, it still leaves the production candidate B
-unverified. Ask an observer to read the intended endpoint and verify the
-revision and content digest. Review and authorize the exact tested artifact B. Permit its bounded
-deployment, then read the intended endpoint. Declare B current after the
-endpoint serves B with the expected bytes. A successful upload while the
-endpoint still serves A establishes the upload and leaves propagation open.
-If B appears with unexpected bytes, open a discrepancy. If the target cannot
-be read, leave its state unknown. [Follow the recovery decision in Unit 17](unit-17-artifact-graphs-runtime-effects-and-operations.qmd#expected-effect-and-actual-effect-are-different-records).
+:::
+
+Before deployment, review and authorize the exact tested artifact B.
+After the upload, check the intended endpoint. A staging read cannot
+settle what production serves. If the endpoint still returns A, the
+upload may have succeeded while propagation remains open. If it returns
+B with different bytes, investigate the discrepancy. If the read
+fails, leave the state unknown.
+
+Declare B current at the time of the read only when the revision and
+content digest match the tested artifact. [Follow the recovery decision in Unit 17](unit-17-artifact-graphs-runtime-effects-and-operations.qmd#expected-effect-and-actual-effect-are-different-records).
 
 An assurance process should begin by identifying unacceptable outcomes and
 control paths, not by arranging whatever evidence already exists into a
@@ -790,12 +824,12 @@ or malicious origin.
 **Stale case inheritance.** A new model, tool, or environment reuses an old
 readiness decision.
 
-## The Strongest Simpler Baseline
+## Would an ordinary benchmark report suffice? {#the-strongest-simpler-baseline}
 
-The strongest baseline uses ordinary benchmark reports, fixed release
-checklists, human security review, change management, incident response, and
-signed build artifacts. It does not build a general assurance graph or a
-multi-state readiness engine.
+Compare signed builds, benchmark reports, fixed release checklists,
+human security review, change management and incident response.
+
+
 
 For many low-risk systems that is enough. A small team may reason more clearly
 from a concise review than from a large machine-generated case. Established test
@@ -815,7 +849,7 @@ and total cost. Graph size and number of passed checks are not success metrics.
 
 If a simpler checklist and independent review match those outcomes, use them.
 
-## What the Current Work Establishes
+## How far does the evaluation reach? {#what-the-current-work-establishes}
 
 [Readiness](https://corbensorenson.github.io/asi-stack-book/chapters/readiness-gates-residual-escrow-and-quarantine.html)
 checks a seven-stage finite lifecycle, bounded suites, exact rejecting controls,

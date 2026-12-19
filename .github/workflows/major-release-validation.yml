@@ -19,7 +19,7 @@ jobs:
       - name: Run release registry tier
         env:
           PYTHONPATH: ${{ github.workspace }}/ci/linux_mlx_preflight_stubs
-        run: python3 scripts/run_validation_registry.py --tier release
+        run: python3 scripts/run_validation_registry.py --tier release --ci-runtime
 
       - name: Preserve validation diagnostics
         if: always()

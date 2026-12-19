@@ -5,29 +5,29 @@ unit_id: "unit-03"
 
 ## The Planner Does Not Hold the Key
 
-Continue the hypothetical dependency-update campaign from the opening chapters.
-An AI planner receives the request.
-It produces a good plan: inspect release notes, update the lockfile, run tests,
-open a draft pull request, and wait for review. The plan is detailed enough to
-execute.
+The maintainer approves a dependency update in an isolated checkout.
+The planner prepares a lockfile change and the worker reads the approval.
+Before the worker writes, the maintainer cancels the job. The worker
+still has a copy of the approval. Should the file change? Which record
+would let you tell whether it did?
 
-But the planner does not hold the repository credential.
+<details>
+<summary>Check the order of events</summary>
 
-That fact is not an inconvenience. It is an architectural decision. Proposing a
-change, approving it, causing it, observing it, evaluating it, and releasing it
-are different acts. A component may be excellent at one and unauthorized for
-another.
+If the cancellation takes effect first, the worker should leave the file
+alone. Check the commit record and the resulting file. The planner’s copy
+can tell you what was approved earlier. It cannot settle what was allowed
+when the write took place. Reverse the order and a permitted change can
+still be present after cancellation. Reverting it needs a new decision.
 
-The execution adapter receives a narrower work order. It can modify an isolated
-checkout at a named commit. It cannot write to the protected branch, change
-repository settings, retrieve deployment secrets, or expand its own scope. The
-grant expires. A receipt must identify the attempted effect. An observer checks
-the resulting state through a separate path.
+</details>
 
-This separation answers the central question of authority: who may cause which
-effect, under what conditions, and who owns the result?
+The planner proposes the edit. The maintainer grants a worker permission
+to change one checkout at a named commit. A separate observer checks the
+result. The worker has no grant to publish the change. These jobs can
+share a service as long as it can enforce the distinctions.
 
-It also reveals the limits of technical control. A signed grant can establish
+This division of work also reveals the limits of technical control. A signed grant can establish
 that one system admits an operation under its policy. It cannot establish that
 the policy is legitimate, lawful, wise, or morally acceptable. Technical
 authority is necessary for governed execution and insufficient for social
@@ -68,12 +68,17 @@ observed and repaired without being narrated as successful completion.
 
 ## The Authority Tuple
 
-Authority should be represented as a versioned relation rather than an ambient
-property of "the agent."
+“I approved the patch.” Would that let another worker merge it into
+the shared repository? Change just the destination from the isolated
+checkout to the shared branch. The patch is identical. The original
+approval no longer covers the write.
 
-The relation binds a principal, execution domain, operation, target, permission
-class, scope, ceiling, lifecycle state, delegation conditions, expiry or
-revocation epoch, and receipt obligations.
+An **authority tuple** keeps the answers to three questions together.
+Who can act, and can they pass that permission on? Which operation,
+target and environment does the grant cover? At the moment of the
+attempt, is the grant still valid, and what record must the worker
+return? Save the version used for the decision so a later permission
+change cannot quietly rewrite the answer.
 
 The **principal** is the entity on whose authority the action occurs. It may be
 a person, team, institution, or service identity, but the chain to accountable
@@ -234,26 +239,43 @@ establish hidden-descendant discovery in an open distributed system.
 An adequate revocation design therefore combines prospective denial with
 post-effect accountability. It does not describe every failure as rollback.
 
-Consider two hypothetical histories of the same checkout edit. A work order
-admits a change to a named file, and the owner then revokes it. For this example,
-assume a cooperating executor has one commit gate that orders revocation and
-the file replacement atomically. That is a declared implementation assumption,
-not a property obtained by writing an epoch into a record.
+Try the same decision on a [local database exercise](https://corbensorenson.github.io/asi-stack-book/chapters/system-boundaries-and-authority.html#grant-to-effect-authority).
+The worker is about to write `hold-for-editor`. At tick 1 it has an
+active grant at revision 1, valid through tick 2. A cancellation changes
+the grant to inactive revision 2. One implementation trusts the earlier
+copy. Two others check current permission inside the transaction that
+writes the row. One uses a plain in-memory record and the other a
+serialized receipt.
 
-In the first history, revocation reaches the gate before the replacement. The
-executor denies the stale order; an observer sees the original file. The useful
-outcome is a prevented change with a recorded reason. A competent conventional
-service that supplies the same gate can already do this; an extra stack record
-must add a relation a consumer needs, rather than take credit for the service's
-existing enforcement.
+Predict which rows will exist if the owner cancels between the check
+and the write. Then leave the grant active but delay the write until
+tick 3. Would checking the revision alone catch both cases?
 
-In the second history, the replacement commits before revocation, but the
-success response is lost. The caller sees a timeout and a revoked grant. Neither
-fact establishes that the file stayed unchanged. The observer identifies the
-committed version, and the owner decides whether to retain it or authorize a
-separate restoration. Retrying the original command would risk a duplicate or
-an unauthorized new attempt. Restoration also needs a current target and grant;
-revocation is not permission to overwrite another person's intervening edit.
+<details>
+<summary>Inspect the four scripted schedules</summary>
+
+The database contained a permitted row in all three implementations
+when the write came first. It contained no row in any implementation
+when cancellation preceded the first check.
+
+In the two remaining schedules, the cached approval allowed a write
+after cancellation and a write after expiry. Both transactional checks
+held both writes. At tick 3 the revision could still be 1. Only a
+check that includes the deadline catches that case.
+
+Keep the plain transactional check here. Encoding the same decision
+in a receipt changed none of the four outcomes. The two processes share
+one local database and operator. That setting lets the database order
+the writes. It supplies no such guarantee for a separate service.
+
+</details>
+
+Return to the lockfile. The replacement commits first but its success
+response gets lost. The caller sees a timeout and a cancelled grant.
+Check the committed version before considering recovery. A retry might
+duplicate the effect. Restoring the original file could erase another
+person’s intervening edit. A new permission and an up-to-date target
+are both needed for that restoration.
 
 Now change the target from a local file to a remote publication service. A local
 commit gate cannot by itself order the service's acceptance against local
@@ -270,13 +292,42 @@ can be observed, rather than treating every timeout as a safe failure.
 
 ## Failure Is a Broken Responsibility
 
-Ungoverned intelligence is often discussed through dramatic scenarios. A
-systems architecture needs a taxonomy that points to a control and an owner.
+A night operator must assign eight jobs before morning. Each job
+returned a cached report. Imagine that reports 1 through 4 are stale
+and the other four are fresh. An alarm flags jobs 1, 2, 3, 5 and 6.
+What fraction of alerts helped? What fraction of stale reports did
+the alarm catch?
 
-A failure record should identify the trigger, protected invariant, broken
-boundary, detector or observer, receipt, owner, containment action, residual,
-recurrence state, and learning or escalation path. Naming the scenario without
-those fields does not make it governable.
+Checking one report takes two minutes and catches any mistake in it.
+An unchecked stale report sends a job to the wrong queue. Correcting
+that mistake costs four minutes. Decide whether to check every report,
+only the flagged ones or none at all. What if a correction takes eight
+minutes?
+
+<details>
+<summary>Count the missed job and the operator’s time</summary>
+
+Three of five alerts helped. The operator found three of four stale
+reports and missed job 4. Checking the five flagged reports costs ten
+minutes, plus four to fix the mistake. Checking every report costs
+sixteen minutes. Checking none also costs sixteen. Follow the alarm
+in this example.
+
+Now double the cost of a mistake. The alarm route costs eighteen
+minutes. Checking none costs thirty-two. Check all eight instead.
+At a six-minute correction the alarm and checking all reports tie.
+On a tie I would check all eight to avoid a wrong assignment.
+
+</details>
+
+Those are invented costs. In a real shift someone has to discover
+job 4. If the supervisor investigates only alarms, the missed job
+vanishes from the count. Check a sample of unflagged jobs against
+a separate queue record. Ask who will move a misplaced job and
+who will tell the waiting team. The [technical comparison](https://corbensorenson.github.io/asi-stack-book/chapters/failure-modes-of-ungoverned-intelligence.html#mature-research-target)
+shows why two views of the same cache can miss the same error.
+
+Use the following distinctions to identify where to look.
 
 **Intent failure** occurs when the executed objective differs materially from
 the principal's purpose or unresolved ambiguity is silently resolved.
@@ -313,6 +364,34 @@ own constraints.
 
 The taxonomy does not claim that these failures occurred or that the stack
 prevents them. It converts broad concern into prospective control obligations.
+
+### Which jobs stopped working? {#jobs-lost}
+
+A new approval rule lets a service finish 77 of 100 jobs.
+Under the old rule it finished 67. Both rules were tested on
+the same jobs. No other condition changed. The team wants to
+keep every job that used to work. Did it?
+
+<details>
+<summary>Build two lists with the same totals</summary>
+
+Number the jobs. Suppose the old rule finished jobs 1 through
+67. If the new one finishes 1 through 77, nobody loses service.
+If it finishes 24 through 100, the first 23 jobs all fail.
+The second list still gives a net gain of ten. It adds 33
+completions and loses 23.
+
+Ask for the paired outcomes and the reason for each loss.
+An expired permission might justify a refusal. A customer
+who still holds the required permission has a different case.
+Counting completions cannot settle either question.
+
+</details>
+
+The numbers are invented for paired jobs. A real
+[change between two published abstracts](https://corbensorenson.github.io/asi-stack-book/chapters/system-boundaries-and-authority.html#worked-authority-check-a-scope-widens-between-plan-and-effect)
+has the same arithmetic. There you have to ask an earlier
+question. Were the jobs even the same?
 
 ## Incidents, Recurrence, and Remedy
 
@@ -631,7 +710,7 @@ lawful use, acceptable consequence, or strategic stability.
 **Gradual disempowerment** improves local convenience while reducing human
 skills, alternatives, contestability, and practical exit.
 
-## The Strongest Simpler Baseline
+## Would ordinary permissions catch the same mistake? {#the-strongest-simpler-baseline}
 
 A conventional permission system with process isolation, short-lived
 credentials, access control, audit logs, human approval, and incident response
@@ -649,7 +728,7 @@ cross-component evidence, or replacement under AI-specific speed and scale.
 Where ordinary controls perform equally well with lower cost, the architecture
 should use them.
 
-## What the Current Work Establishes
+## What has the permission check ruled out? {#what-the-current-work-establishes}
 
 All four routed chapter cores remain at `argument` support.
 
@@ -721,7 +800,7 @@ That target remains prospective. Technical machinery can preserve conditions
 for accountable judgment. It cannot manufacture legitimate authority or settle
 law, policy, ethics, and strategy.
 
-## Evidence That Would Change the Conclusion
+## What would justify simpler permissions? {#evidence-that-would-change-the-conclusion}
 
 Simpler permission systems that resist scope widening, stale authority,
 confused delegation, revocation races, bypass, false-success receipts, and
@@ -745,36 +824,21 @@ workload, reciprocal response, proliferation, and off-ramp availability. Even
 then, evidence would support a bounded scenario class rather than universal
 stability.
 
-## What This Establishes
+## A cancelled job can still leave a changed file {#what-this-establishes}
 
-Authority is not a property of intelligence. It is a versioned, scoped,
-revocable relation between a principal and a permitted effect, enforced at the
-boundary where consequence can occur.
+Before closing the incident, identify who could make the change, which
+permission applied at the instant of commitment, what the observer saw
+and who owns any remedy. If the final state is unknown, keep that
+question open. The local experiment tells us why a fresh check matters
+and when an extra receipt can be omitted.
 
-Failures become governable when they are assigned to broken responsibilities,
-observers, containment paths, residual owners, and recurrence rules. A taxonomy
-alone does not detect or prevent them.
+A record can also be accurate about a bad decision. Someone still has
+to justify the policy, hear an objection and accept responsibility for
+the consequences. The finite authority model leaves those judgments
+with the people and institutions involved.
 
-Dangerous capability is not one score. Capability, elicitation, propensity,
-safeguard bypass, actor uplift, and realized harm answer different questions
-and carry different authority. Research findings do not authorize harmful work
-or release.
-
-Military AI is not one component. It is a command-and-interaction system in
-which mission, law, meaningful human judgment, sensing, effects, adversary
-response, crisis timing, secrecy, accountability, and off-ramps remain jointly
-load-bearing. A human button and a high benchmark score establish none of those
-conditions by themselves.
-
-These boundaries depend on the identity and enforcement assumptions beneath
-them. A well-formed grant does not establish who is using a stolen credential.
-An independent evaluator may detect an effect, but its conclusion still needs
-trustworthy observations when the runtime is compromised.
-[Unit 4](unit-04-security-privacy-and-ai-artifact-custody.qmd) takes over the
-security, privacy, protected-computation, supply-chain, and model-custody
-responsibilities. It must explain which authority checks a compromised actor can
-bypass, and which observations remain usable. The finite authority results above
-supply modeled relations to preserve, not an assurance that those assumptions
-hold in a deployed system.
+What if the worker and observer both read yesterday’s copy?
+[Unit 4](unit-04-security-privacy-and-ai-artifact-custody.qmd) asks
+which evidence remains usable when a trusted input fails.
 
 {{< include ../generated/unit-03-status.qmd >}}

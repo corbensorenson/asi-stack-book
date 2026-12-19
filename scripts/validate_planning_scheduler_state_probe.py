@@ -5,10 +5,11 @@ import argparse
 import copy
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+from lean_module_check import check_module
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -733,15 +734,13 @@ def build_expected_result(
 def validate_result(expected: dict[str, Any], write_result: bool, errors: list[str]) -> None:
     serialized = json.dumps(expected, indent=2, sort_keys=True) + "\n"
     if write_result:
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(serialized, encoding="utf-8")
-        return
+        print("Verification only. The retained July result will not be replaced.", file=sys.stderr)
     if not RESULT.exists():
-        errors.append(f"Missing {rel(RESULT)}; run {COMMAND} --write-result.")
+        errors.append(f"Missing retained result at {rel(RESULT)}.")
         return
     current = RESULT.read_text(encoding="utf-8")
     if current != serialized:
-        errors.append(f"{rel(RESULT)} is stale; run {COMMAND} --write-result.")
+        errors.append(f"Review the changed July result at {rel(RESULT)}.")
     value = load_json(RESULT)
     if value.get("verification_result") != "pass":
         errors.append(f"{rel(RESULT)}: verification_result must be pass.")
@@ -812,30 +811,11 @@ def validate_lean(errors: list[str]) -> None:
         if not re.search(rf"\btheorem\s+{re.escape(theorem)}\b", planforge_text):
             errors.append(f"{rel(PLANFORGE_LEAN_FILE)} missing theorem {theorem}.")
 
-    dependency_build = subprocess.run(
-        ["lake", "build", "AsiStackProofs"],
-        cwd=ROOT / "lean",
-        capture_output=True,
-        text=True,
-    )
-    if dependency_build.returncode:
-        errors.append(
-            "Lean dependency build failed before planning source checks:\n"
-            f"{dependency_build.stdout}{dependency_build.stderr}"
-        )
-        return
-
-    for path in (PLANFORGE_LEAN_FILE, LEAN_FILE):
-        completed = subprocess.run(
-            ["lake", "env", "lean", str(path.relative_to(ROOT / "lean"))],
-            cwd=ROOT / "lean",
-            capture_output=True,
-            text=True,
-        )
-        if completed.returncode:
-            errors.append(
-                f"{rel(path)} did not compile:\n{completed.stdout}{completed.stderr}"
-            )
+    failure = check_module(ROOT, "AsiStackProofs/Planning.lean",
+                           imports=("AsiStackProofs/IntentExecutionRefinement.lean",
+                                    "AsiStackProofs/PlanForge.lean"))
+    if failure:
+        errors.append(failure)
 
 
 def validate_surfaces(errors: list[str]) -> None:
@@ -892,7 +872,7 @@ def validate_surfaces(errors: list[str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write-result", action="store_true")
+    parser.add_argument("--write-result", action="store_true", help="Legacy option. Verify the retained July result.")
     args = parser.parse_args()
 
     errors: list[str] = []

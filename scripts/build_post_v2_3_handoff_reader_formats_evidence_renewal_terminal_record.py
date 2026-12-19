@@ -152,7 +152,11 @@ def main() -> None:
     if args.write:
         raise SystemExit("terminal custody is frozen; --write cannot rewrite this historical receipt")
     if not OUT.is_file():
-        raise SystemExit("terminal record absent; run with --write")
+        raise SystemExit(
+            f"Terminal record absent. Check {OUT}. "
+            "Compare the retained revision and restore the original bytes. "
+            "See docs/repository_map.md#historical-tools."
+        )
     actual = load(OUT)
     failures = errors(actual, expected)
     mutations = [

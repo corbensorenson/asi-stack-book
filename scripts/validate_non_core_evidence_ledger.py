@@ -7,6 +7,7 @@ visible without letting them read as chapter-core support-state promotions.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -195,7 +196,48 @@ def accepted_no_promotion_records(errors: list[str]) -> dict[str, dict[str, obje
     return records
 
 
+CIRCLE_OWNER = "circle-calculus-and-proof-carrying-ai-contracts"
+CIRCLE_ID = CIRCLE_OWNER + ".mechanism.003"
+CIRCLE_SCOPE_INPUTS = (
+    ROOT / f"evidence_quality/claim_reviews/{CIRCLE_OWNER}.json",
+    ROOT / f"evidence_quality/claim_dossiers/{CIRCLE_OWNER}.md",
+    LEDGER, ROOT / "docs/p5_mandatory_terminal_batch.md",
+    ROOT / "docs/accepted_transition_review_audit.md",
+    ROOT / "experiments/p5_terminal_batch/results/result.json",
+)
+
+
+def check_circle_reproduction(atom: dict, transition: dict, inputs: tuple = CIRCLE_SCOPE_INPUTS) -> None:
+    """Bind the current July reproduction scope without rewriting its historical receipt."""
+    packet, dossier, ledger, batch, audit, result = inputs
+    review = json.loads(packet.read_bytes())
+    item, = (q for q in review["scope_challenges"] if q["id"] == "circle-replay-and-transport")
+    scope = ("The June record reports a build of one pinned Circle target. "
+             "The July audit built the book’s local proof target. The batch validator checks a saved result. "
+             "The local consumer accepted one receipt and rejected four altered examples.")
+    if (item["atom_id"] != CIRCLE_ID or transition["claim_id"] != CIRCLE_ID
+            or item["transition_id"] != transition["transition_id"]
+            or atom["atom_id"] != CIRCLE_ID or atom["support_state"] != "prototype-backed"
+            or item["proposition_sha256"] != hashlib.sha256(atom["proposition"].encode()).hexdigest()):
+        raise ValueError("Circle July receipt must stay on its reviewed subordinate claim")
+    if (item["accepted_scope"] != scope or item["support_state_effect"] != "none"
+            or not atom["promotion_ceiling"].endswith("_saved_check_cannot_certify_a_fresh_build")
+            or atom["reproduction"]["command"] != "python3 scripts/validate_p5_terminal_batch.py"
+            or atom["reproduction"]["environment_lock"] !=
+            "The July audit built the book’s local proof target. The batch validator checks a saved result. July 16, 2026."
+            or any(atom[k] != v for k,v in review["atom_reviews"][CIRCLE_ID].items())
+            or hashlib.sha256(result.read_bytes()).hexdigest() !=
+            "c8ce628ade662d9b3d56ceb43b62141de1e86a73ec3b64a8af8f93453564e16f"):
+        raise ValueError("Circle reproduction exceeds the reviewed saved-result boundary")
+    for path in (dossier, ledger, batch, audit):
+        if path.read_text().count(scope) != 1:
+            raise ValueError(f"stale Circle reproduction scope in {path.name}")
+
+
 def main() -> None:
+    from build_claim_identity_graph import load, REGISTRY
+    atom, = (row for row in load(REGISTRY)["atoms"] if row["atom_id"] == CIRCLE_ID)
+    check_circle_reproduction(atom, load(ROOT / EXPECTED[CIRCLE_ID]["transition"]))
     errors: list[str] = []
     ledger = LEDGER.read_text(encoding="utf-8", errors="ignore")
     appendix_c = APPENDIX_C.read_text(encoding="utf-8", errors="ignore")

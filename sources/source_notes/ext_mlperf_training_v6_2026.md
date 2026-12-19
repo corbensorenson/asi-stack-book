@@ -28,9 +28,24 @@ speed, eventual convergence, or model merit.
 
 ## Evidence
 
-MLPerf publishes audited benchmark results and current v6.0 workload records.
-This repository has not run or submitted MLPerf Training. The source supplies a
-measurement comparator, not evidence for any ASI Stack training claim.
+The [June 16 release](https://mlcommons.org/2026/06/mlperf-training-v6-0-results/)
+describes the addition of DeepSeek V3 and GPT-OSS 20B. The latter
+tests a chosen portion of training. The [November 16 release](https://mlcommons.org/2026/11/mlperf-training-v6-1-results/)
+adds a recommender and a post-training task. The July intake
+refers to v6.0. Keep that date and edition with any historical
+comparison.
+
+On December 12, 2026, the [rolling overview](https://mlcommons.org/benchmarks/training/)
+listed v6.1 as well as earlier workloads. Under Scenarios & Metrics,
+the overview describes dropping the two extremes before averaging
+repetitions. Under Divisions, it permits model changes in Open
+and requires the reference model in Closed. Results links to
+a change log. Check the applicable rules for a particular workload
+and round. This general description gives no observation of the
+cost of every attempt or an individual submission's status.
+
+This repository has not run or submitted MLPerf Training. The
+release notes and overview come from the same organization.
 
 ## Failure Modes
 

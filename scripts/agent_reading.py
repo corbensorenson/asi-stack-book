@@ -102,7 +102,10 @@ class PassageParser(HTMLParser):
             self.main = True
         if not self.main:
             return
-        blocked = (self.stack and self.stack[-1]["blocked"]) or tag in SKIP or "data-agent-verification" in attrs
+        blocked = (
+            (self.stack and self.stack[-1]["blocked"]) or tag in SKIP
+            or "data-agent-verification" in attrs or "data-diagram-source" in attrs
+        )
         identity = attrs.get("id")
         frame = {"tag": tag, "id": identity, "blocked": blocked, "parts": [], "links": [],
                  "cells": [], "rows": [], "targets": [],

@@ -23,6 +23,24 @@ local transaction is well formed. Identities resolve. Credentials verify.
 Budgets are reserved. Receipts arrive. The procedure runs exactly as stored.
 The population now shares one blind spot.
 
+Test the assumption. Two teams report the new package. Team North
+uses a dashboard built from the publisher’s registry. Team South
+uses a different tool that imports the same registry feed. Would
+you trust the second report more if the teams used different models?
+
+<details>
+<summary>Change the observation</summary>
+
+Leave the registry unchanged. In a rehearsal, let one regional mirror
+serve the old package. Both tools still report success. A check from
+that mirror’s customer route now disagrees. Keep the registry report
+for the publisher and stop using it to certify that region. Test a
+second region before making a claim about its customers. If both
+regional checks secretly use the same cached response, they inherit
+the original problem.
+
+</details>
+
 Reuse amplified a lesson before establishing where it applied. Interoperability
 moved the procedure without moving all of its assumptions. A market rewarded
 successful execution while distributing correlated risk. No single exchange
@@ -72,11 +90,17 @@ A useful-looking sequence should not become a default merely because it was
 repeated. Promotion changes who may invoke it, with what trust, and at what
 scale.
 
-The promotion packet binds procedure identity and version, source traces,
-abstraction, parameters, preconditions, postconditions, authority needs,
-effect inventory, verification, baselines, known failures, regression suite,
-risk tier, permitted consumers, monitoring, rollback, retirement triggers,
-support boundary, and residuals.
+Write the smallest promise that survives the mirror example.
+“Check the publisher’s registry” can be a useful procedure.
+“Confirm that customers have the release” asks for a different
+observation. Give each version a name and keep the incident that
+exposed the difference.
+
+Before making the procedure available, say who can run it, which
+endpoints it checks and what to do if a result is missing. Name
+the older procedure to restore if the new one fails. Keep a test
+where the registry and mirror disagree. Retire the procedure if its
+assumptions no longer hold.
 
 Independent qualification tests whether the candidate performs the intended
 work on held-out cases and rejects cases outside scope. It compares the
@@ -735,7 +759,7 @@ alternatives.
 **Gradual displacement.** Human veto and skill erode without one reportable
 incident.
 
-## The Strongest Simpler Baseline
+## Where do scripts and packages suffice? {#the-strongest-simpler-baseline}
 
 The strongest baseline uses ordinary scripts, package managers, workflow
 libraries, API contracts, service identities, access control, invoices,
@@ -752,7 +776,7 @@ maintenance, stale reuse, unauthorized dispatch, dispute resolution,
 settlement errors, concentration, correlated failure, human agency, recovery,
 latency, compute, and institutional burden. Schema completeness is not success.
 
-## What the Current Work Establishes
+## Which execution paths have evidence? {#what-the-current-work-establishes}
 
 [Procedural Memory](https://corbensorenson.github.io/asi-stack-book/chapters/procedural-memory-and-cognitive-loop-closure.html)
 checks authored qualification and trace-promotion packets and a seven-stage
@@ -824,25 +848,16 @@ error. The institution responsible for the exchange needs its own observations
 and a way to limit use even when the individual contracts look valid. Measure
 that outcome against a simpler skill store and dispute process.
 
-## What This Establishes
+## Retire the shortcut where mirrors disagree {#what-this-establishes}
 
-Reusable work needs source traces, negative examples, explicit parameters,
-qualification, receipts, monitoring, and retirement. Inter-stack exchange
-needs identity, principal-bound delegation, budget, scoped artifacts, dispute,
-and residual custody. None of those local records establishes population
-safety.
+Keep the publisher check for a consumer that reads the registry
+directly. Require an observation from the relevant mirror for the
+others. Name someone to revisit earlier reports that depended on
+the shortcut. The worked case shows how a shared error can survive
+two checks. Its frequency in real exchanges remains unknown.
 
-Pairwise-valid exchanges can produce opposite systemic outcomes. Collective
-performance can coexist with collusion, concentration, correlated failure, or
-loss of human influence. Population governance is a separate layer with its
-own evidence and authority.
-
-The current repository proves finite transition and noninheritance properties.
-It does not establish useful procedural learning, real interoperability, fair
-markets, or safe multi-agent dynamics.
-
-Part III now turns inward. Unit 19 asks how a governed stack chooses among
-general models, specialists, memory systems, recurrence, tools, and future
-cognitive substrates without confusing architectural novelty with improvement.
+[Unit 19](unit-19-routing-and-replaceable-cognitive-substrates.qmd)
+asks a similar question about specialists. How many different
+answers did the system actually obtain?
 
 {{< include ../generated/unit-18-status.qmd >}}

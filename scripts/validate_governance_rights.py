@@ -6,10 +6,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 from typing import Any
 
+from lean_module_check import check_module
 from validate_protocol_examples import validate_value
 
 
@@ -153,16 +153,9 @@ def compile_and_check_lean_surface() -> list[str]:
     missing = sorted(REQUIRED_EXERCISE_THEOREMS - theorem_names)
     if missing:
         errors.append(f"Lean governance-right theorem surface is missing: {missing}.")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/GovernanceRights.lean"],
-        cwd=LEAN_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if completed.returncode != 0:
-        detail = (completed.stdout + completed.stderr).strip()
-        errors.append(f"Lean governance-right lifecycle did not compile: {detail}")
+    lean_error = check_module(ROOT, "AsiStackProofs/GovernanceRights.lean")
+    if lean_error:
+        errors.append(f"Lean governance-right lifecycle did not compile: {lean_error}")
     return errors
 
 

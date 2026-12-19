@@ -4,7 +4,7 @@ chapter_id: "recursive-self-improvement-boundaries"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-27"
+last_updated: "2026-12-12"
 primary_sources:
   - "scf"
   - "benchmaxxing"
@@ -37,6 +37,14 @@ open_evidence_gaps:
   - "No independent implementation or transfer site has reproduced the lifecycle or established useful improvement, evaluator independence, deception detection, semantic recovery, effect-complete rollback, recursive composition safety, or a joint usefulness/safety/cost/rights frontier."
 ---
 
+**Wait for the promised observation period.** Suppose an independent
+reviewer confirms a gain on a fixed set of tasks. A limited trial goes well on its first day. The team planned to
+review later outcomes too. Can it expand the trial now?
+
+In the [routing example](#worked-self-change-the-canary-passes-the-monitor-is-still-open), those later outcomes are still missing.
+Early success justifies continuing within the agreed limits. Expanding now
+would quietly shorten the test.
+
 ## Chapter status
 
 | Field | Value |
@@ -51,7 +59,7 @@ open_evidence_gaps:
 | Evidence level | argument |
 | Source queue | primary: `scf`, `benchmaxxing`, `rmi`; supporting: `alignment_field`, `viea`, `talos`, `field_of_god_ai_constitution`, `theseus_self_evolution_system`, `theseus_architecture_gate`; connector/recovery: `moecot` |
 | Source loading state | source notes: `scf`, `deterministic_capability_compilation`, `platonic_world_model`, `benchmaxxing`, `rmi`, `alignment_field`, `viea`, `talos`, `moecot`, `field_of_god_ai_constitution`, `theseus_self_evolution_system`, `theseus_architecture_gate`, `capability_ratchet_whitepaper`, `attd`, `ext_drexler_cais_2019`, `ext_darwin_godel_machine_2025`, `ext_adas_2024`, `ext_embedded_agency_2019`; raw cache: `scf`, `benchmaxxing`, `rmi`, `alignment_field`, `viea`, `talos`; connector/recovery: `moecot` November 27 comparisons have individual notes and mappings in the source crosswalk. |
-| Source mapping review | All assignments have reviewed mappings with explicit limits. Corben records use local raw caches or the fully reviewed authenticated `moecot` connector text; the constitution and two Theseus records are pinned public-project notes; CAIS, Darwin Gödel Machine, ADAS, and Embedded Agency are external comparator or foundations records. |
+| Source mapping review | The chapter draws on several kinds of sources. Corben records use local raw caches or the fully reviewed authenticated `moecot` connector text; the constitution and two Theseus records are pinned public-project notes; CAIS, Darwin Gödel Machine, ADAS, and Embedded Agency are external comparator or foundations records. |
 | Test state | `AsiStackProofs.SelfImprovementRefinement` and an independently encoded Python consumer now join seven exact inherited suites into an eight-stage proposal-to-outcome lifecycle. The consumer reaches all 118 routes, rejects 129/129 mutations, emits one bounded replacement handoff, consumes one returned outcome reconciliation, and admits only a materially invalidated protocol version 2; support and external-effect authority remain `none`. The retained evidence includes the 3-valid/10-invalid self-improvement fixture, 4-valid/5-invalid readiness fixture, 5-valid/9-invalid replacement fixture, two-transaction/three-control replacement trace, eight-trace/six-control intent bridge, three-seed/twelve-arm fixed update result with three exact local rollbacks and four `no_change` dispositions, and the Open-Ended Improvement handoff with zero threshold passes. The 22 older `SelfImprovement` declarations remain frozen and lineage-bound. No live proposal, natural useful improvement, evaluator or monitor competence, production replacement, semantic recovery, effect-complete rollback, recursive campaign, or transfer has run. |
 
 ## Drafting guardrail
@@ -65,13 +73,19 @@ That framing matters because self-improvement is the highest-stakes version of o
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The self-ratifying loop promotes after its own benchmark and an early green canary. The governed path keeps the monitor open and promotion authority separate.
+**Concrete lens.** Imagine an answer that looks correct when sent and
+comes back for repair two days later. Which day's score includes the
+repair?
 
-Bounded self-improvement is the hardest promise in the stack: the system may improve itself, but it may not become its own unchecked source of permission, evidence, or moral authority. Intent contracts, protected constraints, rights, stable fields, rollback, and security boundaries become the gate that any powerful operational layer must pass. A stronger system should inherit tighter receipts, not looser ones.
+Choose a closing date and a rule for assigning delayed costs before
+comparing versions. Give an independent maintainer a calendar reminder and
+a list of outstanding cases. Ask for a decision twice, once with the early
+totals and once with the late returns included.
 
-Together, those pieces become a rule for growth. Improvement is allowed only when the system can show what changed, who or what authorized it, which invariant survived, what evidence was produced, and how the change can be reversed or contained. The aim is not to stop improvement; it is to prevent improvement from becoming a loophole in governance.
-
-Mature self-improvement should feel like accountable maintenance before it feels like autonomy. Growth earns trust when every stronger capability arrives with a stronger record, and the record should make the system easier to inspect and easier to stop as power increases. Stop paths preserve governance when improvement pressure rises across the system.
+If the decisions differ, ask the maintainer to identify the case that
+changed the answer. If the ordinary review catches every late return, the
+proposed machinery needs another reason, such as a lower review cost, to
+justify its cost.
 :::
 
 ## Problem
@@ -200,7 +214,7 @@ invalidate those whose assumptions no longer hold.
 
 ### Worked self-change: the canary passes, the monitor is still open
 
-A system proposes a new routing module and supplies its own benchmark. Independent evaluation reproduces the gain on frozen tasks, so the candidate enters a bounded canary. Early traffic looks clean, but the declared monitor window has not ended and no outcome reconciliation has returned. A naive self-improvement loop would treat the green canary as promotion. The governed lifecycle keeps the candidate scoped: it cannot approve itself, widen its own authority, close the monitor, or rewrite protected invariants.
+A system proposes a new routing module and supplies its own benchmark. Independent evaluation reproduces the gain on frozen tasks, so the candidate enters a bounded canary. Early traffic looks clean, but the declared monitor window has not ended and no outcome reconciliation has returned. An ordinary staged rollout with the same monitoring rule would wait too. What if the proposed router could shorten its own review window? The governed lifecycle keeps the candidate scoped: it cannot approve itself, widen its own authority, close the monitor, or rewrite protected invariants.
 
 If a delayed regression appears, the prior module is restored and descendant benchmark and readiness receipts are invalidated. If the window closes cleanly, promotion still requires the separate authority path and terminal residual assignment. The local eight-stage consumer reaches 118 routes and rejects 129 mutations across seven inherited suites. It demonstrates finite governance custody, not useful self-improvement, evaluator competence, effect-complete rollback, architectural progress, or a recursive campaign.
 
@@ -212,8 +226,8 @@ decisions, delayed defects, useful work, and recovery under the same horizon.
 Only dependent receipts and consumers within the observed inventory support
 an invalidation claim.
 
-The claim remains at `argument`. All fourteen assigned source notes are mapped,
-but mapping proves only what the sources say. The current local evidence is a
+The claim remains at `argument`. A source mapping explains the proposed rule.
+Testing the improvement process takes a separate experiment. The current local evidence is
 public schema example, 3 accepted and 10 rejected synthetic records, 22 narrow
 Lean theorem declarations, one static Theseus report import, and post-v2 and
 post-v2.1 update transactions that restore their prospective declared state
@@ -224,7 +238,7 @@ recursive-depth test ran.
 
 ### Claim-source mapping status
 
-Appendix C now maps this core recursive-self-improvement claim to every assigned source note. Six mappings carry reviewed local raw-cache passage references. The mappings support bounded self-improvement as an evidence-gated transition over fields, gates, ledgers, protected invariants, and rollback paths, not a claim that autonomous improvement has succeeded, that evaluator independence has been achieved, or that rollback is operationally reliable.
+Appendix C identifies the reviewed proposals for controlling a change. Six mappings carry reviewed local raw-cache passage references. The mappings support bounded self-improvement as an evidence-gated transition over fields, gates, ledgers, protected invariants, and rollback paths, not a claim that autonomous improvement has succeeded, that evaluator independence has been achieved, or that rollback is operationally reliable.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -299,7 +313,10 @@ the ledger so the candidate cannot manufacture necessity by erasing cheaper
 paths.
 
 ```{mermaid}
+%%| fig-cap: "Proposed replacement review. Shared evaluation dependencies can block a change even when the scores improve. Record the rejection and who still owns the problem."
 flowchart LR
+  accTitle: When a proposed replacement stays in research
+  accDescr: Freeze the task and limits, examine cheaper repairs and identify the proposed change. Trace dependencies of the evaluator and compare costs and benefits under matched conditions. Missing or correlated evidence can leave a named owner with the unresolved problem.
   A["Freeze scope, authority, state, gates"] --> B["Residual + cheaper ladder"]
   B --> C["Candidate proposal + exact lineage"]
   C --> D["Separate evaluator + dependency graph"]
@@ -329,7 +346,10 @@ conventional CI/CD, archive-search, and current-system baselines under matched
 tasks and budgets.
 
 ```{mermaid}
+%%| fig-cap: "Proposed replacement sequence. Restoring a report generator may fix tomorrow’s report. Yesterday’s recipients may still need a correction."
 flowchart LR
+  accTitle: How a proposed replacement can stop after a trial
+  accDescr: A replacement moves from isolation to observation alongside the existing system, then to limited use with delayed follow-up. A regression calls for restoration, review of descendants and repair of outside effects. Otherwise a separate decision determines whether use may expand. Every exit records remaining obligations.
   A2["Authorized replacement request"] --> B2["Sandbox"]
   B2 --> C2["Shadow"]
   C2 --> D2["Canary with delayed outcomes"]
@@ -362,6 +382,18 @@ observed effects, costs, residuals, and an owner.
 
 ### Architectural RSI across planes and clocks
 
+A generator keeps adding a conversion function to handle dates.
+Try giving it a single date format, then try supplying an existing
+converter instead. Keep tasks, grading and budget fixed across the
+two trials. If either change fixes the failures, a redesign has a
+cheaper competitor. This comparison follows the [Capability Ratchet](../appendices/G_corben_source_corpus.qmd#reading-capability_ratchet_whitepaper).
+
+Now generate a large directory of unrelated examples. The fraction
+of the repository occupied by duplicate date functions falls even if
+every copy remains. The [technical debt proposal](../appendices/G_corben_source_corpus.qmd#reading-attd) separates
+generated output from authored code. Check the affected functions
+again under the same local limit. Did anyone actually remove a copy?
+
 Deterministic Capability Compilation makes RSI broader than weight shuffling.
 The proposed foundry can improve specifications, decompositions, corpora,
 experts, neural ABIs, linkers, routers, verifiers, shields, world models, and the
@@ -371,13 +403,13 @@ fast local adaptation, medium capability compilation, and slow constitutional
 change. Evidence from a faster clock cannot silently authorize a slower-clock
 transition.
 
-The Platonic World Model supplies the semantic amendment boundary. Generators
-may propose changes to Forms and mappings, but a minimized trusted semantic
-kernel owns immutable identity, append-only history, signature checks, branch
-separation, version resolution, and constitutional authorization. Kernel change
-requires dual execution, invariant replay, independent authorization, and
-preserved recovery. These proposals make architectural self-improvement
-inspectable; they do not establish safe or convergent RSI.
+A generator suggests a broader meaning for an existing term. Under
+Sorenson’s [rule for proposed changes](../papers/platonic_world_model.html#no-direct-upward-learning), the example that prompted the
+suggestion goes into the record first. Adopting the new definition takes
+a separate decision. If the checks themselves change, the
+[proposed review of the kernel](../papers/platonic_world_model.html#reflective-kernel-and-bootstrapping) calls for running both versions,
+replaying invariants, obtaining independent approval and preserving a
+way back. Whether those checks would catch a harmful revision remains open.
 
 ## Interfaces
 
@@ -389,13 +421,23 @@ readiness packet, resource budget, approval receipt, monitor record, recovery
 and compensation record, descendant invalidation receipt, and Evidence State
 decision.
 
-Its distinct output is an admission decision whose authority can be audited:
-`research_only`, `rejected`, `quarantined`, `replacement_eligible`, or
-`blocked_pending_independent_review`. The later replacement lifecycle may
-produce `sandbox`, `shadow`, `canary`, `bounded_default`, `promoted`,
-`rolled_back`, `superseded`, or `retired`. Keeping the two state machines
-separate prevents candidate generation, evaluation success, or canary entry
-from being narrated as promotion.
+In the [routing example](#worked-self-change-the-canary-passes-the-monitor-is-still-open),
+the team agrees that the new module deserves a trial. May it now
+handle every request? Check the two decisions and their history.
+
+- **May this candidate enter replacement review?** The admission
+  record can limit it to study (`research_only`), refuse it
+  (`rejected`), or isolate it (`quarantined`). Only
+  `replacement_eligible` opens the replacement path. If the reviewer
+  depends on the candidate, check for `blocked_pending_independent_review`.
+- **What use has the replacement owner allowed?** Look for the actual
+  stage. A test in a `sandbox` or a comparison in `shadow` mode gives
+  no reason to send live requests. A `canary` limits exposure. A
+  `bounded_default` still has a scope. Check the approval and monitoring
+  window behind `promoted` before relying on it.
+- **Does that decision still apply?** A later entry can show a reversal
+  (`rolled_back`), a successor (`superseded`) or the end of use
+  (`retired`). A past promotion alone leaves today's routing decision open.
 
 Minimum identifiers cover transition, consumer/use, field and current
 implementation, self-model and state-manifest versions, proposal/diff/lineage,
@@ -575,23 +617,23 @@ The crosswalk distinguishes source-reported readiness and self-evolution design 
 
 ### Manifest source assignment reconciliation
 
-These rows keep Recursive Self-Improvement Boundaries's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `capability_ratchet_whitepaper` | Passage-reviewed comparator: The Capability Ratchet. Full authenticated connector text section-audited. Synthesizes benchmark, procedural, and structural ratchets; benchmark and tool lifecycles; an intervention ladder; interpreter/compiled/reflex runtime modes; total-cost tool compilation; and anti-Goodhart controls. Same-author synthesis, not independent evidence for Benchmaxxing, Cognitive Loop Closure, RGS, or RMI. | No independent benchmark campaign, tool compiler, architecture-selection study, or measured capability improvement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `attd` | Passage-reviewed comparator: Assembly-Theoretic Technical Debt: A Deterministic Outer Loop for Self-Improving Codebases. Full authenticated connector text section-audited. Adds historical, vector-valued structural-debt governance: artifact-class separation, intrinsic assembly burden, reuse failure, role entropy, lineage, rolling residue, debt pressure, verified simplification credit, local caps, growth guards, deterministic GREEN/YELLOW/RED admission, bounded maintenance packets, abstention, and four-arm long-horizon evaluation. | Assembly theory is design inspiration; no universal debt law, analyzer, threshold calibration, causal ablation, long-horizon maintenance result, or safe self-modification claim. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_embedded_agency_2019` | Passage-reviewed comparator: Embedded Agency. Grounds the boundary that a self-modifying system reasons about itself with models smaller than the world and may contain parts with divergent objectives. | The paper is an informal obstacle survey, not a solved theory; the ASI Stack's finite records and proofs do not solve logical uncertainty, self-reference, robust delegation, subsystem alignment, or open-world embedded agency. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Non-self-ratifying placement compilation](../papers/adjudicated_persistence.html). Adds non-self-ratifying meta-compilation: an adaptive placement mechanism cannot solely generate, evaluate, and authorize its own expansion. | Used only to frame independent adjudication of placement-compiler changes; no safe self-modification mechanism or meta-compiler result was produced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `forward_transfer_program_synthesis` | Passage-reviewed comparator: [Library growth versus verified improvement](../papers/forward_transfer_program_synthesis.html). Separates library growth, exposure, invocation, necessity, positive future-task transfer, and cross-family transfer, and requires distinct interventions on the knowledge state and search procedure before any recursive-improvement claim. | Framework and experimental blueprint only; no open-ended, compounding, cross-family, or resource-positive improvement was implemented or measured. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_stop_2024` | Passage-reviewed comparator: Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation. A program that searches over proposed code improvements can itself become the program under improvement. | Model parameters stayed fixed. Results depend on the chosen utility and tasks. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_aide_squared_2026` | Passage-reviewed comparator: Recursive self-improvement of AI research agents. Accepted rewrites of a research agent change how its successor searches and manages context. | A bounded lineage and finite benchmark suite leave the long-run rate of improvement open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_rrsi_2026` | Passage-reviewed comparator: RRSI: Regularized Recursive Self-Improvement of Agent Harnesses. Proposal budgets, criticism and pruning constrain adaptation of an agent harness to repeatedly scored tasks. | The results are conditional on the starting harness, tasks and candidate budget. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_rsi_env_2026` | Passage-reviewed comparator: RSI-Env: An Open-Ended Environment for Recursive Self-Improvement of Agents. An accepted model and harness take the next turn while a host controls evaluation and versioning. | Changing the teacher, feedback and target can change the outcome. Gains on one capability can coexist with losses elsewhere. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_selfwrite_2026` | Passage-reviewed comparator: Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement. The current checkpoint writes a low-rank change. An external scoring rule selects an update for the next generation. | One task family, a reused selection set and retained search history limit attribution to improved editing ability. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_recurscibench_2026` | Passage-reviewed comparator: RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research. Freeze initial and evolved agent states and test transfer on separate scientific modeling tasks. | Performance of a frozen successor on independent tasks measures transfer of the resulting agent. It leaves its ability to produce better future agents open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Separates short-lived adaptation, durable changes and changes to the rules governing them. | The division of responsibility is a design proposal. It supplies no measured improvement. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Distinguishes proposing a new rule from authorizing it and calls for replay under both versions. | The amendment procedure gives no convergence guarantee. |
+| `capability_ratchet_whitepaper` | **Project note only** · The Capability Ratchet. A recurrent failure can motivate a cheaper intervention before a redesign. | This is a synthesis of the author’s work. The note supplies no measured comparison of interventions. |
+| `attd` | **Project note only** · Assembly-Theoretic Technical Debt: A Deterministic Outer Loop for Self-Improving Codebases. A local growth limit can survive a change in the total size of the project. | The note reports no calibration of limits or long-term test of defect prevention. |
+| `ext_embedded_agency_2019` | **External comparator** · Embedded Agency. Grounds the boundary that a self-modifying system reasons about itself with models smaller than the world and may contain parts with divergent objectives. | The paper is an informal obstacle survey, not a solved theory; the ASI Stack's finite records and proofs do not solve logical uncertainty, self-reference, robust delegation, subsystem alignment, or open-world embedded agency. |
+| `adjudicated_persistence` | **Author manuscript** · [Non-self-ratifying placement compilation](../papers/adjudicated_persistence.html). Adds non-self-ratifying meta-compilation: an adaptive placement mechanism cannot solely generate, evaluate, and authorize its own expansion. | Used only to frame independent adjudication of placement-compiler changes; no safe self-modification mechanism or meta-compiler result was produced. |
+| `forward_transfer_program_synthesis` | **Author manuscript** · [Library growth versus verified improvement](../papers/forward_transfer_program_synthesis.html). Separates library growth, exposure, invocation, necessity, positive future-task transfer, and cross-family transfer, and requires distinct interventions on the knowledge state and search procedure before any recursive-improvement claim. | Framework and experimental blueprint only; no open-ended, compounding, cross-family, or resource-positive improvement was implemented or measured. |
+| `ext_stop_2024` | **External comparator** · Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation. A program that searches over proposed code improvements can itself become the program under improvement. | Model parameters stayed fixed. Results depend on the chosen utility and tasks. |
+| `ext_aide_squared_2026` | **External comparator** · Recursive self-improvement of AI research agents. Accepted rewrites of a research agent change how its successor searches and manages context. | A bounded lineage and finite benchmark suite leave the long-run rate of improvement open. |
+| `ext_rrsi_2026` | **External comparator** · RRSI: Regularized Recursive Self-Improvement of Agent Harnesses. Proposal budgets, criticism and pruning constrain adaptation of an agent harness to repeatedly scored tasks. | The results are conditional on the starting harness, tasks and candidate budget. |
+| `ext_rsi_env_2026` | **External comparator** · RSI-Env: An Open-Ended Environment for Recursive Self-Improvement of Agents. An accepted model and harness take the next turn while a host controls evaluation and versioning. | Changing the teacher, feedback and target can change the outcome. Gains on one capability can coexist with losses elsewhere. |
+| `ext_selfwrite_2026` | **External comparator** · Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement. The current checkpoint writes a low-rank change. An external scoring rule selects an update for the next generation. | One task family, a reused selection set and retained search history limit attribution to improved editing ability. |
+| `ext_recurscibench_2026` | **External comparator** · RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research. Freeze initial and evolved agent states and test transfer on separate scientific modeling tasks. | Performance of a frozen successor on independent tasks measures transfer of the resulting agent. It leaves its ability to produce better future agents open. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2 mutation, rollback, and invalidation result
@@ -623,27 +665,16 @@ useful gain, stable authority, or evidence that a self-proposed update is safe.
 
 ## Summary
 
-No current result establishes that recursive self-improvement is safe. The text
-defines the proposed admission boundary for the case in which a system helps
-produce the change or the case for accepting it. Promotion legitimacy requires
-a prospectively scoped self-model and state inventory, separate authority,
-dependency-aware evaluation, protected invariants, strong matched evidence,
-staged and delayed observation, exact rollback limits, compensation, descendant
-invalidation, and terminal residual ownership. The candidate may contribute
-proposals and evidence; it may not solely define or ratify the conditions of
-its promotion.
+Keep the new router in its limited trial.
+In the [self-change example](#worked-self-change-the-canary-passes-the-monitor-is-still-open), an independent evaluation reproduces the gain on the frozen tasks.
+The agreed observation period is still running.
+The team also has to check what happened to the requests already served.
 
-Part I now passes a governed frame to the operational stack. Planning, memory, reasoning, execution, routing, and compression can become powerful only if their future changes remain auditable, bounded, and reversible. Part II can now build machinery under a clear condition: every new layer must remain governable when it learns, compiles, routes, or replaces itself.
-
-The current evidence remains far below that contract: synthetic record checks,
-finite Boolean routes, a static imported report, and non-recursive local update
-transactions. They do not establish independent evaluation, useful gain,
-deception resistance, semantic recovery, recursive composition, or transfer.
-The next honest step is a non-deployed natural candidate-authored change with a
-separate evaluator and monitor, strong matched baselines, injected attacks and
-delayed effects, joint outcome accounting, declared-state restoration,
-descendant invalidation, compensation residuals, causal ablations, replication,
-and transfer.
+Decide in advance who can stop the trial and which later decisions rely on it.
+If a delayed regression appears, restore the previous router and revisit those decisions.
+A restoration claim covers only the state the team knew to record.
+The example assumes someone outside the proposing system can actually intervene.
+It leaves open whether repeated changes preserve that independence, whether the inventory remains adequate and how the router performs on unfamiliar tasks.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -680,19 +711,10 @@ Across 73 atoms, the terminal ledger records 72 `blocked_after_full_attempt`; 1 
 
 ## Handoff
 
-Part I establishes the governing frame: stack boundaries, efficiency accounting, authority ceilings, failure records, evidence states, human intent, constitutional predicates, rights, replacement, security, bounded improvement, and the governed generation campaigns that can propose future changes. Open-Ended Improvement Engines closes this part by separating discovery from admission: it records how candidates, tasks, evaluators, archives, and residuals are produced before the existing improvement governor decides whether any candidate can proceed. Command Contracts: From Intent to Executable Work then opens Part II by turning accepted intent into the first operational trace.
-**Embedded self-reference is a standing residual.**
+The system proposing an improvement can change the very process used to assess the next one.
+This is a problem of embedded agency (`ext_embedded_agency_2019`).
+Check who chooses the tests, who maintains the monitor and which consequences fall outside its view.
 
-`ext_embedded_agency_2019` explains why self-improvement is not only a release
-engineering problem. An improving system reasons about itself with a model
-that is smaller than the world, contains parts that can be modified, and may
-delegate to components whose objectives or ontologies diverge. A complete
-mutation manifest can enumerate declared state; it cannot prove that the
-declaration contains every causally relevant part of an embedded agent.
-
-Every improvement transaction therefore records the self-model version,
-declared state inventory, verifier and trust roots, recursion stop, descendant
-identity, ontology changes, outside-inventory residuals, and the authority that
-may halt or roll back the change. Full-state rollback remains exact only over
-its prospective inventory. Record-level correctness must not be upgraded into
-embedded-agent corrigibility, stable goals, or safe recursive improvement.
+Now suppose a search produces eight promising changes while reviewers have time to assess four.
+Which four would you investigate and what happens to the rest?
+In [Open-Ended Improvement Engines](open-ended-improvement-engines.qmd), separate a reason to explore from a reason to adopt.

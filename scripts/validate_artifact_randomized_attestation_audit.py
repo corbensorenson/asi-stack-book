@@ -10,6 +10,9 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from repository_custody import head_files
+from validation_runtime import replay_validator
+
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT / "experiments" / "artifact_randomized_attestation" / "results" / "2026-07-04-local.json"
@@ -106,41 +109,6 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def run_capture(command: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        command.split(),
-        cwd=ROOT,
-        check=False,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-
-
-def git_blob(path: str, errors: list[str]) -> tuple[str, str]:
-    rev = run_capture(f"git rev-parse HEAD:{path}")
-    if rev.returncode != 0:
-        errors.append(f"{path} is not available as a git object at HEAD.")
-        return "", ""
-    blob_sha1 = rev.stdout.strip()
-    cat = subprocess.run(
-        ["git", "cat-file", "-p", blob_sha1],
-        cwd=ROOT,
-        check=False,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    if cat.returncode != 0:
-        errors.append(f"Could not read git blob for {path}: {cat.stderr.decode('utf-8', 'ignore')}")
-        return blob_sha1, ""
-    return blob_sha1, sha256_bytes(cat.stdout)
-
-
-def artifact_clean(path: str) -> bool:
-    status = run_capture(f"git status --porcelain -- {path}")
-    return status.returncode == 0 and not status.stdout.strip()
-
-
 def selected_candidates() -> list[dict[str, str]]:
     scored: list[tuple[str, dict[str, str]]] = []
     for candidate in CANDIDATE_ARTIFACTS:
@@ -151,7 +119,7 @@ def selected_candidates() -> list[dict[str, str]]:
 
 
 def command_observation(command: str) -> dict[str, Any]:
-    proc = run_capture(command)
+    proc = replay_validator(ROOT, command, timeout=480, merge=True, record_rejection=True)
     output = proc.stdout
     return {
         "route_id": "command_replay",
@@ -164,7 +132,8 @@ def command_observation(command: str) -> dict[str, Any]:
     }
 
 
-def artifact_observation(candidate: dict[str, str], rank: int, errors: list[str]) -> dict[str, Any]:
+def artifact_observation(candidate: dict[str, str], rank: int, errors: list[str],
+                         saved: tuple[str, bytes, bool]) -> dict[str, Any]:
     artifact = candidate["artifact"]
     path = ROOT / artifact
     if not path.exists():
@@ -178,7 +147,8 @@ def artifact_observation(candidate: dict[str, str], rank: int, errors: list[str]
         except json.JSONDecodeError:
             loaded = {}
         result_id = loaded.get("result_id") if isinstance(loaded, dict) else None
-    blob_sha1, git_sha = git_blob(artifact, errors)
+    blob_sha1, blob_content, clean = saved
+    git_sha = sha256_bytes(blob_content)
     command_route = command_observation(candidate["validator"])
     return {
         "artifact": artifact,
@@ -187,7 +157,7 @@ def artifact_observation(candidate: dict[str, str], rank: int, errors: list[str]
         "selection_rank": rank,
         "selection_score": candidate["selection_score"],
         "artifact_sha256": artifact_sha,
-        "clean_in_worktree": artifact_clean(artifact),
+        "clean_in_worktree": clean,
         "observation_routes": [
             {
                 "route_id": "filesystem_bytes",
@@ -409,7 +379,10 @@ def mutation_controls(base: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def build_expected(errors: list[str]) -> dict[str, Any]:
-    selected = [artifact_observation(candidate, rank, errors) for rank, candidate in enumerate(selected_candidates(), start=1)]
+    candidates = selected_candidates()
+    saved = head_files([candidate["artifact"] for candidate in candidates], root=ROOT)
+    selected = [artifact_observation(candidate, rank, errors, saved[candidate["artifact"]])
+                for rank, candidate in enumerate(candidates, start=1)]
     candidate_pool = [
         {
             "artifact": candidate["artifact"],
@@ -643,7 +616,10 @@ def main() -> None:
     args = parser.parse_args()
 
     errors: list[str] = []
-    expected = build_expected(errors)
+    try:
+        expected = build_expected(errors)
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
+        fail([str(error)])
     validate_result(expected, args.write_result, errors)
     if not args.write_result:
         validate_transition(errors)

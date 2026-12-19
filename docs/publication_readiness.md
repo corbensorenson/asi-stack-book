@@ -1,7 +1,7 @@
 # Publication Readiness
 
 <!-- canonical-status:generated-begin -->
-_Current canonical metrics (generated from machine records): **89 manifest chapters; 664 public-safe records; 89 chapter-core claims; 89/89 chapters externally positioned; 0 promoted core claims; 115/115 accepted transitions identity-resolved (25 direct, 61 subclaim, 29 proxy; 0 parent movements).**_
+_Current canonical metrics (generated from machine records): **89 manifest chapters; 694 public-safe records; 89 chapter-core claims; 89/89 at `argument`; 89/89 chapters externally positioned; 0 promoted core claims; 115/115 accepted transitions identity-resolved (25 direct, 61 subclaim, 29 proxy; 0 parent movements).**_
 <!-- canonical-status:generated-end -->
 
 Last audited: 2026-07-18
@@ -78,11 +78,13 @@ It creates no support state or release effect and does not alter the immutable
   `status/versioned_release_policy.json` with its SHA-256.
 - Root `CITATION.cff` describes the completed v2.3.0 release. Historical
   citation snapshots remain version-scoped and do not override that fact.
-- All 89 live chapter-core claims remain at `argument`; publication
-  reconciliation creates no evidence transition or support-state promotion.
-- Current closure boundary: all 89 live chapter-core claims remain at
-  `argument`.
-- The current reader-facing public surface is the live Human view over all 89
+- Reconciling the publication record creates no evidence transition or
+  support-state promotion. See the generated counts above for the current
+  support level of the chapter theses.
+- These counts describe the source manifest. The public copy may lag.
+  Check the served revision against the tested artifact and deployment
+  receipt before claiming that the two match.
+- This checkout includes the technical Human view over all 89
   chapters. `python3 scripts/build_reader_edition.py --check` and
   `python3 scripts/validate_reader_spine.py --check` derive and validate all 89
   chapters from the current manifest.

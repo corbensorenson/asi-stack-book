@@ -7,7 +7,6 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -15,9 +14,12 @@ from jsonschema import Draft202012Validator
 from build_youtube_publication_preflight import build as build_expected_youtube_preflight
 from build_youtube_ledger import build as build_expected_youtube_ledger
 from prepare_youtube_supersession import semantic_failures as supersession_plan_failures
+from sync_visual_edition_embeds import insert_after_front_matter
 from visual_chapter_source import canonical_chapter_sha256, canonicalize_chapter_source
 from validate_youtube_preview_bindings import semantic_errors as preview_errors
 from validate_manim_toolchain import visual_grammar_errors
+from validate_publication import PublicationProcesses, git_ls_files
+from book_rehearsal import remove_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,7 +66,6 @@ STALENESS_TRIGGERS = {
 GENERATED_ARCHETYPES = {
     "state_machine", "stack", "graph", "ledger", "route", "timeline", "before_after"
 }
-_LOCAL_PREFLIGHT_CACHE: dict | None = None
 
 
 def load(path: Path) -> dict:
@@ -72,7 +73,8 @@ def load(path: Path) -> dict:
 
 
 def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def text_digest(value: str) -> str:
@@ -83,13 +85,6 @@ def tags_digest(values: list[str]) -> str:
     return text_digest(
         json.dumps(values, ensure_ascii=False, separators=(",", ":"))
     )
-
-
-def expected_local_preflight() -> dict:
-    global _LOCAL_PREFLIGHT_CACHE
-    if _LOCAL_PREFLIGHT_CACHE is None:
-        _LOCAL_PREFLIGHT_CACHE = build_expected_youtube_preflight()
-    return copy.deepcopy(_LOCAL_PREFLIGHT_CACHE)
 
 
 def vtt_seconds(timestamp: str) -> float:
@@ -105,7 +100,7 @@ def schema_errors(value: dict, schema_path: Path, label: str) -> list[str]:
     ]
 
 
-def errors(manifest: dict, grammar: dict | None = None) -> list[str]:
+def errors(manifest: dict, grammar: dict | None = None, *, mutation: bool = False) -> list[str]:
     failures = schema_errors(manifest, MANIFEST_SCHEMA, "manifest")
     failures.extend(preview_errors(load(ROOT / "visual_edition/youtube_preview_bindings.json")))
     grammar = grammar or load(GRAMMAR)
@@ -190,14 +185,14 @@ def errors(manifest: dict, grammar: dict | None = None) -> list[str]:
         and (ROOT / entry.get("thumbnail_path", "")).is_file()
         for entry in upload_plan.get("entries", [])
     )
-    if local_preflight_inputs_present:
-        expected_preflight = expected_local_preflight()
+    if local_preflight_inputs_present and not mutation:
+        expected_preflight = build_expected_youtube_preflight()
         expected_preflight["generated_at_utc"] = youtube_preflight.get(
             "generated_at_utc"
         )
         if youtube_preflight != expected_preflight:
             failures.append("YouTube publication preflight drift")
-    elif (
+    elif not local_preflight_inputs_present and (
         youtube_preflight.get("upload_plan_sha256") != digest(YOUTUBE_UPLOAD_PLAN)
         or youtube_preflight.get("mutation_scope_sha256")
         != digest(YOUTUBE_MUTATION_SCOPE)
@@ -251,13 +246,11 @@ def errors(manifest: dict, grammar: dict | None = None) -> list[str]:
     if front_matter_close < 0:
         failures.append("visual chapter-binding probe lacks closed front matter")
     else:
-        insertion_point = front_matter_close + len("\n---\n")
-        binding_probe_projected = (
-            binding_probe_canonical[:insertion_point]
-            + "\n<!-- BEGIN MANAGED VISUAL ABSTRACT:asi-is-a-stack-not-a-model -->\n"
-            + "projection-only probe\n"
-            + "<!-- END MANAGED VISUAL ABSTRACT:asi-is-a-stack-not-a-model -->\n"
-            + binding_probe_canonical[insertion_point:].lstrip("\n")
+        binding_probe_projected = insert_after_front_matter(
+            binding_probe_canonical,
+            "<!-- BEGIN MANAGED VISUAL ABSTRACT:asi-is-a-stack-not-a-model -->\n"
+            "projection-only probe\n"
+            "<!-- END MANAGED VISUAL ABSTRACT:asi-is-a-stack-not-a-model -->",
         )
         if canonicalize_chapter_source(binding_probe_projected) != binding_probe_canonical:
             failures.append("managed visual projection changes canonical chapter binding")
@@ -851,7 +844,20 @@ def errors(manifest: dict, grammar: dict | None = None) -> list[str]:
     if all_pilots_validated and not grammar_ratified:
         failures.append("visual grammar remained candidate after all five pilots validated")
 
-    tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
+    if not mutation:
+        failures.extend(media_inventory_errors())
+    if manifest.get("support_state_effect") != "none" or load(TOOLCHAIN).get("support_state_effect") != "none":
+        failures.append("visual derivative moved support state")
+    return failures
+
+
+def media_inventory_errors() -> list[str]:
+    """Check the real Git index and optional site once, independently of JSON mutations."""
+    failures = []
+    processes = PublicationProcesses(ROOT)
+    owned = processes.directory.lstat()
+    tracked = git_ls_files(processes)
+    remove_workspace(processes.directory, owned)
     forbidden_tracked = [
         path for path in tracked
         if Path(path).suffix.lower() in VIDEO_SUFFIXES | AUDIO_SUFFIXES
@@ -868,8 +874,6 @@ def errors(manifest: dict, grammar: dict | None = None) -> list[str]:
         ]
         if forbidden_site:
             failures.append(f"Pages artifact contains media binary: {forbidden_site[:5]}")
-    if manifest.get("support_state_effect") != "none" or load(TOOLCHAIN).get("support_state_effect") != "none":
-        failures.append("visual derivative moved support state")
     return failures
 
 
@@ -877,6 +881,8 @@ def main() -> None:
     manifest = load(MANIFEST)
     grammar = load(GRAMMAR)
     failures = errors(manifest, grammar)
+    if failures:
+        raise SystemExit("Visual-edition baseline failed:\n - " + "\n - ".join(failures))
     mutations = []
     grammar_mutation_label = (
         "post-gate grammar deratification"
@@ -904,7 +910,7 @@ def main() -> None:
         edit(manifest_candidate if target == "manifest" else grammar_candidate)
         mutations.append((label, manifest_candidate, grammar_candidate))
     for label, manifest_candidate, grammar_candidate in mutations:
-        if not errors(manifest_candidate, grammar_candidate):
+        if not errors(manifest_candidate, grammar_candidate, mutation=True):
             failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("Visual-edition validation failed:\n - " + "\n - ".join(failures))

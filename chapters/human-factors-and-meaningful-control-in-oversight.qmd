@@ -4,7 +4,7 @@ chapter_id: "human-factors-and-meaningful-control-in-oversight"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 terminal structural draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "viea"
   - "talos"
@@ -26,6 +26,10 @@ open_evidence_gaps:
   - "Transfer from legacy automation findings and an exploratory software-agent interview study to modern high-autonomy or high-stakes systems remains untested."
   - "The implemented schema, safe-hold fixture, independent validator, and finite Lean model establish record-routing consequences only; no human-state predicate, workload threshold, comprehension, responsibility, or intervention efficacy is proven."
 ---
+
+**Did anyone have time to say no?** Mark the last instant when a decision could change the outcome. Then mark the earliest instant a reviewer could finish reading and deciding. In this exercise the deadline comes first.
+
+A click after both marks records an acknowledgment. In the [oversight example](#worked-oversight-episode-approval-arrives-after-control-has-vanished), treating that click as approval would give the reviewer credit for a choice they never had.
 
 ## Chapter status
 
@@ -60,29 +64,11 @@ whether the resulting action was safe.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The checkbox baseline records a late acknowledgment as approval. The control-envelope path requires a timely, comprehensible, authoritative, and effective intervention opportunity.
+**Concrete lens.** Imagine that the same briefing arrives earlier tomorrow but the reviewer already has a full queue.
 
-Formal authority becomes fragile when a real person must exercise it under
-pressure.
+Count the time spent waiting for earlier assignments as well as the time spent reading. Move one other job out of the queue and find the first moment when the reviewer could finish. Would a refusal at that moment still reach the person carrying out the decision in time?
 
-A request may be clear, the governing policy may be explicit, and the interface
-may still leave the assigned reviewer unable to act. Evidence can arrive too
-late, modes can be ambiguous, alarms can crowd one another, or the only
-available intervention can take longer than the consequence needs to become
-irreversible.
-
-Calling that arrangement human oversight does not repair it. The relevant
-question is whether this particular controller, facing these actual conditions,
-can understand the choice, reject it, select a viable alternative, and make the
-intervention take effect. Knowledge, time, workload, competence, authority,
-representation, incentives, recovery, and responsibility must align around the
-same episode.
-
-Measurements help most when they reveal a missing condition: no authority, no
-independent evidence, an impossible deadline, a saturated queue, or an untested
-stop path. They should not become a score of personal worth, a surveillance
-feed, or an automatic declaration of moral responsibility. Passing the checks
-removes known defeaters; it never proves that control was meaningful.
+A calendar and a limit on simultaneous assignments may suffice to find the conflict. Repeat the exercise with enough time to refuse and trace one refusal all the way to the outcome. The available interval matters only if a decision made inside it can still change what happens.
 :::
 
 ## Problem
@@ -281,7 +267,10 @@ then routes the episode to proceed, clarify, add capacity, reduce autonomy, safe
 hold, or abstain.
 
 ```{mermaid}
+%%| fig-cap: "Proposed review loop. A reviewer who sees the evidence after an irreversible change cannot prevent it. The appeal can still inform the next assignment."
 flowchart LR
+  accTitle: Can the reviewer still change the outcome?
+  accDescr: Join the task, authority and time remaining with the evidence a reviewer can see. If review is feasible, record the intervention and its outcome. Otherwise add time or capacity, limit autonomy and check again. If control cannot be restored, escalate.
   A["Accepted intent and authority"] --> B["Versioned oversight contract"]
   T["Task, consequence, and time-to-irreversibility"] --> B
   B --> C["Capacity snapshot"]
@@ -377,12 +366,24 @@ all-purpose log:
 | Appeal and residual record | Disagreement, inability to review, unsafe pressure, failed intervention, affected parties, appeal owner, recovery owner, and next review. | Preserves contestability and missing control rather than smoothing it into approval. |
 | Qualification and rehearsal record | Declared task class, training basis, drill scenarios, last rehearsal, observed limitations, accommodation needs, expiry. | Cannot justify work outside the rehearsed scope or replace live capacity checks. |
 
-The lifecycle is explicit: `proposed`, `capacity_unverified`, `review_ready`,
-`review_in_progress`, `intervention_available`, `degraded`, `safe_hold`,
-`abstained`, `completed`, `appealed`, or `expired`. Material changes to the
-task, model, interface, evidence view, consequence, authority, reviewer role,
-time window, or intervention path invalidate the old admission and require a
-new snapshot or contract version.
+A reviewer can open a case but has lost the ability to stop the job.
+Which part of the review can the operator still rely on?
+
+- A `proposed` review with `capacity_unverified` still needs a check of
+  the person's time and workload. Record `review_ready` only for the
+  task and evidence they can actually inspect.
+- `review_in_progress` tells us someone is looking. To claim
+  `intervention_available`, show that the stop request can arrive
+  before the action becomes irreversible. If the channel is `degraded`,
+  move the job to `safe_hold` when timely intervention is required.
+- Record whether the reviewer `abstained` or `completed` the review.
+  A decision can be `appealed`. An `expired` review cannot authorize
+  another run.
+
+A material change to the task, model, interface, evidence view,
+consequence, authority, reviewer role, time window or intervention path
+invalidates the earlier admission. Take a new snapshot or revise the
+contract before relying on it.
 
 ### Explanation generation as a governed translation
 
@@ -421,8 +422,11 @@ Human Factors owns consumer-facing translation and its measured effect on
 control. This prevents an explanation generator from grading its own
 faithfulness or turning an attractive narrative into deployment authority.
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Proposed review process. All three arrows must reach a passing decision. An easy explanation that omits the fact that would reverse the choice needs revision."
 flowchart LR
+  accTitle: Three checks before a reviewer relies on an explanation
+  accDescr: An explanation drawn from limited evidence must survive three tests. Check its fidelity to the evidence, its bearing on the decision and whether the reader can use it. A failure calls for clarification, reduced scope or a hold.
     E["Bounded internal and external evidence"] --> X["Explanation generator"]
     X --> F["Faithfulness trace"]
     X --> D["Decision-relevance check"]
@@ -874,45 +878,33 @@ This chapter does **not** claim:
 
 ### Manifest source assignment reconciliation
 
-These rows keep Human Factors and Meaningful Control in Oversight's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_delegation_traces_2026` | Passage-reviewed comparator: Following Delegation Traces to Study Human Oversight in Interaction with Multimodal AI. Measure trust and the chosen future delegation policy separately. To establish enacted oversight, inspect a decision and the independent observation on which it depended. | The 392 trials are repeated observations. The future policy was self-reported, and the proposed study of enacted delegation is prospective. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_complementary_team_explanations_2021` | Passage-reviewed comparator: Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance. The mixed-method user study on three datasets measured how teams performed when explanations accompanied AI recommendations. | These decision tasks have specific participants, models and interfaces. The result does not establish the effect of explanations on high-stakes approval or the quality of a real intervention path. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_delegation_traces_2026` | **External comparator** · Following Delegation Traces to Study Human Oversight in Interaction with Multimodal AI. Measure trust and the chosen future delegation policy separately. To establish enacted oversight, inspect a decision and the independent observation on which it depended. | The 392 trials are repeated observations. The future policy was self-reported, and the proposed study of enacted delegation is prospective. |
+| `ext_complementary_team_explanations_2021` | **External comparator** · Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance. The mixed-method user study on three datasets measured how teams performed when explanations accompanied AI recommendations. | These decision tasks have specific participants, models and interfaces. The result does not establish the effect of explanations on high-stakes approval or the quality of a real intervention path. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Human oversight is a control relationship, not a UI ornament. The relationship
-is credible only when a named person has compatible information, current
-competence, enough time, manageable load, visible mode and consequence, real
-authority and alternatives, an exercised intervention path, a reachable safe
-state, and responsibility no greater than the supplied control.
+In the [late approval example](#worked-oversight-episode-approval-arrives-after-control-has-vanished), the system records a click after the last moment anyone could change the outcome.
+Keep the click as evidence that someone saw the message.
+Reject it as approval for the earlier action.
 
-The proposed measured envelope makes those necessary conditions inspectable and
-fail-closed. Its measurements may disqualify ceremonial oversight; they cannot
-certify meaningful control. The architecture therefore combines explicit
-contracts, privacy-minimized capacity snapshots, comprehension and intervention
-receipts, graceful degradation, residuals, appeal, and a prospective empirical
-campaign that can favor the simpler static baseline or narrow the proposal.
+Moving the button higher on the page would leave the timing problem intact.
+A reviewer needs a manageable queue, enough time to understand the choice, authority over the action and a way to interrupt it.
+If any of those conditions fails, pause the request or use an authorized fallback.
+Record the failed opportunity even when the fallback succeeds.
 
-The practical consequence is that no approval receipt can stand in for the
-conditions that made approval meaningful. Missing time, information,
-competence, authority, intervention, or safe fallback remains a control failure
-with an owner and remedy. Success is equally bounded: a person who handled one
-episode does not certify the interface, organization, model, or future
-workload. Measured capacity, conservative routing, and contestable
-responsibility keep the human role real without pretending that human presence
-alone makes an advanced system safe.
+The example is a finite test of the rule.
+To learn whether a different interface helps, compare it with a simple queue limit under the same workloads.
+Count timely interventions, missed cases and unnecessary delays.
+Repeat the comparison when the kinds of cases or the staff responsible for them change.
 
 ## Handoff
 
-Human Intent supplies the accepted request and authority ceiling; this chapter
-tests whether the human role assigned along the execution path is actually
-usable. **Human-AI Communication, Persuasion, and Epistemic Security** receives
-that capacity and vulnerability record before governing outbound influence,
-personalization, amplification, correction, and retraction. A capacity record
-may show that a promised control path is unusable, but it cannot decide that
-communication is legitimate, grant persuasion authority, or prove beneficial
-audience effects.
+Give the same reviewer enough time, then change the message.
+One version offers two choices.
+The other calls one option standard and hides its cost.
+In [Human-AI Communication, Persuasion, and Epistemic Security](human-ai-communication-persuasion-and-epistemic-security.qmd), ask whether the reviewer could explain both consequences and how a correction would reach anyone who acted on the first message.

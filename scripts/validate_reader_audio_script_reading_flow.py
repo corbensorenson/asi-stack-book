@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import build_audio_script
+from projection_files import install_manifest, manifest_bytes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,8 +94,7 @@ def marker_rows(text: str) -> list[tuple[int, str]]:
     return rows
 
 
-def generate_observation() -> dict[str, Any]:
-    generated = build_audio_script.generate(BUILD_DIR, "generated_reader_edition")
+def observe(directory: Path, generated: dict) -> dict[str, Any]:
     if not isinstance(generated, dict):
         fail(["build_audio_script.generate must return an object."])
     script_files = generated.get("script_files")
@@ -102,7 +102,7 @@ def generate_observation() -> dict[str, Any]:
         fail(["generated audio manifest must contain a string script_files list."])
 
     expected_files = expected_script_files()
-    paths = [BUILD_DIR / script_file for script_file in script_files]
+    paths = [directory / script_file for script_file in script_files]
     missing_paths = [script_file for script_file, path in zip(script_files, paths) if not path.exists()]
     if missing_paths:
         fail([f"generated audio workspace missing script files: {missing_paths}"])
@@ -110,11 +110,8 @@ def generate_observation() -> dict[str, Any]:
     script_texts = [path.read_text(encoding="utf-8", errors="ignore") for path in paths]
     combined_text = "\n".join(script_texts)
     chapter_files = [item for item in script_files if item.startswith("chapters/")]
-    chapter_texts = [
-        (BUILD_DIR / script_file).read_text(encoding="utf-8", errors="ignore")
-        for script_file in chapter_files
-    ]
-    marker_text = (BUILD_DIR / "chapter_markers.md").read_text(encoding="utf-8", errors="ignore")
+    chapter_texts = [text for name, text in zip(script_files, script_texts) if name.startswith("chapters/")]
+    marker_text = (directory / "chapter_markers.md").read_text(encoding="utf-8", errors="ignore")
     markers = marker_rows(marker_text)
     marker_files = [script_file for _, script_file in markers]
     marker_indices = [index for index, _ in markers]
@@ -293,27 +290,23 @@ def main() -> None:
     parser.add_argument("--write-manifest", action="store_true", help="write observed review into the tracked audio-script probe manifest")
     args = parser.parse_args()
 
-    observed = generate_observation()
-    REPORT.write_text(
-        json.dumps(
-            {
-                "schema_version": "0.1",
-                "review_type": "reader_audio_script_reading_flow_review",
-                "manifest": observed,
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+    with build_audio_script.checked_workspace() as (directory, generated, inputs):
+        review(directory, generated, inputs, write=args.write_manifest)
+
+
+def review(directory: Path, generated: dict, inputs: dict[str, str], *, write: bool) -> None:
+    prior = manifest_bytes(MANIFEST)
+    if prior is None:
+        fail([f"Missing {rel(MANIFEST)}."])
+    observed = observe(directory, generated)
     errors = validate_observed(observed)
     if errors:
         fail(errors)
 
-    manifest = load_json(MANIFEST)
+    manifest = json.loads(prior)
     if not isinstance(manifest, dict):
         fail([f"{rel(MANIFEST)} must contain an object."])
-    if args.write_manifest:
+    if write:
         commands = manifest.setdefault("source_commands", [])
         if COMMAND not in commands:
             commands.append(COMMAND)
@@ -328,12 +321,24 @@ def main() -> None:
             summary["requested_source_mode"] = observed["requested_source_mode"]
             summary["source_generator"] = "scripts/build_reader_edition.py"
         manifest["companion_treatment_totals"] = observed["companion_treatment_totals"]
-        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        report = {"schema_version": "0.1", "review_type": "reader_audio_script_reading_flow_review",
+                  "manifest": observed}
+        (directory / REPORT.name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        build_audio_script.install_scripts(BUILD_DIR, directory, generated, inputs)
+
+        def recheck():
+            if build_audio_script.source_snapshot(generated["requested_source_mode"]) != inputs:
+                raise ValueError("reader inputs changed before manifest installation")
+            if observe(BUILD_DIR, generated) != observed:
+                raise ValueError("installed script observations changed before manifest installation")
+            return manifest
+
+        install_manifest(MANIFEST, prior, manifest, recheck)
     elif manifest.get("audio_script_reading_flow_review") != observed:
         fail(
             [
-                "audio_script_probe_manifest.json audio_script_reading_flow_review is stale; "
-                "run `python3 scripts/validate_reader_audio_script_reading_flow.py --write-manifest`."
+                f"Saved reading-flow review differs from the current {len(generated['script_files'])} scripts. "
+                "Keep the prior review until the changed inputs have been reviewed."
             ]
         )
 

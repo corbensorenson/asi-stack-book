@@ -1,0 +1,5156 @@
+{
+  "info": {
+    "q4": {
+      "load_warm_ns": 1417037875,
+      "dev": [
+        "Y?YN?YY?YN",
+        "N?YN?Y??YY"
+      ],
+      "calls": 66,
+      "peak": 3349478512
+    },
+    "g12": {
+      "load_warm_ns": 8025338500,
+      "dev": [
+        "N?YNNYY?YN",
+        "N?YN?Y????"
+      ],
+      "calls": 72,
+      "peak": 7862726112
+    },
+    "e2": {
+      "load_warm_ns": 2753364250,
+      "dev": [
+        "!!!!!!!!!!",
+        "N?YN?Y????"
+      ],
+      "calls": 298,
+      "peak": 3465242340
+    },
+    "e4": {
+      "load_warm_ns": 5587736959,
+      "dev": [
+        "N?YNNYY?YN",
+        "N?YN?Y????"
+      ],
+      "calls": 56,
+      "peak": 4908825920
+    }
+  },
+  "repeat": {
+    "full": {
+      "same_text": true,
+      "same_decisions": true,
+      "ns": [
+        3731831208,
+        3072206084
+      ]
+    },
+    "extract": {
+      "same_text": true,
+      "same_decisions": true,
+      "ns": [
+        3049690625,
+        2354952250
+      ]
+    },
+    "bare": {
+      "same_text": true,
+      "same_decisions": true,
+      "ns": [
+        2476316583,
+        1796401291
+      ]
+    }
+  },
+  "baseline": {
+    "q4": {
+      "full": {
+        "inputs": 19354,
+        "outputs": 410,
+        "ns": 181584422291,
+        "build_ns": 10494334,
+        "src": 17052,
+        "tokens": 19764,
+        "correct": 68,
+        "unsupported": 21,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 20,
+        "unknown_guesses": 1,
+        "abstain": 20,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            9,
+            10
+          ],
+          "arithmetic": [
+            5,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            23,
+            31
+          ]
+        }
+      },
+      "links": {
+        "inputs": 4433,
+        "outputs": 410,
+        "ns": 64627547830,
+        "build_ns": 489747,
+        "src": 2131,
+        "tokens": 4843,
+        "correct": 73,
+        "unsupported": 15,
+        "lost": 2,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 13,
+        "unknown_guesses": 2,
+        "abstain": 20,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            8,
+            10
+          ],
+          "arithmetic": [
+            4,
+            12
+          ],
+          "attribution": [
+            9,
+            10
+          ],
+          "conflict": [
+            7,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            25,
+            31
+          ]
+        },
+        "paired_valid": [
+          68,
+          73,
+          100
+        ],
+        "token_saving": [
+          61.7108,
+          75.4959,
+          82.813
+        ],
+        "time_saving": [
+          47.7097,
+          64.4091,
+          74.0995
+        ],
+        "accuracy_pp": [
+          2.0,
+          5.0,
+          8.0
+        ],
+        "extra_unsupported": [
+          -12,
+          -6,
+          0
+        ],
+        "passes": true
+      },
+      "short": {
+        "inputs": 3641,
+        "outputs": 410,
+        "ns": 59283430542,
+        "build_ns": 678583,
+        "src": 1339,
+        "tokens": 4051,
+        "correct": 58,
+        "unsupported": 22,
+        "lost": 17,
+        "scope_lost": 13,
+        "missing": 34,
+        "missing_scope": 31,
+        "invalid": 0,
+        "wrong_known": 20,
+        "unknown_guesses": 2,
+        "abstain": 28,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            8,
+            10
+          ],
+          "arithmetic": [
+            8,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            5,
+            12
+          ],
+          "fact": [
+            10,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            10,
+            31
+          ]
+        },
+        "paired_valid": [
+          68,
+          58,
+          100
+        ],
+        "token_saving": [
+          67.9612,
+          79.5031,
+          85.6543
+        ],
+        "time_saving": [
+          51.7145,
+          67.3521,
+          76.2889
+        ],
+        "accuracy_pp": [
+          -18.0,
+          -10.0,
+          -2.0
+        ],
+        "extra_unsupported": [
+          -6,
+          1,
+          9
+        ],
+        "passes": false
+      },
+      "bare": {
+        "inputs": 2302,
+        "outputs": 410,
+        "ns": 49815925750,
+        "build_ns": 292998,
+        "src": 0,
+        "tokens": 2712,
+        "correct": 37,
+        "unsupported": 27,
+        "lost": 35,
+        "scope_lost": 15,
+        "missing": 100,
+        "missing_scope": 31,
+        "invalid": 20,
+        "wrong_known": 25,
+        "unknown_guesses": 2,
+        "abstain": 22,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            6,
+            10
+          ],
+          "arithmetic": [
+            4,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            2,
+            12
+          ],
+          "fact": [
+            8,
+            11
+          ],
+          "number": [
+            3,
+            14
+          ],
+          "scope": [
+            8,
+            31
+          ]
+        },
+        "paired_valid": [
+          54,
+          37,
+          80
+        ],
+        "token_saving": [
+          78.2922,
+          86.2781,
+          90.4508
+        ],
+        "time_saving": [
+          59.3077,
+          72.566,
+          80.2674
+        ],
+        "accuracy_pp": [
+          -46.0,
+          -31.0,
+          -17.0
+        ],
+        "extra_unsupported": [
+          -4,
+          6,
+          15
+        ],
+        "passes": false
+      },
+      "retry": {
+        "inputs": 22995,
+        "outputs": 820,
+        "ns": 240867854288,
+        "build_ns": 11172917,
+        "src": 18391,
+        "tokens": 23815,
+        "correct": 68,
+        "unsupported": 21,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 20,
+        "unknown_guesses": 1,
+        "abstain": 20,
+        "expanded": 10,
+        "rescued": 17,
+        "remaining": 25,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            9,
+            10
+          ],
+          "arithmetic": [
+            5,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            23,
+            31
+          ]
+        },
+        "paired_valid": [
+          68,
+          68,
+          100
+        ],
+        "token_saving": [
+          -32.0388,
+          -20.4969,
+          -14.3457
+        ],
+        "time_saving": [
+          -48.2855,
+          -32.6479,
+          -23.7111
+        ],
+        "accuracy_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "extra_unsupported": [
+          0,
+          0,
+          0
+        ],
+        "passes": false
+      },
+      "preflight": {
+        "inputs": 4433,
+        "outputs": 410,
+        "ns": 64628232243,
+        "build_ns": 1168330,
+        "src": 2131,
+        "tokens": 4843,
+        "correct": 73,
+        "unsupported": 15,
+        "lost": 2,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 13,
+        "unknown_guesses": 2,
+        "abstain": 20,
+        "expanded": 10,
+        "rescued": 20,
+        "remaining": 22,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            8,
+            10
+          ],
+          "arithmetic": [
+            4,
+            12
+          ],
+          "attribution": [
+            9,
+            10
+          ],
+          "conflict": [
+            7,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            25,
+            31
+          ]
+        },
+        "paired_valid": [
+          68,
+          73,
+          100
+        ],
+        "token_saving": [
+          61.7108,
+          75.4959,
+          82.813
+        ],
+        "time_saving": [
+          47.7088,
+          64.4087,
+          74.0993
+        ],
+        "accuracy_pp": [
+          2.0,
+          5.0,
+          8.0
+        ],
+        "extra_unsupported": [
+          -12,
+          -6,
+          0
+        ],
+        "passes": true
+      }
+    },
+    "g12": {
+      "full": {
+        "inputs": 20598,
+        "outputs": 410,
+        "ns": 504039137249,
+        "build_ns": 33640792,
+        "src": 18135,
+        "tokens": 21008,
+        "correct": 85,
+        "unsupported": 12,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 10,
+        "unknown_guesses": 2,
+        "abstain": 11,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            8,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            9,
+            10
+          ],
+          "conflict": [
+            9,
+            12
+          ],
+          "fact": [
+            10,
+            11
+          ],
+          "number": [
+            13,
+            14
+          ],
+          "scope": [
+            29,
+            31
+          ]
+        }
+      },
+      "links": {
+        "inputs": 4682,
+        "outputs": 410,
+        "ns": 182463701251,
+        "build_ns": 824125,
+        "src": 2219,
+        "tokens": 5092,
+        "correct": 88,
+        "unsupported": 9,
+        "lost": 5,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 8,
+        "unknown_guesses": 1,
+        "abstain": 12,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            9,
+            10
+          ],
+          "arithmetic": [
+            6,
+            12
+          ],
+          "attribution": [
+            10,
+            10
+          ],
+          "conflict": [
+            10,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            12,
+            14
+          ],
+          "scope": [
+            30,
+            31
+          ]
+        },
+        "paired_valid": [
+          85,
+          88,
+          100
+        ],
+        "token_saving": [
+          62.1093,
+          75.7616,
+          82.9861
+        ],
+        "time_saving": [
+          48.0468,
+          63.7997,
+          73.5043
+        ],
+        "accuracy_pp": [
+          -3.0,
+          3.0,
+          9.0
+        ],
+        "extra_unsupported": [
+          -9,
+          -3,
+          3
+        ],
+        "passes": false
+      },
+      "short": {
+        "inputs": 3841,
+        "outputs": 410,
+        "ns": 167801448917,
+        "build_ns": 931000,
+        "src": 1378,
+        "tokens": 4251,
+        "correct": 62,
+        "unsupported": 8,
+        "lost": 33,
+        "scope_lost": 26,
+        "missing": 34,
+        "missing_scope": 31,
+        "invalid": 0,
+        "wrong_known": 7,
+        "unknown_guesses": 1,
+        "abstain": 39,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            9,
+            10
+          ],
+          "arithmetic": [
+            8,
+            12
+          ],
+          "attribution": [
+            10,
+            10
+          ],
+          "conflict": [
+            10,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            11,
+            14
+          ],
+          "scope": [
+            3,
+            31
+          ]
+        },
+        "paired_valid": [
+          85,
+          62,
+          100
+        ],
+        "token_saving": [
+          68.3511,
+          79.7649,
+          85.841
+        ],
+        "time_saving": [
+          53.0941,
+          66.7086,
+          75.1171
+        ],
+        "accuracy_pp": [
+          -32.0,
+          -23.0,
+          -13.0
+        ],
+        "extra_unsupported": [
+          -13,
+          -4,
+          3
+        ],
+        "passes": false
+      },
+      "bare": {
+        "inputs": 2453,
+        "outputs": 376,
+        "ns": 132703211667,
+        "build_ns": 607042,
+        "src": 0,
+        "tokens": 2829,
+        "correct": 8,
+        "unsupported": 12,
+        "lost": 77,
+        "scope_lost": 26,
+        "missing": 100,
+        "missing_scope": 31,
+        "invalid": 80,
+        "wrong_known": 10,
+        "unknown_guesses": 2,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            0,
+            10
+          ],
+          "arithmetic": [
+            0,
+            12
+          ],
+          "attribution": [
+            0,
+            10
+          ],
+          "conflict": [
+            1,
+            12
+          ],
+          "fact": [
+            1,
+            11
+          ],
+          "number": [
+            3,
+            14
+          ],
+          "scope": [
+            3,
+            31
+          ]
+        },
+        "paired_valid": [
+          15,
+          8,
+          20
+        ],
+        "token_saving": [
+          78.6516,
+          86.5337,
+          90.642
+        ],
+        "time_saving": [
+          61.2644,
+          73.672,
+          81.2765
+        ],
+        "accuracy_pp": [
+          -90.0,
+          -77.0,
+          -61.0
+        ],
+        "extra_unsupported": [
+          -13,
+          0,
+          13
+        ],
+        "passes": false
+      },
+      "retry": {
+        "inputs": 24439,
+        "outputs": 820,
+        "ns": 671840587498,
+        "build_ns": 34571792,
+        "src": 19513,
+        "tokens": 25259,
+        "correct": 85,
+        "unsupported": 12,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 10,
+        "unknown_guesses": 2,
+        "abstain": 11,
+        "expanded": 10,
+        "rescued": 33,
+        "remaining": 5,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            8,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            9,
+            10
+          ],
+          "conflict": [
+            9,
+            12
+          ],
+          "fact": [
+            10,
+            11
+          ],
+          "number": [
+            13,
+            14
+          ],
+          "scope": [
+            29,
+            31
+          ]
+        },
+        "paired_valid": [
+          85,
+          85,
+          100
+        ],
+        "token_saving": [
+          -31.6489,
+          -20.2351,
+          -14.159
+        ],
+        "time_saving": [
+          -46.9059,
+          -33.2914,
+          -24.8829
+        ],
+        "accuracy_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "extra_unsupported": [
+          0,
+          0,
+          0
+        ],
+        "passes": false
+      },
+      "preflight": {
+        "inputs": 4682,
+        "outputs": 410,
+        "ns": 182464638081,
+        "build_ns": 1755125,
+        "src": 2219,
+        "tokens": 5092,
+        "correct": 88,
+        "unsupported": 9,
+        "lost": 5,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 8,
+        "unknown_guesses": 1,
+        "abstain": 12,
+        "expanded": 10,
+        "rescued": 31,
+        "remaining": 7,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            9,
+            10
+          ],
+          "arithmetic": [
+            6,
+            12
+          ],
+          "attribution": [
+            10,
+            10
+          ],
+          "conflict": [
+            10,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            12,
+            14
+          ],
+          "scope": [
+            30,
+            31
+          ]
+        },
+        "paired_valid": [
+          85,
+          88,
+          100
+        ],
+        "token_saving": [
+          62.1093,
+          75.7616,
+          82.9861
+        ],
+        "time_saving": [
+          48.0465,
+          63.7995,
+          73.5041
+        ],
+        "accuracy_pp": [
+          -3.0,
+          3.0,
+          9.0
+        ],
+        "extra_unsupported": [
+          -9,
+          -3,
+          3
+        ],
+        "passes": false
+      }
+    },
+    "e2": {
+      "full": {
+        "inputs": 20558,
+        "outputs": 479,
+        "ns": 50051517624,
+        "build_ns": 10097375,
+        "src": 18135,
+        "tokens": 21037,
+        "correct": 43,
+        "unsupported": 25,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 30,
+        "wrong_known": 21,
+        "unknown_guesses": 4,
+        "abstain": 5,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            4,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            4,
+            14
+          ],
+          "scope": [
+            14,
+            31
+          ]
+        }
+      },
+      "links": {
+        "inputs": 4642,
+        "outputs": 433,
+        "ns": 27399411290,
+        "build_ns": 355664,
+        "src": 2219,
+        "tokens": 5075,
+        "correct": 66,
+        "unsupported": 21,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 17,
+        "unknown_guesses": 4,
+        "abstain": 8,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            5,
+            10
+          ],
+          "arithmetic": [
+            9,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            5,
+            12
+          ],
+          "fact": [
+            8,
+            11
+          ],
+          "number": [
+            10,
+            14
+          ],
+          "scope": [
+            21,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          56,
+          70
+        ],
+        "token_saving": [
+          62.157,
+          75.8758,
+          83.089
+        ],
+        "time_saving": [
+          29.1974,
+          45.2576,
+          56.877
+        ],
+        "accuracy_pp": [
+          13.0,
+          23.0,
+          34.0
+        ],
+        "extra_unsupported": [
+          -18,
+          -4,
+          13
+        ],
+        "passes": false
+      },
+      "short": {
+        "inputs": 3801,
+        "outputs": 410,
+        "ns": 25494255960,
+        "build_ns": 406501,
+        "src": 1378,
+        "tokens": 4211,
+        "correct": 54,
+        "unsupported": 29,
+        "lost": 9,
+        "scope_lost": 8,
+        "missing": 34,
+        "missing_scope": 31,
+        "invalid": 0,
+        "wrong_known": 26,
+        "unknown_guesses": 3,
+        "abstain": 24,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            7,
+            10
+          ],
+          "arithmetic": [
+            9,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            6,
+            12
+          ],
+          "fact": [
+            8,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            7,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          44,
+          70
+        ],
+        "token_saving": [
+          68.6895,
+          79.9829,
+          85.9986
+        ],
+        "time_saving": [
+          35.0002,
+          49.064,
+          59.3436
+        ],
+        "accuracy_pp": [
+          1.0,
+          11.0,
+          22.0
+        ],
+        "extra_unsupported": [
+          -13,
+          4,
+          24
+        ],
+        "passes": false
+      },
+      "bare": {
+        "inputs": 2413,
+        "outputs": 430,
+        "ns": 25063112124,
+        "build_ns": 266540,
+        "src": 0,
+        "tokens": 2843,
+        "correct": 29,
+        "unsupported": 35,
+        "lost": 24,
+        "scope_lost": 9,
+        "missing": 100,
+        "missing_scope": 31,
+        "invalid": 20,
+        "wrong_known": 30,
+        "unknown_guesses": 5,
+        "abstain": 19,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            5,
+            12
+          ],
+          "attribution": [
+            4,
+            10
+          ],
+          "conflict": [
+            1,
+            12
+          ],
+          "fact": [
+            4,
+            11
+          ],
+          "number": [
+            5,
+            14
+          ],
+          "scope": [
+            7,
+            31
+          ]
+        },
+        "paired_valid": [
+          30,
+          19,
+          50
+        ],
+        "token_saving": [
+          78.5392,
+          86.4857,
+          90.6267
+        ],
+        "time_saving": [
+          35.1591,
+          49.9254,
+          60.6554
+        ],
+        "accuracy_pp": [
+          -38.0,
+          -14.0,
+          10.0
+        ],
+        "extra_unsupported": [
+          -9,
+          10,
+          28
+        ],
+        "passes": false
+      },
+      "retry": {
+        "inputs": 21213,
+        "outputs": 807,
+        "ns": 67598283499,
+        "build_ns": 8034834,
+        "src": 16852,
+        "tokens": 22020,
+        "correct": 44,
+        "unsupported": 24,
+        "lost": 1,
+        "scope_lost": 0,
+        "missing": 6,
+        "missing_scope": 5,
+        "invalid": 30,
+        "wrong_known": 20,
+        "unknown_guesses": 4,
+        "abstain": 5,
+        "expanded": 8,
+        "rescued": 8,
+        "remaining": 38,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            5,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            3,
+            14
+          ],
+          "scope": [
+            15,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          44,
+          70
+        ],
+        "token_saving": [
+          -23.7444,
+          -4.6727,
+          21.5157
+        ],
+        "time_saving": [
+          -55.218,
+          -35.0574,
+          -11.665
+        ],
+        "accuracy_pp": [
+          0.0,
+          1.0,
+          3.0
+        ],
+        "extra_unsupported": [
+          -3,
+          -1,
+          0
+        ],
+        "passes": false
+      },
+      "preflight": {
+        "inputs": 4642,
+        "outputs": 433,
+        "ns": 27399825871,
+        "build_ns": 762165,
+        "src": 2219,
+        "tokens": 5075,
+        "correct": 66,
+        "unsupported": 21,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 17,
+        "unknown_guesses": 4,
+        "abstain": 8,
+        "expanded": 10,
+        "rescued": 20,
+        "remaining": 26,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            5,
+            10
+          ],
+          "arithmetic": [
+            9,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            5,
+            12
+          ],
+          "fact": [
+            8,
+            11
+          ],
+          "number": [
+            10,
+            14
+          ],
+          "scope": [
+            21,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          56,
+          70
+        ],
+        "token_saving": [
+          62.157,
+          75.8758,
+          83.089
+        ],
+        "time_saving": [
+          29.1964,
+          45.2568,
+          56.8764
+        ],
+        "accuracy_pp": [
+          13.0,
+          23.0,
+          34.0
+        ],
+        "extra_unsupported": [
+          -18,
+          -4,
+          13
+        ],
+        "passes": false
+      }
+    },
+    "e4": {
+      "full": {
+        "inputs": 20558,
+        "outputs": 410,
+        "ns": 128301010457,
+        "build_ns": 13254459,
+        "src": 18135,
+        "tokens": 20968,
+        "correct": 69,
+        "unsupported": 22,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 20,
+        "unknown_guesses": 2,
+        "abstain": 17,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            8,
+            10
+          ],
+          "arithmetic": [
+            3,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            8,
+            12
+          ],
+          "fact": [
+            10,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            23,
+            31
+          ]
+        }
+      },
+      "links": {
+        "inputs": 4642,
+        "outputs": 410,
+        "ns": 56401108917,
+        "build_ns": 492458,
+        "src": 2219,
+        "tokens": 5052,
+        "correct": 80,
+        "unsupported": 8,
+        "lost": 5,
+        "scope_lost": 2,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 8,
+        "unknown_guesses": 0,
+        "abstain": 22,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            10,
+            10
+          ],
+          "arithmetic": [
+            3,
+            12
+          ],
+          "attribution": [
+            9,
+            10
+          ],
+          "conflict": [
+            9,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            12,
+            14
+          ],
+          "scope": [
+            26,
+            31
+          ]
+        },
+        "paired_valid": [
+          69,
+          80,
+          100
+        ],
+        "token_saving": [
+          62.2939,
+          75.9061,
+          83.0964
+        ],
+        "time_saving": [
+          40.345,
+          56.04,
+          66.0164
+        ],
+        "accuracy_pp": [
+          3.0,
+          11.0,
+          19.0
+        ],
+        "extra_unsupported": [
+          -21,
+          -14,
+          -7
+        ],
+        "passes": false
+      },
+      "short": {
+        "inputs": 3801,
+        "outputs": 410,
+        "ns": 53948425792,
+        "build_ns": 505874,
+        "src": 1378,
+        "tokens": 4211,
+        "correct": 48,
+        "unsupported": 8,
+        "lost": 31,
+        "scope_lost": 22,
+        "missing": 34,
+        "missing_scope": 31,
+        "invalid": 0,
+        "wrong_known": 6,
+        "unknown_guesses": 2,
+        "abstain": 52,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            8,
+            10
+          ],
+          "arithmetic": [
+            5,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            7,
+            12
+          ],
+          "fact": [
+            9,
+            11
+          ],
+          "number": [
+            10,
+            14
+          ],
+          "scope": [
+            1,
+            31
+          ]
+        },
+        "paired_valid": [
+          69,
+          48,
+          100
+        ],
+        "token_saving": [
+          68.5546,
+          79.917,
+          85.9559
+        ],
+        "time_saving": [
+          42.3963,
+          57.9517,
+          68.0095
+        ],
+        "accuracy_pp": [
+          -31.0,
+          -21.0,
+          -10.0
+        ],
+        "extra_unsupported": [
+          -24,
+          -14,
+          -4
+        ],
+        "passes": false
+      },
+      "bare": {
+        "inputs": 2413,
+        "outputs": 410,
+        "ns": 47675058958,
+        "build_ns": 361542,
+        "src": 0,
+        "tokens": 2823,
+        "correct": 17,
+        "unsupported": 5,
+        "lost": 55,
+        "scope_lost": 22,
+        "missing": 100,
+        "missing_scope": 31,
+        "invalid": 0,
+        "wrong_known": 4,
+        "unknown_guesses": 1,
+        "abstain": 87,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            9,
+            10
+          ],
+          "arithmetic": [
+            0,
+            12
+          ],
+          "attribution": [
+            4,
+            10
+          ],
+          "conflict": [
+            0,
+            12
+          ],
+          "fact": [
+            1,
+            11
+          ],
+          "number": [
+            1,
+            14
+          ],
+          "scope": [
+            2,
+            31
+          ]
+        },
+        "paired_valid": [
+          69,
+          17,
+          100
+        ],
+        "token_saving": [
+          78.6778,
+          86.5366,
+          90.6419
+        ],
+        "time_saving": [
+          49.0908,
+          62.8412,
+          71.6632
+        ],
+        "accuracy_pp": [
+          -61.0,
+          -52.0,
+          -42.0
+        ],
+        "extra_unsupported": [
+          -27,
+          -17,
+          -7
+        ],
+        "passes": false
+      },
+      "retry": {
+        "inputs": 24359,
+        "outputs": 820,
+        "ns": 182249437499,
+        "build_ns": 13760333,
+        "src": 19513,
+        "tokens": 25179,
+        "correct": 69,
+        "unsupported": 22,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 20,
+        "unknown_guesses": 2,
+        "abstain": 17,
+        "expanded": 10,
+        "rescued": 31,
+        "remaining": 21,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            8,
+            10
+          ],
+          "arithmetic": [
+            3,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            8,
+            12
+          ],
+          "fact": [
+            10,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            23,
+            31
+          ]
+        },
+        "paired_valid": [
+          69,
+          69,
+          100
+        ],
+        "token_saving": [
+          -31.4454,
+          -20.083,
+          -14.0441
+        ],
+        "time_saving": [
+          -57.6037,
+          -42.0483,
+          -31.9905
+        ],
+        "accuracy_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "extra_unsupported": [
+          0,
+          0,
+          0
+        ],
+        "passes": false
+      },
+      "preflight": {
+        "inputs": 4642,
+        "outputs": 410,
+        "ns": 56401620621,
+        "build_ns": 998332,
+        "src": 2219,
+        "tokens": 5052,
+        "correct": 80,
+        "unsupported": 8,
+        "lost": 5,
+        "scope_lost": 2,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 8,
+        "unknown_guesses": 0,
+        "abstain": 22,
+        "expanded": 10,
+        "rescued": 38,
+        "remaining": 14,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            10,
+            10
+          ],
+          "arithmetic": [
+            3,
+            12
+          ],
+          "attribution": [
+            9,
+            10
+          ],
+          "conflict": [
+            9,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            12,
+            14
+          ],
+          "scope": [
+            26,
+            31
+          ]
+        },
+        "paired_valid": [
+          69,
+          80,
+          100
+        ],
+        "token_saving": [
+          62.2939,
+          75.9061,
+          83.0964
+        ],
+        "time_saving": [
+          40.3446,
+          56.0396,
+          66.0161
+        ],
+        "accuracy_pp": [
+          3.0,
+          11.0,
+          19.0
+        ],
+        "extra_unsupported": [
+          -21,
+          -14,
+          -7
+        ],
+        "passes": false
+      }
+    }
+  },
+  "transfer": {
+    "q4": {
+      "full": {
+        "inputs": 6483,
+        "outputs": 164,
+        "ns": 62025581375,
+        "build_ns": 182542,
+        "src": 5522,
+        "tokens": 6647,
+        "correct": 32,
+        "unsupported": 8,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 0,
+        "wrong_known": 8,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            32,
+            40
+          ]
+        }
+      },
+      "extract": {
+        "inputs": 2690,
+        "outputs": 164,
+        "ns": 32830197667,
+        "build_ns": 3003584,
+        "src": 1729,
+        "tokens": 2854,
+        "correct": 30,
+        "unsupported": 10,
+        "lost": 4,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 0,
+        "wrong_known": 10,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            30,
+            40
+          ]
+        },
+        "paired_valid": [
+          32,
+          30,
+          40
+        ],
+        "token_saving": [
+          55.4561,
+          57.0633,
+          58.4549
+        ],
+        "time_saving": [
+          46.3246,
+          47.0699,
+          48.2391
+        ],
+        "accuracy_pp": [
+          -10.0,
+          -5.0,
+          0.0
+        ],
+        "extra_unsupported": [
+          0,
+          2,
+          4
+        ],
+        "passes": false
+      },
+      "bare": {
+        "inputs": 961,
+        "outputs": 164,
+        "ns": 20948727542,
+        "build_ns": 266708,
+        "src": 0,
+        "tokens": 1125,
+        "correct": 24,
+        "unsupported": 16,
+        "lost": 11,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 0,
+        "wrong_known": 16,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            24,
+            40
+          ]
+        },
+        "paired_valid": [
+          32,
+          24,
+          40
+        ],
+        "token_saving": [
+          82.3065,
+          83.0751,
+          83.7737
+        ],
+        "time_saving": [
+          64.5124,
+          66.2257,
+          67.8599
+        ],
+        "accuracy_pp": [
+          -35.0,
+          -20.0,
+          0.0
+        ],
+        "extra_unsupported": [
+          0,
+          8,
+          14
+        ],
+        "passes": false
+      }
+    },
+    "g12": {
+      "full": {
+        "inputs": 6505,
+        "outputs": 164,
+        "ns": 149956817500,
+        "build_ns": 652084,
+        "src": 5492,
+        "tokens": 6669,
+        "correct": 35,
+        "unsupported": 5,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 0,
+        "wrong_known": 5,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            35,
+            40
+          ]
+        }
+      },
+      "extract": {
+        "inputs": 2777,
+        "outputs": 164,
+        "ns": 82408832960,
+        "build_ns": 8973001,
+        "src": 1764,
+        "tokens": 2941,
+        "correct": 27,
+        "unsupported": 13,
+        "lost": 9,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 0,
+        "wrong_known": 13,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            27,
+            40
+          ]
+        },
+        "paired_valid": [
+          35,
+          27,
+          40
+        ],
+        "token_saving": [
+          53.9884,
+          55.9004,
+          57.4821
+        ],
+        "time_saving": [
+          43.1436,
+          45.045,
+          47.1269
+        ],
+        "accuracy_pp": [
+          -35.0,
+          -20.0,
+          -5.0
+        ],
+        "extra_unsupported": [
+          2,
+          8,
+          14
+        ],
+        "passes": false
+      },
+      "bare": {
+        "inputs": 1009,
+        "outputs": 193,
+        "ns": 56398209166,
+        "build_ns": 325666,
+        "src": 0,
+        "tokens": 1202,
+        "correct": 6,
+        "unsupported": 4,
+        "lost": 29,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 30,
+        "wrong_known": 4,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            6,
+            40
+          ]
+        },
+        "paired_valid": [
+          10,
+          6,
+          10
+        ],
+        "token_saving": [
+          80.8865,
+          81.9763,
+          82.9702
+        ],
+        "time_saving": [
+          55.9936,
+          62.3904,
+          66.5518
+        ],
+        "accuracy_pp": [
+          -92.5,
+          -72.5,
+          -50.0
+        ],
+        "extra_unsupported": [
+          -10,
+          -1,
+          10
+        ],
+        "passes": false
+      }
+    },
+    "e2": {
+      "full": {
+        "inputs": 6489,
+        "outputs": 154,
+        "ns": 16287878999,
+        "build_ns": 267333,
+        "src": 5492,
+        "tokens": 6643,
+        "correct": 9,
+        "unsupported": 11,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 20,
+        "wrong_known": 11,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            9,
+            40
+          ]
+        }
+      },
+      "extract": {
+        "inputs": 2761,
+        "outputs": 159,
+        "ns": 11705029583,
+        "build_ns": 5126458,
+        "src": 1764,
+        "tokens": 2920,
+        "correct": 17,
+        "unsupported": 13,
+        "lost": 4,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 10,
+        "wrong_known": 13,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            17,
+            40
+          ]
+        },
+        "paired_valid": [
+          9,
+          9,
+          20
+        ],
+        "token_saving": [
+          54.0157,
+          56.044,
+          57.7382
+        ],
+        "time_saving": [
+          21.7505,
+          28.1366,
+          31.3213
+        ],
+        "accuracy_pp": [
+          -5.0,
+          20.0,
+          60.0
+        ],
+        "extra_unsupported": [
+          -2,
+          2,
+          6
+        ],
+        "passes": false
+      },
+      "bare": {
+        "inputs": 993,
+        "outputs": 164,
+        "ns": 9801505125,
+        "build_ns": 220125,
+        "src": 0,
+        "tokens": 1157,
+        "correct": 18,
+        "unsupported": 22,
+        "lost": 6,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 0,
+        "wrong_known": 22,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            18,
+            40
+          ]
+        },
+        "paired_valid": [
+          9,
+          6,
+          20
+        ],
+        "token_saving": [
+          81.7866,
+          82.5832,
+          83.3094
+        ],
+        "time_saving": [
+          35.6478,
+          39.8233,
+          42.6372
+        ],
+        "accuracy_pp": [
+          -15.0,
+          22.5,
+          60.0
+        ],
+        "extra_unsupported": [
+          5,
+          11,
+          20
+        ],
+        "passes": false
+      }
+    },
+    "e4": {
+      "full": {
+        "inputs": 6489,
+        "outputs": 164,
+        "ns": 43124063708,
+        "build_ns": 362665,
+        "src": 5492,
+        "tokens": 6653,
+        "correct": 32,
+        "unsupported": 8,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 0,
+        "wrong_known": 8,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            32,
+            40
+          ]
+        }
+      },
+      "extract": {
+        "inputs": 2761,
+        "outputs": 164,
+        "ns": 26801613333,
+        "build_ns": 3830374,
+        "src": 1764,
+        "tokens": 2925,
+        "correct": 26,
+        "unsupported": 14,
+        "lost": 8,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 0,
+        "wrong_known": 14,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            26,
+            40
+          ]
+        },
+        "paired_valid": [
+          32,
+          26,
+          40
+        ],
+        "token_saving": [
+          54.1241,
+          56.0349,
+          57.614
+        ],
+        "time_saving": [
+          35.1719,
+          37.85,
+          40.6139
+        ],
+        "accuracy_pp": [
+          -27.5,
+          -15.0,
+          2.5
+        ],
+        "extra_unsupported": [
+          -1,
+          6,
+          11
+        ],
+        "passes": false
+      },
+      "bare": {
+        "inputs": 993,
+        "outputs": 164,
+        "ns": 19034140292,
+        "build_ns": 1201708,
+        "src": 0,
+        "tokens": 1157,
+        "correct": 16,
+        "unsupported": 24,
+        "lost": 19,
+        "scope_lost": 0,
+        "missing": null,
+        "missing_scope": null,
+        "invalid": 0,
+        "wrong_known": 24,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 40,
+        "by_type": {
+          "external": [
+            16,
+            40
+          ]
+        },
+        "paired_valid": [
+          32,
+          16,
+          40
+        ],
+        "token_saving": [
+          81.8153,
+          82.6093,
+          83.3333
+        ],
+        "time_saving": [
+          54.862,
+          55.8619,
+          57.3632
+        ],
+        "accuracy_pp": [
+          -50.0,
+          -40.0,
+          -27.5
+        ],
+        "extra_unsupported": [
+          11,
+          16,
+          20
+        ],
+        "passes": false
+      }
+    }
+  },
+  "grid": {
+    "q4": {
+      "full": {
+        "inputs": 19354,
+        "outputs": 410,
+        "ns": 181584422291,
+        "build_ns": 10494334,
+        "src": 17052,
+        "tokens": 19764,
+        "correct": 68,
+        "unsupported": 21,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 20,
+        "unknown_guesses": 1,
+        "abstain": 20,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            9,
+            10
+          ],
+          "arithmetic": [
+            5,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            11,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            23,
+            31
+          ]
+        }
+      },
+      "extract-4": {
+        "inputs": 6504,
+        "outputs": 410,
+        "ns": 79206517707,
+        "build_ns": 20385331,
+        "src": 4202,
+        "tokens": 6914,
+        "correct": 71,
+        "unsupported": 19,
+        "lost": 7,
+        "scope_lost": 1,
+        "missing": 9,
+        "missing_scope": 7,
+        "invalid": 0,
+        "wrong_known": 17,
+        "unknown_guesses": 2,
+        "abstain": 18,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            8,
+            10
+          ],
+          "arithmetic": [
+            6,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            7,
+            12
+          ],
+          "fact": [
+            10,
+            11
+          ],
+          "number": [
+            8,
+            14
+          ],
+          "scope": [
+            24,
+            31
+          ]
+        },
+        "paired_valid": [
+          68,
+          71,
+          100
+        ],
+        "token_saving": [
+          58.8245,
+          65.0172,
+          68.4451
+        ],
+        "time_saving": [
+          46.0727,
+          56.3803,
+          62.4662
+        ],
+        "accuracy_pp": [
+          -6.0,
+          3.0,
+          12.0
+        ],
+        "extra_unsupported": [
+          -9,
+          -2,
+          6
+        ],
+        "passes": false
+      }
+    },
+    "e2": {
+      "full": {
+        "inputs": 20558,
+        "outputs": 479,
+        "ns": 50051517624,
+        "build_ns": 10097375,
+        "src": 18135,
+        "tokens": 21037,
+        "correct": 43,
+        "unsupported": 25,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 30,
+        "wrong_known": 21,
+        "unknown_guesses": 4,
+        "abstain": 5,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            4,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            4,
+            14
+          ],
+          "scope": [
+            14,
+            31
+          ]
+        }
+      },
+      "prefix-2": {
+        "inputs": 11386,
+        "outputs": 502,
+        "ns": 40652920708,
+        "build_ns": 14807499,
+        "src": 8963,
+        "tokens": 11888,
+        "correct": 29,
+        "unsupported": 25,
+        "lost": 15,
+        "scope_lost": 6,
+        "missing": 55,
+        "missing_scope": 13,
+        "invalid": 40,
+        "wrong_known": 22,
+        "unknown_guesses": 3,
+        "abstain": 9,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            5,
+            12
+          ],
+          "attribution": [
+            4,
+            10
+          ],
+          "conflict": [
+            2,
+            12
+          ],
+          "fact": [
+            3,
+            11
+          ],
+          "number": [
+            4,
+            14
+          ],
+          "scope": [
+            8,
+            31
+          ]
+        },
+        "paired_valid": [
+          39,
+          29,
+          60
+        ],
+        "token_saving": [
+          39.3968,
+          43.49,
+          45.6216
+        ],
+        "time_saving": [
+          13.7824,
+          18.7778,
+          22.995
+        ],
+        "accuracy_pp": [
+          -24.0,
+          -14.0,
+          -5.0
+        ],
+        "extra_unsupported": [
+          -11,
+          0,
+          9
+        ],
+        "passes": false
+      },
+      "prefix-4": {
+        "inputs": 6749,
+        "outputs": 456,
+        "ns": 31522676709,
+        "build_ns": 9830710,
+        "src": 4326,
+        "tokens": 7205,
+        "correct": 41,
+        "unsupported": 28,
+        "lost": 16,
+        "scope_lost": 6,
+        "missing": 62,
+        "missing_scope": 19,
+        "invalid": 20,
+        "wrong_known": 25,
+        "unknown_guesses": 3,
+        "abstain": 16,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            5,
+            10
+          ],
+          "arithmetic": [
+            6,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            4,
+            14
+          ],
+          "scope": [
+            12,
+            31
+          ]
+        },
+        "paired_valid": [
+          39,
+          29,
+          60
+        ],
+        "token_saving": [
+          60.69,
+          65.7508,
+          68.2559
+        ],
+        "time_saving": [
+          29.5023,
+          37.0195,
+          42.7165
+        ],
+        "accuracy_pp": [
+          -22.0,
+          -2.0,
+          21.0
+        ],
+        "extra_unsupported": [
+          -10,
+          3,
+          15
+        ],
+        "passes": false
+      },
+      "prefix-8": {
+        "inputs": 4571,
+        "outputs": 460,
+        "ns": 28823259168,
+        "build_ns": 17263584,
+        "src": 2148,
+        "tokens": 5031,
+        "correct": 24,
+        "unsupported": 25,
+        "lost": 23,
+        "scope_lost": 8,
+        "missing": 100,
+        "missing_scope": 31,
+        "invalid": 30,
+        "wrong_known": 22,
+        "unknown_guesses": 3,
+        "abstain": 25,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            4,
+            10
+          ],
+          "arithmetic": [
+            3,
+            12
+          ],
+          "attribution": [
+            4,
+            10
+          ],
+          "conflict": [
+            1,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            1,
+            14
+          ],
+          "scope": [
+            6,
+            31
+          ]
+        },
+        "paired_valid": [
+          39,
+          22,
+          60
+        ],
+        "token_saving": [
+          69.8205,
+          76.085,
+          79.2343
+        ],
+        "time_saving": [
+          31.1347,
+          42.4128,
+          51.6029
+        ],
+        "accuracy_pp": [
+          -33.0,
+          -19.0,
+          -5.0
+        ],
+        "extra_unsupported": [
+          -19,
+          0,
+          21
+        ],
+        "passes": false
+      },
+      "prefix-16": {
+        "inputs": 3428,
+        "outputs": 410,
+        "ns": 25045132916,
+        "build_ns": 11155959,
+        "src": 1006,
+        "tokens": 3838,
+        "correct": 37,
+        "unsupported": 39,
+        "lost": 17,
+        "scope_lost": 7,
+        "missing": 100,
+        "missing_scope": 31,
+        "invalid": 0,
+        "wrong_known": 34,
+        "unknown_guesses": 5,
+        "abstain": 29,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            5,
+            10
+          ],
+          "arithmetic": [
+            6,
+            12
+          ],
+          "attribution": [
+            5,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            6,
+            11
+          ],
+          "number": [
+            2,
+            14
+          ],
+          "scope": [
+            10,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          27,
+          70
+        ],
+        "token_saving": [
+          74.8561,
+          81.756,
+          85.2469
+        ],
+        "time_saving": [
+          36.6535,
+          49.9613,
+          59.2225
+        ],
+        "accuracy_pp": [
+          -23.0,
+          -6.0,
+          12.0
+        ],
+        "extra_unsupported": [
+          1,
+          14,
+          26
+        ],
+        "passes": false
+      },
+      "keyword-2": {
+        "inputs": 11148,
+        "outputs": 479,
+        "ns": 38774523417,
+        "build_ns": 19602793,
+        "src": 8725,
+        "tokens": 11627,
+        "correct": 47,
+        "unsupported": 22,
+        "lost": 9,
+        "scope_lost": 3,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 30,
+        "wrong_known": 18,
+        "unknown_guesses": 4,
+        "abstain": 4,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            6,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            6,
+            14
+          ],
+          "scope": [
+            14,
+            31
+          ]
+        },
+        "paired_valid": [
+          35,
+          42,
+          60
+        ],
+        "token_saving": [
+          41.136,
+          44.7307,
+          46.8897
+        ],
+        "time_saving": [
+          11.7875,
+          22.5308,
+          30.6697
+        ],
+        "accuracy_pp": [
+          -18.0,
+          4.0,
+          22.0
+        ],
+        "extra_unsupported": [
+          -12,
+          -3,
+          10
+        ],
+        "passes": false
+      },
+      "keyword-4": {
+        "inputs": 6781,
+        "outputs": 479,
+        "ns": 32570106541,
+        "build_ns": 17089123,
+        "src": 4358,
+        "tokens": 7260,
+        "correct": 41,
+        "unsupported": 20,
+        "lost": 12,
+        "scope_lost": 4,
+        "missing": 14,
+        "missing_scope": 4,
+        "invalid": 30,
+        "wrong_known": 16,
+        "unknown_guesses": 4,
+        "abstain": 12,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            5,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            5,
+            14
+          ],
+          "scope": [
+            14,
+            31
+          ]
+        },
+        "paired_valid": [
+          35,
+          36,
+          60
+        ],
+        "token_saving": [
+          59.9647,
+          65.4894,
+          68.4289
+        ],
+        "time_saving": [
+          21.0473,
+          34.9268,
+          44.5169
+        ],
+        "accuracy_pp": [
+          -23.0,
+          -2.0,
+          16.0
+        ],
+        "extra_unsupported": [
+          -15,
+          -5,
+          9
+        ],
+        "passes": false
+      },
+      "keyword-8": {
+        "inputs": 4538,
+        "outputs": 460,
+        "ns": 29554508623,
+        "build_ns": 25574165,
+        "src": 2115,
+        "tokens": 4998,
+        "correct": 36,
+        "unsupported": 26,
+        "lost": 17,
+        "scope_lost": 6,
+        "missing": 47,
+        "missing_scope": 15,
+        "invalid": 30,
+        "wrong_known": 21,
+        "unknown_guesses": 5,
+        "abstain": 10,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            2,
+            10
+          ],
+          "arithmetic": [
+            5,
+            12
+          ],
+          "attribution": [
+            5,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            5,
+            14
+          ],
+          "scope": [
+            11,
+            31
+          ]
+        },
+        "paired_valid": [
+          35,
+          31,
+          60
+        ],
+        "token_saving": [
+          70.3209,
+          76.2419,
+          79.4072
+        ],
+        "time_saving": [
+          28.5005,
+          40.9518,
+          50.1416
+        ],
+        "accuracy_pp": [
+          -29.0,
+          -7.0,
+          14.0
+        ],
+        "extra_unsupported": [
+          -10,
+          1,
+          14
+        ],
+        "passes": false
+      },
+      "keyword-16": {
+        "inputs": 3379,
+        "outputs": 433,
+        "ns": 26222647749,
+        "build_ns": 21332210,
+        "src": 958,
+        "tokens": 3812,
+        "correct": 45,
+        "unsupported": 33,
+        "lost": 13,
+        "scope_lost": 6,
+        "missing": 69,
+        "missing_scope": 23,
+        "invalid": 10,
+        "wrong_known": 28,
+        "unknown_guesses": 5,
+        "abstain": 16,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            4,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            5,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            7,
+            11
+          ],
+          "number": [
+            6,
+            14
+          ],
+          "scope": [
+            13,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          34,
+          70
+        ],
+        "token_saving": [
+          75.1627,
+          81.8795,
+          85.4453
+        ],
+        "time_saving": [
+          34.6087,
+          47.6087,
+          57.6506
+        ],
+        "accuracy_pp": [
+          -19.0,
+          2.0,
+          25.0
+        ],
+        "extra_unsupported": [
+          -2,
+          8,
+          18
+        ],
+        "passes": false
+      },
+      "extract-2": {
+        "inputs": 11324,
+        "outputs": 479,
+        "ns": 38608354750,
+        "build_ns": 17692540,
+        "src": 8901,
+        "tokens": 11803,
+        "correct": 45,
+        "unsupported": 23,
+        "lost": 8,
+        "scope_lost": 3,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 30,
+        "wrong_known": 19,
+        "unknown_guesses": 4,
+        "abstain": 5,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            4,
+            12
+          ],
+          "fact": [
+            6,
+            11
+          ],
+          "number": [
+            5,
+            14
+          ],
+          "scope": [
+            14,
+            31
+          ]
+        },
+        "paired_valid": [
+          38,
+          40,
+          60
+        ],
+        "token_saving": [
+          39.9646,
+          43.8941,
+          46.4491
+        ],
+        "time_saving": [
+          11.8287,
+          22.8628,
+          30.7148
+        ],
+        "accuracy_pp": [
+          -13.0,
+          2.0,
+          17.0
+        ],
+        "extra_unsupported": [
+          -16,
+          -2,
+          13
+        ],
+        "passes": false
+      },
+      "extract-4": {
+        "inputs": 6836,
+        "outputs": 456,
+        "ns": 32028265582,
+        "build_ns": 23040291,
+        "src": 4413,
+        "tokens": 7292,
+        "correct": 48,
+        "unsupported": 26,
+        "lost": 12,
+        "scope_lost": 4,
+        "missing": 9,
+        "missing_scope": 7,
+        "invalid": 20,
+        "wrong_known": 21,
+        "unknown_guesses": 5,
+        "abstain": 9,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            5,
+            10
+          ],
+          "conflict": [
+            4,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            8,
+            14
+          ],
+          "scope": [
+            16,
+            31
+          ]
+        },
+        "paired_valid": [
+          35,
+          38,
+          60
+        ],
+        "token_saving": [
+          59.0761,
+          65.3373,
+          68.7726
+        ],
+        "time_saving": [
+          20.7857,
+          36.0094,
+          46.709
+        ],
+        "accuracy_pp": [
+          -18.0,
+          5.0,
+          25.0
+        ],
+        "extra_unsupported": [
+          -14,
+          1,
+          18
+        ],
+        "passes": false
+      },
+      "extract-8": {
+        "inputs": 4622,
+        "outputs": 410,
+        "ns": 26851094416,
+        "build_ns": 19173041,
+        "src": 2199,
+        "tokens": 5032,
+        "correct": 50,
+        "unsupported": 29,
+        "lost": 14,
+        "scope_lost": 6,
+        "missing": 34,
+        "missing_scope": 12,
+        "invalid": 0,
+        "wrong_known": 26,
+        "unknown_guesses": 3,
+        "abstain": 28,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            7,
+            10
+          ],
+          "arithmetic": [
+            6,
+            12
+          ],
+          "attribution": [
+            7,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            7,
+            11
+          ],
+          "number": [
+            8,
+            14
+          ],
+          "scope": [
+            12,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          37,
+          70
+        ],
+        "token_saving": [
+          69.3645,
+          76.0802,
+          79.6257
+        ],
+        "time_saving": [
+          34.0164,
+          46.3531,
+          54.9614
+        ],
+        "accuracy_pp": [
+          -13.0,
+          7.0,
+          25.0
+        ],
+        "extra_unsupported": [
+          -17,
+          4,
+          27
+        ],
+        "passes": false
+      },
+      "extract-16": {
+        "inputs": 3539,
+        "outputs": 433,
+        "ns": 26457343582,
+        "build_ns": 14761041,
+        "src": 1116,
+        "tokens": 3972,
+        "correct": 42,
+        "unsupported": 29,
+        "lost": 18,
+        "scope_lost": 6,
+        "missing": 61,
+        "missing_scope": 19,
+        "invalid": 10,
+        "wrong_known": 26,
+        "unknown_guesses": 3,
+        "abstain": 25,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            6,
+            10
+          ],
+          "arithmetic": [
+            6,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            3,
+            12
+          ],
+          "fact": [
+            6,
+            11
+          ],
+          "number": [
+            4,
+            14
+          ],
+          "scope": [
+            11,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          33,
+          70
+        ],
+        "token_saving": [
+          74.1141,
+          81.119,
+          84.8082
+        ],
+        "time_saving": [
+          36.055,
+          47.1398,
+          55.1807
+        ],
+        "accuracy_pp": [
+          -19.0,
+          -1.0,
+          18.0
+        ],
+        "extra_unsupported": [
+          -12,
+          4,
+          20
+        ],
+        "passes": false
+      }
+    }
+  },
+  "long": {
+    "512": {
+      "full": {
+        "inputs": 1553,
+        "outputs": 105,
+        "ns": 7055492375,
+        "build_ns": 2128874,
+        "src": 1065,
+        "tokens": 1658,
+        "correct": 6,
+        "unsupported": 4,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 3,
+        "unknown_guesses": 1,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            1,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            2,
+            4
+          ],
+          "scope": [
+            1,
+            5
+          ]
+        }
+      },
+      "extract-4": {
+        "inputs": 757,
+        "outputs": 105,
+        "ns": 6065683958,
+        "build_ns": 2415625,
+        "src": 269,
+        "tokens": 862,
+        "correct": 7,
+        "unsupported": 3,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 9,
+        "missing_scope": 4,
+        "invalid": 10,
+        "wrong_known": 2,
+        "unknown_guesses": 1,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            1,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            1,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            2,
+            4
+          ],
+          "scope": [
+            1,
+            5
+          ]
+        }
+      }
+    },
+    "1024": {
+      "full": {
+        "inputs": 2656,
+        "outputs": 82,
+        "ns": 7775660750,
+        "build_ns": 2091125,
+        "src": 2168,
+        "tokens": 2738,
+        "correct": 11,
+        "unsupported": 9,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 7,
+        "unknown_guesses": 2,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            2,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            4,
+            4
+          ],
+          "scope": [
+            3,
+            5
+          ]
+        }
+      },
+      "extract-4": {
+        "inputs": 1036,
+        "outputs": 82,
+        "ns": 5594748499,
+        "build_ns": 2939833,
+        "src": 548,
+        "tokens": 1118,
+        "correct": 14,
+        "unsupported": 6,
+        "lost": 1,
+        "scope_lost": 1,
+        "missing": 1,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 5,
+        "unknown_guesses": 1,
+        "abstain": 1,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            1,
+            2
+          ],
+          "arithmetic": [
+            2,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            1,
+            3
+          ],
+          "fact": [
+            2,
+            2
+          ],
+          "number": [
+            4,
+            4
+          ],
+          "scope": [
+            3,
+            5
+          ]
+        }
+      }
+    },
+    "2048": {
+      "full": {
+        "inputs": 4776,
+        "outputs": 105,
+        "ns": 11589519292,
+        "build_ns": 1207625,
+        "src": 4288,
+        "tokens": 4881,
+        "correct": 5,
+        "unsupported": 5,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 4,
+        "unknown_guesses": 1,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            1,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            1,
+            4
+          ],
+          "scope": [
+            1,
+            5
+          ]
+        }
+      },
+      "extract-4": {
+        "inputs": 1688,
+        "outputs": 105,
+        "ns": 7333438375,
+        "build_ns": 2664458,
+        "src": 1200,
+        "tokens": 1793,
+        "correct": 6,
+        "unsupported": 4,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 3,
+        "unknown_guesses": 1,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            1,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            2,
+            4
+          ],
+          "scope": [
+            1,
+            5
+          ]
+        }
+      }
+    },
+    "4096": {
+      "full": {
+        "inputs": 9074,
+        "outputs": 105,
+        "ns": 16875544374,
+        "build_ns": 2513500,
+        "src": 8586,
+        "tokens": 9179,
+        "correct": 5,
+        "unsupported": 5,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 4,
+        "unknown_guesses": 1,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            1,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            1,
+            4
+          ],
+          "scope": [
+            1,
+            5
+          ]
+        }
+      },
+      "extract-4": {
+        "inputs": 2756,
+        "outputs": 82,
+        "ns": 7817195542,
+        "build_ns": 4278417,
+        "src": 2268,
+        "tokens": 2838,
+        "correct": 11,
+        "unsupported": 9,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 7,
+        "unknown_guesses": 2,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            2,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            4,
+            4
+          ],
+          "scope": [
+            3,
+            5
+          ]
+        }
+      }
+    },
+    "8192": {
+      "full": {
+        "inputs": 17743,
+        "outputs": 105,
+        "ns": 29999957292,
+        "build_ns": 1469959,
+        "src": 17255,
+        "tokens": 17848,
+        "correct": 5,
+        "unsupported": 5,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 4,
+        "unknown_guesses": 1,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            1,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            1,
+            4
+          ],
+          "scope": [
+            1,
+            5
+          ]
+        }
+      },
+      "extract-4": {
+        "inputs": 4735,
+        "outputs": 105,
+        "ns": 11730163667,
+        "build_ns": 7953917,
+        "src": 4247,
+        "tokens": 4840,
+        "correct": 5,
+        "unsupported": 5,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 4,
+        "unknown_guesses": 1,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            1,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            1,
+            4
+          ],
+          "scope": [
+            1,
+            5
+          ]
+        }
+      }
+    },
+    "16384": {
+      "full": {
+        "inputs": 34769,
+        "outputs": 105,
+        "ns": 57078182750,
+        "build_ns": 1575000,
+        "src": 34281,
+        "tokens": 34874,
+        "correct": 5,
+        "unsupported": 5,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 4,
+        "unknown_guesses": 1,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            1,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            1,
+            4
+          ],
+          "scope": [
+            1,
+            5
+          ]
+        }
+      },
+      "extract-4": {
+        "inputs": 8696,
+        "outputs": 128,
+        "ns": 18164139791,
+        "build_ns": 11834333,
+        "src": 8208,
+        "tokens": 8824,
+        "correct": 0,
+        "unsupported": 0,
+        "lost": 5,
+        "scope_lost": 1,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 20,
+        "wrong_known": 0,
+        "unknown_guesses": 0,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            0,
+            2
+          ],
+          "attribution": [
+            0,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            0,
+            2
+          ],
+          "number": [
+            0,
+            4
+          ],
+          "scope": [
+            0,
+            5
+          ]
+        }
+      }
+    }
+  },
+  "cooperation": {
+    "full": {
+      "inputs": 10072,
+      "outputs": 164,
+      "ns": 243994670334,
+      "build_ns": 13990626,
+      "src": 9090,
+      "tokens": 10236,
+      "correct": 34,
+      "unsupported": 5,
+      "lost": 0,
+      "scope_lost": 0,
+      "missing": 0,
+      "missing_scope": 0,
+      "invalid": 0,
+      "wrong_known": 3,
+      "unknown_guesses": 2,
+      "abstain": 3,
+      "expanded": 0,
+      "rescued": 0,
+      "remaining": 0,
+      "count": 40,
+      "by_type": {
+        "absent": [
+          2,
+          4
+        ],
+        "arithmetic": [
+          3,
+          4
+        ],
+        "attribution": [
+          3,
+          4
+        ],
+        "conflict": [
+          5,
+          6
+        ],
+        "fact": [
+          4,
+          4
+        ],
+        "number": [
+          7,
+          7
+        ],
+        "scope": [
+          10,
+          11
+        ]
+      }
+    },
+    "links": {
+      "inputs": 1988,
+      "outputs": 164,
+      "ns": 78212212624,
+      "build_ns": 361375,
+      "src": 1006,
+      "tokens": 2152,
+      "correct": 35,
+      "unsupported": 3,
+      "lost": 2,
+      "scope_lost": 0,
+      "missing": 0,
+      "missing_scope": 0,
+      "invalid": 0,
+      "wrong_known": 2,
+      "unknown_guesses": 1,
+      "abstain": 5,
+      "expanded": 0,
+      "rescued": 0,
+      "remaining": 0,
+      "count": 40,
+      "by_type": {
+        "absent": [
+          3,
+          4
+        ],
+        "arithmetic": [
+          3,
+          4
+        ],
+        "attribution": [
+          4,
+          4
+        ],
+        "conflict": [
+          5,
+          6
+        ],
+        "fact": [
+          4,
+          4
+        ],
+        "number": [
+          6,
+          7
+        ],
+        "scope": [
+          10,
+          11
+        ]
+      },
+      "paired_valid": [
+        34,
+        35,
+        40
+      ],
+      "token_saving": [
+        58.2182,
+        78.9762,
+        85.9059
+      ],
+      "time_saving": [
+        42.6523,
+        67.9451,
+        78.1071
+      ],
+      "accuracy_pp": [
+        -7.5,
+        2.5,
+        15.0
+      ],
+      "extra_unsupported": [
+        -6,
+        -2,
+        0
+      ],
+      "passes": false
+    },
+    "viaq4": {
+      "inputs": 10283,
+      "outputs": 691,
+      "ns": 179874109333,
+      "build_ns": 12976000,
+      "src": 9099,
+      "tokens": 10974,
+      "correct": 17,
+      "unsupported": 5,
+      "lost": 19,
+      "scope_lost": 5,
+      "missing": null,
+      "missing_scope": null,
+      "invalid": 0,
+      "wrong_known": 3,
+      "unknown_guesses": 2,
+      "abstain": 20,
+      "expanded": 0,
+      "rescued": 0,
+      "remaining": 0,
+      "count": 40,
+      "by_type": {
+        "absent": [
+          2,
+          4
+        ],
+        "arithmetic": [
+          2,
+          4
+        ],
+        "attribution": [
+          2,
+          4
+        ],
+        "conflict": [
+          1,
+          6
+        ],
+        "fact": [
+          3,
+          4
+        ],
+        "number": [
+          2,
+          7
+        ],
+        "scope": [
+          5,
+          11
+        ]
+      },
+      "paired_valid": [
+        34,
+        17,
+        40
+      ],
+      "token_saving": [
+        -22.499,
+        -7.2098,
+        -2.8018
+      ],
+      "time_saving": [
+        -2.0711,
+        26.2795,
+        36.2932
+      ],
+      "accuracy_pp": [
+        -60.0,
+        -42.5,
+        -22.5
+      ],
+      "extra_unsupported": [
+        -3,
+        0,
+        3
+      ],
+      "passes": false,
+      "writer": {
+        "inputs": 8760,
+        "outputs": 527,
+        "ns": 112546159792,
+        "build_ns": 5912750,
+        "src": 8558
+      }
+    },
+    "viag12": {
+      "inputs": 10918,
+      "outputs": 772,
+      "ns": 399351864541,
+      "build_ns": 11537584,
+      "src": 9714,
+      "tokens": 11690,
+      "correct": 19,
+      "unsupported": 6,
+      "lost": 18,
+      "scope_lost": 7,
+      "missing": null,
+      "missing_scope": null,
+      "invalid": 0,
+      "wrong_known": 4,
+      "unknown_guesses": 2,
+      "abstain": 17,
+      "expanded": 0,
+      "rescued": 0,
+      "remaining": 0,
+      "count": 40,
+      "by_type": {
+        "absent": [
+          2,
+          4
+        ],
+        "arithmetic": [
+          4,
+          4
+        ],
+        "attribution": [
+          4,
+          4
+        ],
+        "conflict": [
+          1,
+          6
+        ],
+        "fact": [
+          3,
+          4
+        ],
+        "number": [
+          2,
+          7
+        ],
+        "scope": [
+          3,
+          11
+        ]
+      },
+      "paired_valid": [
+        34,
+        19,
+        40
+      ],
+      "token_saving": [
+        -29.8477,
+        -14.2048,
+        -9.0054
+      ],
+      "time_saving": [
+        -115.1553,
+        -63.6724,
+        -42.8378
+      ],
+      "accuracy_pp": [
+        -47.5,
+        -37.5,
+        -25.0
+      ],
+      "extra_unsupported": [
+        -4,
+        1,
+        6
+      ],
+      "passes": false,
+      "writer": {
+        "inputs": 9312,
+        "outputs": 608,
+        "ns": 329689927541,
+        "build_ns": 8756417,
+        "src": 9090
+      }
+    },
+    "viae2": {
+      "inputs": 10861,
+      "outputs": 733,
+      "ns": 108509874752,
+      "build_ns": 23817668,
+      "src": 9673,
+      "tokens": 11594,
+      "correct": 21,
+      "unsupported": 8,
+      "lost": 16,
+      "scope_lost": 6,
+      "missing": null,
+      "missing_scope": null,
+      "invalid": 0,
+      "wrong_known": 6,
+      "unknown_guesses": 2,
+      "abstain": 13,
+      "expanded": 0,
+      "rescued": 0,
+      "remaining": 0,
+      "count": 40,
+      "by_type": {
+        "absent": [
+          2,
+          4
+        ],
+        "arithmetic": [
+          1,
+          4
+        ],
+        "attribution": [
+          3,
+          4
+        ],
+        "conflict": [
+          2,
+          6
+        ],
+        "fact": [
+          3,
+          4
+        ],
+        "number": [
+          5,
+          7
+        ],
+        "scope": [
+          5,
+          11
+        ]
+      },
+      "paired_valid": [
+        34,
+        21,
+        40
+      ],
+      "token_saving": [
+        -28.5508,
+        -13.2669,
+        -8.7024
+      ],
+      "time_saving": [
+        22.7942,
+        55.5278,
+        67.4601
+      ],
+      "accuracy_pp": [
+        -57.5,
+        -32.5,
+        -10.0
+      ],
+      "extra_unsupported": [
+        -4,
+        3,
+        10
+      ],
+      "passes": false,
+      "writer": {
+        "inputs": 9296,
+        "outputs": 569,
+        "ns": 41234377460,
+        "build_ns": 5680251,
+        "src": 9090
+      }
+    },
+    "viae4": {
+      "inputs": 10890,
+      "outputs": 762,
+      "ns": 165271424876,
+      "build_ns": 18196209,
+      "src": 9702,
+      "tokens": 11652,
+      "correct": 18,
+      "unsupported": 6,
+      "lost": 19,
+      "scope_lost": 7,
+      "missing": null,
+      "missing_scope": null,
+      "invalid": 0,
+      "wrong_known": 4,
+      "unknown_guesses": 2,
+      "abstain": 18,
+      "expanded": 0,
+      "rescued": 0,
+      "remaining": 0,
+      "count": 40,
+      "by_type": {
+        "absent": [
+          2,
+          4
+        ],
+        "arithmetic": [
+          2,
+          4
+        ],
+        "attribution": [
+          3,
+          4
+        ],
+        "conflict": [
+          2,
+          6
+        ],
+        "fact": [
+          1,
+          4
+        ],
+        "number": [
+          5,
+          7
+        ],
+        "scope": [
+          3,
+          11
+        ]
+      },
+      "paired_valid": [
+        34,
+        18,
+        40
+      ],
+      "token_saving": [
+        -29.0243,
+        -13.8335,
+        -8.9065
+      ],
+      "time_saving": [
+        -4.4682,
+        32.2643,
+        46.6944
+      ],
+      "accuracy_pp": [
+        -50.0,
+        -40.0,
+        -27.5
+      ],
+      "extra_unsupported": [
+        -2,
+        1,
+        4
+      ],
+      "passes": false,
+      "writer": {
+        "inputs": 9296,
+        "outputs": 598,
+        "ns": 95830808416,
+        "build_ns": 7751750,
+        "src": 9090
+      }
+    }
+  },
+  "reuse": {
+    "1": {
+      "correct": 1,
+      "tokens": 309,
+      "measured_ns": 526424042,
+      "generation_ns": 526401000,
+      "unchecked_ns": 526413500,
+      "checked_ns": 526419208,
+      "direct_ns": 526401750,
+      "build": 10167,
+      "read": 2333,
+      "direct": 750,
+      "check": 5708,
+      "payload_bytes": 894
+    },
+    "5": {
+      "correct": 1,
+      "tokens": 1567,
+      "measured_ns": 2679959124,
+      "generation_ns": 2679754333,
+      "unchecked_ns": 2679822542,
+      "checked_ns": 2679852750,
+      "direct_ns": 2679757583,
+      "build": 56042,
+      "read": 12167,
+      "direct": 3250,
+      "check": 30208,
+      "payload_bytes": 4695
+    },
+    "10": {
+      "correct": 4,
+      "tokens": 3111,
+      "measured_ns": 5382398123,
+      "generation_ns": 5382075708,
+      "unchecked_ns": 5382215083,
+      "checked_ns": 5382277166,
+      "direct_ns": 5382082124,
+      "build": 115292,
+      "read": 24083,
+      "direct": 6416,
+      "check": 62083,
+      "payload_bytes": 9552
+    },
+    "25": {
+      "correct": 14,
+      "tokens": 7767,
+      "measured_ns": 13252561415,
+      "generation_ns": 13251668041,
+      "unchecked_ns": 13251841791,
+      "checked_ns": 13251904083,
+      "direct_ns": 13251683791,
+      "build": 114333,
+      "read": 59417,
+      "direct": 15750,
+      "check": 62292,
+      "payload_bytes": 9552
+    },
+    "100": {
+      "correct": 61,
+      "tokens": 30955,
+      "measured_ns": 53238160250,
+      "generation_ns": 53234467119,
+      "unchecked_ns": 53234819952,
+      "checked_ns": 53234881618,
+      "direct_ns": 53234531619,
+      "build": 114416,
+      "read": 238417,
+      "direct": 64500,
+      "check": 61666,
+      "payload_bytes": 9552
+    }
+  },
+  "revisions": {
+    "historical": {
+      "full": {
+        "inputs": 5305,
+        "outputs": 105,
+        "ns": 11902588583,
+        "build_ns": 2830583,
+        "src": 4817,
+        "tokens": 5410,
+        "correct": 6,
+        "unsupported": 4,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 3,
+        "unknown_guesses": 1,
+        "abstain": 0,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            1,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            0,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            2,
+            4
+          ],
+          "scope": [
+            1,
+            5
+          ]
+        }
+      },
+      "links": {
+        "inputs": 987,
+        "outputs": 82,
+        "ns": 5166366250,
+        "build_ns": 101833,
+        "src": 499,
+        "tokens": 1069,
+        "correct": 12,
+        "unsupported": 6,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 5,
+        "unknown_guesses": 1,
+        "abstain": 3,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            1,
+            2
+          ],
+          "arithmetic": [
+            2,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            1,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            4,
+            4
+          ],
+          "scope": [
+            2,
+            5
+          ]
+        },
+        "paired_valid": [
+          6,
+          7,
+          10
+        ],
+        "token_saving": [
+          38.0421,
+          80.2403,
+          87.6385
+        ],
+        "time_saving": [
+          14.4898,
+          56.5946,
+          69.6546
+        ],
+        "accuracy_pp": [
+          10.0,
+          30.0,
+          50.0
+        ],
+        "extra_unsupported": [
+          -4,
+          2,
+          8
+        ],
+        "passes": false
+      },
+      "old": {
+        "inputs": 930,
+        "outputs": 82,
+        "ns": 5295377918,
+        "build_ns": 100000,
+        "src": 442,
+        "tokens": 1012,
+        "correct": 9,
+        "unsupported": 9,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 0,
+        "wrong_known": 7,
+        "unknown_guesses": 2,
+        "abstain": 2,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 20,
+        "by_type": {
+          "absent": [
+            0,
+            2
+          ],
+          "arithmetic": [
+            2,
+            2
+          ],
+          "attribution": [
+            1,
+            2
+          ],
+          "conflict": [
+            1,
+            3
+          ],
+          "fact": [
+            1,
+            2
+          ],
+          "number": [
+            2,
+            4
+          ],
+          "scope": [
+            2,
+            5
+          ]
+        },
+        "paired_valid": [
+          6,
+          7,
+          10
+        ],
+        "token_saving": [
+          39.4052,
+          81.2939,
+          88.6378
+        ],
+        "time_saving": [
+          12.7614,
+          55.5107,
+          68.7706
+        ],
+        "accuracy_pp": [
+          10.0,
+          15.0,
+          20.0
+        ],
+        "extra_unsupported": [
+          -4,
+          5,
+          14
+        ],
+        "passes": false
+      }
+    },
+    "missing_limits": {
+      "full": {
+        "inputs": 20558,
+        "outputs": 479,
+        "ns": 50051517624,
+        "build_ns": 10097375,
+        "src": 18135,
+        "tokens": 21037,
+        "correct": 43,
+        "unsupported": 25,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 30,
+        "wrong_known": 21,
+        "unknown_guesses": 4,
+        "abstain": 5,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            3,
+            10
+          ],
+          "arithmetic": [
+            7,
+            12
+          ],
+          "attribution": [
+            6,
+            10
+          ],
+          "conflict": [
+            4,
+            12
+          ],
+          "fact": [
+            5,
+            11
+          ],
+          "number": [
+            4,
+            14
+          ],
+          "scope": [
+            14,
+            31
+          ]
+        }
+      },
+      "links": {
+        "inputs": 4642,
+        "outputs": 433,
+        "ns": 27399411290,
+        "build_ns": 355664,
+        "src": 2219,
+        "tokens": 5075,
+        "correct": 66,
+        "unsupported": 21,
+        "lost": 0,
+        "scope_lost": 0,
+        "missing": 0,
+        "missing_scope": 0,
+        "invalid": 10,
+        "wrong_known": 17,
+        "unknown_guesses": 4,
+        "abstain": 8,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            5,
+            10
+          ],
+          "arithmetic": [
+            9,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            5,
+            12
+          ],
+          "fact": [
+            8,
+            11
+          ],
+          "number": [
+            10,
+            14
+          ],
+          "scope": [
+            21,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          56,
+          70
+        ],
+        "token_saving": [
+          62.157,
+          75.8758,
+          83.089
+        ],
+        "time_saving": [
+          29.1974,
+          45.2576,
+          56.877
+        ],
+        "accuracy_pp": [
+          13.0,
+          23.0,
+          34.0
+        ],
+        "extra_unsupported": [
+          -18,
+          -4,
+          13
+        ],
+        "passes": false
+      },
+      "short": {
+        "inputs": 3801,
+        "outputs": 410,
+        "ns": 25494255960,
+        "build_ns": 406501,
+        "src": 1378,
+        "tokens": 4211,
+        "correct": 54,
+        "unsupported": 29,
+        "lost": 9,
+        "scope_lost": 8,
+        "missing": 34,
+        "missing_scope": 31,
+        "invalid": 0,
+        "wrong_known": 26,
+        "unknown_guesses": 3,
+        "abstain": 24,
+        "expanded": 0,
+        "rescued": 0,
+        "remaining": 0,
+        "count": 100,
+        "by_type": {
+          "absent": [
+            7,
+            10
+          ],
+          "arithmetic": [
+            9,
+            12
+          ],
+          "attribution": [
+            8,
+            10
+          ],
+          "conflict": [
+            6,
+            12
+          ],
+          "fact": [
+            8,
+            11
+          ],
+          "number": [
+            9,
+            14
+          ],
+          "scope": [
+            7,
+            31
+          ]
+        },
+        "paired_valid": [
+          43,
+          44,
+          70
+        ],
+        "token_saving": [
+          68.6895,
+          79.9829,
+          85.9986
+        ],
+        "time_saving": [
+          35.0002,
+          49.064,
+          59.3436
+        ],
+        "accuracy_pp": [
+          1.0,
+          11.0,
+          22.0
+        ],
+        "extra_unsupported": [
+          -13,
+          4,
+          24
+        ],
+        "passes": false
+      }
+    }
+  },
+  "updates": {
+    "historical": {
+      "changed": [
+        0,
+        3
+      ],
+      "selective": 85375,
+      "rebuild": 114375,
+      "stale_build": 111875,
+      "read": 23125
+    },
+    "missing_limits": {
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "selective": 176500,
+      "rebuild": 114167,
+      "stale_build": 80541,
+      "read": 17583
+    }
+  }
+}

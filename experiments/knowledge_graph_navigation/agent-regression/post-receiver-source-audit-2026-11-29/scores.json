@@ -1,0 +1,134 @@
+{
+  "suite_revision": "1d3b8c431210acd3df9ecb280a239f536553ac07a3222fc2bc275c4dcb57b2cf",
+  "panels": {
+    "atlas": {
+      "baseline": {
+        "opens": 13,
+        "cumulative_bytes": 1458056,
+        "deduplicated_bytes": 1222535,
+        "displayed_bytes": 46046,
+        "discovery_opens": 1,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      },
+      "candidate": {
+        "opens": 9,
+        "cumulative_bytes": 838411,
+        "deduplicated_bytes": 464164,
+        "displayed_bytes": 35019,
+        "discovery_opens": 1,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      }
+    },
+    "proofs": {
+      "baseline": {
+        "opens": 12,
+        "cumulative_bytes": 457698,
+        "deduplicated_bytes": 368097,
+        "displayed_bytes": 39595,
+        "discovery_opens": 0,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      },
+      "candidate": {
+        "opens": 11,
+        "cumulative_bytes": 449944,
+        "deduplicated_bytes": 330476,
+        "displayed_bytes": 32366,
+        "discovery_opens": 0,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      }
+    },
+    "studies": {
+      "baseline": {
+        "opens": 12,
+        "cumulative_bytes": 383960,
+        "deduplicated_bytes": 359755,
+        "displayed_bytes": 52000,
+        "discovery_opens": 0,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      },
+      "candidate": {
+        "opens": 13,
+        "cumulative_bytes": 613691,
+        "deduplicated_bytes": 589486,
+        "displayed_bytes": 52000,
+        "discovery_opens": 0,
+        "decision": 4,
+        "citation": 4,
+        "scope": 4,
+        "quality": 12,
+        "available": 12,
+        "unsupported_numbers": 0
+      }
+    }
+  },
+  "totals": {
+    "baseline": {
+      "opens": 37,
+      "cumulative_bytes": 2299714,
+      "deduplicated_bytes": 1950387,
+      "displayed_bytes": 137641,
+      "discovery_opens": 1,
+      "decision": 12,
+      "citation": 12,
+      "scope": 12,
+      "quality": 36,
+      "available": 36,
+      "unsupported_numbers": 0
+    },
+    "candidate": {
+      "opens": 33,
+      "cumulative_bytes": 1902046,
+      "deduplicated_bytes": 1384126,
+      "displayed_bytes": 119385,
+      "discovery_opens": 1,
+      "decision": 12,
+      "citation": 12,
+      "scope": 12,
+      "quality": 36,
+      "available": 36,
+      "unsupported_numbers": 0
+    }
+  },
+  "gates": {
+    "quality": true,
+    "scope": true,
+    "unsupported_numbers": true,
+    "deduplicated_bytes": true
+  },
+  "regression_passed": true,
+  "paired_intervals": {
+    "quality_points_per_panel": [
+      0.0,
+      0.0
+    ],
+    "deduplicated_bytes_per_panel": [
+      -758371.0,
+      229731.0
+    ]
+  }
+}

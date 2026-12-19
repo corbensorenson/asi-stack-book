@@ -8,11 +8,12 @@ import hashlib
 import html
 import json
 import re
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from typing import Any
+
+
+from review_capture import capture, review_workspace, review_pair
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +64,7 @@ def normalize(text: str) -> str:
 
 
 def pdf_pages(path: Path) -> int:
-    info = subprocess.check_output(["pdfinfo", str(path)], text=True)
+    info = capture(ROOT, ["pdfinfo", str(path)]).stdout
     match = re.search(r"^Pages:\s+(\d+)", info, re.MULTILINE)
     if not match:
         fail(["pdfinfo output did not contain a Pages line."])
@@ -84,7 +85,7 @@ def caption_figures() -> list[dict[str, str]]:
 
 
 def full_text_pages(path: Path) -> list[str]:
-    text = subprocess.check_output(["pdftotext", str(path), "-"], text=True, errors="replace")
+    text = capture(ROOT, ["pdftotext", str(path), "-"], errors="replace").stdout
     return text.split("\f")
 
 
@@ -100,11 +101,10 @@ def locate_caption_pages(figures: list[dict[str, str]], pages: list[str]) -> dic
 
 
 def caption_bbox(path: Path, page: int, caption_title: str) -> dict[str, float]:
-    text = subprocess.check_output(
-        ["pdftotext", "-bbox", "-f", str(page), "-l", str(page), str(path), "-"],
-        text=True,
+    text = capture(
+        ROOT, ["pdftotext", "-bbox", "-f", str(page), "-l", str(page), str(path), "-"],
         errors="replace",
-    )
+    ).stdout
     words: list[tuple[float, float, float, float, str]] = []
     for match in re.finditer(
         r'<word xMin="([^"]+)" yMin="([^"]+)" xMax="([^"]+)" yMax="([^"]+)">([^<]*)</word>',
@@ -142,14 +142,12 @@ def raster_metrics(path: Path, pages: list[int]) -> dict[int, dict[str, Any]]:
     import numpy as np
 
     metrics: dict[int, dict[str, Any]] = {}
-    with tempfile.TemporaryDirectory(prefix="asi-key-figure-pdf-layout-") as temp_dir:
+    with review_workspace(ROOT) as temp_dir:
         out = Path(temp_dir) / "page"
         for page in sorted(pages):
-            subprocess.run(
-                ["pdftoppm", "-png", "-r", "72", "-f", str(page), "-l", str(page), str(path), str(out)],
-                check=True,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
+            capture(
+                ROOT, ["pdftoppm", "-png", "-r", "72", "-f", str(page), "-l", str(page), str(path), str(out)],
+                work=temp_dir,
             )
         for png in sorted(Path(temp_dir).glob("*.png")):
             match = re.search(r"-(\d+)\.png$", png.name)
@@ -303,7 +301,7 @@ def validate_result(result: dict[str, Any]) -> list[str]:
     return errors
 
 
-def write_doc(result: dict[str, Any]) -> None:
+def render_doc(result: dict[str, Any]) -> str:
     summary = result["summary"]
     lines = [
         "# Reader Key-Figure PDF Layout Review",
@@ -352,14 +350,10 @@ def write_doc(result: dict[str, Any]) -> None:
             "",
         ]
     )
-    DOC.write_text("\n".join(lines), encoding="utf-8")
+    return "\n".join(lines)
 
 
-def validate_doc(errors: list[str]) -> None:
-    if not DOC.exists():
-        errors.append(f"{rel(DOC)} is missing.")
-        return
-    text = DOC.read_text(encoding="utf-8")
+def validate_doc(text: str, errors: list[str]) -> None:
     required = [
         "Reader Key-Figure PDF Layout Review",
         f"{COMMAND} --write-manifest --write-doc",
@@ -379,26 +373,15 @@ def validate_doc(errors: list[str]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-manifest", action="store_true", help="inspect local PDF artifact and write the tracked manifest")
-    parser.add_argument("--write-doc", action="store_true", help="rewrite the tracked markdown review doc")
+    parser.add_argument("--write-doc", action="store_true", help="restore a missing review document from the validated result")
     args = parser.parse_args()
 
-    if args.write_manifest:
-        result = observe()
-        errors = validate_result(result)
-        if errors:
-            fail(errors)
-        RESULT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    else:
-        if not RESULT.exists():
-            fail([f"{rel(RESULT)} is missing; run with --write-manifest."])
-        result = load_json(RESULT)
-
-    errors = validate_result(result)
-    if args.write_doc:
-        write_doc(result)
-    validate_doc(errors)
-    if errors:
-        fail(errors)
+    result = review_pair(
+        ROOT, RESULT, DOC, observe=observe, validate_result=validate_result,
+        render_doc=render_doc, validate_doc=validate_doc,
+        sources=lambda: (FORMAT_PROBE, PDF), write_manifest=args.write_manifest,
+        write_doc=args.write_doc,
+    )
     print(
         "Reader key-figure PDF layout validation passed: "
         f"{result['summary']['unique_caption_pages']} caption pages, "
@@ -407,4 +390,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError) as error:
+        raise SystemExit(str(error)) from error

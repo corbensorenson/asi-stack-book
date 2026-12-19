@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Register the P2-R3a capacity and Docker preflight validator."""
+"""Refresh the reviewed P2-R3a capacity and Docker preflight registration."""
 
 import json
 from pathlib import Path
@@ -21,22 +21,18 @@ ARTIFACTS = [
     "scripts/register_p2_r3a_capacity_preflight.py",
     "evidence_quality/p2_resource_ceiling.json",
     "experiments/p2_governed_repository_admission/corpus/replacement_queue.json",
+    "docs/post_v2_3_maintenance_transfer_and_publication_roadmap.md",
+    "experiments/p2_governed_repository_admission/infrastructure_materialization/attempts/2026-08-13-r3a-004/result.json",
 ]
 
 
 def main() -> None:
-    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    registry["units"] = [
-        row for row in registry["units"] if row.get("script") != SCRIPT
-    ]
-    used = {row["order"] for row in registry["units"]}
-    order = next(
-        index for index in range(1, len(registry["units"]) + 2) if index not in used
-    )
-    registry["units"].append(
+    original = REGISTRY.read_text(encoding="utf-8")
+    registry = json.loads(original)
+    # Keep the reviewed execution contract and stable identity on refresh.
+    [unit] = [row for row in registry["units"] if row.get("script") == SCRIPT]
+    unit.update(
         {
-            "id": f"{SCRIPT}:{order}",
-            "order": order,
             "script": SCRIPT,
             "args": [],
             "execution_tier": "pr",
@@ -51,10 +47,10 @@ def main() -> None:
                 "no image pull or dependency materialization",
                 "no protected content or outcome opened",
                 "N0 and no support/release movement",
-                "thirty mutations reject across three immutable receipts",
+                "56 mutations rejected across four byte-pinned receipts",
             ],
             "claim_scope": "Infrastructure entry competence only; the receipt neither materializes the pool nor tests governed repository admission.",
-            "negative_controls": "three_receipt_validator_owned_floor_shortfall_entry_materialization_content_inference_support_command_queue_and_docker_knowledge_mutations",
+            "negative_controls": "four_receipt_validator_owned_host_daemon_state_action_timeout_and_scope_mutations",
             "negative_control_cases": [
                 "floor pass forged",
                 "shortfall forged",
@@ -66,21 +62,25 @@ def main() -> None:
                 "command output edited",
                 "queue shrank",
                 "Docker knowledge forged",
+                "state contradicted",
+                "next action contradicted",
+                "daemon summary contradicted",
+                "timeout with successful exit",
             ],
             "prohibited_inference": "Capacity or daemon failure does not establish or refute model competence, governed admission, usefulness, safety, transfer, SOTA, AGI, or ASI.",
             "contract_precision": "exact",
             "semantic_review_state": "capacity_daemon_queue_custody_and_noninference_boundaries_reviewed",
         }
     )
-    for artifact in ARTIFACTS:
-        if artifact not in registry["required_artifacts"]:
-            registry["required_artifacts"].append(artifact)
-    registry["units"].sort(key=lambda row: row["order"])
+    registry["required_artifacts"] = sorted(set(registry["required_artifacts"]).union(ARTIFACTS))
     registry["summary"] = {
         "required_artifact_count": len(registry["required_artifacts"]),
         "unit_count": len(registry["units"]),
     }
-    REGISTRY.write_text(json.dumps(registry, indent=2) + "\n", encoding="utf-8")
+    if registry != json.loads(original):
+        if REGISTRY.read_text(encoding="utf-8") != original:
+            raise SystemExit("Registry changed during P2 refresh")
+        REGISTRY.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(
         f"Registered {SCRIPT}: {registry['summary']['unit_count']} units, "
         f"{registry['summary']['required_artifact_count']} artifacts."

@@ -12,7 +12,8 @@ import json
 from pathlib import Path
 import re
 import shlex
-from zipfile import ZipFile, ZipInfo
+import subprocess
+from zipfile import BadZipFile, ZipFile, ZipInfo
 
 from research_case_rows import export_csv, rows_for
 
@@ -326,6 +327,74 @@ def report_errors(reports: list[dict], runs: set[str]) -> list[str]:
     return errors
 
 
+def input_blob(body: bytes) -> str:
+    """Git blob identity for comparison to a recorded source tree."""
+    return hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body, usedforsecurity=False).hexdigest()
+
+
+def check_replay_inputs(run: dict, read) -> None:
+    """A changed download needs a review of that exact substitution, even on an old run."""
+    identity = run["id"]
+    pins = run.get("input_blobs")
+    if (not isinstance(pins, dict) or set(pins) != set(run["inputs"])
+            or len(pins) != len(run["inputs"])
+            or not all(isinstance(value, str) and pinned_commit(value) for value in pins.values())):
+        raise ValueError(f"{identity} needs one source blob for every declared input")
+    changes = {}
+    for path, original in pins.items():
+        current = input_blob(read(Path(path)))
+        if current != original:
+            changes[path] = (original, current)
+    review = run.get("replay_review")
+    if not changes and review is None:
+        return
+    if (len(changes) != 1 or not isinstance(review, dict)
+            or not isinstance(review.get("path"), str)
+            or changes.get(review["path"]) != (review.get("before_blob"), review.get("after_blob"))
+            or any(run[field] != review.get(field)
+                   for field in ("id", "source_commit", "protocol_sha256", "result_sha256", "command"))
+            or not isinstance(review.get("scope"), str) or not review["scope"].strip()):
+        subject = ", ".join(sorted(changes)) or "previously changed input"
+        raise ValueError(f"{identity} cannot reuse {subject} in this replay. Compare with "
+                         f"{run['source_commit']}, review the difference or restore the recorded input.")
+
+
+def replay_change(run: dict) -> str:
+    review = run.get("replay_review")
+    if not review:
+        return ""
+    return (f"The download uses a later version of {review['path']}. "
+            f"The revision link retains the original. {review['scope']}")
+
+
+def verify_input_history(runs: list[dict]) -> None:
+    """Check the source identities separately so exported builds can run without Git."""
+    from repository_custody import offline_git_environment
+    for run in runs:
+        revision = run["source_commit"]
+        if not isinstance(revision, str) or not pinned_commit(revision):
+            raise ValueError(f"invalid revision for {run['id']}")
+        tree = subprocess.run(
+            ["git", "--literal-pathspecs", "ls-tree", "-rz", revision, "--", *run["inputs"]],
+            cwd=ROOT, capture_output=True, timeout=30, env=offline_git_environment(),
+        )
+        if tree.returncode:
+            raise ValueError(f"need the source tree at {revision} to check {run['id']}")
+        actual = {}
+        for row in tree.stdout.decode().split("\0"):
+            if row:
+                header, path = row.split("\t", 1)
+                mode, kind, digest = header.split()
+                if mode in ("100644", "100755") and kind == "blob":
+                    actual[path] = digest
+        declared = run.get("input_blobs", {})
+        paths = set(run["inputs"]) | set(declared)
+        mismatches = sorted(path for path in paths
+                            if path not in actual or actual[path] != declared.get(path))
+        if mismatches or len(run["inputs"]) != len(declared):
+            raise ValueError(f"{run['id']} needs original inputs from {revision} for {mismatches}")
+
+
 def studies_from(manifest: dict, read) -> list[dict]:
     if manifest.get("schema_version") != "asi_stack.research_history.v1":
         raise ValueError("unknown research history format")
@@ -546,29 +615,122 @@ def replay_zip(files) -> bytes:
     return buffer.getvalue()
 
 
+def check_archive(data: bytes) -> None:
+    """Only a complete, self-consistent verifier kit may replace an older one."""
+    names = {*VERIFIER_PACKAGE, "paired_decisions.csv"}
+    with ZipFile(BytesIO(data)) as archive:
+        if sorted(archive.namelist()) != sorted(names | {"SHA256SUMS"}):
+            raise ValueError("unexpected verifier archive members")
+        if sum(item.file_size for item in archive.infolist()) > 16 * 1024 * 1024:
+            raise ValueError("verifier archive exceeds 16 MiB")
+        checksums = "".join(f"{hashlib.sha256(archive.read(name)).hexdigest()}  {name}\n"
+                            for name in sorted(names))
+        if archive.read("SHA256SUMS") != checksums.encode():
+            raise ValueError("verifier archive checksums disagree")
+
+
+def synchronize(*, write: bool, package: Path | None, history: bool) -> tuple[int, int]:
+    from admission_guard import ordinary
+    from projection_files import file_identity, install_file_set, replace_bytes
+
+    stage = ROOT / "build/.study-excerpts-incomplete"
+    ordinary(stage)
+    if stage.exists():
+        raise ValueError(f"inspect the interrupted study refresh at {stage}")
+    home, reader = ROOT / HOME_EXCERPT, ROOT / READER_EXCERPT
+    targets = [home, reader]
+    if package is not None:
+        package = package.absolute()
+        if package in targets or ".git" in package.parts or ".." in package.parts:
+            raise ValueError("expected a separate verifier archive destination")
+        targets.append(package)
+    limit = 16 * 1024 * 1024
+    before = {path: file_identity(path, limit) for path in targets}
+    if package is not None and before[package]:
+        check_archive(package.read_bytes())
+
+    # Verify exactly the files consumed by this invocation. A source may be
+    # shared by several runs, so retain one bounded copy through validation.
+    inputs = {}
+    size = 0
+
+    def read(relative):
+        nonlocal size
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(f"invalid study input: {relative}")
+        path = ROOT / relative
+        if path not in inputs:
+            ordinary(path)
+            if path in targets or not path.is_file():
+                raise ValueError(f"invalid study input: {path}")
+            size += path.stat().st_size
+            if size > 64 * 1024 * 1024:
+                raise ValueError("study inputs exceed 64 MiB")
+            inputs[path] = path.read_bytes()
+        return inputs[path]
+
+    manifest = json.loads(read(RECORDS))
+    if history:
+        verify_input_history(manifest["runs"])
+    studies = studies_from(manifest, read)
+    for run in manifest["runs"]:
+        check_replay_inputs(run, read)
+    outputs = {
+        home: excerpt(studies, SITE_REGISTRY, home=True),
+        reader: excerpt(studies, PUBLIC_REGISTRY, home=False),
+    }
+    if not write:
+        for path, text in outputs.items():
+            if not before[path] or before[path][-1] != hashlib.sha256(text.encode()).hexdigest():
+                raise ValueError(f"research study excerpt is stale: {path}")
+    if package is not None:
+        archive = verifier_archive(read)
+        check_archive(archive)
+        outputs[package] = archive
+
+    def verified():
+        for path, prior in inputs.items():
+            ordinary(path)
+            if not path.is_file() or path.stat().st_size != len(prior) or path.read_bytes() != prior:
+                raise ValueError(f"study input changed during generation: {path}")
+        return outputs
+
+    def unchanged():
+        if any(file_identity(path, limit) != prior for path, prior in before.items()):
+            raise ValueError("study destination changed during generation")
+
+    if write:
+        verified()
+        install_file_set(ROOT, stage, reader, outputs, verified, export=package, expected=before)
+    elif package is not None and (not before[package] or before[package][-1] != hashlib.sha256(archive).hexdigest()):
+        def check_stage(staged):
+            if staged.read_bytes() != archive:
+                raise ValueError("staged verifier package changed")
+            verified()
+            unchanged()
+        print(f"Installing verifier archive {package}")
+        replace_bytes(package, archive, check_stage=check_stage)
+    else:
+        verified()
+        unchanged()
+    return len(studies), len(manifest["agenda"])
+
+
 def main() -> None:
+    from admission_guard import canonical_access
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate Quarto summaries")
     parser.add_argument("--package", type=Path, help="write the deterministic verifier replay ZIP")
+    parser.add_argument("--verify-input-history", action="store_true",
+                        help="also compare input identities with the original Git trees in a full checkout")
     args = parser.parse_args()
-
-    def read(path):
-        return (ROOT / path).read_bytes()
-
-    manifest = json.loads(read(RECORDS))
-    studies = studies_from(manifest, read)
-    pages = {
-        HOME_EXCERPT: excerpt(studies, SITE_REGISTRY, home=True),
-        READER_EXCERPT: excerpt(studies, PUBLIC_REGISTRY, home=False),
-    }
-    for path, text in pages.items():
-        if args.write:
-            (ROOT / path).write_text(text, encoding="utf-8")
-        elif read(path) != text.encode():
-            raise SystemExit(f"research study excerpt is stale: {path}")
-    if args.package:
-        args.package.write_bytes(verifier_archive(read))
-    print(f"Research studies validated: {len(studies)} studies and {len(manifest['agenda'])} active questions.")
+    try:
+        with canonical_access(ROOT, write=args.write or args.package is not None):
+            count, agenda = synchronize(write=args.write, package=args.package, history=args.verify_input_history)
+    except (BadZipFile, OSError, KeyError, TypeError, ValueError) as error:
+        raise SystemExit(f"Research study check failed: {error}") from error
+    print(f"Research studies validated: {count} studies and {agenda} active questions.")
 
 
 if __name__ == "__main__":

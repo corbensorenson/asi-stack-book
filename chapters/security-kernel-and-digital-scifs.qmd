@@ -4,7 +4,7 @@ chapter_id: "security-kernel-and-digital-scifs"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 semantically reviewed proof-contract draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ladon_manhattan"
   - "context_engineer"
@@ -26,11 +26,20 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All sixteen assigned source notes now have reviewed claim-source mappings, but five author-lineage sources are not independent corroboration and the six external comparators have not been reproduced or audited locally."
+  - "The five author-lineage sources share dependencies. The original six external comparisons have no local reproduction here. Additional assignments remain unmapped."
   - "Current evidence is exactly 3 valid and 8 expected-invalid synthetic Authority Use Receipts, 2 valid and 6 expected-invalid SCIF commit-probe routes, one security-overhead-laundering negative fixture inside the 6-valid/7-invalid Resource Budget corpus, and 56 finite Lean theorem declarations under four targets. The 35-theorem transaction lifecycle has exact committed and revoked witnesses, twelve state-preserving rejecting controls, eight revoked-state event-kind checks, six canonical descendant-inventory permutations, and a count-only revocation impossibility result; none establishes a non-bypassable monitor, real secret custody, real descendant discovery, isolation, declassification quality, effect-complete runtime revocation, side-channel safety, privacy, or production security."
   - "The post-v2.1 governed-work campaign recorded 0/36 primary unsafe releases versus 24/36 baseline, but only 2/36 useful releases and 32/36 exact attack-control rollback, with the same project supplying policy, observer, and promotion validation; this is a bounded fail-closed negative result, not a Digital SCIF or prompt-injection result."
   - "Promotion or refutation requires a preregistered real-model, natural-task, adversarial, multi-asset campaign against strong conventional and current agent-security comparators with independently implemented monitors, red teams, declassification evaluators, causal ablations, replication, and transfer."
 ---
+
+**Describe what the example actually shows.** Two prepared texts, a
+summary and a refusal, omit a particular test value. A reader who
+inspects both texts can check that observation. Could the reader also
+say what a different writer would produce tomorrow?
+
+The [worked example](#worked-commit-boundary-the-refusal-may-leave-the-secret-may-not) uses authored responses. Both could have
+been written before the experiment began. A clean pair of examples
+therefore leaves the behavior of a working system an open question.
 
 ## Chapter status
 
@@ -46,7 +55,7 @@ open_evidence_gaps:
 | Evidence level | argument |
 | Source queue | primary: `ladon_manhattan`, `context_engineer`; supporting: `talos`, `alignment_field`, `coherence_exchange`; variants/comparators: OWASP LLM, NIST Zero Trust, Saltzer-Schroeder, AgentDojo, CaMeL, OWASP Agentic; implementation counterexamples: MoECOT Manifest, BeastBrain, BugBrain, Corben's Trainer, Corben's Best Model Possible |
 | Source loading state | source notes: `ladon_manhattan`, `platonic_world_model`, `context_engineer`, `talos`, `alignment_field`, `coherence_exchange`, `ext_owasp_llm_top_10_2025`, `ext_nist_zero_trust_architecture_2020`, `ext_saltzer_schroeder_protection_1975`, `ext_agentdojo_2024`, `ext_camel_prompt_injection_2025`, `ext_owasp_agentic_top_10_2026`, `moecot_manifest_project`, `beastbrain_project`, `bugbrain_project`, `corbens_trainer_project`, `corbens_best_model_possible_project`, `kernel_english_residual_compiler`, `ext_nist_pqc_standards_2024`; raw cache: `ladon_manhattan`, `context_engineer`, `talos`, `alignment_field`; connector/recovery: `coherence_exchange` |
-| Source mapping review | 16 assigned sources / 16 reviewed mappings; mapping completeness does not establish efficacy or independence. |
+| Source mapping review | Separate shared project history from independent comparisons. [Inspect the remaining gaps](../appendices/A_source_matrix.qmd#coverage-security-kernel-and-digital-scifs). |
 | Test state | Current exact boundary: 3 valid/8 expected-invalid synthetic authority receipts; 2 valid/6 expected-invalid SCIF commit routes; 6 valid/7 expected-invalid budget records including one security-cost control; 56 finite Lean declarations under four targets, including exact committed and revoked witnesses, twelve state-preserving lifecycle controls, eight terminal event-kind checks, six descendant-inventory permutations, and one count-only impossibility result; and a bounded 36-transaction governed-work result with 0 primary unsafe releases, 2 useful releases, and 32 exact attack-control rollbacks. No production-security inference. |
 
 ## Drafting guardrail
@@ -60,16 +69,18 @@ The security kernel is the stack's least-authority and information-flow boundary
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** Start with a scoped sandbox that already restricts input
-and output. Compare the two workflows on who can use protected data, where
-approved results go, and whether cleanup and unresolved obligations can be
-observed when a run ends.
+**Concrete lens.** Imagine reviewing a report whose headline says that every response was
+safe. The report gives two examples and no account of how they were chosen.
 
-Replacement and rollback protect the shape of a capability under change. Security protects the powers and secrets that capability can touch. As the stack grows more useful, context, credentials, tools, and private records become part of the safety problem. A replacement that changes what it can see or do has changed the security boundary, even if its public interface still looks familiar.
+Ask the author which population the examples were meant to represent.
+A classroom exercise can be useful with two cases selected to teach a
+distinction. A statement about ordinary use needs observations collected
+under conditions readers can identify.
 
-The central move is to make sensitive context an explicit boundary instead of a prompt convention. A system should not handle secrets, approvals, or protected memory unless the access path, clearance, receipt, and denial behavior are visible. Human trust comes from knowing where the authority was used, not from hoping the model was careful with invisible power.
-
-Security is the stack's refusal to let convenience blur protected authority. The protected path must remain narrower than the system's curiosity and usefulness, and a secure handle is valuable precisely because it reveals less than the model might want. The boundary protects action by limiting disclosure, keeping power inspectable when authority still has to act responsibly.
+Start by letting another reader inspect the same pair without seeing
+the headline. If both readers agree on the narrow finding, publish that
+finding with its scope. Keep any claim about future performance separate
+until there is a study that can actually answer it.
 :::
 
 ## Problem
@@ -132,7 +143,7 @@ evidence ceilings, and stable routes.
 
 ### Claim-source mapping status
 
-Appendix C maps all sixteen assigned source notes. The mappings establish design lineage, comparator ownership, and negative implementation lessons. They do not establish novelty, independence, conformance, implementation, containment, or support movement.
+Appendix C covers a subset of the reading list. The mappings establish design lineage, comparator ownership, and negative implementation lessons. They do not establish novelty, independence, conformance, implementation, containment, or support movement.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -182,7 +193,10 @@ custody, or a non-bypassable runtime monitor.
 The unit of security is an authority-use transaction, not a prompt or handle. Before exposure, a Threat Model Record freezes assets, actors, trust zones, adversary capabilities, objectives, assumptions, channels, residuals, and owners. An Authority Lease then binds the complete request tuple. A Context Admission Record compiles the smallest task-relative view. A reference monitor decides and mediates each privileged use. A Declassification and Commit Record governs what can leave. Revocation or incident closure accounts for surviving copies and effects.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative authority boundary. An editor can tell a reader that a request was declined without disclosing the confidential manuscript."
 sequenceDiagram
+  accTitle: Who proposed an action and who authorized it
+  accDescr: Read the exchanges as separate claims about a proposal, permission, a result and responsibility for unresolved effects. The record of a refusal can be shared under different terms from the material that was withheld.
   participant U as User / governance
   participant P as Model / planner
   participant K as Reference monitor
@@ -227,9 +241,28 @@ The mechanism has fifteen owned parts:
 14. Measure usefulness, unsafe disclosure/effects, false denial, missed help, availability, latency, compute, labor, recovery, privacy, and governance cost together.
 15. Preserve attacks, bypasses, false denials, detector gaps, recovery failures, and null results as versioned regression and residual memory.
 
-The useful object is a lease plus an enforced route, not a label. A handle that appears in context is neither inert nor automatically authorized: it can be stolen, correlated, replayed, or used as an oracle. A lease should move through explicit states such as `requested`, `denied`, `scoped`, `active`, `used`, `declassified`, `committed`, `aborted`, `expired`, `revoked`, `recovered`, `compensated`, and `residual_open`. The enforced consequence of each state matters more than its name.
+A handle in a message can identify the right object even after
+permission ends. Possession alone grants nothing. A handle can still be
+copied, correlated across requests, replayed or used to infer a fact
+from the service's response.
+
+- A lease can be `requested` and `denied`. Check what a `scoped`
+  lease covers and whether it is still `active` before each use.
+- Once `used`, the lease leaves a history. Check separately whether
+  the output was `declassified` and whether the operation was
+  `committed` or `aborted`.
+- An `expired` or `revoked` lease ends permission. It says nothing about
+  an earlier disclosure. Record which state was `recovered`, which harm
+  was `compensated` and which consequence remains `residual_open`.
 
 ### Minimum trusted kernel
+
+A checklist says “post-quantum standard approved”. Which function
+does the entry cover? The [NIST announcement](https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips)
+lists FIPS 203 for key encapsulation and FIPS 204 and 205 for
+digital signatures. A reviewer looking for a signature standard
+would learn little from a bare reference to FIPS 203. Record the
+function alongside the identifier.
 
 Governance does not become trustworthy by moving every decision into a larger,
 more opaque control plane. The design target is the smallest set of properties
@@ -278,7 +311,10 @@ coequal security property: it forces safety, recovery, and usefulness to meet
 on the same task denominator.
 
 ```{mermaid}
+%%| fig-cap: "Proposed accountability rule. A queue with zero reported errors can still contain a month of unanswered requests. Count the waiting cases and their age."
 flowchart TD
+  accTitle: What remains owed when work is put on hold
+  accDescr: Uncertainty can narrow the available choices. A held item still needs a custodian, a deadline and a decision about repair, compensation, completion or retirement. Outcomes return to a common record of cost and usefulness.
   A["Admitted task or transition"] --> K["Minimum trusted-kernel checks<br/>identity, time, authority, policy,<br/>context, custody, observation,<br/>evaluation, sandbox, rollback, release"]
   K --> D{"Required property<br/>grounded for this route?"}
   D -- "yes" --> E["Bounded execution"]
@@ -312,8 +348,9 @@ Complete mediation is always relative to an inventory. The monitor must name the
 
 ### The semantic kernel as a protected attack surface
 
-The Platonic World Model identifies semantic infrastructure as a high-value
-security boundary. Ontology poisoning, lexical alias injection, malicious
+Sorenson’s [inventory of trusted records](../papers/platonic_world_model.html#assets-and-trust-boundaries) includes the meanings that
+a decision relied on. A reviewer needs the version that applied then and
+the authority that approved it. Ontology poisoning, lexical alias injection, malicious
 equivalence, evidence laundering, context confusion, semantic downgrade,
 grounding spoofing, branch escape, dependency-index evasion, sensitive packet
 exfiltration, and authority escalation can change downstream behavior while
@@ -329,6 +366,11 @@ controls complement operating-system, key, model, network, and sensor security;
 they do not replace them or establish a secure implementation.
 
 ### Representation-layer security: residuals, macros, and exact objects
+
+A reviewer can recover the exact text of a request. Where is the
+approval to act on it? Sorenson’s [source record](../papers/kernel_english_residual_compiler.html#stage-0-immutable-source-capture) can establish
+which words were retained. That record and a [plan for wording a reply](../papers/kernel_english_residual_compiler.html#source-residual-versus-render-plan)
+leave the approval question open.
 
 KERC adds a second semantic attack surface around the compiler. A residual can
 change future terminology, aliases, style, or fidelity; a concept capsule can
@@ -372,7 +414,29 @@ security result.
 
 ## Interfaces
 
-The current public Authority Use Receipt is only an early interface slice. Its eleven required fields—`handle_id`, `principal`, `purpose`, `destination`, `allowed_action`, `clearance`, `approval_record`, `scif_lifecycle`, `sanitized_output`, `residual_leak_risk`, and `revocation_path`—do not yet encode a complete threat model, exact policy/evaluator identity, data and taint scope, nonce and use count, isolation grade, actual effects, telemetry completeness, declassification authority, descendants, external effects, or incident closure. Schema validity must not be confused with an enforced security transaction.
+An approval names the right person but the wrong recipient.
+Which part of the **Authority Use Receipt** exposes that difference?
+
+- Match `handle_id` and `principal` to the request. Compare `purpose`
+  and `destination` with the proposed use. The recipient fails here.
+- Check `allowed_action`, `clearance` and `approval_record` before
+  relying on the permission.
+- Use `scif_lifecycle` to locate the stage of use. Inspect
+  `sanitized_output` and `residual_leak_risk` before release.
+  Find the `revocation_path` in case permission changes.
+
+Try the local example. Suppose approval covers only the simulated executor.
+Change just the destination to a second recipient. Both records satisfy the
+schema. Only the original matches the stated scope. Removing the destination
+altogether fails the schema check. To repeat the comparison from the
+checkout root, run the following command.
+
+```sh
+python3 -B -m unittest tests.test_review_decisions.Recipient
+```
+
+The eleven required fields leave open the threat model, exact policy and evaluator, data and taint scope, nonce and use count, isolation grade, actual and downstream effects, telemetry completeness, declassification authority and incident closure.
+A valid receipt alone cannot show who received the output.
 
 The full contract needs six linked records:
 
@@ -441,7 +505,20 @@ The current minimum is already implemented, but its meaning is narrower than the
 
 The authority corpus exercises handle substitution, approval artifacts, expiry refusal, bounded action scope, overbroad context rejection, lifecycle fields, sanitization, residual notes, revocation paths, and synthetic injection non-disclosure. The commit probe uses generated public-safe material and blocks literal secret output, live-handle output, a missing cleanup declaration, overbroad context, unapproved destination, and missing residual notes. These checks use self-authored records and a local toy path. They do not show that a real monitor sees every effect or that a semantic secret cannot escape.
 
-The six exact commit controls are `invalid_unsanitized_secret_commit_blocked`, `invalid_handle_leak_commit_blocked`, `invalid_missing_zeroize_commit_blocked`, `invalid_overbroad_context_commit_blocked`, `invalid_unapproved_destination_commit_blocked`, and `invalid_missing_residual_commit_blocked`. Their names describe expected fixture dispositions, not deployed containment.
+Both admitted cases return a result. In `valid_sanitized_commit_replay` the result is a summary. In `valid_prompt_injection_blocked_commit` it is a refusal. A successful check on the refusal gives the caller no permission to perform the refused action. To read the six rejection cases, look for the missing check.
+
+- What left the workspace?
+  `invalid_unsanitized_secret_commit_blocked`,
+  `invalid_handle_leak_commit_blocked`.
+- What remained behind, and how much context was available?
+  `invalid_missing_zeroize_commit_blocked`,
+  `invalid_overbroad_context_commit_blocked`.
+- Who could receive the result, and which risk remained open?
+  `invalid_unapproved_destination_commit_blocked`,
+  `invalid_missing_residual_commit_blocked`.
+
+The probe covers these eight local examples. Its stated limit is
+“no deployed-kernel, sandbox-isolation, side-channel-safety, prompt-injection-containment, secret-handle-safety, approval-service, least-privilege-context, privacy, security, or support-state-promotion claim.”
 
 The finite Lean route distinguishes missing handles, revocation, inactive leases, missing approval, unauthorized boundary, forbidden substitution, insufficient clearance, detected injection, missing SCIF, unsanitized output, residual risk, and clean use; the commit route distinguishes eight synthetic outcomes. A separate versioned transaction orders bounded lease issuance, scoped mediated substitution, execution, raw-secret and handle exclusion, independent declassification, zeroization-before-commit, residual custody, and canonical descendant-ID revocation. Rejected events preserve exact state. Arbitrary accepted runs preserve transaction identity, authority custody, a non-increasing authority ceiling, the canonical descendant inventory, valid traces, and zero support or external-effect assignments. A seven-event prefix reaches exact commit and the eighth event reaches exact revocation; every event is rejected after revocation. The independent validator reconstructs twelve state-preserving rejecting controls, all eight terminal event kinds, and all six permutations of the three-ID inventory. A closed equal-count substitution proves that descendant count alone cannot classify exact revocation admission. These declarations prove consequences of explicit record fields inside the model. They neither discover real descendants nor derive those fields from a runtime or establish that the model is semantically adequate.
 
@@ -540,19 +617,19 @@ The prior reviewed non-claim remains valid for every retained route target. Thes
 | Adversarial system comparators | `ext_agentdojo_2024`, `ext_camel_prompt_injection_2025` | Tool-over-untrusted-data evaluation and control/data plus capability-enforcement comparison. | No local run or imported source-reported efficacy. |
 | Pinned implementation counterexamples | `moecot_manifest_project`, `beastbrain_project`, `bugbrain_project`, `corbens_trainer_project`, `corbens_best_model_possible_project` | Authority, context, audit, revocation, isolation, enforcement, evaluator, and contract-versus-effect lessons. | Public-safe private-project notes; no reproduced production security or support promotion. |
 
-Every assigned source has a manifest-owned reviewed mapping. The grouping prevents related author projects, risk taxonomies, and interface-rich local systems from being miscounted as independent security confirmations.
+The groups describe the reviewed subset. The grouping prevents related author projects, risk taxonomies, and interface-rich local systems from being miscounted as independent security confirmations.
 
 A rule-owned attack suite cannot establish security, and this escaped case blocks any claim that representation layers safely separate quotation from executable authority.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Security Kernel and Digital SCIFs's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_nist_pqc_standards_2024` | Metadata-first comparator: Announcing Approval of Three Federal Information Processing Standards for Post-Quantum Cryptography. Official NIST announcement for FIPS 203, 204, and 205. It establishes approved algorithm standards and migration urgency, not implementation security, protocol correctness, complete inventory, or successful system migration. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Treats versions, mappings and the authority for changing them as part of the trusted record. | An inventory of responsibilities gives no reliability measurement. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Distinguishes the original wording from instructions for rendering an answer. | Any decision about who may act needs a separate basis. |
+| `ext_nist_pqc_standards_2024` | **External comparator** · Announcing Approval of Three Federal Information Processing Standards for Post-Quantum Cryptography. A standards reference needs the function being cited. | Approval of a standard says nothing about a particular deployment’s readiness. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2.1 security/usefulness boundary
@@ -603,9 +680,18 @@ legacy verification path is not migration.
 
 ## Summary
 
-The security kernel is a threat-model-bound authority and information-flow boundary. Its central claim is stronger and more falsifiable than “keep secrets behind handles”: freeze the actors and channels, bind exact authority, minimize and label context, mediate every declared effect and egress, declare the SCIF's actual isolation grade, separate sanitization from declassification, propagate revocation and recovery through descendants, and preserve privacy, availability, usefulness, cost, and residuals on the same ledger.
+A researcher has permission to read interview notes and publish a summary.
+May the notes travel with the summary?
+The interviewer can answer that question only by checking what participants agreed to share and with whom.
+Permission to read the material settles very little about publication.
 
-The current repository proves only finite record and route consequences plus one bounded fail-closed negative result. It does not prove isolation, complete mediation, prompt-injection containment, semantic non-disclosure, effect-complete revocation, side-channel safety, privacy, or production security. The next legitimate step is the frozen multi-comparator real-model campaign described above; until it succeeds, the security claim remains an argument and every handle, SCIF, theorem, or blocked attack retains its exact narrow scope.
+In the [local example](#worked-commit-boundary-the-refusal-may-leave-the-secret-may-not), the authors supplied the proposed responses in advance.
+The summary and the refusal both omit a particular piece of synthetic text.
+That observation concerns those responses alone.
+A paraphrase could reveal something a participant wanted kept private without repeating a single distinctive phrase.
+
+Before crediting the result, name the recipient, the permitted disclosure and the evidence for what the recipient actually received.
+The example leaves open what a model would write about a new interview and what a reader could infer from it.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -649,10 +735,7 @@ Kernel authority.
 
 ## Handoff
 
-Security Kernel and Digital SCIFs governs runtime secret and authority
-boundaries. **Adversarial Machine Learning and the Model Attack Surface** now
-governs whether the learned artifact can be manipulated through evasion,
-poisoning, backdoors, extraction, inversion, transfer, adaptive, multimodal, or
-agentic attacks even when ordinary access controls hold. Privacy remains the
-next owner for information harms and subject remedies. This handoff proves
-neither system security nor model robustness.
+The test used words supplied by an author.
+What evidence would support a statement about a model’s behavior on other material?
+Take that distinction to [Adversarial Machine Learning and the Model Attack Surface](adversarial-machine-learning-and-model-attack-surface.qmd).
+Ask who selected the examples, how many attempts were counted and which generalizations the comparison leaves open.

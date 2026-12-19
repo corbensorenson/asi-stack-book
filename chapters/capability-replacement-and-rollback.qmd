@@ -4,7 +4,7 @@ chapter_id: "capability-replacement-and-rollback"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 proof-program manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "scf"
   - "deterministic_capability_compilation"
@@ -24,7 +24,7 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All twelve assigned sources are manifest-mapped: five project sources have reviewed local passages, `moecot` is bounded to its durable source note, and six external notes position corrigibility, feature flags, progressive delivery, MLOps, Kubernetes revision rollback, and TxFS. None establishes a production replacement or general recovery result."
+  - "The original replacement comparison included five local projects, MoECOT and six external works. The capability ratchet still needs a mapping. The compilation proposal illustrates how to record an unknown outcome. Production replacement remains untested here."
   - "Current synthetic evidence is exact but narrow: 5 valid / 9 expected-invalid transaction records; selected readiness/residual blockers; a six-step trace with 2 valid transactions, 3 transaction controls, and 4 identity-sequence controls; an intent bridge with 2 valid / 6 expected-invalid traces; and 60 Lean theorem declarations under six targets."
   - "The post-v2.1 update campaign achieved 15/15 exact restoration over its declared 24-surface local inventory and exposed six best/final checkpoint disagreements, but no eligible challenger met the registered utility-gain gate. The governed-work campaign achieved only 32/36 exact attack-control rollback and 2/36 useful release; both are promotion-blocking negative results, not evidence of general rollback."
   - "The later governance-tax harness restored nine declared surfaces in 12/12 local probes and rejected twelve omitted-surface controls, but every paired model call failed before a candidate existed. It validates harness inventory discipline only."
@@ -32,6 +32,27 @@ open_evidence_gaps:
   - "No deployed route switch, natural state migration, independently validated monitor, delayed or open-world effect reversal, useful governed replacement, production recovery, heterogeneous transfer, or chapter-core promotion is established."
   - "No support-state promotion is implied by this drafting pass."
 ---
+
+**The next draft slips through.** In the [specialist referral trial](stable-capability-fields.qmd),
+one draft has already reached the ordinary queue. Stop the trial, hold
+publication and reroute the draft. Find every referral since the switch
+and ask which decisions were acted upon. If someone already published,
+assign a correction and contact the recipients. Restoring the old verifier
+alone leaves its known miss in service. Keep manual routing until the
+repair passes new cases. This continuation is hypothetical.
+
+Now change the fallback. The separate simulation below gives you a
+previous model that meets the agreed floor.
+
+**Would you restore the previous model?** The new one passes checks on the
+data, the input format and the connection to the service. Responses still
+arrive on time. Then a small trial with live traffic, called a canary,
+falls below the agreed quality floor.
+
+In this [simulated rollout](#worked-rollback-a-passed-precheck-does-not-survive-the-canary), switch back. The team chose that
+minimum acceptable quality before seeing the result. Letting good response
+times compensate for worse predictions would change the bargain after the
+trial.
 
 ## Chapter status
 
@@ -47,7 +68,7 @@ open_evidence_gaps:
 | Evidence level | argument |
 | Source queue | primary: `scf`, `rmi`, `benchmaxxing`; supporting: `cognitive_loop_closure`, `talos`; external variants: corrigibility, Argo Rollouts, feature toggles, Google Cloud MLOps, Kubernetes Deployments, TxFS; connector/recovery: `moecot` |
 | Source loading state | source notes: `scf`, `deterministic_capability_compilation`, `rmi`, `benchmaxxing`, `cognitive_loop_closure`, `talos`, `moecot`, `capability_ratchet_whitepaper`, `ext_corrigibility_2015`, `ext_argo_rollouts_docs`, `ext_feature_toggles_fowler`, `ext_google_cloud_mlops_cd`, `ext_kubernetes_deployments_docs`, `ext_txfs_2018`; raw cache: `scf`, `rmi`, `benchmaxxing`, `cognitive_loop_closure`, `talos`; connector/recovery: `moecot`. Selected primary passages reviewed for `ext_muscle_2024`. |
-| Source mapping review | 12/12 assigned sources have bounded mappings; no source reproduction or support promotion follows. |
+| Source mapping review | The rollback comparisons describe available mechanisms. The replacement decision still requires a recovery test. |
 | Test state | Synthetic and formal baselines remain unchanged. Bounded outcomes include 15/15 P3 and 35/35 M7 exact local 24-surface rollback transactions, 32/36 attack-control rollback with 2/36 useful release, and 12/12 nine-surface harness probes with all model calls failing before candidate creation. The first P5 slice adds 8/8 real-subprocess state/effect cases. The second adds 7/7 commit-bound local service cases: actual model/Adam mutation, weights-only rollback rejection, nine-class crash/restart recovery, partition/outbox retry, one exactly-once external effect, stale-credential rejection, custody-tamper rejection, and separate-process observation. No natural usefulness, large-model semantic recovery, privacy repair, remote erasure, production deployment, or transfer follows. |
 
 ## Drafting guardrail
@@ -61,13 +82,17 @@ The replacement transaction is the stack's version of a high-risk write. It chan
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline promotes after a benchmark or precheck pass and calls restoring one model alias rollback. The chapter prospectively freezes gates and distinguishes restored inventory from irreversible external effects.
+**Concrete lens.** A customer has already received a prediction from the
+failed version. What does switching back do for that customer?
 
-Stable Capability Fields define the boundary that replacement must cross under review. Replacement is a controlled crossing with compatibility checks, canary scope, monitoring, rollback, and residual ownership. The field says what must remain true; the transaction says whether the candidate earned the right to become ordinary infrastructure.
+Draw a timeline and mark the exact moment the service switched back. On
+the right, send a fresh request and check which version actually answers.
+On the left, find the earlier decision and ask whether it needs a
+correction. A restored service can leave a customer with a bad answer.
 
-Reversibility is one trust boundary, not the whole safety case. A replacement claim does not deserve confidence merely because a version sounds better, compiles faster, or wins a local comparison. Its evidence is stronger when failure can be detected, contained, explained, reversed where possible, and retained as an owned residual where it cannot. Until those records exist, the candidate belongs in shadow, canary, quarantine, or research state rather than quietly becoming the default path.
-
-A rehearsed, effect-bounded rollback can turn part of an update from an irreversible bet into an inspectable experiment. It preserves the declared prior state while the candidate is tested for scoped compatibility, authority, regressions, monitorability, and residual ownership. Irreversible effects may still require compensation or containment. The ability to record “improvement failed” is one control against self-ratification.
+Give an ordinary deployment service the same threshold and the same
+request history. Pay for a more elaborate record only if it helps the team
+find and repair a consequence that the simpler service misses.
 :::
 
 ## Problem
@@ -117,7 +142,7 @@ The core claim remains `argument`. The source set supplies design lineage and co
 
 ### Claim-source mapping status
 
-Appendix C maps all assigned sources. Five project sources have reviewed raw passages, the complete authenticated `moecot` connector text is passage-reviewed implementation context, and the external mappings establish corrigibility, rollout, controlled-exposure, MLOps, revision-history, and filesystem-transaction comparators. Mapping them makes their role auditable; it does not make them local evidence.
+Appendix C identifies the sources behind the replacement design. Five project sources have reviewed raw passages, the `moecot` mapping cites the public note for implementation context, and the external mappings establish corrigibility, rollout, controlled-exposure, MLOps, revision-history, and filesystem-transaction comparators. Mapping them makes their role auditable; it does not make them local evidence.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -160,7 +185,10 @@ deployment, monitor, or production rollback worked.
 A replacement transaction is the moment an SCF becomes an accountable state change. It is allowed to fail, roll back only partially, require compensation, or establish that no useful improvement occurred. What it cannot do is choose its rules after the outcome, hide an affected surface, or narrate a partial recovery as complete.
 
 ```{mermaid}
+%%| fig-cap: "Proposed replacement process. The trial can reveal a delayed failure. Restoring the old component can leave a customer waiting for a correction."
 flowchart LR
+  accTitle: Why a passed precheck can still lead to rollback
+  accDescr: Freeze the comparison and inventory the state and effects that may need repair. A passing candidate gets a limited trial. A stop condition can trigger rollback or compensation. Compare both continued operation and recovery with the original obligations. Assign anything still open to an owner.
   A["Freeze field, identities, owners, rules"] --> B["Prospective checkpoint + full state/effect inventory"]
   B --> C["Isolated candidate + qualification/regression/adversarial evidence"]
   C --> D{"All preregistered gates pass?"}
@@ -217,6 +245,13 @@ testing whether the additional transaction record helps recovery.
 
 MUSCLE found that updating a base model could break cases handled by a downstream task adapter. The authors reduced negative flips by up to 40% in their comparisons. The grading rule, task and pair of versions determine which instances count as regressions. Save the paired decisions when running the canary. [MUSCLE: A Model Update Strategy for Compatible LLM Evolution](https://machinelearning.apple.com/research/model-compatibility)
 
+After rollback, ask what the five lost cases have in common. If all
+five used an obsolete input field, try translating that field at the
+boundary. Replay the same cases, including those the old version got
+right. Count the cost of keeping the translation up to date. This is
+one way to test the [Capability Ratchet proposal](../appendices/G_corben_source_corpus.qmd#reading-capability_ratchet_whitepaper)
+before replacing another component.
+
 ### Candidate-specific equivalence and linked replacement
 
 Deterministic Capability Compilation treats replacement as neural translation
@@ -254,33 +289,39 @@ The transaction coordinates seven authority and evidence surfaces:
 
 Minimum fields:
 
-- `transaction_id`
-- `transaction_state`
-- `field_id`
-- `prior_implementation`
-- `candidate_implementation`
-- `identity_preservation`
-- `precheck_results`
-- `qualification_evidence`
-- `regression_results`
-- `authority_check`
-- `evaluator_independence`
-- `residual_escrow`
-- `rollback_plan`
-- `rollback_receipt`
-- `approval_record`
-- `canary_scope`
-- `monitor_window`
-- `monitor_status`
-- `decision`
-- `promotion_blockers`
-- `source_refs`
-- `support_state_effect`
-- `non_claims`
+- **Does the replacement still perform the same job?** `transaction_id`,
+  `transaction_state`,
+  `field_id`,
+  `prior_implementation`,
+  `candidate_implementation`,
+  `identity_preservation`
+- **Who checked the change, its regressions and the permission to proceed?** `precheck_results`,
+  `qualification_evidence`,
+  `regression_results`,
+  `authority_check`,
+  `evaluator_independence`
+- **Which obligations and restoration checks survive the swap?** `residual_escrow`,
+  `rollback_plan`,
+  `rollback_receipt`,
+  `approval_record`
+- **How much traffic was exposed and for how long?** `canary_scope`,
+  `monitor_window`,
+  `monitor_status`
+- **What did the reviewer decide to hold back?** `decision`,
+  `promotion_blockers`
+- **Which conclusion travels beyond this transaction?** `source_refs`,
+  `support_state_effect`,
+  `non_claims`
 
-The current public schema covers a useful subset, but the target contract also requires content-bound dependency and environment identity, change classification, prospective checkpoint authority, full state/effect inventory, outcome delay and censoring, candidate isolation, downstream closure, recovery objectives, compensation, terminal closure, and separately typed restoration outcomes. Naming these fields does not implement the subsystems that must produce them.
+Use the customer's timeline to see what still lies beyond the public schema. A production replacement would need to answer three questions.
 
-Transaction and decision states need to be explicit: proposed, precheck, shadow, canary, default-candidate, committed, rolled-back, quarantined, superseded, retired, and blocked. These states keep a candidate from becoming default simply because it survived one test. The transaction should also name canary scope, monitor status, promotion blockers, and what the candidate is not allowed to conclude from the fixture: no runtime replacement, no rollback execution, no monitor-window success, and no support-state promotion unless separate evidence exists.
+- **Before the switch**, what changed? Bind dependencies and environment to their contents. Classify the change and identify who may authorize the checkpoint in advance. Isolate the candidate.
+- **While testing**, which outcomes are still missing? Inventory state and effects. Distinguish delayed outcomes from those lost when observation ends. Include affected downstream decisions.
+- **After switching back**, what was restored? Set recovery objectives and record each restoration outcome separately. Check whether the earlier customer still needs compensation and who can confirm closure downstream and for the transaction as a whole.
+
+Read the transaction states as choices. A **proposed** change enters **precheck**. In **shadow**, inspect its predictions without serving them. In a **canary**, bound who can receive one and check the monitor. An unresolved promotion blocker can leave the change **blocked**. Even a **default-candidate** needs a decision before it is **committed**.
+
+A version may be **quarantined**, **superseded** or **retired**. A **rolled-back** switch still leaves the customer's earlier prediction on the timeline. A fixture showing these labels supplies no evidence of a runtime replacement, executed rollback, successful monitoring window or promotion of the underlying claim.
 
 ## Invariants
 
@@ -440,13 +481,13 @@ The crosswalk gives the source basis for transaction vocabulary. It does not tre
 
 ### Manifest source assignment reconciliation
 
-These rows keep Capability Replacement and Rollback's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `capability_ratchet_whitepaper` | Passage-reviewed comparator: The Capability Ratchet. Full authenticated connector text section-audited. Synthesizes benchmark, procedural, and structural ratchets; benchmark and tool lifecycles; an intervention ladder; interpreter/compiled/reflex runtime modes; total-cost tool compilation; and anti-Goodhart controls. Same-author synthesis, not independent evidence for Benchmaxxing, Cognitive Loop Closure, RGS, or RMI. | No independent benchmark campaign, tool compiler, architecture-selection study, or measured capability improvement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_muscle_2024` | Passage-reviewed comparator: MUSCLE: A Model Update Strategy for Compatible LLM Evolution. Compare both versions on identical adjudicated cases and count previously correct cases that regress. | Instance regressions depend on the grading criterion, versions and task. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Treats a translation as a candidate-specific decision and distinguishes restoring state from accounting for effects. | Passing a sample leaves equivalence on unseen inputs open. |
+| `capability_ratchet_whitepaper` | **Project note only** · The Capability Ratchet. A failed replacement can justify a narrower repair. | This is a synthesis of the author’s work. The note supplies no measured comparison of interventions. |
+| `ext_muscle_2024` | **External comparator** · MUSCLE: A Model Update Strategy for Compatible LLM Evolution. Compare both versions on identical adjudicated cases and count previously correct cases that regress. | Instance regressions depend on the grading criterion, versions and task. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2.1 full-state rollback result
@@ -488,15 +529,21 @@ semantic recovery claims.
 
 ## Summary
 
-Capability Replacement and Rollback turns a candidate update into a prospective state-and-effect transaction. It freezes identities, rules, checkpoint authority, inventory, evidence, exposure, monitors, authority, recovery objectives, compensation, residuals, and terminal receipts before narrating the result.
+The candidate passes 87 cases and the old version passes 80.
+These are the same 100 cases.
+Compare each case in the [paired table](#which-five-cases-did-the-upgrade-break).
+Twelve cases improve and five regress.
+Suppose one loss is a required refusal.
+Hold the update.
+Even seven extra passes leave that requirement unmet.
 
-The governing discipline is scoped floor and recovery honesty. A stronger frontier score cannot erase old obligations, and a restored artifact cannot stand in for unmeasured state, behavior, privacy, rights, descendants, or external effects.
-
-The security kernel keeps replacement from becoming a secret, permission, or context leak. Rollback is not meaningful if the candidate can carry privileged material across a boundary that the prior capability was never allowed to cross. Replacement must preserve not only behavior, but also the permission shape around that behavior.
-
-A replacement should be easier to reject than to overclaim. If the transaction cannot prospectively identify its prior state, full declared inventory, checkpoint authority, monitor, trigger, recovery objective, irreversible effects, and owners, the candidate is not ready for default use.
-
-The current evidence already teaches the right lesson: exact rollback is possible inside a carefully declared local inventory, yet useful improvement can still fail and a different rollback cohort can miss its gate. Reversible progress remains the research target, not the reported outcome.
+The table is illustrative.
+In the separate [simulated rollback](#worked-rollback-a-passed-precheck-does-not-survive-the-canary), the regression check fails even though latency stays within its limit.
+Restore the previous route and check where the next request goes.
+Then account for the predictions already logged.
+Sending future requests to the old version leaves earlier records in place.
+A successful local rollback of a listed set of items leaves the value of the upgrade undecided.
+A claim of recovery needs to name what was restored, what persists and who will deal with it.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -533,4 +580,7 @@ Across 59 atoms, the terminal ledger records 57 `blocked_after_full_attempt`; 2 
 
 ## Handoff
 
-Replacement becomes dangerous when it moves secrets, permissions, or privileged context across a boundary that the old capability was not allowed to cross. Security Kernel and Digital SCIFs follows because rollback and qualification are not enough if authority-bearing material can leak through logs, prompts, summaries, memory, or tool adapters. Protected power must become handle-bound, auditable, and absent by default.
+A week later, an operator opens a report created during the trial.
+The trial has ended, but the report is still there.
+What should the replacement be allowed to read?
+In [Security Kernel and Digital SCIFs](security-kernel-and-digital-scifs.qmd), trace the permission for the current task separately from the existence of the saved report.

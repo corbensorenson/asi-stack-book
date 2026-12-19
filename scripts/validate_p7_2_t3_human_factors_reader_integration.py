@@ -4,10 +4,10 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
+
+from validation_runtime import replay_validator
 
 from visual_chapter_source import canonical_chapter_sha256
 
@@ -154,18 +154,18 @@ def main() -> None:
         ("reopen status", lambda value: value["status"]["execution_readiness"].__setitem__("immediate_book_packet", "P7.2-T3-human-factors-and-meaningful-control-in-oversight")),
         ("remove terminal chapter", lambda value: value["status"]["quality_uplift_program"]["structural_completeness_tranche"]["first_tranche"]["terminal_reader_chapter_ids"].remove(CHAPTER_ID)),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
-    contract = subprocess.run(
-        [sys.executable, "scripts/validate_human_oversight_control_contract.py"],
-        cwd=ROOT, text=True, capture_output=True,
+    contract = replay_validator(
+        ROOT, "python3 scripts/validate_human_oversight_control_contract.py",
+        timeout=510, record_rejection=True,
     )
     if contract.returncode:
         failures.append((contract.stdout + contract.stderr).strip())
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P7.2-T3 reader integration failed:\n - " + "\n - ".join(failures))
     print(

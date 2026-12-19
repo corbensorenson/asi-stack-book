@@ -75,3 +75,7 @@ mitigation evaluation.
 - How does persuasion change under personalization, repetition, relationship,
   emotional dependence, channel amplification, and agentic goal pursuit?
 - What capability threshold should trigger communication restrictions or review?
+
+## December 12, 2026 passage review
+
+The [provider’s account](https://www.anthropic.com/news/measuring-model-persuasiveness) describes change in rated support after a single argument. The human writers were not a panel of expert persuaders. Retain exposure length and comparison group alongside the measure. Accuracy, later action and error correction would each need their own observations.

@@ -4,7 +4,7 @@ chapter_id: "asi-is-a-stack-not-a-model"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-11-27"
+last_updated: "2026-12-12"
 primary_sources:
   - "viea"
   - "beastbrain"
@@ -67,14 +67,27 @@ change the question. [See the competing queues and their measured limits](verifi
 
 The unit of analysis is the governed stack. This is an architecture argument, not a claim that any one implementation already achieves ASI, safety, or empirical efficiency. Source notes shape the vocabulary; Appendix C still controls support-state movement.
 
-The opening sequence of Part I is ordered deliberately. This opening names the system as a stack, the efficiency layer explains why that stack can be efficient, the authority layer prevents efficiency from becoming permission leakage, the failure layer names what breaks without those boundaries, and the evidence layer governs how any of those claims may later move.
+Try the repair with one person and one process. Pricing the change,
+granting permission, checking the result and judging what it shows
+are different responsibilities even when they share a desk. This is
+the sense of **layer** in the opening chapters. Splitting a program
+into services changes its deployment. It can leave the same person
+judging the same evidence with the same blind spots.
 
 ::: {.asi-human-only}
 ## Human Reading Path
 
-Follow the inventory case to see what scoped Git had to preserve in the
-repair: who could write, what actually changed, and who could recover.
+**Concrete lens.** Suppose the repair passes its tests, but the next
+maintainer cannot say whose change a revert would undo.
+
+Ask the maintainer to identify the original change and the last good
+version using only the shared branch history. If that works after the
+handoff, keep the simpler workflow. If two people touched the same
+line, check whether a separate record actually resolves the ambiguity
+before paying to maintain it.
 A powerful part must remain inspectable from outside itself.
+The inventory example takes this one
+step further by asking who had permission to change anything at all.
 :::
 
 ## Problem
@@ -156,7 +169,7 @@ those relations; the proposed decomposition must earn its additional cost.
 
 ### Claim-source mapping status
 
-Appendix C now records exact source-note mappings for this core claim across all assigned sources. Five mappings also carry reviewed local raw-cache passage references in the manifest. The complete authenticated `moecot` connector text has been passage-reviewed, but its private text is not published and its runtime artifacts are not imported. The mappings support the architectural frame, not an implementation result.
+If three sources draw the same boxes, what has been checked? [Appendix C](../appendices/C_claim_evidence_matrix.qmd) maps all eight sources to the argument. Five mappings point to passages in local copies. The complete authenticated `moecot` connector text was reviewed separately and remains private. Its runtime artifacts were never imported here. Together these readings explain why a planner and a verifier might need different responsibilities. To find out whether they can catch each other's errors, follow one mistake through both.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -295,7 +308,7 @@ mechanism evidence, not a proven optimal decomposition.
 ## Draft Key Figure: ASI Stack Control Plane
 
 ::: {.asi-key-figure}
-![Draft ASI Stack control plane.](../assets/diagrams/asi-stack-control-plane.svg){#fig-asi-stack-control-plane fig-alt="Draft ASI Stack control plane figure showing inputs, governed stack layers, an authority rail, an evidence rail, and an improvement loop. The figure frames the architecture as accountable handoffs among intent, planning, memory, claims, execution, routing, evidence, release records, residuals, and rollback paths."}
+![Proposed responsibilities. Follow the work down the center. An expired grant stops a request even if the tests pass.](../assets/diagrams/asi-stack-control-plane.svg){#fig-asi-stack-control-plane fig-alt="How the stack separates work, authority and evidence"}
 :::
 
 **How to read the ASI stack control-plane figure:** Treat the figure as the book's thesis in one systems view. Its boxes are logical responsibility boundaries, not a requirement for one model or process per box. Human intent, policy constraints, sources, and compute enter only through the stack contract. The middle layers transform work, context, claims, jobs, routes, and evidence, while the side rails keep authority ceilings, support states, residual ownership, and rollback visible. The figure is a draft reader aid, not proof that the architecture is implemented, benchmarked, externally reviewed, or release-approved.
@@ -303,7 +316,10 @@ mechanism evidence, not a proven optimal decomposition.
 ## Stack Map
 
 ```{mermaid}
+%%| fig-cap: "Proposed division of work. Follow the two paths from planning to evidence. A test result can change the next review without granting permission to act."
 flowchart TB
+  accTitle: How a proposed change returns to governance
+  accDescr: An intent starts planning. One branch selects a route and accounts for compression losses. The other sends a proposed action for an authority check. A denial returns to governance. Only an authorized action reaches execution. The evidence from these paths can inform another review.
   Constitution["Alignment + constitution"] --> Governance["Governance + authority"]
   Governance --> Intent["Intent + contracts"]
 
@@ -312,20 +328,20 @@ flowchart TB
     Intent --> Planning["Planning + semantic IR"]
     Planning --> Memory["Source-bound memory"]
     Memory --> Reasoning["Claims + verification"]
-    Reasoning --> Execution["Tools + execution"]
+    Reasoning --> Check{"Current authority for this action?"}
+    Check -- "yes" --> Execution["Tools + execution"]
   end
-
   subgraph Adaptation["Replaceable capability path"]
     direction LR
     Routing["Routing + capability fields"] --> Compression["Compression + residuals"]
     Compression --> Evidence["Evidence + tests + proofs"]
   end
-
+  Check -- "no" --> Hold["Withhold action for governance review"] --> Governance
   Planning --> Routing
   Execution --> Evidence
   Evidence -- "qualification receipt" --> Improvement["Governed improvement"]
   Improvement --> Governance
-  Governance -. "authority ceiling" .-> Execution
+  Governance -. "authority ceiling" .-> Check
 ```
 
 **How to read the stack map:** The figure assigns logical responsibilities;
@@ -346,12 +362,15 @@ Those questions are the book's defense against anthology drift. Each paper can i
 
 The raw LLM sits inside that contract as a powerful semantic machine. It can compress, expand, draft, classify, translate, route, critique, and propose repairs. The stack around it decides when those operations count as evidence, when they require verification, when they are only suggestions, and when they may trigger external action. In other words, the model can move meaning; the stack decides when that movement becomes a claim, job, permission, artifact, or release.
 
-The living-book workflow mirrors the architecture. Source queues prevent context drift. Claim states prevent evidence inflation. Proof targets prevent vague formalism. Render and validation gates prevent the public book from drifting away from the repository that defines it.
+Take this book. A source queue tells an editor what to read next. The claim record tells a reader how much weight to give the result. A proof states the assumptions behind one conclusion. A successful build establishes only what its checks covered. To find out whether the public page matches the tested copy, compare the two versions.
 
 The layer contract has a lifecycle:
 
 ```{mermaid}
+%%| fig-cap: "Proposed review loop. The return arrow carries unfinished work back to the evidence check. Repeating the check earns no credit on its own."
 flowchart TB
+  accTitle: What happens to a layer proposal that fails review
+  accDescr: A new idea needs an owner, an interface and an account of its limits and failure modes. Review can return a candidate with a regression record. A proposal that falls short stays with its owner for another review or remains a design rationale.
   A["Source idea or implementation pressure"] --> B["Owner + interface artifact"]
   B --> C["Authority ceiling + invariant + failure mode"]
   C --> D["Evidence gate"]
@@ -369,33 +388,33 @@ Layer boundaries become usable through the Layer Boundary Record.
 
 Minimum fields:
 
-- `layer_id`
-- `lifecycle_state`
-- `owner`
-- `responsibility`
-- `chapter_refs`
-- `traceability_state`
-- `input_artifacts`
-- `output_artifacts`
-- `authority_ceiling`
-- `handoff_protocol`
-- `contract_refs`
-- `change_policy`
-- `integration_decision`
-- `owned_invariants`
-- `failure_modes`
-- `evidence_gates`
-- `downstream_interfaces`
-- `promotion_blockers`
-- `source_refs`
-- `support_state_effect`
-- `non_claims`
+- **Who owns this responsibility today?** `layer_id`,
+  `lifecycle_state`,
+  `owner`,
+  `responsibility`
+- **Where can you check that assignment?** `chapter_refs`,
+  `traceability_state`
+- **What crosses the boundary, and who may pass it on?** `input_artifacts`,
+  `output_artifacts`,
+  `authority_ceiling`,
+  `handoff_protocol`,
+  `contract_refs`
+- **Which failures would change the integration decision?** `change_policy`,
+  `integration_decision`,
+  `owned_invariants`,
+  `failure_modes`
+- **What still prevents downstream use?** `evidence_gates`,
+  `downstream_interfaces`,
+  `promotion_blockers`
+- **How far does the cited evidence reach?** `source_refs`,
+  `support_state_effect`,
+  `non_claims`
 
 The upstream interface accepts human purposes, institutional constraints, safety requirements, and explicit authority grants. The downstream interface emits stable obligations, boundaries, evidence labels, and governance constraints. If an adjacent layer cannot identify its input artifact or authority ceiling, the right behavior is not improvisation. It is a missing-contract record.
 
 This interface also makes chapter insertion and reordering safer. A new chapter can be added when it introduces a genuinely new contract, invariant, or artifact type; otherwise it should merge into the layer that already owns the boundary. `chapter_refs`, `traceability_state`, `integration_decision`, and `promotion_blockers` make that decision explicit enough for a future writing run to update the outline without hand-renumbering the book or creating anthology drift.
 
-The book should therefore be edited like a stack, not like a table of contents. When a future paper arrives, the first question is not "does this deserve a chapter?" The first question is "which contract does this change?" If it changes no contract, it may become a source note, example, caveat, or appendix entry. If it changes a contract, the outline, chapter, schema, proof target, and crosswalk should move together.
+When a paper arrives, ask whether its findings should change a decision. A useful example or caveat may belong in a source note. If the paper changes a contract, check the affected outline, chapter, schema, proof target and crosswalk. The generated records must agree with the revised sources, or the mismatch must be visible before publication.
 
 ### Reachable authority-to-effect boundary
 
@@ -505,11 +524,11 @@ The crosswalk is a loading map for future drafting. It does not promote the chap
 
 ### Manifest source assignment reconciliation
 
-These rows keep ASI Is a Stack, Not a Model's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_embedded_agency_2019` | Passage-reviewed comparator: Embedded Agency. Provides a foundations-level objection to a clean agent/environment boundary and motivates explicit ownership of internal models, subcomponents, and self-reference limits. | The paper is an informal obstacle survey, not a solved theory; the ASI Stack's finite records and proofs do not solve logical uncertainty, self-reference, robust delegation, subsystem alignment, or open-world embedded agency. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_embedded_agency_2019` | **External comparator** · Embedded Agency. Provides a foundations-level objection to a clean agent/environment boundary and motivates explicit ownership of internal models, subcomponents, and self-reference limits. | The paper is an informal obstacle survey, not a solved theory; the ASI Stack's finite records and proofs do not solve logical uncertainty, self-reference, robust delegation, subsystem alignment, or open-world embedded agency. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
@@ -522,6 +541,13 @@ outcome and recoverable history for the tested repair. A separate observation
 or qualification has to improve a relevant decision or reduce total work
 under matched conditions. Preserve the simpler implementation where the
 observed outcomes and costs give no reason to split it.
+
+Now hand the repair to a maintainer who has never seen the fault.
+Give each workflow the same broken link, access and time limit. Ask
+the maintainer to identify the affected revision, restore the page
+and demonstrate the fix on the failed request. If both routes recover
+equally well, count the time spent producing and reading the extra
+receipts before choosing one.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -558,26 +584,15 @@ Across 24 atoms, the terminal ledger records 16 `blocked_after_full_attempt`; 8 
 
 ## Handoff
 
-The thesis now hands a falsifiable allocation question to The Efficient ASI Hypothesis.
-If explicit boundaries cannot route and reuse cognition more
-effectively than strong monolithic or lightweight-wrapper baselines after full
-verification, repair, and governance cost, the stack should become smaller.
-The Efficient ASI Hypothesis defines that comparison rather than assuming decomposition is
-efficient.
-**The stack is embedded in the world it governs.**
+The maintainer spends ten minutes checking the repair and another ten explaining it.
+A second maintainer reads that explanation instead of repeating the investigation.
+Did the extra record save time?
 
-`ext_embedded_agency_2019` removes a simplifying picture that a stack diagram
-can accidentally preserve: the governing system is not outside its environment
-with a complete model of it. Its models, ledgers, verifiers, operators,
-subsystems, and descendants are physical parts of the world, use bounded
-representations, and can change one another. The stack thesis therefore needs
-both decomposition and epistemic humility. An explicit interface can expose a
-blind spot; it cannot prove that no blind spot exists.
+Count both people’s work.
+Count any mistakes they share, too.
+If both consult the same outdated page, agreement can preserve the error.
+This is one consequence of embedded agency (`ext_embedded_agency_2019`).
+The people and programs doing the checking are part of the system they describe.
+Dividing the work among services, as in CAIS, leaves that limitation in place.
 
-This foundations boundary complements CAIS rather than duplicating it. CAIS is
-the closest service-composition prior art; embedded agency explains why neither
-service composition nor a typed control plane becomes an omniscient external
-governor. The book's narrower delta remains operational: named authority,
-artifacts, evidence transitions, rollback, residual custody, and release
-records at interfaces. None of those finite records solves logical uncertainty,
-self-reference, robust delegation, subsystem alignment, or open-world safety.
+Use [The Efficient ASI Hypothesis](the-efficient-asi-hypothesis.qmd) to decide how many successful reuses would pay for the first explanation.

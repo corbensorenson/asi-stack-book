@@ -51,3 +51,7 @@ Cooperative inverse reinforcement learning is an external comparator for formali
 - Which intent-contract states should represent uncertainty about the human's true objective?
 - How should an intent contract record the difference between inferred preference and explicit authorization?
 - What negative-control scenario should block a reward-inference route from becoming execution authority?
+
+## December 12, 2026 passage review
+
+Use [v4, office supplies](https://arxiv.org/pdf/1606.03137v4#page=10) for the game and [the example with weight 0.49](https://arxiv.org/pdf/1606.03137v4#page=11) for the machine’s response. Hold that rule fixed when comparing demonstrations. The probability of missing a signal in the objective chapter is a teaching extension. The game does not determine who may authorize the next action.

@@ -59,3 +59,7 @@ performance evidence for general-purpose biocomputing.
 - Which observable conditions should trigger precautionary welfare controls?
 - How can experiments distinguish adaptive tissue dynamics from useful,
   reproducible computation?
+
+## December 12, 2026 passage review
+
+[Box 1](https://www.frontiersin.org/journals/science/articles/10.3389/fsci.2023.1017235/pdf#page=16) calls for consultation throughout the inquiry. It supplies a question about participation and consent. No computational advantage, approval or view attributed to affected groups follows from the proposal.

@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 from copy import deepcopy
+from itertools import permutations
 from pathlib import Path
 from typing import Any, Callable
 
@@ -96,6 +97,118 @@ def repair(dossier: dict[str, Any]) -> str:
     return next((route for _, predicate, route, _ in AXES if not predicate(dossier)), "eligibleForTheseusRelationalCompilerStudy")
 
 
+def attempted_and_retained(outcomes: list[dict]) -> set[int]:
+    """Mirror CompleteProposalDenominator. It does not consult qualification."""
+    return {row["candidateId"] for row in outcomes
+            if row["attempted"] is True and row["retainedInDenominator"] is True}
+
+
+def recipient_scores(roles: list[dict], expected: int) -> tuple[int, int, int]:
+    """Toy record lookup. The schema supplies role 2 and the caller supplies the answer."""
+    by_id = by_position = total = 0
+    if len(roles) != 3 or {r["roleId"] for r in roles} != {1, 2, 3}:
+        raise ValueError("need exactly three distinct roles")
+    for order in permutations(roles):
+        by_id += next(r["entityId"] for r in order if r["roleId"] == 2) == expected
+        by_position += order[1]["entityId"] == expected
+        total += 1
+    return by_id, by_position, total
+
+
+def hides_difference(left: dict, right: dict, hidden: str) -> bool:
+    """A collision requires equal reported fields and different underlying answers."""
+    return (left[hidden] != right[hidden]
+            and {k: v for k, v in left.items() if k != hidden}
+            == {k: v for k, v in right.items() if k != hidden})
+
+
+def closed(relation: int, descendants: list[dict]) -> bool:
+    return all(row["invalidated"] is True or row["recompiled"] is True
+               for row in descendants if row["parentRelationId"] == relation)
+
+
+def worked_example_errors(dossier: dict) -> list[str]:
+    """Check the specific authored example separately from the general predicates."""
+    errors = []
+    roles = dossier["roleBindings"]
+    expected = {1: (101, 11), 2: (102, 12), 3: (103, 13)}
+    bindings = {r["roleId"]: (r["entityId"], r["typeId"]) for r in roles if r["typed"] is True}
+    if (sorted(dossier["requiredRoleIds"]) != sorted(expected)
+            or len(roles) != len(expected) or bindings != expected):
+        errors.append("worked example needs the three original typed bindings")
+    else:
+        # The same role IDs can refer to different people. Names in the story
+        # are a reading aid, never an input to the numeric fixture.
+        swap = {101: 102, 102: 101}
+        remapped = [dict(r, entityId=swap.get(r["entityId"], r["entityId"])) for r in roles]
+        if [r["roleId"] for r in remapped] != [r["roleId"] for r in roles]:
+            errors.append("entity remapping lost role identity")
+        if {r["roleId"]: r["entityId"] for r in remapped} != {1: 102, 2: 101, 3: 103}:
+            errors.append("the recipient must change in the role-swap example")
+
+        if recipient_scores(roles, 102) != (6, 2, 6) or recipient_scores(remapped, 101) != (6, 2, 6):
+            errors.append("recipient lookup changed under row permutation or entity remapping")
+
+    candidates = dossier["candidateOutcomes"]
+    ids = {201, 202, 203}
+    if (sorted(dossier["expectedCandidateIds"]) != sorted(ids)
+            or len(candidates) != len(ids) or attempted_and_retained(candidates) != ids):
+        errors.append("worked example needs each of the three candidate records exactly once")
+    else:
+        if (dossier["relationId"] != 202 or
+                any(row["qualified"] is not (row["candidateId"] == 202) for row in candidates)):
+            errors.append("the fixture supplies candidate 202 as its sole qualified label")
+        changed = [dict(row, qualified=False) for row in candidates]
+        if attempted_and_retained(changed) != ids:
+            errors.append("qualification labels must not change the recorded denominator")
+        for row in candidates:
+            hidden = [dict(r, retainedInDenominator=False) if r is row else r for r in candidates]
+            if attempted_and_retained(hidden) != ids - {row["candidateId"]}:
+                errors.append("hidden-candidate rejection control drifted")
+
+    relation = dossier["relationId"]
+    dependents = dossier["dependentArtifacts"]
+    decisions = {r["artifactId"]: (r["parentRelationId"], r["invalidated"], r["recompiled"])
+                 for r in dependents}
+    if (len(dependents) != 2 or decisions != {301: (202, True, False), 302: (202, False, True)}
+            or not closed(relation, dependents)):
+        errors.append("worked example needs both original descendants and their dispositions")
+    else:
+        for row in dependents:
+            active = [dict(r, invalidated=False, recompiled=False) if r is row else r for r in dependents]
+            if closed(relation, active):
+                errors.append("active-descendant rejection control drifted")
+
+    # The Lean examples stipulate opposite hidden answers. Here a pair of
+    # lookup rules supply a concrete disagreement under the same summary.
+    rescue_count = sum(dossier[name] is True for name, *_ in AXES if name.endswith("RescuePresent"))
+    if rescue_count != 7 or not dossier["rescueBudgetsMatched"]:
+        errors.append("rescue summary differs from the seven-name example")
+    if not errors:
+        # Stipulate the three reported bands just as in RoleFidelityCase.
+        # Derive the missing bit from recovering both recipient bindings.
+        bands = {"score": 8, "latency": 3, "memory": 4}
+        original = {r["roleId"]: r["entityId"] for r in roles}
+        changed = {r["roleId"]: r["entityId"] for r in remapped}
+        by_binding = dict(bands, faithful=(original[2], changed[2]) == (102, 101))
+        by_cache = dict(bands, faithful=(original[2], original[2]) == (102, 101))
+        if not hides_difference(by_binding, by_cache, "faithful"):
+            errors.append("the same metric bands should allow different role bindings")
+
+        labels = {"named": rescue_count, "matched": dossier["rescueBudgetsMatched"]}
+        correct, positional, total = recipient_scores(roles, 102)
+        by_role = dict(labels, competent=correct == total)
+        by_row = dict(labels, competent=positional == total)
+        if not hides_difference(by_role, by_row, "competent"):
+            errors.append("the same list of claimed rescues should allow different lookup results")
+
+    scope = dossier["receiptScope"]
+    expected_scope = {"proposalId", "compilerVersion", "roleSchemaId", "rescueSuiteId", "qualificationSuiteId", "fallbackId", "authorityId"}
+    if set(scope) != expected_scope or any((scope | {field: scope[field] + 1}) == scope for field in expected_scope):
+        errors.append("seven-axis receipt invalidation control drifted")
+    return errors
+
+
 def main() -> None:
     errors: list[str] = []
     for path in (LEAN, FIXTURE, CHAPTER, MANIFEST, TRIAGE, OUTLINE, DOSSIER):
@@ -115,41 +228,7 @@ def main() -> None:
         if ready(candidate) or repair(candidate) != route:
             errors.append(f"{name} mutation/repair drifted")
 
-    roles = dossier["roleBindings"]
-    required_roles = set(dossier["requiredRoleIds"])
-    complete_roles = {row["roleId"] for row in roles if row["typed"]}
-    if required_roles != {1, 2, 3} or not required_roles.issubset(complete_roles):
-        errors.append("typed-role positive control drifted")
-    remapped = [{**row, "entityId": row["entityId"] + 1000} for row in roles]
-    if [row["roleId"] for row in remapped] != [row["roleId"] for row in roles]:
-        errors.append("entity-remapping role-identity control drifted")
-
-    candidates = dossier["candidateOutcomes"]
-    expected_candidates = set(dossier["expectedCandidateIds"])
-    retained = {row["candidateId"] for row in candidates if row["attempted"] and row["retainedInDenominator"]}
-    if expected_candidates != {201, 202, 203} or not expected_candidates.issubset(retained):
-        errors.append("proposal-denominator positive control drifted")
-    hidden = deepcopy(candidates)
-    hidden[2]["retainedInDenominator"] = False
-    hidden_retained = {row["candidateId"] for row in hidden if row["attempted"] and row["retainedInDenominator"]}
-    if expected_candidates.issubset(hidden_retained):
-        errors.append("hidden-candidate rejection control drifted")
-
-    relation_id = dossier["relationId"]
-    dependents = dossier["dependentArtifacts"]
-    if not all(row["invalidated"] or row["recompiled"] for row in dependents if row["parentRelationId"] == relation_id):
-        errors.append("descendant-closure positive control drifted")
-    active = deepcopy(dependents)
-    active[0].update(invalidated=False, recompiled=False)
-    if all(row["invalidated"] or row["recompiled"] for row in active if row["parentRelationId"] == relation_id):
-        errors.append("active-descendant rejection control drifted")
-
-    scope = dossier["receiptScope"]
-    expected_scope = {"proposalId", "compilerVersion", "roleSchemaId", "rescueSuiteId", "qualificationSuiteId", "fallbackId", "authorityId"}
-    if set(scope) != expected_scope or any((scope | {field: scope[field] + 1}) == scope for field in expected_scope):
-        errors.append("seven-axis receipt invalidation control drifted")
-    if (8, 3, 4, True) == (8, 3, 4, False) or (7, True, True) == (7, True, False):
-        errors.append("information-loss collision controls failed")
+    errors.extend(worked_example_errors(dossier))
 
     lean_text = LEAN.read_text(encoding="utf-8")
     names = set(re.findall(r"(?m)^theorem\s+([A-Za-z0-9_']+)", lean_text))
@@ -179,6 +258,10 @@ def main() -> None:
         errors.append("outline target drifted")
     if errors:
         raise SystemExit("Relational-dimension compiler failed:\n - " + "\n - ".join(errors))
+    correct, positional, total = recipient_scores(dossier["roleBindings"], 102)
+    print(f"Recipient lookup by role: {correct}/{total}. By second row: {positional}/{total}.")
+    print("Authored labels: 202 qualified. Clearing all labels retains 3/3 attempts. "
+          "Swapping entities 101 and 102 preserves the role IDs and changes the recipient.")
     print(
         "Relational-dimension compiler passed: eight-transition lifecycle, 54/54 exact repairs, "
         "typed-role and proposal-denominator custody, entity-remapping role invariance, descendant "

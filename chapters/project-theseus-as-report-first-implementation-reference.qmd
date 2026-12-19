@@ -4,7 +4,7 @@ chapter_id: "project-theseus-as-report-first-implementation-reference"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 semantically audited manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "project_theseus_whitepaper"
   - "theseus_plan_compiler"
@@ -20,12 +20,22 @@ evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
   - "The 2026-07-29 T0A-to-T1 currentness import records clean published Theseus `main` at `264a31ee`: the 143-artifact T0A freeze is historically GREEN, while T1 is active at shared-trunk step 9,048 and 69,310,840 of 1,096,734,920 frozen pretraining positions. Exact model, optimizer, RNG, receipt, stage, and migrated-plan identities are prospectively anchored. The exact step-3,480 payload and complete step-3,480-to-9,048 predecessor chain are unavailable, so a present-tense full-chain replay claim is forbidden. Capability remains `NOT_EVALUATED`, T2 remains blocked, and no support or release state moves."
-  - "Appendix C records passage-reviewed mappings for all ten assigned sources: six pinned Project Theseus sources and four external reporting or reproducibility comparators. The chapter core remains argument because documentation lineage and bounded imports do not establish current runtime, capability, safety, deployment, reproduction, or transfer."
+  - "Six pinned Project Theseus sources and four external comparisons have passage reviews. The compilation paper adds a proposed experiment. The project records leave current execution, safety, deployment and transfer unestablished."
   - "The theseus_report_crosswalk_record fixture validates schema/example consistency and AsiStackProofs.TheseusReference implements finite record predicates plus bounded negative cases for dashboard-only claims, missing/failing gate promotion, incomplete report bundles, replay-readiness gaps, and public-artifact support overclaim; the separate Project Theseus static architecture-gate and generation-mode imports validate public-safe digest-verified report fixtures, the Theseus support replay probe reruns those ASI-side validators with command-output and artifact digests, `scripts/validate_theseus_report_bundle_audit.py` validates a public-safe report-bundle audit fixture with replay-readiness, crosswalk, gate-mapping, work-board, artifact-gap, and intervention-ladder controls, `scripts/validate_theseus_artifact_retention_replay_import.py` validates one sanitized artifact-retention replay import as a bounded non-core `prototype-backed` transition, `scripts/validate_theseus_module_definition_of_done_import.py` validates a sanitized Theseus module definition-of-done gate import with 22 of 22 major module records ready, `scripts/validate_theseus_project_registry_import.py` validates a sanitized Theseus project-registry import with 5,662 registered paths, `scripts/validate_theseus_accelerator_parity_manifest_import.py` validates a sanitized accelerator parity manifest import with 7 of 7 surfaces, 7 MLX report summaries, 4 Metal report summaries, and no full parity, production-routing, model-promotion, or chapter-core claim, `scripts/validate_theseus_book_crosswalk_import.py` validates a sanitized book-to-Theseus crosswalk import with 53 public-safe pointer rows and no support-state promotion, and `scripts/validate_theseus_concrete_evidence_surface.py` keeps those concrete facts visible in public surfaces and the outline. No clean live Theseus report bundle, benchmark environment, current work-board state, transfer-lane consumer, deployed residual-ledger storage, deployed artifact-graph behavior, full CUDA, MLX, or Metal parity, production scheduler routing, model-quality result, module-capability result, deployment result, self-evolution safety result, or external review has been rerun or proven."
   - "Source-noted external reporting and reproducibility comparators now position the report-first boundary against model cards, dataset datasheets, AI service FactSheets, and ML reproducibility programs; none of those external sources has been implemented or reproduced for Theseus in this repository."
   - "Theseus implementation references are report-first context only; source-reported snapshots, dashboards, compiler status, gate state, self-evolution machinery, board state, and transfer-lane reports are not promoted without current artifacts."
   - "No support-state promotion, benchmark result, model-quality result, deployment readiness, public-compute readiness, autonomous-improvement success, or raw source publication is implied."
 ---
+
+**Can we still read the original artifact?** The public record for Project
+Theseus says an earlier replay succeeded. The record passes its own checks
+today. A colleague takes that as evidence that the original bytes still
+decode correctly.
+
+The [report check](#worked-implementation-reference-trace-one-retained-artifact-under-pressure) can answer what the source recorded. To settle
+the colleague's question, someone needs the retained artifact and an
+independent comparison with the expected bytes. Leave current agreement
+open if the artifact is unavailable.
 
 ## Chapter status
 
@@ -54,15 +64,18 @@ The Project Theseus reference also closes a loop opened in Part I. Human intent 
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler dashboard-only baseline sees GREEN and answers the broad question. The accepted route instead follows the digest-bound import, rejects private copying and promotion, and returns one narrow conclusion.
+**Concrete lens.** Imagine that the report survives and the archive
+disappears. Which sentence of your conclusion would you have to withdraw?
 
-Integrated architecture remains a design target until Project Theseus can serve as a report-first implementation reference: a way to think about what dashboards, ledgers, configs, gates, and work-board records should look like when a system tries to make itself inspectable.
+Start by writing two dated entries for the same version of the artifact.
+In the first, identify the reported replay and the document that describes
+it. In the second, identify who inspected the retained artifact, which
+version they used and what they compared. Leave that entry unfilled if the
+only new observation was a check on the document.
 
-The boundary matters. Theseus can guide the prototype path without becoming public empirical proof. A report-first implementation earns evidence status when relevant reports and artifacts are available, reviewed, and mapped to specific claims.
-
-That keeps inspiration separate from support. Theseus can pressure the architecture toward practical surfaces while the manuscript still refuses to treat private dashboards, local status notes, or unreproduced runs as public evidence. The central lesson is not that a prototype exists somewhere; it is that an implementation should explain itself through durable records before asking for trust.
-
-Implementation pressure helps most when it sharpens boundaries instead of relaxing them. A report-first prototype is useful because it makes missing evidence harder to ignore, turning every dashboard impression into a provenance record. Public records, not local momentum, decide what support can safely claim.
+Use the ordinary report validator when the historical question is all that
+matters. Ask for another replay of the specified version when a present
+decision actually depends on reading the original bytes.
 :::
 
 ## Problem
@@ -163,7 +176,7 @@ The claim remains at `argument` support. The source notes support report-first i
 
 ### Claim-source mapping status
 
-Appendix C now records ten passage-reviewed mappings for the Project Theseus core claim: six pinned local-project sources and four external reporting or reproducibility comparators. The review makes the reference traceable enough for drafting and later support review, while bounded imports add exact implementation-reference facts. No mapping or import takes the chapter core above `argument`, and none converts source-reported status, current-state notes, dashboards, documentation formats, schemas, fixtures, validator passes, or finite Lean predicates into public empirical evidence.
+The original Project Theseus review covered ten sources, including six pinned local-project sources and four external reporting or reproducibility comparators. The review makes the reference traceable enough for drafting and later support review, while bounded imports add exact implementation-reference facts. No mapping or import takes the chapter core above `argument`, and none converts source-reported status, current-state notes, dashboards, documentation formats, schemas, fixtures, validator passes, or finite Lean predicates into public empirical evidence.
 
 | Mapping group | Reviewed support | Boundary |
 |---|---|---|
@@ -176,24 +189,17 @@ Appendix C now records ten passage-reviewed mappings for the Project Theseus cor
 
 ### Phase-unlock governance inside the implementation reference
 
-[Prototype Roadmap](prototype-roadmap.qmd) remains the technical-detail owner
-for the program controller that decides whether a phase may research, demo,
-integrate, enter evidence review, promote, release, roll back, or retire. Its
-owned objects are dependency edges, phase work contracts, evaluator gates,
-phase debt, residuals, rollback paths, and terminal decisions. This chapter
-owns a different object: the evidence packet that lets a reviewer locate,
-replay, date, bound, and challenge what Project Theseus actually reports.
+Give two teams the same replayable demonstration. What can each do next?
 
-The proposed semantic merge was therefore rejected by its own losslessness
-test. The two chapters share a report-first discipline, but they do not share
-an acceptance predicate. A complete, current, replayable Theseus packet can
-still describe a phase whose prerequisites failed; a correctly formed phase
-transaction can still depend on missing, stale, private, or unreplayed
-implementation artifacts. Publication places the roadmap beneath this
-implementation reference so the reader encounters one family argument, while
-the phase controller retains its source mappings, claim atoms, 37-declaration
-Lean module, fixtures, test plan, debt and residual vocabulary, evidence
-ceiling, and stable URL.
+| What the reviewer can inspect | Decision | What remains open |
+|---|---|---|
+| A dated report without a repeatable run | Inspect the report | Reproduce the result on the stated inputs |
+| Repeatable run with an unmet dependency | Demonstrate in isolation | Keep downstream use blocked and name a retirement condition |
+| Same run plus the required dependency, independent check, passing gate and tested recovery | Integrate within that contract | Release needs a separate decision |
+
+Apply the [phase procedure](prototype-roadmap.qmd#worked-phase-gate-useful-research-is-not-an-integrated-milestone)
+to check the middle row. The last two rows are teaching alternatives.
+Neither describes a promotion of the reported implementation.
 
 Neither owner inherits the other's result. Theseus report completeness does
 not establish safe dependency order, phase acceptance, evaluator competence,
@@ -256,7 +262,10 @@ continue only as explicitly isolated research, never as evidence of whole-system
 operation.
 
 ```{mermaid}
+%%| fig-cap: "Proposed Theseus review. A successful check of an indexing rule leaves open how a complete workload performs. Keep the performance question on the evidence list."
 flowchart LR
+  accTitle: What the Theseus reports can establish
+  accDescr: Trace the task through planning, routing and work to reports and missing evidence. Incomplete review can prompt a small change and another run. A separate branch carries structural checks into design work. Its limits constrain the conclusions available to the main review.
   Goal["Goal, benchmark, or operator task"] -- "compiled request" --> Plan["Plan compiler contract and semantic IR"]
   Plan -- "route under bounds" --> Route["Octopus router and bounded arms"]
   Route -- "dispatch work" --> Work["SymLiquid, tools, Hive task kinds"]
@@ -401,7 +410,7 @@ Each failure creates a visible residual, downgrade, blocked promotion, or missin
 
 ## Minimum Viable Implementation
 
-The implemented slice contains ten exact source mappings and twelve proof targets. Fifty-four Lean declarations implement finite record implications, route reductions, fixture normalizations, and explicit overclaim controls; none is an empirical projection. The repository also contains one crosswalk schema and fixture, a static 14/14 architecture-gate import, an 18-mode and 13-comparison generation-mode import with zero promotable comparisons, and a two-command ten-artifact support replay with no transition.
+The original slice paired ten source mappings with twelve proof targets. Fifty-four Lean declarations implement finite record implications, route reductions, fixture normalizations, and explicit overclaim controls; none is an empirical projection. The repository also contains one crosswalk schema and fixture, a static 14/14 architecture-gate import, an 18-mode and 13-comparison generation-mode import with zero promotable comparisons, and a two-command ten-artifact support replay with no transition.
 
 The wider packet surface includes one valid and seven invalid report-bundle cases; a metadata-only 64-task public bundle with zero public training rows; a selected aggregate with four command replays, sixteen artifact digests, sixty-eight task records, fourteen rejected controls, and two accepted no-promotion decisions; and bounded artifact-retention, 22-module definition-of-done, 5,662-path registry, 53-pointer crosswalk, stale 130-task work-board, 19-record-type assistant trace, seven-surface accelerator parity, and clean-checkout pre-training-readiness currentness imports. Several narrow non-core imports have accepted `prototype-backed` transitions. Those transitions remain exact; the sweep does not erase them merely because the chapter core stays at `argument`.
 
@@ -485,20 +494,26 @@ The crosswalk keeps the reference public-safe. The whitepaper supplies the RMI/r
 
 ### Manifest source assignment reconciliation
 
-These rows keep Project Theseus as Report-First Implementation Reference's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Suggests a relationship to a Theseus-like system and a first experiment on a small set of capabilities. | A proposed experiment is not a report of a completed Theseus run. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Project Theseus gives the book a concrete report-first implementation reference: pressure, residuals, plan contracts, gates, ledgers, operator work boards, checkpoints, and self-evolution governance.
+The [Theseus check](#worked-implementation-reference-trace-one-retained-artifact-under-pressure) can validate a public record of an earlier replay.
+A maintainer who needs the original bytes today has a different job.
+They need access to the retained archive and the procedure that decodes it.
+A successful check of the report can coexist with an archive the maintainer cannot open.
 
-The public boundary is strict. The first static architecture-gate report import shows how one readiness report can be mirrored safely, the static generation-mode import shows how a negative promotion decision can be mirrored without copying private workloads, and the public task-bundle import shows how a richer run summary can preserve 64 public BigCodeBench metadata-only tasks, 0 public training rows, 0 task-level regressions, residuals, and artifact gaps without turning calibration into capability evidence. Until clean current reports, commands, environments, and permissioned artifacts are imported or reproduced, Theseus remains a design/reference source for the ASI Stack rather than public empirical proof of capability. That caution becomes a build order: evidence infrastructure first, capability growth second, self-improvement last.
-
-That caution is what makes the reference valuable. Theseus shows what kind of implementation evidence the stack should want, while keeping the public book honest about what it actually has. A report-first implementation can teach the architecture where pressure accumulates: incomplete gates, missing residual owners, weak replay records, unclear operator duties, and self-evolution proposals that need independent review. Those reports become design inputs, not public proof. The right next move is therefore not to boast about Theseus, but to import or reproduce only the artifacts that can be made public, mapped, validated, and bounded. That keeps the prototype roadmap disciplined.
+Separate the questions in the project notes.
+Which report did the validator inspect?
+What result did the original team record?
+Can another person recover the artifact now and compare it with the expected bytes?
+Keep the earlier result visible even if the last question has to wait.
+A project relying on that artifact for recovery needs a current observation of the recovery path before treating it as available to the next operator.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -535,4 +550,6 @@ Across 83 atoms, the terminal ledger records 83 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Theseus shows what report-first implementation evidence should look like, but a build program still needs dependency order and refusal points before autonomy grows. Prototype Roadmap turns the architecture into staged work. It starts with source inventory, claim ledgers, artifacts, schemas, validation, and release discipline, then adds contracts, context, jobs, adapters, routing, readiness, benchmarks, and self-improvement only after the earlier evidence machinery exists.
+A team has time either to add a feature or to recover the missing artifact.
+Would the feature still be useful if nobody could perform the required replay?
+In [Prototype Roadmap](prototype-roadmap.qmd), identify which next step actually depends on that replay and which research can continue independently.

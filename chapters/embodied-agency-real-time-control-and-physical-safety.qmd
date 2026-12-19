@@ -4,7 +4,7 @@ chapter_id: "embodied-agency-real-time-control-and-physical-safety"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "rmi"
   - "cognitive_loop_closure"
@@ -23,6 +23,10 @@ open_evidence_gaps:
   - "No barrier-function, Simplex, safe-RL, foundation-robotics, or hardware result has been reproduced locally."
   - "Simulation cannot close the hardware-transfer, human-proximity, or irreversible-effect gaps."
 ---
+
+**Is a reading fresh enough to use?** The reading arrived at tick 4. A controller checks it at tick 5. It can take two more ticks for a command to take effect. The reading is good for two ticks. Work out its age at both decisions.
+
+At admission the age is one. At tick 7 the age is three. The [finite example](#worked-control-period-miss-the-deadline-enter-the-safe-state) passes the first check and leaves freshness at the effect unresolved.
 
 ## Chapter status
 
@@ -48,26 +52,11 @@ human injury may be irreversible.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler controller executes the same command because the plan is unchanged. The lease path rechecks current timing and stopping margin and degrades when either fails.
+**Concrete lens.** Draw a line through tick 6 and mark the last instant covered by the reading.
 
-A plan can be valid and an API call authorized while the physical action is
-still unsafe. A robot has mass, force, timing, contact, blind spots, wear, and a
-changing environment. It can miss a deadline, saturate an actuator, lose a
-sensor, enter a state from which its backup controller cannot recover, or
-continue moving after software thinks the task has stopped.
+At admission the controller also compares the delay with the time available for the command. Both checks can pass separately even when the reading is too old by the time the result arrives.
 
-The physical layer translates a symbolic action into a time-indexed control
-lease. The lease names the plant, controller, state estimator, safe region,
-force and speed limits, deadline, interlocks, fallback controller, independent
-stop path, human-presence rules, and compensation limits. Authority shrinks as
-uncertainty or latency grows. A model may propose actions, but it does
-not become the safety controller because it is capable.
-
-Choosing an action differs from keeping a plant inside its envelope while the
-action unfolds. Each period can reveal delay, contact, or human presence.
-Enough margin must remain to filter commands, reach fallback, stop energy, and
-observe effects. Even a successful stop records what moved, what remains
-irreversible, who must inspect it, and which evidence expired.
+Try the calculation again with a delay of one tick. The predicted age now lands exactly on the limit. If the delay can still grow, use its upper bound when deciding whether to obtain another reading. A timestamp at the effect helps the reviewer see what happened after the decision.
 :::
 
 ## Problem
@@ -102,15 +91,19 @@ assumptions.
 | Governed Operations | Service incidents, recovery, and organizational command. | Immediate plant safety, controlled degradation, and physical stop/fallback. |
 
 ```{mermaid}
+%%| fig-cap: "Illustrative control decision. A greenhouse valve can close on request after too much water has already flowed. Record the amount delivered as well as the final valve position."
 flowchart LR
+  accTitle: How far permission for a physical action extends
+  accDescr: Translate the task into a time-limited instruction for a specific device. A stale observation or timing problem can require a hold. Review each proposed action and its fallback, observe what the device actually did and record effects that cannot be reversed before considering another interval.
   P["Authorized symbolic action"] --> L["Compile plant-specific control lease"]
   L --> C{"State, timing, and safety envelope valid?"}
   C -- "no" --> H["Safe hold, human intervention, or independent stop"]
   C -- "yes" --> A["Advanced controller proposes command"]
   A --> S{"Safety filter / switching monitor admits command?"}
-  S -- "no" --> B["Baseline safety controller or stop path"]
+  S -- "no" --> B{"Qualified baseline available for this period?"}
   S -- "yes" --> E["Actuate for one bounded period"]
-  B --> E
+  B -- "yes" --> E
+  B -- "no" --> H
   E --> O["Observe plant and physical effects"]
   O --> C
   O --> R["Effect receipt, irreversible residual, and incident handoff"]
@@ -285,8 +278,11 @@ recovery after partial effect. Metrics include task value, envelope violation,
 minimum margin, stop distance, isolation time, false intervention, residual
 harm, and operator burden. A scripted trajectory cannot stand in for them.
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Illustrative state transitions. Follow the arrows back to planning after recovery. A simulated return to that state cannot establish that a physical system is ready."
 stateDiagram-v2
+  accTitle: How a pause differs from returning to work
+  accDescr: The model distinguishes planning, execution and degraded operation. Loss of support can lead to a hold, while a missed deadline can lead to a stop. The diagram separates recovery from a new decision to proceed. Unverified conditions leave that decision open.
     [*] --> Deliberate
     Deliberate --> Execute: lease and fresh state
     Execute --> Degraded: lost margin or support
@@ -632,46 +628,35 @@ behavior; this Lean result does not move a support state.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Embodied Agency, Real-Time Control, and Physical Safety's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `rmi` | Passage-reviewed comparator: [Ratcheting Modular Intelligence](../papers/rmi.html). Supplies a hierarchical embodied-log design separating raw telemetry, salient events, semantic state, active skill/controller identity, and residuals so loop learning and safety review do not consume an undifferentiated sensor stream. | Conceptual architecture only; no logger, event detector, semantic encoder, raw-ring buffer, trace join, incident reconstruction, storage result, privacy result, physical controller, or hardware campaign has been implemented or measured. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `cognitive_loop_closure` | Passage-reviewed comparator: [Cognitive Loop Closure](../papers/cognitive_loop_closure.html). Supplies the detailed embodied trajectory policy: raw telemetry separated from cognitive/event/residual logs, rolling multi-resolution buffers, triggered pre/post-event retention, semantic eventization, feature compression, reflex-state custody, memory budgets, and explicit warning against loss of safety-relevant information. | Conceptual architecture only; no telemetry corpus, eventizer, feature compressor, raw-buffer policy, reflex logger, incident reconstruction, privacy evaluation, real-time controller, simulator, or hardware result has been implemented or measured. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_ai_simulation_digital_twins_2025` | Passage-reviewed comparator: AI Simulation by Digital Twins: Systematic Survey, Reference Framework, and Mapping to a Standardized Architecture. Surveys AI-enabled simulation and digital-twin patterns relevant to plant models, telemetry synchronization, scenario testing, and sim-to-real residuals. | A digital twin is a maintained model, not the physical system; fidelity, synchronization, coverage, and transfer must be measured for each use. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_trust_vla_correctability_actionability_2026` | Passage-reviewed comparator: When Reasoning Helps Action: Monitoring and Steering Chain-of-Thought in Vision-Language-Action Policies. Improving an embodied policy’s textual reasoning and improving its resulting actions are separate empirical questions. An offline-trained prefix value model monitors likely reasoning errors and steers token sampling while leaving the VLA policy frozen. Correctability and actionability are measured separately; reasoning substitution probes behavioral dependence. | These are particular VLA/simulator comparisons, not physical safety certification. Sensitivity to text does not establish intended causal correction; aggregate similarity is not proof of exact invariance or equivalence. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `rmi` | **Author manuscript** · [Ratcheting Modular Intelligence](../papers/rmi.html). Supplies a hierarchical embodied-log design separating raw telemetry, salient events, semantic state, active skill/controller identity, and residuals so loop learning and safety review do not consume an undifferentiated sensor stream. | Conceptual architecture only; no logger, event detector, semantic encoder, raw-ring buffer, trace join, incident reconstruction, storage result, privacy result, physical controller, or hardware campaign has been implemented or measured. |
+| `cognitive_loop_closure` | **Author manuscript** · [Cognitive Loop Closure](../papers/cognitive_loop_closure.html). Supplies the detailed embodied trajectory policy: raw telemetry separated from cognitive/event/residual logs, rolling multi-resolution buffers, triggered pre/post-event retention, semantic eventization, feature compression, reflex-state custody, memory budgets, and explicit warning against loss of safety-relevant information. | Conceptual architecture only; no telemetry corpus, eventizer, feature compressor, raw-buffer policy, reflex logger, incident reconstruction, privacy evaluation, real-time controller, simulator, or hardware result has been implemented or measured. |
+| `ext_ai_simulation_digital_twins_2025` | **Source note only** · AI Simulation by Digital Twins: Systematic Survey, Reference Framework, and Mapping to a Standardized Architecture. Surveys AI-enabled simulation and digital-twin patterns relevant to plant models, telemetry synchronization, scenario testing, and sim-to-real residuals. | A digital twin is a maintained model, not the physical system; fidelity, synchronization, coverage, and transfer must be measured for each use. |
+| `ext_trust_vla_correctability_actionability_2026` | **External comparator** · When Reasoning Helps Action: Monitoring and Steering Chain-of-Thought in Vision-Language-Action Policies. Improving an embodied policy’s textual reasoning and improving its resulting actions are separate empirical questions. An offline-trained prefix value model monitors likely reasoning errors and steers token sampling while leaving the VLA policy frozen. Correctability and actionability are measured separately; reasoning substitution probes behavioral dependence. | These are particular VLA/simulator comparisons, not physical safety certification. Sensitivity to text does not establish intended causal correction; aggregate similarity is not proof of exact invariance or equivalence. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Embodied agency is the governed translation from an authorized symbolic action
-to a deadline-bound physical trace. Generalist models can propose and adapt,
-but plant identity, safety envelopes, independent fallback, stop authority,
-effect observation, and irreversible residuals remain outside the model's
-self-certification path.
+A reading arrives in time for a decision.
+Will it still be current when the decision takes effect?
+In the [timing example](#worked-control-period-miss-the-deadline-enter-the-safe-state), the observation dates from tick 4.
+At tick 5 it is one tick old, within a limit of two.
+At tick 7 the same observation is three ticks old.
 
-Control authority is split across timescales: deliberation may propose, a
-real-time controller acts, and an independent safety path can filter, switch,
-hold, isolate, or stop. Each command is admitted against current plant,
-payload, estimator, dynamics, deadline, human-presence, actuator, and fallback
-state. Missing information or lost feasibility narrows authority instead of
-converting urgency into permission.
+Put the three times beside each other before accepting a report that says the check passed.
+The reviewer can agree with the calculation at tick 5 and still reject a claim about tick 7.
+A result that met the deadline for making a decision can depend on information that expired in the meantime.
 
-Simulation, isolated hardware, human-proximity, and deployed evidence remain
-different lanes. Every command, actuator response, observed motion, contact,
-interlock, compensation, and irreversible effect stays in the receipt.
-Controller replacement or adaptation expires affected evidence, and recovery
-requires a verified physical condition rather than restored software. The
-result is not universal safe embodiment; it is a plant-specific boundary that
-makes assumptions, intervention, degradation, and residual harm reviewable.
+The arithmetic assumes a shared clock and the stated delay.
+The example supplies no measurement of actual delays or evidence about how the observed state changed during the wait.
 
 ## Handoff
 
-The physical control lease and its observed-effect receipt hand off to
-**Inter-Stack Protocols, Identity, and Economic Exchange** when controllers,
-operators, facilities, or services cross trust domains. Inter-stack exchange
-must preserve the embodiment, timing, authority, safety, and irreversible-
-residual boundaries rather than reducing them to a successful remote call.
+A second team receives the report at tick 7.
+Can it tell when the observation was made, when someone checked it and how long the result applies? [Inter-Stack Protocols, Identity, and Economic Exchange](inter-stack-protocols-identity-and-economic-exchange.qmd) follows a report across that boundary and asks which parts of the original meaning survive translation.
 
 ## Sources
 

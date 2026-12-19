@@ -22,7 +22,7 @@ class LeanRuntimeTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
 
     def archive(self, names, *, linked=False):
         path = self.root / "archive.tar.gz"
@@ -97,7 +97,12 @@ class LeanRuntimeTests(unittest.TestCase):
         return inventory, binary
 
     def intercepted_execution(self, *, decline_toolchain=False, compiler_version="4.31.0"):
-        def run(command, *, cwd, log, timeout):
+        def run(command, *, source_root, cwd, log, timeout, environment):
+            self.assertEqual(self.root, source_root)
+            self.assertEqual(str((self.root / "tool-home").resolve()), environment["ELAN_HOME"])
+            self.assertNotIn("ELAN_TOOLCHAIN", environment)
+            self.assertEqual(30 if "--version" in command else 1800, timeout)
+            self.assertEqual(self.root / "lean" if "run" in command else self.root, cwd)
             log.parent.mkdir(parents=True, exist_ok=True)
             if command[-1] == "--version" and "run" not in command:
                 text = "elan-init 4.2.4 (227caca13 2026-08-25)"
@@ -114,14 +119,14 @@ class LeanRuntimeTests(unittest.TestCase):
             else:
                 text = "default toolchain set; compiler not installed by initialization"
             log.write_text(text)
-            return {"status": "passed", "exit_code": 0, "log": str(log)}
+            return {"status": "passed", "exit_code": 0, "log": str(log), "log_truncated": False}
         return run
 
     def invoke_fixture(self, inventory, binary, execute):
         output = io.StringIO()
         with patch.object(installer, "ROOT", self.root), patch.object(installer, "INVENTORY", self.root / "inventory.json"), \
              patch.object(installer, "download"), patch.object(installer, "extract_verified", return_value=binary), \
-             patch.object(installer, "execute", side_effect=execute), patch.object(installer, "require_current_review"), \
+             patch.object(installer, "execute_guarded", side_effect=execute), patch.object(installer, "require_current_review"), \
              patch.object(installer, "current_target", return_value="aarch64-unknown-linux-gnu"), \
              patch.object(sys, "argv", ["install_lean_runtime.py", "--install", "--elan-home", str(self.root / "tool-home")]), \
              contextlib.redirect_stdout(output):
@@ -131,8 +136,55 @@ class LeanRuntimeTests(unittest.TestCase):
 
     def test_default_selection_cannot_claim_ready_when_toolchain_install_declines(self):
         inventory, binary = self.runtime_fixture()
-        with self.assertRaisesRegex(ValueError, "toolchain provisioning"):
+        with self.assertRaisesRegex(ValueError, "lean-toolchain-install failed"):
             self.invoke_fixture(inventory, binary, self.intercepted_execution(decline_toolchain=True))
+
+    def test_retry_preserves_failure_and_cleans_only_success_logs(self):
+        inventory, binary = self.runtime_fixture()
+        with self.assertRaisesRegex(ValueError, "lean-toolchain-install failed"):
+            self.invoke_fixture(inventory, binary, self.intercepted_execution(decline_toolchain=True))
+        logs, = (self.root / "build").glob("lean-runtime-*")
+        before = {p: p.read_bytes() for p in logs.iterdir()}
+        with patch.dict(installer.os.environ, ELAN_TOOLCHAIN="unrelated"):
+            self.assertTrue(json.loads(self.invoke_fixture(inventory, binary, self.intercepted_execution()))["installed"])
+        self.assertEqual([logs], list((self.root / "build").glob("lean-runtime-*")))
+        self.assertEqual(before, {p: p.read_bytes() for p in logs.iterdir()})
+
+    def test_guarded_fixture_runs_in_isolated_home_without_downloading(self):
+        inventory, binary = self.runtime_fixture()
+        binary.write_text("""#!/bin/sh
+set -eu
+test "$ELAN_HOME" = "$PWD/tool-home" || test "$ELAN_HOME" = "$(dirname "$PWD")/tool-home"
+test -z "${ELAN_TOOLCHAIN+x}"
+case "$*" in
+  "--version") echo 'elan-init 4.2.4 (227caca13 2026-08-25)' ;;
+  "-y --no-modify-path --default-toolchain leanprover/lean4:v4.31.0")
+    mkdir -p "$ELAN_HOME/bin"
+    cp "$0" "$ELAN_HOME/bin/elan" ;;
+  "toolchain install leanprover/lean4:v4.31.0") touch "$ELAN_HOME/ready" ;;
+  "run leanprover/lean4:v4.31.0 lean --version")
+    test -f "$ELAN_HOME/ready"
+    echo 'Lean (version 4.31.0, fixture)' ;;
+  "run leanprover/lean4:v4.31.0 lake --version") echo 'Lake (Lean version 4.31.0)' ;;
+  *) exit 1 ;;
+esac
+""")
+        binary.chmod(0o700)
+        with patch.dict(installer.os.environ, ELAN_TOOLCHAIN="unrelated"):
+            result = self.invoke_fixture(inventory, binary, installer.execute_guarded)
+        self.assertTrue(json.loads(result)["installed"])
+        self.assertTrue((self.root / "tool-home/ready").exists())
+        self.assertEqual([], list((self.root / "build").glob("lean-runtime-*")))
+
+    def test_truncated_installer_output_refuses_to_continue(self):
+        inventory, binary = self.runtime_fixture()
+        def truncated(command, *, log, **kwargs):
+            self.assertEqual("--version", command[-1])
+            log.write_text("elan-init 4.2.4 (227caca13 2026-08-25)")
+            return {"status": "passed", "log_truncated": True}
+        with self.assertRaisesRegex(ValueError, "output truncated"):
+            self.invoke_fixture(inventory, binary, truncated)
+        self.assertEqual(1, len(list((self.root / "build").glob("lean-runtime-*/elan-version.log"))))
 
     def test_wrong_compiler_version_rejects_after_successful_toolchain_install(self):
         inventory, binary = self.runtime_fixture()

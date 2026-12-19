@@ -4,7 +4,7 @@ chapter_id: "confidential-and-verifiable-ai-computation"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_nist_privacy_enhancing_cryptography_2026"
   - "ext_zkllm_2024"
@@ -16,6 +16,10 @@ open_evidence_gaps:
   - "No side-channel, leakage, verifier-independence, or compositional security result has been reproduced."
   - "Source-reported cryptographic performance remains configuration-bound and does not move the core claim beyond argument."
 ---
+
+**Which worker produced this answer?** A service shows a favorable report on its protected computing environment. You also have a correct result from a request sent during a busy period. Can you tell where the calculation ran?
+
+In the [example](#worked-protected-computation-the-enclave-is-valid-the-fallback-leaks), another worker took the request under load. The report and the answer can both be accurate while describing different machines.
 
 ## Chapter status
 
@@ -41,32 +45,11 @@ privacy, production security, or safe deployment.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The enclave-only baseline treats valid attestation as end-to-end protection. The compositional contract includes fallback, metadata, purpose, authorization, leakage, and disclosure.
+**Concrete lens.** Follow one request identifier from the moment the service accepts the job to the response the caller receives.
 
-Use this layer to separate what protected computation establishes from
-properties that still require policy, custody, testing, and judgment.
-[Privacy, Data Rights, and Information-Flow
-Governance](privacy-data-rights-and-information-flow-governance.qmd)
-establishes permitted information use. This material asks what parties can
-learn or verify when computation crosses a distrust boundary. [Model-Weight
-Custody and Hardware Roots of
-Trust](model-weight-custody-and-hardware-roots-of-trust.qmd) owns the keys,
-artifacts, measured platforms, and recovery authority.
+Find the record connecting that identifier to the worker that returned the result. Now compare the worker with the environment named in the report. If the service records only a pool of available machines, leave the execution location unresolved. Even a mathematical check of the answer can leave the choice of worker open.
 
-Consider a transaction: a user wants prompt confidentiality, a provider
-wants weight confidentiality, and an auditor wants evidence that an approved
-artifact ran. Attestation identifies a measured environment without proving its
-policy legitimate. A zero-knowledge proof establishes an encoded relation even
-when that relation misstates intended meaning. Outputs, timing, access
-patterns, logs, caches, and fallback may still leak.
-
-Name the adversary and assets, declare permitted leakage, choose a
-construction, state exactly what its evidence proves, and preserve revocation
-and observable failure. Compare protected execution with a competent simpler
-design under equal task, quality, context, concurrency, and lifecycle
-accounting. Treat *encrypted*, *attested*, *proved*, *authorized*,
-*semantically correct*, and *private end to end* as distinct claims requiring
-distinct evidence.
+Two earlier questions still matter. [Permission to use the data](privacy-data-rights-and-information-flow-governance.qmd) determines whether this job belongs in the service at all. [Custody of the model](model-weight-custody-and-hardware-roots-of-trust.qmd) helps identify which version a worker received. Neither question by itself tells you which particular worker handled the request in front of you.
 :::
 
 ## Problem
@@ -236,6 +219,13 @@ version has changed. Lifecycle state therefore belongs inside appraisal.
 
 ## The circuit-to-semantics gap
 
+[NIST’s description of encrypted computation](https://csrc.nist.gov/Projects/pec/fhe)
+addresses computing on inputs without the secret key. A different
+question is whether a published total matches the quantity promised.
+Try a public invoice with a return and a discount. Two totals can
+differ because one calculation applies the discount before the return.
+Specify the business rule before comparing arithmetic or time.
+
 **Mechanism.** Keep Attester, Target Environment, Attesting Environment, Verifier, Relying Party, endorsements, reference values, evidence, appraisal policy, and authorization action as separate identities and receipts. **Failure mode.** Collapsing roles lets a vendor assertion become its own independent authorization. **Non-claim.** An Attestation Result is not proof of trustworthy intent, semantic correctness, or verifier independence. **Source grounding.** RFC 9334 supplies this informational architecture; it is not a deployed protocol or local root-of-trust result.
 
 zkLLM is an important proof of possibility: its authors report bounded
@@ -262,6 +252,11 @@ precise names. “Inference relation \(R\) held for commitments \(x\), \(w\), an
 \(y\)” is strong and auditable. “The AI answer was verified” is usually too
 broad to be meaningful.
 
+A reviewer cites [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334.html) as proof that a product
+is certified. Read the status of the memo. It is informational.
+Which organization actually examined the product, and what did
+it conclude?
+
 ## Cost and fallback are security properties
 
 **Mechanism.** Bind freshness through nonce, timestamp, or epoch; record reference-value and policy versions; and make revocation, rotation, reappraisal, and replay rejection explicit. **Failure mode.** Stale evidence can remain cryptographically valid after firmware, artifact, workload, verifier policy, or compromise state changes. **Non-claim.** Fresh evidence does not establish current semantic correctness or lawful use. **Source grounding.** RATS provides freshness and appraisal distinctions; this chapter has produced no attestation evidence.
@@ -281,6 +276,13 @@ reduced functionality, a different protected construction, or an explicitly
 authorized unprotected path. Users and downstream services must be able to tell
 which path produced the result.
 
+Would a fifteen-minute deadline be safe? The
+[zkLLM abstract](https://arxiv.org/abs/2404.16109v1) reports proof generation in less
+than that time for a model with thirteen billion parameters.
+A bound on one operation gives no budget for the queue,
+verification or delivery of a usable result. Request elapsed
+times for the full job before making a promise.
+
 ## Mechanism
 
 **Mechanism.** Maintain a semantic correspondence review from intended operation through preprocessing, quantization, circuit or measured environment, committed inputs and outputs, and the consumer’s interpretation. **Failure mode.** The encoded relation may be satisfied exactly while implementing the wrong preprocessing, approximation, policy, or meaning. **Non-claim.** Reviewing correspondence does not prove equivalence for all inputs. **Source grounding.** zkLLM makes the configuration-bounded circuit relation concrete; its reported result does not close the circuit-to-semantics gap.
@@ -293,7 +295,10 @@ which path produced the result.
 - Provide key rotation, algorithm agility, verifier-policy update, revocation, incident response, fallback, and artifact retirement.
 
 ```{mermaid}
+%%| fig-cap: "Proposed release rule. If a report starts including individual rows, a review of aggregate output cannot settle the new disclosure question."
 flowchart LR
+  accTitle: When a computation needs a fresh review
+  accDescr: Begin with what needs protection and what may be disclosed. Specify the guarantee and bind the computation to particular inputs, software and rules. Independent appraisal can block release. An approved output starts a monitoring loop. A changed boundary sends the decision back to the beginning.
   D["Adversary, assets, and permitted leakage"] --> G["Guarantee vector"]
   G --> P["Primitive or trusted-compute path"]
   P --> C["Artifact, input, policy, and configuration commitments"]
@@ -527,32 +532,21 @@ argument-level support ceiling remain independently reviewable.
 
 ## Summary
 
-Confidential computation, verifiable computation, remote attestation, privacy,
-and authorization overlap, but they are not interchangeable. The governing
-object is a compositional execution contract: named guarantees, adversary and
-leakage models, precise evidence statements, independent appraisal, freshness,
-matched cost, observable fallback, revocation, and explicit unsupported
-properties. This is an argument-level design. No protected-inference result has
-been reproduced here.
+A service gives the right answer.
+A reviewer also has a favorable report about the environment in which the service usually runs.
+Do those facts tell the reviewer where this particular answer came from?
+In the [worked example](#worked-protected-computation-the-enclave-is-valid-the-fallback-leaks), another worker handled the request.
+Both facts can be true while the proposed account of the computation is false.
 
-The main operational habit is to ask what exact statement a relying party may
-accept after checking a particular record. Every additional adjective needs a
-separate mechanism and residual boundary. If freshness, artifact identity,
-authorization, semantic translation, leakage accounting, or recovery is
-missing, the execution may still compute an answer, but it cannot inherit the
-stronger protected-computation claim.
-This separation makes failure diagnosable: a consumer can locate the problem
-in cryptography, platform state, artifact identity, semantic translation,
-authorization, or policy. It prevents a valid proof from laundering an invalid
-purpose and prevents a legitimate purpose from excusing unverifiable
-execution.
+Read the precise statement that the evidence supports.
+A check that relates an output to a given input can leave the place of execution open.
+Evidence about the place alone can leave open which inputs the service actually used.
+A reviewer who needs both conclusions has to connect both sets of observations to the same request.
+
+Even a complete account of that request would leave a separate question for the research team.
+Did the calculation measure what the authors said it measured?
 
 ## Handoff
 
-Execution evidence ultimately depends on keys, artifact identity, measured
-platforms, and recovery authority. Continue to
-[Model-Weight Custody and Hardware Roots of Trust](model-weight-custody-and-hardware-roots-of-trust.qmd).
-It receives exact guarantee, artifact, configuration, key, verifier, freshness,
-revocation, leakage, cost, and fallback fields. It does not inherit a claim
-that the protected computation is authorized, semantically correct, private
-end to end, or safe to release.
+Suppose two versions of a model produce the same answer to this request.
+How would the reviewer know which version the service had permission to use? [Model-Weight Custody and Hardware Roots of Trust](model-weight-custody-and-hardware-roots-of-trust.qmd) follows the specific artifact, its custodian and the terms that were current when the request arrived.

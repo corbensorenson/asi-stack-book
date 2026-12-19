@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/claim-ledgers-and-belief-revision.qmd",
     "structured_atoms_reviewed": 73,
-    "prose_candidates_adjudicated": 47,
+    "prose_candidates_adjudicated": 38,
     "unowned_material_claims": 0,
-    "review_note": "Re-reviewed the complete chapter through the 2026-08-04 Regret Engine source integration. Every scanned sentence is covered by bounded existing claim ownership or classified as source text or a non-independent line-wrap fragment. The Regret Ledger and Claim Ledger separation remains an argument-level ownership boundary. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope."
+    "review_note": "Re-reviewed the complete chapter through the 2026-08-04 Regret Engine source integration. Every scanned sentence is covered by bounded existing claim ownership or classified as source text or a non-independent line-wrap fragment. The Regret Ledger and Claim Ledger separation remains an argument-level ownership boundary. No new support atom, efficacy inference, evidence transition, release decision, or publication claim was introduced. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope. December 11, 2026. The policy 17 example preserves the old approval while checking both dependent uses. The change leaves support and evidence ownership intact. December 11, 2026. The scan and the receipt illustrate the distinction between an earlier observation and a later decision. The three dates remain explicit. The technical claim retains its previous support. December 11, 2026. The corrected appointment example separates transaction time, valid time and type of record. The earlier claim and its support remain unchanged. Reviewed the closing example and next decision on 2026-12-12. The version change calls for following the citation to specific decisions and preserving earlier history. Reviewed the comparison and evidence limits on 2026-12-13. Tracing a corrected estimate preserves the old limit on automatic identity, propagation, belief revision, usefulness and transfer."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -351,10 +351,6 @@
     }
   },
   "prose_candidate_dispositions": {
-    "claim-ledgers-and-belief-revision.prose.809c2931eb2f": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Routing integration fragment restates the ledger's non-collapse identity obligation."
-    },
     "claim-ledgers-and-belief-revision.prose.06726184ff07": {
       "state": "nonmaterial_explanation",
       "rationale": "Replay-reference continuation specializes existing provenance and lifecycle atoms."
@@ -368,11 +364,6 @@
       "state": "duplicate_of_atom",
       "rationale": "Restates the owner's inability to reinterpret upstream results.",
       "target_atom_id": "claim-ledgers-and-belief-revision.interface.001"
-    },
-    "claim-ledgers-and-belief-revision.prose.a990a8d9124d": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Reader-facing explanation of why belief history should survive prose changes.",
-      "target_atom_id": null
     },
     "claim-ledgers-and-belief-revision.prose.1d9ba534f2e5": {
       "state": "duplicate_of_atom",
@@ -388,11 +379,6 @@
       "state": "duplicate_of_atom",
       "rationale": "Opening sentence of the distinct core owner.",
       "target_atom_id": "claim-ledgers-and-belief-revision.core"
-    },
-    "claim-ledgers-and-belief-revision.prose.c9693c67a8ec": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the current natural-evidence ceiling.",
-      "target_atom_id": "claim-ledgers-and-belief-revision.minimum.001"
     },
     "claim-ledgers-and-belief-revision.prose.e3ed8abce1ad": {
       "state": "duplicate_of_atom",
@@ -484,16 +470,6 @@
       "rationale": "Restates broad independent transfer requirements.",
       "target_atom_id": "claim-ledgers-and-belief-revision.beyond_sota.001"
     },
-    "claim-ledgers-and-belief-revision.prose.b40d7930da5e": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates that the ledger cannot verify a high-value claim.",
-      "target_atom_id": "claim-ledgers-and-belief-revision.interface.003"
-    },
-    "claim-ledgers-and-belief-revision.prose.c7cc9e17a9d6": {
-      "state": "nonmaterial_explanation",
-      "rationale": "Handoff description of the next chapter's verification envelope.",
-      "target_atom_id": null
-    },
     "claim-ledgers-and-belief-revision.prose.42374c9e624a": {
       "state": "nonmaterial_explanation",
       "rationale": "Line-wrapped argument-exit requirements already governed by the chapter minimum."
@@ -507,19 +483,10 @@
       "state": "historical_or_source_report",
       "rationale": "Bounded refinement summary with explicit external-effect and semantic limits."
     },
-    "claim-ledgers-and-belief-revision.prose.b070a65a56c1": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the natural-identity limitation.",
-      "target_atom_id": "claim-ledgers-and-belief-revision.minimum.001"
-    },
     "claim-ledgers-and-belief-revision.prose.b9bf7ab1f684": {
       "state": "duplicate_of_atom",
       "rationale": "Restates the natural semantics and decision-quality limitation.",
       "target_atom_id": "claim-ledgers-and-belief-revision.minimum.001"
-    },
-    "claim-ledgers-and-belief-revision.prose.bc527fb27add": {
-      "state": "historical_or_source_report",
-      "rationale": "Reports the bounded authored lifecycle without promoting the chapter core."
     },
     "claim-ledgers-and-belief-revision.prose.ca66e229f3bc": {
       "state": "nonmaterial_explanation",
@@ -528,11 +495,6 @@
     "claim-ledgers-and-belief-revision.prose.ec07e67d36a8": {
       "state": "duplicate_of_atom",
       "rationale": "Restates the natural evaluation and transition-checker work still required.",
-      "target_atom_id": "claim-ledgers-and-belief-revision.minimum.001"
-    },
-    "claim-ledgers-and-belief-revision.prose.f38b3ad2fce1": {
-      "state": "duplicate_of_atom",
-      "rationale": "Completes the natural-identity and decision-quality limitation.",
       "target_atom_id": "claim-ledgers-and-belief-revision.minimum.001"
     },
     "claim-ledgers-and-belief-revision.prose.7a49d7243622": {
@@ -555,13 +517,13 @@
       "state": "nonmaterial_explanation",
       "rationale": "This is the first line of a wrapped sentence about model-conditioned counterfactual estimates and defeasible root-cause conclusions. The complete proposition is already bounded by the chapter's uncertainty, provenance, and support-state separation invariants."
     },
-    "claim-ledgers-and-belief-revision.prose.f884337fdb6b": {
-      "state": "nonmaterial_explanation",
-      "rationale": "The scanner captured a clause from a worked example, comparison design, or limitation. Its full paragraph supplies the applicable condition and scope."
-    },
     "claim-ledgers-and-belief-revision.prose.056daea60f5e": {
       "state": "nonmaterial_explanation",
       "rationale": "The scanner captured a clause from a worked example, comparison design, or limitation. Its full paragraph supplies the applicable condition and scope."
+    },
+    "claim-ledgers-and-belief-revision.prose.b01202f42c68": {
+      "state": "nonmaterial_explanation",
+      "rationale": "Stipulates the second definition in a hypothetical delivery dispute. The example reports no service policy."
     }
   },
   "prose_review_lineage": [
@@ -726,6 +688,133 @@
       "retirement_reason": "The November manuscript edit replaced or removed this exact scanner sentence. Its earlier materiality review is retained as historical lineage.",
       "replacement_candidate_ids": [],
       "recorded_on": "2026-11-22"
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.a990a8d9124d",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:81",
+      "retired_sentence": "Prose can change, but the ledger should remember what was asserted, what supported it, what challenged it, and why it changed.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Reader-facing explanation of why belief history should survive prose changes.",
+        "target_atom_id": null
+      },
+      "retirement_reason": "The policy 17 example preserves the old approval while checking both dependent uses. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.f884337fdb6b",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:76",
+      "retired_sentence": "The ledger needs to improve that work when paraphrases,",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "The scanner captured a clause from a worked example, comparison design, or limitation. Its full paragraph supplies the applicable condition and scope."
+      },
+      "retirement_reason": "The policy 17 example preserves the old approval while checking both dependent uses. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.82a2ecf11f5c",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:487",
+      "retired_sentence": "observation, and transaction time prevent a correction from erasing what the",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates multitemporal correction history preservation.",
+        "target_atom_id": "claim-ledgers-and-belief-revision.core"
+      },
+      "retirement_reason": "The scan and the receipt illustrate the distinction between an earlier observation and a later decision. The three dates remain explicit. The original atom and disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.809c2931eb2f",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:398",
+      "retired_sentence": "by routing, but the claim ledger must prevent it from collapsing unlike record",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Routing integration fragment restates the ledger's non-collapse identity obligation."
+      },
+      "retirement_reason": "The corrected appointment example separates transaction time, valid time and type of record.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.b070a65a56c1",
+      "retired_sentence": "It does not show that natural claims are identified",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the natural-identity limitation.",
+        "target_atom_id": "claim-ledgers-and-belief-revision.minimum.001"
+      },
+      "retirement_reason": "The version change calls for following the citation to specific decisions and preserving earlier history.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:858",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.b40d7930da5e",
+      "retired_sentence": "Even a semantically coherent ledger cannot verify a high-value claim.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates that the ledger cannot verify a high-value claim.",
+        "target_atom_id": "claim-ledgers-and-belief-revision.interface.003"
+      },
+      "retirement_reason": "The version change calls for following the citation to specific decisions and preserving earlier history.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:864",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.bc527fb27add",
+      "retired_sentence": "The current repository proves a bounded authored append-only lifecycle and its",
+      "preserved_disposition": {
+        "state": "historical_or_source_report",
+        "rationale": "Reports the bounded authored lifecycle without promoting the chapter core."
+      },
+      "retirement_reason": "The version change calls for following the citation to specific decisions and preserving earlier history.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:857",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.c7cc9e17a9d6",
+      "retired_sentence": "It turns selected claims and high-risk artifacts into proof-carrying, justification-carrying, or tribunal-review envelopes with required tiers, verifier results, downgrades, timeouts, mismatches, dissent, and explicit refusal paths.",
+      "preserved_disposition": {
+        "state": "nonmaterial_explanation",
+        "rationale": "Handoff description of the next chapter's verification envelope.",
+        "target_atom_id": null
+      },
+      "retirement_reason": "The version change calls for following the citation to specific decisions and preserving earlier history.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:903",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.f38b3ad2fce1",
+      "retired_sentence": "correctly or that belief revision improves decisions.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Completes the natural-identity and decision-quality limitation.",
+        "target_atom_id": "claim-ledgers-and-belief-revision.minimum.001"
+      },
+      "retirement_reason": "The version change calls for following the citation to specific decisions and preserving earlier history.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:859",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "claim-ledgers-and-belief-revision.prose.c9693c67a8ec",
+      "retired_sentence": "revision, complete propagation, useful advantage, or transfer.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the current natural-evidence ceiling.",
+        "target_atom_id": "claim-ledgers-and-belief-revision.minimum.001"
+      },
+      "retirement_reason": "Tracing a corrected estimate preserves the old limit on automatic identity, propagation, belief revision, usefulness and transfer.",
+      "recorded_on": "2026-12-13",
+      "retired_source": "chapters/claim-ledgers-and-belief-revision.qmd:188",
+      "replacement_candidate_ids": []
     }
   ],
   "non_claims": [

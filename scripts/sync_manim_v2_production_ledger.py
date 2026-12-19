@@ -9,6 +9,7 @@ count symmetry.
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -53,7 +54,10 @@ def digest(path: str) -> str:
 
 
 def optional_digest(path: Path) -> str | None:
-    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+    if not path.is_file():
+        return None
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def skill_bundle_digest() -> str:
@@ -94,22 +98,20 @@ def primitive_regression_bundle_digest() -> str:
     return hasher.hexdigest()
 
 
-def chapter_source_context_digest(chapter: dict) -> str:
-    inventory = {
-        row["id"]: row for row in load("sources/source_inventory.json")
-        if isinstance(row, dict) and isinstance(row.get("id"), str)
-    }
+def chapter_source_context_digest(chapter: dict, inventory: dict, notes: dict[str, str]) -> str:
     bindings = []
     for source_id in chapter.get("source_ids", []):
         relative = f"sources/source_notes/{source_id}.md"
         path = ROOT / relative
         if not path.is_file():
             raise ValueError(f"{chapter.get('id')}: assigned source note is missing: {relative}")
+        if relative not in notes:
+            notes[relative] = digest(relative)
         bindings.append({
             "source_id": source_id,
             "inventory_record": inventory.get(source_id),
             "note_path": relative,
-            "note_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "note_sha256": notes[relative],
         })
     body = json.dumps(bindings, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
@@ -334,6 +336,11 @@ def target_for(
 
 def build() -> dict:
     chapters = canonical_chapters()
+    inventory = {
+        row["id"]: row for row in load("sources/source_inventory.json")
+        if isinstance(row, dict) and isinstance(row.get("id"), str)
+    }
+    notes = {}
     manifest = load("visual_edition/manifest.json")
     packets = {row["chapter_id"]: row for row in manifest["chapters"]}
     binding = load_path(PREVIEW_BINDINGS)
@@ -428,7 +435,7 @@ def build() -> dict:
     for canonical_position, chapter in enumerate(chapters, start=1):
         chapter_id = chapter["id"]
         chapter_sha256 = digest(chapter["file"])
-        source_context_sha256 = chapter_source_context_digest(chapter)
+        source_context_sha256 = chapter_source_context_digest(chapter, inventory, notes)
         packet_row = packets.get(chapter_id)
         if not packet_row:
             raise ValueError(f"visual manifest is missing canonical chapter {chapter_id}")
@@ -602,20 +609,52 @@ def build() -> dict:
     }
 
 
+def sync(*, preview: bool = False, reviewed: str | None = None) -> None:
+    from admission_guard import canonical_access
+    from projection_files import install_manifest, manifest_bytes
+
+    with canonical_access(ROOT, write=reviewed is not None):
+        prior = manifest_bytes(OUTPUT)
+        if prior is None:
+            raise ValueError("Restore the existing production ledger before checking reviewed targets.")
+        value = build()
+        body = (json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode()
+        if manifest_bytes(OUTPUT) != prior:
+            raise ValueError("Production ledger changed during comparison.")
+        if prior == body:
+            print(f"Manim v2 production ledger is current for {len(value['entries'])} canonical chapters.")
+            return
+        if reviewed is None and not preview:
+            raise ValueError("Production ledger differs. Use --preview to inspect the proposed changes.")
+        # Bind the review to both sides. A second run cannot erase intervening edits.
+        change = hashlib.sha256(prior + b"\0" + body).hexdigest()
+        if preview:
+            print("\n".join(difflib.unified_diff(
+                prior.decode().splitlines(), body.decode().splitlines(),
+                fromfile="existing", tofile="proposed", lineterm="")))
+            print(f"Change SHA-256 {change}")
+            return
+        if change != reviewed:
+            raise ValueError("Production ledger change differs from the reviewed comparison.")
+        entries = json.loads(prior)["entries"]
+        ids = {row["chapter_id"] for row in entries if isinstance(row.get("target"), dict)}
+        if len(ids) != len(entries) or not ids.issubset(row["chapter_id"] for row in value["entries"]):
+            raise ValueError("Refusing to discard a production target. Review the ledger separately.")
+        install_manifest(OUTPUT, prior, value, build, ensure_ascii=False)
+        print(f"Updated {OUTPUT.relative_to(ROOT)} with {len(value['entries'])} entries.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="compare without writing (default)")
+    mode.add_argument("--preview", action="store_true", help="show the proposed ledger diff and its digest")
+    mode.add_argument("--write-reviewed", metavar="SHA256", help="apply a separately reviewed comparison")
     args = parser.parse_args()
-    value = build()
-    body = json.dumps(value, indent=2, ensure_ascii=False) + "\n"
-    if args.check:
-        if not OUTPUT.is_file() or OUTPUT.read_text(encoding="utf-8") != body:
-            raise SystemExit("Manim v2 production ledger is stale; run without --check")
-        print(f"Manim v2 production ledger is current for {len(value['entries'])} canonical chapters.")
-        return
-    if not OUTPUT.is_file() or OUTPUT.read_text(encoding='utf-8') != body:
-        OUTPUT.write_text(body, encoding="utf-8")
-    print(f"Wrote {OUTPUT.relative_to(ROOT)} with {len(value['entries'])} entries.")
+    try:
+        sync(preview=args.preview, reviewed=args.write_reviewed)
+    except (ValueError, OSError) as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 if __name__ == "__main__":

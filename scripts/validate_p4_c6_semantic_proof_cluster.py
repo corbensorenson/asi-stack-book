@@ -4,10 +4,10 @@ from __future__ import annotations
 import copy
 import json
 import re
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
+
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "proofs/semantic_cluster_audits/resource_artifact_and_lifecycle_economics.json"
@@ -77,10 +77,16 @@ def errors(data: dict[str, Any]) -> list[str]:
 def main() -> None:
     data = {"audit": load(AUDIT), "status": load(STATUS), "manifest": load(MANIFEST)}
     failures = errors(data)
-    for consumer in EXPECTED_CONSUMERS:
-        result = subprocess.run([sys.executable, consumer], cwd=ROOT, text=True, capture_output=True)
+    checks = [
+        ("python3 scripts/validate_resource_economics_refinement.py", 2655),
+        ("python3 scripts/validate_artifact_reality_refinement.py", 2355),
+        ("python3 scripts/validate_artifact_steward_lifecycle_probe.py", 135),
+        ("python3 scripts/validate_artifact_compression_refinement.py", 815),
+    ]
+    for command, timeout in checks:
+        result = replay_validator(ROOT, command, timeout=timeout, record_rejection=True)
         if result.returncode:
-            failures.append((result.stdout + result.stderr).strip())
+            failures.append(f"{command} failed: {(result.stdout + result.stderr).strip()}")
     mutations = [
         ("reopen cluster", lambda value: value["audit"].__setitem__("state", "strengthen")),
         ("drop module", lambda value: value["audit"]["module_dispositions"].pop()),
@@ -95,12 +101,12 @@ def main() -> None:
         ("reopen status", lambda value: next(row for row in value["status"]["semantic_proof_cluster_inventory"]["clusters"] if row["id"] == "resource_artifact_and_lifecycle_economics").__setitem__("state", "strengthen")),
         ("erase ceiling", lambda value: value["audit"].__setitem__("cluster_maximum_inference", "")),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P4-C6 semantic proof cluster failed:\n - " + "\n - ".join(failures))
     print("P4-C6 semantic proof cluster passed: 4 adequate modules, 33 public targets, 114 theorem declarations, cost/reality/ownership/compression/lifecycle/authority semantics separated, 12 audit mutations rejected; all 6 P4 clusters terminal; support/release/publication none.")

@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from build_canonical_public_status import current_claim_errors
+
 import copy
 import json
 from pathlib import Path
@@ -162,13 +164,7 @@ def errors(data: dict) -> list[str]:
         for phrase in roadmap_phrases:
             if phrase.casefold() not in body_normalized.casefold():
                 out.append(f"{path} missing terminal public truth: {phrase}")
-        live_claim_phrase = (
-            f"All {live_chapter_count} live chapter-core claims remain at `argument`"
-            if path in {"README.md", "docs/publication_readiness.md"}
-            else f"{live_argument_count}/{live_chapter_count} chapter-core claims at `argument`"
-        )
-        if live_claim_phrase not in body and live_claim_phrase not in body_normalized:
-            out.append(f"{path} missing current live-claim truth: {live_claim_phrase}")
+        out.extend(current_claim_errors(path, body, live_chapter_count, live_argument_count))
         if "No successor roadmap is active" in body:
             out.append(f"{path} retains obsolete no-successor language")
         if "active canonical successor roadmap: fake" in body.casefold():

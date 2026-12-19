@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 
@@ -64,15 +65,120 @@ def appendix_ids(path: Path) -> set[str]:
     return set(ROW_ID_RE.findall(path.read_text(encoding="utf-8", errors="ignore")))
 
 
+def preprint_link_errors(records: list[dict], text: str) -> list[str]:
+    """Check each catalog row separately, even when two rows share a paper."""
+    rows = {}
+    for line in text.splitlines():
+        match = re.match(r"^\| `([^`]+)` \|", line)
+        if match:
+            rows.setdefault(match[1], []).append(line)
+
+    errors = []
+    for record in records:
+        identifier = record.get("arxiv_id")
+        if not identifier or record["priority"] != "external_literature":
+            continue
+        key = record["id"]
+        entries = rows.get(key, [])
+        if len(entries) != 1:
+            errors.append(f"{key}: expected exactly one catalog row for the preprint")
+            continue
+        row = entries[0]
+        links = re.findall(r"\[arXiv:([^\]]+)\]\(([^)]+)\)", row)
+        expected = r"https://arxiv\.org/(?:abs|pdf|html)/" + re.escape(identifier) + r"(?:v[1-9][0-9]*)?(?:\.pdf)?"
+        if len(links) != 1 or links[0][0] != identifier or not re.fullmatch(expected, links[0][1]):
+            errors.append(f"{key}: arXiv label and destination must identify {identifier}")
+        if record["url"] not in re.findall(r"\]\(([^)]+)\)", row):
+            errors.append(f"{key}: original catalog link missing")
+    return errors
+
+
+def byline_errors(records: list[dict], metadata: list[dict], *, notes: dict[str, str] | None = None) -> list[str]:
+    """Check abbreviated credits and named lists against the ordered byline."""
+    def words(name: str) -> set[str]:
+        folded = unicodedata.normalize("NFKD", name.casefold())
+        plain = "".join(ch for ch in folded if not unicodedata.combining(ch))
+        return set(re.findall(r"[^\W_]+", plain))
+
+    def matches(label: str, author: str) -> bool:
+        credit, known = words(label), words(author)
+        if not credit:
+            return False
+        if credit <= known:
+            return True
+        # A catalog may expand the given names in a publisher's initialed
+        # byline. Still require an exact family name and matching initials.
+        family, sep, given = author.partition(", ")
+        if not sep or not words(family) or not words(family) <= credit:
+            return False
+        extra = credit - words(family)
+        return bool(extra) and all(
+            any(part == token or (len(token) == 1 and part.startswith(token))
+                for token in words(given))
+            for part in extra
+        )
+
+    authors = {}
+    errors = []
+    for entry in metadata:
+        key = entry["id"]
+        if key in authors:
+            errors.append(f"{key}: duplicate bibliography record")
+        authors[key] = entry.get("authors")
+    for row in records:
+        key = row["id"]
+        names = authors.get(key)
+        labels = [("catalog", row.get("citation_label") or "")]
+        if notes and key in notes:
+            for field, value in re.findall(
+                r"(?m)^\| (Authors? / date|Citation label) \| ([^|]+) \|$", notes[key]
+            ):
+                labels.append((f"source note {field}", value.split(";")[0]))
+        for origin, label in labels:
+            match = re.match(r"^(.+?)\s+et al\.", label, re.I)
+            if match:
+                if (not isinstance(names, list) or len(names) < 2
+                        or any(not isinstance(name, str) or not words(name) for name in names)):
+                    errors.append(f"{key}: an abbreviated author credit needs a verified byline "
+                                  "with multiple names in bibliographic_metadata.json. "
+                                  "Use a title credit if authorship is unresolved.")
+                    continue
+                credit = match.group(1)
+                if not words(credit) or not words(credit) <= words(names[0]):
+                    errors.append(f"{key}: check the {origin} credit {credit!r} against the first author "
+                                  f"{names[0]!r} in bibliographic_metadata.json")
+                continue
+            # A title, institution or committee can legitimately differ from
+            # the personal byline. Check an explicit list only when a byline exists.
+            prefix = label.split(" (", 1)[0]
+            if not names or len(names) < 2 or " and " not in prefix:
+                continue
+            credits = re.split(r", (?:and )?| and ", prefix)
+            if len(credits) != len(names) or any(
+                not matches(short, full)
+                for short, full in zip(credits, names)
+            ):
+                errors.append(f"{key}: check the {origin} list {prefix!r} against the ordered byline")
+    return errors
+
+
 def main() -> None:
     errors: list[str] = []
     records = load_records()
+    metadata = json.loads((ROOT / "sources/bibliographic_metadata.json").read_text(encoding="utf-8"))
+    notes = {}
+    for row in records:
+        path = ROOT / "sources" / "source_notes" / (row["id"] + ".md")
+        if row["priority"] == "external_literature" and path.is_file():
+            notes[row["id"]] = path.read_text(encoding="utf-8")
+    errors.extend(byline_errors(records, metadata, notes=notes))
     all_ids = {str(record["id"]) for record in records}
     external_ids = {str(record["id"]) for record in records if record.get("priority") == "external_literature"}
     corpus_ids = all_ids - external_ids
 
     g_text = APPENDIX_G.read_text(encoding="utf-8", errors="ignore")
     h_text = APPENDIX_H.read_text(encoding="utf-8", errors="ignore")
+    errors.extend(preprint_link_errors(records, h_text))
     g_ids = appendix_ids(APPENDIX_G)
     h_ids = appendix_ids(APPENDIX_H)
 

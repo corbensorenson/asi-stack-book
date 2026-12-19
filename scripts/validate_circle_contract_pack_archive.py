@@ -13,10 +13,11 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+from lean_module_check import check_module
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -593,18 +594,9 @@ def validate_lifecycle_model(errors: list[str]) -> dict[str, int]:
         errors.append(f"Lean proof-contract lifecycle surface is missing: {missing}")
     if len(theorem_names) != 28:
         errors.append(f"Lean proof-contract theorem count must be 28, observed {len(theorem_names)}")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/ProofCarryingContracts.lean"],
-        cwd=LEAN_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if completed.returncode != 0:
-        errors.append(
-            "Lean proof-contract lifecycle model did not compile: "
-            + (completed.stdout + completed.stderr).strip()
-        )
+    lean_error = check_module(ROOT, "AsiStackProofs/ProofCarryingContracts.lean")
+    if lean_error:
+        errors.append(f"Lean proof-contract lifecycle model did not compile: {lean_error}")
 
     baseline = reference_transport_state()
     current = copy.deepcopy(baseline)

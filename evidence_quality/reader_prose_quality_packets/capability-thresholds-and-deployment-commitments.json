@@ -2,7 +2,7 @@
   "schema_version": "asi_stack.p7_1c_reader_prose_quality_packet.v1",
   "chapter_id": "capability-thresholds-and-deployment-commitments",
   "chapter_file": "chapters/capability-thresholds-and-deployment-commitments.qmd",
-  "chapter_sha256": "d4600b61f918a40190fb80be8ff28550f96cf7f35b1655d458ef7589302fb47b",
+  "chapter_sha256": "bcf42dd2c164d86a94fea2564e9282cfedcce3044814713b4f233f56f1c6391c",
   "chapter_role": "load-bearing-reference",
   "reader_spine_unit": "unit-19-readiness-and-liveness",
   "review_state": "digest_bound_editorial_pass",
@@ -25,10 +25,10 @@
   "readable_claim": "The distinct object is the durable if-then promise. It prevents changing what a score means after seeing it while refusing to pretend that a prospective promise makes the measurement or safeguard true.",
   "normative_rule": "The first object is a commitment written before interpretation. It names the capability domain and threat model, the task and evaluation envelope, success rule, elicitation and access conditions, threshold definition, uncertainty treatment, human or system baseline, coverage date, required safeguards, verification criteria, deadline, affected release path, exception authority, re-evaluation triggers, and residual owner.",
   "formal_binding": {"claim_id": "capability-thresholds-and-deployment-commitments.core", "support_state": "argument", "anchor": "Capability-to-Deployment Commitment"},
-  "claim_atom_and_source_links": ["capability-thresholds-and-deployment-commitments.core", "ext_metr_time_horizons_2025", "ext_anthropic_rsp_2026", "ext_openai_preparedness_framework_2025"],
+  "claim_atom_and_source_links": ["capability-thresholds-and-deployment-commitments.core", "ext_metr_time_horizons_2025", "ext_anthropic_rsp_2026", "ext_openai_preparedness_framework_2025", "circle_rankings"],
   "caveat_consolidation": {"local_caveat": "The scene keeps crossing, danger, safeguard, readiness, and release as distinct states and refuses exception transfer.", "consolidated_disposition": "Assessment validity, threshold choice, safeguard efficacy, exception authority, coverage, reassessment, domain transfer, safety, and deployment limits remain in dedicated surfaces.", "distinct_limitations_preserved": true},
   "bookkeeping_surface_disposition": "The scene is prose-led because the stale exception and scoped consequence carry the argument; full commitment fields remain in the mechanism and machine record.",
   "semantic_diff": {"unique_claims_preserved": true, "sources_preserved": true, "proof_boundaries_preserved": true, "non_claims_preserved": true, "support_state_effect": "none", "release_effect": "none"},
-  "editorial_diagnostics": {"mega_sentence_disposition": "The durable if-then promise supplies the readable projection before the comprehensive formal commitment.", "hedge_disposition": "Scope and non-transfer language is essential to the threshold mechanism and remains intact.", "table_disposition": "Comparator tables remain because policy and measurement boundaries are the comparison; no new status inventory was added."},
+  "editorial_diagnostics": {"mega_sentence_disposition": "The durable if-then promise supplies the readable projection before the comprehensive formal commitment.", "hedge_disposition": "Scope and non-transfer language is essential to the threshold mechanism and remains intact. December 15, 2026 editorial review of the added Circle Math example. The example holds the correction table fixed across policies. The multiclass pilot missed its cost target and supplies no deployment approval. Earlier chapter SHA-256 0a1ec22c5f87c42b2be9d5f721943afc5b2914bbf19e88b66db4b5508130945d.", "table_disposition": "Comparator tables remain because policy and measurement boundaries are the comparison; no new status inventory was added."},
   "non_claims": ["The trace does not report a real cyber threshold crossing or model capability.", "The trace does not validate safeguards, safety, readiness, or deployment.", "The editorial packet does not move support or release state."]
 }

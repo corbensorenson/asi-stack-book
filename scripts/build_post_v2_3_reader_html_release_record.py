@@ -178,7 +178,11 @@ def main() -> None:
         ARTIFACT_MANIFEST.write_text(json.dumps(artifact, indent=2) + "\n")
         RECORD.write_text(json.dumps(expected, indent=2) + "\n")
     if not RECORD.is_file():
-        raise SystemExit("Reader HTML release-record validation failed: record absent; run with --write")
+        raise SystemExit(
+            f"Reader HTML release-record validation failed: record absent. Check {RECORD}. "
+            "Compare the retained revision and restore the original bytes. "
+            "See docs/repository_map.md#historical-tools."
+        )
     record = load(RECORD)
     errors = validate(record, expected)
     mutations = [

@@ -1,0 +1,59 @@
+{
+  "backlog_id": "inference-research-2026-12-19",
+  "triage_state": "integrated",
+  "source_or_gap": "Compare selective numerical refinement and prefix admission with confidence and recency controls.",
+  "access_state": "source_note_available",
+  "source_storage_policy": "repo_public_note_only",
+  "public_safety_state": "public_safe",
+  "assigned_chapters": [
+    "fast-generation-architectures"
+  ],
+  "chapter_action_policy": "Add worked teaching comparisons under the existing generation owner.",
+  "chapter_decision_refs": [
+    "new_paper_triage_scenarios/inference_research_2026_12_19.json"
+  ],
+  "deduplication_state": "overlaps_existing_chapter",
+  "merge_or_split_policy": "Keep core authority and capability contracts with their existing owners.",
+  "boundary_decision_rationale": "The lessons teach decisions already owned by Fast Generation. No new architecture contract is needed.",
+  "source_note_state": "available",
+  "claim_mapping_state": "complete",
+  "passage_review_state": "partial",
+  "external_literature_need": [],
+  "proof_or_test_backlog": [
+    "Test sensitivity to switching overhead, metadata costs and changes in price on independent streams."
+  ],
+  "evidence_transition_precondition": [
+    "Any book claim-state movement requires a separate accepted transition with appropriate evidence and authority."
+  ],
+  "required_before_drafting": [
+    "Inspect the primary publication and identify the reported workload and limitations."
+  ],
+  "insertion_decision": "update_existing_chapter",
+  "source_refs": [
+    "ext_flexquant_2025",
+    "https://arxiv.org/abs/2506.12024v3",
+    "ext_cascade_deferral_2023",
+    "https://proceedings.neurips.cc/paper_files/paper/2023/file/1f09e1ee5035a4c3fe38a5681cae5815-Paper-Conference.pdf",
+    "ext_prefix_recency_2026",
+    "https://arxiv.org/abs/2609.28870v3",
+    "ext_kvlearn_2026",
+    "https://arxiv.org/abs/2610.28637v1",
+    "ext_learned_prefix_caching_2025",
+    "https://papers.nips.cc/paper_files/paper/2025/file/414f642a1ea9350006669774cba9bcd4-Paper-Conference.pdf"
+  ],
+  "support_state_effect": "none",
+  "promotion_blockers": [
+    "External results describe their original benchmarks and implementation."
+  ],
+  "residuals": [
+    "A sequential trigger does not give an exact allocation over a known batch of character contexts.",
+    "Classifier comparisons do not directly measure the value of correcting rounding in one fitted head.",
+    "The objective can change once a separate pool charges for each placement.",
+    "An unpriced metadata directory in a trace simulation supplies no measurement of real network cost.",
+    "Anonymous block traces cannot recover this content signal."
+  ],
+  "next_action": "Revisit the worked comparisons if their source protocol changes.",
+  "non_claims": [
+    "No compound claim of advantage across all tasks."
+  ]
+}

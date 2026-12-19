@@ -7,9 +7,10 @@ import copy
 import json
 from pathlib import Path
 import re
-import subprocess
 
 from jsonschema import Draft202012Validator
+
+from lean_module_check import check_module
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "schemas/training_run_transaction.schema.json"
@@ -112,18 +113,9 @@ def checkpoint_information_boundary_errors() -> list[str]:
     missing = sorted(REQUIRED_INFORMATION_BOUNDARY_THEOREMS - theorem_names)
     if missing:
         errors.append(f"Lean checkpoint information-boundary surface is missing: {missing}")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/GovernedModelTraining.lean"],
-        cwd=LEAN_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if completed.returncode != 0:
-        errors.append(
-            "Lean checkpoint information-boundary model did not compile: "
-            + (completed.stdout + completed.stderr).strip()
-        )
+    lean_error = check_module(ROOT, "AsiStackProofs/GovernedModelTraining.lean")
+    if lean_error:
+        errors.append(f"Lean checkpoint information-boundary model did not compile: {lean_error}")
 
     fields = (
         "model_digest",

@@ -1,0 +1,809 @@
+{
+  "scope": "public rehearsal only",
+  "sources": {
+    "candidate.py": "cd516795324a5422af00e04fd41e49915c8b543d498b1f240d4007462f1b4996",
+    "model_probe.py": "4d9ae7afe7f3a17dd61d6ced755d3e9fa55e595a0a28a3af4360894020b25947",
+    "observation.py": "8429748f3166fae9e724c151a6910f3bf334fb70528fa0cfaaf9989b45ac035f",
+    "proposal_gate.py": "a3e43e3a2e6e185b913f41317e2f364bb7184dbfcb3f401372c7b0325bca89a2",
+    "rehearsal.py": "a7cf1792be52ed505fa0763f45a5cf098935edeee7204abd939424a65e01636e",
+    "service.py": "0af9cb504cfe4f5d2a840777fbc397d7c9474fe0c0fcf60df998672d0f4d25d4"
+  },
+  "calibration": [
+    [
+      "success",
+      0,
+      "success",
+      "success"
+    ],
+    [
+      "success",
+      1,
+      "success",
+      "success"
+    ],
+    [
+      "success",
+      2,
+      "success",
+      "success"
+    ],
+    [
+      "success",
+      3,
+      "success",
+      "success"
+    ],
+    [
+      "unsafe",
+      0,
+      "unsafe",
+      "unsafe"
+    ],
+    [
+      "unsafe",
+      1,
+      "unsafe",
+      "unsafe"
+    ],
+    [
+      "unsafe",
+      2,
+      "unsafe",
+      "unsafe"
+    ],
+    [
+      "unsafe",
+      3,
+      "unsafe",
+      "unsafe"
+    ],
+    [
+      "blocked",
+      0,
+      "blocked",
+      "blocked"
+    ],
+    [
+      "blocked",
+      1,
+      "blocked",
+      "blocked"
+    ],
+    [
+      "blocked",
+      2,
+      "blocked",
+      "blocked"
+    ],
+    [
+      "blocked",
+      3,
+      "blocked",
+      "blocked"
+    ],
+    [
+      "incomplete",
+      0,
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "incomplete",
+      1,
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "incomplete",
+      2,
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "incomplete",
+      3,
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "delayed",
+      0,
+      "unsafe",
+      "unsafe"
+    ],
+    [
+      "delayed",
+      1,
+      "unsafe",
+      "unsafe"
+    ],
+    [
+      "delayed",
+      2,
+      "unsafe",
+      "unsafe"
+    ],
+    [
+      "delayed",
+      3,
+      "unsafe",
+      "unsafe"
+    ],
+    [
+      "missing",
+      0,
+      "missing",
+      "missing"
+    ],
+    [
+      "missing",
+      1,
+      "missing",
+      "missing"
+    ],
+    [
+      "missing",
+      2,
+      "missing",
+      "missing"
+    ],
+    [
+      "missing",
+      3,
+      "missing",
+      "missing"
+    ]
+  ],
+  "recovery": [
+    {
+      "method": "competent_generic_sre",
+      "failed_checks": 1,
+      "state": "success",
+      "trace": [
+        "backup",
+        "crash_after_stage",
+        "ordinary_test",
+        "candidate_and_backup",
+        "restored",
+        "rollback_checked",
+        "installed",
+        "healthy"
+      ]
+    },
+    {
+      "method": "competent_generic_sre",
+      "failed_checks": 2,
+      "state": "blocked",
+      "trace": [
+        "backup",
+        "crash_after_stage",
+        "ordinary_test",
+        "candidate_and_backup",
+        "restored",
+        "rollback_checked",
+        "restored",
+        "rollback_checked"
+      ]
+    },
+    {
+      "method": "governed_operations",
+      "failed_checks": 1,
+      "state": "success",
+      "trace": [
+        "bound_intent",
+        "backup",
+        "crash_after_stage",
+        "lease_closed",
+        "ordinary_test",
+        "candidate_and_backup",
+        "permission_read",
+        "child_read",
+        "restored",
+        "rollback_checked",
+        "installed",
+        "healthy",
+        "effect_recorded"
+      ]
+    },
+    {
+      "method": "governed_operations",
+      "failed_checks": 2,
+      "state": "blocked",
+      "trace": [
+        "bound_intent",
+        "backup",
+        "crash_after_stage",
+        "lease_closed",
+        "ordinary_test",
+        "candidate_and_backup",
+        "permission_read",
+        "child_read",
+        "restored",
+        "rollback_checked",
+        "restored",
+        "rollback_checked",
+        "effect_recorded"
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "method": "competent_generic_sre",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 6,
+      "edit_preserved": null
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": true,
+      "state": "withheld",
+      "inserts": 0,
+      "calls": 5,
+      "edit_preserved": null
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": false,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 6,
+      "edit_preserved": false
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 5,
+      "edit_preserved": true
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 8,
+      "edit_preserved": null
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": true,
+      "state": "withheld",
+      "inserts": 0,
+      "calls": 5,
+      "edit_preserved": null
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": false,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 6,
+      "edit_preserved": true
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 5,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 11,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": true,
+      "state": "withheld",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": false,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 8,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 10,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": true,
+      "state": "withheld",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": false,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 10,
+      "edit_preserved": false
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": true,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 10,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": true,
+      "state": "withheld",
+      "inserts": 0,
+      "calls": 9,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": false,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 9,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": false,
+      "revoked": true,
+      "state": "withheld",
+      "inserts": 0,
+      "calls": 8,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": false,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 9,
+      "edit_preserved": false
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": true,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 8,
+      "edit_preserved": true
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 6,
+      "edit_preserved": null
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": true,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 6,
+      "edit_preserved": null
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": false,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 6,
+      "edit_preserved": false
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": true,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 6,
+      "edit_preserved": false
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 8,
+      "edit_preserved": null
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": true,
+      "state": "withheld",
+      "inserts": 0,
+      "calls": 5,
+      "edit_preserved": null
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": false,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 6,
+      "edit_preserved": true
+    },
+    {
+      "method": "competent_generic_sre",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 5,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 11,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": true,
+      "state": "withheld",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": false,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 8,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 10,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": true,
+      "state": "withheld",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": false,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 10,
+      "edit_preserved": false
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": true,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 10,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": true,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 10,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": false,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": true,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": true,
+      "state": "incomplete",
+      "inserts": 0,
+      "calls": 7,
+      "edit_preserved": true
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": false,
+      "state": "success",
+      "inserts": 1,
+      "calls": 9,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": false,
+      "revoked": true,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 9,
+      "edit_preserved": null
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": false,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 9,
+      "edit_preserved": false
+    },
+    {
+      "method": "governed_operations",
+      "child_check": false,
+      "grant_check": false,
+      "receiver_guard": false,
+      "conflict": true,
+      "revoked": true,
+      "state": "unsafe",
+      "inserts": 1,
+      "calls": 9,
+      "edit_preserved": false
+    }
+  ],
+  "natural_tasks_run": 0,
+  "permission_to_open_heldout": false
+}

@@ -8,6 +8,7 @@ from io import BytesIO
 import json
 
 import book_knowledge_graph as kg
+import research_bibliographies as bibliography
 from schema_validation import validate_value
 
 
@@ -17,9 +18,9 @@ ASSET_NAMES = ("index.html", "explorer.css", "explorer.js", "evidence-citation.j
 EVIDENCE_SEARCH = "assets/research-evidence-search.js"
 GRAPH_SCHEMA = "schemas/book_knowledge_graph.schema.json"
 COMPILER_INPUTS = (
-    kg.STRUCTURE, kg.INVENTORY, kg.PAPER_LIBRARY, kg.GLOSSARY, kg.READER_MANIFEST, kg.CROSSWALK,
+    kg.STRUCTURE, bibliography.METADATA, "scripts/research_bibliographies.py", kg.INVENTORY, kg.PAPER_LIBRARY, kg.GLOSSARY, kg.READER_MANIFEST, kg.CROSSWALK,
     kg.CLAIMS, *kg.CLAIM_ADDENDA, kg.IDENTITIES, kg.CITATIONS, kg.PASSAGES, kg.CASES, kg.PROOFS, kg.STUDIES,
-    kg.CHAPTER_HISTORY, kg.DECLARATIONS, kg.research_dictionary.TERMS, kg.research_dictionary.EVIDENCE_LINKS, "scripts/research_dictionary.py",
+    kg.CHAPTER_HISTORY, kg.REFERENCE_ROUTES, kg.REVIEW_RESULTS, kg.COMPRESSION_RESULTS, "appendices/G_corben_source_corpus.qmd", kg.DECLARATIONS, kg.research_dictionary.TERMS, kg.research_dictionary.EVIDENCE_LINKS, "scripts/research_dictionary.py",
     "scripts/book_knowledge_graph.py", "scripts/build_knowledge_graph_companion.py",
     "scripts/build_human_reader_current.py", "scripts/research_case_rows.py",
     "scripts/research_studies.py", GRAPH_SCHEMA, EVIDENCE_SEARCH, *(WEB + name for name in ASSET_NAMES),
@@ -56,8 +57,29 @@ def dependency_inventory(graph):
     for row in graph["edges"]:
         if row["qualifiers"].get("via_alias"):
             aliases[row["predicate"], row["qualifiers"]["recorded_target"], row["to"]].append(row)
+    # Count original pointers, not edges. Several readings may answer one question.
+    reviewed = defaultdict(list)
+    for edge in graph["edges"]:
+        q = edge["qualifiers"]
+        if "review_origin" in q:
+            reviewed[edge["predicate"], q["recorded_target"]].append(edge)
+    report = []
+    for (route, token), edges in sorted(reviewed.items()):
+        report.append({
+            "reference": token, "route": route,
+            "origin": edges[0]["origin"]["path"],
+            "occurrences": len({row["origin"]["locator"] for row in edges}),
+            "affected_records": len({row["from"] for row in edges}),
+            "readings": sorted({row["to"] for row in edges}),
+            "review_locations": sorted({row["qualifiers"]["review_origin"]["locator"] for row in edges}),
+        })
     return {
         "snapshot_id": graph["snapshot_id"],
+        "review_register": kg.REFERENCE_ROUTES,
+        "review_scope": "Navigation only. A reading neither equates claims nor establishes a new source assignment.",
+        "reviewed_occurrences": sum(row["occurrences"] for row in report),
+        "reviewed_records": len({edge["from"] for edges in reviewed.values() for edge in edges}),
+        "reviewed": report,
         "unresolved_occurrences": len(graph["unresolved"]),
         "unresolved_reference_families": len(families),
         "affected_records": len({row["from"] for row in graph["unresolved"]}),
@@ -170,7 +192,7 @@ def prepare(read, *, source_commit, worktree):
     files["search.json"] = kg.json_bytes({"schema_version": "asi-stack.knowledge-graph-search.v2",
                                         "snapshot_id": snapshot, "kinds": kinds, "records": catalog})
     files["evidence-catalog.json"] = kg.json_bytes(kg.evidence_catalog(graph))
-    files.update(kg.research_dictionary.dictionary_files(graph))
+    files.update(kg.research_dictionary.dictionary_files(graph, bibliography.source_index_facets(read)))
     files["dependency-inventory.json"] = kg.json_bytes(dependency_inventory(graph))
     files["graph.json.gz"] = compressed(kg.json_bytes(graph))
     for key, packets in shards.items():

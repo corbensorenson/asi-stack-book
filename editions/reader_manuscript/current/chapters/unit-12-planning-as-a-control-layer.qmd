@@ -5,6 +5,8 @@ unit_id: "unit-12"
 
 ## A Plan That Survives Contact
 
+[Price the tracks](https://corbensorenson.github.io/asi-stack-book/chapters/planning-as-a-control-layer.html#pricing-the-track) in the offline lab.
+
 Continue the hypothetical failed gantry trial. It has produced three
 obligations in that scenario. Regenerate the stale
 configuration. Diagnose the oscillation. Retest the controller before any
@@ -25,13 +27,15 @@ depends on the trial outcome and on authority that no plan can grant itself.
 The oscillation diagnosis may change the controller, invalidating work already
 done on the generator branch.
 
-A useful plan must represent these facts before execution turns them into
-expensive surprises. It needs goals and non-goals, candidate decompositions,
-typed dependencies, assumptions, observations, context requests, capability
-requirements, resource limits, verification points, stop conditions,
-alternatives, and residual owners. It needs to say what can run now, what is
-blocked, what may happen in parallel, and what change would invalidate each
-decision.
+Suppose the cold build finishes while the cause of the oscillation
+is still unknown. What work can you release from the queue?
+
+The integration test can use the new build once its inputs are
+confirmed. The build alone gives no new reading from the instruments.
+Keep the physical trial on hold. Name the person who can resolve the
+discrepancy and what finding would send the team back to the simulator.
+A plan earns its keep when that one change releases the right task
+without quietly releasing its neighbors.
 
 That is planning as a control layer. The plan is not a prediction, a queue, a
 worker assignment, or permission to act. It is a versioned policy for ordering
@@ -40,6 +44,11 @@ one ideal future than in preserving enough structure to change course without
 losing the mandate.
 
 ## Six Objects That Should Not Collapse
+
+Take the [two trajectories](unit-11-governed-world-models-and-reality-grounding.qmd). If the clocks cannot be aligned,
+repeat the timing check in isolation. If they agree and the configurations
+differ, reproduce the mismatch in simulation first. Neither branch grants
+permission for another full-speed run.
 
 Planning systems often use one word for several distinct objects. Keeping them
 separate prevents a graph from inheriting powers it should not have.
@@ -313,12 +322,12 @@ recovery capacity. Running both branches in parallel may shorten elapsed time
 while increasing review collisions or making the shared controller contract
 change underneath one branch.
 
-A schedule therefore carries a vector of resources and burdens: compute,
-memory, network, tools, credentials, evaluator capacity, human attention,
-privacy exposure, rights constraints, energy, physical equipment, recovery
-reserve, and opportunity cost. It records slack and deadlines, but it does not
-compress unlike resources into one price unless a declared policy justifies
-the conversion.
+Imagine the team has one reviewer for the next hour. Two reviews take
+forty minutes each. Starting two builds at once can save machine time,
+but the reviews still overrun the hour by twenty minutes if neither can
+start early. Which result expires first? Record that deadline alongside
+the time and equipment each task needs. A cheaper machine cannot buy
+back an expired approval.
 
 Verification belongs on the critical path when an artifact cannot be consumed
 without it. Human review is not free because it occurs outside machine time.
@@ -395,6 +404,31 @@ This is another reason plans need semantic identities rather than only task
 positions. If an obligation moves in the graph, its identity and descendants
 should remain traceable. If two nodes appear similar, equivalence requires
 consumer-relative validation, not a matching label or embedding.
+
+Try a small replan. These times are hypothetical. A review of the
+original trace costs 15 minutes. The generator rebuild costs 20 and its
+integration check costs 10. One reviewer can spend five minutes on a
+matching pair of results. Everything is finished for version 7 when
+the controller changes to version 8. The grant here covers local
+analysis only. How much work would you repeat?
+
+<details>
+<summary>Trace the dependencies</summary>
+
+The trace review describes what happened on version 7. Keep it as
+history if its inputs and interpretation are unchanged. Rebuild for
+version 8, rerun the check and use the reviewer’s five minutes on the
+new package. That is 35 minutes of work instead of 50 for a serial
+repeat. Charge any time spent establishing reuse. With 15 minutes of
+extra checking, the simple repeat ties on effort. Parallel work can
+also erase the elapsed-time saving.
+
+If the trace review predicted behavior on the new controller, that
+conclusion depends on version 8 too. Reopen it. A fixed checklist
+that already identifies the affected work earns the same saving.
+Neither schedule permits a new physical trial.
+
+</details>
 
 The next unit develops the representation machinery for that validation.
 Planning decides which obligation should be lowered and when. Cognitive
@@ -510,7 +544,7 @@ Each case demands an observable test. A richer schema can reject some malformed
 records. Only task outcomes can show whether planning improves coordination,
 recovery, and cost.
 
-## The Strongest Simpler Baseline
+## When would direct control win? {#the-strongest-simpler-baseline}
 
 Planning should compete against direct execution, reactive control, fixed
 procedures, single-pass prompted plans, ordinary workflows, hierarchical or
@@ -535,7 +569,7 @@ they can be validated, a reactive controller with bounded deliberation may be
 safer and cheaper. Explicit planning should activate where dependencies,
 parallelism, delayed effects, alternatives, and recovery justify its cost.
 
-## What the Current Work Establishes
+## Which planning obligations have been tested? {#what-the-current-work-establishes}
 
 The current repository implements a substantial finite planning contract, but
 not a demonstrated planner.
@@ -599,7 +633,7 @@ measurement; independent evaluation and reproduction; and transfer across
 models, tasks, environments, and organizations. A finite DAG proof or clean
 trace is the starting contract, not the destination.
 
-## The Strongest Objection
+## Will the plan expire before anyone uses it? {#the-strongest-objection}
 
 Detailed plans can be obsolete before they are checked. In fast, partially
 observed environments, a reactive policy may use current state while a planner
@@ -624,7 +658,7 @@ near-term dependencies. Deeper planning activates for expensive, delayed,
 multi-party, or hard-to-reverse decisions. Feedback can narrow or abandon the
 plan without forcing every control loop through global deliberation.
 
-## Evidence That Would Change the Conclusion
+## What would favor reactive control? {#evidence-that-would-change-the-conclusion}
 
 Dynamic-task studies in which direct reactive control is safer, cheaper, and
 more recoverable would narrow when explicit planning should activate. If fixed
@@ -643,29 +677,14 @@ No one favorable benchmark should turn every task into a planning problem.
 The conclusion should remain conditional on task regime, consequence, and
 planning rent.
 
-## What This Establishes
+## Send the observation forward and hold the new trial {#what-this-establishes}
 
-A plan is a control artifact for preserving obligations through change. It is
-not a polished prediction of one future and not permission to make that future
-real.
+The writer can prepare a draft about the original run while the
+version 8 checks wait. Give the writer the observation that oscillation
+was recorded and the run stopped. Leave the cause open. The new
+controller cannot inherit the earlier result. Can a reader tell which
+of those statements survived the translation into a public page?
 
-The gantry plan remains useful because its nodes expose exactly why they are
-blocked, which assumptions they consume, and what feedback invalidates them.
-The generator branch and oscillation branch can proceed independently where
-their premises permit. They cannot merge across controller versions by
-convenience. The physical trial stays blocked until its evidence, authority,
-state, resource, and recovery dependencies are current.
-
-This structure lets a system replan without rewriting its mandate or erasing
-failed alternatives. It also reveals when planning is unnecessary or too
-expensive. The measure is not whether the graph is elegant. It is whether the
-system coordinates useful work and changes course better than simpler routes.
-
-Plans still cannot execute themselves. Each admitted obligation must be
-translated into representations that tools, models, verifiers, and people can
-share without losing meaning. Unit 13 follows that translation through
-semantic intermediate representations, relational structure, search, and
-target lowering.
 [Unit 13](unit-13-cognitive-compilation-and-semantic-ir.qmd) must preserve the
 accepted node version, input identities, prohibitions, evidence boundaries,
 and unresolved dependencies while producing a target candidate. The

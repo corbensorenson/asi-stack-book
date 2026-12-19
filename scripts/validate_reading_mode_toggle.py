@@ -13,6 +13,8 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ROOT / "editions" / "release_profiles.json"
 READING_MODE_INCLUDE = ROOT / "assets" / "reading-mode.html"
@@ -55,6 +57,20 @@ def live_human_view_policy() -> dict:
     return data["live_human_view_policy"]
 
 
+def reader_include_error(text: str) -> str | None:
+    """Check actual HTML order, including when navigation assets precede the pair."""
+    try:
+        includes = yaml.safe_load(text)["format"]["html"]["include-after-body"]
+    except (yaml.YAMLError, KeyError, TypeError):
+        return "_quarto.yml requires format.html.include-after-body"
+    pair = ("assets/reader-overlays.html", "assets/reading-mode.html")
+    if not isinstance(includes, list) or any(includes.count(path) != 1 for path in pair):
+        return "_quarto.yml requires one reader overlay and one reading mode include"
+    if includes.index(pair[0]) > includes.index(pair[1]):
+        return "_quarto.yml must include reader-overlays.html before reading-mode.html"
+    return None
+
+
 def main() -> None:
     errors: list[str] = []
     expected = reader_strip_keys()
@@ -70,6 +86,8 @@ def main() -> None:
         errors.append("Missing assets/reading-mode.html")
     if not overlay_text:
         errors.append("Missing assets/reader-overlays.html")
+    if error := reader_include_error(quarto_text):
+        errors.append(error)
     for path, text in (
         ("scripts/sync_scaffold.py", sync_text),
         ("_quarto.yml", quarto_text),
@@ -182,7 +200,8 @@ def main() -> None:
         "reader overlay section finder": "function findOverlaySection",
         "reader overlay operation function": "function applyReaderOverlayOperation",
         "reader overlay apply function": "function applyReaderOverlays",
-        "reader overlay apply call": "applyReaderOverlays()",
+        "reader overlay payload load": "readerOverlayPayload().then((payload) =>",
+        "reader overlay apply call": "applyReaderOverlays(payload);",
         "reader overlay metric prefix": 'const overlayMetricPrefix = "data-asi-reader-overlay"',
         "reader overlay processed attribute": "const overlayProcessedAttribute",
         "reader overlay total attribute": "const overlayTotalAttribute",

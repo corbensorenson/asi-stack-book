@@ -5,10 +5,11 @@ from __future__ import annotations
 
 import copy
 import json
-import subprocess
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from run_validation_registry import declared_replays
+from validation_runtime import replay_validator
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -300,9 +301,8 @@ def main() -> None:
         mutate(mutant)
         if not validate(mutant):
             errors.append(f"reconciliation mutation accepted: {name}")
-    result = subprocess.run(["python3", "scripts/validate_post_v2_1_outcomes.py"], cwd=ROOT, text=True, capture_output=True)
-    if result.returncode:
-        errors.append("underlying outcome validator failed")
+    for command, seconds in declared_replays(__file__, ["python3 scripts/validate_post_v2_1_outcomes.py"]):
+        replay_validator(ROOT, command, timeout=seconds)
     if errors:
         print("Post-v2.1 empirical reconciliation validation failed:")
         for error in errors:

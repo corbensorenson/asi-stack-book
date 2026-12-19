@@ -5,23 +5,23 @@ unit_id: "unit-19"
 
 ## The Best Model for the Wrong Job
 
-The repository workflow is now reusable. A new request asks the stack to find
-a vulnerable dependency, propose a patch, verify package resolution, and plan
-rollback.
+[Generate a stroke](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#two-strokes) in the offline lab.
 
-This is an illustrative continuation of the book's repository-change story,
-not a report of a deployed router or a new experiment.
+[Fit three rivals](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#rivals-on-projects) in the offline lab.
 
-The largest general model writes a correct patch but invents a package-manager
-flag. A deterministic analyzer can read the lockfile, including when the
-general model calls it itself. Routing has to earn its cost against that
-competent alternative. It can also choose an unready specialist or hide the
-cost of fallback.
+The patch is correct. The command to verify it uses a flag the package
+manager has never supported. Would you switch models, send the check to
+a specialist, or let the same model call a tool that reads the lockfile?
 
-Replaceability therefore needs two boundaries. Stable capability fields keep
-the job contract above implementations. Governed routing chooses among
-qualified candidates under cost, authority, evidence, and recovery. The stack
-can explore new substrates without letting novelty inherit readiness.
+In this fictional upgrade, the team needs to find a vulnerable dependency,
+patch it, check which versions will actually install and prepare a rollback.
+Give the model the same tool as the specialist. If both catch the
+error, what would a separate router buy?
+
+A **router** decides who gets each job. To compare replacements, keep
+the job and its success test fixed. A tool that can check a proposed
+upgrade may still lack permission to install it. Even a well-chosen
+specialist can [return no usable answer](#reader-route-score).
 
 ### Three checks before switching routes
 
@@ -33,10 +33,6 @@ gives the learned router a concrete result to beat. Finally, interrupt both
 candidates after preserving a partially reviewed report. A faster candidate
 whose checkpoint cannot resume that report earns a fresh-request route at
 most. [Follow the checkpoint decision](#checkpoints-must-preserve-more-than-weights).
-
-The later architecture comparisons answer narrower questions about
-granularity, accessible state and the work needed to decode or recover it.
-Use them when they change one of those three checks.
 
 ### Route around the verifier regression {#verifier-replacement-route}
 
@@ -60,7 +56,7 @@ A [grammar](https://corbensorenson.github.io/asi-stack-book/chapters/fast-genera
 
 ## Capability Identity Is Not Model Identity
 
-A capability field names a promise such as dependency-graph extraction,
+A **capability field** describes a job a replacement must do, such as dependency-graph extraction,
 bounded patch generation, source-grounded explanation, proof checking, or
 rollback verification. It states input and output types, semantic obligations,
 authority, performance and resource envelope, uncertainty, evidence,
@@ -70,44 +66,40 @@ A model, program, database, human or combination may fill the role. “Generate 
 
 ## Routing Is a Governed Decision
 
-A routing request binds task identity, capability requirements, context,
-authority ceiling, risk, deadline, quality and verification needs, resource
-budget, state constraints, privacy, fallback, and residual owner.
+The lockfile must stay inside the team. The deadline is ten minutes
+away. One checker has a twelve-minute queue. A second can start now
+but would send the file to an outside service. Which can you use?
 
-Count every candidate examined, including the baseline, humans, clarification and abstention. Record why each rejected candidate was ineligible. A versioned readiness record names the candidate’s scope, calibration, authority, dependencies, load, expiry and fallback.
+Neither meets both conditions. Ask for more time or hand the job to an
+authorized reviewer. Record which limit ruled each candidate out. A longer
+deadline can make the first eligible. It changes nothing about the second.
 
-Among eligible routes, compare total cost including verification. A small model with tool access can carry more risk than a large model confined to drafting. When costs conflict, apply the consumer’s declared policy to the candidates actually examined.
+Check each candidate’s scope, reliability, load and expiry against the
+task and its risks. Compare eligible routes at full cost, including
+selection, verification and recovery. Apply the requester’s priorities.
 
-The route receives a lease with a declared lifetime. Execution, answer, verification,
-observation, cost, and residuals return as distinct records. The router learns
-from complete outcomes without awarding itself support or widening authority.
+A **lease** limits what the chosen route may do and for how long.
+Keep the answer, verification, observed effect and cost separate. Name
+who will resolve anything left open. The router can learn from outcomes.
+It cannot grant itself wider permission.
 
 ## Route Correctness and Answer Correctness Are Separate
 
-A router can correctly choose the best available specialist and receive a
-wrong answer. It can choose an inferior route that succeeds by luck. It can
-abstain correctly while producing no answer. Evaluation must keep these events
-separate.
+Suppose the checker fails on an unfamiliar file format. If its documentation
+already excluded that format, the router missed a known constraint. If
+the format was covered and the tool crashed, investigate the tool first.
+Save what was known when the route was chosen. A successful retry can
+hide either failure.
 
-Route correctness asks whether the selected candidate was admissible and
-preferable under the frozen information and policy. Answer correctness asks
-whether the result satisfied the task. Outcome quality includes downstream
-effects and utility. Cost includes routing, context, execution, verification,
-fallback, human work, delay, recovery, and maintenance.
+Score the choice against the options and rules available then. Score
+the answer against the task. Check the outcome separately. Did the
+intended versions install, and at what cost in time, human work and
+recovery? Even a successful answer can be needlessly expensive.
 
-Training on answer labels alone can punish correct abstention and reward lucky
-overreach. Training on route labels can reproduce the evaluator’s preferences
-without improving outcomes. The ledger preserves both labels, disagreements,
-and the decision context.
-
-For the repository task, an unexpected manifest feature may defeat a tool
-whose admitted contract reasonably covered the request. That can be an
-execution failure after an appropriate route choice. Selecting the same tool
-when its incompatibility was already known is a routing error. The failure
-record preserves which information was available at selection; a later success
-cannot rewrite it. Fallback activates only if it is currently qualified and
-authorized for the affected work; otherwise the route narrows or holds. A successful general-model answer does
-not prove that the more expensive route was efficient.
+Training on answers alone can reward a lucky guess and penalize a
+justified abstention. Training on route labels alone can reward a
+selector whose choices never produce useful answers. Keep both scores
+and investigate disagreements.
 
 ### Does the router beat a coin toss at the same price?
 
@@ -165,20 +157,40 @@ Even shadow work can expose data, consume resources, or modify shared state.
 Its input purpose, isolation, and effects need admission; withholding the
 primary production action does not make exploration consequence-free.
 
-A toy batch illustrates the label distinction. Suppose the router predicts
-0.8 probability that a tool supports each of ten manifest formats, and eight
-are supported. That batch matches one compatibility prediction. Suppose only
-six of those eight outputs satisfy the independent result check. The answer
-acceptance fraction is six of eight, while attempted-route success is six of
-ten. Neither fraction is interchangeable with compatibility, and none of these
-small invented counts establishes calibration or validates every readiness
-obligation. Unresolved output checks must remain unresolved rather than being
-silently excluded to improve the fraction.
+Suppose a router predicts support for eight of ten formats. Eight work,
+but only six outputs pass an independent check. Compatibility is 8/10.
+Success is 6/8 among supported formats and 6/10 over all attempts.
+One invented batch cannot establish calibration.
 
-Feedback can be selective. Easy successful routes return clean labels while
-hard failures remain unresolved. The learning record preserves admitted
-requests, missing outcomes, human overrides, and delayed effects so calibration
-does not improve only on paper.
+### How many answers did the router get right? {#reader-route-score}
+
+On 60 synthetic requests, a classifier matched the intended route 59 times.
+The system made 20 correct final decisions. Ten were abstentions and ten
+were requests for clarification. How many correct answers remain?
+Would you retrain the router first?
+
+<details><summary>Count the answers, then inspect the attempts</summary>
+
+**Zero.** All 20 successes involved withholding an answer. To find
+out why the other requests failed, look one step earlier.
+
+Each request triggered four model calls. Three asked for individual
+answers. The fourth asked for three alternatives, but the parser put
+the same response in all three places. That gives 60 × 4 = 240 model
+outputs and 60 × 6 = 360 scored slots. None passed. Every output opened
+a reasoning block and lacked its closing marker. The records leave the
+stop reason unknown.
+
+Before changing the selector, try a development case where one candidate
+returns a complete, correct answer. Can the selector find it? With no
+passing candidate, this run cannot answer that question.
+
+[Inspect the saved outputs and scoring rule](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#post-v2.1-ambiguous-routing-result)
+
+</details>
+
+Easy successes can mask failures when feedback arrives late. Keep missing
+outcomes, overrides and delayed effects in the record.
 
 ## Specialists Need Lifecycle Governance
 
@@ -224,72 +236,79 @@ terminate, narrow, or escalate when further work cannot change the decision.
 
 ## Load and Scarcity Change the Best Route
 
-Readiness is not static under demand. A specialist that is fast and calibrated
-at low load may become slow, truncate work, lose context, or accumulate stale
-state when saturated. A human reviewer’s competence does not disappear when a
-queue grows, but meaningful review capacity does.
+A qualified reviewer can finish two cases before noon. Three arrive.
+One has a protected deadline. A department head offers to pay for
+priority on another. Whose work waits?
 
-The router observes queue depth, predicted latency, resource reservation,
-failure rate, calibration freshness, and recovery capacity. It does not route
-solely around congestion if the alternative lacks authority or quality. The
-result may be a later deadline, narrowed task, degraded service, or explicit
-refusal.
+Start with the allocation policy. Check service classes, reservations,
+rights to interrupt, emergency authority and appeal. Protect the
+deadline. For the other two cases, offer a later finish, a narrower
+task or extra review where permitted. Decline work if every available
+route lacks permission or falls short on quality.
 
-Priority is governed. A market bid, executive request, or internal benchmark
-should not silently displace protected or safety-critical work. The allocation
-policy names service classes, rights, deadlines, preemption, reservation,
-appeal, and emergency authority. Scarce human verification can be budgeted for
-the consequences where it changes decisions most.
+Before moving a job, check what follows it.
 
-Load balancing must preserve task and state identity. Moving a recurrent or
-adapted request to another replica may lose hidden state. Copying state may
-violate isolation. Retrying after a timeout can duplicate external effects.
-The route receipt records migration, replay, and uncertainty rather than
-calling the second attempt equivalent.
+* **State.** A replacement can lose a request’s memory. Copying it
+  can break isolation. If the first attempt timed out, find out
+  which effects already happened before retrying.
+* **Load.** Compare the queue, latency, failures and recovery capacity
+  with the conditions used to qualify the route. Check for lost context,
+  mixed tenants, calibration changes and speculative work already done.
+  Outside the tested range, reassess the route or use a qualified fallback.
+* **Shared dependencies.** Exercise the fallback with current artifacts.
+  Would it survive the loss of the same cloud, evaluator or data service?
 
-Capacity planning includes fallbacks. If every route depends on one cloud,
-model family, evaluator, or data service, nominal specialist diversity will
-collapse under the same outage. Reserve routes need periodic exercise and
-current artifacts, not only architecture diagrams.
+Record eligible routes, scarce resources, protected constraints, the
+choice, deferred work and who accepted the consequences. Compare
+predicted cost with actual cost through review and recovery. Track
+dropped, delayed and rescued work separately, including unresolved
+effects and their next owner.
 
-Scarcity also affects evidence. A cheap route can appear superior when costly
-failures are deferred to an overloaded review queue. Complete cost follows the
-work until acceptance, recovery, or residual transfer.
-
-The router should expose scarcity rather than hiding it behind a confident
-selection. A consumer may choose a slower qualified route, accept a narrower
-result, fund additional verification, or postpone the job. These are policy
-decisions, not model errors.
-
-Resource contention can also change safety. Memory pressure may evict context,
-batching may mix tenants, quantization may alter calibration, and speculative
-execution may cause work before final selection. Readiness records bind the
-operating envelope in which evidence was obtained. Crossing that envelope
-routes to fresh qualification or a conservative fallback.
-
-A mature scheduler learns demand and cost while preserving protected
-constraints. It cannot improve throughput by redefining dropped, delayed, or
-human-rescued work as successful. Capacity forecasts remain predictions;
-observed queues, outcomes, and residuals decide whether the current route is
-still admissible.
-
-Allocation receipts make this contestable. They record eligible candidates,
-scarcity facts, protected constraints, selected route, deferred work, predicted
-and actual cost, and who accepted the consequence. A downstream consumer can
-then distinguish “best qualified route” from “only route available under the
-current budget.” That distinction matters when the system later learns from
-the decision.
-
-It also prevents temporary scarcity from becoming permanent evidence that a
-candidate is inferior. Deferred and unavailable routes remain in the
-denominator, with the conditions under which they should be reconsidered.
-Absence today is not disqualification tomorrow.
+Tomorrow the third case may be first in line. Keep an unavailable
+route in the record with a reason and a date to reconsider it.
+Otherwise a future router could learn that a specialist was poor at
+a task the specialist never received.
 
 ### What does the person in the queue experience?
 
 DFlash drafts a block of tokens together using features from the target model. D3D can use the existing token prefix to prepare several possible next blocks while the target checks the current one. If a guess about the next prefix is wrong, that prepared work goes unused. Both designs leave token acceptance with the target. [DFlash](https://proceedings.mlr.press/v306/chen26bv.html) · [D3D](https://arxiv.org/html/2611.06425v1)
 
 D3D's MATH-500 serving run produced 154 tokens per second for one request and 864 across sixteen concurrent requests, using a 1.7B drafter and a 32B target. Its speedup over ordinary decoding dropped from 6.1× to 2.7× as ordinary decoding also gained from batching. Would you switch the overnight batch? Compare total completion time on its task mix. Would you switch a live assistant with a first-response deadline? Keep its current route until a measurement under load shows how long individual users wait. The aggregate token count cannot answer that question. [D3D, Table 2](https://arxiv.org/html/2611.06425v1)
+
+### Did three assignments change? {#how-many-moved}
+
+Eight tokens each need one expert. A routing system reports these
+loads before and after an adjustment.
+
+| Run | A | B | C | D |
+|---|---:|---:|---:|---:|
+| Before | 4 | 3 | 1 | 0 |
+| After | 2 | 2 | 2 | 2 |
+
+A colleague says exactly three tokens went to different experts.
+Can you tell from these counts?
+
+<details>
+<summary>Keep the token identities</summary>
+
+At least three moved. A had two extra assignments and B had one.
+But **all eight could have moved**. Each letter names the
+expert for the token at that position.
+
+| Log | Experts for tokens 1 through 8 |
+|---|---|
+| Before | `AAAABBBC` |
+| After, three moves | `AACDBBDC` |
+| After, eight moves | `BBCDAACD` |
+
+The loads come from [Figure 5 in the Kimi K3 report](https://arxiv.org/pdf/2607.24653v2#page=8).
+The logs are invented. The figure also shows individual connections.
+Those carry information the totals lose.
+
+[Check the lower bound](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#semantic-to-physical-route-compilation)
+and ask what you would need to measure to decide whether the change helped.
+
+</details>
 
 ## Replaceability Requires an ABI
 
@@ -326,6 +345,14 @@ replacement. Neither an object format nor a link receipt establishes a working
 capability-preserving compiler.
 
 ### Translate a prompt cache between models
+
+In a toy [attention head](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/knowledge-graph/dictionary.html#term-attention-head),
+two earlier tokens have stored keys for matching and scalar values 2
+and 6 for mixing. A new query gives the keys weights 0.75 and 0.25.
+The result is 0.75 × 2 + 0.25 × 6 = 3. Reuse only the second entry and
+its weight becomes 1. The result becomes 6. A cache saves computation
+by retaining earlier keys and values. What must a translated cache
+preserve if it changes which key the query favors?
 
 BridgeKV lets the larger model read the prompt and a smaller model generate from a translated cache. Compare all-small, translated, and all-large answers on the same cases. The reported 8B-to-1B speedup of 3.0× was measured against all-large on one A40. The 70B serving comparison was simulated. Test quality again because the small decoder chooses the output. [BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation](https://arxiv.org/pdf/2611.11761v1)
 
@@ -460,6 +487,12 @@ attention has been replaced. The recent Platonic result concerns specified
 alignment measures, not a small encoder outperforming large language models at
 general reasoning.
 
+Here a **layer** is a computation inside a network. In this example
+it produces an update. A residual connection can
+carry its input forward too. For one coordinate, 5 plus an update
+of −2 gives 3. A zero update leaves 5. See [equation 1](https://arxiv.org/pdf/2512.24880v2#page=3)
+for this additive case.
+
 [H-Net](https://arxiv.org/abs/2507.07955v2) instead learns byte-level chunk
 boundaries within a nested encoder/main/decoder hierarchy. It can use attention
 or state-space blocks and remains autoregressive. Deeper stages process a
@@ -501,10 +534,9 @@ the candidate's identity and recovery contract.
 [mHC](https://arxiv.org/abs/2512.24880v2) instead changes connectivity among
 multiple residual streams. [Attention Residuals](https://arxiv.org/abs/2603.15031v1)
 learns aggregation over earlier layer outputs; its block version retains
-coarser summaries to reduce communication and storage. These are additional
-architecture axes, not competing names for token mixing or agent learning
-topology. More streams and retained representations alter the activation
-and numerical contract even when an outer function signature stays fixed.
+coarser summaries to reduce communication and storage. Trace depth separately from token
+mixing. Keeping more values changes storage and numerical behavior
+even if the external interface stays fixed.
 
 The [mHC finetuning study](https://arxiv.org/abs/2607.18130v2) also prevents
 an easy generalization: on its frozen backbones, preserving identity mixing
@@ -546,20 +578,14 @@ carry, and which operation computes the sum? [Technical example and invariant](h
 
 ## Cyclic Memory Needs Residue and History
 
-A ring buffer reuses physical slots. Addressing only by residue loses which
-cycle produced the content. Events 7, 15, 23, and 31 all map to slot 7 in an
-eight-slot ring. The residue identifies location; the winding identifies the
-generation.
-
-A complete cyclic address binds residue and winding, or an equivalent epoch.
-The memory record also binds request, source, policy, update, freshness, and
-alias residuals. In this zero-based example, events 7 and 31 have windings 0
-and 3. After event 31 overwrites slot 7, an address for event 7 can detect that
-the slot now belongs to event 31. It cannot recover the evicted payload unless
-another permitted store retained it. The result is missing or stale, followed
-by an admissible source read, qualified fallback, or hold—not a relabeling of
-event 31 as event 7. A stale read cannot be admitted as fresh merely because the
-slot contains valid bytes.
+Return to [the eight-slot notebook](unit-14-virtual-context-and-durable-semantic-memory.qmd#reader-slot-and-field).
+Events 7, 15, 23 and 31 all use slot 7. The residue gives the
+location. The winding counts completed turns, from 0 through 3.
+After the last write, a request for turn 0 finds turn 3. Reject that
+match. An address detects an overwrite but cannot restore the evicted
+value. Consult another permitted store or report the gap. A reusable
+address also needs the request, source and policy that made the content
+eligible.
 
 Sparse attention has a related coverage boundary. Structural reachability of
 some positions does not establish semantic adequacy. Missing lags require a
@@ -760,7 +786,7 @@ The worked decision above compares specialist routing against a general model
 with deterministic tools, explicit permissions and escalation. When those
 tools cover the task, the direct workflow avoids unnecessary handoffs.
 
-## What the Current Work Establishes
+## Which learning results transfer? {#what-the-current-work-establishes}
 
 Finite routing checks cover authority, clarification, abstention and fallback. Whether a specialist gives a useful answer remains an empirical question. For the kernel ABI, a counterexample exposes missing checkpoint state. Two implementations still need a natural workload on which to demonstrate interchangeability.
 
@@ -774,10 +800,8 @@ To qualify a second substrate, inventory its state, inject a checkpoint omission
 
 ## Can the Fallback Survive the Same Failure? {#the-strongest-objection}
 
-Two specialists can share a single index, evaluator or credential service.
-Suppose the primary fails because its index is stale. A fallback reading the
-same snapshot can return the same outdated passage even if it uses different
-weights. Require a fallback to name the dependencies it shares and the
+Two specialists can return the same stale passage from a shared index
+even when their weights differ. Require a fallback to name the dependencies it shares and the
 failure it can actually cover. Evaluate recovery on the served outcome after
 the common dependency fails.
 

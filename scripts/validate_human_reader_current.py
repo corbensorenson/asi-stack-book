@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from pathlib import Path
 
 from build_human_reader_current import (
@@ -53,10 +54,9 @@ UNIT_01_REQUIRED = [
     "## One Architecture, Several Views",
     "## The Monolith Can Be the Right Baseline",
     "## Failure Modes of the Stack Thesis",
-    "## What the Current Work Establishes",
+    "## Which parts of Thursday can we test? {#what-the-current-work-establishes}",
     "## From Minimum Stack to Mature Architecture",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Which deployments would narrow the stack? {#evidence-that-would-change-the-conclusion}",
     "Capability does not confer authority",
     "The live research chapter remains at `argument` support",
     "It does not establish authentic approvals or receipts",
@@ -73,16 +73,15 @@ UNIT_02_REQUIRED = [
     "## A Route Ledger",
     "## Reuse Is the Main Long-Term Bet",
     "## Specialist Routes and Conditional Compute",
-    "## Compression Moves Burden",
+    "## Who pays for a smaller file? {#compression-moves-burden}",
     "## Selective Deliberation",
     "## Scaling Is a Variable, Not a Destiny",
     "## One Repository Campaign",
     "## Failure Modes",
-    "## The Strongest Objection",
-    "## What the Current Work Establishes",
+    "## Can the accounting consume the saving? {#the-strongest-objection}",
+    "## Which costs have actually been measured? {#what-the-current-work-establishes}",
     "## From Minimum Ledger to Governed Route Economy",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## When should we abandon the efficiency bet? {#evidence-that-would-change-the-conclusion}",
     "The live research chapter remains at `argument` support",
     "These artifacts establish finite accounting and transition discipline",
     "They do\nnot establish complete candidate search, accurate costs, calibrated quality",
@@ -108,18 +107,17 @@ UNIT_03_REQUIRED = [
     "## Assurance Under Secrecy",
     "## One Request Across Four Risk Levels",
     "## Failure Modes",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Would ordinary permissions catch the same mistake? {#the-strongest-simpler-baseline}",
+    "## What has the permission check ruled out? {#what-the-current-work-establishes}",
     "## From Minimum Authority to Governed Institutions",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## What would justify simpler permissions? {#evidence-that-would-change-the-conclusion}",
     "All four routed chapter cores remain at `argument` support",
     "They do not establish authentic identity or\nreceipts, deployed permission enforcement",
     "No hazardous-domain evaluation, public-safe strategic simulation",
     "No support or release state\nmoved",
 ]
 UNIT_23_REQUIRED = [
-    "## The Complete Bill",
+    "## Which request gets the last review? {#the-complete-bill}",
     "## Speed Is a Qualified Route",
     "## Deliberation Has a Failure Surface",
     "## Compression Moves Burden",
@@ -130,7 +128,6 @@ UNIT_23_REQUIRED = [
     "## Evidence and Experiments",
     "## Human Time and Organizational Cost",
     "## From Minimum Implementation to Mature System",
-    "## What This Establishes",
     "evidentiary authority are separate claims",
     "does not establish that the proposed controller is economically optimal",
 ]
@@ -147,8 +144,7 @@ UNIT_04_REQUIRED = [
     "## Failure Cases",
     "## What the Current Evidence Can Establish",
     "## From Minimum Implementation to a Mature Security Fabric",
-    "## The Strongest Objection",
-    "## What This Establishes",
+    "## When does oversight get in the way? {#the-strongest-objection}",
     "A successful local load is not release authority",
     "The conclusion should change if simpler systems prove equally effective",
 ]
@@ -162,14 +158,12 @@ UNIT_05_REQUIRED = [
     "## White-Box Evidence Starts a New Challenge",
     "## One Patch, Three Evidence Paths",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
+    "## Which correction deserves a second review? {#the-strongest-simpler-baseline}",
     "## What the Current Evidence Can Establish",
     "## From Minimum Implementation to a Mature Evidence System",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Can the record make weak evidence look strong? {#the-strongest-objection}",
+    "## Which oversight checks could we retire? {#evidence-that-would-change-the-conclusion}",
     "A passing test is not a method verdict",
-    "This Human Reader synthesis does not combine those narrower\nresults into a stronger conclusion",
 ]
 UNIT_06_REQUIRED = [
     "## The User Did Not Ask for That",
@@ -182,12 +176,11 @@ UNIT_06_REQUIRED = [
     "## One Proposal, Four Decisions",
     "## Revocation and Re-Contracting",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
+    "## Can a short instruction and a pause suffice? {#the-strongest-simpler-baseline}",
     "## What the Current Work Can Establish",
     "## From a Minimum Boundary to a Mature Control System",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Whose intent gets frozen? {#the-strongest-objection}",
+    "## What would justify less formal intent capture? {#evidence-that-would-change-the-conclusion}",
     "Alignment concerns the relation between result and mandate",
     "the approver is also an epistemic target",
 ]
@@ -203,14 +196,12 @@ UNIT_07_REQUIRED = [
     "## One Proposal, Four Governance Objects",
     "## Revocation and Descendant Retirement",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
+    "## Would a hearing protect the applicant? {#the-strongest-simpler-baseline}",
     "## What the Current Work Can Establish",
     "## From a Minimum Registry to a Mature Objective Service",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Can a constitution hide disagreement? {#the-strongest-objection}",
+    "## When would lighter rules protect dissent? {#evidence-that-would-change-the-conclusion}",
     "an optimizer\ncannot ratify its own purpose",
-    "This Human Reader synthesis does not combine those bounded results into a\nstronger theorem",
 ]
 UNIT_08_REQUIRED = [
     "## The Patch Leaves the Repository",
@@ -224,14 +215,12 @@ UNIT_08_REQUIRED = [
     "## Remedy Must Reach the Harmed Party",
     "## Concentration and Gradual Loss of Human Influence",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
+    "## Could a smaller institution hear the same appeal? {#the-strongest-simpler-baseline}",
     "## What the Current Work Can Establish",
     "## From a Minimum Packet to a Mature Governance Fabric",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Who checks the institution? {#the-strongest-objection}",
+    "## Which institutions could we do without? {#evidence-that-would-change-the-conclusion}",
     "Capability does not\ncreate mandate",
-    "This Human Reader synthesis does not combine the two finite reviews into a\nstronger theorem",
 ]
 UNIT_09_REQUIRED = [
     "## The Name That Survives the Upgrade",
@@ -243,11 +232,10 @@ UNIT_09_REQUIRED = [
     "## Authority Must Not Ride Along",
     "## The Proof Boundary",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
+    "## Would a registry and a rollback drill suffice? {#the-strongest-simpler-baseline}",
     "## From a Minimum Record to a Replacement Fabric",
     "## Which Decisions Need Reopening?",
     "[]{#evidence-that-would-change-the-conclusion}",
-    "## What This Establishes",
     "The field holds the\npromise. The implementation is one defeasible attempt to keep it",
     "No finite proof, schema, fixture, or clean local rollback can answer that\nquestion alone",
 ]
@@ -263,12 +251,11 @@ UNIT_10_REQUIRED = [
     "## Simulation Is an Instrument, Not a World",
     "## Effect Observation and Recovery",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Could the controller resolve the disagreement alone? {#the-strongest-simpler-baseline}",
+    "## What did the monitors establish? {#what-the-current-work-establishes}",
     "## From a Minimum Contract to an Observation Fabric",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Can four reports repeat one error? {#the-strongest-objection}",
+    "## What would make simpler fusion enough? {#evidence-that-would-change-the-conclusion}",
     "The test runner and reviewer both read artifacts produced from the same stale\nbuild cache",
     "The models establish neither environmental truth, calibration, causal\nindependence, useful fusion, physical safety, recovery, nor deployment\nreadiness",
 ]
@@ -283,12 +270,11 @@ UNIT_11_REQUIRED = [
     "## The Trial and the Receipt",
     "## Learning Without Rewriting History",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## What can a simpler predictor do? {#the-strongest-simpler-baseline}",
+    "## Which forecast did the trial contradict? {#what-the-current-work-establishes}",
     "## From a Minimum Contract to a Reality-Grounded Model Service",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## What if checking the forecast slows the response? {#the-strongest-objection}",
+    "## When should we drop a model branch? {#evidence-that-would-change-the-conclusion}",
     "The model's\nown predicted state cannot serve as that effect observation",
     "The claim-bearing empirical lane is prospectively specified but has not run",
 ]
@@ -306,12 +292,11 @@ UNIT_12_REQUIRED = [
     "## Branch Joins Are Semantic Decisions",
     "## Stop, Fallback, and Recovery Are Work",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## When would direct control win? {#the-strongest-simpler-baseline}",
+    "## Which planning obligations have been tested? {#what-the-current-work-establishes}",
     "## From a Minimum Planner to a Governed Control Service",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Will the plan expire before anyone uses it? {#the-strongest-objection}",
+    "## What would favor reactive control? {#evidence-that-would-change-the-conclusion}",
     "Reachability is not permission",
     "They do not establish decomposition quality, dependency truth or completeness",
 ]
@@ -330,13 +315,12 @@ UNIT_13_REQUIRED = [
     "## Repair by Identity and Observed Change",
     "## Reverse Compilation Is Not Mind Reading",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Could the model generate the answer directly? {#the-strongest-simpler-baseline}",
+    "## What survived translation? {#what-the-current-work-establishes}",
     "## From a Minimum Compiler to a Cognitive Toolchain",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
+    "## Can the intermediate language lose the point? {#the-strongest-objection}",
+    "## When should we remove the intermediate language? {#evidence-that-would-change-the-conclusion}",
     "## Release only the checked summary {#what-this-establishes}",
-    "None of these results transfers support to the other owners",
     "selected full route tied its baseline at 1.000 task accuracy while\nusing 1.913386 times the operations",
 ]
 UNIT_14_REQUIRED = [
@@ -356,14 +340,12 @@ UNIT_14_REQUIRED = [
     "## Forgetting Has Several Targets",
     "## Migration Must Preserve the Repair Path",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Would versioned retrieval catch the stale fact? {#the-strongest-simpler-baseline}",
+    "## What can a fresh read establish? {#what-the-current-work-establishes}",
     "## From a Minimum Context Service to Durable Memory",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Could memory amplify an error? {#the-strongest-objection}",
+    "## Can simpler retrieval preserve the same history? {#evidence-that-would-change-the-conclusion}",
     "Storage does not\ngrant context admission. Context admission does not establish belief",
-    "None of these results transfers support among the owners",
 ]
 UNIT_15_REQUIRED = [
     "## The Claim Everyone Approved",
@@ -385,12 +367,11 @@ UNIT_15_REQUIRED = [
     "## Runtime Truth Is a Separate Bridge",
     "## Downgrades Must Reach Every Known Consumer",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## How far can ordinary review go? {#the-strongest-simpler-baseline}",
+    "## How far do the review results travel? {#what-the-current-work-establishes}",
     "## From a Minimum Ledger to an Evidence Fabric",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Can the ledger preserve the wrong claim? {#the-strongest-objection}",
+    "## How would you compare two review teams? {#evidence-that-would-change-the-conclusion}",
     "A passing test, theorem, source, benchmark, review, or runtime observation is\nan evidence artifact. It does not automatically move the parent claim",
     "Silence after notification is not counted as\nsuccessful repair",
 ]
@@ -412,12 +393,11 @@ UNIT_16_REQUIRED = [
     "## Human Agency After Role Redesign",
     "## One Repository Change, One Accountable Route",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Would an issue tracker do the job? {#the-strongest-simpler-baseline}",
+    "## Which handoffs have been checked? {#what-the-current-work-establishes}",
     "## From a Minimum Job Contract to a Mature Labor Fabric",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## When does coordination turn into surveillance? {#the-strongest-objection}",
+    "## When should we stop typing jobs? {#evidence-that-would-change-the-conclusion}",
     "Their combination in\nthis chapter does not promote any core claim",
     "A harness can\ncoordinate tools; it cannot create legitimacy",
 ]
@@ -441,11 +421,11 @@ UNIT_17_REQUIRED = [
     "## Unknown External Effects Remain Open",
     "## One End-to-End Operational Route",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Can the operator recover with existing tools? {#the-strongest-simpler-baseline}",
+    "## How much recovery has been demonstrated? {#what-the-current-work-establishes}",
     "## From a Minimum Effect Route to a Mature Operations Fabric",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
+    "## Can the incident record become another failure? {#the-strongest-objection}",
+    "## Which safeguards could ordinary tools replace? {#evidence-that-would-change-the-conclusion}",
     "## Close the incident when the observed effect is settled {#what-this-establishes}",
     "None makes\nlogs identical to reality",
     "Combining them here does not create deployment evidence or promote a core\nclaim",
@@ -473,12 +453,11 @@ UNIT_18_REQUIRED = [
     "## Gradual Disempowerment Has No Single Incident",
     "## One Procedure, One Exchange, One Population",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Where do scripts and packages suffice? {#the-strongest-simpler-baseline}",
+    "## Which execution paths have evidence? {#what-the-current-work-establishes}",
     "## From a Minimum Procedure to a Governed Agent Ecology",
     "## Who Owns a Disputed Receipt?",
     "[]{#evidence-that-would-change-the-conclusion}",
-    "## What This Establishes",
     "Passing every local gate is one input, never the\nverdict",
     "It shows exact\nplaces where local evidence must stop",
 ]
@@ -506,7 +485,7 @@ UNIT_19_REQUIRED = [
     "## One Task, Five Qualified Routes",
     "## Failure Cases",
     "id=\"the-strongest-simpler-baseline\"",
-    "## What the Current Work Establishes",
+    "## Which learning results transfer? {#what-the-current-work-establishes}",
     "## From a Minimum Router to a Substrate Market",
     "## Can the Fallback Survive the Same Failure?",
     "## What Would Change the Routing Decision?",
@@ -538,12 +517,11 @@ UNIT_20_REQUIRED = [
     "## One Repository Learner, One Governed Run",
     "## Training Authority Expires",
     "## Failure Cases",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Can the usual training recipe match the result? {#the-strongest-simpler-baseline}",
+    "## Which representation choices have been tested? {#what-the-current-work-establishes}",
     "## From a Minimum Run Record to Adaptive Infrastructure",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Does the new vocabulary change an experiment? {#the-strongest-objection}",
+    "## When would separate encoders win? {#evidence-that-would-change-the-conclusion}",
     "It does not train\na model or establish resume equivalence",
     "The joined chapter therefore establishes a precise training and topology\ncontract",
 ]
@@ -566,11 +544,11 @@ UNIT_21_REQUIRED = [
     "## Adjudicating the Two Patches",
     "## Deoptimization and Retirement",
     "## Failure Modes",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Could the local owner keep the lesson? {#the-strongest-simpler-baseline}",
+    "## What did the update comparison resolve? {#what-the-current-work-establishes}",
     "## From Minimum Persistence to a Mature Learning System",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
+    "## Who pays for adjudication? {#the-strongest-objection}",
+    "## Where should the next lesson be stored? {#evidence-that-would-change-the-conclusion}",
     "## Keep each lesson where its cause can be checked {#what-this-establishes}",
     "The integrated adjudicator remains a research proposal.",
     "Deletion, forgetting,\n  influence removal, privacy, rights compliance, and external erasure each\n  need dedicated evidence.",
@@ -594,8 +572,8 @@ UNIT_22_REQUIRED = [
     "## Evidence Needs Authenticity Without a Truth Oracle",
     "## Repairing the Candidate's Assurance Path",
     "## Failure Modes",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Would an ordinary benchmark report suffice? {#the-strongest-simpler-baseline}",
+    "## How far does the evaluation reach? {#what-the-current-work-establishes}",
     "## From Minimum Evaluation to an Assurance System",
     "## Which Decision Changes After the Read?",
     "[]{#evidence-that-would-change-the-conclusion}",
@@ -624,12 +602,11 @@ UNIT_24_REQUIRED = [
     "## Beyond Digital Accelerators",
     "## One Workflow, Three Placements",
     "## Failure Modes",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Can one machine do the work? {#the-strongest-simpler-baseline}",
+    "## Which physical costs can we defend? {#what-the-current-work-establishes}",
     "## From Minimum Measurement to Governed Infrastructure",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Can one footprint estimate travel between sites? {#the-strongest-objection}",
+    "## Which measurements would change the deployment site? {#evidence-that-would-change-the-conclusion}",
     "No live scheduler, registry, portal,\nauthority service, network overlay, sandbox, federation, partition experiment",
     "It does not measure a natural workload or\nestablish performance, environmental impact, resilience, community outcome",
     "Both chapter cores remain at argument support",
@@ -658,12 +635,11 @@ UNIT_25_REQUIRED = [
     "## Improvement Velocity Has a Control Limit",
     "## Recursive Depth and Protected Boundaries",
     "## Failure Modes",
-    "## The Strongest Simpler Baseline",
-    "## What the Current Work Establishes",
+    "## Could a human checklist constrain the next change? {#the-strongest-simpler-baseline}",
+    "## What limits on improvement have been tested? {#what-the-current-work-establishes}",
     "## From One Replacement to a Governed Improvement Program",
-    "## The Strongest Objection",
-    "## Evidence That Would Change the Conclusion",
-    "## What This Establishes",
+    "## Could an improver learn to pass every gate? {#the-strongest-objection}",
+    "## What would justify a different improvement loop? {#evidence-that-would-change-the-conclusion}",
     "No live candidate-authored proposal, natural useful improvement",
     "no task generator, adaptive\ncandidate search, evolving archive",
     "All three chapter cores remain at argument support",
@@ -692,7 +668,7 @@ UNIT_26_REQUIRED = [
     "## One Research Loop",
     "## A Fresh-Checkout Test",
     "## Current Integrated Evidence",
-    "## The Strongest Simpler Baseline",
+    "## What would scoped Git recover? {#the-strongest-simpler-baseline}",
     "## What Would Change the Architecture",
     "## Keep the simplest workflow that can account for the effect {#what-this-establishes}",
     "not a completed reference implementation of the book",
@@ -701,6 +677,58 @@ UNIT_26_REQUIRED = [
     "do not include\nlanguage-model planning or generation in the integrated slice",
     "It does not\nestablish a complete deployed ASI Stack, whole-system safety",
 ]
+
+
+# Keep the one evidence limit that each example must communicate.
+# Reflow, surrounding prose and the position within the section can change.
+READER_LIMITS = {
+    "unit-05": (
+        "What the Current Evidence Can Establish",
+        "Combining the checks does not establish independent oversight.",
+    ),
+    "unit-07": (
+        "What the Current Work Can Establish",
+        "The checks cannot decide which rule is legitimate.",
+    ),
+    "unit-08": (
+        "What the Current Work Can Establish",
+        "The two reviews together cannot establish delivery.",
+    ),
+    "unit-13": (
+        "What survived translation? {#what-the-current-work-establishes}",
+        "The combined results cannot establish that the compiler preserves meaning.",
+    ),
+    "unit-14": (
+        "What can a fresh read establish? {#what-the-current-work-establishes}",
+        "A storage check cannot establish permission to reuse a summary.",
+    ),
+}
+
+
+def evidence_limit_errors(unit: str, text: str) -> list[str]:
+    if unit not in READER_LIMITS:
+        return []
+    heading, limit = READER_LIMITS[unit]
+    visible = re.sub(r"<!--.*?(?:-->|\Z)", "", text, flags=re.S)
+    visible = re.sub(r"^ {0,3}(```+|~~~+)[^\n]*\n.*?^ {0,3}\1[ \t]*$", "", visible, flags=re.M | re.S)
+    sections = re.findall(rf"^## {re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", visible, re.M | re.S)
+    if len(sections) == 1:
+        body = " ".join(sections[0].split())
+        if re.search(r"(?:^|[.!?] )" + re.escape(limit) + r"(?= |$)", body):
+            return []
+    return [f"{unit} needs its evidence limit in {heading!r}: {limit}"]
+
+
+def first_lesson_errors(source: str) -> list[str]:
+    """These entry points are linked by the Reader and Evidence Registry."""
+    source = re.sub(r"<!--.*?(?:-->|\Z)", "", source, flags=re.S)
+    source = re.sub(r"^ {0,3}(```+|~~~+)[^\n]*\n.*?^ {0,3}\1[ \t]*$", "", source, flags=re.M | re.S)
+    anchors = re.findall(r"^## [^\n]+?\{#([\w-]+)\}[ \t]*$", source, flags=re.M)
+    return [
+        f"Reader first-lesson.qmd needs exactly one heading for #{key}"
+        for key in ("first-sitting", "teacher-scale", "release-placement", "wide-citation-search", "local-serving-depth")
+        if anchors.count(key) != 1
+    ]
 
 
 def validate(manifest: dict, expected: dict, crosswalk: dict, expected_crosswalk: dict) -> list[str]:
@@ -741,6 +769,11 @@ def validate(manifest: dict, expected: dict, crosswalk: dict, expected_crosswalk
     quarto = (EDITION / "_quarto.yml").read_text(encoding="utf-8")
     if 'repo-subdir: "editions/reader_manuscript/current"' not in quarto:
         errors.append("Human Reader repository actions are not scoped to the independent manuscript tree")
+    lesson = EDITION / "first-lesson.qmd"
+    if "    - first-lesson.qmd" not in quarto or not lesson.is_file():
+        errors.append("Reader first lesson is missing from the current edition")
+    else:
+        errors.extend(first_lesson_errors(lesson.read_text(encoding="utf-8")))
     if "    - quickstart.qmd" not in quarto:
         errors.append("Human Reader utility route is absent from book navigation")
     utility_route = UTILITY_ROUTE.read_text(encoding="utf-8") if UTILITY_ROUTE.is_file() else ""
@@ -791,6 +824,7 @@ def validate(manifest: dict, expected: dict, crosswalk: dict, expected_crosswalk
                 artifact_path = ROOT / artifact.get("path", "")
                 if not artifact_path.is_file():
                     errors.append(f"{owner.get('chapter_id')}: crosswalk artifact reference is missing")
+    conclusions = set()
     for unit in units:
         path = EDITION / unit["source_file"]
         state = unit.get("state")
@@ -802,11 +836,20 @@ def validate(manifest: dict, expected: dict, crosswalk: dict, expected_crosswalk
             errors.append(f"{unit['unit_id']}: started source is missing")
             continue
         text = path.read_text(encoding="utf-8")
+        errors.extend(evidence_limit_errors(unit["unit_id"], text))
         expected_panel_include = f"{{{{< include ../generated/{unit['unit_id']}-status.qmd >}}}}"
         if expected_panel_include not in text:
             errors.append(f"{unit['unit_id']}: source does not include its generated research-status panel")
         if "chapters/" in text and "{{< include" in text and "../generated/" not in text:
             errors.append(f"{unit['unit_id']}: source appears to include a live technical chapter")
+        headings = re.findall(r"^## (.+)$", text, re.MULTILINE)
+        anchor = "{#what-this-establishes}"
+        final_heading = headings[-1] if headings else ""
+        decision = final_heading.removesuffix(anchor).strip().casefold()
+        if (not final_heading.endswith(" " + anchor) or text.count(anchor) != 1
+                or decision in {"", "what this establishes"} or decision in conclusions):
+            errors.append(f"{unit['unit_id']}: expected a distinct closing decision at the original anchor")
+        conclusions.add(decision)
         if state == "target_length_reached_ready_for_author_review" and not (
             unit["target_min_words"] <= unit["visible_word_count"] <= unit["target_max_words"]
         ):
@@ -1044,6 +1087,15 @@ def validate(manifest: dict, expected: dict, crosswalk: dict, expected_crosswalk
 
 
 def main() -> None:
+    from admission_guard import canonical_access
+    from build_human_reader_current import reader_stage
+
+    with canonical_access(ROOT):
+        reader_stage()
+        validate_current()
+
+
+def validate_current() -> None:
     expected, outputs = build()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     crosswalk = json.loads(CROSSWALK.read_text(encoding="utf-8"))

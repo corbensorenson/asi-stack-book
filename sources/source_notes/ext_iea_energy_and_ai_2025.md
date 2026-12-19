@@ -61,3 +61,7 @@ constraints.
 - Which workload-level measurements can reconcile with facility and grid records?
 - How should rebound, marginal generation, congestion, and embodied materials be counted?
 - What safe degraded modes exist when physical capacity or cooling is constrained?
+
+## December 12, 2026 passage review
+
+The [2025 report’s demand chapter](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) projects around 945 TWh globally in 2030 under the base case. Keep year, scenario and geography with the figure. It covers data centres generally. The US scenarios for 2028 in the Berkeley Lab report use another boundary.

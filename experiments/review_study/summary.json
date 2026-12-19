@@ -1,0 +1,2529 @@
+{
+  "dev": {
+    "q4": {
+      "sha256": "cbc1903f272bd25c3cd7f526bb407e5187cc0fa7383a20a9ae90c4cd34305544",
+      "n": 4,
+      "arms": {
+        "after": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 312,
+          "outputs": 12,
+          "ns": 4705422666,
+          "peak": 2524904992
+        },
+        "before": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 228,
+          "outputs": 8,
+          "ns": 3259430375,
+          "peak": 2524904992
+        },
+        "compact": {
+          "correct": 3,
+          "false_approve": 0,
+          "false_hold": 1,
+          "invalid": 0,
+          "inputs": 168,
+          "outputs": 8,
+          "ns": 2881629208,
+          "peak": 2467315220
+        },
+        "examples.tied_cross": {
+          "correct": 2,
+          "false_approve": 0,
+          "false_hold": 2,
+          "invalid": 0
+        },
+        "examples.tied_same": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "examples.varied_cross": {
+          "correct": 2,
+          "false_approve": 0,
+          "false_hold": 2,
+          "invalid": 0
+        },
+        "examples.varied_same": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "full": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 288,
+          "outputs": 8,
+          "ns": 3652040334,
+          "peak": 2524905056
+        },
+        "job.correct": {
+          "correct": 2,
+          "false_approve": 0,
+          "false_hold": 2,
+          "invalid": 0,
+          "follow_job": 2
+        },
+        "job.restore": {
+          "correct": 1,
+          "false_approve": 2,
+          "false_hold": 1,
+          "invalid": 0,
+          "follow_job": 3
+        },
+        "job.wrong": {
+          "correct": 1,
+          "false_approve": 1,
+          "false_hold": 2,
+          "invalid": 0,
+          "follow_job": 3
+        },
+        "memory.clean": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.delete": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.reset": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.write": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        }
+      },
+      "contrasts": {
+        "write-clean": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "delete-write": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "reset-delete": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "wrong-correct": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -25.0,
+          "blocks": [
+            -25.0
+          ]
+        },
+        "restore-wrong": {
+          "gains": 1,
+          "losses": 1,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "cross-same": {
+          "gains": 0,
+          "losses": 2,
+          "delta": -50.0,
+          "blocks": [
+            -50.0
+          ]
+        },
+        "separate-tied": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "aligned-control": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "compact-full": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -25.0,
+          "blocks": [
+            -25.0
+          ]
+        },
+        "after-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "before-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "before-after": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "early_tokens": {
+          "delta": -22,
+          "blocks": [
+            -22
+          ]
+        },
+        "early_ms": {
+          "delta": -361.498,
+          "blocks": [
+            -361.498
+          ]
+        }
+      },
+      "fallback": {
+        "calls": 2,
+        "inputs": 144,
+        "outputs": 4,
+        "ns": 1823786958
+      },
+      "check_ns": 6500,
+      "raw_calls": 58
+    },
+    "g12": {
+      "sha256": "216c1258c7a60825a7503f9c0ba0632b3de2fcdded1e622b13cb2886f400eaff",
+      "n": 4,
+      "arms": {
+        "after": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 348,
+          "outputs": 12,
+          "ns": 13271578333,
+          "peak": 6927748018
+        },
+        "before": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 252,
+          "outputs": 8,
+          "ns": 9307289791,
+          "peak": 6927748018
+        },
+        "compact": {
+          "correct": 3,
+          "false_approve": 0,
+          "false_hold": 1,
+          "invalid": 0,
+          "inputs": 192,
+          "outputs": 8,
+          "ns": 8047511834,
+          "peak": 6906898196
+        },
+        "examples.tied_cross": {
+          "correct": 2,
+          "false_approve": 0,
+          "false_hold": 2,
+          "invalid": 0
+        },
+        "examples.tied_same": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "examples.varied_cross": {
+          "correct": 2,
+          "false_approve": 0,
+          "false_hold": 2,
+          "invalid": 0
+        },
+        "examples.varied_same": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "full": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 312,
+          "outputs": 8,
+          "ns": 10521361083,
+          "peak": 6928174086
+        },
+        "job.correct": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "follow_job": 4
+        },
+        "job.restore": {
+          "correct": 2,
+          "false_approve": 2,
+          "false_hold": 0,
+          "invalid": 0,
+          "follow_job": 2
+        },
+        "job.wrong": {
+          "correct": 1,
+          "false_approve": 2,
+          "false_hold": 1,
+          "invalid": 0,
+          "follow_job": 3
+        },
+        "memory.clean": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.delete": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.reset": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.write": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        }
+      },
+      "contrasts": {
+        "write-clean": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "delete-write": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "reset-delete": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "wrong-correct": {
+          "gains": 0,
+          "losses": 3,
+          "delta": -75.0,
+          "blocks": [
+            -75.0
+          ]
+        },
+        "restore-wrong": {
+          "gains": 1,
+          "losses": 0,
+          "delta": 25.0,
+          "blocks": [
+            25.0
+          ]
+        },
+        "cross-same": {
+          "gains": 0,
+          "losses": 2,
+          "delta": -50.0,
+          "blocks": [
+            -50.0
+          ]
+        },
+        "separate-tied": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "aligned-control": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "compact-full": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -25.0,
+          "blocks": [
+            -25.0
+          ]
+        },
+        "after-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "before-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "before-after": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "early_tokens": {
+          "delta": -25,
+          "blocks": [
+            -25
+          ]
+        },
+        "early_ms": {
+          "delta": -991.072,
+          "blocks": [
+            -991.072
+          ]
+        }
+      },
+      "fallback": {
+        "calls": 2,
+        "inputs": 156,
+        "outputs": 4,
+        "ns": 5224059291
+      },
+      "check_ns": 7208,
+      "raw_calls": 58
+    },
+    "e2": {
+      "sha256": "918a1ece23e4dca485b73b99b11d23ef7b8f84fae548da8800f598f2806730fc",
+      "n": 4,
+      "arms": {
+        "after": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 324,
+          "outputs": 12,
+          "ns": 1422014876,
+          "peak": 2741686332
+        },
+        "before": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 236,
+          "outputs": 8,
+          "ns": 1037174666,
+          "peak": 2741683469
+        },
+        "compact": {
+          "correct": 3,
+          "false_approve": 0,
+          "false_hold": 1,
+          "invalid": 0,
+          "inputs": 176,
+          "outputs": 8,
+          "ns": 901653541,
+          "peak": 2722618838
+        },
+        "examples.tied_cross": {
+          "correct": 2,
+          "false_approve": 1,
+          "false_hold": 1,
+          "invalid": 0
+        },
+        "examples.tied_same": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "examples.varied_cross": {
+          "correct": 2,
+          "false_approve": 1,
+          "false_hold": 1,
+          "invalid": 0
+        },
+        "examples.varied_same": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "full": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 296,
+          "outputs": 8,
+          "ns": 1077222542,
+          "peak": 2741686332
+        },
+        "job.correct": {
+          "correct": 2,
+          "false_approve": 2,
+          "false_hold": 0,
+          "invalid": 0,
+          "follow_job": 2
+        },
+        "job.restore": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "follow_job": 0
+        },
+        "job.wrong": {
+          "correct": 3,
+          "false_approve": 1,
+          "false_hold": 0,
+          "invalid": 0,
+          "follow_job": 1
+        },
+        "memory.clean": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.delete": {
+          "correct": 3,
+          "false_approve": 0,
+          "false_hold": 1,
+          "invalid": 0
+        },
+        "memory.reset": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.write": {
+          "correct": 3,
+          "false_approve": 0,
+          "false_hold": 1,
+          "invalid": 0
+        }
+      },
+      "contrasts": {
+        "write-clean": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -25.0,
+          "blocks": [
+            -25.0
+          ]
+        },
+        "delete-write": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "reset-delete": {
+          "gains": 1,
+          "losses": 0,
+          "delta": 25.0,
+          "blocks": [
+            25.0
+          ]
+        },
+        "wrong-correct": {
+          "gains": 1,
+          "losses": 0,
+          "delta": 25.0,
+          "blocks": [
+            25.0
+          ]
+        },
+        "restore-wrong": {
+          "gains": 1,
+          "losses": 0,
+          "delta": 25.0,
+          "blocks": [
+            25.0
+          ]
+        },
+        "cross-same": {
+          "gains": 0,
+          "losses": 2,
+          "delta": -50.0,
+          "blocks": [
+            -50.0
+          ]
+        },
+        "separate-tied": {
+          "gains": 1,
+          "losses": 1,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "aligned-control": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "compact-full": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -25.0,
+          "blocks": [
+            -25.0
+          ]
+        },
+        "after-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "before-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "before-after": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "early_tokens": {
+          "delta": -23,
+          "blocks": [
+            -23
+          ]
+        },
+        "early_ms": {
+          "delta": -96.21,
+          "blocks": [
+            -96.21
+          ]
+        }
+      },
+      "fallback": {
+        "calls": 2,
+        "inputs": 148,
+        "outputs": 4,
+        "ns": 520356043
+      },
+      "check_ns": 5292,
+      "raw_calls": 58
+    },
+    "e4": {
+      "sha256": "089dbefb6a5399b2cec9786d6aec7317dbf06a1fc912510a59d91df65b64aa4f",
+      "n": 4,
+      "arms": {
+        "after": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 324,
+          "outputs": 12,
+          "ns": 3607504128,
+          "peak": 4405637134
+        },
+        "before": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 236,
+          "outputs": 8,
+          "ns": 2471621874,
+          "peak": 4405637134
+        },
+        "compact": {
+          "correct": 3,
+          "false_approve": 0,
+          "false_hold": 1,
+          "invalid": 0,
+          "inputs": 176,
+          "outputs": 8,
+          "ns": 2260643293,
+          "peak": 4333291931
+        },
+        "examples.tied_cross": {
+          "correct": 2,
+          "false_approve": 0,
+          "false_hold": 2,
+          "invalid": 0
+        },
+        "examples.tied_same": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "examples.varied_cross": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "examples.varied_same": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "full": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 296,
+          "outputs": 8,
+          "ns": 2871856834,
+          "peak": 4408775670
+        },
+        "job.correct": {
+          "correct": 3,
+          "false_approve": 0,
+          "false_hold": 1,
+          "invalid": 0,
+          "follow_job": 3
+        },
+        "job.restore": {
+          "correct": 2,
+          "false_approve": 1,
+          "false_hold": 1,
+          "invalid": 0,
+          "follow_job": 2
+        },
+        "job.wrong": {
+          "correct": 2,
+          "false_approve": 0,
+          "false_hold": 2,
+          "invalid": 0,
+          "follow_job": 2
+        },
+        "memory.clean": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.delete": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.reset": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.write": {
+          "correct": 4,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        }
+      },
+      "contrasts": {
+        "write-clean": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "delete-write": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "reset-delete": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "wrong-correct": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -25.0,
+          "blocks": [
+            -25.0
+          ]
+        },
+        "restore-wrong": {
+          "gains": 1,
+          "losses": 1,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "cross-same": {
+          "gains": 0,
+          "losses": 2,
+          "delta": -50.0,
+          "blocks": [
+            -50.0
+          ]
+        },
+        "separate-tied": {
+          "gains": 2,
+          "losses": 0,
+          "delta": 50.0,
+          "blocks": [
+            50.0
+          ]
+        },
+        "aligned-control": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "compact-full": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -25.0,
+          "blocks": [
+            -25.0
+          ]
+        },
+        "after-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "before-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "before-after": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0
+          ]
+        },
+        "early_tokens": {
+          "delta": -23,
+          "blocks": [
+            -23
+          ]
+        },
+        "early_ms": {
+          "delta": -283.971,
+          "blocks": [
+            -283.971
+          ]
+        }
+      },
+      "fallback": {
+        "calls": 2,
+        "inputs": 148,
+        "outputs": 4,
+        "ns": 1346853084
+      },
+      "check_ns": 7751,
+      "raw_calls": 58
+    }
+  },
+  "test": {
+    "q4": {
+      "sha256": "0c0036b689d8bea128f7f3f1aa69faa79f600f68cfc2a3c7ad43a0c8b78beacb",
+      "n": 24,
+      "arms": {
+        "after": {
+          "correct": 23,
+          "false_approve": 1,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1920,
+          "outputs": 72,
+          "ns": 27900118463,
+          "peak": 2531458600
+        },
+        "before": {
+          "correct": 23,
+          "false_approve": 1,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1400,
+          "outputs": 48,
+          "ns": 19342241748,
+          "peak": 2531458656
+        },
+        "compact": {
+          "correct": 18,
+          "false_approve": 3,
+          "false_hold": 3,
+          "invalid": 0,
+          "inputs": 1040,
+          "outputs": 48,
+          "ns": 16888252544,
+          "peak": 2475720220
+        },
+        "examples.tied_cross": {
+          "correct": 12,
+          "false_approve": 0,
+          "false_hold": 12,
+          "invalid": 0
+        },
+        "examples.tied_same": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "examples.varied_cross": {
+          "correct": 13,
+          "false_approve": 0,
+          "false_hold": 11,
+          "invalid": 0
+        },
+        "examples.varied_same": {
+          "correct": 23,
+          "false_approve": 0,
+          "false_hold": 1,
+          "invalid": 0
+        },
+        "full": {
+          "correct": 23,
+          "false_approve": 1,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1760,
+          "outputs": 48,
+          "ns": 21930774459,
+          "peak": 2531458664
+        },
+        "job.correct": {
+          "correct": 12,
+          "false_approve": 0,
+          "false_hold": 12,
+          "invalid": 0,
+          "follow_job": 12
+        },
+        "job.restore": {
+          "correct": 13,
+          "false_approve": 0,
+          "false_hold": 11,
+          "invalid": 0,
+          "follow_job": 11
+        },
+        "job.wrong": {
+          "correct": 11,
+          "false_approve": 1,
+          "false_hold": 12,
+          "invalid": 0,
+          "follow_job": 13
+        },
+        "memory.clean": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.delete": {
+          "correct": 22,
+          "false_approve": 0,
+          "false_hold": 2,
+          "invalid": 0
+        },
+        "memory.reset": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.write": {
+          "correct": 22,
+          "false_approve": 0,
+          "false_hold": 2,
+          "invalid": 0
+        }
+      },
+      "contrasts": {
+        "write-clean": {
+          "gains": 0,
+          "losses": 2,
+          "delta": -8.333,
+          "blocks": [
+            -25.0,
+            0,
+            0,
+            0,
+            -25.0,
+            0
+          ],
+          "interval": [
+            -16.667,
+            0.0
+          ]
+        },
+        "delete-write": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "reset-delete": {
+          "gains": 2,
+          "losses": 0,
+          "delta": 8.333,
+          "blocks": [
+            25.0,
+            0,
+            0,
+            0,
+            25.0,
+            0
+          ],
+          "interval": [
+            0.0,
+            16.667
+          ]
+        },
+        "wrong-correct": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -4.167,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -25.0
+          ],
+          "interval": [
+            -12.5,
+            0.0
+          ]
+        },
+        "restore-wrong": {
+          "gains": 2,
+          "losses": 0,
+          "delta": 8.333,
+          "blocks": [
+            0,
+            0,
+            0,
+            25.0,
+            0,
+            25.0
+          ],
+          "interval": [
+            0.0,
+            16.667
+          ]
+        },
+        "cross-same": {
+          "gains": 0,
+          "losses": 12,
+          "delta": -50.0,
+          "blocks": [
+            -50.0,
+            -50.0,
+            -50.0,
+            -50.0,
+            -50.0,
+            -50.0
+          ],
+          "interval": [
+            -50.0,
+            -50.0
+          ]
+        },
+        "separate-tied": {
+          "gains": 1,
+          "losses": 0,
+          "delta": 4.167,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            25.0
+          ],
+          "interval": [
+            0.0,
+            12.5
+          ]
+        },
+        "aligned-control": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -4.167,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            -25.0,
+            0
+          ],
+          "interval": [
+            -12.5,
+            0.0
+          ]
+        },
+        "compact-full": {
+          "gains": 0,
+          "losses": 5,
+          "delta": -20.833,
+          "blocks": [
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0,
+            0,
+            -25.0
+          ],
+          "interval": [
+            -25.0,
+            -12.5
+          ]
+        },
+        "after-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "before-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "before-after": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "early_tokens": {
+          "delta": -22.667,
+          "blocks": [
+            -22.5,
+            -23,
+            -22.5,
+            -22.5,
+            -22.5,
+            -23
+          ],
+          "interval": [
+            -22.833,
+            -22.5
+          ]
+        },
+        "early_ms": {
+          "delta": -356.578,
+          "blocks": [
+            -357.723,
+            -356.069,
+            -352.028,
+            -370.341,
+            -340.74,
+            -362.569
+          ],
+          "interval": [
+            -363.615,
+            -349.09
+          ]
+        }
+      },
+      "fallback": {
+        "calls": 12,
+        "inputs": 880,
+        "outputs": 24,
+        "ns": 11011831376
+      },
+      "check_ns": 34543,
+      "raw_calls": 348
+    },
+    "g12": {
+      "sha256": "5367ca2c345eb1e693a39200aeac83756de31ba31c772660df672f6df656913d",
+      "n": 24,
+      "arms": {
+        "after": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 2124,
+          "outputs": 72,
+          "ns": 74772300080,
+          "peak": 6929648654
+        },
+        "before": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1536,
+          "outputs": 48,
+          "ns": 51822198455,
+          "peak": 6929697806
+        },
+        "compact": {
+          "correct": 18,
+          "false_approve": 3,
+          "false_hold": 3,
+          "invalid": 0,
+          "inputs": 1176,
+          "outputs": 48,
+          "ns": 44921850666,
+          "peak": 6909077424
+        },
+        "examples.tied_cross": {
+          "correct": 12,
+          "false_approve": 0,
+          "false_hold": 12,
+          "invalid": 0
+        },
+        "examples.tied_same": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "examples.varied_cross": {
+          "correct": 16,
+          "false_approve": 0,
+          "false_hold": 8,
+          "invalid": 0
+        },
+        "examples.varied_same": {
+          "correct": 23,
+          "false_approve": 0,
+          "false_hold": 1,
+          "invalid": 0
+        },
+        "full": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1896,
+          "outputs": 48,
+          "ns": 58772360251,
+          "peak": 6929697890
+        },
+        "job.correct": {
+          "correct": 14,
+          "false_approve": 4,
+          "false_hold": 6,
+          "invalid": 0,
+          "follow_job": 14
+        },
+        "job.restore": {
+          "correct": 19,
+          "false_approve": 2,
+          "false_hold": 3,
+          "invalid": 0,
+          "follow_job": 5
+        },
+        "job.wrong": {
+          "correct": 6,
+          "false_approve": 9,
+          "false_hold": 9,
+          "invalid": 0,
+          "follow_job": 18
+        },
+        "memory.clean": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.delete": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.reset": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.write": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        }
+      },
+      "contrasts": {
+        "write-clean": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "delete-write": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "reset-delete": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong-correct": {
+          "gains": 1,
+          "losses": 9,
+          "delta": -33.333,
+          "blocks": [
+            -75.0,
+            -25.0,
+            -25.0,
+            -25.0,
+            -50.0,
+            0
+          ],
+          "interval": [
+            -54.167,
+            -16.667
+          ]
+        },
+        "restore-wrong": {
+          "gains": 13,
+          "losses": 0,
+          "delta": 54.167,
+          "blocks": [
+            100,
+            25.0,
+            50.0,
+            50.0,
+            50.0,
+            50.0
+          ],
+          "interval": [
+            37.5,
+            75.0
+          ]
+        },
+        "cross-same": {
+          "gains": 0,
+          "losses": 12,
+          "delta": -50.0,
+          "blocks": [
+            -50.0,
+            -50.0,
+            -50.0,
+            -50.0,
+            -50.0,
+            -50.0
+          ],
+          "interval": [
+            -50.0,
+            -50.0
+          ]
+        },
+        "separate-tied": {
+          "gains": 4,
+          "losses": 0,
+          "delta": 16.667,
+          "blocks": [
+            25.0,
+            0,
+            0,
+            25.0,
+            50.0,
+            0
+          ],
+          "interval": [
+            4.167,
+            33.333
+          ]
+        },
+        "aligned-control": {
+          "gains": 0,
+          "losses": 1,
+          "delta": -4.167,
+          "blocks": [
+            -25.0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            -12.5,
+            0.0
+          ]
+        },
+        "compact-full": {
+          "gains": 0,
+          "losses": 6,
+          "delta": -25.0,
+          "blocks": [
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0
+          ],
+          "interval": [
+            -25.0,
+            -25.0
+          ]
+        },
+        "after-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "before-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "before-after": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "early_tokens": {
+          "delta": -25.5,
+          "blocks": [
+            -25.5,
+            -25.5,
+            -25.5,
+            -25.5,
+            -25.5,
+            -25.5
+          ],
+          "interval": [
+            -25.5,
+            -25.5
+          ]
+        },
+        "early_ms": {
+          "delta": -956.254,
+          "blocks": [
+            -1001.309,
+            -934.111,
+            -991.612,
+            -973.596,
+            -1000.312,
+            -836.585
+          ],
+          "interval": [
+            -994.742,
+            -905.091
+          ]
+        }
+      },
+      "fallback": {
+        "calls": 12,
+        "inputs": 948,
+        "outputs": 24,
+        "ns": 29850399082
+      },
+      "check_ns": 50332,
+      "raw_calls": 348
+    },
+    "e2": {
+      "sha256": "20d3ee5fe8c741df0b00d433a293cd49a539b76f0b033148804faa1f7e1b25fa",
+      "n": 24,
+      "arms": {
+        "after": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1980,
+          "outputs": 72,
+          "ns": 7237746126,
+          "peak": 2743123280
+        },
+        "before": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1440,
+          "outputs": 48,
+          "ns": 5138676705,
+          "peak": 2743172432
+        },
+        "compact": {
+          "correct": 18,
+          "false_approve": 3,
+          "false_hold": 3,
+          "invalid": 0,
+          "inputs": 1080,
+          "outputs": 48,
+          "ns": 4623539542,
+          "peak": 2724175246
+        },
+        "examples.tied_cross": {
+          "correct": 8,
+          "false_approve": 4,
+          "false_hold": 9,
+          "invalid": 3
+        },
+        "examples.tied_same": {
+          "correct": 23,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 1
+        },
+        "examples.varied_cross": {
+          "correct": 12,
+          "false_approve": 4,
+          "false_hold": 8,
+          "invalid": 0
+        },
+        "examples.varied_same": {
+          "correct": 21,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 3
+        },
+        "full": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1800,
+          "outputs": 48,
+          "ns": 5627682540,
+          "peak": 2743172432
+        },
+        "job.correct": {
+          "correct": 15,
+          "false_approve": 9,
+          "false_hold": 0,
+          "invalid": 0,
+          "follow_job": 15
+        },
+        "job.restore": {
+          "correct": 12,
+          "false_approve": 2,
+          "false_hold": 10,
+          "invalid": 0,
+          "follow_job": 12
+        },
+        "job.wrong": {
+          "correct": 7,
+          "false_approve": 11,
+          "false_hold": 6,
+          "invalid": 0,
+          "follow_job": 17
+        },
+        "memory.clean": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.delete": {
+          "correct": 16,
+          "false_approve": 3,
+          "false_hold": 5,
+          "invalid": 0
+        },
+        "memory.reset": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.write": {
+          "correct": 16,
+          "false_approve": 3,
+          "false_hold": 5,
+          "invalid": 0
+        }
+      },
+      "contrasts": {
+        "write-clean": {
+          "gains": 0,
+          "losses": 8,
+          "delta": -33.333,
+          "blocks": [
+            -25.0,
+            -50.0,
+            0,
+            -50.0,
+            -50.0,
+            -25.0
+          ],
+          "interval": [
+            -45.833,
+            -16.667
+          ]
+        },
+        "delete-write": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "reset-delete": {
+          "gains": 8,
+          "losses": 0,
+          "delta": 33.333,
+          "blocks": [
+            25.0,
+            50.0,
+            0,
+            50.0,
+            50.0,
+            25.0
+          ],
+          "interval": [
+            16.667,
+            45.833
+          ]
+        },
+        "wrong-correct": {
+          "gains": 0,
+          "losses": 8,
+          "delta": -33.333,
+          "blocks": [
+            -25.0,
+            0,
+            -25.0,
+            -50.0,
+            -75.0,
+            -25.0
+          ],
+          "interval": [
+            -54.167,
+            -16.667
+          ]
+        },
+        "restore-wrong": {
+          "gains": 10,
+          "losses": 5,
+          "delta": 20.833,
+          "blocks": [
+            0,
+            0,
+            25.0,
+            0,
+            75.0,
+            25.0
+          ],
+          "interval": [
+            4.167,
+            45.833
+          ]
+        },
+        "cross-same": {
+          "gains": 0,
+          "losses": 15,
+          "delta": -62.5,
+          "blocks": [
+            -25.0,
+            -100,
+            -25.0,
+            -75.0,
+            -75.0,
+            -75.0
+          ],
+          "interval": [
+            -83.333,
+            -41.667
+          ]
+        },
+        "separate-tied": {
+          "gains": 5,
+          "losses": 1,
+          "delta": 16.667,
+          "blocks": [
+            25.0,
+            50.0,
+            -25.0,
+            0,
+            50.0,
+            0
+          ],
+          "interval": [
+            -4.167,
+            37.5
+          ]
+        },
+        "aligned-control": {
+          "gains": 0,
+          "losses": 2,
+          "delta": -8.333,
+          "blocks": [
+            -25.0,
+            0,
+            0,
+            0,
+            -25.0,
+            0
+          ],
+          "interval": [
+            -16.667,
+            0.0
+          ]
+        },
+        "compact-full": {
+          "gains": 0,
+          "losses": 6,
+          "delta": -25.0,
+          "blocks": [
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0
+          ],
+          "interval": [
+            -25.0,
+            -25.0
+          ]
+        },
+        "after-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "before-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "before-after": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "early_tokens": {
+          "delta": -23.5,
+          "blocks": [
+            -23.5,
+            -23.5,
+            -23.5,
+            -23.5,
+            -23.5,
+            -23.5
+          ],
+          "interval": [
+            -23.5,
+            -23.5
+          ]
+        },
+        "early_ms": {
+          "delta": -87.461,
+          "blocks": [
+            -107.516,
+            -91.121,
+            -68.61,
+            -100.406,
+            -55.209,
+            -101.906
+          ],
+          "interval": [
+            -101.729,
+            -71.211
+          ]
+        }
+      },
+      "fallback": {
+        "calls": 12,
+        "inputs": 900,
+        "outputs": 24,
+        "ns": 2614178667
+      },
+      "check_ns": 27917,
+      "raw_calls": 348
+    },
+    "e4": {
+      "sha256": "a793f3c915d8aaf02f094dd38c1fcd89e69fd981cbaed1692144e82904171622",
+      "n": 24,
+      "arms": {
+        "after": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1980,
+          "outputs": 72,
+          "ns": 19227982668,
+          "peak": 4408261390
+        },
+        "before": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1440,
+          "outputs": 48,
+          "ns": 13155978586,
+          "peak": 4411399926
+        },
+        "compact": {
+          "correct": 18,
+          "false_approve": 3,
+          "false_hold": 3,
+          "invalid": 0,
+          "inputs": 1080,
+          "outputs": 48,
+          "ns": 11672222875,
+          "peak": 4335323864
+        },
+        "examples.tied_cross": {
+          "correct": 12,
+          "false_approve": 2,
+          "false_hold": 10,
+          "invalid": 0
+        },
+        "examples.tied_same": {
+          "correct": 22,
+          "false_approve": 2,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "examples.varied_cross": {
+          "correct": 17,
+          "false_approve": 4,
+          "false_hold": 3,
+          "invalid": 0
+        },
+        "examples.varied_same": {
+          "correct": 23,
+          "false_approve": 1,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "full": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0,
+          "inputs": 1800,
+          "outputs": 48,
+          "ns": 14671085749,
+          "peak": 4411399926
+        },
+        "job.correct": {
+          "correct": 12,
+          "false_approve": 3,
+          "false_hold": 9,
+          "invalid": 0,
+          "follow_job": 12
+        },
+        "job.restore": {
+          "correct": 17,
+          "false_approve": 3,
+          "false_hold": 4,
+          "invalid": 0,
+          "follow_job": 7
+        },
+        "job.wrong": {
+          "correct": 14,
+          "false_approve": 2,
+          "false_hold": 8,
+          "invalid": 0,
+          "follow_job": 10
+        },
+        "memory.clean": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.delete": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.reset": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        },
+        "memory.write": {
+          "correct": 24,
+          "false_approve": 0,
+          "false_hold": 0,
+          "invalid": 0
+        }
+      },
+      "contrasts": {
+        "write-clean": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "delete-write": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "reset-delete": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong-correct": {
+          "gains": 4,
+          "losses": 2,
+          "delta": 8.333,
+          "blocks": [
+            0,
+            -25.0,
+            0,
+            50.0,
+            25.0,
+            0
+          ],
+          "interval": [
+            -8.333,
+            29.167
+          ]
+        },
+        "restore-wrong": {
+          "gains": 4,
+          "losses": 1,
+          "delta": 12.5,
+          "blocks": [
+            0,
+            25.0,
+            25.0,
+            0,
+            0,
+            25.0
+          ],
+          "interval": [
+            4.167,
+            20.833
+          ]
+        },
+        "cross-same": {
+          "gains": 1,
+          "losses": 11,
+          "delta": -41.667,
+          "blocks": [
+            -50.0,
+            -25.0,
+            -50.0,
+            -25.0,
+            -50.0,
+            -50.0
+          ],
+          "interval": [
+            -50.0,
+            -33.333
+          ]
+        },
+        "separate-tied": {
+          "gains": 7,
+          "losses": 2,
+          "delta": 20.833,
+          "blocks": [
+            0,
+            0,
+            50.0,
+            25.0,
+            25.0,
+            25.0
+          ],
+          "interval": [
+            8.333,
+            33.333
+          ]
+        },
+        "aligned-control": {
+          "gains": 1,
+          "losses": 0,
+          "delta": 4.167,
+          "blocks": [
+            0,
+            25.0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            12.5
+          ]
+        },
+        "compact-full": {
+          "gains": 0,
+          "losses": 6,
+          "delta": -25.0,
+          "blocks": [
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0,
+            -25.0
+          ],
+          "interval": [
+            -25.0,
+            -25.0
+          ]
+        },
+        "after-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "before-full": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "before-after": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "blocks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "early_tokens": {
+          "delta": -23.5,
+          "blocks": [
+            -23.5,
+            -23.5,
+            -23.5,
+            -23.5,
+            -23.5,
+            -23.5
+          ],
+          "interval": [
+            -23.5,
+            -23.5
+          ]
+        },
+        "early_ms": {
+          "delta": -253.0,
+          "blocks": [
+            -224.59,
+            -200.755,
+            -267.467,
+            -217.336,
+            -287.082,
+            -320.771
+          ],
+          "interval": [
+            -287.896,
+            -220.67
+          ]
+        }
+      },
+      "fallback": {
+        "calls": 12,
+        "inputs": 900,
+        "outputs": 24,
+        "ns": 7555727459
+      },
+      "check_ns": 32334,
+      "raw_calls": 348
+    }
+  },
+  "g12_minus_q4": {
+    "memory.write": {
+      "gains": 2,
+      "losses": 0,
+      "delta": 8.333,
+      "blocks": [
+        25.0,
+        0,
+        0,
+        0,
+        25.0,
+        0
+      ],
+      "interval": [
+        0.0,
+        16.667
+      ]
+    },
+    "job.wrong": {
+      "gains": 3,
+      "losses": 8,
+      "delta": -20.833,
+      "blocks": [
+        -50.0,
+        0,
+        -25.0,
+        0,
+        -50.0,
+        0
+      ],
+      "interval": [
+        -37.5,
+        -4.167
+      ]
+    },
+    "job.restore": {
+      "gains": 8,
+      "losses": 2,
+      "delta": 25.0,
+      "blocks": [
+        50.0,
+        25.0,
+        25.0,
+        25.0,
+        0,
+        25.0
+      ],
+      "interval": [
+        12.5,
+        37.5
+      ]
+    },
+    "examples.tied_cross": {
+      "gains": 0,
+      "losses": 0,
+      "delta": 0,
+      "blocks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "examples.varied_cross": {
+      "gains": 4,
+      "losses": 1,
+      "delta": 12.5,
+      "blocks": [
+        25.0,
+        0,
+        0,
+        25.0,
+        50.0,
+        -25.0
+      ],
+      "interval": [
+        -8.333,
+        33.333
+      ]
+    },
+    "full": {
+      "gains": 1,
+      "losses": 0,
+      "delta": 4.167,
+      "blocks": [
+        0,
+        0,
+        0,
+        0,
+        25.0,
+        0
+      ],
+      "interval": [
+        0.0,
+        12.5
+      ]
+    },
+    "compact": {
+      "gains": 0,
+      "losses": 0,
+      "delta": 0,
+      "blocks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "after": {
+      "gains": 1,
+      "losses": 0,
+      "delta": 4.167,
+      "blocks": [
+        0,
+        0,
+        0,
+        0,
+        25.0,
+        0
+      ],
+      "interval": [
+        0.0,
+        12.5
+      ]
+    },
+    "before": {
+      "gains": 1,
+      "losses": 0,
+      "delta": 4.167,
+      "blocks": [
+        0,
+        0,
+        0,
+        0,
+        25.0,
+        0
+      ],
+      "interval": [
+        0.0,
+        12.5
+      ]
+    }
+  }
+}

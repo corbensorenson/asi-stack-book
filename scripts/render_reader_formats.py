@@ -15,10 +15,12 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
 
 import build_reader_edition
+from book_rehearsal import budget
+from build_tested_site_bundle import file_rows
+from validation_runtime import execute_guarded, run_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "build" / "reader_edition"
@@ -32,72 +34,64 @@ FORMAT_EXTENSIONS = {
 PRESERVED_ARTIFACT_DIR = "format_artifacts"
 
 
-def find_artifacts(output_dir: Path, fmt: str) -> list[str]:
-    suffixes = FORMAT_EXTENSIONS.get(fmt, [])
-    artifacts: list[str] = []
-    search_root = output_dir / "_reader_site" if fmt == "html" and (output_dir / "_reader_site").exists() else output_dir
-    for path in search_root.rglob("*"):
-        if not path.is_file():
-            continue
-        if PRESERVED_ARTIFACT_DIR in path.relative_to(output_dir).parts:
-            continue
-        if any(path.name.endswith(suffix) for suffix in suffixes):
-            artifacts.append(str(path.relative_to(output_dir)))
-    return sorted(artifacts)
-
-
-def preserve_artifacts(output_dir: Path, fmt: str, artifacts: list[str]) -> list[str]:
-    """Snapshot format outputs before a later Quarto render cleans the directory."""
-
-    snapshot_dir = output_dir / PRESERVED_ARTIFACT_DIR / fmt
-    if snapshot_dir.exists():
-        shutil.rmtree(snapshot_dir)
-    snapshot_dir.mkdir(parents=True, exist_ok=True)
-
-    if fmt == "html" and (output_dir / "_reader_site").is_dir():
-        shutil.copytree(output_dir / "_reader_site", snapshot_dir / "_reader_site")
-        return sorted(
-            str(path.relative_to(output_dir))
-            for path in snapshot_dir.rglob("*")
-            if path.is_file()
-        )
-
-    preserved: list[str] = []
-    for artifact in artifacts:
-        src = output_dir / artifact
-        if not src.is_file():
-            continue
-        dst = snapshot_dir / artifact
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
-        preserved.append(str(dst.relative_to(output_dir)))
-    return sorted(preserved)
-
-
-def run_render(output_dir: Path, fmt: str) -> dict[str, object]:
+def run_render(source: Path, fmt: str) -> dict[str, object]:
+    """Run each format against clean sources, retaining only verified snapshots."""
+    if fmt not in FORMAT_EXTENSIONS:
+        raise ValueError(f"unsupported Reader format: {fmt}")
+    work = source.parent
+    snapshot = source / PRESERVED_ARTIFACT_DIR / fmt
+    if snapshot.exists() or snapshot.is_symlink():
+        raise ValueError(f"preserving existing snapshot at {snapshot}")
     command = ["quarto", "render", "--to", fmt]
-    with tempfile.NamedTemporaryFile("w+", encoding="utf-8", errors="ignore") as log_file:
-        result = subprocess.run(
-            command,
-            cwd=output_dir,
-            check=False,
-            text=True,
-            stdout=log_file,
-            stderr=subprocess.STDOUT,
+    with tempfile.TemporaryDirectory(dir=work, prefix="render-") as temp_dir:
+        directory = Path(temp_dir) / "source"
+        shutil.copytree(source, directory, ignore=shutil.ignore_patterns(PRESERVED_ARTIFACT_DIR))
+        folder = run_directory(ROOT, "reader-render")
+        log = folder / f"{fmt}.log"
+        result = execute_guarded(
+            command, source_root=ROOT, cwd=directory, log=log,
+            timeout=1800 if fmt == "pdf" else 900, max_log_bytes=4 * 1024 * 1024,
+            check_resources=lambda: budget(work),
         )
-        log_file.seek(0)
-        output = log_file.read()
-    artifacts = find_artifacts(output_dir, fmt) if result.returncode == 0 else []
-    preserved_artifacts = preserve_artifacts(output_dir, fmt, artifacts) if artifacts else []
-    return {
-        "format": fmt,
-        "status": "rendered" if result.returncode == 0 else "failed",
-        "returncode": result.returncode,
-        "command": " ".join(command),
-        "artifacts": artifacts,
-        "preserved_artifacts": preserved_artifacts,
-        "log_excerpt": output[-4000:],
-    }
+        site = directory / "_reader_site"
+        artifacts = []
+        site_files = []
+        if result["status"] == "passed" and not result["log_truncated"] and site.is_dir():
+            if site.is_symlink():
+                raise ValueError(f"linked Reader site. Inspect {log}")
+            for path in site.rglob("*"):
+                if path.is_symlink() or not (path.is_file() or path.is_dir()):
+                    raise ValueError(f"unsafe Reader snapshot entry. Inspect {log}")
+                if path.is_file():
+                    site_files.append(path)
+                    if path.suffix in FORMAT_EXTENSIONS[fmt] and path.stat().st_size:
+                        artifacts.append(path)
+        status = result["status"]
+        if status == "passed" and not artifacts:
+            status = "log_limit" if result["log_truncated"] else "missing_artifact"
+        record = {
+            "format": fmt, "status": "rendered" if status == "passed" else "failed",
+            "returncode": result["exit_code"], "command": " ".join(command),
+            "artifacts": [], "preserved_artifacts": [],
+            "log_excerpt": log.read_bytes()[-4000:].decode("utf-8", errors="replace"),
+        }
+        if status != "passed":
+            record.update(reason=status, log=str(log))
+            return record
+        snapshot.mkdir(parents=True)
+        # Move within the private workspace. Quarto caches and scratch files
+        # disappear with this format's source copy.
+        for path in site_files if fmt == "html" else artifacts:
+            target = snapshot / path.relative_to(directory)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            path.rename(target)
+        record["artifacts"] = sorted(str((snapshot / path.relative_to(directory)).relative_to(source))
+                                     for path in artifacts)
+        record["preserved_artifacts"] = sorted(str(path.relative_to(source))
+                                               for path in snapshot.rglob("*") if path.is_file())
+        log.unlink()
+        folder.rmdir()
+        return record
 
 
 def write_report(
@@ -134,7 +128,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="generated reader-edition source directory")
     parser.add_argument(
         "--formats",
-        nargs="+",
+        nargs="+", choices=sorted(FORMAT_EXTENSIONS),
         default=list(DEFAULT_FORMATS),
         help="Quarto formats to render, for example: html epub docx pdf",
     )
@@ -148,40 +142,38 @@ def main() -> None:
     args = parse_args()
     formats = list(dict.fromkeys(args.formats + (["pdf"] if args.include_pdf else [])))
 
-    if args.check:
-        if shutil.which("quarto") is None:
-            raise SystemExit("Reader format render check failed: quarto is not on PATH.")
-        with tempfile.TemporaryDirectory(prefix="asi-reader-render-check-") as temp_dir:
-            summary = build_reader_edition.generate(Path(temp_dir), args.profile)
-            if not (Path(temp_dir) / "reader_manifest.json").exists():
-                raise SystemExit("Reader format render check failed: missing reader_manifest.json.")
-            print(
-                "Reader format render check passed: "
-                f"{summary['chapters']} chapters ready for formats {', '.join(formats)}."
-            )
-            return
-
     if shutil.which("quarto") is None:
-        raise SystemExit("Cannot render reader formats: quarto is not on PATH.")
-
-    output_dir = Path(args.output)
-    summary = build_reader_edition.generate(output_dir, args.profile)
-    render_records: list[dict[str, object]] = []
-    for fmt in formats:
-        record = run_render(output_dir, fmt)
-        render_records.append(record)
-        print(f"{fmt}: {record['status']}")
-        if args.stop_on_fail and record["status"] != "rendered":
-            break
-
-    report = write_report(output_dir, args.profile, summary, render_records)
-    report_path = output_dir / "reader_render_report.json"
-    failed = [record["format"] for record in render_records if record["status"] != "rendered"]
-    print(f"Reader render report wrote: {report_path}")
-    if failed:
-        print(f"Failed formats: {', '.join(str(value) for value in failed)}")
-        raise SystemExit(1)
-    print(f"Rendered formats recorded: {len(report['format_results'])}")
+        raise SystemExit("Reader formats require quarto on PATH.")
+    output = Path(args.output)
+    if not args.check:
+        build_reader_edition.check_destination(output)
+    with build_reader_edition.checked_workspace(
+        args.profile, extra=("scripts/render_reader_formats.py",)
+    ) as (directory, summary, inputs, guard):
+        if args.check:
+            print(f"Reader format render check passed: {summary['chapters']} chapters ready for formats {', '.join(formats)}.")
+            return
+        sources = file_rows(directory)
+        records = []
+        for fmt in formats:
+            record = run_render(directory, fmt)
+            records.append(record)
+            print(f"{fmt}: {record['status']}")
+            if record["status"] != "rendered":
+                print(f"{record['reason']}. Inspect {record['log']}")
+                if args.stop_on_fail or record["reason"] == "cancelled":
+                    break
+        if any(record["status"] != "rendered" for record in records):
+            raise SystemExit("Reader rendering failed. Existing output preserved.")
+        current = file_rows(directory)
+        if [row for row in current if not row["path"].startswith(PRESERVED_ARTIFACT_DIR + "/")] != sources:
+            raise ValueError("Reader sources changed while rendering")
+        actual = {row["path"] for row in current if row["path"].startswith(PRESERVED_ARTIFACT_DIR + "/")}
+        if actual != {name for record in records for name in record["preserved_artifacts"]}:
+            raise ValueError("snapshot inventory changed while rendering")
+        write_report(directory, args.profile, {**summary, "output_dir": str(output)}, records)
+        build_reader_edition.install_workspace(output, directory, summary, inputs, guard, rendered=True)
+    print(f"Reader render report wrote: {output / 'reader_render_report.json'}")
 
 
 if __name__ == "__main__":

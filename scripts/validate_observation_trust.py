@@ -6,7 +6,6 @@ from __future__ import annotations
 import copy
 import json
 import re
-import subprocess
 from pathlib import Path
 
 
@@ -276,18 +275,12 @@ def validate_lean_surface() -> None:
     )
     if declarations != THEOREMS:
         raise SystemExit(f"Observation-trust Lean theorem surface drifted: {declarations}")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/ObservationTrust.lean"],
-        cwd=ROOT / "lean",
-        capture_output=True,
-        text=True,
-    )
-    if completed.returncode:
-        raise SystemExit(
-            "Observation-trust Lean recompilation failed:\n"
-            + completed.stdout
-            + completed.stderr
-        )
+    # The Reader replays the independence rule without the Lean tooling.
+    from lean_module_check import check_module
+
+    lean_error = check_module(ROOT, "AsiStackProofs/ObservationTrust.lean")
+    if lean_error:
+        raise SystemExit(f"Observation-trust Lean recompilation failed: {lean_error}")
 
 
 def lifecycle_mutations() -> list[tuple[str, dict, str, dict, str]]:

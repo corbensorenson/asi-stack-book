@@ -5,11 +5,11 @@ from __future__ import annotations
 
 import copy
 import json
-from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from build_negative_inference_surface_audit import ROOT, OUT, audit
+from build_negative_inference_surface_audit import DOC, ROOT, OUT, audit, audit_stage, render_doc
+from admission_guard import canonical_access
 
 
 SCHEMA = ROOT / "schemas/negative_inference_surface_audit.schema.json"
@@ -26,9 +26,18 @@ def errors(value: dict, expected: dict) -> list[str]:
 
 
 def main() -> None:
+    with canonical_access(ROOT):
+        if audit_stage().exists():
+            raise SystemExit("Language audit refresh incomplete. Inspect the staged files before retrying.")
+        validate()
+
+
+def validate() -> None:
     value = json.loads(OUT.read_text(encoding="utf-8"))
     expected = audit(value["recorded_date"])
     failures = errors(value, expected)
+    if not DOC.is_file() or DOC.read_bytes() != render_doc(expected).encode():
+        failures.append("audit report is missing or disagrees with the current audit")
     mutations = []
 
     def add(label, edit):

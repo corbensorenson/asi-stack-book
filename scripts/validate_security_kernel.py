@@ -7,10 +7,10 @@ import json
 from itertools import permutations
 from pathlib import Path
 import re
-import subprocess
 import sys
 from typing import Any
 
+from lean_module_check import check_module
 from validate_protocol_examples import validate_value
 
 
@@ -659,17 +659,10 @@ def main() -> None:
             print(f" - {error}")
         sys.exit(1)
 
-    compile_result = subprocess.run(
-        ["lake", "env", "lean", str(LEAN.relative_to(ROOT))],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if compile_result.returncode != 0:
+    failure = check_module(ROOT, "AsiStackProofs/SecurityKernel.lean")
+    if failure:
         print("Security kernel harness failed:")
-        print(compile_result.stdout)
-        print(compile_result.stderr)
+        print(failure)
         sys.exit(1)
 
     lean_text = LEAN.read_text(encoding="utf-8")

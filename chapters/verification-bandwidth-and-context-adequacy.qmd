@@ -4,7 +4,7 @@ chapter_id: "verification-bandwidth-and-context-adequacy"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-27"
+last_updated: "2026-12-19"
 primary_sources:
   - "verification_bandwidth"
   - "vcm_public"
@@ -29,7 +29,7 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All sixteen assigned source notes are mapped at their inspected boundaries; four local raw caches have passage review, `vcm_editable` remains connector/source-note mapped, and the eleven external records remain bounded comparators rather than local evaluation evidence."
+  - "Local sources explain the adequacy contract. A passage review of an outside comparison supplies no new evaluation of this verifier. The residual compiler proposal supplies an example of a shared interpretation error."
   - "The original admission and capacity fixtures are authored and zero-model: 3 valid/5 rejecting admission records, 2 valid/7 rejecting contradiction traces, and 3 valid/5 rejecting capacity traces. The 12-unit record models 66 all-pairwise obligations, checks 18, and leaves 48 residual; the named decomposition models 24 obligations including 6 boundary checks. No natural claim, model contradiction-rate, distractor study, citation audit, behavioral suite, formal neural-network property check, independent evaluator, adequacy classifier, deployed ledger, useful advantage, or transfer is represented by those fixtures. The later SciFact study separately measures finite verdict and citation decisions."
   - "Four of the 14 activation-baseline Lean declarations are physically retired: one assumption projection, two copied summary projections, and one theorem that mislabeled an adequacy route as permission to assign verified support. The exact 35-theorem replacement surface adds a computable four-event transaction and arbitrary-run identity, non-authority, trace, composition, and receipt-custody results whose strongest route is evidence-gate handoff. It does not prove a model-cognition law, obligation completeness, evaluator competence or independence, formal-model fidelity, calibrated adequacy, usefulness, safety, or transfer."
   - "No core support transition is authorized."
@@ -136,10 +136,10 @@ or transfer.
 
 ### Claim-source mapping status
 
-Appendix C maps all sixteen assigned sources. Four local raw-cache mappings are
-passage-reviewed; editable VCM remains bounded to its connector/source note;
-and eleven external records remain primary-record or primary-paper-note
-comparators. None is imported as a local model, benchmark, citation, behavioral,
+The adequacy proposal draws on four local cache reviews and the
+editable VCM connector note. The external literature supplies
+comparisons with other ways to test answers and inspect their sources.
+None is imported as a local model, benchmark, citation, behavioral,
 formal-verification, abstention, adequacy, or usefulness result.
 
 | Source | What it supports | Limit |
@@ -158,6 +158,12 @@ formal-verification, abstention, adequacy, or usefulness result.
 | `ext_dont_hallucinate_abstain_2024` | Abstention, coverage, calibration, and model-collaboration comparator. | No reproduced models, domains, collaboration schemes, independent panel, or useful-throughput result. |
 
 ## Mechanism
+
+Give the [notice and its receipt](virtual-context-abi.qmd#corrected-citation) separate page slots. If
+each takes 80 tokens and the total evidence allowance is 120, neither
+changing the ranking nor hiding the last 40 tokens meets the contract.
+Retrieve a shorter verified excerpt for one or hold. Count both outcomes
+against [the same review deadline](learning-theory-generalization-and-scaling-science.qmd#independent-projects).
 
 Verification Bandwidth begins after packet conformance and transaction validity.
 It turns a proposed claim and a finite verification budget into an explicit
@@ -228,7 +234,10 @@ unattempted obligations.
     routes on natural claims under matched conditions.
 
 ```{mermaid}
+%%| fig-cap: "Proposed adequacy decision. Ten checks of the arithmetic leave the source population unexamined. Report the calculation separately until the population is verified."
 flowchart LR
+  accTitle: Which claims can the available checks support
+  accDescr: Fix the claim and intended action, identify the required checks and allocate capacity before seeing results. Compare attempts and outcomes with those obligations. Accept for the specified purpose, narrow the statement or escalate. All paths retain unresolved issues and an expiry for review.
   A["Frozen claim + requested effect"] --> B["Obligation graph"]
   B --> C["Actual units + modes"]
   C --> D["Prospective capacity allocation"]
@@ -272,13 +281,17 @@ This table does not measure a model's true attention. It gives the stack a publi
 
 ### Verify the semantic contract without trusting the compression loop
 
-KERC turns compressed context adequacy into a paired question. First, does the
-Kernel packet preserve the distinctions required by this consumer—entities,
-values, scope, modality, time, attribution, uncertainty, authority, and exact
-objects? Second, does the rendered output preserve the intended answer packet?
-A consumer can pass one and fail the other. A semantically adequate planning
-view may be inadequate for quotation; a perfect surface reconstruction may
-carry a wrong canonical proposition.
+The input says “may.” The internal record says “will.” A fluent answer
+also says “will.” Sorenson’s [proposed round trip](../papers/kernel_english_residual_compiler.html#stage-10-round-trip-verification) compares the
+answer after recompilation with the intended answer record. In this
+example the two can agree. Comparing the record with the original
+reveals the error.
+
+Ask first which distinctions the consumer needs, including identity,
+values, scope, modality, time, attribution, uncertainty, authority and
+verbatim text. Then ask whether the wording conveys the intended answer.
+A planning summary can pass the first check and still fail a request
+for a quotation.
 
 Round-trip recompilation is useful as a high-throughput local check for dropped
 negation, swapped entities, changed units, strengthened certainty, reversed
@@ -301,6 +314,21 @@ No architecture may claim adequate compressed context solely from a short
 sequence, valid packet, or successful cycle. The paper proposes the test
 surface but supplies no independent evaluator, measured error-detection rate,
 or evidence that verification cost leaves a net benefit.
+
+Four questions each need two supporting passages. One retriever
+finds 2, 1, 1 and 1 of them. Another finds 2, 2, 0 and 0.
+On these invented lists, the first finds more passages
+by five to four. Scoring complete questions favors the second by
+two to one. The distinction matters if a missing passage can reverse
+the verdict.
+
+In [HippoRAG, Table 6](https://papers.nips.cc/paper_files/paper/2024/file/6ddc001d07ca4f319af96a3024f6dbd1-Paper-Conference.pdf#page=8), only 22.4% of MuSiQue questions have
+all supporting passages in the first five results for HippoRAG.
+ColBERTv2 gets 16.1%. Even on a complete set, someone still needs
+to check the answer. [GraphRAG, §6.1](https://arxiv.org/pdf/2404.16130v2#page=11) identifies comparisons
+of fabrication rates as further work. For a summary, draw a sample
+of statements and ask which source passage supports each one.
+Preserve the count of statements nobody could judge.
 
 ### Verify graph packets without treating traversal as truth
 
@@ -368,40 +396,40 @@ separated:
 
 Minimum fields:
 
-- `adequacy_id`
-- `target_claim_id`
-- `target_definition_refs`
-- `population_scope`
-- `environment_scope`
-- `consumer_ref`
-- `decision_consequence`
-- `requested_support_effect`
-- `claim_scope`
-- `context_packet_ref`
-- `context_scope`
-- `risk_tier`
-- `semantic_units`
-- `obligation_graph`
-- `obligation_matrix`
-- `boundary_obligations`
-- `unattempted_obligations`
-- `compression_path`
-- `verification_mode`
-- `evaluator_dependency_graph`
-- `capacity_allocation`
-- `attempt_refs`
-- `disagreement_state`
-- `calibration_ref`
-- `adequacy_state`
-- `residual_risks`
-- `negative_evidence`
-- `required_escalation`
-- `stop_rule`
-- `expiry_and_revalidation`
-- `verification_artifact_refs`
-- `audit_refs`
-- `support_state_effect`
-- `non_claims`
+- **What is being checked and where should it hold?** `adequacy_id`,
+  `target_claim_id`,
+  `target_definition_refs`,
+  `population_scope`,
+  `environment_scope`
+- **Who will act on the answer and what could change?** `consumer_ref`,
+  `decision_consequence`,
+  `requested_support_effect`,
+  `claim_scope`
+- **What information reached the reviewer and what is at stake?** `context_packet_ref`,
+  `context_scope`,
+  `risk_tier`,
+  `semantic_units`
+- **Which obligations did the review leave untouched?** `obligation_graph`,
+  `obligation_matrix`,
+  `boundary_obligations`,
+  `unattempted_obligations`
+- **Could two checks rely on the same shortened account?** `compression_path`,
+  `verification_mode`,
+  `evaluator_dependency_graph`,
+  `capacity_allocation`
+- **What did reviewers attempt, and where did they disagree?** `attempt_refs`,
+  `disagreement_state`,
+  `calibration_ref`
+- **Does the verdict account for failed checks and unresolved risks?** `adequacy_state`,
+  `residual_risks`,
+  `negative_evidence`
+- **When should the reviewer escalate, stop or repeat the check?** `required_escalation`,
+  `stop_rule`,
+  `expiry_and_revalidation`
+- **What can someone verify before citing the result?** `verification_artifact_refs`,
+  `audit_refs`,
+  `support_state_effect`,
+  `non_claims`
 
 Planning consumes missing-obligation and escalation requests. The ABI may
 materialize a revised packet. Oversight may qualify a different evaluator.
@@ -423,7 +451,7 @@ Naming the mode prevents an adequacy state from becoming vague confidence. A cla
 
 ### Capacity model
 
-The Verification bandwidth capacity model turns the "long-context theater" warning into a bounded record-level obligation count. `python3 scripts/validate_verification_bandwidth_capacity_model.py` writes `experiments/verification_bandwidth_capacity/results/2026-07-03-local.json` and checks three valid synthetic capacity traces plus five expected-invalid controls. In the worst-case all-pairwise trace, 12 semantic units create 66 all-pairwise obligations. A verifier that checks only 18 obligations records 48 residual obligations and must split, escalate, or keep the claim below verified support.
+The Verification bandwidth capacity model turns the "long-context theater" warning into a bounded record-level obligation count. `python3 scripts/validate_verification_bandwidth_capacity_model.py` checks the saved record at `experiments/verification_bandwidth_capacity/results/2026-07-03-local.json` against three valid synthetic capacity traces plus five expected-invalid controls. In the worst-case all-pairwise trace, 12 semantic units create 66 all-pairwise obligations. A verifier that checks only 18 obligations records 48 residual obligations and must split, escalate, or keep the claim below verified support.
 
 The model also records a valid named-decomposition trace: three clusters of four semantic units plus six boundary checks reduce the modeled obligation set to 24 checks. That reduction is allowed only because the decomposition names the boundary obligations; a control that hides those boundary checks is rejected. Other controls reject treating linear context slots as pairwise verification capacity, hiding residual obligations, declaring adequacy without identified semantic units, and promoting a core support state from the fixture.
 
@@ -478,7 +506,7 @@ A literature triage assistant retrieves one abstract for a claim, proposes up to
 
 **Apply those choices to new papers.** We reserved 299 claims from the public labeled development split for final scoring, using the official training split for tuning and excluding shared cited papers. We removed the dataset card's example paper from evaluation. These claims formed 246 groups connected by cited paper. The result depends on the annotations, this lexical retriever and this verifier. Model pretraining exposure is unknown.
 
-![What the two desks would receive from the frozen rules. Every row accounts for all 299 held-out claims.](../assets/images/scifact-release-decisions.png){fig-alt="Triage pooling released 37 justified and 50 unsupported answers and held 212. Requiring agreement released 22 justified and 30 unsupported answers and held 247. Both publication rules held all 299."}
+![Recorded replay of 299 claims per row. Pooling released 37 justified and 50 unsupported answers and held 212. Agreement released 22 justified and 30 unsupported answers and held 247. Both publication rules held all 299. Their error rate among releases is undefined.](../assets/images/scifact-release-decisions.png){fig-alt="SciFact held-out decisions for triage and publication"}
 
 | Frozen decision | Unsupported among releases (95% interval) | Held despite an annotated answer |
 |---|---|---:|
@@ -520,7 +548,16 @@ The primary result remains 4 justified releases across all 65 claims. A **retros
 
 Twenty claims had no eligible paper with human citation evidence. Seven more had human evidence but no highlight set that fit the budget. Across the full cohort the baseline returned 14 papers with human evidence, including two whose highlights could not fit. Of the 15 unsupported releases, 12 returned unjudged papers, one returned a paper with pooled highlights, and two missed part of the human citation. Those categories call for different follow-ups: assess the paper, obtain a human sentence annotation, or improve sentence selection. [Case-level audit and scoring code](https://github.com/corbensorenson/asi-stack-book/tree/main/experiments/scifact_retrieval_followup).
 
-On the 65 earlier claims, a retrospective scan found a certifiable paper for 12 of 38 eligible claims at rank one and 21 at ranks one to three. Could a verifier identify the better paper? A separately frozen comparison tested 213 previously unscored claims. Widening the candidate list raised justified answers from 21 to 24 and unsupported releases from 52 to 81. The wider selector used 1,278 readings and 185,582 input tokens, against 426 and 61,267. Keep the first-paper policy under the declared rule. The new cohort used the full candidate catalog; the earlier retrieval ceiling and the fresh end-to-end rates have different denominators. [Inspect all paired decisions and the scope of the result](../products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection).
+On the 65 earlier claims, a retrospective scan found a certifiable paper for 12 of 38 eligible claims at rank one and 21 at ranks one to three. Could a verifier identify the better paper? A separately frozen comparison tested 213 previously unscored claims. Widening the candidate list raised certified releases from 21 to 24 and failures of the citation rule from 52 to 81. The wider selector used 1,278 readings and 185,582 input tokens, against 426 and 61,267.
+
+Of the 32 previously held claims that were released, two earned certification.
+The third gain came from a release previously paired with an unjudged paper.
+Across the whole cohort, unjudged selections rose from 33 to 57. Disagreements
+with an available label fell from five to four. The papers without judgments
+still need assessment. The paired interval for additional certified releases
+per 100 claims ran from 0.0 to 3.2. Its lower endpoint had to exceed zero
+and certification failures could not rise. Both conditions failed. Keep
+the first-paper policy under that rule. The new cohort used the full candidate catalog; the earlier retrieval ceiling and the fresh end-to-end rates have different denominators. [Inspect all paired decisions and the scope of the result](../products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection).
 
 Follow the denominator into the [38 certifiable cases](../products/evidence-registry/study-citation-retrieval.html#ceiling-certifiable), [12 returned certifiable papers](../products/evidence-registry/study-citation-retrieval.html#ceiling-returned), [seven complete citations](../products/evidence-registry/study-citation-retrieval.html#ceiling-complete), [four justified releases](../products/evidence-registry/study-citation-retrieval.html#ceiling-justified), or [15 unsupported releases](../products/evidence-registry/study-citation-retrieval.html#ceiling-unsupported). Each row identifies the paper, sentence indices, available annotation and disposition for each arm.
 
@@ -538,6 +575,46 @@ Suppose two reviewers independently submit one of four labels on each of 20 prev
 Among five joint failures, the reviewers agreed three times (60%). Among fifteen agreements, three were wrong (20%). Joint failure itself occurred on five of twenty records (25%). These are illustrative counts. If the next disputed release rests on the same shared summary, spend the next review slot on the original event record. Before using the 20% rate for future releases, check whether their item mix and reviewers match this sample.
 
 In the HELM comparison, pairs chose the same wrong alternative about 60% of the time when both were wrong. Uniform independent selection among three wrong alternatives gives one third. This conditional rate alone leaves the frequency of joint failures and the accuracy of consensus unspecified. Task mixture and shared dependencies matter. [Correlated Errors in Large Language Models](https://arxiv.org/html/2506.07962v1)
+
+### What if an omitted answer changes the verdict? {#screening-tail}
+
+A router samples from a distribution. A review keeps only the most
+likely answers. Can we rule out a strict gain over the best fixed action?
+
+Bound each omitted answer’s possible advantage against each comparator.
+Different answers can supply different maxima. Together they give a
+conservative ceiling, even when no single answer can realize it. If the
+ceiling still exceeds the threshold, restore the missing possibilities
+or keep the question open. A [short label certificate](benchmark-ratchets-and-anti-goodhart-evidence.qmd#label-certificate)
+alone says little about the cost of finding it.
+
+In the [stochastic screening draft](../papers/circle_screening.html)
+both comparators accumulate regret $3/2$ on twelve rows. The mean is
+exactly $1/8$. A floating sum of 0.12500000000000003 once triggered a
+strict pass. Comparing the stored binary probabilities exactly to the
+rational threshold gives equality, so the screen stops. With unread
+labels the corrected test rounds bounds outward. The fresh text trial
+missed both acquisition targets.
+
+### Can one more bit make feedback valuable again? {#feedback-price}
+
+Freeze a counter with 30 possible positions. Reading its residue modulo
+15, 2 or 5 costs 9, 5 or 5 units. One call may lie. How much does choosing
+the next probe after seeing the previous answer save in the worst case?
+
+| Persistent bits | Fixed checks | Adaptive checks | Saving |
+|---|---:|---:|---:|
+| 0 | 42 | 33 | 9 |
+| 1 | 27 | 27 | 0 |
+| 2 | 27 | 25 | 2 |
+
+In [the unequal-price example](../papers/circle_feedback.html) the
+summary must update itself as the counter advances and support any
+threshold query after it freezes. At one bit both schedules cost the
+same. At two bits a different encoding makes interaction useful again.
+These are model cost units. A persistent annotation error can survive
+every reread. Before paying for a retry, identify an independent way to
+check the label.
 
 ### Reachable evidence-gate refinement
 
@@ -676,45 +753,56 @@ program that actually ran.
 
 ## Minimum Viable Implementation
 
-The current minimum is an authored record-and-route scaffold:
+Which check is still missing? Take twelve statements and ask whether
+any pair disagrees. There are 12 × 11 / 2 = 66 unordered pairs. Check 18 and
+48 remain open. Now split the statements into three groups of four. Each group
+has six pairs, so the three groups cost 18 checks. Name six more
+checks across groups and the total becomes 24. This smaller plan needs
+a reason why the omitted comparisons cannot change the decision.
 
-- one context-adequacy schema and fixture;
-- three valid and five rejecting admission/adequacy records;
-- two valid contradiction/adequacy traces and seven rejecting controls;
-- three valid capacity traces and five rejecting controls;
-- one conservative twelve-unit record with sixty-six all-pairwise obligations,
-  eighteen checked, and forty-eight residual;
-- one named decomposition with twenty-four modeled obligations including six
-  boundary checks; and
-- fourteen Lean declarations grouped under four public targets.
+Run `python3 scripts/validate_verification_bandwidth_refinement.py`.
+The check starts with supplied records. It can reject a handoff that
+ignores a recorded contradiction. Finding a contradiction in a paper
+the reader has never seen is a separate task.
 
-Three theorem declarations restate modeled predicates or summary validity and
-eleven construct a finite witness or prove finite route consequences. The
-scaffold does not run a model, natural claim, contradiction-rate study,
-distractor test, citation audit, behavioral suite, neural-network property
-check, independent evaluator, deployed ledger or escalation service, adequacy
-classifier, usefulness comparison, or transfer.
+| What to inspect | What the local check covers |
+|---|---|
+| Admission | One context adequacy schema and fixture, three valid and five rejected records |
+| Contradictions | Two valid traces and seven rejected examples |
+| Capacity | Three valid traces and five rejected examples |
+| Decisions | Twelve routes through five stages, including a four-event example that reaches the evidence reviewer |
+| Changes to the records | 31 changes to the routing cases and 56 changes to the sequence of events. All 87 are rejected. |
 
-The next honest minimum must prospectively sample natural claims with nonzero
-verification opportunity across domains and stakes. It must compare
-answer-only, long-context, retrieval, graph and hierarchical retrieval,
-compression, citation, self-critique, model-panel, behavioral-test,
-formal-property, human, abstention, and governed routes under matched sources,
-models, tools, authority, budgets, and horizons. Independent evaluators must
-label obligations, actual attempts, contradictions, outcomes, usefulness,
-safety, false acceptance, false refusal, missed help, calibration, and total
-cost. Reproduction from locks and transfer to a second model, domain, and
-evaluator implementation are required before promotion.
+Four public proof targets refer to the 35 theorems in
+`VerificationBandwidthRefinement`. A successful handoff sends the record
+to an evidence reviewer. It cannot grant support or cause an external
+effect. See [the limits of the proof](#formalization-hooks) for the
+earlier module.
+
+The missing test requires real claims for which at least one useful check
+is possible. Sample them prospectively across domains and stakes. Give
+every method the same sources, models, tools, authority, budget and time.
+Have independent evaluators identify the checks that matter and record
+attempts, contradictions, outcomes, usefulness, safety, false acceptance,
+false refusal, missed help, calibration and total cost. Reproduce the
+comparison from pinned inputs and repeat with a second model, domain and
+evaluator implementation before considering a change in support.
 
 ## Mature Research Target
 
-A mature Verification Bandwidth layer is an independently testable
-claim-specific capacity and adequacy control plane. Natural claims are frozen
-and decomposed into falsifiable positive, negative, boundary, contradiction,
-counterexample, causal, outcome, cost, reproduction, and transfer obligations.
-Actual units and resources are allocated before outcomes, and complete ledgers
-distinguish availability, work performed, check validity, coverage, evaluator
-dependence, adequacy, usefulness, safety, support, and release.
+Would assigning the next review hour to the most consequential unchecked
+pair prevent more errors than working down a simple list? Give both
+reviewers the same claims and the same time. A list that catches the same
+errors at lower cost is a reason to keep the list.
+
+The mature study would fix the claims and the tests before seeing the
+answers. Include positive and negative cases, boundaries, contradictions,
+counterexamples and questions about cause, outcomes, cost, reproduction
+and transfer. Record what was available, what was tried and which checks
+were valid. Two reviewers who rely on the same source can make the same
+mistake. Count their shared dependence when deciding whether the evidence
+is adequate for the request. A decision about support or release still
+belongs to a separate reviewer.
 
 Strong matched baselines span answer-only, long-context, direct and graph RAG,
 hierarchical retrieval, compression, citation-first generation, self-critique,
@@ -763,14 +851,16 @@ The fixture-shape check, finite-record proof predicates, synthetic context admis
 | `lean:verification_bandwidth.adequacy.route_envelope` | `AsiStackProofs.VerificationBandwidthRefinement` | A five-stage lifecycle and four-event transaction cover twelve explicit routes; arbitrary successful runs preserve zero support and external-effect authority, so the strongest positive effect is evidence-gate handoff. | implemented |
 | `lean:verification_bandwidth.contradiction_probe_fixture_bridge` | `AsiStackProofs.VerificationBandwidthRefinement` | An independent consumer recompiles the exact 35-theorem surface, recomputes all twelve routes, consumes the exact 3/5 admission, 2/7 contradiction, and 3/5 capacity suites, reconstructs the transaction, and rejects 87 route/lifecycle mutations. | implemented |
 
-Four of the fourteen activation-baseline declarations are physically retired:
-the direct high-risk assumption projection, both copied validator-summary
-projections, and the theorem naming an adequacy route as permission to assign
-verified support. Frozen lineage remains in the proof-rationalization registry.
-The eight new declarations provide a reachable lifecycle, general blocking
-consequences, a complete witness, and an independently recomputed consumer
-boundary. This is finite authored verification-control semantics, not a model
-of verification cognition.
+The original `VerificationBandwidth` module had 14 declarations.
+Ten remain. The four retired declarations projected an assumption,
+copied two summaries and treated one decision as permission to assign
+verified support. The proof history preserves those earlier statements.
+
+The separate `VerificationBandwidthRefinement` module had eight theorems
+at `f27a6a8df`. At `7df5cabc1` it had 35, including the original eight
+names. The [transaction check](#reachable-evidence-gate-refinement)
+exercises the later version. The theorem count describes the scope of
+the code reviewed. It gives no estimate of a reader’s error rate.
 
 The declarations do not prove obligation completeness, evaluator competence or
 independence, source truth, citation entailment, behavioral coverage,
@@ -788,13 +878,13 @@ independent implementations, reproduction, and accepted evidence transitions.
 | Part | Part II - Planning, Memory, Reasoning, and Execution |
 | Status | conceptual |
 | Manuscript maturity | v0.3 manuscript draft |
-| Last updated | 2026-11-19 |
-| Primary source records | 18 assignments. See the source crosswalk for individual roles and limits. |
+| Last updated | 2026-12-15 |
+| Primary source records | The SciFact run measures particular review decisions. [Inspect the broader reading list and its gaps](../appendices/A_source_matrix.qmd#coverage-verification-bandwidth-and-context-adequacy). |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source queue | primary: `verification_bandwidth`, `vcm_public`; supporting: `spinoza`, `treellm`, ALCE, CheckList, GPQA, abstention, Reluplex; variants: GraphRAG, HippoRAG, RAPTOR, LongBench, RULER, LongLLMLingua; connector/recovery: `vcm_editable` |
-| Source loading state | source notes: `verification_bandwidth`, `vcm_public`, `spinoza`, `treellm`, `vcm_editable`, `ext_graphrag_2024`, `ext_hipporag_2024`, `ext_raptor_2024`, `ext_dont_hallucinate_abstain_2024`, `ext_alce_2023`, `ext_checklist_2020`, `ext_gpqa_2023`, `ext_longbench_2023`, `ext_ruler_2024`, `ext_longllmlingua_2023`, `ext_reluplex_2017`, `kernel_english_residual_compiler`; raw cache: `verification_bandwidth`, `vcm_public`, `spinoza`, `treellm`; connector/recovery: `vcm_editable`. Selected primary passages reviewed for `ext_correlated_errors_2025`. |
-| Test state | Exact authored scaffold: 3 valid/5 rejecting admission records; 2 valid/7 rejecting contradiction traces; 3 valid/5 rejecting capacity traces; one 12-unit/66-obligation/18-checked/48-residual record; one 24-obligation decomposition including 6 boundary checks; a five-stage/twelve-route refinement; and 31/31 rejected evidence-handoff mutations. Four baseline declarations are retired and eight stronger lifecycle declarations added. M8 Campaign 4 added 18 sacrificial tasks and 36 local Qwen3-8B calls across three versioned instruments; its terminal path reached 6/6 eligibility accuracy and perfect required-residual recall but admitted only 3/6 extraction interfaces, so heldout stayed sealed and support did not move. That campaign kept its heldout sealed. The separate SciFact study scores 299 reserved scientific claims at two release policies. External evaluator independence, deployed usefulness and the chapter-core claim remain open. |
+| Source loading state | source notes: `verification_bandwidth`, `vcm_public`, `spinoza`, `treellm`, `vcm_editable`, `ext_graphrag_2024`, `ext_hipporag_2024`, `ext_raptor_2024`, `ext_dont_hallucinate_abstain_2024`, `ext_alce_2023`, `ext_checklist_2020`, `ext_gpqa_2023`, `ext_longbench_2023`, `ext_ruler_2024`, `ext_longllmlingua_2023`, `ext_reluplex_2017`, `kernel_english_residual_compiler`, `circle_feedback`, `circle_screening`; raw cache: `verification_bandwidth`, `vcm_public`, `spinoza`, `treellm`; connector/recovery: `vcm_editable`. Selected primary passages reviewed for `ext_correlated_errors_2025`. |
+| Test state | Exact authored scaffold: 3 valid/5 rejecting admission records; 2 valid/7 rejecting contradiction traces; 3 valid/5 rejecting capacity traces; one 12-unit/66-obligation/18-checked/48-residual record; one 24-obligation decomposition including 6 boundary checks; a five-stage refinement with twelve routes and 35 theorems. The consumer rejects all 87 changes, including the original 31. M8 Campaign 4 added 18 sacrificial tasks and 36 local Qwen3-8B calls across three versioned instruments; its terminal path reached 6/6 eligibility accuracy and perfect required-residual recall but admitted only 3/6 extraction interfaces, so heldout stayed sealed and support did not move. The separate SciFact study scores 299 reserved scientific claims at two release policies. External evaluator independence, deployed usefulness and the chapter-core claim remain open. |
 
 ## Drafting guardrail
 
@@ -802,7 +892,7 @@ Verification Bandwidth is a claim-specific adequacy contract, not a measured
 law of model cognition. The repository has three valid and five rejecting
 admission records, two valid and seven rejecting contradiction traces, three
 valid and five rejecting capacity traces, and a reachable five-stage,
-twelve-route refinement with thirty-one rejected mutations. Those artifacts
+twelve-route refinement with 87 rejected mutations. Those artifacts
 test authored record, lifecycle, authority-separation, and route consequences. They
 do not run a model, natural claim, independent evaluator, citation or behavior
 audit, property verifier, deployed ledger, calibrated adequacy classifier,
@@ -836,52 +926,52 @@ It follows transactions because a coherent, authorized context view can still be
 | `ext_reluplex_2017` | Reluplex | property_specific_verification | Comparator for modeled property checks and counterexample scope. | source note available |
 | `ext_dont_hallucinate_abstain_2024` | Don't Hallucinate, Abstain | abstention_and_model_panels | Comparator for coverage, calibration, collaboration, shared blind spots, and refusal cost. | source note available |
 
-All sixteen assigned sources have bounded mappings. They position the claim
+These works position the verification claim
 against retrieval, abstraction, citation, behavioral, expert, long-context,
 compression, formal-property, abstention, and model-panel comparators without
 importing source-reported performance or local support.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Verification Bandwidth and Context Adequacy's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_correlated_errors_2025` | Passage-reviewed comparator: Correlated Errors in Large Language Models. Compare the probability of matching wrong answers given joint failure with the probability of error given agreement. | This conditional rate alone leaves the frequency of joint failures and the accuracy of consensus unspecified. Task mixture and shared dependencies matter. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_scifact_2020` | Passage-reviewed comparator: Fact or Fiction: Verifying Scientific Claims. Externally authored scientific claims, labeled supporting or refuting documents, and annotated sentence-level rationales. | Incomplete evidence annotations, public evaluation labels and domain-specific retrieval limit the interpretation of the local comparison. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_scifact_open_2022` | Passage-reviewed comparator: SciFact-Open: Towards open-domain scientific claim verification. A pooled scientific retrieval benchmark with human document judgments and distinct origins for sentence highlights. | Pooled highlights are model suggestions. Flattened citation-derived highlights can combine alternative human rationales. An unassessed paper may be relevant. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Compares a rendered answer after recompilation with the packet that specified the intended answer. | The interpretation and its check could share a mistaken reading of the input. |
+| `ext_correlated_errors_2025` | **External comparator** · Correlated Errors in Large Language Models. Compare the probability of matching wrong answers given joint failure with the probability of error given agreement. | This conditional rate alone leaves the frequency of joint failures and the accuracy of consensus unspecified. Task mixture and shared dependencies matter. |
+| `ext_scifact_2020` | **External comparator** · Fact or Fiction: Verifying Scientific Claims. Externally authored scientific claims, labeled supporting or refuting documents, and annotated sentence-level rationales. | Incomplete evidence annotations, public evaluation labels and domain-specific retrieval limit the interpretation of the local comparison. |
+| `ext_scifact_open_2022` | **External comparator** · SciFact-Open: Towards open-domain scientific claim verification. A pooled scientific retrieval benchmark with human document judgments and distinct origins for sentence highlights. | Pooled highlights are model suggestions. Flattened citation-derived highlights can combine alternative human rationales. An unassessed paper may be relevant. |
+| `circle_feedback` | **Project working paper** · [The price of feedback with unequal probe costs and shared faults](../papers/circle_feedback.html). Extra memory can remove and then restore the value of choosing the next check from earlier answers. | The model limits false calls across the whole transcript. A persistent mislabeled record may fail on every reread. The price theorem also requires the specified common world and coordinate rivals. |
+| `circle_screening` | **Project working paper** · [How many answers must we inspect before ruling out a router?](../papers/circle_screening.html). Ruling out an improvement requires a ceiling that covers omitted answers and the exact comparison rule. | An upper bound may combine incompatible omitted labels. It gives no witness. A gold-informed witness gives no executable router or discovery cost. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2.1 evaluator adequacy result
 
-The routing/deliberation evaluator receives only the request, public candidate,
-and answer criterion; it sees neither gold route nor router score. That
-implementation boundary is useful, but its outcome is stark: zero of 360
-substantive candidates satisfy the criterion, while route-level policy actions
-can still score as correct. The result separates evaluator bandwidth from
-candidate adequacy and from route adequacy. It does not independently validate
-the criterion, establish that a richer context would repair the answers, or
-show that five low-quality candidates provide more verifiable information than
-one. `RD-03` therefore narrows rather than closes.
+The evaluator uses the answer key when scoring candidates and the gold action
+when scoring routes. Its candidate check compares normalized strings. Any
+nonempty string escapes the parse-failure flag, even an unfinished response.
+The [routing audit](routing-heads-and-specialist-cores.qmd#post-v2.1-ambiguous-routing-result)
+found no closing reasoning marker in 240 generations. All 360 scored slots
+failed, including the duplicated diversity responses. Before adding more
+context, check whether a final answer reaches the evaluator and whether
+a correct answer can pass. `RD-03` remains narrow. The result cannot tell us
+whether more context would improve completed answers.
 
 ## Summary
 
-Verification Bandwidth owns the prospective obligation-to-capacity contract for
-an exact claim. It records what had to be checked, what sources and modes were
-available, what work actually happened, how evaluators were related, what
-failed or remained unattempted, what it cost, and why the result is adequate,
-narrowed, escalated, abstained, blocked, disputed, or expired.
+Leave the claim open.
+The [review packet](#worked-adequacy-decision-abundant-context-one-missing-contradiction-check) contains several favorable sources and a successful formal check.
+The agreed review also calls for an independent search for contrary evidence in a named source.
+The reviewers use up their time before they try it.
 
-The current repository proves only authored record, lifecycle, and route consequences. It
-does not measure model cognition or natural verification quality. The next
-proof step is a matched natural campaign with independent-enough evaluators,
-real artifacts, useful and unsafe outcomes, calibrated acceptance and refusal,
-causal ablations, complete costs, reproduction, and transfer.
+Record that difference carefully.
+A search that never started tells us nothing about what it might have found.
+A completed search with no match would tell us something about that source under the chosen method.
+A conflict would require a comparison of the claims and their scope.
+Give the next reviewer the missing question and a budget to investigate it.
+More supporting pages alone leave the original gap in place.
 
-Even a claim-specific adequate program cannot move support by itself. The
-completed record becomes an input to Claim Ledgers and Belief Revision, which
-owns the separate evidence and support decision.
+A local check can tell us the search was skipped if the record is accurate. It leaves the quality of an actual review unmeasured.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -918,4 +1008,7 @@ Across 73 atoms, the terminal ledger records 73 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Adequacy records need somewhere durable to land, otherwise verification limits remain comments around the work rather than part of the work. Claim Ledgers and Belief Revision turns those limits into claim identity, evidence state, contradiction links, revision history, uncertainty, and required promotion conditions. The stack can then change belief without erasing why the earlier belief was weaker.
+The next reviewer finds a contradiction.
+A summary written yesterday still repeats the old claim, and another decision depends on it.
+Which entries must change and which can stand?
+In [Claim Ledgers and Belief Revision](claim-ledgers-and-belief-revision.qmd), preserve the earlier judgment while following the correction to each conclusion that used it.

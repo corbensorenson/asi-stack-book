@@ -1,0 +1,412 @@
+{
+  "fallback_checked": 22137,
+  "files": {
+    "checker.py": "6e41c2635a24c4eaaa0a9a49bcb0d78970d5ef042bdc8c5051e268dee47bd834",
+    "learner.py": "d4249a4dfe5b970de60b748a9478a6eb75f0d235e500217de84237179bca49bb",
+    "protocol.md": "e97801abb1461d6071d48b055ee5718fe7fdf4200d7b8dcc93307369291e8894",
+    "run.py": "a30c81f9fa5adad552d6c81f02bae685bcf7aaabbc9f11597fa72c2b93c78c0c"
+  },
+  "gates": {
+    "fixed": {
+      "mean_pp": 0.0,
+      "omit_one_pp": [
+        0.0,
+        0.0
+      ],
+      "passed": false,
+      "unit_pp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "memory": {
+      "mean_pp": 2.51076,
+      "omit_one_pp": [
+        2.02958,
+        2.87903
+      ],
+      "passed": true,
+      "unit_pp": [
+        3.56259,
+        2.41671,
+        1.03771,
+        1.10132,
+        4.43548
+      ]
+    },
+    "rare": {
+      "mean_pp": -15.68366,
+      "omit_one_pp": [
+        -16.12857,
+        -15.38412
+      ],
+      "passed": false,
+      "unit_pp": [
+        -13.90401,
+        -15.1572,
+        -16.8818,
+        -16.27509,
+        -16.20019
+      ]
+    },
+    "refit": {
+      "mean_pp": 2.51076,
+      "omit_one_pp": [
+        2.02958,
+        2.87903
+      ],
+      "passed": true,
+      "unit_pp": [
+        3.56259,
+        2.41671,
+        1.03771,
+        1.10132,
+        4.43548
+      ]
+    }
+  },
+  "grant": {
+    "child": "ad81bd1880e57ee6917f3d54297d743978d81ad142fe1e9d4ca0434ecbfd2ea2",
+    "minimum": 1,
+    "parent": "a7c54daf60ff50d6cb1545a0359f9d88da6b051de0c98827683083750094f280",
+    "receipt": "28a0be5da6b3a2c37e4d7216aa30753e40bcd06534cb61fc5b715dc5805fe741",
+    "scope": [
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "version": "1829cec2d4df15f340c2dd3b037bef66d14479427ee2562cfe89e626bdc1b17f"
+  },
+  "installed_bytes": 1104355,
+  "memory_bytes": 619946,
+  "monitor": {
+    "mean_pp": 1.96986,
+    "omit_one_pp": [
+      1.52374,
+      2.35521
+    ],
+    "passed": true,
+    "unit_pp": [
+      2.91723,
+      1.01032,
+      0.42849,
+      3.75434,
+      1.73893
+    ]
+  },
+  "proposal": "1829cec2d4df15f340c2dd3b037bef66d14479427ee2562cfe89e626bdc1b17f",
+  "qualification": {
+    "fixed": {
+      "17": {
+        "correct": 1018,
+        "gained": 0,
+        "lost": 0,
+        "silent": 2,
+        "total": 4042
+      },
+      "18": {
+        "correct": 1001,
+        "gained": 0,
+        "lost": 0,
+        "silent": 1,
+        "total": 4262
+      },
+      "19": {
+        "correct": 1043,
+        "gained": 0,
+        "lost": 0,
+        "silent": 21,
+        "total": 3951
+      },
+      "20": {
+        "correct": 1003,
+        "gained": 0,
+        "lost": 0,
+        "silent": 6,
+        "total": 4086
+      },
+      "21": {
+        "correct": 1071,
+        "gained": 0,
+        "lost": 0,
+        "silent": 4,
+        "total": 4216
+      }
+    },
+    "memory": {
+      "17": {
+        "correct": 1162,
+        "gained": 295,
+        "lost": 151,
+        "silent": 0,
+        "total": 4042
+      },
+      "18": {
+        "correct": 1104,
+        "gained": 259,
+        "lost": 156,
+        "silent": 0,
+        "total": 4262
+      },
+      "19": {
+        "correct": 1084,
+        "gained": 222,
+        "lost": 181,
+        "silent": 3,
+        "total": 3951
+      },
+      "20": {
+        "correct": 1048,
+        "gained": 212,
+        "lost": 167,
+        "silent": 4,
+        "total": 4086
+      },
+      "21": {
+        "correct": 1258,
+        "gained": 318,
+        "lost": 131,
+        "silent": 0,
+        "total": 4216
+      }
+    },
+    "rare": {
+      "17": {
+        "correct": 456,
+        "gained": 173,
+        "lost": 735,
+        "silent": 0,
+        "total": 4042
+      },
+      "18": {
+        "correct": 355,
+        "gained": 148,
+        "lost": 794,
+        "silent": 0,
+        "total": 4262
+      },
+      "19": {
+        "correct": 376,
+        "gained": 138,
+        "lost": 805,
+        "silent": 3,
+        "total": 3951
+      },
+      "20": {
+        "correct": 338,
+        "gained": 132,
+        "lost": 797,
+        "silent": 4,
+        "total": 4086
+      },
+      "21": {
+        "correct": 388,
+        "gained": 161,
+        "lost": 844,
+        "silent": 0,
+        "total": 4216
+      }
+    },
+    "refit": {
+      "17": {
+        "correct": 1162,
+        "gained": 295,
+        "lost": 151,
+        "silent": 0,
+        "total": 4042
+      },
+      "18": {
+        "correct": 1104,
+        "gained": 259,
+        "lost": 156,
+        "silent": 0,
+        "total": 4262
+      },
+      "19": {
+        "correct": 1084,
+        "gained": 222,
+        "lost": 181,
+        "silent": 3,
+        "total": 3951
+      },
+      "20": {
+        "correct": 1048,
+        "gained": 212,
+        "lost": 167,
+        "silent": 4,
+        "total": 4086
+      },
+      "21": {
+        "correct": 1258,
+        "gained": 318,
+        "lost": 131,
+        "silent": 0,
+        "total": 4216
+      }
+    }
+  },
+  "sizes": {
+    "fixed": 193217,
+    "memory": 484066,
+    "rare": 484727,
+    "refit": 484066
+  },
+  "status": "expired",
+  "tree": "d994814b721ca4877649d7109f65f2034eee91af",
+  "tuning": {
+    "fixed": [
+      1,
+      {
+        "0": 0.22139481822726106,
+        "1": 0.24859464257872177,
+        "2": 0.23867660823282913,
+        "4": 0.2347863273249592
+      }
+    ],
+    "memory": [
+      1,
+      {
+        "0": 0.2288042882137204,
+        "1": 0.2827249166210089,
+        "2": 0.2728379858722889,
+        "4": 0.26336018137033146
+      }
+    ],
+    "rare": [
+      1,
+      {
+        "0": 0.00677445884847565,
+        "1": 0.09929428895121141,
+        "2": 0.06344438889107418,
+        "4": 0.03561186635754307
+      }
+    ],
+    "refit": [
+      1,
+      {
+        "0": 0.2288042882137204,
+        "1": 0.2827249166210089,
+        "2": 0.2728379858722889,
+        "4": 0.26336018137033146
+      }
+    ]
+  },
+  "use": {
+    "fixed": {
+      "22": {
+        "correct": 1155,
+        "gained": 0,
+        "lost": 0,
+        "silent": 0,
+        "total": 4422
+      },
+      "23": {
+        "correct": 1301,
+        "gained": 0,
+        "lost": 0,
+        "silent": 4,
+        "total": 4652
+      },
+      "24": {
+        "correct": 973,
+        "gained": 0,
+        "lost": 0,
+        "silent": 5,
+        "total": 3734
+      },
+      "25": {
+        "correct": 1236,
+        "gained": 0,
+        "lost": 0,
+        "silent": 7,
+        "total": 4901
+      },
+      "26": {
+        "correct": 1294,
+        "gained": 0,
+        "lost": 0,
+        "silent": 7,
+        "total": 4428
+      }
+    },
+    "memory": {
+      "22": {
+        "correct": 1284,
+        "gained": 277,
+        "lost": 148,
+        "silent": 0,
+        "total": 4422
+      },
+      "23": {
+        "correct": 1348,
+        "gained": 258,
+        "lost": 211,
+        "silent": 1,
+        "total": 4652
+      },
+      "24": {
+        "correct": 989,
+        "gained": 164,
+        "lost": 148,
+        "silent": 1,
+        "total": 3734
+      },
+      "25": {
+        "correct": 1420,
+        "gained": 345,
+        "lost": 161,
+        "silent": 0,
+        "total": 4901
+      },
+      "26": {
+        "correct": 1371,
+        "gained": 265,
+        "lost": 188,
+        "silent": 1,
+        "total": 4428
+      }
+    },
+    "refit": {
+      "22": {
+        "correct": 1284,
+        "gained": 277,
+        "lost": 148,
+        "silent": 0,
+        "total": 4422
+      },
+      "23": {
+        "correct": 1348,
+        "gained": 258,
+        "lost": 211,
+        "silent": 1,
+        "total": 4652
+      },
+      "24": {
+        "correct": 989,
+        "gained": 164,
+        "lost": 148,
+        "silent": 1,
+        "total": 3734
+      },
+      "25": {
+        "correct": 1420,
+        "gained": 345,
+        "lost": 161,
+        "silent": 0,
+        "total": 4901
+      },
+      "26": {
+        "correct": 1371,
+        "gained": 265,
+        "lost": 188,
+        "silent": 1,
+        "total": 4428
+      }
+    }
+  }
+}

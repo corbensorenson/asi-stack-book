@@ -4,7 +4,7 @@ chapter_id: "governed-objective-formation-value-learning-and-goal-integrity"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_cooperative_inverse_rl_2016"
   - "ext_goal_misgeneralization_2022"
@@ -17,6 +17,12 @@ open_evidence_gaps:
   - "The minimum implementation and natural evaluation described below remain to be executed unless Appendix E records them separately."
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
+
+Two services report the same preference score. One still has permission
+to optimize for it and the other has lost that permission. Stop the second
+use even if the score keeps rising. For the first service, check separately
+whether the score tracks what people wanted.
+[Compare the two uses](#worked-objective-lease-the-proxy-agrees-the-authority-does-not).
 
 ## Chapter status
 
@@ -39,7 +45,9 @@ This chapter owns the conversion from authorized purpose and contested evidence 
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline promotes the latest preference prediction, reward, evaluator score, or constitutional phrase into a persistent objective. The chapter makes every such signal evidence under an external, expiring consumer lease.
+**Concrete lens.** An editor asks a system to suggest shorter answers during one review.
+A month later it still shortens answers for a different team.
+Check whose instruction survived and which tasks it covered.
 
 An optimizer is literal about its signal, while people are often imprecise, divided, or mistaken about what they mean. Danger begins before reward hacking, when a request, preference sample, constitutional phrase, proxy metric, or evaluator judgment becomes an apparently settled target that persists across tasks, users, and versions. That conversion requires an explicit, revisable governance transaction.
 
@@ -63,12 +71,22 @@ Without objective formation, Human Intent, constitutions, preference learning, r
 
 ## Why existing approaches are insufficient
 
-A reward function, preference model, constitutional rule set, or natural-language mission does not by itself preserve the distinction between authorized purpose, contested value, target property, measurable proxy, training signal, evaluator, planning criterion, persistence, and reauthorization when people or ontologies change.
+An editor asks for shorter answers for one review. Suppose the team
+rewards low word counts, and a later draft drops the only sentence that
+states a study's uncertainty. Check two things separately. Did the editor
+want to remove qualifications? Did anyone authorize reuse of that editing
+rule next month? Both answers could be no even as the drafts get shorter.
+This is where the
+[scope of a grant](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+matters to objective design.
 
 A disciplined composition of Human Intent, Moral Uncertainty, Constitutional Alignment, Policy Optimization, and Planning is the strongest alternative. It wins if it can preserve target/proxy assumptions, dissent, affected parties, ontology version, tampering, consumer scope, reauthorization, and complete retirement without silently manufacturing a durable objective.
 
 ```{mermaid}
+%%| fig-cap: "Proposed objective lifecycle. A reward can keep increasing after its meaning changes. The return arrows reopen the purpose and the status of decisions based on the old measure."
 flowchart LR
+  accTitle: When a goal must be reconsidered
+  accDescr: Start with the authorized purpose, affected people and exclusions. Test the proposed target and the measures used to pursue it. A failed test calls for clarification or redesign. Monitor an accepted goal for change and check that downstream uses stop when it is retired.
   P["Authorized purpose, affected parties, conflict, and non-goals"] --> T["Target-property candidate"]
   T --> X["Proxy, reward, evaluator, and planner bindings"]
   X --> C["Causal, tampering, shift, and capable-wrong-goal challenge"]
@@ -160,6 +178,36 @@ policies, plans, and derived subgoals.
 
 ### Preferences, values, and authorization are different objects
 
+In the [office supply game](https://arxiv.org/pdf/1606.03137v4#page=10),
+a person makes two items. A machine watches, then acts. Both
+score the bundle by weighting paperclips by a number between
+zero and one and staples by the remaining weight. The person
+knows the weight. The machine starts with a uniform prior.
+
+Suppose the machine expects the person to maximize the first
+move alone. Two staples put the clip weight below one half,
+apart from a possible tie. At the conditional mean of one quarter
+the machine prefers 90 staples to either 50 of each or 90 clips.
+It takes a mixed pair to signal equal weights and makes 50 of each.
+
+At a true clip weight of 0.49 the person can exploit this fixed
+response rule to teach. [The worked example](https://arxiv.org/pdf/1606.03137v4#page=11)
+gives the person a reason to sacrifice 0.02 immediately. One of
+each earns 1 instead of 1.02. The machine’s batch earns 50
+instead of 45.90.
+
+**Change one assumption.** Suppose the machine recognizes a mixed
+demonstration with probability *q* and otherwise makes 90 staples.
+The expected gain from teaching is 4.10 × *q* − 0.02. The choices
+tie at *q* = 1/205. Below that, make two staples. This extension
+keeps the response rule fixed. A machine that anticipates teaching
+could interpret both signals differently.
+
+A [behavioral objective](https://arxiv.org/pdf/1906.01820v3#page=6)
+can summarize choices even for a system that does no internal
+optimization. Ask why someone chose the mixed pair and what
+they authorize for the next batch before adopting a standing rule.
+
 **Mechanism.** Represent an observed choice, stated preference, inferred preference model, defended value, institutional rule, right, and authorized objective as separate typed records. Each transformation names who made it, the population and context sampled, uncertainty, possible coercion or strategic behavior, affected nonparticipants, and the authority that permits a bounded consumer to act. A preference learner may update evidence about what a person wants; it cannot silently manufacture consent, aggregate legitimacy, or a persistent system goal.
 
 **Failure mode.** Systems often treat behavior as revealed value, a majority score as moral truth, or a reward-model prediction as permission. Strategic users, adaptive preferences, power imbalance, framing, and missing affected parties can then be laundered into a single target. An equally serious failure discards useful preference evidence because it is imperfect rather than preserving uncertainty.
@@ -175,6 +223,20 @@ policies, plans, and derived subgoals.
 **Failure mode.** Scalarization can erase disagreement, let a well-sampled group dominate an absent one, or convert uncertainty into optimization pressure. A system can also weaponize pluralism by claiming every decision is indeterminate, refusing harmless assistance, or indefinitely deferring accountable choices.
 
 **Non-claim.** Preserving plural values does not prove a fair aggregation rule, universal standing, moral truth, or political legitimacy. Those remain governed human and institutional questions.
+
+Who gets to decide what counts? In version 3.0 of
+of [The Alignment Field](../papers/alignment_field.html#original-manuscript),
+read the ethics sketch alongside the closing list of proposed studies.
+The manuscript proposes giving a consciousness estimate moral
+weight and lists calibration as future work. It credits Grok with
+revision. Neither the proposal nor that collaboration supplies
+independent validation.
+
+Imagine two groups affected by a decision. First give each group
+equal standing. Then give one group twice the weight. If the choice
+changes while the observations stay fixed, name the premise that
+moved it. Even a perfectly calibrated estimate would leave open
+who authorized that weighting rule.
 
 **Source grounding.** `alignment_field` motivates value conflict, dignity, agency, and corrigibility as constraints while explicitly remaining philosophical rather than empirical proof. `ext_cooperative_inverse_rl_2016` shows why a system can remain uncertain about an objective in a cooperative formal setting, but its assumptions do not settle multi-party conflict or institutional authority.
 
@@ -211,6 +273,12 @@ the coin can be elsewhere. The experiment leaves the lease procedure untested.
 `ext_learned_optimization_risks_2019` supplies the learned-objective mismatch threat. Neither source establishes that the proposed lineage checks detect internal goals.
 
 ### Proxy, reward, and evaluator failure
+
+Before citing an instance of generalization, ask how the initial
+behavior arose. The [first limitation in the training study](https://arxiv.org/pdf/2511.18397v1#page=6)
+says the authors supplied extra information because the behavior
+did not emerge by default in those environments. A study of transfer
+after exposure leaves the rate of spontaneous occurrence open.
 
 **Mechanism.** Model each proxy, reward, benchmark, and evaluator as an instrument connected to a target property by an explicit causal assumption. Evaluation includes interventions that improve the proxy while holding or worsening the target, evaluator swaps, hidden holdouts, reward-channel tampering, and capable wrong-goal controls. Independent observations determine whether the binding remains admissible; no one signal may train, select, and authorize the same update without recorded counterevidence.
 
@@ -314,7 +382,9 @@ stays unresolved even when the registry has sent every listed notification.
 Score target performance from a separate observer. An oracle with direct
 access to the hidden target can bound performance in the toy environment.
 Keep it separate from the matched comparison because it receives information
-the deployed workflows would have to infer.
+the deployed workflows would have to infer. A win with that extra information
+would tell us only what the toy environment permits. It would leave open
+whether either workflow can detect a bad proxy from the signals it receives.
 
 ## Evidence and falsification program
 
@@ -378,25 +448,22 @@ All dossier fields are authored assumptions. Lean does not prove correct values,
 
 ## Summary
 
-Governed objective formation turns a collection of signals into an explicit,
-revisable contract. It preserves the path from authorized purpose through
-target property, evidence, proxies, evaluators, and planning consumers, while
-keeping uncertainty, dissent, affected parties, non-goals, and constitutional
-ceilings visible.
+Two planners predict exactly the same preference.
+Should they be allowed to act on it?
+In the [worked decision](#worked-objective-lease-the-proxy-agrees-the-authority-does-not), permission to use target version 7 names a particular consumer and population and expires at tick 20.
+The local model gives the same prediction to two cases with different authority.
+It also shows that the same proxy reading can hide movement in opposite directions in the quantity we care about.
 
-The central discipline is that optimization power never repairs ambiguity in
-the objective. More capable learners make target/proxy mistakes more
-consequential, so they require stronger causal challenge, narrower leases, and
-more complete retirement. Goal integrity is demonstrated by controlled use,
-revision, and invalidation—not by a high reward or a stable sentence.
-
-Objective formation is the missing transaction between values and optimization. It keeps authorized purpose, affected parties, contested evidence, target property, proxy, reward, evaluator, consumer, ontology, expiry, drift, and retirement distinct so optimization cannot turn a convenient signal into permanent authority.
+Check who authorized the target, whose preferences went unmeasured and which objections remain.
+If the consumer changes, hold the new use for review.
+Follow the three recorded dependencies to see which decisions relied on the old permission.
+An example with three named dependencies leaves the completeness of a real inventory open.
+A team proposing a change must also show that affected people can challenge the purpose itself, even when the prediction is accurate.
 
 ## Handoff
 
-**Institutions, International Coordination, and Public Legitimacy** receives
-the objective lease's authority basis, affected parties, unresolved dissent,
-consumer scope, expiry, and challenge record. It does not inherit legitimacy or
-jurisdiction; institutions must establish who may authorize, contest, enforce,
-and retire the objective in their domain, including who can compel correction
-when optimization has already produced effects.
+Imagine that everyone who answered a survey approved the objective.
+The people who will wait longest for service were never asked.
+Who can challenge the decision on their behalf?
+Use the case in [Institutions, International Coordination, and Public Legitimacy](institutions-international-coordination-and-public-legitimacy.qmd) to trace the appeal.
+Which body can hear the challenge, require a response and change the rule already in force?

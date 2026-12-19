@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Validate the active claim-proof and SOTA-challenge successor authority."""
+"""Check the claim-proof roadmap history and its handoff to active maintenance."""
 
 from __future__ import annotations
+
+from build_canonical_public_status import current_claim_errors
 
 import copy
 import hashlib
@@ -215,6 +217,7 @@ def snapshot() -> dict:
         "predecessor": text(PREDECESSOR),
         "predecessor_status": load(PREDECESSOR_STATUS),
         "successor_status": load(SUCCESSOR_STATUS),
+        "successor_roadmap": text(SUCCESSOR),
         "structure": load("book_structure.json"),
         "sources": load("sources/source_inventory.json"),
         "structural_expansion_atoms": load("evidence_quality/replaceable_cognitive_substrates_claim_atom_addendum.json"),
@@ -351,6 +354,24 @@ def snapshot() -> dict:
         "public": {path: text(path) for path in PUBLIC_SURFACES},
         "active_roadmaps": active_roadmaps(),
     }
+
+
+def index_errors(body: str, roadmap: str, count: int) -> list[str]:
+    """Follow the public index to its current roadmap and generated status."""
+    out = []
+    visible = re.sub(r"<!--.*?-->", "", body, flags=re.DOTALL)
+    links = set(re.findall(r"\[[^\]]+\]\(([^)]+)\)", visible))
+    if SUCCESSOR not in links:
+        out.append("index.qmd lacks a link to the active roadmap")
+    pointers = re.findall(r"^Machine status: `([^`]+)`[ \t]*$", roadmap, re.MULTILINE)
+    if pointers != [SUCCESSOR_STATUS]:
+        out.append("the roadmap linked from index.qmd does not identify the active machine record")
+    if "status/canonical-public-status.json" not in links:
+        out.append("index.qmd lacks the public status link")
+    out.extend(current_claim_errors("index.qmd", body, count))
+    if "The chapter theses are design arguments." not in " ".join(visible.split()):
+        out.append("index.qmd omits the current argument boundary")
+    return out
 
 
 def errors(data: dict) -> list[str]:
@@ -2533,21 +2554,17 @@ def errors(data: dict) -> list[str]:
         "support_state_effect": "none", "release_effect": "none",
     }:
         out.append("terminal successor contract drifted")
-    live_claim_identity = f"{live_chapter_count}/{live_chapter_count} chapter-core claims at `argument`"
-    live_claim_sentence = f"All {live_chapter_count} live chapter-core claims remain at `argument`"
     for path, body in data["public"].items():
         body_normalized = " ".join(body.split())
+        if path == "index.qmd":
+            out.extend(index_errors(body, data["successor_roadmap"], live_chapter_count))
+            if "No successor roadmap is active" in body:
+                out.append(f"{path} retains obsolete no-successor language")
+            continue
         for phrase in [SUCCESSOR, SUCCESSOR_STATUS]:
             if phrase.casefold() not in body_normalized.casefold():
                 out.append(f"{path} missing active-successor roadmap truth: {phrase}")
-        if path == "README.md":
-            live_phrase = f"All {live_chapter_count} chapter core claims remain at `argument`"
-        elif path == "docs/publication_readiness.md":
-            live_phrase = live_claim_sentence
-        else:
-            live_phrase = live_claim_identity
-        if live_phrase.casefold() not in body_normalized.casefold():
-            out.append(f"{path} missing current active-maintenance claim identity: {live_phrase}")
+        out.extend(current_claim_errors(path, body, live_chapter_count))
         if "No successor roadmap is active" in body:
             out.append(f"{path} retains obsolete no-successor language")
     historical_surface = " ".join(data["public"]["docs/publication_readiness.md"].split())
@@ -2631,6 +2648,21 @@ def main() -> None:
     mutations.append(("stale public pointer", stale_public))
 
     live_chapter_count = len(chapters(base["structure"]))
+    for old, new in (
+        (f"({SUCCESSOR})", "(wrong.md)"),
+        ("(status/canonical-public-status.json)", "(missing.json)"),
+        (f"{live_chapter_count} chapter-core claims;", "55 chapter-core claims;"),
+        ("0 promoted core claims", "1 promoted core claims"),
+        ("The chapter theses are design arguments.", "The chapter theses are established."),
+    ):
+        altered = copy.deepcopy(base)
+        altered["public"]["index.qmd"] = altered["public"]["index.qmd"].replace(old, new)
+        mutations.append((f"index lost or changed {old}", altered))
+
+    missing_pointer = copy.deepcopy(base)
+    missing_pointer["successor_roadmap"] = missing_pointer["successor_roadmap"].replace(SUCCESSOR_STATUS, "stale.json")
+    mutations.append(("index linked roadmap detached from status", missing_pointer))
+
     stale_live_identity = copy.deepcopy(base)
     stale_live_identity["public"]["docs/public_status_contract.md"] = stale_live_identity["public"]["docs/public_status_contract.md"].replace(
         f"{live_chapter_count}/{live_chapter_count} chapter-core claims at `argument`",

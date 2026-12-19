@@ -2,11 +2,11 @@
 
 Chapter ID: `ai-deployment-transition-distribution-and-human-agency`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/ai-deployment-transition-distribution-and-human-agency.qmd) · [Check the review](../../evidence_quality/claim_reviews/ai-deployment-transition-distribution-and-human-agency.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -46,9 +46,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `ai-deployment-transition-distribution-and-human-agency.failure_mode.015` | `failure_mode` | `causal` | `semantically_reviewed` | For AI Deployment, Transition, Distribution, and Human Agency, a material failure mode is: gradual disempowerment |
 | `ai-deployment-transition-distribution-and-human-agency.formal.ai-deployment-transition-distribution-and-human-agency-admission-boundary` | `formal_target` | `formal` | `semantically_reviewed` | A reachable eight-transition review preserves deployment and baseline identity, complete affected-person denominators, disaggregated accounting, practical agency, transition capacity, remedy, and non-authority over arbitrary run length; all 54 authored-axis mutations reject readiness with exact repair. Finite cohort laws show positive aggregate gain can coexist with unremedied harm, and two countermodels show aggregate or approval signals cannot recover subgroup harm or practical refusal. Existing accountability, readiness, and Evidence States consumers reject missing remedy, failed checks, and absent empirical study. No theorem establishes causal effect, welfare, fairness, meaningful agency, lawful remedy, continuity, support, release, or external effect. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

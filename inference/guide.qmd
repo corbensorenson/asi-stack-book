@@ -1,0 +1,178 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Run a model and improve it {.unnumbered}
+
+A train leaves in 130 milliseconds. Your machine finishes printing a
+ticket in 125 ms. It takes another 15 ms to check the destination.
+
+**Did you serve the passenger?**
+
+<details>
+<summary>Set the deadline before choosing an optimization</summary>
+
+If the gate accepts only checked tickets, this passenger missed by
+10 ms. If a check can start before printing finishes, find out which
+part of the ticket the checker needs. Saving 10 ms on an operation
+that already overlaps another may change nothing. Draw the actual
+dependencies before buying a faster processor.
+
+</details>
+
+In this course you will follow one request from text to a checked
+answer. The station has seven stops in a circle. Start at 0, move east
+three times and the printer should issue `@3`. An arithmetic rule can
+check that answer. It also gives you a cheap alternative to running a
+model at all. Keep it on your results sheet.
+
+## Choose a route {#inference-routes}
+
+**First visit · about 20 minutes.** You need fractions and a pencil.
+Find [the token that gives away the answer](from-prompt-to-prediction.qmd),
+[change one sampling threshold](choosing-an-output.qmd) and
+[follow the passenger's clock](inference-cost.qmd#two-clocks).
+Pause before each folded answer. The letters and proofs can wait.
+
+**Practical route.** Use the [memory calculation](attention-and-state.qmd#kv-bytes)
+to price eight passengers. Then [read a cache block table](../chapters/virtual-context-abi.qmd#cache-block-trace)
+and [rescore a recorded run](../chapters/fast-generation-architectures.qmd#dory-deadline-replay).
+The arithmetic takes about 25 minutes. Recounting the archived requests
+uses Python 3.11 or later and no model weights.
+
+**Hands on.** Start with the [saved laboratory runs](#inference-lab).
+Allow ten minutes with Python for the audit and half an hour with
+PyTorch for the code walkthrough. Running the larger checkpoint is
+optional. You can inspect every request and recalculate the results
+without an accelerator.
+
+**Research route.** Start with [the cache equivalence test](attention-and-state.qmd#cache-equivalence)
+and [a control that overturns a tuning result](../chapters/fast-generation-architectures.qmd#tuning-trial).
+Write a falsifiable prediction and a matched baseline. Read the linked
+paper sections. Identify one difference between their measurements and
+the question you want to answer.
+
+| Question | Lesson | Bring back |
+|---|---|---|
+| Where did this answer come from? | [From prompt to prediction](from-prompt-to-prediction.qmd) | A trace of the IDs and the first score used |
+| Why did a possible answer vanish? | [Choosing an output](choosing-an-output.qmd) | The set of candidates after each filter |
+| Which upgrade could help? | [Where the milliseconds go](inference-cost.qmd) | An estimate of the best possible time |
+| How many people can share a machine? | [Attention and the KV cache](attention-and-state.qmd) | A memory budget and a test for changed outputs |
+| Can rounding improve an answer? | [Precision and quantization](precision-and-quantization.qmd) | Reconstructed weights and a subgroup test |
+| When is extra arithmetic worthwhile? | [Kernels and hardware](kernels-and-hardware.qmd) | A tiled softmax and the cost of compilation |
+| Can a draft preserve the target's choices? | [Speculative and parallel generation](speculative-generation.qmd) | A rejection calculation and break-even time |
+| Which work is safe to reuse? | [Fitting and reusing a model](memory-and-reuse.qmd) | A block table and a transfer budget |
+| Whose deadline does a batch miss? | [Serving a queue](serving-a-queue.qmd) | A schedule with every arrival accounted for |
+| When does a second device help? | [Distributed inference](distributed-inference.qmd) | A price for each synchronization and handoff |
+| Which request gets more time? | [Adaptive inference](adaptive-inference.qmd) | A policy that pays for checks and mistakes |
+| Would you ship this change? | [Experimental inference](experimental-inference.qmd) | A paired comparison and a reason to retest |
+
+**Try to reverse a finding.** [Recount two studies](experimental-inference.qmd#inference-studies)
+in about 20 minutes with standard Python. Decide which choice survives
+a change in the price of writing a block or correcting a character.
+Follow the full reproduction route for the original inputs and programs.
+
+## Diagnose the symptom {#inference-troubleshooting}
+
+Start from a request you can replay. Save its exact prompt, model,
+answer rule and arrival time. Change one factor. Keep an ordinary
+baseline and compare the delivered answer after every intervention.
+
+| Symptom | First comparison | What to try if confirmed |
+|---|---|---|
+| Launch is slow | First process versus loaded model, then cold versus warm file cache | [Check residency and transfer](memory-and-reuse.qmd#transfer-or-recompute) before changing decoding |
+| Long wait for first text | Idle versus busy service at the same prompt length | [Separate queue and prefill](inference-cost.qmd#two-clocks), then try chunking for interference |
+| Every output step is slow | Bytes read versus the [weight floor](inference-cost.qmd#roofline-arithmetic) | Test a smaller resident model or compressed weights, checking quality |
+| Steps slow down with history | Same batch, different cached lengths | [Trace KV reads](attention-and-state.qmd#kv-bytes) and inspect attention layout |
+| Memory runs out in bursts | Live versus reserved slots, failed admissions and peak workspace | [Change block size or reserve growth](memory-and-reuse.qmd#copy-on-write), then replay the peak |
+| Aggregate rate rises while users wait | Arrival-to-answer times by workload | [Compare policies on the same queue](serving-a-queue.qmd#queue-rules) |
+| Low-bit inference disappoints | Which kernels ran, how much unpacking, which outputs changed | [Compare scale choices](precision-and-quantization.qmd#precision-choices) and retain precision on sensitive paths |
+| A fast draft slows the service | Accepted prefixes and full cycle time by task | [Shorten the block](speculative-generation.qmd#draft-cycle) or disable drafting under load |
+| A second device barely helps | Collective time and the slowest stage | [Compare sharding with replicas](distributed-inference.qmd#parallel-placements) |
+| More thought hurts accuracy | Paired repairs and regressions | [Test a check or tool instead](adaptive-inference.qmd#adaptive-actions) |
+
+If several methods look useful, test them individually and together.
+For example, compare ordinary and speculative generation both before
+and after quantization. Making the target cheaper can remove the very
+time that a draft would have saved. Give each candidate the same tuning
+budget and preserve a final [untouched comparison](experimental-inference.qmd#inference-protocol).
+
+## Run the inference lab {#inference-lab}
+
+The first machine prints just a ticket. The second prints the three
+stops along the way. The third looks up a departure gate from a board
+it has already read for a previous passenger. Which work can the
+machine reuse in each case?
+
+Inspect [the first four output positions](attention-and-state.qmd#itinerary-replay)
+and [the draft's first rejected move](speculative-generation.qmd#first-rejection).
+Then decide [how much time a shared departure board saves](memory-and-reuse.qmd#board-trial)
+before reading the totals.
+
+Use the [lab instructions](../experiments/inference_lab/README.md).
+In a checkout, start in `experiments/inference_lab`. If saving files
+individually, keep their names. The [training lab](../training/guide.qmd#journey-lab)
+belongs in the sibling folder `training_journeys`.
+
+| Investigation | Design and observations | Programs |
+|---|---|---|
+| Print three stops | [CPU plan](../experiments/inference_lab/cpu_protocol.json) · [CPU rows](../experiments/inference_lab/cpu_run.json) | [Tiny Transformer](../experiments/inference_lab/itinerary.py) |
+| Reuse one timetable | [Serving plan](../experiments/inference_lab/board_protocol.json) · [Request rows](../experiments/inference_lab/board_run.json) | [Board generator](../experiments/inference_lab/board.py) · [Local serving loop](../experiments/inference_lab/serve.py) |
+| Check the experiment | [Record tests](../experiments/inference_lab/test_lab.py) · [Rerun comparison](../experiments/inference_lab/compare.py) | [Independent audit](../experiments/inference_lab/audit.py) · [Optional tokenizer check](../experiments/inference_lab/check_tokens.py) |
+| Reconstruct the second runs | [Recorded differences](../experiments/inference_lab/repeat.json) | [Reconstruction program](../experiments/inference_lab/repeat.py) |
+
+Visit both result files first. Predict where the next input enters
+the model and how many old positions should still match. Then run
+the standard-library checks with Python 3.11 or later.
+
+```sh
+python3 -B ../training_journeys/verify.py
+python3 -B audit.py
+python3 -B -m unittest -v test_lab.Archive
+python3 -B repeat.py
+```
+
+**Break the evidence.** In a copy of the serving results, change
+the first row's prefill time by one nanosecond. Run
+`python3 -B audit.py --only board --board your_copy.json`.
+The total no longer equals its parts. A failure here tells you
+the record has changed. Passing the arithmetic check alone cannot
+tell you whether the timer surrounded the right operation.
+
+## Keep a record {#inference-record}
+
+Copy this table before you test a change. The example uses an invented
+trace. Keep predictions, simulations and observations in separate rows.
+
+| Field | Example |
+|---|---|
+| Request and rule | One three-token reply. Check complete by 130 ms. |
+| Baseline | First visible token at 85 ms, last at 125, approved at 140. |
+| Proposed change | Save 12 ms of serial prompt preparation and processing. |
+| Prediction | If nothing else changes, approval at 128 ms. |
+| What would overturn it? | A changed ticket, less than 10 ms saved or a new queue delay. |
+| Observation | Unmeasured. A subtraction cannot establish a service improvement. |
+
+An **equivalent implementation** needs an equivalence check. An
+**approximation** needs a declared error budget and a task test. A
+**policy change** such as sampling differently needs a new evaluation
+of which answers people receive. Mixing all three in one timing run
+makes it hard to explain an improvement.
+
+## A short vocabulary {#inference-vocabulary}
+
+- A **token** is one symbol the model consumes or emits. A **logit**
+  is a score before normalization.
+- **Prefill** processes known prompt positions. **Decode** advances
+  the continuation. **KV** means the keys and values saved for attention.
+- A **batch** groups work for an execution step. **Concurrency** counts
+  requests in flight, including ones waiting for their turn.
+- **Latency** is elapsed time for a named event. **Throughput** is
+  completed units per time interval. State which units and which clock.
+- GB uses powers of 1,000. GiB uses powers of 1,024. A byte is eight bits.
+  A rate in GB/s needs a conversion before you divide GiB by it.
+
+[Return to Reader Unit 23](../reader/chapters/unit-23-generative-compression-and-cognitive-resource-economics.html#reader-stream-clocks) ·
+[Fast Generation reference](../chapters/fast-generation-architectures.qmd) ·
+[Train the ticket machine](../training/guide.qmd)

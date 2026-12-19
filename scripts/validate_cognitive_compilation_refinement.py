@@ -7,11 +7,12 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+from lean_module_check import check_module
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/CognitiveCompilationRefinement.lean"
@@ -269,14 +270,9 @@ def mutations(base: list[dict[str, Any]]) -> list[tuple[str, list[dict[str, Any]
 
 
 def lean_surface(issues: list[str]) -> tuple[int, list[str]]:
-    completed = subprocess.run(
-        ["lake", "env", "lean", str(LEAN.relative_to(ROOT))],
-        cwd=ROOT,
-        text=True,
-        capture_output=True,
-    )
-    if completed.returncode:
-        issues.append("Lean compilation failed: " + completed.stdout + completed.stderr)
+    failure = check_module(ROOT, "AsiStackProofs/CognitiveCompilationRefinement.lean")
+    if failure:
+        issues.append("Lean compilation failed: " + failure)
     names = re.findall(r"^theorem\s+([A-Za-z0-9_']+)", LEAN.read_text(encoding="utf-8"), re.MULTILINE)
     missing = sorted(EXPECTED_THEOREMS - set(names))
     if len(names) != 33:

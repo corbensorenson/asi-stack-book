@@ -12,13 +12,52 @@ You run two desks that receive the same scientific claims. A triage desk can fla
 | Pool both readings | 37 | 50 | 212 |
 | Give either reading a veto | 22 | 30 | 247 |
 
-The veto prevented 20 unsupported releases and gave up 15 justified ones. Suppose a justified release is worth one unit. Ignoring referral costs, the veto improves the observed balance once avoiding an unsupported release is worth more than 15/20 of a unit. At equality the two rules tie on that calculation. Thirty-five more claims still need a reviewer under the veto. Your triage decision depends on who can take them and what waiting costs. These counts come from one collection and one verifier.
+How much harm must one failed certification cause for the veto to be
+worthwhile? Value one justified release at one unit. First ignore referral
+costs. Then charge 0.2 units per extra review.
+
+<details><summary>Work out the price of a veto</summary>
+
+The veto prevents 20 failures, gives up 15 justified releases and sends 35
+more claims to review. If one avoided failure is worth $h$ and one extra
+review costs $c$, the observed gain is $20h - 15 - 35c$. With free review,
+the veto wins above $15/20 = 0.75$ and ties there. If $h=1$, the gain is
+five units. At $c=0.2$, review costs seven units and pooling wins by two.
+
+These costs are examples. The same verifier read two views of each claim.
+The study credited a citation containing a complete rationale even with
+extra text. Only one release per policy matched an exact rationale. Under
+the study's equal values and free review the paired interval for gain per
+100 claims ran from −2.357 to 5.77. A different sample could favor either
+rule. Neither met the triage review budget.
+
+</details>
 
 Now set the publication desk’s risk limit before seeing its held-out cases. The thresholds selected on development data held all 299 claims under both rules. A desk that must publish needs another evidence route or a different capacity budget. An empty release queue supplies no observed error fraction. [Frozen policies, costs and uncertainty](https://corbensorenson.github.io/asi-stack-book/chapters/verification-bandwidth-and-context-adequacy.html#citation-release-thresholds) · [Inspect a disagreement](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-scientific-citation.html#run-scifact-release--case-51-triage).
 
-Try the same decision as a citation editor. In the fresh study an answer can fail because the returned paper was never judged, because the two sentences omit the human evidence, or because the verifier releases the wrong conclusion. Each diagnosis sends the editor to a different next step. [Work through the scoring ceiling](https://corbensorenson.github.io/asi-stack-book/chapters/verification-bandwidth-and-context-adequacy.html#citation-scoring-ceiling). A later test on 213 fresh claims gave the selector three papers. It earned three more justified releases but added 29 unsupported ones and tripled model readings. Keep the first-paper rule for that desk. [Compare both policies](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection).
+Try the same decision as a citation editor. In the fresh study an answer can fail because the returned paper was never judged, because the two sentences omit the human evidence, or because the verifier releases the wrong conclusion. Each diagnosis sends the editor to a different next step. [Work through the scoring ceiling](https://corbensorenson.github.io/asi-stack-book/chapters/verification-bandwidth-and-context-adequacy.html#citation-scoring-ceiling). A later test on 213 fresh claims gave the selector three papers. Of 32 claims released after a hold, two earned certification. One previously unjudged release also earned credit. Certified releases rose from 21 to 24, failures of the citation rule from 52 to 81 and model readings from 426 to 1,278. Selections of unjudged papers rose from 33 to 57, while disagreements with an available label fell from five to four. Keep the first-paper rule for this desk. To find out whether wider search uncovered useful evidence, ask reviewers to assess the unjudged papers without knowing which policy selected them. [Compare both policies](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection).
+
+**Try a new desk.** A museum reviews catalog entries. A bad attribution
+costs two units, an extra referral costs half a unit, and only 25 extra
+reviews are available. Suppose the same 35 cases would move. Can you adopt
+the veto?
+
+<details><summary>Check the budget as well as the score</summary>
+
+The arithmetic favors the veto by $40 - 15 - 17.5 = 7.5$ units. It requires
+ten more reviews than the museum can supply. Keep the current rule if it
+meets the museum’s requirements, or hold the change while testing a narrower
+referral rule. The museum counts are hypothetical.
+
+</details>
 
 ## The Claim Everyone Approved
+
+Keep a separate practice card. A draft promises Friday pickup, but the
+cited notice has been corrected to Monday. Save both versions. Hold
+“Friday” and ask whether “Monday” applies to this depot. Once you can
+answer, [decide what the system should remember](unit-21-adjudicated-persistence-generalization-feedback-continual-learning-and-unlearning.qmd#candidate-lessons-need-identity).
+For a formal comparison, skip ahead to [what a proof carries](#proof-contracts-travel-without-promotion).
 
 This is an illustrative review failure, not a reported controller trial.
 
@@ -352,17 +391,17 @@ the result exactly.
 A passing test, theorem, source, benchmark, review, or runtime observation is
 an evidence artifact. It does not automatically move the parent claim.
 
-The transition proposal identifies the claim, current support, requested next
-state, exact artifact, relevance, quality dimensions, scope, counterevidence,
-alternative explanations, competence, independence, reproduction, consumer
-consequence, and maximum inference. An authorized policy evaluates that
-packet. The outcome may promote, narrow, demote, refute, preserve, or defer.
+Take the veto at the start of this unit. “The veto recorded 20 fewer failed
+certifications” describes the difference in the two totals. “Give the
+publication desk a veto” asks someone to act. A reviewer can accept
+the arithmetic and still ask who can handle 35 extra referrals.
 
-This separation prevents self-promotion. A benchmark runner cannot decide that
-its own result proves the architecture. A proof producer cannot generalize its
-theorem. A chapter author cannot convert source synthesis into external
-validation by changing a label. The artifact can propose; a distinct gate
-decides.
+Put the proposed wording next to the current claim. Name the exact
+result, the strongest contrary observation and the assumption that
+connects the result to the proposed use. Ask who checked it, what they
+could detect and which inputs they shared. An authorized reviewer can
+then strengthen, narrow, reject or leave the claim open. Keep that
+decision separate from the program that calculated the totals.
 
 Negative results need the same care. An instrument failure does not refute the
 idea. A competent null result may narrow a mechanism. An adversarial failure
@@ -433,7 +472,7 @@ flowchart TD
 
 :::
 
-*Figure. Different checks meet at a specific claim. A formal lease result
+*Illustration. Different checks meet at a specific claim. A formal lease result
 cannot fill missing sensor coverage.*
 
 Scroll inside the frame when needed; the complete text version is above.
@@ -747,7 +786,7 @@ distributed.
 **Formal surface inflation.** Theorem and validator counts rise without
 connecting to a live consumer or uncertainty.
 
-## The Strongest Simpler Baseline
+## How far can ordinary review go? {#the-strongest-simpler-baseline}
 
 The strongest ordinary system uses version control, issue tracking, citations,
 tests, code review, continuous integration, a database of claims, release
@@ -770,7 +809,7 @@ weak obligation discovery. A small set of focused tests may beat a large
 formalization program. The architecture should consolidate wherever ordinary
 records produce equal correction and scope discipline at lower total cost.
 
-## What the Current Work Establishes
+## How far do the review results travel? {#what-the-current-work-establishes}
 
 The five technical owners have distinct bounded artifacts. Their combination
 does not create a stronger support state.
@@ -848,7 +887,7 @@ would travel as bounded facts. Unknown and dispute would remain operational
 states. Formal work would grow only where it removes a live ambiguity or
 protects a real consumer.
 
-## The Strongest Objection
+## Can the ledger preserve the wrong claim? {#the-strongest-objection}
 
 A ledger can keep a clean history of the wrong claim. In the shipment
 exercise, a perfect log of the mirrored webhook leaves dock arrival
@@ -856,7 +895,7 @@ unobserved. Extra paperwork may also delay a routine correction. Compare
 whether the ledger finds consequential errors sooner and reaches affected
 consumers at a cost ordinary issue tracking cannot match.
 
-## Evidence That Would Change the Conclusion
+## How would you compare two review teams? {#evidence-that-would-change-the-conclusion}
 
 Give teams the same source access, reviewer time, and independent semantic
 labels. Compare ordinary versioned review with the proposed workflow on
@@ -866,12 +905,19 @@ specific implementation boundary its proof covers. If ordinary version
 control and source access produce equivalent corrections at lower cost,
 reduce the protocol.
 
-## What This Establishes
+## Spend the next check at the dock {#what-this-establishes}
 
 Two displays of the supplier's report support one reported event. To decide
 whether the shipment reached the dock by noon, spend the next check on
 an observation tied to that shipment, place, and time. Keep the narrower
 claim and the open obligation until the result arrives.
+
+For the citation decision, spend the review budget where a new judgment
+can change the outcome. The second reader sent 35 more claims to review.
+If you have room for only ten, name who handles the remaining 25 and
+how long the queue can wait before adopting that policy. In the separate
+three-paper study, keep the first-paper rule. A qualified reviewer can
+resolve an unjudged citation. Repeating its label cannot.
 
 The current repository checks finite record and lifecycle properties on
 authored cases. [Unit 16](unit-16-labor-os-work-surfaces-and-organizations.qmd)

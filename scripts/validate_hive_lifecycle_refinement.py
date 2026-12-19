@@ -5,12 +5,18 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+if __package__:
+    from .lean_module_check import compile_receipt
+    from .validation_runtime import validator_receipt
+else:
+    from lean_module_check import compile_receipt
+    from validation_runtime import validator_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/HiveLifecycleRefinement.lean"
@@ -316,21 +322,6 @@ def canonical_events() -> list[tuple[str, dict[str, Any]]]:
     return events
 
 
-def run_command(command: list[str], cwd: Path = ROOT) -> dict[str, Any]:
-    process = subprocess.run(
-        command,
-        cwd=cwd,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    if process.returncode:
-        raise RuntimeError(process.stdout)
-    return {
-        "command": " ".join(command),
-        "exit_code": process.returncode,
-        "output_sha256": hashlib.sha256(process.stdout.encode()).hexdigest(),
-    }
 
 
 def mutate(stage: str, field: str) -> dict[str, Any]:
@@ -522,9 +513,9 @@ def build() -> dict[str, Any]:
         "mutation_rejection_count": sum(item["rejected"] for item in mutations),
         "mutation_receipts": mutations,
         "command_receipts": [
-            run_command(["lake", "env", "lean", "AsiStackProofs/HiveLifecycleRefinement.lean"], ROOT / "lean"),
-            run_command(["python3", "scripts/validate_hive_admission.py"]),
-            run_command(["python3", "scripts/validate_partitioned_authority_fixture.py"]),
+            compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix(), merge=True),
+            validator_receipt(ROOT, "python3 scripts/validate_hive_admission.py", timeout=135),
+            validator_receipt(ROOT, "python3 scripts/validate_partitioned_authority_fixture.py", timeout=135),
         ],
         "witness": witness,
         "support_state_effect": "none",
@@ -540,7 +531,7 @@ def build() -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--write", action="store_true", help="verify the frozen result in place")
     args = parser.parse_args()
     errors = []
     result = build()
@@ -560,11 +551,8 @@ def main() -> None:
         errors.append("mutation contract drifted")
     jsonschema.validate(result, json.loads(SCHEMA.read_text()))
     serialized = json.dumps(result, indent=2) + "\n"
-    if args.write:
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(serialized)
-    elif not RESULT.exists() or RESULT.read_text() != serialized:
-        errors.append(f"{RESULT.relative_to(ROOT)} stale; run {COMMAND} --write")
+    if not RESULT.is_file() or RESULT.read_text() != serialized:
+        errors.append(f"{RESULT.relative_to(ROOT)} stale. Preserve the historical result")
     if errors:
         print("Hive lifecycle refinement failed:\n - " + "\n - ".join(errors))
         sys.exit(1)

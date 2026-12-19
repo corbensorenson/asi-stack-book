@@ -7,8 +7,9 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
+
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTER_ID = "governed-model-training-distributed-optimization-and-scaling"
@@ -192,16 +193,19 @@ def main() -> None:
         ("A2 rollback", lambda v: v["status"]["execution_readiness"].__setitem__("immediate_book_packet", "P6.4-A1-governed-model-training-distributed-optimization-and-scaling-adjudication")),
         ("support laundering", lambda v: v["audit"].__setitem__("support_state_effect", "promotion")),
     ]
-    baseline = set(errors(data))
-    for label, mutate in mutations:
-        candidate = copy.deepcopy(data)
-        mutate(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P6.4-A1 reader integration failed:\n- " + "\n- ".join(failures))
 
-    transaction = subprocess.run(["python3", "scripts/validate_training_run_transaction.py"], cwd=ROOT, capture_output=True, text=True)
+    transaction = replay_validator(
+        ROOT, "python3 scripts/validate_training_run_transaction.py",
+        timeout=510, record_rejection=True,
+    )
     if transaction.returncode:
         raise SystemExit(transaction.stdout + transaction.stderr)
     print("P6.4-A1 reader integration passed: terminal argument chapter, seven-source four-role packet, 3 targets/20 theorems, 5 arms/13 faults/12 competence gates unopened, 21 transaction mutations, 7 weight-only collisions, 9 complete-encoding mutations, and 9 integration mutations, current reader reconciliation with the later relational-dimension and learning-compute-topology owners interposed, A1 terminal under no-deferral no-queue custody and the current evidence packet, no support/release effect.")

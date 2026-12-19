@@ -6,7 +6,7 @@
 | Source title | Automatic Prefix Caching |
 | Ingestion date | 2026-07-23 |
 | Source version / URL | vLLM v0.14.1 design documentation, https://docs.vllm.ai/en/v0.14.1/design/prefix_caching/ |
-| Ingestion basis | Official design documentation; no local vLLM deployment or benchmark. |
+| Ingestion basis | Official documentation inspected in July and checked on 2026-12-12. No service or performance run. |
 
 ## Thesis
 
@@ -25,9 +25,15 @@ infrastructure needs explicit isolation.
 
 ## Evidence
 
-The documentation specifies the design and security option. It does not prove
-collision behavior, latency improvement, eviction quality, or tenant isolation
-for this repository.
+The v0.14.1 design uses complete blocks. The hash includes prior
+block identity, current tokens and relevant additional inputs. The
+eviction section explains how a reusable block on the free queue
+can be lost to new work. An identical prefix at the token level
+can therefore exceed the work actually reused.
+
+Compare predicted whole blocks with observed reused blocks on
+the same build, then introduce competing requests. A versioned
+description supplies no benchmark or evidence about a hosted API.
 
 ## Failure Modes
 

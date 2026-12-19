@@ -6,15 +6,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import sys
+import tempfile
 from typing import Any
 
-from build_canonical_public_status import validate_against_schema
+from schema_validation import validate_value
+from validation_runtime import execute_guarded, run_directory
 from run_governed_repository_change_slice import (
     RESULT,
     ROOT,
     WORKLOAD,
     deterministic_projection,
-    execute_suite,
 )
 
 
@@ -50,6 +51,26 @@ def text_has(path: Path, fragments: list[str], errors: list[str]) -> None:
             errors.append(f"{path.relative_to(ROOT)} missing required fragment: {fragment!r}")
 
 
+def replay() -> dict[str, Any]:
+    directory = run_directory(ROOT, "repository-fixture")
+    log = directory / "result.log"
+    errors = directory / "stderr.log"
+    with tempfile.TemporaryDirectory(dir=directory) as scratch:
+        command = [sys.executable, "-B", "scripts/run_governed_repository_change_slice.py",
+                   "--print-result", "--scratch", scratch]
+        result = execute_guarded(command, source_root=ROOT, cwd=ROOT, log=log, stderr_log=errors,
+                                 timeout=120, max_log_bytes=1024 * 1024)
+    if result["status"] != "passed" or result["log_truncated"]:
+        reason = result["diagnostic_id"] if result["status"] != "passed" else "incomplete_output"
+        (directory / "execution.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        raise RuntimeError(f"repository fixture {reason}. Inspect {directory}")
+    fresh = load_json(log)
+    log.unlink()
+    errors.unlink()
+    directory.rmdir()
+    return fresh
+
+
 def main() -> None:
     errors: list[str] = []
     for path in (WORKLOAD, RESULT, SCHEMA, DOC, CHAPTER, REMEDIATION):
@@ -61,12 +82,13 @@ def main() -> None:
     workload = load_json(WORKLOAD)
     tracked = load_json(RESULT)
     schema = load_json(SCHEMA)
-    errors.extend(validate_against_schema(tracked, schema, str(RESULT.relative_to(ROOT))))
-    fresh = execute_suite(workload)
+    errors.extend(validate_value(tracked, schema, str(RESULT.relative_to(ROOT))))
+    fresh = replay()
+    if workload != load_json(WORKLOAD):
+        errors.append("The public fixture workload changed during replay.")
     if deterministic_projection(tracked) != deterministic_projection(fresh):
         errors.append(
-            f"{RESULT.relative_to(ROOT)} is stale or not reproducible; run "
-            "python3 scripts/run_governed_repository_change_slice.py --write-result"
+            f"{RESULT.relative_to(ROOT)} differs from the replay. Review the saved inputs and result."
         )
 
     rows = tracked.get("scenario_results", [])

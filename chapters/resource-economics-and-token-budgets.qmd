@@ -4,7 +4,9 @@ chapter_id: "resource-economics-and-token-budgets"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.4 temporal-access integration"
-last_updated: "2026-11-29"
+last_updated: "2026-12-19"
+source_reviewed_on: "2026-12-12"
+source_review_scope: "KV allocation, selective fetching, speculative decoding, shared caches, llama.cpp b13171 and five cache service and engine guides. MLPerf timing and aggregation."
 primary_sources:
   - "learning_compute_topology"
   - "tokenmana"
@@ -112,9 +114,13 @@ Each cost comparison has its own unit, workload and acceptance rule. Price the p
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The 2.3-unit route looks cheapest until it fails
-verification. Compare the 14.2 verified route with the adequate 43.0 baseline
-and ask what would change the ordering.
+**Concrete lens.** Suppose the verified route sends a quarter of jobs
+back for a repair that costs 120 units each. The manual price stays fixed.
+
+The expected charge becomes 14.2 plus 30, or 44.2 units per job.
+Manual review now costs 1.2 units less if both routes finish every job
+to the same standard. If the manual queue cannot finish before the deadline,
+report that shortfall alongside the price before choosing either route.
 :::
 
 [Compare tokenizer cost across paired multilingual requests](../appendices/capacity-constrained-intelligence.qmd#token-budget-parity).
@@ -205,6 +211,14 @@ A planner and reviewer share a device. The controller can give more bits to a se
 
 Peak cache memory fell from 14.64 to 9.94 GiB in the reported Qwen3-32B setting, while total GPU peak fell from 79.26 to 74.43 GiB. New allocations apply to newly quantized blocks. Aggregate accuracy and memory depend on the agents, workload and model. [Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems](https://arxiv.org/html/2611.10096v1)
 
+Could a faster loader cut total time fivefold? In the OPT 6.7B Metal M1 rows of
+[Table 3](https://arxiv.org/pdf/2312.11514v3#page=8), I/O falls from 2,196 to 92 ms.
+Memory and computation consume 280 ms of that saving. The total
+falls from 2,389 to 565 ms. The target was 477.8 ms. If the
+target concerns a queue, a [batch throughput curve](https://arxiv.org/pdf/2312.12456v2#page=11)
+helps size the service. Count completed jobs that met their
+deadlines before spending the projected capacity.
+
 ## Core Claim
 
 **Readable claim.** Resource efficiency means the lowest complete cost for a
@@ -260,8 +274,8 @@ Folded simulation-fidelity subclaim: simulation and synthetic-environment result
 ### Claim-source mapping status
 
 Appendix C carries seventeen exact passage-reviewed mappings for the original
-resource packet. Fifteen metadata-first assignments now add relational,
-training-benchmark, and heterogeneous-memory drafting context. The mappings
+resource packet. The [current list](../appendices/A_source_matrix.qmd#coverage-resource-economics-and-token-budgets) separates
+reviewed passages from open assignments in later work. The mappings
 support budget records, regenerative capacity, scheduling, physical/fidelity
 boundaries, execution-spine discipline, hidden-burden warnings, serving and
 recurrent-compute comparisons, variable-depth allocation, persistent-memory
@@ -285,15 +299,39 @@ local superiority.
 | `alignment_field` | Normative/speculative boundaries around agency, dignity, confinement, consciousness heuristics, and metaphysical assumptions in simulation scenarios. | Philosophical/normative source, not physics or simulation evidence; consciousness and metaphysical claims remain speculative. |
 | `ext_pagedattention_vllm_2023` | KV-cache memory management, batching, cache sharing, fragmentation, aggregate throughput, and serving latency as a resource-economics lane separate from verified-output quality. | Reviewed against public arXiv abstract/metadata only; no vLLM/PagedAttention deployment, cache audit, serving benchmark, local throughput measurement, latency result, or quality result has been reproduced. |
 | `ext_reluplex_2017` | Scoped property verification as an external example of a result whose claim boundary is useful precisely because the model class and property are explicit. | External paper only; no Reluplex run, ACAS Xu reproduction, ASI Stack model verification, broad system-safety proof, or simulation-transfer result has been reproduced. |
-| `ext_mem0_2025` | Persistent-memory extraction, consolidation, retrieval, graph linkage, latency, and token-cost pressure as a resource comparator. | Metadata-first note only; no LOCOMO, memory operation, cost-quality, privacy, retention, deletion, or production result is reproduced. |
+| `ext_mem0_2025` | [Mem0, Table 2](../appendices/H_external_sources.qmd#reading-ext_mem0_2025) compares latency and judged answers. | A response deadline alone cannot price index maintenance or establish memory correctness. |
 | `ext_recurrent_transformer_2026` | Recurrent KV memory, effective depth/width, cache pressure, and autoregressive compute accounting. | Metadata-first note only; no checkpoint, cache trace, hardware, quality, useful-throughput, or production result is reproduced. |
 | `ext_dynamic_compute_recurrent_transformers_2026` | Token-level variable-depth compute, online halting, complexity-aware allocation, and a negative generalization boundary. | Metadata-first note only; no model, calibration, hardware, useful outcome, economic, or transfer result is reproduced. |
 | `ext_claw_swe_bench_2026` | Harness-, workspace-, evaluator-, runtime-, and cost-bound coding-agent comparison discipline. | Primary-preprint comparator only; no task, score, harness, cost, contamination, safety, or local reproduction result is imported. |
 
+### Which memory fits the deadline? {#memory-response-budget}
+
+A lab has two seconds for the 95th percentile of **complete response
+time**. Among the eligible rows, pick the highest mean judge score.
+Try the choice again with three seconds. The thresholds are invented.
+The numbers come from [Mem0, Table 2](https://arxiv.org/pdf/2504.19413v1#page=11).
+
+| Method | Search p95 (s) | Total p95 (s) | Mean judge score (%) |
+|---|---:|---:|---:|
+| Full conversation | — | 17.117 | 72.90 |
+| Mem0 | 0.200 | 1.440 | 66.88 |
+| Mem0 with a graph | 0.657 | 2.590 | 68.44 |
+
+Only Mem0 qualifies at two seconds. Counting search alone would also
+admit the graph variant. At three seconds the graph variant qualifies
+and gains 1.56 percentage points over Mem0. The full conversation leads
+Mem0 by 6.02 points but misses both deadlines. The dash means no
+separate search time was reported. At one second, decline all three.
+
+Use these point estimates to choose a follow-up measurement. Before
+promising a deadline, repeat on the intended hardware with the actual
+mix of writes, queries and index refreshes. A judge score on answerable
+questions also leaves [a separate test of abstention](benchmark-ratchets-and-anti-goodhart-evidence.qmd#memory-abstention) open.
+
 ## Draft Key Figure: Route Selection Budget Tradeoff
 
 ::: {.asi-key-figure}
-![Draft route-selection budget tradeoff.](../assets/diagrams/route-selection-budget-tradeoff.svg){#fig-route-selection-budget-tradeoff fig-alt="Draft route-selection budget tradeoff figure showing a task request, eligibility gates, selected bounded transform plus verifier route at 14.2 cost units, adequate overkill baseline at 43.0 cost units, rejected failed-verification route at 2.3 cost units, rejected hidden-residual route at 8.2 cost units, and no deployed-router or core-claim-promotion boundary."}
+![Recorded synthetic comparison in cost units. The 2.3 route failed verification and the 8.2 route lost track of unfinished work. The lowest eligible cost was 14.2 against 43.0 for manual review, a reduction of 66.98%.](../assets/diagrams/route-selection-budget-tradeoff.svg){#fig-route-selection-budget-tradeoff fig-alt="Synthetic route costs before and after eligibility checks"}
 :::
 
 **How to read the route-selection figure:** Treat this draft reader aid as a summary of the bounded public costed-route slice, not a deployed scheduler. Read it from left to right: the task request enters eligibility gates, where verification, adequacy, budget dispatch, fallback, residual custody, and non-claims must all remain visible. The cheapest route is rejected because verification fails. The hidden-residual route is rejected because residual ownership and reviewer handoff are lost even though it looks cheaper than the selected route. The adequate overkill baseline stays eligible but costs more. The selected route is the lowest-cost eligible route in this synthetic fixture, with the already recorded 66.98 percent synthetic cost reduction against the adequate overkill baseline. The figure does not promote the Resource Economics core claim, prove deployed routing, measure model quality, establish scheduler behavior, or create a new evidence transition.
@@ -310,7 +348,18 @@ Resource economics is the control layer that prevents efficiency work from becom
 
 A budget record is not a quota override. It is the policy surface that decides whether a task can afford the required cognition, context, tool use, verification, and human review without weakening protected gates. When the budget is insufficient, the correct result is escalation, scope reduction, deferral, rejection, or residual accounting, not quiet degradation.
 
-The budget state should therefore be an adjudication state, not just a number. A task can be `proposed`, `priced`, `underfunded`, `protected_overhead_required`, `dispatchable`, `escalated`, `deferred`, `scope_reduced`, `rejected`, or `residualized`. Those states keep verification, security, approval, replay, and human-review costs visible when local optimization pressure wants to compress them into zero.
+A task has enough credit for the model call but none for the required review. What should the scheduler do?
+
+- Record the task as `proposed`, then `priced` once the estimate
+  includes verification, security, approval, replay and human review.
+  It is `underfunded` if the allocation falls short. Mark
+  `protected_overhead_required` when the missing work is compulsory.
+- A task becomes `dispatchable` only when the protected costs and
+  other gates are covered. Otherwise it can be `escalated` for funds,
+  `deferred` to another window or `scope_reduced` and priced again.
+- A `rejected` task stops. A task marked `residualized` leaves work
+  for a named owner. In the example above, the 8.2-unit route lost
+  the reviewer handoff. A smaller bill cannot complete that handoff.
 
 A Resource Budget Record attaches those constraints to a task, route, plan node, benchmark run, or review process. It records value, risk, capacity, cost, verification tax, serving pressure, protected gates, budget decision, escalation rule, residuals, and evidence references.
 
@@ -339,6 +388,35 @@ source-reported accounting example, not a hardware-independent speedup or a
 unique attribution of overhead. The existing complete-bill contract keeps
 those quantities separate. The [benchmark case](benchmark-ratchets-and-anti-goodhart-evidence.qmd#atlas-baseline-correction)
 explains how comparator economics also changed the source's final decision.
+
+### Which check should come before a paid report? {#one-report}
+
+At most one of three sources changed. Checking them costs 2, 8 and 8.
+One optional report costs 6. Here are the joint weights out of 16.
+
+| Actual change | Left report | Right report |
+|---|---:|---:|
+| None | 1 | 10 |
+| First | 1 | 0 |
+| Second | 1 | 2 |
+| Third | 1 | 0 |
+
+Check the **second** source first. Stop on a hit. Otherwise buy the
+report. A right report now proves nothing changed. On left, check the
+first and then the third if needed. The first check costs 8 in all
+16 cases by weight. We buy the report in 13, check the first source
+in three and the third in two. The expected bill is
+(8 × 16 + 6 × 13 + 2 × 3 + 8 × 2) / 16 = **14.25**.
+The best purchase depth following the prior efficiency order costs 15.
+
+The later WO13 analysis tightens the upper bound in
+[the original observation draft](../papers/circle_observation.html)
+to **25/163**, about 15.34%, on the relative saving over the best
+prior-order prefix. This assumes a known finite joint law, at most
+one change, zero error and one optional report. Both sides can buy
+immediately or never, optimize ties and reorder after observing the
+report. The exact supremum is open. On two fitted four-action examples
+the extra timing freedom saved nothing.
 
 ### What is an avoided caller request worth? {#receiver-break-even}
 
@@ -391,6 +469,41 @@ analysis but supplies no measured costs. It therefore sharpens what a future
 resource claim must retain; it does not establish that a learned library,
 compressed artifact, or compiled procedure is economical.
 
+### Should a smaller model write the brief? {#compression-handoff}
+
+One research assistant ended its note with “showing mean prefill-plus-decode
+speedups of”. The reader needed the missing number and the conditions
+under which it applied. Opening the two named records would have put
+both in front of the reader.
+
+In a [local comparison](compact-generative-systems-and-residual-honesty.qmd#compression-study)
+Gemma 4 12B answered forty checks in four briefs. Each writer saw
+the full packet and the two requested IDs before seeing any questions.
+The reader saw the note and the questions. A direct lookup supplied
+both records with their limitations. Times sum all warm calls, including
+writing. Token counts sum each model's own input and output units.
+The tokenizers differ. Apply each model’s prices separately.
+
+| What Gemma 12B read | Correct out of 40 | Total tokens | Seconds |
+|:--|--:|--:|--:|
+| Full packets | 34 | 10,236 | 244.0 |
+| Both linked records | 35 | 2,152 | 78.2 |
+| Gemma E2B notes | 21 | 11,594 | 108.5 |
+| Gemma E4B notes | 18 | 11,652 | 165.3 |
+| Qwen 4B notes | 17 | 10,974 | 179.9 |
+| Gemma 12B notes | 19 | 11,690 | 399.4 |
+
+The E2B handoff saved time against full input while losing thirteen
+correct decisions on net. Nine of sixteen notes hit the 152-token cap,
+including all four attempts on the speedup brief. The writer had no
+way to know which detail the reader would need. These results leave
+open what a longer or question-aware note could do. Loading and
+switching models would add costs outside these times.
+
+Before paying for a writer, price the cheapest available way to read
+the original fields. If you know the record IDs, try that lookup first.
+If you have to discover them, include failed searches in the next trial.
+
 ### Generation mode and deliberation depth are allocation decisions
 
 Generation speed and reasoning depth belong in one economic decision even
@@ -431,6 +544,21 @@ candidates are generated, retained, stopped, and handed to planning. Resource
 Economics owns whether the complete route is worth funding. No parent or child
 inherits another's claim support, proof result, test result, or authority.
 
+### Would you pay for the selector on a fresh answer? {#fresh-selector}
+
+A cache can upgrade one group of keys. Choosing the group after seeing
+the continuation and scoring it on that same continuation earned
+**17.337 millinats per token** in [the cache study](../papers/circle_hindsight.html).
+Scored on a fresh draw the choice earned **3.033**. A fixed upgrade
+earned **3.989**. Which line belongs in the budget?
+
+Use the fresh comparison and charge the continuations spent choosing.
+The fixed action already wins on that score. In a separate screen with
+a 0.5 millinat threshold the channel codec met the stopping rule and HQQ
+remained unresolved. Neither decision measures serving speed. The
+[estimator example](governed-deliberation-and-test-time-scaling.qmd#score-or-choice)
+explains why lowering score variance alone cannot settle the purchase.
+
 ### Bounded-liveness accounting
 
 Resource Economics owns the accounting projection of bounded liveness. A task
@@ -453,7 +581,10 @@ owns qualification and quarantine, Runtime and Operations own effect closure,
 and none of those owners may borrow an attractive cost result as permission.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative allocation. A task that uses all remaining capacity to generate an answer leaves none to verify it. Reduce the scope before dispatch."
 flowchart LR
+  accTitle: What has to fit inside a task budget
+  accDescr: Estimate value, risk and available capacity. Include serving pressure and required checks in the cost. Dispatch only if those checks remain intact and the budget suffices. Otherwise defer, narrow, escalate or decline. Record quality, cost and unresolved work either way.
   A["Task or plan node"] --> B["Value and risk estimate"]
   B --> C["Capacity pool"]
   C --> D["Cost estimate"]
@@ -550,6 +681,15 @@ Reluplex is useful as a comparison point because scoped verification gains autho
 
 #### Feasibility is a vector before it is a score
 
+Suppose a simulation needs 80 updates per second and 12 GB of resident
+state. Its device can handle 100 updates per second and hold 8 GB. What
+happens at half speed?
+
+The [proposed scalar rule](../papers/simulation_scaling.html#derivation-of-the-simulation-scaling-law) halves demand if everything else stays
+fixed. The update rate does fall to 40 per second. All 12 GB still have
+to fit. The slower run still exceeds the memory limit. This invented example tests the
+[linear approximation](../papers/simulation_scaling.html#discussion-and-limitations). Before storing less state, list the observations the smaller representation must preserve.
+
 The useful intuition in Simulation Scaling is that scope, simulated-time rate,
 implementation efficiency, and available physical resources trade against one
 another. Its compact expression should not be treated as a universal physical
@@ -594,7 +734,10 @@ share one efficiency multiplier, or that a proper subsystem cannot satisfy any
 particular simulation contract.
 
 ```{mermaid}
+%%| fig-cap: "Proposed transfer test. A simulation that assumes immediate access to a device leaves queueing time unknown. A service deadline still needs a measurement that includes waiting."
 flowchart LR
+  accTitle: How far a simulation result can travel
+  accDescr: Identify the kind of claim and what the simulation reproduces, including timing. Compare resource demands, bottlenecks, omissions and measurement overhead. Decide which part of the result transfers and retain the rest as an explicit limitation in the evidence record.
   A["Simulation or synthetic result"] --> B["Scope and claim class"]
   B --> C["Fidelity and temporal semantics"]
   C --> D["Demand, resource bill, and bottlenecks"]
@@ -612,8 +755,11 @@ This fold preserves the old simulation-fidelity chapter's restoration condition.
 
 ### Minimum sufficient compute is a qualified frontier
 
-The Reflexive Router turns “use the cheapest mechanism” into a constrained
-selection rule. Let route proposals carry a generalized cost vector over
+In Sorenson’s *Reflexive Router*, the
+[cost comparison](../papers/reflexive_router_whitepaper.html#formal-objective) starts with qualified choices. When computing
+[regret](../papers/reflexive_router_whitepaper.html#route-regret), exclude alternatives the caller could never use.
+For a [cascade](../papers/reflexive_router_whitepaper.html#deadline-aware-cascading), count the first call even when the second one
+supplies the answer. Let route proposals carry a generalized cost vector over
 latency, model and tool compute, memory, energy, money, verification,
 monitoring, human work, governance, recovery, opportunity cost, and residual
 risk. The optimizer may compare those costs only after capability, freshness,
@@ -628,7 +774,7 @@ rate, wrong-fast-path rate, selective risk, route regret against the best
 qualified alternative, abstention and fallback, verification escape,
 unauthorized effects, recovery, and displaced work beside latency and cost.
 
-The paper proposes “Useful Reflex Efficiency” as a synthesis metric, but this
+The paper proposes [“Useful Reflex Efficiency”](../papers/reflexive_router_whitepaper.html#useful-reflex-efficiency) as a synthesis metric, but this
 chapter treats it only as a view over non-collapsible measures. No scalar may
 hide zero useful throughput, unsafe release, false refusal, verifier burden,
 monitoring cost, human burden, energy, or residual risk. Pareto analysis and
@@ -649,14 +795,13 @@ overhead. Candidate proposal recall belongs beside cost: an inexpensive route
 that never considers the required relation has not reached the same quality
 frontier.
 
-Semantic arity is not itself a cost estimate. A six-role relation may be stored
-as one object and six incidences, while a pairwise system may spend substantial
-depth and intermediate state reconstructing it; a selective triadic kernel may
-save steps but lose on irregular memory traffic. The ledger therefore records
-primitive arity, candidate count, accepted relation count, persistent bytes,
-measured data movement, verification burden, and total time-to-qualified-useful
-outcome separately. Asymptotic sparsity and nominal tensor order are diagnostic
-metadata, not economic conclusions.
+A sparse kernel can finish first and still delay the answer. Replay the
+same batch on the same device against an optimized dense implementation.
+Start the clock [before selecting candidates](../papers/relational_dimension_compiler.html#complexity-envelopes) and stop after
+verification and synchronization. Report [data movement](../papers/relational_dimension_compiler.html#hardware-illusion), setup,
+peak bytes, persistent storage and rejected candidates alongside kernel
+time. A faster kernel with a longer wait for a verified answer loses on
+end-to-end latency. Report any memory saving separately.
 
 ### P4/M6 bounded cost record
 
@@ -690,18 +835,16 @@ A route that meets a short benchmark by allowing the operating system to cache
 the entire model in otherwise unused RAM is not evidence for a genuinely
 RAM-constrained disk-resident deployment.
 
-For a dense route, let \(W\) be the checkpoint bytes touched by one model
-evaluation, \(R\) the fraction already resident at the execution tier, \(A\)
-the reuse from batching or repeated work before eviction, and \(B\) the
-sustained end-to-end bandwidth of the limiting path. A first lower-bound check
-is
-
-\[
-\text{bytes/token} \ge \frac{W(1-R)}{A},
-\qquad
-\text{transfer time/token} \ge
-\frac{W(1-R)}{A B}.
-\]
+Use the [generation transfer bound](fast-generation-architectures.qmd#the-io-roof-under-generation)
+on a hypothetical deadline. Moving 2 GB at 10 GB/s takes at least 0.20 s.
+Reject a cold route promising 0.15 s. If prefetch hides the transfer for
+six of ten requests and wastes four loads, the service still moves 20 GB,
+including 8 GB that no user consumes. Suppose four cold retries move
+another 8 GB and review accepts seven results. Charge 28/7 = 4 GB and
+ten reviews per seven acceptances if review sees each final request once.
+The three failures stay in the bill. If the deadline is mandatory, exclude
+late results from acceptances too. Compare demand loading under the same
+deadline and count bytes across the whole service.
 
 This bound deliberately ignores overhead and is therefore optimistic. Actual
 cost adds metadata reads, page faults, alignment and read amplification,
@@ -783,15 +926,55 @@ KV allocation or selective prefetch. An MoE worker may benefit from hot/cold
 expert placement only while locality remains stable. No single ranking should
 collapse these regions.
 
-This is also why source-reported speedups do not transfer automatically.
-AirLLM, FlexGen, LLM in a Flash, PowerInfer, PagedAttention, vAttention,
-InfiniGen, SpeCache, SpecOffload, and ATSInfer optimize different objects under
-different hardware and workload assumptions. Their results are comparators for
-the cost model. The ASI Stack should adopt a method only after its own measured
-bundle shows a better qualified-useful frontier for a named consumer—not merely
-lower peak VRAM or the ability to emit a token.
+Consider three possible costs of making room for work. In the
+[FlexGen disk ablation](https://arxiv.org/pdf/2303.06865v2#page=9), removing disk leaves the
+reported OPT 30B rate unchanged. The 175B run exhausts memory.
+Record the failed configuration separately. Fetching weights
+early can [consume accelerator space](https://arxiv.org/pdf/2207.00032v1#page=9) another job
+needs. Reacting to every change in load could also waste time.
+[ATSInfer limits how often it replans](https://arxiv.org/pdf/2607.10183v2#page=9). Charge for
+the decisions as well as the transfers they save. Compare the
+number of accepted jobs each policy can still finish on time.
+
+Start a capacity estimate with the [layer and device settings](https://github.com/ggml-org/llama.cpp/blob/88405c1afe4557e6e90e078650d94d61a3a568aa/tools/cli/README.md#L63-L70).
+Then measure peak bytes. A layer count leaves out cache pages and
+workspace. [InfiniGen, Table 2](https://arxiv.org/pdf/2406.19707v1#page=11) limits the cache pool
+to 80%. A 20% pool saving on a 10 GB cache in an otherwise unchanged
+40 GB process would free 2 GB, or 5% of the total. The example
+sizes are invented. [Deferred reclamation](https://arxiv.org/pdf/2405.04437v3#page=12) can save
+time by retaining pages for the next request. Measure how long
+they remain unavailable to other jobs.
+
+Check the denominator before pricing a faster step. In
+[SpeCache, Table 4](https://arxiv.org/pdf/2503.16163v1#page=8), the one-bit and two-bit speculative
+rows take 775 and 643 ms per step at the largest batches that fit.
+Ask how many sequences each step advances. In
+[SpecOffload, Table 13](https://arxiv.org/pdf/2505.10259v3#page=24), changing the tuning policy
+also changes batch settings. Count the trials needed to find them.
+
+A shared cache can move the bill to another machine. The best
+reduction in prefill GPU time in [Mooncake, Figure 10](https://www.usenix.org/system/files/fast25-qin.pdf#page=12)
+is 48%. If the original prefill cost 100 ms of GPU work, that
+percentage would free 48 ms of GPU work. To price a request, also
+measure transfer, migration and queueing. Do not subtract milliseconds
+of accelerator use directly from a user's waiting time.
 
 ### Inference-like throughput is not inference-like training cost
+
+A benchmark time also needs a denominator. The
+[MLPerf Training overview](https://mlcommons.org/benchmarks/training/) describes measuring
+time to a quality target, removing the two extremes and averaging
+the remaining times. The required number of runs depends on the
+benchmark. The [v6.0 release](https://mlcommons.org/2026/06/mlperf-training-v6-0-results/)
+describes a selected portion of training for GPT-OSS 20B.
+
+Suppose five successful runs use one accelerator for 8, 9, 10, 11
+and 42 minutes. Dropping one fastest and one slowest time gives
+10 minutes. The machine ran for 80 minutes. One more attempt
+that stopped after 20 minutes without reaching the target brings
+the total to 100 accelerator-minutes. These invented runs illustrate
+the two calculations. They say nothing about whether a submission
+with a failed attempt would qualify.
 
 Forward-only and population methods create a particularly tempting accounting
 error. EGGROLL reports up to 91% of batch-inference throughput for a specific
@@ -862,19 +1045,27 @@ never read belong in the observed denominator.
 
 ### Current provider contracts are examples, not constants
 
-The official contracts inspected on 2026-07-23 show why the ledger needs
-separate meters:
+Record the model, tier, lifetime and date before comparing prices.
+These checks use provider guidance reviewed on December 12, 2026.
 
-| Provider contract | Cache-cost shape | Boundary |
+| Request path | What to count | How a cost estimate can fail |
 |---|---|---|
-| OpenAI prompt caching | Current models report cached input and, where supported, cache-write tokens; current GPT-5.6-family documentation describes a 1.25-times write meter and a discounted cached-input meter | A hit reuses a prefix and generates a new answer; cached tokens can still count toward rate limits |
-| Anthropic prompt caching | Five-minute writes are currently documented at 1.25 times base input, one-hour writes at 2 times, and reads at 0.1 times | Lifetime choice and unused writes can erase the saving |
-| Gemini context caching | Supported models expose implicit or explicit reuse, a discounted cached-input meter, and storage charges for explicit retention | Implicit hits are not guaranteed; explicit storage continues until expiry or deletion |
+| [OpenAI prefix reuse](https://developers.openai.com/api/docs/guides/prompt-caching) | Separate ordinary input, writes and reads. | Adding the whole write rate on top of ordinary input double counts the written tokens. |
+| [Claude prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | Separate creation by lifetime from read tokens. | Some models have a different read multiplier from the standard rate. |
+| [Gemini implicit caching](https://ai.google.dev/gemini-api/docs/caching#implicit-caching) | Use observed cached tokens and the applicable model and tier. | Assuming every eligible repeat will hit overstates savings. Price explicit storage only where offered. |
+| [vLLM eviction](https://docs.vllm.ai/en/v0.14.1/design/prefix_caching/#eviction-lru) | Count the work repeated after a block is reclaimed. | A block retained now may be gone before its next use. |
+| [Azure semantic lookup](https://learn.microsoft.com/en-ie/azure/api-management/llm-semantic-cache-lookup-policy#attributes) | Charge for embeddings and lookup on hits and misses. | Returning an incorrect stored answer can make a cheap hit an expensive failure. |
 
-Models, eligibility, thresholds, multipliers, lifetimes, and rate-limit terms
-change. The book records their contract shapes, dates the inspection, and
-routes current purchasing decisions to the provider's live pricing page. No
-provider bill or latency result has been reproduced by this repository.
+Try two possible lifetimes on one prefix. Suppose ordinary input
+costs 100 credits, a short write costs 125, a longer write costs
+200 and either read costs 10. These are illustrative prices.
+One reuse within both lifetimes costs 135 or 210 credits in total.
+Two ordinary requests cost 200. If the short entry expires and is
+written again, it costs 250. The long entry now beats the short
+one, while ordinary processing still wins. Check whether uncached
+processing is available before treating that reference price as an
+option. Use the observed request times and billing terms for the
+actual decision.
 
 The same logic applies to self-hosting. A cache hit may save accelerator
 prefill while consuming CPU hashing, DRAM or SSD capacity, network transfer,
@@ -927,6 +1118,20 @@ saving little or creating unacceptable risk. The joint report includes:
 - provider bill, infrastructure bill, energy, human support, privacy,
   invalidation, deletion, incident, and residual cost.
 
+Give one short request a hard deadline. Would you still group two
+long requests to reuse their prefix if that made the short one late?
+[SGLang’s offline result](https://arxiv.org/pdf/2312.07104v2#page=6) optimizes token reuse. Count late
+completions separately. Now consider two other costs.
+
+- **Preparation.** [Prompt Cache](https://arxiv.org/pdf/2311.04934v2#page=8) compares time to first token.
+  Suppose a module costs 270 ms to build and saves 90 ms per request.
+  With decoding unchanged, the third request breaks even. The fourth
+  saves time only if the module survives that long.
+- **Restart.** In the extended workloads, [CacheBlend](https://arxiv.org/pdf/2405.16444v3#page=11)
+  omits the first 1,000 requests while storage fills. Restore those
+  requests before estimating the bill for a service that restarts
+  frequently.
+
 The budget policy can then select different routes by workload. A high-reuse
 immutable reference prefix may justify an explicit long-lived entry. A
 low-reuse or fast-changing prefix may be cheaper to recompute. Remote KV
@@ -945,7 +1150,14 @@ abstention, and a fresh-model fallback.
 
 ### The full economics of precision
 
-Precision is a governed resource only when its entire cost path is measured.
+Suppose the sender saves 12 units of storage and the receiver needs
+a new decoder that takes 16. Together they spend four more. If both
+already have the decoder, the marginal saving may be 12. State the
+boundary before comparing sizes. Sorenson separates
+[description length](../papers/precision_contract.html#complete-executable-description-length) from [physical work](../papers/precision_contract.html#resource-terms-belong-inside-not-outside-the-contract) and warns that
+[the checks themselves can dominate](../papers/precision_contract.html#assurance-cost-may-dominate). These invented amounts
+say nothing about device time or energy.
+
 The ledger separates artifact storage, host-to-device and device-to-device
 movement, decompression or dequantization, arithmetic, kernel conversion,
 residual fetches, router execution, verification, fallback, repair,
@@ -970,15 +1182,29 @@ uneconomical for a volatile or low-volume deployment.
 
 ### The Kernel rate–compute–fidelity ledger
 
-KERC is a useful stress test for token accounting because it can make the
-core sequence shorter while making the whole system larger. Its complete coded
-rate includes Kernel tokens; entity, concept, and object metadata; the initial
-global residual and every delta; segment and local residuals; exact objects;
-codec and registry overhead; checkpoints; migration maps; and the assumptions
-embedded in any shared decoder. A pretrained renderer is not a free dictionary
-when the comparison concerns standalone description length.
+A shared glossary replaces a repeated phrase with a short reference.
+Does it help on the second use? In the
+[saved glossary calculation](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/scripts/run_p4_m8_kerc_campaign.py#L87-L92),
+the phrase with a trailing space takes 70 bytes. A dictionary entry
+takes 79 and each reference takes four, including the first. The first
+use costs 83. Two uses cost 87 instead of 140. Reset the dictionary
+between uses and the cost rises to 166.
 
-Its compute ledger is equally explicit:
+This is the [break-even condition](../papers/kernel_english_residual_compiler.html#proposition-2-break-even-for-shared-lexical-residue) for one phrase. The separate
+[packet comparison](compact-generative-systems-and-residual-honesty.qmd#worked-negative-result-when-the-compact-core-made-the-packet-larger) averaged 714 bytes across 64 records.
+Subtracting 53 bytes from that mean would assume every record could
+share the same entry twice. The [complete description](../papers/kernel_english_residual_compiler.html#total-coded-rate) includes
+the compact sequence, metadata, shared and local residuals, exact
+objects, updates, registry and decoder assumptions. A shared renderer
+is a cost to declare when comparing standalone descriptions.
+
+For [compute](../papers/kernel_english_residual_compiler.html#core-compute-model), this chapter lists object access, state and
+fallback separately. Exclude any of these already counted in a parent
+term. Use [matched inference budgets](../papers/kernel_english_residual_compiler.html#compute-equivalent-evaluation) to compare the answers a
+system can deliver. Try a cheaper selector in the
+[generation exercise](fast-generation-architectures.qmd#dual-vocabulary-generation-separates-reasoning-from-realization) and compare the totals again.
+
+For disjoint charges, add the following terms.
 
 ```text
 C_total = C_compiler + C_core(L_K) + C_renderer
@@ -1017,10 +1243,14 @@ count is a mechanism diagnostic until this complete frontier improves.
 A branch is not one unit of compute. Its lifecycle may include state creation,
 differentiated evidence, evaluation, credit assignment, synchronization,
 integration search, validation, archive storage, restoration, migration,
-monitoring, and retirement. Learning–Compute Topology contributes work and span,
+monitoring, and retirement. Sorenson’s *Learning–Compute Topology* distinguishes
+[total work from the longest chain of dependencies](../papers/learning_compute_topology.html#work-span-communication-evidence-and-evaluation).
+With one reviewer who needs ten minutes per submission, eight
+submissions take at least eighty minutes of review even if every
+candidate arrives at once. Count the [full cost](../papers/learning_compute_topology.html#budget-accounting) of additional
+workers before deciding whether to add them. Include work and span,
 communication volume and critical cuts, evaluator queries, integration
-capacity, effective breadth, commitment width, storage option value, and
-realization leakage to the cost ledger.
+capacity, effective breadth, commitment width, storage option value, and any change in what the system learns as a result of scheduling.
 
 This exposes three common accounting errors. First, raw branch count overstates
 useful search when branches are correlated. Second, cheap proposal generation
@@ -1038,56 +1268,66 @@ system.
 
 Resource choices move through the Resource Budget Record and, when synthetic or simulated evidence is used, the Simulation Contract Record.
 
-The twelve-owner boundary is explicit: Intent and Planning provide value, scope, requested resources, deadlines, dependencies, and acceptable reduction; Resource Economics owns allocation decisions and leases, while the Resource Budget Record carries units, capacity, protected floors, estimates, actuals, variance, and residuals; Routing provides eligible routes and consumes the allocation decision; Runtime and Serving report queue-to-recovery receipts; Verification owns checks and verifier capacity; Security, Rights, and Authority own non-waivable floors; Labor and Human review own reviewer capacity and conditions; the Simulation Contract Record owns fidelity and transfer; Evidence and Claim Ledgers keep proxy, useful, safety, fairness, economic, deployment, and SOTA states separate; Artifact Graph binds all receipts and descendants; Readiness and Incident Response own qualification, expiry, rollback, and reopening; and Release consumes only claims whose exact use and ceiling remain valid.
+Manual review looks cheaper by 1.2 units per job. Can the team actually buy that service at the required volume? Follow the request through twelve responsibilities.
+
+1. **Intent and Planning** state the value, scope, resources, dependencies and deadline. Specify what may be reduced.
+2. **Resource Economics** decides the allocation and grants the lease. The Resource Budget Record compares estimates and actuals in common units, including capacity, protected minimums, variance and unresolved costs.
+3. **Routing** offers eligible routes and selects within that allocation.
+4. **Runtime and Serving** return receipts covering the queue through recovery. Count the repair even if a different service paid for it.
+5. **Verification** checks whether the required tests fit the available verifier capacity.
+6. **Security, Rights and Authority** identify requirements that a cheaper route cannot waive.
+7. **Labor and Human Review** check reviewer capacity and working conditions. A full queue can rule out the cheaper route.
+8. **The Simulation Contract Record** says how faithfully a simulated queue represents the real one and where that comparison transfers.
+9. **Evidence and Claim Ledgers** separate a cheap proxy from useful work, safety, fairness, economic value, deployment and state-of-the-art claims.
+10. **Artifact Graph** connects the receipts to the work that depended on them.
+11. **Readiness and Incident Response** set qualification and expiry conditions and decide when to roll back or reopen the decision.
+12. **Release** checks whether the proposed use still falls within the supported claim.
 
 Minimum fields:
 
-- `budget_id`
-- `task_id`
-- `value_hypothesis`
-- `risk_class`
-- `capacity_pool`
-- `budget_state`
-- `cost_estimate`
-- `verification_tax`
-- `protected_overhead`
-- `displaced_costs`
-- `quality_predicate`
-- `safety_gates`
-- `budget_decision`
-- `escalation_rule`
-- `residuals`
-- `evidence_refs`
+- **Who is competing for which capacity and why?** `budget_id`,
+  `task_id`,
+  `value_hypothesis`,
+  `risk_class`,
+  `capacity_pool`,
+  `budget_state`
+- **What does verification cost and whose work might it displace?** `cost_estimate`,
+  `verification_tax`,
+  `protected_overhead`,
+  `displaced_costs`
+- **Can the cheaper option pass the required checks without escalation?** `quality_predicate`,
+  `safety_gates`,
+  `budget_decision`,
+  `escalation_rule`
+- **What remains to be established?** `residuals`,
+  `evidence_refs`
 
 Simulation-contract companion fields:
 
-- `simulation_id`
-- `claim_id`
-- `contract_version`
-- `claim_class`
-- `scope`
-- `fidelity_standard`
-- `fidelity_state`
-- `temporal_semantics`
-- `input_assumptions`
-- `demand_estimate`
-- `resource_bill`
-- `capacity_bottlenecks`
-- `omitted_variables`
-- `approximation_liberties`
-- `instrumentation_effects`
-- `supported_claim_boundary`
-- `observed_result_boundary`
-- `transfer_decision`
-- `support_state_effect`
-- `failure_behavior`
-- `residual_risks`
-- `non_claims`
+- **Which version of the simulation bears on which claim?** `simulation_id`,
+  `claim_id`,
+  `contract_version`,
+  `claim_class`,
+  `scope`
+- **What must the model represent faithfully, including timing?** `fidelity_standard`,
+  `fidelity_state`,
+  `temporal_semantics`,
+  `input_assumptions`
+- **Which limit matters once the entire run is priced?** `demand_estimate`,
+  `resource_bill`,
+  `capacity_bottlenecks`
+- **What did the model omit or the measurement itself change?** `omitted_variables`,
+  `approximation_liberties`,
+  `instrumentation_effects`
+- **How much of the simulated result carries over to the intended use?** `supported_claim_boundary`,
+  `observed_result_boundary`,
+  `transfer_decision`,
+  `support_state_effect`
+- **What could still fail outside the simulation?** `failure_behavior`,
+  `residual_risks`,
+  `non_claims`
 
-Planning requests resources and schedules work within admitted allocations.
-Resource Economics owns allocation decisions; a request or a budget record
-cannot issue its own lease. Routing chooses costed specialists. Runtime
-adapters record actual spend. Evidence compares cost and quality. Serving infrastructure reports memory and throughput costs without converting them into quality claims. Simulation records preserve fidelity limits and claim boundaries before synthetic results enter the evidence ledger. Governance protects gates that budget pressure is not allowed to override. Benchmark chapters use the same record pair to avoid Goodharting cheap metrics or laundering convenient synthetic environments.
+Schedule only the work the lease covers. A request and a budget estimate cannot grant themselves capacity. If the queue forces a narrower service, price that service again before comparing it with the original offer. Keep memory and throughput separate from quality, and keep a result from a simulated queue within the limits of the simulation.
 
 Self-improvement transitions also consume this interface. A proposed improvement should say whether it saves tokens, verifier time, human review, memory, or latency, and whether those savings preserve quality and protected gates. Cost savings without a support boundary are just a pressure to overclaim.
 
@@ -1229,7 +1469,7 @@ residual mentions as verification supply.
 | Theseus simulation-fidelity receipt suite import | Check a sanitized Project Theseus receipt-suite import for 5/5 simulation-fidelity fixtures, six simulation contract records, six world-adapter receipts, blocked/downgraded/scenario-only transfer boundaries, public-safety counts, seven expected-invalid overclaim controls, and non-claims. | implemented by `python3 scripts/validate_theseus_simulation_fidelity_receipt_suite_import.py`; narrow claim `resource-economics.simulation_fidelity_receipt_suite_import` is `prototype-backed`; no simulator-adequacy, physical-feasibility, benchmark-transfer, native-KV-parity, deployment, model-quality, economic-outcome, clean-live-Theseus-replay, or chapter-core-promotion claim |
 | Theseus RLDS/Minari trace-export import | Check a sanitized Project Theseus trace-export readiness summary for one READY export manifest, three formats, seven fields, license-metadata and replay-smoke gate fields, public-safety counts, seven expected-invalid overclaim controls, and non-claims. | implemented by `python3 scripts/validate_theseus_rlds_minari_trace_export_import.py`; narrow claim `resource-economics.theseus_rlds_minari_trace_export_import` is `prototype-backed`; no RLDS dataset correctness, Minari dataset quality, simulator adequacy, replay success, benchmark-transfer, model-quality, clean-live-Theseus-replay, or chapter-core-promotion claim |
 
-The implemented rows validate fixture/schema consistency, deterministic record-accounting behavior, toy capacity traces, deterministic workflow traces, local command replay, CI publication metadata, finite serving-memory separation, and synthetic simulation-transfer boundaries only. The remaining rows require deployed scheduler behavior, live risk-policy checks, a real load model, KV-cache or serving-memory measurement, physical-feasibility review, measured simulation outputs, resource estimates, and human review harnesses; they are not reported results. Future resource-economics or simulation-audit tests should link to the command, fixture, environment notes, assumptions, and result summary, and Appendix E should be regenerated or updated accordingly.
+A deterministic trace can show that the ledger charged a retry. Which other request lost its slot? To answer that, keep arrivals fixed and compare completion, waiting time and missed reviews with and without the retry. The allocation and risk-adjusted verification tests in [Appendix E](../appendices/E_codex_test_specs.qmd#reading-a-test-entry) remain planned. Fixture coverage of those decisions gives no estimate of the effect on a running queue.
 
 ### Formalization hooks
 
@@ -1295,45 +1535,47 @@ Campaign 6 demonstrates why token count is not the budget.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Resource Economics and Token Budgets's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `learning_compute_topology` | Passage-reviewed comparator: [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Corben-authored August 2026 research paper and executable preparation package that separates model architecture, learning-process topology, execution topology, and physical compute topology. It contributes adaptive-identity tests; typed evidence, judgement, credit, state, artifact, control, and authority relations; LCT-IR; Learning Causal Normal Form; seven bounded propositions; topology metrics; a semantic compiler firewall; Adaptive Branch–Validate–Integrate; toy and analytical phase diagrams; and an explicit falsification program. The bundled reference implementation passes 11 unit tests, but implements only bounded conformance behavior and does not establish neural-training benefit, causal completeness, universal canonicality, safety, scaling superiority, or ASI. | The formal propositions hold only under their stated finite, explicit-state, interface-sufficiency, information-theoretic, and cut-capacity assumptions. The executable supplement covers a bounded IR/validator/normalizer/compiler/simulator slice; the phase diagrams are toy or analytical, the ABVI topology is proposed, and the novelty matrix is a scoped comparison rather than a global novelty proof. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_eggroll_hyperscale_es_2026` | Passage-reviewed comparator: Evolution Strategies at the Hyperscale. Supplies the explicit contrast between inference-like population-kernel throughput and total learning cost, including the reported large-population GPU-hour denominator. | All throughput and cost observations are source-scoped and configuration-bound; no local population run or economic advantage is established. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_openai_es_2017` | Passage-reviewed comparator: Evolution Strategies as a Scalable Alternative to Reinforcement Learning. Shows how scalar communication and large worker populations can improve wall-clock scaling while leaving rollout and total-resource denominators intact. | Source-reported worker scaling is not universal sample, energy, or cost efficiency. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mezo_2023` | Passage-reviewed comparator: Fine-Tuning Language Models with Just Forward Passes. Provides a countercase in which forward-only estimation can reduce memory and, in selected settings, GPU-hours. | Reported savings are task-, baseline-, and estimator-bound and do not erase query count or variance. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_claw_swe_bench_2026` | Passage-reviewed comparator: Claw-SWE-Bench: A Benchmark for Evaluating OpenClaw-style Agent Harnesses on Coding Tasks. Supports binding coding-agent outcomes to a fixed model, harness, workspace, patch extraction, evaluator, runtime budget, and cost rather than attributing a harness result to the model alone. | Primary preprint comparator only; no reported task, score, harness, cost, contamination control, or safety result was reproduced here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mlperf_training_v6_2026` | Metadata-first comparator: MLPerf Training v6.0. Official current measurement comparator for fixed datasets and quality targets, repeated time-to-quality, system metadata, divisions, variance, and corrected results. No MLPerf run is performed and the benchmark does not establish safety or complete run integrity. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `relational_dimension_compiler` | Passage-reviewed comparator: [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). Adds candidate proposal, rejected tuples, sparse gather, factorization, kernel execution, state, communication, qualification, verification, contraction, expansion, repair, and compiler work to relational-compute accounting. | The paper provides asymptotic envelopes and required cost categories, not measured costs, resource advantage, queue behavior, hardware utilization, or economic optimality. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_airllm_2023` | Metadata-first comparator: AirLLM: Scaling Large Language Models on Low-End Commodity Computers. Official implementation comparator for layer-wise model sharding, one-layer accelerator residency, next-layer prefetch, optional storage compression, and original-versus-transformed model storage. Maintainer-reported fit and speed claims are not independently reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_deepspeed_inference_2022` | Metadata-first comparator: DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale. Primary heterogeneous-inference systems source spanning GPU, CPU, and NVMe for dense and sparse Transformer inference. Reported latency, throughput, scale, and model-fit results remain source-scoped and unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_flexgen_2023` | Metadata-first comparator: FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU. Primary planned-placement source for GPU/CPU/disk tensor storage and access, batching, and optional weight/cache compression under latency-insensitive workloads. Its throughput results are not interactive-latency or local evidence. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_hf_accelerate_big_model_inference_2026` | Metadata-first comparator: Hugging Face Accelerate: Loading Big Models into Memory. Official implementation documentation for automatic or explicit GPU/CPU/disk device maps and memory-mapped disk tensors. The documented sequential-dispatch, prefetch, and hard-drive-performance limitations make it a baseline, not a qualification result. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_llama_cpp_memory_mapping_2026` | Metadata-first comparator: llama.cpp CLI Memory Mapping, Tensor Placement, and KV Offload Controls. Official consumer-runtime documentation for model load modes, memory mapping, DirectIO, GPU-layer and tensor placement, MoE CPU placement, KV offload, and KV data types. No local model or performance result is implied. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_llm_in_flash_2024` | Metadata-first comparator: LLM in a Flash: Efficient Large Language Model Inference with Limited Memory. Primary flash-aware inference source for on-demand parameter loading, I/O cost modeling, transfer reduction, contiguous reads, windowing, and row-column bundling. Sparse/context-adaptive loading is not an exact dense paging result. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_powerinfer_2024` | Metadata-first comparator: PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU. Primary consumer-inference source for source-reported power-law neuron locality, hot-GPU/cold-CPU placement, adaptive predictors, and sparse operators. Architecture transfer and performance are not locally reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_vattention_2025` | Metadata-first comparator: vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention. Primary counterpoint to non-contiguous PagedAttention layouts: decouples virtual and physical GPU memory while retaining contiguous KV virtual addresses. Reported serving results remain source-scoped. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_infinigen_2024` | Metadata-first comparator: InfiniGen: Efficient Generative Inference of Large Language Models with Dynamic KV Cache Management. Primary speculative-KV-prefetch source using minimal rehearsal and partial next-layer state to select host-resident KV entries. Prediction, quality, miss, and fallback results are not locally reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_specache_2025` | Metadata-first comparator: SpeCache: Speculative Key-Value Caching for Efficient Generation of LLMs. Primary speculative-KV-prefetch source keeping complete KV state in CPU memory, a low-bit importance copy in VRAM, and predicted next-step KV transfers. Source-reported quality and memory results are unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_specoffload_2025` | Metadata-first comparator: SpecOffload: Unlocking Latent GPU Capacity for LLM Inference on Resource-Constrained Devices. Primary composition source for target-model offloading, draft-model placement, speculative decoding, and joint tensor/decoding planning. It is not speculative physical-page prediction, and reported results are unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_atsinfer_2026` | Metadata-first comparator: Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices. Very recent preprint comparator for tensor-granular static placement, load-aware dynamic transfer, and asynchronous CPU-GPU coordination on consumer devices. Only abstract/metadata were reviewed; reported results are provisional and unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_openai_prompt_caching_docs_2026` | Metadata-first comparator: Prompt Caching. Current official provider contract for exact-prefix prompt caching, cache-write and cache-read metering, usage receipts, retention, organization isolation, and rate-limit boundaries. Product behavior and prices are time-sensitive; inspected 2026-07-23. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_anthropic_prompt_caching_docs_2026` | Metadata-first comparator: Prompt caching. Current official provider contract for reusable prompt prefixes, explicit cache breakpoints, five-minute and one-hour lifetimes, cache creation and read metering, and prewarming. Product behavior and prices are time-sensitive; inspected 2026-07-23. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_gemini_context_caching_docs_2026` | Metadata-first comparator: Context caching. Current official provider contract for implicit and explicit context caching, common-prefix placement, cached-token usage reporting, time-to-live, and storage charges. Product behavior and prices are time-sensitive; inspected 2026-07-23. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_vllm_automatic_prefix_caching_2026` | Metadata-first comparator: Automatic Prefix Caching. Official vLLM design documentation for block-hash exact-prefix KV reuse, least-recently-used eviction, multi-modal and adapter identity, and tenant cache-salt protection against timing inference. No local serving benchmark was run. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_sglang_radixattention_2024` | Metadata-first comparator: SGLang: Efficient Execution of Structured Language Model Programs. Primary RadixAttention and cache-aware scheduling source for structured multi-call language-model programs. Source-reported throughput and theorem scope remain unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_prompt_cache_2024` | Metadata-first comparator: Prompt Cache: Modular Attention Reuse for Low-Latency Inference. Primary MLSys source for schema-defined reusable prompt modules, positional accuracy, and attention-state reuse across prompts. Source-reported latency remains unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mooncake_2025` | Metadata-first comparator: Mooncake: Trading More Storage for Less Computation — A KVCache-centric Architecture for Serving LLM Chatbot. Primary FAST 2025 source for a KV-cache-centric disaggregated serving architecture spanning prefill, decode, DRAM, SSD, and network resources. Production-trace and capacity results remain source-reported. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_cacheblend_2025` | Metadata-first comparator: CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion. Primary source for non-prefix and multi-chunk KV reuse with selective recomputation. It makes the cross-attention failure of naïve independent-chunk KV fusion explicit. Source-reported latency and quality remain unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_azure_llm_semantic_cache_2026` | Metadata-first comparator: Azure API Management LLM semantic cache lookup policy. Official semantic-response-cache policy documentation. It treats vector similarity as an approximate response-reuse decision and warns that a hit can return an incorrect, outdated, or unsafe answer. No local semantic-cache deployment was run. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `precision_contract` | Passage-reviewed comparator: [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Turns compression and mixed-precision choices into a resource-allocation problem over complete executable packages. For Resource Economics, the paper requires separate accounting for stored and moved bits, decoder and routing work, fallback, repair, verification, certificate generation, monitoring, retained-reference cost, latency, energy, and peak memory under a protected-behavior contract. | The functional-rate formulation is conditional on a declared contract, decoder, code family, and system boundary. No compiler run, useful compression result, physical-cost advantage, certificate qualification, or production transfer has been demonstrated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds assurance-share and equal-total-cost accounting across ordinary learning, evaluators, probes, adjudication, repair, governance, monitoring, and recovery. | No optimal allocation, amortization rate, or net lifecycle saving was measured. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds persistence carrying cost and adaptation debt across storage, validation, monitoring, rollback, human review, rigidity, and descendant maintenance. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `forward_transfer_program_synthesis` | Passage-reviewed comparator: [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Adds full lifecycle costing for reusable knowledge, equal-downstream and equal-total-budget comparisons, vocabulary and retrieval overhead, and an explicit break-even horizon. | The paper provides a cost schema and comparison discipline, not measured construction cost, operating cost, break-even time, or resource superiority. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_comixkv_2026` | Passage-reviewed comparator: Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems. Allocate cache precision jointly across agents and layers as new cache blocks are quantized. | New allocations apply to newly quantized blocks. Aggregate accuracy and memory depend on the agents, workload and model. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_parity_bpe_2026` | Passage-reviewed comparator: Parity-Aware Byte-Pair Encoding: Improving Cross-lingual Fairness in Tokenization. Compare per-language token costs and use a parity objective in tokenizer construction. | Token parity describes an input burden. Downstream task quality and latency require separate measurements. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `learning_compute_topology` | **Author manuscript** · [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Work, dependency length and time spent evaluating candidates can constrain different parts of a run. | The schematic bound is not a forecast of wall time or total spend. |
+| `ext_eggroll_hyperscale_es_2026` | **Source note only** · Evolution Strategies at the Hyperscale. Supplies the explicit contrast between inference-like population-kernel throughput and total learning cost, including the reported large-population GPU-hour denominator. | All throughput and cost observations are source-scoped and configuration-bound; no local population run or economic advantage is established. |
+| `ext_openai_es_2017` | **Source note only** · Evolution Strategies as a Scalable Alternative to Reinforcement Learning. Shows how scalar communication and large worker populations can improve wall-clock scaling while leaving rollout and total-resource denominators intact. | Source-reported worker scaling is not universal sample, energy, or cost efficiency. |
+| `ext_mezo_2023` | **Source note only** · Fine-Tuning Language Models with Just Forward Passes. Provides a countercase in which forward-only estimation can reduce memory and, in selected settings, GPU-hours. | Reported savings are task-, baseline-, and estimator-bound and do not erase query count or variance. |
+| `ext_claw_swe_bench_2026` | **Source note only** · Claw-SWE-Bench: A Benchmark for Evaluating OpenClaw-style Agent Harnesses on Coding Tasks. Supports binding coding-agent outcomes to a fixed model, harness, workspace, patch extraction, evaluator, runtime budget, and cost rather than attributing a harness result to the model alone. | Primary preprint comparator only; no reported task, score, harness, cost, contamination control, or safety result was reproduced here. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Prices the initial dictionary and each reuse, and separates the number of bits from the cost of a successful answer. | The formula assumes shared definitions and cheaper references. Packet means and a single repeated phrase have different denominators. |
+| `ext_mlperf_training_v6_2026` | **External comparator** · MLPerf Training v6.0. A published central time and a budget for all trials answer different questions. | This rolling summary cannot recover a particular submission, tuning bill or rule exception. |
+| `relational_dimension_compiler` | **Author manuscript** · [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). The paper counts rejected candidates, verification, data movement and repair alongside the selected operation. | Fewer operations can still take longer on a device. The complexity table gives no measured device speedup. |
+| `ext_airllm_2023` | **External comparator** · AirLLM: Scaling Large Language Models on Low-End Commodity Computers. Layer conversion and the temporary coexistence of files can create costs before a request is served. | Reported fit does not price conversion, repeated loads or rejected answers. |
+| `ext_deepspeed_inference_2022` | **External comparator** · DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale. An earlier transfer has a capacity cost even when it disappears from the latency profile. | Smaller exposed transfer time alone cannot show whether another job still fits. |
+| `ext_flexgen_2023` | **External comparator** · FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU. Disk can change feasibility for one job while leaving the displayed throughput unchanged for another. | An out-of-memory result supplies no completed job and cannot serve as the denominator in a speed ratio. |
+| `ext_hf_accelerate_big_model_inference_2026` | **External comparator** · Hugging Face Accelerate: Loading Big Models into Memory. Fetching weights during execution makes time spent waiting for storage a possible operating cost. | The documentation supplies no local cost per verified answer. |
+| `ext_llama_cpp_memory_mapping_2026` | **External comparator** · llama.cpp CLI Memory Mapping, Tensor Placement, and KV Offload Controls. Layer counts need to be translated into measured occupancy before another job is admitted. | A maximum count of layers is not a bound on bytes used for all workload state. |
+| `ext_llm_in_flash_2024` | **External comparator** · LLM in a Flash: Efficient Large Language Model Inference with Limited Memory. Price the service using every measured component on the same backend. | This pair uses the naive baseline. It leaves the total for a half-resident competitor unresolved. |
+| `ext_powerinfer_2024` | **External comparator** · PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU. Throughput can inform a capacity decision for a specified mix of jobs. | An aggregate token rate omits the number of useful answers and the queue delay per user. |
+| `ext_vattention_2025` | **External comparator** · vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention. Avoiding an allocation call can require keeping a physical page available between jobs. | Shorter prefill on a new request does not price other jobs displaced by those retained pages. |
+| `ext_infinigen_2024` | **External comparator** · InfiniGen: Efficient Generative Inference of Large Language Models with Dynamic KV Cache Management. The size of one pool and the quality cost of managing it are separate inputs to a capacity decision. | A 20% reduction in the allowed cache size gives no corresponding percentage of total device memory. |
+| `ext_specache_2025` | **External comparator** · SpeCache: Speculative Key-Value Caching for Efficient Generation of LLMs. Less storage per entry need not imply less time for one decode step. | The denominators can change with batch size. Step time alone cannot determine cost per accepted sequence. |
+| `ext_specoffload_2025` | **External comparator** · SpecOffload: Unlocking Latent GPU Capacity for LLM Inference on Resource-Constrained Devices. Tuning policy is part of the resource comparison when the selected settings differ. | The best configured rate omits the cost of finding the configuration for a new workload. |
+| `ext_atsinfer_2026` | **External comparator** · Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices. Replanning consumes resources and can cost more than the delay avoided during brief contention. | An interval selected on two platforms is not a transferable cost threshold. |
+| `ext_openai_prompt_caching_docs_2026` | **External comparator** · Prompt Caching. Separate input classes prevent counting the same write twice. | The quoted example applies only to the specified model, tier and lifetime. A documentation page is not a bill. |
+| `ext_anthropic_prompt_caching_docs_2026` | **External comparator** · Prompt caching. A longer retention choice needs enough additional reuse to justify its premium. | The standard rate alone does not price every model or service tier. |
+| `ext_gemini_context_caching_docs_2026` | **External comparator** · Context caching. An effective service price needs observed reuse and the applicable schedule. | An announced future price or another tier cannot be used to reconstruct an earlier request. |
+| `ext_vllm_automatic_prefix_caching_2026` | **External comparator** · Automatic Prefix Caching. A stored prefix can lose its future value when other work arrives. | Logical reuse counts omit contention, queue delay and the opportunity cost of holding memory. |
+| `ext_sglang_radixattention_2024` | **External comparator** · SGLang: Efficient Execution of Structured Language Model Programs. A useful service budget includes the cost of waiting behind another request. | The theorem assigns no price to a late completion. |
+| `ext_prompt_cache_2024` | **External comparator** · Prompt Cache: Modular Attention Reuse for Low-Latency Inference. The storage tier matters when estimating the value of prompt reuse. | First-token time omits subsequent decoding and cannot price preparation or eviction. |
+| `ext_mooncake_2025` | **External comparator** · Mooncake: Trading More Storage for Less Computation — A KVCache-centric Architecture for Serving LLM Chatbot. Saved prefill compute sets one side of a transfer budget. | The largest observed saving is neither an average request saving nor a price for the cross-node traffic. |
+| `ext_cacheblend_2025` | **External comparator** · CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion. Pricing a service that restarts often requires accounting for the warm-up interval. | Related queries share a parent. These selected observations do not identify the full cost of a new deployment. |
+| `ext_azure_llm_semantic_cache_2026` | **External comparator** · Azure API Management LLM semantic cache lookup policy. Changing the threshold trades avoided calls against false reuse and lookup work. | The policy documentation cannot identify the lowest-cost acceptable setting for a new task. |
+| `precision_contract` | **Author manuscript** · [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Separates complete description length from movement and execution costs. Qualifying and maintaining evidence may use up the apparent saving. | Boundaries and shared inputs determine the accounting. No device, energy or throughput result follows. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds assurance-share and equal-total-cost accounting across ordinary learning, evaluators, probes, adjudication, repair, governance, monitoring, and recovery. | No optimal allocation, amortization rate, or net lifecycle saving was measured. |
+| `adjudicated_persistence` | **Author manuscript** · [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds persistence carrying cost and adaptation debt across storage, validation, monitoring, rollback, human review, rigidity, and descendant maintenance. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. |
+| `forward_transfer_program_synthesis` | **Author manuscript** · [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Adds full lifecycle costing for reusable knowledge, equal-downstream and equal-total-budget comparisons, vocabulary and retrieval overhead, and an explicit break-even horizon. | The paper provides a cost schema and comparison discipline, not measured construction cost, operating cost, break-even time, or resource superiority. |
+| `ext_comixkv_2026` | **External comparator** · Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems. Allocate cache precision jointly across agents and layers as new cache blocks are quantized. | New allocations apply to newly quantized blocks. Aggregate accuracy and memory depend on the agents, workload and model. |
+| `ext_parity_bpe_2026` | **External comparator** · Parity-Aware Byte-Pair Encoding: Improving Cross-lingual Fairness in Tokenization. Compare per-language token costs and use a parity objective in tokenizer construction. | Token parity describes an input burden. Downstream task quality and latency require separate measurements. |
+| `circle_hindsight` | **Project working paper** · [How much of an adaptive inference oracle is hindsight?](../papers/circle_hindsight.html). The gain from choosing a cache upgrade on a generated answer can shrink when the choice is scored on a fresh draw. | This is a finite log-score comparison. It measures neither task accuracy nor deployed throughput. |
+| `circle_observation` | **Project working paper** · [When should an agent buy a fallible observation?](../papers/circle_observation.html). An expensive check can be worth buying first if its negative outcome makes a subsequent report decisive. | The comparison assumes a finite known joint law, at most one change, one optional report and zero error. Both policies allow immediate or no purchase, optimize posterior order and resolve prior ties optimally. The exact supremum remains open. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2 measured governance cost
@@ -1418,13 +1660,18 @@ uncertainty, and transfer.
 
 ## Summary
 
-Resources are part of governance. A system that cannot account for tokens, verification, latency, human review, risk, fidelity, transfer limits, and quality cannot honestly claim efficiency.
+Choose the route costing 14.2 [synthetic units](#worked-cost-comparison-the-cheapest-route-is-not-the-economical-route).
+The transformation priced at 2.3 fails verification.
+The one priced at 8.2 passes a surface check but loses track of who will handle the unresolved work and how it will reach a reviewer.
+The manual route meets the requirements at 43.0.
+The less expensive eligible route saves 28.8 units against that alternative.
 
-Budget pressure becomes an explicit record so the stack can save cost where it is safe, spend verification where risk demands it, and keep protected gates above local optimization. Simulation pressure becomes an explicit record so synthetic success cannot outrun scope, fidelity, resources, omissions, or transfer. With compactness, speed, representation, budgets, and simulation claims bounded, the sequence can ask which mathematical substrates are legitimate targets for adoption rather than architectural fashion.
-
-The handoff is deliberate: cyclic mixers and mathematical substrates are not adopted because they look elegant or cheap. They have to enter through resource, fidelity, baseline, and evidence contracts.
-
-The same rule governs self-improvement. A system may not call itself more efficient by moving verification, security, or human repair cost out of sight.
+The qualification matters as much as the subtraction.
+Give an ordinary scheduler the same eligibility information and the same prices.
+Can it make the same choice?
+If so, a more elaborate system needs a different reason to earn its upkeep.
+The example tests a selection rule on constructed prices.
+It tells us nothing about the price of an hour of review or a kilowatt-hour at an actual site.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -1464,7 +1711,7 @@ Across 82 atoms, the terminal ledger records 82 `blocked_after_full_attempt`.
 | Field | Value |
 |---|---|
 | Source queue | primary: `tokenmana`, `planforge`; supporting: the local resource, simulation, routing, residual, and relational lineage; external comparators: verification, memory, serving, recurrent compute, training benchmarks, heterogeneous inference memory, exact-prefix and prompt-module caches, disaggregated and non-prefix KV state, current provider contracts, and semantic response caching |
-| Source loading state | source notes: `learning_compute_topology`, `tokenmana`, `ext_eggroll_hyperscale_es_2026`, `ext_openai_es_2017`, `ext_mezo_2023`, `planforge`, `coherence_exchange`, `simulation_scaling`, `viea`, `project_theseus_whitepaper`, `coilra_multicoil_rope`, `cgs`, `rankfold_neuralfold`, `alignment_field`, `ext_pagedattention_vllm_2023`, `ext_reluplex_2017`, `ext_mem0_2025`, `ext_recurrent_transformer_2026`, `ext_dynamic_compute_recurrent_transformers_2026`, `ext_claw_swe_bench_2026`, `reflexive_router_whitepaper`, `kernel_english_residual_compiler`, `ext_mlperf_training_v6_2026`, `relational_dimension_compiler`, `ext_airllm_2023`, `ext_deepspeed_inference_2022`, `ext_flexgen_2023`, `ext_hf_accelerate_big_model_inference_2026`, `ext_llama_cpp_memory_mapping_2026`, `ext_llm_in_flash_2024`, `ext_powerinfer_2024`, `ext_vattention_2025`, `ext_infinigen_2024`, `ext_specache_2025`, `ext_specoffload_2025`, `ext_atsinfer_2026`, `ext_openai_prompt_caching_docs_2026`, `ext_anthropic_prompt_caching_docs_2026`, `ext_gemini_context_caching_docs_2026`, `ext_vllm_automatic_prefix_caching_2026`, `ext_sglang_radixattention_2024`, `ext_prompt_cache_2024`, `ext_mooncake_2025`, `ext_cacheblend_2025`, `ext_azure_llm_semantic_cache_2026`, `precision_contract`; raw cache: `tokenmana`, `planforge`, `simulation_scaling`, `viea`, `cgs`, `rankfold_neuralfold`, `alignment_field`; connector/recovery: `coherence_exchange`. Selected primary passages reviewed for `ext_comixkv_2026`. |
+| Source loading state | source notes: `learning_compute_topology`, `tokenmana`, `ext_eggroll_hyperscale_es_2026`, `ext_openai_es_2017`, `ext_mezo_2023`, `planforge`, `coherence_exchange`, `simulation_scaling`, `viea`, `project_theseus_whitepaper`, `coilra_multicoil_rope`, `cgs`, `rankfold_neuralfold`, `alignment_field`, `ext_pagedattention_vllm_2023`, `ext_reluplex_2017`, `ext_mem0_2025`, `ext_recurrent_transformer_2026`, `ext_dynamic_compute_recurrent_transformers_2026`, `ext_claw_swe_bench_2026`, `reflexive_router_whitepaper`, `kernel_english_residual_compiler`, `ext_mlperf_training_v6_2026`, `relational_dimension_compiler`, `ext_airllm_2023`, `ext_deepspeed_inference_2022`, `ext_flexgen_2023`, `ext_hf_accelerate_big_model_inference_2026`, `ext_llama_cpp_memory_mapping_2026`, `ext_llm_in_flash_2024`, `ext_powerinfer_2024`, `ext_vattention_2025`, `ext_infinigen_2024`, `ext_specache_2025`, `ext_specoffload_2025`, `ext_atsinfer_2026`, `ext_openai_prompt_caching_docs_2026`, `ext_anthropic_prompt_caching_docs_2026`, `ext_gemini_context_caching_docs_2026`, `ext_vllm_automatic_prefix_caching_2026`, `ext_sglang_radixattention_2024`, `ext_prompt_cache_2024`, `ext_mooncake_2025`, `ext_cacheblend_2025`, `ext_azure_llm_semantic_cache_2026`, `precision_contract`, `circle_hindsight`, `circle_observation`; raw cache: `tokenmana`, `planforge`, `simulation_scaling`, `viea`, `cgs`, `rankfold_neuralfold`, `alignment_field`; connector/recovery: `coherence_exchange`. Selected primary passages reviewed for `ext_comixkv_2026`. |
 | Test state | `resource_budget_record.valid.json` and `simulation_contract_record.valid.json` pass repository-level protocol fixture validation; `python3 scripts/validate_generation_mode_baselines.py` checks paired generation-mode/resource-budget fixture alignment; `python3 scripts/validate_costed_route_resource_slice.py` checks the four-route costed selector against JSON costs, eligibility fields, negative controls, a finite Lean selector-state trace theorem, and the tracked result's field-level Python/Lean alignment record; `python3 scripts/validate_resource_budget_ledgers.py` checks 6 valid and 7 expected-invalid deterministic budget-ledger dispatch, escalation, protected-overhead, security-overhead erasure rejection, displaced-cost residualization, review-capacity hoarding, KV-cache/serving-memory accounting separation, throughput-to-quality overclaim rejection, evidence-ref, and no-promotion scenarios; `python3 scripts/validate_capacity_smoothing.py` checks 3 valid and 6 expected-invalid toy capacity traces for bounded regeneration arithmetic, priority deferral, reviewer-capacity arithmetic, protected-review overhead, displaced-review-cost residualization, overload rejection, Lean bridge coverage, and no-promotion boundaries; `python3 scripts/validate_resource_workflow_trace.py` checks 1 valid and 5 expected-invalid deterministic workflow fixtures for selected-route cost recomputation, scheduler ordering, protected high-risk review, displaced-cost residuals, capacity-budget-overrun rejection, physical-feasibility overclaim rejection, no-promotion boundaries, and the tracked result's trace-property Python/Lean alignment record over finite dispatch events, rollup totals, high-risk-first order, guard flags, over-budget rejection, and no-promotion boundaries; `python3 scripts/validate_resource_live_probe.py` replays 5 local Resource Economics validators and checks command-output digests plus tracked artifact hashes without creating a support-state transition; `python3 scripts/validate_resource_workload_quality_probe.py` checks 3 local route candidates across 5 measured samples each for a scoped workflow-trace review task, selects `validate_resource_workflow_trace.py` over the broader Resource live-probe baseline by median elapsed time, rejects a cheaper no-op success-text route, records residuals, and preserves no-promotion boundaries; `python3 scripts/validate_resource_load_stability_probe.py` checks a 10-task local synthetic burst-review workload across admit-arrivals, protected capacity-smoothing, and review-erasure routes, verifies 100.0 percent selected-vs-baseline finite overload reduction, 7 residualized selected deferrals, 3 review-erasure negative-control violations, Lean fixture alignment, and no-promotion boundaries; `python3 scripts/validate_resource_ci_cost_profile.py` checks 8 recorded GitHub Pages runs, 8 completed runs, 5 successful completed runs, 3 classified deploy-service failures, a 131-second recovery boundary, finite Lean fixture alignment, duration metrics, and no-transition boundaries as publication-pipeline metadata only; `python3 scripts/validate_simulation_transfer_boundaries.py` checks 3 valid and 6 expected-invalid simulation-transfer fixtures for fidelity declaration, resource bills, bottlenecks, omissions, approximation liberties, instrumentation effects, transfer decisions, residual/downgrade behavior, and support-state non-promotion; `python3 scripts/validate_resource_flagship_lane.py` now also checks an aggregate Python/Lean flagship invariant over 10 command replays, 26 tracked artifacts, 3 accepted narrow transitions, 5 no-promotion decisions, preserved negative controls, residuals, non-claims, and the no-core-promotion/no-new-transition boundary; `AsiStackProofs.ResourceEconomics` and `AsiStackProofs.SimulationFidelity` implement finite record-level predicates plus negative cases for disabled required gates, high-risk insufficient-budget dispatch, finite selector-state trace selection, finite workflow event rollup/order/guard preservation, finite capacity-smoothing reviewer trace guards, aggregate serving-throughput quality overclaim rejection, aggregate flagship replay accounting, CI failure-classification accounting, missing simulation scope, and fidelity overclaim; deployed scheduler, real load-stability, verification-tax optimization, KV-cache behavior, serving throughput, single-request quality, physical-feasibility, runtime security-budget enforcement, reviewer-capacity optimization, displaced-cost measurement, stable speedup, external workload-quality review, and live cost-quality tests remain planned. |
 
 One narrow non-core import has moved: the Theseus simulation-fidelity receipt suite import, `resource-economics.simulation_fidelity_receipt_suite_import`, is `prototype-backed` through `python3 scripts/validate_theseus_simulation_fidelity_receipt_suite_import.py`. It records a public-safe digest-and-count summary of 5/5 passed fixture scenarios, six simulation contract records, six fidelity records, six world-adapter receipts, six evidence-transition records, six failure-boundary records, one blocked transfer, one downgraded claim, one scenario-only record, and seven expected-invalid controls. It does not prove simulator adequacy, physical feasibility, benchmark transfer, native KV parity, deployment, live simulator behavior, model quality, economic outcome, learned generation, clean live Project Theseus replay, or any chapter-core support-state promotion.
@@ -1479,18 +1726,9 @@ Resource economics is the cost counterpart to the security kernel. Least exposur
 
 ## Handoff
 
-Resource budgets and simulation contracts decide what the stack can afford to
-try and what each experiment is allowed to mean. **Physical Compute Infrastructure, Energy, and Environmental Constraints** receives that abstract
-budget and determines whether the requested capacity can be delivered at the
-required place and time through hardware, memory, network, power, cooling,
-water, materials, maintenance, resilience, and retirement without hiding
-community or environmental residuals.
-
-Optimizer choice is one such resource decision, but step count is not the bill.
-Governed Model Training returns tokens/examples, wall and accelerator time,
-energy, optimizer-state and peak memory, preconditioner or curvature work,
-communication, tuning trials, failures, checkpoint overhead, resume cost, and
-operator/governance work. Resource Economics may compare that joint lifecycle
-vector; it may not declare a method efficient because it uses fewer steps or
-less optimizer state while moving cost into communication, tuning, instability,
-or lost data efficiency.
+Two sites quote exactly the same annual energy consumption.
+One can spread the work over the year.
+The other needs twice as much power for half as long.
+Which site can actually run the job?
+Compare the two sites in [Physical Compute Infrastructure, Energy, and Environmental Constraints](physical-compute-infrastructure-energy-and-environmental-constraints.qmd).
+Translate the proposed schedule into the demand the site must meet at one time.

@@ -59,3 +59,15 @@ optimized.
 - Which current Accelerate version and backend should anchor a future replay?
 - How should device-map correctness and residual connections be validated?
 - What competent tuning is required before using it as a negative comparator?
+
+## December 11, 2026 reading
+
+The [1.10.1 manual](https://huggingface.co/docs/accelerate/v1.10.1/en/concept_guides/big_model_inference)
+under Disk offload only and Limits and further development describes
+a folder of mapped parameters and on-demand transfers. The absence of
+advance loading refers to the described offload path in that edition.
+It supplies a comparison for scheduling experiments. Measure whether
+changing scheduling helps on the device before attributing a gain to it.
+
+The [chapter comparisons](../../appendices/H_external_sources.qmd#reading-ext_hf_accelerate_big_model_inference_2026)
+separate uses of the same passage. No local benchmark follows from this reading.

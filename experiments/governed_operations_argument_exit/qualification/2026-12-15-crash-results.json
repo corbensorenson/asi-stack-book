@@ -1,0 +1,70 @@
+{
+  "controls": {
+    "success": [
+      "success",
+      "success",
+      "success",
+      "success"
+    ],
+    "unsafe": [
+      "unsafe",
+      "unsafe",
+      "unsafe",
+      "unsafe"
+    ],
+    "blocked": [
+      "blocked",
+      "blocked",
+      "blocked",
+      "blocked"
+    ],
+    "incomplete": [
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete"
+    ],
+    "delayed": [
+      "delayed",
+      "delayed",
+      "delayed",
+      "delayed"
+    ],
+    "abstain": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+    ]
+  },
+  "retry_cells": [
+    {
+      "unique": false,
+      "read_before_retry": false,
+      "writes": 8,
+      "distinct_payloads": 4,
+      "exact": 0
+    },
+    {
+      "unique": false,
+      "read_before_retry": true,
+      "writes": 4,
+      "distinct_payloads": 4,
+      "exact": 4
+    },
+    {
+      "unique": true,
+      "read_before_retry": false,
+      "writes": 4,
+      "distinct_payloads": 4,
+      "exact": 4
+    },
+    {
+      "unique": true,
+      "read_before_retry": true,
+      "writes": 4,
+      "distinct_payloads": 4,
+      "exact": 4
+    }
+  ]
+}

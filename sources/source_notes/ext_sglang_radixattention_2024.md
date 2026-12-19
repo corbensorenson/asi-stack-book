@@ -23,9 +23,17 @@ reuse that structure across a workload rather than optimizing each call alone.
 
 ## Evidence
 
-The paper reports workload throughput gains and gives a bounded scheduling
-argument under stated cache assumptions. Those results and assumptions have not
-been reproduced here.
+In the December 11 reading of arXiv:2312.07104v2,
+[Theorem 3.1 on p. 6](https://arxiv.org/pdf/2312.07104v2#page=6) concerns a known batch and a cache
+large enough for its longest request. Visiting branches depth first
+can maximize the fraction of prompt tokens served from cache. The
+authors warn that greedy scheduling can starve requests when work
+arrives online.
+
+Compare the same arrivals in arrival order, prefix order and deadline
+order with the same storage. Charge missed deadlines separately from
+the work saved by prefix matches. This is a proposed comparison.
+The paper and the proceedings version count as one study.
 
 ## Failure Modes
 

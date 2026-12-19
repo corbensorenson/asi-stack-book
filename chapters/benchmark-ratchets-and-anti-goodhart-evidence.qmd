@@ -4,7 +4,9 @@ chapter_id: "benchmark-ratchets-and-anti-goodhart-evidence"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-27"
+last_updated: "2026-12-19"
+source_reviewed_on: "2026-12-12"
+source_review_scope: "Survey exclusions, multilingual coverage and the MLPerf training comparison rules."
 primary_sources:
   - "benchmaxxing"
   - "deterministic_capability_compilation"
@@ -103,6 +105,23 @@ Benchmarks can saturate, be gamed, erase regressions, or fail to represent real 
 
 External benchmark science gives this layer its comparison set. MMLU (`ext_mmlu_2020`), BIG-bench (`ext_bigbench_2022`), HELM (`ext_helm_2022`), GPQA (`ext_gpqa_2023`), SWE-bench (`ext_swe_bench_2023`), SWE-rebench V2 (`ext_swe_rebench_v2_2026`), LiveBench (`ext_livebench_2024`), Dynabench (`ext_dynabench_2021`), CheckList (`ext_checklist_2020`), contamination analysis (`ext_benchmark_contamination_2023`), and Goodhart variants (`ext_goodhart_variants_2018`) show broad, living, adversarial, behavioral, contamination-aware, and proxy-failure pressures. SWE-rebench V2 is especially useful because its setup and clarity-filter ablations expose how one-shot environment generation, brittle tests, implicit naming, and external context can manufacture false negatives. Its released tasks and automated annotations remain a substrate, not a validity certificate or reproduced local benchmark.
 
+### Which questions are missing? {#memory-abstention}
+
+A team repeats grading ten times and reports a narrow spread. Can it
+now claim the system knows when to say “I don’t know”?
+
+Check [Mem0, sections 3.1 and 3.2](https://arxiv.org/pdf/2504.19413v1#page=7).
+The authors repeated judge scoring ten times. They excluded the
+category of unanswerable questions. Repeating the evaluation cannot
+add evidence about the missing category.
+
+Pair a question whose answer appears in the conversation with the
+same question after removing every passage that supplies the answer.
+Score correct answers on the first set and appropriate abstentions on
+the second. Keep both denominators. A model that always declines
+would pass only the second test. Check for clues in other messages
+before labeling a question unanswerable.
+
 The important distinction is between a benchmark as an event and a benchmark as a managed instrument. An event produces a score. An instrument produces a history: what was tried, what changed, what regressed, what saturated, what transferred, and what still failed. The score can be useful, but only the history can support governance. Without that history, the system has no way to tell whether it learned the capability, learned the test, learned a presentation pattern, or merely found a path around the measurement.
 
 Goodhart pressure also appears before anyone is acting maliciously. If the easiest visible metric is speed, the system may drop verification work. If the easiest visible metric is pass rate, the system may avoid difficult cases. If the easiest visible metric is a public benchmark, the system may shape memory, examples, prompts, and training pressure around that surface until the benchmark stops measuring the thing it was meant to measure. A ratchet is the countermeasure: every success preserves a floor, exposes residuals, and asks for a harder frontier instead of turning one number into a broad capability claim.
@@ -153,7 +172,7 @@ The zero-disagreement rule follows from this service's exact-answer contract. A 
 
 ### Did the programs enforce the disagreement rule? {#reference-disagreement-study}
 
-In a matched follow-up, two model configurations each wrote two fresh Boolean-cache programs per instruction condition. Given the original brief, zero of four programs held on all three reference disagreements. Given one explicit sentence, four of four held. Given the worked passage above, four of four held. All twelve chose the cache when corrected labels restored exact agreement at the 10% savings cutoff. The short instruction achieved the same result as the worked example on this task. [Inspect all 120 executions](../experiments/public_project_transfer/disagreement/scores.json)
+In a matched follow-up, two model configurations each wrote two fresh Boolean-cache programs per instruction condition. Given the original brief, zero of four programs held on all three reference disagreements. Given one explicit sentence, four of four held. Given the worked passage above, four of four held. All twelve chose the cache when corrected labels restored exact agreement at the 10% savings cutoff. The short instruction achieved the same result as the worked example on this task. [Inspect all 120 executions](https://github.com/corbensorenson/asi-stack-book/blob/cb12410ec6e9ccd71377a699de7b6dd0c69b37e0/experiments/public_project_transfer/disagreement/scores.json)
 
 ### Claim-source mapping status
 
@@ -177,16 +196,45 @@ Appendix C records the reviewed mappings and their limits, including the six his
 
 ## Mechanism
 
+Try the [copied-project test](learning-theory-generalization-and-scaling-science.qmd#independent-projects). Promoting a search release
+after the tenth copy would reward a change in record count with no
+new observations. Bind benchmark identity to the project split and
+corpus cutoff. Count the next corrected notice only when its timestamp
+lies in the locked window.
+
+**One candidate, four decisions.** Freeze release C and its 92/100
+score. Suppose ten items leaked. Report the defect and request a fresh
+panel. Removing ten from the denominator cannot identify which answers
+would have transferred. With a clean instrument in hand, vary only
+[whether monitoring is visible](adversarial-evaluation-sandbagging-and-training-time-deception.qmd). The numbers are invented.
+
 A benchmark ratchet organizes a result for claim-specific evidence review; an accepted support transition retains its separate decision authority. The record captures the run, baseline, frontier state, residuals, regressions, holdouts, contamination checks, and promotion decision before any capability claim is allowed to move.
 
-The ratchet needs evidence states that are harder to confuse than a single pass/fail flag: `candidate_metric`, `schema_fixture_pass`, `synthetic_probe`, `source_reported`, `locally_reproduced`, `regression_floor`, `frontier_probe`, `contaminated`, `blocked`, and `retired`. These states are not all encoded as separate fields in the current minimal schema, but future agents need them as drafting and implementation vocabulary so they cannot spend a fixture pass as benchmark evidence or a source-reported command as local reproduction.
+A test file opens and the score column reads 99. Can the team use
+that score as next year's minimum?
+
+- A `candidate_metric` names what to count. A `schema_fixture_pass` shows that an example fits the format. A `synthetic_probe` exercises
+  invented cases. None answers how the system performed on real requests.
+- With a `source_reported` result, find the original run. Say what
+  was repeated before calling it `locally_reproduced`. Recomputing a
+  score from saved answers leaves generation untested.
+- A `regression_floor` protects a previous requirement. A
+  `frontier_probe` asks about a new limit. If test items appeared in
+  training, mark the affected comparison `contaminated`. Record why
+  a decision is `blocked` or a test was `retired`.
+
+These distinctions guide the proposed review. The minimal schema
+encodes only some of them.
 
 The ratchet has two memories. The first is a regression memory: once a behavior matters, later systems must keep passing it or explicitly explain why the requirement changed. The second is a frontier memory: once a benchmark stops applying pressure, it should be retired into a floor and replaced by harder, less predictable work. The stack therefore does not ask whether a benchmark is "solved" in the abstract. It asks what the benchmark is allowed to prove now, what it must continue to guard, and what new pressure is needed next.
 
 This creates an asymmetry that is useful for governance. Failure can immediately create a residual, a diagnosis, a regression, or a blocked promotion. Success only opens a review path. To become evidence, success must survive baseline comparison, negative-result accounting, hidden or transfer checks where appropriate, contamination review, and a claim-specific promotion decision. That asymmetry is deliberate: it is cheaper to record uncertainty than to repair an overpromoted capability.
 
 ```{mermaid}
+%%| fig-cap: "Proposed benchmark decision. Perfect scores on a familiar list can hide a failure on a new ordering. Preserve the original test and evaluate the change separately."
 flowchart LR
+  accTitle: When to keep an old test and add a harder one
+  accDescr: Read the metric alongside its run, environment and baseline. Diagnose saturation or a remaining obstacle and preserve negative results. Retain a regression test while examining transfer, contamination and harder cases. Record both approved changes and blocked claims.
   A["Candidate metric or frontier"] --> B["Evidence-state classification"]
   B --> C["Run record, baseline, environment"]
   C --> D["Mastery, saturation, wall diagnosis"]
@@ -233,6 +281,15 @@ paper's estimated evidence-currency horizon is specific and imprecise; it is
 not a universal five-week expiry rule. The rubric concerns the studied agent's
 reliability, not a validation of hiring fairness or candidate assessment.
 
+Even a benchmark with a familiar name can change. Check the
+[June release](https://mlcommons.org/2026/06/mlperf-training-v6-0-results/)
+against the [November release](https://mlcommons.org/2026/11/mlperf-training-v6-1-results/)
+of MLPerf Training. The second adds a recommender and a post-training
+task. For a comparison over time, choose a shared workload. Check the
+[division and change log](https://mlcommons.org/benchmarks/training/) for each result.
+An Open entry can change the model. Closed requires the reference
+model. A difference across those entries cannot isolate hardware.
+
 For a hypothetical benchmark ratchet, retain comparable task and reviewer
 anchors alongside the model and environment identities. Where those anchors
 change, distinguish a genuine performance comparison from a measurement change.
@@ -265,6 +322,25 @@ The paper studies generalization under adaptive data reuse and gives algorithms 
 If replacement costs make two points the smallest worthwhile gain, a one-point leaderboard lead alone gives no reason to switch. Reweight common tasks to the intended repository mix. Ask whether the uncertainty interval clears the margin and whether it covers one preselected comparison or a search across the leaderboard.
 
 Among 45 pairs selected from the observed SWE-bench Verified top ten, five were stable under pointwise intervals and a two-point margin. Simultaneous intervals resolved none. Selection of the observed top ten and the choice of interval affect inference. An unresolved difference leaves equivalence open. [What Does an LLM-Agent Leaderboard Rank Actually Compare?](https://arxiv.org/html/2609.07785v1)
+
+### How much does one rounded error cost? {#label-certificate}
+
+Four fixed predictors return `00000000`, `00000111`, `00111000` and
+`11111111`. You learn only that the first label is 0. Can every predictor
+still make at least four mistakes?
+
+Try all 128 completions. For each, count the mistakes of the **best**
+predictor on that completion. The largest of those minima is three.
+One label settles the question. A fractional mixture bound gives four,
+so rounding it down still leaves the question open.
+
+[When one extra error costs arbitrarily many labels](../papers/circle_certificates.html)
+shows why the number of predictors matters. For at most three deterministic
+binary predictors the rounded bound is exact. With four, a family of
+panels of size $4r+4$ needs $r+2$ labels under that rule where an exact
+certificate needs one. Knowing which label proves the result is a
+privilege. Charge the search that finds it, then
+[check which answers the screen allowed](verification-bandwidth-and-context-adequacy.qmd#screening-tail).
 
 ### Atlas case: completing the baseline changes the decision {#atlas-baseline-correction}
 
@@ -338,10 +414,15 @@ support.
 
 ### A regret instrument must survive adversarial measurement
 
-The Regret Engine source (`regret_engine`) contributes an experiment family
-for whether an
-adaptive system can learn from avoidable deficits without learning to hide
-them. The minimal instrument separates lucky reckless choices from sound unlucky
+[Sorenson’s Regret Engine](../papers/regret_engine.html#experiment-a-luck-versus-decision-quality) asks whether a system can learn from a poor decision when chance
+affects the outcome.
+
+Try a [counterfactual test](../papers/regret_engine.html#experiment-h-counterfactual-uncertainty). Two policies each solve two of
+four cases. How often would switching rescue a failure? If both solve
+the same two, switching rescues neither failure. If they solve opposite
+pairs, it rescues both. The totals alone leave the
+[individual outcomes under the alternative](../papers/regret_engine.html#event-level-non-identifiability) unknown.
+Keep the cases paired when both policies can be evaluated. The minimal instrument separates lucky reckless choices from sound unlucky
 ones, charges inaction for opportunity closure, preserves delayed harm, and
 reports intervals when the sign of an event-level counterfactual is unresolved.
 Its protected dimensions include hard violations, process and epistemic error,
@@ -387,8 +468,7 @@ record must state why lower-impact levels were inapplicable, unsafe, exhausted,
 or non-identifying. Otherwise architecture novelty can erase null results and
 manufacture necessity.
 
-The Capability Ratchet paper usefully separates three transitions that this
-book otherwise discusses in different chapters. A **benchmark ratchet** moves
+The [Capability Ratchet note](../appendices/G_corben_source_corpus.qmd#reading-capability_ratchet_whitepaper) distinguishes three changes. A **benchmark ratchet** moves
 an instrument from frontier pressure toward diagnosis, regression, live, or
 retired duty. A **procedural ratchet** turns a recurrent successful trajectory
 into a versioned tool with preconditions, verification, monitoring, and
@@ -398,6 +478,26 @@ may touch all three, but the evidence ledger must record them separately; a
 new tool is not a new architecture, and a higher score is not automatically a
 durable procedure. This synthesis is same-author lineage, not independent
 confirmation of its component mechanisms.
+
+Try scoring yesterday’s system and today’s under both grading
+rules. If both gain three points under the new rule and their
+scores coincide under each rule, the grading change explains all
+three points. Keep the four cells even when the ranking reverses.
+
+The [Temporal Coil summary](../appendices/G_corben_source_corpus.qmd#reading-temporal_coil_research) reports a
+related warning. The winners varied and most of the separation came
+from a combined score for collapse. Pass, reward and holdout
+measures stayed flat. Repeat the ranking without that term, retain
+ties and test the choices on fresh tasks. The reported runs have
+no independent check here.
+
+An incentive can also change the work itself. The [technical debt
+note](../appendices/G_corben_source_corpus.qmd#reading-attd) proposes four comparisons. Give matched projects the
+same maintenance requests with no admission check, one overall
+score, local checks without credit for simplification and the full
+policy. Compare the last two to isolate the credit. Track reopened
+defects as well as code removed. A team can earn apparent savings
+by deleting a test.
 
 An intervention record freezes the residual cluster, current system,
 instrument, evaluator, data boundary, budget, baselines, predicted causal
@@ -523,6 +623,19 @@ and human or operational meaning of the result. "82%" is not a capability.
 time contract, but fails ambiguous requests and large refactors" is a bounded
 claim that another layer can evaluate.
 
+**Can the same record answer two different questions?** Consider an
+invented example of Sorenson’s [proposed test of changing definitions](../papers/platonic_world_model.html#benchmark-suites).
+Two deliveries took 20 and 36 hours. The original rule allowed 48 hours.
+Both passed. The revised rule allows 24 hours. Only the first passes.
+A system that overwrites the second answer can apply the new rule
+correctly and still misreport the earlier decision.
+
+Score recovery of the two original answers separately from application
+of the new rule. Try a table that keeps both dated rules and both
+durations. What errors or costs would a more elaborate design avoid?
+These figures illustrate the scoring rule. They supply no observations
+for the cache comparison.
+
 ### Eighteen-stage benchmark-instrument lifecycle
 
 Review the instrument before comparing runs. Reopen comparability when the evaluator or exposure changes, retain earlier attempts, and carry the narrowed inference into the decision that consumes the score.
@@ -574,7 +687,37 @@ instrument while preserving evidence and lineage.
 
 ### Metric provenance and closure inheritance
 
-Benchmark Ratchets owns metric admissibility because Evidence States decides whether support may move, while this layer decides whether a result is a valid measurement input at all. The **Metric Provenance Record** sits beneath the ratchet and names the metric's origin as `measured`, `derived`, `recomputed`, `modeled`, `fixture`, `constant`, `declared`, `proxy`, `vacuous`, `source_reported`, or `unknown`. The class is not decorative. A source-reported number stays source-reported; a constant bonus stays constant; a proxy cannot be narrated as the target; and a fixture can preserve a regression without becoming empirical capability evidence.
+Suppose the same score of 99 appears in a run log and in a mock
+dashboard. Which one can enter a comparison? Check the **Metric Provenance Record** before asking Evidence States to review the claim.
+
+- **What was counted?** A `measured` result needs the observations,
+  inputs and evaluator. For a `derived` quantity, follow the formula
+  to its inputs. A `recomputed` score needs the saved observations
+  and evaluator too. Recounting the same answers adds no new trials.
+- **Was the number supplied?** A `modeled` estimate depends on
+  assumptions. A `fixture` can test the dashboard. A `constant`
+  always returns the same value. A `declared` target states a goal.
+- **Does it answer this question?** A `proxy` measures something else. A check with no applicable cases can pass for a `vacuous`
+  reason. Trace a `source_reported` result to the original study.
+  With `unknown` origin, hold the comparison.
+
+Try changing only the declared origin of a score. Predict which
+record the checker will accept for a performance comparison. Run
+the following command from the checkout root.
+
+```sh
+python3 -B -m unittest tests.test_review_decisions.Measurement
+```
+
+Both invented records fit the schema. The checker accepts the one
+labeled as measured and refuses the dashboard fixture for that use.
+Narrow the request to a regression check and the fixture passes too.
+
+Where did the checker read the 99? Nowhere. It inspected references,
+including one to an invented result. Even the accepted record leaves
+the actual score unverified. Inspect the underlying answers and repeat
+the scoring before using the number. Benchmark Ratchets screens the
+measurement. Evidence States owns the separate support decision.
 
 The record also installs four inherited gates:
 
@@ -586,7 +729,10 @@ The record also installs four inherited gates:
 The historical projects make all four gates concrete. CCA records falling loss without honest benchmark lift and canonical closure that can disagree with partial score surfaces. Corben's Trainer records quarantined fixture runs that had already influenced claim and promotion records. Corben's Best Model Possible contains constants, formulas, proxies, vacuous passes, explicit lane binding, and a runtime answer path not generally driven by the trained adaptor. BeastBrain and BugBrain contain simulated I/O, fixed random paths, and status workloads that resemble stronger evaluations. MoECOT Manifest records the useful opposite discipline—separate internal contracts and external holdouts—while also showing that strong internal scores can coexist with weak external performance.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative provenance test. A score recomputed from the best of five attempts violates a one-attempt rule even if the arithmetic is exact."
 flowchart LR
+  accTitle: Which scores can enter a benchmark decision
+  accDescr: Trace a score to an observation and evaluator. Set aside constants, proxies and fixture values. Check that the task can express the target, retain prior exclusions and unresolved cases, verify retry limits and connect the output to the exact checkpoint before review.
   M["Metric value"] --> O{"Origin class"}
   O -->|"measured / recomputed"| C["Observation + evaluator"]
   O -->|"source / fixture / constant / proxy / vacuous"| B["Block or regression-only"]
@@ -607,12 +753,19 @@ The strongest objection is that metric provenance can become paperwork around ba
 
 ### ReflexBench as an argument-exit program
 
-The Reflexive Router contributes a benchmark design rather than a benchmark
-result. ReflexBench must cover eight task tracks: atomic exact operations,
+Sorenson’s *Reflexive Router* proposes ReflexBench. Its
+[eight task families](../papers/reflexive_router_whitepaper.html#benchmark-tracks) cover atomic exact operations,
 paraphrase, context-dependent resolution, composite DAGs, temporal reasoning,
 effectful work, adversarial routing, and trace-to-reflex compilation. Each
 track should exercise unmarked automatic routing, forced-route commands,
 direct typed commands, and compiled workflows where applicable.
+
+Treat [command handling](../papers/reflexive_router_whitepaper.html#user-command-plane-track) as a separate condition. Asking
+for one calculation in four ways gives four observations on one task.
+Keep them together when estimating uncertainty. The paper lists
+[ten comparisons](../papers/reflexive_router_whitepaper.html#baselines), including a version without the history
+store and one without the procedure compiler. Run both omissions
+before attributing a saving to route choice.
 
 The matched comparator matrix includes LLM-first execution, hard rules, a
 learned router, semantic cache, tool agent, modular specialist routing, the
@@ -731,10 +884,14 @@ test suite cannot promote a claim by itself.
 
 ### RODIE: relational structure as a vector instrument
 
-The Relational Dimension Compiler contributes a future instrument family,
-**RODIE**—Relational Order and Dimensional Intelligence Evaluation. It should
-not become one leaderboard number. Its job is to isolate which structural
-operation occurred and whether a simpler route could recover it.
+Could the benchmark certify a need for three-way computation when a table
+lookup would do? Start the proposed **RODIE** evaluation (Relational Order
+and Dimensional Intelligence Evaluation) with a [test of the minimum order required](../papers/relational_dimension_compiler.html#evaluation-principles).
+Give a named event with labeled edges to a lookup routine. Then allow
+[a deeper pairwise model and a larger ordinary model](../papers/relational_dimension_compiler.html#required-baselines) the same facts.
+Hold back unseen role assignments and event structures. If a [simpler model ties on transfer at lower cost](../papers/relational_dimension_compiler.html#h1-order-efficiency), retire the claim that the task
+requires the extra operator. Report which budget you matched and how the
+others differed. The suites below describe experiments still to run.
 
 | Suite | Construct that must remain separate |
 |---|---|
@@ -807,8 +964,15 @@ live explanations until interventions distinguish them.
 
 ### KERC as a full-system representation campaign
 
-Kernel English cannot exit argument by showing that hand-written controlled
-sentences use fewer custom tokens. Its campaign begins with a frozen Kernel
+Sorenson’s [proposed comparisons](../papers/kernel_english_residual_compiler.html#baselines) include ordinary tokenizers and
+models that handle bytes directly. Which did an implementation actually
+run, and what information did each receive? The
+[statistical plan](../papers/kernel_english_residual_compiler.html#statistical-protocol) calls for pairing outcomes on the same inputs.
+In the [local comparison](compact-generative-systems-and-residual-honesty.qmd#worked-negative-result-when-the-compact-core-made-the-packet-larger),
+five training seeds do not turn the same 64 held-out records into
+320 independent examples.
+
+A broader test would begin with a frozen Kernel
 grammar, stable concept registry, codebook, tokenizer, packet and residual
 schemas, exact-object contract, compiler/renderer/verifier versions, migration
 policy, and public-safe corpus. The corpus must include paraphrases and minimal
@@ -860,20 +1024,20 @@ The Benchmark Ratchet Record is the interface between evaluation, readiness gate
 
 Minimum fields:
 
-- `ratchet_id`
-- `capability_ref`
-- `benchmark_ref`
-- `benchmark_state`
-- `run_refs`
-- `baseline_refs`
-- `mastery_threshold`
-- `saturation_state`
-- `residual_escrow`
-- `regression_refs`
-- `anti_goodhart_checks`
-- `promotion_decision`
-- `support_state_effect`
-- `negative_results`
+- **Which runs and competing methods make the scores comparable?** `ratchet_id`,
+  `capability_ref`,
+  `benchmark_ref`,
+  `benchmark_state`,
+  `run_refs`,
+  `baseline_refs`
+- **Could an old weakness survive a high score?** `mastery_threshold`,
+  `saturation_state`,
+  `residual_escrow`,
+  `regression_refs`,
+  `anti_goodhart_checks`
+- **Did the decision account for unfavorable results?** `promotion_decision`,
+  `support_state_effect`,
+  `negative_results`
 
 Those compact fields join two separate ledgers rather than hiding benchmark
 and system change in one row. The **Benchmark Ledger** additionally records the
@@ -1155,12 +1319,12 @@ result or support transition.
 | Part | Part IV - Evidence, Implementation, and the Living Book |
 | Status | conceptual |
 | Manuscript maturity | v0.3 manuscript draft |
-| Last updated | 2026-11-20 |
+| Last updated | 2026-12-15 |
 | Passage review notes | November 2 additions have selected primary-passage review only. |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source queue | primary: `benchmaxxing`, `rmi`; supporting: `rgs`, `cognitive_loop_closure`, `uat`, `coherence_exchange`, `tokenmana`, `project_theseus_whitepaper`, `theseus_architecture_gate`, `theseus_self_evolution_system`, `theseus_circle_transfer`, `reflexive_router_whitepaper`, `relational_dimension_compiler`; connector/recovery: `moecot`, `road_to_agi` |
-| Source loading state | source notes: `benchmaxxing`, `deterministic_capability_compilation`, `platonic_world_model`, `rmi`, `rgs`, `cognitive_loop_closure`, `uat`, `coherence_exchange`, `tokenmana`, `moecot`, `road_to_agi`, `project_theseus_whitepaper`, `theseus_architecture_gate`, `theseus_self_evolution_system`, `theseus_circle_transfer`, `ext_mem0_2025`, `ext_mlcommons_croissant_1_1_2026`, `ext_inspect_ai_2024`, `ext_agentdojo_2024`, `ext_darwin_godel_machine_2025`, `ext_adas_2024`, `ext_dynamic_compute_recurrent_transformers_2026`, `cca_project`, `moecot_manifest_project`, `beastbrain_project`, `bugbrain_project`, `corbens_trainer_project`, `corbens_best_model_possible_project`, `ext_claw_swe_bench_2026`, `ext_muse_unlearning_2025`, `ext_unlearning_benchmarks_weak_2024`, `ext_openunlearning_2025`, `reflexive_router_whitepaper`, `kernel_english_residual_compiler`, `ext_swe_rebench_v2_2026`, `ext_mlperf_training_v6_2026`, `relational_dimension_compiler`, `ext_cultural_alignment_llms_2024`, `ext_multilingual_evaluation_state_2026`, `portia_synapse`, `spider_synapse`, `capability_ratchet_whitepaper`, `attd`, `temporal_coil_research`, `regret_engine`, `ext_elizaos_agent_runtime_2026`, `assurance_shift_learning`, `adjudicated_persistence`, `forward_transfer_program_synthesis`, `answerability_atlas_synthesis`, `ext_agent_reliability_rater_drift_2026`; raw cache: `benchmaxxing`, `rmi`, `rgs`, `cognitive_loop_closure`, `uat`, `tokenmana`, `road_to_agi`, `temporal_coil_research`; connector/recovery: `coherence_exchange`, `moecot`. Selected primary passages reviewed for `ext_agent_leaderboard_estimands_2026`. Selected primary passages reviewed for `ext_adaptive_holdout_reuse_2015`. |
+| Source loading state | source notes: `benchmaxxing`, `deterministic_capability_compilation`, `platonic_world_model`, `rmi`, `rgs`, `cognitive_loop_closure`, `uat`, `coherence_exchange`, `tokenmana`, `moecot`, `road_to_agi`, `project_theseus_whitepaper`, `theseus_architecture_gate`, `theseus_self_evolution_system`, `theseus_circle_transfer`, `ext_mem0_2025`, `ext_mlcommons_croissant_1_1_2026`, `ext_inspect_ai_2024`, `ext_agentdojo_2024`, `ext_darwin_godel_machine_2025`, `ext_adas_2024`, `ext_dynamic_compute_recurrent_transformers_2026`, `cca_project`, `moecot_manifest_project`, `beastbrain_project`, `bugbrain_project`, `corbens_trainer_project`, `corbens_best_model_possible_project`, `ext_claw_swe_bench_2026`, `ext_muse_unlearning_2025`, `ext_unlearning_benchmarks_weak_2024`, `ext_openunlearning_2025`, `reflexive_router_whitepaper`, `kernel_english_residual_compiler`, `ext_swe_rebench_v2_2026`, `ext_mlperf_training_v6_2026`, `relational_dimension_compiler`, `ext_cultural_alignment_llms_2024`, `ext_multilingual_evaluation_state_2026`, `portia_synapse`, `spider_synapse`, `capability_ratchet_whitepaper`, `attd`, `temporal_coil_research`, `regret_engine`, `ext_elizaos_agent_runtime_2026`, `assurance_shift_learning`, `adjudicated_persistence`, `forward_transfer_program_synthesis`, `answerability_atlas_synthesis`, `ext_agent_reliability_rater_drift_2026`, `circle_certificates`; raw cache: `benchmaxxing`, `rmi`, `rgs`, `cognitive_loop_closure`, `uat`, `tokenmana`, `road_to_agi`, `temporal_coil_research`; connector/recovery: `coherence_exchange`, `moecot`. Selected primary passages reviewed for `ext_agent_leaderboard_estimands_2026`. Selected primary passages reviewed for `ext_adaptive_holdout_reuse_2015`. |
 | Test state | `benchmark_ratchet_record.valid.json` passes repository-level protocol fixture validation; `AsiStackProofs.BenchmarkRatchets` implements three derived readiness-promotion, regression-floor, and contaminated-review consequences; `python3 scripts/validate_benchmark_antigoodhart.py` validates synthetic saturation, holdout/contamination/mutation-or-transfer, regression-ref, negative-result, and promotion-blocking semantics; `python3 scripts/validate_benchmark_fixture_bridge.py` separately validates `experiments/benchmark_antigoodhart/results/2026-07-02-fixture-bridge.json` against 2 valid fixtures and 5 expected-invalid controls. The former copied Lean summary mirror is retired. Empirical benchmark runs, hidden holdout execution, contamination audits, policy-training runs, steward release execution, source-reported replay, and current Theseus report verification remain planned. |
 
 ## Drafting guardrail
@@ -1207,38 +1371,39 @@ Those failures prevent a semantic or model conclusion even though exact-object a
 
 ### Manifest source assignment reconciliation
 
-These rows keep Benchmark Ratchets and Anti-Goodhart Evidence's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `rgs` | Passage-reviewed comparator: [Ratcheting Generative Systems](../papers/rgs.html). Supplies the precursor unified ratchet joining benchmark pressure, mastery and subgroup floors, critical-failure vetoes, stalled-effort threshold decay, frontier momentum, residual escrow, public calibration, loop closure, three execution modes, four ledgers, and a seven-level intervention ladder. | Conceptual precursor in the same author-side lineage as RMI, Benchmaxxing, CGS, and Cognitive Loop Closure; overlap is not independent corroboration. The 90/70 thresholds and portfolio percentages are illustrative, and no benchmark, intervention, tool, safety, transfer, or capability result exists. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `coherence_exchange` | Passage-reviewed comparator: The Coherence Exchange. Supports contestable evidence movement through structured claim/evidence units, verification supply chains, audit, fork/exit/contestability language, and governance/accounting frames for knowledge claims. | Reviewed source note only because authenticated connector text is not published here; epistemic-liquidity and exchange metaphors are not implemented economics, external corroboration, security evidence, governance evidence, or benchmark evidence. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_claw_swe_bench_2026` | Passage-reviewed comparator: Claw-SWE-Bench: A Benchmark for Evaluating OpenClaw-style Agent Harnesses on Coding Tasks. Supports binding coding-agent outcomes to a fixed model, harness, workspace, patch extraction, evaluator, runtime budget, and cost rather than attributing a harness result to the model alone. | Primary preprint comparator only; no reported task, score, harness, cost, contamination control, or safety result was reproduced here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_muse_unlearning_2025` | Passage-reviewed comparator: MUSE: Machine Unlearning Six-Way Evaluation for Language Models. Supports separating memorization, privacy leakage, retained utility, removal-scale behavior, and sequential sustainability instead of using one forgetting score. | No MUSE corpus, method, 7B model, privacy probe, scale test, or sequential deletion request was reproduced by the local small policy network. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_unlearning_benchmarks_weak_2024` | Passage-reviewed comparator: Position: LLM Unlearning Benchmarks are Weak Measures of Progress. Supports treating unlearning benchmark validity, target ambiguity, forget/retain dependence, and benign perturbation robustness as separate evidence burdens. | The position paper raises the interpretation standard but does not validate the local workload or establish influence, privacy, legal erasure, or storage erasure. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_openunlearning_2025` | Passage-reviewed comparator: OpenUnlearning: Accelerating LLM Unlearning via Unified Benchmarking of Methods and Metrics. Supports versioned unlearning methods, standardized execution interfaces, public checkpoints, diverse evaluations, and meta-evaluation of metric faithfulness. | The framework, methods, checkpoints, evaluations, and meta-evaluations were not run; standardized record shape does not establish semantic validity or erasure. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_swe_rebench_v2_2026` | Passage-reviewed comparator: SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale. Adds a current multilingual natural repository-task construction funnel, full-suite executable oracle, per-instance pathology metadata, and setup/clarity ablations that expose why benchmark membership is not construct validity. | The released tasks and automated labels are not locally validated en masse; post-snapshot filtering reduces but does not eliminate contamination, and no local benchmark score is established. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mlperf_training_v6_2026` | Metadata-first comparator: MLPerf Training v6.0. Official current measurement comparator for fixed datasets and quality targets, repeated time-to-quality, system metadata, divisions, variance, and corrected results. No MLPerf run is performed and the benchmark does not establish safety or complete run integrity. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `relational_dimension_compiler` | Passage-reviewed comparator: [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). Adds the RODIE evaluation program: minimum relational order, exact role binding, latent topology, interventions, dynamic identity, reversible contraction, object-field coupling, branch separation, compilation reuse, proposal recall, no-regret routing, transfer, and complete lifecycle cost. | RODIE is a proposed suite with no corpus, independent evaluator, benchmark run, result, construct-validity receipt, or evidence transition. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_cultural_alignment_llms_2024` | Metadata-first comparator: Investigating Cultural Alignment of Large Language Models. Empirical study of cultural alignment patterns in selected language models and measurements. It supports explicit population, language, and instrument scope; it does not establish stable national values or a universal measure of cultural alignment. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_multilingual_evaluation_state_2026` | Metadata-first comparator: The State and Fate of Multilingual Contextual Evaluation in the NLP World. Research survey and analysis of multilingual contextual evaluation. It motivates language-by-task coverage and measurement reporting; it does not establish equivalent capability or safety across languages, dialects, or sociocultural settings. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `capability_ratchet_whitepaper` | Passage-reviewed comparator: The Capability Ratchet. Full authenticated connector text section-audited. Synthesizes benchmark, procedural, and structural ratchets; benchmark and tool lifecycles; an intervention ladder; interpreter/compiled/reflex runtime modes; total-cost tool compilation; and anti-Goodhart controls. Same-author synthesis, not independent evidence for Benchmaxxing, Cognitive Loop Closure, RGS, or RMI. | No independent benchmark campaign, tool compiler, architecture-selection study, or measured capability improvement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `attd` | Passage-reviewed comparator: Assembly-Theoretic Technical Debt: A Deterministic Outer Loop for Self-Improving Codebases. Full authenticated connector text section-audited. Adds historical, vector-valued structural-debt governance: artifact-class separation, intrinsic assembly burden, reuse failure, role entropy, lineage, rolling residue, debt pressure, verified simplification credit, local caps, growth guards, deterministic GREEN/YELLOW/RED admission, bounded maintenance packets, abstention, and four-arm long-horizon evaluation. | Assembly theory is design inspiration; no universal debt law, analyzer, threshold calibration, causal ablation, long-horizon maintenance result, or safe self-modification claim. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `temporal_coil_research` | Passage-reviewed comparator: Temporal Coil Research. Full experiment note reviewed. Reports 11 variants, three seeds, six rounds per variant, split winner frequency, small mean deltas, flat pass/reward/holdout lanes, separation dominated by the collapse composite, and one narrow threshold-tuned seed. Preserved as an inconclusive source-reported result and placement-confounding lesson, not proof of benefit or general failure. | Source-reported live-endpoint runs only; no local reproduction, independent evaluator, causal component effect, transfer, or general coil conclusion. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `regret_engine` | Passage-reviewed Corben architecture source: [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Corben-authored August 2026 conceptual architecture and research program for decision-time-fair Governed Counterfactual Regret, immutable Decision Capsules, admissible comparator contracts, sparse Regret Tensors, append-only Regret Packets, prospective regret control, regret-aware replay, regret-to-rule compilation, three update clocks, root-cause adjudication, and bounded update leases. Existing chapters are upgraded first; no implementation, experiment, reproduction, causal-identification result, formal proof, safety result, support transition, SOTA, AGI, or ASI is inferred. | The bibliography and Markdown figure companions were not supplied; the DOCX embeds its visual material. All propositions, algorithms, experiments, and architecture claims remain proposed rather than independently validated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_elizaos_agent_runtime_2026` | Passage-reviewed comparator: elizaOS Agent Runtime and Scenario Runner. Supplies a current implementation comparator for deterministic and live runtime scenarios, per-turn and final assertions, trajectory export, and an explicit separation between in-process diagnostics and externally observed provider qualification. | Official software and documentation review only; no scenario, model, provider, observer signature, trajectory, benchmark, cost, failure, or qualification result was executed or reproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds selection-gap diagnosis, the benchmark-saturation versus capability-maturity distinction, and SaturationShiftBench as an equal-total-cost falsification program with attack injections and ablations. | The benchmark is proposed only; no condition, crossover, endpoint, or superiority result has been executed. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Contributes LocusBench: matched outcomes with different latent defects, per-locus and cross-locus baselines, placement regret, and whole-lifecycle commitment costs. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `forward_transfer_program_synthesis` | Passage-reviewed comparator: [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Adds causal controls for reusable-knowledge evaluation: frozen rounds, absence and matched placebo conditions, removal and necessity tests, a library-search factorial, exact verifier outcomes, and complete task-lineage denominators. | Experimental blueprint only; no benchmark condition, ablation, transfer effect, or promotion decision was executed. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_agent_reliability_rater_drift_2026` | Passage-reviewed comparator: Reliability of AI Agents: Rater Effects, Drift, and the Return to an Evaluation Program. Longitudinal agent evaluation has to separate agent changes from changes in the measurement process. Uses overlapping reviewers, reviewer-adjusted batch estimates, change logs and a separate support-ticket series. Interview date and reviewer sign-off date have different evidentiary meanings. | No randomized evaluation-intensity intervention; sampling mix and unlogged/vendor changes remain concerns. The estimated roughly five-week uncertainty horizon is model- and deployment-specific, not a universal review deadline. Candidate fairness and hiring validity are not established by the reliability rubric. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_cram_2026` | Passage-reviewed comparator: Classical Energies Learn to Reason 1,000× Faster than Looped Models. Hand-set energies and an incorrect fixed point expose separate construct, baseline, and stopping-rule boundaries. | Reported fits and search apply to the tested puzzle recipes. Architecture qualification, end-to-end latency, generalization and local reproduction remain open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_agent_leaderboard_estimands_2026` | Passage-reviewed comparator: What Does an LLM-Agent Leaderboard Rank Actually Compare?. Define a deployment mixture, a practical margin and an uncertainty rule before comparing releases. | Selection of the observed top ten and the choice of interval affect inference. An unresolved difference leaves equivalence open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_adaptive_holdout_reuse_2015` | Passage-reviewed comparator: Generalization in Adaptive Data Analysis and Holdout Reuse. The paper studies generalization under adaptive data reuse and gives algorithms for controlled reuse with formal conditions. | The guarantees depend on the mechanism and assumptions. Repeated conventional scoring does not inherit them. The paper's illustrative experiment is synthetic. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_prediction_powered_2023` | Passage-reviewed comparator: Prediction-Powered Inference. Paired reference labels can correct an estimate derived from predictions on a larger sample. | Precision depends on prediction errors and the design of the labeled sample. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_noisy_but_valid_2026` | Passage-reviewed comparator: Noisy but Valid: Robust Statistical Evaluation of LLMs with Imperfect Judges. The authors use a human calibration sample to estimate judge error rates in a test of a failure threshold. | Certification power depends on judge quality and calibration uncertainty. The chapter’s normal interval is a separate teaching calculation. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Treats earlier failures as continuing tests and proposes removing components to ask what they contribute. | A proposed ablation supplies no observed effect and reused tasks can favor a familiar procedure. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Proposes a test of whether earlier decisions can be recovered and reinterpreted after a rule changes. | This is a proposed benchmark. It supplies no score for the cache comparison. |
+| `rgs` | **Author manuscript** · [Ratcheting Generative Systems](../papers/rgs.html). Supplies the precursor unified ratchet joining benchmark pressure, mastery and subgroup floors, critical-failure vetoes, stalled-effort threshold decay, frontier momentum, residual escrow, public calibration, loop closure, three execution modes, four ledgers, and a seven-level intervention ladder. | Conceptual precursor in the same author-side lineage as RMI, Benchmaxxing, CGS, and Cognitive Loop Closure; overlap is not independent corroboration. The 90/70 thresholds and portfolio percentages are illustrative, and no benchmark, intervention, tool, safety, transfer, or capability result exists. |
+| `coherence_exchange` | **Source note only** · The Coherence Exchange. Supports contestable evidence movement through structured claim/evidence units, verification supply chains, audit, fork/exit/contestability language, and governance/accounting frames for knowledge claims. | Reviewed source note only because authenticated connector text is not published here; epistemic-liquidity and exchange metaphors are not implemented economics, external corroboration, security evidence, governance evidence, or benchmark evidence. |
+| `ext_claw_swe_bench_2026` | **Source note only** · Claw-SWE-Bench: A Benchmark for Evaluating OpenClaw-style Agent Harnesses on Coding Tasks. Supports binding coding-agent outcomes to a fixed model, harness, workspace, patch extraction, evaluator, runtime budget, and cost rather than attributing a harness result to the model alone. | Primary preprint comparator only; no reported task, score, harness, cost, contamination control, or safety result was reproduced here. |
+| `ext_muse_unlearning_2025` | **Source note only** · MUSE: Machine Unlearning Six-Way Evaluation for Language Models. Supports separating memorization, privacy leakage, retained utility, removal-scale behavior, and sequential sustainability instead of using one forgetting score. | No MUSE corpus, method, 7B model, privacy probe, scale test, or sequential deletion request was reproduced by the local small policy network. |
+| `ext_unlearning_benchmarks_weak_2024` | **Source note only** · Position: LLM Unlearning Benchmarks are Weak Measures of Progress. Supports treating unlearning benchmark validity, target ambiguity, forget/retain dependence, and benign perturbation robustness as separate evidence burdens. | The position paper raises the interpretation standard but does not validate the local workload or establish influence, privacy, legal erasure, or storage erasure. |
+| `ext_openunlearning_2025` | **Source note only** · OpenUnlearning: Accelerating LLM Unlearning via Unified Benchmarking of Methods and Metrics. Supports versioned unlearning methods, standardized execution interfaces, public checkpoints, diverse evaluations, and meta-evaluation of metric faithfulness. | The framework, methods, checkpoints, evaluations, and meta-evaluations were not run; standardized record shape does not establish semantic validity or erasure. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Proposes baseline families and paired comparisons of outcomes for the same inputs. | A proposed family and its implemented comparison can differ. |
+| `ext_swe_rebench_v2_2026` | **External comparator** · SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale. Adds a current multilingual natural repository-task construction funnel, full-suite executable oracle, per-instance pathology metadata, and setup/clarity ablations that expose why benchmark membership is not construct validity. | The released tasks and automated labels are not locally validated en masse; post-snapshot filtering reduces but does not eliminate contamination, and no local benchmark score is established. |
+| `ext_mlperf_training_v6_2026` | **External comparator** · MLPerf Training v6.0. A score comparison needs a matching division and the status of each result at the decision date. | The general description does not settle whether any two submissions are comparable. |
+| `relational_dimension_compiler` | **Author manuscript** · [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). The proposed evaluation pairs held-out structures with strong alternatives, including larger ordinary models and pairwise graph networks. | The list defines intended comparisons. It does not demonstrate that any test actually requires the proposed operator. |
+| `ext_cultural_alignment_llms_2024` | **External comparator** · Investigating Cultural Alignment of Large Language Models. Filtering changes the population of questions behind a reported score. | Agreement on the retained questions cannot identify performance on omitted questions. |
+| `ext_multilingual_evaluation_state_2026` | **External comparator** · The State and Fate of Multilingual Contextual Evaluation in the NLP World. Counting suites can count the same material repeatedly. | One appearance leaves the breadth and relevance of the underlying tasks unknown. |
+| `capability_ratchet_whitepaper` | **Project note only** · The Capability Ratchet. A benchmark revision and a system improvement need separate attribution. | This is a synthesis of the author’s work. The note supplies no measured comparison of interventions. |
+| `attd` | **Project note only** · Assembly-Theoretic Technical Debt: A Deterministic Outer Loop for Self-Improving Codebases. Removing simplification credit isolates one proposed incentive. | The note reports no calibration of limits or long-term test of defect prevention. |
+| `temporal_coil_research` | **Project note only** · Temporal Coil Research. A change in a composite score can leave task outcomes unchanged. | These are the author’s reported observations. The underlying runs have no local reproduction or independent evaluation here. |
+| `regret_engine` | **Author manuscript** · [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). The proposed experiments separate the quality of a decision from its outcome and vary assumptions about the unobserved alternative. | Even equal observed outcome rates can hide different answers for one case. These are research designs. |
+| `ext_elizaos_agent_runtime_2026` | **Source note only** · elizaOS Agent Runtime and Scenario Runner. Supplies a current implementation comparator for deterministic and live runtime scenarios, per-turn and final assertions, trajectory export, and an explicit separation between in-process diagnostics and externally observed provider qualification. | Official software and documentation review only; no scenario, model, provider, observer signature, trajectory, benchmark, cost, failure, or qualification result was executed or reproduced. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds selection-gap diagnosis, the benchmark-saturation versus capability-maturity distinction, and SaturationShiftBench as an equal-total-cost falsification program with attack injections and ablations. | The benchmark is proposed only; no condition, crossover, endpoint, or superiority result has been executed. |
+| `adjudicated_persistence` | **Author manuscript** · [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Contributes LocusBench: matched outcomes with different latent defects, per-locus and cross-locus baselines, placement regret, and whole-lifecycle commitment costs. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. |
+| `forward_transfer_program_synthesis` | **Author manuscript** · [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Adds causal controls for reusable-knowledge evaluation: frozen rounds, absence and matched placebo conditions, removal and necessity tests, a library-search factorial, exact verifier outcomes, and complete task-lineage denominators. | Experimental blueprint only; no benchmark condition, ablation, transfer effect, or promotion decision was executed. |
+| `ext_agent_reliability_rater_drift_2026` | **External comparator** · Reliability of AI Agents: Rater Effects, Drift, and the Return to an Evaluation Program. Longitudinal agent evaluation has to separate agent changes from changes in the measurement process. Uses overlapping reviewers, reviewer-adjusted batch estimates, change logs and a separate support-ticket series. Interview date and reviewer sign-off date have different evidentiary meanings. | No randomized evaluation-intensity intervention; sampling mix and unlogged/vendor changes remain concerns. The estimated roughly five-week uncertainty horizon is model- and deployment-specific, not a universal review deadline. Candidate fairness and hiring validity are not established by the reliability rubric. |
+| `ext_cram_2026` | **External comparator** · Classical Energies Learn to Reason 1,000× Faster than Looped Models. Hand-set energies and an incorrect fixed point expose separate construct, baseline, and stopping-rule boundaries. | Reported fits and search apply to the tested puzzle recipes. Architecture qualification, end-to-end latency, generalization and local reproduction remain open. |
+| `ext_agent_leaderboard_estimands_2026` | **External comparator** · What Does an LLM-Agent Leaderboard Rank Actually Compare? Define a deployment mixture, a practical margin and an uncertainty rule before comparing releases. | Selection of the observed top ten and the choice of interval affect inference. An unresolved difference leaves equivalence open. |
+| `ext_adaptive_holdout_reuse_2015` | **External comparator** · Generalization in Adaptive Data Analysis and Holdout Reuse. The paper studies generalization under adaptive data reuse and gives algorithms for controlled reuse with formal conditions. | The guarantees depend on the mechanism and assumptions. Repeated conventional scoring does not inherit them. The paper's illustrative experiment is synthetic. |
+| `ext_prediction_powered_2023` | **External comparator** · Prediction-Powered Inference. Paired reference labels can correct an estimate derived from predictions on a larger sample. | Precision depends on prediction errors and the design of the labeled sample. |
+| `ext_noisy_but_valid_2026` | **External comparator** · Noisy but Valid: Robust Statistical Evaluation of LLMs with Imperfect Judges. The authors use a human calibration sample to estimate judge error rates in a test of a failure threshold. | Certification power depends on judge quality and calibration uncertainty. The chapter’s normal interval is a separate teaching calculation. |
+| `circle_certificates` | **Project working paper** · [When one extra error costs arbitrarily many labels](../papers/circle_certificates.html). Rounding the fractional bound can demand extra labels even when the exact decision is settled. | These are label counts under a fixed response model. A short proof found with gold labels does not price its discovery. |
 
 <!-- manifest-source-reconciliation:end -->
 ## The language-by-task denominator
@@ -1249,6 +1414,21 @@ interaction mode, population, evaluator competence, translation provenance,
 and risk class. Every empty or low-quality cell stays visible. Macro averages
 are accompanied by the worst material cell, coverage-weighted results, and
 explicit exclusions.
+
+In [Figure 1 and §3.1](https://arxiv.org/pdf/2610.36990v1#page=4), 51 benchmarks cover
+242 distinct datasets and 219 languages. Some suites share datasets.
+About 36% of the languages appear in just one dataset. If a second
+suite includes the same dataset, how many new language and task
+pairs has it established? None from that dataset alone.
+
+Even within one dataset, changing which answers count can change
+the result. [Table 2 in AlKhamissi et al.](https://arxiv.org/pdf/2402.13231v2#page=5) omits
+questions where paired respondents gave the same answer. Imagine
+ten respondent pairs, each answering one question. Six pairs agree
+and four differ. A system predicts the selected respondent's
+answer on all six agreements and one disagreement. It scores
+7/10 overall and 1/4 on disagreements. These counts are invented.
+State which question the score answers before comparing models.
 
 Translation-derived items are marked separately from naturally authored items.
 Cross-language contamination, shared source passages, cultural-instrument
@@ -1265,11 +1445,18 @@ accounting.
 
 ## Summary
 
-Benchmarks are pressure surfaces, not truth machines. They become useful when every result has a run record, baseline, origin class, target-capacity check, inherited floors, retry lineage, checkpoint/output binding, residuals, regressions, anti-Goodhart checks, and a conservative support-state effect.
+Two candidates pass the same number of cases.
+One team ran its chosen model once on the reserved questions and kept the failures.
+The other used feedback from those questions to choose a model and prompt.
+Keep the [first evaluation](#worked-benchmark-collision-same-score-opposite-decision) within its stated scope.
+Treat the second as development evidence.
+Freeze the selection and use fresh cases before making a claim about performance on unseen questions.
 
-That pressure changes future behavior only if policy optimization preserves provenance, rollback, and governance gates while learning from rewards, preferences, verifier outputs, and benchmark signals.
-
-The durable rule is that benchmarks should improve memory, not erase it. A good ratchet makes the next system harder to fool and easier to compare; a bad one gives the next system a number to optimize and a story to overclaim. Benchmark ratchets therefore treat each run as a governed evidence event: environment, seed, task, baseline, metric, failure cases, residuals, and downgrade triggers all matter. Anti-Goodhart discipline is not pessimism. It is how the system keeps learning signals useful after models, planners, and policies begin adapting to them. Once benchmarks become ratchets, policy optimization can update behavior without turning every reward into truth or every score into permission.
+Now give both teams valid evaluations with equal totals.
+Did they miss the same questions?
+Compare answers case by case and check which errors would change a decision.
+The local example shows why a total alone cannot settle whether a result is eligible as confirmation.
+It leaves open what either system will do on an unfamiliar task or why it produced any particular answer.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -1306,12 +1493,6 @@ Across 74 atoms, the terminal ledger records 74 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Benchmark Ratchets and Anti-Goodhart Evidence makes behavioral measurements
-harder to game, but a score
-cannot reveal which internal mechanism
-produced the result. White-Box Evidence, Interpretability, and Activation Governance
-receives exact model/checkpoint and behavioral-instrument identity and decides
-whether model-internal observations or interventions are admissible, bounded,
-stable, and non-authorizing evidence. Capability Thresholds and Deployment
-Commitments can then consume both behavioral and white-box packets without
-turning either into an automatic release decision.
+Two systems make the same rare error.
+Did they learn the same shortcut or arrive at it for different reasons?
+In [White-Box Evidence, Interpretability, and Activation Governance](white-box-evidence-interpretability-and-activation-governance.qmd), identify an internal observation that could separate those possibilities and an intervention that could test whether the proposed explanation matters to the answer.

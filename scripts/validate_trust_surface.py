@@ -8,6 +8,8 @@ from the book's internal proof/test/source machinery.
 
 from __future__ import annotations
 
+from build_canonical_public_status import current_claim_errors
+
 import json
 import re
 import sys
@@ -201,7 +203,6 @@ def assert_surface(
 ) -> None:
     required = [
         "60-Second Trust Surface",
-        f"{chapters} chapter core claims remain at `argument`",
         f"{dispositions['manifest_chapter_core_claims']} per-chapter core-claim dispositions",
         f"{dispositions['accepted_core_transition_dispositions']} accepted no-change transition dispositions",
         f"{dispositions['accepted_no_promotion_dispositions']} accepted no-promotion dispositions",
@@ -278,10 +279,11 @@ def main() -> None:
         no_promotion_decisions=no_promotion_decisions,
     )
 
+    errors.extend(current_claim_errors("README.md", readme, chapters))
+    errors.extend(current_claim_errors("index.qmd", index, chapters))
     readme_current_needles = [
-        f"canonical current book is the live **{chapters}-chapter** site",
+        f"This checkout describes an **{chapters}-chapter** book",
         f"{chapters}/{chapters} chapters are externally positioned",
-        f"{chapters} chapter core claims remain at `argument`",
     ]
     for needle in readme_current_needles:
         if needle not in readme:

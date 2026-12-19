@@ -7,8 +7,13 @@ import argparse
 import html
 import json
 import re
-import subprocess
 from pathlib import Path
+
+from visual_chapter_source import canonicalize_chapter_source
+from admission_guard import canonical_access, ordinary
+from book_rehearsal import remove_workspace
+from projection_files import install_text_set
+from validation_runtime import execute_guarded, run_directory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,15 +31,29 @@ def load(path: Path) -> dict:
 
 
 def transcript_body(path: Path) -> str:
+    ordinary(path)
+    if path.stat().st_size > 1024 * 1024:
+        raise ValueError("descriptive transcript exceeds 1 MiB")
     value = path.read_text(encoding="utf-8").strip()
     value = re.sub(r"^# [^\n]+\n+", "", value, count=1)
-    rendered = subprocess.run(
-        ["quarto", "pandoc", "--from", "gfm", "--to", "html", "-"],
-        input=value,
-        text=True,
-        capture_output=True,
-        check=True,
-    ).stdout.strip()
+    work = run_directory(ROOT, "transcript-check")
+    owned = work.lstat()
+    source = work / "input.md"
+    log = work / "output.html"
+    try:
+        source.write_text(value, encoding="utf-8")
+        result = execute_guarded(
+            ["quarto", "pandoc", "--from", "gfm", "--to", "html", source.name],
+            source_root=work, cwd=work, timeout=30, log=log, stderr_log=work / "stderr.log",
+            max_log_bytes=2 * 1024 * 1024,
+        )
+    finally:
+        source.unlink(missing_ok=True)
+    if result["status"] != "passed" or result["log_truncated"]:
+        reason = result["diagnostic_id"] if result["status"] != "passed" else "truncated output"
+        raise ValueError(f"Pandoc {reason}. Inspect {work}")
+    rendered = log.read_text(encoding="utf-8").strip()
+    remove_workspace(work, owned)
     # Raw HTML headings remain inside <details>; Markdown headings would be
     # sectionized by the outer Quarto render and escape the disclosure widget.
     rendered = rendered.replace("<h2", '<h3 class="asi-visual-transcript-heading"')
@@ -122,7 +141,9 @@ def insert_after_front_matter(source: str, block: str) -> str:
     if close < 0:
         raise ValueError("chapter YAML front matter is not closed")
     at = close + len("\n---\n")
-    return source[:at] + "\n" + block + "\n" + source[at:].lstrip("\n")
+    # Keep the manuscript's own leading whitespace with its body. Removing
+    # the generated block must recover a prose lead as well as a heading.
+    return source[:at] + "\n" + block + "\n" + source[at:]
 
 
 def reconcile(
@@ -157,8 +178,7 @@ def reconcile(
             return updated, "preview embed/transcript block is absent or stale"
         return source, None
     if current:
-        updated = source[:current.start()] + source[current.end():]
-        updated = re.sub(r"\n{3,}", "\n\n", updated)
+        updated = canonicalize_chapter_source(source, label=chapter_id)
         return updated, "non-current video retains a managed public embed"
     if "youtube.com/embed/" in source or "youtube-nocookie.com/embed/" in source:
         return source, "chapter contains an unmanaged YouTube embed"
@@ -241,66 +261,80 @@ def reconcile_roster(source: str, preview: dict) -> tuple[str, str | None]:
     return source, None
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--write",
-        action="store_true",
-        help="reconcile chapter blocks; the default is a no-write check",
-    )
-    args = parser.parse_args()
+def planned_embeds(*, write: bool) -> tuple[dict[Path, str], dict, int]:
     manifest = load(MANIFEST)
+    structure = load(ROOT / "book_structure.json")
+    chapters = {row["id"]: row["file"] for part in structure["parts"] for row in part["chapters"]}
+    ids = [row["chapter_id"] for row in manifest["chapters"]]
+    if len(ids) != len(chapters) or set(ids) != set(chapters):
+        raise ValueError("Visual chapter bindings must cover the current book exactly once")
     preview = load(PREVIEW_BINDINGS)
     preview_by_chapter = {
         entry["chapter_id"]: entry for entry in preview["entries"]
     }
-    changes: list[tuple[Path, str]] = []
+    outputs = {}
     failures: list[str] = []
     for row in manifest["chapters"]:
         packet_path = row.get("packet_path")
         chapter_path = ROOT / row["chapter_path"]
+        if (row["chapter_path"] != chapters[row["chapter_id"]] or chapter_path.parent != ROOT / "chapters"
+                or chapter_path.suffix != ".qmd"):
+            raise ValueError(f"Unexpected chapter path: {chapter_path}")
+        ordinary(chapter_path)
         if packet_path is None:
             source = chapter_path.read_text(encoding="utf-8")
             if "youtube.com/embed/" in source or "youtube-nocookie.com/embed/" in source:
                 failures.append(f"{row['chapter_id']}: unmanaged YouTube embed without packet")
             continue
         packet = load(ROOT / packet_path)
-        source = chapter_path.read_text(encoding="utf-8")
+        if packet["chapter_id"] != row["chapter_id"] or chapter_path in outputs:
+            raise ValueError(f"Conflicting packet binding: {chapter_path}")
+        source = chapter_path.read_bytes().decode("utf-8")
         try:
             updated, defect = reconcile(
                 source,
                 packet,
                 preview_by_chapter.get(row["chapter_id"]),
             )
+            if updated != source and canonicalize_chapter_source(updated) != canonicalize_chapter_source(source):
+                raise ValueError("embed reconciliation changed authored chapter bytes")
         except ValueError as error:
             failures.append(f"{row['chapter_id']}: {error}")
             continue
-        if defect:
-            if args.write and updated != source:
-                changes.append((chapter_path, updated))
-            else:
-                failures.append(f"{row['chapter_id']}: {defect}")
-    index_source = INDEX.read_text(encoding="utf-8")
+        if defect and (not write or updated == source):
+            failures.append(f"{row['chapter_id']}: {defect}")
+        outputs[chapter_path] = updated
+    ordinary(INDEX)
+    index_source = INDEX.read_bytes().decode("utf-8")
     try:
         index_updated, index_defect = reconcile_roster(index_source, preview)
     except ValueError as error:
         failures.append(f"landing-page: {error}")
     else:
-        if index_defect:
-            if args.write and index_updated != index_source:
-                changes.append((INDEX, index_updated))
-            else:
-                failures.append(f"landing-page: {index_defect}")
-    for path, source in changes:
-        path.write_text(source, encoding="utf-8")
+        if index_defect and (not write or index_updated == index_source):
+            failures.append(f"landing-page: {index_defect}")
+        outputs[INDEX] = index_updated
     if failures:
         raise SystemExit("Visual embed reconciliation failed:\n - " + "\n - ".join(failures))
-    action = f"reconciled {len(changes)} chapter(s)" if args.write else "no-write check passed"
+    return outputs, manifest["counts"], len(preview_by_chapter)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--write", action="store_true", help="Reconcile chapter blocks and the index together")
+    args = parser.parse_args()
+    with canonical_access(ROOT, write=args.write):
+        outputs, counts, previews = planned_embeds(write=args.write)
+        action = "no-write check passed"
+        if args.write:
+            changed = install_text_set(ROOT, ROOT / "build/.visual-embeds-incomplete", INDEX,
+                                       outputs, lambda: planned_embeds(write=True)[0])
+            action = f"reconciled {changed} file(s)"
     print(
         f"Visual embed reconciliation {action}: "
-        f"{manifest['counts']['youtube_videos_published']} published video(s), "
-        f"{manifest['counts']['current_quarto_embeds']} current embed(s), "
-        f"{len(preview_by_chapter)} unlisted preview embed(s)."
+        f"{counts['youtube_videos_published']} published video(s), "
+        f"{counts['current_quarto_embeds']} current embed(s), "
+        f"{previews} unlisted preview embed(s)."
     )
 
 

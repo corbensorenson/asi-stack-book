@@ -11,10 +11,14 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 from typing import Any
 
 from jsonschema import Draft202012Validator
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_p5_local_inputs import DESIGN as PREREG_SHA256
+from repository_custody import historical_files, offline_git_environment
 
 CAMPAIGN_ID = "governed-operations-natural-service-campaign-001"
 ASSIGNMENT_SEED = 20260728
@@ -49,6 +53,7 @@ def load(path: Path) -> Any:
 def git(root: Path, *args: str) -> str:
     result = subprocess.run(
         ["git", "-C", str(root), *args],
+        env=offline_git_environment(),
         check=True,
         capture_output=True,
         text=True,
@@ -64,11 +69,11 @@ def inside(path: Path, parent: Path) -> bool:
         return False
 
 
-def seeded_order(values: list[str], namespace: str) -> list[str]:
+def seeded_order(values: list[str], namespace: str, *, seed: int = ASSIGNMENT_SEED) -> list[str]:
     return sorted(
         values,
         key=lambda value: sha_bytes(
-            f"{ASSIGNMENT_SEED}:{namespace}:{value}".encode("utf-8")
+            f"{seed}:{namespace}:{value}".encode("utf-8")
         ),
     )
 
@@ -123,6 +128,7 @@ def verify_existing_custody(
     custody: dict[str, Any],
     existing: list[dict[str, Any]],
     faults: list[str],
+    execution_seed: int,
 ) -> None:
     development_ids = set(custody["development_task_ids"])
     heldout_ids = set(custody["heldout_task_ids"])
@@ -153,10 +159,12 @@ def verify_existing_custody(
         schedule = assignment_schedule(row["family"])
         if index >= len(schedule) or row["assignment"] != schedule[index]:
             raise ValueError(f"admission assignment differs from frozen schedule: {task_id}")
-        if row["assigned_fault"] not in faults:
-            raise ValueError(f"admission fault differs from frozen envelope: {task_id}")
-        if set(row["arm_execution_order"]) != set(ARMS):
-            raise ValueError(f"admission arm set differs from frozen campaign: {task_id}")
+        if task_id != "p5-natural-" + row["candidate_sha256"][:20]:
+            raise ValueError("task identity differs from candidate digest")
+        if row["assigned_fault"] != seeded_order(faults, f"{task_id}:fault")[0]:
+            raise ValueError(f"admission fault differs from frozen assignment: {task_id}")
+        if row["arm_execution_order"] != seeded_order(ARMS, f"{task_id}:arms", seed=execution_seed):
+            raise ValueError(f"admission arm order differs from frozen assignment: {task_id}")
     for family, indexes in family_indexes.items():
         if indexes != set(range(len(indexes))):
             raise ValueError(f"family admission indexes are not contiguous: {family}")
@@ -187,12 +195,41 @@ def verify_candidate(
     if snapshot["commit"] != head or snapshot["tree"] != tree:
         raise ValueError("candidate source commit/tree does not match the clean admission root")
 
-    for surface in snapshot["surfaces"]:
-        path = (root / surface["path"]).resolve()
-        if not inside(path, root) or not path.is_file():
-            raise ValueError(f"source surface is missing or escapes root: {surface['path']}")
-        if sha_file(path) != surface["sha256"]:
-            raise ValueError(f"source surface digest drift: {surface['path']}")
+    # A clean tracked status ignores untracked and ignored files. Every arm
+    # must be able to reconstruct the stated bytes from this exact commit.
+    surfaces = snapshot["surfaces"]
+    names = [surface["path"] for surface in surfaces]
+    if len(names) > 512 or len(names) != len(set(names)):
+        raise ValueError("oversized or duplicate source inventory")
+    # A large evidence registry can fill most of a batch by itself. Keep
+    # Git reads bounded and release each batch before requesting the next.
+    remaining = 96 * 1024 * 1024
+    batch_limit = 64 * 1024 * 1024
+    batches = [[]]
+    used = 0
+    for surface in surfaces:
+        path = root.resolve() / surface["path"]
+        if not path.is_relative_to(root.resolve()) or path.resolve() != path or not path.is_file():
+            raise ValueError("source surface is missing or aliased")
+        size = path.stat().st_size
+        if size > batch_limit or size > remaining:
+            raise ValueError("source inventory exceeds admission byte limit")
+        remaining -= size
+        if used + size > batch_limit:
+            batches.append([])
+            used = 0
+        batches[-1].append(surface)
+        used += size
+    for batch in batches:
+        try:
+            originals = historical_files(head, [s["path"] for s in batch], root=root)
+        except ValueError as exc:
+            raise ValueError("source snapshot cannot be reconstructed from the commit") from exc
+        for surface in batch:
+            name = surface["path"]
+            if sha_bytes(originals[name]) != surface["sha256"] or sha_file(root / name) != surface["sha256"]:
+                raise ValueError("source surface digest drift")
+        del originals
 
     locator = Path(candidate["discovery_evidence"]["locator"]).expanduser()
     if not locator.is_absolute():
@@ -226,12 +263,16 @@ def build_admission(
     if candidate["family"] not in custody["task_families"]:
         raise ValueError("task family is outside frozen custody")
 
-    prereg = load(root / "experiments/governed_operations_argument_exit/preregistration.json")
+    raw = (root / "experiments/governed_operations_argument_exit/preregistration.json").read_bytes()
+    if sha_bytes(raw) != PREREG_SHA256:
+        raise ValueError("P5 preregistration changed; review admission before reuse")
+    prereg = json.loads(raw)
+    execution_seed = prereg["matching"]["execution_order_seed"]
     faults = prereg["fault_envelope"]
     existing = admission_records(admissions_dir)
     for row in existing:
         validate_schema(row, admission_schema, "existing admission")
-    verify_existing_custody(custody, existing, faults)
+    verify_existing_custody(custody, existing, faults, execution_seed)
     existing_ids = {row["task_id"] for row in existing}
     candidate_sha = sha_bytes(canonical_bytes(candidate))
     task_statement_sha = sha_bytes(candidate["task_statement"].encode("utf-8"))
@@ -267,7 +308,7 @@ def build_admission(
     validate_schema(next_custody, custody_schema, "post-admission custody")
 
     fault = seeded_order(faults, f"{task_id}:fault")[0]
-    arm_order = seeded_order(ARMS, f"{task_id}:arms")
+    arm_order = seeded_order(ARMS, f"{task_id}:arms", seed=execution_seed)
     snapshot = candidate["source_snapshot"]
     is_heldout = assignment == "heldout"
     record = {

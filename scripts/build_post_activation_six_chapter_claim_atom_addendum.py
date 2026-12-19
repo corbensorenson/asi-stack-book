@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the reviewed R16-A claim-organization packet for six later chapters."""
+"""Compare six current chapters with the retained R16-A review without reissuing it."""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -565,19 +566,41 @@ def build() -> dict:
     }
 
 
+# These revisions locate matching retained bytes. They do not establish the
+# date of a review, its continuing validity or permission to sign another.
+PACKET_COMMIT = "332434e58144fe971cda7f380e8df9b7c5ebb29b"
+WORLD_MODEL_COMMIT = "5fc3ddd7ec4e424ecfe8a454d3845b3c99742790"
+PACKET_DIGEST = "ab3d6a72aa12ee6d57188438e5f25fae667f762bf38985ba0a997709d1de06de"
+
+
+def compare_retained(retained: bytes, candidate: dict) -> dict:
+    from retained_chapter_reviews import compare_chapters
+    return compare_chapters(retained, candidate, packet_path=OUT.relative_to(ROOT).as_posix(),
+                            packet_digest=PACKET_DIGEST, packet_commit=PACKET_COMMIT,
+                            exceptions={"governed-world-models-and-reality-grounding": WORLD_MODEL_COMMIT})
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true")
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Check the current projection (the default)")
+    mode.add_argument("--compare-retained", action="store_true", help="Verify and locate each original chapter in Git")
     args = parser.parse_args()
-    payload = json.dumps(build(), indent=2, ensure_ascii=False) + "\n"
-    if args.check:
-        current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-        if current != payload:
-            raise SystemExit(f"{OUT.relative_to(ROOT)} is stale; rebuild it")
+    if not OUT.is_file() or OUT.is_symlink():
+        parser.error("missing or linked review packet. Recover the retained original before checking.")
+    retained = OUT.read_bytes()
+    candidate = build()
+    if args.compare_retained:
+        try:
+            print(json.dumps(compare_retained(retained, candidate), indent=2))
+        except (OSError, ValueError, KeyError) as error:
+            parser.error(str(error))
+    proposed = (json.dumps(candidate, indent=2, ensure_ascii=False) + "\n").encode()
+    if hashlib.sha256(retained).hexdigest() != PACKET_DIGEST or retained != proposed:
+        raise SystemExit("R16-A review is stale or changed. Preserve the original and use --compare-retained "
+                         "to prepare a separate review of the changed passages.")
+    if not args.compare_retained:
         print("R16-A six-chapter claim-atom addendum is current.")
-        return
-    OUT.write_text(payload, encoding="utf-8")
-    print(f"Wrote {OUT.relative_to(ROOT)} with 30 reviewed atoms across 6 chapters.")
 
 
 if __name__ == "__main__":

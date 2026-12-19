@@ -1,0 +1,221 @@
+{
+  "scope": "Exploratory inner split only. Shared images across seeds. No independent confirmation.",
+  "python": "3.9.23",
+  "machine": "arm64",
+  "torch": "2.7.1",
+  "sklearn": "1.6.1",
+  "sha256": {
+    "protocol.json": "ff7833f963865ef88d2e663c44e32cb7dd153669c59b7e14591afa133d93f764",
+    "replay.py": "6b08151f889b5d6096357ab5df601c8d5f5c4b64892a49eaa3d5f89734305b43",
+    "scale_probe.py": "3ce21fe679300a3eca27cf9f7a9e495d1af201466e10ee4007ce204f265b187e",
+    "indices": "785c048e19312c6d7f6254468d04b2a8f3cbde6d5c769498731cd03c7bf1824c",
+    "inner_tensors": "acce6bf6b40f436b79f030e693e7ed91881678e891e95f5fcca50a168c561925"
+  },
+  "split_seed": 411,
+  "train": 1005,
+  "compare": 252,
+  "runs": [
+    {
+      "seed": 17,
+      "factor": 56.985252380371094,
+      "correct": {
+        "labels": 244,
+        "trained_high": 229,
+        "trained_low": 245,
+        "random_low": 245,
+        "random_high": 228
+      },
+      "gradient_norms": {
+        "trained_high": {
+          "labels": 0.29828622937202454,
+          "hidden": 1.7344223260879517,
+          "ratio": 5.814624194148664
+        },
+        "trained_low": {
+          "labels": 0.29828622937202454,
+          "hidden": 0.1406051367521286,
+          "ratio": 0.4713765601856362
+        },
+        "random_low": {
+          "labels": 0.29828622937202454,
+          "hidden": 0.14112034440040588,
+          "ratio": 0.47310378590893537
+        },
+        "random_high": {
+          "labels": 0.29828622937202454,
+          "hidden": 1.9594316482543945,
+          "ratio": 6.5689644888386
+        }
+      },
+      "target_rms": {
+        "trained_high": 4.567351341247559,
+        "trained_low": 0.08014970272779465,
+        "random_low": 0.08014971017837524,
+        "random_high": 4.567351818084717
+      }
+    },
+    {
+      "seed": 29,
+      "factor": 35.83078384399414,
+      "correct": {
+        "labels": 246,
+        "trained_high": 208,
+        "trained_low": 245,
+        "random_low": 245,
+        "random_high": 205
+      },
+      "gradient_norms": {
+        "trained_high": {
+          "labels": 0.24063125252723694,
+          "hidden": 1.4025846719741821,
+          "ratio": 5.828771854210517
+        },
+        "trained_low": {
+          "labels": 0.24063125252723694,
+          "hidden": 0.21872331202030182,
+          "ratio": 0.9089563792032568
+        },
+        "random_low": {
+          "labels": 0.24063125252723694,
+          "hidden": 0.22018806636333466,
+          "ratio": 0.9150435118082247
+        },
+        "random_high": {
+          "labels": 0.24063125252723694,
+          "hidden": 2.0090649127960205,
+          "ratio": 8.349143727989428
+        }
+      },
+      "target_rms": {
+        "trained_high": 4.6493988037109375,
+        "trained_low": 0.12975990772247314,
+        "random_low": 0.12975989282131195,
+        "random_high": 4.6493988037109375
+      }
+    },
+    {
+      "seed": 43,
+      "factor": 37.44197082519531,
+      "correct": {
+        "labels": 244,
+        "trained_high": 227,
+        "trained_low": 243,
+        "random_low": 243,
+        "random_high": 205
+      },
+      "gradient_norms": {
+        "trained_high": {
+          "labels": 0.21967099606990814,
+          "hidden": 1.2602413892745972,
+          "ratio": 5.736949400791799
+        },
+        "trained_low": {
+          "labels": 0.21967099606990814,
+          "hidden": 0.0937429741024971,
+          "ratio": 0.4267426095371476
+        },
+        "random_low": {
+          "labels": 0.21967099606990814,
+          "hidden": 0.07581474632024765,
+          "ratio": 0.3451286135932135
+        },
+        "random_high": {
+          "labels": 0.21967099606990814,
+          "hidden": 2.069882392883301,
+          "ratio": 9.422647640859156
+        }
+      },
+      "target_rms": {
+        "trained_high": 5.169058322906494,
+        "trained_low": 0.13805519044399261,
+        "random_low": 0.13805519044399261,
+        "random_high": 5.169058799743652
+      }
+    },
+    {
+      "seed": 59,
+      "factor": 49.17708206176758,
+      "correct": {
+        "labels": 243,
+        "trained_high": 230,
+        "trained_low": 242,
+        "random_low": 243,
+        "random_high": 227
+      },
+      "gradient_norms": {
+        "trained_high": {
+          "labels": 0.3278779089450836,
+          "hidden": 1.4376399517059326,
+          "ratio": 4.38468073781306
+        },
+        "trained_low": {
+          "labels": 0.3278779089450836,
+          "hidden": 0.10712074488401413,
+          "ratio": 0.3267092474411133
+        },
+        "random_low": {
+          "labels": 0.3278779089450836,
+          "hidden": 0.10676123946905136,
+          "ratio": 0.32561278621223866
+        },
+        "random_high": {
+          "labels": 0.3278779089450836,
+          "hidden": 1.1110001802444458,
+          "ratio": 3.3884569528303525
+        }
+      },
+      "target_rms": {
+        "trained_high": 4.675649642944336,
+        "trained_low": 0.09507782012224197,
+        "random_low": 0.09507782012224197,
+        "random_high": 4.675650119781494
+      }
+    },
+    {
+      "seed": 71,
+      "factor": 40.21113967895508,
+      "correct": {
+        "labels": 243,
+        "trained_high": 217,
+        "trained_low": 244,
+        "random_low": 242,
+        "random_high": 186
+      },
+      "gradient_norms": {
+        "trained_high": {
+          "labels": 0.20100003480911255,
+          "hidden": 1.815097689628601,
+          "ratio": 9.03033520045098
+        },
+        "trained_low": {
+          "labels": 0.20100003480911255,
+          "hidden": 0.2067706286907196,
+          "ratio": 1.0287094173246654
+        },
+        "random_low": {
+          "labels": 0.20100003480911255,
+          "hidden": 0.22745102643966675,
+          "ratio": 1.1315969504964236
+        },
+        "random_high": {
+          "labels": 0.20100003480911255,
+          "hidden": 2.8539059162139893,
+          "ratio": 14.198534437689583
+        }
+      },
+      "target_rms": {
+        "trained_high": 5.000419616699219,
+        "trained_low": 0.12435407936573029,
+        "random_low": 0.12435408681631088,
+        "random_high": 5.0004191398620605
+      }
+    }
+  ],
+  "mean_pct": {
+    "labels": 96.82539682539682,
+    "trained_high": 88.17460317460318,
+    "trained_low": 96.74603174603175,
+    "random_low": 96.66666666666667,
+    "random_high": 83.41269841269842
+  }
+}

@@ -2,11 +2,11 @@
 
 Chapter ID: `human-ai-communication-persuasion-and-epistemic-security`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/human-ai-communication-persuasion-and-epistemic-security.qmd) · [Check the review](../../evidence_quality/claim_reviews/human-ai-communication-persuasion-and-epistemic-security.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -44,9 +44,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `human-ai-communication-persuasion-and-epistemic-security.failure_mode.013` | `failure_mode` | `causal` | `semantically_reviewed` | For Human-AI Communication, Persuasion, and Epistemic Security, a material failure mode is: retraction evasion |
 | `human-ai-communication-persuasion-and-epistemic-security.formal.human-ai-communication-persuasion-and-epistemic-security-admission-boundary` | `formal_target` | `formal` | `semantically_reviewed` | A six-stage finite review preserves accumulated claim-provenance, audience-autonomy, delivery-envelope, correction-observation, and non-authority obligations; a complete authored dossier reaches only a Project Theseus benign communication study, while 42 admission-axis mutations block readiness and receive exact repair or refusal dispositions. Expiry, audience overrun, and repetition overrun remain rejecting under adverse monotone changes. Personalization typed over only the allowed audience projection is invariant to denied attributes. Factuality, consent, persuasion score, and disclosure cannot recover the full bounded influence state, and provenance cannot recover recipient comprehension. No theorem establishes truth, comprehension, autonomy, persuasion efficacy, manipulation detection, correction efficacy, benefit, harm, delivery authority, support, transfer, or external effect. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

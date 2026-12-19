@@ -32,6 +32,19 @@ main.content p { margin-bottom: 1.05rem; }
 main.content blockquote { border-left: 3px solid #b06b2b; color: #404a51; }
 main.content table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
 
+/* Let the table scroll before a heading is squeezed to one letter per line. */
+main.content table :is(th, td) { min-width: 11ch; }
+main.content table:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* The collapsed sidebar and search controls require scripts. */
+html:not([data-asi-reader-ready]) #quarto-header { display: none; }
+main.content :is(a, summary, button, table, [tabindex]) { scroll-margin-top: 6rem; }
+.asi-reader-skip:focus { max-width: calc(100% - 2rem); }
+:is(#quarto-header, #quarto-sidebar, main.content, .page-navigation) :is(a, summary, button, input, [tabindex]):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
 .asi-reader-skip {
   position: absolute;
   left: -10000px;
@@ -42,7 +55,7 @@ main.content table { display: block; width: 100%; max-width: 100%; overflow-x: a
   position: fixed;
   left: 1rem;
   top: 1rem;
-  z-index: 1000;
+  z-index: 1100;
   padding: 0.6rem 0.85rem;
   background: #ffffff;
   color: #162b33;
@@ -114,6 +127,7 @@ main.content .anchorjs-link { position: absolute; left: auto !important; right: 
   border: 1px solid #b8c4c9;
   border-radius: 6px;
 }
+html:not([data-asi-reader-ready]) .asi-reader-diagram { display: none; }
 .asi-reader-diagram:focus-visible { outline: 3px solid #245f73; outline-offset: 3px; }
 .asi-reader-diagram .cell-output-display { overflow: visible; }
 .asi-reader-diagram svg { width: var(--asi-diagram-width, 40rem); max-width: none !important; height: auto; }

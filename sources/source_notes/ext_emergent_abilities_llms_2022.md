@@ -50,3 +50,11 @@ unpredictability theorem.
 - Which continuous measurements best expose precursor competence?
 - How much apparent emergence survives denser scale sweeps?
 - Can mechanistic changes predict capability transitions prospectively?
+
+## Edition checked on December 12, 2026
+
+The reading uses [arXiv v2, Appendix A.1](https://arxiv.org/pdf/2206.07682v2#page=19).
+The forum address remains in the catalog. It required browser verification
+during this review, so the two files have not been compared.
+Count this entry and [its companion](ext_emergent_abilities_2022.md) as one work.
+The efficiency and learning chapters use it for different decisions.

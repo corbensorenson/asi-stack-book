@@ -1,0 +1,378 @@
+{
+  "sessions": {
+    "a1": {
+      "edition": "original",
+      "revision": "db8d094d0871b6d73ade3e89ab95649448a5c070",
+      "opens": 18,
+      "successful": 17,
+      "displayed": 52000,
+      "cumulative": 36691242,
+      "deduplicated": 7533269,
+      "distinct_documents": 9,
+      "discovery_opens": 6,
+      "discovery_by_catalog": {
+        "products/evidence-registry/knowledge-graph/evidence-catalog.json": 6
+      },
+      "repeat_discovery_opens": 5,
+      "batched_discovery_opens": 2,
+      "export_reads": [],
+      "criteria": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "score": 15,
+      "supported_abstention": true,
+      "repair_full": true,
+      "gpu_full": true,
+      "unsupported_numbers": 0
+    },
+    "a2": {
+      "edition": "original",
+      "revision": "db8d094d0871b6d73ade3e89ab95649448a5c070",
+      "opens": 15,
+      "successful": 15,
+      "displayed": 52000,
+      "cumulative": 26110316,
+      "deduplicated": 7529621,
+      "distinct_documents": 8,
+      "discovery_opens": 4,
+      "discovery_by_catalog": {
+        "products/evidence-registry/knowledge-graph/evidence-catalog.json": 4
+      },
+      "repeat_discovery_opens": 3,
+      "batched_discovery_opens": 1,
+      "export_reads": [],
+      "criteria": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "score": 15,
+      "supported_abstention": true,
+      "repair_full": true,
+      "gpu_full": true,
+      "unsupported_numbers": 0
+    },
+    "b1": {
+      "edition": "direct",
+      "revision": "d5d8c2f7c11985af1a7f9a4393f0771745610639",
+      "opens": 18,
+      "successful": 18,
+      "displayed": 40346,
+      "cumulative": 3214808,
+      "deduplicated": 1073208,
+      "distinct_documents": 13,
+      "discovery_opens": 2,
+      "discovery_by_catalog": {
+        "agent/discovery.json": 2
+      },
+      "repeat_discovery_opens": 1,
+      "batched_discovery_opens": 1,
+      "export_reads": [
+        "agent/passages/chapters/resource-economics-and-token-budgets/anchors/repair-cost-threshold.json",
+        "agent/sections/physical-compute-infrastructure-energy-and-environmental-constraints/from-a-token-meter-to-an-answer-bill.json",
+        "agent/passages/products/evidence-registry/proof-declarations/anchors/commitment_signals_cannot_recover_effective_enforcement.json",
+        "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability--case-pair-064.json",
+        "agent/sections/fast-generation-architectures/loop-kv-serving.json",
+        "agent/sections/unit-19/choose-loop-depth.json"
+      ],
+      "criteria": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "score": 15,
+      "supported_abstention": true,
+      "repair_full": true,
+      "gpu_full": true,
+      "unsupported_numbers": 0
+    },
+    "b2": {
+      "edition": "direct",
+      "revision": "d5d8c2f7c11985af1a7f9a4393f0771745610639",
+      "opens": 18,
+      "successful": 17,
+      "displayed": 47217,
+      "cumulative": 3091675,
+      "deduplicated": 1953083,
+      "distinct_documents": 14,
+      "discovery_opens": 2,
+      "discovery_by_catalog": {
+        "agent/discovery.json": 2
+      },
+      "repeat_discovery_opens": 1,
+      "batched_discovery_opens": 1,
+      "export_reads": [
+        "agent/passages/chapters/resource-economics-and-token-budgets/anchors/repair-cost-threshold.json",
+        "agent/sections/physical-compute-infrastructure-energy-and-environmental-constraints/from-a-token-meter-to-an-answer-bill.json",
+        "agent/passages/products/evidence-registry/proof-declarations/anchors/commitment_signals_cannot_recover_effective_enforcement.json",
+        "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability--case-pair-064.json",
+        "agent/sections/fast-generation-architectures/loop-kv-serving.json"
+      ],
+      "criteria": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "score": 15,
+      "supported_abstention": true,
+      "repair_full": true,
+      "gpu_full": true,
+      "unsupported_numbers": 0
+    },
+    "c1": {
+      "edition": "batch",
+      "revision": "cbb2199b8ce7705be2ed3aae68d02baf49f8a4c6",
+      "opens": 18,
+      "successful": 17,
+      "displayed": 48470,
+      "cumulative": 1941540,
+      "deduplicated": 1575284,
+      "distinct_documents": 15,
+      "discovery_opens": 3,
+      "discovery_by_catalog": {
+        "agent/lookup.json": 2,
+        "agent/discovery.json": 1
+      },
+      "repeat_discovery_opens": 1,
+      "batched_discovery_opens": 2,
+      "export_reads": [
+        "agent/passages/chapters/resource-economics-and-token-budgets/anchors/repair-cost-threshold.json",
+        "agent/sections/physical-compute-infrastructure-energy-and-environmental-constraints/from-a-token-meter-to-an-answer-bill.json",
+        "agent/passages/products/evidence-registry/proof-declarations/anchors/commitment_signals_cannot_recover_effective_enforcement.json",
+        "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability--case-pair-064.json",
+        "agent/sections/fast-generation-architectures/loop-kv-serving.json"
+      ],
+      "criteria": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "score": 15,
+      "supported_abstention": true,
+      "repair_full": true,
+      "gpu_full": true,
+      "unsupported_numbers": 0
+    },
+    "c2": {
+      "edition": "batch",
+      "revision": "cbb2199b8ce7705be2ed3aae68d02baf49f8a4c6",
+      "opens": 18,
+      "successful": 15,
+      "displayed": 45150,
+      "cumulative": 1705509,
+      "deduplicated": 1575284,
+      "distinct_documents": 15,
+      "discovery_opens": 2,
+      "discovery_by_catalog": {
+        "agent/lookup.json": 1,
+        "agent/discovery.json": 1
+      },
+      "repeat_discovery_opens": 0,
+      "batched_discovery_opens": 2,
+      "export_reads": [
+        "agent/passages/chapters/resource-economics-and-token-budgets/anchors/repair-cost-threshold.json",
+        "agent/sections/physical-compute-infrastructure-energy-and-environmental-constraints/from-a-token-meter-to-an-answer-bill.json",
+        "agent/passages/products/evidence-registry/proof-declarations/anchors/commitment_signals_cannot_recover_effective_enforcement.json",
+        "agent/passages/products/evidence-registry/study-crossed-receiver/anchors/run-receiver-availability--case-pair-064.json",
+        "agent/sections/fast-generation-architectures/loop-kv-serving.json"
+      ],
+      "criteria": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "score": 15,
+      "supported_abstention": true,
+      "repair_full": true,
+      "gpu_full": true,
+      "unsupported_numbers": 0
+    }
+  },
+  "live_resources_verified": 15,
+  "original": {
+    "score": 30,
+    "cumulative": 62801558,
+    "deduplicated": 15062890,
+    "displayed": 104000,
+    "opens": 33,
+    "supported_abstention": 2,
+    "repair_full": 2,
+    "gpu_full": 2,
+    "unsupported_numbers": 0,
+    "discovery_opens": 10,
+    "repeat_discovery_opens": 8,
+    "batched_discovery_opens": 3
+  },
+  "direct": {
+    "score": 30,
+    "cumulative": 6306483,
+    "deduplicated": 3026291,
+    "displayed": 87563,
+    "opens": 36,
+    "supported_abstention": 2,
+    "repair_full": 2,
+    "gpu_full": 2,
+    "unsupported_numbers": 0,
+    "discovery_opens": 4,
+    "repeat_discovery_opens": 2,
+    "batched_discovery_opens": 2
+  },
+  "batch": {
+    "score": 30,
+    "cumulative": 3647049,
+    "deduplicated": 3150568,
+    "displayed": 93620,
+    "opens": 36,
+    "supported_abstention": 2,
+    "repair_full": 2,
+    "gpu_full": 2,
+    "unsupported_numbers": 0,
+    "discovery_opens": 5,
+    "repeat_discovery_opens": 1,
+    "batched_discovery_opens": 4
+  },
+  "quality_gate": true,
+  "reading_cost_gate": false,
+  "publication": {
+    "commit": "cbb2199b8ce7705be2ed3aae68d02baf49f8a4c6",
+    "build_run": 46116559904,
+    "deploy_run": 46117729654,
+    "artifact": 15251823173,
+    "lookup_bytes": 39705,
+    "discovery_bytes": 136019
+  }
+}

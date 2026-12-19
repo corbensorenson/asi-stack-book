@@ -1,6 +1,7 @@
 # Maintained X Article Synopsis Contract
 
-Status: binding future-derivative contract; artifacts pending P9
+The local synopsis has a [maintained source and historical composer receipt](x_article_synopsis_completion.md).
+The platform draft needs a new review before publication.
 
 Owner: Corben Sorenson
 
@@ -15,7 +16,7 @@ independent manuscript or a marketing substitute for the book. It must help a
 reader understand the architecture, the strongest results, the strongest
 failures, what is formally versus empirically supported, and what remains open.
 
-## Canonical future artifacts
+## Canonical artifacts
 
 - Article source: `editions/x_article/asi_stack_synopsis.md`
 - Manifest and staleness record: `editions/x_article/manifest.json`
@@ -25,9 +26,8 @@ failures, what is formally versus empirically supported, and what remains open.
 - Publication or ready-not-published record:
   `release_records/<date>-x-article-synopsis-disposition.json`
 
-These paths are reserved now. Their absence means P9 is pending; this contract
-does not authorize placeholder content, invented results, image generation, or
-external publication before the evidence freeze.
+Read the July disposition against the source it identified. Later edits to
+the local text require a new comparison with the platform draft.
 
 ## Hard article gates
 
@@ -67,11 +67,17 @@ external publication before the evidence freeze.
 
 ## X compatibility gate
 
-The current official X help page documents Articles as a Premium-tier feature
-that supports links, images, media, headings, lists, formatting, header images,
-editing through unpublish/republish, and audience controls. It does not state a
-stable Article-body limit or a 5:2 pixel specification. Therefore execution
-must re-check the official help and then test the live X composer for:
+On December 13, 2026, [X's Articles guide](https://help.x.com/en/using-x/articles)
+listed several eligible subscription plans and organization accounts,
+described rich formatting and audience selection, and explained that
+editing a published Article takes it offline until republication. Treat the
+word budget and header dimensions above as project requirements.
+[The image description guide](https://help.x.com/en/using-x/write-image-descriptions)
+gives a general 1,000-character limit. Neither guide establishes that this
+account can enter and retrieve a description for an Article header.
+
+This was a documentation check only. At the next authorized platform
+review, check the guidance again and test the following in the composer.
 
 - account eligibility and selected audience;
 - full-body acceptance and rendered word/character behavior;

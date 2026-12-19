@@ -64,3 +64,7 @@ decision time.
   each deployment?
 - How should cross-jurisdictional and platform transformations preserve duties?
 - What evidence demonstrates user comprehension rather than label presence?
+
+## December 12, 2026 passage review
+
+The [Commission publication page](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems) identifies the guidance, timing and audience. The [Commission FAQ](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) distinguishes a machine-readable marking from perceptible disclosure in its discussion of deepfakes. Check the particular content category and exceptions before drawing legal conclusions. The chapter proposes a comprehension test. It reports no observed success rate.

@@ -13,42 +13,36 @@ import subprocess
 from typing import Any
 
 from build_canonical_public_status import ROOT, load_json
+from repository_custody import offline_git_environment, verify_revision
 
 
 POLICY = ROOT / "licensing" / "provenance_policy.json"
 OUTPUT = ROOT / "licensing" / "provenance_inventory.json"
 DECISION = ROOT / "governance" / "licensing_decision.json"
 RELEASE = "v2.3.0"
+RECORD = ROOT / "release_records/2026-07-13-v2.3.0-qcsa-e2766116.json"
 
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def release_commit() -> str:
+    record = load_json(RECORD)
+    expected = record["source_commit"]
+    if record["source_tag"] != RELEASE or not re.fullmatch("[0-9a-f]{40}", expected):
+        raise ValueError(f"invalid source identity for {RELEASE}")
+    return verify_revision(expected, tag=RELEASE, root=ROOT)
+
+
 def source_paths() -> list[str]:
-    tag = subprocess.run(
-        ["git", "rev-parse", "-q", "--verify", f"refs/tags/{RELEASE}^{{commit}}"],
-        cwd=ROOT,
-        capture_output=True,
-        check=False,
-    )
-    if tag.returncode == 0:
-        body = subprocess.check_output(
-            ["git", "ls-tree", "-r", "--name-only", "-z", RELEASE],
-            cwd=ROOT,
-        )
-        return sorted(item.decode("utf-8") for item in body.split(b"\0") if item)
+    # This is a released path inventory. Do not fall back to untracked files
+    # or resolve the tag a second time between inspection and enumeration.
     body = subprocess.check_output(
-        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
-        cwd=ROOT,
+        ["git", "ls-tree", "-r", "--name-only", "-z", release_commit()],
+        cwd=ROOT, timeout=30, env=offline_git_environment(),
     )
-    paths = {
-        item.decode("utf-8")
-        for item in body.split(b"\0")
-        if item and (ROOT / item.decode("utf-8")).exists()
-    }
-    paths.add(OUTPUT.relative_to(ROOT).as_posix())
-    return sorted(paths)
+    return sorted(item.decode("utf-8") for item in body.split(b"\0") if item)
 
 
 def compile_rules(policy: dict[str, Any]) -> list[tuple[dict[str, Any], re.Pattern[str]]]:

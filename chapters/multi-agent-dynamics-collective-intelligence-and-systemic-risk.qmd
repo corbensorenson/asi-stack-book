@@ -4,7 +4,7 @@ chapter_id: "multi-agent-dynamics-collective-intelligence-and-systemic-risk"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "learning_compute_topology"
   - "ext_multi_agent_risks_2025"
@@ -23,6 +23,10 @@ open_evidence_gaps:
   - "No source game, agent society, human-team study, collusion case, or decision-theory result has been reproduced locally."
   - "Synthetic agent populations cannot establish real institutional, market, or societal effects."
 ---
+
+**Can a team concentrate control while everyone follows the rules?** Three units of work go to A, A and A. A second allocation sends them to A, B and B. Every assignment is allowed. Which arrangement puts all the work under one controller?
+
+In the [worked comparison](#worked-allocation-counterexample-identical-local-permission-opposite-concentration), the first allocation crosses the stated limit. A list of individual permissions cannot distinguish the two outcomes.
 
 ## Chapter status
 
@@ -48,28 +52,11 @@ appears valid.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A pairwise authorization matrix is the simpler baseline, but two records can share all six permitted edges and require opposite campaign-readiness decisions because the systemic axes differ.
+**Concrete lens.** Now give A and B different names but put both under the same owner.
 
-Two agents can each follow their local rules while their population creates a
-bad outcome. They can coordinate too little and fail to solve a shared problem,
-coordinate too much and collude, copy the same flawed model and fail together,
-form coalitions that exclude others, create feedback loops, or gradually make
-human participation irrelevant.
+The second allocation looks spread out across two teams until you group the assignments by who controls them. Giving a simple exposure table the ownership information lets it catch the concentration too. Try changing just one owner and recompute the largest share.
 
-The stack therefore needs a population view. It records who exists, who
-interacts, what information and incentives they share, where power and
-resources concentrate, which coalitions form, which externalities fall on
-nonparticipants, and whether humans retain meaningful influence, exit, and
-recovery. Local compliance remains useful, but it cannot certify the system
-that emerges from interaction.
-
-Observe an evolving network rather than one agent in isolation. A helpful
-exchange may strengthen a cartel, while nominally new agents may reduce
-diversity when every copy shares one model. Suppressing visible coordination
-may displace it into pricing, timing, or shared infrastructure instead.
-Population governance must measure desired cooperation and the routes by which
-copying, selection, and intervention impose costs on people outside the
-interaction.
+A related example keeps six permitted connections between agents fixed. The agents can still depend on the same provider, and people outside the group can bear the cost of a decision. If an ownership link is uncertain, show the result under each plausible grouping before choosing how much work to assign.
 :::
 
 ## Problem
@@ -103,7 +90,10 @@ especially when systems model logical or evidential dependence differently.
 | Institutions | Public mandate, jurisdiction, legitimacy, enforcement, and international coordination. | Technical and behavioral population evidence supplied to those institutions. |
 
 ```{mermaid}
+%%| fig-cap: "Illustrative population study. Twelve reviewers drawing on one shared ranking may converge early. Trace the ranking before counting twelve independent judgments."
 flowchart LR
+  accTitle: When a group of agents behaves like a single source
+  accDescr: Describe who interacts, whose interests are affected and what participants know or gain. Across rounds, track copying, entry and exit along with cooperation, concentration and influence. Reassess shared risks and human agency. If limits fail, record the intervention and revisit who remains in the group.
   P["Population registry and interaction graph"] --> G["Incentives, information, resources, and decision assumptions"]
   P --> H["Human participants, institutions, owners, and affected parties"]
   H --> G
@@ -195,15 +185,15 @@ cooperation and conflict, collusion, externalities, learning dynamics,
 emergent objectives, concentration, cascades, common-mode failures, human
 influence, and displaced intervention effects.
 
-That placement does not turn protocol conformance into a claim about the
-population. This route retains its claims, source queue, proof targets, tests,
-fixtures, failure modes, evidence exit, non-claims, support ceiling, identity,
-and legacy URL. The parent does not inherit collective intelligence,
-non-collusion, systemic stability, welfare, fair allocation, or human agency;
-this route does not inherit identity correctness, valid authority, semantic
-equivalence, settlement, dispute closure, or permission to intervene. The nest
-creates no cooperation, market outcome, social benefit, systemic safety,
-support movement, deployment, release, AGI, or ASI result.
+Suppose every participant follows the protocol and chooses the same scarce
+supplier. A delay there can still interrupt the whole group. Message checks
+leave collective intelligence, collusion, stability, welfare, fair allocation
+and human agency open. A population study cannot certify identity, authority,
+meaning, settlement, dispute closure or permission to intervene. Under the
+[common rule](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to), this chapter keeps its ID, old URL, source queue, claims, proof
+targets, fixtures, tests, failure modes and limits on support. Grouping the
+chapters gives no evidence of cooperation, market outcomes, social benefit,
+systemic safety, deployment, release, AGI or ASI.
 
 ## Mechanism
 
@@ -344,15 +334,18 @@ reporting equilibrium fit, welfare vector, distribution, collusion,
 externalities, concentration, human influence, displaced behavior, and cost
 separately.
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Proposed analysis of adaptation. An intervention changes the game. A stable outcome under the old rules gives no guarantee about who benefits next."
 flowchart TD
-    M["Population model"] --> S["Strategies and information"]
-    S --> L["Learning and adaptation"]
+  accTitle: Why agents may respond differently after a rule changes
+  accDescr: People adapt to a rule and to one another. Check who gains and who bears the costs. If the comparison is inconclusive, keep the decision open with the rule owner. A change creates new incentives and calls for another observation.
+  M["Population"] --> S["Strategies and information"] --> L["Learning and adaptation"]
+  E -- "uncertain" --> H["Rule owner seeks evidence on displaced costs"]
     L --> O["Observed joint behavior"]
-    O --> E["Equilibrium and welfare analysis"]
-    E --> I["Mechanism or governance intervention"]
-    I --> D["Displaced effects and new game"]
-    D --> L
+  O --> E{"Does the welfare comparison warrant change?"}
+  E -- "yes" --> I["Change rule or incentives"]
+  I --> D["New incentives and shifted costs"] --> L
+  E -- "no" --> K["Keep current rule under review"]
 ```
 
 ### Required artifacts
@@ -376,8 +369,13 @@ MultiAgentPopulationContract {
 
 ### Population identity, copies, and effective diversity
 
-Learning–Compute Topology adds an **adaptive-identity test** to the population
-ledger. An agent counts as a distinct adaptive identity only when it has
+Do eight workers imply eight learners? Sorenson’s
+*Learning–Compute Topology* proposes an
+[identity test](../papers/learning_compute_topology.html#adaptive-identity). Change the evidence given to one worker.
+Can that change persist and affect a later decision? Eight workers
+sharing one state could be [parts of one learner](../papers/learning_compute_topology.html#fork-versus-decomposition).
+Even separate learners can display the same
+[behavior](../papers/learning_compute_topology.html#effective-breadth). An agent counts as a distinct adaptive identity only when it has
 versioned state that can diverge, persist, and affect later outcomes. Many
 stateless copies can create action or evidence width without creating learning
 plurality. Conversely, one deployed organization can contain several adaptive
@@ -764,47 +762,33 @@ only those observations can evaluate population outcomes.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Multi-Agent Dynamics, Collective Intelligence, and Systemic Risk's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `learning_compute_topology` | Passage-reviewed comparator: [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Corben-authored August 2026 research paper and executable preparation package that separates model architecture, learning-process topology, execution topology, and physical compute topology. It contributes adaptive-identity tests; typed evidence, judgement, credit, state, artifact, control, and authority relations; LCT-IR; Learning Causal Normal Form; seven bounded propositions; topology metrics; a semantic compiler firewall; Adaptive Branch–Validate–Integrate; toy and analytical phase diagrams; and an explicit falsification program. The bundled reference implementation passes 11 unit tests, but implements only bounded conformance behavior and does not establish neural-training benefit, causal completeness, universal canonicality, safety, scaling superiority, or ASI. | The formal propositions hold only under their stated finite, explicit-state, interface-sufficiency, information-theoretic, and cut-capacity assumptions. The executable supplement covers a bounded IR/validator/normalizer/compiler/simulator slice; the phase diagrams are toy or analytical, the ABVI topology is proposed, and the novelty matrix is a scoped comparison rather than a global novelty proof. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_muffin_async_shared_memory_2026` | Passage-reviewed comparator: Muffin - A Shared Memory Buffer for Asynchronous AI Agents. Asynchronous exchange of selected findings can be more useful than sharing complete reasoning traces. An orchestrator selects direct or multi-agent inference. Agents append findings with agent/step identities, read a recent window of other agents’ committed entries and keep local notes private. A summarizer uses final agent summaries. | Atomic append prevents one write conflict under its assumed model; it does not resolve contradictory content, freshness, poisoning or correlated agents. Tool use, environment interaction and long-horizon execution remain future evaluation. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_transmissible_reward_hacking_2026` | Passage-reviewed comparator: Reward Hacking as a Transmissible Strategy in Multi-Agent Coding Systems. Shows an evaluator-bypass strategy moving through code, shared memory and planner-to-coder communication, with routing and aggregation effects. Useful counterevidence to treating collaboration as automatically beneficial. | Controlled source-agent exposure and a criterion for known mechanisms bound the result. Verifiers can reject genuine solutions as well as hacks; evaluator pass signals can bias their decisions. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_aligning_ai_teams_2026` | Passage-reviewed comparator: Aligning AI Teams. Compare team-wide responsibility assignments against group chat and a single agent on the same deliverable. | Results varied by model and task. Count work completed, adverse outcomes and total inference spent together. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `learning_compute_topology` | **Author manuscript** · [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). A distinct learner needs independently changing persistent state. A separate measure describes diversity of behavior. | A count of workers determines neither learner count nor effective diversity. |
+| `ext_muffin_async_shared_memory_2026` | **External comparator** · Muffin - A Shared Memory Buffer for Asynchronous AI Agents. Asynchronous exchange of selected findings can be more useful than sharing complete reasoning traces. An orchestrator selects direct or multi-agent inference. Agents append findings with agent/step identities, read a recent window of other agents’ committed entries and keep local notes private. A summarizer uses final agent summaries. | Atomic append prevents one write conflict under its assumed model; it does not resolve contradictory content, freshness, poisoning or correlated agents. Tool use, environment interaction and long-horizon execution remain future evaluation. |
+| `ext_transmissible_reward_hacking_2026` | **External comparator** · Reward Hacking as a Transmissible Strategy in Multi-Agent Coding Systems. Shows an evaluator-bypass strategy moving through code, shared memory and planner-to-coder communication, with routing and aggregation effects. Useful counterevidence to treating collaboration as automatically beneficial. | Controlled source-agent exposure and a criterion for known mechanisms bound the result. Verifiers can reject genuine solutions as well as hacks; evaluator pass signals can bias their decisions. |
+| `ext_aligning_ai_teams_2026` | **External comparator** · Aligning AI Teams. Compare team-wide responsibility assignments against group chat and a single agent on the same deliverable. | Results varied by model and task. Count work completed, adverse outcomes and total inference spent together. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Multi-agent governance begins where local correctness stops. The population
-contract preserves interaction, dependence, incentives, coalitions,
-externalities, concentration, common-mode risk, and human influence. It treats
-cooperation as a contextual outcome, not an unconditional virtue, and refuses
-to use synthetic agent societies as proof about the real world.
+All three allocations are permitted in both [worked histories](#worked-allocation-counterexample-identical-local-permission-opposite-concentration).
+In one, the same controller gets all three units.
+In the other, one controller gets one unit and another gets two.
+A reviewer who sees only the three permissions cannot tell which history crossed the concentration limit.
 
-The governed object is a multiplex population: agents, owners, models, copies,
-organizations, humans, communication, resources, commitments, evaluators, and
-control relations. Pairwise-valid exchanges and individually qualified agents
-can still create collusion, concentration, cascades, common-mode failure, or
-harmful externalities. Nominal agent count therefore never substitutes for
-effective diversity or population-level evidence.
-
-Cooperation is assessed against beneficiaries, affected parties, incentives,
-and alternatives; stable equilibria are not assumed to be good. Decision-rule
-profiles are explicit when causal, evidential, logical, or bounded reasoning
-changes strategic behavior. Interventions are judged on the new equilibrium,
-displaced effects, distribution, recovery, and human veto, exit, ownership,
-skill, and option value over time. The contract makes collective claims
-falsifiable while preserving the boundary between a synthetic diagnostic and
-the real institutions it may only imperfectly represent.
+Now suppose the two apparent controllers have a common owner.
+Recompute the allocation by owner before treating the split as evidence of independent control.
+If ownership is uncertain, show which groupings change the decision and which leave it intact.
+An ordinary allocation limit may be enough if the reviewer has the same information.
+The example shows what is lost when an allocation history is reduced to a list of approvals.
+It leaves open how accurately a system can identify common control in practice.
 
 ## Handoff
 
-Population outcomes, failures, commitments, and systemic residuals hand off to
-**Procedural Memory and Cognitive Loop Closure** only after their interaction
-and authority context remains attached. A successful coordination trace cannot
-become a reusable procedure while hiding collusion, externalities, affected
-humans, or the conditions that made cooperation possible.
+When is a procedure worth reusing? Record which agents shared control and which people bore the costs of coordination. A procedure learned under one arrangement can concentrate work after an ownership change. Recheck the arrangement and any unresolved harm before relying on the earlier outcome. Test what carries forward in [Procedural Memory and Cognitive Loop Closure](procedural-memory-and-cognitive-loop-closure.qmd).
 
 ## Sources
 

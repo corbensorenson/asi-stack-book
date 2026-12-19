@@ -10,8 +10,12 @@ import json
 from pathlib import Path
 import re
 import shutil
-import subprocess
 from zipfile import BadZipFile, ZipFile
+
+from admission_guard import canonical_access, ordinary
+from build_tested_site_bundle import install_directory_noreplace
+from projection_files import file_identity, replace_bytes
+from review_capture import archive_entries, capture, review_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,17 +37,12 @@ LIVE_ONLY_MARKERS = [
 PDF_SAMPLE_PAGES = [1, 2, 25, 300, 500]
 
 
-def run_command(command: list[str]) -> str:
-    result = subprocess.run(
-        command,
-        check=False,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    if result.returncode != 0:
-        fail(f"command failed ({result.returncode}): {' '.join(command)}\n{result.stdout[-2000:]}")
-    return result.stdout
+MAX_INPUT = 512 * 1024 * 1024
+MAX_REPORT = 4 * 1024 * 1024
+
+
+def run_command(command: list[str], *, work: Path | None = None) -> str:
+    return capture(ROOT, command, work=work, timeout=90 if work else 30).stdout
 
 
 def relative(path: Path) -> str:
@@ -147,7 +146,7 @@ def inspect_epub(root: Path) -> dict[str, object]:
     }
     try:
         with ZipFile(path) as archive:
-            names = archive.namelist()
+            names = archive_entries(archive)
             missing = sorted(required_entries.difference(names))
             if missing:
                 fail(f"EPUB missing required entries: {', '.join(missing)}")
@@ -215,7 +214,7 @@ def inspect_docx(root: Path) -> dict[str, object]:
     }
     try:
         with ZipFile(path) as archive:
-            names = archive.namelist()
+            names = archive_entries(archive)
             missing = sorted(required_entries.difference(names))
             if missing:
                 fail(f"DOCX missing required entries: {', '.join(missing)}")
@@ -297,20 +296,23 @@ def inspect_pdf(root: Path, sample_dir: Path) -> dict[str, object]:
     if missing_text:
         fail(f"PDF text extraction missing required marker(s): {', '.join(missing_text)}")
 
-    if sample_dir.exists():
-        for existing in sample_dir.glob("*.png"):
-            existing.unlink()
-    sample_dir.mkdir(parents=True, exist_ok=True)
+    sample_dir.mkdir(mode=0o700)
     sample_files: list[str] = []
     for page in PDF_SAMPLE_PAGES:
         if page > pages:
             continue
         prefix = sample_dir / f"page-{page}"
-        run_command(["pdftoppm", "-f", str(page), "-l", str(page), "-png", "-r", "120", str(path), str(prefix)])
+        run_command(["pdftoppm", "-f", str(page), "-l", str(page), "-png", "-r", "120", str(path), str(prefix)], work=sample_dir.parent)
         produced = sorted(sample_dir.glob(f"page-{page}-*.png"))
-        if not produced:
-            fail(f"pdftoppm did not produce a PNG for page {page}")
-        sample_files.extend(relative(item) for item in produced)
+        if (len(produced) != 1 or produced[0].is_symlink() or not produced[0].is_file()
+                or not 0 < produced[0].stat().st_size <= 16 * 1024 * 1024):
+            fail(f"expected one bounded PNG for page {page}")
+        with produced[0].open("rb") as stream:
+            if stream.read(8) != b"\x89PNG\r\n\x1a\n":
+                fail(f"invalid sample image for page {page}")
+        sample_files.append(relative(DEFAULT_PDF_SAMPLE_DIR / produced[0].name))
+    if len(list(sample_dir.iterdir())) != len(sample_files):
+        fail("unexpected files in sample staging area")
 
     return {
         "status": "passed",
@@ -329,11 +331,11 @@ def inspect_pdf(root: Path, sample_dir: Path) -> dict[str, object]:
     }
 
 
-def inspect(root: Path) -> dict[str, object]:
+def inspect(root: Path, samples: Path) -> dict[str, object]:
     html = inspect_html(root)
     epub = inspect_epub(root)
     docx = inspect_docx(root)
-    pdf = inspect_pdf(root, DEFAULT_PDF_SAMPLE_DIR)
+    pdf = inspect_pdf(root, samples)
     return {
         "schema_version": "0.1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -361,6 +363,103 @@ def inspect(root: Path) -> dict[str, object]:
     }
 
 
+def inputs(root: Path) -> dict:
+    ordinary(root)
+    files = [root / kind / "_reader_site" / f"The-ASI-Stack.{kind}" for kind in ("epub", "docx", "pdf")]
+    for path in (root / "html").rglob("*"):
+        if path.is_symlink():
+            raise ValueError(f"linked HTML input: {path}")
+        if path.suffix == ".html":
+            files.append(path)
+    for path in files:
+        ordinary(path)
+    if len(files) > 1024 or sum(p.stat().st_size for p in files) > MAX_INPUT:
+        raise ValueError("Reader inspection inputs exceed budget")
+    return {path: file_identity(path, MAX_INPUT) for path in files}
+
+
+def sample_set(directory: Path) -> dict:
+    ordinary(directory)
+    if not directory.is_dir():
+        raise ValueError(f"expected a sample directory: {directory}")
+    return {p.name: file_identity(p, 16 * 1024 * 1024) for p in directory.iterdir()}
+
+
+def install_samples(samples: Path, report: dict, output: Path, prior, verify) -> bool:
+    """Only introduce missing samples. An earlier review is never cleared."""
+    current = DEFAULT_PDF_SAMPLE_DIR
+    ordinary(current)
+    staged = sample_set(samples)
+    if not staged or len(staged) > len(PDF_SAMPLE_PAGES):
+        raise ValueError("missing or unexpected Reader samples")
+    existing = sample_set(current) if current.exists() else None
+    if existing is not None and {p: info[-1] for p, info in existing.items()} != {
+            p: info[-1] for p, info in staged.items()}:
+        raise ValueError(f"preserve and inspect the different samples at {current}")
+    expected = existing if existing is not None else staged
+    data = (json.dumps(report, indent=2) + "\n").encode()
+    if len(data) > MAX_REPORT:
+        raise ValueError("oversized inspection report")
+
+    def unchanged():
+        verify()
+        if file_identity(output, MAX_REPORT) != prior:
+            raise ValueError("inspection destination changed")
+
+    unchanged()
+    if prior is not None:
+        previous = json.loads(output.read_bytes())
+        if (not isinstance(previous, dict) or previous.get("source_mode") != report["source_mode"]
+                or previous.get("artifact_root") != report["artifact_root"]
+                or previous.get("schema_version") != report["schema_version"] or not previous.get("formats")):
+            raise ValueError("unrecognized previous Reader report")
+        if dict(previous, generated_at_utc=report["generated_at_utc"]) == report and existing is not None:
+            return False
+
+    def check_stage(temp):
+        unchanged()
+        if temp.read_bytes() != data or sample_set(current) != expected:
+            raise ValueError("inspection changed during installation")
+
+    current.parent.mkdir(parents=True, exist_ok=True)
+    if existing is None:
+        install_directory_noreplace(samples, current)
+    try:
+        replace_bytes(output, data, check_stage=check_stage)
+    except BaseException:
+        # A signal can arrive just after the final rename. Never remove
+        # samples referenced by a completed report or changed by another user.
+        if (existing is None and file_identity(output, MAX_REPORT) == prior
+                and sample_set(current) == staged):
+            install_directory_noreplace(current, samples)
+        raise
+    return True
+
+
+def inspect_artifacts(root: Path, output: Path | None):
+    with review_workspace(ROOT) as work:
+        samples = work / "samples"
+        before = inputs(root)
+        if output is not None:
+            if (output in before or output.is_relative_to(DEFAULT_PDF_SAMPLE_DIR) or output.is_relative_to(work)
+                    or ".." in output.parts or ".git" in output.parts):
+                raise ValueError("report must be separate from inputs and samples")
+            prior = file_identity(output, MAX_REPORT)
+        report = inspect(root, samples)
+
+        def verify():
+            if before != inputs(root):
+                raise ValueError("Reader artifacts changed during inspection")
+
+        with canonical_access(ROOT, write=output is not None):
+            if output is None:
+                verify()
+            else:
+                changed = install_samples(samples, report, output, prior, verify)
+                print(f"Inspection report {'updated' if changed else 'unchanged'}: {output}")
+        return report
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifact-root", default=str(DEFAULT_ARTIFACT_ROOT), help="curated reader format_artifacts directory")
@@ -371,17 +470,11 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    root = Path(args.artifact_root)
     try:
-        report = inspect(root)
-    except AssertionError as exc:
+        output = None if args.check else Path(args.output).absolute()
+        report = inspect_artifacts(Path(args.artifact_root).absolute(), output)
+    except (AssertionError, OSError, ValueError, RuntimeError) as exc:
         raise SystemExit(f"Curated reader artifact inspection failed: {exc}") from exc
-
-    if not args.check:
-        output = Path(args.output)
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        print(f"Curated reader artifact inspection report wrote: {output}")
     print(
         "Curated reader artifact inspection passed: "
         f"{report['formats']['html']['html_files']} HTML files, "

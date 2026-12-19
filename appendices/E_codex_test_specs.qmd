@@ -4,6 +4,20 @@ This appendix is generated from chapter-level `codex_tests` in `book_structure.j
 
 No result is recorded here unless a test has actually been implemented and run.
 
+### Reading a test entry {#reading-a-test-entry}
+
+A planned test can have working parts. For example, a fixture charges
+a retry to a ledger. The allocation test asks which other request
+waited longer. The first check leaves the second question open.
+
+This table lists the tests registered for each chapter. A chapter may
+also show individual predicates, fixture checks or partial trials.
+To compare two entries, match the input, decision and observed outcome.
+Do not count rows as independent demonstrations. For a new result,
+retain the command, inputs, environment, workload, baseline, failures
+and outcome. Update the chapter record and regenerate this appendix.
+A passing component check supports only the behavior it exercised.
+
 | Chapter ID | Chapter | Test spec | Implementation status | Result status |
 |---|---|---|---|---|
 | `asi-is-a-stack-not-a-model` | ASI Is a Stack, Not a Model | Derived control-lease admission guard | implemented | passed |
@@ -262,7 +276,7 @@ No result is recorded here unless a test has actually been implemented and run.
 | `verification-bandwidth-and-context-adequacy` | Verification Bandwidth and Context Adequacy | Verification adequacy route proof | implemented | passes via Lean build; finite verification-adequacy route coverage only |
 | `verification-bandwidth-and-context-adequacy` | Verification Bandwidth and Context Adequacy | Verification bandwidth contradiction probe | implemented | passes via deterministic synthetic contradiction and adequacy fixture at experiments/verification_bandwidth/results/2026-07-02-local.json: two valid synthetic adequacy traces and seven expected-invalid controls; no model-verification-bandwidth, contradiction-rate-performance, distractor-resistance, adequacy-classifier, deployed-claim-ledger, escalation-service, support-state-promotion, or evidence-transition claim |
 | `verification-bandwidth-and-context-adequacy` | Verification Bandwidth and Context Adequacy | Verification bandwidth capacity model | implemented | passes via deterministic synthetic record-level capacity model at experiments/verification_bandwidth_capacity/results/2026-07-03-local.json: three valid capacity traces, five expected-invalid controls, a 12-unit all-pairwise obligation model with 66 obligations, 18 checked obligations, and 48 residual obligations, plus a named-decomposition trace; no model-verification-bandwidth law, contradiction-rate-performance, adequacy-classifier, deployed-long-context-failure, support-state-promotion, or evidence-transition claim |
-| `verification-bandwidth-and-context-adequacy` | Verification Bandwidth and Context Adequacy | Reachable verification-plan and evidence-gate refinement | implemented | passes via `python3 scripts/validate_verification_bandwidth_refinement.py`: 3/5 admission, 2/7 contradiction, 3/5 capacity, 12 routes, 5 stages, and 31/31 rejected mutations; support effect none |
+| `verification-bandwidth-and-context-adequacy` | Verification Bandwidth and Context Adequacy | Reachable verification-plan and evidence-gate refinement | implemented | passes via `python3 scripts/validate_verification_bandwidth_refinement.py`: 3/5 admission, 2/7 contradiction, 3/5 capacity, 12 routes, 5 stages, 35 Lean theorems, 4 lifecycle events and 87/87 rejected mutations (31 route, 56 lifecycle). Support effect none. |
 | `claim-ledgers-and-belief-revision` | Claim Ledgers and Belief Revision | Claim extraction test | planned | not run |
 | `claim-ledgers-and-belief-revision` | Claim Ledgers and Belief Revision | Contradiction detection test | implemented | passing via synthetic claim ledger revision harness; no open-domain contradiction detection claim |
 | `claim-ledgers-and-belief-revision` | Claim Ledgers and Belief Revision | Belief revision test | implemented | passing via synthetic claim ledger revision harness; no deployed belief engine claim |

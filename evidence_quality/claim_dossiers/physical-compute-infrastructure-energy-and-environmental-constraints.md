@@ -2,11 +2,11 @@
 
 Chapter ID: `physical-compute-infrastructure-energy-and-environmental-constraints`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/physical-compute-infrastructure-energy-and-environmental-constraints.qmd) · [Check the review](../../evidence_quality/claim_reviews/physical-compute-infrastructure-energy-and-environmental-constraints.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -45,9 +45,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `physical-compute-infrastructure-energy-and-environmental-constraints.failure_mode.014` | `failure_mode` | `causal` | `semantically_reviewed` | For Physical Compute Infrastructure, Energy, and Environmental Constraints, a material failure mode is: retirement without data destruction |
 | `physical-compute-infrastructure-energy-and-environmental-constraints.formal.physical-compute-infrastructure-energy-and-environmental-constraints-admission-boundary` | `formal_target` | `formal` | `semantically_reviewed` | A reachable six-transition physical-infrastructure review admits only dossiers that bind workload, site, interval, hardware, topology, workload version, and meter version; separate requested, nameplate, available, delivered, and useful compute; account capacity, energy, cooling, water, materials, community, uncertainty, resilience, retirement, rebound, and residual ownership; and reject broad availability, sustainability, resilience, community-acceptability, support, and release claims. All 44 admission-axis mutations reject with exact repairs. Finite workload demand and attributed energy compose; demand growth, capacity loss, expiry, and hidden backup energy remain rejecting; five scope changes invalidate receipts; two signal collisions prove that energy headlines cannot recover useful delivery and unit efficiency cannot recover total impact; and missing physical capacity rejects the Resource Economics budget gate. No theorem establishes delivered performance, sustainability, resilience, community acceptance, deployment, support, or transfer. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

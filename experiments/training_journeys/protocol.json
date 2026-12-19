@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "date_local": "2026-12-18",
+  "scope": "Authored small CPU demonstration. No campaign material, general reasoning inference or model selection.",
+  "question": "Can better pair preference and stronger formatting be distinguished from better destination prediction on unseen combinations?",
+  "data": "Original exhaustive seven-stop journeys. Start 0 through 6. Three moves each from east, stay, west. For the lexicographic product in that order, with zero-based index i, start i modulo seven goes to test, the next start to validation, the other five to training. Split triples with their start before making variants. Stop arithmetic wraps modulo seven.",
+  "vocabulary": "Fixed whitespace tokens. One token per stop number and one per ticket form @0 through @6. Separate route, ask and detour tags. No external corpus or pretrained weights.",
+  "primary": "Top-1 exact @destination in response to ask, over full vocabulary, on all 27 test journeys per seed. Record paired differences after every stage. No checkpoint selection.",
+  "secondary": "Ticket format, correct destination ignoring format, retention of raw route destination, detour exact accuracy, raw route next-token nats over all nonpadding targets, validation accuracy, test predictions and sampled reward. One attempt. Tie goes to first vocabulary entry.",
+  "controls": "Training-only most common destination, most common conditional on start, exact arithmetic, untouched stage parents, full versus low-rank update from same pretraining weights, preference versus continued imitation, new-only versus replay on an equal row budget. No equivalence claimed for FLOPs.",
+  "architecture": "Fixed five-token causal context, 16-dimensional embeddings, flatten, 64 tanh units and full-vocabulary output. Predict each route token after the route tag. No look-ahead. Pad on the left.",
+  "seeds": [13, 37, 73],
+  "cpu_threads": 1,
+  "batch": 45,
+  "learning_rate": 0.003,
+  "optimizer": "Fresh AdamW each branch. Default betas, zero decay, no clipping. Uniform training indices with replacement and deterministic per-stage streams shared within each matched contrast.",
+  "steps": {"pretrain": 180, "sft": 100, "adapter": 100, "preference": 50, "imitation": 50, "rl": 60, "new_only": 60, "replay": 60},
+  "objectives": {
+    "pretrain": "Causal cross-entropy on six targets per route including end of sequence.",
+    "sft": "One response token per prompt. All weights trainable. The adapter comparison trains only a rank-four additive output projection initialized with zero effect.",
+    "preference": "DPO from SFT, frozen SFT reference, beta 0.5. Correct tagged answer preferred over the next tagged stop modulo seven. Imitation control uses the same prompts and correct labels.",
+    "rl": "REINFORCE from preference weights, one full-vocabulary sample per prompt. Reward one only for exact tagged destination. Leave-one-out batch mean baseline detached. No extra KL penalty.",
+    "new_only": "From RL, fit detour prompts, which reverse east and west.",
+    "replay": "Same parent and total rows. Replace every third detour row with the matching regular ask training prompt."
+  },
+  "reporting": "Show all seeds and stages, every fixed endpoint and losses at first, midpoint and last update. Count sampled examples and targets, trainable parameters, per-stage elapsed time and serialized weight bytes. Report host high water and wall time separately. Report variable time and memory outside deterministic comparison. These are paired runs on one task, not independent populations.",
+  "stopping": "Fixed budgets. Stop on nonfinite values, overlap, invalid masks, reference drift or broken parent identity. Preserve failures. Changes after first measurement require a dated revision and retain original results. No performance threshold."
+}

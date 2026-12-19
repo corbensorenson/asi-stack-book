@@ -59,3 +59,7 @@ neither a task-success proof nor a guarantee of safe generalization.
 
 - What bounded public-safe workload could test reward-hack detection and
   independent review without training a deceptive model?
+
+## December 12, 2026 passage review
+
+Read [v1, Figure 1](https://arxiv.org/pdf/2511.18397v1#page=2) with the comparison run and the [limitations](https://arxiv.org/pdf/2511.18397v1#page=6) that [continue on the next page](https://arxiv.org/pdf/2511.18397v1#page=7). Record which extra information was supplied, what changed on each evaluation and what was never observed outside the study. The six measures need not represent six independent replications.

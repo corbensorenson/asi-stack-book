@@ -1,8 +1,8 @@
 {
   "schema_version": "asi_stack.evidence_quality_vector_registry.v0",
   "policy_ref": "evidence_quality/vector_policy.json",
-  "snapshot_date": "2026-07-13",
-  "scope": "All active chapter-core claims; vectors expose quality dimensions without changing the authoritative support summary.",
+  "snapshot_date": "2026-07-24",
+  "scope": "All active chapter theses. The snapshot date identifies the standing disposition set. No evidence review date is inferred.",
   "summary": {
     "vector_count": 89,
     "dimension_count": 8,
@@ -18,7 +18,7 @@
         "not_demonstrated_for_claim": 53
       },
       "recency": {
-        "repository_snapshot_current": 89
+        "unknown": 89
       },
       "coverage": {
         "claim_scope_unmeasured": 89
@@ -75,15 +75,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/asi-is-a-stack-not-a-model.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -192,15 +192,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/the-efficient-asi-hypothesis.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -311,15 +311,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/system-boundaries-and-authority.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -436,15 +436,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/failure-modes-of-ungoverned-intelligence.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -553,15 +553,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/dangerous-capability-domains-and-misuse-uplift.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -670,15 +670,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/military-ai-autonomous-weapons-and-strategic-stability.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -788,15 +788,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/evidence-states-and-claim-discipline.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -909,15 +909,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/scalable-oversight-and-adversarial-ai-control.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -1026,15 +1026,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/human-intent-as-a-formal-input.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -1143,15 +1143,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/human-factors-and-meaningful-control-in-oversight.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -1260,15 +1260,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/human-ai-communication-persuasion-and-epistemic-security.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -1377,15 +1377,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/constitutional-alignment-substrate.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -1494,15 +1494,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/inner-alignment-mesa-optimization-and-learned-objective-integrity.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -1612,15 +1612,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/moral-uncertainty-and-value-conflict.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -1733,15 +1733,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/governed-objective-formation-value-learning-and-goal-integrity.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -1850,15 +1850,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/institutions-international-coordination-and-public-legitimacy.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -1967,15 +1967,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/societal-resilience-and-misuse-defense.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -2084,15 +2084,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/stable-capability-fields.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -2207,8 +2207,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/capability-replacement-and-rollback.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -2216,7 +2216,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -2350,8 +2350,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/security-kernel-and-digital-scifs.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -2359,7 +2359,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -2481,15 +2481,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/adversarial-machine-learning-and-model-attack-surface.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -2598,15 +2598,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/privacy-data-rights-and-information-flow-governance.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -2715,15 +2715,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/confidential-and-verifiable-ai-computation.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -2832,15 +2832,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -2949,15 +2949,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/open-weight-release-and-post-release-control.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -3066,15 +3066,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/ai-supply-chain-integrity-and-lifecycle-provenance.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -3187,8 +3187,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/recursive-self-improvement-boundaries.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -3196,7 +3196,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -3322,8 +3322,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/open-ended-improvement-engines.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -3331,7 +3331,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -3453,15 +3453,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/autonomous-replication-proliferation-and-containment.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -3575,8 +3575,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/intent-to-execution-contracts.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -3584,7 +3584,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -3710,15 +3710,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/perception-sensor-fusion-and-observation-trust.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -3830,15 +3830,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/planning-as-a-control-layer.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -3959,15 +3959,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/governed-world-models-and-reality-grounding.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -4076,15 +4076,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/reflexive-model-world-systems.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -4204,8 +4204,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/cognitive-compilation-and-semantic-ir.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -4213,7 +4213,7 @@
             "claim_decisions/qcsa_reference_evaluation_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -4363,15 +4363,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/cognitive-method-transfer-and-qualification.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -4488,8 +4488,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/virtual-context-abi.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -4497,7 +4497,7 @@
             "claim_decisions/qcsa_reference_evaluation_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -4635,15 +4635,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/durable-semantic-memory-and-knowledge-lattices.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -4752,15 +4752,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/context-transactions-snapshots-mounts-and-taint.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -4874,8 +4874,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/verification-bandwidth-and-context-adequacy.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -4883,7 +4883,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -5016,8 +5016,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/claim-ledgers-and-belief-revision.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -5025,7 +5025,7 @@
             "claim_decisions/qcsa_reference_evaluation_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -5159,15 +5159,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/spinoza-verification-and-proof-carrying-claims.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -5277,15 +5277,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/labor-os-and-typed-jobs.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -5398,15 +5398,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/ai-work-surfaces-agent-harnesses-and-organizational-absorption.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -5515,15 +5515,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/human-ai-organizations-delegation-and-accountability.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -5632,15 +5632,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -5749,15 +5749,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/ai-deployment-transition-distribution-and-human-agency.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -5880,8 +5880,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/artifact-graphs-audit-logs-and-replay.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -5889,7 +5889,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -6068,8 +6068,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/runtime-adapters-tool-permissions-and-human-approval.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -6078,7 +6078,7 @@
             "claim_decisions/qcsa_reference_evaluation_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -6249,15 +6249,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/embodied-agency-real-time-control-and-physical-safety.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -6373,8 +6373,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/inter-stack-protocols-identity-and-economic-exchange.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -6382,7 +6382,7 @@
             "claim_decisions/qcsa_reference_evaluation_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -6516,15 +6516,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/multi-agent-dynamics-collective-intelligence-and-systemic-risk.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -6634,15 +6634,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -6767,8 +6767,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/routing-heads-and-specialist-cores.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -6777,7 +6777,7 @@
             "claim_decisions/qcsa_reference_evaluation_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -6929,15 +6929,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -7050,15 +7050,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/relational-dimension-compilation-and-polyadic-cognition.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -7167,15 +7167,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -7284,15 +7284,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/learning-compute-topology-and-adaptive-process-architecture.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -7401,15 +7401,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/learning-theory-generalization-and-scaling-science.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -7526,8 +7526,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/readiness-gates-residual-escrow-and-quarantine.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -7535,7 +7535,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -7674,15 +7674,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/personal-compute-hives-and-federated-edge-intelligence.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -7810,8 +7810,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/compact-generative-systems-and-residual-honesty.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -7819,7 +7819,7 @@
             "claim_decisions/qcsa_reference_evaluation_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -7986,15 +7986,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/fast-generation-architectures.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -8111,8 +8111,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/governed-deliberation-and-test-time-scaling.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -8120,7 +8120,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -8244,15 +8244,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/rankfold-neuralfold-and-artifact-compression.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -8390,8 +8390,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/resource-economics-and-token-budgets.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -8399,7 +8399,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -8589,15 +8589,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/physical-compute-infrastructure-energy-and-environmental-constraints.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -8706,15 +8706,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/mathematical-and-search-substrates.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -8833,15 +8833,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/circle-calculus-and-proof-carrying-ai-contracts.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -8994,15 +8994,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/coil-attention-cyclic-memory-and-recurrence-contracts.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -9129,15 +9129,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/coilra-multicoil-rope-and-cyclic-mixers.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -9254,15 +9254,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/executable-specifications-and-lean-proof-envelope.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -9373,15 +9373,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -9498,15 +9498,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/white-box-evidence-interpretability-and-activation-governance.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -9615,15 +9615,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/capability-thresholds-and-deployment-commitments.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -9732,15 +9732,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/adversarial-evaluation-sandbagging-and-training-time-deception.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -9849,15 +9849,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/safety-cases-and-structured-assurance.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -9966,15 +9966,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/content-authenticity-watermarking-and-synthetic-media-integrity.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -10083,15 +10083,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/governed-operations-incident-command-and-graceful-degradation.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -10200,15 +10200,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/adjudicated-persistence-and-the-adaptive-commit-boundary.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -10321,8 +10321,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/policy-optimization-and-learning-from-feedback.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -10330,7 +10330,7 @@
             "claim_decisions/post_v2_1_empirical_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -10466,8 +10466,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/data-engines-continual-learning-and-unlearning.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -10476,7 +10476,7 @@
             "claim_decisions/qcsa_reference_evaluation_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -10635,15 +10635,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/scientific-discovery-and-experimental-governance.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -10752,15 +10752,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/artifact-steward-agents-and-living-project-governance.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -10880,8 +10880,8 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/integrated-reference-architecture.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
@@ -10889,7 +10889,7 @@
             "claim_decisions/qcsa_reference_evaluation_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -11047,15 +11047,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/project-theseus-as-report-first-implementation-reference.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -11196,15 +11196,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/prototype-roadmap.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -11314,15 +11314,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/living-book-methodology.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {
@@ -11435,15 +11435,15 @@
           ]
         },
         "recency": {
-          "state": "repository_snapshot_current",
-          "rationale": "The vector and active disposition were regenerated for the 2026-07-13 repository snapshot.",
+          "state": "unknown",
+          "rationale": "The standing decision identifies this claim. Its date does not date the evidence.",
           "evidence_refs": [
             "chapters/open-research-agenda-and-bibliography-plan.qmd",
             "appendices/C_claim_evidence_matrix.qmd",
             "claim_decisions/v1_x_core_claim_dispositions.json"
           ],
           "residuals": [
-            "Repository freshness does not establish empirical recency or protect against future drift."
+            "Identify the evidence, scope and versions used for this decision. Check them again when a dependency changes."
           ]
         },
         "coverage": {

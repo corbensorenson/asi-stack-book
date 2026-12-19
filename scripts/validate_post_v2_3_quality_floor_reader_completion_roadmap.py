@@ -10,7 +10,7 @@ import re
 import statistics
 from pathlib import Path
 
-from build_canonical_public_status import ROOT, load_json, validate_against_schema
+from build_canonical_public_status import ROOT, current_claim_errors, load_json, validate_against_schema
 from validate_chapter_source_hygiene import hygiene_errors
 
 
@@ -390,28 +390,19 @@ def semantic_errors(data: dict) -> list[str]:
         if roadmap.count(f"`{name}`") < 1:
             errors.append(f"roadmap does not identify target chapter: {name}")
 
-    current_claim_ratio = f"{live_argument_count}/{live_chapter_count} chapter-core claims at `argument`"
-    readme_requirements = [
-        ACTIVE_CURRENT_ROADMAP_PATH,
-        ACTIVE_CURRENT_STATUS_PATH,
-        "v2.3.0",
-        f"All {live_chapter_count} live chapter-core claims remain at `argument`",
-    ]
-    normalized_readme = " ".join(data["readme"].split())
-    for phrase in readme_requirements:
-        if phrase not in data["readme"] and phrase not in normalized_readme:
-            errors.append(f"README.md missing active roadmap truth: {phrase}")
-    surface_requirements = {
-        "index.qmd": (data["index"], current_claim_ratio),
-        "docs/publication_readiness.md": (
-            data["publication"],
-            f"All {live_chapter_count} live chapter-core claims remain at `argument`",
-        ),
-        "docs/public_status_contract.md": (data["public_contract"], current_claim_ratio),
+    surfaces = {
+        "README.md": data["readme"],
+        "index.qmd": data["index"],
+        "docs/publication_readiness.md": data["publication"],
+        "docs/public_status_contract.md": data["public_contract"],
     }
-    for name, (text, live_claim_phrase) in surface_requirements.items():
+    for name, text in surfaces.items():
+        errors.extend(current_claim_errors(name, text, live_chapter_count, live_argument_count))
         normalized = " ".join(text.split())
-        for phrase in [NEXT_SUCCESSOR_ROADMAP_PATH, NEXT_SUCCESSOR_STATUS_PATH, ACTIVE_CURRENT_ROADMAP_PATH, ACTIVE_CURRENT_STATUS_PATH, "v2.3.0", live_claim_phrase]:
+        requirements = [ACTIVE_CURRENT_ROADMAP_PATH, ACTIVE_CURRENT_STATUS_PATH, "v2.3.0"]
+        if name != "README.md":
+            requirements.extend([NEXT_SUCCESSOR_ROADMAP_PATH, NEXT_SUCCESSOR_STATUS_PATH])
+        for phrase in requirements:
             if phrase not in text and phrase not in normalized:
                 errors.append(f"{name} missing active roadmap truth: {phrase}")
     for phrase in [ROADMAP_PATH, "Successor activated: 2026-07-13"]:

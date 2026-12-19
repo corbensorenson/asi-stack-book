@@ -13,12 +13,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import stat
 import uuid
 
 from admission_guard import ACTIVE, canonical_access, ensure_ready, ordinary
-from build_tested_site_bundle import exchange_directories, sync_directory, sync_stage
+from build_tested_site_bundle import exchange_directories, install_directory_noreplace, sync_directory, sync_stage
+from book_rehearsal import budget
 from projection_files import ProjectionFiles
 import prepare_chapter_admission as domain
 
@@ -155,12 +155,12 @@ def install_candidate(root: Path, stage: Path, receipt: dict, *, lease: int) -> 
     if not rows or rows[-1]["path"] != "book_structure.json":
         raise ValueError("admission must commit the intended manifest insertion last")
     needed = sum((row["before"] or {}).get("bytes", 0) + 2 * row["after"]["bytes"] for row in rows)
-    if shutil.disk_usage(root).free < needed + 128 * 1024 * 1024:
-        raise ValueError("insufficient space for durable admission payload and prior custody")
+    budget(stage, incoming=needed)
     transaction.mkdir(mode=0o700)
     token = uuid.uuid4().hex
     journal_path = transaction / "journal.json"
     journal = {"schema_version": VERSION, "transaction_id": token, "state": "preparing",
+               "new_file_install": "rename_noreplace",
                "stage": stage.relative_to(root).as_posix(), "rows": rows, "directories": {},
                "source_git": receipt["source_git"], "support_state_effect": "none", "release_effect": "none"}
     save(journal_path, journal)
@@ -226,9 +226,9 @@ def install_candidate(root: Path, stage: Path, receipt: dict, *, lease: int) -> 
             if physical(slot) != row["incoming"]:
                 raise ValueError("prepared exchange object changed")
             if row["before"] is None:
-                # Atomic no-replace installation. The owned slot retains the
-                # object identity; source/workspace files are never hard-linked.
-                os.link(slot, root / name, follow_symlinks=False)
+                # The independent after/ copy retains the validated bytes.
+                # Editing a staged file must never change the admitted chapter.
+                install_directory_noreplace(slot, root / name)
             else:
                 exchange_directories(slot, root / name)
             if (physical(root / name) != row["incoming"] or
@@ -300,6 +300,15 @@ def rollback(root: Path) -> dict:
         receipt = control(stage / "admission.json")
         if receipt.get("schema_version") != domain.STAGE_VERSION or receipt.get("support_state_effect") != "none":
             raise ValueError("candidate receipt custody changed before recovery")
+        method = journal.get("new_file_install", "link")
+        if method not in ("link", "rename_noreplace"):
+            raise ValueError("unknown admission installation method")
+        changes = {name: desired for name, desired in receipt["patch_files"].items()
+                   if receipt["source_files"].get(name) != desired}
+        if ([row["path"] for row in rows] != sorted(changes, key=lambda name: (name == "book_structure.json", name))
+                or any(content(row["before"]) != receipt["source_files"].get(row["path"])
+                       or content(row["incoming"]) != changes[row["path"]] for row in rows)):
+            raise ValueError("admission journal differs from the inspected patch")
         states = {}
         # Preflight every target before restoring any target. A later edit to an
         # installed file is never silently removed, even if another row is safe.
@@ -309,7 +318,8 @@ def rollback(root: Path) -> dict:
             target = physical(root / name)
             slot = physical(stage / "transaction/exchange" / name)
             if row["before"] is None:
-                if slot != row["incoming"] or target is not None and target != row["incoming"]:
+                expected_slot = None if target is not None and method == "rename_noreplace" else row["incoming"]
+                if slot != expected_slot or target is not None and target != row["incoming"]:
                     raise ValueError(f"new canonical target or retained object changed: {name}")
                 states[name] = target is not None
             elif same_object(target, row["before"]) and slot == row["incoming"]:
@@ -326,7 +336,15 @@ def rollback(root: Path) -> dict:
                 raise ValueError("canonical target changed after recovery preflight")
             slot = stage / "transaction/exchange" / name
             if row["before"] is None:
-                (root / name).unlink()
+                if method == "rename_noreplace":
+                    install_directory_noreplace(root / name, slot)
+                    if physical(slot) != row["incoming"]:
+                        raise ValueError("new canonical target changed during recovery, preserved in stage")
+                else:
+                    # Older journals kept a second link in the exchange slot.
+                    if physical(slot) != row["incoming"]:
+                        raise ValueError("retained link changed after recovery preflight")
+                    (root / name).unlink()
             else:
                 if not same_object(physical(slot), row["before"]):
                     raise ValueError("retained prior object changed after recovery preflight")

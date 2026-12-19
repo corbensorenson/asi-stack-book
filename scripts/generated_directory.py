@@ -9,13 +9,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
-import tempfile
+import sys
 from typing import Callable
 
+from build_tested_site_bundle import payload_size, stage_directory
 from build_tested_site_bundle import bundle_lock, exchange_directories, install_directory_noreplace, file_rows, sync_directory, sync_stage, tree_sha256
 from projection_files import ProjectionFiles
 
@@ -128,19 +128,21 @@ def install(output: Path, *, family: str, payload: dict[str, bytes], inputs: dic
                     or [row for row in before if row["path"] != RECEIPT] != desired["files"]):
                 raise ValueError("generated directory changed during no-op installation")
             return desired
-        container = Path(tempfile.mkdtemp(prefix=f".{lock_root.name}-{family}-stage-", dir=lock_root.parent))
-        stage = container / "payload"
-        stage.mkdir()
-        state = {"schema_version": "asi_stack.generated_directory_stage.v1", "state": "incomplete",
-                 "family": family, "destination": str(output),
-                 "prior_tree_sha256": tree_sha256(before) if before is not None else None,
-                 "expected_payload_tree_sha256": desired["payload_tree_sha256"]}
-        files = ProjectionFiles()
-        files.write(container / "staging.json", json.dumps(state, indent=2) + "\n")
-        sync_directory(container)
+        size = payload_size(desired["files"]) + len((json.dumps(desired, indent=2, ensure_ascii=False) + "\n").encode())
+        container = stage_directory(lock_root.parent, f".{lock_root.name}-{family}-stage-",
+                                    size, payload_size(before or []))
         attempted = installed = False
         durable = False
         try:
+            stage = container / "payload"
+            stage.mkdir()
+            state = {"schema_version": "asi_stack.generated_directory_stage.v1", "state": "incomplete",
+                     "family": family, "destination": str(output),
+                     "prior_tree_sha256": tree_sha256(before) if before is not None else None,
+                     "expected_payload_tree_sha256": desired["payload_tree_sha256"]}
+            files = ProjectionFiles()
+            files.write(container / "staging.json", json.dumps(state, indent=2) + "\n")
+            sync_directory(container)
             for name, data in sorted(payload.items()):
                 path = stage / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -161,6 +163,7 @@ def install(output: Path, *, family: str, payload: dict[str, bytes], inputs: dic
             state["state"] = "installation_attempted"
             files.write(container / "staging.json", json.dumps(state, indent=2) + "\n")
             sync_directory(container)
+            print(f"Installing verified stage at {output}", file=sys.stderr, flush=True)
             attempted = True
             if existed:
                 exchange_directories(stage, output)

@@ -7,11 +7,13 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+from lean_module_check import compile_receipt
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/VirtualContextRefinement.lean"
@@ -277,13 +279,7 @@ def build() -> tuple[dict[str, Any], list[str]]:
         issues.append("VirtualContextRefinement exact theorem surface drifted")
     if re.search(r"\b(sorry|admit|axiom)\b", lean_text):
         issues.append("VirtualContextRefinement contains an unproved declaration")
-    compiled = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/VirtualContextRefinement.lean"],
-        cwd=ROOT / "lean", text=True, capture_output=True,
-    )
-    if compiled.returncode:
-        issues.append("VirtualContextRefinement Lean compile failed: " +
-                      (compiled.stdout + compiled.stderr).strip())
+    compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix())
     base, miss = traces(); ok, _, _, final = run(base); miss_ok, _, _, miss_final = run(miss)
     if not ok or final["stage"] != "materialized" or not final["materialization_emitted"]: issues.append("reference materialization trace rejected")
     if not miss_ok or miss_final["stage"] != "typed_fault" or not miss_final["typed_fault_receipt"] or miss_final["materialization_emitted"]: issues.append("reference mandatory-miss trace rejected")
@@ -311,7 +307,7 @@ def build() -> tuple[dict[str, Any], list[str]]:
         if accepted: issues.append(mid + ": mutation accepted")
     prior = load(PRIOR); resolver_receipts = prior_receipts(prior, issues)
     fixture_paths = sorted(ADMISSION_FIXTURES.glob("*.json"))
-    admission = subprocess.run(["python3", str(ADMISSION_VALIDATOR)], cwd=ROOT, text=True, capture_output=True)
+    admission = replay_validator(ROOT, "python3 " + ADMISSION_VALIDATOR.relative_to(ROOT).as_posix(), timeout=135, record_rejection=True)
     if admission.returncode != 0: issues.append("context admission suite failed: " + admission.stdout + admission.stderr)
     valid_names = [path.name for path in fixture_paths if path.name.startswith("valid_")]
     invalid_names = [path.name for path in fixture_paths if path.name.startswith("invalid_")]
@@ -342,12 +338,10 @@ def build() -> tuple[dict[str, Any], list[str]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true"); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true", help="verify the frozen result in place"); args = parser.parse_args()
     result, issues = build()
     if issues: raise SystemExit("Virtual context refinement failed:\n - " + "\n - ".join(issues))
-    if args.write:
-        RESULT.parent.mkdir(parents=True, exist_ok=True); RESULT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    elif not RESULT.exists() or load(RESULT) != result: raise SystemExit("Virtual context refinement result stale; run --write")
+    if not RESULT.is_file() or load(RESULT) != result: raise SystemExit("Virtual context refinement result stale. Preserve the historical result")
     print(f"Virtual context refinement passed: {result['theorem_declaration_count']} exact Lean declarations, {result['resolver_valid_count']} valid/{result['resolver_invalid_count']} invalid resolver scenarios, {result['composition_split_count']} composition splits, 3/5 admission fixtures, {result['mutation_rejection_count']} mutations rejected, support and external-effect authority none.")
 
 

@@ -4,7 +4,7 @@ chapter_id: "open-research-agenda-and-bibliography-plan"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 semantically audited manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-14"
 primary_sources:
   - "verification_bandwidth"
   - "benchmaxxing"
@@ -44,6 +44,12 @@ open_evidence_gaps:
   - "No chapter-core support-state promotion, external-literature normalization result, direct citation check, benchmark reproduction, runtime artifact, model-quality result, broad Circle command coverage, current Theseus report verification, policy-engine result, or raw source publication is implied by this drafting pass; the separate Circle rope receipt slice remains bounded to its own evidence transition."
 ---
 
+Choose the study that could change what the maintainer does next.
+A replay can expose a faulty calculation. It cannot tell you whether
+two services that share a database will fail independently. For that
+question, follow both observations back to their sources and vary
+which source is available. [Compare the receiver paths](../products/evidence-registry/study-crossed-receiver.html#run-receiver-availability).
+
 ## Chapter status
 
 | Field | Value |
@@ -53,7 +59,7 @@ open_evidence_gaps:
 | Status | conceptual |
 | Manuscript maturity | v0.3 semantically audited manuscript |
 | Last updated | 2026-08-08 |
-| Primary source records | 31 assigned records with 29 exact mappings, including `relational_dimension_compiler` and its completed 2026-07-25 chapter-boundary adjudication |
+| Primary source records | The reading list includes `relational_dimension_compiler` and its completed 2026-07-25 chapter-boundary adjudication |
 | Claim label | Design rationale |
 | Evidence level | argument |
 | Source queue | primary: `verification_bandwidth`, `benchmaxxing`; supporting: `alignment_field`, `scf`, `planforge`, `vcm_public`, `spinoza`, `talos`, `rmi`, `cgs`, `genesiscode`, `simulation_scaling`, `field_of_god_ai_constitution`, `project_theseus_whitepaper`, `circle_calculus_core`, `circle_ai_contract_suite`, `theseus_circle_transfer`, `relational_dimension_compiler`; connector/recovery: `moecot`, `coilmoecot`, `road_to_agi`, `vcm_editable` |
@@ -71,19 +77,23 @@ The agenda is also admission control for future enthusiasm. A new paper, benchma
 ::: {.asi-human-only}
 ## Human Reading Path
 
-Start with a recommendation a comparison could change. The receiver study
-found extra closures when the ordinary status read was stale or unavailable
-and the added read was fresh. A conventional endpoint with the same access
-to current information might achieve the same result. If it does at lower
-cost, keep the single endpoint. If a separately operated read helps under a
-specific failure, state which dependency and failure justify the extra path.
+**Concrete lens.** A team is paying for two ways to check whether a
+request completed. The first read can be stale even when the second
+one returns a current answer.
 
-Check which uncertainty a follow-up resolves. An exact rerun checks whether
-the archived inputs and runner yield the recorded result. Separately authored
-tasks test dependence on the original workload. Separately operated status
-channels test whether a shared service failure defeats both observations.
-The [active research agenda](../products/evidence-registry/research-agenda.html)
-links each question to the comparison that could change the recommendation.
+The receiver study found extra closures when the ordinary read was
+stale or unavailable and the added read was fresh. Give a single
+ordinary endpoint the same current information. If it reaches the
+same decisions at lower cost, retire the extra path. If a separate
+operator can still recover an answer when the shared service fails,
+record the failure that made the second path worthwhile.
+
+Choose the next workload before looking at the new outcomes. Replaying
+the archive checks whether the inputs and runner reproduce the result.
+To find out how much the result depends on the original examples,
+ask someone else to design the tasks. To probe the shared failure,
+compare channels run by different operators when one source goes stale. Use the [active research agenda](../products/evidence-registry/research-agenda.html)
+to identify the decision each comparison could actually change.
 :::
 
 ## Problem
@@ -118,11 +128,11 @@ are recorded.
 
 [open-research-agenda-and-bibliography-plan.core, label: Design rationale, support: argument] Open Research Agenda and Bibliography Plan owns a research-program-, source-or-gap-, backlog-item-, access-, provenance-, public-safety-, chapter-boundary-, claim-, proof-or-experiment-, deduplication-, evidence-transition-, owner-, next-action-, closure-, consumer-, environment-, and time-specific **Research Backlog Admission and Closure Contract**. Every new paper, local project, missing artifact, conflicting result, proof idea, experiment, reproduction need, correction, or chapter proposal enters through exact intake, triage, assignment, preconditions, blockers, non-claims, and terminal closure before it changes prose or support. No title, citation, source count, inventory row, source note, queue, priority label, backlog size, fixture, theorem, validator, or completed reading task alone establishes citation accuracy, literature completeness, research quality, claim support, reproduction, transfer, AGI, ASI, or SOTA.
 
-The claim remains at `argument` support. The repository now has source inventory, source notes, chapter listings, exact core-claim source-note mappings, and passage-reviewed mapping refs for the assigned sources, but external literature normalization, direct citation checks, artifact reproduction, and new-paper triage rehearsals remain incomplete.
+The claim remains at `argument` support. Every assignment has a source note. The [chapter review](../appendices/A_source_matrix.qmd#coverage-open-research-agenda-and-bibliography-plan) distinguishes the papers linked to this claim from open assignments. Checking original citations, reconciling editions, reproducing artifacts and rehearsing intake remain unfinished.
 
 ### Claim-source mapping status
 
-Appendix C now records twenty-nine exact passage-reviewed mappings across thirty-one assigned sources for this claim. Seven mappings close prior prose-only gaps for GraphRAG, HippoRAG, MMLU, GPQA, LiveBench, Lean 4, and the MoE survey; the Relational Dimension Compiler mapping now records an admitted argument-level chapter and an unexecuted research program. The review turns the agenda into a context-loading map for future proof and experiment work; it does not turn chapter admission into completed evidence.
+The earlier review covered twenty-nine of thirty-one assignments. The compilation and world-model proposals now each have section references, bringing the total to thirty-one. Seven mappings close prior prose-only gaps for GraphRAG, HippoRAG, MMLU, GPQA, LiveBench, Lean 4, and the MoE survey; the Relational Dimension Compiler mapping now records an admitted argument-level chapter and an unexecuted research program. The review turns the agenda into a context-loading map for future proof and experiment work; it does not turn chapter admission into completed evidence.
 
 | Source group | Reviewed support | Boundary |
 |---|---|---|
@@ -153,42 +163,43 @@ submission-ready papers or evidence of novelty.
 
 ### Relational Dimension Compiler research program
 
-`relational_dimension_compiler` is passage-reviewed and mapped across its nine
-adjacent owner interfaces. It also clears the conceptual distinct-interface
-test for `relational-dimension-compilation-and-polyadic-cognition`
-chapter: dimensional typing, semantic/computational/storage arity, persistent
-role-sensitive relation objects, adaptive relational-order routing, relation
-qualification lifecycle, reversible semantic contraction, and RODIE form one
-coherent artifact and failure boundary not owned elsewhere.
+Can a model predict the right answer and explain it with the wrong relation?
+Train several runs with different seeds. Then change an irrelevant detail
+such as the display order of the records. Match the roles across runs before
+comparing explanations, so that renaming a node counts as agreement. If
+equally accurate runs disagree about who gave the key, [the explanation](../papers/relational_dimension_compiler.html#h8-topology-as-an-explanatory-object)
+needs independent evidence. [Withdraw that claim](../papers/relational_dimension_compiler.html#limitations-and-non-claims) while reporting
+the prediction scores.
 
-The 2026-07-25 full-coverage audit found that the former structural freeze was
-no longer active and that continued deferral contradicted the book's
-no-deferral policy. The chapter is now admitted after Replaceable Cognitive
-Substrates with a complete argument-level manuscript, manifest contract,
-mapped evidence sources, falsification program, and explicit non-claims. Admission
-changes ownership, not evidence: no RDC, RODIE corpus, natural-task advantage,
-independent evaluator, reproduction, or support promotion exists.
+The [chapter on relational compilation](relational-dimension-compilation-and-polyadic-cognition.qmd#worked-ternary-compilation-three-roles-one-qualified-candidate)
+and nine other chapters draw on the same manuscript, `relational_dimension_compiler`.
+Those ten uses give us one proposal. The finite proof that changing entity
+IDs preserves role IDs leaves a harder question open. Can we reconstruct
+the original events, conditions and branch after changing how we store them?
 
-The source packet creates five coordinated research lanes:
+1. Check the manuscript’s external references against the original papers.
+2. Specify the encoding and decoder. Prove reconstruction on a declared
+   class of finite records or publish two records that decode identically
+   despite requiring different answers.
+3. Record the request, typed axes, participants, operator choice and
+   conditions for reopening a summary. Test each by changing one field.
+4. Pilot RODIE with independent answer keys, strong simpler methods and all
+   proposals counted. Hold out roles, connection patterns, branches and
+   scales. Include total cost and failures.
+5. Test any surviving advantage on a natural workload and seek an independent
+   reproduction before broadening the claim.
 
-1. verify the paper's external bibliography source by source rather than
-   inheriting its citations through the Corben-authored paper;
-2. formalize finite typed role reification at the narrow ceiling of
-   representational reconstruction;
-3. specify relation request, packet, axis, incidence, order-decision, and
-   contraction-certificate records with adversarial mutations;
-4. build an anti-self-confirming RODIE pilot with strong lower-order rescues,
-   proposal denominators, held-out roles/topologies/branches/scales, and total
-   cost; and
-5. transfer any surviving mechanism to one natural workload and reproduce it
-   independently before broadening the claim.
-
-Existing chapters receive only the pieces they already own. The governed
-backlog and triage records preserve the prospective owner so these bounded
-integrations do not erase the paper's distinctive conjunction or create nine
-competing RDC chapters.
+The project has yet to demonstrate such an advantage or an independent reproduction. The pilot remains a proposal.
 
 ## Mechanism
+
+Which question deserves a broader answer? In
+[GraphRAG, Table 6](https://arxiv.org/pdf/2404.16130v2#page=26), the podcast comparison gives root
+summaries 71.92 points for comprehensiveness against vector search
+and 35.12 for directness against that same alternative. For a
+request to survey a debate, try breadth as the primary outcome.
+For a request to locate one date, try directness. Keep the other
+outcome visible and verify the facts in either case.
 
 ### Reference-use trace: four ways a source can enter without becoming evidence
 
@@ -209,6 +220,14 @@ paper revisions, independent replications, and corrections. Track how often
 each workflow maps evidence to the right claim and propagates a correction,
 plus the time to keep the records current. Two publications that reuse one
 result still share that result's evidentiary lineage.
+
+Consider the six drafts of Simulation Scaling in one manuscript.
+The [first draft’s third example](../papers/simulation_scaling.html#numerical-examples) asserts an exact equality. Its
+[limitations](../papers/simulation_scaling.html#discussion-and-limitations) describe a linear approximation. Tab 6, section 4.4 asks
+for an explicit reference implementation. Keep the earlier example
+available for correction and use the later procedure to design a test.
+Counting the drafts as independent evidence would multiply the same
+argument six times.
 
 The fixture validates decision shape only; it does not claim these hypothetical
 sources were read or that the four decisions are universally correct. A real
@@ -247,42 +266,64 @@ rate to masquerade as research quality.
 Any item can stop honestly at inaccessible, private, deferred, duplicate, rejected, failed, refuted, or retired. Keeping that state is more valuable than converting the item into a confident paragraph. New vocabulary normally updates an existing owner; only a genuinely distinct interface, invariant, artifact, authority, or failure boundary can justify a chapter proposal.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative literature triage. A relevant title can justify adding a reading task. It cannot settle which comparison the paper actually ran."
 flowchart LR
+  accTitle: Where a newly discovered paper belongs
+  accDescr: Record the source and access conditions. Without a reviewed passage the item stays with the reading queue. With a passage, find the relevant chapter or propose a new owner. A pending proposal can lead to a review task. Only an accepted assignment can support a claim mapping.
   A["New source or gap"] --> B["Inventory record"]
   B --> C["Access and storage policy"]
-  C --> D["Source note or backlog state"]
-  D --> E{"Existing boundary?"}
-  E -- "yes" --> F["Update chapter source queue"]
-  E -- "no" --> G["Propose precise chapter"]
-  E -- "defer" --> H["External literature queue"]
-  F --> I["Claim/evidence mapping"]
-  G --> I
-  H --> J["Backlog item with non-claims"]
-  I --> K["Proof/test/backlog item"]
-  J --> K
+  C --> D{"Relevant passage reviewed?"}
+  D -- "yes" --> E{"Existing chapter owns the question?"}
+  E -- "yes" --> F["Check passage against chapter claim"]
+  E -- "no" --> G{"New chapter proposal accepted?"}
+  D -- "no" --> H["External literature queue"]
+  F -- "within scope" --> I["Claim and evidence mapping"]; F -- "insufficient" --> J
+  G -- "yes" --> F
+  H --> J["Backlog with unresolved questions"]
+  I --> K["Plan proof or test"]
+  G -- "no or pending" --> J
 ```
 
 **What the research agenda route shows:** The research agenda routes new material through inventory, access policy, source-note or backlog state, chapter-boundary decisions, claim mapping, and proof/test backlog. A deferred source remains external literature or a backlog item with non-claims instead of becoming unsupported chapter evidence.
 
 A source backlog record tracks source id, access state, source storage policy, public-safety state, assigned chapters, chapter-decision refs, deduplication state, merge/split policy, source-note state, claim-mapping state, passage-review state, external-literature need, proof/test backlog, pre-drafting requirements, insertion decision, promotion blockers, and residuals.
 
-For large cross-layer papers, “read” is not a sufficient terminal state. The
-July 2026 mining audit adds a section-family coverage ledger: every substantive
-section must resolve to chapter prose, a source-note synthesis, an experiment or
-roadmap obligation, or an explicit non-goal/defer decision. Unmapped sections,
-unsupported evidence inheritance, and paper-shaped duplicate chapters block
-closure. `deterministic_capability_compilation` and `platonic_world_model` are
-the first real intakes held to that stronger standard.
+What did the reading change? The [July review](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/docs/july_2026_two_paper_mining_completeness_audit.md#platonic-world-model-coverage)
+traces sections of two author papers to chapters, notes, proposed
+experiments and explicit decisions to defer work. For example,
+Sorenson’s [benchmark proposal](../papers/platonic_world_model.html#benchmark-suites) suggests a test of changed
+definitions. His [warning about missing dependencies](../papers/platonic_world_model.html#dependency-incompleteness) gives a
+reason a test could miss an affected decision. Keep the question
+and the limitation together. Recording both leaves the test to be run.
 
 ## Interfaces
 
-The contract joins twelve interfaces: human research and closure authority; inventory, caches, notes, connectors, projects, permissions, and acquisition; separate Corben/local, external, and author-intent appendices; manifest, outline, chapters, queues, citations, bibliography, and changelog; claim reviews, Appendix C, transitions, contrary evidence, residuals, and non-claims; proof, Lean, schemas, tests, benchmarks, studies, and reproduction artifacts; artifact, supply-chain, data, security, rights, retention, deletion, and replay controls; roadmap, living-book, stewardship, work-contract, status, terminal, and successor continuity; internal and local project lineage; external challenge queues; release, citation, reader, archive, site, and correction surfaces; and researchers, readers, AI agents, reviewers, citers, implementers, evaluators, downstream repositories, institutions, and future editions.
+Imagine finding a paper in which a single ordinary read worked just as well as a second check. Did both readers have access to equally fresh information? If the paper leaves that out, give the next researcher a specific question to resolve. Follow it across twelve interfaces.
+
+1. **Who decides whether to reopen the question?** Name the human responsible for the research decision and its closure.
+2. **Can we read the paper?** Check inventory, permissions and acquisition through projects, connectors, caches and notes.
+3. **Whose account is this?** Keep Corben's local work, external sources and statements of author intent in their respective appendices.
+4. **Where would the answer matter?** Follow the manifest and outline to the chapter, reading queue, citation, bibliography and changelog.
+5. **What would change our claim?** Give the reviewer the contrary passage, the uncertainty and the limits of the proposed change to Appendix C.
+6. **What can we check independently?** Separate a Lean proof or schema check from a test, benchmark, study or reproduction with inspectable artifacts.
+7. **What can we keep or replay?** Check the artifact's dependencies, security, data rights, retention and deletion obligations.
+8. **Who picks it up next?** Carry the question from the living book's roadmap, work contract and status through the final decision to the next steward.
+9. **Have we counted this result before?** Trace internal and local projects back to the original observation.
+10. **Who disputes the interpretation?** Keep the external challenge in the queue until someone addresses it.
+11. **Which copies need a correction?** Check release citations, the Reader, archive and site.
+12. **Who might act on it?** Find affected readers, researchers, agents, reviewers, citers, implementers and evaluators, including institutions that reuse the work in repositories or later editions.
 
 Each join preserves its own identifier, authority, version, acknowledgement, error, and expiry rather than treating a nearby repository path as successful delivery. A consumer that cannot resolve or accept the record remains an open backlog edge with an owner and next action.
 
 ## Invariants
 
-The eighteen invariants require exact scope; no unread or inaccessible source support; authoritative or unknown metadata; distinct provenance classes; distinct lifecycle states; passage-bound material claims; existing or distinct owner assignments; lineage-preserving deduplication; accepted evidence transitions only; separate work lanes; public-safety and privacy; retained negative and rejected items; consumed closure artifacts and decisions; correction propagation; versioned citation state; joint usefulness, failure, burden, and cost; exact synthesis and transfer scope; and a strict boundary around what inventory, note, mapping, fixture, theorem, validator, citation, and backlog counts can prove.
+Use the eighteen invariants to decide how far the paper can take us.
+
+- **Can we cite it?** State the exact scope. Leave metadata unknown until an authoritative record settles it. Separate origins and lifecycle states, bind each material claim to its passage and version the citation. Unread or inaccessible work supplies no support.
+- **Can we count it?** Assign the question to an existing owner or justify a distinct one. Link duplicates to their common origin. Separate the work streams, protect privacy and public safety, retain negative and rejected items and require an accepted review for each change in evidence.
+- **Can we close it?** Check that the recipient used the artifact and recorded a decision. Propagate corrections, weigh usefulness against failures, burden and cost, and limit any synthesis or transfer to the cases examined. Counts of papers, notes, mappings, fixtures, theorems, checks, citations and closed tasks cannot establish an effect.
+
+For the ordinary read, a missing timestamp could leave the comparison unsettled even after someone verifies every citation. Record exactly which observation would resolve it, such as the age of the value available to each reader at the moment of the decision.
 
 An expired, corrected, retracted, superseded, or consumer-rejected item cannot remain silently active. Closure conserves unresolved obligations, affected consumers, and residual ownership, while later reopening preserves the original decision and lineage instead of rewriting research history.
 
@@ -294,7 +335,7 @@ The contract also fails when its own burden hides more useful research, when pri
 
 ## Minimum Viable Implementation
 
-The implemented minimum contains twenty-eight exact source mappings; a source inventory and source-note corpus split across Corben/local, external, and author-intent appendices; one research-backlog record schema and public-safe fixture; and one new-paper triage scenario covering update-existing, propose-new-owner, defer-unread-external, and reject-duplicate decisions. Source inventory, note, protocol, appendix, citation, and mapping validators enforce the bounded record surface.
+The original minimum included twenty-eight exact source mappings, a source inventory and source-note corpus split across Corben/local, external, and author-intent appendices; one research-backlog record schema and public-safe fixture; and one new-paper triage scenario covering update-existing, propose-new-owner, defer-unread-external, and reject-duplicate decisions. Source inventory, note, protocol, appendix, citation, and mapping validators enforce the bounded record surface.
 
 Two proof targets are implemented by two derived Lean counterexample declarations over hand-authored finite source-ingestion and chapter-assignment records. They reject a source-derived claim record with no ingested artifact and an accepted assignment to a nonexistent chapter. The direct projection restatements of those predicates were retired because they merely repeated their premises. The active backlog also retains citation normalization, artifact reproduction, proof and experiment work, GraphRAG/HippoRAG overlap, inaccessible sources, and rejected or blocked items.
 
@@ -302,11 +343,11 @@ No external-literature completeness, citation-accuracy study, natural intake cam
 
 ## Mature Research Target
 
-The mature argument-exit campaign must prospectively freeze a long-running natural research stream of new papers, local projects, inaccessible and private sources, conflicting findings, corrections and retractions, benchmark and proof artifacts, reproduction attempts, negative results, duplicate claims, and chapter proposals handled by multiple independent human and AI researchers. It must compare the contract with matched reference-manager, systematic-review, evidence-map, issue-tracker, wiki, ordinary bibliography, ad hoc agent-research, and strongest conventional research-program workflows under equal sources, access, tools, time, and review opportunity.
+Imagine a preprint and a journal article reporting the same study. The authors later correct the estimate in just one version. How many studies support the claim, and which estimate belongs in the chapter? A mature intake process would connect the correction to every affected claim. That is a research target. Freeze the intake rules and follow a long-running stream of real papers, local projects, inaccessible and private sources, conflicts, corrections, retractions, benchmark and proof artifacts, reproduction attempts, negative results, duplicate claims and chapter proposals. Multiple independent human and AI researchers should compare the contract with reference managers, systematic reviews, evidence maps, issue trackers, wikis, ordinary bibliographies, ad hoc agent research and the strongest conventional research workflow. Match sources, access, tools, time and review opportunity.
 
-The campaign must inject metadata errors, title-only sources, duplicate variants, hidden conflicts, private leakage pressure, stale citations, retractions, boundary ambiguity, chapter novelty pressure, failed reproduction, correction propagation, and backlog rot. It must jointly measure citation precision and recall, source coverage and calibration, decision and claim accuracy, duplicate detection, error and conflict discovery, time-to-usable-evidence, closure quality, false admission and deferral, correction latency, reproduction yield, chapter churn, reviewer burden, compute, storage, opportunity cost, residuals, and total cost. Causal ablations must identify useful and harmful fields or gates.
+Seed duplicate variants, metadata errors, title-only records, hidden conflicts, pressure to reveal private material, stale citations and retractions. Test ambiguous scope, incentives to add chapters, failed reproductions, incomplete corrections and aging backlogs. Measure citation precision and recall, coverage and calibration, decision and claim accuracy, duplicate detection, discovery of errors and conflicts, time to usable evidence, closure quality, false admissions and deferrals, correction latency, reproduction yield and chapter churn. Remove fields and gates separately. Include reviewer burden, compute, storage, opportunity cost and unresolved obligations when comparing total cost.
 
-Independent researchers, reviewers, repositories, institutions, disciplines, legal regimes, languages, and time periods must reproduce and transfer positive, negative, null, narrowed, blocked, and refuted results. Until then the contract remains a target architecture, not proof of literature completeness, citation accuracy, research quality, superior prioritization, claim truth, reproduction, transfer, or SOTA research management.
+Hand the disputed citation to researchers who did not curate it. Can they reconstruct the change and find every claim it affects? Independent reviewers should reproduce positive, negative, null, narrowed, blocked and refuted results and test transfer across repositories, institutions, disciplines, legal regimes, languages and time periods. A well-kept bibliography alone cannot establish complete coverage, citation accuracy, research quality, sound priorities or the truth of a claim. Reproduction, transfer and any advantage over existing research practice remain open.
 
 ## Codex test plan
 
@@ -353,48 +394,54 @@ Recovery boundaries:
 
 ### Manifest source assignment reconciliation
 
-These rows keep Open Research Agenda and Bibliography Plan's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `verification_bandwidth` | Passage-reviewed Corben architecture source: [Verification Bandwidth in Bounded Contexts](../papers/verification_bandwidth.html). Supports a research backlog for context adequacy, semantic-unit verification, contradiction-rate tests, summary-loss accounting, and the distinction between long context and verified reasoning. | The proposed tests, theorem sketches, contradiction-rate claims, and adequacy claims remain source-proposed until mechanized or empirically tested. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `benchmaxxing` | Passage-reviewed comparator: [Benchmaxxing: The Performance Ratchet](../papers/benchmaxxing.html). Supports bibliography and agenda tracking for benchmark lifecycles, wall diagnosis, anti-Goodhart safeguards, benchmark ledgers, mutation, holdouts, contamination audits, and source-reported benchmark claims. | Does not provide local benchmark results, benchmark-harness validation, mutation/holdout runs, contamination audits, or citation-normalized external literature by itself. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `alignment_field` | Passage-reviewed Corben architecture source: [Field of God / Alignment Field family](../papers/alignment_field.html). Supports tracking normative and metaphysical assumptions, rights, value-conflict boundaries, dignity, corrigibility, and needed external literature before public consciousness or moral-status claims. | Not empirical evidence for consciousness, alignment, moral status, rights preservation, dignity preservation, or value-conflict resolution. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `scf` | Passage-reviewed comparator: [Stable Capability Fields](../papers/scf.html). Supports research agenda items for stable capability identity, evaluator boundaries, qualification, route validation, lifecycle ordering, rollback, recovery, and authority non-escalation. | Does not prove SCF production safety, route/evaluator correctness, replacement safety, rollback success, recovery behavior, or authority-non-escalation runtime enforcement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `planforge` | Passage-reviewed comparator: [PlanForge](../papers/planforge.html). Supports future planning experiments around primitive schemas, dependency precedence, scheduler behavior, tier routing, fallback, replanning, and planner/executor boundaries. | No PlanForge implementation, scheduler run, route trace, planning benchmark, savings reproduction, learned decomposer, or execution handoff is validated here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `vcm_public` | Passage-reviewed comparator: [Virtual_Context_Memory_v1](../papers/vcm_public.html). Supports research agenda items for VCM packet schemas, source binding, adequacy/admission separation, certificates, taint, revocation, invalidation, and context-system conformance tests. | Does not establish broad model-facing VCM gains, retrieval-quality improvement, context-system superiority, certificate truthfulness, or neighbor-system superiority. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `spinoza` | Passage-reviewed comparator: [Proof of Belief / The Spinoza Architecture](../papers/spinoza.html). Supports backlog work for proof-carrying claims, belief revision records, contradiction detection, downgrade paths, protected axioms, and formalization-scope boundaries. | Does not solve natural-language formalization, verifier quality, theorem validity for arbitrary claims, proof-object adequacy, or whole-system epistemic correctness. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `talos` | Passage-reviewed comparator: [Talos Protocol](../papers/talos.html). Supports research agenda items for typed job lifecycles, control planes, evidence records, Digital SCIFs, audit logs, replay, approval gates, runtime adapters, and delivery evidence. | No Talos runtime, benchmark, security enforcement, approval-service behavior, replay behavior, or Digital SCIF containment claim is reproduced here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `rmi` | Passage-reviewed comparator: [Ratcheting Modular Intelligence](../papers/rmi.html). Supports backlog items for residual escrow, benchmark pressure, routed specialist attempts, arm/router lifecycle, regression preservation, quarantine, and modular improvement tests. | No RMI prototype, benchmark run, routed-specialist evaluation, router benchmark, regression-preservation result, or deployed modular-improvement loop has been independently verified here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `cgs` | Passage-reviewed comparator: [Compact Generative Systems](../papers/cgs.html). Supports compression and residual-honesty research items for compact seeds, rule systems, residual channels, verification contracts, governance interfaces, hidden complexity debt, and CGS metrics. | No local CGS benchmark, utility test, proof of compact adequacy, generator, implementation, interpretability result, or hidden-residual absence result has been run. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `genesiscode` | Passage-reviewed comparator: [GenesisCode](../papers/genesiscode.html). Supports agenda items for AI-assisted programming evidence boundaries: tiny kernels, semantic patches, provenance hashes, effect logs, capability policies, obligations, replay, and translation validation. | GenesisCode is not implemented, benchmarked, audited, replay-checked, security-audited, or mechanically verified in this repository. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `simulation_scaling` | Passage-reviewed comparator: [The Simulation Scaling Law: Resource Constraints on Scope, Clockspeed, and Effective Fidelity in Nested Physical Simulations](../papers/simulation_scaling.html). Supports research agenda items for simulation contracts, scope, clockspeed, fidelity, efficiency, physical capacity, bottlenecks, and resource-accounted synthetic evaluation. | No physical experiment, simulator result, simulation benchmark, feasibility calculator, resource-bound sanity check, approximation audit, or independent literature audit was run here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `moecot` | Passage-reviewed comparator: MoECOT-Agent Architecture Whitepaper. Supports agenda tracking for MoECOT runtime artifacts, readiness gates, ledgers, replay, benchmark artifacts, residuals, promotion blockers, and implementation-reference gaps. | Reviewed source note only because authenticated connector text is not published here; reported MoECOT runtime artifacts, benchmark artifacts, ledgers, readiness gates, replay, and promotion claims remain uninspected and unreproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `coilmoecot` | Passage-reviewed comparator: CoilMoECOT Whitepaper v2.0. Supports optional routed-substrate research agenda items for coil specialist lanes, readiness gates, benchmark baselines, residual handling, and cyclic/routed lane adoption. | Reviewed source note only because the local cache is an auth-gate placeholder; no CoilMoECOT route run, local benchmark, baseline comparison, readiness result, mutation/promotion result, or performance claim is validated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `road_to_agi` | Passage-reviewed comparator: Road To AGI. Supports agenda tracking for MoECOT remaining work, reported benchmark commands/results, readiness status, promotion blockers, and implementation sequencing. | Reviewed source note only because the local cache is an auth-gate placeholder; roadmap/status context only, and reported commands, benchmark results, readiness state, and implementation status were not reproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `vcm_editable` | Passage-reviewed comparator: Virtual_Context_Memory_v1.0_Editable. Supports bibliography triage for richer VCM terminology, planner-guided paging, evidence-carrying context, and external-literature candidates that need normalized metadata before citation. | Reviewed source note only because raw connector text is not published here; connector-readable variant only, and no VCM-Bench result, model-facing result, or citation-normalized third-party source is implied. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `field_of_god_ai_constitution` | Passage-reviewed comparator: Field of God AI Constitution. Supports agenda items for constitutional alignment clauses, tool-risk tiers, memory as power, least sufficient power, consent, audit, reversibility, red-team scenarios, and self-improvement freezes. | Constitutional specification only; no runtime policy engine, red-team suite, deployed governance behavior, Lean proof, system-prompt evaluation, or moral-correctness result has been run here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `project_theseus_whitepaper` | Passage-reviewed comparator: Project Theseus Whitepaper. Supports backlog tracking for public-safe Theseus reports, residual ledgers, benchmark ledgers, sparse teacher governance, trusted-node task allowlists, and report-first implementation artifacts. | Does not provide current Theseus report verification, command reruns, dashboard inspection, node state, model artifacts, reproduced benchmark results, or public-compute readiness evidence in this repo. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `circle_calculus_core` | Passage-reviewed comparator: Circle Calculus. Supports bibliography/proof-boundary agenda items for theorem ids, Lean proof status, theorem manifests, Python reference models, Rust utilities, Quarto proof surfaces, and finite cyclic contract receipts. | A separate external Circle rope receipt slice is recorded in docs/circle_external_receipt_slice.md, but no broad Circle theorem replay, sidecar regeneration, ASI Stack consumer gate, model-quality result, transfer result, or deployment result is implied. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `circle_ai_contract_suite` | Passage-reviewed comparator: Circle Calculus AI Contract Suite. Supports research agenda items for proof-carrying AI contract fields, receipt validation, theorem-linked recommendations, consumer gates, fingerprints, minimum evidence fields, and explicit non-claims. | No Circle contract pack, CLI command, Lean build, receipt replay, fingerprint check, downstream consumer, acceptance-policy check, or model-quality evidence was run here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `theseus_circle_transfer` | Passage-reviewed comparator: Theseus Circle Calculus Transfer Lane. Supports backlog and insertion rules for transfer-lane artifacts that separate structural smoke checks from quality, runtime, memory, transfer, and model-improvement claims. | No transfer consumer, structural smoke workload, proxy benchmark, private workload report, ordinary baseline, negative control, runtime measurement, memory measurement, transfer result, or model-improvement claim has been executed here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mmlu_2020` | Passage-reviewed comparator: Measuring Massive Multitask Language Understanding. Provides an external benchmark-queue comparator for broad multitask knowledge evaluation, subject coverage, aggregate reporting, and limits on general-capability interpretation. | No MMLU model, run, score, contamination audit, baseline, reproduction, claim transition, or bibliography closure is established here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_gpqa_2023` | Passage-reviewed comparator: GPQA: A Graduate-Level Google-Proof Q&A Benchmark. Provides an external benchmark-queue comparator for expert-level, contamination-resistant science questions, human/model baselines, and evaluator difficulty. | No GPQA questions, model, run, score, contamination check, expert review, reproduction, support transition, or agenda closure is established here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_livebench_2024` | Passage-reviewed comparator: LiveBench: A Challenging, Contamination-Limited LLM Benchmark. Provides an external comparator for living benchmark refresh, objective scoring, contamination pressure, versioned evaluation, and historical result lineage. | No LiveBench data, model, run, score, refresh process, contamination test, reproduction, or research-backlog closure is performed here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_lean4_theorem_proving` | Passage-reviewed comparator: Theorem Proving in Lean 4. Provides an external comparator for the proof-assistant backlog: theorem statements, definitions, tactics, kernel checking, reusable libraries, and the boundary between formalization and empirical truth. | Does not prove any ASI Stack theorem, validate the chosen models, close proof adequacy, establish runtime refinement, or complete a research item. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_moe_llm_survey_2024` | Passage-reviewed comparator: A Survey on Mixture of Experts in Large Language Models. Provides an external routing-literature comparator for sparse mixture-of-experts architectures, routers, expert specialization, load balancing, training and inference tradeoffs, and open problems. | No surveyed MoE system, router, model, benchmark, efficiency result, specialization result, reproduction, or local routing claim is established here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `relational_dimension_compiler` | Passage-reviewed comparator: [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). Adds a coordinated research program for typed polyadic cognition, relational-order routing, role-sensitive reification, object-field coupling, topology learning, semantic contraction, hardware compilation, schema evolution, and RODIE. | The Corben-authored bibliography and proposed experiments require source-by-source external verification, implementation, competent baselines, independent evaluation, and claim-specific transitions before support use. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `verification_bandwidth` | **Author manuscript** · [Verification Bandwidth in Bounded Contexts](../papers/verification_bandwidth.html). Supports a research backlog for context adequacy, semantic-unit verification, contradiction-rate tests, summary-loss accounting, and the distinction between long context and verified reasoning. | The proposed tests, theorem sketches, contradiction-rate claims, and adequacy claims remain source-proposed until mechanized or empirically tested. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Describes a conceptual program, proposed experiments and comparisons that could challenge it. | This is author-originated research planning. It supplies no outside confirmation or priority claim. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Offers a benchmark proposal and a limitation to track separately during source intake. | Only the project audit records how the book handled this manuscript. Its presence cannot establish priority. |
+| `benchmaxxing` | **Author manuscript** · [Benchmaxxing: The Performance Ratchet](../papers/benchmaxxing.html). Supports bibliography and agenda tracking for benchmark lifecycles, wall diagnosis, anti-Goodhart safeguards, benchmark ledgers, mutation, holdouts, contamination audits, and source-reported benchmark claims. | Does not provide local benchmark results, benchmark-harness validation, mutation/holdout runs, contamination audits, or citation-normalized external literature by itself. |
+| `alignment_field` | **Author manuscript** · [Field of God / Alignment Field family](../papers/alignment_field.html). Supports tracking normative and metaphysical assumptions, rights, value-conflict boundaries, dignity, corrigibility, and needed external literature before public consciousness or moral-status claims. | Not empirical evidence for consciousness, alignment, moral status, rights preservation, dignity preservation, or value-conflict resolution. |
+| `scf` | **Author manuscript** · [Stable Capability Fields](../papers/scf.html). Supports research agenda items for stable capability identity, evaluator boundaries, qualification, route validation, lifecycle ordering, rollback, recovery, and authority non-escalation. | Does not prove SCF production safety, route/evaluator correctness, replacement safety, rollback success, recovery behavior, or authority-non-escalation runtime enforcement. |
+| `planforge` | **Author manuscript** · [PlanForge](../papers/planforge.html). Supports future planning experiments around primitive schemas, dependency precedence, scheduler behavior, tier routing, fallback, replanning, and planner/executor boundaries. | No PlanForge implementation, scheduler run, route trace, planning benchmark, savings reproduction, learned decomposer, or execution handoff is validated here. |
+| `vcm_public` | **Author manuscript** · [Virtual_Context_Memory_v1](../papers/vcm_public.html). Supports research agenda items for VCM packet schemas, source binding, adequacy/admission separation, certificates, taint, revocation, invalidation, and context-system conformance tests. | Does not establish broad model-facing VCM gains, retrieval-quality improvement, context-system superiority, certificate truthfulness, or neighbor-system superiority. |
+| `spinoza` | **Author manuscript** · [Proof of Belief / The Spinoza Architecture](../papers/spinoza.html). Supports backlog work for proof-carrying claims, belief revision records, contradiction detection, downgrade paths, protected axioms, and formalization-scope boundaries. | Does not solve natural-language formalization, verifier quality, theorem validity for arbitrary claims, proof-object adequacy, or whole-system epistemic correctness. |
+| `talos` | **Author manuscript** · [Talos Protocol](../papers/talos.html). Supports research agenda items for typed job lifecycles, control planes, evidence records, Digital SCIFs, audit logs, replay, approval gates, runtime adapters, and delivery evidence. | No Talos runtime, benchmark, security enforcement, approval-service behavior, replay behavior, or Digital SCIF containment claim is reproduced here. |
+| `rmi` | **Author manuscript** · [Ratcheting Modular Intelligence](../papers/rmi.html). Supports backlog items for residual escrow, benchmark pressure, routed specialist attempts, arm/router lifecycle, regression preservation, quarantine, and modular improvement tests. | No RMI prototype, benchmark run, routed-specialist evaluation, router benchmark, regression-preservation result, or deployed modular-improvement loop has been independently verified here. |
+| `cgs` | **Author manuscript** · [Compact Generative Systems](../papers/cgs.html). Supports compression and residual-honesty research items for compact seeds, rule systems, residual channels, verification contracts, governance interfaces, hidden complexity debt, and CGS metrics. | No local CGS benchmark, utility test, proof of compact adequacy, generator, implementation, interpretability result, or hidden-residual absence result has been run. |
+| `genesiscode` | **Author manuscript** · [GenesisCode](../papers/genesiscode.html). Supports agenda items for AI-assisted programming evidence boundaries: tiny kernels, semantic patches, provenance hashes, effect logs, capability policies, obligations, replay, and translation validation. | GenesisCode is not implemented, benchmarked, audited, replay-checked, security-audited, or mechanically verified in this repository. |
+| `simulation_scaling` | **Author manuscript** · [The Simulation Scaling Law: Resource Constraints on Scope, Clockspeed, and Effective Fidelity in Nested Physical Simulations](../papers/simulation_scaling.html). The early draft combines an exact numerical assertion with a first-order qualification. The later procedure in the same manuscript requires an explicit baseline. | The six drafts document how one proposal changed. They add no independent replication or measured scaling law. |
+| `moecot` | **Source note only** · MoECOT-Agent Architecture Whitepaper. Supports agenda tracking for MoECOT runtime artifacts, readiness gates, ledgers, replay, benchmark artifacts, residuals, promotion blockers, and implementation-reference gaps. | Reviewed source note only because authenticated connector text is not published here; reported MoECOT runtime artifacts, benchmark artifacts, ledgers, readiness gates, replay, and promotion claims remain uninspected and unreproduced. |
+| `coilmoecot` | **Source note only** · CoilMoECOT Whitepaper v2.0. Supports optional routed-substrate research agenda items for coil specialist lanes, readiness gates, benchmark baselines, residual handling, and cyclic/routed lane adoption. | Reviewed source note only because the local cache is an auth-gate placeholder; no CoilMoECOT route run, local benchmark, baseline comparison, readiness result, mutation/promotion result, or performance claim is validated. |
+| `road_to_agi` | **Source note only** · Road To AGI. Supports agenda tracking for MoECOT remaining work, reported benchmark commands/results, readiness status, promotion blockers, and implementation sequencing. | Reviewed source note only because the local cache is an auth-gate placeholder; roadmap/status context only, and reported commands, benchmark results, readiness state, and implementation status were not reproduced. |
+| `vcm_editable` | **Source note only** · Virtual_Context_Memory_v1.0_Editable. Supports bibliography triage for richer VCM terminology, planner-guided paging, evidence-carrying context, and external-literature candidates that need normalized metadata before citation. | Reviewed source note only because raw connector text is not published here; connector-readable variant only, and no VCM-Bench result, model-facing result, or citation-normalized third-party source is implied. |
+| `field_of_god_ai_constitution` | **Project material** · Field of God AI Constitution. Supports agenda items for constitutional alignment clauses, tool-risk tiers, memory as power, least sufficient power, consent, audit, reversibility, red-team scenarios, and self-improvement freezes. | Constitutional specification only; no runtime policy engine, red-team suite, deployed governance behavior, Lean proof, system-prompt evaluation, or moral-correctness result has been run here. |
+| `project_theseus_whitepaper` | **Project material** · Project Theseus Whitepaper. Supports backlog tracking for public-safe Theseus reports, residual ledgers, benchmark ledgers, sparse teacher governance, trusted-node task allowlists, and report-first implementation artifacts. | Does not provide current Theseus report verification, command reruns, dashboard inspection, node state, model artifacts, reproduced benchmark results, or public-compute readiness evidence in this repo. |
+| `circle_calculus_core` | **Project material** · Circle Calculus. Supports bibliography/proof-boundary agenda items for theorem ids, Lean proof status, theorem manifests, Python reference models, Rust utilities, Quarto proof surfaces, and finite cyclic contract receipts. | A separate external Circle rope receipt slice is recorded in docs/circle_external_receipt_slice.md, but no broad Circle theorem replay, sidecar regeneration, ASI Stack consumer gate, model-quality result, transfer result, or deployment result is implied. |
+| `circle_ai_contract_suite` | **Project material** · Circle Calculus AI Contract Suite. Supports research agenda items for proof-carrying AI contract fields, receipt validation, theorem-linked recommendations, consumer gates, fingerprints, minimum evidence fields, and explicit non-claims. | No Circle contract pack, CLI command, Lean build, receipt replay, fingerprint check, downstream consumer, acceptance-policy check, or model-quality evidence was run here. |
+| `theseus_circle_transfer` | **Project material** · Theseus Circle Calculus Transfer Lane. Supports backlog and insertion rules for transfer-lane artifacts that separate structural smoke checks from quality, runtime, memory, transfer, and model-improvement claims. | No transfer consumer, structural smoke workload, proxy benchmark, private workload report, ordinary baseline, negative control, runtime measurement, memory measurement, transfer result, or model-improvement claim has been executed here. |
+| `ext_mmlu_2020` | **Source note only** · Measuring Massive Multitask Language Understanding. Provides an external benchmark-queue comparator for broad multitask knowledge evaluation, subject coverage, aggregate reporting, and limits on general-capability interpretation. | No MMLU model, run, score, contamination audit, baseline, reproduction, claim transition, or bibliography closure is established here. |
+| `ext_gpqa_2023` | **Source note only** · GPQA: A Graduate-Level Google-Proof Q&A Benchmark. Provides an external benchmark-queue comparator for expert-level, contamination-resistant science questions, human/model baselines, and evaluator difficulty. | No GPQA questions, model, run, score, contamination check, expert review, reproduction, support transition, or agenda closure is established here. |
+| `ext_livebench_2024` | **Source note only** · LiveBench: A Challenging, Contamination-Limited LLM Benchmark. Provides an external comparator for living benchmark refresh, objective scoring, contamination pressure, versioned evaluation, and historical result lineage. | No LiveBench data, model, run, score, refresh process, contamination test, reproduction, or research-backlog closure is performed here. |
+| `ext_lean4_theorem_proving` | **Source note only** · Theorem Proving in Lean 4. Provides an external comparator for the proof-assistant backlog: theorem statements, definitions, tactics, kernel checking, reusable libraries, and the boundary between formalization and empirical truth. | Does not prove any ASI Stack theorem, validate the chosen models, close proof adequacy, establish runtime refinement, or complete a research item. |
+| `ext_moe_llm_survey_2024` | **Source note only** · A Survey on Mixture of Experts in Large Language Models. Provides an external routing-literature comparator for sparse mixture-of-experts architectures, routers, expert specialization, load balancing, training and inference tradeoffs, and open problems. | No surveyed MoE system, router, model, benchmark, efficiency result, specialization result, reproduction, or local routing claim is established here. |
+| `relational_dimension_compiler` | **Author manuscript** · [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). The author proposes testing whether the learned structure helps explain a decision beyond the task score. | An unstable explanation can accompany a useful predictor. The manuscript supplies no evidence of consistent structure across runs. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-The research agenda is the book's backlog discipline. It keeps source ingestion, bibliography, proof targets, experiments, missing evidence, and chapter insertion rules visible so the living book can grow without losing evidence control.
+Start with one sentence you might change.
+A new paper seems to challenge it.
+Use the [research agenda](#mechanism) to identify the existing claim, the observation it depends on and the person responsible for revisiting it.
+Check whether you found a new study or a revised description of the same observations.
 
-After the exact core-claim mappings, the next bottleneck is no longer knowing which sources belong to which claims. It is doing the slower work: passage review, external citation normalization, artifact import or reproduction, and source-specific chapter revision without collapsing design rationale into unsupported evidence.
-
-This final chapter is the handoff back to future work. The book can keep changing, but every change should leave a trace: what source moved, what chapter boundary changed, what claim state stayed the same or moved, what test or proof was affected, what edition was regenerated, and what remains blocked.
+Read the passage that could change your decision.
+Compare the populations, the strongest alternative and the cost of reaching the reported result.
+If you have only an abstract, record exactly what it says and what you still need to inspect.
+Keep the earlier citation with the earlier conclusion.
+If the evidence changes the answer, follow it into the decisions that used that answer.
+A growing bibliography tells you little about how many such decisions have actually been checked.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -431,4 +478,7 @@ Across 73 atoms, the terminal ledger records 73 `blocked_after_full_attempt`.
 
 ## Handoff
 
-The book closes by returning its reader to the living workflow rather than to a sealed conclusion. The stack is now a governed research program: sources enter through inventory and notes, claims move only through evidence transitions, proofs stay narrow, tests and benchmarks require artifacts, reader editions derive from validated source, and every future change should leave a public-safe trace of what improved, what stayed speculative, and what remains blocked.
+Close the book and choose one claim from your own work.
+Write down what you believe, what else might explain the observation and the least expensive check that could change your mind.
+When the result arrives, return to the note.
+What will you do differently, and which question is still open?

@@ -8,6 +8,15 @@
   "properties": {
     "schema_version": {"const": "asi_stack.paper_library.v1"},
     "publication_boundary": {"type": "string", "minLength": 1},
+    "circle_math_intake": {
+      "type": "object", "additionalProperties": false,
+      "required": ["date", "authority", "sha256"],
+      "properties": {
+        "date": {"type": "string", "format": "date"},
+        "authority": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
     "records": {
       "type": "array",
       "minItems": 1,
@@ -22,10 +31,12 @@
             "enum": [
               "research_paper", "technical_whitepaper", "architecture_whitepaper",
               "technical_specification", "philosophical_treatise", "project_paper_lineage",
-              "derived_synthesis_paper"
+              "derived_synthesis_paper", "teaching_draft", "research_draft", "working_manuscript"
             ]
           },
-          "lineage_role": {"enum": ["independent_author_source", "derived_book_synthesis"]},
+          "lineage_role": {"enum": ["independent_author_source", "derived_book_synthesis", "project_working_paper"]},
+          "original_record": {"type": "string", "minLength": 1},
+          "original_filename": {"type": "string", "pattern": "^papers/research/[a-zA-Z0-9_/]+\\.md$"},
           "series_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
           "series_order": {"type": "integer", "minimum": 1},
           "chapter_routes": {
@@ -34,8 +45,22 @@
             "uniqueItems": true
           },
           "bibliography": {"type": "string", "pattern": "^papers/references/[a-z0-9_]+\\.bib$"},
-          "canonical_source": {"type": "string", "pattern": "^sources/raw/"},
+          "canonical_source": {"type": "string", "pattern": "^(sources/raw/|papers/source/circle_[a-z_]+\\.md$)"},
           "published_source": {"type": "string", "pattern": "^papers/source/[a-z0-9_]+\\.md$"},
+          "published_assets": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "bytes", "sha256"],
+              "properties": {
+                "path": {"type": "string", "pattern": "^papers/(assets/[a-z0-9_]+/figures/[a-zA-Z0-9_.-]+\\.png|source/[a-z0-9_]+\\.(pdf|json)|assets/circle_[a-z_]+/(figure|memory)\\.svg|source/circle_[a-z_]+_references\\.md)$"},
+                "bytes": {"type": "integer", "minimum": 1},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          },
           "canonical_asset_root": {"type": "string", "pattern": "^sources/raw/"},
           "source_note": {"type": "string", "pattern": "^sources/source_notes/[a-z0-9_]+\\.md$"},
           "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},

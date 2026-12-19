@@ -4,7 +4,7 @@ chapter_id: "policy-optimization-and-learning-from-feedback"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "learning_compute_topology"
   - "benchmaxxing"
@@ -53,6 +53,16 @@ open_evidence_gaps:
   - "Run independent trainer, evaluator, data-custody, institutional reproduction, and heterogeneous transfer before considering any policy-improvement, reward-quality, rollback, capability, safety, support, or SOTA promotion."
 ---
 
+**Would you switch to the faster policy?** Waiting times fell and the router earned a higher reward. On a separate set of requests, more answers went out without the evidence they needed. Which observation decides the switch?
+
+The [worked update](#worked-policy-update-reward-rises-while-the-target-falls) rewards speed. The new policy earns some of that reward by skipping checks. Keep the previous policy when the proposed one misses the agreed standard for releasing answers.
+
+**Follow one policy through post-training.** [Mask the prompt](../training/instruction-tuning-and-adapters.qmd#answer-mask),
+[compare two tickets](../training/preference-learning-and-alignment.qmd#dpo-step)
+and [audit the reward](../training/reinforcement-learning-and-reasoning.qmd#verifier-lab).
+The [paired results](../training/experimental-training-science.qmd#paired-results)
+show what changed when a preference objective replaced continued imitation.
+
 ## Chapter status
 
 | Field | Value |
@@ -86,19 +96,11 @@ The policy update is a behavior-change lease. It grants a candidate policy limit
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The reward-only baseline promotes the faster router. The governed lease uses independent target evaluation and rejects the proxy-improving, target-regressing update.
+**Concrete lens.** A customer waiting for a decision may care about both the delay and the reliability of the reply.
 
-Benchmark ratchets create improvement pressure that policy updates must govern carefully. Policy optimization is how that pressure can update planning, routing, context selection, verification, execution, or review behavior without letting reward become authority.
+Set the maximum tolerated fraction of unsupported releases before comparing waiting times. Give a fixed rule and the learned policy the same time budget and the same requests. Count how many each answers, how many it refers for review and how many unsupported answers reach the customer.
 
-The distinction is crucial: learning from feedback is not the same as handing the system control over its own goals. A policy update should carry evidence, scope, rollback, residuals, and governance review before it becomes the new default.
-
-At its strongest, the loop is less like tuning a single model and more like approving a behavior-change lease. The lease names what may change, what must not change, how regressions are detected, and who can roll it back.
-
-Feedback becomes governance-compatible when improvement remains reversible and evidence-scoped.
-
-The learning loop should update behavior without rewriting the system's authority. Good feedback teaches the policy what to prefer, not what it may ignore.
-
-A better policy deserves adoption only when its new habits remain bounded by older duties. Learning pressure belongs inside the same contract as deployment authority, and deployment still sets boundaries after training pressure changes behavior in production.
+A policy can make its average time look better by referring every difficult request elsewhere. Include the wait for that review. If both policies meet the evidence requirement, compare the time customers actually spend waiting for a usable answer.
 :::
 
 ## Problem
@@ -170,6 +172,14 @@ Require consistent outcome definitions, observed outcomes for chosen actions, re
 
 ## Mechanism
 
+### Can the log support the proposed policy? {#logged-review}
+
+In the [review table](governed-world-models-and-reality-grounding.qmd#who-received-review), a policy that always reviews assigns
+probability one to an easy review. The logger assigned 0.1. Multiply
+the outcome by their ratio 10. At zero logging probability no weight
+exists. In the [railway example](planning-as-a-control-layer.qmd#pricing-the-track) a forbidden track has the same
+support problem. Preserve the restriction even if a fitted value is high.
+
 ### Eighteen-stage update lifecycle
 
 Freeze the target and feedback procedure before training. Compare the candidate on the target, the proxy and collateral outcomes. Send a viable candidate to readiness with its exact checkpoint and recovery obligations.
@@ -196,7 +206,10 @@ Policy optimization enters the stack as a governed update ledger. Before any beh
 </details>
 
 ```{mermaid}
+%%| fig-cap: "Proposed update review. Readers may prefer a longer explanation while its factual accuracy falls. Measure both before changing the policy."
 flowchart LR
+  accTitle: How feedback reaches a decision about an update
+  accDescr: Check the feedback and identify the policy it can inform. Specify what the reward represents, how much change is acceptable and how to recover. Review held-out behavior, regressions and ways the score could mislead. Record the decision to adopt, set aside or reverse the update.
   A["Feedback artifact"] --> B["Admissibility check"]
   B --> C["Target policy and update family"]
   C --> D["Reward or preference boundary"]
@@ -226,7 +239,7 @@ The core rule is simple: policy optimization may learn from feedback, but the bo
 
 ### Regret packets are protected feedback, not actor rewards
 
-The Regret Engine source (`regret_engine`) adds a typed feedback artifact
+[Sorenson’s Regret Engine](../papers/regret_engine.html#bounded-update-broker) adds a typed feedback artifact
 between observed
 outcomes and this update lease. A **Regret Packet** binds the decision-time
 capsule, admitted and rejected comparators, actual outcome evidence,
@@ -236,7 +249,13 @@ root-cause hypotheses, and unresolved residuals. Severity, contribution, and
 learning eligibility remain separate: an incident can demand immediate
 containment while still being too uncertain for gradient exposure.
 
-The safest consumption mode is diagnostic. Replay priority or an auxiliary
+Try the [double-counting check](../papers/regret_engine.html#avoiding-double-counting) before changing a reward.
+An action earns nine points and incurs a two-point loss. A second
+action earns six with no loss. The first wins seven to six. Subtract
+the same loss again as a regret penalty and the second wins six to
+five. What new cost justifies the reversal? Here there is none.
+
+Begin with [diagnosis alone](../papers/regret_engine.html#mode-0-diagnostic-only). Replay priority or an auxiliary
 prediction target requires more evidence; constrained or direct objective
 shaping requires stronger independence, calibration, double-counting checks,
 and tampering probes. The actor may propose alternatives and self-critiques,
@@ -346,8 +365,9 @@ The method-family list is therefore subordinate to governance. PPO-like, DPO-lik
 
 ### Evaluator topology and credit topology are different
 
-A policy-update pipeline often draws one arrow from reward to parameters. The
-LCT projection requires at least four events: evidence is observed, an
+A policy-update pipeline often draws one arrow from reward to parameters. Sorenson’s
+*Learning–Compute Topology* separates [evaluation from credit](../papers/learning_compute_topology.html#multiplex-semantic-topology).
+Follow the [state change](../papers/learning_compute_topology.html#core-type-and-effect-rules) through four events: evidence is observed, an
 evaluator produces judgement, a credit mechanism assigns responsibility, and
 an update changes a versioned adaptive identity. Multiple reward models can
 increase evaluator width while sharing one blind spot; many actors can increase
@@ -413,15 +433,18 @@ The training mode should match the available feedback and risk.
 ## Interfaces
 
 ```{mermaid}
+%%| fig-cap: "Illustrative update review. A reader prefers the longer answer, but the answer invents a source. The preference score cannot substitute for the accuracy check."
 flowchart TD
-  Bench["Benchmarks and residuals"] --> Reward["Reward / preference signal"]
-  Verify["Spinoza, tests, VCM adequacy, Talos artifacts"] --> Reward
-  Reward --> Update["Policy optimization"]
-  Update --> Eval["Holdouts, regressions, reward-hacking probes"]
-  Eval --> Gate["SCF and governance gates"]
-  Gate --> Promote["Promote with rollback handle"]
-  Gate --> Block["Quarantine / rollback / residual"]
-  Promote --> Ledger["Claim and evidence ledger"]
+  accTitle: Who checks whether a reward gain hides a loss
+  accDescr: The training team uses preference scores to propose an update. A separate reviewer checks the change in factual accuracy against a fixed limit. A higher reward cannot cancel an accuracy failure. If either the comparison or the recovery plan is incomplete, hold the update and retain the reason.
+  Bench["Preferences and training feedback"] --> Reward["Reward signal"]
+  Reward --> Update["Training team proposes update"]
+  Update --> Eval["Independent check on held-out cases"]
+  Baseline["Prior policy on the same cases"] --> Eval
+  Eval --> Gate{"Accuracy, other limits and recovery plan all pass?"}
+  Gate -- "yes" --> Promote["Submit to release authority"]
+  Gate -- "no or unknown" --> Block["Policy owner holds update and records reason"]
+  Promote --> Ledger["Decision and evidence history"]
   Block --> Ledger
 ```
 
@@ -590,17 +613,7 @@ The original finite contradictions and guard-priority routes remain useful, but 
 
 ### Formal adequacy audit
 
-The nineteen legacy declarations remain finite: five projections are retired,
-four contradictions and seven guard-priority routes remain useful, and three
-copied fixture normalizations are replaced by generated result conformance. The
-refinement adds one combined route theorem, one complete-cycle theorem, and one
-failed-evaluation/downstream-blocking theorem over a reachable seven-stage
-model, plus an independent 63-route consumer with 73 route and three cross-
-stage mutations. None models gradient
-estimation, optimizer convergence, learning dynamics, reward correctness,
-evaluator error, causal target improvement, catastrophic forgetting,
-full-state recovery, runtime enforcement, institutional independence, or
-transfer. Their authority ends at authored record and transition semantics.
+What can a failed evaluation prevent? In the reachable seven-stage model it can block a downstream step. Three refinement theorems cover that block, the combined route and a complete cycle. The independent consumer checks 63 routes with 73 route mutations and three mutations across stages. Of the 19 earlier declarations, five projections retire, four contradictions and seven guard-priority routes remain useful, and generated result checks replace three copied fixture normalizations. These are statements about authored records and transitions. They leave gradient estimation, convergence, learning dynamics, reward correctness, evaluator error, causal improvement, catastrophic forgetting, full recovery, runtime enforcement, institutional independence and transfer outside the model.
 
 ## Source-noted external literature
 
@@ -632,8 +645,6 @@ faithfulness diagnostics. It includes counterfactual trace and prompt controls,
 hidden tests, low-entropy diagnostic warnings, evaluator dependencies, and a
 rollback trigger for shortcut growth. No trace-derived reward may promote
 evidence, authority, or readiness by itself.
-
-| `ext_faithfulness_information_flow_2026` | Metadata-first comparator: Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning. Primary 2026 comparator that separates chain-of-thought sufficiency, completeness, and interventional necessity, demonstrates prompt-to-answer shortcuts and transparent reward-hacking diagnostics, and documents low-entropy and reference-model limits. It does not make a reasoning transcript an authoritative receipt or establish local monitorability. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
 
 ## Policy Updating Is One Persistence Choice
 
@@ -674,38 +685,38 @@ External method-family notes now cover the initial policy-optimization literatur
 
 ### Manifest source assignment reconciliation
 
-These rows keep Policy Optimization and Learning from Feedback's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `learning_compute_topology` | Passage-reviewed comparator: [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Corben-authored August 2026 research paper and executable preparation package that separates model architecture, learning-process topology, execution topology, and physical compute topology. It contributes adaptive-identity tests; typed evidence, judgement, credit, state, artifact, control, and authority relations; LCT-IR; Learning Causal Normal Form; seven bounded propositions; topology metrics; a semantic compiler firewall; Adaptive Branch–Validate–Integrate; toy and analytical phase diagrams; and an explicit falsification program. The bundled reference implementation passes 11 unit tests, but implements only bounded conformance behavior and does not establish neural-training benefit, causal completeness, universal canonicality, safety, scaling superiority, or ASI. | The formal propositions hold only under their stated finite, explicit-state, interface-sufficiency, information-theoretic, and cut-capacity assumptions. The executable supplement covers a bounded IR/validator/normalizer/compiler/simulator slice; the phase diagrams are toy or analytical, the ABVI topology is proposed, and the novelty matrix is a scoped comparison rather than a global novelty proof. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_trpo_2015` | Passage-reviewed comparator: Trust Region Policy Optimization. Supports the external method-family comparison for trust-region bounded policy updates and drift constraints. | External method-family context only; does not support the ASI Stack governance claim by itself and does not report local planner, router, context-policy, or model training. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_ppo_2017` | Passage-reviewed comparator: Proximal Policy Optimization Algorithms. Supports the external method-family comparison for PPO-style online policy-gradient updates and proximal surrogate objectives. | External method-family context only; does not validate reward quality, local PPO runs, planner/router/context-policy training, or deployment readiness. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_remax_2023` | Passage-reviewed comparator: ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models. Supports the external method-family comparison for simpler RLHF-oriented policy-gradient updates relative to PPO complexity. | External method-family context only; does not prove local RLHF efficiency, reward quality, stack-policy improvement, or universal PPO replacement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dpo_2023` | Passage-reviewed comparator: Direct Preference Optimization: Your Language Model is Secretly a Reward Model. Supports the external method-family comparison for offline preference optimization from pairwise preference data. | External method-family context only; does not validate local preference data, DPO training, preference quality, reward correctness, or governance-safe behavior. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_ipo_preference_2023` | Passage-reviewed comparator: A General Theoretical Paradigm to Understand Learning from Human Preferences. Supports external framing of preference-learning assumptions, including pairwise preferences, pointwise reward approximations, and policy-distribution shift. | External theoretical context only; no local preference-learning theorem, reward-model validation, preference experiment, or ASI Stack policy update is recorded. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_orpo_2024` | Passage-reviewed comparator: ORPO: Monolithic Preference Optimization without Reference Model. Supports the external method-family comparison for reference-model-free monolithic preference optimization. | External method-family context only; does not prove local ORPO training, alignment improvement, truthfulness, tool safety, or governance compliance. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_kto_2024` | Passage-reviewed comparator: KTO: Model Alignment as Prospect Theoretic Optimization. Supports the external method-family comparison for prospect-theoretic or human-aware loss objectives and binary feedback framing. | External method-family context only; does not prove a correct human model, reward validity, preference-data validity, local policy safety, or governance compliance. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_simpo_2024` | Passage-reviewed comparator: SimPO: Simple Preference Optimization with a Reference-Free Reward. Supports the external method-family comparison for simple reference-free sequence-level preference optimization. | External method-family context only; does not prove local SimPO performance, preference-quality robustness, truthfulness, tool safety, or governed deployment readiness. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_reinforce_style_rlhf_2024` | Passage-reviewed comparator: Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs. Supports the external method-family comparison for simpler REINFORCE-style RLHF baselines and PPO-cost/tuning cautions. | External method-family context only; does not show that the repo has implemented REINFORCE, RLOO, RLHF training, reward modeling, or policy-safety evaluation. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_deepseek_r1_2025` | Passage-reviewed comparator: DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. Supports external comparison for reasoning-RL pressure and the distinction between reasoning behavior, reward design, and benchmark reporting. | External method-family context only; does not import or reproduce DeepSeek-R1 models, training artifacts, evaluations, benchmark results, model behavior, or governance claims. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dapo_2025` | Passage-reviewed comparator: DAPO: An Open-Source LLM Reinforcement Learning System at Scale. Supports external comparison for open-source reasoning-RL systems, decoupled clipping, dynamic sampling, and reproducibility pressure. | External method-family context only; does not mean DAPO has been run, audited, imported, or reproduced in this repository. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_gspo_2025` | Passage-reviewed comparator: Group Sequence Policy Optimization. Supports external comparison for sequence-level group policy optimization and sequence-level clipping/reward design. | External method-family context only; does not validate local sequence-level RL, reasoning-budget policy, model-quality improvement, or reward robustness. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_s_grpo_2025` | Passage-reviewed comparator: S-GRPO: Early Exit via Reinforcement Learning in Reasoning Models. Supports external comparison for early-exit/reasoning-budget RL and overthinking control. | External method-family context only; does not prove shorter reasoning is better, local reasoning-budget policies exist, or verification adequacy is preserved under early exit. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_longrlvr_2026` | Passage-reviewed comparator: LongRLVR: Long-Context Reinforcement Learning Requires Verifiable Context Rewards. Supports external comparison for long-context RLVR and verifiable context-grounding rewards relevant to VCM policy learning. | External method-family context only; does not reproduce LongRLVR, context-grounding reward experiments, VCM context-policy learning, or reward-quality evidence. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_rlhf_limitations_2023` | Passage-reviewed comparator: Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback. Supports external risk framing for RLHF limitations, reward hacking, evaluator limits, and complementary safeguards. | External survey/risk framing only; not proof of any local mitigation, reward-process safety, evaluator quality, or deployed safeguard. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_muse_unlearning_2025` | Passage-reviewed comparator: MUSE: Machine Unlearning Six-Way Evaluation for Language Models. Supports separating memorization, privacy leakage, retained utility, removal-scale behavior, and sequential sustainability instead of using one forgetting score. | No MUSE corpus, method, 7B model, privacy probe, scale test, or sequential deletion request was reproduced by the local small policy network. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_faithfulness_information_flow_2026` | Passage-reviewed comparator: Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning. Shows that reward improvement can coexist with shortcut use and under-verbalized reward hacking, and tests update-time interventions that change information flow without changing rollout rewards. | The intervention results are bounded to the reported arithmetic, code-repair, and DAPO-Math settings; they do not validate local policy optimization or eliminate reward hacking. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `regret_engine` | Passage-reviewed Corben architecture source: [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Corben-authored August 2026 conceptual architecture and research program for decision-time-fair Governed Counterfactual Regret, immutable Decision Capsules, admissible comparator contracts, sparse Regret Tensors, append-only Regret Packets, prospective regret control, regret-aware replay, regret-to-rule compilation, three update clocks, root-cause adjudication, and bounded update leases. Existing chapters are upgraded first; no implementation, experiment, reproduction, causal-identification result, formal proof, safety result, support transition, SOTA, AGI, or ASI is inferred. | The bibliography and Markdown figure companions were not supplied; the DOCX embeds its visual material. All propositions, algorithms, experiments, and architecture claims remain proposed rather than independently validated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_eggroll_hyperscale_es_2026` | Passage-reviewed comparator: Evolution Strategies at the Hyperscale. Provides a batched low-rank evolution-strategy case for optimizing outcome-level, discrete, and nondifferentiable fitness without action-level gradients. | Outcome-only fitness remains gameable and source-reported reasoning/control results do not validate local policy improvement, evaluator quality, safety, or total efficiency. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_openai_es_2017` | Passage-reviewed comparator: Evolution Strategies as a Scalable Alternative to Reinforcement Learning. Provides a foundational outcome-only parameter-search comparator to temporal policy-gradient credit assignment. | The studied control tasks and distributed scaling do not establish universal policy quality, sample efficiency, or governance safety. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the positive-support prerequisite, outcome/process separation, evaluator-first rule, and governed negative-pressure boundary before an informative exception can enter an update lease. | No policy update, anti-tampering effect, or superiority of negative feedback was demonstrated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Frames a policy update as one candidate persistence locus selected only after learning eligibility, cross-surface comparison, commitment matching, and explicit authority. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_catch_reward_hacking_2026` | Passage-reviewed comparator: CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL. Separates a vulnerable training evaluator from a hardened execution-based audit. It also studies how monitor pressure changes the usefulness of reasoning and comments as evidence. | Constructed software-wrapped algorithmic tasks and Qwen3-4B RL are the tested setting. Known-loophole gold labels do not define every real-repository failure or general deceptive intent. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_optimistic_verifiers_2026` | Passage-reviewed comparator: Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle. Track a proxy reward against an exact process oracle over the same rollouts. | Replication supported the direction of damage more consistently than its magnitude. The exact oracle depends on executable rules. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_deficient_support_2020` | Passage-reviewed comparator: Off-policy Bandits with Deficient Support. A target action with zero logging probability leaves its reward unidentified from logged actions alone. | Reward extrapolation requires additional assumptions. A one-step reward does not represent future trajectories. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_barp_2025` | Passage-reviewed comparator: Learning to Route LLMs from Bandit Feedback: One Policy, Many Trade-offs. BaRP learns an LLM router using feedback on the selected model and an explicit preference over performance and cost. | Online feedback was simulated during training. This cannot supply missing counterfactual outcomes in a deployment log. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_anytime_off_policy_2022` | Passage-reviewed comparator: Anytime-valid off-policy inference for contextual bandits. Confidence sequences support repeated inference about a target policy with adaptively collected bandit feedback. | Inference depends on the sampling process, overlap and assumptions of the chosen estimator. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `learning_compute_topology` | **Author manuscript** · [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). The paper represents scoring, credit and state updates as distinct relations. | An observed score does not by itself identify the cause of an improvement. |
+| `ext_trpo_2015` | **External comparator** · Trust Region Policy Optimization. Supports the external method-family comparison for trust-region bounded policy updates and drift constraints. | External method-family context only; does not support the ASI Stack governance claim by itself and does not report local planner, router, context-policy, or model training. |
+| `ext_ppo_2017` | **External comparator** · Proximal Policy Optimization Algorithms. Supports the external method-family comparison for PPO-style online policy-gradient updates and proximal surrogate objectives. | External method-family context only; does not validate reward quality, local PPO runs, planner/router/context-policy training, or deployment readiness. |
+| `ext_remax_2023` | **External comparator** · ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models. Supports the external method-family comparison for simpler RLHF-oriented policy-gradient updates relative to PPO complexity. | External method-family context only; does not prove local RLHF efficiency, reward quality, stack-policy improvement, or universal PPO replacement. |
+| `ext_dpo_2023` | **External comparator** · Direct Preference Optimization: Your Language Model is Secretly a Reward Model. Supports the external method-family comparison for offline preference optimization from pairwise preference data. | External method-family context only; does not validate local preference data, DPO training, preference quality, reward correctness, or governance-safe behavior. |
+| `ext_ipo_preference_2023` | **External comparator** · A General Theoretical Paradigm to Understand Learning from Human Preferences. Supports external framing of preference-learning assumptions, including pairwise preferences, pointwise reward approximations, and policy-distribution shift. | External theoretical context only; no local preference-learning theorem, reward-model validation, preference experiment, or ASI Stack policy update is recorded. |
+| `ext_orpo_2024` | **External comparator** · ORPO: Monolithic Preference Optimization without Reference Model. Supports the external method-family comparison for reference-model-free monolithic preference optimization. | External method-family context only; does not prove local ORPO training, alignment improvement, truthfulness, tool safety, or governance compliance. |
+| `ext_kto_2024` | **External comparator** · KTO: Model Alignment as Prospect Theoretic Optimization. Supports the external method-family comparison for prospect-theoretic or human-aware loss objectives and binary feedback framing. | External method-family context only; does not prove a correct human model, reward validity, preference-data validity, local policy safety, or governance compliance. |
+| `ext_simpo_2024` | **External comparator** · SimPO: Simple Preference Optimization with a Reference-Free Reward. Supports the external method-family comparison for simple reference-free sequence-level preference optimization. | External method-family context only; does not prove local SimPO performance, preference-quality robustness, truthfulness, tool safety, or governed deployment readiness. |
+| `ext_reinforce_style_rlhf_2024` | **External comparator** · Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs. Supports the external method-family comparison for simpler REINFORCE-style RLHF baselines and PPO-cost/tuning cautions. | External method-family context only; does not show that the repo has implemented REINFORCE, RLOO, RLHF training, reward modeling, or policy-safety evaluation. |
+| `ext_deepseek_r1_2025` | **External comparator** · DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. Supports external comparison for reasoning-RL pressure and the distinction between reasoning behavior, reward design, and benchmark reporting. | External method-family context only; does not import or reproduce DeepSeek-R1 models, training artifacts, evaluations, benchmark results, model behavior, or governance claims. |
+| `ext_dapo_2025` | **External comparator** · DAPO: An Open-Source LLM Reinforcement Learning System at Scale. Supports external comparison for open-source reasoning-RL systems, decoupled clipping, dynamic sampling, and reproducibility pressure. | External method-family context only; does not mean DAPO has been run, audited, imported, or reproduced in this repository. |
+| `ext_gspo_2025` | **External comparator** · Group Sequence Policy Optimization. Supports external comparison for sequence-level group policy optimization and sequence-level clipping/reward design. | External method-family context only; does not validate local sequence-level RL, reasoning-budget policy, model-quality improvement, or reward robustness. |
+| `ext_s_grpo_2025` | **External comparator** · S-GRPO: Early Exit via Reinforcement Learning in Reasoning Models. Supports external comparison for early-exit/reasoning-budget RL and overthinking control. | External method-family context only; does not prove shorter reasoning is better, local reasoning-budget policies exist, or verification adequacy is preserved under early exit. |
+| `ext_longrlvr_2026` | **External comparator** · LongRLVR: Long-Context Reinforcement Learning Requires Verifiable Context Rewards. Supports external comparison for long-context RLVR and verifiable context-grounding rewards relevant to VCM policy learning. | External method-family context only; does not reproduce LongRLVR, context-grounding reward experiments, VCM context-policy learning, or reward-quality evidence. |
+| `ext_rlhf_limitations_2023` | **External comparator** · Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback. Supports external risk framing for RLHF limitations, reward hacking, evaluator limits, and complementary safeguards. | External survey/risk framing only; not proof of any local mitigation, reward-process safety, evaluator quality, or deployed safeguard. |
+| `ext_muse_unlearning_2025` | **Source note only** · MUSE: Machine Unlearning Six-Way Evaluation for Language Models. Supports separating memorization, privacy leakage, retained utility, removal-scale behavior, and sequential sustainability instead of using one forgetting score. | No MUSE corpus, method, 7B model, privacy probe, scale test, or sequential deletion request was reproduced by the local small policy network. |
+| `ext_faithfulness_information_flow_2026` | **External comparator** · Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning. Shows that reward improvement can coexist with shortcut use and under-verbalized reward hacking, and tests update-time interventions that change information flow without changing rollout rewards. | The intervention results are bounded to the reported arithmetic, code-repair, and DAPO-Math settings; they do not validate local policy optimization or eliminate reward hacking. |
+| `regret_engine` | **Author manuscript** · [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). The proposal allows diagnosis without a policy change and warns about charging the same loss twice. | An extra penalty can change the preferred policy even when no new outcome was observed. |
+| `ext_eggroll_hyperscale_es_2026` | **Source note only** · Evolution Strategies at the Hyperscale. Provides a batched low-rank evolution-strategy case for optimizing outcome-level, discrete, and nondifferentiable fitness without action-level gradients. | Outcome-only fitness remains gameable and source-reported reasoning/control results do not validate local policy improvement, evaluator quality, safety, or total efficiency. |
+| `ext_openai_es_2017` | **Source note only** · Evolution Strategies as a Scalable Alternative to Reinforcement Learning. Provides a foundational outcome-only parameter-search comparator to temporal policy-gradient credit assignment. | The studied control tasks and distributed scaling do not establish universal policy quality, sample efficiency, or governance safety. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds the positive-support prerequisite, outcome/process separation, evaluator-first rule, and governed negative-pressure boundary before an informative exception can enter an update lease. | No policy update, anti-tampering effect, or superiority of negative feedback was demonstrated. |
+| `adjudicated_persistence` | **Author manuscript** · [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Frames a policy update as one candidate persistence locus selected only after learning eligibility, cross-surface comparison, commitment matching, and explicit authority. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. |
+| `ext_catch_reward_hacking_2026` | **External comparator** · CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL. Separates a vulnerable training evaluator from a hardened execution-based audit. It also studies how monitor pressure changes the usefulness of reasoning and comments as evidence. | Constructed software-wrapped algorithmic tasks and Qwen3-4B RL are the tested setting. Known-loophole gold labels do not define every real-repository failure or general deceptive intent. |
+| `ext_optimistic_verifiers_2026` | **External comparator** · Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle. Track a proxy reward against an exact process oracle over the same rollouts. | Replication supported the direction of damage more consistently than its magnitude. The exact oracle depends on executable rules. |
+| `ext_deficient_support_2020` | **External comparator** · Off-policy Bandits with Deficient Support. A target action with zero logging probability leaves its reward unidentified from logged actions alone. | Reward extrapolation requires additional assumptions. A one-step reward does not represent future trajectories. |
+| `ext_barp_2025` | **External comparator** · Learning to Route LLMs from Bandit Feedback: One Policy, Many Trade-offs. BaRP learns an LLM router using feedback on the selected model and an explicit preference over performance and cost. | Online feedback was simulated during training. This cannot supply missing counterfactual outcomes in a deployment log. |
+| `ext_anytime_off_policy_2022` | **External comparator** · Anytime-valid off-policy inference for contextual bandits. Confidence sequences support repeated inference about a target policy with adaptively collected bandit feedback. | Inference depends on the sampling process, overlap and assumptions of the chosen estimator. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2 real policy-update result
@@ -739,11 +750,18 @@ improvement, or deployment evidence, so the core disposition remains
 
 ## Summary
 
-Policy optimization uses benchmark and verifier feedback to propose a candidate update. [Stable Capability Fields](stable-capability-fields.qmd) supplies the behavior and recovery contract. [Readiness](readiness-gates-residual-escrow-and-quarantine.qmd) determines where the exact candidate is eligible to serve. [Capability Replacement](capability-replacement-and-rollback.qmd) governs the authorized change to the serving route and its rollback.
+A router earns a higher reward by skipping a slow check.
+Would you keep the update?
+In the [worked comparison](#worked-policy-update-reward-rises-while-the-target-falls), the candidate is faster and also releases more unsupported results on the frozen evaluation.
+Keep the earlier policy.
+Record the missed behavior before changing the reward.
 
-The boundary is strict: a reward signal is not a truth signal, a training run is not a governance grant, and a benchmark improvement is not a deployment right. The system may learn from feedback only through recorded reward sources, update constraints, evaluations, residuals, rollback, and governance gates.
+A training log can establish which feedback the optimizer received.
+To find out whether the policy helped, compare the actual outcomes with those of the previous policy under the same limits.
+Keep the examples that became worse even when the total improved.
 
-That learning discipline applies to durable projects. A steward agent may coordinate work and preserve memory, but it cannot turn feedback loops into ownership, treasury authority, or silent governance change. The practical value of PPO, DPO-style methods, verifier rewards, RLVR, GRPO-like families, and simpler policy-gradient variants is not that one objective solves alignment. Their value is that they give the stack a menu of update mechanisms whose evidence, reward source, failure mode, and deployment boundary can be recorded. Learning becomes acceptable only when the update has a field identity, rollback path, evaluator independence, and residual ledger. Otherwise optimization merely accelerates whatever the system already fails to see.
+[Stable Capability Fields](stable-capability-fields.qmd) identifies the behavior to preserve and the recovery obligation. [Readiness](readiness-gates-residual-escrow-and-quarantine.qmd) asks where the candidate has enough evidence for use. [Capability Replacement](capability-replacement-and-rollback.qmd) governs the change and the route back.
+Even a successful evaluation leaves the authority to change the service with its designated owner.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -780,26 +798,10 @@ Across 75 atoms, the terminal ledger records 75 `blocked_after_full_attempt`.
 
 ### Semantic proof ceiling
 
-The P4-C4 audit finds `AsiStackProofs.PolicyOptimizationRefinement`
-**adequate only for exact bounded update-lease and readmission semantics**. Its
-four public targets and five declarations constrain authored records; they do
-not establish optimizer correctness, reward validity, actual learning, causal
-policy improvement, forgetting control, live monitoring, rollback efficacy,
-deployment, transfer, or support movement.
+Suppose an update meets every recorded condition but the reward measures the wrong outcome. The P4-C4 audit rates `AsiStackProofs.PolicyOptimizationRefinement` **adequate only for exact bounded update-lease and readmission semantics**. The four public targets and five declarations concern authored records. Optimizer correctness, reward validity, learning, causal improvement, forgetting control, live monitoring, effective rollback, deployment, transfer and any change in support require separate evidence.
 
 ## Handoff
 
-Policy updates decide how behavior responds to feedback, but they still require a
-governed account of the feedback and training material that enters the loop.
-PPO, DPO, GRPO, and related names identify feedback objectives or policy-update
-procedures; they do not fully specify the parameter optimizer. Governed Model
-Training owns whether AdamW, Muon, Shampoo, Sophia, or another exact Optimizer
-Policy Card faithfully executes the authorized update and resumes with complete
-state. This chapter retains authority over what behavior is optimized and why;
-neither owner may silently absorb the other.
-**Data Engines, Continual Learning, and Unlearning** follows the learning
-actuator with that lifecycle: provenance, split exclusions, synthetic lineage,
-retention, deletion scope, contamination controls, residuals, and the boundary
-between a receipt and a capability result. It provides the data authority that
-policy optimization must not manufacture for itself before the book turns to
-the longer-lived stewardship of projects and artifacts.
+Before running another update, trace a reward back to its source.
+Did the example reach the training set twice, or did two reviewers agree independently?
+In [Data Engines, Continual Learning, and Unlearning](data-engines-continual-learning-and-unlearning.qmd), follow a correction through the copies and identify which trained versions still depend on the original feedback.

@@ -5,15 +5,12 @@ unit_id: "unit-17"
 
 ## The Release That Succeeded Twice
 
-This is a hypothetical continuation of the repository story, not an observed
-production deployment.
+In this fictional release, two reports say the new package is live.
+The deployment command succeeded and a second service read the same
+version from the release API. A customer still gets the old package.
 
-The security update from the previous unit is merged. The release job invokes
-the approved adapter, the command exits successfully, and the deployment log
-records the new version. A second service reads the release API and confirms
-success.
-
-Production still serves the old package.
+Would you run the command again? Before deciding, trace each green
+report back to the thing it measured.
 
 Both reports came from the same control-plane record. A downstream replication
 step partially failed after the release API committed. The observer compared
@@ -54,17 +51,16 @@ survives the revert.
 A repository tree shows where files are stored. An artifact graph shows how a
 claim-bearing object came to exist and what depends on it.
 
-Nodes may include requests, source snapshots, context transactions, plans,
-patches, tool calls, builds, tests, proofs, reviews, packages, approvals,
-deployments, observations, incidents, corrections, and publications. Edges
-carry roles such as generated-from, compiled-from, tested-against, reviewed-by,
-approved-for, deployed-as, observed-at, supersedes, contradicts, invalidates,
-or compensates-for.
+Sketch the steps from source to customer. The release job **built** a package
+from a revision. A reviewer **approved** that package. An endpoint
+**served** some bytes. Which link can you draw from the approval to
+the bytes?
 
-The edge role matters. A test report derived from a build is not evidence that
-the build was deployed. A release page linked to a package is not proof that
-the package bytes came from the reviewed source. A rollback record related to
-an incident is not proof that every effect was reversed.
+Leave it blank until you compare the package with the observed
+response. The command and its acknowledgment can explain why a
+release was expected. Drawing a line labeled “served” from that
+acknowledgment would put the conclusion into the diagram before
+anyone had checked it.
 
 Each important artifact has a semantic identity and a content identity. A
 semantic identity says what role the object plays: the release candidate for
@@ -109,6 +105,42 @@ the one that affected the world. Signatures bind a key and message; they do
 not make the key holder a legitimate authority. Attestation can narrow the
 trusted base while leaving hardware, firmware, configuration, and semantic
 interpretation as assumptions.
+
+### Can you pool these scores? {#pool-scores}
+
+A release team wants at least 90% of distinct cases to pass.
+It has three invented reports on the same system.
+
+| Report | Passed | Tested |
+|---|---:|---:|
+| Lab A | 90 | 100 |
+| Newsletter quoting A | 90 | 100 |
+| Lab B | 18 | 20 |
+
+The newsletter copies A exactly. Ten of B’s cases also appear in A.
+Both labs recorded the same outcome on every shared case. Each lab
+tested each of its cases once. Does the release clear the threshold?
+
+<details>
+<summary>Count each case once</summary>
+
+There are 110 distinct cases. You need 99 passes. Adding the two
+labs gives 108 passes before removing duplicates. The missing
+number is how many **passes** the labs share.
+
+* Ten shared passes leave 98. Hold the release.
+* Nine shared passes leave 99. The score just qualifies.
+* Eight shared passes leave 100. The score qualifies.
+
+B has only two failures, so fewer than eight shared passes are
+impossible. All three reports say 90% and the decision is still
+open. Ask for the outcomes on the ten shared cases. If outcomes
+conflict, stop and reconcile how the teams scored them.
+
+[Reconstruct the records](https://corbensorenson.github.io/asi-stack-book/chapters/artifact-graphs-audit-logs-and-replay.html#preserve-provenance-route-relevance).
+Would crediting a different author change the case count?
+
+</details>
 
 ## Audit Logs Are Event Claims
 
@@ -316,7 +348,50 @@ worker or stale process caused no effect.
 
 ### Which record can witness delivery? {#reader-depth-end-to-end-arguments-1984}
 
+In this hypothetical release, the sender records request `P-41` at
+10:00. The connection times out at 10:01. At 10:02 you find a receiver
+journal entry for `P-41` that records the new package digest. At 10:03
+a customer still receives the old bytes from a regional mirror. Choose
+between sending the release again, declaring success or checking the
+route the customer used.
+
+<details>
+<summary>Reconcile the two observations</summary>
+
+Keep the receiver’s commit. It answers the question that a blind retry
+would ask a second time. Leave delivery open for that mirror. Check the
+served digest there after the expected refresh and repeat the customer’s
+request. If the new bytes arrive but the request still fails, investigate
+the package separately. If you cannot identify which request the journal
+entry belongs to, keep the commit uncertain too.
+
+</details>
+
 After a timeout, mark three separate questions: did the sender try, did the receiver commit, and did the user get the result? A journal can settle the second. Inspect the rendered link for the third. Saltzer, Reed, and Clark locate the check at the endpoint that can observe the promised property. [End-to-End Arguments in System Design](https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf)
+
+Now try the [local prediction exercise](https://corbensorenson.github.io/asi-stack-book/chapters/integrated-reference-architecture.html#retry-effect-check).
+The worker stores one prediction and exits without sending a reply.
+You find its key in the receiving database. Another worker offers to
+repeat the request under that key with an updated prediction. The
+original grant has since been cancelled. What can you close?
+
+<details>
+<summary>Check the payload before resolving the timeout</summary>
+
+Compare the stored prediction, its model version and purpose with
+the original request. If they match, record that the first insertion
+happened. Keep that history after cancellation. A different prediction
+is a new decision. Hold it for review. Reusing the key could make the
+second worker think the database accepted the new value when it still
+holds the old one.
+
+The local follow-up checked those fields and left one row. In a separate check on copies, the test
+gave the worker and observer the same outdated
+value. They agreed. Only an independent record of what the task now
+required exposed the error. In the mirror example, whose observation
+could supply that missing information?
+
+</details>
 
 ## Observation Has a Budget and a Failure Policy
 
@@ -498,7 +573,7 @@ flowchart TD
 
 :::
 
-*Figure. Recovery is an account of specific state and effects. Restoration,
+*Illustration. Recovery is an account of specific state and effects. Restoration,
 compensation, and unresolved consequences can coexist.*
 
 Scroll inside the frame when needed; the complete text version is above.
@@ -674,29 +749,45 @@ funded exit.
 **Green closure.** Service restoration erases affected-party obligations and
 unknown external effects.
 
-## The Strongest Simpler Baseline
+## Can the operator recover with existing tools? {#the-strongest-simpler-baseline}
 
-The strongest baseline uses version control, reproducible builds, signed
-artifacts, role-based access, established CI/CD, cloud audit logs, deployment
-health checks, incident command, backups, runbooks, and post-incident review.
-These systems already solve much of the practical problem and should be used
-well before inventing a universal graph or adapter protocol.
+Give the operations team its normal tools. It can check signed builds,
+read the service as a customer, restore a backup and monitor the
+result. [NIST SP 800-61 Rev. 3, RC.RP-04 and RC.RP-05](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf#page=42)
+already call for checking recovery with system owners and verifying
+the restored service. Comparing a proposed observer with a team that
+only reads the command log would leave out a serious alternative.
 
-The proposed architecture earns its cost when artifacts and effects cross many
-tools, agents, organizations, and support decisions; when authority must remain
-bound to parent work; when replay grades are routinely confused; or when
-correction must propagate across technical and epistemic consumers.
+Try separating **what the team can see** from **where it checks**.
+In a local exercise, a caller could ask a second endpoint for status.
+A gateway could read that same information on the caller’s behalf.
+Which one resolved more cases?
 
-Comparison should measure unauthorized attempts, provenance defects, time to
-detect actual-state divergence, rollback completeness, residual discovery,
-containment, service preservation, recurrence, human load, latency, and total
-cost. Counts of nodes, receipts, logs, or incident fields are not outcomes.
+<details>
+<summary>Compare the same requests before counting the calls</summary>
 
-If ordinary supply-chain and site-reliability practice produces equal
-traceability, enforcement, observation, and recovery with less burden, the
-architecture should consolidate around those practices.
+Out of 288 constructed cases, the primary status alone verified 48
+closures. Each route with the second reading verified the same 80.
+The extra 32 split evenly between a stale primary and an unavailable
+one. For the other 208, both routes held the case or sought help.
 
-## What the Current Work Establishes
+The gateway cut caller requests from 480 to 288 while increasing
+status traffic from 75,960 to 130,128 bytes. Both routes made 480
+underlying reads. The gateway moved work across the boundary.
+An operator pricing network traffic could choose differently from
+one trying to save caller requests.
+
+[Inspect the paired results](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/experiments/p5_u1_governed_repository_change/prospective_receiver_availability_results.md)
+
+</details>
+
+The standards document describes a practice. The numbers come from
+four task families designed for the exercise. Keep the simpler status
+check when it answers the question. If a second reading can change
+the decision, ask whether it could also repeat the first source’s
+mistake. A second address alone gives no assurance of independence.
+
+## How much recovery has been demonstrated? {#what-the-current-work-establishes}
 
 The three technical owners have substantial but bounded executable artifacts.
 Combining them here does not create deployment evidence or promote a core
@@ -769,7 +860,7 @@ copies as operational obligations. It would learn from incidents without
 rewriting failed history or allowing successful recovery to promote unrelated
 safety claims.
 
-## The Strongest Objection
+## Can the incident record become another failure? {#the-strongest-objection}
 
 Artifact graphs, adapters, and incident packets can become an elaborate
 simulation of control. Tools can escape mediation. Logs can omit effects.
@@ -792,7 +883,7 @@ observed.
 No local proof can close the semantic and physical gap by itself. That gap is
 managed through layered evidence and residual custody, not declared absent.
 
-## Evidence That Would Change the Conclusion
+## Which safeguards could ordinary tools replace? {#evidence-that-would-change-the-conclusion}
 
 The design should narrow if standard provenance, permissions, deployment
 health checks, and incident practice achieve equal outcomes with lower

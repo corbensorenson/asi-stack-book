@@ -24,6 +24,14 @@ def main() -> None:
         for chapter in part["chapters"]
         if chapter["id"] == "verification-bandwidth-and-context-adequacy"
     )
+    # This installer predates the transaction model. Running it twice
+    # would overwrite later target descriptions in both proof inventories.
+    if any(target.get("module") == MODULE for target in chapter["proof_targets"]):
+        if {target["tag"] for target in chapter["proof_targets"]
+                if target.get("module") == MODULE} != set(TARGETS):
+            raise ValueError("Review the partial verification bandwidth migration")
+        print("Verification bandwidth targets already integrated")
+        return
     for target in chapter["proof_targets"]:
         if target["tag"] in TARGETS:
             target["module"] = MODULE

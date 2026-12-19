@@ -9,6 +9,8 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from projection_files import install_manifest, manifest_bytes
+
 
 ROOT = Path(__file__).resolve().parents[1]
 STRUCTURE = ROOT / "book_structure.json"
@@ -230,14 +232,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true', help='Verify ledger without changing tracked files')
     args = parser.parse_args()
+    prior = manifest_bytes(OUT)
+    previous = json.loads(prior) if prior is not None else None
     value = build()
-    previous = load(OUT) if OUT.is_file() else None
     comparable = {**value, 'generated_at_utc': previous['generated_at_utc']} if previous else value
     changed = previous != comparable
     if args.check and changed:
         raise SystemExit('YouTube ledger is stale; reconcile its manifest owner before rebuilding this projection.')
     if not args.check and changed:
-        OUT.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+        install_manifest(OUT, prior, value, build, clock_field="generated_at_utc")
     counts = value["counts"]
     print(
         f"{'Checked' if args.check else 'Reconciled'} YouTube ledger: "

@@ -2,11 +2,11 @@
 
 Chapter ID: `policy-optimization-and-learning-from-feedback`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/policy-optimization-and-learning-from-feedback.qmd) · [Check the review](../../evidence_quality/claim_reviews/policy-optimization-and-learning-from-feedback.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -86,9 +86,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `policy-optimization-and-learning-from-feedback.formal.policy-optimization-promotion-route-failure-routes` | `formal_target` | `formal` | `semantically_reviewed` | All finite update-lifecycle routes reject or redirect incomplete scope, state, update, evaluation, adjudication, lease, rollback, or readmission records before bounded use. |
 | `policy-optimization-and-learning-from-feedback.formal.policy-optimization-lease-probe-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The independently consumed six-sample/five-candidate lease probe and the reachable lifecycle preserve three rejected controls, experimental-only use, versioned readmission, and no support or external-effect authority. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

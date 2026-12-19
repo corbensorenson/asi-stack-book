@@ -58,3 +58,7 @@ construction, performance result, or security claim was reproduced locally.
 
 - Which compositions preserve usable AI quality and latency under a complete
   end-to-end leakage and cost boundary?
+
+## December 12, 2026 passage review
+
+The [specific page consulted](https://csrc.nist.gov/Projects/pec/fhe) is the project’s discussion of fully homomorphic encryption. The catalog previously used only the broader program name. The year in the citation is the review year for a living page. Its opening definition leaves the permitted use, correctness and cost of a particular computation open.

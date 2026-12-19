@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import argparse
 import re
-import shutil
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from tempfile import NamedTemporaryFile
-from zipfile import ZipFile, ZipInfo
+
+from review_capture import repair_archive
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,17 +38,6 @@ def fail(errors: list[str]) -> None:
     sys.exit(1)
 
 
-def clone_info(info: ZipInfo) -> ZipInfo:
-    cloned = ZipInfo(info.filename, date_time=info.date_time)
-    cloned.comment = info.comment
-    cloned.extra = info.extra
-    cloned.internal_attr = info.internal_attr
-    cloned.external_attr = info.external_attr
-    cloned.create_system = info.create_system
-    cloned.compress_type = info.compress_type
-    return cloned
-
-
 def unwrap_hyperlink(document_xml: str, relationship_id: str) -> tuple[str, int]:
     pattern = re.compile(
         rf"""<w:hyperlink\b(?=[^>]*\br:id=["']{re.escape(relationship_id)}["'])[^>]*>(.*?)</w:hyperlink>""",
@@ -58,17 +47,15 @@ def unwrap_hyperlink(document_xml: str, relationship_id: str) -> tuple[str, int]
 
 
 def repair_docx(path: Path, check: bool = False) -> dict[str, object]:
-    if not path.exists():
-        fail([f"Missing DOCX artifact: {rel(path)}. Run `python3 scripts/render_curated_reader_formats.py --formats docx` first."])
-
-    with ZipFile(path, "r") as source:
+    path = path.absolute()
+    with repair_archive(ROOT, path, DEFAULT_DOCX, check=check) as (source, edits):
         infos = source.infolist()
         names = {info.filename for info in infos}
         for required in (DOCUMENT_XML, DOCUMENT_RELS):
             if required not in names:
                 fail([f"DOCX package missing required entry: {required}"])
-        document_xml = source.read(DOCUMENT_XML).decode("utf-8", errors="replace")
-        rels_xml = source.read(DOCUMENT_RELS).decode("utf-8", errors="replace")
+        document_xml = source.read(DOCUMENT_XML).decode("utf-8")
+        rels_xml = source.read(DOCUMENT_RELS).decode("utf-8")
 
         relationship_ids = QMD_REL_RE.findall(rels_xml)
         already_repaired = not relationship_ids and not RAW_QMD_HREF_RE.search(rels_xml)
@@ -87,26 +74,11 @@ def repair_docx(path: Path, check: bool = False) -> dict[str, object]:
         if not relationship_ids and not already_repaired:
             fail(["expected a .qmd relationship target or already-repaired DOCX package, but neither was found."])
 
-        rewritten_entries: list[tuple[ZipInfo, bytes]] = []
-        for info in infos:
-            data = source.read(info.filename)
-            if info.filename == DOCUMENT_XML:
-                data = document_xml.encode("utf-8")
-            elif info.filename == DOCUMENT_RELS:
-                data = rels_xml.encode("utf-8")
-            rewritten_entries.append((clone_info(info), data))
-
-    if not check and relationship_ids:
-        with NamedTemporaryFile("wb", delete=False, dir=str(path.parent), suffix=".docx") as handle:
-            temp_path = Path(handle.name)
-        try:
-            with ZipFile(temp_path, "w") as target:
-                for info, data in rewritten_entries:
-                    target.writestr(info, data)
-            shutil.move(str(temp_path), path)
-        finally:
-            if temp_path.exists():
-                temp_path.unlink()
+        ET.fromstring(document_xml)
+        ET.fromstring(rels_xml)
+        if relationship_ids:
+            edits[DOCUMENT_XML] = document_xml.encode("utf-8")
+            edits[DOCUMENT_RELS] = rels_xml.encode("utf-8")
 
     return {
         "docx": rel(path),
@@ -134,4 +106,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, KeyError, ET.ParseError, RuntimeError) as error:
+        raise SystemExit(f"Reader package repair refused: {error}") from error

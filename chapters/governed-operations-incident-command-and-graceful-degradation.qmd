@@ -4,7 +4,7 @@ chapter_id: "governed-operations-incident-command-and-graceful-degradation"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.4 integrated reader chapter"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "scf"
   - "deterministic_capability_compilation"
@@ -27,6 +27,12 @@ open_evidence_gaps:
   - "NIST incident-response transfer to autonomous AI has not been independently validated."
   - "The schema, fixture, independent consumer, mutations, and Lean model establish finite declared-record consequences only; they do not establish detector quality, inventory completeness, effect reversal, fallback usefulness, or recovery efficacy."
 ---
+
+The status page is green again. A customer still receives duplicate
+notifications. Keep the incident open for that customer while checking
+which requests were delivered before the restart. If the queue is empty
+and the duplicate is a stale display, repeating delivery would make
+the problem worse. [Consider what a correction can restore](#depth-sagas-1987).
 
 ## Chapter status
 
@@ -193,12 +199,15 @@ Calling all of these cases “rolled back” hides the residual that matters mos
 An incident plan can fail through authority ambiguity. Several teams may each
 believe they command the response; no one may have power to revoke the relevant
 tool; a communications owner may disclose before evidence is preserved; or an
-emergency role may persist after the emergency. NIST SP 800-61 Rev. 3 provides
-the appropriate generic baseline—preparation integrated with risk management,
-then detection, response, recovery, and improvement—but the AI adaptation must
-bind model, policy, data, evaluator, learning state, human feedback, and
-external-effect identity explicitly. Renaming an ordinary incident process does
-not perform that adaptation.
+emergency role may persist after the emergency. [NIST SP 800-61 Rev. 3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf#page=14)
+describes work shared across teams and organizations.
+Suppose the operator restores a service and the support desk
+confirms recovery by reading the operator’s report.
+How many observations show that the customer received the correction?
+None. Keep the customer’s case open until someone checks delivery.
+For this service, identify the model, policy, data, evaluator,
+learning state, feedback and external effect of the original decision.
+A second report may be a copy of the first.
 
 Finally, graceful degradation is not “keep something running.” A reduced mode
 can silently widen data access, route to an unqualified model, drop a safeguard,
@@ -343,7 +352,10 @@ to that transition. A service can move backward when a detector, acceptance
 test, residual check, or new observation defeats the current hypothesis.
 
 ```{mermaid}
+%%| fig-cap: "Proposed recovery process. A document service may be reachable again while recent edits remain missing. Reconcile those edits before declaring normal service."
 flowchart TD
+  accTitle: Which service state follows an incident
+  accDescr: An initial report can be resolved or become a declared incident. After containment, the service may operate at reduced scope, switch to a human route or pause. Reconcile effects before independent checks. Recovery can fail, lead to retirement or enter monitored service where recurrence reopens the incident.
     Normal["Normal<br/>admitted envelope"]
     Suspected["Suspected<br/>competing hypotheses"]
     Declared["Declared<br/>scoped command lease"]
@@ -597,9 +609,10 @@ postmortem, or turning emergency power into permanent policy.
 
 ### Recovery regret and three clocks
 
-The Regret Engine source (`regret_engine`) makes the incident-to-learning
-handoff temporal.
-**Reaction** operates in seconds or minutes: stop, contain, roll back, disable a
+[Sorenson’s Regret Engine](../papers/regret_engine.html#reaction-clock) proposes three timescales for responding to an incident.
+Distinguish the
+immediate response from [repair](../papers/regret_engine.html#adaptation-clock) and
+[changes to the governing rules](../papers/regret_engine.html#constitutional-clock). **Reaction** operates in seconds or minutes: stop, contain, roll back, disable a
 route, preserve evidence, disclose, or escalate. **Adaptation** operates over
 episodes or days: replay, local repair, monitor revision, guarded procedure
 compilation, shadow, and canary qualification. **Constitutional review** changes
@@ -1142,7 +1155,7 @@ NIST conformance, and it does not prove that any real recovery path works.
 | `theseus_operator_os` | Shared command vocabulary, durable work board, channel parity, visible modes, TTLs, kill switches, node state, feedback routing, and operator surfaces. | Implementation/control-surface note; no board, dashboard, command channel, incident drill, usability, or unattended-safety result was run here. |
 | `viea` | Explicit command contracts, roles, constraints, verification, failure behavior, artifacts, runtime targets, feedback, residuals, and regression coverage. | Architecture proposal; does not establish incident detection, effect arrest, recovery, deployment, or field-feedback performance. |
 | `talos` | Typed jobs, contract locks, tool isolation, evidence, audit, replay, adjudication, delivery, approval gates, and controlled execution. | Execution-OS design source; no Talos runtime, security enforcement, incident game day, graceful-degradation result, or benchmark reproduction. |
-| `platonic_world_model` | Explicit observed versus predicted state, world branches, grounding qualifications, semantic versions, residuals, authority separation, dependency-aware change, containment, and rollback distinctions. | Conceptual semantic architecture; no implemented substrate, state-reconciliation service, incident standard, recovery evidence, grounding result, or safety result. |
+| `platonic_world_model` | [Sorenson’s distinction between predictions and observations](../papers/platonic_world_model.html#world-branches) keeps a forecast of recovery separate from a later retry. | The proposal supplies no incident standard or recovery measurement. |
 
 The crosswalk supports the vocabulary and design synthesis. It does not combine
 nine limited records into empirical support. Source-note availability and
@@ -1151,14 +1164,14 @@ core remains at `argument`.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Governed Operations, Incident Command, and Graceful Degradation's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `regret_engine` | Passage-reviewed Corben architecture source: [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). Corben-authored August 2026 conceptual architecture and research program for decision-time-fair Governed Counterfactual Regret, immutable Decision Capsules, admissible comparator contracts, sparse Regret Tensors, append-only Regret Packets, prospective regret control, regret-aware replay, regret-to-rule compilation, three update clocks, root-cause adjudication, and bounded update leases. Existing chapters are upgraded first; no implementation, experiment, reproduction, causal-identification result, formal proof, safety result, support transition, SOTA, AGI, or ASI is inferred. | The bibliography and Markdown figure companions were not supplied; the DOCX embeds its visual material. All propositions, algorithms, experiments, and architecture claims remain proposed rather than independently validated. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `assurance_shift_learning` | Passage-reviewed comparator: [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds fast containment versus slow consolidation, recovery effectiveness as a coequal metric, and a prohibition on direct incident-to-gradient transitions. | No deployed detection, containment, recovery, consolidation, or recurrence result was observed. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds a governed incident-learning handoff that preserves fast containment while adjudicating whether and where lessons may become durable changes. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_sagas_1987` | Passage-reviewed comparator: Sagas. The authors divide a long transaction into smaller transactions that can interleave, with compensations for already completed steps if the sequence fails. | A compensation repairs a specified consequence. It does not erase historical visibility or guarantee compensation succeeds in a different system. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `regret_engine` | **Author manuscript** · [The Regret Engine: Governed Counterfactual Learning Signals for Continual Adaptation, Prospective Risk Control, and Self-Correction in Artificial Agents](../papers/regret_engine.html). The proposal separates incident response, subsequent repair and changes to the governing rules. | The suggested timescales supply no measured recovery target. |
+| `assurance_shift_learning` | **Author manuscript** · [When Success Stops Teaching: Assurance-Shift Learning and Governed Residual Boundary Learning for Mature AI Systems](../papers/assurance_shift_learning.html). Adds fast containment versus slow consolidation, recovery effectiveness as a coequal metric, and a prohibition on direct incident-to-gradient transitions. | No deployed detection, containment, recovery, consolidation, or recurrence result was observed. |
+| `adjudicated_persistence` | **Author manuscript** · [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Adds a governed incident-learning handoff that preserves fast containment while adjudicating whether and where lessons may become durable changes. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. |
+| `ext_sagas_1987` | **External comparator** · Sagas. The authors divide a long transaction into smaller transactions that can interleave, with compensations for already completed steps if the sequence fails. | A compensation repairs a specified consequence. It does not erase historical visibility or guarantee compensation succeeds in a different system. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Evidence and non-claims
@@ -1211,46 +1224,23 @@ they do not meet those wider obligations.
 
 ## Summary
 
-Governed operations begins when an admitted system starts changing the world.
-[Readiness](readiness-gates-residual-escrow-and-quarantine.qmd) still bounds
-which uses are eligible. A failed monitor or a changed dependency can remove
-that eligibility. Operations contains the effects, records the cause and
-limits of recovery, and returns the restored or replacement candidate for
-qualification before normal traffic resumes. Incident command retains the
-observations, authority, disclosure, and unresolved effects throughout.
+A service restarts.
+The team can read the current record again.
+What happened before the interruption?
+In the [editor’s hold](#grant-to-effect-recovery), the current permission is at revision 2.
+The history shows that the hold was recorded while revision 1 was active.
+Keep that history.
+A decision to change the hold now needs its own authority.
 
-The architecture refuses several convenient substitutions. Monitoring is not
-command. A kill switch is not containment. A backup is not an independent
-fallback. A loaded checkpoint is not effect-complete recovery. A staffed
-runbook is not meaningful manual control. A postmortem is not learning until
-its proposals pass through the owners of evidence, policy, readiness, and
-change.
-
-Its distinctive AI adaptation must still earn its cost against strong ordinary
-operations. The honest route is a bounded reference implementation, rejecting
-mutation suites, adversarial game days, matched stop-only and generic-SRE
-baselines, independent outcome truth, complete cost and burden accounting, and
-a competence-gated natural campaign. The authored case and bounded P5 slices make selected record, state, and
-effect boundaries executable. The retrospective publication chain illustrates
-an operational happy path, not incident recovery. Flagship T4 remains a
-prospective natural incident/effect burden. Completing the chapter preserves
-those results and missing obligations without narrating the future campaign as
-finished.
+In another ordering the permission changed first.
+If a current observation confirms that the write never happened, the team can record its absence.
+If the only observation is stale, leave the question open and assign someone to check.
+The local test ends at a synthetic record.
+It gives no assurance that an external recipient has recovered. [Readiness](readiness-gates-residual-escrow-and-quarantine.qmd) still bounds the decision to resume service.
+Any remedy for outstanding effects needs an owner and its own evidence.
 
 ## Handoff
 
-Safety Cases and Structured Assurance supplies the scoped claims, assumptions,
-defeaters, safeguards, and decision boundaries whose failure can trigger or
-constrain an incident. Governed Operations turns those live violations into
-observable hypotheses, expiring command authority, containment, degraded or
-fallback service, effect-aware recovery, disclosure, residuals, and—when
-recovery cannot be earned—decommissioning.
-
-Adjudicated Persistence and the Adaptive Commit Boundary receives only bounded
-incident residuals and lesson hypotheses with their exact evidence, failed
-controls, affected identities, costs, uncertainty, privacy limits, and
-non-claims. It decides whether the experience is learning-eligible, whether any
-durable change is admissible, and which persistence surfaces may carry it.
-Emergency authority expires at this boundary; an urgent incident lesson is
-never permanent update authority by implication. A policy or parameter route,
-when selected, proceeds next through the separate Governed Policy Update Lease.
+The incident team proposes a permanent change to prevent the same mistake.
+Which observation belongs in a lesson and who can authorize a change that will affect future users?
+Take that question to [Adjudicated Persistence and the Adaptive Commit Boundary](adjudicated-persistence-and-the-adaptive-commit-boundary.qmd), keeping the temporary incident permission separate from the proposed lasting change.

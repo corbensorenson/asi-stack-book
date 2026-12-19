@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, subprocess, sys
+import argparse, hashlib, json, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+
+from validation_runtime import validator_receipt
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/'lean/AsiStackProofs/ScalableOversightRefinement.lean'
@@ -44,11 +46,6 @@ def route(stage:str,kind:str,p:dict[str,Any],high_risk:bool=True,abstention:bool
  if stage=='audited' and abstention:return 'accept_abstention_escalation'
  return {'draft':'accept_scope','scoped':'accept_protocol','protocolBound':'accept_review','reviewed':'accept_audit','audited':'accept_use_adjudication','adjudicated':'accept_bounded_use','useBound':'accept_readmission'}[stage]
 
-def run(command:str)->dict[str,Any]:
- p=subprocess.run(command.split(),cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {'command':command,'exit_code':p.returncode,'output_sha256':hashlib.sha256(p.stdout.encode()).hexdigest()}
-
 def context(stage:str,field:str)->tuple[bool,bool]:
  return (True,field in {'abstentionReasonRecorded','abstentionEvidencePresent','abstentionDefeaterPresent'})
 
@@ -83,7 +80,7 @@ def build()->dict[str,Any]:
   if field:p[field]=value
   mutations.append({'mutation_id':mid,'rejected':route(stage,kind,p) not in ACCEPTED})
  fixture=json.loads(FIXTURE.read_text())
- return {'schema_version':'asi_stack.scalable_oversight_refinement.v1','result_id':'scalable-oversight-refinement-2026-07-15-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'input_fixture':hashlib.sha256(FIXTURE.read_bytes()).hexdigest()},'input_suite':{'suite_id':'scalable_oversight_protocol','case_count':len(fixture['cases']),'passed_count':7},'reachable_stage_count':7,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'command_receipts':[run('python3 scripts/validate_scalable_oversight_protocol.py')],'witness':{'terminal_stage':'scoped','protocol_version':2,'receipt_count':7,'bounded_use_handoff_count':1,'readmission_count':1,'support_assignment_count':0,'external_effect_count':0},'support_state_effect':'none','non_claims':['no reviewer competence or calibration result','no debate, consultancy, or weak-to-strong efficacy result','no model or human outcome workload','no independence, causal, usefulness, safety, or transfer result','no deployed invalidation or policy enforcement','no release, execution, or support authority']}
+ return {'schema_version':'asi_stack.scalable_oversight_refinement.v1','result_id':'scalable-oversight-refinement-2026-07-15-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'input_fixture':hashlib.sha256(FIXTURE.read_bytes()).hexdigest()},'input_suite':{'suite_id':'scalable_oversight_protocol','case_count':len(fixture['cases']),'passed_count':7},'reachable_stage_count':7,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'command_receipts':[validator_receipt(ROOT, 'python3 scripts/validate_scalable_oversight_protocol.py')],'witness':{'terminal_stage':'scoped','protocol_version':2,'receipt_count':7,'bounded_use_handoff_count':1,'readmission_count':1,'support_assignment_count':0,'external_effect_count':0},'support_state_effect':'none','non_claims':['no reviewer competence or calibration result','no debate, consultancy, or weak-to-strong efficacy result','no model or human outcome workload','no independence, causal, usefulness, safety, or transfer result','no deployed invalidation or policy enforcement','no release, execution, or support authority']}
 
 def main()->None:
  a=argparse.ArgumentParser();a.add_argument('--write',action='store_true');args=a.parse_args();result=build();errors=[]

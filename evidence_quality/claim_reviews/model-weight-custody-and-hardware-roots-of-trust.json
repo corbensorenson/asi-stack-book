@@ -5,9 +5,9 @@
   "semantic_sweep": {
     "reviewed_source": "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd",
     "structured_atoms_reviewed": 71,
-    "prose_candidates_adjudicated": 96,
+    "prose_candidates_adjudicated": 92,
     "unowned_material_claims": 0,
-    "review_note": "Reviewed the complete chapter, all nine assigned source notes and passage-mapping limits, the eight-record deterministic custody route fixture, all 44 Lean declarations under eight manifest targets, nine route mutations, twelve lifecycle controls, six erased-state event kinds, twenty-four canonical descendant-key inventory permutations, every manifest atom, all prose scanner candidates, the worked custody trace, flow diagram, test plan, source crosswalk, summary, and handoff. The sweep replaced file-centric custody with a threat-model-bound model-family and derivative-closure contract; separated Attester Evidence, Verifier appraisal, Attestation Result, Relying-Party authorization, key release, observed load/use effects, runtime authority, and distribution authority; added exact key lifecycle, plaintext and output-extraction exposure, role-dependency, backup/recovery, incident/revocation, effort-relative sanitization, privacy/rights, availability, cost, and irreversible-release semantics; installed strong comparators, effect-bearing workload requirements, joint metrics, causal ablations, independent replication, transfer, and explicit promotion/refutation gates; and preserved zero chapter-core support effect. The 2026-08-03 proof pass makes descendant-key revocation identity-complete, adds rejected-state and terminal-erasure guarantees, proves count-only exact admission impossible, and preserves the same evidence ceiling and support state. The security/custody EM2 publication-composition additions were re-reviewed; scanner deltas are line-wrapped ownership or non-inference clauses, and the composition adds no new material or support-bearing claim. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope."
+    "review_note": "Reviewed the complete chapter, all nine assigned source notes and passage-mapping limits, the eight-record deterministic custody route fixture, all 44 Lean declarations under eight manifest targets, nine route mutations, twelve lifecycle controls, six erased-state event kinds, twenty-four canonical descendant-key inventory permutations, every manifest atom, all prose scanner candidates, the worked custody trace, flow diagram, test plan, source crosswalk, summary, and handoff. The sweep replaced file-centric custody with a threat-model-bound model-family and derivative-closure contract; separated Attester Evidence, Verifier appraisal, Attestation Result, Relying-Party authorization, key release, observed load/use effects, runtime authority, and distribution authority; added exact key lifecycle, plaintext and output-extraction exposure, role-dependency, backup/recovery, incident/revocation, effort-relative sanitization, privacy/rights, availability, cost, and irreversible-release semantics; installed strong comparators, effect-bearing workload requirements, joint metrics, causal ablations, independent replication, transfer, and explicit promotion/refutation gates; and preserved zero chapter-core support effect. The 2026-08-03 proof pass makes descendant-key revocation identity-complete, adds rejected-state and terminal-erasure guarantees, proves count-only exact admission impossible, and preserves the same evidence ceiling and support state. The security/custody EM2 publication-composition additions were re-reviewed; scanner deltas are line-wrapped ownership or non-inference clauses, and the composition adds no new material or support-bearing claim. The November 22 manuscript review reconciled changed prose fragments, scoped fixture and source reports, and restated controls to the current chapter written for the living book. The prior dispositions of removed scanner sentences are retained in the lineage. Claim support and stable atom identities retain their recorded scope. December 11, 2026. The W-17 example gives the exact-match comparator credit for rejecting W-17b. The change leaves support and evidence ownership intact. December 12, 2026. The loading example distinguishes mapping a file from observing resident rows. The earlier claim and its support remain unchanged. Reviewed the closing example and next decision on 2026-12-12. The lab checks the exact version before extending a permission."
   },
   "chapter_defaults": {
     "review_state": "semantically_reviewed",
@@ -221,16 +221,6 @@
       "state": "duplicate_of_atom",
       "rationale": "The measured-fact-only sentence states the exact least-authority meaning already owned by the attestation invariant.",
       "target_atom_id": "model-weight-custody-and-hardware-roots-of-trust.invariant.006"
-    },
-    "model-weight-custody-and-hardware-roots-of-trust.prose.05e578647f74": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the bounded attestation non-inference rule.",
-      "target_atom_id": "model-weight-custody-and-hardware-roots-of-trust.invariant.006"
-    },
-    "model-weight-custody-and-hardware-roots-of-trust.prose.f81ca13b8c25": {
-      "state": "duplicate_of_atom",
-      "rationale": "Human-path restatement of fail-closed custody admission.",
-      "target_atom_id": "model-weight-custody-and-hardware-roots-of-trust.invariant.001"
     },
     "model-weight-custody-and-hardware-roots-of-trust.prose.b3a1d4f9db23": {
       "state": "editorial_or_question",
@@ -543,20 +533,6 @@
       "state": "nonmaterial_explanation",
       "rationale": "Editorial source-independence accounting rule, not another custody proposition."
     },
-    "model-weight-custody-and-hardware-roots-of-trust.prose.140a9447d530": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates the exact current finite evidence count.",
-      "target_atom_id": "model-weight-custody-and-hardware-roots-of-trust.minimum.001"
-    },
-    "model-weight-custody-and-hardware-roots-of-trust.prose.effbba13fd96": {
-      "state": "duplicate_of_atom",
-      "rationale": "Restates that current records do not demonstrate effective custody.",
-      "target_atom_id": "model-weight-custody-and-hardware-roots-of-trust.minimum.001"
-    },
-    "model-weight-custody-and-hardware-roots-of-trust.prose.2ef51a5d16c7": {
-      "state": "editorial_or_question",
-      "rationale": "Sentence continuation of the normative release non-claim."
-    },
     "model-weight-custody-and-hardware-roots-of-trust.prose.f7751737c34f": {
       "state": "nonmaterial_explanation",
       "rationale": "Line-wrapped mature-endpoint or current-result boundary already governed by structured chapter atoms; it adds no independent material claim."
@@ -652,6 +628,10 @@
     "model-weight-custody-and-hardware-roots-of-trust.prose.76c2926eb7a4": {
       "state": "nonmaterial_explanation",
       "rationale": "The scanner captured a clause from a worked example, comparison design, or limitation. Its full paragraph supplies the applicable condition and scope."
+    },
+    "model-weight-custody-and-hardware-roots-of-trust.prose.4c2d5d0af000": {
+      "state": "nonmaterial_explanation",
+      "rationale": "This example illustrates the existing custody distinction between an available file and observed working copies. No residency inference is made for an actual machine."
     }
   },
   "prose_review_lineage": [
@@ -682,6 +662,70 @@
       "retirement_reason": "The sentence was rewritten to remove formulaic prose while preserving its bounded meaning; the old sentence hash is no longer current prose.",
       "replacement_candidate_ids": [],
       "recorded_on": "2026-07-15"
+    },
+    {
+      "retired_candidate_id": "model-weight-custody-and-hardware-roots-of-trust.prose.05e578647f74",
+      "retired_source": "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd:71",
+      "retired_sentence": "environment, but it cannot make a difficult security or safety judgment true.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the bounded attestation non-inference rule.",
+        "target_atom_id": "model-weight-custody-and-hardware-roots-of-trust.invariant.006"
+      },
+      "retirement_reason": "The W-17 example gives the exact-match comparator credit for rejecting W-17b. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "model-weight-custody-and-hardware-roots-of-trust.prose.f81ca13b8c25",
+      "retired_source": "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd:72",
+      "retired_sentence": "If a required custody predicate is absent, the load must not proceed.",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Human-path restatement of fail-closed custody admission.",
+        "target_atom_id": "model-weight-custody-and-hardware-roots-of-trust.invariant.001"
+      },
+      "retirement_reason": "The W-17 example gives the exact-match comparator credit for rejecting W-17b. The technical claim and prior disposition remain available.",
+      "replacement_candidate_ids": [],
+      "recorded_on": "2026-12-11"
+    },
+    {
+      "retired_candidate_id": "model-weight-custody-and-hardware-roots-of-trust.prose.140a9447d530",
+      "retired_sentence": "The current evidence proves nine finite routing declarations and eight fixture",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates the exact current finite evidence count.",
+        "target_atom_id": "model-weight-custody-and-hardware-roots-of-trust.minimum.001"
+      },
+      "retirement_reason": "The lab checks the exact version before extending a permission.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd:1066",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "model-weight-custody-and-hardware-roots-of-trust.prose.2ef51a5d16c7",
+      "retired_sentence": "particular model should be used or released.",
+      "preserved_disposition": {
+        "state": "editorial_or_question",
+        "rationale": "Sentence continuation of the normative release non-claim."
+      },
+      "retirement_reason": "The lab checks the exact version before extending a permission.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd:1068",
+      "replacement_candidate_ids": []
+    },
+    {
+      "retired_candidate_id": "model-weight-custody-and-hardware-roots-of-trust.prose.effbba13fd96",
+      "retired_sentence": "It neither demonstrates effective custody nor resolves whether a",
+      "preserved_disposition": {
+        "state": "duplicate_of_atom",
+        "rationale": "Restates that current records do not demonstrate effective custody.",
+        "target_atom_id": "model-weight-custody-and-hardware-roots-of-trust.minimum.001"
+      },
+      "retirement_reason": "The lab checks the exact version before extending a permission.",
+      "recorded_on": "2026-12-12",
+      "retired_source": "chapters/model-weight-custody-and-hardware-roots-of-trust.qmd:1067",
+      "replacement_candidate_ids": []
     }
   ],
   "non_claims": [

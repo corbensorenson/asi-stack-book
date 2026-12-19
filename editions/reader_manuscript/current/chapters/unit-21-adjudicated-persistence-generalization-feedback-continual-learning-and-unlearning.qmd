@@ -3,17 +3,16 @@ title: "Adjudicated Persistence, Generalization, Feedback, Continual Learning, a
 unit_id: "unit-21"
 ---
 
-[See how a later training stage can erase an earlier skill.](https://corbensorenson.github.io/asi-stack-book/appendices/research-experiment-templates.html#typed-reader-study)
+Two patches pass the same tests. One team needs to remember a missing
+step. The other needs to fix a tool. Decide which is which before
+[checking what a later training stage can erase](https://corbensorenson.github.io/asi-stack-book/appendices/research-experiment-templates.html#typed-reader-study).
 
 ## The Same Green Patch, Two Different Lessons
 
-Continue the hypothetical repository story, not a reported learning trial.
-The learner sees two patches that produce the same visible result.
-Both repair a failing dependency upgrade. Both pass the test suite. Both are
-merged after review. If learning means collecting successful examples, the two
-events appear nearly interchangeable.
-
-They are not.
+In this fictional repository, both dependency upgrades pass review
+and merge. You can add one reminder to the team’s instructions.
+Where would it help? Where would it leave a preventable failure in
+every other project that uses the same tool?
 
 The first patch succeeds because the maintainer remembers an undocumented
 compatibility condition. The dependency may be upgraded only after a generated
@@ -28,29 +27,17 @@ future agents while leaving the faulty mechanism in place. A typed regression ch
 repaired or replaced. The check is not the repair itself; an admitted manual
 route may carry the work until the corrected implementation is qualified.
 
-Equal outcomes conceal unequal causes. A system that stores every success in
-memory accumulates folklore. A system that retrains on every success changes
-parameters when a test would have sufficed. A system that compiles every
-repeated behavior into a procedure can preserve an accidental workaround. A
-blanket refusal of updates can leave known correctable defects in place.
-Correct restraint after one uninformative success remains a legitimate choice.
+Try the smallest change that would prevent a repeat. If the missing
+fact matters only for one release, when should the reminder disappear?
+If repairing the tool helps every caller, what test would catch the
+defect if it returned?
 
-The question after an experience is therefore not simply, "What did we learn?"
-It is a sequence of harder questions:
-
-1. Did the outcome carry an informative lesson at all?
-2. Which causal account of the outcome remains plausible?
-3. What candidate change follows from that account?
-4. Where could the change persist?
-5. What is the least consequential locus that can solve the problem?
-6. What evidence and authority does that commitment require?
-7. How will the change be qualified, monitored, revised, and retired?
-
-This sequence is the adaptive commit boundary. It separates experience from
-durable structure. It is not a single omniscient controller. It is a governed
-decision process whose records can be challenged and whose commitments carry
-correction, retirement, and bounded recovery duties. Reversing one stored
-artifact does not undo every consequence of its earlier use.
+The **adaptive commit boundary** is the point where someone decides
+which part of a past experience should change future behavior.
+Record the proposed cause, a competing explanation and the place
+where the change will take effect. Name who can approve it, what
+would show it failed and how to retire it. Removing a rule later
+can stop future uses. Earlier decisions may still need repair.
 
 ### Decide the two patches while the evidence is in view
 
@@ -96,6 +83,13 @@ Rewarding visible updates favors activity over correction. Correct restraint
 must remain an admissible decision.
 
 ## Candidate Lessons Need Identity
+
+Return to [Friday pickup](unit-15-verification-bandwidth-claim-ledgers-and-proof.qmd#the-claim-everyone-approved). Replacing
+Friday everywhere breaks other depots. Propose a local rule to check
+the effective notice for this depot at answer time. Keep another depot
+as a negative control. If that changes too, withdraw the rule. Send
+the versioned proposal to [the release reviewer](unit-22-evaluation-readiness-thresholds-and-structured-assurance.qmd#readiness-is-a-state-transition).
+For alternatives, compare [where a lesson can live](#eight-places-a-lesson-can-live).
 
 A candidate lesson should be an artifact, not an atmosphere. It needs a stable
 identifier, proposition, scope, evidence lineage, causal alternatives,
@@ -162,7 +156,7 @@ flowchart TD
 
 :::
 
-*Figure. A lesson and a durable change are different objects. Qualification
+*Illustration. A lesson and a durable change are different objects. Qualification
 and a current commit grant stand between them.*
 
 Scroll inside the frame when needed; the complete text version is above.
@@ -382,31 +376,72 @@ events that produced it. Generalization is not a feeling that the rule is
 "fundamental." It is a forecast over a named population under stated
 conditions.
 
-The schema-ordering lesson might forecast success across repositories using the
-same generator and dependency family. It should name exclusions, expected
-failure modes, metrics, evaluation window, and what counts as a meaningful
-miss. New repositories become prospective tests rather than post hoc anecdotes.
+### What did the training schedule change? {#reader-schedule}
 
-Transfer asks whether the intervention remains useful under changed task,
-domain, model, organization, or execution environment. Scaling asks how its
-behavior changes with data, model capacity, compute, agent population, or
-deployment reach. These are distinct claims. A method can generalize within one
-distribution yet fail under scale because coordination or evaluator pressure
-changes.
+Return to [SET and PREVIEW](unit-14-virtual-context-and-durable-semantic-memory.qmd#reader-slot-and-field).
+Which schedule would you choose to recover committed values after 24
+events? In the [saved experiment](https://corbensorenson.github.io/asi-stack-book/appendices/research-experiment-templates.html#typed-reader-study)
+both raw readers trained for 900 batches. Across five seeds, staged
+training gave 33.9% on committed values and 48.0% on proposed ones.
+Interleaving gave 60.4% and 46.8%. Keep interleaving for the committed
+question if the proposed-field loss is acceptable. Each field reused
+2,048 test traces across seeds.
 
-Forecasts should be registered before outcomes are known. Repairs remain in the
-record. Failed forecasts are not deleted when a later version succeeds.
-Material changes in the learner, data, evaluator, or environment invalidate old
-qualification unless a prospective rule says otherwise.
+If the application already knows the field and key, use direct lookup.
+Giving a network the exact matching record changes its input. The 100%
+score there cannot measure the effect of scheduling. For a new failure,
+[check which signal the learner received](https://corbensorenson.github.io/asi-stack-book/chapters/learning-theory-generalization-and-scaling-science.html#model-failure-diagnosis).
 
-Recording failed forecasts prevents a favorable anecdote from becoming a
-general principle immune to counterevidence.
+### Will a third doubling pay off?
 
-Generalization evidence should travel with the realized lesson. A memory entry
-may be valid for dependency line D but not its successor. A procedure may have
-been qualified with one tool version. A parameter checkpoint may have passed
-one distribution and failed another. Consumers need those boundaries at use
-time, not only in an archived experiment report.
+Try an invented [scaling forecast](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/knowledge-graph/dictionary.html#term-scaling-law).
+At 1, 2 and 4 units of training compute, error is 24%, 18% and 15%.
+If each doubling halves the improvement, predict 13.5% at 8 units.
+The last-value baseline predicts 15%. Freeze both before scoring.
+
+Suppose a colleague offers to adjust the improvement factor once the
+answer arrives. What would that show? If the new error is between 12%
+and 15%, choosing the right fraction of the previous three-point gain
+will fit it exactly. Write down your fraction now. At what error would
+the two frozen predictions tie?
+
+<details>
+<summary>Open the held-out result</summary>
+
+Error was 14.8%. The trend missed by 1.3 points, the baseline by
+0.2. Keep the baseline for now. At 13.6% the trend would have won.
+The tie is halfway between the predictions, at 14.25%. After seeing
+14.8%, you could fit it by taking one fifteenth of the earlier
+three-point gain. To test that fraction, predict a fresh result.
+One held-out size gives little information about noise or another
+task family. Record the miss before fitting a different curve.
+
+</details>
+
+**Did the lesson help?** Suppose the teacher solves 50 of 100
+puzzles. The student learns from the teacher’s answers and solves
+60. With trusted labels a student of the same kind solves 90.
+Before paying for another round, ask for one more score. Which one?
+
+<details>
+<summary>Check what the student could already do</summary>
+
+The student solved 70 before the lesson. Keep that version. The
+trained student beat the teacher by ten and recovered a quarter
+of the gap from 50 to 90. It also lost ten on balance against the
+version you already had.
+
+Suppose the starting score was 55. Now the lesson gained five.
+Look at the puzzles that switched from correct to wrong. Would
+you still accept the gain if one of those mistakes mattered more
+than all the new successes?
+
+The counts are invented. The [published chess comparison](https://arxiv.org/pdf/2312.09390v1#page=32)
+includes a model that already saw chess games during pretraining.
+[Compare the four scores](https://corbensorenson.github.io/asi-stack-book/chapters/scalable-oversight-and-adversarial-ai-control.html#why-existing-approaches-are-insufficient)
+before calling the lesson a success.
+
+</details>
 
 Representation convergence needs an equally specific claim. The
 [2026 JEPA/Platonic Representation paper](https://arxiv.org/abs/2610.39302v1)
@@ -421,6 +456,12 @@ also remains distinct from our proposed Platonic World Model's semantic
 governance contracts.
 
 ## Feedback Is Evidence, Not an Objective
+
+A ticket machine can print a valid answer for every journey while
+sending 22 of 27 travellers to the wrong stop. [Inspect the three
+fine-tuning runs](../../training/instruction-tuning-and-adapters.html#sft-evidence).
+Then [change the teaching signal](../../training/preference-learning-and-alignment.html#preference-evidence).
+What is the smallest check that would have caught the regression?
 
 Feedback can come from users, reviewers, automated tests, reward models,
 environmental outcomes, affected parties, or the system's own monitors. Each
@@ -451,22 +492,12 @@ elapsed time alone does not retire the lesson. A changed learner or operating
 region can reactivate the bundle. These are proposed feedback and replay
 contracts, not measured learning gains, parameter unlearning or privacy erasure.
 
-Optimization begins only after this epistemic work, and it must preserve the
-difference between proxy and target. Improving a reward is evidence about the
-optimization process. It is not proof that the underlying objective improved.
-
-This is the anti-Goodhart boundary. A candidate policy needs target evaluations
-outside the reward used to produce it, held-out cases, contamination checks,
-reward-hacking probes, regression checks, authority review, and a rollback
-route. The stronger the optimization pressure, the less safe it is to infer
-target quality from proxy movement alone.
-
-Human feedback does not dissolve the problem. People can be inconsistent,
-fatigued, manipulated, strategically selective, or unable to inspect the
-relevant process. A persuasive system may improve its approval rate by changing
-the approver rather than the result. High-stakes feedback therefore needs
-independent channels, protected dissent, sampling of affected parties, and
-limits on the candidate's access to the evaluation process.
+A reviewer can approve more patches because the explanations have
+become more persuasive. To test the actual objective, ask someone
+else to inspect a sample of outputs without seeing the explanations.
+Include complaints from people who stopped using the tool. Keep
+dissent visible and check whether the learner saw the evaluation
+cases during training.
 
 ### A longer justification earns the wrong reward
 
@@ -474,11 +505,9 @@ A signed build and current grant suffice for approval. Append “the log is blue
 
 ## Policy Updates Are Leased Candidates
 
-A policy update should enter operation through a lease, not a coronation. The
-lease names the candidate identity, training process, eligible feedback,
-baseline, target and proxy metrics, holdouts, contamination checks, authority
-scope, canary population, stop conditions, residuals, rollback artifact, and
-expiry.
+Give a candidate update limited permission to run. Record how it
+was trained, the feedback it used, who approved it, whose work it
+can affect, what would stop the trial and when permission expires.
 
 The policy first runs in a shadow or bounded canary where its effects can be
 compared with a competent baseline. It cannot expand its own authority. The
@@ -822,49 +851,23 @@ how completely it can be challenged, narrowed, and withdrawn.
 
 ## Failure Modes
 
-**Outcome worship.** A score or success is stored as its own explanation.
+Return to the manifest editor. Three weeks after the fix, approvals
+are up and nobody has reported a dropped field. Is it time to retire
+the warning?
 
-**First-story lock-in.** The earliest causal account gains persistence before
-alternatives are recorded.
+First count how many files contained the optional field. If every
+such file went through manual review, the replacement tool has yet
+to face the case that broke its predecessor. Preserve the earlier
+failure and compare both tools on fresh files with that field.
+Have someone outside the training process inspect the output.
 
-**Parameter reflex.** Every useful signal becomes a training example even when
-a memory, test, tool repair, or environmental change fits better.
+If the new tool preserves the field, retire the warning only where
+the verified version runs. Check for older copies and for conflicting
+instructions in prompts and procedures. If the new tool fails,
+restore the manual route and identify which downstream files need
+repair. A quiet complaint log leaves all those files unaccounted for.
 
-**Memory landfill.** Temporary warnings remain active after stronger controls
-replace them.
-
-**Cross-locus duplication.** The same rule persists in prompts, memory,
-procedures, tools, and weights with no authority order.
-
-**Evaluator capture.** The learner improves the judge that then approves the
-learner.
-
-**Reward ontology.** Proxy improvement is reported as objective improvement.
-
-**Counterfactual hindsight.** Alternatives invented after an outcome are used
-to assign regret as if they were available before it.
-
-**Generalization by adjective.** A result is called robust or scalable without
-a prospective population and failure criterion.
-
-**Success-only memory.** Failed forecasts and update attempts disappear from
-the denominator.
-
-**Rollback theater.** One artifact is restored while descendant effects remain.
-
-**Forgetting by suppression.** A model stops emitting an answer under familiar
-prompts and the system claims deletion or privacy.
-
-**Deletion by inventory.** Removing known files is treated as proof that no
-copy, derivative, or influence remains.
-
-**Scientific self-confirmation.** One automated pipeline proposes, tests,
-selects, and validates a hypothesis through shared dependencies.
-
-**Permanent learning.** No review, expiry, or retirement condition accompanies
-the update.
-
-## The Strongest Simpler Baseline
+## Could the local owner keep the lesson? {#the-strongest-simpler-baseline}
 
 Give both cases to competent local owners with versioned notes, ordinary
 tests, training records and deletion tickets. Compare placement accuracy,
@@ -873,7 +876,7 @@ comprehension. Keep the local process where it can meet those obligations.
 A shared adjudicator earns its cost when a lesson crosses surfaces and a
 local decision loses something another owner needs to verify or undo.
 
-## What the Current Work Establishes
+## What did the update comparison resolve? {#what-the-current-work-establishes}
 
 The integrated adjudicator remains a research proposal. The repository
 checks specific parts of the decision with separate instruments:
@@ -904,14 +907,14 @@ the two incidents alone. Challenge the chosen placement with stale evidence,
 wider scope and failed recovery. Extend a later comparison to parameter
 updates only when it can observe the resulting behavior and recovery.
 
-## The Strongest Objection
+## Who pays for adjudication? {#the-strongest-objection}
 
 Adjudication can waste reviewer time and concentrate power. Give local
 owners standing permission for bounded reversible changes. Require
 independent review when a decision crosses that scope, and preserve
 a way to record dissent while keeping the existing workflow usable.
 
-## Evidence That Would Change the Conclusion
+## Where should the next lesson be stored? {#evidence-that-would-change-the-conclusion}
 
 On fresh work, compare human-reviewed and fixed-placement policies with
 the proposed adjudicator under equal resources. Keep failed updates,

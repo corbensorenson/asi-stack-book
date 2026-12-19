@@ -1,6 +1,6 @@
 # Non-Core Evidence Ledger
 
-Last updated: 2026-07-17
+Interpretation checked December 11, 2026. The July 17 transition history is retained.
 
 This ledger makes the currently accepted non-core evidence transitions visible
 without promoting any chapter core claim. It is a public trust surface for
@@ -27,7 +27,7 @@ readers, reviewers, and future writing agents.
 
 | Claim ID | New support state | Evidence packet | What moved | What did not move |
 |---|---|---|---|---|
-| `circle-calculus-and-proof-carrying-ai-contracts.mechanism.003` | `prototype-backed` | `docs/p5_mandatory_terminal_batch.md`; `evidence_transitions/post_v2_3/p5_circle_named_target_receipt_prototype_backed.json` | One pinned Circle target compiled with retained command/result receipts, an explicit proof boundary, and four rejecting consumer controls. | No chapter core, general proof transport, semantic refinement, multi-consumer benefit, transfer, SOTA, AGI, or ASI claim moved. |
+| `circle-calculus-and-proof-carrying-ai-contracts.mechanism.003` | `prototype-backed` | `docs/p5_mandatory_terminal_batch.md`; `evidence_transitions/post_v2_3/p5_circle_named_target_receipt_prototype_backed.json` | The June record reports a build of one pinned Circle target. The July audit built the book’s local proof target. The batch validator checks a saved result. The local consumer accepted one receipt and rejected four altered examples. | No chapter core, general proof transport, semantic refinement, multi-consumer benefit, transfer, SOTA, AGI, or ASI claim moved. |
 | `system-boundaries-and-authority.invariant.001` | `synthetic-test-backed` | `docs/p5_mandatory_terminal_batch.md`; `evidence_transitions/post_v2_3/p5_authority_no_silent_expansion_synthetic_test_backed.json` | One finite sequential grant-to-effect model retained two pre-effect denials, zero governed unsafe releases, and 38/38 rejected authority mutations. | No chapter core, authenticated identity, deployed enforcement, complete mediation, distributed revocation, open-world safety, SOTA, AGI, or ASI claim moved. |
 | `kerc.protected_exact_handle_preservation` | `synthetic-test-backed` | `docs/p4_kerc_runtime_campaign.md`; `evidence_transitions/post_v2_3/kerc_protected_exact_handle_synthetic_test_backed.json` | On 64 authored bilingual held-out records, protected-object recall and lossless recovery were 1.000000; removing protected-span capture reduced object recall to zero. | No chapter core, general semantics, multilingual transfer, privacy, security, production efficiency, SOTA, AGI, or ASI claim moved. |
 | `kerc.interaction_shared_glossary_break_even` | `synthetic-test-backed` | `docs/p4_kerc_runtime_campaign.md`; `evidence_transitions/post_v2_3/kerc_shared_glossary_break_even_synthetic_test_backed.json` | One frozen repeated-terminology byte curve crossed the simple glossary-handle break-even at two turns. | No end-to-end compression, semantic, privacy, migration, model-compute, energy, governance, production, SOTA, AGI, or ASI claim moved. |
@@ -148,6 +148,12 @@ revision record is also checked by `scripts/validate_claim_revision_records.py`.
 
 ## Accepted Post-v2.1 Bounded and No-Change Results
 
+The decisions below retain their historical wording. In the routing row,
+“360 substantive candidates” means 360 scored slots. There were 240
+incomplete generations and zero completed answers. See the
+[reconciliation](post_v2_3_maintenance_transfer_and_publication_roadmap.md#december-11-research-work-order)
+before using this result as a denominator.
+
 | Claim ID | Support-state effect | Evidence packet | What the decision records | What stays blocked |
 |---|---|---|---|---|
 | `post_v2_1.ambiguous_routing.bounded_result` | `blocks_promotion` | `evidence_transitions/post_v2_1/ambiguous_routing_narrow.json` | The learned router selected 59/60 routes and exercised fallback, abstention, and clarification, but all 360 substantive candidates were wrong; apparent utility came entirely from correct non-answer actions. | Substantive answer utility, evaluator validity, multi-model/natural transfer, production safety, latency, and cost. |
@@ -163,9 +169,10 @@ The later KERC campaign retains one historical `refuted` transition label for
 `kerc.broad_matched_total_system_efficiency`: all compared cores tied at
 `0.500000` while complete Kernel packets averaged `714.0` bytes against a
 `73.25`-byte best simple representation. The competence audit classifies the
-run as N1 because chance-level task performance and implementation defects mean
-the tested implementation was inadequate. The observation survives; broader
-KERC, Kernel English, learned compilation, hierarchical residuals, and the
+run as N1. All 25 prediction lists got the action right on every item and
+missed all 32 negations. The training set had no negations. See the
+[score and comparator audit](p4_kerc_runtime_campaign.md#replay-the-score)
+for the limits on this implementation. The broader KERC approach, Kernel English, learned compilation, hierarchical residuals, and the
 parent architecture remain untested. The immutable record is
 `evidence_transitions/post_v2_3/kerc_broad_efficiency_refuted.json`, and the
 current interpretation is bound in

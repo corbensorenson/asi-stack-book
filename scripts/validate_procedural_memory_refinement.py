@@ -5,13 +5,19 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+if __package__:
+    from .lean_module_check import compile_receipt
+    from .validation_runtime import validator_receipt
+else:
+    from lean_module_check import compile_receipt
+    from validation_runtime import validator_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/ProceduralMemoryRefinement.lean"
@@ -123,9 +129,6 @@ def route(stage: str, kind: str, p: dict[str, Any], last_event: int = 0) -> str:
             "verified": "accept_qualification", "qualified": "accept_route", "routable": "accept_retirement"}[stage]
 
 
-def run(command: str) -> tuple[int, str]:
-    proc = subprocess.run(command.split(), cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    return proc.returncode, proc.stdout
 
 
 def formal_surface() -> dict[str, Any]:
@@ -139,21 +142,10 @@ def formal_surface() -> dict[str, Any]:
             f"missing={sorted(EXPECTED_THEOREMS - theorem_names)}, "
             f"extra={sorted(theorem_names - EXPECTED_THEOREMS)}"
         )
-    command = ["lake", "env", "lean", "AsiStackProofs/ProceduralMemoryRefinement.lean"]
-    completed = subprocess.run(
-        command, cwd=ROOT / "lean", capture_output=True, text=True
-    )
-    if completed.returncode:
-        raise RuntimeError(completed.stdout + completed.stderr)
-    output = completed.stdout + completed.stderr
     return {
         "theorem_count": len(theorem_names),
         "lean_module": str(LEAN.relative_to(ROOT)),
-        "lean_compile_receipt": {
-            "command": " ".join(command),
-            "exit_code": completed.returncode,
-            "output_sha256": hashlib.sha256(output.encode()).hexdigest(),
-        },
+        "lean_compile_receipt": compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix()),
         "arbitrary_run_identity_custody": True,
         "arbitrary_run_no_support_or_external_effect": True,
         "exact_run_composition": True,
@@ -206,9 +198,7 @@ def build() -> dict[str, Any]:
     promotion_invalid = len(list(PROMOTION.glob("invalid_*.json")))
     command_receipts = []
     for command in ("python3 scripts/validate_procedural_memory_loop.py", "python3 scripts/validate_procedural_trace_promotion.py"):
-        code, output = run(command)
-        command_receipts.append({"command": command, "exit_code": code, "output_sha256": hashlib.sha256(output.encode()).hexdigest()})
-        if code: raise RuntimeError(output)
+        command_receipts.append(validator_receipt(ROOT, command, timeout=135))
     result = {
         "schema_version": "asi_stack.procedural_memory_refinement.v1",
         "result_id": "procedural-memory-refinement-2026-07-15-local",
@@ -230,7 +220,7 @@ def build() -> dict[str, Any]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true"); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true", help="verify the frozen result in place"); args = parser.parse_args()
     result = build(); errors: list[str] = []
     if result["mutation_count"] != result["mutation_rejection_count"]: errors.append("a mutation was accepted")
     if result["route_case_count"] != 32: errors.append(f"route count drifted: {result['route_case_count']}")
@@ -239,9 +229,7 @@ def main() -> None:
         if fragment not in lean: errors.append(f"Lean model missing {fragment}")
     jsonschema.validate(result, json.loads(SCHEMA.read_text()))
     serialized = json.dumps(result, indent=2) + "\n"
-    if args.write:
-        RESULT.parent.mkdir(parents=True, exist_ok=True); RESULT.write_text(serialized)
-    elif not RESULT.exists() or RESULT.read_text() != serialized: errors.append(f"{RESULT.relative_to(ROOT)} is stale; run {COMMAND} --write")
+    if not RESULT.is_file() or RESULT.read_text() != serialized: errors.append(f"{RESULT.relative_to(ROOT)} is stale. Preserve the historical result")
     if errors:
         print("Procedural-memory refinement failed:"); [print(f" - {error}") for error in errors]; sys.exit(1)
     print(

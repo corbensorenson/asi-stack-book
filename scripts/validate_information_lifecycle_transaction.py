@@ -7,8 +7,9 @@ import copy
 import json
 from pathlib import Path
 import re
-import subprocess
 from jsonschema import Draft202012Validator
+
+from lean_module_check import check_module
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "schemas/information_lifecycle_transaction.schema.json"
@@ -110,14 +111,9 @@ def validate_lean_surface() -> None:
             "Privacy Lean theorem surface drifted: "
             f"missing={sorted(expected - theorems)}, extra={sorted(theorems - expected)}."
         )
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/PrivacyInformationFlow.lean"],
-        cwd=ROOT / "lean",
-        capture_output=True,
-        text=True,
-    )
-    if completed.returncode:
-        raise SystemExit("Privacy Lean recompilation failed:\n" + completed.stdout + completed.stderr)
+    lean_error = check_module(ROOT, "AsiStackProofs/PrivacyInformationFlow.lean")
+    if lean_error:
+        raise SystemExit(f"Privacy Lean recompilation failed: {lean_error}")
 
 
 def lifecycle_step(state: dict, event: dict) -> dict | None:

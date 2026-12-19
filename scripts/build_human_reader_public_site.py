@@ -7,14 +7,14 @@ import argparse
 import hashlib
 from html.parser import HTMLParser
 import json
-import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
-import tempfile
+import sys
 from urllib.parse import unquote, urlsplit
 
 from build_human_reader_current import CROSSWALK, EDITION, ROOT
+from build_tested_site_bundle import inspected_copy, payload_size, stage_directory
 from build_tested_site_bundle import bundle_lock, exchange_directories, install_directory_noreplace, file_rows, sync_directory, sync_stage, tree_sha256
 from projection_files import ProjectionFiles
 
@@ -196,7 +196,36 @@ def installation_paths(site: Path) -> tuple[Path, Path]:
     return site, rendered
 
 
-def install(site: Path, *, check: bool = False) -> dict:
+def finalized_rows(site: Path, rendered: Path, expected: dict) -> list[dict]:
+    """Derive the later public route transformations from pristine Reader bytes."""
+    import finalize_public_reading_routes as routes
+    from research_dictionary import terminology_links
+
+    files = ProjectionFiles(write=False)
+    destination = site / "reader"
+    units = json.loads((EDITION / "manifest.json").read_bytes())["units"]
+    pages = [("reader-first-lesson", "first-lesson.html")]
+    pages.extend((unit["unit_id"], unit["source_file"].replace(".qmd", ".html")) for unit in units)
+    for identity, path in pages:
+        original = (rendered / path).read_text(encoding="utf-8")
+        files.write(destination / path, terminology_links(original, identity, "reader/" + path))
+    commit = routes.load(site / "status/canonical-public-status.json")["source_commit"]
+    entries = routes.evidence_entries(site, commit) + routes.search_identifiers(site, commit)
+    adapter = "\n".join((ROOT / name).read_text(encoding="utf-8") for name in routes.SEARCH_ADAPTER_ASSETS)
+    for name in ("search.json", routes.QUARTO_SEARCH_SCRIPT):
+        files.write(destination / name, (rendered / name).read_text(encoding="utf-8"))
+    routes.project_search(site, "reader/search.json", entries, adapter, files)
+    rows = {row["path"]: row for row in expected["files"]}
+    for path, text in files.outputs.items():
+        name = path.relative_to(destination).as_posix()
+        body = text.encode()
+        rows[name] = {"path": name, "size": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+    return [rows[name] for name in sorted(rows)]
+
+
+def install(site: Path, *, check: bool = False, finalized: bool = False) -> dict:
+    if finalized and not check:
+        raise ValueError("finalized reader verification requires --check")
     site, rendered = installation_paths(site)
     if not site.is_dir() or not CROSSWALK.is_file():
         raise ValueError("reader installation requires an existing site and regular crosswalk")
@@ -217,14 +246,16 @@ def install(site: Path, *, check: bool = False) -> dict:
             raise ValueError("rendered reader or crosswalk changed before installation")
     if check:
         observed_rows = file_rows(destination) if destination.exists() else None
-        previous_is_owned(destination, expected)
+        if not finalized:
+            previous_is_owned(destination, expected)
         if not destination.is_dir() or not (destination / INSTALL_MANIFEST).is_file() or json.loads((destination / INSTALL_MANIFEST).read_bytes()) != expected:
             raise ValueError("reader projection is stale; run build_human_reader_public_site.py --site <site>")
         errors = validate_render(destination, crosswalk) + internal_link_errors(destination, site=site)
         if errors:
             raise ValueError("; ".join(errors))
         check_inputs()
-        if file_rows(destination) != observed_rows or payload_rows(destination) != expected["files"]:
+        payload = finalized_rows(site, rendered, expected) if finalized else expected["files"]
+        if file_rows(destination) != observed_rows or payload_rows(destination) != payload:
             raise ValueError("installed reader changed during its read-only check")
         return routes
     # The stable lock and staging container stay outside the publishable site.
@@ -243,18 +274,19 @@ def install(site: Path, *, check: bool = False) -> dict:
             if file_rows(destination) != prior_rows or payload_rows(destination) != expected["files"]:
                 raise ValueError("installed reader changed during no-op installation")
             return routes
-        container = Path(tempfile.mkdtemp(prefix=f".{site.name}-reader-stage-", dir=site.parent))
-        stage = container / "reader"
-        state = {"schema_version": "asi_stack.reader_install_stage.v1", "state": "incomplete",
-                 "destination": str(destination), "expected_payload_tree_sha256": expected["payload_tree_sha256"],
-                 "prior_payload_tree_sha256": tree_sha256(prior_rows) if prior_rows is not None else None}
-        files = ProjectionFiles()
-        files.write(container / "staging.json", json.dumps(state, indent=2) + "\n")
-        sync_directory(container)
+        size = payload_size(expected["files"]) + len((json.dumps(expected, indent=2, ensure_ascii=False) + "\n").encode())
+        container = stage_directory(site.parent, f".{site.name}-reader-stage-", size, payload_size(prior_rows or []))
         attempted = installed = False
         durable = False
         try:
-            shutil.copytree(rendered, stage, symlinks=True)
+            stage = container / "reader"
+            state = {"schema_version": "asi_stack.reader_install_stage.v1", "state": "incomplete",
+                     "destination": str(destination), "expected_payload_tree_sha256": expected["payload_tree_sha256"],
+                     "prior_payload_tree_sha256": tree_sha256(prior_rows) if prior_rows is not None else None}
+            files = ProjectionFiles()
+            files.write(container / "staging.json", json.dumps(state, indent=2) + "\n")
+            sync_directory(container)
+            shutil.copytree(rendered, stage, symlinks=True, copy_function=inspected_copy(rendered, source_rows))
             if file_rows(stage) != source_rows:
                 raise ValueError("rendered reader changed while copying")
             files.write(stage / "route-map.json", routes_text)
@@ -280,6 +312,7 @@ def install(site: Path, *, check: bool = False) -> dict:
             state["state"] = "installation_attempted"
             files.write(container / "staging.json", json.dumps(state, indent=2) + "\n")
             sync_directory(container)
+            print(f"Installing verified stage at {destination}", file=sys.stderr, flush=True)
             attempted = True
             if existed:
                 exchange_directories(stage, destination)
@@ -310,13 +343,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--site", type=Path, default=Path("_site"))
     parser.add_argument("--check", action="store_true", help="Check current installed bytes and routes without writing")
+    parser.add_argument("--finalized", action="store_true", help="Verify the exact post-search Reader payload")
     args = parser.parse_args()
+    if args.finalized and not args.check:
+        parser.error("--finalized requires --check")
     site = args.site if args.site.is_absolute() else ROOT / args.site
     try:
         site, _ = installation_paths(site)
         if not args.check:
             site.mkdir(parents=True, exist_ok=True)
-        routes = install(site, check=args.check)
+        routes = install(site, check=args.check, finalized=args.finalized)
     except (ValueError, OSError) as exc:
         raise SystemExit(f"Human Reader public-site build failed: {exc}") from exc
     print(

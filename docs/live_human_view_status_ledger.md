@@ -8,23 +8,23 @@ This ledger replaces the former long `Live Human view` cell in `docs/v1_0_candid
 
 | Metric | Value |
 |---|---:|
-| Expected rendered book pages | 102 |
+| Expected rendered book pages | 105 |
 | Manifest chapters | 89 |
-| Appendices | 11 |
+| Appendices | 14 |
 | Human Reading Path blocks | 89 |
-| Human bridge minimum words | 190 |
+| Minimum words across opening and bridge | 170 |
 | Human bridge minimum opening-sentence words | 11 |
 | Human bridge minimum closing-sentence words | 11 |
 | Targeted template-phrase hits | 0 |
 | Active reader-overlay operations | 75 |
 | Active reader-overlay chapters | 31 |
 | Overlay operations embedded in live asset | 75 |
-| Post-render static pages expected | 102 |
+| Post-render static pages expected | 105 |
 | Browser page-view pairs expected with all chapters/viewports | 182 |
 
 ## Status-Page Row
 
-| Live Human view | Live/Human-view detail is generated in `docs/live_human_view_status_ledger.md`: 102 expected book pages, 89 manifest chapters with one Human Reading Path each, 75 active reader-overlay operations across 31 chapters, bridge minima 190/11/11 words with 0 template hits, and post-render static/browser gates remain required for hiding, restoration, overlay processing, and overflow checks. | `docs/live_human_view_status_ledger.md`; `assets/reader-overlays.html`; `assets/reading-mode.html`; `assets/styles.scss`; `python3 scripts/validate_live_human_view_status_ledger.py`; `python3 scripts/validate_live_human_view.py`; `node scripts/validate_live_human_view_browser.js --all-chapters --all-viewports` |
+| Live Human view | Live/Human-view detail is generated in `docs/live_human_view_status_ledger.md`: 105 expected book pages, 89 manifest chapters with one Human Reading Path each, 75 active reader-overlay operations across 31 chapters, minima for orientation, first and last explanation sentences of 170/11/11 words with 0 template hits, and post-render static/browser gates remain required for hiding, restoration, overlay processing, and overflow checks. | `docs/live_human_view_status_ledger.md`; `assets/reader-overlays.html`; `assets/reading-mode.html`; `assets/styles.scss`; `python3 scripts/validate_live_human_view_status_ledger.py`; `python3 scripts/validate_live_human_view.py`; `node scripts/validate_live_human_view_browser.js --all-chapters --all-viewports` |
 
 ## Source Contract
 
@@ -32,7 +32,7 @@ This ledger replaces the former long `Live Human view` cell in `docs/v1_0_candid
 - `assets/reader-overlays.html` embeds the active `v1_0_reader_overlay` payload for the reader-release profile and must match the editable overlay JSON sources.
 - `assets/reading-mode.html` owns the `?view=ai` / `?view=human` switch, live-section marking, TOC hiding, raw core-claim marker treatment, support-boundary treatment, and runtime overlay processing metrics.
 - `assets/styles.scss` owns the Human-view hiding/restoration rules, support-boundary visibility, reader-overlay replacement visibility, and mobile overflow containment used by the browser gate.
-- Each manifest chapter has exactly one source-side `.asi-human-only` Human Reading Path bridge, with the bridge minima shown above.
+- Each manifest chapter has exactly one source-side `.asi-human-only` Human Reading Path bridge. Count the shared opening once toward orientation. Measure the first and last sentences of the explanation after the example.
 
 ## Required Source Validators
 

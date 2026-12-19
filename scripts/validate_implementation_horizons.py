@@ -25,7 +25,16 @@ MINIMUM_WORD_FLOOR = 7
 BEYOND_WORD_FLOOR = 55
 
 WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'_-]*")
-ROW_RE = re.compile(r"^\| `([^`]+)` \| (.*?) \| (.*?) \| (.*?) \| `([^`]+)` \|$")
+PLAN_RE = re.compile(
+    r'^<details id="plan-([a-z0-9-]+)" class="asi-implementation-plan">\n'
+    r'<summary>Compare plans for (.+?)</summary>\n\n'
+    r'\*\*Minimum build\*\*\n\n(.+)\n\n'
+    r'\*\*Long-term research target\*\*\n\n(.+)\n\n'
+    r'Chapter `\1` · Current support `([^`\n]+)`\n\n'
+    r'(?:\[Return to the exercise\]\(#check-\1\)\n\n)?'
+    r'</details>$',
+    re.MULTILINE,
+)
 ARTIFACT_SIGNAL_RE = re.compile(
     r"\b("
     r"artifact|appendix|bot|checklist|constitution|contract|controller|crosswalk|"
@@ -141,13 +150,9 @@ def validate_manifest_fields(chapters: list[dict]) -> list[str]:
     return errors
 
 
-def appendix_rows(text: str) -> list[tuple[str, str, str, str, str]]:
-    rows: list[tuple[str, str, str, str, str]] = []
-    for line in text.splitlines():
-        match = ROW_RE.match(line)
-        if match:
-            rows.append(match.groups())
-    return rows
+def appendix_plans(text: str) -> list[tuple[str, str, str, str, str]]:
+    """Read every complete plan in display order, checking both copies of its ID."""
+    return PLAN_RE.findall(text)
 
 
 def validate_appendix(structure: dict, chapters: list[dict]) -> list[str]:
@@ -157,13 +162,14 @@ def validate_appendix(structure: dict, chapters: list[dict]) -> list[str]:
 
     text = APPENDIX.read_text(encoding="utf-8", errors="ignore")
     parts = flatten_parts(structure)
-    rows = appendix_rows(text)
+    plans = appendix_plans(text)
+    if text.count('class="asi-implementation-plan"') != len(plans):
+        errors.append("Appendix K has a malformed chapter plan or mismatched chapter ID.")
 
     required_strings = [
         "# Implementation Horizons",
         "This appendix is generated from `book_structure.json`.",
-        "The minimum viable implementation column is not a claim that the implementation already exists.",
-        "The beyond-state-of-the-art column is a target architecture, not a current-result claim.",
+        "The minimum can include both working pieces and unfinished work. The long-term target is a research goal.",
         f"Current generated coverage: {len(chapters)} chapter implementation horizons.",
     ]
     for needle in required_strings:
@@ -175,16 +181,18 @@ def validate_appendix(structure: dict, chapters: list[dict]) -> list[str]:
         if f"## {qmd_escape(title)}" not in text:
             errors.append(f"appendices/K_implementation_horizons.qmd is missing part section: {title!r}")
 
-    if len(rows) != len(chapters):
+    if len(plans) != len(chapters):
         errors.append(
-            f"appendices/K_implementation_horizons.qmd has {len(rows)} chapter rows; "
+            f"appendices/K_implementation_horizons.qmd has {len(plans)} chapter plans; "
             f"manifest has {len(chapters)} chapters."
         )
 
     for index, chapter in enumerate(chapters):
-        if index >= len(rows):
+        if index >= len(plans):
             break
-        row_id, row_title, row_minimum, row_beyond, row_support = rows[index]
+        owner = chapter["id"]
+        if f"::: {{#check-{owner}}}" in text and text.count(f"[Return to the exercise](#check-{owner})") != 1:
+            errors.append(f"Appendix K needs a return link to exercise {owner}.")
         expected = (
             qmd_escape(chapter.get("id", "")),
             qmd_escape(chapter.get("title", "")),
@@ -192,10 +200,9 @@ def validate_appendix(structure: dict, chapters: list[dict]) -> list[str]:
             qmd_escape(chapter.get(BEYOND_FIELD, "")),
             qmd_escape(chapter.get("evidence_level", "")),
         )
-        actual = (row_id, row_title, row_minimum, row_beyond, row_support)
-        if actual != expected:
+        if plans[index] != expected:
             errors.append(
-                "appendices/K_implementation_horizons.qmd row "
+                "appendices/K_implementation_horizons.qmd plan "
                 f"{index + 1} does not match manifest chapter "
                 f"{chapter.get('id', '')!r}."
             )

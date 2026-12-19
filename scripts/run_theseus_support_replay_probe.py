@@ -6,11 +6,11 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-import shlex
-import subprocess
 import sys
 import time
 from typing import Any
+
+from validation_runtime import replay_validator
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,22 +60,9 @@ def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
-def command_argv(command: str) -> list[str]:
-    parts = shlex.split(command)
-    if parts and parts[0] == "python3":
-        return [sys.executable, *parts[1:]]
-    return parts
-
-
 def run_replay_command(record: dict[str, str]) -> dict[str, Any]:
     started = time.perf_counter()
-    result = subprocess.run(
-        command_argv(record["command"]),
-        cwd=ROOT,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
+    result = replay_validator(ROOT, record["command"], timeout=120, record_rejection=True)
     elapsed_ms = round((time.perf_counter() - started) * 1000, 3)
     combined_output = result.stdout + result.stderr
     excerpt_lines = [line for line in combined_output.strip().splitlines() if line][:6]

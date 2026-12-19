@@ -23,18 +23,61 @@ CATEGORIES = {
 }
 
 
+def paired_summary(diagnostics):
+    flows = diagnostics["paired_outcomes"]
+    released = sum(n for reason, n in flows["held"].items() if reason != "held")
+    old = flows["label_disagreement"]
+    new = sum(row.get("label_disagreement", 0) for row in flows.values())
+    return (
+        f'Of {released} releases after a hold, {flows["held"]["justified"]} earned credit. '
+        f'Among unjudged first choices, {flows["unjudged_paper"]["justified"]} gained credit. '
+        f'Of {sum(old.values())} disagreements, {old.get("label_disagreement", 0)} persisted and '
+        f'{old.get("unjudged_paper", 0)} moved to unjudged papers. '
+        f'{flows["held"].get("label_disagreement", 0)} new disagreements brought the total to {new}. '
+        'Missing labels leave support open.'
+    )
+
+
 def certification_failures(result, observations):
+    """Explain the fixed 213-claim cohort without changing either arm's score."""
     observed = {row["id"]: row for row in observations["cases"]}
+    ids = {row["id"] for row in result["cases"]}
+    arms = {"first": 1, "three": 3}
+    if (result["n"] != 213 or len(ids) != 213 or ids != observed.keys()
+            or len(result["cases"]) != 213 or len(observations["cases"]) != 213
+            or result["totals"].keys() != arms.keys()):
+        raise ValueError("Expected the same 213 unique claim IDs and both arms")
     cases = {}
+    paired = {}
+    flows = {}
     totals = {arm: Counter(dict.fromkeys(CATEGORIES, 0)) for arm in result["totals"]}
     for row in result["cases"]:
+        key = str(row["id"])
+        candidates = observed[row["id"]]["candidates"]
+        if row["arms"].keys() != arms.keys() or len(candidates) != 3:
+            raise ValueError(f"Incomplete comparison for case {key}")
+        pair = paired[key] = {}
         for arm, scored in row["arms"].items():
-            if scored["outcome"] != "unsupported":
-                continue
-            candidate = observed[row["id"]]["candidates"][scored["rank"] - 1]
+            if not 1 <= scored["rank"] <= arms[arm]:
+                raise ValueError(f"Invalid selection rank for case {key}")
+            candidate = candidates[scored["rank"] - 1]
             if candidate["doc"] != scored["doc"] or candidate["cited"] != scored["cited"]:
                 raise ValueError(f"Case {row['id']} does not match its winning reading")
+            # An exchange of held and credited rows can preserve both totals.
+            # Check every disposition against its selected citation before pairing.
             annotation = candidate["annotation"]
+            verdict = scored["verdict"]
+            if verdict not in {"CONTRADICT", "SUPPORT", "NEUTRAL"}:
+                raise ValueError(f"Unknown verdict for case {key}")
+            complete = (annotation and annotation["provenance"] == "citation"
+                        and annotation["label"] == verdict and annotation["sentences"]
+                        and set(annotation["sentences"]) <= set(candidate["cited"]))
+            expected = "held" if verdict == "NEUTRAL" else "justified" if complete else "unsupported"
+            if scored["outcome"] != expected:
+                raise ValueError(f"Case {key} {arm} outcome disagrees with the selected citation")
+            if expected != "unsupported":
+                pair[arm] = expected
+                continue
             if not annotation:
                 reason = "unjudged_paper"
             elif annotation["label"] != scored["verdict"]:
@@ -47,8 +90,13 @@ def certification_failures(result, observations):
                 reason = "incomplete_highlights"
             else:
                 raise ValueError(f"Unexplained certification failure for case {row['id']}")
-            cases.setdefault(str(row["id"]), {})[arm] = reason
+            pair[arm] = cases.setdefault(key, {})[arm] = reason
             totals[arm][reason] += 1
-    if any(sum(totals[arm].values()) != values["unsupported"] for arm, values in result["totals"].items()):
-        raise ValueError("The diagnostic categories do not partition the original endpoint")
-    return {"categories": CATEGORIES, "totals": totals, "cases": cases}
+        flows.setdefault(pair["first"], Counter())[pair["three"]] += 1
+    for arm, values in result["totals"].items():
+        outcomes = Counter(row["arms"][arm]["outcome"] for row in result["cases"])
+        if (sum(totals[arm].values()) != values["unsupported"]
+                or any(outcomes[k] != values[k] for k in ("held", "justified", "unsupported"))):
+            raise ValueError("The diagnostic categories do not partition the original endpoint")
+    return {"categories": CATEGORIES, "totals": totals, "cases": cases,
+            "paired_outcomes": flows, "paired_cases": paired}

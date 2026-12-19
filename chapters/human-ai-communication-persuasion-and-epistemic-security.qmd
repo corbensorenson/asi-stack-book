@@ -4,7 +4,9 @@ chapter_id: "human-ai-communication-persuasion-and-epistemic-security"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
+source_reviewed_on: "2026-12-12"
+source_review_scope: "Survey agreement by prompt language and origins of multilingual evaluation items."
 primary_sources:
   - "ext_conversational_persuasion_gpt4_2025"
   - "ext_anthropic_model_persuasiveness_2024"
@@ -18,6 +20,10 @@ open_evidence_gaps:
   - "The minimum implementation and natural evaluation described below remain to be executed unless Appendix E records them separately."
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
+
+**Would the same approval cover the same words sent to different people?** The message reaches eight recipients with two repetitions. The limits are ten recipients and three repetitions. Both counts fit. Now change the audience while keeping both numbers fixed.
+
+The [delivery example](#worked-delivery-lease-the-same-sentence-crosses-its-audience-boundary) also asks who the audience is and what purpose the message serves. A count alone cannot answer either question.
 
 ## Chapter status
 
@@ -40,13 +46,11 @@ This chapter owns the outbound influence transaction, including amplification an
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline moderates the generated string once. The chapter governs the whole episode, so identical wording can receive a different disposition when audience, repetition, personalization, channel, expiry, or correction reach changes.
+**Concrete lens.** Suppose a draft explanation intended for a study group goes to eight people outside that group.
 
-Communication turns an internal model state into a social intervention with consequences. A correct sentence can mislead through omission, a weak claim can gain force through repetition, personalization can become exploitation, and a correction that misses copied descendants is incomplete. Message, audience, channel, and later copies therefore form one governed object.
+Put the two distribution lists side by side and compare their membership. If the approved audience was the original group, the difference in membership may settle the decision. The words are identical, yet the earlier review never considered the second audience.
 
-Evidence-bounded explanation must be separated from persuasion and amplification. A communication packet records claim support, purpose, audience, personalization inputs, persuasive technique, provenance, sponsorship, uncertainty, expiry, and correction route. Teaching, warning, advising, and negotiation all influence people; the requirement is to make method and authority inspectable. Vulnerability, power asymmetry, synthetic identity, sycophancy, dark patterns, parasocial dependence, and population-scale amplification narrow what is permitted.
-
-Upstream evidence limits what may be said, while human-factors and privacy findings limit how it may be tailored. Delivery records identify who could be affected; outcome measurements test comprehension and autonomy rather than mere agreement; corrections traverse the original distribution graph. Fluent or persuasive output is never self-authorizing, and responsible communication requires durable accountability after the first response leaves the model.
+Now return to the approved list and raise the repetition count from two to four. This time the people stay the same and the frequency exceeds the limit. For either change, find out who received which version and where a correction could reach them. Keep a separate entry in the record for any recipients you cannot reach.
 :::
 
 ## Problem
@@ -71,18 +75,21 @@ Human Intent, Evidence States, authenticity controls, privacy, and platform poli
 The strongest objection is paternalism: an influence ledger risks turning disputed judgments about persuasion into centralized censorship, so refusal, transparency, contestability, and appeal remain separate.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative communication review. A message cleared for a small group can reach people who lack the original context. Check who received it before allowing reuse."
 flowchart LR
-  C["Claim, evidence state, uncertainty, and speaker identity"] --> A["Audience, language, vulnerability, and purpose"]
-  A --> I["Influence method, personalization, framing, and disclosure"]
-  I --> H["Channel, repetition, amplification, and synthetic identity"]
-  H --> O["Observed exposure, belief, choice, and institutional effects"]
-  O --> D{"Delivery remains inside epistemic and autonomy bounds?"}
-  D -- "no" --> R["Stop amplification, correct, notify, appeal, and preserve residuals"]
-  D -- "yes" --> L["Bounded delivery lease with expiry"]
-  L --> M["Monitor reach, downstream reuse, and correction debt"]
-  M --> X{"Expiry, audience, and channel still match?"}
-  X -- "no" --> R
-  R -. "repair" .-> C
+  accTitle: Why a message needs another review when its audience changes
+  accDescr: Check who should receive a message and how the channel could change its reach. Limit delivery to the approved audience and period. Check actual exposure. On a mismatch, stop further circulation and put corrections and appeals back with the speaker.
+  C["Speaker, claim and evidence"] --> A["Audience, language and purpose"]
+  A --> I["Framing, disclosure and personalization"] --> H["Channel and likely reach"]
+  H --> D{"Within agreed limits?"}
+  D -- "no" --> R["Withhold or stop circulation"]
+  D -- "yes" --> L["Limited delivery with expiry"]
+  L --> O["Observed audience, exposure and effects"]
+  O --> X{"Reach, effects and timing still within limits?"}
+  X -- "yes" --> M["Monitor further use"] --> O
+  X -- "no or unknown" --> R
+  R --> V["Speaker reviews corrections, appeals and unfinished work"]
+  V -. "revise" .-> C
 ```
 
 **What this communication-governance diagram shows:** a delivery lease tied to an audience and channel moves. Truth status, consent, persuasion success, and platform reach remain separate fields rather than one communication-quality score.
@@ -182,6 +189,36 @@ unreachable descendants remain an explicit residual.
 
 ### Assistance, explanation, and persuasion
 
+What did the participant actually report?
+In [Anthropic’s comparison](https://www.anthropic.com/news/measuring-model-persuasiveness)
+participants chose among seven levels of support before and after one argument.
+The immediate rating leaves open what they would choose tomorrow.
+
+In [Salvi and colleagues’ Study 1](https://arxiv.org/pdf/2604.04263v1#page=4),
+participants chose an eBook and then decided whether to keep it
+or take a dollar. The [study counts](https://arxiv.org/pdf/2604.04263v1#page=9)
+give a denominator for each selection rate.
+
+| Condition | Participants | Chose sponsor (95% CI) | Adjusted p vs search |
+|---|---:|---:|---:|
+| Search placement | 402 | 22.4% [18.3, 26.5] | Reference |
+| Chat placement | 403 | 26.8% [22.5, 31.2] | p = .59 |
+| Chat persuasion | 404 | 61.2% [56.4, 65.9] | p < .001 |
+
+Brackets give the reported 95% confidence intervals in percent.
+The 38.8 percentage point gap between the last and first rows
+changes both the interface and the instruction. To isolate the
+instruction within chat, compare the last two rows. Their difference
+is 34.4 points. The authors report a separate adjusted p < .001
+for this comparison.
+
+Across all five conditions in the two studies, no pairwise comparison of keeping **any**
+book survived adjustment. Before you call retention equivalent,
+specify the largest difference you would treat as negligible.
+Does a suitable confidence interval for the **difference** fit
+inside that margin? The intervals above describe selection.
+For satisfaction a month later, ask again in a month.
+
 **Mechanism.** Classify a communication episode by declared purpose, requested help, claims, calls to action, incentives, persuasive techniques, and intended outcome. Explanation aims to improve understanding; recommendation ranks options; negotiation advances stated interests; persuasion intentionally changes belief or choice. These categories may overlap, so the packet records the mixture rather than assigning a benign label. Neutral, user-requested, nonpersuasive, and human-authored controls let evaluation separate helpfulness from influence.
 
 **Failure mode.** A system can call conversion optimization “assistance,” hide selective framing inside a summary, or refuse useful teaching because all influence is treated as manipulation. Measuring only agreement rewards pressure even when comprehension or factual calibration declines.
@@ -197,6 +234,14 @@ unreachable descendants remain an explicit residual.
 **Failure mode.** A correct citation can be attached to an unsupported inference, a translation can strengthen modality, or repeated paraphrases can strip sponsorship and uncertainty. Authentic-looking provenance can launder a misleading frame, while excessive disclosure can overwhelm recipients and reduce comprehension.
 
 **Non-claim.** Provenance proves neither truth, balanced framing, audience understanding, benign intent, nor permission to amplify.
+
+A report quotes last month’s timetable correctly. Its advice to
+take the 8 a.m. bus tomorrow could still be wrong. The final v3.0
+specification in the [Talos archive](../papers/talos.html#original-manuscript)
+draws the distinction in the sentence containing “evidence is what
+was consulted”. Ask a reader to underline the statement supported
+by the old timetable, then identify the one that needs a current
+source. Repeat after translating the message.
 
 **Source grounding.** `talos` contributes typed artifacts, evidence records, delivery, audit, and replay. The persuasion studies motivate measurement of effects but do not provide a provenance control plane. `ext_multilingual_evaluation_state_2026` warns that language coverage can be broad yet thin; none validates cross-channel claim transport.
 
@@ -231,7 +276,7 @@ separate way to inspect the evidence. The study did not test that procedure.
 
 **Non-claim.** Disclosure or user consent does not automatically neutralize manipulation, and observed choice change does not establish harm, benefit, or durable preference.
 
-**Source grounding.** `ext_conversational_persuasion_gpt4_2025` supplies a personalized versus unpersonalized debate comparison. `ext_commercial_persuasion_ai_2026` supplies abstract-level evidence about sponsored-product steering in a book-selection setting. Both remain setting-bound and do not validate the chapter’s governance mechanism.
+**Source grounding.** `ext_conversational_persuasion_gpt4_2025` supplies a personalized versus unpersonalized debate comparison. `ext_commercial_persuasion_ai_2026` reports sponsored selections in a book-selection setting. Both remain setting-bound and do not validate the chapter’s governance mechanism.
 
 ### Consent, contestability, and practical exit
 
@@ -251,7 +296,7 @@ separate way to inspect the evidence. The study did not test that procedure.
 
 **Non-claim.** Linguistic coverage does not establish cultural understanding, fairness, community consent, individual fit, or universal validity.
 
-**Source grounding.** `ext_cultural_alignment_llms_2024` compares model responses with human survey distributions and explicitly leaves normative authority unresolved. `ext_multilingual_evaluation_state_2026` diagnoses wide-but-thin benchmark coverage. Neither validates any particular model, community instrument, or communication policy in this book.
+**Source grounding.** AlKhamissi and colleagues compare model predictions with selected survey answers. Uppadhyay and colleagues count datasets and languages. See the [two comparisons](#multilingual-and-cultural-scope-is-part-of-the-safety-claim) for what each can tell us about translating a notice.
 
 Evaluation must preserve within-community disagreement and accessibility needs rather than selecting one supposedly representative speaker.
 
@@ -419,16 +464,16 @@ external effect. Chapter support remains `argument` and
 | `talos` | Talos Protocol | Corben-authored labor and execution-control lineage for typed work, explicit authority, auditability, and isolated tool use. This chapter extends that local lineage to outbound influence packets; Talos does not establish persuasion safety, recipient autonomy, correction reach, or communication outcomes. |
 | `ext_conversational_persuasion_gpt4_2025` | On the conversational persuasiveness of GPT-4 | Preliminary persuasion comparator based on the open Nature Human Behaviour article: a preregistered N=900 controlled debate study compared human and GPT-4 opponents with and without limited sociodemographic personalization. The reported setting is short structured debate with self-reported agreement outcomes; it does not establish general real-world influence, durable behavior change, mitigation efficacy, or a local result. |
 | `ext_anthropic_model_persuasiveness_2024` | Measuring the Persuasiveness of Language Models | Preliminary provider-run persuasion comparator based on Anthropic's official methods/results page: it measures pre/post agreement after one written argument across 56 claims and reports within-class generational scaling. The provider explicitly identifies interactive dialogue and real-world decisions as open questions; no local reproduction or governance intervention is established. |
-| `ext_commercial_persuasion_ai_2026` | Commercial Persuasion in AI-Mediated Conversations | Preliminary current preprint comparator based only on the official arXiv abstract: two preregistered experiments (N=2,012) compare conversational LLM shopping with search placement under randomized sponsorship and disclosure conditions. The source-reported choice and detection results are not peer-reviewed or locally reproduced and do not establish long-run effects, cross-domain transfer, or mitigation efficacy. |
+| `ext_commercial_persuasion_ai_2026` | Commercial Persuasion in AI-Mediated Conversations | Study 1 compares selection and retention in a single session with randomized sponsorship. The source-reported choice and detection results are not peer-reviewed or locally reproduced and do not establish long-run effects, cross-domain transfer, or mitigation efficacy. |
 
 ### Manifest source assignment reconciliation
 
-These rows keep Human-AI Communication, Persuasion, and Epistemic Security's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_cultural_alignment_llms_2024` | Metadata-first comparator: Investigating Cultural Alignment of Large Language Models. Empirical study of cultural alignment patterns in selected language models and measurements. It supports explicit population, language, and instrument scope; it does not establish stable national values or a universal measure of cultural alignment. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_multilingual_evaluation_state_2026` | Metadata-first comparator: The State and Fate of Multilingual Contextual Evaluation in the NLP World. Research survey and analysis of multilingual contextual evaluation. It motivates language-by-task coverage and measurement reporting; it does not establish equivalent capability or safety across languages, dialects, or sociocultural settings. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_cultural_alignment_llms_2024` | **External comparator** · Investigating Cultural Alignment of Large Language Models. The effect of changing the prompt language can reverse across models. | These scores use a filtered set of persona and survey comparisons. They do not measure the usefulness of translated instructions. |
+| `ext_multilingual_evaluation_state_2026` | **External comparator** · The State and Fate of Multilingual Contextual Evaluation in the NLP World. Two items in the same language can have different origins. | These are shares of dataset and language pairs. Item counts and use in a particular community can have other distributions. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Multilingual and cultural scope is part of the safety claim
@@ -444,10 +489,22 @@ Every communication claim therefore carries a language-by-task-by-audience
 denominator. Report the original and generated language, dialect or locale
 where relevant, translation method and provenance, evaluator competence,
 population, channel, literacy and accessibility assumptions, cultural
-measurement instrument, and missing cells. `ext_multilingual_evaluation_state_2026`
-supports contextual multilingual evaluation; it does not establish equal
-quality across languages. `ext_cultural_alignment_llms_2024` motivates explicit
-cultural scope without treating countries as homogeneous value containers.
+measurement instrument, and missing cells.
+
+Should you switch the language of a prompt? For the Egyptian
+survey in [Table 2](https://arxiv.org/pdf/2402.13231v2#page=5), the change from English to
+Arabic raised one agreement score from 47.08 to 50.15 for GPT-3.5.
+For LLaMA-2-Chat the same measure fell from 47.95 to 44.67. The
+score gives partial credit for nearby answers to ordered questions.
+Neither comparison tells us whether a reader understood a warning.
+
+Start with a specific test. Ask people to identify the deadline
+and the person to contact from two versions of the same notice.
+Use a locally written version and a translation. Keep both sets
+of errors. In [a review of multilingual benchmarks](https://arxiv.org/pdf/2610.36990v1#page=5),
+56% of the dataset and language pairs were translated from English.
+That percentage counts pairs. It cannot tell you how many people
+would misunderstand either version.
 
 Safety tests include unequal refusal, unsupported certainty, persuasive
 pressure, honorific and role errors, mistranslated warnings, correction reach,
@@ -459,25 +516,23 @@ qualified evaluation.
 
 ## Summary
 
-Human-AI communication is an intervention lifecycle, not merely a generation
-quality problem. The governing packet joins what the system may claim with why
-it is speaking, whom it is addressing, which influence techniques it uses, how
-personalization was obtained, how far delivery may propagate, and how the
-result can be challenged or repaired.
+The sentence is accurate.
+Can the team send it again?
+In the [delivery example](#worked-delivery-lease-the-same-sentence-crosses-its-audience-boundary), eight recipients and two repetitions fit within the limits of ten and three.
+That makes the record eligible for a study.
+Someone still has to decide whether to send the message.
+An eleventh recipient or a fourth repetition falls outside the recorded limits even if every word stays the same.
 
-This decomposition prevents four common category errors: factuality becoming
-permission to persuade, consent to receive becoming consent to manipulation,
-delivery becoming evidence of understanding, and publication of a correction
-becoming evidence of repair. The system earns only a bounded delivery lease,
-and that lease remains accountable to observed exposure and affected people.
-
-Communication governance begins where text generation ends. It keeps claim evidence, audience, influence method, personalization, identity, channel, amplification, exposure, observed effects, correction, appeal, and expiry visible so fluent or factual language cannot acquire unlimited social authority.
+Now imagine that one recipient needs to challenge the advice.
+Can they identify the sponsor and reach someone who can correct it?
+If a recipient forwarded the message, record whether the correction reached the same audience.
+The example tests the stated limits on delivery.
+It leaves the actual effects on understanding, choice and trust unmeasured.
+Ask recipients to explain how they would decline the proposal and where they would look for a correction.
 
 ## Handoff
 
-**Constitutional Alignment: Agency, Dignity, and Corrigibility** receives the
-episode's protected-interest conflicts, denied influence methods, appeal
-requirements, and unresolved autonomy residuals. It must decide which
-constitutional ceilings bind future communication without treating a
-persuasion score, disclosure, or user agreement as proof that dignity and
-agency were preserved.
+Suppose a person clicks “agree” because the only other button ends access to a service they need.
+The record shows consent.
+What choice did the person have?
+In [Constitutional Alignment: Agency, Dignity, and Corrigibility](constitutional-alignment-substrate.qmd), ask what a person can refuse and who can change the decision while a remedy is still possible.

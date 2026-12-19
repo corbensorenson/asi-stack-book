@@ -1,6 +1,7 @@
 {
   "schema_version": "asi_stack.paper_library.v1",
   "publication_boundary": "Explicit author instruction dated 2026-08-09 authorizes public live-book HTML access to Corben Sorenson's original papers and architecture sources. Inclusion establishes provenance and readability only; it does not validate claims, establish novelty, promote evidence, or grant a license beyond the current rights-routing policy. The owner instruction dated 2026-10-25 additionally authorizes placing the Answerability Atlas working paper and its book-source material in this repository; project attribution is preserved and underlying raw archives are excluded.",
+  "circle_math_intake": {"date": "2026-12-15", "authority": "Owner request to include eight Circle Math drafts, their figures and reference lists. Supporting records inform the notes only.", "sha256": "750b88a366dddab9ddc9af825382fa1c469287ad5c19024e284cc940112acbe3"},
   "records": [
     {
       "source_id": "deterministic_capability_compilation",
@@ -199,6 +200,21 @@
     },
     {
       "source_id": "learning_compute_topology",
+      "published_assets": [
+        {"path": "papers/assets/learning_compute_topology/figures/fig01_learning_execution_compute.png", "bytes": 119610, "sha256": "0c78ee7ea152c105a639488115c4b30c04d691807819518ba3ee82e8a2d59156"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig02_multiplex_semantic_topologies.png", "bytes": 171293, "sha256": "668956eb87866e4608a7d3058bd1a9f5f6571c391a14ad3e6ca16e95586a7823"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig03_fork_vs_decompose.png", "bytes": 139602, "sha256": "3f567a50444c9c66649a108e1275170f79caaf21243fd31bb08559cfe3af3811"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig04_integration_forest.png", "bytes": 83579, "sha256": "dc5a549011d1cd710d7f8b01ad924eda00d9c60f47b54941acf8407d995afd9d"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig05_abvi_reference_architecture.png", "bytes": 483773, "sha256": "78229c9620d8d3a7feac64af197688d0249de185d452898cde759a32b03927e8"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig06_topology_conditioned_scaling.png", "bytes": 145611, "sha256": "e41ffbddb1df7ec63aba3add35e2ebb2683fe70ced17ab59b198f36d5af34eab"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig07_lcnf_comparison.png", "bytes": 586504, "sha256": "dd8c9ba536f8988c773d8f8b10ccf9f7cca55c72af5b0a26476c3073b5929ea7"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig08_search_topology_phase.png", "bytes": 73511, "sha256": "735ec1206991c8af074f8eb97164a0af60ddd742b911bf24bbf6c3128d0ef6cc"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig09_synchronization_phase.png", "bytes": 72423, "sha256": "c56c5655159e539427be3025b2f72680765c3bd462eca3d5543d306462107adc"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig10_integration_operator_phase.png", "bytes": 73745, "sha256": "944992c42ca66baa56153eff9d8e14f5100ddea656765bb19c1d7393858a1f16"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig11_retained_learning_bottleneck.png", "bytes": 124846, "sha256": "2c4d9c021f549bddfe9a4e20ca9083fe1f4dfb2c90adbf2cfc8e5a93775310ec"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig12_adaptive_causal_refinement.png", "bytes": 101177, "sha256": "9d5cad831f89e6eaa2e9c2d0842eaf020071e39d3e64bf4b38757aa3d9cce93b"},
+        {"path": "papers/assets/learning_compute_topology/figures/fig13_reversible_integration.png", "bytes": 88528, "sha256": "8c4c0dd8ad76a19c14f186098740f4b560f6245e6b9bc9612e02c09e63ef5f3e"}
+      ],
       "document_class": "research_paper",
       "canonical_source": "sources/raw/corben_papers/learning_compute_topology/package_v1_0/paper/Learning_Compute_Topology.md",
       "canonical_asset_root": "sources/raw/corben_papers/learning_compute_topology/package_v1_0/paper",
@@ -209,6 +225,12 @@
     },
     {
       "source_id": "assurance_shift_learning",
+      "published_assets": [
+        {"path": "papers/assets/assurance_shift_learning/figures/figure_1_qualified_envelope.png", "bytes": 238965, "sha256": "71fdbda68888bb96dfc23216fb7ef74c2db508729c3df96da887845cfb4a2709"},
+        {"path": "papers/assets/assurance_shift_learning/figures/figure_2_boundary_bundle.png", "bytes": 268359, "sha256": "5de91956b5d50cdf133550a0cc9f02d35c0dec7acb07418a7a5dc58421998545"},
+        {"path": "papers/assets/assurance_shift_learning/figures/figure_3_assurance_shift_curves.png", "bytes": 231744, "sha256": "548fc613b9d315084ea2c22312774816bcce553a2531bf39a5025c8646026d18"},
+        {"path": "papers/assets/assurance_shift_learning/figures/figure_4_grbl_lifecycle.png", "bytes": 150033, "sha256": "36a717b964656ca54dfe104d3d7823240c68b7c48b653fc8b8a6aaea155c7f29"}
+      ],
       "document_class": "research_paper",
       "canonical_source": "sources/raw/corben_papers/assurance_shift_learning/package_v1_0/When_Success_Stops_Teaching_Corben_Sorenson.md",
       "canonical_asset_root": "sources/raw/corben_papers/assurance_shift_learning/package_v1_0",
@@ -219,6 +241,13 @@
     },
     {
       "source_id": "adjudicated_persistence",
+      "published_assets": [
+        {"path": "papers/assets/adjudicated_persistence/figures/figure1_commit_boundary.png", "bytes": 170764, "sha256": "3919a7f5184d4098b302fa32827c1a5c35b75a2d04a5f129e758c202304b77e5"},
+        {"path": "papers/assets/adjudicated_persistence/figures/figure2_architecture.png", "bytes": 193195, "sha256": "abadf0a4cf7bc0912b0f59f920880bf38619b3c9aa710725bedf7e0906f4f7b0"},
+        {"path": "papers/assets/adjudicated_persistence/figures/figure3_ecm_msp.png", "bytes": 149817, "sha256": "979f6c06034cc452bef701f780ba79cfb5cf39274fc34d7b30958566a8931123"},
+        {"path": "papers/assets/adjudicated_persistence/figures/figure4_search_structure_ratchet.png", "bytes": 69185, "sha256": "461ee7860826f98a96cb9fb7a38c4e354dff51afa8b8428ad771b42df21621ea"},
+        {"path": "papers/assets/adjudicated_persistence/figures/figure5_locusbench.png", "bytes": 170785, "sha256": "0e92143155b666b67077e48fac2c38871fcbcea03d88daea1eeabb968a11464d"}
+      ],
       "document_class": "research_paper",
       "canonical_source": "sources/raw/corben_papers/adjudicated_persistence/package_v1_0/Adjudicated_Persistence_Corben_Sorenson_v1.0.md",
       "canonical_asset_root": "sources/raw/corben_papers/adjudicated_persistence/package_v1_0",
@@ -238,6 +267,12 @@
     },
     {
       "source_id": "compiling_civilization_cmtq",
+      "published_assets": [
+        {"path": "papers/assets/compiling_civilization_cmtq/figures/figure_1_three_axes.png", "bytes": 255565, "sha256": "11b0430f7d101875c840ab5b948f6163d5c3136c5970881b456067e8eb1db424"},
+        {"path": "papers/assets/compiling_civilization_cmtq/figures/figure_2_three_loop_architecture.png", "bytes": 292086, "sha256": "3f83321f9377afefc4be72848a8c1bcfbe94e8c10a816ab681adb42eb77bee7e"},
+        {"path": "papers/assets/compiling_civilization_cmtq/figures/figure_3_control_envelope.png", "bytes": 253304, "sha256": "2dbe997926f4c18697314f98e972cf88bd2d02e440cf5e2831c3ecfe21f2706f"},
+        {"path": "papers/assets/compiling_civilization_cmtq/figures/figure_4_protocol_lifecycle.png", "bytes": 183814, "sha256": "3d20eb1c729e7fc6ef85a2ffc2cd29c76b88855d05bf7d663ca2035446f2b5e2"}
+      ],
       "document_class": "research_paper",
       "canonical_source": "sources/raw/corben_papers/compiling_civilization_cmtq/package_v1_0/Compiling_Civilization_CMTQ_Corben_Sorenson.md",
       "canonical_asset_root": "sources/raw/corben_papers/compiling_civilization_cmtq/package_v1_0",
@@ -249,6 +284,15 @@
     },
     {
       "source_id": "reflexive_model_world_systems",
+      "published_assets": [
+        {"path": "papers/assets/reflexive_model_world_systems/figures/figure_1_reflexive_closure.png", "bytes": 103646, "sha256": "ae63f2bca28aaaf432cfc0b84015cb246ff95b2aa770aa772a39f6671673c744"},
+        {"path": "papers/assets/reflexive_model_world_systems/figures/figure_2_beauty_diversity.png", "bytes": 158088, "sha256": "07cff4dd5bed64132a69227da9a72b94ebb893aaf23bb40520fdf94bca512e45"},
+        {"path": "papers/assets/reflexive_model_world_systems/figures/figure_3_preference_diversity.png", "bytes": 156927, "sha256": "503692ea9c14d13dc3101315597784da725b2f2969c7df24a3df4cd071594002"},
+        {"path": "papers/assets/reflexive_model_world_systems/figures/figure_4_counterfactual_label_mismatch.png", "bytes": 133592, "sha256": "eca3afa393f52a8fda4c81d1518c6826b00b005c31cc7715f6608e36fb299494"},
+        {"path": "papers/assets/reflexive_model_world_systems/figures/figure_5_baseline_risk_underestimation.png", "bytes": 127083, "sha256": "a623a3b41e5d97a6c7c5f3bd79568ce165643ab0949add84e3496b020b7d1165"},
+        {"path": "papers/assets/reflexive_model_world_systems/figures/figure_6_evidence_ancestry_js.png", "bytes": 193619, "sha256": "984c0e60a25aa46179221a7bc2e8c7d46582bc7e3e7a13bad655360a09b2c7e3"},
+        {"path": "papers/assets/reflexive_model_world_systems/figures/figure_7_evidence_ancestry_tail.png", "bytes": 202868, "sha256": "e276c3a0ca79d9aeb89f7eb19819f975b1c745d9359ce3b315d9a61ad67378d6"}
+      ],
       "document_class": "research_paper",
       "canonical_source": "sources/raw/corben_papers/reflexive_model_world_systems/reproducibility_package_v1_0/Reflexive_Model_World_Systems_Corben_Sorenson.md",
       "canonical_asset_root": "sources/raw/corben_papers/reflexive_model_world_systems/reproducibility_package_v1_0",
@@ -402,6 +446,12 @@
     },
     {
       "source_id": "answerability_atlas_synthesis",
+      "published_assets": [
+        {"path": "papers/assets/answerability_atlas_synthesis/figures/deployment_funnel.png", "bytes": 48839, "sha256": "8ce6269586f98dc96ff7c98daac261f74de3ae26c98490312ef7c44e9c7132ef"},
+        {"path": "papers/assets/answerability_atlas_synthesis/figures/headroom_correction.png", "bytes": 67998, "sha256": "9aaf481577a4e2720ca0373d53f8ef6f3716e0b26641d0c0a0d16870e8178ac5"},
+        {"path": "papers/source/answerability_atlas_synthesis.pdf", "bytes": 265508, "sha256": "32a2ee8afd35ae408a92ce75696d520772ac60af81518731eab8f86d5dba9081"},
+        {"path": "papers/source/answerability_atlas_synthesis_claim_evidence.json", "bytes": 30982, "sha256": "ea165b7c889c86b78aa11c4841e9ee13e09d00c20549a3be811c2c5009832123"}
+      ],
       "document_class": "research_paper",
       "author_credit": "Answerability Atlas Project",
       "canonical_source": "sources/raw/corben_papers/answerability_atlas_synthesis/manuscript.md",
@@ -415,6 +465,182 @@
         "scientific-discovery-and-experimental-governance"
       ],
       "status_note": "Retrospective working paper v1.0, 25 October 2026, credited to Answerability Atlas Project, with AI assistance disclosed. The owner requested repository source access after private preparation; statements in the preserved manuscript about private availability describe that original preparation state. The paper is unsubmitted and not externally peer reviewed. Its scoped positive observations, negative controller results, development-only Phase 3 decision, training controls and post hoc corrected stop do not establish universal impossibility, independent replication, novelty, book support promotion, AGI or ASI. Underlying raw evidence remains private. Personal authorship is not assigned by this wrapper. On 2 November 2026 the owner authorized selective integration into these three chapter routes; other original suggestions remain historical in the source note. Chapter core/support states and the closed controller line remain unchanged."
+    },
+    {
+      "source_id": "circle_selector",
+      "document_class": "teaching_draft",
+      "lineage_role": "project_working_paper",
+      "author_credit": "Circle Math",
+      "canonical_source": "papers/source/circle_selector.md",
+      "original_record": "WO11 Lessons",
+      "original_filename": "papers/research/wo11/Lessons/paper.md",
+      "bytes": 13888,
+      "sha256": "b3413c148bbcba0fb1a5f758d67b164a213d7141cdacaa5eaa5a580508ba8b9e",
+      "published_assets": [
+        {
+          "path": "papers/assets/circle_selector/figure.svg",
+          "bytes": 33409,
+          "sha256": "925b30c4899cc0b214811b6a575492c3ff79f28c4314ffa8dd683aac1a8bb1ff"
+        },
+        {
+          "path": "papers/source/circle_selector_references.md",
+          "bytes": 1623,
+          "sha256": "f487a08375f3eff4013db5e5b9b8e81fa6eb16777d5816c2b9294b1cd83bb2ac"
+        }
+      ],
+      "status_note": "Local teaching draft. The two extra successes are hindsight opportunities. Preserve the three-candidate charge, two unsafe outputs for the full router and zero for LLM-first. No external peer review, priority determination or Lean verification is claimed."
+    },
+    {
+      "source_id": "circle_rankings",
+      "document_class": "working_manuscript",
+      "lineage_role": "project_working_paper",
+      "author_credit": "Circle Math",
+      "canonical_source": "papers/source/circle_rankings.md",
+      "original_record": "WO21",
+      "original_filename": "papers/research/wo21/rankings.md",
+      "bytes": 16489,
+      "sha256": "135a603d5ad1fc9f94cd94c606a6b9444abe984fd2e495b3e18ad8e1f5f95767",
+      "published_assets": [],
+      "status_note": "The two-row example separates the orders of play at a required gain of one. On 19 complete multiclass panels 123 checks versus 129 gave 4.44% modeled savings under the declared prices, below 15%. Neither correction reversed adoption. Local working manuscript. The cap result assumes fixed strict rankings, binary predictions disagreeing on every row, all labels mutable, every prefix through the cap and strict loss. The multiclass trial is separate. No external peer review, priority determination or Lean verification is claimed."
+    },
+    {
+      "source_id": "circle_certificates",
+      "document_class": "research_draft",
+      "lineage_role": "project_working_paper",
+      "author_credit": "Circle Math",
+      "canonical_source": "papers/source/circle_certificates.md",
+      "original_record": "WO11 B",
+      "original_filename": "papers/research/wo11/B/paper.md",
+      "bytes": 30803,
+      "sha256": "78297f4da8fcf7e85aea0e1e25806fd85cf347fec806baee2f8e1779d6f33a72",
+      "published_assets": [
+        {
+          "path": "papers/assets/circle_certificates/figure.svg",
+          "bytes": 48839,
+          "sha256": "fac83eb805f63329c65fc7b1cb89636e0a02dd068754613d3b227ead5ea3afad"
+        },
+        {
+          "path": "papers/source/circle_certificates_references.md",
+          "bytes": 1596,
+          "sha256": "03002c64c487f725ab868c2350e81a8f033c05a82d815d9580979ecbed209412"
+        }
+      ],
+      "status_note": "Local research draft. These are label counts under a fixed response model. A short proof found with gold labels does not price its discovery. No external peer review, priority determination or Lean verification is claimed."
+    },
+    {
+      "source_id": "circle_decisions",
+      "document_class": "research_draft",
+      "lineage_role": "project_working_paper",
+      "author_credit": "Circle Math",
+      "canonical_source": "papers/source/circle_decisions.md",
+      "original_record": "WO11 D",
+      "original_filename": "papers/research/wo11/D/paper.md",
+      "bytes": 18048,
+      "sha256": "096b54fcd4d491aa934ecc5399583f7f331abbd2acdf79e615ee04eb859531df",
+      "published_assets": [
+        {
+          "path": "papers/assets/circle_decisions/figure.svg",
+          "bytes": 43849,
+          "sha256": "9b13ab4a93c21491bf051514e589ab8440f1dd7a14e9b6821806a9173888d4bf"
+        },
+        {
+          "path": "papers/source/circle_decisions_references.md",
+          "bytes": 1006,
+          "sha256": "f6dd5b127937fe1ffae8c5fac836605c43bcf745b1cfbf69fc39d1d46501e820"
+        }
+      ],
+      "status_note": "At epsilon 1/5 the sampled score selects correctly on .992 of the mass and the integrated score on .2. In WO12 the held-out channel pilot instead favored integration over sampling at all four tested budgets. Local research draft. The constructed tree is a counterexample. The 40 evaluation prompts and separate scoring paths in the pilot give no universal ranking. No external peer review, priority determination or Lean verification is claimed."
+    },
+    {
+      "source_id": "circle_hindsight",
+      "document_class": "research_draft",
+      "lineage_role": "project_working_paper",
+      "author_credit": "Circle Math",
+      "canonical_source": "papers/source/circle_hindsight.md",
+      "original_record": "WO11 G",
+      "original_filename": "papers/research/wo11/G/paper.md",
+      "bytes": 27636,
+      "sha256": "b4e12c5a411b5d883a9f9833e102317ca8ad265abaf6c7425c5706ef1004c200",
+      "published_assets": [
+        {
+          "path": "papers/assets/circle_hindsight/figure.svg",
+          "bytes": 50856,
+          "sha256": "609d4f96ffecee09ed441f90dc540b8f3c21882f656fa10db35f5c24a19016b0"
+        },
+        {
+          "path": "papers/source/circle_hindsight_references.md",
+          "bytes": 1814,
+          "sha256": "040221270bf0348e72a66bf49a9e7db94519bae228ba7831c4967163587d9a41"
+        }
+      ],
+      "status_note": "The draft reports 17.337 millinats per token on the selection path, 3.033 fresh and 3.989 for a fixed upgrade. The channel screen stopped at the 0.5 millinat threshold. HQQ was unresolved. Local research draft. This is a finite log-score comparison. It measures neither task accuracy nor deployed throughput. No external peer review, priority determination or Lean verification is claimed."
+    },
+    {
+      "source_id": "circle_feedback",
+      "document_class": "research_draft",
+      "lineage_role": "project_working_paper",
+      "author_credit": "Circle Math",
+      "canonical_source": "papers/source/circle_feedback.md",
+      "original_record": "WO20 prices",
+      "original_filename": "papers/research/wo20/prices.md",
+      "bytes": 22470,
+      "sha256": "247e09188fc3bad9a64973b5976a274dd1a9e84b2ca8ae8ad55092d5f748ae06",
+      "published_assets": [
+        {
+          "path": "papers/assets/circle_feedback/memory.svg",
+          "bytes": 3311,
+          "sha256": "17b47cca68ce8e943e807d106bcc3d5cf17260d27fab13e489178cce102c9376"
+        }
+      ],
+      "status_note": "Local research draft. The model limits false calls across the whole transcript. A persistent mislabeled record may fail on every reread. The price theorem also requires the specified common world and coordinate rivals. No external peer review, priority determination or Lean verification is claimed."
+    },
+    {
+      "source_id": "circle_observation",
+      "document_class": "research_draft",
+      "lineage_role": "project_working_paper",
+      "author_credit": "Circle Math",
+      "canonical_source": "papers/source/circle_observation.md",
+      "original_record": "WO11 A",
+      "original_filename": "papers/research/wo11/A/paper.md",
+      "bytes": 26933,
+      "sha256": "f152aa717b00c23e593820ca54dcc2aff8499cd4479d8adab04c960996edd3f7",
+      "published_assets": [
+        {
+          "path": "papers/assets/circle_observation/figure.svg",
+          "bytes": 217118,
+          "sha256": "933a10423dbb9613b67f3b01f55816e49400655a53681d50f1d51c375ac378d9"
+        },
+        {
+          "path": "papers/source/circle_observation_references.md",
+          "bytes": 2309,
+          "sha256": "66c47c579028211cbcc91d7fd115ac728f95ad9b7f48a3eda4d5297232831e2c"
+        }
+      ],
+      "status_note": "The later WO13 argument tightens the draft’s timing bound to 25/163. Local research draft. The comparison assumes a finite known joint law, at most one change, one optional report and zero error. Both policies allow immediate or no purchase, optimize posterior order and resolve prior ties optimally. The exact supremum remains open. No external peer review, priority determination or Lean verification is claimed."
+    },
+    {
+      "source_id": "circle_screening",
+      "document_class": "research_draft",
+      "lineage_role": "project_working_paper",
+      "author_credit": "Circle Math",
+      "canonical_source": "papers/source/circle_screening.md",
+      "original_record": "WO11 H",
+      "original_filename": "papers/research/wo11/H/paper.md",
+      "bytes": 42802,
+      "sha256": "4eaf9092e673112717696a75fc870c5fb6ea7da43a97b35f429ff9b8297a37b8",
+      "published_assets": [
+        {
+          "path": "papers/assets/circle_screening/figure.svg",
+          "bytes": 38842,
+          "sha256": "8e8fa98f597991ea89058465a3ead0bd02c2f9583d151797186f2573f05f29db"
+        },
+        {
+          "path": "papers/source/circle_screening_references.md",
+          "bytes": 2123,
+          "sha256": "844ada0f1355bd279d876e54d443f353367feb2c624d6a8dc30385b6f7963184"
+        }
+      ],
+      "status_note": "The twelve-row example has regret 3/2 against each comparator. Its mean equals 1/8. The former floating-point strict pass was wrong. The fresh text trial missed both acquisition targets. Local research draft. An upper bound may combine incompatible omitted labels. It gives no witness. A gold-informed witness gives no executable router or discovery cost. No external peer review, priority determination or Lean verification is claimed."
     }
   ]
 }

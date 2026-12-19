@@ -55,3 +55,7 @@ PROV-O is a vocabulary comparator for interoperable asserted provenance over ent
 ## Open Questions
 
 - Which provenance relations should map to the book’s residual, revocation, and evidence-review records without implying semantic truth?
+
+## December 12, 2026 passage review
+
+In the [dated W3C Recommendation](https://www.w3.org/TR/2013/REC-prov-o-20130430/), the starting points distinguish the inputs and products of an activity, a derivation between entities, information shared between activities, and attribution or association with an agent. Editors are Timothy Lebo, Satya Sahoo and Deborah McGuinness. Five chapter readings use those distinctions. The vocabulary supplies neither the missing case IDs nor evidence that the record is true. The 110-case example is invented.

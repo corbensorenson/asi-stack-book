@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the invoice cost? · Storyboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2e9;color:#182f35;font:17px/1.46 system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:clamp(12px,4vw,42px)}
+header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header,.label,small{font-size:.8rem;font-weight:650}
+header,.label{letter-spacing:.08em;text-transform:uppercase}
+h1{font:normal clamp(1.75rem,5.6vw,3.3rem)/1.1 Georgia,serif;margin:18px 0}
+h2,p{margin:.4em 0}h2{font-size:1.2em}
+section{background:white;padding:clamp(12px,3vw,28px);border-top:4px solid #182f35}
+.grid{display:grid;grid-template-columns: .92fr 1.3fr;gap:16px}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:7px 0;border-bottom:1px solid #ddd}
+th{font-size:.85em}th:first-child{text-align:left}
+.fail{color:#973712;font-weight:bold}
+.lane{margin:.8em 0}
+.track{background:#edece5;display:flex;height:38px;margin-top:5px;overflow:hidden}
+.track span{background:#9a3d20;color:white;display:grid;place-items:center;font-weight:650;overflow:hidden;width:0}
+.track span+span{background:#af4e29;border-left:1px solid white}
+.track span:last-child{background:#77321e}
+#fixed{background:#146b61;width:75%}
+@media(prefers-reduced-motion:no-preference){.track span{transition:width .48s ease}}
+#story{margin:16px 0;background:#153740;color:white;border:0;min-height:168px}
+button{cursor:pointer;border:1px solid #153740;border-radius:5px;background:white;color:#153740;padding:.75em 1em;font:inherit}
+button:focus-visible{outline:3px solid #b45317;outline-offset:3px}
+#next{background:#153740;color:white}
+button:disabled{opacity:.55;cursor:default}
+#window{width:100%;accent-color:#12695e;margin:1em 0}
+footer{margin-top:18px;font-size:.87rem}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:8px}body{font-size:15px}td,th{padding:3px 0}h1{margin:10px 0}#story{min-height:0;margin:8px 0}.lane{margin:.35em 0}.track{height:28px}section{padding:10px}header{font-size:.68em}}
+</style>
+<main>
+<header><span>Storyboard draft · 02</span><span>Illustrative cost units</span></header>
+<h1>What did the invoice cost?</h1>
+<div aria-live="polite" aria-atomic="true">
+<div class="grid">
+<section>
+<div class="row"><strong>Invoice 17</strong><small>Subtotal 84</small></div>
+<table aria-label="Invoice requirements and parser output">
+<thead><tr><th>Check</th><th>Required</th><th>Parser route</th></tr></thead>
+<tbody>
+<tr><th>Vendor</th><td>Aurora</td><td>Aurora</td></tr>
+<tr><th>Tax</th><td>7</td><td id="tax">Missing</td></tr>
+<tr><th>Total</th><td>91</td><td id="total">84</td></tr>
+<tr><th>Handling</th><td>Private</td><td>Private</td></tr>
+</tbody></table>
+<p id="verdict"></p>
+</section>
+<section>
+<div class="label" id="case">Two ways to process invoice 17</div>
+<div class="lane">
+<div class="row"><strong>Parser first</strong><b id="price"></b></div>
+<div class="track" aria-hidden="true"><span style="width:8.333%">1</span><span id="repair"></span><span id="review"></span></div>
+<small id="breakdown"></small>
+</div>
+<div class="lane">
+<div class="row"><strong>Checked alternative</strong><b>9</b></div>
+<div class="track" aria-hidden="true"><span id="fixed">9</span></div>
+<small>All four checks pass. Checks included.</small>
+</div>
+</section>
+</div>
+<section id="story">
+<h2 id="question"></h2><p id="copy"></p>
+<div id="cutoff" hidden>
+<label for="window">Close the report after <strong id="moment"></strong></label>
+<input type="range" id="window" min="0" max="2" step="1" value="0">
+<div id="receipt"></div>
+</div>
+</section>
+</div>
+<nav aria-label="Storyboard"><button id="back">Back</button><b id="page"></b><button id="next">Next</button></nav>
+<footer>One hypothetical invoice. Both routes have permission to handle it privately. All other costs are equal. These prices illustrate a decision. We have no measured savings or evidence about learning from this storyboard.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const frames = [
+  ['Would you choose the one-unit route?', 'Look at the tax and total separately. The parser copied the subtotal into the total and missed the tax. An answer arrived, but the invoice failed. Keep the first charge on the bill.'],
+  ['What has the repair bought?', 'A repair team recovers the tax and corrects the total. Repair alone costs eight. That brings the bill to nine. The two prices look equal. Which route still owes a review?'],
+  ['What did a usable answer cost?', 'The reviewer checks the corrected invoice against the original and confirms private handling. Both routes now pass. The parser route cost 1 + 8 + 3 = 12. The checked alternative cost 9, saving 3 here.'],
+  ['Can an earlier cutoff make the work cheaper?', 'Move the reporting cutoff. The late work moves off the report, but the same invoice still caused it. The bars keep the complete bill.'],
+  ['Predict the cheaper route', 'Suppose the repair alone costs four units instead of eight. The review still costs three and both routes pass. Which would you choose? Keep the original bill in view until you have a prediction.'],
+  ['The price change reverses the decision', 'Now the parser route costs 1 + 4 + 3 = 8. It saves one unit against nine. Changing the price of work can change the winner. Changing the reporting cutoff cannot.'],
+  ['Would you switch the whole service?', 'Back at the original prices, one example cannot settle that. Compare both routes with an ordinary parser that escalates uncertain cases. Give each policy the same new invoices, checks, access and fallback options. Decide using only information available at routing time. Follow repairs and count failures and unresolved cases. The winner is unknown.']
+];
+let step = 0;
+function closeReport(){
+  const at = Number(el('window').value), shown = [1,9,12][at];
+  const name = ['the first attempt','repair','review'][at];
+  el('moment').textContent = name;
+  el('window').setAttribute('aria-valuetext',name);
+  el('receipt').textContent = 'Reported ' + shown + ' + later work ' + (12-shown) + ' = 12 units in all.';
+}
+function draw(){
+  const repair = step === 5 ? 4 : 8;
+  const charged = 1 + (step >= 1 ? repair : 0) + (step >= 2 ? 3 : 0);
+  for (const [id, value, wrong] of [['tax','7','Missing'],['total','91','84']]){
+    el(id).textContent = step ? value : wrong;
+    el(id).className = step ? '' : 'fail';
+  }
+  el('verdict').textContent = ['Reject · two fields failed','Corrected · review pending','Reviewed · all four pass'][Math.min(step,2)];
+  for (const [id,cost,start] of [['repair',repair,1],['review',3,2]]){
+    el(id).style.width = (step >= start ? 100*cost/12 : 0)+'%';
+    el(id).textContent = step >= start ? cost : '';
+  }
+  el('case').textContent = step === 5 ? 'Invoice 17 · reduced repair price' : 'Two ways to process invoice 17';
+  el('price').textContent = charged + (step < 2 ? ' so far' : '');
+  el('breakdown').textContent = 'Attempt 1' + (step ? ' + repair ' + repair : '') + (step >= 2 ? ' + review 3' : '');
+  el('question').textContent = frames[step][0];
+  el('copy').textContent = frames[step][1];
+  el('cutoff').hidden = step !== 3;
+  el('page').textContent = (step+1)+' of '+frames.length;
+  el('back').disabled = !step;
+  el('next').textContent = step === frames.length-1 ? 'Restart' : step === 4 ? 'Reveal' : 'Next';
+  el('window').value = 0;
+  closeReport();
+}
+el('window').oninput = closeReport;
+el('back').onclick = () => {if(step) step--;draw()};
+el('next').onclick = () => {step = (step+1)%frames.length;draw()};
+draw();
+</script>
+</html>

@@ -4,7 +4,7 @@ chapter_id: "executable-specifications-and-lean-proof-envelope"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "genesiscode"
   - "spinoza"
@@ -25,7 +25,7 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All twelve assigned sources have exact passage-reviewed mappings, but they support formalization and claim-boundary design only; no source-reported system, proof corpus, deployment, runtime, security, capability, or performance result is imported as ASI Stack evidence."
+  - "The reviewed works motivate the proof design. The precision proposal supplies a conditional transfer argument. No result reported by another system becomes local implementation or performance evidence."
   - "The frozen activation-baseline rationalization contains 298 targets and 1,151 declarations; the live surface contains 344 targets and 3,153 declarations. Neither denominator establishes semantic adequacy, implementation binding, independent reproduction, transfer, or system behavior."
   - "The local ProofEnvelope module has 28 finite declarations and an independent bounded lifecycle consumer. They establish authored lease transitions, custody, rejection, information-loss, and transport properties only; they do not prove artifact or source truth, full semantic adequacy, deployed enforcement, system safety, implementation refinement, empirical truth, support promotion, transfer, or SOTA."
 ---
@@ -129,7 +129,7 @@ The proof-depth classifier is intentionally blunt. `derived/decomposed` means a 
 
 ### Claim-source mapping status
 
-Appendix C records exact passage-reviewed mappings for all twelve assigned sources. The mappings justify proof-envelope priorities as design rationale only: small operational predicates, typed records, evidence artifacts, support-state boundaries, route/authority/lifecycle checks, and explicit non-claims. They do not promote the claim beyond `argument` support.
+Appendix C identifies the reviewed approaches to executable specifications. The mappings justify proof-envelope priorities as design rationale only: small operational predicates, typed records, evidence artifacts, support-state boundaries, route/authority/lifecycle checks, and explicit non-claims. They do not promote the claim beyond `argument` support.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -145,10 +145,19 @@ Appendix C records exact passage-reviewed mappings for all twelve assigned sourc
 
 ## Mechanism
 
+For the [transported statement](circle-calculus-and-proof-carrying-ai-contracts.qmd), trace A’s explicit read to the
+encoded transition. For B, let the adapter default to write. The theorem
+can remain valid while B fails its premise. Reject the missing mode or
+check an explicit translation, then give the [claim reviewer](spinoza-verification-and-proof-carrying-claims.qmd) the
+trace. Neither client has a theorem about a separate logging service.
+
 The proof envelope begins by refusing to formalize the book's broad theses directly. Each candidate claim is lowered into a Proof Target Record, then routed to Lean, executable schema validation, process validation, research backlog, or blocked status according to the predicate that can actually be checked.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative proof triage. A validator can require a citation field even when it cannot establish that the paper supports the sentence. Record the narrower property."
 flowchart LR
+  accTitle: Where a chapter claim can become an executable check
+  accDescr: Write down the target and its limits. A formal predicate can go to Lean. A record or process can go to a schema, fixture or validator. Keep imprecise targets and failed checks open. Only successful checks enter the manifest with their specific scope.
   A["Chapter claim or invariant"] --> B["Proof Target Record"]
   B --> C["Triage kind and non-claims"]
   C --> D{"Operational predicate?"}
@@ -440,8 +449,11 @@ the mathematical model. Every transported proof therefore binds numeric
 format, tolerance, runtime, transformation chain, trusted base, and exact
 property preserved at each step.
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Illustrative proof boundary. A witness can pass the formal check while the running version is unknown. Hold the runtime conclusion until the versions are linked."
 flowchart LR
+  accTitle: Where a witness stops short of a runtime claim
+  accDescr: A schema identifies the kind of data. A further predicate states the property. A witness tied to the artifact goes to the consumer for checking. Use depends on connecting the formal assumptions to the runtime in the stated scope.
     D["Runtime or data artifact"] --> T["Base type / schema"]
     T --> R["Refinement predicate"]
     R --> P["Dependent identity and witness"]
@@ -467,7 +479,16 @@ distribution shift, and evaluator adequacy. The transformation record assigns
 each obligation to its actual evidence lane rather than claiming that a finite
 numeric bound proves behavior.
 
-The strongest finite transfer has the shape of a margin argument. If a
+A score must exceed 50. The reference gives 53. Would a proved
+error bound of two preserve acceptance? What about three?
+
+Two leaves at least 51. Three permits exactly 50, which fails the
+strict rule. The larger bound leaves the actual result unknown. It
+does not establish that the new system fails. These invented scores
+illustrate the [margin argument](../papers/precision_contract.html#formal-refinement-as-the-ideal-case) in *The Precision Contract*.
+A measurement on sampled cases gives a [different kind of evidence](../papers/precision_contract.html#evidence-hierarchy).
+
+If a
 reference artifact satisfies property $\varphi$ with decision margin $m(x)$
 and an independently checked implementation bound establishes
 $\lVert M(x)-\widehat M(x)\rVert\leq\delta(x)<m(x)$ for every $x$ in the
@@ -490,20 +511,20 @@ The Proof Target Record is the interface between prose, outline, Lean, schemas, 
 
 Minimum fields:
 
-- `proof_id`
-- `chapter_id`
-- `lean_tag`
-- `target_kind`
-- `artifact_lane`
-- `formal_target`
-- `artifact_refs`
-- `verifier_command`
-- `verifier_result`
-- `support_state_effect`
-- `consumer_requirements`
-- `semantic_adequacy_review`
-- `limitations`
-- `non_claims`
+- **Which exact proposition did the author ask Lean to check?** `proof_id`,
+  `chapter_id`,
+  `lean_tag`,
+  `target_kind`,
+  `artifact_lane`,
+  `formal_target`
+- **Can the reader repeat the check and locate its effect on the claim?** `artifact_refs`,
+  `verifier_command`,
+  `verifier_result`,
+  `support_state_effect`
+- **Do the assumptions hold for the proposed use?** `consumer_requirements`,
+  `semantic_adequacy_review`,
+  `limitations`,
+  `non_claims`
 
 The outline defines proof scope. `proofs/proof_manifest.json` records the generated target set. Lean modules implement selected invariants. JSON Schemas implement record contracts. Validation checks that manifests, schemas, and examples stay coherent.
 
@@ -751,23 +772,33 @@ or support-state movement.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Executable Specifications and Lean Proof Envelope's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `precision_contract` | Metadata-first comparator: [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Corben-authored July 2026 theoretical and systems paper replacing universal per-weight precision questions with a contract-relative functional rate-distortion problem over complete executable descriptions. It proposes representation canonicalization, protected-behavior contracts, precision fields, progressive base/residual encoding, dynamic routing, full physical and assurance-cost accounting, a Functional Precision Compiler, and scoped precision certificates. Existing chapters are upgraded first; no universal bit bound, implemented compiler, preserved-behavior result, efficiency result, certificate validity, support promotion, SOTA, AGI, or ASI claim is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_reluplex_2017` | Passage-reviewed comparator: Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks. Supplies a concrete neural-network verification case in which a solver checks a stated property over a bounded ReLU network region. | The theorem concerns only the encoded network, property, arithmetic semantics, and region; it does not prove model intent, data quality, whole-system safety, or deployed implementation binding. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `forward_transfer_program_synthesis` | Passage-reviewed comparator: [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Separates a verified semantic abstraction from verified lowering, emitted-artifact validity, and measured forward transfer, and supplies exact outcome and verification-level vocabularies for each boundary. | No Lean theorem, solver run, certificate check, compiler validation, emitted-artifact validation, or transfer experiment was executed for this source. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_beyond_compilation_2026` | Passage-reviewed comparator: Beyond Compilation: Evaluating Faithful Natural-Language-to-Lean Statement Formalization. Use a counterexample to test the translated statement before checking the implementation binding. | The dataset contains mathematics statements. Human audit found some faithful translations among the rejections. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `precision_contract` | **Author manuscript** · [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Allows transfer of a decision on a specified region when a proved output error bound is strictly smaller than the corresponding margin everywhere there. | A sampled error or a proof about serialization gives no such behavioral guarantee. |
+| `ext_reluplex_2017` | **Source note only** · Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks. Supplies a concrete neural-network verification case in which a solver checks a stated property over a bounded ReLU network region. | The theorem concerns only the encoded network, property, arithmetic semantics, and region; it does not prove model intent, data quality, whole-system safety, or deployed implementation binding. |
+| `forward_transfer_program_synthesis` | **Author manuscript** · [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Separates a verified semantic abstraction from verified lowering, emitted-artifact validity, and measured forward transfer, and supplies exact outcome and verification-level vocabularies for each boundary. | No Lean theorem, solver run, certificate check, compiler validation, emitted-artifact validation, or transfer experiment was executed for this source. |
+| `ext_beyond_compilation_2026` | **External comparator** · Beyond Compilation: Evaluating Faithful Natural-Language-to-Lean Statement Formalization. Use a counterexample to test the translated statement before checking the implementation binding. | The dataset contains mathematics statements. Human audit found some faithful translations among the rejections. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-The proof envelope makes formality useful by staying small, operational, and bounded. A schema checks record shape. A proof establishes the encoded proposition under its assumptions. A behavioral test observes selected executions, and a benchmark estimates performance for a defined population and instrument. The export example adds a check before any of these: confirm that the proposition expresses the policy. [Evidence States](evidence-states-and-claim-discipline.qmd) owns the decision about what these observations support.
+The [adapter example](#worked-proof-envelope-the-theorem-holds-the-adapter-differs) leaves a reviewer with two decisions.
+Accept the theorem about the encoded permission.
+Reject the claim about the implementation.
+One adapter translates the permission into an operation with broader effects.
 
-The same separation applies to performance pressure. A benchmark result can raise confidence only when its run record, baseline, residuals, regression floor, and anti-Goodhart checks are explicit.
+Work backward from an actual request.
+Write down what the policy permits, what the adapter received and what an observer saw.
+If the theorem concerns a different transition, no amount of recompiling it will close that gap.
+Even a faithful translation can encode the wrong policy.
+Check an example the policy forbids before trusting the specification.
 
-The proof envelope should let a reader tell exactly what was proved, what was merely validated, what was tested, what was benchmarked, and what remains prose. If those lanes blur, the proof envelope has become decoration. The immediate value is local: small invariants about authority ceilings, field replacement, evidence transitions, budget records, context mounts, and proof receipts can be checked without pretending that the entire architecture has been formalized. The longer-term value is cultural. Agents improving the book or the stack should learn that mechanized claims need artifacts, commands, and failure records. Formality is useful when it reduces ambiguity and overclaiming; it is harmful when it becomes ornamental confidence.
+A schema can accept a record of a bad decision.
+A proof can cover all transitions in its model.
+A test can record a particular execution.
+A benchmark can compare systems on a chosen population. [Evidence States](evidence-states-and-claim-discipline.qmd) keeps the conclusions separate so a correction to one need not erase the others.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -804,4 +835,8 @@ Across 73 atoms, the terminal ledger records 73 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Executable specifications and Lean predicates define which narrow claims can be checked, but evidence pressure also needs a path for measured capability without Goodhart collapse. Benchmark Ratchets and Anti-Goodhart Evidence takes that role. It turns benchmark runs into records with baselines, residuals, regressions, saturation states, contamination boundaries, and promotion decisions so measured pressure cannot outrun preserved failures.
+A new build still satisfies the theorem and finishes more requests.
+Did the test exclude the difficult cases?
+Recover the original population and the failures the new build must still avoid.
+Carry both into [Benchmark Ratchets and Anti-Goodhart Evidence](benchmark-ratchets-and-anti-goodhart-evidence.qmd).
+Check the original failures before accepting an increase in the average as progress.

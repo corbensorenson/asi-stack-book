@@ -15,7 +15,29 @@ Compare distributions of human and model verdicts and categorize values expresse
 
 ## Evidence
 
-On 1,618 dilemmas, alignment declined as human disagreement rose and models expressed a narrower range of values.
+December 11 review of the [EACL paper](https://aclanthology.org/2026.eacl-long.305.pdf).
+[Pages 2–3](https://aclanthology.org/2026.eacl-long.305.pdf#page=2) describe
+the sample of 1,618 dilemmas from one English-language Reddit community
+and the rephrasing of prompts. [Figure 2b and the results discussion](https://aclanthology.org/2026.eacl-long.305.pdf#page=5)
+compare the proportions of judgments by consensus level. The gap
+was larger for more divisive cases. The pooled council did better on
+average than the tested individual models, but also struggled on
+divisive cases.
+
+[Table 1](https://aclanthology.org/2026.eacl-long.305.pdf#page=4) reports
+shares of value mentions within each set of rationales. Nine labels
+overlap between the two top-ten lists. Adding the displayed percentages
+gives 81.6% for the models’ ten most frequent labels and 35.2% for the
+human group’s ten. These are separate rankings. An earlier summary
+described a narrower range. This comparison measures concentration.
+Two groups could mention every category and still differ this much.
+
+The [coding procedure](https://aclanthology.org/2026.eacl-long.305.pdf#page=5)
+and [limitations](https://aclanthology.org/2026.eacl-long.305.pdf#page=9)
+matter here. Rephrasing, sample selection and how free text is grouped
+can affect the comparison. A fresh check would blind coders to the
+source of the rationale and vary the coding scheme on a second community.
+No local recoding or rerun has been performed.
 
 ## Failure Modes
 

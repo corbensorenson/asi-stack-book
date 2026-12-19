@@ -6,11 +6,12 @@ import argparse
 import copy
 import hashlib
 import json
-import subprocess
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/ContextCertificateRefinement.lean"
@@ -193,7 +194,7 @@ def build() -> tuple[dict[str, Any], list[str]]:
     active = sum(row["revocation_state"] == "active" for row in fixture_receipts)
     stale = sum(row["revocation_state"] == "stale" for row in fixture_receipts)
     if len(paths) != 8 or len(fixture_receipts) != 12 or active != 11 or stale != 1: issues.append("certificate fixture inventory drift")
-    admission = subprocess.run(["python3", str(ADMISSION_VALIDATOR)], cwd=ROOT, text=True, capture_output=True)
+    admission = replay_validator(ROOT, "python3 " + ADMISSION_VALIDATOR.relative_to(ROOT).as_posix(), timeout=135, record_rejection=True)
     if admission.returncode != 0: issues.append("admission suite failed: " + admission.stdout + admission.stderr)
     base = trace(); accepted, _, _, final = run(base)
     if not accepted or final["stage"] != "admitted" or not final["admitted"]: issues.append("reference trace rejected")
@@ -213,12 +214,10 @@ def build() -> tuple[dict[str, Any], list[str]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true"); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true", help="verify the frozen result in place"); args = parser.parse_args()
     result, issues = build()
     if issues: raise SystemExit("Context certificate refinement failed:\n - " + "\n - ".join(issues))
-    if args.write:
-        RESULT.parent.mkdir(parents=True, exist_ok=True); RESULT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    elif not RESULT.exists() or load(RESULT) != result: raise SystemExit("Context certificate refinement result stale; run --write")
+    if not RESULT.is_file() or load(RESULT) != result: raise SystemExit("Context certificate refinement result stale. Preserve the historical result")
     print(f"Context certificate refinement passed: 12 schema-valid certificate projections across 8 scenarios kept separate from 3/5 admission fixtures, 5 reachable events, {result['mutation_rejection_count']} mutations rejected, support effect none.")
 
 

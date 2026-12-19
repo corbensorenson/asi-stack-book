@@ -580,6 +580,33 @@ async function validateRenderedDiagrams(page, pageId, mode) {
     throw new Error(`${pageId}: ${mode} view did not render a visible Mermaid diagram before timeout: ${JSON.stringify(metrics)}`);
   }
 
+  // A rendered SVG can still compress every label to a few pixels. Measure
+  // displayed text in the default view, before a reader requests an overview.
+  const problems = await page.evaluate(() => {
+    const issues = [];
+    for (const diagram of document.querySelectorAll(".cell-output-display svg.mermaid-js")) {
+      const rect = diagram.getBoundingClientRect();
+      const frame = diagram.parentElement;
+      if (!rect.width || !rect.height || !frame.matches("[data-diagram-source]")) continue;
+      const view = diagram.viewBox.baseVal;
+      const scale = Math.min(rect.width / view.width, rect.height / view.height);
+      const labels = Array.from(diagram.querySelectorAll(".nodeLabel, .edgeLabel, text"))
+        .filter(node => node.textContent.trim() && node.getBoundingClientRect().width);
+      if (!labels.length || !Number.isFinite(scale) ||
+          labels.some(node => parseFloat(getComputedStyle(node).fontSize) * scale < 14)) {
+        issues.push(diagram.id + " has missing or compressed labels");
+      }
+      // Four custom figures already label and focus their outer containers.
+      if (frame.closest(".asi-key-figure") || frame.scrollWidth <= frame.clientWidth + 2) continue;
+      const button = frame.previousElementSibling?.querySelector("button");
+      if (frame.tabIndex !== 0 || !frame.getAttribute("aria-label") ||
+          !button?.getBoundingClientRect().width || button.disabled) {
+        issues.push(diagram.id + " lacks a keyboard scroll region or overview");
+      }
+    }
+    return issues;
+  });
+  if (problems.length) throw new Error(`${pageId}: ${mode} view: ${problems.join(", ")}`);
   const metrics = await collectMetrics();
 
   if (metrics.visible_diagram_count < 1) {
@@ -628,6 +655,65 @@ async function validateReaderOverlayRuntime(page, pageId, payload) {
     throw new Error(`${pageId}: reader overlay runtime applied count does not match inserted overlay nodes.`);
   }
   return metrics;
+}
+
+async function validateIntentFigure(page, fileUrl) {
+  const figure = page.locator("#fig-intent-to-artifact-trace img");
+  const expected = new URL("../assets/diagrams/intent-to-artifact-trace.svg", fileUrl).href;
+  await figure.scrollIntoViewIfNeeded({ timeout: 5000 });
+  const placement = await figure.evaluate(async (img, url) => {
+    await img.decode();
+    const box = img.closest(".asi-key-figure");
+    if (!box || box.tabIndex !== 0 || box.getAttribute("role") !== "region" ||
+        !box.getAttribute("aria-label")?.trim() || img.currentSrc !== url || !img.alt.trim()) {
+      throw new Error("Intent diagram needs a named focusable region, matching source and alt text.");
+    }
+    const width = img.clientWidth;
+    if (!width || !img.clientHeight || document.documentElement.scrollWidth > innerWidth + 1) {
+      throw new Error("Intent diagram is hidden or overflows the chapter.");
+    }
+    box.focus();
+    if (document.activeElement !== box) throw new Error("Intent diagram region did not take focus.");
+    return { width, region_width: box.clientWidth, overflow: box.scrollWidth - box.clientWidth };
+  }, expected);
+  if (placement.overflow > 1) {
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(() => document.activeElement.scrollLeft > 0, null, { timeout: 2000 });
+  }
+  // An <img> hides its internal SVG geometry. Measure that same local file at the displayed width.
+  const svg = await page.context().browser().newPage({ javaScriptEnabled: false });
+  try {
+    await svg.route(/^https?:/, route => route.abort());
+    await svg.setViewportSize({ width: placement.width, height: Math.ceil(placement.width * 1190 / 560) });
+    await svg.goto(expected);
+    const metrics = await svg.evaluate(async () => {
+      await document.fonts.ready;
+      const root = document.documentElement;
+      const scale = root.getScreenCTM().a;
+      const panels = [...root.querySelectorAll(":scope > rect")].map(r => r.getBBox());
+      const lines = [...root.querySelectorAll(":scope > text")];
+      if (panels.length !== 7 || lines.length < 25) throw new Error("Incomplete intent diagram.");
+      const canvas = panels.shift();
+      let bottom = 0, minimum = Infinity, inset = Infinity;
+      for (const label of lines) {
+        const box = label.getBBox();
+        const style = getComputedStyle(label);
+        const panel = panels.find(r => box.y < r.y + r.height && box.y + box.height > r.y) || canvas;
+        const clearance = Math.min(box.x - panel.x, box.y - panel.y,
+          panel.x + panel.width - box.x - box.width, panel.y + panel.height - box.y - box.height);
+        const size = parseFloat(style.fontSize) * scale;
+        if (box.width <= 0 || size < 15 || style.visibility !== "visible" || !Number(style.opacity) ||
+            clearance < 0 || box.y < bottom) throw new Error("Clipped or unreadable label " + label.textContent);
+        bottom = box.y + box.height;
+        inset = Math.min(inset, clearance * scale);
+        minimum = Math.min(minimum, size);
+      }
+      return { labels: lines.length, minimum_font_px: minimum, minimum_inset_px: inset };
+    });
+    return { ...placement, ...metrics };
+  } finally {
+    await svg.close();
+  }
 }
 
 async function validateChapterPage(page, fileUrl, pageId) {
@@ -688,6 +774,24 @@ async function validateChapterPage(page, fileUrl, pageId) {
 
   await page.locator('[data-asi-reading-choice="ai"]').click();
   await waitForMode(page, "ai");
+  const disclosure = page.locator("#chapter-status details.chapter-record");
+  const summary = disclosure.locator(":scope > summary");
+  const table = disclosure.locator("table");
+  if (await summary.count() !== 1 || !(await summary.isVisible()) ||
+      !/Revision \d{4}-\d{2}-\d{2}/.test(await summary.innerText()) ||
+      await table.count() !== 1 || await table.isVisible()) {
+    throw new Error(`${pageId}: expected one closed chapter record with a dated summary`);
+  }
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  if (!(await table.isVisible()) || !(await table.innerText()).includes("Manuscript maturity")) {
+    throw new Error(`${pageId}: Enter did not reveal chapter metadata`);
+  }
+  await page.keyboard.press("Space");
+  if (await table.isVisible() || !(await summary.evaluate(node => node === document.activeElement))) {
+    throw new Error(`${pageId}: closing the chapter record failed or lost focus`);
+  }
+  record.checks.chapter_record_keyboard_operable = true;
   const liveVisibleAi = await visibleCount(page, 'section[data-asi-live-section="true"]');
   const humanVisibleAi = await visibleCount(page, ".asi-human-only");
   const claimMarkersVisibleAi = await visibleCount(page, ".asi-core-claim-marker");
@@ -735,6 +839,9 @@ async function validateChapterPage(page, fileUrl, pageId) {
     layout: await validateResponsiveLayout(page, pageId, "ai-url"),
     diagrams: await validateRenderedDiagrams(page, pageId, "ai-url"),
   };
+  if (pageId === "intent-to-execution-contracts") {
+    record.checks.intent_figure = await validateIntentFigure(page, fileUrl);
+  }
   if (record.checks.ai_url_mode.visible_live_sections <= 0) throw new Error(`${pageId}: ?view=ai did not show live-only sections.`);
   if (record.checks.ai_url_mode.visible_human_blocks !== 0) throw new Error(`${pageId}: ?view=ai did not hide human bridge blocks.`);
   if (record.checks.ai_url_mode.visible_core_claim_markers <= 0) throw new Error(`${pageId}: ?view=ai did not show raw core claim markers.`);

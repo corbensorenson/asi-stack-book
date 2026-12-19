@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, subprocess, sys
+import argparse, hashlib, json, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+
+from validation_runtime import validator_receipt
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/'lean/AsiStackProofs/PolicyOptimizationRefinement.lean'
@@ -79,11 +81,6 @@ def cross_stage_mutations()->list[dict[str,Any]]:
   rows.append({'mutation_id':mutation_id,'rejected':rejected,'terminal_stage':state['stage'],'receipt_count':state['receipt_count'],'bounded_lease_count':state['bounded_lease_count'],'readmission_count':state['readmission_count']})
  return rows
 
-def run(command:str)->dict[str,Any]:
- p=subprocess.run(command.split(),cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {'command':command,'exit_code':0,'output_sha256':hashlib.sha256(p.stdout.encode()).hexdigest()}
-
 def build()->dict[str,Any]:
  inherited=json.loads(INHERITED.read_text())
  cases=[]
@@ -116,7 +113,7 @@ def build()->dict[str,Any]:
   mutations.append({'mutation_id':mid,'rejected':route(stage,kind,p) not in ACCEPTED})
  full_state,full_routes=lifecycle();cross=cross_stage_mutations()
  inherited_counts={'workload_sample_count':inherited['workload_sample_count'],'holdout_sample_count':inherited['holdout_sample_count'],'candidate_count':inherited['candidate_count'],'rejected_negative_control_count':sum(inherited['negative_controls'].values()),'selected_canary_promotion_decision':inherited['selected_canary_promotion_decision'],'support_state_effect':inherited['support_state_effect']}
- return {'schema_version':'asi_stack.policy_optimization_refinement.v1','result_id':'policy-optimization-refinement-2026-07-16-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'inherited_result':hashlib.sha256(INHERITED.read_bytes()).hexdigest()},'inherited_lease_probe':inherited_counts,'reachable_stage_count':7,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'composition_theorems':['policy_update_full_cycle_composes','policy_update_failed_evaluation_blocks_downstream_handoff'],'cross_stage_mutation_count':len(cross),'cross_stage_mutation_rejection_count':sum(x['rejected'] for x in cross),'cross_stage_mutation_receipts':cross,'command_receipts':[run('python3 scripts/validate_policy_update_lease_probe.py')],'witness':{'terminal_stage':full_state['stage'],'protocol_version':full_state['version'],'receipt_count':full_state['receipt_count'],'bounded_lease_count':full_state['bounded_lease_count'],'readmission_count':full_state['readmission_count'],'support_assignment_count':full_state['support_assignment_count'],'external_effect_count':full_state['external_effect_count'],'accepted_route_count':sum(x in ACCEPTED for x in full_routes)},'support_state_effect':'none','non_claims':['no optimizer, model, trainer, preference dataset, reward model, or policy update ran','no reward, evaluator, causal, forgetting, rollback, policy, or task quality result','no natural workload, deployed canary, live monitor, or external effect','no independent reproduction or heterogeneous transfer','no release, readiness, safety, alignment, support, SOTA, AGI, or ASI authority']}
+ return {'schema_version':'asi_stack.policy_optimization_refinement.v1','result_id':'policy-optimization-refinement-2026-07-16-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'inherited_result':hashlib.sha256(INHERITED.read_bytes()).hexdigest()},'inherited_lease_probe':inherited_counts,'reachable_stage_count':7,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'composition_theorems':['policy_update_full_cycle_composes','policy_update_failed_evaluation_blocks_downstream_handoff'],'cross_stage_mutation_count':len(cross),'cross_stage_mutation_rejection_count':sum(x['rejected'] for x in cross),'cross_stage_mutation_receipts':cross,'command_receipts':[validator_receipt(ROOT, 'python3 scripts/validate_policy_update_lease_probe.py')],'witness':{'terminal_stage':full_state['stage'],'protocol_version':full_state['version'],'receipt_count':full_state['receipt_count'],'bounded_lease_count':full_state['bounded_lease_count'],'readmission_count':full_state['readmission_count'],'support_assignment_count':full_state['support_assignment_count'],'external_effect_count':full_state['external_effect_count'],'accepted_route_count':sum(x in ACCEPTED for x in full_routes)},'support_state_effect':'none','non_claims':['no optimizer, model, trainer, preference dataset, reward model, or policy update ran','no reward, evaluator, causal, forgetting, rollback, policy, or task quality result','no natural workload, deployed canary, live monitor, or external effect','no independent reproduction or heterogeneous transfer','no release, readiness, safety, alignment, support, SOTA, AGI, or ASI authority']}
 
 def main()->None:
  a=argparse.ArgumentParser();a.add_argument('--write',action='store_true');args=a.parse_args();result=build();errors=[]

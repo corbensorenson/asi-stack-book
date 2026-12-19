@@ -4,7 +4,7 @@ chapter_id: "circle-calculus-and-proof-carrying-ai-contracts"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "circle_calculus_core"
   - "circle_ai_contract_suite"
@@ -20,6 +20,10 @@ open_evidence_gaps:
   - "A competent full attempt requires natural multi-consumer contract transport against signed manifests, hashes, schemas, tests, SBOM/provenance systems, and ordinary versioned APIs; exact resolution and semantic-refinement measurement; adversarial mutations; complete cost and rights accounting; revocation/fallback/recovery; causal ablations; independent producers/resolvers/consumers; and heterogeneous transfer."
   - "Model quality, runtime, memory, safety, deployment, transfer, support, or SOTA remain separate empirical claims. No chapter-core support effect, local Circle proof ownership, private-result inference, or general proof-transport claim follows from the current fixtures, external replay, archive, or finite Lean checks."
 ---
+
+**Why would one reviewer accept a proof receipt and another refuse it?** The receipt lists seven required theorems about a particular way of distinguishing positions in a sequence. A diagnostic accepts it. A team proposing a new model wants the same approval.
+
+In the [two reviews](#worked-proof-transport-trace-one-receipt-two-consumers), the diagnostic checks that the expected evidence arrived intact. Choosing a model also needs evidence about how the model performs on its task.
 
 ## Chapter status
 
@@ -48,13 +52,11 @@ The receipt is a passport for a structural fact, not a promotion ticket for a su
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler verified-badge baseline treats a theorem name as architecture approval. The transport envelope instead resolves the exact receipt and asks whether the requested consumer claim lies inside its authority.
+**Concrete lens.** Write the question each reviewer is answering above a copy of the same receipt.
 
-Optional substrates need baselines before their structure can travel safely into contracts. Circle Calculus narrows that idea to proof-carrying structural facts: finite claims that can move through the stack with receipt references, deterministic fields, and replay expectations. The target is not grand certainty, but portable restraint. It is small certified structure that other layers can consume without guessing what was checked.
+For the first reviewer, remove a required theorem from the list and ask whether the record still meets the contract. The local validator rejects that change. Restore the theorem and examine the second reviewer's question. Which number on the page would tell you whether a trained model answers more questions correctly?
 
-This is not a claim that every AI behavior can be proved. It is a way to keep small structural guarantees from dissolving into prose. A proof-carrying contract should say exactly what was checked, where the receipt lives, who may consume it, and what the result does not imply. That makes formal work useful without letting theorem language overrun the evidence boundary. The discipline is strongest when the formal artifact is boring, replayable, and narrow. Narrow proof is valuable because it tells the rest of the system exactly where not to overclaim.
-
-The receipt should make a limited guarantee easier to trust and easier to refuse. Trust begins where the contract names its own edge clearly enough.
+A list of theorem names cannot supply those results. Give the proposed model and an ordinary alternative the same evaluation and report the cost as well as the outcomes. The original diagnostic retains its value whichever model wins that comparison.
 :::
 
 ## Problem
@@ -111,6 +113,13 @@ Appendix C now records passage-reviewed mappings for all five assigned sources. 
 
 ## Mechanism
 
+Transport the [read-only claim](spinoza-verification-and-proof-carrying-claims.qmd) with the same table identity,
+transition and mode premise. Suppose the target proof accepts an explicit
+read argument. That establishes a conditional result for both clients.
+It supplies no missing argument for B. [Check how each request is decoded](executable-specifications-and-lean-proof-envelope.qmd).
+This example illustrates a transport obligation and makes no claim that
+the adapters have been verified.
+
 Proof-carrying contracts sit one layer below substrate adoption. They do not decide whether a substrate is useful; they decide whether a finite structural fact can travel without losing its theorem status, deterministic fields, fingerprints, replay requirements, and non-claim boundary. The Circle source family supplies the pattern: theorem manifests and proof policy from the core project, consumer fields and receipt gates from the AI contract suite, exact/discretized phase-bank boundaries from the RoPE certifier, cyclic-address and backend-separation discipline from circular computation, and baseline discipline from Circle AI Architectures.
 
 The working mechanism is an eighteen-stage transport lifecycle. It separates
@@ -121,19 +130,22 @@ green state in one cannot silently fill another.
 The receipt boundary is the main artifact. It lets the book say "this finite structural fact is proof-linked" without smuggling in claims about model behavior. In this repo, the new proof-contract receipt fixture is intentionally conservative: it can describe a source-reported external theorem family and a not-run replay state, but it cannot make the theorem local, replayed, or performance-bearing.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative proof boundary. Visiting every address in a window can be a structural guarantee while latency remains unmeasured. Locate the workload result before quoting a speed."
 flowchart LR
+  accTitle: How far a proof about a finite model reaches
+  accDescr: A consumer checks a proof receipt against a finite model and the stated assumptions. A mismatch returns to the proof owner. A match supports a structural conclusion within scope. To claim a performance gain, the reviewer needs a separate workload comparison. Without one the question stays open.
   Object["Engineering object"] -- "finite model" --> Finite["Finite address, window, phase, or schedule"]
   Finite -- "theorem refs" --> Theorems["Lean theorem ids and proof status"]
   Finite -- "deterministic fields" --> Fields["Deterministic certificate fields"]
   Theorems -- "attach proof boundary" --> Receipt["Proof-carrying receipt"]
   Fields -- "attach replay boundary" --> Receipt
-  Receipt -- "consumer checks" --> Consumer["Consumer gate and replay check"]
-  Consumer -- "passes structural gate" --> Structural["Structural claim"]
-  Consumer -- "preserves scope" --> Nonclaims["Explicit non-claims"]
-  Structural -- "may request" --> Workload["Optional downstream workload"]
-  Workload -- "only if run" --> Metrics["Baselines, controls, metrics, reports"]
-  Metrics -- "opens review" --> Promotion["Possible support-state promotion"]
-  Nonclaims -. "blocks overreach" .-> Overreach["Quality, speed, context, safety, or ASI claim"]
+  Receipt --> Consumer{"Consumer can replay the structural check?"}
+  Consumer -- "yes" --> Structural["Structural claim with explicit limits"]
+  Consumer -- "no" --> Missing["Proof owner resolves mismatch"]
+  Structural -- "performance question" --> Workload{"Relevant workload measured?"}
+  Workload -- "yes" --> Metrics["Baselines, controls, metrics and uncertainty"]
+  Metrics -- "submit" --> Review["Reviewer assesses performance claim"]
+  Workload -- "no" --> Open["Reviewer withholds performance judgment"]
 ```
 
 **What the proof receipt flow shows:** The receipt flow separates finite structural facts from downstream performance claims. Theorem references and deterministic fields can support a structural claim only within scope; quality, speed, context, safety, and ASI claims remain blocked until workload evidence exists.
@@ -260,31 +272,31 @@ A useful receipt records theorem refs, proof policy, source version, content fin
 
 Minimum proof-contract receipt fields:
 
-- `receipt_id`
-- `receipt_state`
-- `source_project`
-- `contract_family`
-- `engineering_object`
-- `finite_model`
-- `proof_boundary`
-- `theorem_refs`
-- `proof_status`
-- `source_version`
-- `content_fingerprint`
-- `fingerprint_status`
-- `deterministic_fields`
-- `verifier_command`
-- `verifier_result`
-- `resolver_status`
-- `replay_status`
-- `consumer_gate`
-- `consumer_state`
-- `staleness_policy`
-- `failure_behavior`
-- `source_refs`
-- `support_state_effect`
-- `non_claims`
-- `evidence_refs`
+- **Which real object does the proof concern?** `receipt_id`,
+  `receipt_state`,
+  `source_project`,
+  `contract_family`,
+  `engineering_object`
+- **Which statements about the simplified model were proved?** `finite_model`,
+  `proof_boundary`,
+  `theorem_refs`,
+  `proof_status`
+- **What identifies the exact inputs to a repeat check?** `source_version`,
+  `content_fingerprint`,
+  `fingerprint_status`,
+  `deterministic_fields`
+- **Did the check run again against the intended materials?** `verifier_command`,
+  `verifier_result`,
+  `resolver_status`,
+  `replay_status`
+- **When should a consumer refuse an old result?** `consumer_gate`,
+  `consumer_state`,
+  `staleness_policy`,
+  `failure_behavior`
+- **What claim can someone trace back to the proof?** `source_refs`,
+  `support_state_effect`,
+  `non_claims`,
+  `evidence_refs`
 
 ## Invariants
 
@@ -430,7 +442,7 @@ or blocked after a competent full attempt.
 | Non-claim preservation test | Check that summaries and consumers preserve the non-claim boundary in text and records rather than treating readiness as proof of workload performance. | planned; not run |
 | Receipt replay and fingerprint test | Replay the receipt, recompute fingerprints, and fail the contract when content, theorem refs, or deterministic fields diverge. | planned; not run |
 
-The implemented rows validate fixture/schema consistency, the ASI-side public Circle consumer gate, and local finite-record Lean predicates only. The remaining rows require Circle contract artifacts or a local surrogate with theorem IDs, receipts, fingerprints, replay commands, and explicit non-claims; they are not reported results. When a stronger contract test is implemented, the Circle chapter should link to the command, fixture, environment notes, artifact pack, and result summary, and Appendix E should be regenerated or updated accordingly.
+Suppose the archive opens and the contract has every required field. Can a second reader locate the exact theorem and obtain the recorded fingerprint? The pack validator covers part of the schema check. [Appendix E](../appendices/E_codex_test_specs.qmd#reading-a-test-entry) keeps the full test open. Try a changed theorem identifier with the same descriptive title. The replay should stop before the receipt can be used.
 
 ### Formalization hooks
 
@@ -472,11 +484,17 @@ The crosswalk preserves external proof authority. `circle_calculus_core` supplie
 
 ## Summary
 
-Circle Calculus and proof-carrying AI contracts let finite structural facts travel with theorem IDs, receipts, fingerprints, validation commands, and non-claims. Their job is boundary preservation.
+One [proof record](#worked-proof-transport-trace-one-receipt-two-consumers) reaches two reviewers.
+The first needs to check a position calculation for the specified version of a rotary encoding.
+The record includes seven named theorems and identifies the exact contract and inputs.
+The local validator accepts the record and rejects four altered versions, including one with a missing theorem.
 
-The ASI Stack should consume those contracts as structural guardrails, not as model-quality evidence. Downstream promotion still requires workloads, ordinary baselines, negative controls, metrics, and replayable result artifacts. The same receipt boundary applies to memory and recurrence, where the central risk is mistaking slot coverage for semantic adequacy.
-
-A proof receipt should make overclaiming harder. If a receipt makes it easier to sell a substrate result that was not tested, the contract boundary failed. The constructive path is still powerful: finite structural predicates can become machine-checkable attachments for plans, memory layouts, routing decisions, or substrate candidates. Those attachments can reduce ambiguity, prevent category errors, and give reviewers something precise to inspect. They simply do not replace ordinary evaluation. The proof-carrying contract is therefore a disciplined interface between formal structure and empirical adoption, not a shortcut around evidence.
+The other reviewer wants to choose a model for long documents.
+Which model answers more questions correctly, what does it cost and how much memory does it need?
+None of those measurements is in the record.
+Keep the result for the position check and withhold the recommendation about the model.
+A theorem can stay true through both decisions.
+The second reviewer needs evidence linking the property to performance on a defined reading task.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -513,4 +531,7 @@ Across 74 atoms, the terminal ledger records 73 `blocked_after_full_attempt`; 1 
 
 ## Handoff
 
-Proof-carrying contracts are most useful when they protect a concrete boundary rather than decorate an abstract idea. Coil Attention, Cyclic Memory, and Recurrence Contracts applies that rule to memory and recurrence. It asks which slot, winding, freshness, coverage, active-work, loop-exit, stale-read, and fallback facts can be checked structurally while preserving the non-claim that retrieval and reasoning quality remain unproven.
+Imagine that a position calculation points to the right place in a small memory.
+A later write has reused that place.
+Does the proof tell you which event is there now?
+Use [Coil Attention, Cyclic Memory, and Recurrence Contracts](coil-attention-cyclic-memory-and-recurrence-contracts.qmd) to decide what information a reader would need in addition to the address.

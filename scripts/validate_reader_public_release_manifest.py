@@ -12,10 +12,15 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from repository_custody import offline_git_environment, verify_revision
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "editions/reader_manuscript/reader_2026_07_18/manifest.json"
 SCHEMA = ROOT / "schemas/reader_public_release_manifest.schema.json"
+SOURCE = "3c76d54848d6054b4b99fa20f4dc1f12e996a427"
+RELEASE = "0921a92484cd2a429790f180a4d3ce7bd304446b"
+TAG = "reader-2026-07-18"
+RELEASE_BASE = "https://github.com/corbensorenson/asi-stack-book/releases"
 EXPECTED = {
     "pdf": ("the-asi-stack-reader-2026-07-18.pdf", 13022967, "249a7e745fdb302398b532bd03d898b8bc6f07f96fbc6ad3794df69d3d1e1192"),
     "epub": ("the-asi-stack-reader-2026-07-18.epub", 10129904, "c5ea58db02310c966ac0760348cc476ed6fba75446c7527105c0a9c4778a108f"),
@@ -35,6 +40,18 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def check_history() -> None:
+    """Check only pinned revisions. Never use manifest strings as Git arguments."""
+    verify_revision(RELEASE, tag=TAG, root=ROOT)
+    for ancestor, descendant in ((SOURCE, RELEASE), (RELEASE, "HEAD")):
+        result = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", ancestor, descendant],
+            cwd=ROOT, timeout=30, env=offline_git_environment(), capture_output=True,
+        )
+        if result.returncode:
+            raise ValueError(f"cannot establish local release ancestry from {ancestor} to {descendant}")
+
+
 def semantic_errors(manifest: dict, asset_dir: Path | None = None) -> list[str]:
     errors: list[str] = []
     formats = [row.get("format") for row in manifest.get("artifacts", [])]
@@ -49,33 +66,31 @@ def semantic_errors(manifest: dict, asset_dir: Path | None = None) -> list[str]:
     if any(row.get("status") != expected_artifact_state for row in manifest.get("artifacts", [])):
         errors.append("artifact status does not match release state")
     if state == "published":
-        if not manifest.get("release_commit") or not manifest.get("release_url"):
-            errors.append("published release lacks commit or URL")
-        if any(not row.get("download_url") for row in manifest.get("artifacts", [])):
-            errors.append("published artifact lacks download URL")
+        if (manifest.get("release_commit") != RELEASE or manifest.get("tag") != TAG
+                or manifest.get("release_url") != f"{RELEASE_BASE}/tag/{TAG}"):
+            errors.append("published release identity differs from the July Reader tag")
+        for row in manifest.get("artifacts", []):
+            if row.get("download_url") != f"{RELEASE_BASE}/download/{TAG}/{row.get('filename')}":
+                errors.append("published artifact download URL differs from the release")
     else:
         if manifest.get("release_commit") or manifest.get("release_url"):
             errors.append("candidate release invents public identity")
 
-    source = manifest.get("source_content_commit", "")
-    ancestor = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", source, "HEAD"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-    )
-    if ancestor.returncode != 0:
-        errors.append("source content commit is not an ancestor of HEAD")
+    if manifest.get("source_content_commit") != SOURCE:
+        errors.append("source content commit differs from the July Reader source")
 
     if asset_dir is not None:
         for row in manifest.get("artifacts", []):
-            path = asset_dir / row["filename"]
-            if not path.is_file():
+            if row.get("format") not in EXPECTED:
+                continue
+            filename, size, expected_hash = EXPECTED[row["format"]]
+            path = asset_dir / filename
+            if path.is_symlink() or not path.is_file():
                 errors.append(f"missing asset: {path}")
                 continue
-            if path.stat().st_size != row["bytes"]:
+            if path.stat().st_size != size:
                 errors.append(f"byte count drift: {path.name}")
-            if sha256(path) != row["sha256"]:
+            elif sha256(path) != expected_hash:
                 errors.append(f"SHA-256 drift: {path.name}")
     return errors
 
@@ -90,6 +105,12 @@ def main() -> None:
         f"schema:{'.'.join(map(str, error.path))}: {error.message}"
         for error in Draft202012Validator(schema).iter_errors(manifest)
     ]
+    if failures:
+        raise SystemExit("Invalid Reader release manifest:\n - " + "\n - ".join(failures))
+    try:
+        check_history()
+    except (ValueError, OSError, subprocess.TimeoutExpired) as error:
+        raise SystemExit(f"Reader release history unavailable: {error}") from error
     failures.extend(semantic_errors(manifest, args.check_assets))
 
     mutations: list[tuple[str, dict]] = []

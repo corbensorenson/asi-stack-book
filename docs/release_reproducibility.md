@@ -16,6 +16,11 @@ Lean-installer review expired; it does not renew that review or alter retained
 scientific/proof results. The exact-artifact deployment and public attestation
 boundaries remain in force.
 
+The [December 14 review](ci_supply_chain_pinning.md#december-14-local-review)
+renewed the nine inventory entries with their existing pins. The registry
+jobs now check full history and the [installed tier prerequisites](validation_registry_and_ci_tiers.md#tiers)
+before launching validators. A hosted pass still needs an observed run.
+
 ## CI Toolchain
 
 | Surface | Pinned or controlled value | Source of truth |

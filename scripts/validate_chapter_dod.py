@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from visual_chapter_source import canonicalize_chapter_source
+from validate_human_reading_paths import HUMAN_HEADING, extract_human_blocks, heading_order_ok
 from chapter_freshness import declarations as freshness_declarations
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,7 +155,7 @@ SECTION_REQUIRED_PATTERNS = {
         (
             "not current result",
             re.compile(
-                r"\b(target architecture|not a current|remains a target|research target|falsifiable research program|not evidence|no such campaign(?: has)? passed|no current|current evidence|current repository proves only|remains (?:at|an) argument|support should stay|support state|until|not a current-result claim)\b",
+                r"\b(target architecture|not a current|remains (?:a target|an architectural target)|research target|falsifiable research program|not evidence|no such campaign(?: has)? passed|no current|current evidence|current repository proves only|remains (?:at|an) `?argument|support should stay|support state|until|not a current-result claim)\b",
                 re.IGNORECASE,
             ),
         ),
@@ -211,6 +212,22 @@ def word_count(text: str) -> int:
     return len(re.findall(r"\b\w+\b", text))
 
 
+def section_order_ok(text: str, ordered: list[str]) -> bool:
+    """Preserve technical order when the two inventories move behind the decision."""
+    if ordered == REQUIRED_SECTIONS:
+        return True
+    if len(ordered) != len(REQUIRED_SECTIONS) or ordered.count(REQUIRED_SECTIONS[0]) != 1:
+        return False
+    start = ordered.index(REQUIRED_SECTIONS[0])
+    if ordered[start:start + 2] != REQUIRED_SECTIONS[:2]:
+        return False
+    if ordered[:start] + ordered[start + 2:] != REQUIRED_SECTIONS[2:]:
+        return False
+    bridges = [block for block in extract_human_blocks(text)
+               if HUMAN_HEADING in str(block["text"])]
+    return len(bridges) == 1 and heading_order_ok(text, bridges[0])
+
+
 def main() -> None:
     structure = read_json(STRUCTURE)
     if not isinstance(structure, dict):
@@ -251,10 +268,11 @@ def main() -> None:
             (section, positions[0]) for section, positions in section_positions.items() if positions
         ]
         if len(present_positions) == len(REQUIRED_SECTIONS):
-            ordered_positions = [position for _, position in present_positions]
-            if ordered_positions != sorted(ordered_positions):
-                expected = " -> ".join(REQUIRED_SECTIONS)
-                errors.append(f"{chapter['file']}: DoD sections must appear in order: {expected}")
+            ordered = [name for name, _ in sorted(present_positions, key=lambda item: item[1])]
+            if not section_order_ok(text, ordered):
+                expected = " -> ".join(REQUIRED_SECTIONS[2:])
+                errors.append(f"{chapter['file']}: retain the linked status and guardrail pair "
+                              f"and keep the technical sections in order: {expected}")
 
         for section, min_words in SECTION_MIN_WORDS.items():
             body = section_body(text, section)

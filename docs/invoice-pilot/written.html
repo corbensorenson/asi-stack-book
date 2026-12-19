@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the invoice cost? · Written example</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2e9;color:#182f35;font:17px/1.52 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:clamp(16px,4vw,42px)}
+header{font-size:.8rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+h1{font:normal clamp(1.75rem,5.6vw,3.3rem)/1.1 Georgia,serif;margin:18px 0}
+h2{font-size:1.15rem;margin:1.5em 0 .25em}
+p{margin:.5em 0}
+details{margin:1em 0;padding:1em;background:white;border-top:4px solid #153740}
+summary{cursor:pointer;color:#146b61;font-weight:bold}
+summary:focus-visible{outline:3px solid #b45317;outline-offset:4px}
+footer{margin-top:24px;font-size:.87rem}
+</style>
+<main>
+<header>Written example · Illustrative cost units</header>
+<h1>What did the invoice cost?</h1>
+<p>Invoice 17 from Aurora has a subtotal of 84, tax of 7 and a total of 91.
+Two routes have permission to handle it privately. Each must get the vendor,
+tax and total right and keep the data private. All other costs are equal.</p>
+<h2>Would you choose the one-unit route?</h2>
+<p>The parser costs one unit. It names Aurora and keeps the data private,
+but it misses the tax and reports the subtotal of 84 as the total. Two checks
+fail. Keep the first charge on the bill. The alternative costs nine units,
+including all four checks, and passes them all.</p>
+<h2>What has the repair bought?</h2>
+<p>The repair team recovers the tax and corrects the total. Repair alone
+costs eight. The bill now stands at nine. The two prices look equal.
+Which route still owes a review?</p>
+<h2>What did a usable answer cost?</h2>
+<p>The reviewer checks the corrected invoice against the original and
+confirms private handling. Both routes now pass. The parser route cost
+1 + 8 + 3 = 12. The checked alternative cost 9, saving 3 here.</p>
+<h2>Can an earlier cutoff make the work cheaper?</h2>
+<p>Close the report after the first attempt and you see one unit, with
+eleven still to come. After repair you see nine, with three still to
+come. After review you see all twelve. Invoice 17 caused the same
+twelve units of work in every report.</p>
+<h2>Predict the cheaper route</h2>
+<p>Suppose the repair alone costs four units instead of eight. The review
+still costs three and both routes pass. Which would you choose? Make
+your prediction before opening the answer.</p>
+<details>
+<summary>Reveal the answer and continue</summary>
+<p>Now the parser route costs 1 + 4 + 3 = 8. It saves one unit against
+nine. Changing the price of work can change the winner. Changing the
+reporting cutoff cannot.</p>
+<h2>Would you switch the whole service?</h2>
+<p>Back at the original prices, one example cannot settle that. Compare
+both routes with an ordinary parser that escalates uncertain cases. Give each
+policy the same new invoices, checks, access and fallback options. Decide
+using only information available at routing time. Follow repairs and count
+failures and unresolved cases. The winner is unknown.</p>
+</details>
+<footer>One hypothetical invoice. These prices illustrate a decision. We
+have no measured savings or evidence about learning from this example.</footer>
+</main>
+</html>

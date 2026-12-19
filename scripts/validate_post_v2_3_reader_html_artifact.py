@@ -7,7 +7,7 @@ import copy
 import hashlib
 import json
 import posixpath
-import tempfile
+import stat
 import zipfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
@@ -25,6 +25,8 @@ ACCESSIBILITY = EDITION / "html_accessibility_tree_report.json"
 KEYBOARD = EDITION / "html_keyboard_report.json"
 WCAG = EDITION / "html_wcag_report.json"
 REPORT = EDITION / "html_release_inspection.json"
+ARCHIVE = EDITION / "artifacts/asi-stack-curated-reader-v2.0-html.zip"
+MAX_BYTES = 64 * 1024 * 1024
 EXPECTED_PAGES = 59
 EXPECTED_CHAPTERS = 54
 EXPECTED_PAIRS = 118
@@ -38,11 +40,50 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def tree_digest(root: Path) -> str:
+def archive_members(zipped: zipfile.ZipFile) -> dict[str, bytes]:
+    """Read the frozen site without extracting ZIP members into a checkout."""
+    entries = zipped.infolist()
+    if len(entries) > 1024 or sum(info.file_size for info in entries) > MAX_BYTES:
+        raise ValueError("Reader archive exceeds the member or byte budget")
+    members = {}
+    for info in entries:
+        name = info.filename
+        path = PurePosixPath(name)
+        if (not path.parts or path.is_absolute() or ".." in path.parts or path.as_posix() != name
+                or "\\" in name or info.orig_filename != name or name in members
+                or stat.S_IFMT(info.external_attr >> 16) not in (0, stat.S_IFREG)):
+            raise ValueError(f"unsafe or duplicate Reader archive member: {name!r}")
+        members[name] = zipped.read(info)
+    return members
+
+
+def check_site(members: dict[str, bytes], expected_digest: str, site: Path) -> list[str]:
     digest = hashlib.sha256()
-    for path in sorted(item for item in root.rglob("*") if item.is_file()):
-        digest.update(path.relative_to(root).as_posix().encode() + b"\0" + path.read_bytes() + b"\0")
-    return digest.hexdigest()
+    errors = []
+    for name in sorted(members, key=PurePosixPath):
+        digest.update(name.encode() + b"\0" + members[name] + b"\0")
+    if digest.hexdigest() != expected_digest:
+        errors.append("archive-replayed site-tree digest drift")
+    if sum(name.endswith(".html") for name in members) != EXPECTED_PAGES:
+        errors.append("archive HTML page count drift")
+    if any(path.is_symlink() for path in (site, *site.parents)):
+        errors.append("local site traverses a link")
+    elif site.exists():
+        seen = set()
+        for path in site.rglob("*"):
+            if path.is_symlink() or not (path.is_file() or path.is_dir()):
+                errors.append("local site contains linked or special files")
+                break
+            if path.is_file():
+                name = path.relative_to(site).as_posix()
+                if (name not in members or path.stat().st_size != len(members[name])
+                        or path.read_bytes() != members[name]):
+                    errors.append("archive bytes differ from inspected local site")
+                    break
+                seen.add(name)
+        if seen != set(members):
+            errors.append("archive member set differs from inspected local site")
+    return errors
 
 
 def validate_reports(manifest: dict, artifact: dict, browser: dict, access: dict, keyboard: dict, wcag: dict) -> list[str]:
@@ -168,14 +209,14 @@ def resolve_target(source: str, href: str, files: set[str]) -> tuple[str | None,
     return target, fragment
 
 
-def inspect_links(site: Path) -> tuple[int, int, list[str]]:
-    files = {path.relative_to(site).as_posix() for path in site.rglob("*") if path.is_file()}
+def inspect_links(members: dict[str, bytes]) -> tuple[int, int, list[str]]:
+    files = set(members)
     html_files = sorted(path for path in files if path.endswith(".html"))
     ids: dict[str, set[str]] = {}
-    soups: dict[str, BeautifulSoup] = {}
+    links: dict[str, list[str]] = {}
     for rel in html_files:
-        soup = BeautifulSoup((site / rel).read_text(errors="replace"), "html.parser")
-        soups[rel] = soup
+        soup = BeautifulSoup(members[rel].decode("utf-8", errors="replace"), "html.parser")
+        links[rel] = [str(node.get("href", "")).strip() for node in soup.find_all(href=True)]
         ids[rel] = {
             str(node.get("id"))
             for node in soup.find_all(attrs={"id": True})
@@ -185,13 +226,13 @@ def inspect_links(site: Path) -> tuple[int, int, list[str]]:
             for node in soup.find_all(attrs={"name": True})
             if str(node.get("name")).strip()
         }
+        soup.decompose()
     checked = 0
     anchors = 0
     errors: list[str] = []
     ignored_schemes = ("mailto:", "tel:", "javascript:", "data:")
-    for source, soup in soups.items():
-        for node in soup.find_all(href=True):
-            href = str(node.get("href", "")).strip()
+    for source, destinations in links.items():
+        for href in destinations:
             if not href or href.startswith(ignored_schemes):
                 continue
             target, fragment = resolve_target(source, href, files)
@@ -216,46 +257,18 @@ def main() -> None:
     manifest, artifact, browser, access, keyboard, wcag = map(load, required)
     errors = validate_reports(manifest, artifact, browser, access, keyboard, wcag)
 
-    archive = ROOT / artifact.get("archive", "")
-    link_count = 0
-    anchor_count = 0
-    link_errors: list[str] = []
-    if not archive.is_file():
-        errors.append("deterministic archive is missing")
-    else:
-        if sha256(archive) != artifact.get("archive_sha256"):
-            errors.append("archive digest drift")
-        if archive.stat().st_size != artifact.get("archive_bytes"):
-            errors.append("archive byte-count drift")
-        with zipfile.ZipFile(archive) as zipped:
-            names = {name for name in zipped.namelist() if not name.endswith("/")}
-            unsafe = [
-                name
-                for name in names
-                if PurePosixPath(name).is_absolute() or ".." in PurePosixPath(name).parts
-            ]
-            if unsafe:
-                errors.append("archive contains unsafe absolute or parent-traversal members")
-            else:
-                with tempfile.TemporaryDirectory(prefix="asi-reader-v2-") as tmp:
-                    replay_site = Path(tmp)
-                    zipped.extractall(replay_site)
-                    if tree_digest(replay_site) != artifact.get("site_tree_sha256"):
-                        errors.append("archive-replayed site-tree digest drift")
-                    link_count, anchor_count, link_errors = inspect_links(replay_site)
-                    if SITE.is_dir():
-                        disk = {
-                            path.relative_to(SITE).as_posix(): path.read_bytes()
-                            for path in SITE.rglob("*")
-                            if path.is_file()
-                        }
-                        if tree_digest(SITE) != artifact.get("site_tree_sha256"):
-                            errors.append("local site-tree digest drift")
-                        if names != set(disk):
-                            errors.append("archive member set differs from inspected local site")
-                        elif any(zipped.read(name) != body for name, body in disk.items()):
-                            errors.append("archive bytes differ from inspected local site")
-
+    if (artifact.get("archive") != ARCHIVE.relative_to(ROOT).as_posix()
+            or any(path.is_symlink() for path in (ARCHIVE, *ARCHIVE.parents))
+            or not ARCHIVE.is_file() or ARCHIVE.stat().st_size > MAX_BYTES
+            or ARCHIVE.stat().st_size != artifact.get("archive_bytes")):
+        raise SystemExit("Reader HTML validation failed. Unexpected archive location or size.")
+    archive_sha256 = sha256(ARCHIVE)
+    if archive_sha256 != artifact.get("archive_sha256"):
+        raise SystemExit("Reader HTML validation failed. Archive digest drift.")
+    with zipfile.ZipFile(ARCHIVE) as zipped:
+        members = archive_members(zipped)
+    errors.extend(check_site(members, artifact.get("site_tree_sha256"), SITE))
+    link_count, anchor_count, link_errors = inspect_links(members)
     errors.extend(link_errors)
 
     mutation_count = 0
@@ -275,7 +288,7 @@ def main() -> None:
             docs[target][key] = value
         caught = bool(validate_reports(*docs))
         if target == 1 and key == "archive_sha256":
-            caught = docs[1][key] != sha256(ROOT / artifact["archive"])
+            caught = docs[1][key] != archive_sha256
         if not caught:
             errors.append(f"negative mutation was accepted: {key}")
         mutation_count += 1
@@ -307,7 +320,8 @@ def main() -> None:
             "Does not promote any chapter claim or establish model quality, safety, readiness, AGI, or ASI.",
         ],
     }
-    REPORT.write_text(json.dumps(report, indent=2) + "\n")
+    if not REPORT.is_file() or REPORT.read_bytes() != (json.dumps(report, indent=2) + "\n").encode():
+        errors.append("saved HTML inspection differs from the exact replay. Preserve the historical report.")
     if errors:
         raise SystemExit("Reader HTML validation failed:\n - " + "\n - ".join(errors[:60]))
     print(

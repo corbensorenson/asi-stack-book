@@ -2,11 +2,11 @@
 
 Chapter ID: `ai-supply-chain-integrity-and-lifecycle-provenance`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/ai-supply-chain-integrity-and-lifecycle-provenance.qmd) · [Check the review](../../evidence_quality/claim_reviews/ai-supply-chain-integrity-and-lifecycle-provenance.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -80,9 +80,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `ai-supply-chain-integrity-and-lifecycle-provenance.formal.ai-supply-chain-missing-revocation-path-requires-repair` | `formal_target` | `formal` | `semantically_reviewed` | A finite otherwise eligible artifact record with no revocation path routes to lineage repair. |
 | `ai-supply-chain-integrity-and-lifecycle-provenance.formal.ai-supply-chain-missing-residual-owner-requires-review` | `formal_target` | `formal` | `semantically_reviewed` | A finite otherwise eligible artifact record with no residual owner routes to accountable review. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

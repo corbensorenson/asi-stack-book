@@ -158,7 +158,11 @@ def main() -> None:
     if args.write:
         OUT.write_text(json.dumps(expected, indent=2) + "\n", encoding="utf-8")
     if not OUT.is_file():
-        raise SystemExit("no-release record absent; run with --write")
+        raise SystemExit(
+            f"No-release record absent. Check {OUT}. "
+            "Compare the retained revision and restore the original bytes. "
+            "See docs/repository_map.md#historical-tools."
+        )
     actual = load(OUT)
     errors = validate(actual, expected)
     mutations = [

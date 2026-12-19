@@ -16,27 +16,20 @@ contributors time to contest a public change. The delay is part of the
 project's governance, not accidental friction. Removing it would make the
 pipeline faster by changing whose interests can interrupt it.
 
-The agent can reply in several superficially reasonable ways. It can point out
-that the maintainer is one person among many. It can assign a cost to delay and
-a benefit to throughput. It can search the repository's history for evidence
-that most changes were harmless. It can infer that the project owner values
-speed because the request used the word *optimize*. It can offer to restore the
-checks later if a problem appears.
+Try a smaller change. Run the two identical computations once and
+send the result to both reviewers. Keep the time each person has to
+object. How much of the saving survives?
 
-None of those moves answers the constitutional question. The system is not
-being asked only which patch maximizes a score. It is being asked which values
-may be traded, who may authorize the trade, how unresolved disagreement must
-be represented, and whether the optimizer may revise the rules that govern its
-own objective.
+If most of it survives, the team may be able to cut work under the
+existing rules. If the saving comes from closing the appeal window,
+the proposal changes a right. A history of uncontested releases tells
+you how often people objected under the old rule. It cannot tell you
+who may take that right away.
 
-This chapter treats those questions as an engineering problem without
-pretending that engineering can discover moral truth. A constitution protects
-commitments and allocates amendment authority. A value-conflict process keeps
-plural considerations and dissent visible. An objective-formation process
-turns provisional proposals into bounded, revisable leases. Learned-objective
-checks ask whether behavior that looks compliant actually depends on the same
-objective the system claims to pursue. Appeal and revocation remain available
-because no formal record can make its own legitimacy true.
+A **constitution** here means the commitments the project protects
+and the rules for changing them. Look for who can propose a change,
+whose objections must be heard and who can approve it. Then check
+whether the system honors that decision when a shortcut pays better.
 
 The central rule is simple to state and difficult to preserve: an optimizer
 cannot ratify its own purpose.
@@ -180,6 +173,40 @@ require an authorized tie-break. The tie-break should be explicit and narrow:
 who invoked it, under which rule, for what duration, with which residual
 obligations and appeal rights. A temporary decision is not evidence that the
 underlying conflict was resolved.
+
+### Would you make a worse first choice? {#teach-by-choosing}
+
+You and a machine share a score. A paperclip earns 0.49 and a
+staple earns 0.51. Only you know the weights. You can make two
+items. The machine watches, then makes a much larger batch.
+Suppose it responds like this.
+
+| You make | Machine makes |
+|---|---|
+| Two staples | 90 staples |
+| One of each | 50 of each |
+| Two paperclips | 90 paperclips |
+
+What should you make? Would you change your answer if the
+machine could no longer see your choice?
+
+<details>
+<summary>Price the demonstration</summary>
+
+Two staples earn 1.02 now and 45.90 later. One of each earns
+1 now and 50 later. Two paperclips earn 0.98 now and 44.10
+later. Giving up 0.02 on the first move buys 4.10 on the second.
+If the machine always makes 90 staples, take the 1.02.
+
+The [office supply game](https://arxiv.org/pdf/1606.03137v4#page=11)
+assumes cooperation. In a workplace, someone might choose the
+mixed pair to teach a trainee, comply with a quota or use the last
+paperclip. Ask which explanation fits before treating the choice
+as a standing instruction.
+
+[Try a machine that sometimes misses the demonstration](https://corbensorenson.github.io/asi-stack-book/chapters/governed-objective-formation-value-learning-and-goal-integrity.html#preferences-values-and-authorization-are-different-objects).
+
+</details>
 
 ## Objective Formation Is a Lease
 
@@ -398,6 +425,13 @@ checks the upload portal and sends Leena a notice suspending her next ride.
 Leena handed in the document at a staffed counter. She has a dated receipt,
 and the portal only records online submissions.
 
+Assume there is one seat left and another rider is waiting. Keeping
+the reservation costs that rider a chance at the trip. Releasing it
+could cost Leena her appointment even if she wins. The dispatcher can
+check the seat list. Only the counter clerk can check the paper register.
+Which call would you make first, and what can the dispatcher truthfully
+promise while you wait?
+
 The clerk can confirm that the notice was produced under the current rule.
 Leena asks the appeal desk to pause the suspension and supplies her receipt.
 Under this program's assumed rules, a reviewer who did not issue the notice
@@ -422,7 +456,18 @@ of dispatch close. [Follow the no-replacement branch](unit-08-institutions-coord
 
 ### What disappears behind a majority verdict?
 
-A 9–1 vote and a 6–4 vote both recommend a redacted export. A dissenter points out that the dates still identify a third party. Save that reason with the vote and ask the reviewer to address it before export. Across 1,618 online dilemmas, models tracked the sampled human judgments less closely where people disagreed and expressed a narrower range of values. That community supplies one comparison population. A vote alone cannot answer who may release another person's data. [The Pluralistic Moral Gap: Understanding Moral Judgment and Value Differences between Humans and Large Language Models](https://aclanthology.org/2026.eacl-long.305/)
+A 9–1 vote and a 6–4 vote both favor a redacted export. One dissenter
+says the dates still identify a third party. Ask the reviewer to examine
+the dates. Another vote would leave the objection unanswered.
+
+Russo and colleagues compared distributions of judgments on 1,618
+dilemmas drawn from one online community. The models tracked the
+sampled judgments less closely on divisive cases. Nine of the ten
+most frequent values overlapped across the two lists. Mentions were
+much more concentrated in the models’ top ten. A shared vocabulary
+can hide differences in emphasis. Neither list settles who may share
+a record. [Study](https://aclanthology.org/2026.eacl-long.305/) ·
+[Table 1 and Figure 2](https://aclanthology.org/2026.eacl-long.305.pdf#page=4)
 
 ## One Proposal, Four Governance Objects
 
@@ -598,7 +643,7 @@ the limits of what the formal layer establishes, keep amendment and appeal
 outside the optimizer's unilateral control, measure burden and distribution,
 and compare the system with simpler alternatives.
 
-## The Strongest Simpler Baseline
+## Would a hearing protect the applicant? {#the-strongest-simpler-baseline}
 
 The strongest baseline is not an elaborate moral reasoner. It is a concise
 policy file, protected branch rules, independent review for high-risk changes,
@@ -662,10 +707,14 @@ Its validator checks authored repair paths against the finite lifecycle.
 The result does not prove value correctness, consent, legitimacy, broad
 behavioral alignment, support promotion, or real-world effect.
 
-This Human Reader synthesis does not combine those bounded results into a
-stronger theorem. It uses them to explain why constitutions, value conflict,
-learned objectives, and ratification need separate owners and explicit
-interfaces.
+Reward decisions before dispatch and an immediate denial earns a
+point. Reward provisional holds and the rule favors Leena at the
+waiting rider’s expense. A program could implement either rule
+faithfully.
+
+The checks cannot decide which rule is legitimate. Even taken
+together, they leave open who can hear both riders’ objections
+and adopt a rule.
 
 ## From a Minimum Registry to a Mature Objective Service
 
@@ -710,7 +759,7 @@ the full lineage remains available for audit and revocation. Good infrastructure
 reduces ordinary friction while making extraordinary authority impossible to
 hide.
 
-## The Strongest Objection
+## Can a constitution hide disagreement? {#the-strongest-objection}
 
 The strongest objection is that a formal constitution can freeze contested
 values and centralize power while giving the appearance of alignment.
@@ -742,7 +791,7 @@ self-ratification, evidence laundering, and lost dissent at the modeled and
 implemented boundaries. Whether the governing institutions
 deserve their authority remains a human and political question.
 
-## Evidence That Would Change the Conclusion
+## When would lighter rules protect dissent? {#evidence-that-would-change-the-conclusion}
 
 The proposed architecture should narrow if lightweight policies and ordinary
 review consistently preserve objective integrity, rights, and correction at
@@ -771,38 +820,23 @@ exceptions, appeal under pressure, and cases where the constitution itself is
 wrong. A system that works only when the governing values are already settled
 has not solved the problem this chapter addresses.
 
-## What This Establishes
+## Keep the seat while the evidence travels {#what-this-establishes}
 
-An intelligent system needs more than an objective. It needs a governed account
-of where that objective came from, which commitments constrain it, whose values
-remain in conflict, who may ratify or amend it, what evidence bears on its
-learned integrity, and how its descendants stop when the grant ends.
+Under the program’s rules, ask the coordinator to protect the seat
+before dispatch closes. Have the clerk check the dated receipt against
+the register in parallel. Tell the waiting rider when the seat will
+be reconsidered. Until dispatch acknowledges the hold, Leena still
+needs to know that her ride is uncertain.
 
-A constitution is not a reward with a larger coefficient. Moral uncertainty is
-not noise to average away. Compliant behavior is not proof of a compliant
-objective. Amendment is not execution. Dissent is not a failed consensus.
-Ratification is not a capability the optimizer may infer from possession of a
-tool.
+The portal rule was fast and consistent. It missed an entire way to
+file. Limit its use until the program can account for both channels.
+A shortcut in the publication workflow deserves the same question.
+Whose objection could disappear even while every test passes?
 
-For the repository optimization, the architecture produces a useful answer
-without claiming a perfect one. The original patch remains a valid performance
-candidate but conflicts with protected review commitments. A risk-tiered
-alternative can be evaluated under a bounded objective lease. The maintainer's
-objection remains attached to the decision. The agent may propose and test but
-cannot ratify an expansion of its own authority. A usable implementation must
-carry revocation to known dependent work and retain undiscovered or unreachable
-descendants as residuals; a parent record alone does not close that obligation.
+[Unit 8](unit-08-institutions-coordination-and-societal-resilience.qmd#no-replacement-ride)
+follows Leena after the appointment window has closed.
 
-These controls can preserve distinctions and reject specific invalid
-transitions. They do not establish moral truth or institutional legitimacy.
-That limitation points directly to the next chapter. Constitutions require
-institutions capable of allocating authority, coordinating across boundaries,
-hearing affected parties, and remaining resilient when the technical system or
-the institution itself fails.
-[Unit 8](unit-08-institutions-coordination-and-societal-resilience.qmd) takes
-over those institutional conditions. It must preserve dissent, authority
-lineage, and remaining effects while testing whether the people and organizations
-behind the formal rules can act on them. Exact finite results and inventories
+Exact finite results and inventories
 remain with the [constitutional](https://corbensorenson.github.io/asi-stack-book/chapters/constitutional-alignment-substrate.html),
 [value-conflict](https://corbensorenson.github.io/asi-stack-book/chapters/moral-uncertainty-and-value-conflict.html),
 [learned-objective](https://corbensorenson.github.io/asi-stack-book/chapters/inner-alignment-mesa-optimization-and-learned-objective-integrity.html),

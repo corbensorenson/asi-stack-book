@@ -6,9 +6,10 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 from typing import Any
+
+from lean_module_check import check_module
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -395,19 +396,13 @@ def validate_formal_surface(errors: list[str]) -> dict[str, Any]:
         extra = sorted(theorem_names - EXPECTED_THEOREMS)
         errors.append(f"Lean theorem surface drifted; missing={missing}, extra={extra}.")
 
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/StableCapabilityFields.lean"],
-        cwd=ROOT / "lean",
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    if completed.returncode != 0:
-        errors.append(f"Lean module failed to compile:\n{completed.stdout}")
+    failure = check_module(ROOT, "AsiStackProofs/StableCapabilityFields.lean")
+    if failure:
+        errors.append(failure)
     return {
         "theorem_count": len(theorem_names),
         "lean_module": str(LEAN_PATH.relative_to(ROOT)),
-        "lean_compile_exit_code": completed.returncode,
+        "lean_compile_exit_code": 1 if failure else 0,
         "arbitrary_run_identity_custody": True,
         "arbitrary_run_no_support_or_external_effect": True,
         "exact_run_composition": True,
@@ -459,8 +454,10 @@ def build_result(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write-result", action="store_true", help="Write the deterministic local result JSON.")
+    parser.add_argument("--write-result", action="store_true", help="Legacy option. Verify the retained July result.")
     args = parser.parse_args()
+    if args.write_result:
+        print("Verification only. The retained July result will not be replaced.", file=sys.stderr)
 
     errors: list[str] = []
     valid_count = 0
@@ -492,9 +489,9 @@ def main() -> None:
         sys.exit(1)
 
     result = build_result(valid_count, invalid_count, formal_surface)
-    if args.write_result:
-        RESULT_PATH.parent.mkdir(parents=True, exist_ok=True)
-        RESULT_PATH.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    expected = (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
+    if not RESULT_PATH.is_file() or RESULT_PATH.read_bytes() != expected:
+        raise SystemExit(f"Review missing or changed July evidence at {RESULT_PATH.relative_to(ROOT)}")
 
     print(
         "SCF lifecycle trace probe passed: "

@@ -4,7 +4,7 @@ chapter_id: "prototype-roadmap"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 semantically audited manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "viea"
   - "benchmaxxing"
@@ -39,11 +39,20 @@ evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
   - "The roadmap distinguishes the historically GREEN T0A freeze from later T1 custody. Published Theseus `main` commit `264a31ee` places T1 at step 9,048 with exact model, optimizer, RNG, receipt, stage, and migrated-plan identities under a prospective append-only anchor. The unavailable step-3,480 payload and incomplete step-3,480-to-9,048 predecessor chain forbid a present-tense full-chain replay claim. Capability remains `NOT_EVALUATED`, T2 remains blocked, and no support or release state moves."
-  - "Appendix C records passage-reviewed mappings for all twenty-nine assigned sources: nineteen local, lineage, connector, Project Theseus, and Circle records plus ten external risk, formal, monitoring, planning, benchmark, behavioral-test, code-metric, and efficient-adaptation comparators. Support remains argument until a real multi-phase campaign justifies a separate accepted transition."
+  - "The earlier prototype review included nineteen implementation and lineage records and ten external comparisons. All current assignments have passage reviews. A change in support requires a real campaign and a separate accepted decision."
   - "The prototype_phase_record fixture, prototype phase gate harness, and exact 37-declaration AsiStackProofs.PrototypeRoadmap surface validate record shape, strict finite dependency order, gate predicates, phase-route/fixture-bridge envelopes, and a dependency-aware proposed-to-integrated-or-evidence-review transaction. The independent consumer checks two complete traces across ten splits, explores 33 reachable states through 1,023 transitions, checks eighteen terminal states through 558 absorbing transitions, and rejects nineteen semantic mutations; these artifacts do not establish dependency truth, real phase completion or execution, evaluator competence, rollback execution, a deployed build controller, benchmark benefit, support-state promotion, or a roadmap milestone."
   - "BeastBrain and BugBrain are lineage and cautionary sources only here; source-reported hardware, performance, context, AGI, consciousness, security, autonomy, and cost claims are not promoted."
   - "No support-state promotion, benchmark result, model-quality result, deployment/readiness claim, phase-acceptance result, or raw source publication is implied by this drafting pass."
 ---
+
+**Two milestone records pass review. Which one can the next team use?**
+One team supplies the required dependency, a tested artifact and a way to
+recover. The other supplies a useful demonstration with an outstanding
+obligation and a condition for retiring it.
+
+In the [phase comparison](#worked-phase-gate-useful-research-is-not-an-integrated-milestone), the first record permits integration.
+Keep the second demonstration available for research. A well documented
+reason to wait is a perfectly good outcome of a review.
 
 ## Chapter status
 
@@ -72,19 +81,18 @@ The roadmap is therefore not a schedule. It is a dependency contract for trust. 
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline treats a finished artifact or green milestone as permission for all later work. The chapter issues consumer-specific unlocks and lets useful research continue without integration or promotion.
+**Concrete lens.** Put yourself on the receiving team. Which missing item
+would change what you can do tomorrow?
 
-Project Theseus gives implementation pressure that needs an accountable build order. The roadmap turns that pressure into build order. It starts with evidence hygiene, source ingestion, artifact continuity, and claim discipline before it asks for stronger agency.
+Try using a short checklist before building a separate review service.
+Name the dependency the team plans to rely on, the evidence that it works
+for this use and the person who will handle a failure. For the
+demonstration, record what would justify another trial and what would end
+the work.
 
-The roadmap is a humility device. A phase is not a result, and a milestone is not evidence. The build should earn later autonomy by first proving that the project can preserve sources, traces, tests, proofs, residuals, and release records.
-
-The order matters because early shortcuts become later architecture. A prototype that cannot keep evidence boringly reliable should not be trusted with stronger routing, execution, or self-improvement authority. Sequence is part of safety.
-
-The roadmap is therefore a build discipline for earning trust one controlled surface at a time. Each phase should make the next claim harder to exaggerate and easier to test.
-
-Progress means reducing the number of things that have to be taken on faith.
-
-A good roadmap converts ambition into smaller verifiable obligations. Milestones matter when each one visibly reduces a specific uncertainty before expansion.
+Take one required dependency away from the first team. If the checklist
+still recommends integration, find the missing question. If it catches
+every such change at lower cost, keep the checklist for this decision.
 :::
 
 ## Problem
@@ -134,7 +142,7 @@ Each phase should have entry criteria and exit criteria. Entry criteria prevent 
 
 ### Claim-source mapping status
 
-Appendix C now records twenty-nine passage-reviewed mappings for this claim: nineteen implementation, lineage, connector, and local-project records plus ten external comparators already named in the chapter. The review sharpens what each source may support while keeping every non-claim visible; no external benchmark, formal tool, risk framework, monitor, planner, or adaptation result is imported as local phase evidence.
+The earlier prototype review covered nineteen implementation and lineage records and ten external comparisons. The review sharpens what each source may support while keeping every non-claim visible; no external benchmark, formal tool, risk framework, monitor, planner, or adaptation result is imported as local phase evidence.
 
 | Source group | Reviewed support | Boundary |
 |---|---|---|
@@ -159,7 +167,7 @@ This placement follows a failed semantic-merge test, not a weakened technical
 claim. Combining the files would retain two independent predicates and two
 proof programs inside one longer skeleton rather than remove repetition. The
 publication nest keeps the family navigable while preserving this chapter's
-claim identity, twenty-nine source mappings, phase-record schema and fixtures,
+claim identity, original twenty-nine source mappings, phase-record schema and fixtures,
 37 Lean declarations, independent state-space consumer, test plan, debts,
 residuals, implementation horizon, support ceiling, and historical URL.
 
@@ -172,6 +180,11 @@ independence, rollback success, or program completion from this chapter.
 ## Mechanism
 
 ### Worked phase gate: useful research is not an integrated milestone
+
+Take the [two demonstration teams](project-theseus-as-report-first-implementation-reference.qmd#phase-unlock-governance-inside-the-implementation-reference).
+Delete only the prerequisite receipt from the stronger packet. Which
+downstream task would now rely on an unchecked assumption? Trace that
+edge before counting any of the remaining receipts.
 
 The local gate suite presents two valid records. An infrastructure phase with
 its required dependency, artifact, evaluator, gate result, rollback, and
@@ -247,7 +260,10 @@ source-disjoint behavioral numerator at `T2`, not another architecture intake
 and not a capability inference from optimizer progress.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative phase decision. A prototype may demonstrate an idea while its comparison data are missing. A phase that depends on the comparison must wait."
 flowchart LR
+  accTitle: What a dependent phase is waiting for
+  accDescr: A proposed phase names entry conditions, required artifacts and acceptance checks. Passing unlocks the dependent phase with release notes and evidence. Failure keeps an open item and returns the proposal for revision.
   A["Backlog item or chapter need"] --> B["Phase proposal"]
   B --> C["Entry criteria"]
   C --> D["Required artifacts"]
@@ -272,14 +288,15 @@ The recommended dependency order is:
 - Routing heads, specialist registry, readiness gates, and benchmark ratchets.
 - Stable capability fields, replacement transactions, rollback, and bounded self-improvement.
 
-Two source-derived programs now refine the late phases without bypassing that
-order. The Deterministic Capability Compilation lane proceeds charter ->
-scaffold -> semantic capability graph -> coverage -> experts -> NCO linking ->
-translation validation -> shielded adaptation -> tribunal -> reification. The
-Platonic World Model lane proceeds stable identity/version -> claim ledger ->
-proof and semantic governance -> grounded branches -> packet compilation and
-federation. Each stage must earn its own evidence and can stop honestly; neither
-paper authorizes a full-stack implementation jump.
+The *Deterministic Capability Compilation* proposal starts with a
+charter, scaffold and capability graph. Later steps cover tests,
+experts, NCO linking, translation validation, adaptation, review
+and reification. Sorenson’s [five implementation profiles](../papers/platonic_world_model.html#phased-implementation-profiles) for
+*The Platonic World Model* start with identity (P0), then add a claim
+ledger (P1), proof and governance (P2), a grounded world model (P3)
+and federation (P4). These labels belong to that paper. They carry
+no milestone credit here. At each step, identify what a smaller
+implementation still fails to do before adding the next component.
 
 Self-improvement comes late because it depends on evaluator integrity, containment, rollback, governance rights, evidence ledgers, resource controls, and residual conservation. Research can proceed earlier in isolation, but it cannot silently inherit integration, promotion, release, training, or deployment authority. Every shortcut becomes phase debt with an owner, severity, downstream exposure, due condition, and retirement rule.
 
@@ -309,7 +326,13 @@ roadmap into a universal source of truth.
 
 ## Invariants
 
-The contract requires eighteen invariants: exact scope; bounded or acyclic dependency direction; evidence and authority before agency; distinct phase states; artifact- and decision-backed unlocks; no milestone-as-result; no research-to-release inheritance; monotone non-widening authority; visible evaluator dependence; conserved phase debt; complete failure denominators; accepted evidence transitions only; effect-complete rollback; correction propagation; joint usefulness, failure, burden, and cost; exact transfer scope; expiry on material change; and a strict finite-proof boundary. Provisional evidence can authorize isolated research under explicit controls, but it cannot unlock default execution, promotion, training, self-improvement, release, deployment, or public capability claims. Canonical phase state also retains prerequisite lineage after completion, failure, rollback, retirement, or supersession.
+Use the eighteen invariants to decide whether the receiving team can rely on a demonstration.
+
+- **What changed?** Fix the scope and keep the dependencies acyclic or explicitly bounded. Distinguish the phase states. Require evidence and authority before action, and an artifact and a decision for each new permission. A milestone records progress. It cannot establish a result or carry research permission into release.
+- **What may the next team do?** Keep inherited authority within its original bounds. Identify dependence on the evaluator, carry forward unfinished obligations and count failures in the denominator. Accept only reviewed evidence changes. State where the result transfers and expire it on material change.
+- **What if the demonstration fails?** Account for every effect during rollback and propagate corrections. Weigh usefulness, failures, burden and cost together. Keep conclusions from a finite proof within the cases and assumptions it covers.
+
+Provisional evidence can authorize isolated research under explicit controls, but it cannot unlock default execution, promotion, training, self-improvement, release, deployment, or public capability claims. Canonical phase state also retains prerequisite lineage after completion, failure, rollback, retirement, or supersession.
 
 ## Failure modes
 
@@ -317,7 +340,7 @@ The named falsifiers are agency-first sequencing; dependency inversion; roadmap-
 
 ## Minimum Viable Implementation
 
-The implemented minimum contains twenty-nine exact source mappings and one prototype phase-record schema with a public-safe fixture. `python3 scripts/validate_prototype_phase_gates.py` checks two valid fixtures—one accepted non-promoting infrastructure phase and one research-only phase with owned debt and a retirement condition—plus six expected-invalid controls for missing artifacts, dependency inversion, self-improvement without an independent evaluator, support promotion without an evidence transition, debt without retirement, and missing non-claims.
+The original minimum paired twenty-nine mappings with one prototype phase-record schema and a public fixture. `python3 scripts/validate_prototype_phase_gates.py` checks two valid fixtures—one accepted non-promoting infrastructure phase and one research-only phase with owned debt and a retirement condition—plus six expected-invalid controls for missing artifacts, dependency inversion, self-improvement without an independent evaluator, support promotion without an evidence transition, debt without retirement, and missing non-claims.
 
 Three proof targets are implemented by 37 Lean declarations. Nine retained declarations cover the original claim-promotion, phase-route, and fixture-bridge guards. Twenty-eight declarations add strict finite dependency ordering and a dependency-aware phase transaction that separates ordinary integration from evidence review. The model proves rejected-event noninterference, exact phase, plan, dependency, artifact, and authority custody, arbitrary-run gate coherence, exact trace composition, reachable integration and evidence-review witnesses, zero support and external-effect authority, terminal integrated/evidence-review/rolled-back suffixes, seven named gate countermodels, and an impossibility result showing that dependency and receipt counts cannot determine integration. A separate synthetic readiness/residual check covers expired-evidence rerun/reject behavior. These artifacts establish authored finite dependency, transaction, and routing boundaries only.
 
@@ -325,11 +348,11 @@ No real program phase is accepted or complete, no deployed build controller exis
 
 ## Mature Research Target
 
-The mature argument-exit campaign must prospectively freeze a real multi-phase program: graph, teams, tasks, tools, models, resources, gates, evaluators, debt policy, rollback, stopping, and outcomes. It must compare the Evidence-Gated Phase Unlock Contract with matched calendar, feature-backlog, milestone, stage-gate, no-gate, and strongest ordinary program-management baselines under equal work opportunities.
+A milestone arrives on time. The test it depends on is still running. Which team starts the next phase, and what happens if the test fails tomorrow? Before a real multi-phase program starts, freeze its dependency graph, teams, tasks, tools, models, resources, gates, evaluators, debt policy, rollback plan, stopping rules and outcomes. Give each approach the same work opportunities. Compare the Evidence-Gated Phase Unlock Contract with calendar, feature-backlog, milestone, stage-gate and no-gate schedules and the strongest ordinary program-management alternative.
 
-Natural builds must be mixed with dependency inversion, stale gates, evaluator dependence, research-to-release leakage, debt erasure, revocation, incident, correction, and effect-complete rollback attacks. The campaign must jointly measure useful throughput, time-to-evidence, quality, false unlocks and blocks, rework, incidents, recovery, residuals, debt, reviewer burden, compute, storage, opportunity cost, and total cost. Causal ablations must identify which gate families help, harm, or merely add theater.
+Introduce a reversed dependency or a stale decision into a copy of the natural workload. Try dependent evaluators, a research result used for release, erased debt and a revoked grant. Follow an incident through correction and rollback, including effects outside the controller. Count both early starts and unnecessary delays. Track useful throughput, time to evidence, quality, rework, incidents, recovery, residuals, debt, reviewer burden, compute, storage, opportunity cost and total cost. Remove each family of gates in turn to estimate which helps, harms or merely consumes time.
 
-Independent teams, reviewers, institutions, infrastructures, legal regimes, environments, and successor programs must reproduce and transfer positive, negative, null, narrowed, blocked, and refuted results. The terminal record must preserve abandoned work, opportunity costs, weak or harmful gates, unresolved debt, outside-model effects, and every condition under which the dependency policy should be narrowed or rejected. Until then the contract is a target architecture, not a functioning build controller, proof of correct sequencing, capability, governance effectiveness, safety, readiness, deployment, transfer, AGI, ASI, or SOTA.
+A successor team should be able to identify the work abandoned to pay for a gate. Preserve weak and harmful gates, unresolved debt, effects outside the model and reasons to narrow or reject the dependency policy. Require independent teams and reviewers to reproduce the decisions and test transfer across institutions, infrastructure, legal regimes and environments. Keep null, negative, blocked, narrowed and refuted outcomes alongside positive ones. This proposal describes a target architecture for deciding when work can start. It establishes no functioning controller, correct sequence, capability gain, governance benefit, safety, readiness, deployment, transfer, AGI, ASI or superiority over existing practice.
 
 ## Codex test plan
 
@@ -352,7 +375,7 @@ These Lean hooks are finite authored semantics over claim promotion, phase route
 
 ### Formal-proof audit boundary
 
-The module contains 37 declarations. Nine retained declarations remain route or fixture consequences; twenty-eight declarations cover strict dependency order, reachable execution and evidence-review branches, arbitrary-run identity and authority custody, gate coherence, exact composition, terminal closure, rejecting countermodels, and a thin-summary impossibility result. The independent consumer checks ten trace splits, 33 reachable states through 1,023 transitions, eighteen terminal states through 558 absorbing transitions, and nineteen semantic mutations. None proves that the chosen dependency graph is correct or complete, that a gate or evaluator is adequate, that any real phase completed, that useful work improved, or that rollback, governance, reproduction, or transfer succeeds.
+Suppose a prerequisite is missing from the graph. Every recorded step could respect the declared order. Of 37 declarations, nine concern routes or fixtures. The other 28 cover strict dependency order, reachable execution and review branches, identity and authority across arbitrary runs, gate coherence, exact composition, terminal closure, rejecting countermodels and what a thin summary cannot show. The independent consumer checks ten trace splits, 33 reachable states over 1,023 transitions, 18 terminal states over 558 absorbing transitions and 19 semantic mutations. These checks leave the graph’s correctness and completeness open. They cannot establish evaluator or gate adequacy, actual phase completion, useful progress, rollback, governance, reproduction or transfer.
 
 ## Source crosswalk
 
@@ -390,22 +413,29 @@ The module contains 37 declarations. Nine retained declarations remain route or 
 
 ### Manifest source assignment reconciliation
 
-These rows keep Prototype Roadmap's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_swe_rebench_v2_2026` | Passage-reviewed comparator: SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale. Replaces authored repository fixtures in the empirical lane with post-snapshot public merged changes while requiring setup repair, gold execution, test-path collision guards, independent task review, and final-heldout custody. | The 12 selected development tasks are debugging inputs, not the final denominator or evidence for a chapter claim. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Orders the proposed tests from small linked capabilities to later adaptation and offers simpler alternatives. | The order expresses a research preference. No phase passes by being listed. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Orders five proposed implementation profiles from stable identity through federation. | The profile labels are local to this paper. They give no project completion dates or deployment evidence. |
+| `ext_swe_rebench_v2_2026` | **External comparator** · SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale. Replaces authored repository fixtures in the empirical lane with post-snapshot public merged changes while requiring setup repair, gold execution, test-path collision guards, independent task review, and final-heldout custody. | The 12 selected development tasks are debugging inputs, not the final denominator or evidence for a chapter claim. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-The prototype should grow as evidence infrastructure grows: source matrix, claim ledger, artifact graph, schemas, plans, context, typed jobs, runtime adapters, routing, readiness, benchmarks, SCFs, and only then bounded self-improvement.
+Keep the useful research artifact.
+Leave the next milestone closed.
+Compare the [two local examples](#worked-phase-gate-useful-research-is-not-an-integrated-milestone).
+The infrastructure phase has its required dependency, a result from an evaluator and a way to recover.
+The research phase still has an unresolved obligation and a condition under which the work should stop.
+The two records justify different next steps.
 
-That order is intentionally conservative. It asks the project to earn agency by first proving that it can remember sources, preserve artifacts, admit failures, replay checks, and refuse unsupported promotions. The same rule applies to the manuscript itself.
-
-Every later capability should be able to point to the earlier records that made it safe to exist. If the pointer is missing, the roadmap should block, narrow, or mark the capability as research-only. The route to v1.0 follows the same logic: strengthen the public book, keep the human and AI views aligned, validate the reader edition pipeline, preserve source ownership boundaries, and avoid support-state inflation. The route to a prototype follows after that with small, reproducible artifacts. A living architecture becomes credible when each new layer inherits the evidence and refusal machinery of the layers before it, not when the project jumps straight to impressive autonomy.
+Name the later task that would rely on the missing evidence.
+Can the team try an alternative that avoids that dependency?
+Compare the cost of settling the question with the value of the work it would allow.
+The examples test how a plan treats an outstanding obligation.
+They cannot tell us how quickly a team will resolve it or whether the eventual result will justify integration.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -442,4 +472,6 @@ Across 74 atoms, the terminal ledger records 74 `blocked_after_full_attempt`.
 
 ## Handoff
 
-The roadmap gives the stack a build order, and the manuscript itself has to follow the same discipline while it keeps changing. Living Book Methodology defines that operating system for the book. It keeps manifest order, source queues, claim states, proof targets, validation commands, reader projections, audio-script paths, changelog entries, and release boundaries aligned so the project can improve without losing its own evidence trail.
+The project plan changes and a new responsibility belongs between two existing ones.
+Can a reader still follow a citation made before the change?
+In [Living Book Methodology](living-book-methodology.qmd), preserve the earlier route and identify every reader-facing claim that has to change with the plan before the revised edition goes out.

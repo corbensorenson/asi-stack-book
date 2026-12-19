@@ -7,6 +7,7 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -16,8 +17,9 @@ import sys
 
 from projection_files import ProjectionFiles
 from schema_validation import validate_value
-from validation_runtime import execute
+from validation_runtime import GIB, budget, execute_guarded
 from admission_guard import canonical_access
+from book_rehearsal import workspace as rehearsal_workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 PROPOSAL_VERSION = "asi_stack.chapter_proposal.v1"
@@ -43,7 +45,8 @@ REQUIRED_CHECKS = {
 
 
 def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def relative_path(value: str) -> str:
@@ -126,8 +129,22 @@ def candidate_manifest(root: Path, proposal: dict, patch: Path) -> tuple[dict, d
     return candidate, chapter, input_hashes, hashlib.sha256(candidate_bytes).hexdigest()
 
 
+def local_environment() -> dict[str, str]:
+    # A caller's alternate index or worktree must not select a different
+    # candidate. Historical objects are read from the local clone only.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_OPTIONAL_LOCKS="0",
+               GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1", GIT_TERMINAL_PROMPT="0",
+               GIT_ALLOW_PROTOCOL="", GIT_TEMPLATE_DIR="")
+    return env
+
+
 def git(root: Path, *args: str) -> bytes:
-    return subprocess.run(["git", *args], cwd=root, capture_output=True, check=True, timeout=120).stdout
+    env = local_environment()
+    if args[0] == "clone":
+        env["GIT_ALLOW_PROTOCOL"] = "file"
+    return subprocess.run(["git", *args], cwd=root, env=env,
+                          capture_output=True, check=True, timeout=120).stdout
 
 
 def git_identity(root: Path) -> dict:
@@ -156,9 +173,11 @@ def source_paths(root: Path, registry: dict) -> list[str]:
 
 
 def snapshot(root: Path, paths: list[str]) -> dict[str, dict]:
-    return {relative: {"sha256": digest(path := regular_file(root, relative)),
-                       "bytes": path.stat().st_size, "mode": stat.S_IMODE(path.stat().st_mode)}
-            for relative in paths}
+    files = {name: regular_file(root, name).stat() for name in paths}
+    if sum(info.st_size for info in files.values()) > 2 * GIB:
+        raise ValueError("candidate inputs exceed 2 GiB before staging")
+    return {name: {"sha256": digest(regular_file(root, name)), "bytes": info.st_size,
+                   "mode": stat.S_IMODE(info.st_mode)} for name, info in files.items()}
 
 
 def check_patch_path(relative: str) -> None:
@@ -226,7 +245,10 @@ def patch_paths(patch: Path) -> list[str]:
 def copy_file(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     # Never hard-link: validators and generators may change staged files.
-    if sys.platform == "darwin":
+    # Launching a separate copy process dominates staging for small files.
+    # Reserve the macOS clone attempt for bulk data. The byte-copy fallback
+    # still creates an independent file with the source metadata.
+    if sys.platform == "darwin" and source.stat().st_size >= 128 * 1024:
         result = subprocess.run(["cp", "-c", "-p", str(source), str(target)],
                                 capture_output=True, timeout=30, check=False)
         if result.returncode == 0:
@@ -234,13 +256,72 @@ def copy_file(source: Path, target: Path) -> None:
     shutil.copy2(source, target)
 
 
+def retained_usage(build: Path, proposed: Path) -> int:
+    """Bound already retained diagnostics across arbitrary --stage names.
+
+    A retained copy gets its receipt before cloning. Count incomplete and
+    failed copies too. Never follow a link or remove a diagnostic.
+    """
+    stages = []
+
+    def scan_error(error):
+        if not isinstance(error, FileNotFoundError):
+            raise error
+
+    for directory, children, names in os.walk(build, onerror=scan_error):
+        path = Path(directory)
+        if path == build:
+            children[:] = [name for name in children if name != ".book-rehearsal"]
+        if "admission.json" not in names or "workspace" not in children:
+            continue
+        if proposed.is_relative_to(path):
+            raise ValueError(f"refusing to nest a new stage inside retained diagnostics at {path}")
+        stages.append(path)
+        children.clear()
+    if not stages:
+        return 0
+    try:
+        return budget(*stages)
+    except ValueError as error:
+        raise ValueError(f"inspect {len(stages)} retained admission stages before another copy: {error}") from error
+
+
 def prepare(root: Path, proposal: dict, patch: Path, stage: Path, *, validate: bool = False, full: bool = False,
             install: bool = False) -> dict:
-    with canonical_access(root, write=install) as lease:
+    # Serialize the space check and retained copies without creating a
+    # second source lock or leaving an inventory that can become stale.
+    with canonical_access(root, write=install) as lease, canonical_access(root / "build", write=True):
         return _prepare(root, proposal, patch, stage, validate=validate, full=full or install, install=install, lease=lease)
 
 
-def _prepare(root: Path, proposal: dict, patch: Path, stage: Path, *, validate: bool, full: bool, install: bool, lease: int) -> dict:
+def rehearse_candidate(root: Path, proposal: dict, patch: Path) -> dict:
+    """Run the selected checks without retaining or installing a candidate tree."""
+    with canonical_access(root) as lease, rehearsal_workspace(root) as work:
+        stage = work / "candidate"
+        receipt = _prepare(root, proposal, patch, stage, validate=True, full=False,
+                           install=False, lease=lease, disposable=work)
+        result = {key: receipt[key] for key in ("chapter_id", "status", "admission_state", "support_state_effect")}
+        result.update(working_bytes_at_finish=budget(work),
+                      validation_report_sha256=receipt["validation"]["report_sha256"])
+        if receipt["status"] == "rejected":
+            execution = receipt["validation"]["execution"]
+            result["runner_status"] = execution["status"]
+            if result["validation_report_sha256"] is None:
+                result["reason"] = "missing_validation_report"
+            elif execution["status"] != "passed":
+                result["reason"] = execution.get("diagnostic_id", "runner_failed")
+            else:
+                result["reason"] = "invalid_report_or_changed_source"
+            log = stage / "validation.log"
+            if log.is_file() and not log.is_symlink():
+                with log.open("rb") as handle:
+                    handle.seek(max(0, log.stat().st_size - 3000))
+                    print(handle.read(3000).decode(errors="replace"), file=sys.stderr)
+    return dict(result, workspace_removed=True)
+
+
+def _prepare(root: Path, proposal: dict, patch: Path, stage: Path, *, validate: bool, full: bool,
+             install: bool, lease: int, disposable: Path | None = None) -> dict:
     if not patch.is_dir() or patch.is_symlink() or any(parent.is_symlink() for parent in patch.parents):
         raise ValueError("candidate patch must be a real directory without link traversal")
     root, patch = root.resolve(), patch.resolve()
@@ -255,6 +336,10 @@ def _prepare(root: Path, proposal: dict, patch: Path, stage: Path, *, validate: 
     stage = stage.resolve()
     if not stage.is_relative_to(root / "build") or stage.exists() or patch == stage or patch.is_relative_to(stage) or stage.is_relative_to(patch):
         raise ValueError("choose a fresh staging directory below build/; existing content is preserved")
+    if disposable is None:
+        if stage.is_relative_to(root / "build/.book-rehearsal"):
+            raise ValueError("the disposable rehearsal directory cannot retain a chapter stage")
+        retained = retained_usage(root / "build", stage)
     patches = patch_paths(patch)
     patch_before = snapshot(patch, patches)
     _, chapter, inspected_hashes, candidate_hash = candidate_manifest(root, proposal, patch)
@@ -274,15 +359,19 @@ def _prepare(root: Path, proposal: dict, patch: Path, stage: Path, *, validate: 
         raise ValueError("inspected candidate, registry or source changed before preparation")
     # Fallback filesystems need a complete independent copy; reserve its
     # uncompressed size even when APFS will normally use copy-on-write clones.
-    needed = sum(row["bytes"] for row in before.values()) + sum(row["bytes"] for row in patch_before.values())
-    if shutil.disk_usage(root).free < needed + 128 * 1024 * 1024:
-        raise ValueError("insufficient space for an independent candidate workspace and diagnostics")
+    expected = {**before, **patch_before}
+    needed = sum(row["bytes"] for row in expected.values())
+    if needed > 2 * GIB or shutil.disk_usage(root / "build").free < needed + 4 * GIB:
+        raise ValueError("candidate staging allows 2 GiB and requires 4 GiB free after copying")
     stage.mkdir(parents=True, mode=0o700)
+    work = disposable or stage
     receipt_path = stage / "admission.json"
     receipt = {"schema_version": STAGE_VERSION, "admission_state": "not_admitted", "status": "incomplete",
                "chapter_id": chapter["id"], "proposal": proposal, "source_files": before, "source_git": source_git,
                "patch_files": patch_before, "support_state_effect": "none", "validation": None,
                "scope": "Isolated candidate preparation; no canonical install or publication. Selected checks do not substitute for full CI or authored review."}
+    if disposable is None:
+        receipt["prior_retained_bytes"] = retained
     files = ProjectionFiles()
     files.write(receipt_path, json.dumps(receipt, indent=2, ensure_ascii=False) + "\n")
     try:
@@ -291,13 +380,18 @@ def _prepare(root: Path, proposal: dict, patch: Path, stage: Path, *, validate: 
         # copying protected caches, Git hooks/config, or changing the source index.
         git(root, "clone", "--shared", "--no-checkout", "--no-hardlinks", "--", str(root), str(workspace))
         git(workspace, "read-tree", "HEAD")
-        origin = git(root, "remote", "get-url", "origin").decode().strip()
-        git(workspace, "remote", "set-url", "origin", origin)
-        for relative in paths:
-            copy_file(regular_file(root, relative), workspace / relative)
-        for relative in patches:
-            copy_file(regular_file(patch, relative), workspace / relative)
-        expected = {**before, **patch_before}
+        if b"origin" in git(root, "remote").splitlines():
+            origin = git(root, "remote", "get-url", "origin").decode().strip()
+            git(workspace, "remote", "set-url", "origin", origin)
+        else:
+            git(workspace, "remote", "remove", "origin")
+        budget(work, incoming=needed)
+        for relative, row in expected.items():
+            source = regular_file(patch if relative in patch_before else root, relative)
+            if source.stat().st_size != row["bytes"]:
+                raise ValueError(f"input size changed during preparation: {relative}")
+            copy_file(source, workspace / relative)
+        budget(work)
         if snapshot(root, paths) != before or source_paths(root, registry) != paths or git_identity(root) != source_git or snapshot(patch, patches) != patch_before or patch_paths(patch) != patches:
             raise ValueError("source or candidate patch changed during preparation; start with a stable snapshot")
         if snapshot(workspace, list(expected)) != expected:
@@ -309,7 +403,15 @@ def _prepare(root: Path, proposal: dict, patch: Path, stage: Path, *, validate: 
             if not full:
                 for script in sorted(REQUIRED_CHECKS):
                     command.extend(["--select", script])
-            result = execute(command, cwd=workspace, log=stage / "validation.log", timeout=7200 if full else 1800)
+            env = local_environment()
+            env["TMPDIR"] = str(stage)
+            pythonpath = env.pop("PYTHONPATH", "")
+            stubs = Path("ci/linux_mlx_preflight_stubs")
+            if str(root / stubs) in pythonpath.split(os.pathsep) and (workspace / stubs).is_dir():
+                env["PYTHONPATH"] = str(workspace / stubs)
+            result = execute_guarded(command, source_root=workspace, cwd=workspace, log=stage / "validation.log",
+                                     timeout=7200 if full else 1800, environment=env,
+                                     check_resources=lambda: budget(work))
             report_path = workspace / "build/chapter-admission-validation.json"
             from canonical_admission_transaction import control_with_digest
             report, report_digest = control_with_digest(report_path) if report_path.is_file() else (None, None)
@@ -351,15 +453,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--proposal", required=True, type=Path)
     parser.add_argument("--candidate", required=True, type=Path, help="Separate authored patch tree below build/, including complete book_structure.json and chapter/birth artifact edits")
-    parser.add_argument("--stage", required=True, type=Path, help="Fresh diagnostic directory below build/")
+    parser.add_argument("--stage", type=Path, help="Fresh diagnostic directory below build/ for a retained candidate")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rehearse", action="store_true", help="Run selected birth checks in one disposable workspace without installation or retained logs")
     mode.add_argument("--validate", action="store_true", help="Run registered birth checks against the copied workspace")
     mode.add_argument("--full", action="store_true", help="Run the entire deep tier, including PR checks, against the copied workspace")
     mode.add_argument("--install", action="store_true", help="Run the full deep gate and install the intended candidate with a manifest-last recovery journal")
     args = parser.parse_args()
-    receipt = prepare(ROOT, json.loads(args.proposal.read_text()), args.candidate, args.stage,
-                      validate=args.validate, full=args.full, install=args.install)
-    print(json.dumps({key: receipt[key] for key in ("chapter_id", "admission_state", "status", "support_state_effect")}, indent=2))
+    if args.rehearse == (args.stage is not None):
+        parser.error("choose either --rehearse or a fresh --stage")
+    proposal = json.loads(args.proposal.read_text())
+    if args.rehearse:
+        receipt = rehearse_candidate(ROOT, proposal, args.candidate)
+    else:
+        retained = prepare(ROOT, proposal, args.candidate, args.stage,
+                           validate=args.validate, full=args.full, install=args.install)
+        receipt = {key: retained[key] for key in ("chapter_id", "admission_state", "status", "support_state_effect")}
+    print(json.dumps(receipt, indent=2))
     if receipt["status"] == "rejected":
         raise SystemExit(1)
 

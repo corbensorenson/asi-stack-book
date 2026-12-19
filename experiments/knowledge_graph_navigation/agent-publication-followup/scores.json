@@ -1,0 +1,177 @@
+{
+  "sessions": {
+    "a1": {
+      "edition": "baseline",
+      "opens": 17,
+      "successful_opens": 17,
+      "displayed": 52000,
+      "cumulative": 31574166,
+      "deduplicated": 7548081,
+      "distinct_documents": 9,
+      "criteria": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "score": 8,
+      "supported_abstention": false,
+      "unsupported_numbers": 0
+    },
+    "a2": {
+      "edition": "baseline",
+      "opens": 12,
+      "successful_opens": 12,
+      "displayed": 52000,
+      "cumulative": 34800517,
+      "deduplicated": 6845670,
+      "distinct_documents": 6,
+      "criteria": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "score": 9,
+      "supported_abstention": true,
+      "unsupported_numbers": 0
+    },
+    "b1": {
+      "edition": "candidate",
+      "opens": 15,
+      "successful_opens": 15,
+      "displayed": 52000,
+      "cumulative": 2751431,
+      "deduplicated": 2300279,
+      "distinct_documents": 12,
+      "criteria": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "score": 12,
+      "supported_abstention": true,
+      "unsupported_numbers": 0
+    },
+    "b2": {
+      "edition": "candidate",
+      "opens": 13,
+      "successful_opens": 13,
+      "displayed": 52000,
+      "cumulative": 2539160,
+      "deduplicated": 1558010,
+      "distinct_documents": 9,
+      "criteria": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "score": 6,
+      "supported_abstention": false,
+      "unsupported_numbers": 0
+    }
+  },
+  "live_resources": 13,
+  "baseline": {
+    "score": 17,
+    "cumulative": 66374683,
+    "deduplicated": 14393751,
+    "supported_abstention": 1,
+    "unsupported_numbers": 0
+  },
+  "candidate": {
+    "score": 18,
+    "cumulative": 5290591,
+    "deduplicated": 3858289,
+    "supported_abstention": 1,
+    "unsupported_numbers": 0
+  },
+  "answer_quality_gate": false,
+  "reading_cost_gate": true
+}

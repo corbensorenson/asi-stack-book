@@ -2,11 +2,11 @@
 
 Chapter ID: `open-ended-improvement-engines`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/open-ended-improvement-engines.qmd) · [Check the review](../../evidence_quality/claim_reviews/open-ended-improvement-engines.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -92,9 +92,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `open-ended-improvement-engines.formal.open-ended-improvement-campaign-missing-residual-owner` | `formal_target` | `formal` | `semantically_reviewed` | Missing residual ownership blocks campaign adjudication before governor review. |
 | `open-ended-improvement-engines.formal.open-ended-improvement-campaign-authority-laundering` | `formal_target` | `formal` | `semantically_reviewed` | Score, candidate, release, support, or self-ratified controller authority cannot be laundered through the campaign lifecycle. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

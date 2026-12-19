@@ -71,7 +71,8 @@ class BrowserReportConsumerTests(unittest.TestCase):
                     ai = {"visible_live_sections": 1, "visible_human_blocks": 0, "visible_core_claim_markers": 1,
                           "visible_support_boilerplate_phrases": 1, "visible_human_support_boundaries": 0,
                           "layout": metrics(**size), "diagrams": copy.deepcopy(diagrams), "url": url + "?view=ai"}
-                    checks.update({"ai_click_mode": ai, "ai_url_mode": copy.deepcopy(ai),
+                    checks.update({"chapter_record_keyboard_operable": True,
+                                   "ai_click_mode": ai, "ai_url_mode": copy.deepcopy(ai),
                                    "human_click_url": url + "?view=human", "local_storage_persistence": "human"})
                 else:
                     checks.update({"ai_click_url": url + "?view=ai", "ai_click_layout": metrics(**size)})
@@ -123,6 +124,8 @@ class BrowserReportConsumerTests(unittest.TestCase):
         self.reject(lambda report: report["sampled_pages"].pop())
 
     def test_reported_contradictions_invalid_numbers_and_missing_probes_refuse(self):
+        self.reject(lambda report: report["validated_pages"][0]["checks"].pop("chapter_record_keyboard_operable"))
+        self.reject(lambda report: report["validated_pages"][0]["checks"].update(chapter_record_keyboard_operable=False))
         self.reject(lambda report: report["validated_pages"][0]["checks"].pop("ai_url_mode"))
         self.reject(lambda report: report["validated_pages"][0]["checks"]["human_url_mode"].update(visible_live_sections=True))
         self.reject(lambda report: report["validated_pages"][0]["checks"]["human_url_mode"]["reader_overlay_runtime"].update(applied=2))

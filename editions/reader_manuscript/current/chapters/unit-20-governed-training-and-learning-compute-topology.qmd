@@ -5,31 +5,31 @@ unit_id: "unit-20"
 
 ## The Checkpoint That Loaded Perfectly
 
-The repository stack begins learning from its patch history. It trains a model
-to predict which dependency changes will require source edits, which tests are
-likely to fail, and which rollback plan fits the release topology.
+A training worker fails halfway through a run. Its replacement loads
+the saved weights. The file matches its recorded digest, the model
+gives the same answer to a test question and the loss looks familiar.
+Would you label the run “resumed”?
 
-This learner continues the book's illustrative repository story. The scene
-does not report a natural training run performed by this project.
+In this hypothetical example the model is learning which dependency
+updates require source edits. If the only job were to answer yesterday’s
+question again, the team would have useful evidence. To continue
+training, ask a different question. Given the same next example,
+would both workers make the same update?
 
-Halfway through the run, a worker fails. The orchestrator loads the latest
-weight checkpoint on replacement hardware. The file digest matches, the model
-produces sensible outputs, and the loss resumes near its previous value. The
-run is labeled recovered.
+<details>
+<summary>Inspect the restart</summary>
 
-It is not the same run.
+The replacement lost the optimizer’s momentum and restarted the
+schedule one phase early. Its sampler repeated some examples and
+skipped others. Random draws, the retrieval cache and the order of
+arithmetic across devices changed too.
 
-The optimizer momentum was not restored. The scheduler restarted one phase
-early. The data sampler repeated part of the curriculum and skipped another
-part. Random-number state changed. One retrieval cache was rebuilt from newer
-documents. The distributed reduction order changed with the replacement
-topology. The weights loaded; the adaptive process diverged.
+Keep the original checkpoint and record a new branch. Even if its
+final score improves, changing all those things together makes it
+hard to say which helped. Later in this unit you can isolate one
+change by calculating a single momentum step.
 
-This distinction matters even when the final model appears good. The system
-cannot compare the resumed trajectory with the planned experiment as though
-nothing changed. It cannot attribute an improvement to the optimizer while the
-curriculum and topology also changed. It cannot reproduce the model from a
-weight file that omits the process state that created it.
+</details>
 
 Governed Training gives the run a complete identity and transaction boundary.
 Learning–Compute Topology widens the object under governance. Learning may
@@ -37,6 +37,11 @@ occur in model parameters, semantic memory, procedures, tools, evaluators,
 environments, routing policies, or institutions. It may involve one persistent
 learner, many competing lineages, or thousands of proposal workers feeding one
 central state. Hardware count does not reveal that organization.
+
+**Try the update yourself.** In the [training course](../../training/guide.html),
+start with [one weight and a pencil](../../training/how-neural-networks-learn.html#pencil-step).
+Then [recover the missing velocity](../../training/training-recipes-and-optimization.html#optimizer-memory).
+You can check the numbers without installing any software.
 
 ## A Training Run Is an Experimental Transaction
 
@@ -111,6 +116,28 @@ You have two piles of examples. In one, two people talk and the model practises 
 At the halfway point and the end, ask for the fare after the deposit changes. Then tell the assistant some good news. Does it give the right amount for the right item? Can it respond to the news without pretending to be the visitor or looking for a tool? A run can win one test and lose the other. Also check how large the weight updates were when the examples arrived. In one published study, changing the learning-rate schedule reversed which data order won on specialist prediction. [Worked design and sources](https://corbensorenson.github.io/asi-stack-book/chapters/governed-model-training-distributed-optimization-and-scaling.html#training-curriculum-order)
 
 ## Optimizers Carry State and Policy
+
+Restore two copies of a model with the same single weight, 2. Give
+both the same batch. The [gradient](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/knowledge-graph/dictionary.html#term-gradient)
+is 1. One copy also restores its previous velocity of 4. The other
+resets it to zero. Do the weights still match after one step?
+
+<details>
+<summary>Take one momentum step</summary>
+
+Use this illustrative rule. Multiply the old velocity by 0.9, add
+the gradient, then subtract one tenth of the new velocity from the
+weight. The restored run gets velocity 4.6 and weight 1.54. The reset
+run gets velocity 1 and weight 1.90. The two checkpoints could give
+identical predictions just before that step.
+
+To test a real resume, save the remaining inputs to the next step
+too. Compare against an uninterrupted run on the same batch. A
+different batch would introduce a second explanation for the gap.
+This calculation uses simple momentum. The [Adam restart experiment](https://corbensorenson.github.io/asi-stack-book/chapters/integrated-reference-architecture.html#p5-stateful-service-successor)
+has additional state.
+
+</details>
 
 An optimizer maps evidence from the current computation into a state change.
 Its state may include moments, factorizations, curvature estimates, schedules,
@@ -370,21 +397,22 @@ against simpler counts and actual outcomes.
 
 ## Checkpoints Are Full-State Commits
 
-A complete checkpoint inventories every state class required to continue the
-declared process: model parameters, optimizer, scheduler, sampler, RNG,
-precision scaler, curriculum, data position, topology, memory, caches,
-adapters, evaluator state, policy, environment, and pending external work.
+Imagine two workers with the same weights at step 800. One has just
+seen the same example twice. The other is about to see it for the
+first time. Loading a file labeled “step 800” cannot tell you where
+to put the data cursor. The same ambiguity applies to momentum.
 
-The inventory is framework- and process-specific. The contract says which
-classes exist and why. Atomicity binds mutually dependent shards to one commit.
-Digests, versions, provenance, and storage receipts help detect substitution
-or a partial restoration against that declared inventory. They cannot reveal
-a state class the inventory itself omitted, or establish that an authentic
-saved value is the correct one for the intended continuation.
+Build the checkpoint inventory by asking what could change the next
+update. Which example does the sampler return? Which random choices,
+cached documents and adapters affect the prediction? Which optimizer
+values, learning rate, precision settings and device layout govern the
+arithmetic? Could a pending evaluation or external job change what
+runs next?
 
-A weight-and-step summary is not injective over complete run state. Distinct
-optimizer, sampler, or topology states can share the same visible pair. No
-universal decoder can reconstruct omitted state from those fields.
+Save the relevant answers together. Otherwise a worker can restore
+the new weights with the previous step’s optimizer state even if
+both files match their individual digests. Name the snapshot that
+ties the files together and check it before resuming.
 
 Loading is therefore the start of recovery, not its conclusion. The system
 restores all declared classes, checks cross-state consistency, exercises a
@@ -720,7 +748,7 @@ compute, data, failures, and selection.
 
 **Self-qualification.** The training controller promotes the model it created.
 
-## The Strongest Simpler Baseline
+## Can the usual training recipe match the result? {#the-strongest-simpler-baseline}
 
 The strongest baseline uses an ordinary reproducible training manifest,
 experiment tracker, distributed framework, full framework checkpoint,
@@ -739,7 +767,7 @@ success.
 If the topology layer merely redescribes standard training, it should contract
 to a small extension of the run manifest.
 
-## What the Current Work Establishes
+## Which representation choices have been tested? {#what-the-current-work-establishes}
 
 Governed Model Training uses an authored transaction fixture, schema,
 semantic validator, and finite formal model to expose omitted state and
@@ -790,7 +818,7 @@ compile semantic learning plans to changing hardware, observe realization
 leakage, recover complete state, preserve failed branches, and hand candidates
 to independent qualification.
 
-## The Strongest Objection
+## Does the new vocabulary change an experiment? {#the-strongest-objection}
 
 Learning–Compute Topology may be a new vocabulary for familiar workflow graphs,
 distributed training, population methods, and experiment tracking. More typed
@@ -808,7 +836,7 @@ drift at acceptable cost.
 
 If ordinary manifests and experiment trackers match those outcomes, use them.
 
-## Evidence That Would Change the Conclusion
+## When would separate encoders win? {#evidence-that-would-change-the-conclusion}
 
 The topology layer should narrow if independent encoders cannot identify stable
 adaptive identities or typed relations, if its metrics fail to predict or
@@ -825,24 +853,16 @@ The training contract should also narrow where framework-native checkpointing
 and versioning produce equal run identity, recovery, selection discipline, and
 audit at lower cost.
 
-## What This Establishes
+## What changes on the first step after restart? {#what-this-establishes}
 
-A learning run is a full-state experimental transaction, not a weight file.
-Data order, optimizer, randomness, numerics, topology, checkpoints, resume,
-selection, and qualification belong to its identity.
+If the job is to serve yesterday’s predictions, compare those outputs.
+If the job is to continue training, compare the next update. In the
+worked example that one step reveals the missing velocity. The finite
+training records can name the omission. They cannot tell us which
+learning schedule will work better.
 
-Model architecture, learning-process topology, execution topology, and
-physical compute topology are different objects. Typed evidence, judgment,
-credit, state, artifact, control, and authority relations make adaptation
-challengeable. Semantic compilation must expose realization leakage.
-
-The current repository establishes finite training-record semantics and a
-bounded LCT-IR implementation. It does not establish natural training or
-topology advantage.
-
-Training produces experiences, scores, failures, and candidate lessons. Unit
-21 asks the harder question: what durable thing, if anything, should change;
-where should it persist; and how should it later be corrected, forgotten, or
-unlearned?
+[Unit 21](unit-21-adjudicated-persistence-generalization-feedback-continual-learning-and-unlearning.qmd#reader-schedule)
+keeps the input history fixed and changes when two kinds of question
+are taught.
 
 {{< include ../generated/unit-20-status.qmd >}}

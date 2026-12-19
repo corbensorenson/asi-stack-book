@@ -38,7 +38,7 @@ def build(write=False):
   s=load(STRUCTURE); old=load(OLD); rows=chapters(s); ids=[c["id"] for _,c in rows]
   released=(OUT/"reader_release_record.json").is_file()
   oldids=old["historical_spine_snapshot"]["chapter_ids"]
-  commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+  commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True,timeout=30).strip()
   source_hash=hashlib.sha256(STRUCTURE.read_bytes()+b"".join((ROOT/c["file"]).read_bytes() for _,c in rows)).hexdigest()
   with tempfile.TemporaryDirectory(prefix="asi-reader-v2-baseline-") as td:
     t=Path(td); summary=build_reader_edition.generate(t,"reader_release",None)

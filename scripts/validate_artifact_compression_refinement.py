@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, re, subprocess, sys
+import argparse, hashlib, json, re, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+
+from lean_module_check import compile_receipt
+from validation_runtime import validator_receipt
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/"lean/AsiStackProofs/ArtifactCompressionRefinement.lean"
@@ -40,11 +43,6 @@ THEOREMS=(
 def load(p:Path)->Any:return json.loads(p.read_text())
 def rel(p:Path)->str:return str(p.relative_to(ROOT))
 def sha(p:Path)->str:return hashlib.sha256(p.read_bytes()).hexdigest()
-def run(cmd:list[str],cwd:Path=ROOT)->dict[str,Any]:
- p=subprocess.run(cmd,cwd=cwd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {"command":" ".join(cmd),"exit_code":0,"output_sha256":hashlib.sha256(p.stdout.encode()).hexdigest()}
-
 def packet()->dict[str,Any]:
  p={"artifactDigest":5001,"consumerDigest":5002,"useDigest":5003,"policyDigest":5004,"rightsDigest":5005,"codecDigest":5006,"decoderDigest":5007,"evidenceDigest":5008,"resultDigest":5009,"eventDigest":101}
  for k in ["fullArtifact","manifest","useEnvelope","accessPattern","consumer","rights","codecIdentity","decoderIdentity","platform","byteAccounting","residual","artifactDigestRecord","decoderDeterminism","exactReplayReady","integrity","adversarialMutation","verificationReceipt","taskProbeRequired","taskProbePassed","fallbackArtifact","utilityEvidence","rareCaseCoverage","securityAndRights","fallbackTrigger","fallbackExecuted","recoveryReceipt","costAccounting","qualifiedUse","evidenceTransition","nonClaims","consumerAck","observedOutcome","fallbackOutcome","residualClosure","descendants","resultDigestBound","cleanup"]:p[k]=True
@@ -138,7 +136,7 @@ def source_results(errors:list[str])->dict[str,Any]:
  expected={"fixture_field_count":22,"fixture_non_claim_count":3,"probe_input_bytes":3936,"probe_archive_bytes":4434,"probe_command_count":5,"probe_corrupt_rejection_count":1,"probe_roundtrip_exact_count":1,"probe_compression_advantage_count":0,"import_observation_count":3,"import_decoded_bytes":100000000,"import_best_ratio":2.76634019,"no_change_decision_count":2}
  if counts!=expected:errors.append(f"source counts drifted: {counts}")
  paths=[FIXTURE,PROBE,IMPORT,DECISION_PROBE,DECISION_IMPORT]
- return {"counts":counts,"sha256":{rel(x):sha(x) for x in paths},"validator_runs":[run(["python3","scripts/validate_protocol_examples.py"]),run(["python3","scripts/validate_rankfold_public_safe_probe.py"]),run(["python3","scripts/validate_rankfold_artifact_import.py"])]}
+ return {"counts":counts,"sha256":{rel(x):sha(x) for x in paths},"validator_runs":[validator_receipt(ROOT, "python3 scripts/validate_protocol_examples.py"),validator_receipt(ROOT, "python3 scripts/validate_rankfold_public_safe_probe.py"),validator_receipt(ROOT, "python3 scripts/validate_rankfold_artifact_import.py")]}
 
 def lifecycle_checks(errors:list[str])->dict[str,Any]:
  initial=state("registered")
@@ -200,12 +198,14 @@ def build(errors:list[str])->dict[str,Any]:
   if checks.get(key)!=value:errors.append(f"lifecycle check drifted: {key}")
  model={"lean_module":rel(LEAN),"stage_count":8,"lean_theorem_count":len(theorem_surface),"lean_theorem_surface":list(theorem_surface),"route_count":len(declared),"reached_route_count":len(reached),"route_case_count":len(rows),**expected_checks,"identity_field_count":len(IDENTITY_KEYS),"mutation_count":len(mutations),"rejected_mutation_count":sum(x["rejected"] for x in mutations),"fallback_route_reached":"routeToFallback" in reached,"exact_use_route_reached":"acceptConsumption" in reached,"support_assignment_count":0,"external_effect_count":0}
  witnesses={"exact_use":{"terminal_stage":checks.get("exact_final",{}).get("stage"),"receipt_count":checks.get("exact_final",{}).get("receiptCount"),"fallback_count":checks.get("exact_final",{}).get("fallbackCount"),"support_assigned":checks.get("exact_final",{}).get("supportAssigned"),"external_effect_committed":checks.get("exact_final",{}).get("externalEffectCommitted")},"failed_probe_fallback":{"terminal_stage":checks.get("fallback_final",{}).get("stage"),"receipt_count":checks.get("fallback_final",{}).get("receiptCount"),"fallback_count":checks.get("fallback_final",{}).get("fallbackCount"),"support_assigned":checks.get("fallback_final",{}).get("supportAssigned"),"external_effect_committed":checks.get("fallback_final",{}).get("externalEffectCommitted")}}
- return {"schema_version":"asi_stack.artifact_compression_refinement.result.v2","result_id":"2026-07-15-artifact-compression-refinement","recorded_date":"2026-07-15","command":COMMAND,"model":model,"source_result_refinement":source_results(errors),"route_cases":rows,"mutation_receipts":mutations,"witnesses":witnesses,"lean_verification":run(["lake","env","lean","AsiStackProofs/ArtifactCompressionRefinement.lean"],ROOT/"lean"),"support_state_effect":"none","external_effect":"none","residuals":["Finite authored lifecycle only; no NeuralFold encode was run by this refinement.","The fresh replay used RAW0, made the artifact larger, and supplies one exact roundtrip plus one corrupt-byte rejection.","The three NEURAL0 records are historical metadata observations over one decoded artifact, not a fresh encode or independent reproduction.","Probe validity, decoder correctness, utility, rare-case preservation, security, rights, costs, fallback execution, and recovery remain unmeasured gates."],"non_claims":["no codec correctness, useful compression, downstream utility, deployed fallback, safety, transfer, SOTA, AGI, ASI, or support claim","no inference from archive ratio, digest agreement, route coverage, or green validators to semantic preservation","no support assignment or external effect"]}
+ return {"schema_version":"asi_stack.artifact_compression_refinement.result.v2","result_id":"2026-07-15-artifact-compression-refinement","recorded_date":"2026-07-15","command":COMMAND,"model":model,"source_result_refinement":source_results(errors),"route_cases":rows,"mutation_receipts":mutations,"witnesses":witnesses,"lean_verification":compile_receipt(ROOT, LEAN.relative_to(ROOT/"lean").as_posix()),"support_state_effect":"none","external_effect":"none","residuals":["Finite authored lifecycle only; no NeuralFold encode was run by this refinement.","The fresh replay used RAW0, made the artifact larger, and supplies one exact roundtrip plus one corrupt-byte rejection.","The three NEURAL0 records are historical metadata observations over one decoded artifact, not a fresh encode or independent reproduction.","Probe validity, decoder correctness, utility, rare-case preservation, security, rights, costs, fallback execution, and recovery remain unmeasured gates."],"non_claims":["no codec correctness, useful compression, downstream utility, deployed fallback, safety, transfer, SOTA, AGI, ASI, or support claim","no inference from archive ratio, digest agreement, route coverage, or green validators to semantic preservation","no support assignment or external effect"]}
 
 def main()->None:
- a=argparse.ArgumentParser();a.add_argument("--write-result",action="store_true");args=a.parse_args();errors=[];result=build(errors);jsonschema.validate(result,load(SCHEMA));serialized=json.dumps(result,indent=2)+"\n"
- if args.write_result:RESULT.parent.mkdir(parents=True,exist_ok=True);RESULT.write_text(serialized)
- elif not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f"{rel(RESULT)} stale; run {COMMAND} --write-result")
+ a=argparse.ArgumentParser();a.add_argument("--write-result",action="store_true",help="verify the July record in place");args=a.parse_args();errors=[];result=build(errors);jsonschema.validate(result,load(SCHEMA));serialized=json.dumps(result,indent=2)+"\n"
+ if not RESULT.is_file() or RESULT.read_bytes()!=serialized.encode("utf-8"):
+  errors.append(f"{rel(RESULT)} differs from the frozen result. Preserve the July record.")
+ elif args.write_result and not errors:
+  print("The July result already matches. No files changed.")
  if errors:print("Artifact compression refinement failed:\n - "+"\n - ".join(errors));sys.exit(1)
  print("Artifact compression refinement passed: 27 Lean theorems, 8 stages, 8 trace splits, 53 routes, 143/143 mutations rejected; exact fixture, RAW0 replay, NEURAL0 metadata, and two no-change decisions digest-bound; support/effect none.")
 if __name__=="__main__":main()

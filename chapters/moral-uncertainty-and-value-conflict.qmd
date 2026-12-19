@@ -4,7 +4,7 @@ chapter_id: "moral-uncertainty-and-value-conflict"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v1.x consolidated manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "ethica_mechanica"
   - "platonic_world_model"
@@ -29,20 +29,28 @@ open_evidence_gaps:
   - "External comparators for moral-uncertainty RL, contestable AI, Collective Constitutional AI, corrigibility, and off-switch reasoning are used for positioning only; no external experiment, legal process, or deployed governance result is reproduced here."
 ---
 
+Keep the objection that could change the decision. Suppose a majority
+approves an export after names are removed. One person points out that
+the remaining dates identify a third party. A second vote could produce
+the same majority and leave that person exposed. Ask a reviewer to check
+the dates before release. An existing appeal process is enough if it can
+hear that objection, change the export and explain the result in time.
+[Compare the two review paths](#what-disappears-behind-a-majority-verdict).
+
 ## Chapter status
 
-Contestability matters precisely when no single moral, legal, institutional,
-or technical answer can close the disagreement. This combined value-conflict
-and governance-rights owner remains conceptual, with its core claim at `Design
-rationale` and `argument` support. Existing source notes,
-synthetic harnesses, finite-record Lean theorems, a versioned four-stage
-value-conflict decision-lease lifecycle, an integrated affected-party
-review/appeal lifecycle, and a reachable audit-to-successor governance-right
-exercise lifecycle make the idea
-more inspectable, but they do not prove moral correctness, legal rights,
-stakeholder standing, institutional adequacy, reviewer independence or
-competence, real export usability, safe fork execution, redaction quality, SCF
-replacement behavior, or deployed governance enforcement.
+Two reviewers agree that an applicant can appeal. They disagree about
+which parts of the record the applicant may see. Can the next reviewer
+recover that disagreement after the applicant changes providers?
+The proposed design combines value conflict and governance rights. It
+remains conceptual, with a core label of `Design rationale` and support at
+`argument`. Source notes, synthetic harnesses and finite Lean results
+cover a four-stage versioned decision lease, review and appeal by affected
+parties, and a route from audit to the exercise of rights with a successor.
+These checks leave moral correctness, legal rights, stakeholder standing,
+institutional adequacy, reviewer independence and competence, actual
+export usability, safe fork execution, redaction quality, SCF replacement
+behavior and deployed governance enforcement open.
 
 The consolidated layer combines two record families:
 
@@ -130,51 +138,43 @@ future decisions?
 
 ## Why existing approaches are insufficient
 
-Single-objective optimization, moral-uncertainty reward aggregation,
-public-input constitutions, explanations and policy transparency,
-corrigibility or off-switch models, and nominal audit, appeal, exit, export, or
-fork rights each address part of the problem. None alone establishes
-stakeholder completeness, legitimate aggregation, bounded decision authority,
-independent custody and appeal, material redress, portability fidelity, third-
-party protection, safe fork behavior, or preservation through replacement and
-self-modification.
+Imagine an applicant disputing a decision based on a witness statement.
+The applicant needs to see the reason for refusal. The witness has an
+interest in keeping an address private. Giving either interest unconditional
+priority discards a practical possibility. An independent reviewer could
+compare the original with a redacted copy and let the applicant challenge
+the disputed passage.
 
-Single-objective optimization is attractive because it gives the planner a
-total order. But value conflicts often do not deserve a total order at the
-point of action. Some require human review, some require delay, some require a
-reversible low-power action, and some require recording unresolved uncertainty
-while still making a bounded decision. Hiding that uncertainty inside a scalar
-turns unresolved obligation into invisible optimization pressure.
+Try that procedure first. If the address is evidence that the witness
+was elsewhere, redacting it removes the very fact needed for the appeal.
+A score that ranks disclosure above delay leaves open who gets to accept
+the risk on behalf of the witness. Keep the disagreement visible and ask
+which reversible step is available before the deadline.
 
-Policy-only transparency has the complementary failure. A user can receive an
-explanation while still lacking logs, source records, appeal routes, export
-paths, redaction reasons, fork boundaries, or meaningful alternatives. Exit is
-not real if data, memory, identity, artifacts, or institutional dependency are
-held hostage. Audit is not real if the challenged party is the only keeper of
-the record. Fork is not safe if it discards source, privacy, or safety
-obligations.
+Follow the [limits on delegation](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+when the applicant changes providers. Can the new reviewer obtain the
+reasons for redaction, the evidence and the unresolved objection? An export
+of the final score loses all three. A complete copy could disclose another
+person's information. Test both the ability to continue the appeal and
+the obligations that travel with the record, including a fork.
 
-External comparators help position the argument but do not prove it.
-`ext_reinforcement_learning_moral_uncertainty_2020` and
-`ext_contestable_ai_design_2022` ground the need to preserve ethical
-disagreement and challenge surfaces. `ext_collective_constitutional_ai_2024`,
-`ext_corrigibility_2015`, and `ext_off_switch_game_2016` sharpen the related
-need for public input, correction, and uncertainty about human objectives. The
-ASI Stack does not claim those systems have been reproduced here. It uses them
-as comparators while asking a systems question: can moral residuals and
-contestability rights survive planning, memory, execution, replacement, and
-self-improvement pressure as explicit records?
+The comparisons address different questions. `ext_reinforcement_learning_moral_uncertainty_2020`
+concerns how to aggregate competing values. `ext_contestable_ai_design_2022`
+concerns the ability to challenge a decision. For public participation and
+correction, compare `ext_collective_constitutional_ai_2024`,
+`ext_corrigibility_2015` and `ext_off_switch_game_2016`. The case above
+is hypothetical. The cited systems were not reproduced here.
 
 ## Core Claim
 
 [moral-uncertainty-and-value-conflict.core, label: Design rationale, support: argument] A contestable governance layer should represent each action under unresolved value conflict as a versioned decision lease plus a linked rights receipt. The lease binds value propositions and their epistemic status, affected parties and standing, stakes and reversibility, authority and consent boundaries, the declared aggregation or precedence rule, preserved dissent, evidence and uncertainty, permitted and prohibited actions, expiry and revisit triggers, and rollback or redress. The rights receipt binds audit and explanation artifacts, independent-enough custody and review, denial and redaction reasons, appeal and correction routes, exit and export scope, safety-limited fork obligations, portability residuals, and downstream preservation. The pair may narrow or delay separately authorized action but cannot settle moral truth, manufacture consensus, grant authority, establish legal rights or legitimacy, prove material contestability, or guarantee safe exit, export, fork, replacement, self-modification, or deployed governance by itself.
 
-Support boundary: this remains an `argument` support claim. The source
-corpus supports the architecture vocabulary and drafting lineage. The current
-fixtures and Lean modules show that the repository can express small record
-invariants and rejection cases. They do not show moral correctness, legal
-rights, reviewer quality, institutional adequacy, runtime contestability, real
-export usability, safe forks, or deployed governance enforcement.
+Can the new reviewer reopen the appeal? A rejection fixture can catch
+a missing record while leaving that question open. The sources explain
+the design’s origins. The fixtures and Lean modules test finite record
+properties. They leave moral correctness, legal rights, reviewer quality,
+institutional adequacy, real appeals, usable exports, safe forks and
+deployed enforcement unresolved. The claim stays at `argument`.
 
 The folded source claim from `governance-rights-fork-exit-and-audit` becomes a preserved subclaim inside this contestability layer: fork, exit, audit, dissent, and contestability
 should be treated as technical governance interfaces. It does not disappear,
@@ -257,7 +257,10 @@ challenge or exit usable before the relevant opportunity disappears. Whether
 the temporary action is morally correct remains a separate normative judgment.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative rights and review paths. A temporary decision lets work proceed within bounds. It cannot establish that everyone accepted the tradeoff."
 flowchart LR
+  accTitle: How dissent survives a decision
+  accDescr: A disagreement identifies affected people, values and evidence. It also creates a limited decision, a path to review and a record of what remains disputed. Audit, appeal and exit records follow the rights attached to that decision and inform later planning.
   action["Proposed action or governance transition"] -- "surface conflict" --> conflict["Value conflict record"]
   conflict -- "classify" --> axes["Value axes, stakeholders, evidence"]
   conflict -- "lease" --> bounds["Bounded decision lease"]
@@ -277,7 +280,14 @@ flowchart LR
   evidence -- "gate" --> gates["Planning, SCF, and self-improvement gates"]
 ```
 
-**What this contestable governance diagram shows:** The diagram traces the contestability layer mechanism from upstream records into the gates and receipts that constrain action. Read it left to right: source commitments or conflict records become typed obligations, those obligations reach plan/runtime/governance interfaces, and the final evidence record preserves what was allowed, blocked, escalated, or left as residual uncertainty.
+**What this contestable governance diagram shows:** Who can reopen the vote? The applicant missing from the
+[invitation check](constitutional-alignment-substrate.qmd) presents a dated submission. A reviewer can
+reserve the place until Friday without deciding eligibility today. Give
+the applicant a hearing, correct the register if warranted and rerun the
+affected decision. Keep the minority objection that the deadline itself
+excluded others. Name who must reconsider it on Friday even if this
+applicant wins. In the care-memory export case, ask which disclosures
+could outlast a similarly temporary decision.
 
 The important movement is from disagreement to bounded authority without
 pretending the disagreement is settled. A bounded decision is a lease, not a
@@ -329,7 +339,27 @@ safety, deployed governance, or support-state promotion.
 
 ### What disappears behind a majority verdict?
 
-Two ten-person panels favor releasing the redacted care record. One votes 9–1 and the other 6–4. Both summaries say “release.” Preserve the split and a dissenting reason: someone named in the record could still be recognized from the dates. The decision owner can check that risk and explain any further redaction to the appellant. In a study of 1,618 dilemmas from an online community, model judgments agreed less well with the distribution of human judgments on disputed cases, and the models expressed a narrower range of values in their rationales. Distributional agreement describes whose judgments were represented in that sample. Authority to release the record still follows the applicable decision process. [The Pluralistic Moral Gap: Understanding Moral Judgment and Value Differences between Humans and Large Language Models](https://aclanthology.org/2026.eacl-long.305/)
+Consider two hypothetical ten-person panels. One votes 9–1 to release
+the redacted record and the other 6–4. Keep each split and the reason
+for the objection about dates. A unanimous vote after inspection
+would still need someone authorized to approve the release.
+
+How much can a model summary hide? Russo and colleagues compared
+judgments on 1,618 dilemmas from one online community. Even the
+pooled model council, which performed better on average, tracked
+the distribution of human judgments less closely on divisive cases.
+[Figure 2b and its interpretation](https://aclanthology.org/2026.eacl-long.305.pdf#page=5)
+describe a difference in proportions. They do not test whether a
+minority objection would change an export.
+
+[Table 1](https://aclanthology.org/2026.eacl-long.305.pdf#page=4)
+shows why listing popular values can also mislead. Nine of the ten
+most frequent labels appear in both lists. The models’ top ten account
+for 81.6% of their value mentions. The community’s top ten account
+for 35.2% of its mentions. That difference measures concentration. Counting distinct
+values would answer a different question. Rephrasing the dilemmas
+and grouping the explanations could affect these shares.
+[The Pluralistic Moral Gap: Understanding Moral Judgment and Value Differences between Humans and Large Language Models](https://aclanthology.org/2026.eacl-long.305/)
 
 In the export case, compare structured dissent with a competent appeal
 process that already retains written objections and lets a separate reviewer
@@ -341,13 +371,12 @@ decision under those shared conditions.
 
 ### Semantic pluralism without value collapse
 
-The Platonic World Model contributes a narrow but important governance rule:
-stable semantic reference must not be confused with one final, context-free
-definition. Moral, legal, social, and institutional concepts may be contested,
-theory-relative, jurisdiction-bound, or purpose-sensitive. The substrate should
-preserve competing Form versions, their authorities, evidence, affected
-parties, dissent, and task-local bridges rather than laundering one preferred
-definition into metaphysical or moral truth.
+Two institutions may agree about what happened and disagree over whose
+definition of harm applies. Sorenson’s [proposal for competing interpretations](../papers/platonic_world_model.html#pluralism-without-semantic-collapse)
+allows both definitions to remain available. For each decision, name the
+rule, its author and its scope. This chapter also asks who can contest the
+choice and where a reader can find their dissent. A precise record can
+expose a disagreement without settling it.
 
 This makes false essentialism and governance capture operational failure modes.
 A semantic authority can classify and version a normative term within a bounded
@@ -453,59 +482,59 @@ The consolidated interface keeps two interface families.
 
 Value Conflict Record:
 
-- `conflict_id`
-- `version`
-- `value_propositions_and_status`
-- `descriptive_evidence_and_predictive_uncertainty`
-- `value_or_theory_provenance`
-- `affected_parties_and_standing`
-- `stakes`
-- `reversibility`
-- `jurisdiction`
-- `authority_or_consent_boundary`
-- `decision_procedure_and_owner`
-- `evidence_required`
-- `review_route`
-- `decision_state`
-- `bounded_decision`
-- `authority_effect`
-- `dissent_payload`
-- `losing_alternatives_and_omissions`
-- `residual_uncertainty`
-- `expiry_or_revisit_condition`
-- `material_change_trigger`
-- `rollback_correction_or_redress`
-- `non_claims`
+- **Which values conflict, and how much of the dispute turns on a forecast?** `conflict_id`,
+  `version`,
+  `value_propositions_and_status`,
+  `descriptive_evidence_and_predictive_uncertainty`,
+  `value_or_theory_provenance`
+- **Who can be affected and who has standing to decide?** `affected_parties_and_standing`,
+  `stakes`,
+  `reversibility`,
+  `jurisdiction`,
+  `authority_or_consent_boundary`
+- **How can someone contest the procedure or the evidence?** `decision_procedure_and_owner`,
+  `evidence_required`,
+  `review_route`
+- **What exactly did the decision authorize?** `decision_state`,
+  `bounded_decision`,
+  `authority_effect`
+- **What did the winning account leave unresolved?** `dissent_payload`,
+  `losing_alternatives_and_omissions`,
+  `residual_uncertainty`
+- **When can the decision be reopened or remedied?** `expiry_or_revisit_condition`,
+  `material_change_trigger`,
+  `rollback_correction_or_redress`,
+  `non_claims`
 
 Governance Right Record:
 
-- `right_id`
-- `right_type`
-- `request_state`
-- `holder`
-- `standing`
-- `scope`
-- `required_artifacts`
-- `material_available`
-- `material_withheld`
-- `safety_constraints`
-- `access_path`
-- `timing_accessibility_and_cost`
-- `retaliation_and_dependency_risk`
-- `denial_or_redaction_reason`
-- `necessity_and_proportionality_rule`
-- `withheld_material_inventory_or_digest`
-- `appeal_path`
-- `correction_or_redress_owner`
-- `exit_export_or_fork_contract`
-- `portability_and_destination_residuals`
-- `expiry_or_revisit`
-- `challenged_party_independence`
-- `preservation_rule`
-- `preservation_obligation`
-- `receipt_refs`
-- `test_hook`
-- `non_claims`
+- **Who is asking to exercise which right?** `right_id`,
+  `right_type`,
+  `request_state`,
+  `holder`,
+  `standing`,
+  `scope`
+- **Which materials are available and what limits disclosure?** `required_artifacts`,
+  `material_available`,
+  `material_withheld`,
+  `safety_constraints`
+- **Can the person use that access without undue cost or retaliation?** `access_path`,
+  `timing_accessibility_and_cost`,
+  `retaliation_and_dependency_risk`
+- **Can a reviewer assess why material was withheld?** `denial_or_redaction_reason`,
+  `necessity_and_proportionality_rule`,
+  `withheld_material_inventory_or_digest`
+- **Who can correct the decision or make an exit practical?** `appeal_path`,
+  `correction_or_redress_owner`,
+  `exit_export_or_fork_contract`,
+  `portability_and_destination_residuals`
+- **Can an independent reviewer still examine the dispute later?** `expiry_or_revisit`,
+  `challenged_party_independence`,
+  `preservation_rule`,
+  `preservation_obligation`
+- **What would demonstrate that the obligation was met?** `receipt_refs`,
+  `test_hook`,
+  `non_claims`
 
 The exact cross-layer handoffs are:
 
@@ -649,10 +678,10 @@ appeal review, redress, portable-state export, separate fork review, exact fork-
 obligation binding, replacement-receipt verification, and closure. It checks
 all ten batch splits, twenty-one rejecting lifecycle controls, and all nine
 terminal event kinds.
-The shared consumer independently replays five
-accepted and five rejected domain traces, commits five bounded fixture effects,
-denies five effects with residuals, and claims no support promotion; it is not a
-deployed legal, exit, fork, or governance service.
+The [amendment example](constitutional-alignment-substrate.qmd#minimum-viable-implementation) shares this ten-trace check. Five fixture effects
+went through and five were denied with residuals. Here a missing residual
+blocks the value-conflict case. Count the shared run once. It changes no
+support and exercises no deployed legal, exit, fork or governance service.
 
 The MVI should include:
 
@@ -737,12 +766,12 @@ succeeds.
 | `lean:governance.rights.failure_blocks_promotion` | `AsiStackProofs.GovernanceRights` | The modeled exercise rejects incomplete rights, self or captured review, missing audit/redaction/appeal/portability/fork/replacement records, rights or destination substitution, premature closure, authority widening, legal-validation/action-authority/support requests, and every post-closure event without changing support state. | implemented |
 | `lean:governance.rights.theseus_receipt_suite.fixture_bridge` | `AsiStackProofs.GovernanceRights` | A sanitized Project Theseus governance-rights receipt-suite import records fixture, predicate, record-count, public-safety, and non-promotion boundaries while rejecting chapter-core and legal-rights overclaims. | implemented |
 
-The consolidated proof boundary preserves the limitation boundary from both
-source manuscripts. These Lean modules prove small finite-record properties,
-rejection cases, and bounded route outcomes for declared records.
-Direct/projection hooks remain projection-only traceability unless the theorem
-reasons over an explicit transition, negative case, residual path, authority
-ceiling, or support-state boundary. The Value Conflict module contains a
+Three people vote. Two support the proposal. Swap the positions of
+a supporter and the dissenter. The count stays fixed. Whose objection must the reviewer
+preserve? The finite Lean results from both manuscripts apply to declared
+records, rejection cases and routes. A theorem that simply returns the dissent field gives **projection-only traceability**. Did the author record the right objection? That takes a separate check.
+For a stronger result, look for a transition, a negative case, a residual path,
+an authority limit or a support boundary. The Value Conflict module contains a
 versioned proposal, independent-review, bounded-lease, revisit, and expiry
 lifecycle beside the finite admission router. A fixed three-slot profile model
 proves that scalar support count loses party-specific positions, no count-only
@@ -797,33 +826,30 @@ rights enforcement.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Moral Uncertainty, Value Conflict, and Contestable Governance's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_taking_ai_welfare_seriously_2024` | Passage-reviewed comparator: Taking AI Welfare Seriously. Provides an interdisciplinary precautionary case for separating uncertainty about artificial consciousness, robust agency, welfare, and moral patienthood from operational convenience and ordinary alignment judgments. | The report does not establish that present systems are conscious, have welfare, or merit a particular moral or legal status; this repository performs no consciousness or welfare assessment. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_pluralistic_moral_gap_2026` | Passage-reviewed comparator: The Pluralistic Moral Gap: Understanding Moral Judgment and Value Differences between Humans and Large Language Models. Retain the vote distribution and dissenting rationales when recording a contested decision. | Judgments reflect a particular online community. Representing a distribution supplies no authority to decide for that community. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Allows competing interpretations and identifies whose rule applies in a context. | A choice of definition cannot resolve a moral dispute. The appeal procedure belongs to this chapter. |
+| `ext_taking_ai_welfare_seriously_2024` | **Source note only** · Taking AI Welfare Seriously. Provides an interdisciplinary precautionary case for separating uncertainty about artificial consciousness, robust agency, welfare, and moral patienthood from operational convenience and ordinary alignment judgments. | The report does not establish that present systems are conscious, have welfare, or merit a particular moral or legal status; this repository performs no consciousness or welfare assessment. |
+| `ext_pluralistic_moral_gap_2026` | **External comparator** · The Pluralistic Moral Gap: Understanding Moral Judgment and Value Differences between Humans and Large Language Models. Retain the vote distribution and dissenting rationales when recording a contested decision. | Judgments reflect a particular online community. Representing a distribution supplies no authority to decide for that community. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Moral uncertainty becomes governable when unresolved obligations stay visible
-after action. Governance rights become meaningful when affected people retain
-usable handles to audit, appeal, leave, fork where safe, and preserve dissent
-while the system is still capable of changing course.
+A person wants to challenge a decision and take their notes elsewhere.
+In the [care record example](#worked-contestability-example), sending the entire file would disclose someone else’s private information.
+Refusing the entire request would also withhold the reasons the person needs for an appeal.
 
-The consolidated contestability layer therefore owns one combined boundary:
-disagreement is not deleted, and contestability is not merely declared. A
-governed stack can act only at the level of authority its conflict records,
-rights receipts, safety obligations, and residuals can justify.
+Separate the requests.
+Return the permitted notes and a redacted account of the decision.
+Identify what was withheld, who can review that choice and how to contest it.
+Permission to leave with a copy does not settle whether another service may adopt the same rules.
 
-That boundary matters because later layers will become faster, more capable,
-and more replacement-oriented. Without durable conflict records and usable
-rights receipts, capability improvement can launder an unresolved dispute into
-a permanent default. With them, disagreement remains an engineering constraint
-that planning, memory, execution, routing, evidence, and self-improvement must
-continue to carry.
+Try the appeal using only the material the person actually received.
+If a missing explanation prevents a challenge, reopen the disclosure decision.
+The example describes a possible compromise.
+Whether it works depends on access to a reviewer who can inspect the withheld reasons and change the outcome.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -860,9 +886,8 @@ Across 58 atoms, the terminal ledger records 57 `blocked_after_full_attempt`; 1 
 
 ## Handoff
 
-The contestability layer hands off to **Governed Objective Formation, Value Learning, and Goal Integrity**. Once value conflicts, affected parties, dissent,
-and contestability rights are represented as records, the next problem is
-whether any bounded operational target may be formed without collapsing those
-records into one unquestionable score. Objective formation must preserve every
-unresolved conflict and authority ceiling; it cannot reinterpret this handoff
-as moral truth or permission for indefinite optimization.
+Suppose a team proposes to minimize the time to close a case.
+It could get a perfect score by dismissing every appeal on arrival.
+Decide which opportunities to challenge a decision must survive before comparing the speed of two procedures.
+Try that constraint in [Governed Objective Formation, Value Learning, and Goal Integrity](governed-objective-formation-value-learning-and-goal-integrity.qmd).
+Keep the unresolved objection in view when a procedure changes.

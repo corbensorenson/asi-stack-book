@@ -1,0 +1,5444 @@
+{
+  "training_positions": 439012,
+  "majority": 0,
+  "fits": {
+    "17": {
+      "weights": "7882c97363f753c86951b38ceddd5a3fa1c05ea928a4adc41d5880bc0512f260",
+      "first100": 2.530669572353363,
+      "last100": 1.6066459000110627,
+      "loss_digest": "e4dd584caf4099c18d72aead4d142724ecec818fe16f08c5206cd18cb11cbafe"
+    },
+    "29": {
+      "weights": "be237548085a344e773960a8c1fbd3a66782c94613d999126ef1d177689919d8",
+      "first100": 2.5656107378005983,
+      "last100": 1.6056948256492616,
+      "loss_digest": "5d375867a5d30cc0e95d6eaae0fcdeef0aa7c869d8d747d3d0bb0ca307d5d6dc"
+    },
+    "43": {
+      "weights": "79ab5944f0819b85b7692b3b47d2949b7c26757bbdb2ac7abe8a2c42735f649a",
+      "first100": 2.5546243739128114,
+      "last100": 1.6176987791061401,
+      "loss_digest": "d1d6b93cb064ce3f4409dc93f7dabb59281e3a3549e1e72fdb7748f2c3adc6dc"
+    }
+  },
+  "columns": [
+    "random",
+    "gap",
+    "confidence",
+    "entropy",
+    "half",
+    "one",
+    "two",
+    "oracle"
+  ],
+  "n": 726789,
+  "rows": [
+    {
+      "seed": 17,
+      "year": 1937,
+      "n": 10351,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4541,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8070
+        },
+        "original": {
+          "switched": 10351,
+          "correct": 4788,
+          "repairs": 687,
+          "harm": 440,
+          "agreement": 10351
+        },
+        "random": {
+          "switched": 1035,
+          "correct": 4559,
+          "repairs": 60,
+          "harm": 42,
+          "agreement": 8287
+        },
+        "gap": {
+          "switched": 1035,
+          "correct": 4580,
+          "repairs": 144,
+          "harm": 105,
+          "agreement": 8635
+        },
+        "confidence": {
+          "switched": 1035,
+          "correct": 4546,
+          "repairs": 68,
+          "harm": 63,
+          "agreement": 8538
+        },
+        "entropy": {
+          "switched": 1035,
+          "correct": 4535,
+          "repairs": 37,
+          "harm": 43,
+          "agreement": 8380
+        },
+        "half": {
+          "switched": 1035,
+          "correct": 4595,
+          "repairs": 158,
+          "harm": 104,
+          "agreement": 8631
+        },
+        "one": {
+          "switched": 1035,
+          "correct": 4598,
+          "repairs": 164,
+          "harm": 107,
+          "agreement": 8638
+        },
+        "two": {
+          "switched": 1035,
+          "correct": 4607,
+          "repairs": 180,
+          "harm": 114,
+          "agreement": 8642
+        },
+        "oracle": {
+          "switched": 1035,
+          "correct": 5228,
+          "repairs": 687,
+          "harm": 0,
+          "agreement": 8805
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1941,
+      "n": 7281,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3273,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5630
+        },
+        "original": {
+          "switched": 7281,
+          "correct": 3472,
+          "repairs": 509,
+          "harm": 310,
+          "agreement": 7281
+        },
+        "random": {
+          "switched": 728,
+          "correct": 3288,
+          "repairs": 52,
+          "harm": 37,
+          "agreement": 5802
+        },
+        "gap": {
+          "switched": 728,
+          "correct": 3320,
+          "repairs": 112,
+          "harm": 65,
+          "agreement": 6039
+        },
+        "confidence": {
+          "switched": 728,
+          "correct": 3288,
+          "repairs": 56,
+          "harm": 41,
+          "agreement": 5946
+        },
+        "entropy": {
+          "switched": 728,
+          "correct": 3280,
+          "repairs": 36,
+          "harm": 29,
+          "agreement": 5836
+        },
+        "half": {
+          "switched": 728,
+          "correct": 3325,
+          "repairs": 116,
+          "harm": 64,
+          "agreement": 6034
+        },
+        "one": {
+          "switched": 728,
+          "correct": 3334,
+          "repairs": 125,
+          "harm": 64,
+          "agreement": 6039
+        },
+        "two": {
+          "switched": 728,
+          "correct": 3339,
+          "repairs": 134,
+          "harm": 68,
+          "agreement": 6039
+        },
+        "oracle": {
+          "switched": 728,
+          "correct": 3782,
+          "repairs": 509,
+          "harm": 0,
+          "agreement": 6168
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1945,
+      "n": 2894,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 1295,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 2267
+        },
+        "original": {
+          "switched": 2894,
+          "correct": 1331,
+          "repairs": 177,
+          "harm": 141,
+          "agreement": 2894
+        },
+        "random": {
+          "switched": 289,
+          "correct": 1292,
+          "repairs": 13,
+          "harm": 16,
+          "agreement": 2323
+        },
+        "gap": {
+          "switched": 289,
+          "correct": 1297,
+          "repairs": 35,
+          "harm": 33,
+          "agreement": 2417
+        },
+        "confidence": {
+          "switched": 289,
+          "correct": 1307,
+          "repairs": 20,
+          "harm": 8,
+          "agreement": 2380
+        },
+        "entropy": {
+          "switched": 289,
+          "correct": 1302,
+          "repairs": 12,
+          "harm": 5,
+          "agreement": 2346
+        },
+        "half": {
+          "switched": 289,
+          "correct": 1300,
+          "repairs": 38,
+          "harm": 33,
+          "agreement": 2423
+        },
+        "one": {
+          "switched": 289,
+          "correct": 1300,
+          "repairs": 45,
+          "harm": 40,
+          "agreement": 2434
+        },
+        "two": {
+          "switched": 289,
+          "correct": 1302,
+          "repairs": 47,
+          "harm": 40,
+          "agreement": 2427
+        },
+        "oracle": {
+          "switched": 289,
+          "correct": 1472,
+          "repairs": 177,
+          "harm": 0,
+          "agreement": 2459
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1949,
+      "n": 13345,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5738,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10313
+        },
+        "original": {
+          "switched": 13345,
+          "correct": 6257,
+          "repairs": 1002,
+          "harm": 483,
+          "agreement": 13345
+        },
+        "random": {
+          "switched": 1334,
+          "correct": 5789,
+          "repairs": 99,
+          "harm": 48,
+          "agreement": 10620
+        },
+        "gap": {
+          "switched": 1334,
+          "correct": 5844,
+          "repairs": 214,
+          "harm": 108,
+          "agreement": 11048
+        },
+        "confidence": {
+          "switched": 1334,
+          "correct": 5801,
+          "repairs": 110,
+          "harm": 47,
+          "agreement": 10879
+        },
+        "entropy": {
+          "switched": 1334,
+          "correct": 5776,
+          "repairs": 70,
+          "harm": 32,
+          "agreement": 10702
+        },
+        "half": {
+          "switched": 1334,
+          "correct": 5861,
+          "repairs": 227,
+          "harm": 104,
+          "agreement": 11055
+        },
+        "one": {
+          "switched": 1334,
+          "correct": 5871,
+          "repairs": 242,
+          "harm": 109,
+          "agreement": 11066
+        },
+        "two": {
+          "switched": 1334,
+          "correct": 5896,
+          "repairs": 262,
+          "harm": 104,
+          "agreement": 11072
+        },
+        "oracle": {
+          "switched": 1334,
+          "correct": 6740,
+          "repairs": 1002,
+          "harm": 0,
+          "agreement": 11354
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1953,
+      "n": 13557,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5882,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10477
+        },
+        "original": {
+          "switched": 13557,
+          "correct": 6228,
+          "repairs": 910,
+          "harm": 564,
+          "agreement": 13557
+        },
+        "random": {
+          "switched": 1355,
+          "correct": 5924,
+          "repairs": 102,
+          "harm": 60,
+          "agreement": 10795
+        },
+        "gap": {
+          "switched": 1355,
+          "correct": 5973,
+          "repairs": 206,
+          "harm": 115,
+          "agreement": 11239
+        },
+        "confidence": {
+          "switched": 1355,
+          "correct": 5927,
+          "repairs": 96,
+          "harm": 51,
+          "agreement": 11062
+        },
+        "entropy": {
+          "switched": 1355,
+          "correct": 5902,
+          "repairs": 55,
+          "harm": 35,
+          "agreement": 10855
+        },
+        "half": {
+          "switched": 1355,
+          "correct": 5977,
+          "repairs": 216,
+          "harm": 121,
+          "agreement": 11250
+        },
+        "one": {
+          "switched": 1355,
+          "correct": 5989,
+          "repairs": 226,
+          "harm": 119,
+          "agreement": 11258
+        },
+        "two": {
+          "switched": 1355,
+          "correct": 6005,
+          "repairs": 249,
+          "harm": 126,
+          "agreement": 11276
+        },
+        "oracle": {
+          "switched": 1355,
+          "correct": 6792,
+          "repairs": 910,
+          "harm": 0,
+          "agreement": 11437
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1957,
+      "n": 8843,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3810,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6813
+        },
+        "original": {
+          "switched": 8843,
+          "correct": 4057,
+          "repairs": 611,
+          "harm": 364,
+          "agreement": 8843
+        },
+        "random": {
+          "switched": 884,
+          "correct": 3844,
+          "repairs": 69,
+          "harm": 35,
+          "agreement": 7030
+        },
+        "gap": {
+          "switched": 884,
+          "correct": 3853,
+          "repairs": 122,
+          "harm": 79,
+          "agreement": 7329
+        },
+        "confidence": {
+          "switched": 884,
+          "correct": 3843,
+          "repairs": 73,
+          "harm": 40,
+          "agreement": 7196
+        },
+        "entropy": {
+          "switched": 884,
+          "correct": 3826,
+          "repairs": 39,
+          "harm": 23,
+          "agreement": 7063
+        },
+        "half": {
+          "switched": 884,
+          "correct": 3854,
+          "repairs": 124,
+          "harm": 80,
+          "agreement": 7335
+        },
+        "one": {
+          "switched": 884,
+          "correct": 3857,
+          "repairs": 130,
+          "harm": 83,
+          "agreement": 7334
+        },
+        "two": {
+          "switched": 884,
+          "correct": 3871,
+          "repairs": 147,
+          "harm": 86,
+          "agreement": 7331
+        },
+        "oracle": {
+          "switched": 884,
+          "correct": 4421,
+          "repairs": 611,
+          "harm": 0,
+          "agreement": 7460
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1961,
+      "n": 7345,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3004,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5631
+        },
+        "original": {
+          "switched": 7345,
+          "correct": 3188,
+          "repairs": 492,
+          "harm": 308,
+          "agreement": 7345
+        },
+        "random": {
+          "switched": 734,
+          "correct": 3022,
+          "repairs": 41,
+          "harm": 23,
+          "agreement": 5793
+        },
+        "gap": {
+          "switched": 734,
+          "correct": 3036,
+          "repairs": 95,
+          "harm": 63,
+          "agreement": 6037
+        },
+        "confidence": {
+          "switched": 734,
+          "correct": 2994,
+          "repairs": 32,
+          "harm": 42,
+          "agreement": 5960
+        },
+        "entropy": {
+          "switched": 734,
+          "correct": 3002,
+          "repairs": 23,
+          "harm": 25,
+          "agreement": 5861
+        },
+        "half": {
+          "switched": 734,
+          "correct": 3047,
+          "repairs": 105,
+          "harm": 62,
+          "agreement": 6047
+        },
+        "one": {
+          "switched": 734,
+          "correct": 3058,
+          "repairs": 117,
+          "harm": 63,
+          "agreement": 6055
+        },
+        "two": {
+          "switched": 734,
+          "correct": 3070,
+          "repairs": 128,
+          "harm": 62,
+          "agreement": 6045
+        },
+        "oracle": {
+          "switched": 734,
+          "correct": 3496,
+          "repairs": 492,
+          "harm": 0,
+          "agreement": 6173
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1965,
+      "n": 7888,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3386,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6106
+        },
+        "original": {
+          "switched": 7888,
+          "correct": 3659,
+          "repairs": 572,
+          "harm": 299,
+          "agreement": 7888
+        },
+        "random": {
+          "switched": 788,
+          "correct": 3420,
+          "repairs": 61,
+          "harm": 27,
+          "agreement": 6279
+        },
+        "gap": {
+          "switched": 788,
+          "correct": 3462,
+          "repairs": 133,
+          "harm": 57,
+          "agreement": 6533
+        },
+        "confidence": {
+          "switched": 788,
+          "correct": 3417,
+          "repairs": 72,
+          "harm": 41,
+          "agreement": 6480
+        },
+        "entropy": {
+          "switched": 788,
+          "correct": 3391,
+          "repairs": 35,
+          "harm": 30,
+          "agreement": 6360
+        },
+        "half": {
+          "switched": 788,
+          "correct": 3464,
+          "repairs": 136,
+          "harm": 58,
+          "agreement": 6532
+        },
+        "one": {
+          "switched": 788,
+          "correct": 3463,
+          "repairs": 141,
+          "harm": 64,
+          "agreement": 6535
+        },
+        "two": {
+          "switched": 788,
+          "correct": 3470,
+          "repairs": 149,
+          "harm": 65,
+          "agreement": 6538
+        },
+        "oracle": {
+          "switched": 788,
+          "correct": 3958,
+          "repairs": 572,
+          "harm": 0,
+          "agreement": 6700
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1969,
+      "n": 11202,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4609,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8590
+        },
+        "original": {
+          "switched": 11202,
+          "correct": 4872,
+          "repairs": 709,
+          "harm": 446,
+          "agreement": 11202
+        },
+        "random": {
+          "switched": 1120,
+          "correct": 4618,
+          "repairs": 60,
+          "harm": 51,
+          "agreement": 8841
+        },
+        "gap": {
+          "switched": 1120,
+          "correct": 4669,
+          "repairs": 160,
+          "harm": 100,
+          "agreement": 9223
+        },
+        "confidence": {
+          "switched": 1120,
+          "correct": 4624,
+          "repairs": 67,
+          "harm": 52,
+          "agreement": 9084
+        },
+        "entropy": {
+          "switched": 1120,
+          "correct": 4608,
+          "repairs": 33,
+          "harm": 34,
+          "agreement": 8919
+        },
+        "half": {
+          "switched": 1120,
+          "correct": 4676,
+          "repairs": 173,
+          "harm": 106,
+          "agreement": 9229
+        },
+        "one": {
+          "switched": 1120,
+          "correct": 4678,
+          "repairs": 177,
+          "harm": 108,
+          "agreement": 9226
+        },
+        "two": {
+          "switched": 1120,
+          "correct": 4677,
+          "repairs": 185,
+          "harm": 117,
+          "agreement": 9226
+        },
+        "oracle": {
+          "switched": 1120,
+          "correct": 5318,
+          "repairs": 709,
+          "harm": 0,
+          "agreement": 9358
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1973,
+      "n": 9690,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4277,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 7543
+        },
+        "original": {
+          "switched": 9690,
+          "correct": 4530,
+          "repairs": 673,
+          "harm": 420,
+          "agreement": 9690
+        },
+        "random": {
+          "switched": 969,
+          "correct": 4292,
+          "repairs": 62,
+          "harm": 47,
+          "agreement": 7741
+        },
+        "gap": {
+          "switched": 969,
+          "correct": 4342,
+          "repairs": 153,
+          "harm": 88,
+          "agreement": 8077
+        },
+        "confidence": {
+          "switched": 969,
+          "correct": 4270,
+          "repairs": 52,
+          "harm": 59,
+          "agreement": 7970
+        },
+        "entropy": {
+          "switched": 969,
+          "correct": 4269,
+          "repairs": 32,
+          "harm": 40,
+          "agreement": 7861
+        },
+        "half": {
+          "switched": 969,
+          "correct": 4342,
+          "repairs": 162,
+          "harm": 97,
+          "agreement": 8084
+        },
+        "one": {
+          "switched": 969,
+          "correct": 4353,
+          "repairs": 171,
+          "harm": 95,
+          "agreement": 8077
+        },
+        "two": {
+          "switched": 969,
+          "correct": 4353,
+          "repairs": 180,
+          "harm": 104,
+          "agreement": 8080
+        },
+        "oracle": {
+          "switched": 969,
+          "correct": 4950,
+          "repairs": 673,
+          "harm": 0,
+          "agreement": 8263
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1977,
+      "n": 6666,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 2807,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5150
+        },
+        "original": {
+          "switched": 6666,
+          "correct": 2938,
+          "repairs": 399,
+          "harm": 268,
+          "agreement": 6666
+        },
+        "random": {
+          "switched": 666,
+          "correct": 2826,
+          "repairs": 42,
+          "harm": 23,
+          "agreement": 5293
+        },
+        "gap": {
+          "switched": 666,
+          "correct": 2847,
+          "repairs": 94,
+          "harm": 54,
+          "agreement": 5552
+        },
+        "confidence": {
+          "switched": 666,
+          "correct": 2821,
+          "repairs": 40,
+          "harm": 26,
+          "agreement": 5449
+        },
+        "entropy": {
+          "switched": 666,
+          "correct": 2815,
+          "repairs": 24,
+          "harm": 16,
+          "agreement": 5368
+        },
+        "half": {
+          "switched": 666,
+          "correct": 2848,
+          "repairs": 97,
+          "harm": 56,
+          "agreement": 5554
+        },
+        "one": {
+          "switched": 666,
+          "correct": 2856,
+          "repairs": 105,
+          "harm": 56,
+          "agreement": 5558
+        },
+        "two": {
+          "switched": 666,
+          "correct": 2865,
+          "repairs": 115,
+          "harm": 57,
+          "agreement": 5558
+        },
+        "oracle": {
+          "switched": 666,
+          "correct": 3206,
+          "repairs": 399,
+          "harm": 0,
+          "agreement": 5586
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1981,
+      "n": 13307,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5622,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10247
+        },
+        "original": {
+          "switched": 13307,
+          "correct": 5989,
+          "repairs": 876,
+          "harm": 509,
+          "agreement": 13307
+        },
+        "random": {
+          "switched": 1330,
+          "correct": 5642,
+          "repairs": 77,
+          "harm": 57,
+          "agreement": 10560
+        },
+        "gap": {
+          "switched": 1330,
+          "correct": 5726,
+          "repairs": 210,
+          "harm": 106,
+          "agreement": 11031
+        },
+        "confidence": {
+          "switched": 1330,
+          "correct": 5646,
+          "repairs": 90,
+          "harm": 66,
+          "agreement": 10864
+        },
+        "entropy": {
+          "switched": 1330,
+          "correct": 5635,
+          "repairs": 57,
+          "harm": 44,
+          "agreement": 10681
+        },
+        "half": {
+          "switched": 1330,
+          "correct": 5731,
+          "repairs": 220,
+          "harm": 111,
+          "agreement": 11034
+        },
+        "one": {
+          "switched": 1330,
+          "correct": 5734,
+          "repairs": 227,
+          "harm": 115,
+          "agreement": 11034
+        },
+        "two": {
+          "switched": 1330,
+          "correct": 5737,
+          "repairs": 234,
+          "harm": 119,
+          "agreement": 11029
+        },
+        "oracle": {
+          "switched": 1330,
+          "correct": 6498,
+          "repairs": 876,
+          "harm": 0,
+          "agreement": 11195
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1985,
+      "n": 14089,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5822,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10897
+        },
+        "original": {
+          "switched": 14089,
+          "correct": 6167,
+          "repairs": 885,
+          "harm": 540,
+          "agreement": 14089
+        },
+        "random": {
+          "switched": 1408,
+          "correct": 5847,
+          "repairs": 80,
+          "harm": 55,
+          "agreement": 11220
+        },
+        "gap": {
+          "switched": 1408,
+          "correct": 5906,
+          "repairs": 199,
+          "harm": 115,
+          "agreement": 11675
+        },
+        "confidence": {
+          "switched": 1408,
+          "correct": 5849,
+          "repairs": 85,
+          "harm": 58,
+          "agreement": 11523
+        },
+        "entropy": {
+          "switched": 1408,
+          "correct": 5851,
+          "repairs": 58,
+          "harm": 29,
+          "agreement": 11346
+        },
+        "half": {
+          "switched": 1408,
+          "correct": 5909,
+          "repairs": 205,
+          "harm": 118,
+          "agreement": 11677
+        },
+        "one": {
+          "switched": 1408,
+          "correct": 5915,
+          "repairs": 214,
+          "harm": 121,
+          "agreement": 11683
+        },
+        "two": {
+          "switched": 1408,
+          "correct": 5938,
+          "repairs": 246,
+          "harm": 130,
+          "agreement": 11690
+        },
+        "oracle": {
+          "switched": 1408,
+          "correct": 6707,
+          "repairs": 885,
+          "harm": 0,
+          "agreement": 11865
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1989,
+      "n": 12100,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4946,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 9290
+        },
+        "original": {
+          "switched": 12100,
+          "correct": 5299,
+          "repairs": 831,
+          "harm": 478,
+          "agreement": 12100
+        },
+        "random": {
+          "switched": 1210,
+          "correct": 4976,
+          "repairs": 89,
+          "harm": 59,
+          "agreement": 9572
+        },
+        "gap": {
+          "switched": 1210,
+          "correct": 5020,
+          "repairs": 168,
+          "harm": 94,
+          "agreement": 9983
+        },
+        "confidence": {
+          "switched": 1210,
+          "correct": 4981,
+          "repairs": 85,
+          "harm": 50,
+          "agreement": 9854
+        },
+        "entropy": {
+          "switched": 1210,
+          "correct": 4967,
+          "repairs": 57,
+          "harm": 36,
+          "agreement": 9689
+        },
+        "half": {
+          "switched": 1210,
+          "correct": 5031,
+          "repairs": 184,
+          "harm": 99,
+          "agreement": 9988
+        },
+        "one": {
+          "switched": 1210,
+          "correct": 5033,
+          "repairs": 192,
+          "harm": 105,
+          "agreement": 9988
+        },
+        "two": {
+          "switched": 1210,
+          "correct": 5037,
+          "repairs": 206,
+          "harm": 115,
+          "agreement": 9982
+        },
+        "oracle": {
+          "switched": 1210,
+          "correct": 5777,
+          "repairs": 831,
+          "harm": 0,
+          "agreement": 10182
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1993,
+      "n": 8845,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3557,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6815
+        },
+        "original": {
+          "switched": 8845,
+          "correct": 3799,
+          "repairs": 571,
+          "harm": 329,
+          "agreement": 8845
+        },
+        "random": {
+          "switched": 884,
+          "correct": 3594,
+          "repairs": 66,
+          "harm": 29,
+          "agreement": 7028
+        },
+        "gap": {
+          "switched": 884,
+          "correct": 3614,
+          "repairs": 122,
+          "harm": 65,
+          "agreement": 7310
+        },
+        "confidence": {
+          "switched": 884,
+          "correct": 3585,
+          "repairs": 55,
+          "harm": 27,
+          "agreement": 7187
+        },
+        "entropy": {
+          "switched": 884,
+          "correct": 3572,
+          "repairs": 33,
+          "harm": 18,
+          "agreement": 7067
+        },
+        "half": {
+          "switched": 884,
+          "correct": 3623,
+          "repairs": 132,
+          "harm": 66,
+          "agreement": 7314
+        },
+        "one": {
+          "switched": 884,
+          "correct": 3628,
+          "repairs": 139,
+          "harm": 68,
+          "agreement": 7323
+        },
+        "two": {
+          "switched": 884,
+          "correct": 3629,
+          "repairs": 146,
+          "harm": 74,
+          "agreement": 7331
+        },
+        "oracle": {
+          "switched": 884,
+          "correct": 4128,
+          "repairs": 571,
+          "harm": 0,
+          "agreement": 7434
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 1997,
+      "n": 11846,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5005,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 9197
+        },
+        "original": {
+          "switched": 11846,
+          "correct": 5296,
+          "repairs": 761,
+          "harm": 470,
+          "agreement": 11846
+        },
+        "random": {
+          "switched": 1184,
+          "correct": 5027,
+          "repairs": 67,
+          "harm": 45,
+          "agreement": 9442
+        },
+        "gap": {
+          "switched": 1184,
+          "correct": 5092,
+          "repairs": 180,
+          "harm": 93,
+          "agreement": 9839
+        },
+        "confidence": {
+          "switched": 1184,
+          "correct": 5009,
+          "repairs": 75,
+          "harm": 71,
+          "agreement": 9715
+        },
+        "entropy": {
+          "switched": 1184,
+          "correct": 5003,
+          "repairs": 47,
+          "harm": 49,
+          "agreement": 9561
+        },
+        "half": {
+          "switched": 1184,
+          "correct": 5101,
+          "repairs": 187,
+          "harm": 91,
+          "agreement": 9836
+        },
+        "one": {
+          "switched": 1184,
+          "correct": 5111,
+          "repairs": 204,
+          "harm": 98,
+          "agreement": 9853
+        },
+        "two": {
+          "switched": 1184,
+          "correct": 5119,
+          "repairs": 219,
+          "harm": 105,
+          "agreement": 9852
+        },
+        "oracle": {
+          "switched": 1184,
+          "correct": 5766,
+          "repairs": 761,
+          "harm": 0,
+          "agreement": 10018
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 2001,
+      "n": 8718,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3623,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6761
+        },
+        "original": {
+          "switched": 8718,
+          "correct": 3886,
+          "repairs": 573,
+          "harm": 310,
+          "agreement": 8718
+        },
+        "random": {
+          "switched": 871,
+          "correct": 3648,
+          "repairs": 48,
+          "harm": 23,
+          "agreement": 6946
+        },
+        "gap": {
+          "switched": 871,
+          "correct": 3688,
+          "repairs": 132,
+          "harm": 67,
+          "agreement": 7248
+        },
+        "confidence": {
+          "switched": 871,
+          "correct": 3651,
+          "repairs": 66,
+          "harm": 38,
+          "agreement": 7170
+        },
+        "entropy": {
+          "switched": 871,
+          "correct": 3636,
+          "repairs": 38,
+          "harm": 25,
+          "agreement": 7043
+        },
+        "half": {
+          "switched": 871,
+          "correct": 3685,
+          "repairs": 136,
+          "harm": 74,
+          "agreement": 7256
+        },
+        "one": {
+          "switched": 871,
+          "correct": 3684,
+          "repairs": 138,
+          "harm": 77,
+          "agreement": 7253
+        },
+        "two": {
+          "switched": 871,
+          "correct": 3684,
+          "repairs": 148,
+          "harm": 87,
+          "agreement": 7265
+        },
+        "oracle": {
+          "switched": 871,
+          "correct": 4196,
+          "repairs": 573,
+          "harm": 0,
+          "agreement": 7374
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 2005,
+      "n": 11664,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5038,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 9118
+        },
+        "original": {
+          "switched": 11664,
+          "correct": 5402,
+          "repairs": 767,
+          "harm": 403,
+          "agreement": 11664
+        },
+        "random": {
+          "switched": 1166,
+          "correct": 5076,
+          "repairs": 76,
+          "harm": 38,
+          "agreement": 9372
+        },
+        "gap": {
+          "switched": 1166,
+          "correct": 5129,
+          "repairs": 181,
+          "harm": 90,
+          "agreement": 9771
+        },
+        "confidence": {
+          "switched": 1166,
+          "correct": 5048,
+          "repairs": 64,
+          "harm": 54,
+          "agreement": 9636
+        },
+        "entropy": {
+          "switched": 1166,
+          "correct": 5037,
+          "repairs": 36,
+          "harm": 37,
+          "agreement": 9458
+        },
+        "half": {
+          "switched": 1166,
+          "correct": 5139,
+          "repairs": 191,
+          "harm": 90,
+          "agreement": 9774
+        },
+        "one": {
+          "switched": 1166,
+          "correct": 5141,
+          "repairs": 199,
+          "harm": 96,
+          "agreement": 9781
+        },
+        "two": {
+          "switched": 1166,
+          "correct": 5158,
+          "repairs": 214,
+          "harm": 94,
+          "agreement": 9780
+        },
+        "oracle": {
+          "switched": 1166,
+          "correct": 5805,
+          "repairs": 767,
+          "harm": 0,
+          "agreement": 9946
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 2009,
+      "n": 13042,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5356,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10079
+        },
+        "original": {
+          "switched": 13042,
+          "correct": 5715,
+          "repairs": 865,
+          "harm": 506,
+          "agreement": 13042
+        },
+        "random": {
+          "switched": 1304,
+          "correct": 5387,
+          "repairs": 80,
+          "harm": 49,
+          "agreement": 10365
+        },
+        "gap": {
+          "switched": 1304,
+          "correct": 5423,
+          "repairs": 168,
+          "harm": 101,
+          "agreement": 10767
+        },
+        "confidence": {
+          "switched": 1304,
+          "correct": 5379,
+          "repairs": 73,
+          "harm": 50,
+          "agreement": 10643
+        },
+        "entropy": {
+          "switched": 1304,
+          "correct": 5378,
+          "repairs": 49,
+          "harm": 27,
+          "agreement": 10486
+        },
+        "half": {
+          "switched": 1304,
+          "correct": 5424,
+          "repairs": 179,
+          "harm": 111,
+          "agreement": 10771
+        },
+        "one": {
+          "switched": 1304,
+          "correct": 5434,
+          "repairs": 196,
+          "harm": 118,
+          "agreement": 10779
+        },
+        "two": {
+          "switched": 1304,
+          "correct": 5437,
+          "repairs": 207,
+          "harm": 126,
+          "agreement": 10786
+        },
+        "oracle": {
+          "switched": 1304,
+          "correct": 6221,
+          "repairs": 865,
+          "harm": 0,
+          "agreement": 10997
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 2013,
+      "n": 11654,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4870,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8959
+        },
+        "original": {
+          "switched": 11654,
+          "correct": 5157,
+          "repairs": 767,
+          "harm": 480,
+          "agreement": 11654
+        },
+        "random": {
+          "switched": 1165,
+          "correct": 4913,
+          "repairs": 88,
+          "harm": 45,
+          "agreement": 9234
+        },
+        "gap": {
+          "switched": 1165,
+          "correct": 4936,
+          "repairs": 172,
+          "harm": 106,
+          "agreement": 9604
+        },
+        "confidence": {
+          "switched": 1165,
+          "correct": 4892,
+          "repairs": 81,
+          "harm": 59,
+          "agreement": 9485
+        },
+        "entropy": {
+          "switched": 1165,
+          "correct": 4883,
+          "repairs": 50,
+          "harm": 37,
+          "agreement": 9323
+        },
+        "half": {
+          "switched": 1165,
+          "correct": 4939,
+          "repairs": 178,
+          "harm": 109,
+          "agreement": 9614
+        },
+        "one": {
+          "switched": 1165,
+          "correct": 4952,
+          "repairs": 197,
+          "harm": 115,
+          "agreement": 9627
+        },
+        "two": {
+          "switched": 1165,
+          "correct": 4967,
+          "repairs": 215,
+          "harm": 118,
+          "agreement": 9628
+        },
+        "oracle": {
+          "switched": 1165,
+          "correct": 5637,
+          "repairs": 767,
+          "harm": 0,
+          "agreement": 9784
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 2017,
+      "n": 8179,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3478,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6335
+        },
+        "original": {
+          "switched": 8179,
+          "correct": 3651,
+          "repairs": 491,
+          "harm": 318,
+          "agreement": 8179
+        },
+        "random": {
+          "switched": 817,
+          "correct": 3510,
+          "repairs": 54,
+          "harm": 22,
+          "agreement": 6520
+        },
+        "gap": {
+          "switched": 817,
+          "correct": 3539,
+          "repairs": 117,
+          "harm": 56,
+          "agreement": 6802
+        },
+        "confidence": {
+          "switched": 817,
+          "correct": 3493,
+          "repairs": 50,
+          "harm": 35,
+          "agreement": 6722
+        },
+        "entropy": {
+          "switched": 817,
+          "correct": 3492,
+          "repairs": 36,
+          "harm": 22,
+          "agreement": 6610
+        },
+        "half": {
+          "switched": 817,
+          "correct": 3538,
+          "repairs": 120,
+          "harm": 60,
+          "agreement": 6799
+        },
+        "one": {
+          "switched": 817,
+          "correct": 3548,
+          "repairs": 131,
+          "harm": 61,
+          "agreement": 6807
+        },
+        "two": {
+          "switched": 817,
+          "correct": 3551,
+          "repairs": 136,
+          "harm": 63,
+          "agreement": 6792
+        },
+        "oracle": {
+          "switched": 817,
+          "correct": 3969,
+          "repairs": 491,
+          "harm": 0,
+          "agreement": 6863
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 2021,
+      "n": 13399,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5361,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10261
+        },
+        "original": {
+          "switched": 13399,
+          "correct": 5689,
+          "repairs": 897,
+          "harm": 569,
+          "agreement": 13399
+        },
+        "random": {
+          "switched": 1339,
+          "correct": 5407,
+          "repairs": 101,
+          "harm": 55,
+          "agreement": 10581
+        },
+        "gap": {
+          "switched": 1339,
+          "correct": 5433,
+          "repairs": 178,
+          "harm": 106,
+          "agreement": 10980
+        },
+        "confidence": {
+          "switched": 1339,
+          "correct": 5378,
+          "repairs": 77,
+          "harm": 60,
+          "agreement": 10821
+        },
+        "entropy": {
+          "switched": 1339,
+          "correct": 5368,
+          "repairs": 52,
+          "harm": 45,
+          "agreement": 10659
+        },
+        "half": {
+          "switched": 1339,
+          "correct": 5448,
+          "repairs": 192,
+          "harm": 105,
+          "agreement": 10987
+        },
+        "one": {
+          "switched": 1339,
+          "correct": 5458,
+          "repairs": 203,
+          "harm": 106,
+          "agreement": 10987
+        },
+        "two": {
+          "switched": 1339,
+          "correct": 5458,
+          "repairs": 214,
+          "harm": 117,
+          "agreement": 10991
+        },
+        "oracle": {
+          "switched": 1339,
+          "correct": 6258,
+          "repairs": 897,
+          "harm": 0,
+          "agreement": 11234
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "year": 2025,
+      "n": 16358,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 6798,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 12568
+        },
+        "original": {
+          "switched": 16358,
+          "correct": 7201,
+          "repairs": 1046,
+          "harm": 643,
+          "agreement": 16358
+        },
+        "random": {
+          "switched": 1635,
+          "correct": 6857,
+          "repairs": 118,
+          "harm": 59,
+          "agreement": 12949
+        },
+        "gap": {
+          "switched": 1635,
+          "correct": 6910,
+          "repairs": 224,
+          "harm": 112,
+          "agreement": 13461
+        },
+        "confidence": {
+          "switched": 1635,
+          "correct": 6828,
+          "repairs": 116,
+          "harm": 86,
+          "agreement": 13343
+        },
+        "entropy": {
+          "switched": 1635,
+          "correct": 6815,
+          "repairs": 74,
+          "harm": 57,
+          "agreement": 13126
+        },
+        "half": {
+          "switched": 1635,
+          "correct": 6919,
+          "repairs": 241,
+          "harm": 120,
+          "agreement": 13464
+        },
+        "one": {
+          "switched": 1635,
+          "correct": 6921,
+          "repairs": 250,
+          "harm": 127,
+          "agreement": 13467
+        },
+        "two": {
+          "switched": 1635,
+          "correct": 6934,
+          "repairs": 277,
+          "harm": 141,
+          "agreement": 13491
+        },
+        "oracle": {
+          "switched": 1635,
+          "correct": 7844,
+          "repairs": 1046,
+          "harm": 0,
+          "agreement": 13705
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1937,
+      "n": 10351,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4609,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 7854
+        },
+        "original": {
+          "switched": 10351,
+          "correct": 4796,
+          "repairs": 637,
+          "harm": 450,
+          "agreement": 10351
+        },
+        "random": {
+          "switched": 1035,
+          "correct": 4636,
+          "repairs": 83,
+          "harm": 56,
+          "agreement": 8122
+        },
+        "gap": {
+          "switched": 1035,
+          "correct": 4663,
+          "repairs": 169,
+          "harm": 115,
+          "agreement": 8458
+        },
+        "confidence": {
+          "switched": 1035,
+          "correct": 4610,
+          "repairs": 86,
+          "harm": 85,
+          "agreement": 8420
+        },
+        "entropy": {
+          "switched": 1035,
+          "correct": 4606,
+          "repairs": 44,
+          "harm": 47,
+          "agreement": 8236
+        },
+        "half": {
+          "switched": 1035,
+          "correct": 4666,
+          "repairs": 169,
+          "harm": 112,
+          "agreement": 8451
+        },
+        "one": {
+          "switched": 1035,
+          "correct": 4670,
+          "repairs": 170,
+          "harm": 109,
+          "agreement": 8450
+        },
+        "two": {
+          "switched": 1035,
+          "correct": 4675,
+          "repairs": 173,
+          "harm": 107,
+          "agreement": 8442
+        },
+        "oracle": {
+          "switched": 1035,
+          "correct": 5246,
+          "repairs": 637,
+          "harm": 0,
+          "agreement": 8554
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1941,
+      "n": 7281,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3240,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5534
+        },
+        "original": {
+          "switched": 7281,
+          "correct": 3465,
+          "repairs": 510,
+          "harm": 285,
+          "agreement": 7281
+        },
+        "random": {
+          "switched": 728,
+          "correct": 3265,
+          "repairs": 52,
+          "harm": 27,
+          "agreement": 5701
+        },
+        "gap": {
+          "switched": 728,
+          "correct": 3264,
+          "repairs": 109,
+          "harm": 85,
+          "agreement": 5953
+        },
+        "confidence": {
+          "switched": 728,
+          "correct": 3260,
+          "repairs": 77,
+          "harm": 57,
+          "agreement": 5940
+        },
+        "entropy": {
+          "switched": 728,
+          "correct": 3257,
+          "repairs": 49,
+          "harm": 32,
+          "agreement": 5824
+        },
+        "half": {
+          "switched": 728,
+          "correct": 3282,
+          "repairs": 120,
+          "harm": 78,
+          "agreement": 5950
+        },
+        "one": {
+          "switched": 728,
+          "correct": 3286,
+          "repairs": 123,
+          "harm": 77,
+          "agreement": 5942
+        },
+        "two": {
+          "switched": 728,
+          "correct": 3295,
+          "repairs": 129,
+          "harm": 74,
+          "agreement": 5929
+        },
+        "oracle": {
+          "switched": 728,
+          "correct": 3750,
+          "repairs": 510,
+          "harm": 0,
+          "agreement": 6071
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1945,
+      "n": 2894,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 1231,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 2176
+        },
+        "original": {
+          "switched": 2894,
+          "correct": 1309,
+          "repairs": 197,
+          "harm": 119,
+          "agreement": 2894
+        },
+        "random": {
+          "switched": 289,
+          "correct": 1242,
+          "repairs": 23,
+          "harm": 12,
+          "agreement": 2243
+        },
+        "gap": {
+          "switched": 289,
+          "correct": 1265,
+          "repairs": 57,
+          "harm": 23,
+          "agreement": 2353
+        },
+        "confidence": {
+          "switched": 289,
+          "correct": 1245,
+          "repairs": 31,
+          "harm": 17,
+          "agreement": 2334
+        },
+        "entropy": {
+          "switched": 289,
+          "correct": 1239,
+          "repairs": 18,
+          "harm": 10,
+          "agreement": 2281
+        },
+        "half": {
+          "switched": 289,
+          "correct": 1266,
+          "repairs": 57,
+          "harm": 22,
+          "agreement": 2352
+        },
+        "one": {
+          "switched": 289,
+          "correct": 1262,
+          "repairs": 55,
+          "harm": 24,
+          "agreement": 2351
+        },
+        "two": {
+          "switched": 289,
+          "correct": 1269,
+          "repairs": 57,
+          "harm": 19,
+          "agreement": 2347
+        },
+        "oracle": {
+          "switched": 289,
+          "correct": 1428,
+          "repairs": 197,
+          "harm": 0,
+          "agreement": 2390
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1949,
+      "n": 13345,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5857,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10072
+        },
+        "original": {
+          "switched": 13345,
+          "correct": 6297,
+          "repairs": 963,
+          "harm": 523,
+          "agreement": 13345
+        },
+        "random": {
+          "switched": 1334,
+          "correct": 5899,
+          "repairs": 98,
+          "harm": 56,
+          "agreement": 10428
+        },
+        "gap": {
+          "switched": 1334,
+          "correct": 5982,
+          "repairs": 243,
+          "harm": 118,
+          "agreement": 10863
+        },
+        "confidence": {
+          "switched": 1334,
+          "correct": 5942,
+          "repairs": 151,
+          "harm": 66,
+          "agreement": 10818
+        },
+        "entropy": {
+          "switched": 1334,
+          "correct": 5889,
+          "repairs": 70,
+          "harm": 38,
+          "agreement": 10595
+        },
+        "half": {
+          "switched": 1334,
+          "correct": 6004,
+          "repairs": 261,
+          "harm": 114,
+          "agreement": 10860
+        },
+        "one": {
+          "switched": 1334,
+          "correct": 6009,
+          "repairs": 263,
+          "harm": 111,
+          "agreement": 10853
+        },
+        "two": {
+          "switched": 1334,
+          "correct": 6009,
+          "repairs": 262,
+          "harm": 110,
+          "agreement": 10847
+        },
+        "oracle": {
+          "switched": 1334,
+          "correct": 6820,
+          "repairs": 963,
+          "harm": 0,
+          "agreement": 11095
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1953,
+      "n": 13557,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5908,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10154
+        },
+        "original": {
+          "switched": 13557,
+          "correct": 6215,
+          "repairs": 900,
+          "harm": 593,
+          "agreement": 13557
+        },
+        "random": {
+          "switched": 1355,
+          "correct": 5929,
+          "repairs": 84,
+          "harm": 63,
+          "agreement": 10503
+        },
+        "gap": {
+          "switched": 1355,
+          "correct": 6013,
+          "repairs": 238,
+          "harm": 133,
+          "agreement": 10987
+        },
+        "confidence": {
+          "switched": 1355,
+          "correct": 5972,
+          "repairs": 154,
+          "harm": 90,
+          "agreement": 10950
+        },
+        "entropy": {
+          "switched": 1355,
+          "correct": 5916,
+          "repairs": 69,
+          "harm": 61,
+          "agreement": 10691
+        },
+        "half": {
+          "switched": 1355,
+          "correct": 6023,
+          "repairs": 248,
+          "harm": 133,
+          "agreement": 10988
+        },
+        "one": {
+          "switched": 1355,
+          "correct": 6019,
+          "repairs": 245,
+          "harm": 134,
+          "agreement": 10971
+        },
+        "two": {
+          "switched": 1355,
+          "correct": 6040,
+          "repairs": 259,
+          "harm": 127,
+          "agreement": 10951
+        },
+        "oracle": {
+          "switched": 1355,
+          "correct": 6808,
+          "repairs": 900,
+          "harm": 0,
+          "agreement": 11123
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1957,
+      "n": 8843,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3845,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6672
+        },
+        "original": {
+          "switched": 8843,
+          "correct": 4044,
+          "repairs": 593,
+          "harm": 394,
+          "agreement": 8843
+        },
+        "random": {
+          "switched": 884,
+          "correct": 3866,
+          "repairs": 68,
+          "harm": 47,
+          "agreement": 6916
+        },
+        "gap": {
+          "switched": 884,
+          "correct": 3911,
+          "repairs": 161,
+          "harm": 95,
+          "agreement": 7224
+        },
+        "confidence": {
+          "switched": 884,
+          "correct": 3877,
+          "repairs": 99,
+          "harm": 67,
+          "agreement": 7178
+        },
+        "entropy": {
+          "switched": 884,
+          "correct": 3838,
+          "repairs": 45,
+          "harm": 52,
+          "agreement": 7028
+        },
+        "half": {
+          "switched": 884,
+          "correct": 3911,
+          "repairs": 163,
+          "harm": 97,
+          "agreement": 7222
+        },
+        "one": {
+          "switched": 884,
+          "correct": 3913,
+          "repairs": 161,
+          "harm": 93,
+          "agreement": 7215
+        },
+        "two": {
+          "switched": 884,
+          "correct": 3919,
+          "repairs": 162,
+          "harm": 88,
+          "agreement": 7196
+        },
+        "oracle": {
+          "switched": 884,
+          "correct": 4438,
+          "repairs": 593,
+          "harm": 0,
+          "agreement": 7310
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1961,
+      "n": 7345,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3006,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5416
+        },
+        "original": {
+          "switched": 7345,
+          "correct": 3210,
+          "repairs": 513,
+          "harm": 309,
+          "agreement": 7345
+        },
+        "random": {
+          "switched": 734,
+          "correct": 3022,
+          "repairs": 54,
+          "harm": 38,
+          "agreement": 5638
+        },
+        "gap": {
+          "switched": 734,
+          "correct": 3070,
+          "repairs": 124,
+          "harm": 60,
+          "agreement": 5875
+        },
+        "confidence": {
+          "switched": 734,
+          "correct": 3031,
+          "repairs": 67,
+          "harm": 42,
+          "agreement": 5839
+        },
+        "entropy": {
+          "switched": 734,
+          "correct": 3009,
+          "repairs": 31,
+          "harm": 28,
+          "agreement": 5696
+        },
+        "half": {
+          "switched": 734,
+          "correct": 3080,
+          "repairs": 134,
+          "harm": 60,
+          "agreement": 5879
+        },
+        "one": {
+          "switched": 734,
+          "correct": 3075,
+          "repairs": 131,
+          "harm": 62,
+          "agreement": 5884
+        },
+        "two": {
+          "switched": 734,
+          "correct": 3091,
+          "repairs": 142,
+          "harm": 57,
+          "agreement": 5871
+        },
+        "oracle": {
+          "switched": 734,
+          "correct": 3519,
+          "repairs": 513,
+          "harm": 0,
+          "agreement": 5988
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1965,
+      "n": 7888,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3350,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5877
+        },
+        "original": {
+          "switched": 7888,
+          "correct": 3561,
+          "repairs": 569,
+          "harm": 358,
+          "agreement": 7888
+        },
+        "random": {
+          "switched": 788,
+          "correct": 3364,
+          "repairs": 55,
+          "harm": 41,
+          "agreement": 6081
+        },
+        "gap": {
+          "switched": 788,
+          "correct": 3418,
+          "repairs": 138,
+          "harm": 70,
+          "agreement": 6348
+        },
+        "confidence": {
+          "switched": 788,
+          "correct": 3371,
+          "repairs": 84,
+          "harm": 63,
+          "agreement": 6338
+        },
+        "entropy": {
+          "switched": 788,
+          "correct": 3345,
+          "repairs": 39,
+          "harm": 44,
+          "agreement": 6195
+        },
+        "half": {
+          "switched": 788,
+          "correct": 3414,
+          "repairs": 137,
+          "harm": 73,
+          "agreement": 6350
+        },
+        "one": {
+          "switched": 788,
+          "correct": 3428,
+          "repairs": 151,
+          "harm": 73,
+          "agreement": 6352
+        },
+        "two": {
+          "switched": 788,
+          "correct": 3440,
+          "repairs": 166,
+          "harm": 76,
+          "agreement": 6352
+        },
+        "oracle": {
+          "switched": 788,
+          "correct": 3919,
+          "repairs": 569,
+          "harm": 0,
+          "agreement": 6477
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1969,
+      "n": 11202,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4650,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8376
+        },
+        "original": {
+          "switched": 11202,
+          "correct": 4867,
+          "repairs": 687,
+          "harm": 470,
+          "agreement": 11202
+        },
+        "random": {
+          "switched": 1120,
+          "correct": 4681,
+          "repairs": 77,
+          "harm": 46,
+          "agreement": 8680
+        },
+        "gap": {
+          "switched": 1120,
+          "correct": 4728,
+          "repairs": 170,
+          "harm": 92,
+          "agreement": 9058
+        },
+        "confidence": {
+          "switched": 1120,
+          "correct": 4691,
+          "repairs": 101,
+          "harm": 60,
+          "agreement": 9033
+        },
+        "entropy": {
+          "switched": 1120,
+          "correct": 4649,
+          "repairs": 50,
+          "harm": 51,
+          "agreement": 8858
+        },
+        "half": {
+          "switched": 1120,
+          "correct": 4732,
+          "repairs": 175,
+          "harm": 93,
+          "agreement": 9063
+        },
+        "one": {
+          "switched": 1120,
+          "correct": 4737,
+          "repairs": 183,
+          "harm": 96,
+          "agreement": 9065
+        },
+        "two": {
+          "switched": 1120,
+          "correct": 4753,
+          "repairs": 203,
+          "harm": 100,
+          "agreement": 9065
+        },
+        "oracle": {
+          "switched": 1120,
+          "correct": 5337,
+          "repairs": 687,
+          "harm": 0,
+          "agreement": 9130
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1973,
+      "n": 9690,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4235,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 7311
+        },
+        "original": {
+          "switched": 9690,
+          "correct": 4522,
+          "repairs": 684,
+          "harm": 397,
+          "agreement": 9690
+        },
+        "random": {
+          "switched": 969,
+          "correct": 4275,
+          "repairs": 83,
+          "harm": 43,
+          "agreement": 7571
+        },
+        "gap": {
+          "switched": 969,
+          "correct": 4298,
+          "repairs": 152,
+          "harm": 89,
+          "agreement": 7871
+        },
+        "confidence": {
+          "switched": 969,
+          "correct": 4260,
+          "repairs": 92,
+          "harm": 67,
+          "agreement": 7865
+        },
+        "entropy": {
+          "switched": 969,
+          "correct": 4249,
+          "repairs": 50,
+          "harm": 36,
+          "agreement": 7685
+        },
+        "half": {
+          "switched": 969,
+          "correct": 4302,
+          "repairs": 156,
+          "harm": 89,
+          "agreement": 7870
+        },
+        "one": {
+          "switched": 969,
+          "correct": 4313,
+          "repairs": 164,
+          "harm": 86,
+          "agreement": 7865
+        },
+        "two": {
+          "switched": 969,
+          "correct": 4323,
+          "repairs": 176,
+          "harm": 88,
+          "agreement": 7863
+        },
+        "oracle": {
+          "switched": 969,
+          "correct": 4919,
+          "repairs": 684,
+          "harm": 0,
+          "agreement": 8048
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1977,
+      "n": 6666,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 2836,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5003
+        },
+        "original": {
+          "switched": 6666,
+          "correct": 2970,
+          "repairs": 432,
+          "harm": 298,
+          "agreement": 6666
+        },
+        "random": {
+          "switched": 666,
+          "correct": 2849,
+          "repairs": 42,
+          "harm": 29,
+          "agreement": 5176
+        },
+        "gap": {
+          "switched": 666,
+          "correct": 2901,
+          "repairs": 118,
+          "harm": 53,
+          "agreement": 5403
+        },
+        "confidence": {
+          "switched": 666,
+          "correct": 2855,
+          "repairs": 62,
+          "harm": 43,
+          "agreement": 5363
+        },
+        "entropy": {
+          "switched": 666,
+          "correct": 2849,
+          "repairs": 32,
+          "harm": 19,
+          "agreement": 5248
+        },
+        "half": {
+          "switched": 666,
+          "correct": 2898,
+          "repairs": 118,
+          "harm": 56,
+          "agreement": 5398
+        },
+        "one": {
+          "switched": 666,
+          "correct": 2890,
+          "repairs": 113,
+          "harm": 59,
+          "agreement": 5396
+        },
+        "two": {
+          "switched": 666,
+          "correct": 2886,
+          "repairs": 112,
+          "harm": 62,
+          "agreement": 5380
+        },
+        "oracle": {
+          "switched": 666,
+          "correct": 3268,
+          "repairs": 432,
+          "harm": 0,
+          "agreement": 5475
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1981,
+      "n": 13307,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5625,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10039
+        },
+        "original": {
+          "switched": 13307,
+          "correct": 5911,
+          "repairs": 867,
+          "harm": 581,
+          "agreement": 13307
+        },
+        "random": {
+          "switched": 1330,
+          "correct": 5651,
+          "repairs": 90,
+          "harm": 64,
+          "agreement": 10365
+        },
+        "gap": {
+          "switched": 1330,
+          "correct": 5710,
+          "repairs": 217,
+          "harm": 132,
+          "agreement": 10832
+        },
+        "confidence": {
+          "switched": 1330,
+          "correct": 5661,
+          "repairs": 128,
+          "harm": 92,
+          "agreement": 10790
+        },
+        "entropy": {
+          "switched": 1330,
+          "correct": 5624,
+          "repairs": 62,
+          "harm": 63,
+          "agreement": 10558
+        },
+        "half": {
+          "switched": 1330,
+          "correct": 5721,
+          "repairs": 228,
+          "harm": 132,
+          "agreement": 10823
+        },
+        "one": {
+          "switched": 1330,
+          "correct": 5727,
+          "repairs": 233,
+          "harm": 131,
+          "agreement": 10809
+        },
+        "two": {
+          "switched": 1330,
+          "correct": 5715,
+          "repairs": 232,
+          "harm": 142,
+          "agreement": 10788
+        },
+        "oracle": {
+          "switched": 1330,
+          "correct": 6492,
+          "repairs": 867,
+          "harm": 0,
+          "agreement": 10978
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1985,
+      "n": 14089,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5759,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10601
+        },
+        "original": {
+          "switched": 14089,
+          "correct": 6215,
+          "repairs": 1004,
+          "harm": 548,
+          "agreement": 14089
+        },
+        "random": {
+          "switched": 1408,
+          "correct": 5808,
+          "repairs": 103,
+          "harm": 54,
+          "agreement": 10955
+        },
+        "gap": {
+          "switched": 1408,
+          "correct": 5894,
+          "repairs": 247,
+          "harm": 112,
+          "agreement": 11407
+        },
+        "confidence": {
+          "switched": 1408,
+          "correct": 5824,
+          "repairs": 149,
+          "harm": 84,
+          "agreement": 11386
+        },
+        "entropy": {
+          "switched": 1408,
+          "correct": 5769,
+          "repairs": 67,
+          "harm": 57,
+          "agreement": 11126
+        },
+        "half": {
+          "switched": 1408,
+          "correct": 5903,
+          "repairs": 258,
+          "harm": 114,
+          "agreement": 11406
+        },
+        "one": {
+          "switched": 1408,
+          "correct": 5909,
+          "repairs": 266,
+          "harm": 116,
+          "agreement": 11411
+        },
+        "two": {
+          "switched": 1408,
+          "correct": 5923,
+          "repairs": 281,
+          "harm": 117,
+          "agreement": 11391
+        },
+        "oracle": {
+          "switched": 1408,
+          "correct": 6763,
+          "repairs": 1004,
+          "harm": 0,
+          "agreement": 11679
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1989,
+      "n": 12100,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4983,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 9094
+        },
+        "original": {
+          "switched": 12100,
+          "correct": 5333,
+          "repairs": 827,
+          "harm": 477,
+          "agreement": 12100
+        },
+        "random": {
+          "switched": 1210,
+          "correct": 5011,
+          "repairs": 75,
+          "harm": 47,
+          "agreement": 9409
+        },
+        "gap": {
+          "switched": 1210,
+          "correct": 5080,
+          "repairs": 183,
+          "harm": 86,
+          "agreement": 9775
+        },
+        "confidence": {
+          "switched": 1210,
+          "correct": 5046,
+          "repairs": 133,
+          "harm": 70,
+          "agreement": 9743
+        },
+        "entropy": {
+          "switched": 1210,
+          "correct": 5001,
+          "repairs": 70,
+          "harm": 52,
+          "agreement": 9529
+        },
+        "half": {
+          "switched": 1210,
+          "correct": 5080,
+          "repairs": 187,
+          "harm": 90,
+          "agreement": 9779
+        },
+        "one": {
+          "switched": 1210,
+          "correct": 5082,
+          "repairs": 191,
+          "harm": 92,
+          "agreement": 9779
+        },
+        "two": {
+          "switched": 1210,
+          "correct": 5098,
+          "repairs": 204,
+          "harm": 89,
+          "agreement": 9768
+        },
+        "oracle": {
+          "switched": 1210,
+          "correct": 5810,
+          "repairs": 827,
+          "harm": 0,
+          "agreement": 9975
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1993,
+      "n": 8845,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3581,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6645
+        },
+        "original": {
+          "switched": 8845,
+          "correct": 3815,
+          "repairs": 598,
+          "harm": 364,
+          "agreement": 8845
+        },
+        "random": {
+          "switched": 884,
+          "correct": 3619,
+          "repairs": 77,
+          "harm": 39,
+          "agreement": 6880
+        },
+        "gap": {
+          "switched": 884,
+          "correct": 3666,
+          "repairs": 152,
+          "harm": 67,
+          "agreement": 7142
+        },
+        "confidence": {
+          "switched": 884,
+          "correct": 3630,
+          "repairs": 102,
+          "harm": 53,
+          "agreement": 7137
+        },
+        "entropy": {
+          "switched": 884,
+          "correct": 3589,
+          "repairs": 37,
+          "harm": 29,
+          "agreement": 6963
+        },
+        "half": {
+          "switched": 884,
+          "correct": 3661,
+          "repairs": 152,
+          "harm": 72,
+          "agreement": 7139
+        },
+        "one": {
+          "switched": 884,
+          "correct": 3656,
+          "repairs": 151,
+          "harm": 76,
+          "agreement": 7138
+        },
+        "two": {
+          "switched": 884,
+          "correct": 3659,
+          "repairs": 150,
+          "harm": 72,
+          "agreement": 7127
+        },
+        "oracle": {
+          "switched": 884,
+          "correct": 4179,
+          "repairs": 598,
+          "harm": 0,
+          "agreement": 7298
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 1997,
+      "n": 11846,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4990,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8857
+        },
+        "original": {
+          "switched": 11846,
+          "correct": 5291,
+          "repairs": 814,
+          "harm": 513,
+          "agreement": 11846
+        },
+        "random": {
+          "switched": 1184,
+          "correct": 5001,
+          "repairs": 66,
+          "harm": 55,
+          "agreement": 9156
+        },
+        "gap": {
+          "switched": 1184,
+          "correct": 5086,
+          "repairs": 210,
+          "harm": 114,
+          "agreement": 9558
+        },
+        "confidence": {
+          "switched": 1184,
+          "correct": 5010,
+          "repairs": 108,
+          "harm": 88,
+          "agreement": 9511
+        },
+        "entropy": {
+          "switched": 1184,
+          "correct": 4983,
+          "repairs": 50,
+          "harm": 57,
+          "agreement": 9303
+        },
+        "half": {
+          "switched": 1184,
+          "correct": 5096,
+          "repairs": 216,
+          "harm": 110,
+          "agreement": 9553
+        },
+        "one": {
+          "switched": 1184,
+          "correct": 5106,
+          "repairs": 223,
+          "harm": 107,
+          "agreement": 9554
+        },
+        "two": {
+          "switched": 1184,
+          "correct": 5129,
+          "repairs": 240,
+          "harm": 101,
+          "agreement": 9539
+        },
+        "oracle": {
+          "switched": 1184,
+          "correct": 5804,
+          "repairs": 814,
+          "harm": 0,
+          "agreement": 9735
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 2001,
+      "n": 8718,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3576,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6468
+        },
+        "original": {
+          "switched": 8718,
+          "correct": 3836,
+          "repairs": 646,
+          "harm": 386,
+          "agreement": 8718
+        },
+        "random": {
+          "switched": 871,
+          "correct": 3587,
+          "repairs": 55,
+          "harm": 44,
+          "agreement": 6687
+        },
+        "gap": {
+          "switched": 871,
+          "correct": 3667,
+          "repairs": 164,
+          "harm": 73,
+          "agreement": 6971
+        },
+        "confidence": {
+          "switched": 871,
+          "correct": 3590,
+          "repairs": 86,
+          "harm": 72,
+          "agreement": 6971
+        },
+        "entropy": {
+          "switched": 871,
+          "correct": 3588,
+          "repairs": 43,
+          "harm": 31,
+          "agreement": 6812
+        },
+        "half": {
+          "switched": 871,
+          "correct": 3678,
+          "repairs": 171,
+          "harm": 69,
+          "agreement": 6970
+        },
+        "one": {
+          "switched": 871,
+          "correct": 3688,
+          "repairs": 182,
+          "harm": 70,
+          "agreement": 6980
+        },
+        "two": {
+          "switched": 871,
+          "correct": 3687,
+          "repairs": 186,
+          "harm": 75,
+          "agreement": 6976
+        },
+        "oracle": {
+          "switched": 871,
+          "correct": 4222,
+          "repairs": 646,
+          "harm": 0,
+          "agreement": 7144
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 2005,
+      "n": 11664,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4977,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8727
+        },
+        "original": {
+          "switched": 11664,
+          "correct": 5347,
+          "repairs": 837,
+          "harm": 467,
+          "agreement": 11664
+        },
+        "random": {
+          "switched": 1166,
+          "correct": 5013,
+          "repairs": 74,
+          "harm": 38,
+          "agreement": 9000
+        },
+        "gap": {
+          "switched": 1166,
+          "correct": 5104,
+          "repairs": 223,
+          "harm": 96,
+          "agreement": 9388
+        },
+        "confidence": {
+          "switched": 1166,
+          "correct": 5024,
+          "repairs": 116,
+          "harm": 69,
+          "agreement": 9376
+        },
+        "entropy": {
+          "switched": 1166,
+          "correct": 4990,
+          "repairs": 56,
+          "harm": 43,
+          "agreement": 9176
+        },
+        "half": {
+          "switched": 1166,
+          "correct": 5095,
+          "repairs": 217,
+          "harm": 99,
+          "agreement": 9380
+        },
+        "one": {
+          "switched": 1166,
+          "correct": 5087,
+          "repairs": 212,
+          "harm": 102,
+          "agreement": 9377
+        },
+        "two": {
+          "switched": 1166,
+          "correct": 5101,
+          "repairs": 214,
+          "harm": 90,
+          "agreement": 9351
+        },
+        "oracle": {
+          "switched": 1166,
+          "correct": 5814,
+          "repairs": 837,
+          "harm": 0,
+          "agreement": 9610
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 2009,
+      "n": 13042,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5442,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 9788
+        },
+        "original": {
+          "switched": 13042,
+          "correct": 5685,
+          "repairs": 829,
+          "harm": 586,
+          "agreement": 13042
+        },
+        "random": {
+          "switched": 1304,
+          "correct": 5468,
+          "repairs": 79,
+          "harm": 53,
+          "agreement": 10123
+        },
+        "gap": {
+          "switched": 1304,
+          "correct": 5557,
+          "repairs": 224,
+          "harm": 109,
+          "agreement": 10547
+        },
+        "confidence": {
+          "switched": 1304,
+          "correct": 5454,
+          "repairs": 110,
+          "harm": 98,
+          "agreement": 10491
+        },
+        "entropy": {
+          "switched": 1304,
+          "correct": 5424,
+          "repairs": 50,
+          "harm": 68,
+          "agreement": 10270
+        },
+        "half": {
+          "switched": 1304,
+          "correct": 5554,
+          "repairs": 228,
+          "harm": 116,
+          "agreement": 10542
+        },
+        "one": {
+          "switched": 1304,
+          "correct": 5547,
+          "repairs": 228,
+          "harm": 123,
+          "agreement": 10537
+        },
+        "two": {
+          "switched": 1304,
+          "correct": 5564,
+          "repairs": 243,
+          "harm": 121,
+          "agreement": 10530
+        },
+        "oracle": {
+          "switched": 1304,
+          "correct": 6271,
+          "repairs": 829,
+          "harm": 0,
+          "agreement": 10692
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 2013,
+      "n": 11654,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4888,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8696
+        },
+        "original": {
+          "switched": 11654,
+          "correct": 5167,
+          "repairs": 807,
+          "harm": 528,
+          "agreement": 11654
+        },
+        "random": {
+          "switched": 1165,
+          "correct": 4919,
+          "repairs": 91,
+          "harm": 60,
+          "agreement": 9003
+        },
+        "gap": {
+          "switched": 1165,
+          "correct": 4988,
+          "repairs": 210,
+          "harm": 110,
+          "agreement": 9381
+        },
+        "confidence": {
+          "switched": 1165,
+          "correct": 4895,
+          "repairs": 111,
+          "harm": 104,
+          "agreement": 9373
+        },
+        "entropy": {
+          "switched": 1165,
+          "correct": 4873,
+          "repairs": 57,
+          "harm": 72,
+          "agreement": 9171
+        },
+        "half": {
+          "switched": 1165,
+          "correct": 4997,
+          "repairs": 215,
+          "harm": 106,
+          "agreement": 9377
+        },
+        "one": {
+          "switched": 1165,
+          "correct": 4999,
+          "repairs": 221,
+          "harm": 110,
+          "agreement": 9384
+        },
+        "two": {
+          "switched": 1165,
+          "correct": 5019,
+          "repairs": 234,
+          "harm": 103,
+          "agreement": 9382
+        },
+        "oracle": {
+          "switched": 1165,
+          "correct": 5695,
+          "repairs": 807,
+          "harm": 0,
+          "agreement": 9559
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 2017,
+      "n": 8179,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3355,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6082
+        },
+        "original": {
+          "switched": 8179,
+          "correct": 3644,
+          "repairs": 623,
+          "harm": 334,
+          "agreement": 8179
+        },
+        "random": {
+          "switched": 817,
+          "correct": 3373,
+          "repairs": 55,
+          "harm": 37,
+          "agreement": 6303
+        },
+        "gap": {
+          "switched": 817,
+          "correct": 3437,
+          "repairs": 151,
+          "harm": 69,
+          "agreement": 6576
+        },
+        "confidence": {
+          "switched": 817,
+          "correct": 3396,
+          "repairs": 101,
+          "harm": 60,
+          "agreement": 6580
+        },
+        "entropy": {
+          "switched": 817,
+          "correct": 3367,
+          "repairs": 50,
+          "harm": 38,
+          "agreement": 6419
+        },
+        "half": {
+          "switched": 817,
+          "correct": 3435,
+          "repairs": 152,
+          "harm": 72,
+          "agreement": 6567
+        },
+        "one": {
+          "switched": 817,
+          "correct": 3438,
+          "repairs": 156,
+          "harm": 73,
+          "agreement": 6572
+        },
+        "two": {
+          "switched": 817,
+          "correct": 3441,
+          "repairs": 154,
+          "harm": 68,
+          "agreement": 6550
+        },
+        "oracle": {
+          "switched": 817,
+          "correct": 3978,
+          "repairs": 623,
+          "harm": 0,
+          "agreement": 6734
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 2021,
+      "n": 13399,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5373,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 9913
+        },
+        "original": {
+          "switched": 13399,
+          "correct": 5696,
+          "repairs": 915,
+          "harm": 592,
+          "agreement": 13399
+        },
+        "random": {
+          "switched": 1339,
+          "correct": 5422,
+          "repairs": 99,
+          "harm": 50,
+          "agreement": 10231
+        },
+        "gap": {
+          "switched": 1339,
+          "correct": 5481,
+          "repairs": 235,
+          "harm": 127,
+          "agreement": 10706
+        },
+        "confidence": {
+          "switched": 1339,
+          "correct": 5422,
+          "repairs": 129,
+          "harm": 80,
+          "agreement": 10653
+        },
+        "entropy": {
+          "switched": 1339,
+          "correct": 5375,
+          "repairs": 61,
+          "harm": 59,
+          "agreement": 10423
+        },
+        "half": {
+          "switched": 1339,
+          "correct": 5475,
+          "repairs": 235,
+          "harm": 133,
+          "agreement": 10693
+        },
+        "one": {
+          "switched": 1339,
+          "correct": 5487,
+          "repairs": 244,
+          "harm": 130,
+          "agreement": 10689
+        },
+        "two": {
+          "switched": 1339,
+          "correct": 5499,
+          "repairs": 258,
+          "harm": 132,
+          "agreement": 10675
+        },
+        "oracle": {
+          "switched": 1339,
+          "correct": 6288,
+          "repairs": 915,
+          "harm": 0,
+          "agreement": 10894
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "year": 2025,
+      "n": 16358,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 6782,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 12160
+        },
+        "original": {
+          "switched": 16358,
+          "correct": 7210,
+          "repairs": 1165,
+          "harm": 737,
+          "agreement": 16358
+        },
+        "random": {
+          "switched": 1635,
+          "correct": 6852,
+          "repairs": 142,
+          "harm": 72,
+          "agreement": 12597
+        },
+        "gap": {
+          "switched": 1635,
+          "correct": 6945,
+          "repairs": 308,
+          "harm": 145,
+          "agreement": 13130
+        },
+        "confidence": {
+          "switched": 1635,
+          "correct": 6841,
+          "repairs": 173,
+          "harm": 114,
+          "agreement": 13083
+        },
+        "entropy": {
+          "switched": 1635,
+          "correct": 6793,
+          "repairs": 85,
+          "harm": 74,
+          "agreement": 12804
+        },
+        "half": {
+          "switched": 1635,
+          "correct": 6952,
+          "repairs": 312,
+          "harm": 142,
+          "agreement": 13129
+        },
+        "one": {
+          "switched": 1635,
+          "correct": 6956,
+          "repairs": 314,
+          "harm": 140,
+          "agreement": 13134
+        },
+        "two": {
+          "switched": 1635,
+          "correct": 6967,
+          "repairs": 329,
+          "harm": 144,
+          "agreement": 13115
+        },
+        "oracle": {
+          "switched": 1635,
+          "correct": 7947,
+          "repairs": 1165,
+          "harm": 0,
+          "agreement": 13403
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1937,
+      "n": 10351,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4603,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 7977
+        },
+        "original": {
+          "switched": 10351,
+          "correct": 4780,
+          "repairs": 649,
+          "harm": 472,
+          "agreement": 10351
+        },
+        "random": {
+          "switched": 1035,
+          "correct": 4607,
+          "repairs": 50,
+          "harm": 46,
+          "agreement": 8192
+        },
+        "gap": {
+          "switched": 1035,
+          "correct": 4666,
+          "repairs": 147,
+          "harm": 84,
+          "agreement": 8541
+        },
+        "confidence": {
+          "switched": 1035,
+          "correct": 4626,
+          "repairs": 73,
+          "harm": 50,
+          "agreement": 8464
+        },
+        "entropy": {
+          "switched": 1035,
+          "correct": 4623,
+          "repairs": 56,
+          "harm": 36,
+          "agreement": 8353
+        },
+        "half": {
+          "switched": 1035,
+          "correct": 4673,
+          "repairs": 157,
+          "harm": 87,
+          "agreement": 8544
+        },
+        "one": {
+          "switched": 1035,
+          "correct": 4677,
+          "repairs": 162,
+          "harm": 88,
+          "agreement": 8536
+        },
+        "two": {
+          "switched": 1035,
+          "correct": 4687,
+          "repairs": 184,
+          "harm": 100,
+          "agreement": 8540
+        },
+        "oracle": {
+          "switched": 1035,
+          "correct": 5252,
+          "repairs": 649,
+          "harm": 0,
+          "agreement": 8675
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1941,
+      "n": 7281,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3332,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5569
+        },
+        "original": {
+          "switched": 7281,
+          "correct": 3433,
+          "repairs": 430,
+          "harm": 329,
+          "agreement": 7281
+        },
+        "random": {
+          "switched": 728,
+          "correct": 3341,
+          "repairs": 48,
+          "harm": 39,
+          "agreement": 5753
+        },
+        "gap": {
+          "switched": 728,
+          "correct": 3363,
+          "repairs": 97,
+          "harm": 66,
+          "agreement": 5988
+        },
+        "confidence": {
+          "switched": 728,
+          "correct": 3343,
+          "repairs": 47,
+          "harm": 36,
+          "agreement": 5889
+        },
+        "entropy": {
+          "switched": 728,
+          "correct": 3339,
+          "repairs": 33,
+          "harm": 26,
+          "agreement": 5824
+        },
+        "half": {
+          "switched": 728,
+          "correct": 3357,
+          "repairs": 96,
+          "harm": 71,
+          "agreement": 5988
+        },
+        "one": {
+          "switched": 728,
+          "correct": 3358,
+          "repairs": 100,
+          "harm": 74,
+          "agreement": 5983
+        },
+        "two": {
+          "switched": 728,
+          "correct": 3354,
+          "repairs": 100,
+          "harm": 78,
+          "agreement": 5970
+        },
+        "oracle": {
+          "switched": 728,
+          "correct": 3762,
+          "repairs": 430,
+          "harm": 0,
+          "agreement": 6031
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1945,
+      "n": 2894,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 1316,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 2235
+        },
+        "original": {
+          "switched": 2894,
+          "correct": 1349,
+          "repairs": 166,
+          "harm": 133,
+          "agreement": 2894
+        },
+        "random": {
+          "switched": 289,
+          "correct": 1321,
+          "repairs": 16,
+          "harm": 11,
+          "agreement": 2294
+        },
+        "gap": {
+          "switched": 289,
+          "correct": 1329,
+          "repairs": 42,
+          "harm": 29,
+          "agreement": 2402
+        },
+        "confidence": {
+          "switched": 289,
+          "correct": 1315,
+          "repairs": 15,
+          "harm": 16,
+          "agreement": 2356
+        },
+        "entropy": {
+          "switched": 289,
+          "correct": 1309,
+          "repairs": 8,
+          "harm": 15,
+          "agreement": 2327
+        },
+        "half": {
+          "switched": 289,
+          "correct": 1330,
+          "repairs": 43,
+          "harm": 29,
+          "agreement": 2397
+        },
+        "one": {
+          "switched": 289,
+          "correct": 1331,
+          "repairs": 44,
+          "harm": 29,
+          "agreement": 2397
+        },
+        "two": {
+          "switched": 289,
+          "correct": 1335,
+          "repairs": 48,
+          "harm": 29,
+          "agreement": 2401
+        },
+        "oracle": {
+          "switched": 289,
+          "correct": 1482,
+          "repairs": 166,
+          "harm": 0,
+          "agreement": 2417
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1949,
+      "n": 13345,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 6042,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10215
+        },
+        "original": {
+          "switched": 13345,
+          "correct": 6209,
+          "repairs": 791,
+          "harm": 624,
+          "agreement": 13345
+        },
+        "random": {
+          "switched": 1334,
+          "correct": 6062,
+          "repairs": 79,
+          "harm": 59,
+          "agreement": 10513
+        },
+        "gap": {
+          "switched": 1334,
+          "correct": 6113,
+          "repairs": 194,
+          "harm": 123,
+          "agreement": 11018
+        },
+        "confidence": {
+          "switched": 1334,
+          "correct": 6082,
+          "repairs": 96,
+          "harm": 56,
+          "agreement": 10846
+        },
+        "entropy": {
+          "switched": 1334,
+          "correct": 6070,
+          "repairs": 74,
+          "harm": 46,
+          "agreement": 10702
+        },
+        "half": {
+          "switched": 1334,
+          "correct": 6122,
+          "repairs": 200,
+          "harm": 120,
+          "agreement": 11010
+        },
+        "one": {
+          "switched": 1334,
+          "correct": 6122,
+          "repairs": 206,
+          "harm": 126,
+          "agreement": 11006
+        },
+        "two": {
+          "switched": 1334,
+          "correct": 6134,
+          "repairs": 218,
+          "harm": 126,
+          "agreement": 10967
+        },
+        "oracle": {
+          "switched": 1334,
+          "correct": 6833,
+          "repairs": 791,
+          "harm": 0,
+          "agreement": 11088
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1953,
+      "n": 13557,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 6006,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10411
+        },
+        "original": {
+          "switched": 13557,
+          "correct": 6133,
+          "repairs": 783,
+          "harm": 656,
+          "agreement": 13557
+        },
+        "random": {
+          "switched": 1355,
+          "correct": 6013,
+          "repairs": 88,
+          "harm": 81,
+          "agreement": 10762
+        },
+        "gap": {
+          "switched": 1355,
+          "correct": 6082,
+          "repairs": 195,
+          "harm": 119,
+          "agreement": 11190
+        },
+        "confidence": {
+          "switched": 1355,
+          "correct": 6033,
+          "repairs": 102,
+          "harm": 75,
+          "agreement": 11015
+        },
+        "entropy": {
+          "switched": 1355,
+          "correct": 6026,
+          "repairs": 67,
+          "harm": 47,
+          "agreement": 10863
+        },
+        "half": {
+          "switched": 1355,
+          "correct": 6085,
+          "repairs": 199,
+          "harm": 120,
+          "agreement": 11191
+        },
+        "one": {
+          "switched": 1355,
+          "correct": 6083,
+          "repairs": 200,
+          "harm": 123,
+          "agreement": 11191
+        },
+        "two": {
+          "switched": 1355,
+          "correct": 6097,
+          "repairs": 214,
+          "harm": 123,
+          "agreement": 11164
+        },
+        "oracle": {
+          "switched": 1355,
+          "correct": 6789,
+          "repairs": 783,
+          "harm": 0,
+          "agreement": 11268
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1957,
+      "n": 8843,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3902,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6837
+        },
+        "original": {
+          "switched": 8843,
+          "correct": 4015,
+          "repairs": 491,
+          "harm": 378,
+          "agreement": 8843
+        },
+        "random": {
+          "switched": 884,
+          "correct": 3925,
+          "repairs": 52,
+          "harm": 29,
+          "agreement": 7040
+        },
+        "gap": {
+          "switched": 884,
+          "correct": 3945,
+          "repairs": 114,
+          "harm": 71,
+          "agreement": 7338
+        },
+        "confidence": {
+          "switched": 884,
+          "correct": 3917,
+          "repairs": 55,
+          "harm": 40,
+          "agreement": 7227
+        },
+        "entropy": {
+          "switched": 884,
+          "correct": 3906,
+          "repairs": 34,
+          "harm": 30,
+          "agreement": 7136
+        },
+        "half": {
+          "switched": 884,
+          "correct": 3937,
+          "repairs": 114,
+          "harm": 79,
+          "agreement": 7340
+        },
+        "one": {
+          "switched": 884,
+          "correct": 3947,
+          "repairs": 123,
+          "harm": 78,
+          "agreement": 7340
+        },
+        "two": {
+          "switched": 884,
+          "correct": 3951,
+          "repairs": 132,
+          "harm": 83,
+          "agreement": 7336
+        },
+        "oracle": {
+          "switched": 884,
+          "correct": 4393,
+          "repairs": 491,
+          "harm": 0,
+          "agreement": 7367
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1961,
+      "n": 7345,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3119,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5598
+        },
+        "original": {
+          "switched": 7345,
+          "correct": 3182,
+          "repairs": 393,
+          "harm": 330,
+          "agreement": 7345
+        },
+        "random": {
+          "switched": 734,
+          "correct": 3125,
+          "repairs": 39,
+          "harm": 33,
+          "agreement": 5761
+        },
+        "gap": {
+          "switched": 734,
+          "correct": 3161,
+          "repairs": 101,
+          "harm": 59,
+          "agreement": 6019
+        },
+        "confidence": {
+          "switched": 734,
+          "correct": 3133,
+          "repairs": 37,
+          "harm": 23,
+          "agreement": 5918
+        },
+        "entropy": {
+          "switched": 734,
+          "correct": 3126,
+          "repairs": 25,
+          "harm": 18,
+          "agreement": 5839
+        },
+        "half": {
+          "switched": 734,
+          "correct": 3163,
+          "repairs": 107,
+          "harm": 63,
+          "agreement": 6026
+        },
+        "one": {
+          "switched": 734,
+          "correct": 3167,
+          "repairs": 112,
+          "harm": 64,
+          "agreement": 6031
+        },
+        "two": {
+          "switched": 734,
+          "correct": 3160,
+          "repairs": 116,
+          "harm": 75,
+          "agreement": 6016
+        },
+        "oracle": {
+          "switched": 734,
+          "correct": 3512,
+          "repairs": 393,
+          "harm": 0,
+          "agreement": 6051
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1965,
+      "n": 7888,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3438,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6059
+        },
+        "original": {
+          "switched": 7888,
+          "correct": 3566,
+          "repairs": 465,
+          "harm": 337,
+          "agreement": 7888
+        },
+        "random": {
+          "switched": 788,
+          "correct": 3462,
+          "repairs": 48,
+          "harm": 24,
+          "agreement": 6251
+        },
+        "gap": {
+          "switched": 788,
+          "correct": 3461,
+          "repairs": 93,
+          "harm": 70,
+          "agreement": 6508
+        },
+        "confidence": {
+          "switched": 788,
+          "correct": 3461,
+          "repairs": 53,
+          "harm": 30,
+          "agreement": 6423
+        },
+        "entropy": {
+          "switched": 788,
+          "correct": 3460,
+          "repairs": 44,
+          "harm": 22,
+          "agreement": 6347
+        },
+        "half": {
+          "switched": 788,
+          "correct": 3470,
+          "repairs": 104,
+          "harm": 72,
+          "agreement": 6510
+        },
+        "one": {
+          "switched": 788,
+          "correct": 3481,
+          "repairs": 114,
+          "harm": 71,
+          "agreement": 6501
+        },
+        "two": {
+          "switched": 788,
+          "correct": 3489,
+          "repairs": 133,
+          "harm": 82,
+          "agreement": 6496
+        },
+        "oracle": {
+          "switched": 788,
+          "correct": 3903,
+          "repairs": 465,
+          "harm": 0,
+          "agreement": 6559
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1969,
+      "n": 11202,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4762,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8525
+        },
+        "original": {
+          "switched": 11202,
+          "correct": 4928,
+          "repairs": 674,
+          "harm": 508,
+          "agreement": 11202
+        },
+        "random": {
+          "switched": 1120,
+          "correct": 4777,
+          "repairs": 67,
+          "harm": 52,
+          "agreement": 8810
+        },
+        "gap": {
+          "switched": 1120,
+          "correct": 4820,
+          "repairs": 160,
+          "harm": 102,
+          "agreement": 9175
+        },
+        "confidence": {
+          "switched": 1120,
+          "correct": 4792,
+          "repairs": 75,
+          "harm": 45,
+          "agreement": 9019
+        },
+        "entropy": {
+          "switched": 1120,
+          "correct": 4776,
+          "repairs": 50,
+          "harm": 36,
+          "agreement": 8915
+        },
+        "half": {
+          "switched": 1120,
+          "correct": 4818,
+          "repairs": 164,
+          "harm": 108,
+          "agreement": 9176
+        },
+        "one": {
+          "switched": 1120,
+          "correct": 4815,
+          "repairs": 165,
+          "harm": 112,
+          "agreement": 9166
+        },
+        "two": {
+          "switched": 1120,
+          "correct": 4809,
+          "repairs": 168,
+          "harm": 121,
+          "agreement": 9149
+        },
+        "oracle": {
+          "switched": 1120,
+          "correct": 5436,
+          "repairs": 674,
+          "harm": 0,
+          "agreement": 9277
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1973,
+      "n": 9690,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4323,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 7442
+        },
+        "original": {
+          "switched": 9690,
+          "correct": 4521,
+          "repairs": 586,
+          "harm": 388,
+          "agreement": 9690
+        },
+        "random": {
+          "switched": 969,
+          "correct": 4359,
+          "repairs": 64,
+          "harm": 28,
+          "agreement": 7667
+        },
+        "gap": {
+          "switched": 969,
+          "correct": 4408,
+          "repairs": 155,
+          "harm": 70,
+          "agreement": 7994
+        },
+        "confidence": {
+          "switched": 969,
+          "correct": 4365,
+          "repairs": 68,
+          "harm": 26,
+          "agreement": 7874
+        },
+        "entropy": {
+          "switched": 969,
+          "correct": 4349,
+          "repairs": 47,
+          "harm": 21,
+          "agreement": 7766
+        },
+        "half": {
+          "switched": 969,
+          "correct": 4408,
+          "repairs": 160,
+          "harm": 75,
+          "agreement": 7993
+        },
+        "one": {
+          "switched": 969,
+          "correct": 4415,
+          "repairs": 171,
+          "harm": 79,
+          "agreement": 7999
+        },
+        "two": {
+          "switched": 969,
+          "correct": 4427,
+          "repairs": 188,
+          "harm": 84,
+          "agreement": 7998
+        },
+        "oracle": {
+          "switched": 969,
+          "correct": 4909,
+          "repairs": 586,
+          "harm": 0,
+          "agreement": 8090
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1977,
+      "n": 6666,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 2926,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 5088
+        },
+        "original": {
+          "switched": 6666,
+          "correct": 2984,
+          "repairs": 396,
+          "harm": 338,
+          "agreement": 6666
+        },
+        "random": {
+          "switched": 666,
+          "correct": 2918,
+          "repairs": 36,
+          "harm": 44,
+          "agreement": 5237
+        },
+        "gap": {
+          "switched": 666,
+          "correct": 2943,
+          "repairs": 90,
+          "harm": 73,
+          "agreement": 5479
+        },
+        "confidence": {
+          "switched": 666,
+          "correct": 2907,
+          "repairs": 26,
+          "harm": 45,
+          "agreement": 5384
+        },
+        "entropy": {
+          "switched": 666,
+          "correct": 2921,
+          "repairs": 26,
+          "harm": 31,
+          "agreement": 5314
+        },
+        "half": {
+          "switched": 666,
+          "correct": 2951,
+          "repairs": 101,
+          "harm": 76,
+          "agreement": 5489
+        },
+        "one": {
+          "switched": 666,
+          "correct": 2958,
+          "repairs": 107,
+          "harm": 75,
+          "agreement": 5486
+        },
+        "two": {
+          "switched": 666,
+          "correct": 2965,
+          "repairs": 117,
+          "harm": 78,
+          "agreement": 5470
+        },
+        "oracle": {
+          "switched": 666,
+          "correct": 3322,
+          "repairs": 396,
+          "harm": 0,
+          "agreement": 5519
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1981,
+      "n": 13307,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5658,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10171
+        },
+        "original": {
+          "switched": 13307,
+          "correct": 5905,
+          "repairs": 806,
+          "harm": 559,
+          "agreement": 13307
+        },
+        "random": {
+          "switched": 1330,
+          "correct": 5684,
+          "repairs": 76,
+          "harm": 50,
+          "agreement": 10466
+        },
+        "gap": {
+          "switched": 1330,
+          "correct": 5736,
+          "repairs": 177,
+          "harm": 99,
+          "agreement": 10925
+        },
+        "confidence": {
+          "switched": 1330,
+          "correct": 5688,
+          "repairs": 88,
+          "harm": 58,
+          "agreement": 10772
+        },
+        "entropy": {
+          "switched": 1330,
+          "correct": 5671,
+          "repairs": 52,
+          "harm": 39,
+          "agreement": 10620
+        },
+        "half": {
+          "switched": 1330,
+          "correct": 5747,
+          "repairs": 192,
+          "harm": 103,
+          "agreement": 10932
+        },
+        "one": {
+          "switched": 1330,
+          "correct": 5744,
+          "repairs": 199,
+          "harm": 113,
+          "agreement": 10924
+        },
+        "two": {
+          "switched": 1330,
+          "correct": 5744,
+          "repairs": 212,
+          "harm": 126,
+          "agreement": 10930
+        },
+        "oracle": {
+          "switched": 1330,
+          "correct": 6464,
+          "repairs": 806,
+          "harm": 0,
+          "agreement": 11065
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1985,
+      "n": 14089,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 6012,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10751
+        },
+        "original": {
+          "switched": 14089,
+          "correct": 6205,
+          "repairs": 812,
+          "harm": 619,
+          "agreement": 14089
+        },
+        "random": {
+          "switched": 1408,
+          "correct": 6031,
+          "repairs": 73,
+          "harm": 54,
+          "agreement": 11090
+        },
+        "gap": {
+          "switched": 1408,
+          "correct": 6070,
+          "repairs": 190,
+          "harm": 132,
+          "agreement": 11567
+        },
+        "confidence": {
+          "switched": 1408,
+          "correct": 6034,
+          "repairs": 89,
+          "harm": 67,
+          "agreement": 11394
+        },
+        "entropy": {
+          "switched": 1408,
+          "correct": 6025,
+          "repairs": 60,
+          "harm": 47,
+          "agreement": 11245
+        },
+        "half": {
+          "switched": 1408,
+          "correct": 6071,
+          "repairs": 195,
+          "harm": 136,
+          "agreement": 11561
+        },
+        "one": {
+          "switched": 1408,
+          "correct": 6088,
+          "repairs": 212,
+          "harm": 136,
+          "agreement": 11552
+        },
+        "two": {
+          "switched": 1408,
+          "correct": 6098,
+          "repairs": 227,
+          "harm": 141,
+          "agreement": 11534
+        },
+        "oracle": {
+          "switched": 1408,
+          "correct": 6824,
+          "repairs": 812,
+          "harm": 0,
+          "agreement": 11660
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1989,
+      "n": 12100,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5030,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 9193
+        },
+        "original": {
+          "switched": 12100,
+          "correct": 5115,
+          "repairs": 663,
+          "harm": 578,
+          "agreement": 12100
+        },
+        "random": {
+          "switched": 1210,
+          "correct": 5048,
+          "repairs": 67,
+          "harm": 49,
+          "agreement": 9469
+        },
+        "gap": {
+          "switched": 1210,
+          "correct": 5070,
+          "repairs": 145,
+          "harm": 105,
+          "agreement": 9887
+        },
+        "confidence": {
+          "switched": 1210,
+          "correct": 5008,
+          "repairs": 42,
+          "harm": 64,
+          "agreement": 9725
+        },
+        "entropy": {
+          "switched": 1210,
+          "correct": 5017,
+          "repairs": 37,
+          "harm": 50,
+          "agreement": 9630
+        },
+        "half": {
+          "switched": 1210,
+          "correct": 5067,
+          "repairs": 151,
+          "harm": 114,
+          "agreement": 9893
+        },
+        "one": {
+          "switched": 1210,
+          "correct": 5084,
+          "repairs": 165,
+          "harm": 111,
+          "agreement": 9888
+        },
+        "two": {
+          "switched": 1210,
+          "correct": 5101,
+          "repairs": 189,
+          "harm": 118,
+          "agreement": 9878
+        },
+        "oracle": {
+          "switched": 1210,
+          "correct": 5693,
+          "repairs": 663,
+          "harm": 0,
+          "agreement": 9950
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1993,
+      "n": 8845,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3660,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6781
+        },
+        "original": {
+          "switched": 8845,
+          "correct": 3728,
+          "repairs": 465,
+          "harm": 397,
+          "agreement": 8845
+        },
+        "random": {
+          "switched": 884,
+          "correct": 3670,
+          "repairs": 51,
+          "harm": 41,
+          "agreement": 6993
+        },
+        "gap": {
+          "switched": 884,
+          "correct": 3709,
+          "repairs": 117,
+          "harm": 68,
+          "agreement": 7275
+        },
+        "confidence": {
+          "switched": 884,
+          "correct": 3675,
+          "repairs": 53,
+          "harm": 38,
+          "agreement": 7148
+        },
+        "entropy": {
+          "switched": 884,
+          "correct": 3672,
+          "repairs": 38,
+          "harm": 26,
+          "agreement": 7064
+        },
+        "half": {
+          "switched": 884,
+          "correct": 3716,
+          "repairs": 128,
+          "harm": 72,
+          "agreement": 7274
+        },
+        "one": {
+          "switched": 884,
+          "correct": 3721,
+          "repairs": 136,
+          "harm": 75,
+          "agreement": 7272
+        },
+        "two": {
+          "switched": 884,
+          "correct": 3722,
+          "repairs": 142,
+          "harm": 80,
+          "agreement": 7273
+        },
+        "oracle": {
+          "switched": 884,
+          "correct": 4125,
+          "repairs": 465,
+          "harm": 0,
+          "agreement": 7321
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 1997,
+      "n": 11846,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5119,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 9131
+        },
+        "original": {
+          "switched": 11846,
+          "correct": 5266,
+          "repairs": 666,
+          "harm": 519,
+          "agreement": 11846
+        },
+        "random": {
+          "switched": 1184,
+          "correct": 5119,
+          "repairs": 61,
+          "harm": 61,
+          "agreement": 9412
+        },
+        "gap": {
+          "switched": 1184,
+          "correct": 5159,
+          "repairs": 156,
+          "harm": 116,
+          "agreement": 9820
+        },
+        "confidence": {
+          "switched": 1184,
+          "correct": 5126,
+          "repairs": 64,
+          "harm": 57,
+          "agreement": 9636
+        },
+        "entropy": {
+          "switched": 1184,
+          "correct": 5131,
+          "repairs": 47,
+          "harm": 35,
+          "agreement": 9532
+        },
+        "half": {
+          "switched": 1184,
+          "correct": 5161,
+          "repairs": 159,
+          "harm": 117,
+          "agreement": 9816
+        },
+        "one": {
+          "switched": 1184,
+          "correct": 5164,
+          "repairs": 165,
+          "harm": 120,
+          "agreement": 9805
+        },
+        "two": {
+          "switched": 1184,
+          "correct": 5169,
+          "repairs": 181,
+          "harm": 131,
+          "agreement": 9796
+        },
+        "oracle": {
+          "switched": 1184,
+          "correct": 5785,
+          "repairs": 666,
+          "harm": 0,
+          "agreement": 9868
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 2001,
+      "n": 8718,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3751,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6713
+        },
+        "original": {
+          "switched": 8718,
+          "correct": 3813,
+          "repairs": 474,
+          "harm": 412,
+          "agreement": 8718
+        },
+        "random": {
+          "switched": 871,
+          "correct": 3761,
+          "repairs": 49,
+          "harm": 39,
+          "agreement": 6921
+        },
+        "gap": {
+          "switched": 871,
+          "correct": 3770,
+          "repairs": 97,
+          "harm": 78,
+          "agreement": 7185
+        },
+        "confidence": {
+          "switched": 871,
+          "correct": 3751,
+          "repairs": 45,
+          "harm": 45,
+          "agreement": 7082
+        },
+        "entropy": {
+          "switched": 871,
+          "correct": 3758,
+          "repairs": 41,
+          "harm": 34,
+          "agreement": 7002
+        },
+        "half": {
+          "switched": 871,
+          "correct": 3780,
+          "repairs": 106,
+          "harm": 77,
+          "agreement": 7193
+        },
+        "one": {
+          "switched": 871,
+          "correct": 3784,
+          "repairs": 111,
+          "harm": 78,
+          "agreement": 7188
+        },
+        "two": {
+          "switched": 871,
+          "correct": 3775,
+          "repairs": 117,
+          "harm": 93,
+          "agreement": 7173
+        },
+        "oracle": {
+          "switched": 871,
+          "correct": 4225,
+          "repairs": 474,
+          "harm": 0,
+          "agreement": 7251
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 2005,
+      "n": 11664,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5128,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8970
+        },
+        "original": {
+          "switched": 11664,
+          "correct": 5325,
+          "repairs": 681,
+          "harm": 484,
+          "agreement": 11664
+        },
+        "random": {
+          "switched": 1166,
+          "correct": 5147,
+          "repairs": 70,
+          "harm": 51,
+          "agreement": 9251
+        },
+        "gap": {
+          "switched": 1166,
+          "correct": 5192,
+          "repairs": 159,
+          "harm": 95,
+          "agreement": 9627
+        },
+        "confidence": {
+          "switched": 1166,
+          "correct": 5153,
+          "repairs": 75,
+          "harm": 50,
+          "agreement": 9487
+        },
+        "entropy": {
+          "switched": 1166,
+          "correct": 5143,
+          "repairs": 53,
+          "harm": 38,
+          "agreement": 9369
+        },
+        "half": {
+          "switched": 1166,
+          "correct": 5196,
+          "repairs": 168,
+          "harm": 100,
+          "agreement": 9626
+        },
+        "one": {
+          "switched": 1166,
+          "correct": 5203,
+          "repairs": 175,
+          "harm": 100,
+          "agreement": 9619
+        },
+        "two": {
+          "switched": 1166,
+          "correct": 5234,
+          "repairs": 203,
+          "harm": 97,
+          "agreement": 9604
+        },
+        "oracle": {
+          "switched": 1166,
+          "correct": 5809,
+          "repairs": 681,
+          "harm": 0,
+          "agreement": 9720
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 2009,
+      "n": 13042,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5433,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 9998
+        },
+        "original": {
+          "switched": 13042,
+          "correct": 5677,
+          "repairs": 818,
+          "harm": 574,
+          "agreement": 13042
+        },
+        "random": {
+          "switched": 1304,
+          "correct": 5462,
+          "repairs": 89,
+          "harm": 60,
+          "agreement": 10283
+        },
+        "gap": {
+          "switched": 1304,
+          "correct": 5506,
+          "repairs": 189,
+          "harm": 116,
+          "agreement": 10761
+        },
+        "confidence": {
+          "switched": 1304,
+          "correct": 5452,
+          "repairs": 81,
+          "harm": 62,
+          "agreement": 10586
+        },
+        "entropy": {
+          "switched": 1304,
+          "correct": 5449,
+          "repairs": 62,
+          "harm": 46,
+          "agreement": 10459
+        },
+        "half": {
+          "switched": 1304,
+          "correct": 5521,
+          "repairs": 205,
+          "harm": 117,
+          "agreement": 10765
+        },
+        "one": {
+          "switched": 1304,
+          "correct": 5525,
+          "repairs": 210,
+          "harm": 118,
+          "agreement": 10760
+        },
+        "two": {
+          "switched": 1304,
+          "correct": 5533,
+          "repairs": 227,
+          "harm": 127,
+          "agreement": 10752
+        },
+        "oracle": {
+          "switched": 1304,
+          "correct": 6251,
+          "repairs": 818,
+          "harm": 0,
+          "agreement": 10879
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 2013,
+      "n": 11654,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 4958,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 8889
+        },
+        "original": {
+          "switched": 11654,
+          "correct": 5064,
+          "repairs": 651,
+          "harm": 545,
+          "agreement": 11654
+        },
+        "random": {
+          "switched": 1165,
+          "correct": 4985,
+          "repairs": 81,
+          "harm": 54,
+          "agreement": 9185
+        },
+        "gap": {
+          "switched": 1165,
+          "correct": 4988,
+          "repairs": 131,
+          "harm": 101,
+          "agreement": 9561
+        },
+        "confidence": {
+          "switched": 1165,
+          "correct": 4970,
+          "repairs": 67,
+          "harm": 55,
+          "agreement": 9415
+        },
+        "entropy": {
+          "switched": 1165,
+          "correct": 4966,
+          "repairs": 48,
+          "harm": 40,
+          "agreement": 9297
+        },
+        "half": {
+          "switched": 1165,
+          "correct": 4986,
+          "repairs": 135,
+          "harm": 107,
+          "agreement": 9554
+        },
+        "one": {
+          "switched": 1165,
+          "correct": 4985,
+          "repairs": 143,
+          "harm": 116,
+          "agreement": 9552
+        },
+        "two": {
+          "switched": 1165,
+          "correct": 4996,
+          "repairs": 154,
+          "harm": 116,
+          "agreement": 9543
+        },
+        "oracle": {
+          "switched": 1165,
+          "correct": 5609,
+          "repairs": 651,
+          "harm": 0,
+          "agreement": 9621
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 2017,
+      "n": 8179,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 3525,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 6313
+        },
+        "original": {
+          "switched": 8179,
+          "correct": 3621,
+          "repairs": 455,
+          "harm": 359,
+          "agreement": 8179
+        },
+        "random": {
+          "switched": 817,
+          "correct": 3557,
+          "repairs": 60,
+          "harm": 28,
+          "agreement": 6505
+        },
+        "gap": {
+          "switched": 817,
+          "correct": 3550,
+          "repairs": 104,
+          "harm": 79,
+          "agreement": 6773
+        },
+        "confidence": {
+          "switched": 817,
+          "correct": 3545,
+          "repairs": 58,
+          "harm": 38,
+          "agreement": 6688
+        },
+        "entropy": {
+          "switched": 817,
+          "correct": 3544,
+          "repairs": 44,
+          "harm": 25,
+          "agreement": 6584
+        },
+        "half": {
+          "switched": 817,
+          "correct": 3549,
+          "repairs": 112,
+          "harm": 88,
+          "agreement": 6784
+        },
+        "one": {
+          "switched": 817,
+          "correct": 3556,
+          "repairs": 117,
+          "harm": 86,
+          "agreement": 6774
+        },
+        "two": {
+          "switched": 817,
+          "correct": 3558,
+          "repairs": 126,
+          "harm": 93,
+          "agreement": 6766
+        },
+        "oracle": {
+          "switched": 817,
+          "correct": 3980,
+          "repairs": 455,
+          "harm": 0,
+          "agreement": 6821
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 2021,
+      "n": 13399,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 5549,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 10198
+        },
+        "original": {
+          "switched": 13399,
+          "correct": 5743,
+          "repairs": 774,
+          "harm": 580,
+          "agreement": 13399
+        },
+        "random": {
+          "switched": 1339,
+          "correct": 5565,
+          "repairs": 79,
+          "harm": 63,
+          "agreement": 10527
+        },
+        "gap": {
+          "switched": 1339,
+          "correct": 5602,
+          "repairs": 173,
+          "harm": 120,
+          "agreement": 10932
+        },
+        "confidence": {
+          "switched": 1339,
+          "correct": 5579,
+          "repairs": 89,
+          "harm": 59,
+          "agreement": 10806
+        },
+        "entropy": {
+          "switched": 1339,
+          "correct": 5575,
+          "repairs": 69,
+          "harm": 43,
+          "agreement": 10668
+        },
+        "half": {
+          "switched": 1339,
+          "correct": 5606,
+          "repairs": 177,
+          "harm": 120,
+          "agreement": 10937
+        },
+        "one": {
+          "switched": 1339,
+          "correct": 5607,
+          "repairs": 180,
+          "harm": 122,
+          "agreement": 10931
+        },
+        "two": {
+          "switched": 1339,
+          "correct": 5615,
+          "repairs": 197,
+          "harm": 131,
+          "agreement": 10918
+        },
+        "oracle": {
+          "switched": 1339,
+          "correct": 6323,
+          "repairs": 774,
+          "harm": 0,
+          "agreement": 11067
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "year": 2025,
+      "n": 16358,
+      "arms": {
+        "rounded": {
+          "switched": 0,
+          "correct": 7010,
+          "repairs": 0,
+          "harm": 0,
+          "agreement": 12539
+        },
+        "original": {
+          "switched": 16358,
+          "correct": 7154,
+          "repairs": 939,
+          "harm": 795,
+          "agreement": 16358
+        },
+        "random": {
+          "switched": 1635,
+          "correct": 7028,
+          "repairs": 101,
+          "harm": 83,
+          "agreement": 12927
+        },
+        "gap": {
+          "switched": 1635,
+          "correct": 7057,
+          "repairs": 212,
+          "harm": 165,
+          "agreement": 13482
+        },
+        "confidence": {
+          "switched": 1635,
+          "correct": 7043,
+          "repairs": 119,
+          "harm": 86,
+          "agreement": 13289
+        },
+        "entropy": {
+          "switched": 1635,
+          "correct": 7026,
+          "repairs": 87,
+          "harm": 71,
+          "agreement": 13137
+        },
+        "half": {
+          "switched": 1635,
+          "correct": 7050,
+          "repairs": 218,
+          "harm": 178,
+          "agreement": 13479
+        },
+        "one": {
+          "switched": 1635,
+          "correct": 7039,
+          "repairs": 218,
+          "harm": 189,
+          "agreement": 13471
+        },
+        "two": {
+          "switched": 1635,
+          "correct": 7056,
+          "repairs": 233,
+          "harm": 187,
+          "agreement": 13445
+        },
+        "oracle": {
+          "switched": 1635,
+          "correct": 7949,
+          "repairs": 939,
+          "harm": 0,
+          "agreement": 13583
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "rounded": {
+      "switched": 0,
+      "correct": 308798,
+      "agreement": 554235,
+      "repairs": 0,
+      "harm": 0
+    },
+    "original": {
+      "switched": 726789,
+      "correct": 324693,
+      "agreement": 726789,
+      "repairs": 46716,
+      "harm": 30821
+    },
+    "random": {
+      "switched": 72645,
+      "correct": 310477,
+      "agreement": 571670,
+      "repairs": 4774,
+      "harm": 3095
+    },
+    "gap": {
+      "switched": 72645,
+      "correct": 313467,
+      "agreement": 595853,
+      "repairs": 10960,
+      "harm": 6291
+    },
+    "confidence": {
+      "switched": 72645,
+      "correct": 310482,
+      "agreement": 589522,
+      "repairs": 5570,
+      "harm": 3886
+    },
+    "entropy": {
+      "switched": 72645,
+      "correct": 309447,
+      "agreement": 579484,
+      "repairs": 3270,
+      "harm": 2621
+    },
+    "half": {
+      "switched": 72645,
+      "correct": 313765,
+      "agreement": 595907,
+      "repairs": 11417,
+      "harm": 6450
+    },
+    "one": {
+      "switched": 72645,
+      "correct": 314054,
+      "agreement": 595882,
+      "repairs": 11848,
+      "harm": 6592
+    },
+    "two": {
+      "switched": 72645,
+      "correct": 314615,
+      "agreement": 595405,
+      "repairs": 12630,
+      "harm": 6813
+    },
+    "oracle": {
+      "switched": 72645,
+      "correct": 355514,
+      "agreement": 604870,
+      "repairs": 46716,
+      "harm": 0
+    }
+  },
+  "pair": [
+    "two",
+    "gap"
+  ],
+  "contrast": {
+    "diff": 1148,
+    "points": 0.15795505985918884,
+    "wins": 23,
+    "ties": 0,
+    "losses": 0,
+    "equal_speech_points": 0.15908621485626437,
+    "interval": [
+      0.13238891537759515,
+      0.18298544053193647
+    ],
+    "delete": [
+      0.15260195062569712,
+      0.16364134011192835
+    ]
+  },
+  "gate": true,
+  "rows_digest": "8c8791c9be80e219d08bffe88c8ba0ff436263deaad6d6c6a176c735905a4f81"
+}

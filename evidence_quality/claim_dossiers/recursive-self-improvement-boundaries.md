@@ -2,11 +2,11 @@
 
 Chapter ID: `recursive-self-improvement-boundaries`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/recursive-self-improvement-boundaries.qmd) · [Check the review](../../evidence_quality/claim_reviews/recursive-self-improvement-boundaries.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -84,9 +84,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `recursive-self-improvement-boundaries.formal.self-improvement-boundary-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | Protected-invariant weakening, authority widening, self-ratified objectives, missing independent evaluation or monitoring, stale gates, missing rollback or residual custody, and support or release laundering block the reachable lifecycle. |
 | `recursive-self-improvement-boundaries.formal.self-improvement-boundary-transition-route-envelope` | `formal_target` | `formal` | `semantically_reviewed` | A versioned eight-stage self-improvement proposal-to-outcome lifecycle reaches all 118 finite routes, binds exact identity and full-state custody, and requires material-change invalidation before version-2 readmission. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

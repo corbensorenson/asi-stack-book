@@ -11,7 +11,7 @@ import json
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
-from run_validation_registry import execution_contract
+from run_validation_registry import base_unit, execution_contract, unit_inputs
 
 
 @lru_cache(maxsize=8192)
@@ -73,8 +73,20 @@ def graph_errors(registry: dict) -> list[str]:
             errors.append(f"{prefix}: a reviewable rebuild command is required")
         if row.get("mode") == "review_required" and not row.get("review_boundary"):
             errors.append(f"{prefix}: a manual review boundary is required")
-        if row.get("bound_input_owner") not in {None, "human_reader_current"}:
+        if row.get("bound_input_owner") not in {None, "human_reader_current", "claim_census", "chapter_source_notes",
+                                                "public_product_manifests", "research_studies"}:
             errors.append(f"{prefix}: unknown dynamic input owner")
+        # A status record may also contain historical decisions. Only the
+        # named fields need review. Never mark the whole record for rebuild.
+        review = row.get("review_fields", {})
+        inputs = {path for unit in registry["units"] if unit["id"] in row["checks"]
+                  for path in unit.get("input_artifacts", [])}
+        if not isinstance(review, dict) or any(
+            path not in inputs or path in row["outputs"] or not isinstance(fields, list)
+            or not fields or any(not isinstance(key, str) or not key.strip() for key in fields)
+            for path, fields in review.items()
+        ):
+            errors.append(f"{prefix}: live review fields require a checked input separate from generated outputs")
     return errors
 
 
@@ -89,6 +101,79 @@ def expanded_outputs(root: Path, selectors: list[str]) -> list[str]:
     return sorted(outputs)
 
 
+def study_inputs(root: Path) -> set[str]:
+    """Resolve the excerpt builder's inputs without executing any study."""
+    import research_studies as studies
+
+    def read(name: str | Path) -> bytes:
+        return (root / normalized_path(str(name))).read_bytes()
+
+    paths = studies.input_paths(json.loads(read(studies.RECORDS)))
+    paths.update(studies.audit_replay_paths(read))
+    paths.update(studies.git_replay_paths(read))
+    return {normalized_path(path.as_posix()) for path in paths}
+
+
+def public_product_inputs(root: Path, studies: set[str]) -> set[str]:
+    """Use the builder's manifest readers without building a status or replaying a study."""
+    import build_knowledge_graph_companion as graph
+
+    def read(name: str | Path) -> bytes:
+        return (root / normalized_path(str(name))).read_bytes()
+
+    return studies | {normalized_path(str(path)) for path in graph.input_paths(read)}
+
+
+def projection_owners(registry: dict, root: Path) -> list[dict]:
+    """Resolve manifest-bound inputs and outputs against this checkout."""
+    owners = []
+    structure = None
+    studies = None
+    for row in registry["current_projections"]:
+        inputs = list(row["inputs"])
+        output_selectors = list(row["outputs"])
+        if row["id"] == "x-local-manifest":
+            from synopsis_sources import CROSSWALK, source_paths
+            claims = json.loads((root / CROSSWALK).read_bytes())["claims"]
+            inputs = sorted(set(inputs) | set(source_paths(claims).values()) | {
+                "scripts/synopsis_sources.py", "scripts/projection_files.py", "scripts/validate_x_article_synopsis.py",
+            })
+        if row.get("bound_input_owner") in {"claim_census", "chapter_source_notes"} and structure is None:
+            structure = json.loads((root / "book_structure.json").read_text(encoding="utf-8"))
+        if row.get("bound_input_owner") == "human_reader_current":
+            # The registered Reader check names the unit panels. A directory
+            # glob would miss a deleted panel and also pick up stray drafts.
+            for unit in registry["units"]:
+                if unit["id"] in row["checks"]:
+                    output_selectors.extend(
+                        normalized_path(path) for path in unit.get("input_artifacts", [])
+                        if matches(path, "editions/reader_manuscript/current/generated/unit-*-status.qmd")
+                    )
+        if row.get("bound_input_owner") in {"research_studies", "public_product_manifests"}:
+            if studies is None:
+                studies = study_inputs(root)
+            paths = studies if row["bound_input_owner"] == "research_studies" else public_product_inputs(root, studies)
+            inputs = sorted(set(inputs) | paths)
+        if row.get("bound_input_owner") == "chapter_source_notes":
+            # The production ledger hashes each assigned note, including uses
+            # that have no claim mapping yet. Ignore unrelated draft notes.
+            notes = {normalized_path(f"sources/source_notes/{source_id}.md")
+                     for part in structure["parts"] for chapter in part["chapters"]
+                     for source_id in chapter["source_ids"]}
+            inputs.extend(sorted(notes))
+        if row.get("bound_input_owner") == "claim_census":
+            # Use the builder's chapter boundary even if a generated file is
+            # missing. Supplemental dossiers in this directory have other owners.
+            from build_claim_atom_registry import chapters
+
+            reviews = json.loads((root / "evidence_quality/claim_atom_reviews.json").read_text(encoding="utf-8"))
+            inputs.extend(normalized_path(path) for path in reviews["review_files"])
+            output_selectors.extend(normalized_path(f"evidence_quality/claim_dossiers/{chapter['id']}.md")
+                                    for chapter in chapters(structure))
+        owners.append({**row, "inputs": inputs, "outputs": output_selectors})
+    return owners
+
+
 def plan(registry: dict, changed: list[str], root: Path) -> dict:
     errors = graph_errors(registry)
     if errors:
@@ -96,8 +181,9 @@ def plan(registry: dict, changed: list[str], root: Path) -> dict:
     changed = sorted({normalized_path(path) for path in changed})
     selected = {}
     affected_paths = set(changed)
-    for row in registry.get("current_projections", []):
+    for row in projection_owners(registry, root):
         inputs = list(row["inputs"])
+        output_selectors = row["outputs"]
         if row.get("bound_input_owner") == "human_reader_current":
             # Reuse the named crosswalk's actual input catalogue, rather than
             # creating another maintained list of its evidence/proof routes.
@@ -105,26 +191,43 @@ def plan(registry: dict, changed: list[str], root: Path) -> dict:
             inputs.extend(normalized_path(ref["path"]) for unit in crosswalk["units"]
                           for owner in unit["owners"] for ref in owner["artifact_refs"])
         direct = sorted(path for path in changed if any(matches(path, pattern) for pattern in inputs))
-        changed_outputs = sorted(path for path in changed if any(matches(path, pattern) for pattern in row["outputs"]))
+        changed_outputs = sorted(path for path in changed if any(matches(path, pattern) for pattern in output_selectors))
         parents = [name for name in row["depends_on"] if name in selected]
         # Explicit edges remain inspectable and do not accidentally infer cycles
         # from projections that edit a generated block inside their own input.
         if not direct and not changed_outputs and not parents:
             continue
-        outputs = expanded_outputs(root, row["outputs"])
+        outputs = expanded_outputs(root, output_selectors)
         affected_paths.update(outputs)
         selected[row["id"]] = {**row, "changed_inputs": direct, "changed_outputs": changed_outputs, "affected_upstream_owners": parents,
                                 "expanded_outputs": outputs}
     consumers = {name for row in selected.values() for name in row["checks"]}
+    # Most declared inputs are literal files or directory roots. Index the
+    # changed paths once, including absent or proposed files. Only globs
+    # need to scan the set, and many consumers share the same glob.
+    affected_by_selector: dict[str, set[str]] = {}
+    for path in affected_paths:
+        prefix = normalized_path(path)
+        while prefix:
+            affected_by_selector.setdefault(prefix, set()).add(path)
+            prefix = prefix.rpartition("/")[0]
+
+    def selected_paths(selector: str) -> set[str]:
+        normalized_path(selector)
+        if any(char in selector for char in "*?["):
+            if selector not in resolved_globs:
+                resolved_globs[selector] = set(fnmatch.filter(affected_paths, selector))
+            return resolved_globs[selector] | affected_by_selector.get(selector, set())
+        return affected_by_selector.get(selector, set())
+
+    resolved_globs: dict[str, set[str]] = {}
     unit_rows = []
     unknown = []
     for unit in registry["units"]:
-        inputs = unit.get("input_artifacts", [])
+        inputs = unit_inputs(registry, unit)
         if not inputs:
             unknown.append(unit["id"])
-        reasons = sorted(path for path in affected_paths if any(
-            matches(path, pattern) or path.startswith(pattern.rstrip("/") + "/")
-            for pattern in inputs))
+        reasons = sorted({path for selector in inputs for path in selected_paths(selector)})
         if unit["id"] in consumers or reasons or f"scripts/{unit['script']}" in changed:
             unit_rows.append({"id": unit["id"], "tier": unit["execution_tier"], "script": unit["script"],
                               "args": unit["args"], "affected_inputs": reasons,
@@ -152,12 +255,13 @@ def plan(registry: dict, changed: list[str], root: Path) -> dict:
         row["projection_owners"] = [name for name, owner in selected.items() if row["id"] in owner["checks"]]
         if "selection_reason" not in row:
             row["selection_reason"] = "named_projection_consumer" if row["projection_owners"] else "declared_input_or_checker_changed"
-    capabilities = sorted({name for row in unit_rows for name in row["execution_contract"].get("capabilities", [])})
+    base = base_unit(registry)
+    capabilities = sorted({name for row in unit_rows for name in row["execution_contract"].get("capabilities", [])}
+                          | set(base["execution"]["capabilities"]))
     unreviewed = [row["id"] for row in unit_rows if row["execution_contract"].get("review_state") != "reviewed"]
-    base_contract = execution_contract(registry, {"execution": {"side_effects": "read_only", "review_state": "reviewed", "depends_on": []}})
     return {"schema_version": "asi_stack.current_projection_plan.v1", "changed_paths": changed,
             "projections": list(selected.values()), "checks": unit_rows,
-            "base_gate": {"script": registry.get("base_gate", {}).get("script", "validate_book.py"), "execution_contract": base_contract},
+            "base_gate": {"script": base["script"], "execution_contract": execution_contract(registry, base)},
             "execution_preview": {"capabilities": capabilities, "unreviewed_contracts": unreviewed,
                                   "status": "incomplete_contract_review" if unreviewed else "declared_contracts_only",
                                   "scope": "Declared prerequisites, side effects and per-unit wall-time ceilings; budgets are not duration estimates and unreviewed defaults do not establish complete capability coverage."},

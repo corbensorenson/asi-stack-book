@@ -6,7 +6,7 @@ from __future__ import annotations
 import copy
 from pathlib import Path
 
-from build_canonical_public_status import ROOT, load_json, validate_against_schema
+from build_canonical_public_status import ROOT, current_claim_errors, load_json, validate_against_schema
 
 
 ROADMAP = ROOT / "docs/post_v2_2_implementation_completion_roadmap.md"
@@ -198,7 +198,8 @@ def semantic_errors(data: dict) -> list[str]:
         if roadmap.count(f"`{lane_id}`") < 1:
             errors.append(f"roadmap does not define {lane_id}")
 
-    live_claim_identity = f"{live_chapter_count}/{live_chapter_count} chapter-core claims at `argument`"
+    errors.extend(current_claim_errors("README.md", data["readme"], live_chapter_count))
+    errors.extend(current_claim_errors("index.qmd", data["index"], live_chapter_count))
     current_public_identity = [
         f"all {live_chapter_count} chapters",
         f"{live_chapter_count}-chapter architecture index",
@@ -208,7 +209,6 @@ def semantic_errors(data: dict) -> list[str]:
         ACTIVE_CURRENT_PATH,
         ACTIVE_CURRENT_STATUS_PATH,
         "v2.3.0",
-        f"All {live_chapter_count} live chapter-core claims remain at `argument`",
         f"all {live_chapter_count} manifest chapters",
         "mutable root site and `/latest/` are the canonical current publication",
     ]
@@ -221,7 +221,6 @@ def semantic_errors(data: dict) -> list[str]:
         ACTIVE_CURRENT_PATH,
         ACTIVE_CURRENT_STATUS_PATH,
         "v2.3.0",
-        live_claim_identity,
         *current_public_identity,
     ]:
         if phrase not in data["index"]:

@@ -4,7 +4,7 @@ chapter_id: "inter-stack-protocols-identity-and-economic-exchange"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_mcp_protocol_2025_11_25"
   - "ext_a2a_protocol_1_0_0"
@@ -24,6 +24,15 @@ open_evidence_gaps:
   - "The exact 25-theorem Lean surface, six-event lifecycle, nine-route fixture, and independent consumer establish only finite record and transition consequences; they do not establish any real protocol, identity, credential, policy, receipt, payment, peer, privacy, or task-quality result."
   - "Run the prospectively fixed natural-workload campaign across real public-safe protocol implementations, identity methods, credentials, bounded delegation, value simulation, adversarial controls, causal ablations, independent reproduction, and transfer before promoting any interoperability claim."
 ---
+
+**Leave the 40 credits reserved.** A translation service returns the
+requested document and marks the task complete. The new version preserves
+the document identifier but loses a restriction on how the analysis may
+be used. The customer disputes the delivery.
+
+A signature can identify who sent the translation. It cannot recover
+the missing meaning. Ask for a corrected translation and compare the
+restriction in both versions before [settling the account](#worked-trace-the-translated-analysis-with-a-disputed-receipt).
 
 ## Chapter status
 
@@ -58,27 +67,19 @@ remote effect.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A signed request-response message is the simpler baseline, but it cannot by itself preserve semantic facets, local effect authority, reservation versus settlement, revocation races, dispute, and residual custody.
+**Concrete lens.** Who can confirm that the revised wording still rules out the same use
+when the two organizations use different terms?
 
-Intelligent systems will not remain one program on one machine for long. A planner may
-ask a remote specialist for analysis, an agent may ask a tool for an effect, a
-service may return an artifact, and an organization may reserve budget for work
-that takes place across several operators. Each handoff raises consequential
-questions: Who asked? Who is receiving the
-request? What exactly was requested? Whose authority is being used? When does
-that authority expire? What did the other side actually return? Who owns the
-remaining uncertainty when it fails?
+Give a bilingual reviewer one permitted example and one prohibited
+example. Ask for decisions under each version without telling the
+reviewer which document came first. If a decision changes, leave the
+dispute open and record the exact disagreement.
 
-Protocol standards help systems speak the same language. Identity and credentials
-carry participant claims. Payment protocols show how value can move across
-separate networks. A governed stack keeps communication, identity, authorization,
-economic commitment, result evidence, and residual responsibility as separate
-records, joined only at a deliberate dispatch gate.
-
-That is the difference between an ecosystem of helpful integrations and an
-ecosystem of invisible delegated power. Its purpose is not distrust of every
-remote system. It is to refuse to let convenience turn a message into ambient
-authority.
+Compare the proposed exchange process with an ordinary checked translation
+and a separate payment record. Both should let a customer accept the
+corrected document without granting permission to deploy it. Look for a
+dispute that only the more elaborate process can resolve before charging
+both parties to maintain it.
 :::
 
 ## Problem
@@ -267,7 +268,10 @@ The operational lifecycle has eighteen explicit stages:
     workloads.
 
 ```{mermaid}
+%%| fig-cap: "Proposed exchange rule. An archive may be able to send a dataset while the receiving lab lacks permission to reuse it for teaching. Check both purposes."
 flowchart LR
+  accTitle: What each party to an exchange must decide locally
+  accDescr: Bring together delegation, the task and recipient, local verification and a reserved budget. A gap sends the request to review or denial. An accepted handoff produces a record of effects and remaining duties. Expiry or a later dispute may bring those duties back for review.
   P["Principal and delegated authority"] --> X["Versioned exchange contract"]
   D["Protocol, endpoint, capability, task/artifact"] --> X
   I["Identity and credential verification"] --> V["Local verification bundle"]
@@ -349,14 +353,12 @@ properties, and the core claim remains at `argument`.
 
 ### Federated meaning without forced equivalence
 
-The Platonic World Model extends protocol negotiation with signed semantic
-packets and typed mappings. Mappings can be exact, contextual, broader,
-narrower, overlapping, translated, analogous, successor, disputed, or
-incompatible; they carry direction, scope, evidence, authority, version
-compatibility, expiry, and expected information loss. An incoming packet may be
-trusted, imported as another agent's belief, translated, quarantined, or
-rejected. It never writes canonical local meaning merely because its signature
-is valid.
+A signed message reports the “cost” of a run. Does it include failed
+attempts? Under Sorenson’s [packet proposal](../papers/platonic_world_model.html#signed-semantic-packets), a recipient can
+retain the sender’s assertion without adopting that definition.
+Record the direction, scope, evidence, versions, authority and expected
+loss for any translation. An [agreement for one task](../papers/platonic_world_model.html#task-local-interoperability) can expire
+with that task. The example leaves the lifetime of other agreements open.
 
 Coordination can use a task-local bridge without asserting global metaphysical
 agreement. The bridge names the specific operation, units, tolerance, time,
@@ -751,36 +753,32 @@ protocol or runtime.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Inter-Stack Protocols, Identity, and Economic Exchange's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `platonic_world_model` | Metadata-first comparator: [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Corben-authored July 2026 conceptual architecture and falsifiable research program for semantic continuity through stable Form lineages, immutable semantic versions, typed Essence Contracts, six mutually constraining planes, explicit proposition-attestation-commitment-proof separation, branch-protected world dynamics, qualified grounding, semantic transactions, runtime packet compilation, and federated mappings. Existing chapters are upgraded first; no implemented substrate, benchmark result, philosophical solution to grounding, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `qcsa_whitepaper` | Passage-reviewed comparator: [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Supplies namespace-qualified stable identities, signed SACs, atlas epochs, mapping manifests, migration lineage, and uncertainty-preserving translation as candidate cross-stack semantic exchange records; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. No peer federation, trust, settlement, privacy, chapter-core promotion, AGI, or ASI result is established. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_openclaw_agent_runtime_2026` | Passage-reviewed comparator: OpenClaw Gateway, Agent Runtime, ACP, and Self-Learning Architecture. Supplies a current implementation comparator for typed gateway requests and events, device identity and pairing, idempotency keys, ACP session routing, and the explicit distinction between a local channel/session key and a harness-local resume identifier whose upstream loading authorization belongs to the external backend. | Official software and documentation review only; protocol shape, pairing, and policy checks do not establish peer trust, delegated authority correctness, harness confinement, delivery, settlement, or end-to-end effect safety, and no local run was reproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `platonic_world_model` | **Author manuscript** · [The Platonic World Model: A Semantic Constitution for Grounded, Proof-Carrying, Self-Editing Artificial Intelligence](../papers/platonic_world_model.html). Lets a recipient qualify or decline a signed record and restrict an agreement to a particular task. | The example agreement expires with the task. That example supplies no universal lifetime for all mappings. |
+| `qcsa_whitepaper` | **Author manuscript** · [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Supplies namespace-qualified stable identities, signed SACs, atlas epochs, mapping manifests, migration lineage, and uncertainty-preserving translation as candidate cross-stack semantic exchange records; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. No peer federation, trust, settlement, privacy, chapter-core promotion, AGI, or ASI result is established. |
+| `ext_openclaw_agent_runtime_2026` | **Source note only** · OpenClaw Gateway, Agent Runtime, ACP, and Self-Learning Architecture. Supplies a current implementation comparator for typed gateway requests and events, device identity and pairing, idempotency keys, ACP session routing, and the explicit distinction between a local channel/session key and a harness-local resume identifier whose upstream loading authorization belongs to the external backend. | Official software and documentation review only; protocol shape, pairing, and policy checks do not establish peer trust, delegated authority correctness, harness confinement, delivery, settlement, or end-to-end effect safety, and no local run was reproduced. |
 
 <!-- manifest-source-reconciliation:end -->
 :::
 
 ## Summary
 
-Cross-stack interaction is a governed handoff, not a message-shaped permission.
-The exchange contract keeps protocol structure, actor identity, credential
-verification, delegated authority, local authorization, privacy obligations,
-economic commitment, result evidence, revocation, dispute, and residual
-ownership distinct until existing local owners make bounded decisions. It gives
-a remote request durable local meaning without pretending that a common
-protocol eliminates independent judgment.
+North reserves 40 credits for South to translate a report.
+South returns a readable document with the expected identifier and marks the job complete.
+Should North pay?
+In the [disputed exchange](#worked-trace-the-translated-analysis-with-a-disputed-receipt), the translation drops a restriction on use.
+Someone relying on the translated version could draw the wrong conclusion about what they may do.
 
-That separation protects both people and systems. It stops a remote response
-from being mistaken for truth, a credential from becoming ambient authority, and
-a budget reservation from becoming a hidden promise. When the contract is
-incomplete, the honest answer is not a more persuasive message. It is repair,
-accountable review, dispute, or denial with a residual that someone can still
-find and own. The present proof establishes nine finite route consequences. A
-claim of useful, secure, private, economically correct interoperability requires
-the prospectively fixed natural-workload, adversarial, causal-ablation,
-independent-reproduction, and transfer campaign described above.
+North can acknowledge delivery while disputing acceptance.
+Keep the original restriction beside the translated passage, record who found the discrepancy and leave the reservation separate from any payment.
+A corrected translation would give the reviewer something new to assess.
+It would leave the earlier dispute part of the history.
+
+The case assumes the parties can compare both versions and know which terms apply.
+It gives no estimate of how often translations lose a condition or how much the work was worth.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -817,8 +815,5 @@ Across 80 atoms, the terminal ledger records 80 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Inter-stack contracts make remote work legible, but a verified exchange receipt
-does not certify the population that repeated exchange creates. **Multi-Agent Dynamics, Collective Intelligence, and Systemic Risk** owns cooperation,
-competition, commitments, coalitions, collusion, correlated failure,
-concentration, externalities, and aggregate human influence across otherwise
-valid interactions.
+Now suppose five other teams bought their translations from South.
+Would agreement among the six reports make you more confident in the disputed passage? [Multi-Agent Dynamics, Collective Intelligence, and Systemic Risk](multi-agent-dynamics-collective-intelligence-and-systemic-risk.qmd) examines how a shared contributor can make separate decisions depend on the same error, and who bears the resulting cost.

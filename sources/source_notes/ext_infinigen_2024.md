@@ -5,8 +5,8 @@
 | Source ID | `ext_infinigen_2024` |
 | Source title | InfiniGen: Efficient Generative Inference of Large Language Models with Dynamic KV Cache Management |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | arXiv:2406.19707 / OSDI 2024, https://arxiv.org/abs/2406.19707 |
-| Ingestion basis | Public arXiv abstract and metadata inspected; paper, implementation, and results not reproduced locally. |
+| Source version / URL | arXiv:2406.19707 / OSDI 2024, https://arxiv.org/abs/2406.19707v1 |
+| Ingestion basis | July abstract review. Selected primary passages checked on 2026-12-12. No local run. |
 
 ## Thesis
 
@@ -24,12 +24,17 @@ predict important tokens, then fetch selected host-resident KV entries early.
 
 ## Evidence
 
-- The paper reports performance and accuracy improvements over prior
-  offloading-based KV methods.
-- Those results remain source-reported and method-, model-, context-, and
-  hardware-specific.
-- No minimal rehearsal, token predictor, KV fetch, accuracy, or performance
-  result was reproduced.
+[Table 2 and the cache pool discussion, p. 11](https://arxiv.org/pdf/2406.19707v1#page=11)
+compare eviction policies at 80% of the full cache size. On OPT 13B
+with WikiText-2, perplexity is 30.99 for FIFO and 10.55 for the
+counter policy. The full pool also displays 10.55. The memory limit
+alone cannot explain the difference. Recency-based eviction also
+gives 10.55 in this cell. Keep that simpler comparator.
+
+The denominator for 80% is the cache pool. Total device occupancy,
+answers on individual requests and language-model perplexity require
+separate measurements. The [OSDI version](https://www.usenix.org/conference/osdi24/presentation/lee)
+and preprint count as one study.
 
 ## Failure Modes
 

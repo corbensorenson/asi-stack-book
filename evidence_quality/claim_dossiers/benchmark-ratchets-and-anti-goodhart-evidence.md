@@ -2,11 +2,11 @@
 
 Chapter ID: `benchmark-ratchets-and-anti-goodhart-evidence`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd) · [Check the review](../../evidence_quality/claim_reviews/benchmark-ratchets-and-anti-goodhart-evidence.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -85,9 +85,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `benchmark-ratchets-and-anti-goodhart-evidence.formal.benchmarks-ratchet-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | The finite ratchet lifecycle quarantines suspected contamination, preserves quarantine across arbitrary finite suffixes, routes saturated clean instruments to regression-floor status, rejects missing transfer or preserved-evidence records without state change, makes closure absorbing, and proves that an aggregate pass count cannot exactly classify modeled promotion admissibility. |
 | `benchmark-ratchets-and-anti-goodhart-evidence.formal.benchmarks-ratchet-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | An independent benchmark anti-Goodhart consumer computes two valid fixtures and five rejected controls, recompiles the exact 29-declaration Lean surface, executes clean, saturated, and contaminated witnesses, checks all seven clean-trace splits, explores 19 reachable states through 114 transitions, checks 12 quarantine suffixes, and rejects 15 lifecycle plus 11 semantic mutations; executable totals remain separate from quantified Lean semantics. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

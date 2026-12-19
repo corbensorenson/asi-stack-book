@@ -3,19 +3,17 @@
 
 from __future__ import annotations
 
-import importlib.util
 import json
 from pathlib import Path
-import subprocess
 import sys
-import tempfile
 from typing import Any
+
+import build_audio_script
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "audio_script_probe_manifest.json"
 SUMMARY = ROOT / "docs" / "reader_audio_script_probe_manifest.md"
-SCRIPT = ROOT / "scripts" / "build_audio_script.py"
 REQUIRED_COMMAND_FRAGMENTS = (
     "python3 scripts/build_audio_script.py --check",
     "python3 scripts/build_audio_script.py",
@@ -149,38 +147,6 @@ def expected_script_order() -> list[str]:
         ]
     )
     return expected
-
-
-def load_audio_module() -> Any:
-    sys.path.insert(0, str((ROOT / "scripts").resolve()))
-    spec = importlib.util.spec_from_file_location("build_audio_script", SCRIPT)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Could not load {rel(SCRIPT)}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def generated_audio_manifest(errors: list[str]) -> tuple[dict[str, Any], Path | None, tempfile.TemporaryDirectory[str] | None]:
-    check = subprocess.run(
-        [sys.executable, str(SCRIPT), "--check"],
-        cwd=ROOT,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    if check.returncode != 0:
-        errors.append(f"`python3 scripts/build_audio_script.py --check` failed:\n{check.stdout}{check.stderr}")
-        return {}, None, None
-
-    module = load_audio_module()
-    temp_context = tempfile.TemporaryDirectory(prefix="asi-audio-probe-")
-    temp_path = Path(temp_context.name)
-    manifest = module.generate(temp_path)
-    if not isinstance(manifest, dict):
-        errors.append("Generated audio manifest must be an object.")
-        return {}, temp_path, temp_context
-    return manifest, temp_path, temp_context
 
 
 def validate_generated_workspace(
@@ -459,11 +425,8 @@ def validate_manifest(manifest: dict[str, Any]) -> list[str]:
         if phrase not in reading_non_claims:
             errors.append(f"audio_script_reading_flow_review.non_claims missing phrase: {phrase}")
 
-    generated, workspace, temp_context = generated_audio_manifest(errors)
-    if generated:
-        validate_generated_workspace(generated, workspace, manifest, errors)
-    if temp_context is not None:
-        temp_context.cleanup()
+    with build_audio_script.checked_workspace() as (directory, generated, _):
+        validate_generated_workspace(generated, directory, manifest, errors)
 
     return errors
 

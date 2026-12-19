@@ -12,6 +12,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from validate_reader_key_figures import PORTRAIT, REFERENCE, draft_record, figure_versions
+from repository_custody import historical_bytes
+
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLES = ROOT / "assets" / "styles.scss"
@@ -105,7 +108,7 @@ def fail(errors: list[str]) -> None:
 
 
 def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(draft_record(path))
 
 
 def colors_in(text: str) -> set[str]:
@@ -155,15 +158,11 @@ def key_figure_assets() -> list[Path]:
     return assets
 
 
-def inspect_figures(paths: list[Path], errors: list[str]) -> dict[str, Any]:
+def inspect_figures(sources: dict[Path, str], errors: list[str]) -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     counts = Counter()
     svg_colors: set[str] = set()
-    for path in paths:
-        if not path.exists():
-            errors.append(f"Missing key figure asset: {rel(path)}")
-            continue
-        text = path.read_text(encoding="utf-8")
+    for path, text in sources.items():
         svg_colors.update(colors_in(text))
         checks = {
             "role_img": 'role="img"' in text,
@@ -186,24 +185,14 @@ def inspect_figures(paths: list[Path], errors: list[str]) -> dict[str, Any]:
             }
         )
     return {
-        "figure_count": len(paths),
+        "figure_count": len(sources),
         "figure_rows": rows,
         "svg_color_count": len(svg_colors),
         "svg_accessibility_counts": dict(counts),
     }
 
 
-def observe() -> dict[str, Any]:
-    errors: list[str] = []
-    style_text = STYLES.read_text(encoding="utf-8")
-    css_colors = colors_in(style_text)
-    figure_paths = key_figure_assets()
-    figure_summary = inspect_figures(figure_paths, errors)
-    svg_colors: set[str] = set()
-    for path in figure_paths:
-        if path.exists():
-            svg_colors.update(colors_in(path.read_text(encoding="utf-8")))
-    combined_colors = css_colors | svg_colors
+def style_checks(style_text: str, errors: list[str]):
     style_variables = sorted(set(re.findall(r"--asi-[A-Za-z0-9_-]+", style_text)))
     style_groups: dict[str, dict[str, Any]] = {}
     for group, fragments in STYLE_FRAGMENT_GROUPS.items():
@@ -214,13 +203,43 @@ def observe() -> dict[str, Any]:
             "fragments_checked": len(fragments),
             "missing_fragments": missing,
         }
-    contrast = load_json(CONTRAST_MANIFEST)
-    contrast_summary = contrast.get("summary", {}) if isinstance(contrast, dict) else {}
-    color_families = dict(sorted(Counter(color_family(color) for color in combined_colors).items()))
-
     missing_variables = sorted(EXPECTED_STYLE_VARIABLES - set(style_variables))
     if missing_variables:
         errors.append(f"assets/styles.scss missing visual identity variables: {missing_variables}")
+
+    return style_variables, style_groups, missing_variables
+
+
+def observe(live_errors: list[str]) -> dict[str, Any]:
+    errors: list[str] = []
+    style_text = historical_bytes(REFERENCE, rel(STYLES)).decode()
+    style_variables, style_groups, missing_variables = style_checks(style_text, errors)
+    current_style = STYLES.read_text(encoding="utf-8")
+    style_checks(current_style, live_errors)
+    css_colors = colors_in(style_text)
+    figure_paths = key_figure_assets()
+    saved_sources = {}
+    current_landscapes = {}
+    current_colors = colors_in(current_style)
+    for path in figure_paths:
+        saved, current = figure_versions(path, live_errors)
+        saved_sources[path] = saved.decode()
+        text = current.decode()
+        current_colors.update(colors_in(text))
+        if rel(path) == PORTRAIT:
+            if 'viewBox="0 0 560 1190"' not in text:
+                live_errors.append(f"{PORTRAIT} needs its portrait layout")
+        else:
+            current_landscapes[path] = text
+    inspect_figures(current_landscapes, live_errors)
+    figure_summary = inspect_figures(saved_sources, errors)
+    svg_colors = set().union(*(colors_in(text) for text in saved_sources.values()))
+    combined_colors = css_colors | svg_colors
+    if {color_family(c) for c in current_colors} != set(EXPECTED_COLOR_FAMILIES):
+        live_errors.append("Current diagrams and styles changed the reviewed color families.")
+    contrast = load_json(CONTRAST_MANIFEST)
+    contrast_summary = contrast.get("summary", {}) if isinstance(contrast, dict) else {}
+    color_families = dict(sorted(Counter(color_family(color) for color in combined_colors).items()))
 
     return {
         "schema_version": "asi_stack.reader_visual_identity.v0",
@@ -410,7 +429,7 @@ def validate_review_doc(observed: dict[str, Any], errors: list[str]) -> None:
     if not REVIEW.exists():
         errors.append(f"Missing {rel(REVIEW)}.")
         return
-    text = REVIEW.read_text(encoding="utf-8")
+    text = draft_record(REVIEW).decode("utf-8")
     for fragment in (
         "Reader Visual Identity Review",
         COMMAND,
@@ -430,23 +449,19 @@ def validate_review_doc(observed: dict[str, Any], errors: list[str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write-result", action="store_true", help="write the tracked visual identity manifest and review doc")
-    args = parser.parse_args()
-    observed = observe()
-    errors = validate_observed(observed)
-    if args.write_result:
-        RESULT.write_text(json.dumps(observed, indent=2) + "\n", encoding="utf-8")
-        REVIEW.write_text(render_review(observed), encoding="utf-8")
-    else:
-        if not RESULT.exists():
-            errors.append(f"Missing {rel(RESULT)}; run `{COMMAND} --write-result`.")
-        elif load_json(RESULT) != observed:
-            errors.append(f"{rel(RESULT)} is stale; run `{COMMAND} --write-result`.")
-        validate_review_doc(observed, errors)
+    parser.add_argument("--write-result", action="store_true", help="retired for frozen Reader evidence")
+    if parser.parse_args().write_result:
+        parser.error("The v1.0 record is frozen. Run without --write-result to replay it.")
+    errors: list[str] = []
+    observed = observe(errors)
+    errors.extend(validate_observed(observed))
+    if load_json(RESULT) != observed:
+        errors.append(f"{rel(RESULT)} differs from the historical replay.")
+    validate_review_doc(observed, errors)
     if errors:
         fail(errors)
     print(
-        "Reader visual identity validation passed: "
+        "Reader visual identity validation passed for current sources and v1.0 replay. Historical metrics: "
         f"{observed['figure_source_summary']['figure_count']} figures, "
         f"{observed['palette_summary']['combined_hex_color_count']} colors, "
         f"{observed['palette_summary']['non_neutral_family_count']} non-neutral color families."

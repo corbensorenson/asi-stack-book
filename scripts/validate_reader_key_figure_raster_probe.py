@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from review_capture import review_pair
+
 
 ROOT = Path(__file__).resolve().parents[1]
 READER_MANIFEST = ROOT / "editions" / "reader_manuscript" / "v1_0" / "manifest.json"
@@ -85,9 +87,12 @@ def inspect_png(row: dict[str, Any]) -> dict[str, Any]:
     if not path.exists():
         fail([f"missing raster key-figure artifact: {rel(path)}"])
 
-    image = Image.open(path).convert("RGBA")
+    with Image.open(path) as source:
+        if source.size != EXPECTED_DIMENSIONS:
+            fail([f"unexpected key figure dimensions: {source.size}"])
+        image = source.convert("RGBA")
     width, height = image.size
-    pixels = list(image.getdata())
+    pixels = image.getdata()
     opaque_count = 0
     dark_count = 0
     mid_tone_count = 0
@@ -283,7 +288,7 @@ def re_fullmatch_sha256(value: str) -> bool:
     return all(char in "0123456789abcdef" for char in value)
 
 
-def write_doc(result: dict[str, Any]) -> None:
+def render_doc(result: dict[str, Any]) -> str:
     summary = result["summary"]
     lines = [
         "# Reader Key-Figure Raster Review",
@@ -335,14 +340,10 @@ def write_doc(result: dict[str, Any]) -> None:
             "",
         ]
     )
-    DOC.write_text("\n".join(lines), encoding="utf-8")
+    return "\n".join(lines)
 
 
-def validate_doc(errors: list[str]) -> None:
-    if not DOC.exists():
-        errors.append(f"{rel(DOC)} is missing.")
-        return
-    text = DOC.read_text(encoding="utf-8")
+def validate_doc(text: str, errors: list[str]) -> None:
     required = [
         "Reader Key-Figure Raster Review",
         f"{COMMAND} --write-manifest --write-doc",
@@ -363,26 +364,15 @@ def validate_doc(errors: list[str]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-manifest", action="store_true", help="inspect local PNG artifacts and write the tracked manifest")
-    parser.add_argument("--write-doc", action="store_true", help="rewrite the tracked markdown review doc")
+    parser.add_argument("--write-doc", action="store_true", help="restore a missing review document from the validated result")
     args = parser.parse_args()
 
-    if args.write_manifest:
-        result = observe()
-        errors = validate_result(result)
-        if errors:
-            fail(errors)
-        RESULT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    else:
-        if not RESULT.exists():
-            fail([f"{rel(RESULT)} is missing; run with --write-manifest."])
-        result = load_json(RESULT)
-
-    errors = validate_result(result)
-    if args.write_doc:
-        write_doc(result)
-    validate_doc(errors)
-    if errors:
-        fail(errors)
+    result = review_pair(
+        ROOT, RESULT, DOC, observe=observe, validate_result=validate_result,
+        render_doc=render_doc, validate_doc=validate_doc,
+        sources=lambda: [ROOT / row["raster_artifact"] for row in key_figures()],
+        write_manifest=args.write_manifest, write_doc=args.write_doc,
+    )
     print(
         "Reader key-figure raster probe validation passed: "
         f"{result['summary']['raster_artifact_count']} PNG artifacts, "
@@ -391,4 +381,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        raise SystemExit(str(error)) from error

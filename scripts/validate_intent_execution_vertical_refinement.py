@@ -8,11 +8,12 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any, Callable
 
 import jsonschema
+
+from lean_module_check import check_module
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -202,12 +203,9 @@ def build() -> tuple[dict[str, Any], list[str]]:
         errors.append("IntentExecutionRefinement exact theorem surface drifted")
     if re.search(r"\b(sorry|admit|axiom)\b", lean_text):
         errors.append("IntentExecutionRefinement contains an unproved declaration")
-    lean = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/IntentExecutionRefinement.lean"],
-        cwd=ROOT / "lean", text=True, capture_output=True,
-    )
-    if lean.returncode:
-        errors.append("IntentExecutionRefinement Lean compile failed: " + (lean.stdout + lean.stderr).strip())
+    lean_error = check_module(ROOT, "AsiStackProofs/IntentExecutionRefinement.lean")
+    if lean_error:
+        errors.append(f"IntentExecutionRefinement Lean compile failed: {lean_error}")
     rejected = sum(bool(source_errors(value)) for _, value in mutations(source))
     if rejected != len(mutations(source)):
         errors.append("one or more semantic mutations were accepted")

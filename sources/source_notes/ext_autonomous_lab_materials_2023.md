@@ -71,3 +71,7 @@ here.
   scientific claim?
 - What independent replication and dual-use review are required before a
   result enters the evidence ledger?
+
+## December 12, 2026 passage review
+
+Read the [corrected abstract](https://www.nature.com/articles/s41586-023-06734-w) together with the [January 2026 correction](https://www.nature.com/articles/s41586-025-09992-y.pdf#page=1). Of 40 initially reported successes the authors retained 36 and judged four inconclusive. The corrected target count is 36 of 57. Neither number establishes how many compounds were new to science. This is an author reanalysis reviewed after publication, not a second discovery run.

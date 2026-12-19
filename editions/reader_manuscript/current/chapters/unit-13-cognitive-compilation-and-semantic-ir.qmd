@@ -3,6 +3,45 @@ title: "Cognitive Compilation and Semantic IR"
 unit_id: "unit-13"
 ---
 
+## The Artifact That Followed the Plan
+
+The editor has permission to prepare a summary of `Gantry-08`.
+The note says “The instruments recorded oscillation and the trial
+stopped early.” The reason for stopping is unresolved. The public page
+must link the public evidence and contain no private file locations.
+
+### Check one small translation before accepting the page
+
+This page passes its format check. Repair it in as few edits as you
+can. Decide which fields you would leave alone.
+
+| Field | First candidate |
+|---|---|
+| Finding | The controller detected oscillation safely. |
+| Link target | Public evidence note |
+| Tooltip | Local trace location |
+
+<details>
+<summary>Compare your edit with the source obligations</summary>
+
+Keep the link. Change the finding to “The trial stopped after the
+instruments recorded oscillation.” The generator had added a detector,
+a cause and a safety judgment. Set the tooltip to the public evidence
+title. Inspect the actual rendered link and its title. A correct visible
+sentence can still accompany an unacceptable tooltip.
+
+A small intermediate representation can hold those three obligations
+before any wording is chosen. For this example it could read
+`event = recorded oscillation then stop`, `cause = unresolved`,
+`link = public note`, `title = public title`. A static template and a
+comparison with the source may be enough for one page. The reviewer
+still decides whether to publish.
+
+</details>
+
+Now try to carry a correction between two models. The recipient will
+judge what the new model does, even if the files transfer perfectly.
+
 ## A repair that has to travel {#reader-weight-program}
 
 Two cameras run vision classifiers with the same architecture. The first classifier now recognizes objects in fog after an edit to its weights. Your colleague wants the same repair for the second camera, whose classifier was trained separately. You can send the numerical patch, send the program that found it, or leave the second classifier alone. Which would you ship?
@@ -17,33 +56,9 @@ First write down what has to survive the trip. The useful identity here is the b
 
 **Make the release decision.** Set the required fog improvement and the largest tolerable clear-weather regression before comparing the candidates. If the untouched model already meets the requirement, ship it. If only the rerun meets both bounds at an acceptable cost, send the program, its calibration requirements, and the destination test. If a copied patch also passes, choose the cheaper adequate transfer. Keep the old weights available so the operator can reverse the change.
 
-**What happened in the paper?** WeightCode ran ten editing programs across five independently trained vision transformers. Copying weight differences produced little benefit. Executing the program on the destination recovered 83–110% of the source-model gain on average across the reported comparisons. Those percentages describe a fraction of an improvement. They are not classification accuracies. The cameras are a teaching case. A new architecture or a destination without calibration examples calls for another decision. [WeightCode transfer experiments](https://arxiv.org/html/2611.25476v1)
+**What happened in the paper?** Figure 4 of the WeightCode preprint, version 1, reports the transfer comparison. The authors ran ten editing programs across five independently trained vision transformers. Copying weight differences produced little benefit. Executing the program on the destination recovered 83–110% of the source-model gain on average across the reported comparisons. Those percentages describe a fraction of an improvement. They are not classification accuracies. The cameras are a teaching case. A new architecture or a destination without calibration examples calls for another decision. [WeightCode transfer experiments](https://arxiv.org/html/2611.25476v1)
 
 That is the short route through cognitive compilation: identify the behavior to preserve, choose what artifact to carry, and test what the recipient actually gets. For the full compiler treatment, follow the [source obligation into an intermediate representation](#a-plan-node-is-not-yet-an-artifact), inspect [target validation](#validate-the-actual-target), or go straight to [the simpler baseline](#the-strongest-simpler-baseline). The technical comparison also covers text classifiers where prompting or a trained adapter may already solve the problem. [Technical comparison](https://corbensorenson.github.io/asi-stack-book/chapters/cognitive-compilation-and-semantic-ir.html#weight-program-transfer)
-
-## The Artifact That Followed the Plan
-
-Return to the controller trial from the preceding unit. Its grant authorizes preparation of a public summary. A generator produces valid HTML, but a tooltip contains a private filesystem path, and an observed stop after oscillation has become a claim that the controller detected oscillation safely. The page passes the schema check. A reader following its evidence encounters a different claim from the one the project authorized.
-
-The camera and the page expose the same translation error. A patch can fit a tensor and miss the intended behavior. A sentence can fit a template and change the finding. Here the compiler can give the finding, link and tooltip separate identities, test their values in the rendered page, and rebuild the parts affected by a repair. Release authority remains with the reviewer.
-
-### Check one small translation before accepting the page
-
-The approved sentence is “Report that the trial stopped after oscillation
-and link the public evidence.” The release rule also excludes private paths.
-Reduce the translation to three fields and review the candidate beside it.
-
-| Field | Source obligation | First candidate | Repair |
-|---|---|---|---|
-| Finding | Report an observed stop after oscillation | Controller detected oscillation safely | Trial stopped after oscillation |
-| Link target | Public evidence note | Public evidence note | Public evidence note |
-| Tooltip | Public title only | Local trace location | Public evidence title |
-
-The link passes. The finding and tooltip fail for different reasons. Fix
-the two generating rules and rebuild their affected previews. Inspect what
-readers will receive before preparing a release. For a single page, a static
-template plus a source check may cover all three obligations. Keep that
-simpler workflow while it can recover the same distinctions after edits.
 
 ## A Plan Node Is Not Yet an Artifact
 
@@ -175,11 +190,19 @@ the accepted relation. A high-arity fact can be stored as one relation identity
 plus role-labelled incidences. A pairwise computational substrate may process
 it without claiming that the meaning was originally pairwise.
 
-Role identity should survive permutation, branching, caching, lowering,
-contraction, explanation, migration, and rollback. “Reviewer approved
-candidate” is not interchangeable with “candidate approved reviewer.” A
-relation in an imagined branch is not an observed relation. A qualified
-proposal is not an executed effect.
+Try a smaller record on paper. Write “giver — Alice”, “recipient — Bob”
+and “witness — Carol” on three slips. Put the witness second. Who receives
+the key? Exchange Alice and Bob without moving the role labels. What changed?
+
+The first change leaves Bob as recipient. The second makes Alice the
+recipient. Across all six orders of the original slips, looking up the
+recipient by label works six times. Reading the second slip works twice.
+That simple lookup already solves the problem. What information would you
+need to tell whether the transfer took place?
+
+Go back to the controller. The same approval might appear in a planning
+exercise and in a signed record. Before acting, check which record you
+have and whether the lease still covers the trial.
 
 Polyadic or higher-order operators may sometimes discover structure that
 pairwise methods miss. They must compete against competent lower-order rescues:
@@ -192,29 +215,27 @@ decides which operator, if any, earns adoption for a particular consumer.
 
 ## Dimensions Are Types, Not Decoration
 
-A tensor axis can index examples, entities, roles, time, spatial coordinates,
-possible worlds, evidence states, or scales. Those axes may have the same
-numeric length and entirely different legal operations.
+Imagine a row with two numbers, 2 and 8. Is the mean, 5, a useful
+summary for the editor?
 
-A branch axis cannot be averaged as though alternative worlds were simultaneous
-observations. A declared probability model may support an expected cost over
-branches, but that output remains a prediction; it is not an observed world
-state. The consumer and transformation determine which reduction is valid. A directed role axis cannot be pooled as an exchangeable set. A
-spatial vector cannot move between frames without a transformation. An
-epistemic score cannot be cast into action authority. A time interval cannot be
-added to a probability because both are floating-point values.
+If they are two readings of the same quantity at equally spaced times,
+5 is the mean of the two samples. If they are costs in two possible
+futures, 5 is the expected cost only if those futures are equally
+likely. With probabilities of 0.9 and 0.1 the expectation is 2.6.
+Neither forecast tells us what happened in the lab.
 
-Dimension-safe IR records the carrier, semantics, symmetry, metric and units
-where relevant, transformation law, legal operations, loss policy, consumer,
-and validity envelope for each axis. A compiler pass that pools, contracts,
-reorders, broadcasts, approximates, or changes precision must show that the
-operation is legal for those types.
+A tensor **axis** tells you what varies as you move along a row or
+column. Equal lengths tell you nothing about whether you can average
+the entries. For each axis, write down what a position means, the
+units and reference frame, and which changes preserve the answer a
+consumer needs. Swapping two samples leaves a mean alone. Swapping
+the sender and recipient reverses a transfer.
 
-The summary artifact contains dimensions too. Claims vary by source, support
-state, time, world branch, audience, and release surface. A compiler that
-flattens “observed in one bounded trial” and “established for deployment” has
-performed an illegal contraction across scope and evidence axes even though
-the prose remains grammatical.
+Now try shortening the gantry report. “The instruments recorded
+oscillation” and “the controller detected oscillation” fit in the
+same space. The second assigns the observation to a different actor.
+A compiler that drops that role has lost the distinction the reviewer
+needs to check the claim.
 
 Macro-objects add another boundary. The project may use “qualified controller”
 as a compact object for a query family. Its contraction certificate states
@@ -630,7 +651,7 @@ These failures do not share one fix. Better schemas help with omission, not
 interpretation. Stable identity helps repair, not truth. Rich relations help
 role preservation, not usefulness. The architecture must be tested end to end.
 
-## The Strongest Simpler Baseline
+## Could the model generate the answer directly? {#the-strongest-simpler-baseline}
 
 The strongest baseline is direct generation from the same accepted contract,
 followed by the same target validators and a competent reviewer. It receives
@@ -651,7 +672,7 @@ at lower total cost, explicit compilation should narrow to high-consequence,
 repeated, multi-target, or highly repairable work. If a simple template handles
 the domain, a universal cognitive language is unnecessary.
 
-## What the Current Work Establishes
+## What survived translation? {#what-the-current-work-establishes}
 
 The four routed technical owners have different evidence ceilings.
 
@@ -693,10 +714,16 @@ valid traces and expected-invalid controls. It checks record and adoption bounda
 model, natural workload, kernel benchmark, measured advantage, independent
 reproduction, or heterogeneous transfer is established.
 
-None of these results transfers support to the other owners. All four cores
-remain `Design rationale` at `argument`. Together they motivate an interface;
-they do not demonstrate that the joined compiler preserves meaning or improves
-artifacts.
+Change just the verb in the public account of Gantry-08. “The
+instruments recorded oscillation” describes an observation. “The
+instruments prevented oscillation” credits them with an intervention.
+Both sentences fit the same field and point to the same source. Ask
+the editor to underline the words in the note that support the verb.
+
+The combined results cannot establish that the compiler preserves
+meaning. Each result belongs to its own task. The four chapter claims
+remain `Design rationale` at `argument`, with no demonstrated improvement
+in the resulting artifacts.
 
 ## From a Minimum Compiler to a Cognitive Toolchain
 
@@ -733,7 +760,7 @@ reproduction, and transfer across models, domains, languages, targets,
 organizations, ontologies, and hardware. Formal record discipline is necessary
 infrastructure, not evidence that this end state exists.
 
-## The Strongest Objection
+## Can the intermediate language lose the point? {#the-strongest-objection}
 
 A semantic IR can become a brittle private language that discards nuance while
 presenting an illusion of interoperability. Its types may encode the current
@@ -758,7 +785,7 @@ generation under review. Some require human interpretation. Compilation
 coordinates those routes without claiming that one representation captures all
 thought.
 
-## Evidence That Would Change the Conclusion
+## When should we remove the intermediate language? {#evidence-that-would-change-the-conclusion}
 
 End-to-end systems preserving intent, relational roles, and recovery better
 without explicit IR would narrow the compilation boundary. If direct generation

@@ -1,0 +1,238 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Supervised fine-tuning and instruction learning {.unnumbered}
+
+*When should you train the whole model?*
+
+A machine already reads route descriptions. You want it to answer
+questions with tickets. You can change all 6,966 parameters, or train
+344 new ones and freeze the rest. Which experiment would tell you
+whether the smaller update is sufficient?
+
+First say what success means. The user wants the right stop, the ticket
+reader requires a precise format and the operator wants the old route
+model to keep working. A single number cannot answer all three questions.
+
+## Change the job {#instruction-boundary}
+
+In pretraining we used `route 6 east stay stay 0 <end>`. In
+**supervised fine-tuning**, or SFT, we supply a prompt and a desired
+response. One example is now `ask 6 east stay stay @0`. The old
+sentence asked for six predictions. This demonstration asks for one.
+A task can change substantially even when the model and optimizer
+families stay the same. This is one kind of **post-training**, the set of
+updates that adapt an existing base model after pretraining.
+
+```{mermaid}
+flowchart TD
+  accTitle: Comparing full and low-rank updates
+  accDescr: Start both branches from the same pretrained weights and use the same examples. Train all 6,966 parameters or fit a rank-four adapter. Compare both branches with the parent on tickets and the old route task.
+  A["Pretrained weights"] --> B["Full update · 6,966 parameters"]
+  A --> C["Frozen model plus rank-four adapter"]
+  D["Same prompts, labels and sampled rows"] --> B
+  D --> C
+  B --> E["Check tickets and old routes"]
+  C --> E
+  A --> E
+```
+
+Keep an untouched copy. Both branches start with the same logits, draw
+the same 4,500 examples with replacement and use 100 updates. The count
+of trainable scalars and the set of changes each branch can represent
+differ. One setting of the learning rate gives a controlled first look.
+It does not establish the best attainable result for either method.
+
+## Which tokens teach? {#answer-mask}
+
+A chat template serializes roles and messages into the token sequence
+the model consumes. In a multi-turn example it may include system,
+user, assistant and tool spans. Decide whether earlier assistant turns,
+tool requests and the assistant's end marker should receive loss.
+Store the decision with the template. At inference, reproduce the
+prefix up to the point where the answer begins.
+
+For the lab's training journey, try marking the scored positions before
+calculating any loss.
+
+| Token in the sequence | Role | Visible when predicting the ticket? | Target weight |
+|---|---|---|---:|
+| `ask` | Task | Yes | 0 |
+| `6` | Start | Yes | 0 |
+| `east` | Move | Yes | 0 |
+| `stay` | Move | Yes | 0 |
+| `stay` | Move | Yes | 0 |
+| `@0` | Answer | No | 1 |
+
+If $m_i$ is a zero or one mask on **target tokens**, train with
+
+$$
+L=-\frac{\sum_i m_i\log p_\theta(t_i\mid t_{<i})}{\sum_i m_i}.
+$$
+
+The five zeroes remove direct loss on the question. The embeddings of
+the question can still receive gradients through the answer. A frozen
+input table would be a separate choice.
+
+An implementation might supply all six labels to a causal language
+model with a special ignore value such as $-100$ at the first five
+positions. If the model shifts labels internally, the logits after
+the last `stay` predict `@0`. Shifting again in the data loader can
+discard the only supervised target. In our lab the loader instead
+constructs five input tokens and one scalar target explicitly.
+
+**Test a failure.** Run
+`python3 -B -m unittest test_lab.Lessons.test_mask_boundary` in
+`experiments/training_journeys`. The helper in `steps.py` rejects
+all-token supervision for this contract, a missing answer, a one-token
+misalignment and a shortened mask. For a real chat tokenizer inspect
+the decoded target spans after truncation. Tokenizing a prefix alone
+may produce a different last token than tokenizing the whole example.
+If an entire batch has no scored answers, stop before dividing.
+
+### Weighing a demonstration
+
+One answer contains one token with loss 2. Another contains nine
+tokens with loss 0.2 each. Token averaging gives $(2+1.8)/10=0.38$.
+Averaging per answer gives $(2+0.2)/2=1.1$. Either can be intentional.
+With mixed tasks, changing a template to require longer explanations
+can silently give one task more influence. Count both examples and
+scored tokens by task.
+
+Build demonstrations around the deployment decision. Include valid
+requests, ambiguous requests that need clarification and requests
+the system should decline. For tool calls, check argument values and
+the observed result separately. For synthetic demonstrations retain
+the teacher, generation prompt, decoding settings and rejection rules.
+Have an independent check for correctness. A generator that writes its
+own examples and approves its own answers can reproduce the same
+mistake thousands of times. Audit rejected examples, rare classes and
+cases where multiple answers are valid.
+
+## Where can the update live? {#adapter-cost}
+
+During a full update the optimizer can move every trainable layer.
+For a low-rank adaptation, or LoRA, keep a matrix $W$ fixed and
+compute a change through two narrow matrices.
+
+$$
+y=Wh+b+sB(Ah).
+$$
+
+Here $h$ is a 64-value hidden vector, $A$ maps 64 values to four and
+$B$ maps four to 22 logits. Our scale $s$ is one. This update has
+rank at most four. It can combine many input features but its output
+changes lie in the span of at most four columns of $B$.
+
+| Choice | Scalar count newly optimized |
+|---|---:|
+| Full network | 6,966 |
+| Entire output matrix alone, no bias | 1,408 |
+| Rank-four output adapter | $4(64+22)=344$ |
+
+So the adapter trains about 4.94% as many scalars as full SFT.
+The frozen weights still occupy memory. In float32 the adapter adds
+1,376 bytes while active alongside the base model. It saves gradient
+and optimizer state for frozen weights. Forward computations remain.
+Adapters in earlier layers can also require substantial activation
+storage to propagate gradients between trainable layers.
+
+**Why set only one factor to zero?** The lab initializes $A$ randomly
+and $B$ at zero. On day one, $BAh=0$, so predictions match the base
+model. With output gradient $g$, the gradient of $B$ is
+$g(Ah)^\top$ when $s=1$. The gradient of $A$ is $B^\top gh^\top$.
+Initially only $B$ can get a nonzero gradient. With both factors zero
+neither would move under that loss. You can check the identical first
+predictions in `test_lab.Updates.test_adapter_and_reference`.
+
+[Hu and colleagues, §4.1](https://arxiv.org/pdf/2106.09685#page=4)
+describe the low-rank update. The lab adapts only its output head.
+Results need not transfer to adapting attention or feed-forward layers.
+With a fixed base and compatible precision, one can merge $sBA$ into
+$W$ for inference. Keep the base identity and verify output differences
+after merging, especially when rounding.
+
+**QLoRA** also reduces storage for the frozen base by quantizing it.
+In [Dettmers and colleagues, §3](https://arxiv.org/pdf/2305.14314#page=4),
+look for the treatment of quantization constants, computation precision
+and optimizer memory peaks. Four bits per stored weight is not a
+four-bit budget for the entire training system. Quantization changes
+the starting function. To isolate its effect, compare identical adapter
+placements on quantized and higher-precision copies. We measured only
+the unquantized version here.
+
+## Inspect the branches {#sft-evidence}
+
+Run `python3 -B verify.py` and inspect the `metrics` entries in
+`results.json`. For each column of results below, seed order is
+13, 37, 73. Every count uses 27 test journeys.
+
+| Branch | Valid tickets | Exact tickets | Old plain destination correct | Old mean nats per token |
+|---|---|---|---|---|
+| Pretrained | 0 / 0 / 0 | 0 / 0 / 0 | 1 / 1 / 3 | 1.27 / 1.29 / 1.27 |
+| Full SFT | 27 / 27 / 27 | 5 / 2 / 6 | 4 / 4 / 7 | 1.37 / 1.35 / 1.36 |
+| Adapter | 27 / 27 / 25 | 5 / 5 / 2 | 1 / 1 / 3 | 3.44 / 2.21 / 2.63 |
+
+The full update improved old top-choice destination counts even as
+average route loss increased. The adapter left the old destination
+counts unchanged while substantially worsening route loss. Freezing
+the base did not preserve its active output distribution. You could
+disable this adapter for old requests, provided you can reliably identify
+them and keep the base and its tokenizer unchanged.
+
+Before committing more compute, inspect the first three predictions
+from seed 13. Full SFT prints `@2` for all three journeys. Each
+requires `@3`. A better parser cannot fix those answers. Test a
+demonstration set that emphasizes wraparound and compare against the
+arithmetic rule. Track previously correct cases that become wrong,
+not just the net change.
+
+## Check yourself
+
+**Predict.** You train a one-token ticket model with the last position
+masked by accident. The loss still falls. What might it be learning?
+
+<details><summary>Inspect a decoded example</summary>
+
+If the other tokens are unmasked, it can learn the prompt's syntax or
+move frequencies. Decode the scored positions and confirm that the
+answer is among them. If all targets were masked, investigate skipped
+batches and how the logging system handles undefined means.
+
+</details>
+
+**Calculate.** What rank-eight adapter count would the same head need?
+Compare with the output matrix alone.
+
+<details><summary>Count both factors</summary>
+
+$8(64+22)=688$, about 49% of 1,408. At rank 17 the two factors would
+already have 1,462 scalars. Factorization alone guarantees no saving.
+
+</details>
+
+**Transfer.** A support assistant improves on refunds but forgets how
+to handle cancellations. Which additional run would you request?
+
+<details><summary>Make the budget explicit</summary>
+
+Start from the same parent. Replace some refund examples with earlier
+cancellation examples. Match the total scored-token budget and report
+both task scores. Include an untouched parent and a refund-only control.
+Keep customers and near-duplicate conversations in one split each.
+
+</details>
+
+## Researcher's bench
+
+Did the adapter lose because it has a rank constraint or because it
+can change only the output layer? Add a head-only unconstrained update
+with the bias frozen. Give each arm the same order of examples and a
+small, equal validation search over rates. Stop each trial at 100 updates.
+Measure exact tickets, old route loss and total tuning time. The contrast
+between head-only and adapter narrows the question to two parameterizations
+at the same location. Full SFT still differs in several other ways.
+
+[Course map and lab files](guide.qmd#journey-lab)

@@ -55,3 +55,20 @@ judgment tasks. It does not establish permanent or population-wide change.
 
 - Which interface, correction, diversity, and withdrawal designs interrupt
   harmful loops without blocking beneficial learning?
+
+## Which response did the study count?
+
+December 12, 2026. [Experiment 1, level 3, Figure 1f and Participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC11860214/).
+The 50 participants in the human–AI condition judged arrays of faces
+on 150 baseline trials and 300 interaction trials. The proportion
+of initial responses classifying an array as sadder went from 49.9%
+at baseline to 56.3% during interaction (s.e. 1.1 percentage points
+for each mean). Those judgments preceded the suggestion for the
+current array. Changes of mind after disagreement answer a separate
+question. With a human partner, the authors found no clear trend
+between interaction blocks. Advice quality and source labels can
+both matter.
+
+Earlier advice may influence a reviewer even on a trial when the
+answer has yet to appear. A later session without assistance would
+address persistence. These observations alone cannot do that.

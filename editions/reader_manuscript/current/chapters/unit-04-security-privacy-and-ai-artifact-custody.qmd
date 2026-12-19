@@ -3,44 +3,43 @@ title: "Security, Privacy, and AI Artifact Custody"
 unit_id: "unit-04"
 ---
 
-Consider a hypothetical source-ingestion request. A paper arrives with more
-than an argument. Its supporting package includes a
-small evaluation script, a model adapter, a configuration file, example
-prompts, and a link to downloadable weights. The request sounds routine: add
-the paper to the book, run the example, preserve the useful result, and publish
-the update.
+A colleague sends you a published paper, its evaluation script, a model
+adapter, a configuration file, prompts and a link to the weights. They
+want a paragraph for the book and the files behind the figure. In this
+hypothetical case, you may read and cite the paper. The example prompts
+come from private correspondence. The permission note covers the
+authors’ own study.
 
-Every noun in that sentence hides a different boundary. The paper may be safe
-to read while its examples contain hostile instructions. The script may be
-correctly signed while importing a compromised dependency. The adapter may be
-harmless in isolation while changing the behavior of a model that can use
-tools. The prompts may include personal or confidential data that the author
-had authority to study but not to redistribute. The weights may be available
-to download without being authorized for this machine, this purpose, or a
-public derivative. A successful local run may establish none of those facts.
+What can you put in your research notes today? Can you run the example?
+Can you post the package so someone else can check it? Decide each one
+before opening the colleague’s reply.
 
-The easy mistake is to ask one broad question: is the package secure? No single
-mechanism can answer it. A sandbox can limit some effects but cannot decide
-whether the data use is legitimate. Encryption can protect bytes while an
-authorized program misuses them. A signature can identify an issuer without
-proving that the artifact is benign. An attestation can describe a measured
-environment without establishing that the right policy ran for the right
-person. A model card can document release intentions without recalling a copy
-once usable weights are public.
+<details>
+<summary>Read the reply and reconsider one decision</summary>
 
-The stack needs a set of narrower questions that meet at explicit transitions.
-Who is asking? What exact object is involved? What operation is permitted? What
-data may enter? Which effects may leave? What evidence is current? Which copy,
-key, dependency, or recipient is still under control? What happens when the
-answer is unknown? The purpose of the security layer is not to produce a
-single reassuring verdict. It is to prevent one favorable fact from silently
-authorizing everything around it.
+The authors offer invented prompts and a version of the script that
+works without the private files. Your project already permits local
+evaluation of this version with those inputs. It has no grant to share
+the adapter or weights.
 
-The previous chapter established the separation between proposing an effect
-and possessing authority to cause it. This chapter moves beneath that boundary.
-It asks what the runtime, data, artifacts, and release process must preserve so
-that the authority distinction remains real when the model, its inputs, or its
-dependencies are untrusted.
+Record the paper’s version, the figure and what the authors say it
+shows. Leave the private messages out. Run the permitted example if
+the local environment and exact files meet the project’s conditions.
+Keep the resulting observation separate from the paper’s result.
+Changing the prompts may change what the model gets right.
+
+Share the citation. Hold the package. A colleague who wants to repeat
+the check needs a way to obtain the same permitted files. Record the
+missing access with the result so they can see what remains out of reach.
+
+</details>
+
+Now imagine that the two projects approve the identical script but name
+different input files. The program can print the same reassuring version
+string in both places. Compare the input identities before attributing
+a difference in scores to the model. Each permission belongs to a
+particular object, operation and recipient. Copies already distributed
+can outlive the decision to withdraw them.
 
 {{< include ../generated/unit-04-status.qmd >}}
 
@@ -62,14 +61,15 @@ surface request while violating the operator's unstated assumptions. The model
 does not need malicious intent for any of this to happen. Ambiguous channels
 and excessive authority are enough.
 
-Security therefore starts from a threat model and an authority-use
-transaction, not from trust in the prompt. The transaction identifies the
-principal, purpose, operation, target, data scope, destination, budget, time,
-policy, and revocation authority. It admits only the context and capabilities
-needed for that operation. It mediates effects as they occur. It treats any
-output that might carry protected information as tainted until a separate
-declassification decision permits release. It closes temporary files, handles,
-caches, logs, descendants, and unresolved residuals when the work ends.
+Try changing only the destination. A script that may save its result
+beside the invented prompts now tries to send that result to the
+authors. The output is identical. Which permission covers the transfer?
+
+Check who requested the operation, what they can use, where the result
+may go and when the grant ends. Enforce those limits when the script
+acts. Keep a separate decision for releasing a result that might
+contain private material. At shutdown, account for copies, logs and
+processes that could outlive the run. Give any unresolved copy an owner.
 
 In the paper-ingestion case, reading the manuscript and running its script are
 separate grants. The reader may receive a sanitized source note while the
@@ -197,13 +197,12 @@ people affected by it? Data can remain encrypted throughout computation and
 still be used for an unauthorized purpose. Data can be public and still be
 combined, inferred, or retained in ways that create a privacy harm.
 
-An information-lifecycle transaction names the affected person or group, data
-categories and sources, purpose, processing operation, claimed authority and
-jurisdiction, recipients, retention, minimization decision, cross-user
-boundaries, threat model, rights state, remedy, exceptions, known copies,
-derivatives, learned influence, cost, and residuals. Not every use needs the
-same formal mechanism, but every consequential use needs enough identity to be
-challenged and changed.
+Suppose a colleague asks you to remove her prompt. Could you find it
+if the experiment used only a row number? Follow that row back to the
+source and forward to everyone who received it. For each use, check
+the purpose, which rules applied, whose permission was needed and when
+retention should end. If a derived example contains another person's
+words, decide what can be removed without exposing that person's data.
 
 Consider a deletion request. Removing the source row is not the same as
 removing a curated shard, backup, feature table, checkpoint influence, cached
@@ -252,12 +251,16 @@ environment. Confidential execution, secure multiparty computation, fully
 homomorphic encryption, zero-knowledge proofs, differential privacy, and local
 execution address different pieces of this problem.
 
-The right starting point is a guarantee vector. It distinguishes input
-confidentiality, model confidentiality, computation integrity, platform
-identity, output authenticity, usage privacy, availability, and recovery. It
-also names the adversary, trust assumptions, allowed leakage, unsupported
-properties, and fallback. Choosing a technology before naming those properties
-often protects the wrong asset.
+Suppose the provider never sees the prompts, but the researcher
+receives the result for yesterday’s model. The arrangement may have
+kept the inputs secret and still answered the wrong question.
+
+Write the promises separately. Who can read the inputs, weights or usage
+history? Which model and computation produced this output, and how can
+the recipient check? What happens if the service stops? This list is the
+**guarantee vector**. For each promise, name the party you distrust,
+the assumptions you need and what remains exposed. The same technology
+may settle just one row.
 
 Remote attestation illustrates the boundary.
 [RFC 9334, Section 3](https://www.rfc-editor.org/rfc/rfc9334.html#section-3)
@@ -672,7 +675,7 @@ graph, real weight-custody campaign, or open-release experiment has been
 validated here. The architecture is a research target whose components must
 earn admission against strong simpler baselines.
 
-## The Strongest Objection
+## When does oversight get in the way? {#the-strongest-objection}
 
 The strongest objection is that this machinery can create an elaborate theater
 of control. Every transition gains a schema, receipt, signature, proof, policy,
@@ -705,41 +708,17 @@ control. It is the smallest enforceable boundary that preserves legitimate
 work, human rights, artifact integrity, recoverability, and honest knowledge of
 what cannot be controlled.
 
-## What This Establishes
+## A colleague asks for the files behind the figure {#what-this-establishes}
 
-Security, privacy, protected computation, model custody, supply-chain
-integrity, and release governance are connected because they share identities
-and transitions. They remain separate because they answer different questions.
-The kernel governs privileged effects. Adversarial model security governs
-threat-relative learned behavior. Privacy governs legitimate information use
-and remedy. Protected computation governs named guarantees across distrust
-boundaries. Custody governs possession, keys, loads, copies, and retirement.
-Supply-chain integrity governs dependencies and invalidation. Open release
-governs the point where direct control is intentionally surrendered.
+Send the citation and state which example you could repeat. If all
+you have is a run with invented prompts, label it that way. A successful local load is not release authority.
+A new agreement covering the specific files and recipients could
+change what you share. It could never turn the invented prompts into
+the study population.
 
-The practical rule is to refuse inference between those properties. A signed
-artifact is not necessarily safe. An attested environment is not necessarily
-authorized. An authorized use is not necessarily private. A private
-computation is not necessarily correct. A robust model is not necessarily
-properly constrained. A successful local load is not release authority. A
-public license is not universal recall.
+Suppose two teams now report a match. [Unit 5](unit-05-evidence-states-and-scalable-oversight.qmd#shared-dashboard-control)
+asks whether they checked the same source twice.
 
-For the repository change, this produces a useful outcome even when some gates
-stay closed. The paper can be preserved and discussed. Its code can be pinned
-or quarantined. Its reported result can remain source-reported. A harmless
-local test can be separated from its publication status. Sensitive data can be
-excluded. Weights can remain external. Residuals can stay visible. The book can
-say exactly what it learned without claiming that the package, model, runtime,
-or release is secure.
-
-Secure custody still does not tell the system what to believe. A perfectly
-mediated experiment can use a weak construct, a biased evaluator, a stale
-source, or an invalid inference. The next chapter turns from control of
-information and effects to the governance of evidence itself.
-[Unit 5](unit-05-evidence-states-and-scalable-oversight.qmd) must preserve the exact
-observed configuration, unresolved channels, and source-versus-local-result
-boundary when deciding how a claim gains, loses, or retains support. A clean
-custody record supplies inputs for that judgment; it does not supply the
-judgment. The [security kernel](https://corbensorenson.github.io/asi-stack-book/chapters/security-kernel-and-digital-scifs.html)
+The [security kernel](https://corbensorenson.github.io/asi-stack-book/chapters/security-kernel-and-digital-scifs.html)
 and [protected-computation owner](https://corbensorenson.github.io/asi-stack-book/chapters/confidential-and-verifiable-ai-computation.html)
 retain the detailed admission and guarantee contracts behind this narrative.

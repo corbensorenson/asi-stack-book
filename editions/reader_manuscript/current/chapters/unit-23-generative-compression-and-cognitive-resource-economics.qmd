@@ -3,53 +3,47 @@ title: "Generative Compression and Cognitive Resource Economics"
 unit_id: "unit-23"
 ---
 
-One repository change can be produced in a dozen plausible ways. A frontier
-model can draft it in one pass. A smaller model can propose a patch and ask a
-stronger model to verify it. Several candidates can be generated in parallel.
-A reasoning model can revise its first answer. A cached prefix can save repeated
-prefill. A compact representation can reduce what must be loaded. A human can
-review the uncertain part. Every route can be called efficient if the
-accounting stops at the place where that route looks best.
+A paper arrives just before the editor’s deadline. A local model
+can draft a citation in seconds. A stronger model can read the whole
+repository, but you have one slot left and only a few minutes of
+human review. Where would you spend them?
 
-That is the trap this chapter addresses. The engineering question is not how
-to make one component use fewer tokens or produce more tokens per second. It is
-how to allocate a finite cognitive budget among generation, retrieval,
-deliberation, verification, compression, fallback, repair, and review while
-still delivering an accepted useful result. The word *accepted* matters. Work
-that fails its verifier, loses a residual, exceeds its authority, or forces an
-expensive recovery later has not become cheap merely because its first step was
-fast.
+In this hypothetical assignment you may keep a local copy and prepare
+edits. Each idea needs a link to the chapter that explains it. Readers
+must be able to tell which results the paper reports and which ideas
+it proposes. Existing claims keep their support levels. Publication
+is a separate decision.
 
-This is a hypothetical allocation case, not a reported ingestion run. The
-running task is a patch to the book’s source-ingestion pipeline. A new
-paper has arrived. The requested change is bounded: ingest it, preserve its
-source boundary, route its ideas to existing chapter owners, prepare the public
-crosswalk change, and leave the claim states untouched. Assume the example’s
-grant permits a bounded local source copy and the named repository edits.
-External publication still needs its applicable release authority. The system has a fixed
-latency budget, limited context, one high-quality model slot, a cheaper local
-generator, deterministic tests, and a human reviewer who can spend only a few
-minutes on the final decision. The allocation problem is deciding where each
-resource earns its cost.
+Try the local draft first. If it assigns the paper to a retired
+chapter, a link check might catch the error cheaply. If the link
+works but the draft credits the paper with a result it only proposes,
+the same check will pass. Spend the scarce review on the passage
+that decides between those readings.
 
-The most obvious route sends the entire repository and paper to the strongest
-model and asks for a complete answer. That may work. It may also pay repeatedly
-to rediscover stable project rules, consume context on irrelevant files, and
-leave no explicit account of which work required expensive judgment. A cheap
-route can fail in the opposite direction: summarize the paper aggressively,
-reuse a stale source map, produce a quick patch, and count only generation
-time. The first route risks undifferentiated overkill. The second hides its
-repair bill.
-
-The governed alternative begins by naming the product. The desired output is
-not a patch-shaped string. It is a source-preserving repository change with
-valid chapter ownership, current links, passing checks, an explicit evidence
-boundary, and a recovery path. Those conditions establish the denominator for
-efficiency. They also determine which costs cannot be optimized away.
+Now compare that route with asking the stronger model to do the
+whole job. Count the time to find and repair a bad citation on
+either route. A cheap draft can be the most expensive way to get
+a paragraph the editor can actually use.
 
 {{< include ../generated/unit-23-status.qmd >}}
 
-## The Complete Bill
+## Which request gets the last review? {#the-complete-bill}
+
+One reviewer has time for a single check. A literal copy costs 12 units.
+A compact one costs 4 to store, 3 to decode, 2 to check and, one time
+in four, another 8 to repair. Its expected bill for one read is
+$4+3+2+0.25(8)=11$. Which copy would you choose if another request
+loses three units waiting for that same reviewer?
+
+<details><summary>Spend the slot</summary>
+
+Keep the literal copy if it needs no extra review. The compact route
+costs 14 across the two requests. Without contention it saves one unit
+on average, yet a repair still brings a single read to 17. Ask whether
+that tail exceeds the deadline. Use [the same accounting boundary](unit-02-the-efficient-asi-hypothesis.qmd#the-complete-bill)
+for each offer.
+
+</details>
 
 Unit 2 asks [whether allocation and reuse pay off at all](unit-02-the-efficient-asi-hypothesis.qmd#three-policies-compete).
 Here you have to choose an offer. Record the direct price of each route, then
@@ -112,6 +106,13 @@ A teacher picks “promise” on two examples. On one it nearly picks “review.
 
 ## Speed Is a Qualified Route
 
+**Try it with a pencil.** The [inference course](../../inference/guide.html)
+asks whether a ticket printed in time will get you through the gate.
+[Trace the first word](../../inference/from-prompt-to-prediction.html#first-token-boundary)
+and [price eight simultaneous requests](../../inference/attention-and-state.html#kv-bytes).
+Now let eight passengers ask one at a time. Who pays the cost of reading
+the timetable? [Check the recorded waits](../../inference/memory-and-reuse.html#board-trial).
+
 Speculative decoding, recurrent passes, cache reuse and lower precision save
 different kinds of work. An exact cache hit can reuse computation when the
 model, tokenizer, prefix and numerical policy match. Reusing an earlier paper’s
@@ -128,6 +129,43 @@ retain responsibility for what enters the book. [Fast Generation technical chapt
 An Intel Arc B390 ran the same model recipe through two tests. In tuning, one user saw a median of **53 output tokens/s** across eight runs with thinking disabled. On a clean build, the qualification lab counted **1,230 tokens in 30 seconds** after the first token. A four-user tuning run produced **103 tokens/s** across all four streams. Your service promises one user **50 tokens/s**. Does it qualify?
 
 If the promise is the tuning median under those conditions, **yes**. If the promise uses the lab's window, **no**. It delivered 41 tokens/s, and the promise requires 1,500 tokens in that window. The combined four-user rate leaves each user's experience unknown. For a visitor who cares how soon an answer arrives, start the clock when they submit. For a busy service, repeat the measurement while another user submits a long prompt. Choose the test that matches the promise before you pick the winning number. [Technical example and original measurements](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#b390-decode-qualification) · [How to count four streams](https://corbensorenson.github.io/asi-stack-book/chapters/fast-generation-architectures.html#concurrent-decode-ceiling)
+
+### Which answer arrived first? {#reader-stream-clocks}
+
+Two assistants return the same correct paragraph. You press Send at
+zero. These times are invented.
+
+| What happens | A | B |
+|---|---:|---:|
+| You see the first word | 0.40 s | 0.20 s |
+| You can read the whole paragraph | 2.38 s | 2.20 s |
+| The service finishes the request | 2.40 s | 2.60 s |
+
+A reader needs the whole paragraph by 2.30 seconds. An automation
+waits for the service to finish before it acts, with a deadline of
+2.50 seconds. Which assistant would you choose for each?
+
+<details><summary>Compare the two deadlines</summary>
+
+**B for the reader, A for the automation.** B takes another 0.40 seconds
+after the paragraph appears. Cutting that delay to 0.10 seconds would
+let B serve both users without writing a single word faster. First
+check what happens in that interval. A required safety check still
+has to run. If its verdict can change the paragraph, the reader has
+only a preview until the verdict arrives.
+
+</details>
+
+[Change the delay and audit the token counts](../../chapters/fast-generation-architectures.html#stream-clocks).
+Before looking at a speed claim, finish this sentence in your own
+words. “I can use the result when …”
+
+**Now check a real run.** In the book’s small Dory trial, one pass
+through the shared block returned all twelve balance calculations
+within 2.5 seconds. Eleven of twelve code lookups finished that quickly.
+Which service delivered more correct answers in time? The lookups won
+11 to zero. We picked the deadline after the run. Try another cutoff
+in the [recount of the original requests](../../chapters/fast-generation-architectures.html#dory-deadline-replay).
 
 ## Deliberation Has a Failure Surface
 
@@ -199,13 +237,17 @@ and separates improvement within a search from transfer to a new problem.
 
 ## Compression Moves Burden
 
-Compression changes representation. A lossless route reconstructs specified
-content; a lossy route discards distinctions under a declared use contract.
-The resource question is where the burden went. A smaller seed may require
-a decoder. A summary may require the source during review. A low-rank artifact
-may need a residual stream. A distilled procedure may need fallback when its
-use envelope changes. A compact model may save inference cost while increasing
-verification or repair.
+A decoder reconstructs 98 where the original value was 100. To recover
+it exactly, the sender could include a correction of +2. This stored
+difference is a **reconstruction residual**. Count its bytes, the rule
+for applying it and any index that says where it belongs. The number
++2 alone tells us nothing about how many bytes the correction takes.
+
+If a reader only needs the nearest ten, 98 and 100 both round to 100.
+A later reader checking exact totals still needs the correction or a
+way back to the original. Deciding who can supply it is a separate
+obligation. A low-rank approximation, a summary and a distilled model
+can each shift work to a different reader or a later stage.
 
 [Compact Generative Systems](https://corbensorenson.github.io/asi-stack-book/chapters/compact-generative-systems-and-residual-honesty.html)
 treats a representation as a tuple of seed, rule,
@@ -237,6 +279,41 @@ lookups separately,
 including the time to reconstruct the needed block and the size of any index
 or decoder the archived copy requires. Compression ratio, reconstruction,
 access utility, latency, and evidentiary authority are separate claims.
+
+### Would you change the format? {#count-the-whole-message}
+
+Invent a tiny archive. Every message begins with one byte for the
+mode and one for the number of values, from 1 to 255. Both parties
+know the rules. Use the shortest complete message. Keep the earlier
+row on a tie.
+
+| Mode | What comes next |
+|---|---|
+| Literal | Every value |
+| Repeat | One value, if all are identical |
+| Step | First value and step size, for two or more evenly spaced values |
+
+Which mode wins for `1, 3`, for `1, 3, 5` and for `1, 3, 6`?
+What happens with `3, 3, 3`? Each value and the step size cost one byte.
+
+<details>
+<summary>Count every byte</summary>
+
+For two values, literal and step both cost four bytes. Keep literal.
+For `1, 3, 5`, step costs four against five. Change 5 to 6 and the
+decoder would give the wrong last value. Send all three. Three copies
+of 3 can use a zero step, but repeat wins at three bytes.
+
+Suppose someone saves another byte by leaving out the step size.
+How would the decoder distinguish `1, 3` from `1, 4`?
+
+The [worked calculation and executable check](https://corbensorenson.github.io/asi-stack-book/chapters/compact-generative-systems-and-residual-honesty.html#make-the-decoder-boring)
+try all 5,460 lists of one to six values drawn from 0 through 3.
+Across the entire collection the new step mode saves eight bytes.
+Spend eight bytes once to identify the new format and the saving
+disappears. What would it cost to update the receivers?
+
+</details>
 
 The [Ten Percent Challenge case](https://corbensorenson.github.io/asi-stack-book/chapters/rankfold-neuralfold-and-artifact-compression.html#ten-percent-task-scoped-compression)
 makes the model-size boundary concrete. The project reports packing a
@@ -341,15 +418,16 @@ Two agents share one cache budget. CoMixKV redistributes precision for new block
 
 ## The Allocation Lease
 
-A useful controller needs more than a cost estimate. It needs a temporary
-agreement between the work and the resources being assigned to it. The book
-calls this a Resource Allocation Lease because the decision is scoped and
-bounded by a declared lifetime. It applies to one consumer, task class, risk
-level, workload,
-organization, resource pool, and time window. A route that was qualified for
-small documentation changes on one machine is not automatically qualified for
-security-critical code, a different model version, or a saturated shared
-cluster.
+Suppose the team reserves its last model slot for your citation
+check until noon. At 11:55 a different team asks to use it for a
+release. At 12:05 you discover a second passage to check. Who has
+the slot in each case?
+
+The **resource allocation lease** records who has the reservation,
+which job it covers, its limits and when it ends. Under a reservation
+with no right of preemption, the other team must wait at 11:55.
+At 12:05 you need a new allocation. Neither team can infer permission
+to publish from the fact that the model is idle.
 
 The lease begins with the success condition. In the ingestion case, success
 means more than adding a citation. The admitted source basis must remain
@@ -363,12 +441,9 @@ replayed at the declared grade leaves a recovery or audit residual. Record
 replay, artifact reconstruction, and external-effect restoration are different
 claims.
 
-This is an allocation lease, not an effect grant. Reserving the verifier or
-authorizing expenditure within a budget does not permit an otherwise forbidden
-file write, disclosure, or publication. The task's action authority arrives
-through its own boundary. The allocator may make an admitted route affordable,
-defer it, or reduce its scope; it cannot repair a missing permission by making
-the route cheaper.
+Compare the [effect lease in Unit 17](unit-17-artifact-graphs-runtime-effects-and-operations.qmd#effect-leases-bound-action-in-time).
+There the expiring permission covers an action. Here the expiring
+reservation covers capacity. A task can need both.
 
 Next comes the resource inventory. The controller records which model slots,
 context windows, local tools, verifiers, storage tiers, reviewers, and
@@ -414,53 +489,35 @@ Consider a six-stage budget for the ingestion task. The figures below are
 illustrative units, not measured prices. Their purpose is to expose the
 decision structure.
 
-The first stage assigns four units to context construction. One unit loads the
-book's source policy and relevant owner records. Two units parse the paper and
-retain stable passage references. One unit retrieves the strongest neighboring
-chapters. Loading the entire repository would cost more and increase
-distraction; loading only the paper would make ownership guesses brittle.
+| Task | Illustrative machine units |
+|---|---:|
+| Load policy, parse the paper and retrieve related chapters | 4 |
+| Propose concepts and possible owners | 3 |
+| Resolve disputed assignments with a stronger model | 8 |
+| Validate the record, links and render | 5 |
+| Reserve for further deliberation | 6 |
 
-The second stage assigns three units to a cheap proposal route. It produces a
-concept list, candidate owner map, and explicit uncertainty flags. This route
-is not allowed to write the final crosswalk because its role is reversible
-proposal work. Its usefulness is measured by how much correct structure it
-surfaces for later adjudication, not by whether its first draft appears
-finished.
+The first four stages total 20. The reservation raises the maximum
+to 26. Five minutes of human review are budgeted separately. Check
+whether the reviewer has enough time to judge the contested passage
+before relying on that allowance.
 
-The third stage reserves eight units of strong-model inference for the
-uncertain edges: whether a concept is genuinely unowned, whether two candidate
-chapters have distinct objects, and whether the paper reports evidence or only
-proposes an experiment. The expensive resource is concentrated where the
-decision depends on synthesis rather than formatting.
+Assume the reserve goes unused. An ordinary workflow costs 24 units
+for the same accepted work and reviewer time. Would you still choose
+the new workflow if the checks cost 8 instead of 5, an idle reservation
+costs 1 and a failed attempt adds 2?
 
-The fourth stage allocates five units to deterministic machinery. Schema
-checks verify the source record. Manifest checks verify chapter identities.
-Link checks verify routes. A render checks that the public page compiles. These
-tests do not judge whether the paper was understood, but they cheaply reject
-many concrete failures. Spending model inference to imitate them would be both
-more expensive and less reliable.
+<details>
+<summary>Reprice the choice</summary>
 
-The fifth stage holds six units in reserve for bounded deliberation. The
-reserve is released only when the proposal and adjudication disagree, a
-neighbor boundary remains unclear, or a test failure suggests a semantic
-rather than mechanical defect. Unused deliberation is not a failure to think.
-It is capacity preserved because the stopping condition was met.
+Start at 20. Add 3 for verification, 1 for idle capacity and 2 for the
+retry. At 26 the route loses to 24. The numbers match the original
+maximum by coincidence. The six units of optional reasoning were never
+spent. If the retry had been unnecessary, both would cost 24. Keep
+the ordinary workflow on a tie. If the reviewer needs an hour, price
+that hour for both routes before making the choice.
 
-The sixth stage reserves five minutes of human review where that review is
-required. This reservation is a planning allowance, not evidence that five
-minutes provides adequate comprehension or expertise. The reviewer sees the
-source boundary, owner decisions, changed claims, unresolved residuals, and
-validation result. They do not reread every generated token. This is an
-important economic property of structured artifacts: good machine work can
-reduce the review surface without pretending to remove human authority.
-
-The first four stages plan 20 synthetic resource units; the optional reserve of
-six units for deliberation raises the reserved machine budget to 26. Those are
-allocations, not observations of spending. The five reviewer minutes remain a
-separate resource, and unused capacity may still carry an opportunity cost.
-Reconcile actual work, release unused reservations, and keep occupied time in
-the bill. If the review needs more than its allowance, narrow, defer, or fund
-that work rather than treating the scheduled minutes as a passed check.
+</details>
 
 Verification can dominate this allocation. In a toy steady-rate pipeline,
 generation supplies twelve candidate patches per minute, the required checker
@@ -770,33 +827,16 @@ static budgets perform as well as adaptive leases, the dynamic controller is
 unnecessary. The architecture should not preserve complexity for its own
 sake.
 
-## What This Establishes
+## Buy the check that can change the verdict {#what-this-establishes}
 
-The argument establishes a division of responsibility. Fast Generation chooses
-a request-specific generation mode within qualified routes. Governed
-Deliberation owns the policy for spending extra inference on branches,
-revisions, stopping, and abstention. Compact Generative Systems owns
-consumer-relative representation admission and residual honesty.
-RankFold/NeuralFold owns one candidate artifact-compression family. Resource
-Economics owns the complete allocation decision across all of them.
+The revised bill favors the ordinary workflow. Pay for another
+model pass only when an unresolved assignment is worth the extra
+work. Track rejected attempts, the cost of the checker and who loses
+access to the reserved machine. A compressed artifact can be cheaper
+to keep yet cost more to verify.
 
-It does not establish that the proposed controller is economically optimal,
-that any accelerated route transfers to production, that more reasoning is
-reliably beneficial, or that RankFold/NeuralFold beats standard codecs. The
-technical book contains bounded proofs, tests, and local results for narrower
-interfaces, but the five chapter cores remain at their recorded evidence
-ceilings. The Human Reader synthesis does not combine those ceilings into a
-stronger claim.
-
-The practical rule is simpler than the machinery: optimize accepted useful
-outcomes after the complete bill is visible. Do not call omitted verification
-a saving, a hidden residual compression, an unaccepted token throughput, or a
-longer reasoning trace evidence. Spend expensive cognition where it changes
-the decision, preserve the fallback, and keep the burden attached to the route
-that created it.
-
-The next chapter follows the bill into the physical world. Models, caches,
-storage, networks, energy systems, cooling, and supply chains determine which
-cognitive policies are feasible and who bears their cost. Physical compute is
-not a neutral footnote to resource economics; it is the substrate on which the
-ledger becomes real.
+This comparison uses assumed prices. It does not establish that the proposed controller is economically optimal,
+that a codec beats standard compression or that more deliberation
+improves the result. The technical owners retain their separate bounds.
+[Unit 24](unit-24-physical-compute-energy-and-infrastructure.qmd) asks how much of the purchased
+capacity delivered accepted work.

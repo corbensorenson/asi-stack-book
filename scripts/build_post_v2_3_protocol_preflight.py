@@ -204,7 +204,11 @@ def main() -> None:
         TASKS.write_text(json.dumps(tasks, indent=2) + "\n")
         PREREG.write_text(json.dumps(expected, indent=2) + "\n")
     if not PREREG.exists():
-        raise SystemExit("preflight freeze missing; run with --write")
+        raise SystemExit(
+            f"Preflight freeze missing. Check {PREREG}. "
+            "Compare the retained revision and restore the original bytes. "
+            "See docs/repository_map.md#historical-tools."
+        )
     actual = json.loads(PREREG.read_text())
     errors = validate(actual, expected)
     for label, mutate in [

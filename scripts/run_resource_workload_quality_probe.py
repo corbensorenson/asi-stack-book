@@ -4,14 +4,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 from statistics import median
 from datetime import datetime, timezone
 from pathlib import Path
-import shlex
-import subprocess
 import sys
 import time
 from typing import Any
+
+from validation_runtime import replay_validator
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,22 +78,14 @@ def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
-def command_argv(command: str) -> list[str]:
-    parts = shlex.split(command)
-    if parts and parts[0] == "python3":
-        return [sys.executable, *parts[1:]]
-    return parts
-
-
 def run_route_sample(route: dict[str, str]) -> dict[str, Any]:
     started = time.perf_counter()
-    result = subprocess.run(
-        command_argv(route["command"]),
-        cwd=ROOT,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
+    if route["command"] == "/bin/echo skipped resource workflow trace validator":
+        # Fixed no-op control, limited to one short line of output.
+        result = subprocess.run(route["command"].split(), cwd=ROOT, capture_output=True,
+                                text=True, timeout=5)
+    else:
+        result = replay_validator(ROOT, route["command"], timeout=180, record_rejection=True)
     elapsed_ms = round((time.perf_counter() - started) * 1000, 3)
     combined_output = result.stdout + result.stderr
     output_excerpt = [line for line in combined_output.strip().splitlines() if line][:6]

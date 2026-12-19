@@ -262,7 +262,11 @@ def main() -> None:
         LEDGER.write_text(json.dumps(expected, indent=2) + "\n")
         REVIEW.write_text(render_review(expected))
     if not LEDGER.is_file():
-        raise SystemExit("Evidence candidate ledger validation failed: ledger absent; run --write")
+        raise SystemExit(
+            f"Evidence candidate ledger validation failed: ledger absent. Check {LEDGER}. "
+            "Compare the retained revision and restore the original bytes. "
+            "See docs/repository_map.md#historical-tools."
+        )
     ledger = load(LEDGER)
     errors = validate(ledger, expected, generated)
     for label, mutate in [

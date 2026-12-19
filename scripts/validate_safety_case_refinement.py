@@ -4,12 +4,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+
+from validation_runtime import validator_receipt
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/SafetyCaseRefinement.lean"
@@ -111,14 +112,6 @@ def route(stage: str, kind: str, value: dict[str, Any], last_event: int = 0) -> 
     }[stage]
 
 
-def run(command: str) -> dict[str, Any]:
-    proc = subprocess.run(command.split(), cwd=ROOT, text=True,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if proc.returncode:
-        raise RuntimeError(proc.stdout)
-    return {"command": command, "exit_code": proc.returncode,
-            "output_sha256": hashlib.sha256(proc.stdout.encode()).hexdigest()}
-
 
 def build() -> dict[str, Any]:
     cases: list[dict[str, str]] = []
@@ -172,7 +165,7 @@ def build() -> dict[str, Any]:
                           "rejected": route(stage, kind, value) not in ACCEPTED})
 
     fixture = json.loads(FIXTURE.read_text())
-    command_receipts = [run("python3 scripts/validate_safety_case_assurance.py")]
+    command_receipts = [validator_receipt(ROOT, "python3 scripts/validate_safety_case_assurance.py")]
     return {
         "schema_version": "asi_stack.safety_case_refinement.v1",
         "result_id": "safety-case-refinement-2026-07-15-local",

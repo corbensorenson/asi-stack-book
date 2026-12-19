@@ -1,0 +1,278 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Training recipes and optimization {.unnumbered}
+
+*A checkpoint can answer correctly and still resume incorrectly*
+
+Two workers load the same weights and give identical answers. They
+receive identical examples in the same order. After one update, one
+weight is 1.54 on the first worker and 1.90 on the second. Which file
+would you ask to see first?
+
+<details><summary>Inspect the hidden difference</summary>
+
+Ask for the optimizer state. In this example both weights started
+at 2. Both saw gradient 1. Only the first worker restored its old
+velocity of 4. Its new velocity was $0.9(4)+1=4.6$. Subtracting one
+tenth of that gives 1.54. The other worker began at velocity zero,
+so it subtracted only 0.1. A prediction test before the update could
+never see the missing velocity.
+
+</details>
+
+## Diagnose a run that goes uphill {#uphill}
+
+A **recipe** tells us which examples to draw, how to calculate their
+losses, how to turn gradients into updates and when to stop. First
+fix everything but one knob. Give a single weight $w$ the loss
+$L=(w-3)^2/2$. Its gradient is $w-3$. For plain stochastic gradient
+descent (SGD), an update on the current sample has the form
+$w_{t+1}=w_t-\eta g_t$, where $\eta$ is the learning rate. Here every
+batch produces the same gradient at a given weight.
+
+| Rate | Initial loss | Step 1 | Step 2 | Step 4 |
+|---|---:|---:|---:|---:|
+| 0.5 | 4.5 | 1.125 | 0.28125 | 0.01758 |
+| 2.0 | 4.5 | 4.5 | 4.5 | 4.5 |
+| 2.5 | 4.5 | 10.125 | 22.78125 | 115.33008 |
+
+At rate 2 the loss looks frozen while the weight jumps from 0 to 6 and
+back. Inspect both quantities. Subtract 3 from the update equation and
+you get $w_{t+1}-3=(1-\eta)(w_t-3)$. Distances shrink exactly when
+$|1-\eta|<1$. This explains the table for this quadratic. Changing its
+curvature changes the bound. The number 2 is useless as a universal
+limit for a neural network.
+
+From `experiments/training_journeys`, run `python3 -B steps.py`.
+To recover the diverging run, return to its recorded starting weight
+and use 0.5. The first row is the resulting trajectory. If a real
+run spikes only on one batch, replay that batch from the previous good
+state before declaring the rate too large. Inspect invalid targets,
+the count of scored tokens and any nonfinite activations.
+
+## Give the update a memory {#optimizer-memory}
+
+Momentum accumulates a direction. Adam also tracks the size of recent
+squared gradients in each coordinate. Using elementwise operations,
+start $m$ and $v$ at zero and count steps from one.
+
+$$
+m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,
+$$
+
+$$
+v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2.
+$$
+
+Divide $m_t$ by $1-\beta_1^t$ and $v_t$ by $1-\beta_2^t$ to get
+bias-corrected estimates $\hat m_t$ and $\hat v_t$. AdamW separates
+a shrinkage term with strength $\lambda$ from the gradient calculation.
+
+$$
+w_{t+1}=(1-\eta_t\lambda)w_t-
+\eta_t\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}.
+$$
+
+The small positive $\epsilon$ keeps the division defined. With a first
+gradient of 2, $\beta_1=0.9$ and $\beta_2=0.999$, the raw moments are
+0.2 and 0.004. Correct them to 2 and 4. With negligible $\epsilon$, a
+rate of 0.003 gives an adaptive change of about $-0.003$. If the weight
+was 10 and decay was 0.1, shrinkage would remove another 0.003. Adding
+a penalty gradient inside Adam would change the moment estimates too.
+Compare [Loshchilov and Hutter, Algorithm 2](https://arxiv.org/pdf/1711.05101#page=3).
+
+The journey trainer uses AdamW with **zero** decay at 0.003. It starts
+a fresh optimizer when it changes objectives. That is a deliberate
+stage boundary. An uninterrupted replay within a stage requires its
+moments and counter. The lesson's opening velocity rule illustrates
+momentum and uses a different convention from Adam's first moment.
+
+| If the bottleneck is… | Candidate intervention | What to measure alongside loss |
+|---|---|---|
+| Noisy or oscillating direction | Momentum SGD | Overshoot, sensitivity to the rate and extra state |
+| Large differences in coordinate scale | AdamW | Two moment tensors, rate and decay sensitivity |
+| Second-moment storage on large matrices | Factor row and column statistics as in Adafactor | Loss from discarding elementwise detail |
+| Correlated matrix directions | Matrix preconditioning as in Shampoo | Inverse-root cost, update interval and memory |
+| Matrix update geometry | Approximate orthogonalization of momentum as in Muon | Eligible matrices, computation and the optimizer for remaining weights |
+
+The same nominal learning rate need not give methods comparable step
+sizes. Give each a declared tuning budget. Charge unsuccessful trials
+and compare time to a quality target on validation data.
+
+### The first and last steps matter
+
+Check initialization by logging activation and gradient norms by layer
+on the same first batch. Hidden units saturated before step one suggest
+a different repair from activations that explode on step 50. Compare
+the size of each update to its parameter norm, with an explicit rule
+for near-zero weights.
+
+Linear warmup from zero to 0.003 over 100 optimizer updates gives
+0.00075 on update 25. A later cosine decay might lower the rate to a
+specified floor. Record whether the schedule advances by update or
+by scored token. If you double tokens per update, an update-based
+warmup consumes twice as many tokens. The journey run uses a constant
+rate. These schedule calculations are design examples.
+
+## What is one batch? {#global-batch}
+
+```{mermaid}
+flowchart TD
+  accTitle: One gradient for five targets
+  accDescr: The first microbatch contributes a gradient sum of 2 from two targets. The second contributes 12 from three. Divide their combined sum of 14 by five to obtain 2.8.
+  A["Microbatch A · sum of gradients 2 on 2 targets"] --> C["Add the sums"]
+  B["Microbatch B · sum of gradients 12 on 3 targets"] --> C
+  C --> D["Divide by 5 scored targets"]
+  D --> E["One update with gradient 2.8"]
+```
+
+Suppose the two microbatches above contain two and three supervised
+tokens. Their mean gradients are 1 and 4. Averaging the means gives
+2.5. The correct mean across tokens is $(2+12)/5=2.8$.
+Accumulate sums, count the **unmasked** targets across workers and
+divide once. If your distributed reduction averages gradients, account
+for its division as well. Check a known five-example case before scaling.
+
+In the lab, 45 pretraining journeys produce 270 scored tokens per update.
+Supervised fine-tuning on 45 prompts produces 45. Equal row counts hide
+a sixfold difference. The test `test_lab.Updates.test_accumulation_and_restart`
+compares all the gradients on one five-example batch against accumulation
+in groups of two and three. It then compares uninterrupted training,
+a full optimizer restore and a weights-only reset. Try it with
+`python3 -B -m unittest test_lab.Updates.test_accumulation_and_restart`.
+
+To budget a synchronous job with equally sized microbatches, multiply
+the number of **data replicas**, sequences per replica per microbatch
+and accumulation steps. Four replicas, two sequences and eight
+microbatches make 64 sequences per update. At 512 scored tokens per
+sequence that is 32,768 targets. If a quarter are masked, it becomes
+24,576. Splitting each replica across four tensor-parallel devices
+does not multiply those targets by another four.
+
+### Precision and clipping
+
+Low-precision matrix products can save time and storage. Small gradients
+can round to zero in FP16, while large values can overflow. Scaling the
+loss by $S$ also scales its gradients. Undo the scale before interpreting
+their norm. A dynamic scaler may skip a nonfinite step and reduce $S$.
+Count skipped steps and specify what happens to the schedule. BF16 has
+more exponent range than FP16 but fewer fraction bits. Check sensitive
+reductions and optimizer state separately.
+
+If the complete gradient is $(3,4)$ its norm is 5. A global clipping
+limit of 2 multiplies both entries by $2/5$, giving $(1.2,1.6)$.
+Clipping components independently gives a different direction.
+Accumulate, reduce, unscale and check finiteness before clipping the
+global gradient. Clipping each microbatch first changes the objective's
+effective update. Frequent clipping deserves investigation even if the
+loss happens to fall. The CPU lab uses float32 and no clipping.
+
+## Where the memory goes {#parallel-budget}
+
+For a simple unsharded float32 AdamW budget, allow four bytes each
+for a weight, its gradient and each of two moments. At 6,966 parameters,
+that is 111,456 bytes. The weight tensor values alone take 27,864.
+A billion parameters would take 16 billion bytes under those assumptions.
+Activations, temporary buffers, counters, runtime overhead and any
+extra master weights cost more. Multiplying parameter count by 16
+does not predict peak resident memory.
+
+| Parallelism | What one device holds or does | Traffic and idle time to inspect |
+|---|---|---|
+| Data | Same model, different examples | Gradient reductions, slow replicas |
+| Tensor | A slice of a layer | Partial-result exchanges within the layer |
+| Pipeline | A sequence of layers | Transfers between stages, empty slots at fill and drain |
+| Expert | Selected experts | Token dispatch and return, load imbalance, dropped work |
+
+Sharding optimizer or parameter state can reduce replicated storage
+while introducing gathers or other communication. Activation
+checkpointing discards selected intermediates and recomputes them
+during backpropagation. A restart checkpoint instead preserves state
+for a future process. The shared word *checkpoint* hides two different
+cost trades.
+
+For an illustrative ring all-reduce over four replicas and a 100 MB
+gradient buffer, each participant sends roughly
+$2(4-1)/4\times100=150$ MB across reduce-scatter and all-gather,
+plus corresponding receives. At an ideal 25 GB/s of send bandwidth
+that alone takes 6 ms. Topology, overlap, contention and latency
+determine the observed step time. No cluster was used for this example.
+
+Read [Narayanan and colleagues, §5.3.2 and Figure 12](https://arxiv.org/pdf/2104.04473#page=9).
+Interleaving can recover idle time and increase communication. Look at
+how the measured advantage varies with batch size before applying
+their scheduling result to another job.
+
+## Recover the next update {#recover-next-update}
+
+Save the model, optimizer, current update, rate schedule, precision
+scaler, random number states, data cursor, pending accumulation,
+tokenizer and preprocessing identities. Record sharding, numerical
+settings and any changes required to reload on a different mesh.
+For a test, branch from the same point with a known next batch.
+
+1. Continue once without interruption. Keep the input IDs, loss,
+   gradient norm, updated parameters and optimizer state.
+2. Reload in a clean process and execute the same update. Start with
+   identical inputs. Compare at the first boundary that can disagree.
+3. If exact reproduction is impractical, define tolerances and a
+   downstream decision before inspecting the differences. A similar
+   final score can conceal skipped examples.
+
+Our in-memory test isolates optimizer state. The lab's clean rerun
+recreates weights from seeds. Neither is evidence that a particular
+distributed checkpoint can be restored after a machine fails.
+
+## Check yourself
+
+**Predict.** A model trains twice as many examples per update as
+yesterday with the same schedule measured in steps. At the end of
+warmup, what is matched?
+
+<details><summary>Check the clock</summary>
+
+The number of updates and nominal rate match. The number of examples
+has doubled. Token counts depend on lengths and masks. Use a token
+clock if data exposure is the intervention you want to hold fixed.
+
+</details>
+
+**Calculate.** Eight devices form two data replicas of four tensor
+shards each. Each replica processes three sequences at a time and
+accumulates five microbatches. Each sequence contributes 120 targets.
+How many targets enter one update?
+
+<details><summary>Count unique examples</summary>
+
+$2\times3\times5\times120=3{,}600$. Each tensor shard helps compute
+the same examples. Counting devices as independent data replicas would
+overstate the answer fourfold.
+
+</details>
+
+**Transfer.** A new optimizer has lower loss after an hour but
+consumed two extra tuning runs. What would you put in the comparison?
+
+<details><summary>Inspect total cost</summary>
+
+Fix validation quality and a time cap. Report the final training time
+and total development time including tuning. Match the competitor's
+search opportunity. Record memory, examples, failures and runs that
+never reach the target. Reserve a separate test set for final evaluation.
+
+</details>
+
+## Researcher's bench
+
+Does the restart error depend on when it occurs? Preselect updates
+20, 90 and 160 of a 180-step run. At each one compare the next
+20 updates from an uninterrupted parent, a full restore and a reset
+of moments alone. Preserve the step counter in that last arm to isolate
+the moments. Reuse exactly the next 20 batches. Plot paired loss and
+parameter differences over those steps for every seed. If the full
+restore diverges, diagnose the replay before interpreting the intervention.
+
+[Course map and lab files](guide.qmd#journey-lab)

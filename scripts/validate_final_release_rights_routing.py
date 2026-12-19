@@ -3,10 +3,12 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+
+from build_final_release_rights_routing import checked_routing
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "licensing/provenance_inventory.json"
-ROUTING = ROOT / "licensing/final_release_rights_routing.json"
 
 
 def normalized_sha(path: Path) -> str:
@@ -15,7 +17,10 @@ def normalized_sha(path: Path) -> str:
 
 def main() -> None:
     inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
-    routing = json.loads(ROUTING.read_text(encoding="utf-8"))
+    try:
+        routing = checked_routing()
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        raise SystemExit(f"Final-release routing mismatch: {error}") from error
     errors: list[str] = []
     inventory_paths = [item["path"] for item in inventory["files"]]
     rows = routing.get("files", [])

@@ -14,9 +14,10 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 from typing import Any
+
+from lean_module_check import check_module
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -321,18 +322,9 @@ def migration_information_boundary_errors() -> list[str]:
     missing = sorted(REQUIRED_MIGRATION_BOUNDARY_THEOREMS - theorem_names)
     if missing:
         errors.append(f"Lean migration information-boundary surface is missing: {missing}")
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/ReplaceableCognitiveSubstrates.lean"],
-        cwd=ROOT / "lean",
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if completed.returncode:
-        errors.append(
-            "Lean migration information-boundary model did not compile: "
-            + (completed.stdout + completed.stderr).strip()
-        )
+    lean_error = check_module(ROOT, "AsiStackProofs/ReplaceableCognitiveSubstrates.lean")
+    if lean_error:
+        errors.append(f"Lean migration information-boundary model did not compile: {lean_error}")
 
     fields = (
         "family",

@@ -4,7 +4,7 @@ chapter_id: "reflexive-model-world-systems"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "integrated_argument_chapter"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "reflexive_model_world_systems"
 evidence_level: "argument"
@@ -14,6 +14,20 @@ open_evidence_gaps:
   - "No formal proposition has been independently mechanized or reviewed in this repository."
   - "No real deployment establishes causal descendancy, grounding adequacy, stability, legitimacy, or rollback effectiveness."
 ---
+
+**The alarm sounded. The hour passed without deterioration.** Return to
+the [forecast under ordinary observation](governed-world-models-and-reality-grounding.qmd). Staff intervened.
+Record “no event under earlier care” and leave the untreated outcome
+unknown. Training the successor on “false alarm” could suppress the very
+warning that changed care. Nor can this one observation show a rescue.
+
+Use the [eight-channel audit](#the-eight-channel-audit) before attributing
+the change. Suppose a second scheduling system moves staff to that ward
+after seeing the alarm. An adjacent ward now has fewer observers. Tracking
+only the alarmed patient misses both the second decision and a change in
+which events enter the log. [Inspect the evidence history](#worked-trace-from-baseline-risk-to-model-descended-evidence).
+For a lower-stakes comparison, ask what a click on the first article in
+a ranked list reveals about a reader’s preference.
 
 ## Chapter status
 
@@ -37,15 +51,11 @@ The source package reports three deterministic toy campaigns and supplies their 
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A hospital alarm prevents the event it predicted, and the next training run mistakes the prevention for a false alarm.
+**Concrete lens.** The next model learns from a log of choices that the earlier model helped shape.
 
-Prediction changes when people or institutions react to what it recommends. A credit score can change access to credit, a recommendation can reshape taste, and a medical warning can cause treatment that changes the outcome later used as a label. When reactions train a successor, it learns from a world partly made by its lineage.
+A plain log recording the displayed order and the response lets you recover which articles were visible. It also lets you distinguish an ignored article from one the person never saw. Neither observation reveals what this reader would have done with a different ordering.
 
-That loop does not make the evidence worthless. It changes what the evidence can answer. An outcome observed after intervention describes the deployed policy, not automatically the world without intervention. A human-written record may still descend from a model if the model selected who was seen, what was measured, or which work received attention. Provenance must therefore include causal ancestry and target regime, not only authorship or file history.
-
-Grounding reserves preserve comparisons that deployment cannot absorb: shadow policies, randomized sentinels, independent institutions, protected sensors, archives, or deliberately varied deployments. Each reserve can fail or become stale, so it carries uncertainty and a declared query rather than a blanket badge of independence.
-
-Rollback also reaches beyond software. Restoring yesterday's weights cannot restore a vanished comparison group, an altered institution, or years of model-shaped data. A governed lineage must track those persistent effects and admit when the original counterfactual can no longer be recovered.
+To test the effect of position, imagine assigning comparable visits to two orders by chance. If clicks follow the top slot when the titles trade places, a preference for the topic alone would explain less of the pattern. The comparison would still concern these readers and the choices on offer during those visits.
 :::
 
 ## Problem
@@ -57,7 +67,10 @@ A risk score changes who receives treatment. A ranking changes institutional str
 The resulting failure is deeper than ordinary drift. If an alarm successfully prevents an adverse event, the observed label no longer answers the original question, "What would have happened without intervention?" If a recommender narrows what users encounter, later preference data may measure adaptation to the recommender rather than an independent preference distribution. If a model-selected corpus trains a successor, human authorship alone does not make the corpus independent of the model lineage.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative feedback loop. A recommender can make a book more visible. Later clicks then reflect that exposure as well as reader preference."
 flowchart LR
+  accTitle: How a model can help create its own future evidence
+  accDescr: Follow the solid arrows from observations through deployment into a changed world and the next training record. Dotted links mark comparison with evidence held apart, the influence of past decisions, effects that survive reversal and the choice to continue the lineage.
   W["World and regime state"] --> O["Observed evidence"]
   O --> M["Model lineage version"]
   M --> D["Deployment or policy"]
@@ -94,6 +107,8 @@ For a chosen evidence channel and horizon, the lineage is reflexively closed whe
 Reflexivity is indexed rather than absolute. A recommender may strongly affect which songs are heard but not the acoustic frequency of a recorded note. A medical policy may affect mortality while leaving genotype unchanged. The record must name the lineage, query, horizon, admissible deployment class, identification method, and uncertainty.
 
 ## Mechanism
+
+For an explicit calculation, [remove review from one group](governed-world-models-and-reality-grounding.qmd#who-received-review). Keep the loss of support separate from a policy’s measured outcome.
 
 The mechanism is a time-indexed causal loop over lineage state, deployment, world response, evidence generation, and successor update. It becomes auditable by separating response channels, preserving model descendancy, maintaining grounding reserves, and carrying unresolved identification debt forward rather than laundering it into ordinary training data.
 
@@ -279,22 +294,32 @@ The following are planned proof targets, not implemented theorems. Their intende
 
 ### Manifest source assignment reconciliation
 
-These rows keep Reflexive Model-World Systems's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `reflexive_model_world_systems` | Passage-reviewed comparator: [Reflexive Model-World Systems: When Representations Become Causes](../papers/reflexive_model_world_systems.html). Provides the lineage-relative reflexive-closure criterion, eight-channel causal signature, model-descended evidence, grounding reserve, reflexive debt, six scoped propositions, three source-reported toy campaigns, a ten-step audit, and trajectory-level alignment framing. | Formal claims retain their stated assumptions. The toy campaigns were not rerun during intake because scikit-learn was unavailable, do not estimate deployed effects, and do not establish causal identification, stability, legitimacy, alignment, safety, or independent reproduction. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_performative_prediction_2020` | Passage-reviewed comparator: Performative Prediction. Provides the closest formal predecessor for model-dependent future data distributions, performative stability, and retraining dynamics under stated conditions. | The source does not establish RMWS's lineage identity, eight-channel taxonomy, evidence descendancy, grounding reserves, institutional persistence, legitimacy layer, causal identification, or safety. No theorem or experiment was reproduced locally. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `reflexive_model_world_systems` | **Author manuscript** · [Reflexive Model-World Systems: When Representations Become Causes](../papers/reflexive_model_world_systems.html). Provides the lineage-relative reflexive-closure criterion, eight-channel causal signature, model-descended evidence, grounding reserve, reflexive debt, six scoped propositions, three source-reported toy campaigns, a ten-step audit, and trajectory-level alignment framing. | Formal claims retain their stated assumptions. The toy campaigns were not rerun during intake because scikit-learn was unavailable, do not estimate deployed effects, and do not establish causal identification, stability, legitimacy, alignment, safety, or independent reproduction. |
+| `ext_performative_prediction_2020` | **External comparator** · Performative Prediction. Provides the closest formal predecessor for model-dependent future data distributions, performative stability, and retraining dynamics under stated conditions. | The source does not establish RMWS's lineage identity, eight-channel taxonomy, evidence descendancy, grounding reserves, institutional persistence, legitimacy layer, causal identification, or safety. No theorem or experiment was reproduced locally. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-When a deployed learner helps generate its own future evidence, observation is no longer an automatically independent reality check. The stack must model deployment, world and institutional state, evidence ancestry, successor updates, and interacting lineages as one causal process. It must preserve informative anchors, state which regime each dataset identifies, separate prediction from steering and legitimacy, and roll back persistent consequences rather than only code.
+An alarm sounds, someone intervenes and the predicted event never occurs.
+Keep that observation.
+In the [worked trace](#worked-trace-from-baseline-risk-to-model-descended-evidence), the next model receives an outcome from a world in which the alarm changed what people did.
+Labeling it a false alarm would assume the same outcome without intervention.
 
-The architecture earns value only when those distinctions alter decisions: which estimand is computed, which evidence is admitted, which experiment is required, which authority may act, and which residual survives rollback. The supplied paper and toy campaigns motivate that contract but do not validate it in deployment. RMWS remains an argument with planned finite proofs, an unreproduced local experiment package, and a clear empirical burden.
+Two explanations fit the record.
+The alarm may have been unnecessary, or the response may have prevented the event.
+Look for a comparable group exposed to a different decision rule and explain why the comparison could identify the difference.
+If that evidence is unavailable, leave the original risk unresolved.
+The trace clarifies which question the record can answer.
+It provides no estimate of how much the intervention helped.
+If the comparison group faced lower risk to begin with, a difference in outcomes could reflect who was selected.
 
 ## Handoff
 
-The reflexive audit determines which observations and model-world relations may enter downstream reasoning without ancestry laundering. [Cognitive Compilation and Semantic IR](cognitive-compilation-and-semantic-ir.qmd) then lowers accepted obligations into target artifacts while preserving that lineage, uncertainty, and authority boundary.
-
-Its compiler may carry a target-regime label, ancestry graph, or grounding residual forward, but it cannot erase those fields, reinterpret an on-policy observation as a baseline fact, or grant the resulting artifact permission to act.
+A team asks for a training table with one row per alarm and a column for the outcome.
+Where will it record the intervention?
+In [Cognitive Compilation and Semantic IR](cognitive-compilation-and-semantic-ir.qmd), follow that distinction into the generated table.
+Decide what to do if the target format has room for only a single yes or no.

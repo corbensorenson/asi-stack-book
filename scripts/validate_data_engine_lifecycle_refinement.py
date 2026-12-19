@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, subprocess, sys
+import argparse, hashlib, json, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+from run_validation_registry import replay_receipts
 
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/'lean/AsiStackProofs/DataEngineLifecycleRefinement.lean'
@@ -85,10 +86,6 @@ def cross_stage_mutations()->list[dict[str,Any]]:
   rows.append({'mutation_id':mutation_id,'rejected':rejected,'terminal_stage':state['stage'],'receipt_count':state['receipt_count'],'bounded_custody_count':state['bounded_custody_count'],'readmission_count':state['readmission_count']})
  return rows
 
-def run(command:str)->dict[str,Any]:
- p=subprocess.run(command.split(),cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {'command':command,'exit_code':0,'output_sha256':hashlib.sha256(p.stdout.encode()).hexdigest()}
 
 def inherited_summary()->dict[str,Any]:
  admission=json.loads(ADMISSION.read_text());full=json.loads(FULL_STATE.read_text());update=json.loads(UPDATE.read_text())
@@ -125,18 +122,18 @@ def build()->dict[str,Any]:
   if field:p[field]=value
   mutations.append({'mutation_id':mid,'rejected':route(stage,kind,p) not in ACCEPTED})
  full_state,full_routes=lifecycle();cross=cross_stage_mutations()
- return {'schema_version':'asi_stack.data_engine_lifecycle_refinement.v1','result_id':'data-engine-lifecycle-refinement-2026-07-16-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'admission_result':hashlib.sha256(ADMISSION.read_bytes()).hexdigest(),'full_state_result':hashlib.sha256(FULL_STATE.read_bytes()).hexdigest(),'update_result':hashlib.sha256(UPDATE.read_bytes()).hexdigest()},'inherited_results':inherited_summary(),'reachable_stage_count':8,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'composition_theorems':['data_engine_full_cycle_composes','data_engine_axis_laundering_blocks_custody_and_readmission'],'cross_stage_mutation_count':len(cross),'cross_stage_mutation_rejection_count':sum(x['rejected'] for x in cross),'cross_stage_mutation_receipts':cross,'command_receipts':[run('python3 scripts/validate_data_admission_receipt_probe.py'),run('python3 scripts/validate_data_engine_full_state_bridge.py'),run('python3 scripts/validate_post_v2_update_causality.py')],'witness':{'terminal_stage':full_state['stage'],'protocol_version':full_state['version'],'receipt_count':full_state['receipt_count'],'bounded_custody_count':full_state['bounded_custody_count'],'readmission_count':full_state['readmission_count'],'support_assignment_count':full_state['support_assignment_count'],'external_effect_count':full_state['external_effect_count'],'accepted_route_count':sum(x in ACCEPTED for x in full_routes)},'support_state_effect':'none','non_claims':['no source truth, semantic contamination, dataset quality, or rights validity result','no language-model continual-learning, capability, or transfer result','behavioral change does not establish influence reduction or forgetting','lineage invalidation does not establish privacy, legal, storage, backup, or external-descendant erasure','declared-surface digest rollback does not establish semantic or production recovery','no safety, readiness, release, support, SOTA, AGI, or ASI authority']}
+ return {'schema_version':'asi_stack.data_engine_lifecycle_refinement.v1','result_id':'data-engine-lifecycle-refinement-2026-07-16-local','source_sha256':{'lean_model':hashlib.sha256(LEAN.read_bytes()).hexdigest(),'admission_result':hashlib.sha256(ADMISSION.read_bytes()).hexdigest(),'full_state_result':hashlib.sha256(FULL_STATE.read_bytes()).hexdigest(),'update_result':hashlib.sha256(UPDATE.read_bytes()).hexdigest()},'inherited_results':inherited_summary(),'reachable_stage_count':8,'route_case_count':len(cases),'route_coverage':cases,'mutation_count':len(mutations),'mutation_rejection_count':sum(x['rejected'] for x in mutations),'mutation_receipts':mutations,'composition_theorems':['data_engine_full_cycle_composes','data_engine_axis_laundering_blocks_custody_and_readmission'],'cross_stage_mutation_count':len(cross),'cross_stage_mutation_rejection_count':sum(x['rejected'] for x in cross),'cross_stage_mutation_receipts':cross,'command_receipts':replay_receipts(__file__,['python3 scripts/validate_data_admission_receipt_probe.py', 'python3 scripts/validate_data_engine_full_state_bridge.py', 'python3 scripts/validate_post_v2_update_causality.py']),'witness':{'terminal_stage':full_state['stage'],'protocol_version':full_state['version'],'receipt_count':full_state['receipt_count'],'bounded_custody_count':full_state['bounded_custody_count'],'readmission_count':full_state['readmission_count'],'support_assignment_count':full_state['support_assignment_count'],'external_effect_count':full_state['external_effect_count'],'accepted_route_count':sum(x in ACCEPTED for x in full_routes)},'support_state_effect':'none','non_claims':['no source truth, semantic contamination, dataset quality, or rights validity result','no language-model continual-learning, capability, or transfer result','behavioral change does not establish influence reduction or forgetting','lineage invalidation does not establish privacy, legal, storage, backup, or external-descendant erasure','declared-surface digest rollback does not establish semantic or production recovery','no safety, readiness, release, support, SOTA, AGI, or ASI authority']}
 
 def main()->None:
- a=argparse.ArgumentParser();a.add_argument('--write',action='store_true');args=a.parse_args();result=build();errors=[]
+ a=argparse.ArgumentParser();a.add_argument('--write',action='store_true',help='Legacy verification only. Preserve the July result.');args=a.parse_args();result=build();errors=[]
  if result['route_case_count']!=82:errors.append('route count drifted')
  if result['mutation_count']!=96 or result['mutation_rejection_count']!=96:errors.append('mutation contract drifted')
  if result['cross_stage_mutation_count']!=3 or result['cross_stage_mutation_rejection_count']!=3:errors.append('cross-stage mutation contract drifted')
  for needle in ('inductive Stage','def routeFor','data_engine_lifecycle_routes','data_engine_full_cycle_composes','data_engine_axis_laundering_blocks_custody_and_readmission'):
   if needle not in LEAN.read_text():errors.append('Lean model missing '+needle)
  jsonschema.validate(result,json.loads(SCHEMA.read_text()));serialized=json.dumps(result,indent=2)+'\n'
- if args.write:RESULT.parent.mkdir(parents=True,exist_ok=True);RESULT.write_text(serialized)
- elif not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f'{RESULT.relative_to(ROOT)} is stale; run {COMMAND} --write')
+ if args.write:print("Verification only. The retained July result will not be replaced.",file=sys.stderr)
+ if not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f"Review the missing or changed July result at {RESULT.relative_to(ROOT)}")
  if errors:print('Data-engine lifecycle refinement failed:\n - '+'\n - '.join(errors));sys.exit(1)
  print('Data-engine lifecycle refinement passed: 3 inherited suites, 8-stage composed lifecycle, 82 routes, 96/96 route mutations and 3/3 cross-stage mutations rejected, support effect none.')
 if __name__=='__main__':main()

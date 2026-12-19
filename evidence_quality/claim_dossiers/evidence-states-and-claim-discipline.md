@@ -2,11 +2,11 @@
 
 Chapter ID: `evidence-states-and-claim-discipline`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/evidence-states-and-claim-discipline.qmd) · [Check the review](../../evidence_quality/claim_reviews/evidence-states-and-claim-discipline.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -53,9 +53,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `evidence-states-and-claim-discipline.formal.evidence-support-state-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | A claim cannot be promoted when required evidence is absent. |
 | `evidence-states-and-claim-discipline.formal.evidence-support-state-transition-lifecycle-route` | `formal_target` | `formal` | `semantically_reviewed` | Six reachable stages preserve three claim projections and route state-specific evidence, adverse-transition, review, decision, handoff, replay, substitution, and authority failures to explicit outcomes; an independent consumer reaches every declared route. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

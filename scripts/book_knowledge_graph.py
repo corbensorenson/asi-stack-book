@@ -35,6 +35,9 @@ CITATIONS = "products/claim_citations.json"
 CITATION_PAGE = "products/evidence-registry/claim-citations.html"
 PASSAGES = "products/evidence_passages.json"
 CASES = "products/evidence_cases.json"
+REFERENCE_ROUTES = "products/knowledge_graph_routes.json"
+REVIEW_RESULTS = "experiments/review_study/summary.json"
+COMPRESSION_RESULTS = "experiments/compression/summary.json"
 CHAPTER_HISTORY = "docs/chapter_history_ledger.md"
 PROOFS = "proofs/proof_manifest.json"
 STUDIES = "products/research_studies.json"
@@ -116,6 +119,43 @@ def passage_refs(values):
     return result
 
 
+def note_ranges(mapping):
+    """Translate the current public note's line notation into revision-relative links."""
+    sid = mapping["source_id"]
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", sid):
+        return []
+    path = f"sources/source_notes/{sid}.md"
+    locations = []
+    for ref in mapping.get("passage_refs", ()):
+        if not ref.startswith(path + ":"):
+            continue
+        span = re.fullmatch(r"([0-9]+)(?:-([0-9]+))?", ref[len(path) + 1:])
+        if not span or not 1 <= int(span[1]) <= int(span[2] or span[1]):
+            raise ValueError(f"{sid}: invalid public note range")
+        end = f"-L{int(span[2])}" if span[2] else ""
+        locations.append(f"{path}#L{int(span[1])}{end}")
+    return locations
+
+
+def paper_section_urls(mapping):
+    """Retain all reviewed sections, including lettered appendix anchors."""
+    sid = mapping["source_id"]
+    # A retained whole-paper reference is not an additional numbered section.
+    # Only exempt the exact edition path for this source.
+    refs = [ref for ref in mapping["passage_refs"]
+            if ref.startswith("papers/") and ref != f"papers/{sid}.qmd"]
+    if "passages" in mapping["paper_review"]:
+        if refs != [f"papers/{sid}.qmd#original-manuscript"]:
+            raise ValueError(f"{sid}: missing original manuscript")
+        return [f"papers/{sid}.html#original-manuscript"]
+    # Quarto preserves the appendix number in anchors such as a.8-proof-object.
+    pattern = rf"papers/{re.escape(sid)}\.qmd#(?:[a-z](?:\.[0-9]+)+-)?[a-z0-9-]+"
+    if (not refs or len(refs) != len(mapping["paper_review"]["sections"])
+            or not all(re.fullmatch(pattern, ref) for ref in refs)):
+        raise ValueError(f"{sid}: incomplete or invalid public paper links")
+    return [ref.replace(".qmd#", ".html#") for ref in refs]
+
+
 def chapter_records(graph):
     by_id = {}
     for part_i, part in enumerate(graph.data(STRUCTURE)["parts"]):
@@ -163,7 +203,76 @@ def reader_records(graph):
     return owners
 
 
-def source_records(graph, chapters):
+def reviewed_routes(graph, chapters):
+    """Resolve only reviewed owner/label pairs. These links have no evidence role."""
+    data = graph.data(REFERENCE_ROUTES)
+    commit = data["archive_commit"]
+    if not re.fullmatch("[0-9a-f]{40}", commit):
+        raise ValueError("Historical chapter routes need a pinned edition")
+    sources, dependencies = {}, {}
+
+    def register(index, owner, token, targets, pointer, reason):
+        if (owner, token) in index or not targets or len(targets) != len(set(targets)) or not reason.strip():
+            raise ValueError(f"{pointer}: ambiguous or incomplete reference review")
+        index[owner, token] = targets, source(REFERENCE_ROUTES, pointer), reason
+
+    for token, row in data["archive"].items():
+        file = row["file"]
+        if not re.fullmatch(r"\d{2}", token) or not re.fullmatch(rf"chapters/{token}_[a-z_]+\.qmd", file):
+            raise ValueError(f"Invalid archive route {file}")
+        pointer = "/archive/" + token
+        key = graph.node("historical_chapter", token, REFERENCE_ROUTES, pointer,
+                         title=f"Original chapter {token} · {row['title']}",
+                         primary_url=f"https://github.com/corbensorenson/asi-stack-book/blob/{commit}/{file}",
+                         limit="The topic link leads to the current book. Check its source list separately.")
+        graph.edge(key, "topic_today", "chapter:" + row["topic"], REFERENCE_ROUTES,
+                   pointer + "/topic", evidence_effect="none")
+        for sid in row["sources"]:
+            register(sources, sid, token, [key], pointer,
+                     "The original source list and numbered chapter both name this source.")
+
+    book = graph.data(STRUCTURE)
+    pos, appendix = next((i, row) for i, row in enumerate(book["appendices"])
+                         if row["id"] == "corben-source-corpus")
+    appendix_key = graph.node("appendix", appendix["id"], STRUCTURE, f"/appendices/{pos}",
+                              title=appendix["title"], url=html_path(appendix["file"]))
+    corpus = graph.text(appendix["file"])
+    for i, row in enumerate(data["source_topics"]):
+        target = row["reading"]
+        for sid in row["sources"]:
+            if target == appendix_key:
+                if f"`{sid}`" not in corpus:
+                    raise ValueError(f"{sid} is absent from the author appendix")
+            elif (not target.startswith("chapter:") or target[8:] not in chapters
+                  or sid not in chapters[target[8:]][0]["source_ids"]):
+                raise ValueError(f"{target} does not list {sid}")
+            register(sources, sid, row["reference"], [target], f"/source_topics/{i}", row["reason"])
+
+    for i, row in enumerate(data["dependencies"]):
+        for owner in row["owners"]:
+            atom = row.get("atom")
+            token = row["reference"]
+            if owner not in chapters or (atom and not atom.startswith(owner + ".")):
+                raise ValueError(f"Unknown dependency owner {owner}")
+            if bool(atom) != token.endswith(".core"):
+                raise ValueError(f"Claim correction needs a specific starting atom: {token}")
+            for target in row["readings"]:
+                expected = "claim:" if atom else "chapter:"
+                if not target.startswith(expected) or target not in graph.nodes:
+                    raise ValueError(f"Invalid dependency reading {target}")
+            register(dependencies, atom or owner, token, row["readings"],
+                     f"/dependencies/{i}", row["reason"])
+    return sources, dependencies
+
+
+def link_review(graph, key, predicate, token, path, pointer, review):
+    targets, origin, reason = review
+    for target in targets:
+        graph.edge(key, predicate, target, path, pointer, recorded_target=token,
+                   review_origin=origin, review_reason=reason, evidence_effect="none")
+
+
+def source_records(graph, chapters, reviews=None):
     papers = {row["source_id"]: i for i, row in enumerate(graph.data(PAPER_LIBRARY)["records"])}
     for i, row in enumerate(graph.data(INVENTORY)):
         locator = f"/{i}"
@@ -191,6 +300,11 @@ def source_records(graph, chapters):
                 slug == token or row["id"] in chapters[slug][0]["source_ids"]
             )
             if not corroborated:
+                review = (reviews or {}).get((row["id"], token))
+                if review and not external and token not in chapters:
+                    relation = "historical_target" if token.isdigit() else "source_reading"
+                    link_review(graph, key, relation, token, INVENTORY, pointer, review)
+                    continue
                 graph.gap(key, "assigned_to", token, INVENTORY, pointer, "no corroborated current chapter")
                 continue
             graph.edge(key, "assigned_to", f"chapter:{slug}", INVENTORY, pointer,
@@ -201,12 +315,39 @@ def source_records(graph, chapters):
         for i, identity in enumerate(chapter["source_ids"]):
             graph.edge(owner, "lists_source", f"source:{identity}", STRUCTURE, f"{locator}/source_ids/{i}")
         for i, mapping in enumerate(chapter.get("claim_source_mappings", [])):
+            reading = {}
+            if paper := mapping.get("paper_review"):
+                paper_urls = paper_section_urls(mapping)
+                reading = {
+                    "reading_url": paper_urls[0],
+                    "paper_sections": paper_urls,
+                    **({"paper_passages": paper["passages"]} if "passages" in paper else {}),
+                    "review_basis": "author_paper",
+                    "checked_on": paper["checked_on"],
+                    "paper_sha256": paper["paper_sha256"],
+                    "proposed_check": mapping["passage_review_note"],
+                }
+            elif correction := mapping.get("passage_correction") or mapping.get("author_reading") or mapping.get("external_reading"):
+                # The appendix is the public reading route, including for
+                # author notes. Keep retired citations in the source manifest.
+                appendix = ("G_corben_source_corpus" if correction["basis"] == "author_note"
+                            else "H_external_sources")
+                reading = {
+                    "reading_url": f"appendices/{appendix}.html#reading-{mapping['source_id']}",
+                    "review_basis": correction["basis"],
+                    "checked_on": correction["checked_on"],
+                    "location": correction["location"],
+                    "finding": correction["finding"],
+                    "proposed_check": mapping["passage_review_note"],
+                }
+            if ranges := note_ranges(mapping):
+                reading["note_ranges"] = ranges
             graph.edge(owner, "maps_source_passage", f"source:{mapping['source_id']}", STRUCTURE,
                        f"{locator}/claim_source_mappings/{i}",
                        review_state=mapping.get("passage_review_state", "unspecified"),
                        mapped_support=mapping["mapped_support"], limit=mapping["limits"],
                        passages=passage_refs(mapping.get("passage_refs", ())),
-                       evidence_effect="none")
+                       evidence_effect="none", **reading)
 
 
 def concept_records(graph, owners):
@@ -262,12 +403,20 @@ def retired_chapter_routes(graph, chapters):
     return {former: entries[0] for former, entries in candidates.items() if len(entries) == 1}
 
 
-def claim_records(graph, chapters):
+def claim_records(graph, chapters, reviews=None):
     staged = []
     for path in (CLAIMS, *CLAIM_ADDENDA):
-        for i, row in enumerate(graph.data(path)["atoms"]):
+        packet = graph.data(path)
+        for i, row in enumerate(packet["atoms"]):
             identity = row.get("atom_id") or row.get("id") or row["stable_claim_identity"]
-            owner = row.get("chapter_id") or row.get("chapter_owner")
+            # Single-chapter addenda can declare ownership once for all their rows.
+            # An ID checks the declaration. It cannot supply a missing owner.
+            owners = [item[name] for item in (packet, row)
+                      for name in ("chapter_id", "chapter_owner") if name in item]
+            if not owners or any(not isinstance(owner, str) or not owner
+                                 or identity.partition(".")[0] != owner for owner in owners):
+                raise ValueError(f"{path} /atoms/{i}: missing or inconsistent chapter for {identity}")
+            owner = owners[0]
             statement = row.get("proposition") or row.get("claim") or row["claim_text"]
             pointer = f"/atoms/{i}"
             existing = "claim:" + identity in graph.nodes
@@ -305,9 +454,90 @@ def claim_records(graph, chapters):
                 graph.edge(key, "declares_dependency", "chapter:" + target, path, locator,
                            target_kind="chapter", via_alias=True, recorded_target=dependency,
                            alias_origin=origin, evidence_effect="none")
+            elif candidates:
+                graph.gap(key, "declares_dependency", dependency, path, locator, "ambiguous retained reference")
             else:
-                reason = "ambiguous retained reference" if candidates else "unresolved retained reference"
-                graph.gap(key, "declares_dependency", dependency, path, locator, reason)
+                # Defaults belong to one chapter. Four more specific references
+                # were written for individual failure modes in the main registry.
+                owner = row.get("atom_id") if dependency.endswith(".core") else graph.nodes[key]["owner_ref"]
+                review = reviews.get((owner, dependency)) if reviews and path == CLAIMS else None
+                if review:
+                    link_review(graph, key, "dependency_reading", dependency, path, locator, review)
+                else:
+                    graph.gap(key, "declares_dependency", dependency, path, locator, "unresolved retained reference")
+
+
+def exercise_records(graph, chapters):
+    """Connect existing claims to worked examples without changing evidence paths."""
+    seen = set()
+    test = graph.data(REVIEW_RESULTS)["test"]
+    comparisons = {
+        "review-memory": ("Memory poisoning with a signed record", "memory.clean", "memory.write",
+                          "Adding a conflicting summary",
+                          "The retained summary is a property of the simulated store."),
+        "review-intent": ("Goal misbinding in translated jobs", "job.correct", "job.wrong",
+                          "Pointing the job to the wrong field",
+                          "The generator chose the authorized field. No human preferences were inferred."),
+        "review-learning": ("Shortcut reliance with conflicting examples", "examples.tied_cross", "examples.varied_cross",
+                            "Adding examples that separate the fields on crossed requests",
+                            "Pattern matching can explain these answers. No learned objective was identified."),
+        "review-cost": ("Version checks and compression costs", "after", "before",
+                        "Checking the version before generation instead of afterward",
+                        "Summaries and version metadata were supplied. Timings are local."),
+    }
+    for i, row in enumerate(graph.data(REFERENCE_ROUTES)["exercises"]):
+        head, slug, anchor = "claim:" + row["claim"], row["chapter"], row["anchor"]
+        if (head in seen or graph.nodes.get(head, {}).get("role") != "failure_mode"
+                or slug not in chapters or not re.fullmatch(r"[a-z][a-z0-9-]+", anchor)):
+            raise ValueError(f"Invalid or duplicate failure exercise: {row}")
+        seen.add(head)
+        url = graph.nodes["chapter:" + slug]["url"] + "#" + anchor
+        graph.edge(head, "practiced_in", "chapter:" + slug, REFERENCE_ROUTES,
+                   f"/exercises/{i}", url=url, evidence_effect="none",
+                   limit="Invented teaching cases. No change to claim support.")
+        title, first, second, intervention, scope = comparisons[anchor]
+        scores = []
+        for code, label in (("q4", "Qwen 4B"), ("g12", "Gemma 12B"), ("e2", "Gemma E2B"), ("e4", "Gemma E4B")):
+            arms = test[code]["arms"]
+            def count(which):
+                a = arms[which]
+                return a["inputs"] + a["outputs"] if anchor == "review-cost" else a["correct"]
+            scores.append(f"{label} {count(first)} to {count(second)}")
+        metric = "total tokens" if anchor == "review-cost" else "correct decisions"
+        summary = f"{intervention} changed {metric} across 24 requests as follows. " + ", ".join(scores) + "."
+        result = graph.node("local_experiment", anchor, REVIEW_RESULTS, "/test",
+                            title=title, url=url+"-observed", summary=summary,
+                            measurement="Local measurement on synthetic requests",
+                            method="Paired requests across six domains, greedy decoding, four-bit MLX",
+                            limit=scope + " No change to the chapter claim.",
+                            result_sha256=graph.inputs[REVIEW_RESULTS])
+        graph.edge(head, "local_comparison", result, REFERENCE_ROUTES,
+                   f"/exercises/{i}", evidence_effect="none")
+
+
+def compression_records(graph):
+    data = graph.data(COMPRESSION_RESULTS)
+    anchor = "compression-study"
+    main = "compact-generative-systems-and-residual-honesty"
+    comparisons = []
+    for code, name in (("q4", "Qwen 4B"), ("g12", "Gemma 12B"), ("e2", "Gemma E2B"), ("e4", "Gemma E4B")):
+        routes = data["baseline"][code]
+        comparisons.append(f"{name} {routes['full']['correct']} to {routes['links']['correct']}")
+    result = graph.node("local_experiment", anchor, COMPRESSION_RESULTS, "/baseline",
+                        title="When does a shorter evidence brief pay?",
+                        url=graph.nodes["chapter:" + main]["url"] + "#" + anchor,
+                        summary="Correct checks out of 100, full packet to linked records. " + ", ".join(comparisons) + ".",
+                        measurement="Local paired measurement on ten English briefs",
+                        method="Greedy four-bit MLX, ten decisions per response, supplied record IDs",
+                        limit="Retrieval by known ID. Invalid sequences fail together. No general deployment guarantee.",
+                        result_sha256=graph.inputs[COMPRESSION_RESULTS])
+    for slug, section, locator in ((main, anchor, "baseline"),
+            ("virtual-context-abi", "compression-boundary", "long"),
+            ("durable-semantic-memory-and-knowledge-lattices", "compression-refresh", "revisions"),
+            ("resource-economics-and-token-budgets", "compression-handoff", "cooperation")):
+        head = "chapter:" + slug
+        graph.edge(head, "local_comparison", result, COMPRESSION_RESULTS, "/" + locator,
+                   url=graph.nodes[head]["url"] + "#" + section, evidence_effect="none")
 
 
 def citation_inputs(read):
@@ -403,8 +633,16 @@ def evidence_records(graph):
         effect = row["parent_support_state_effect"]
         if relation in {"proxy_for", "subclaim_of"} and effect != "none":
             raise ValueError(f"{row['transition_id']}: non-exact relation carries a parent support effect")
+        scope = row["identity_scope"]
+        if row["transition_id"] == "post_v2_1.ambiguous_routing.narrow":
+            # Preserve the July transition, its digest and disposition. The current
+            # public interpretation counts scored slots and omits fallback credit.
+            audit = next(p for p in graph.data(PASSAGES) if p["id"] == "ambiguous-routing-denominators")
+            scope = dict(scope, population="60 synthetic requests, ten per target action.",
+                         intervention=audit["method"], outcome=audit["summary"])
+            graph.nodes[key].update(summary=audit["summary"], limit=audit["limit"], url=audit["url"])
         graph.edge(key, relation, "claim:" + row["canonical_parent_id"], IDENTITIES, locator,
-                   parent_support_state_effect=effect, scope=row["identity_scope"])
+                   parent_support_state_effect=effect, scope=scope)
 
     def citation_bytes(path):
         return graph.text(path).encode("utf-8")
@@ -514,7 +752,9 @@ def collection_routes(graph):
         if run["format"] == "three_papers":
             path = scifact_certification.OBSERVATIONS
             diagnostics = scifact_certification.certification_failures(result, graph.data(path))
-            node["certification_failures"] = {key: diagnostics[key] for key in ("categories", "totals")}
+            node["certification_failures"] = {
+                key: diagnostics[key] for key in ("categories", "totals", "paired_outcomes")
+            }
             graph.nodes[scifact_certification.RECORD].update(
                 certification_failures=node["certification_failures"],
                 comparison={key: result[key] for key in ("n", "interval", "totals")},
@@ -596,9 +836,12 @@ def compile_graph(read, *, source_commit, worktree):
     owners = reader_records(graph)
     if set(owners) != set(chapters):
         raise ValueError("current reader owners differ from canonical chapters")
-    source_records(graph, chapters)
+    source_routes, dependency_routes = reviewed_routes(graph, chapters)
+    source_records(graph, chapters, source_routes)
     concept_records(graph, owners)
-    claim_records(graph, chapters)
+    claim_records(graph, chapters, dependency_routes)
+    exercise_records(graph, chapters)
+    compression_records(graph)
     research_dictionary.add_terms(graph)
     evidence_records(graph)
     evidence_passages(graph)
@@ -639,7 +882,7 @@ def search_metadata(node, display_title):
 
 def evidence_catalog(graph):
     """Expose the same bounded records used to build the graph's search index."""
-    kinds = {"study", "study_run", "evidence_passage", "evidence_case", "transition", "proof_target"}
+    kinds = {"study", "study_run", "local_experiment", "evidence_passage", "evidence_case", "transition", "proof_target"}
     records = []
     for node in graph["nodes"]:
         if node["kind"] not in kinds or not node.get("url"):
@@ -859,7 +1102,9 @@ def main():
         if graph.get("schema_version") != SCHEMA_VERSION:
             parser.error("unsupported snapshot format")
     else:
-        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        from repository_custody import offline_git_environment
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
+                                         timeout=30, env=offline_git_environment()).strip()
         graph = compile_graph(lambda p: (ROOT / p).read_bytes(), source_commit=commit, worktree=True)
     if args.find is not None:
         try:

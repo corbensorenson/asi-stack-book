@@ -6,6 +6,8 @@ from __future__ import annotations
 import argparse
 from contextlib import contextmanager
 import fcntl
+import json
+import math
 import os
 from pathlib import Path
 import selectors
@@ -136,7 +138,7 @@ def supervise(root: Path, command: list[str], lease: int, control: int, *, write
 
 
 def run_command(root: Path, command: list[str], *, write: bool = False,
-                cwd: Path | None = None) -> int:
+                cwd: Path | None = None, completion_fd: int | None = None) -> int:
     if not command:
         raise ValueError("canonical command is empty")
     directory = command_directory(root, cwd)
@@ -150,8 +152,11 @@ def run_command(root: Path, command: list[str], *, write: bool = False,
                 arguments.append("--write")
             if cwd is not None:
                 arguments.extend(["--supervisor-command-cwd", str(directory)])
+            # Keep the completion pipe open through group cleanup. Popen in
+            # supervise closes private descriptors before executing the payload.
+            private = (lease, control) + (() if completion_fd is None else (completion_fd,))
             supervisor = subprocess.Popen(arguments + ["--run", *command], cwd=root,
-                                          start_new_session=True, pass_fds=(lease, control))
+                                          start_new_session=True, pass_fds=private)
             os.close(control)
             control = None
             return supervisor.wait()
@@ -169,14 +174,58 @@ def run_command(root: Path, command: list[str], *, write: bool = False,
                         continue
 
 
+def run_bounded(root: Path, command: list[str], *, write: bool, timeout: float | None) -> int:
+    """Bound direct CLI use. Internal callers already have a supervising process."""
+    from validation_runtime import execute_guarded, remove_workspace, run_directory
+
+    if not command:
+        raise ValueError("canonical command is empty")
+    if timeout is None:
+        timeout = 1200 if command[:2] == ["quarto", "render"] else 300
+    if not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError("timeout must be positive and finite")
+    if command[0] in ("python", "python3"):
+        command = [sys.executable, *command[1:]]
+    directory = run_directory(root, "canonical-command")
+    owned = directory.lstat()
+    stdout, stderr = directory / "stdout.log", directory / "stderr.log"
+    result = execute_guarded(command, source_root=root, cwd=root, write=write,
+                             timeout=timeout, log=stdout, stderr_log=stderr)
+    result["timeout_seconds"] = timeout
+    if result["status"] == "passed" and result["log_truncated"]:
+        result.update(status="failed", diagnostic_id="incomplete_output")
+    if result["status"] != "passed":
+        (directory / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    for log, destination in ((stdout, sys.stdout), (stderr, sys.stderr)):
+        destination.buffer.write(log.read_bytes())
+        destination.flush()
+    if result["status"] == "passed":
+        remove_workspace(directory, owned)
+        return 0
+    print(f"Canonical command {result['diagnostic_id']}. Inspect {directory}", file=sys.stderr)
+    if result["status"] == "timed_out":
+        return 124
+    return result["exit_code"] if (result["exit_code"] or 0) > 0 else 1
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Hold an exclusive lease for a canonical producer")
+    parser.add_argument("--timeout", type=float, help="Seconds before cancellation, placed before --run")
     parser.add_argument("--run", nargs=argparse.REMAINDER, help="Run a command under the canonical source lease")
     parser.add_argument("--supervisor-lease", type=int, help=argparse.SUPPRESS)
     parser.add_argument("--supervisor-control", type=int, help=argparse.SUPPRESS)
     parser.add_argument("--supervisor-command-cwd", type=Path, help=argparse.SUPPRESS)
-    args = parser.parse_args()
+    # argparse otherwise treats a payload's literal '--' as our own separator.
+    argv = sys.argv[1:]
+    if "--run" in argv:
+        start = argv.index("--run")
+        args = parser.parse_args(argv[:start])
+        args.run = argv[start + 1:]
+    else:
+        args = parser.parse_args(argv)
+    if args.timeout is not None and (not args.run or args.supervisor_lease is not None):
+        parser.error("--timeout requires an external --run command")
     if args.supervisor_lease is not None or args.supervisor_control is not None:
         if args.supervisor_lease is None or args.supervisor_control is None or not args.run:
             parser.error("incomplete internal command supervisor invocation")
@@ -193,7 +242,7 @@ def main() -> None:
     if args.run is not None:
         if not args.run:
             parser.error("--run requires a command")
-        raise SystemExit(run_command(ROOT, args.run, write=args.write))
+        raise SystemExit(run_bounded(ROOT, args.run, write=args.write, timeout=args.timeout))
     with canonical_access(ROOT, write=args.write):
         print("Canonical admission is ready.")
 

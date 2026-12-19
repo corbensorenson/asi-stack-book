@@ -4,7 +4,7 @@ chapter_id: "relational-dimension-compilation-and-polyadic-cognition"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "relational_dimension_compiler"
   - "ext_neural_message_passing_2017"
@@ -15,6 +15,10 @@ open_evidence_gaps:
   - "No natural-task advantage over strong pairwise, reified-node, sequence, retrieval, or tool baselines is established."
   - "Bounded primitive computational arity, semantic irreducibility, efficiency, and safe adaptive-order claims remain unproved."
 ---
+
+**When does Bob get the key?** Alice gives Bob the key if Carol releases the file. Split the sentence into pairs of names. Now hide the sentence and try to recover the condition.
+
+A list that connects Alice with Bob and Carol with the file can lose the word “if.” Give the simpler representation a fair chance. Name the transfer and link it to a release event as its condition. Now ask which parts of that story the [worked example](#worked-ternary-compilation-three-roles-one-qualified-candidate) actually checks.
 
 ## Chapter status
 
@@ -40,32 +44,11 @@ retain, or retire production structure by itself.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline stores pairwise edges and drops the joint condition. The candidate compiler must first show that matched pairwise, sequence, retrieval, tool, and ordinary-model rescues fail on held-out structure.
+**Concrete lens.** Draw a single event called “give the key” and give each person a labeled connection to it.
 
-Begin with [Replaceable Cognitive Substrates Beyond Transformer
-Monoculture](replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd),
-then treat relational compilation as one candidate behind that interface. Its
-narrow problem is preserving typed, role-sensitive relations involving
-several participants without making the fast path combinatorial.
-Representation, qualification, compilation, routing, and retirement form one
-governed lifecycle.
+Can another reader recover who gives the key, who receives it and whose decision governs the transfer? Try changing only Carol's decision. An account that still predicts the same transfer has lost something important.
 
-Keep four distinctions visible. Semantic arity is not tensor rank. A polyadic
-relation is not merely a large embedding. A learned proposal is not authority
-to install itself. An
-exchange involving giver, recipient, object, condition, and third-party action
-may lose roles when flattened into ambiguous pairwise edges, yet reifying
-those roles can add cost without helping a task.
-
-Log every candidate in a complete proposal denominator. Before admission,
-implement competent pairwise, relation-node, sequence, retrieval, tool, and
-ordinary-model rescues under matched budgets. Qualify survivors on unseen
-topologies and role permutations, then lower them without discarding
-provenance, uncertainty, abstention, or branch identity. Retirement must
-enumerate descendants and invalidate compiled artifacts and caches. Separate
-natural usefulness, calibration, latency, memory, and governance cost from
-synthetic diagnostics while keeping simpler mechanisms, rollback, and
-non-promotion in control.
+Give that ordinary event diagram and the proposed representation the same information. If both preserve the condition, compare the work it takes another person to read each diagram and update the rule. Passing one constructed example leaves open which representation works better on unfamiliar sentences. The [choice of underlying model](replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd) is a separate question from the information the sentence needs to retain.
 :::
 
 ## Problem
@@ -102,18 +85,42 @@ system may have paid an unbounded search bill upstream.
 
 **Operational rule.** Preserve every candidate and lower-order rescue in the denominator, address roles by identity rather than position, and compile on the slow path. Missing roles, hidden candidates, unmatched budgets, active descendants, or failed held-out qualification force fallback.
 
-### Worked ternary compilation: three roles, one qualified candidate
+### Three roles and a supplied answer {#worked-ternary-compilation-three-roles-one-qualified-candidate}
 
-Take the relation “Alice gives Bob the key if Carol releases the file.” The
-fixture binds three required role IDs to the giver, recipient, and condition
-holder. It supplies three candidate records and authored outcomes. Only
-candidate `202` passes the encoded gate. In a task experiment, give a reified
-event node with labeled edges and the higher-order representation the same
-facts, including the condition. Hold out relation templates and role swaps.
-Measure whether each method answers correctly, and count the memory and
-compute used to encode and query the facts.
+The example starts with three rows. We supply the names and meanings.
 
-The finite review then tracks two descendants of relation `202`: artifact `301` is invalidated and artifact `302` is recompiled. An active descendant blocks contraction, and seven scope changes invalidate the receipt. All 54 admission-axis mutations receive exact repair or refusal dispositions. The exercise proves that typed roles, candidate custody, fallback, and invalidation can be modeled coherently; it does not prove that the ternary representation is irreducible, useful, efficient, or superior on natural tasks.
+| Role ID | Entity ID | Type ID | Our reading |
+|---|---|---|---|
+| 1 | 101 | 11 | Alice gives the key |
+| 2 | 102 | 12 | Bob receives it |
+| 3 | 103 | 13 | Carol controls the release |
+
+**Try it.** Put Carol’s row first and Bob’s last. Who receives the key?
+Now leave the rows in place and exchange entities 101 and 102. Which
+change should affect your answer?
+
+Run `python3 scripts/validate_relational_dimension_compiler.py` from the
+repository root. Looking up role 2 returns Bob in all six orders. Taking
+the second row returns Bob in only two. After the exchange, role 2 points
+to Alice in all six orders. These are permutations of one record.
+These rows contain neither the conditional rule nor evidence of a release.
+You still cannot tell whether Bob got the key.
+
+The fixture also **supplies** the qualification label for candidate `202`.
+It records all three attempts, `201`, `202` and `203`. Clear every label and
+all three attempts still count. The check would flag the altered example,
+but counting attempts cannot select a winner. For relation `202`, the record
+marks artifact `301` invalidated and `302` recompiled. Leaving either active
+blocks contraction. Seven scope changes invalidate the receipt. The 54
+admission checks test what happens when a required condition fails.
+
+**What would justify a more complex operator?** Give both systems the
+conditional rule and the same observations. Let a [pairwise model](../papers/relational_dimension_compiler.html#h1-order-efficiency)
+use a named event, labeled edges and extra steps. Try an [ordinary model
+with a relation token](../papers/relational_dimension_compiler.html#h3-structural-generalization) too. Match tuning budgets, hold out role swaps
+and unfamiliar conditions, and measure errors, memory and time. [Keep the
+simpler model](../papers/relational_dimension_compiler.html#limitations-and-non-claims) if it transfers equally well at equal or lower cost.
+The lookup exercise leaves that comparison open.
 
 ## What “dimension” means here
 
@@ -338,7 +345,10 @@ the very ambiguity this chapter is meant to remove.
 - Evaluate with RODIE-style relational-order diagnostics that separate topology discovery, role binding, compositional transfer, efficiency, and governance.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative comparison. A three-way interaction may look useful until a well-tuned pairwise model matches it on new cases. Keep the simpler model in the comparison."
 flowchart LR
+  accTitle: When a more complex representation earns its cost
+  accDescr: Start with the errors that prompted a new relation and the full set of cases. Give simpler representations a fair chance to solve them. Only a gain on held-out cases warrants compiling the added structure. Monitor use and cost. Removing it also requires revisiting cached results and dependent artifacts.
   R["Observed residual with typed roles"] --> P["Candidate proposal and full denominator"]
   P --> B["Competent lower-order rescue tournament"]
   B --> Q{"Held-out gain earns added structure?"}
@@ -372,6 +382,15 @@ outputs, compiled operators, and learned descendants that depended on the
 relation. Reversible artifacts return to the last qualified lower-order path;
 irrecoverable influence remains in a residual ledger. No proposer, compiler,
 or runtime score can authorize its own promotion, retention, or deletion.
+
+Try a control drawn from [the message passing equations](https://arxiv.org/pdf/1704.01212v2#page=3).
+Relabel the nodes and move their features and edges with them.
+A graph-level prediction should stay fixed under that permutation.
+Now keep the nodes and exchange two participants in an ordered
+relation. “Jo lent Mira the book” and “Mira lent Jo the book”
+use the same names. A system asked who borrowed the book should
+change its answer. Returning a constant could pass the first check
+and fail the second.
 
 ### Separation of powers
 
@@ -594,38 +613,31 @@ Theseus integration.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Relational Dimension Compilation and Polyadic Cognition's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_neural_message_passing_2017` | Metadata-first comparator: Neural Message Passing for Quantum Chemistry. Primary message-passing neural-network framework for learned computation over graph structure. Its molecular results motivate a non-token-native relational lane but do not establish general reasoning, dynamic graph memory, exact state, or local reproduction. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_neural_message_passing_2017` | **External comparator** · Neural Message Passing for Quantum Chemistry. Permutation invariance supplies a test for a graph-level prediction. | A permutation test alone cannot show that the representation preserves a relation among three objects. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Relational dimension compilation is a proposal for letting semantic structure
-grow while primitive computation stays bounded and governable. Its credibility
-depends on the constraints: typed roles, explicit dimensional axes, residual-
-triggered proposals, complete denominators, strong lower-order rescues, held-
-out qualification, budgeted promotion, semantic-preserving compilation,
-reversible contraction, and disaggregated RODIE evaluation. Nothing in the
-paper or the present argument establishes that higher-order structure is irreducible,
-efficient, or useful in practice. Those are the experiments.
+Bob receives the key in the [three supplied rows](#worked-ternary-compilation-three-roles-one-qualified-candidate).
+Looking up the recipient by role gives Bob in all six orders.
+Taking the second row gives Bob in only two.
+Exchange Alice and Bob without moving the rows and the recipient changes to Alice in all six orders.
 
-The architectural value is conditional discipline. It supplies a place to
-test polyadic structure without assuming that additional order is progress,
-without hiding rejected proposals, and without granting a learned mechanism
-installation authority. If simpler representations win, the lifecycle returns
-to them. If higher order wins narrowly, provenance, cost, abstention, expiry,
-and contraction remain part of the admitted capability.
+The six arrangements test one record.
+They tell us that a lookup can preserve a role when rows move.
+The records already supply the roles.
+They also supply the qualification label for candidate 202.
+Nobody learned either answer from these examples.
+Ask a simpler implementation to look up the same role by name before attributing an advantage to a new representation.
+To learn whether the key actually changed hands, look for an observation of the transfer itself.
 
 ## Handoff
 
-A compiler can propose and lower a new representation, but training determines
-which parts are learned, synchronized, checkpointed, and authorized to change.
-Continue to
-[Governed Model Training, Distributed Optimization, and Scaling](governed-model-training-distributed-optimization-and-scaling.qmd).
-It receives the typed state schema, candidate and qualification denominator,
-compiled-operator identity, optimizer eligibility, descendant graph, rollback
-path, and unsupported claims. It does not inherit a useful higher-order
-representation, trained router, safe update, scaling, or support conclusion.
+Now remove the role labels.
+Suppose two learners recover the same names on the training examples.
+Which state would you have to save to resume either run and reproduce its next update?
+Use [Governed Model Training, Distributed Optimization, and Scaling](governed-model-training-distributed-optimization-and-scaling.qmd) to distinguish the answers supplied in a test from the ones a learner would have to infer.

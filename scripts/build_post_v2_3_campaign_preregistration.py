@@ -102,7 +102,12 @@ def main() -> None:
         if (BASE / "results/program_result.json").exists(): raise SystemExit("refusing to rewrite preregistration after outcomes exist")
         TASKS.parent.mkdir(parents=True, exist_ok=True); SCENARIOS.parent.mkdir(parents=True, exist_ok=True)
         TASKS.write_text(json.dumps(tasks, indent=2) + "\n"); SCENARIOS.write_text(json.dumps(scenarios, indent=2) + "\n"); PREREG.write_text(json.dumps(expected, indent=2) + "\n")
-    if not PREREG.is_file(): raise SystemExit("campaign preregistration absent; run --write")
+    if not PREREG.is_file():
+        raise SystemExit(
+            f"Campaign preregistration absent. Check {PREREG}. "
+            "Compare the retained revision and restore the original bytes. "
+            "See docs/repository_map.md#historical-tools."
+        )
     errors = validate(json.loads(PREREG.read_text()), expected)
     for label, mutate in [("model swap", lambda x: x["model"].__setitem__("revision", "latest")), ("task shrink", lambda x: x["campaigns"][0].__setitem__("task_count", 11)), ("budget expansion", lambda x: x["aggregate_budget"].__setitem__("model_calls", 100)), ("rollback erasure", lambda x: x["effect_complete_rollback"].__setitem__("surfaces", ["primary file"])), ("support promotion", lambda x: x.__setitem__("support_state_effect", "promoted"))]:
         candidate = copy.deepcopy(json.loads(PREREG.read_text())); mutate(candidate)

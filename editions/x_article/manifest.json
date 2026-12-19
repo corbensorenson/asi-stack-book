@@ -6,7 +6,7 @@
   "latest_public_book_release": "v2.3.0",
   "article": {
     "title": "The ASI Stack: Building Intelligence We Can Inspect, Challenge, and Change",
-    "visible_word_count": 5538,
+    "visible_word_count": 5542,
     "maximum_visible_word_count": 9999,
     "first_visible_body_line": "https://corbensorenson.github.io/asi-stack-book/",
     "claim_marker_count": 24,
@@ -62,23 +62,23 @@
   "bound_inputs": {
     "book_structure": {
       "path": "book_structure.json",
-      "bytes": 3004279,
-      "sha256": "8c8bb1c7c112aa0bffc28d8087322cf314e27de563dcb410528e68f060c867d7"
+      "bytes": 3498194,
+      "sha256": "f14dada3867e925a33486123937f8af711c5b52376966ce90909e4e6d6df0ebe"
     },
     "claim_atom_registry": {
       "path": "evidence_quality/claim_atom_registry.json",
-      "bytes": 55311386,
-      "sha256": "8ba8182fbccbe4fc0fc9e0d25ed7f1611b1cfaa788279c3c31a5aebff36c5269"
+      "bytes": 55446280,
+      "sha256": "7b34ec64186a8936a0207c4f0742022d032c6f2ace0e65b1ca0c262fac74aa84"
     },
     "core_claim_vectors": {
       "path": "evidence_quality/core_claim_vectors.json",
-      "bytes": 628146,
-      "sha256": "4d6ab2edfbbb93bdaffa4fce5a5fb7a0e94614f8188fbde328571975eec0114e"
+      "bytes": 627241,
+      "sha256": "814495bfe2a87cce4c7154ec2e6e133edd8ea3cce849d70950036fd2f64f471d"
     },
     "source_inventory": {
       "path": "sources/source_inventory.json",
-      "bytes": 469620,
-      "sha256": "599bbe56b98f7d8933afdba19f78c7d1e5bc0b83499911ab12b74712f4d363ec"
+      "bytes": 641500,
+      "sha256": "a27d5e9f138b6f0c408723e4dde71b1e4c088f8079c89806c60dcb04acf7061d"
     },
     "evidence_freeze": {
       "path": "editions/reader_manuscript/v2_2/evidence_freeze.json",
@@ -89,18 +89,283 @@
       "path": "release_records/2026-07-13-v2.3.0-qcsa-e2766116.json",
       "bytes": 6056,
       "sha256": "e3ceb740980c2bfceb07bbc75096621c43c6f9c6fd017c0e96a1404204787253"
+    },
+    "frozen_reconciliation": {
+      "path": "experiments/p7_book_evidence_reconciliation/result.json",
+      "bytes": 24309,
+      "sha256": "bc51dac1f127bd94fb17e919296ec1cef6f45f69fdad443a862297e10bd9e877"
+    },
+    "synopsis_contract": {
+      "path": "docs/x_article_synopsis_contract.md",
+      "bytes": 6326,
+      "sha256": "e9e024b59544df876fa6c2251dc9ca82c96bf289b2298fdb5dcf9dcb14cb769e"
+    },
+    "citation/appendices/H_external_sources.qmd": {
+      "path": "appendices/H_external_sources.qmd",
+      "bytes": 641507,
+      "sha256": "2afea38e0d955ade901d47d1563c3714ed64aa1967a04853b373d8cdaea38d2a"
+    },
+    "citation/appendices/K_implementation_horizons.qmd": {
+      "path": "appendices/K_implementation_horizons.qmd",
+      "bytes": 289704,
+      "sha256": "1bd34b906797d9dc46938ea96080a7635b23a4c80b9f554d93e74dee4601ca79"
+    },
+    "citation/chapters/asi-is-a-stack-not-a-model.qmd": {
+      "path": "chapters/asi-is-a-stack-not-a-model.qmd",
+      "bytes": 55175,
+      "sha256": "aa7bc81faeefac9176ea2501a1a682939c6453e6b1f08aab730cc9e2c741dc4f"
+    },
+    "citation/chapters/capability-replacement-and-rollback.qmd": {
+      "path": "chapters/capability-replacement-and-rollback.qmd",
+      "bytes": 64371,
+      "sha256": "b24a57d37451a22054a7689825aeec04f88934009e2be32bbe1a62aee7343fac"
+    },
+    "citation/chapters/claim-ledgers-and-belief-revision.qmd": {
+      "path": "chapters/claim-ledgers-and-belief-revision.qmd",
+      "bytes": 69340,
+      "sha256": "f620e0c9ad9e3470eca8638958acecb22eae790211c8a9acbeefd857d7a6a691"
+    },
+    "citation/chapters/cognitive-compilation-and-semantic-ir.qmd": {
+      "path": "chapters/cognitive-compilation-and-semantic-ir.qmd",
+      "bytes": 96580,
+      "sha256": "8e5f8c0d3d80a62cd298d0a4dea0266726c5122fd420517232e4c7490dae2629"
+    },
+    "citation/chapters/compact-generative-systems-and-residual-honesty.qmd": {
+      "path": "chapters/compact-generative-systems-and-residual-honesty.qmd",
+      "bytes": 128895,
+      "sha256": "e8ba4849aa21f38fc81c6ad23244f243613965942bf89b2899983bb9ed6a3b8c"
+    },
+    "citation/chapters/data-engines-continual-learning-and-unlearning.qmd": {
+      "path": "chapters/data-engines-continual-learning-and-unlearning.qmd",
+      "bytes": 89615,
+      "sha256": "3ecdb7bcda6543a36ca1a4ae95e095f4ed1cb6d880af78d37674153d39a84508"
+    },
+    "citation/chapters/governed-deliberation-and-test-time-scaling.qmd": {
+      "path": "chapters/governed-deliberation-and-test-time-scaling.qmd",
+      "bytes": 65482,
+      "sha256": "64c9975b8877d123574fa60953a2c8794004f1eeded95362e0343478078662ce"
+    },
+    "citation/chapters/human-intent-as-a-formal-input.qmd": {
+      "path": "chapters/human-intent-as-a-formal-input.qmd",
+      "bytes": 61176,
+      "sha256": "3762ca6c34bcd139a445d5f968afa43063f1c01ab08b9f4c8410a67e1270c9f0"
+    },
+    "citation/chapters/integrated-reference-architecture.qmd": {
+      "path": "chapters/integrated-reference-architecture.qmd",
+      "bytes": 146132,
+      "sha256": "3e4dc334a71e960d19f4537e000c3cc3ca0f60cabd74a5cdcd40d42dbe2add82"
+    },
+    "citation/chapters/living-book-methodology.qmd": {
+      "path": "chapters/living-book-methodology.qmd",
+      "bytes": 58900,
+      "sha256": "17948913366a51da36257ea7a3754cd1bf21b4a205e18583539c28cf9ac22fa1"
+    },
+    "citation/chapters/open-research-agenda-and-bibliography-plan.qmd": {
+      "path": "chapters/open-research-agenda-and-bibliography-plan.qmd",
+      "bytes": 59686,
+      "sha256": "980a499da2cf29d2cb96f8b9671706690e1c0ca3a836065670824ced51d2564d"
+    },
+    "citation/chapters/procedural-memory-and-cognitive-loop-closure.qmd": {
+      "path": "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
+      "bytes": 84727,
+      "sha256": "ee91c55ff9d20659830fa3fa7eb1e3c68782933c04f888dcb110175a73657d78"
+    },
+    "citation/chapters/prototype-roadmap.qmd": {
+      "path": "chapters/prototype-roadmap.qmd",
+      "bytes": 50715,
+      "sha256": "f319e5c22acfefdbb10180e0d2a2079a5d57abf03649e9018ade0223d03e8d79"
+    },
+    "citation/chapters/recursive-self-improvement-boundaries.qmd": {
+      "path": "chapters/recursive-self-improvement-boundaries.qmd",
+      "bytes": 63124,
+      "sha256": "5b8c6cc30995f8427bfac009eb7bb1a1575378d4d221156fb2747c4a7ace4c78"
+    },
+    "citation/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd": {
+      "path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
+      "bytes": 137106,
+      "sha256": "b20aa53155a94562e0b24efe322495d7aeaea9478a76ad0ba336c2120b612751"
+    },
+    "citation/chapters/resource-economics-and-token-budgets.qmd": {
+      "path": "chapters/resource-economics-and-token-budgets.qmd",
+      "bytes": 162452,
+      "sha256": "bb588a957afe742e9d62985d0f8a62b1a988c3c186608adae4a32941064d300a"
+    },
+    "citation/chapters/routing-heads-and-specialist-cores.qmd": {
+      "path": "chapters/routing-heads-and-specialist-cores.qmd",
+      "bytes": 119473,
+      "sha256": "59968f8b110b8d586e9c5a279396e1f6b9a9f398dca62e670952e4a064a26c8b"
+    },
+    "citation/chapters/runtime-adapters-tool-permissions-and-human-approval.qmd": {
+      "path": "chapters/runtime-adapters-tool-permissions-and-human-approval.qmd",
+      "bytes": 107456,
+      "sha256": "53105e23d277d587763147dc213356d09f8fd304532f0da8f04b6100f0a62e54"
+    },
+    "citation/chapters/safety-cases-and-structured-assurance.qmd": {
+      "path": "chapters/safety-cases-and-structured-assurance.qmd",
+      "bytes": 44796,
+      "sha256": "bee991690ee77021482c7cb8be12834b9392c2d6104e6eb94b1101eadf033629"
+    },
+    "citation/chapters/spinoza-verification-and-proof-carrying-claims.qmd": {
+      "path": "chapters/spinoza-verification-and-proof-carrying-claims.qmd",
+      "bytes": 71901,
+      "sha256": "cf06480955cd5a80ec05844d9171867dbadbd1aa1c39a7a495f0ba16c2adad31"
+    },
+    "citation/chapters/stable-capability-fields.qmd": {
+      "path": "chapters/stable-capability-fields.qmd",
+      "bytes": 63014,
+      "sha256": "7c1561343cc29ce37180ecc90685ec6d9192eee5be6b9ad431a8c90e496e88ed"
+    },
+    "citation/chapters/system-boundaries-and-authority.qmd": {
+      "path": "chapters/system-boundaries-and-authority.qmd",
+      "bytes": 60749,
+      "sha256": "78f804d641376044f42b653f7e78dd689d5c056eb0403cf1088741e037d9c5cd"
+    },
+    "citation/chapters/virtual-context-abi.qmd": {
+      "path": "chapters/virtual-context-abi.qmd",
+      "bytes": 105679,
+      "sha256": "c5a2bce8113adca1be869c3fde28237337b90474dcad9cd1ab028144baf0ed72"
+    },
+    "citation/docs/claim_family_terminal_coverage.md": {
+      "path": "docs/claim_family_terminal_coverage.md",
+      "bytes": 4204,
+      "sha256": "4db8a32ba5cf755e89334f0d5bf5ac9249e185ea62f83a1047f98d2d7c84e99d"
+    },
+    "citation/docs/p3_integrated_executable_slices.md": {
+      "path": "docs/p3_integrated_executable_slices.md",
+      "bytes": 4035,
+      "sha256": "20d616ae2d4b4d1bd03917dc204cc57761d06da8951eca44e6281a89e39d1477"
+    },
+    "citation/docs/p4_governed_usefulness_campaign.md": {
+      "path": "docs/p4_governed_usefulness_campaign.md",
+      "bytes": 10560,
+      "sha256": "2afc777902adef0ba5c8b3fe540440c978907e7834ff547367f7e637dd1da41a"
+    },
+    "citation/docs/p5_effect_complete_reference_report.md": {
+      "path": "docs/p5_effect_complete_reference_report.md",
+      "bytes": 11172,
+      "sha256": "85d6879d2879c8067b8451854fdd211559972cda0846ef0bcbbb308ed6b155f2"
+    },
+    "citation/docs/p6_external_reproduction_and_sota_challenge.md": {
+      "path": "docs/p6_external_reproduction_and_sota_challenge.md",
+      "bytes": 4549,
+      "sha256": "11f92c2bb1fbc3343c5330697b123113c8e79db4b7732c611dc0c5e4eecd8069"
+    },
+    "citation/docs/p7_book_evidence_reconciliation.md": {
+      "path": "docs/p7_book_evidence_reconciliation.md",
+      "bytes": 1305,
+      "sha256": "012289e8deb94eb0dec1b72c74952340fb8e452ab872da7a953d0c0006957d24"
+    },
+    "citation/docs/proof_rationalization_registry.md": {
+      "path": "docs/proof_rationalization_registry.md",
+      "bytes": 6898,
+      "sha256": "4ea1a6234a5a2bf60fbeae64942ed0ce20d7e26b95850f623e2c57d41eb18ade"
+    },
+    "citation/evidence_transitions/post_v2_3/routing_deliberation_mixed_no_promotion.json": {
+      "path": "evidence_transitions/post_v2_3/routing_deliberation_mixed_no_promotion.json",
+      "bytes": 4886,
+      "sha256": "dac1095aaa448f0c02aa821617a6faf1bbec04348370ce21dfcfb4858635814c"
+    },
+    "citation/evidence_transitions/post_v2_3/situated_world_model_finite_pomdp_synthetic_test_backed.json": {
+      "path": "evidence_transitions/post_v2_3/situated_world_model_finite_pomdp_synthetic_test_backed.json",
+      "bytes": 7466,
+      "sha256": "4cdbec3d797ba0bd5d31514cb4a07e065d3e0268dd47de9cc1614f90153160f1"
+    },
+    "citation/evidence_transitions/post_v2_3/update_unlearning_claim_narrowed_after_full_attempt.json": {
+      "path": "evidence_transitions/post_v2_3/update_unlearning_claim_narrowed_after_full_attempt.json",
+      "bytes": 5627,
+      "sha256": "80cf16e8cd084d997a1777b903a7ee2434042f7ebe6a1519149289f13c7e728c"
+    },
+    "citation/experiments/artifact_compression_refinement/results/2026-07-15-local.json": {
+      "path": "experiments/artifact_compression_refinement/results/2026-07-15-local.json",
+      "bytes": 28845,
+      "sha256": "05a9ee1690e17264497f91816588c46a6f31b0c28b910b6f6ee28be5fb96a2c3"
+    },
+    "citation/experiments/cognitive_compilation_refinement/results/2026-07-15-local.json": {
+      "path": "experiments/cognitive_compilation_refinement/results/2026-07-15-local.json",
+      "bytes": 18421,
+      "sha256": "1b413a3be928d9f2b2ca9b31ff59071b4fddc8e212f38520060b44065c1fc306"
+    },
+    "citation/experiments/compact_generation_refinement/results/2026-07-15-local.json": {
+      "path": "experiments/compact_generation_refinement/results/2026-07-15-local.json",
+      "bytes": 32438,
+      "sha256": "1be4823248d112162a53be56158ec1384a718549cc45db2924ca8acc0e999c7f"
+    },
+    "citation/experiments/context_transaction_refinement/results/2026-07-15-local.json": {
+      "path": "experiments/context_transaction_refinement/results/2026-07-15-local.json",
+      "bytes": 15760,
+      "sha256": "027c084adcc2919035a189e2c4a5205178988bb2f2c6f8b10c7070dfb3b775d5"
+    },
+    "citation/experiments/effect_complete_reference/results/2026-07-27-local.json": {
+      "path": "experiments/effect_complete_reference/results/2026-07-27-local.json",
+      "bytes": 4591,
+      "sha256": "5e382762c099c2d48444d48c5cff0afbd1c4e843601a4063755b91faac966079"
+    },
+    "citation/experiments/intent_resolution_refinement/results/2026-07-15-local.json": {
+      "path": "experiments/intent_resolution_refinement/results/2026-07-15-local.json",
+      "bytes": 12563,
+      "sha256": "64945b21e340766d217688114e9d2c0437b6b6b83d601553d46048e153fddbce"
+    },
+    "citation/experiments/p3_integrated_slices/results/2026-07-16-local.json": {
+      "path": "experiments/p3_integrated_slices/results/2026-07-16-local.json",
+      "bytes": 14557,
+      "sha256": "85d81a2baf3807485c72972634f9a3d1d27b8ce8f0495f3145174a0a7b6a7f5c"
+    },
+    "citation/experiments/p4_situated_world_model/results/confirmatory_result.json": {
+      "path": "experiments/p4_situated_world_model/results/confirmatory_result.json",
+      "bytes": 166982,
+      "sha256": "ba1039167a898b08607213aa007b268918a305af2cd0479ed66b4c6315deaa67"
+    },
+    "citation/experiments/p4_update_unlearning_v3/results/confirmatory_result.json": {
+      "path": "experiments/p4_update_unlearning_v3/results/confirmatory_result.json",
+      "bytes": 74077,
+      "sha256": "3af1dd92a8f40a3d8846e6a2236362510e036a2cb579f7ab8b3335d21a3c1b1d"
+    },
+    "citation/experiments/p6_external_reproduction/results/terminal_result.json": {
+      "path": "experiments/p6_external_reproduction/results/terminal_result.json",
+      "bytes": 3864,
+      "sha256": "aefde4bf4bb095de4af3e5b7a6411ee41f4998ab549f87792feef1b6e3a26e6b"
+    },
+    "citation/experiments/safety_case_refinement/results/2026-07-15-local.json": {
+      "path": "experiments/safety_case_refinement/results/2026-07-15-local.json",
+      "bytes": 7884,
+      "sha256": "471ea8daa197511453a7448f776fa38890465d27d44beec5bb5607fcfe43079d"
+    },
+    "citation/experiments/stable_capability_fields/results/2026-06-28-local.md": {
+      "path": "experiments/stable_capability_fields/results/2026-06-28-local.md",
+      "bytes": 856,
+      "sha256": "146eb4a961d6dcf8629730ce458e75dc64551619f27ab567b4ace7d6a57c0d09"
+    },
+    "citation/experiments/stack_boundary_effect/results/2026-07-15-local.json": {
+      "path": "experiments/stack_boundary_effect/results/2026-07-15-local.json",
+      "bytes": 7999,
+      "sha256": "116ad3574b75ab4155eb3b2997727754e0e516946044309944e5c024fe7d63d1"
+    },
+    "citation/experiments/virtual_context_refinement/results/2026-07-15-local.json": {
+      "path": "experiments/virtual_context_refinement/results/2026-07-15-local.json",
+      "bytes": 17897,
+      "sha256": "2c578a85129fe3693a8e974dcbb92f086412838b8e0a300d178e9c32cf12b8b3"
+    },
+    "citation/proofs/proof_rationalization_registry.json": {
+      "path": "proofs/proof_rationalization_registry.json",
+      "bytes": 5255281,
+      "sha256": "968976ef6c10f066717cf66b754c1a8ed7d1927f03a34d4be2b4aaaeaf1f7950"
+    },
+    "citation/scripts/validate_publication.py": {
+      "path": "scripts/validate_publication.py",
+      "bytes": 15185,
+      "sha256": "5e13353bc6b3b3d3d59b280a48ab12bef732979f2fff11981460b12a16f50d0c"
     }
   },
   "artifacts": {
     "article": {
       "path": "editions/x_article/asi_stack_synopsis.md",
-      "bytes": 39288,
-      "sha256": "864faa5e8686b8e0bb612ec4983cb6530e3b65d2ea7b9e400f3175ad66970943"
+      "bytes": 39187,
+      "sha256": "2980923133bad876b829fac780e54361c65a713babdac67c6c73f8de7b500250"
     },
     "claim_crosswalk": {
       "path": "editions/x_article/claim_crosswalk.json",
-      "bytes": 20169,
-      "sha256": "ddddb61a8377ed254bbbadd17fa5c91dbcfa565fe5412750b7f4535f1fbcd91f"
+      "bytes": 20246,
+      "sha256": "282f2970329ddba760bee21d3bc369dfde48199515a346a068d236feac717163"
     },
     "header": {
       "path": "editions/x_article/asi_stack_synopsis_header.png",

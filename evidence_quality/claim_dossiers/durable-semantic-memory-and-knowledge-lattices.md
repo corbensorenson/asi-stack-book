@@ -2,11 +2,11 @@
 
 Chapter ID: `durable-semantic-memory-and-knowledge-lattices`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/durable-semantic-memory-and-knowledge-lattices.qmd) · [Check the review](../../evidence_quality/claim_reviews/durable-semantic-memory-and-knowledge-lattices.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -47,9 +47,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `durable-semantic-memory-and-knowledge-lattices.failure_mode.015` | `failure_mode` | `causal` | `semantically_reviewed` | For Durable Semantic Memory and Knowledge Lattices, a material failure mode is: memory-to-context authority laundering |
 | `durable-semantic-memory-and-knowledge-lattices.formal.durable-semantic-memory-and-knowledge-lattices-admission-boundary` | `formal_target` | `formal` | `semantically_reviewed` | A reachable seven-transition semantic-memory review admits only dossiers with exact identity, provenance and revision, loss-aware ontology migration, consumer-scoped retrieval and use receipts, compaction, deletion, replay custody, and explicit non-authority; 38 mutations reject with exact repairs, while induction preserves parent provenance and authority and replay composition, and open deletion duties block Context Transactions materialization. No theorem establishes truth, useful retrieval, complete memory, behavioral forgetting, support, or release. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

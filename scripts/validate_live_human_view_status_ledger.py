@@ -8,12 +8,16 @@ depend on rendered `_site` output.
 
 from __future__ import annotations
 
+from source_refresh import refresh_ledger
+
 import argparse
 import json
 import re
 import sys
 from pathlib import Path
 from typing import Any
+
+from validate_reading_mode_toggle import reader_include_error
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +35,7 @@ STYLES_ASSET = ROOT / "assets" / "styles.scss"
 WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'_-]*")
 HUMAN_BLOCK_RE = re.compile(r"::: \{\.asi-human-only\}\n## Human Reading Path\n\n(.*?)\n:::", re.DOTALL)
 CONCRETE_LENS_RE = re.compile(
-    r"^\*\*Concrete lens\.\*\*\s+.*?(?:\n\s*\n|\Z)",
+    r"^\*\*Concrete lens\.\*\*[ \t]+(?P<lens>.*?)(?:\n\s*\n|\Z)",
     re.DOTALL,
 )
 OVERLAY_ASSET_RE = re.compile(
@@ -105,6 +109,20 @@ def flatten_chapters(structure: dict[str, Any]) -> list[dict[str, Any]]:
     return chapters
 
 
+MIN_ORIENTATION_WORDS = 170
+
+
+def orientation_words(source: str, bridge: str) -> int:
+    """Count the shared lead once, even when the status table follows Problem."""
+    body = re.sub(r"\A---\n.*?\n---\n", "", source, count=1, flags=re.DOTALL)
+    lead = re.split(r"^(?:## Chapter status\s*$|:{3,}|~{3,}|`{3,})", body,
+                    maxsplit=1, flags=re.MULTILINE)[0]
+    visible = re.sub(r"<!--.*?-->", " ", lead + "\n" + bridge, flags=re.DOTALL)
+    visible = re.sub(r"^#+\s.*$|\]\([^)]+\)|\{[^}]+\}|<[^>]+>", " ", visible,
+                     flags=re.MULTILINE)
+    return len(WORD_RE.findall(visible.replace("**Concrete lens.**", "")))
+
+
 def bridge_metrics(chapters: list[dict[str, Any]]) -> tuple[int, int, int, int, int, list[str]]:
     values: list[int] = []
     opening_values: list[int] = []
@@ -125,7 +143,7 @@ def bridge_metrics(chapters: list[dict[str, Any]]) -> tuple[int, int, int, int, 
         template_phrase_hits += sum(
             normalized_bridge.count(phrase.lower()) for phrase in TEMPLATE_BRIDGE_PHRASES
         )
-        values.append(len(WORD_RE.findall(bridge_text)))
+        values.append(orientation_words(text, raw_bridge))
         sentences = [
             sentence.strip()
             for sentence in re.split(r"(?<=[.!?])\s+", narrative_text)
@@ -194,8 +212,8 @@ def collect_metrics() -> tuple[dict[str, Any], list[str]]:
     human_count, human_min_words, human_min_opening, human_min_closing, template_hits, missing = bridge_metrics(chapters)
     if missing:
         errors.append(f"chapters missing exactly one Human Reading Path block: {missing[:5]}")
-    if human_min_words < 170:
-        errors.append(f"Human Reading Path body minimum is {human_min_words}, below 170.")
+    if human_min_words < MIN_ORIENTATION_WORDS:
+        errors.append(f"Orientation minimum is {human_min_words}, below {MIN_ORIENTATION_WORDS}.")
     if human_min_opening < 11:
         errors.append(f"Human Reading Path opening-sentence minimum is {human_min_opening}, below 11.")
     if human_min_closing < 11:
@@ -244,9 +262,8 @@ def collect_metrics() -> tuple[dict[str, Any], list[str]]:
             errors.append("reader overlay asset operations length does not match active overlay source operations.")
 
     quarto_text = QUARTO.read_text(encoding="utf-8", errors="ignore")
-    expected_include = "include-after-body:\n      - assets/reader-overlays.html\n      - assets/reading-mode.html"
-    if expected_include not in quarto_text:
-        errors.append("_quarto.yml must include reader-overlays.html before reading-mode.html.")
+    if error := reader_include_error(quarto_text):
+        errors.append(error)
 
     reading_mode_text = READING_MODE_ASSET.read_text(encoding="utf-8", errors="ignore")
     for fragment in (
@@ -314,7 +331,7 @@ def compact_status_row(metrics: dict[str, Any] | None = None) -> str:
         f"{metrics['page_count']} expected book pages, "
         f"{metrics['chapter_count']} manifest chapters with one Human Reading Path each, "
         f"{metrics['active_overlay_operations']} active reader-overlay operations across "
-        f"{metrics['active_overlay_chapters']} chapters, bridge minima "
+        f"{metrics['active_overlay_chapters']} chapters, minima for orientation, first and last explanation sentences of "
         f"{metrics['human_min_words']}/{metrics['human_min_opening_words']}/"
         f"{metrics['human_min_closing_words']} words with "
         f"{metrics['human_template_phrase_hits']} template hits, and post-render static/browser gates "
@@ -349,7 +366,7 @@ def build_report(metrics: dict[str, Any], errors: list[str]) -> str:
             f"| Manifest chapters | {metrics['chapter_count']} |",
             f"| Appendices | {metrics['appendix_count']} |",
             f"| Human Reading Path blocks | {metrics['human_path_count']} |",
-            f"| Human bridge minimum words | {metrics['human_min_words']} |",
+            f"| Minimum words across opening and bridge | {metrics['human_min_words']} |",
             f"| Human bridge minimum opening-sentence words | {metrics['human_min_opening_words']} |",
             f"| Human bridge minimum closing-sentence words | {metrics['human_min_closing_words']} |",
             f"| Targeted template-phrase hits | {metrics['human_template_phrase_hits']} |",
@@ -369,7 +386,7 @@ def build_report(metrics: dict[str, Any], errors: list[str]) -> str:
             "- `assets/reader-overlays.html` embeds the active `v1_0_reader_overlay` payload for the reader-release profile and must match the editable overlay JSON sources.",
             "- `assets/reading-mode.html` owns the `?view=ai` / `?view=human` switch, live-section marking, TOC hiding, raw core-claim marker treatment, support-boundary treatment, and runtime overlay processing metrics.",
             "- `assets/styles.scss` owns the Human-view hiding/restoration rules, support-boundary visibility, reader-overlay replacement visibility, and mobile overflow containment used by the browser gate.",
-            "- Each manifest chapter has exactly one source-side `.asi-human-only` Human Reading Path bridge, with the bridge minima shown above.",
+            "- Each manifest chapter has exactly one source-side `.asi-human-only` Human Reading Path bridge. Count the shared opening once toward orientation. Measure the first and last sentences of the explanation after the example.",
             "",
             "## Required Source Validators",
             "",
@@ -395,29 +412,7 @@ def build_report(metrics: dict[str, Any], errors: list[str]) -> str:
     )
 
 
-def write_status_row(row: str) -> None:
-    lines = STATUS.read_text(encoding="utf-8").splitlines()
-    matches = [index for index, line in enumerate(lines) if line.startswith("| Live Human view |")]
-    if len(matches) != 1:
-        fail([f"{rel(STATUS)} must contain exactly one Live Human view row; found {len(matches)}."])
-    lines[matches[0]] = row
-    STATUS.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
-def validate(args: argparse.Namespace) -> list[str]:
-    metrics, errors = collect_metrics()
-    if not metrics:
-        return errors
-    report = build_report(metrics, errors)
-    row = compact_status_row(metrics)
-
-    if args.write:
-        LEDGER.write_text(report, encoding="utf-8")
-    if args.write_status_row:
-        write_status_row(row)
-    if args.write or args.write_status_row:
-        return errors
-
+def check_current(report: str, row: str, errors: list[str]) -> None:
     if not LEDGER.exists():
         errors.append(f"{rel(LEDGER)} is missing; run with --write.")
     elif LEDGER.read_text(encoding="utf-8") != report:
@@ -438,7 +433,15 @@ def validate(args: argparse.Namespace) -> list[str]:
     for line in status_text.splitlines():
         if line.startswith("| Live Human view |") and len(line) > 1200:
             errors.append(f"{rel(STATUS)} Live Human view row is still too long: {len(line)} characters.")
-    return errors
+
+
+def run(args: argparse.Namespace):
+    return refresh_ledger(ROOT, args, LEDGER, STATUS, collect_metrics, build_report,
+                          compact_status_row, check_current)
+
+
+def validate(args: argparse.Namespace) -> list[str]:
+    return run(args)[1]
 
 
 def main() -> None:
@@ -446,11 +449,13 @@ def main() -> None:
     parser.add_argument("--write", action="store_true", help="rewrite the tracked ledger")
     parser.add_argument("--write-status-row", action="store_true", help="rewrite the compact status row")
     args = parser.parse_args()
-    errors = validate(args)
+    try:
+        metrics, errors = run(args)
+    except (OSError, ValueError) as error:
+        fail([str(error)])
     if errors:
         fail(errors)
-    action = "wrote" if args.write or args.write_status_row else "validated"
-    metrics, _ = collect_metrics()
+    action = "refreshed" if args.write or args.write_status_row else "validated"
     print(
         "Live Human-view status ledger "
         f"{action}: {metrics['page_count']} expected pages, "

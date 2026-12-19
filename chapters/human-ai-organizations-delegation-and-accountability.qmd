@@ -4,7 +4,7 @@ chapter_id: "human-ai-organizations-delegation-and-accountability"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_nist_ai_rmf_1_0_2023"
   - "ext_moral_crumple_zones_2019"
@@ -21,6 +21,10 @@ open_evidence_gaps:
   - "No source workplace, human-team, economic model, or accountability result has been reproduced."
   - "The chapter does not establish one universally legitimate organization design."
 ---
+
+**Who can resolve the appeal?** Owner 2 starts with a limit of four. Owner 3 receives a limit of three and passes a limit of one to owner 4. A complaint arrives after the second handoff. Which names belong in the file?
+
+The [delegation record](#worked-two-hop-delegation-responsibility-follows-the-grant) makes owner 4 accountable for the current task. It keeps owners 3 and 2 visible for obligations that survived the transfers.
 
 ## Chapter status
 
@@ -45,28 +49,11 @@ wide transition, and emergent multi-agent dynamics remain separate owners.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A role matrix changes the assignee and forgets prior owners. The compositional route lowers authority, transfers control paths, and retains the residual chain.
+**Concrete lens.** Follow a complaint about a decision made while owner 3 still had control of the task.
 
-An AI system almost never acts alone once its outputs matter to other people.
-It sits inside a team, firm, laboratory, government office, household, or
-network. People decide what work exists, who may delegate it, when an AI can
-decide, who must review, who receives the benefits, and who carries the
-consequences.
+A directory showing only the current assignments sends the caller to owner 4. That may be the right first contact. To handle the complaint, the new owner needs the earlier decision, the evidence behind it and a route to someone who can grant the requested remedy.
 
-The organization needs more than a list of users and agents. It needs roles,
-competence requirements, decision rights, workload limits, separation of
-duties, escalation, conflict rules, accountability, succession, and a way to
-dissolve the arrangement. If the AI makes the real decision while a person
-absorbs the blame, the system has created a moral crumple zone. If the human
-retains a title but loses information, time, skill, or authority, human control
-is ceremonial.
-
-Inspect the recurring arrangement rather than one approval screen. Ask whether
-the reviewer can change the decision in time, a worker can challenge it,
-delegation can silently pass through another agent, and responsibilities
-survive model or management changes. A credible arrangement answers before an
-incident and preserves responsibility, remedy, and residual obligations when it
-ends.
+Test a simple assignment log that retains each previous owner and the time of transfer. Can the last owner find the earlier reviewer and obtain the record? Ask how the route changes if the remedy exceeds the last owner's limit of one.
 :::
 
 ## Problem
@@ -100,7 +87,10 @@ they argue against designing organizations from accuracy or throughput alone.
 | Multi-Agent Dynamics | Emergent population behavior, coalitions, collusion, cascades, and systemic externalities. | Deliberately designed meso-level organization and its lifecycle. |
 
 ```{mermaid}
+%%| fig-cap: "Proposed delegation review. A named reviewer with one hour for a week of checks may be unable to make an informed decision. Reassign the work or slow it down."
 flowchart LR
+  accTitle: Who has the capacity and authority to review a decision
+  accDescr: Start with the organization’s purpose and the rights of affected people. Compare the reviewer’s role, competence, workload and independence with the assignment. A gap calls for delay or reassignment. Observed outcomes inform remedies, future delegation and ownership of unfinished work if the team dissolves.
   C["Organization charter and purpose"] --> R["Actor, role, competence, workload, and conflict registry"]
   C --> P["Affected parties, participation, rights, and benefit commitments"]
   P --> R
@@ -121,27 +111,24 @@ organization must survive or close without orphaning residuals.
 
 ## Why existing approaches are insufficient
 
-**“Human in the loop” is not an organization.** It says nothing about which
-human, what authority, which information, available time, incentives, workload,
-appeal path, or consequences.
+A complaint reaches owner 4 about a decision made by owner 3. The
+assignment log identifies both people. Give the current owner the original
+record, a deadline and a reviewer with the power to change the outcome.
+Can the complaint now be resolved? If so, a simple assignment history and
+approval matrix already explain the result.
 
-**Task routing is not decision-right allocation.** The best-performing actor
-may not be the legitimate decision maker. Expertise, affected-party rights,
-separation of duties, conflicts, and reversibility matter.
+Now give that reviewer twenty cases due in one hour, each requiring ten
+minutes of individual attention. One reviewer can finish six. Fourteen
+people will wait unless the organization changes the deadline or supplies
+more reviewers. A routing score cannot tell us who may grant relief while
+they wait. Apply the [limits of delegation](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+before assigning responsibility for an outcome.
 
-**Accountability after failure is too late.** A named person cannot be
-responsible for a decision they could not inspect, change, stop, or appeal.
-Responsibility must track prospective authority and actual capacity.
-
-**Productivity is not organizational welfare.** Faster work can coexist with
-deskilling, surveillance, work intensification, inequitable benefit, lower
-autonomy, or fragile dependence. Heterogeneous worker and affected-party
-outcomes must remain separate.
-
-**Task reward is not teamwork.** A team can achieve the goal with one actor
-dominating and another cleaning up errors. Contribution and constructive
-interdependence are useful diagnostics, but even they cannot replace welfare,
-legitimacy, or accountability.
+Count whose work changed. A team may close more cases by shifting
+corrections onto a junior colleague or onto applicants. Compare unpaid
+time, lost opportunities to practice, surveillance and access to appeal
+across groups. A faster team average can hide a slower remedy for the
+people who need one.
 
 ### Strongest objection
 
@@ -198,15 +185,15 @@ duties, incentives, accountability, remedy, succession, dissolution,
 affected-party standing, and residual duties that make a work arrangement an
 organization rather than a larger interface.
 
-That placement does not let adoption, autonomy, or task coverage stand in for
-legitimate mandate or accountable outcomes. This route retains its claims,
-source queue, proof targets, tests, fixtures, failure modes, evidence exit,
-non-claims, support ceiling, identity, and legacy URL. The parent does not
-inherit valid delegation, meaningful control, legal responsibility, remedy,
-fairness, or organizational success; this route does not inherit harness
-capability, observability, rollback enforcement, productivity, adoption, or
-safe absorption. The nest creates no employment, welfare, accountability,
-authority, support, deployment, release, AGI, or ASI result.
+A team can adopt the tool across every office while nobody has authority
+to reverse a disputed decision. Who can offer a remedy? Ask separately about
+delegation, control, legal responsibility, fairness and organizational success.
+A charter alone leaves harness capability, observability, rollback, productivity,
+adoption and safe integration untested. Keep the old address and identity for
+that [division of responsibility](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to). Claims, the source queue, proof targets, tests, fixtures,
+failures, evidence requirements and exclusions remain here. No support changes.
+Placement establishes no employment, welfare, accountability, authority,
+deployment, release, AGI or ASI result.
 
 ## Mechanism
 
@@ -301,6 +288,18 @@ system design; it does not establish stakeholder standing or institutional
 authority.
 
 ### Actor, role, competence, workload, and accessibility state
+
+A manager wants to give an assistant more discretion. The
+[study of 5,172 customer support workers](https://academic.oup.com/qje/article/140/2/889/7990658)
+reports 15% more issues resolved per hour on average during a
+staggered rollout. With the same staffing and case mix, a team
+starting at 20 resolutions per hour would reach 23 if it achieved
+that relative gain. This is an illustration.
+
+Before changing the job, count repeat contacts and unresolved
+cases over a fixed follow-up period. Observe who notices errors,
+who can override a suggestion and how long corrections take.
+The hourly rate alone cannot answer the manager’s question.
 
 A role title is not operational capacity. The actor registry binds every human,
 AI, team, vendor, and institution to the exact role it can perform, the
@@ -463,6 +462,19 @@ tracking. Their tasks and populations bound every inference.
 
 ### Accountability, causation, evidence access, and remedy
 
+A grant office has a single appeals address. An applicant disputes
+a timestamp. The contact can receive the receipt but only an
+administrator can inspect the underlying log, and only the panel
+can reopen the case. Give the contact a deadline. Can they obtain
+the record and a reasoned decision before the next award round?
+
+[Andrea Bertolini’s study](https://op.europa.eu/en/publication-detail/-/publication/79fb710d-6b5c-11f0-bf4e-01aa75ed71a1/language-en)
+proposes a single responsible operator in a strict liability model
+for high-risk AI. The [abstract](https://www.europarl.europa.eu/RegData/etudes/STUD/2025/776426/IUST_STU%282025%29776426_EN.pdf)
+presents a policy proposal. The grant office is our illustration.
+A contact address, operational authority and legal responsibility
+are three separate facts.
+
 Accountability begins before failure by aligning prospective authority with
 the capacity to know and intervene. After harm, it requires more than finding
 the nearest human: preserve evidence about design, deployment, delegation,
@@ -573,15 +585,18 @@ reports output, quality, distribution, skill, autonomy, resilience,
 accountability, infrastructure cost, and option value separately. Economy-wide
 inference remains another modeling and evidence problem.
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Illustrative workplace review. A shorter queue can hide extra work for the person who handles exceptions. The return arrow reopens the design of the job."
 flowchart LR
-    J["Job and institutional mandate"] --> T["Task decomposition"]
-    T --> A["Automation / augmentation alternatives"]
-    A --> W["Workflow and decision-right redesign"]
-    W --> O["Output, burden, skill, distribution"]
-    O --> P["Bargaining, remedy, public capacity"]
-    P --> R{"Renew, narrow, retrain, or exit"}
-    R --> W
+  accTitle: Who can change the arrangement after work is reassigned
+  accDescr: Compare automating a task with assisting its worker. Review who now makes decisions and who bears extra work. The employer and workers can revise the arrangement or end it. An exit leaves the responsible employer with any outstanding remedy.
+  J["Job and purpose"] --> T["Tasks"] --> A["Automate or assist"]
+  R -- "exit" --> X["End arrangement and assign remaining remedies to employer"]
+  A --> W["Workflow and decision rights"]
+  W --> O["Output, burden, skill and distribution"]
+  O --> P["Employer and workers review terms and remedies"]
+  P --> R{"Continue under agreed terms?"}
+  R -- "renew, narrow or retrain" --> W
 ```
 
 ### Required artifacts
@@ -847,31 +862,47 @@ review or retire it.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Human-AI Organizations, Delegation, and Accountability's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_human_ai_team_meta_analysis_2024` | Metadata-first comparator: When combinations of humans and AI are useful: A systematic review and meta-analysis. Preregistered synthesis of 106 experiments and 370 effect sizes using human-alone, AI-alone, and combined-system comparisons. The aggregate findings are task- and population-bound and do not establish universal human-AI synergy or longitudinal benefit. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_human_ai_feedback_loops_2025` | Metadata-first comparator: Human-AI feedback loops alter human perceptual, emotional and social judgements. Experimental evidence that repeated human-AI interaction can create feedback dynamics in studied judgment tasks. It supports measuring coupled trajectories, not a universal claim about all users, systems, settings, or long-term clinical outcomes. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_eu_ai_civil_liability_2025` | Metadata-first comparator: Artificial intelligence and civil liability. European Parliament research service study of AI and civil-liability questions. It supports explicit causation, evidence-access, insurance, compensation, and remedy analysis but is not legal advice or a globally settled liability rule. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Treats procedures, norms, role definitions, and institutional rules as persistence surfaces requiring legitimacy, contestability, and remedy rather than mere technical write access. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_human_ai_team_meta_analysis_2024` | **External comparator** · When combinations of humans and AI are useful: A systematic review and meta-analysis. A gain over the current human workflow can coexist with a loss to a stronger alternative. | The contrasts use standardized task outcomes. Neither measures staffing cost, authority to decide or the value of review. |
+| `ext_human_ai_feedback_loops_2025` | **External comparator** · Human-AI feedback loops alter human perceptual, emotional and social judgements. Someone screening a new case can still be influenced by advice on earlier cases. | This was a perceptual task. It did not measure workplace errors, staffing decisions or later recovery. |
+| `ext_eu_ai_civil_liability_2025` | **External comparator** · Artificial Intelligence and Civil Liability: A European Perspective. The proposal suggests testing whether a person can identify one responsible organization. | A named operator may still lack access to the evidence or power to correct an outcome. |
+| `adjudicated_persistence` | **Author manuscript** · [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Treats procedures, norms, role definitions, and institutional rules as persistence surfaces requiring legitimacy, contestability, and remedy rather than mere technical write access. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Co-adaptation is an outcome, not a premise
 
-An organization cannot infer “human-AI complementarity” from adoption or from
-a team beating the human alone. The three-arm evidence rule from
-`ext_human_ai_team_meta_analysis_2024` applies at the organizational level:
-compare the human or team without the AI, the AI-operated process where that is
-a legitimate comparator, and the combined process. The strongest competent
-component is the performance floor.
+A review team beats its previous score. Should it keep pairing every
+reviewer with a model? First ask how the model did alone on the same
+cases. For example, suppose a person resolves 70 of 100 cases correctly,
+a model resolves 85 and the pair resolves 80. Pairing adds ten correct
+decisions relative to the person and loses five relative to the model.
+These counts are invented. They measure accuracy, leaving the right
+to decide and the cost of repair open.
 
-Longitudinal feedback can change expertise, trust, workload, escalation habits,
-and what work the organization retains. `ext_human_ai_feedback_loops_2025`
-therefore adds trajectory fields to the delegation record: unaided skill,
-calibration, override quality, dependence, distribution of learning, turnover,
-error inheritance, and recovery after withdrawal. A short productivity gain
-can coexist with brittle expertise and growing vendor dependence.
+The [published comparison](https://www.nature.com/articles/s41562-024-02024-1)
+also changes sign with the baseline. In Figure 1, the pooled advantage
+for the pair was 0.64 against people alone and −0.23 against the better
+solo performer. These are standardized differences, measured in units
+of variability. Neither is a percentage of cases. Check the
+[intervals and task limits](../appendices/H_external_sources.qmd#reading-ext_human_ai_team_meta_analysis_2024)
+before applying that lesson to a team.
+
+Keep every required review. If a model may advise but cannot decide,
+its solo score can still diagnose where the pair loses accuracy.
+Choose among permitted workflows using review time, appeals and
+corrections on the same cases. Keep the simpler one on a tie.
+
+Hiding the suggestion on the current case leaves earlier exposure
+intact. In a [face judgment task](https://pmc.ncbi.nlm.nih.gov/articles/PMC11860214/),
+initial answers shifted over repeated interactions even before the
+next suggestion appeared. To check independence, compare initial
+decisions on fresh cases from reviewers with and without prior advice.
+[Figure 1f and its limits](../appendices/H_external_sources.qmd#reading-ext_human_ai_feedback_loops_2025)
+explain why this leaves workplace performance and longer-term
+recovery open.
 
 The organization must also distinguish an accountable role from a liability
 sink. When harm occurs, evidence access, causation, duty, insurance,
@@ -883,36 +914,21 @@ assigned by deployers, vendors, or institutions.
 
 ## Summary
 
-Human-AI organization design governs the repeated allocation of information,
-work, authority, burden, benefit, and accountability. Its purpose is not to
-choose one institutional form but to prevent throughput and role labels from
-hiding who actually decides, who can intervene, who bears the cost, and how the
-arrangement changes or ends.
+Follow the [two delegations](#worked-two-hop-delegation-responsibility-follows-the-grant) from the original grant.
+Owner 2 begins with authority up to level 4.
+Owner 3 receives level 3 and owner 4 receives level 1.
+The last person has the narrowest permission.
+The numbers describing people and the numbers describing permission levels answer different questions.
+Owners 3 and 2 still appear in the record because the transfer can leave work for them to resolve.
 
-The central rule is that responsibility follows prospective information,
-competence, time, authority, and practical control. Recommendation, decision,
-approval, execution, veto, audit, appeal, remedy, and policy change remain
-separate rights even when one actor holds several. Delegation is scoped,
-expiring, revocable, and requalified when the model, task, workload, or
-institution changes.
-
-Outcomes include contribution, dependence, skill, burden, access, benefit,
-harm, recovery, and affected-party experience alongside useful task quality.
-This prevents short-run throughput from hiding deskilling, surveillance,
-fragile dependence, or concentrated gains. Succession and dissolution preserve
-pending appeals, artifacts, liabilities, learned procedures, and residuals so
-temporary automation does not become an unowned institutional ratchet. The
-result is a governable organization contract, not a claim that one structure
-is universally legitimate.
+Suppose someone appeals the last decision.
+Can the person who receives the appeal identify the reviewer, recover the evidence used and reach someone who can intervene?
+An acknowledgment shows that a handoff was recorded.
+To judge whether this arrangement works, follow a real case through a shift change and count the time and effort spent by the person seeking a remedy as well as by the organization.
 
 ## Handoff
 
-The organizational contract hands its roles, decisions, workload, incidents,
-appeals, and outcome receipts to **Human-AI Symbiosis, Neurotechnology, and Cognitive Sovereignty**. That chapter asks what repeated coupling changes in
-the person and the AI: complementarity, feedback, skill, dependence, neural
-and inferred mental data, consent, practical exit, and longitudinal recovery.
-Organizational accountability cannot stand in for cognitive sovereignty or
-evidence that the combined system beats its strongest component.
+Which person could intervene at each step? Keep the role history, review effort, appeals and outcomes when comparing work by a person, an AI or the two together. Count the earlier owners' time and judgment if the last owner still needs their help. Otherwise a team can appear to do one person's work at a fraction of its real cost. Compare the contributions in [Human-AI Symbiosis, Neurotechnology, and Cognitive Sovereignty](human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty.qmd).
 
 ## Sources
 

@@ -121,6 +121,25 @@ independent-report list is empty until a public report is cleared for intake.
 Use the [verifier report template](reviews/verifier_reproduction_report.md)
 for the review record and separate disposition.
 
+### Refresh the study excerpts
+
+Run `python3 scripts/research_studies.py` to check the homepage and Reader
+excerpts against the recorded runs. Add `--verify-input-history` in a full
+checkout to check the original Git objects too. A refresh reads at most
+64 MiB of study inputs and checks their bytes again before accepting changes.
+
+Use `--write` to refresh just the excerpts. To include the verifier kit,
+add `--package build/verifier.zip` with an existing destination directory
+on the project filesystem. The combined outputs must fit in 16 MiB.
+The installer checks the ZIP members and checksums, installs the Reader
+excerpt last and restores earlier replacements if a later step fails.
+For a separate export, use `--package` alone after both excerpts pass.
+Choose a new filename if an unrelated file already occupies the destination.
+
+If `build/.study-excerpts-incomplete` survives, keep its journal and
+numbered files. Compare each destination with the before and after digests
+in `staging.json` and reconcile any manual edits before retrying.
+
 ## Build and release integration
 
 ### Knowledge graph companion
@@ -173,6 +192,17 @@ The `--path` example follows the Reader unit through its technical owner,
 current claim, study, and pinned run. The command uses selected reading and
 evidence relations, with a four-hop limit and a visit budget. Each edge
 retains its direction, provenance, and recorded effect on support.
+
+The [legacy reference audit](knowledge_graph_reference_audit.md) lists all
+48 reviewed labels. In `dependency-inventory.json`, `reviewed` counts distinct
+original pointers. A label can have several related readings. Inspect
+`qualifiers.recorded_target`, `review_reason` and `review_origin` on those
+edges. `historical_target` points into the numbered outline and `topic_today`
+points forward to a current treatment. `source_reading` and
+`dependency_reading` give editorial guidance only. None of these relations
+participates in default evidence paths. Unrecognized labels remain in
+`unresolved` with their original locations and fail the current validation
+gate.
 
 Source assignments help with discovery. Reviewed mappings retain their
 passages, scope, and limits. Proof targets keep the status from the proof

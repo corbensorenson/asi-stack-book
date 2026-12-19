@@ -10,6 +10,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+from repository_custody import offline_git_environment
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTECTED_ROOTS = ("evidence_transitions", "evidence_quality", "release_records")
@@ -31,6 +32,8 @@ def git_porcelain() -> str:
             *PROTECTED_ROOTS,
         ],
         cwd=ROOT,
+        timeout=30,
+        env=offline_git_environment(),
         check=True,
         text=True,
         stdout=subprocess.PIPE,
@@ -40,7 +43,10 @@ def git_porcelain() -> str:
 
 
 def main() -> None:
-    rows = dirty_rows(git_porcelain())
+    try:
+        rows = dirty_rows(git_porcelain())
+    except (OSError, subprocess.SubprocessError) as error:
+        raise SystemExit(f"Cannot establish evidence Git status: {error}") from error
     controls = {
         "modified": " M evidence_quality/example.json",
         "staged": "M  evidence_transitions/example.json",
@@ -50,10 +56,10 @@ def main() -> None:
     if missed:
         raise SystemExit("Evidence git-custody negative controls failed: " + ", ".join(missed))
     if rows:
-        raise SystemExit(
-            "Evidence git custody failed. Claim-bearing evidence does not count until committed:\n - "
-            + "\n - ".join(rows)
-        )
+        detail = "\n - ".join(rows[:25])
+        if len(rows) > 25:
+            detail += f"\n... and {len(rows) - 25} more. Inspect git status -- {' '.join(PROTECTED_ROOTS)}."
+        raise SystemExit(f"Evidence git custody failed. {len(rows)} uncommitted evidence paths:\n - {detail}")
     print(
         "Evidence git custody passed: evidence_transitions, evidence_quality, and "
         "release_records are committed and clean; 3/3 porcelain controls reject."

@@ -8,6 +8,8 @@ cell while preserving release blockers and non-claim boundaries.
 
 from __future__ import annotations
 
+from source_refresh import refresh_ledger
+
 import argparse
 from collections import Counter
 import json
@@ -2090,45 +2092,7 @@ def build_report(metrics: dict[str, Any], errors: list[str]) -> str:
     )
 
 
-def write_status_row(row: str) -> None:
-    lines = STATUS.read_text(encoding="utf-8").splitlines()
-    matches = [index for index, line in enumerate(lines) if line.startswith("| Release surfaces |")]
-    if len(matches) != 1:
-        fail([f"{rel(STATUS)} must contain exactly one Release surfaces row; found {len(matches)}."])
-    lines[matches[0]] = row
-    STATUS.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true", help="rewrite the tracked ledger")
-    parser.add_argument("--write-status-row", action="store_true", help="rewrite the compact Release surfaces row in docs/v1_0_candidate_status.md")
-    args = parser.parse_args()
-
-    metrics, errors = collect_metrics()
-    if not metrics:
-        fail(errors)
-    report = build_report(metrics, errors)
-
-    row = compact_status_row(metrics)
-
-    if args.write:
-        LEDGER.write_text(report, encoding="utf-8")
-        if errors:
-            fail(errors)
-        print(f"Wrote {rel(LEDGER)}")
-
-    if args.write_status_row:
-        if errors:
-            fail(errors)
-        write_status_row(row)
-        print(f"Wrote compact Release surfaces row in {rel(STATUS)}")
-
-    if args.write or args.write_status_row:
-        return
-
-    if errors:
-        fail(errors)
+def check_current(report: str, row: str, errors: list[str]) -> None:
     if not LEDGER.exists():
         fail([f"{rel(LEDGER)} is missing; run with --write."])
     current = LEDGER.read_text(encoding="utf-8")
@@ -2138,6 +2102,24 @@ def main() -> None:
     status_text = STATUS.read_text(encoding="utf-8")
     if row not in status_text:
         fail(["docs/v1_0_candidate_status.md is missing the compact release-surface status row."])
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--write", action="store_true", help="rewrite the tracked ledger")
+    parser.add_argument("--write-status-row", action="store_true", help="rewrite the compact Release surfaces row in docs/v1_0_candidate_status.md")
+    args = parser.parse_args()
+
+    try:
+        metrics, errors = refresh_ledger(ROOT, args, LEDGER, STATUS, collect_metrics, build_report,
+                                         compact_status_row, check_current)
+    except (OSError, ValueError) as error:
+        fail([str(error)])
+    if errors:
+        fail(errors)
+    if args.write or args.write_status_row:
+        print("Release surface status refresh complete.")
+        return
 
     print(
         "Release surface status ledger validation passed: "

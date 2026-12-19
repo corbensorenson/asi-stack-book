@@ -135,3 +135,7 @@ No new chapter is warranted. The source strengthens existing boundaries.
 - No K3 mechanism is selected for Theseus by this source review.
 - No source-reported gain transfers across scale, data, hardware, optimizer, or
   context without a matched local result.
+
+## December 12, 2026 passage review
+
+The [v2 routing diagram](https://arxiv.org/pdf/2607.24653v2#page=8) contains token identities as well as expert loads. The two letter strings used for alternative assignments in the book are invented. The [MoonEP description](https://arxiv.org/pdf/2607.24653v2#page=19) concerns where copies of experts run. The [unified cache layout](https://arxiv.org/pdf/2607.24653v2#page=23) concerns two different kinds of state in equal-sized pages. None of these comparisons attributes model-level gains to a single component.

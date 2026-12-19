@@ -298,7 +298,7 @@ def render_doc(value: dict) -> str:
         "",
         "## KERC correction",
         "",
-        "`kerc.broad_matched_total_system_efficiency` is N1. The historical 714-byte versus 73.25-byte packet result and 0.5 task score remain real observations, but the chance-level task performance, absent adversarial-polarity training class, small linear cores, jointly authored compiler/verifier, redundant residual storage, and uncalibrated energy fail implementation-competence gates. The tested implementation is inadequate; Kernel English, learned cognitive compilation, hierarchical residuals, and the broader architecture remain untested by that run.",
+        "`kerc.broad_matched_total_system_efficiency` is N1. The packet averaged 714 bytes against the 73.25-byte controlled representation. The 0.5 joint score combines 32 correct ordinary cases and 32 missed negations. All 64 actions were recognized. The [score and byte audit](p4_kerc_runtime_campaign.md#replay-the-score) distinguishes that error from guessing. The absent negated training class, small linear cores, jointly authored compiler and verifier, redundant residual storage and uncalibrated energy limit the test. The frozen implementation failed. Kernel English, learned cognitive compilation, hierarchical residuals and the broader architecture remain untested by this run.",
         "",
         "## Complete rehabilitation table",
         "",

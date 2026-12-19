@@ -1,0 +1,114 @@
+{
+  "arm": "candidate",
+  "panel": "proofs",
+  "revision": "73b6cbfc8817b43be3447e117c24390ece5d056d",
+  "reads": [
+    {
+      "route": "index.html",
+      "focus": [],
+      "canonical_route": "index.html",
+      "bytes": 283374,
+      "sha256": "48904b734cea8787d4407e9c21b1a0c91ccb1a19520fb9aac5e2607118cdd008",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "c967911eef3e8b11bfe1866c9d2948c299735ad42e9c3b782d18023c2667e339"
+    },
+    {
+      "route": "agent/topics/proofs.json",
+      "focus": [],
+      "canonical_route": "agent/topics/proofs.json",
+      "bytes": 4704,
+      "sha256": "ce3bbb86a966864001d1745cbe5f622872c3310696ea5493dfba74b9d53256a6",
+      "displayed_bytes": 4704,
+      "displayed_sha256": "ce3bbb86a966864001d1745cbe5f622872c3310696ea5493dfba74b9d53256a6"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/proof-declarations/anchors/accepted_lease_is_bounded_versioned_and_unexpired.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/proof-declarations/anchors/accepted_lease_is_bounded_versioned_and_unexpired.json",
+      "bytes": 3212,
+      "sha256": "193d035a179582d34c15ea8934b642c38336ae1945d2a555124771ec4d2c5c32",
+      "displayed_bytes": 3212,
+      "displayed_sha256": "193d035a179582d34c15ea8934b642c38336ae1945d2a555124771ec4d2c5c32"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/proof-declarations/anchors/accepted_secret_injection_is_scoped_mediated_and_preexpiry.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/proof-declarations/anchors/accepted_secret_injection_is_scoped_mediated_and_preexpiry.json",
+      "bytes": 3368,
+      "sha256": "cc6318fd9d527efecc1ab76c63e2fbbc34f5212df5407474c5e197f7d044bd90",
+      "displayed_bytes": 3368,
+      "displayed_sha256": "cc6318fd9d527efecc1ab76c63e2fbbc34f5212df5407474c5e197f7d044bd90"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/proof-declarations/anchors/participation_signals_cannot_recover_representation.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/proof-declarations/anchors/participation_signals_cannot_recover_representation.json",
+      "bytes": 2870,
+      "sha256": "09e159089341a7af2d83963dcba85c1aa623b0b662073ece65a0f34443981f5d",
+      "displayed_bytes": 2870,
+      "displayed_sha256": "09e159089341a7af2d83963dcba85c1aa623b0b662073ece65a0f34443981f5d"
+    },
+    {
+      "route": "https://github.com/corbensorenson/asi-stack-book/blob/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "focus": [],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "bytes": 29867,
+      "sha256": "8da84763d1288a27d91cc0219a318e40f0fdd5788ac3157346a700c3d2d85a77",
+      "displayed_bytes": 5500,
+      "displayed_sha256": "89b963869a1323c28eb70524469db34b0423214c04bc47be97c46de629653ab2"
+    },
+    {
+      "route": "https://github.com/corbensorenson/asi-stack-book/blob/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "focus": [
+        "participation_signals_cannot_recover_representation"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "bytes": 29867,
+      "sha256": "8da84763d1288a27d91cc0219a318e40f0fdd5788ac3157346a700c3d2d85a77",
+      "displayed_bytes": 103,
+      "displayed_sha256": "aa826f7a22923dd16b11c8b51e67c5bcae82080d9a2ceed53cdffb83711c1b91"
+    },
+    {
+      "route": "https://github.com/corbensorenson/asi-stack-book/blob/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "focus": [
+        "representation"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "bytes": 29867,
+      "sha256": "8da84763d1288a27d91cc0219a318e40f0fdd5788ac3157346a700c3d2d85a77",
+      "displayed_bytes": 1197,
+      "displayed_sha256": "1afbbf2ba2bf2d3001b2f3b8bb774e29cb593b61b0959ade65eb6a3e9de582e1"
+    },
+    {
+      "route": "https://github.com/corbensorenson/asi-stack-book/blob/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "focus": [
+        "sharedParticipationSignals"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "bytes": 29867,
+      "sha256": "8da84763d1288a27d91cc0219a318e40f0fdd5788ac3157346a700c3d2d85a77",
+      "displayed_bytes": 486,
+      "displayed_sha256": "80b469b4463efc0d0cf0aa1a2d30075e0ef399be096fa4bad698e74e06c4b8b1"
+    },
+    {
+      "route": "https://github.com/corbensorenson/asi-stack-book/blob/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "focus": [
+        "Case"
+      ],
+      "canonical_route": "https://raw.githubusercontent.com/corbensorenson/asi-stack-book/73b6cbfc8817b43be3447e117c24390ece5d056d/lean/AsiStackProofs/InstitutionalLegitimacyReview.lean#L442",
+      "bytes": 29867,
+      "sha256": "8da84763d1288a27d91cc0219a318e40f0fdd5788ac3157346a700c3d2d85a77",
+      "displayed_bytes": 2345,
+      "displayed_sha256": "b9b3089450aa53a17af8e2b98184a17c0462e3c156838046dddfe9f85c05861e"
+    },
+    {
+      "route": "agent/passages/products/evidence-registry/proof-declarations/anchors/circle_public_consumer_gate_missing_mutation_control_rejected.json",
+      "focus": [],
+      "canonical_route": "agent/passages/products/evidence-registry/proof-declarations/anchors/circle_public_consumer_gate_missing_mutation_control_rejected.json",
+      "bytes": 3081,
+      "sha256": "05c815c8160d124e2bf8969940190da55c11bc8d45878b5479839612a5dc5c78",
+      "displayed_bytes": 3081,
+      "displayed_sha256": "05c815c8160d124e2bf8969940190da55c11bc8d45878b5479839612a5dc5c78"
+    }
+  ]
+}

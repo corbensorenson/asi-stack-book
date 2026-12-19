@@ -15,6 +15,8 @@ import re
 import sys
 from pathlib import Path
 
+from source_refresh import STATUS_GROUPS, refresh
+from validate_source_evidence_audit import traceability_counts
 import validate_release_surface_status_ledger as release_surface_ledger
 import validate_test_harness_status_ledger as test_harness_ledger
 import validate_non_infrastructure_measured_slice_status_ledger as non_infra_ledger
@@ -27,29 +29,6 @@ ROOT = Path(__file__).resolve().parents[1]
 STATUS = ROOT / "docs" / "v1_0_candidate_status.md"
 FRONT_MATTER_RE = re.compile(r"\A---\n.*?\n---\n?", re.DOTALL)
 WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'_-]*")
-HUMAN_BLOCK_RE = re.compile(r"::: \{\.asi-human-only\}\n## Human Reading Path\n\n(.*?)\n:::", re.DOTALL)
-TEMPLATE_BRIDGE_PHRASES = (
-    "The useful",
-    "The practical",
-    "The point is",
-    "useful only when",
-    "The mature test",
-    "The mature version is",
-    "the book",
-    "this book",
-    "Part I",
-    "Part II",
-    "Part III",
-    "Part IV",
-    "previous chapter",
-    "previous chapters",
-    "previous layers",
-    "first two chapters",
-    "first half",
-    "closing move",
-    "begins by",
-    "ended by",
-)
 ADEQUACY_ORDER = [
     "adequate finite-record invariant",
     "useful but too narrow",
@@ -133,10 +112,10 @@ def sync_dynamic_table_rows(status_text: str, expected_fragments: list[str]) -> 
             continue
         state = cells[1]
         pattern = re.compile(
-            rf"^(\|\s*{re.escape(label)}\s*\|)\s*[^|]*(\|.*)$",
+            rf"^(\|[ \t]*{re.escape(label)}[ \t]*\|)[ \t]*[^|\n]*(\|.*)$",
             re.MULTILINE,
         )
-        updated, count = pattern.subn(rf"\1 {state} \2", updated, count=1)
+        updated, count = pattern.subn(lambda m: f"{m[1]} {state} {m[2]}", updated)
         if count != 1:
             raise ValueError(
                 f"{STATUS.relative_to(ROOT)}: expected one dynamic table state cell labelled {label!r}, found {count}"
@@ -174,56 +153,24 @@ def leading_count(value: str | None) -> str:
 
 
 def human_bridge_metrics(chapters: list[dict]) -> tuple[int, int, int, int]:
-    values: list[int] = []
-    opening_values: list[int] = []
-    closing_values: list[int] = []
-    template_phrase_hits = 0
-    for chapter in chapters:
-        path = ROOT / str(chapter.get("file", ""))
-        text = path.read_text(encoding="utf-8", errors="ignore")
-        match = HUMAN_BLOCK_RE.search(text)
-        if not match:
-            continue
-        raw_bridge = match.group(1).strip()
-        bridge_text = re.sub(r"\s+", " ", raw_bridge)
-        narrative_text = re.sub(
-            r"\s+",
-            " ",
-            live_human_ledger.CONCRETE_LENS_RE.sub("", raw_bridge, count=1).strip(),
-        )
-        normalized_bridge = bridge_text.lower()
-        template_phrase_hits += sum(normalized_bridge.count(phrase.lower()) for phrase in TEMPLATE_BRIDGE_PHRASES)
-        values.append(len(WORD_RE.findall(bridge_text)))
-        sentences = [
-            sentence.strip()
-            for sentence in re.split(r"(?<=[.!?])\s+", narrative_text)
-            if sentence.strip()
-        ]
-        if sentences:
-            opening_values.append(len(WORD_RE.findall(sentences[0])))
-            closing_values.append(len(WORD_RE.findall(sentences[-1])))
-    return (
-        min(values) if values else 0,
-        min(opening_values) if opening_values else 0,
-        min(closing_values) if closing_values else 0,
-        template_phrase_hits,
-    )
+    _, orientation, opening, closing, hits, _ = live_human_ledger.bridge_metrics(chapters)
+    return orientation, opening, closing, hits
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--write",
-        action="store_true",
-        help="refresh calculated dynamic table rows in the public status snapshot",
-    )
-    args = parser.parse_args()
+def prepare_snapshot(files, write: bool) -> str:
     errors: list[str] = []
-    status_text = STATUS.read_text(encoding="utf-8")
+    status_text = files.text(STATUS)
     structure = load_json(ROOT / "book_structure.json")
     if not isinstance(structure, dict):
         fail(["book_structure.json must contain an object."])
     chapters = flatten_chapters(structure)
+    assigned_pairs, exact_mappings, passage_reviewed = traceability_counts(chapters)
+    audit = ROOT / "docs" / "source_evidence_audit.md"
+    labels = ("Assigned source/chapter pairs", "Exact claim-source mappings", "Passage-reviewed mappings recorded")
+    recorded = tuple(summary_metric(audit, label) for label in labels) if audit.is_file() else ()
+    if recorded != (str(assigned_pairs), str(exact_mappings), str(passage_reviewed)):
+        fail(["Source audit totals are missing or disagree with book_structure.json. "
+              "Run python3 scripts/validate_source_evidence_audit.py --write before refreshing the snapshot."])
     appendices = structure.get("appendices", [])
     front_matter = structure.get("front_matter", [])
     book_page_count = len(front_matter) + len(chapters) + len(appendices)
@@ -257,9 +204,6 @@ def main() -> None:
         human_template_phrase_hits,
     ) = human_bridge_metrics(chapters)
 
-    assigned_pairs = summary_metric(ROOT / "docs" / "source_evidence_audit.md", "Assigned source/chapter pairs")
-    exact_mappings = summary_metric(ROOT / "docs" / "source_evidence_audit.md", "Exact claim-source mappings")
-    passage_reviewed = summary_metric(ROOT / "docs" / "source_evidence_audit.md", "Passage-reviewed mappings recorded")
     accepted_core_transitions = summary_metric(
         ROOT / "docs" / "core_claim_transition_coverage.md",
         "Accepted core evidence-transition records",
@@ -283,34 +227,11 @@ def main() -> None:
     curated_records = reader_manifest.get("chapter_records", [])
     if not isinstance(curated_records, list):
         fail(["reader manuscript manifest chapter_records must contain a list."])
-    curated_status_counts = Counter(
-        str(record.get("reconciliation_status", "missing"))
-        for record in curated_records
-        if isinstance(record, dict)
-    )
-    curated_status_parts = [
-        f"{curated_status_counts.get('drafting', 0)} drafting",
-        f"{curated_status_counts.get('reconciled', 0)} reconciled",
-    ]
-    curated_status_parts.extend(
-        f"{curated_status_counts[status]} {status}"
-        for status in ("blocked", "not_started", "missing")
-        if curated_status_counts.get(status)
-    )
-    curated_status_summary = ", ".join(curated_status_parts)
-    reader_reviewed = summary_metric(ROOT / "docs" / "reader_chapter_review_matrix.md", "review_status:reviewed")
-    reader_overlay_active = summary_metric(ROOT / "docs" / "reader_chapter_review_matrix.md", "disposition:reader_overlay_active")
-    reader_no_action = summary_metric(ROOT / "docs" / "reader_chapter_review_matrix.md", "disposition:no_immediate_action")
-    reader_companion = summary_metric(ROOT / "docs" / "reader_chapter_review_matrix.md", "disposition:companion_note_candidate")
-    reader_curated = summary_metric(ROOT / "docs" / "reader_chapter_review_matrix.md", "disposition:curated_manuscript_candidate")
-    reader_high_priority = summary_metric(
-        ROOT / "docs" / "reader_continuity_audit.md",
-        "High-priority heuristic review chapters",
-    )
-    reader_medium_priority = summary_metric(
-        ROOT / "docs" / "reader_continuity_audit.md",
-        "Medium-priority heuristic review chapters",
-    )
+    # The Reader owners validate these counts. The snapshot only needs the
+    # referenced reports to exist and the ledger's current compact row below.
+    for name in ("reader_chapter_review_matrix.md", "reader_continuity_audit.md"):
+        if not (ROOT / "docs" / name).is_file():
+            errors.append(f"Missing Reader report: docs/{name}")
     reader_overlay_operation_count = 0
     reader_overlay_operation_chapters: set[str] = set()
     overlay_dir = ROOT / "editions" / "reader_overlays" / "v1_0" / "chapters"
@@ -633,7 +554,7 @@ def main() -> None:
         "raw marker and support-boilerplate hiding/restoration",
         "generated reader chapters preserve one chapter-specific Handoff after `Summary` and now must clear section-level word-count and substantial prose-paragraph floors after stripping",
         "browser smoke validation can exercise every manifest chapter across desktop and mobile viewports with `--all-chapters --all-viewports`, including reading-mode control visibility, reader-overlay payload availability and runtime operation-count processing, raw marker and support-boilerplate hiding/restoration, and horizontal-overflow checks, when Playwright/Chrome is available",
-        f"bridge prose is guarded against meta-reader and meta-book scaffolding and must be at least 170 words excluding the source-only heading, must open with at least 11 words, must close with at least 11 words, must avoid known repeated bridge formulas, with the current bridge minimum at {human_min_words} words, opening-sentence minimum at {human_min_opening_words} words, closing-sentence minimum at {human_min_closing_words} words, and targeted template-phrase count at {human_template_phrase_hits}",
+        f"bridge prose is guarded against meta-reader and meta-book scaffolding and must provide at least 170 words across the shared opening and bridge, must open with at least 11 words, must close with at least 11 words, must avoid known repeated bridge formulas, with the current orientation minimum at {human_min_words} words, opening-sentence minimum at {human_min_opening_words} words, closing-sentence minimum at {human_min_closing_words} words, and targeted template-phrase count at {human_template_phrase_hits}",
     ]
 
     old_harness_start = (
@@ -704,20 +625,18 @@ def main() -> None:
         ]
         expected_fragments = expected_fragments[:live_human_index] + current_live_human_fragments
 
-    if args.write:
-        status_text = sync_dynamic_table_rows(status_text, expected_fragments)
-        STATUS.write_text(status_text, encoding="utf-8")
+    updated = sync_dynamic_table_rows(status_text, expected_fragments)
+    if write:
+        status_text = updated
 
     if len(chapters) != chapter_file_count:
         errors.append(f"Manifest has {len(chapters)} chapters but chapters/ has {chapter_file_count} .qmd files.")
     if missing_notes:
         errors.append(f"Source inventory records missing source notes: {missing_notes}")
-    if assigned_pairs is None or exact_mappings is None or passage_reviewed is None:
-        errors.append("docs/source_evidence_audit.md is missing required summary metrics.")
     if not proof_targets:
         errors.append("proofs/proof_manifest.json is missing proof_target_count.")
-    if human_min_words < 170:
-        errors.append(f"Human Reading Path prose minimum is {human_min_words}, below 170.")
+    if human_min_words < live_human_ledger.MIN_ORIENTATION_WORDS:
+        errors.append(f"Orientation minimum is {human_min_words}, below {live_human_ledger.MIN_ORIENTATION_WORDS}.")
     if human_min_opening_words < 11:
         errors.append(f"Human Reading Path opening-sentence minimum is {human_min_opening_words}, below 11.")
     if human_min_closing_words < 11:
@@ -731,12 +650,28 @@ def main() -> None:
 
     if errors:
         fail(errors)
-
-    print(
+    if write:
+        files.write(STATUS, status_text)
+    return (
         "v1.0 status snapshot validation passed: "
         f"{len(chapters)} chapters, {body_words:,} body words, "
         f"{len(source_records)} sources, {proof_targets} proof targets."
     )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--write",
+        action="store_true",
+        help="refresh calculated dynamic table rows in the public status snapshot",
+    )
+    args = parser.parse_args()
+    try:
+        print(refresh(ROOT, STATUS_GROUPS, lambda files: prepare_snapshot(files, args.write),
+                      write=args.write, destinations=(STATUS,)))
+    except (OSError, ValueError) as error:
+        fail([str(error)])
 
 
 if __name__ == "__main__":

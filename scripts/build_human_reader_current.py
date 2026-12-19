@@ -96,9 +96,18 @@ def outline_units() -> list[dict]:
 def tracked_artifact_refs(owner: dict) -> list[dict]:
     """Return only repository paths already named by canonical owner metadata."""
     candidates = {owner["file"]}
-    lean_module = owner.get("lean_module")
-    if lean_module:
-        candidates.add(f"lean/{lean_module.replace('.', '/')}.lean")
+    # A chapter can name several background modules. Its implemented targets
+    # can also live in other modules, including later refinements.
+    modules = {m.strip() for m in (owner.get("lean_module") or "").split(";") if m.strip()}
+    implemented = {p["module"] for p in owner.get("proof_targets", []) if p.get("status") == "implemented"}
+    planned = {p["module"] for p in owner.get("proof_targets", []) if p.get("status") == "planned"}
+    for module in (modules - planned) | implemented:
+        if not re.fullmatch(r"AsiStackProofs(?:\.[A-Za-z0-9_]+)+", module):
+            raise ValueError(f"Invalid proof module in {owner['file']}: {module!r}")
+        source = "lean/" + module.replace(".", "/") + ".lean"
+        if module in implemented and not (ROOT / source).is_file():
+            raise ValueError(f"Missing implemented proof source for {owner['file']}: {source}")
+        candidates.add(source)
     encoded = json.dumps(
         {
             "proof_targets": owner.get("proof_targets", []),
@@ -113,12 +122,16 @@ def tracked_artifact_refs(owner: dict) -> list[dict]:
             tokens = quoted.split()
         for token in tokens:
             token = token.strip("'\"(),;:")
-            if token and not token.startswith("-"):
+            # Incidental command words, timings and local files must never
+            # become public Reader dependencies merely because they exist.
+            if (re.fullmatch(r"(?:scripts|chapters|lean|experiments|tests|evidence_transitions)/"
+                             r"(?:[\w.-]+/)*[\w.-]+\.(?:py|qmd|lean|json)", token)
+                    and ".." not in Path(token).parts):
                 candidates.add(token)
     refs = []
     for candidate in sorted(candidates):
         path = ROOT / candidate
-        if path.is_file():
+        if path.is_file() and path.resolve() == path:
             refs.append({"path": candidate, "sha256": digest(path)})
     return refs
 
@@ -464,6 +477,7 @@ def build() -> tuple[dict, dict[Path, str]]:
   <span aria-current="page">Human Reader</span>
 </nav>
 <script>
+document.documentElement.setAttribute("data-asi-reader-ready", "");
 document.addEventListener("DOMContentLoaded", () => {
   const link = document.querySelector("[data-asi-research-edition]");
   if (!link) return;
@@ -472,19 +486,18 @@ document.addEventListener("DOMContentLoaded", () => {
   if (index >= 0) {
     link.href = window.location.pathname.slice(0, index + 1);
     const book = new URL(link.href);
-    fetch(new URL("passage-editions.json", book)).then(response => {
-      if (!response.ok) throw new Error("Passage map unavailable");
-      return response.json();
-    }).then(({pairs}) => {
-      const update = () => {
-        const current = window.location.pathname.slice(index + 1) + window.location.hash;
-        const pair = pairs.find(row => row.reader === current);
-        link.href = pair ? new URL(pair.technical, book).href : book.href;
-        link.target = "_self";
-      };
-      window.addEventListener("hashchange", update);
-      update();
-    }).catch(() => {});
+    const passages = new Map(EDITION_PASSAGES);
+    const update = () => {
+      const current = window.location.pathname.slice(index + 1) + window.location.hash;
+      const technical = passages.get(current);
+      link.href = technical ? new URL(technical, book).href : book.href;
+      link.target = "_self";
+    };
+    window.addEventListener("hashchange", update);
+    // Quarto restores original links at DOMContentLoaded. Apply the
+    // current passage after that pass and again on history restoration.
+    window.addEventListener("pageshow", update);
+    update();
   }
   const diagrams = Array.from(document.querySelectorAll('.asi-reader-diagram'));
   if (!diagrams.length) return;
@@ -538,6 +551,19 @@ main.content p { margin-bottom: 1.05rem; }
 main.content blockquote { border-left: 3px solid #b06b2b; color: #404a51; }
 main.content table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
 
+/* Let the table scroll before a heading is squeezed to one letter per line. */
+main.content table :is(th, td) { min-width: 11ch; }
+main.content table:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* The collapsed sidebar and search controls require scripts. */
+html:not([data-asi-reader-ready]) #quarto-header { display: none; }
+main.content :is(a, summary, button, table, [tabindex]) { scroll-margin-top: 6rem; }
+.asi-reader-skip:focus { max-width: calc(100% - 2rem); }
+:is(#quarto-header, #quarto-sidebar, main.content, .page-navigation) :is(a, summary, button, input, [tabindex]):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
 .asi-reader-skip {
   position: absolute;
   left: -10000px;
@@ -548,7 +574,7 @@ main.content table { display: block; width: 100%; max-width: 100%; overflow-x: a
   position: fixed;
   left: 1rem;
   top: 1rem;
-  z-index: 1000;
+  z-index: 1100;
   padding: 0.6rem 0.85rem;
   background: #ffffff;
   color: #162b33;
@@ -620,6 +646,7 @@ main.content .anchorjs-link { position: absolute; left: auto !important; right: 
   border: 1px solid #b8c4c9;
   border-radius: 6px;
 }
+html:not([data-asi-reader-ready]) .asi-reader-diagram { display: none; }
 .asi-reader-diagram:focus-visible { outline: 3px solid #245f73; outline-offset: 3px; }
 .asi-reader-diagram .cell-output-display { overflow: visible; }
 .asi-reader-diagram svg { width: var(--asi-diagram-width, 40rem); max-width: none !important; height: auto; }
@@ -664,7 +691,12 @@ main.content .anchorjs-link { position: absolute; left: auto !important; right: 
 
 @media print { .asi-edition-switch, .asi-reader-skip { display: none !important; } }
 """
-    outputs[EDITION_NAV] = edition_nav
+    pairs = json.loads((ROOT / "products/reading_passages.json").read_text(encoding="utf-8"))
+    passages = [(row["reader"], row["technical"]) for row in pairs]
+    if len(dict(passages)) != len(passages):
+        raise ValueError("Repeated Reader passage in edition links")
+    payload = json.dumps(passages, separators=(",", ":")).replace("<", "\\u003c")
+    outputs[EDITION_NAV] = edition_nav.replace("EDITION_PASSAGES", payload)
     outputs[READER_STYLE] = reader_style
     search_kinds = {"index.html": "Reader guide", "first-lesson.html": "Reader lesson", "quickstart.html": "Reader guide"}
     search_kinds.update({str(Path(row["source_file"]).with_suffix(".html")): "Human Reader" for row in records})
@@ -672,7 +704,7 @@ main.content .anchorjs-link { position: absolute; left: auto !important; right: 
 
     quarto = (
         "# Generated by scripts/build_human_reader_current.py\n"
-        "project:\n  type: book\n  output-dir: _book\n\n"
+        "project:\n  type: book\n  output-dir: _book\n  post-render:\n    - position_skip.py\n\n"
         "book:\n  title: \"The ASI Stack\"\n"
         "  subtitle: \"Human Reader Edition\"\n"
         "  author: \"Corben Sorenson\"\n"
@@ -693,9 +725,17 @@ main.content .anchorjs-link { position: absolute; left: auto !important; right: 
     index_lines = [
         "# Human Reader Edition {.unnumbered}",
         "",
-        "When an AI system helps change something people rely on, who may approve the change, what shows it worked, and who can put things right?",
+        "::: {#research-start}",
+        "- [Diagnose a model failure](first-lesson.qmd#teacher-scale)",
+        "- [Evaluate a paper](chapters/unit-15-verification-bandwidth-claim-ledgers-and-proof.qmd#reader-citation-veto)",
+        "- [Decide whether to ship an AI change](chapters/unit-01-asi-is-a-stack-not-a-model.qmd#the-change-that-worked)",
+        ":::",
         "",
-        "## Two ways into the book",
+        "Pick a case and make your prediction before opening the answer.",
+        "",
+        "[Save a blank research note](https://corbensorenson.github.io/asi-stack-book/assets/examples/private-research-note.txt) outside the project. Keep your prediction and record what changed it.",
+        "",
+        "## Follow the evidence",
         "",
         "- [Follow the maintainer through a failed upgrade](chapters/unit-01-asi-is-a-stack-not-a-model.qmd#the-change-that-worked). The hypothetical incident shows why a patch can pass its tests and still leave the team with an unresolved failure.",
         "- [Inspect the receiver comparison](quickstart.qmd#crossed-receiver-comparison). The local experiment measures when a second check helps after a request times out and the receiving service may already have acted.",
@@ -761,23 +801,65 @@ main.content .anchorjs-link { position: absolute; left: auto !important; right: 
     return manifest, outputs
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true")
-    args = parser.parse_args()
+def checked_outputs() -> dict[Path, str]:
     manifest, outputs = build()
-    if args.write:
-        CHAPTERS.mkdir(parents=True, exist_ok=True)
-        GENERATED.mkdir(parents=True, exist_ok=True)
-        for path, text in outputs.items():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            if not path.is_file() or path.read_text(encoding='utf-8') != text:
-                path.write_text(text, encoding="utf-8")
-        print(
-            f"Wrote Human Reader current: {manifest['started_unit_count']}/26 started, "
-            f"{manifest['visible_word_count']} source-count words."
-        )
+    if (json.loads(outputs[MANIFEST]) != manifest
+            or manifest["conclusion_claim_crosswalk_sha256"] != digest_text(outputs[CROSSWALK])
+            or manifest["owner_route_count"] != json.loads(outputs[CROSSWALK])["owner_route_count"]):
+        raise ValueError("inconsistent Human Reader manifest and crosswalk")
+    for path in outputs:
+        if path not in {QUARTO, INDEX, MANIFEST, CROSSWALK} and path.parent != GENERATED:
+            raise ValueError(f"unexpected Human Reader output: {path}")
+    return outputs
+
+
+def reader_stage(*, recover: bool = False) -> Path:
+    from admission_guard import ordinary
+    from source_refresh import check_stages
+
+    check_stages(ROOT, "scaffold", "claim-census", "proof-handoff", "proof-report", "language-audit")
+    stage = ROOT / "build/.human-reader-incomplete"
+    ordinary(stage)
+    if stage.exists() and not recover:
+        raise ValueError(f"inspect interrupted Reader refresh at {stage} before using --resume")
+    return stage
+
+
+def install_current(*, recover: bool = False) -> int:
+    from admission_guard import canonical_access
+    from projection_files import file_identity, install_file_set
+
+    with canonical_access(ROOT, write=True):
+        stage = reader_stage(recover=recover)
+        if recover:
+            from projection_recovery import resume
+            return resume(ROOT, stage, MANIFEST, checked_outputs(), checked_outputs)
+        paths = [MANIFEST, CROSSWALK, INDEX, QUARTO, EDITION_NAV, READER_STYLE,
+                 GENERATED / "reading-routes.qmd", GENERATED / "search-navigation.html",
+                 *GENERATED.glob("unit-*-status.qmd")]
+        before = {p: file_identity(p, 16 * 1024 * 1024) for p in paths if p.is_file()}
+        return install_file_set(ROOT, stage, MANIFEST, checked_outputs(), checked_outputs, expected=before)
+
+
+def main() -> None:
+    from admission_guard import canonical_access
+
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--resume", action="store_true", help="finish an interrupted matching Reader refresh")
+    args = parser.parse_args()
+    if args.write or args.resume:
+        changed = install_current(recover=args.resume)
+        print(f"Human Reader current is synchronized. Installed {changed} changed files.")
         return
+    with canonical_access(ROOT):
+        reader_stage()
+        check_current()
+
+
+def check_current() -> None:
+    manifest, outputs = build()
     stale = [path.relative_to(ROOT).as_posix() for path, text in outputs.items() if not path.is_file() or path.read_text(encoding="utf-8") != text]
     if stale:
         raise SystemExit("Human Reader current derivatives are stale: " + ", ".join(stale))
@@ -788,4 +870,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Reader refresh refused: {error}") from error

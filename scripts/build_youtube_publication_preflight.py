@@ -18,7 +18,8 @@ MAX_CAPTION_BYTES = 100 * 1024 * 1024
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def batches(count: int, width: int = 15) -> list[int]:

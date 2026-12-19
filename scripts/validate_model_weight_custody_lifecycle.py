@@ -6,11 +6,12 @@ from __future__ import annotations
 import copy
 import hashlib
 import re
-import subprocess
 from collections import Counter
 from itertools import permutations
 
 from build_canonical_public_status import ROOT, load_json, validate_against_schema
+
+from lean_module_check import compile_receipt
 
 FIXTURE = ROOT / "experiments/model_weight_custody_lifecycle/fixtures/cases.json"
 RESULT = ROOT / "experiments/model_weight_custody_lifecycle/results/2026-07-13-local.json"
@@ -249,9 +250,7 @@ def main() -> None:
     missing = [path.relative_to(ROOT).as_posix() for path in required if not path.is_file()]
     if missing:
         raise SystemExit("missing custody lifecycle artifacts: " + ", ".join(missing))
-    compile_result = subprocess.run(["lake", "env", "lean", str(LEAN.relative_to(ROOT))], cwd=ROOT, capture_output=True, text=True, check=False)
-    if compile_result.returncode:
-        raise SystemExit("Model-weight custody Lean compile failed:\n" + compile_result.stdout + compile_result.stderr)
+    compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix())
     data = {"fixture": load_json(FIXTURE), "result": load_json(RESULT), "lean": LEAN.read_text(encoding="utf-8")}
     errors = validate_against_schema(data["fixture"], load_json(FIXTURE_SCHEMA), FIXTURE.relative_to(ROOT).as_posix())
     errors.extend(validate_against_schema(data["result"], load_json(RESULT_SCHEMA), RESULT.relative_to(ROOT).as_posix()))

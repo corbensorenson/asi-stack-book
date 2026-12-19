@@ -11,11 +11,97 @@ REGISTRY = ROOT / "validation/registry.json"
 REGISTER = "scripts/register_p5_natural_stateful_service_campaign.py"
 
 SHARED = [
+    "experiments/governed_operations_argument_exit/development/block/README.md",
+    "experiments/governed_operations_argument_exit/development/block/attempt.json",
+    "experiments/governed_operations_argument_exit/development/block/check-failures.jsonl",
+    "experiments/governed_operations_argument_exit/development/block/controller.py",
+    "experiments/governed_operations_argument_exit/development/block/design.json",
+    "experiments/governed_operations_argument_exit/development/block/gate.py",
+    "experiments/governed_operations_argument_exit/development/block/initial-0.json",
+    "experiments/governed_operations_argument_exit/development/block/initial-1.json",
+    "experiments/governed_operations_argument_exit/development/block/initial-2.json",
+    "experiments/governed_operations_argument_exit/development/block/initial-3.json",
+    "experiments/governed_operations_argument_exit/development/block/initial-4.json",
+    "experiments/governed_operations_argument_exit/development/block/joint-controls.json",
+    "experiments/governed_operations_argument_exit/development/block/judge.py",
+    "experiments/governed_operations_argument_exit/development/block/measure.py",
+    "experiments/governed_operations_argument_exit/development/block/preliminary-checks.json",
+    "experiments/governed_operations_argument_exit/development/block/qualification.json",
+    "experiments/governed_operations_argument_exit/development/block/qualify.py",
+    "experiments/governed_operations_argument_exit/development/block/readings.json",
+    "experiments/governed_operations_argument_exit/development/block/run_block.py",
+    "experiments/governed_operations_argument_exit/development/block/select_operation.py",
+    "experiments/governed_operations_argument_exit/development/block/started-0.json",
+    "experiments/governed_operations_argument_exit/development/block/started-1.json",
+    "experiments/governed_operations_argument_exit/development/block/started-2.json",
+    "experiments/governed_operations_argument_exit/development/block/started-3.json",
+    "experiments/governed_operations_argument_exit/development/block/started-4.json",
+    "experiments/governed_operations_argument_exit/development/block/validate_block.py",
+    "experiments/governed_operations_argument_exit/development/block/window-1800-0.json",
+    "experiments/governed_operations_argument_exit/development/block/window-1800-1.json",
+    "experiments/governed_operations_argument_exit/development/block/window-1800-2.json",
+    "experiments/governed_operations_argument_exit/development/block/window-1800-3.json",
+    "experiments/governed_operations_argument_exit/development/block/window-1800-4.json",
+    "experiments/governed_operations_argument_exit/development/block/window-300-0.json",
+    "experiments/governed_operations_argument_exit/development/block/window-300-1.json",
+    "experiments/governed_operations_argument_exit/development/block/window-300-2.json",
+    "experiments/governed_operations_argument_exit/development/block/window-300-3.json",
+    "experiments/governed_operations_argument_exit/development/block/window-300-4.json",
+    "experiments/governed_operations_argument_exit/development/block/window-86400-0.json",
+    "experiments/governed_operations_argument_exit/development/block/window-86400-1.json",
+    "experiments/governed_operations_argument_exit/development/block/window-86400-2.json",
+    "experiments/governed_operations_argument_exit/development/block/window-86400-3.json",
+    "experiments/governed_operations_argument_exit/development/block/window-86400-4.json",
+    "experiments/governed_operations_argument_exit/development/check_receipt.py",
+    "experiments/governed_operations_argument_exit/development/receipt-baseline.json",
+    "experiments/governed_operations_argument_exit/development/receipt-design.json",
+    "experiments/governed_operations_argument_exit/development/receipt_reader.py",
+    "experiments/governed_operations_argument_exit/development/README.md",
+    "experiments/governed_operations_argument_exit/development/candidate.py",
+    "experiments/governed_operations_argument_exit/development/clarification.json",
+    "experiments/governed_operations_argument_exit/development/collect.py",
+    "experiments/governed_operations_argument_exit/development/compare.py",
+    "experiments/governed_operations_argument_exit/development/model_probe.py",
+    "experiments/governed_operations_argument_exit/development/observation.py",
+    "experiments/governed_operations_argument_exit/development/proposal_gate.py",
+    "experiments/governed_operations_argument_exit/development/rehearsal-comparison.json",
+    "experiments/governed_operations_argument_exit/development/rehearsal-design.json",
+    "experiments/governed_operations_argument_exit/development/rehearsal-model-01.jsonl",
+    "experiments/governed_operations_argument_exit/development/rehearsal-model-02.jsonl",
+    "experiments/governed_operations_argument_exit/development/rehearsal-windows-01.jsonl",
+    "experiments/governed_operations_argument_exit/development/rehearsal.py",
+    "experiments/governed_operations_argument_exit/development/service.py",
+    "experiments/governed_operations_argument_exit/development/validate.py",
+    "experiments/governed_operations_argument_exit/qualification/2026-12-15-source-model.json",
+    "experiments/governed_operations_argument_exit/2026-12-15-local-4b.json",
+    "experiments/governed_operations_argument_exit/2026-12-15-operation-interface.json",
+    "experiments/governed_operations_argument_exit/qualification/2026-12-15-4b-screen.json",
+    "experiments/governed_operations_argument_exit/qualification/2026-12-15-crash-design.json",
+    "experiments/governed_operations_argument_exit/qualification/2026-12-15-crash-results.json",
+    "experiments/governed_operations_argument_exit/qualification/2026-12-15-development.json",
+    "experiments/governed_operations_argument_exit/qualification/2026-12-15-operations.json",
+    "scripts/recheck_p5_development.py",
+    "scripts/screen_p5_local_model.py",
+    "scripts/p5_crash_readback.py",
+    "tests/p5_crash_comparison.py",
+    "schemas/p5_natural_task_candidate.schema.json",
+    "schemas/p5_natural_task_admission.schema.json",
+    "schemas/p5_natural_task_intake_custody.schema.json",
+    "scripts/admit_p5_natural_task.py",
+    "scripts/check_p5_local_inputs.py",
+    "scripts/repository_custody.py",
+    "scripts/validate_p5_natural_task_admission.py",
+    "schemas/post_v2_3_maintenance_transfer_and_publication_status.schema.json",
+    "scripts/validate_post_v2_3_maintenance_transfer_and_publication_roadmap.py",
+    "experiments/governed_operations_argument_exit/task_admissions/p5-natural-4132e182bf0b2a55489a/admission.json",
+    "experiments/governed_operations_argument_exit/task_admissions/p5-natural-7349f7e86899fcc988ab/admission.json",
+    "experiments/governed_operations_argument_exit/task_admissions/p5-natural-d1c0fb6aa2f5f4cfd40c/admission.json",
     "experiments/governed_operations_argument_exit/preregistration.json",
     "schemas/governed_operations_campaign_preregistration.schema.json",
     "docs/p5_natural_stateful_service_campaign_preregistration.md",
     "experiments/governed_operations_argument_exit/model_runtime_canary.json",
     "experiments/governed_operations_argument_exit/intake_custody.json",
+    "experiments/governed_operations_argument_exit/qualification/2026-07-28-intake.json",
     "experiments/governed_operations_argument_exit/qualification_cases.json",
     "experiments/governed_operations_argument_exit/qualification/2026-07-28-local.json",
     "schemas/governed_operations_campaign_qualification.schema.json",
@@ -33,7 +119,8 @@ SHARED = [
 
 
 def main() -> None:
-    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    original = REGISTRY.read_text(encoding="utf-8")
+    registry = json.loads(original)
     by_script = {row["script"]: row for row in registry["units"]}
 
     control = by_script["validate_governed_operations_control_contract.py"]
@@ -102,21 +189,17 @@ def main() -> None:
                 unit["input_artifacts"].append(artifact)
 
     qualification_script = "validate_p5_natural_service_campaign_qualification.py"
-    registry["units"] = [
-        unit for unit in registry["units"] if unit.get("script") != qualification_script
-    ]
-    next_order = max(unit["order"] for unit in registry["units"]) + 1
-    registry["units"].append(
+    unit = by_script[qualification_script]
+    unit["execution"]["absent_inputs"] = ["experiments/governed_operations_argument_exit/intake_custody.json.admission.lock"]
+    unit.update(
         {
-            "id": f"{qualification_script}:{next_order}",
-            "order": next_order,
             "script": qualification_script,
             "args": [],
             "execution_tier": "pr",
             "validation_class": "proof_or_evidence_gate",
-            "input_contract": "The frozen five-arm natural-service preregistration; sealed 15-task development and 40-task held-out custody; exact local Qwen runtime canary; twenty-four known-answer evaluator cases; twelve fault cases; fourteen state classes; five local dependency adapters; sixty authored arm/fault controls; and a reader boundary that preserves zero natural-task evidence.",
-            "input_artifacts": SHARED,
-            "output_contract": "Freshly replay and exactly reproduce all authored qualification records; require the complete five-by-twelve cross-product, masked separately launched evaluation and monitoring, full governed-state recovery, distinct arm profiles, 24/24 calibration, 14/14 implementation gates, closed task and protected-outcome custody, and seventeen rejecting mutations.",
+            "input_contract": "The frozen five-arm natural-service preregistration; one of 15 development and two of 40 sealed assignments; exact local Qwen runtime canary; twenty-four known-answer evaluator cases; twelve fault cases; fourteen state classes; five local dependency adapters; sixty authored arm/fault controls; and the retained one-block decisions and actual timed observations.",
+            "input_artifacts": SHARED + unit["execution"]["absent_inputs"],
+            "output_contract": "Freshly replay and exactly reproduce all authored qualification records; require the complete five-by-twelve cross-product, masked separately launched evaluation and monitoring, full governed-state recovery, distinct arm profiles, 24/24 calibration, 14/14 July implementation gates, independent crash controls, live diagnostic with no clearance and sealed protected outcomes, and seventeen rejecting mutations. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit.",
             "output_assertions": [
                 "5 campaign arms",
                 "12 authored fault classes",
@@ -124,14 +207,15 @@ def main() -> None:
                 "60 authored arm/fault trials",
                 "213 isolated process launches",
                 "24/24 known-answer evaluator controls",
-                "14/14 development-opening implementation gates",
+                "14/14 historical gates and 13/14 on current inputs, plus 24 crash controls",
                 "5 qualified local dependency adapters",
-                "0 natural tasks and 0 protected outcomes opened",
+                "one five-method development attempt, five holds, zero crash exposures, 15 valid and five missing observations, zero protected openings",
                 "logical-time monitor is not elapsed 24-hour evidence",
                 "17 mutations reject",
+                "two preserved model screens, one measured rehearsal window pair, 24 service and 24 receipt controls, 4 rollback trials and 48 contrasts",
                 "support and release effects none",
             ],
-            "claim_scope": "Local authored implementation, instrument, dependency-adapter, state-recovery, and custody qualification only.",
+            "claim_scope": "Local authored qualification and one development block with no recovery contrast.",
             "negative_controls": "validator_owned_identity_digest_arm_fault_state_calibration_masking_recovery_task_custody_elapsed_monitor_model_quality_t4_public_effect_support_and_release_mutations",
             "negative_control_cases": [
                 "task-content opening",
@@ -154,7 +238,7 @@ def main() -> None:
             ],
             "prohibited_inference": "Authored controls do not estimate natural usefulness, operational safety, false blocking, unsafe release, recovery rate, causal superiority, transfer, elapsed delayed harm, model quality, institutional independence, Theseus T4, support, release, AGI, or ASI.",
             "contract_precision": "exact",
-            "semantic_review_state": "bounded_authored_qualification_with_natural_and_protected_content_closed",
+            "semantic_review_state": "historical_qualification_and_live_diagnostic_no_natural_outcomes",
         }
     )
     for artifact in SHARED:
@@ -166,7 +250,11 @@ def main() -> None:
         "required_artifact_count": len(registry["required_artifacts"]),
         "unit_count": len(registry["units"]),
     }
-    REGISTRY.write_text(json.dumps(registry, indent=2) + "\n", encoding="utf-8")
+    registry["required_artifacts"].sort()
+    if registry != json.loads(original):
+        if REGISTRY.read_text(encoding="utf-8") != original:
+            raise SystemExit("Registry changed during P5 refresh")
+        REGISTRY.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(
         "Registered P5 natural stateful-service campaign: "
         f"{registry['summary']['unit_count']} units, "

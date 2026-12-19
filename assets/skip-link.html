@@ -5,6 +5,17 @@
     if (skipLink && document.body && document.body.firstElementChild !== skipLink) {
       document.body.prepend(skipLink);
     }
+    // Quarto's external-link handling only recognizes the hosted book
+    // and localhost. Offline, keep fragments in the reader's current tab.
+    if (location.protocol === "file:") {
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+          if (link.href.split("#")[0] === location.href.split("#")[0]) {
+            link.classList.add("no-external");
+          }
+        });
+      }, { once: true });
+    }
     const labelSearchInputs = () => {
       document.querySelectorAll(".aa-Input, input[type='search']").forEach((input) => {
         const labelledBy = input.getAttribute("aria-labelledby") || "";
@@ -37,6 +48,68 @@
       "mask", "marker-start", "marker-mid", "marker-end",
       "aria-labelledby", "aria-describedby", "style"
     ];
+    // Mermaid sets width="100%" even when the viewBox spans several thousand
+    // units. Keep text at its authored scale and offer the overview separately.
+    function prepareDiagram(svg) {
+      const frame = svg.parentElement;
+      if (!frame?.matches("[data-diagram-source]") || !svg.classList.contains("mermaid-js")) return;
+      // Four hand-sized figures already have their own labelled scrolling region.
+      if (frame.closest(".asi-key-figure")) return;
+      const width = svg.viewBox.baseVal.width;
+      if (width <= 0 || frame.hasAttribute("data-diagram-size")) return;
+      const title = svg.querySelector("title")?.textContent.trim() || "Diagram";
+      const controls = document.createElement("div");
+      const button = document.createElement("button");
+      const hint = document.createElement("span");
+      controls.className = "asi-diagram-controls";
+      controls.hidden = true;
+      button.type = "button";
+      hint.textContent = "Scroll sideways or focus the diagram and use the arrow keys.";
+      controls.append(button, hint);
+      frame.before(controls);
+      frame.style.setProperty("--asi-chart-width", `max(${width}px, ${width / 16}rem)`);
+      frame.dataset.diagramSize = "full";
+      const update = () => {
+        const unit = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const wide = width * Math.max(1, unit / 16) > frame.clientWidth + 1;
+        const full = frame.dataset.diagramSize === "full";
+        controls.hidden = !wide;
+        hint.hidden = !full;
+        if (full && wide) {
+          frame.tabIndex = 0;
+          frame.setAttribute("role", "region");
+          frame.setAttribute("aria-label", title + " · scroll horizontally");
+        } else {
+          frame.removeAttribute("tabindex");
+          frame.removeAttribute("role");
+          frame.removeAttribute("aria-label");
+        }
+      };
+      // A tall flowchart can begin far from the left edge of the canvas.
+      const showStart = () => {
+        frame.scrollLeft = 0;
+        if (frame.scrollWidth <= frame.clientWidth) return;
+        const box = frame.getBoundingClientRect();
+        const nodes = Array.from(svg.querySelectorAll("g.node"), n => n.getBoundingClientRect());
+        if (!nodes.length) return;
+        const first = nodes.sort((a, b) => a.top - b.top || a.left - b.left)[0];
+        // A sliver of a later branch can be visible while the first step is offscreen.
+        if (first.left >= box.left && first.right <= box.right) return;
+        frame.scrollLeft = first.left - box.left - Math.max(8, (box.width - first.width) / 2);
+      };
+      button.textContent = "Fit whole diagram";
+      button.addEventListener("click", () => {
+        const fit = frame.dataset.diagramSize === "full";
+        frame.dataset.diagramSize = fit ? "fit" : "full";
+        button.textContent = fit ? "Show full-size labels" : "Fit whole diagram";
+        update();
+        if (!fit) showStart();
+      });
+      update();
+      showStart();
+      if ("ResizeObserver" in window) new ResizeObserver(update).observe(frame);
+      else window.addEventListener("resize", update);
+    }
     const namespaceSvgIds = () => {
       document.querySelectorAll("svg:not([data-asi-ids-namespaced])").forEach((svg, svgIndex) => {
         const map = new Map();
@@ -48,10 +121,17 @@
           node.id = newId;
         });
         if (map.size) {
-          svg.querySelectorAll("*").forEach((node) => {
+          // Mermaid labels the root svg with IDs of its own title and desc.
+          [svg, ...svg.querySelectorAll("*")].forEach((node) => {
             referenceAttributes.forEach((name) => {
               const value = node.getAttribute(name);
               if (!value) return;
+              if (name === "aria-labelledby" || name === "aria-describedby") {
+                // ID references are space-separated tokens without a hash.
+                const ids = value.replace(/\S+/g, (id) => map.get(id) ?? id);
+                if (ids !== value) node.setAttribute(name, ids);
+                return;
+              }
               let updated = value;
               map.forEach((newId, oldId) => {
                 updated = updated
@@ -63,6 +143,7 @@
           });
         }
         svg.setAttribute("data-asi-ids-namespaced", "true");
+        prepareDiagram(svg);
       });
     };
     let queued = false;

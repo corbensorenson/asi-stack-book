@@ -6,9 +6,9 @@ from datetime import datetime
 import json
 from pathlib import Path
 import re
-import subprocess
 from typing import Any
 
+from lean_module_check import check_module
 from validate_protocol_examples import validate_value
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,18 +182,9 @@ def validate_lean_surface() -> None:
             "Supply-chain Lean theorem surface drifted: "
             f"missing={sorted(expected - theorems)}, extra={sorted(theorems - expected)}."
         )
-    completed = subprocess.run(
-        ["lake", "env", "lean", "AsiStackProofs/SupplyChainIntegrity.lean"],
-        cwd=ROOT / "lean",
-        capture_output=True,
-        text=True,
-    )
-    if completed.returncode:
-        raise SystemExit(
-            "Supply-chain Lean recompilation failed:\n"
-            + completed.stdout
-            + completed.stderr
-        )
+    lean_error = check_module(ROOT, "AsiStackProofs/SupplyChainIntegrity.lean")
+    if lean_error:
+        raise SystemExit(f"Supply-chain Lean recompilation failed: {lean_error}")
 
 
 def lifecycle_step(state: dict[str, Any], event: dict[str, Any]) -> dict[str, Any] | None:

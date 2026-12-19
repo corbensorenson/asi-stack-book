@@ -2,11 +2,12 @@
 import copy
 import hashlib
 import json
-import subprocess
-import sys
 from pathlib import Path
 
 import jsonschema
+from admission_guard import ordinary
+from run_validation_registry import execution_contract, nested_validators
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT / "experiments/claim_family_bundle_coverage/result.json"
@@ -21,7 +22,7 @@ def digest(path: Path) -> str:
 def structural_errors(value: dict) -> list[str]:
     errors = []
     bundles = value.get("bundles", [])
-    if {row.get("family_id") for row in bundles} != {f"CF-{index:02d}" for index in range(1, 9)}:
+    if len(bundles) != 8 or {row.get("family_id") for row in bundles} != {f"CF-{index:02d}" for index in range(1, 9)}:
         errors.append("family coverage")
     for row in bundles:
         result = ROOT / row.get("result_path", "missing")
@@ -38,23 +39,39 @@ def structural_errors(value: dict) -> list[str]:
     return errors
 
 
+def replay_plan(value: dict, registry: dict) -> list[tuple[str, int]]:
+    """Resolve every family before starting even the first subprocess."""
+    owner, = (u for u in registry["units"] if u["script"] == Path(__file__).name and u["args"] == [])
+    children = {child["script"]: child for child in nested_validators(registry, owner)}
+    names = owner.get("nested_validators", [])
+    bundles = sorted(value["bundles"], key=lambda row: row["family_id"])
+    if len(names) != 8 or len(bundles) != 8:
+        raise ValueError("Expected eight reviewed family validators")
+    plan = []
+    for index, (name, row) in enumerate(zip(names, bundles), 1):
+        child = children[name]
+        if (row["family_id"] != f"CF-{index:02d}" or row["validator_path"] != f"scripts/{name}"
+                or row["result_path"] not in child["input_artifacts"]
+                or row["receipt_path"] not in child["input_artifacts"] + owner["input_artifacts"]):
+            raise ValueError(f"Unexpected bundle binding for CF-{index:02d}")
+        for key in ("validator_path", "result_path", "receipt_path"):
+            path = ROOT / row[key]
+            ordinary(path)
+            if not path.is_file() or not path.resolve().is_relative_to(ROOT):
+                raise ValueError(f"Invalid bundle artifact: {path}")
+        plan.append((f"python3 scripts/{name}", execution_contract(registry, child)["timeout_seconds"]))
+    return plan
+
+
 def main() -> None:
     value = json.loads(RESULT.read_text())
     jsonschema.validate(value, json.loads(SCHEMA.read_text()))
+    plan = replay_plan(value, json.loads(REGISTRY.read_text()))
     errors = structural_errors(value)
-    registered = {row.get("script") for row in json.loads(REGISTRY.read_text()).get("units", [])}
-    for row in value["bundles"]:
-        name = Path(row["validator_path"]).name
-        if name not in registered:
-            errors.append(f"unregistered selected validator: {name}")
-        completed = subprocess.run(
-            [sys.executable, str(ROOT / row["validator_path"])],
-            cwd=ROOT,
-            text=True,
-            capture_output=True,
-        )
-        if completed.returncode != 0:
-            errors.append(f"selected validator failed: {row['family_id']}: {completed.stdout}{completed.stderr}")
+    if errors:
+        raise SystemExit("Invalid claim-family evidence: " + ", ".join(errors))
+    for command, timeout in plan:
+        replay_validator(ROOT, command, timeout=timeout)
     mutations = [
         ("drop family", lambda data: data["bundles"].pop()),
         ("erase validator", lambda data: data["bundles"][0].__setitem__("validator_passed", False)),

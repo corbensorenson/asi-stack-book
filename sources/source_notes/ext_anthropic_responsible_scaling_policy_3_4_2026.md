@@ -64,3 +64,7 @@ capability, that safeguards work, or that the policy will remain unchanged.
 - What automatically reopens a risk report?
 - How should irreversible release decisions be governed when safeguards cannot
   be upgraded afterward?
+
+## December 12, 2026 passage review
+
+Use the [dated introduction](https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf#page=3) for the distinction among company plans, industry recommendations and roadmap goals. Version 3.4 took effect on July 8, 2026. The index can change. A plan alone gives no observation of fulfillment.

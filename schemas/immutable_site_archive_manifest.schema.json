@@ -23,7 +23,7 @@
     },
     "candidate_state": {
       "type": "string",
-      "enum": ["publishable_clean_candidate", "diagnostic_dirty_local_candidate"]
+      "enum": ["publishable_clean_candidate", "diagnostic_dirty_local_candidate", "diagnostic_clean_local_candidate"]
     },
     "version": { "type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "source_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },

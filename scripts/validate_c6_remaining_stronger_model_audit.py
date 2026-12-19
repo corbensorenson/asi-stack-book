@@ -6,13 +6,13 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import subprocess
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
 from build_c6_remaining_stronger_model_audit import build
 from build_c6_remaining_stronger_model_audit import BASELINE_COMMIT
+from repository_custody import historical_bytes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,12 +71,7 @@ def failures(record: dict, *, inspect_files: bool = True) -> list[str]:
     ]
     out.extend(message for passed, message in checks if not passed)
     if inspect_files:
-        overlay_bytes = subprocess.run(
-            ["git", "show", f"{BASELINE_COMMIT}:proofs/proof_semantic_depth_overlay.json"],
-            cwd=ROOT,
-            check=True,
-            capture_output=True,
-        ).stdout
+        overlay_bytes = historical_bytes(BASELINE_COMMIT, "proofs/proof_semantic_depth_overlay.json", root=ROOT)
         overlay = json.loads(overlay_bytes)
         expected_ids = {
             row["theorem_id"]

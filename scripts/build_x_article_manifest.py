@@ -11,6 +11,15 @@ from pathlib import Path
 
 from PIL import Image
 
+if __package__:
+    from .projection_files import install_manifest, manifest_bytes
+    from .synopsis_sources import source_file, source_paths
+    from .validate_x_article_synopsis import errors
+else:
+    from projection_files import install_manifest, manifest_bytes
+    from synopsis_sources import source_file, source_paths
+    from validate_x_article_synopsis import errors
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "editions/x_article"
@@ -19,14 +28,6 @@ CROSSWALK = OUT / "claim_crosswalk.json"
 HEADER = OUT / "asi_stack_synopsis_header.png"
 PROVENANCE = OUT / "header_provenance.json"
 PREFLIGHT = OUT / "composer_preflight.json"
-INPUTS = [
-    "book_structure.json",
-    "evidence_quality/claim_atom_registry.json",
-    "evidence_quality/core_claim_vectors.json",
-    "sources/source_inventory.json",
-    "editions/reader_manuscript/v2_2/evidence_freeze.json",
-    "release_records/2026-07-13-v2.3.0-qcsa-e2766116.json",
-]
 
 
 def sha(path: Path) -> str:
@@ -37,22 +38,13 @@ def record(path: Path) -> dict[str, object]:
     return {"path": path.relative_to(ROOT).as_posix(), "bytes": path.stat().st_size, "sha256": sha(path)}
 
 
-def write(path: Path, data: object) -> None:
-    body = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-    if not path.exists() or path.read_text(encoding="utf-8") != body:
-        path.write_text(body, encoding="utf-8")
-
-
 def visible_words(text: str) -> list[str]:
     visible = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     return re.findall(r"\b[\w’'-]+\b", visible)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Check local bindings without changing any file or platform draft")
-    args = parser.parse_args()
-    required = [ARTICLE, CROSSWALK, HEADER, PROVENANCE, PREFLIGHT] + [ROOT / p for p in INPUTS]
+def build() -> dict:
+    required = [ARTICLE, CROSSWALK, HEADER, PROVENANCE, PREFLIGHT]
     missing = [str(p.relative_to(ROOT)) for p in required if not p.exists()]
     if missing:
         raise SystemExit("Missing X Article input(s): " + ", ".join(missing))
@@ -65,7 +57,8 @@ def main() -> None:
     with Image.open(HEADER) as image:
         dimensions = [image.width, image.height]
         mode = image.mode
-    input_records = {Path(path).stem: record(ROOT / path) for path in INPUTS}
+    input_records = {key: record(source_file(ROOT, name))
+                     for key, name in source_paths(crosswalk["claims"]).items()}
     artifacts = {
         "article": record(ARTICLE),
         "claim_crosswalk": record(CROSSWALK),
@@ -144,17 +137,37 @@ def main() -> None:
             "No chapter-core support state changed.",
         ],
     }
-    if args.check:
-        if json.loads((OUT / "manifest.json").read_text(encoding="utf-8")) != manifest:
+    failures = errors(manifest)
+    if failures:
+        raise ValueError("Invalid local synopsis:\n" + "\n".join(failures))
+    return manifest
+
+
+def refresh(path: Path, *, check: bool) -> dict:
+    previous = manifest_bytes(path)
+    manifest = build()
+    if check:
+        if previous is None or json.loads(previous) != manifest:
             raise SystemExit("X source manifest is stale; review cited claims, then run scripts/build_x_article_manifest.py. Platform draft still requires separate refresh and review.")
     else:
-        write(OUT / "manifest.json", manifest)
+        install_manifest(path, previous, manifest, build, ensure_ascii=False)
+    return manifest
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Check local bindings without changing any file or platform draft")
+    args = parser.parse_args()
+    try:
+        manifest = refresh(OUT / "manifest.json", check=args.check)
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error)) from error
     print(json.dumps({
-        "visible_words": len(words),
-        "claim_markers": len(markers),
-        "header": dimensions,
-        "composer_words": preflight["article"]["composer_reported_word_count"],
-        "draft_id": preflight["account_and_route"]["draft_id"],
+        "visible_words": manifest["article"]["visible_word_count"],
+        "claim_markers": manifest["article"]["claim_marker_count"],
+        "header": manifest["header"]["dimensions"],
+        "composer_words": manifest["composer"]["composer_reported_word_count"],
+        "draft_id": manifest["composer"]["draft_id"],
         "decision": manifest["publication"]["state"],
     }, indent=2))
 

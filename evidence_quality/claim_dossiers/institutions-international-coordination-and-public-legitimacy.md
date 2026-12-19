@@ -2,11 +2,11 @@
 
 Chapter ID: `institutions-international-coordination-and-public-legitimacy`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/institutions-international-coordination-and-public-legitimacy.qmd) · [Check the review](../../evidence_quality/claim_reviews/institutions-international-coordination-and-public-legitimacy.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -46,9 +46,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `institutions-international-coordination-and-public-legitimacy.failure_mode.014` | `failure_mode` | `causal` | `semantically_reviewed` | For Institutions, International Coordination, and Public Legitimacy, a material failure mode is: permanent emergency powers |
 | `institutions-international-coordination-and-public-legitimacy.formal.institutions-international-coordination-and-public-legitimacy-admission-boundary` | `formal_target` | `formal` | `semantically_reviewed` | A reachable eight-transition institutional review admits only dossiers with exact identity, jurisdiction-scoped mandate, affected-public inclusion, testable coordination, enforcement and remedy custody, and no legitimacy or universal-authority claim; procedural participation cannot determine representation and recorded commitments cannot determine effective enforcement. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

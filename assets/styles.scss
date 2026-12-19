@@ -61,6 +61,23 @@ h3 {
   letter-spacing: 0;
 }
 
+#chapter-status .chapter-record {
+  border-block: 1px solid var(--asi-border);
+  margin-block: 0.5rem 1.25rem;
+  overflow-wrap: anywhere;
+  summary {
+    color: var(--asi-ink);
+    cursor: pointer;
+    padding: 0.8rem 0.35rem;
+    font-weight: 600;
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+  &[open] summary { margin-bottom: 0.75rem; }
+}
+
 .chapter-status,
 .living-dashboard {
   border: 1px solid var(--asi-border);
@@ -142,6 +159,75 @@ h3 {
   max-width: 68rem;
 }
 
+// Pair each exercise with its own plan, including in a downloaded copy.
+.asi-implementation-plan {
+  margin: 0.6rem 0 2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--asi-border);
+  overflow-wrap: anywhere;
+
+  > summary {
+    color: var(--asi-accent);
+    font-weight: 600;
+    line-height: 1.45;
+    padding-block: 0.65rem;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  > p {
+    max-width: 68ch;
+
+    &:has(> strong:only-child) {
+      margin-block: 0.6rem 0.2rem;
+    }
+  }
+}
+
+.asi-diagram-text {
+  max-width: 100%;
+  margin: 0.5rem 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+
+  summary {
+    cursor: pointer;
+    color: var(--asi-ink);
+    font-weight: 600;
+    padding: 0.6rem 0.35rem;
+
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: -3px;
+    }
+  }
+
+  p {
+    margin: 0 0.35rem 0.75rem;
+    max-width: 62ch;
+  }
+}
+
+/* Keep both text paths in view as the diagram scrolls. */
+.asi-key-figure:has(.mermaid-js) {
+  container-type: inline-size;
+}
+
+.asi-key-figure .asi-diagram-text,
+.asi-key-figure .cell-output-display figcaption {
+  position: sticky;
+  left: 0;
+  width: 100cqi;
+  max-width: 100cqi;
+  margin-inline: 0;
+  text-align: left;
+}
+
 .cell-output-display .mermaid {
   margin: 1rem 0 1.5rem;
 }
@@ -154,6 +240,91 @@ h3 {
 .cell-output-display svg[id^="mermaid"] {
   max-width: 100%;
   height: auto;
+}
+
+// Mermaid derives a dark group background and bright blue labels from
+// separate theme colors. Keep the labels legible inside and outside groups.
+.cell-output-display svg.mermaid-js {
+  .cluster rect {
+    fill: var(--asi-soft) !important;
+    stroke: var(--asi-accent) !important;
+  }
+
+  .nodeLabel, .nodeLabel p, .edgeLabel, .edgeLabel p {
+    color: var(--asi-ink) !important;
+  }
+}
+
+// Only technical Mermaid diagrams without a dedicated outer frame use this control.
+.asi-diagram-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+  margin-block: 0.4rem;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--asi-ink);
+
+  button {
+    min-height: 2.75rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid currentColor;
+    border-radius: 0.35rem;
+    color: inherit;
+    background: var(--asi-figure-bg);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+}
+
+.cell-output-display [data-diagram-size] {
+  overflow-x: auto;
+  max-width: 100%;
+
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  // Override the inline maximum from Mermaid and the narrow-screen fallback.
+  > svg.mermaid-js {
+    min-width: 0 !important;
+    width: var(--asi-chart-width);
+    max-width: none !important;
+    height: auto;
+  }
+
+  &[data-diagram-size="fit"] > svg.mermaid-js {
+    max-width: 100% !important;
+  }
+}
+
+@media print {
+  .asi-diagram-controls:not([hidden]) { display: none; }
+  .cell-output-display [data-diagram-size] > svg.mermaid-js {
+    max-width: 100% !important;
+  }
+}
+
+// Keep captions in the reading column when the chart needs a wider frame.
+.cell-output-display figure.figure:has(.mermaid-js):has(figcaption) {
+  display: block;
+  max-width: 100%;
+
+  > div {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  figcaption {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}
+
+html:not([data-asi-reading-mode]) figure:has(figcaption) pre.mermaid:not([data-processed]) {
+  display: none;
 }
 
 blockquote {
@@ -260,8 +431,46 @@ th {
   overflow-wrap: anywhere;
 }
 
+/* Let the table scroll before a heading is squeezed to one letter per line. */
+main.content table :is(th, td) { min-width: 11ch; }
+main.content table:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
 thead th {
   background: #f4f7f9;
+}
+
+// These three compact charts fit the text column even on small screens.
+#architecture-at-a-glance,
+#dependency-spine,
+#chapter-roles {
+  .cell-output-display svg[id^="mermaid"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+.asi-glossary-table,
+#chapter-roles .table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+
+  &:focus-visible {
+    outline: 2px solid var(--asi-accent);
+    outline-offset: 2px;
+  }
+
+  > table {
+    display: table;
+    width: 100%;
+    min-width: 36rem;
+    max-width: none;
+    margin-bottom: 0;
+  }
+}
+
+.asi-glossary-table > table {
+  min-width: 46rem;
 }
 
 .jepa-hnet-comparison {
@@ -291,6 +500,22 @@ thead th {
 
 code {
   color: #28313d;
+}
+
+/* Keep the question together and give technical names room at high zoom. */
+#interfaces li > strong:first-child:has(+ code) {
+  display: block;
+  line-height: 1.3;
+}
+#interfaces li:has(> strong:first-child + code) {
+  margin-block: 0.65em;
+  line-height: 1.4;
+}
+@media (max-width: 576px) {
+  #interfaces ul:has(> li > strong:first-child + code) {
+    padding-inline-start: min(1rem, 6vw);
+    margin-inline: -0.85rem;
+  }
 }
 
 main.content p code,
@@ -570,69 +795,39 @@ html[data-asi-reading-mode="human"] .asi-human-only h2 {
   }
 }
 
-// The two contract/planning charts have readable canvases inside keyboard-scrollable frames.
-.intent-single-use .cell-output-display {
-  min-width: 585px;
-  overflow: visible;
+// Four diagrams use their enclosing figure as the keyboard scroll area.
+// Preserve the authored minimum widths and scale the canvas with the text.
+.intent-single-use { --asi-figure-width: max(585px, 34.5rem); }
+.planning-control-loop { --asi-figure-width: max(640px, 37.65rem); }
+.world-reality-loop { --asi-figure-width: max(680px, 40rem); }
+.world-relation-use { --asi-figure-width: max(800px, 47.06rem); }
+
+:is(.intent-single-use, .planning-control-loop, .world-reality-loop, .world-relation-use) {
+  .cell-output-display {
+    min-width: var(--asi-figure-width);
+    overflow: visible;
+
+    svg[id^="mermaid"] {
+      width: var(--asi-figure-width);
+      min-width: var(--asi-figure-width);
+      max-width: none;
+    }
+  }
 }
 
-.intent-single-use .cell-output-display svg[id^="mermaid"] {
-  width: 585px;
-  min-width: 585px;
-  max-width: none;
+#quarto-sidebar .asi-route-toggle {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  padding: .45rem .7rem;
+  margin: .45rem 0;
 }
-
-.intent-single-use .nodeLabel,
-.intent-single-use .edgeLabel,
-.intent-single-use .edgeLabel span {
-  color: #18202a !important;
+#quarto-sidebar .asi-branch {
+  padding-left: .7rem;
+  margin: .2rem 0 .5rem;
+  border-left: 2px solid currentColor;
+  font-size: .9rem;
+  summary { cursor: pointer; padding: .25rem 0; }
 }
-
-.planning-control-loop .cell-output-display {
-  min-width: 640px;
-  overflow: visible;
-}
-
-.planning-control-loop .cell-output-display svg[id^="mermaid"] {
-  width: 640px;
-  min-width: 640px;
-  max-width: none;
-}
-
-.planning-control-loop .nodeLabel,
-.planning-control-loop .edgeLabel,
-.planning-control-loop .edgeLabel span {
-  color: #18202a !important;
-}
-
-// Predictive-use charts retain legible labels inside the existing accessible figure frame.
-.world-reality-loop .cell-output-display {
-  min-width: 680px;
-  overflow: visible;
-}
-
-.world-reality-loop .cell-output-display svg[id^="mermaid"] {
-  width: 680px;
-  min-width: 680px;
-  max-width: none;
-}
-
-.world-relation-use .cell-output-display {
-  min-width: 800px;
-  overflow: visible;
-}
-
-.world-relation-use .cell-output-display svg[id^="mermaid"] {
-  width: 800px;
-  min-width: 800px;
-  max-width: none;
-}
-
-.world-reality-loop .nodeLabel,
-.world-reality-loop .edgeLabel,
-.world-reality-loop .edgeLabel span,
-.world-relation-use .nodeLabel,
-.world-relation-use .edgeLabel,
-.world-relation-use .edgeLabel span {
-  color: #18202a !important;
-}
+.asi-companions { margin: .6rem 0 1rem; font-size: .92rem; }

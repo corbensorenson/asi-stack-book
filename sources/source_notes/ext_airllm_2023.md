@@ -68,3 +68,15 @@ to ignore.
 - How much data is read per generated token under each model and cache setting?
 - When does next-layer prefetch hide I/O, and when does it pollute memory or
   contend with KV traffic?
+
+## December 11, 2026 reading
+
+The [3.0.0 package description](https://pypi.org/project/airllm/3.0.0/)
+under Quickstart and Configurations distinguishes the downloaded input
+from the layer files created during preparation. Its prefetch option
+mentions AirLLMLlama2 specifically. Check peak disk use during
+preparation and steady use separately. Keep speed claims conditional
+on the model class, device and compression settings actually measured.
+
+The [chapter comparisons](../../appendices/H_external_sources.qmd#reading-ext_airllm_2023)
+separate uses of the same passage. No local benchmark follows from this reading.

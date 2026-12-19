@@ -7,8 +7,12 @@ import copy
 import itertools
 import json
 import re
-import subprocess
 from pathlib import Path
+
+if __package__:
+    from .lean_module_check import compile_receipt
+else:
+    from lean_module_check import compile_receipt
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,10 +130,7 @@ def validate_formal_surface() -> int:
             f"missing={sorted(EXPECTED_THEOREMS - names)}, "
             f"extra={sorted(names - EXPECTED_THEOREMS)}"
         )
-    command = ["lake", "env", "lean", "AsiStackProofs/FailureRecoveryRefinement.lean"]
-    completed = subprocess.run(command, cwd=ROOT / "lean", capture_output=True, text=True)
-    if completed.returncode:
-        raise AssertionError(completed.stdout + completed.stderr)
+    compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix())
     return len(names)
 
 

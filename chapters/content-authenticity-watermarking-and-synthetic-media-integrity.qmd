@@ -4,7 +4,7 @@ chapter_id: "content-authenticity-watermarking-and-synthetic-media-integrity"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.2 complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "ext_c2pa_specification_2_3_2025"
   - "ext_eu_article_50_transparency_guidelines_2026"
@@ -19,6 +19,15 @@ open_evidence_gaps:
   - "Current EU guidance is recorded for architecture context and must be rechecked at action time; it is not legal advice or compliance evidence."
   - "No authenticity signal is treated as proof that an asset's semantic content is true."
 ---
+
+**What does the signature cover?** An editor crops a signed photograph,
+adds a generated scene beside it and exports the pair as one image. The
+old credential still checks out on the original file. Would you put its
+badge over the whole picture?
+
+Keep the credential with the [source photograph](#worked-transformation-a-valid-ingredient-enters-an-unbound-composite). The export in
+this example gives the viewer no way to connect that signature to a
+particular part of the new image.
 
 ## Chapter status
 
@@ -46,30 +55,19 @@ machine oracle for truth, consent, legality, or social meaning.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline carries one green badge from a signed ingredient to the whole composite. The chapter instead binds each claim to its rendition or region and exposes unsupported transformations.
+**Concrete lens.** Write a caption that says exactly which file the
+photographer signed. Then cover the caption and ask what the badge alone
+seems to promise.
 
-Supply-chain provenance tracks where models, code, data, and releases came
-from. Media integrity follows a different object: the text, image, audio,
-video, or multimodal artifact produced by a system, edited by later tools, and
-distributed through channels that may strip or rewrite its evidence.
+A reader seeing the image for the first time may infer that the
+photographer witnessed the added scene or approved the crop. Neither
+inference follows from checking the original file. Identify the added
+region separately and leave its origin open wherever the record runs out.
 
-Six signal families matter: signed provenance, watermarking, fingerprinting,
-statistical detection, visible disclosure, and contextual verification. Each
-answers a different question and fails differently. A signature identifies an
-assertion without proving it true. A watermark may fail after transformation,
-a detector may misclassify unfamiliar material, and a visible label may remain
-inaccessible or detached from the asset.
-
-An authenticity envelope keeps those signals separate while joining identity,
-signer policy, content binding, edit history, detection, disclosure, consent,
-uncertainty, disputes, and remedy. Editing either preserves a verified link or
-creates an explicit lineage break.
-
-Two asymmetric rules govern every downstream decision. Missing provenance does
-not prove synthetic origin, and valid provenance does not prove semantic
-truth. Layered evidence improves attribution, disclosure, correction, and
-accountability only when breaks, conflicts, false positives, and inaccessible
-labels remain as visible as successful validations.
+Compare a plain caption with a viewer that can highlight verified regions.
+Give both groups the same original and composite. Check whether readers
+can identify what changed, who signed which file and which claims remain
+unresolved.
 :::
 
 ## Problem
@@ -93,6 +91,12 @@ an international report is not a local implementation.
 ## Why existing approaches are insufficient
 
 ### Signed provenance
+
+A photograph accompanies two captions that give different dates
+for an exhibition. The [C2PA 2.3 introduction](https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification.html)
+separates checking the association between an asset and its
+assertions from judging their merits. Ask the venue for its
+calendar before choosing a date.
 
 Signed provenance answers: “Which entity signed which claims about this asset
 and its history, under this trust policy?” It can preserve generator identity,
@@ -251,6 +255,15 @@ source-reported detector performance as a current capability.
 
 ### Visible disclosure
 
+The [Commission’s Article 50 guidance page](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems)
+addresses both providers and deployers. In its [discussion of
+deepfake disclosure](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act),
+the Commission distinguishes a machine-readable marking from a
+disclosure a person can perceive. For a usability check, give
+someone the published item in its ordinary setting. Ask what
+was generated and how they found out. Record the answer before
+explaining the label. That exercise cannot determine compliance.
+
 Labels communicate generation or manipulation to people. They require
 placement, persistence, comprehensibility, accessibility, localization, and a
 definition of what is being disclosed.
@@ -288,6 +301,12 @@ legal advice for this project and does not demonstrate that any label changes
 user belief.
 
 ### What does the label establish about the photograph?
+
+The [international report](https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026_1.pdf#page=138) includes media literacy
+among possible responses. A useful test here would give two
+groups the same photographs with different explanatory text.
+Ask each person to name one fact the record leaves undecided.
+Being able to spot a label is a different outcome.
 
 A city archive supplies two photographs for a retrospective. Photo A shows the actual 2019 flood, but its edit history ends when an editor exported a copy. Photo B has a verified chain from capture through publication. Its accompanying caption assigns a 2021 event to 2019. Decide which photograph supports the historical claim.
 
@@ -348,6 +367,13 @@ a universal truth judgment.
 
 ## Mechanism
 
+### A genuine photograph from yesterday {#stale-platform}
+
+Keep the [platform seven image](perception-sensor-fusion-and-observation-trust.qmd#read-the-sign) byte-for-byte intact while the
+next service moves to platform one. A valid signature and a perfect digit
+reader can both pass. Compare capture time, service ID and live departure
+record. If the service identity is missing, hold the instruction.
+
 ### Worked transformation: a valid ingredient enters an unbound composite
 
 Suppose an editor imports a photograph with a valid signed provenance chain,
@@ -374,7 +400,10 @@ viewer—but they make the reader-facing rule executable and falsifiable.
 ### The authenticity envelope
 
 ```{mermaid}
+%%| fig-cap: "Illustrative provenance dispute. A photograph can have a verified editing history and an incorrect caption. Review the description before reusing it."
 flowchart LR
+  accTitle: When records of a work’s origin disagree
+  accDescr: Track the creation or edit, its signed history and any optional mark through transformations. Bring validation and contextual evidence together in a visible disclosure. A dispute can require correction, attribution or further review. Keep the amended history and any remaining uncertainty.
   G["Generation or edit event"] --> P["Signed provenance and content binding"]
   G --> W["Optional watermark / fingerprint"]
   P --> T["Transformation ledger"]
@@ -709,43 +738,30 @@ representative users.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Content Authenticity, Watermarking, and Synthetic Media Integrity's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Supplies Corben's capability-compilation lineage for exact artifact identity, transformation provenance, declared semantics, verification boundaries, and residual-preserving handoffs. | Author-side architecture lineage only; it does not establish C2PA conformance, watermark robustness, detector accuracy, content truth, consent, legal compliance, or public trust. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_c2pa_news_labels_2026` | Passage-reviewed comparator: C2PA Provenance Labels Increase Trust in Digital News Platforms Across Western Countries. Distinguish increased trust after seeing provenance metadata from evidence that the image supports its caption. | Credibility and trust ratings on the studied previews do not measure historical caption accuracy. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_provenance_enabled_media_2023` | Passage-reviewed comparator: Examining the Impact of Provenance-Enabled Media on Trust and Accuracy Perceptions. Test how people interpret incomplete provenance on an honest image. | The experiment measured reactions to particular media and provenance displays. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Provides an analogy for recording a transformation, its inputs and the descendants of an artifact. | Model training records do not establish the truth, consent history or origin of media content. |
+| `ext_c2pa_news_labels_2026` | **External comparator** · C2PA Provenance Labels Increase Trust in Digital News Platforms Across Western Countries. Distinguish increased trust after seeing provenance metadata from evidence that the image supports its caption. | Credibility and trust ratings on the studied previews do not measure historical caption accuracy. |
+| `ext_provenance_enabled_media_2023` | **External comparator** · Examining the Impact of Provenance-Enabled Media on Trust and Accuracy Perceptions. Test how people interpret incomplete provenance on an honest image. | The experiment measured reactions to particular media and provenance displays. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Synthetic-media integrity is not solved by an indestructible watermark because
-no such universal signal exists. It is improved by composing typed evidence:
-signed provenance, content bindings, bounded watermarks and fingerprints,
-calibrated detectors, visible disclosure, contextual verification,
-transformation history, and remedy. The envelope's honesty is as important as
-its coverage.
+Keep the verified history of the original photograph.
+In the [edited image](#worked-transformation-a-valid-ingredient-enters-an-unbound-composite), an editor crops the photograph, adds generated material and exports a file that lacks a reliable connection between the regions and their sources.
+A single badge on the finished picture would invite the reader to extend the photograph’s history to everything beside it.
 
-Readers should therefore ask what exact claim was signed, how it binds to the
-asset, which edits and distribution steps remain linked, what auxiliary signal
-was measured under which threshold, who set the trust policy, what a missing
-signal means, and how a harmed person can correct the record. The authenticity
-layer’s
-answer is layered evidence with visible breaks—not a single badge that decides
-truth, human authorship, consent, or harmlessness. It also keeps false
-attribution, inaccessible disclosure, signer compromise, and unresolved
-conflict visible to every downstream consumer.
+Ask the editor which pixels came from the photograph, which transformations were recorded and what still links those records to the exported file.
+If the editor cannot recover the link, say what remains unknown.
+A complete history of the edit would still leave the truth of the caption for a separate investigation.
+The example identifies a misleading inference a reader could draw.
+It does not measure how many readers would draw it.
 
 ## Handoff
 
-**Governed Operations, Incident Command, and Graceful Degradation** follows. It
-receives validation failures, compromised signers, large-scale laundering,
-disclosure outages, and correction obligations. It does not receive a claim
-that unauthenticated content is false or authenticated content is true. The
-handoff preserves asset, generator, credential, watermark, detector,
-transformation, channel, affected-party, incident, remedy, uncertainty, and
-expiry identities so operations can contain a concrete failure without
-laundering an evidence signal into truth. Receipt completeness proves neither
-detector transfer, signer integrity, platform cooperation, successful
-correction, reduced harm, nor readiness for broad deployment.
+Suppose the image was already distributed when the editor noticed the mistake.
+Updating the original page leaves earlier copies in circulation.
+Where did the correction go and which recipients remain unaccounted for?
+In [Governed Operations, Incident Command, and Graceful Degradation](governed-operations-incident-command-and-graceful-degradation.qmd), distinguish restoring the publishing service from reaching the people who received the earlier version.

@@ -4,7 +4,9 @@ chapter_id: "replaceable-cognitive-substrates-beyond-transformer-monoculture"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-11-29"
+last_updated: "2026-12-19"
+source_reviewed_on: "2026-12-11"
+source_review_scope: "Selected runtime comparisons in LLM in a flash v3, PowerInfer v2 and ATSInfer v2."
 primary_sources:
   - "learning_compute_topology"
   - "corben_chatgpt_kiss_irreducible_intelligence_2026"
@@ -124,9 +126,14 @@ different kernels remains open. [Accepted finite transition](https://github.com/
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A tensor-shape adapter calls two kernels interchangeable.
-Test what happens to the checkpoint, calibration and rollback before serving
-the replacement.
+**Concrete lens.** Two kernels accept the same array shape. One of
+them writes a checkpoint that the earlier reader cannot restore.
+
+Resume each worker on the same document and inspect the first decision
+after the switch. Then roll back and repeat the check using the stored
+state from the replacement. If only the forward direction works, try a
+stateless task or retain the incumbent for this workload. Faster inference
+cannot pay for a migration that loses a required permission change.
 :::
 
 [Choose where a small assistant should put its next unit of computation or memory](../appendices/capacity-constrained-intelligence.qmd#capacity-budget).
@@ -191,6 +198,12 @@ the fact that it is intelligent.
 
 ## The Cognitive Kernel ABI
 
+The kernel may propose a state delta or an external effect. It cannot commit
+either. A separate consumer validates the proposal, checks authority, runs the
+appropriate verifier, records residuals, and decides whether an effect is
+admissible. This keeps architectural substitution from becoming an authority
+escalation path.
+
 The ABI is a behavioral and evidentiary boundary, not a claim that internal
 representations are interchangeable. A minimal request and response can be
 written schematically as:
@@ -209,12 +222,6 @@ KernelProposal {
   kernel_id, kernel_version, state_schema, nonclaims
 }
 ```
-
-The kernel may propose a state delta or an external effect. It cannot commit
-either. A separate consumer validates the proposal, checks authority, runs the
-appropriate verifier, records residuals, and decides whether an effect is
-admissible. This keeps architectural substitution from becoming an authority
-escalation path.
 
 The ABI needs more than `forward(x)`. At minimum it owns:
 
@@ -283,10 +290,13 @@ only after the job, consumer, costs, authority, and defeat conditions are fixed.
 
 ### Bounded computational arity, unbounded semantic structure
 
-The Relational Dimension Compiler prevents this architecture catalog from
-collapsing semantic structure into one implementation label. A relation can
-have many typed roles without requiring one primitive kernel of the same
-arity. A governed comparison distinguishes:
+Ana lends Bo the same key on Monday and again on Friday. Bo returns it on
+Tuesday. Which loan is still open? Give each loan an event ID and attach its
+giver, recipient and object by labeled edges. Point the return at Monday’s
+loan. Merging by participant names alone loses Friday’s outstanding loan.
+Try recovering both events with ordinary pairwise operations before paying
+for a larger kernel. The [number of roles](../papers/relational_dimension_compiler.html#exactness-and-information-preservation) and the [work per
+operation](../papers/relational_dimension_compiler.html#semantic-arity-is-not-primitive-order) answer different questions.
 
 | Order | Meaning | Example |
 |---|---|---|
@@ -377,8 +387,18 @@ should admit them instead of defending a dogmatic bound.
 
 ## Adaptive weights and multiple learning timescales {#adaptive-state-and-learning-timescales}
 
-The existing TTT and Titans comparators leave an important question: which
-parts of a running model can change, at what rate, and with what persistence?
+A replacement can retrieve an answer better and still mishandle
+an earlier model’s saved state. In [Titans, Table 2](https://arxiv.org/pdf/2501.00663v1#page=14),
+look at the 16K column for the word retrieval task S-NIAH-W. The
+variant that supplies memory as context (MAC) scores 95.2. The
+long-term memory module alone (LMM) scores 80.6.
+
+The 14.6-point gap concerns finding a target in a sequence. To test
+migration, first load the saved state, then issue a correction. Compare
+the restored model with a fresh replay of the corrected inputs. Can both
+retrieve the new target while rejecting the old one? The table leaves
+that question open.
+
 [Nested Learning](https://arxiv.org/abs/2512.24695v1) represents a model and its
 learning rules as coupled optimization processes with distinct context flows
 and update frequencies. Its Continuum Memory System uses blocks that update
@@ -548,6 +568,14 @@ check, and when the system fell back. The
 
 ## Learned lookup and routing across depth
 
+Before comparing graph processors, check what each one gets to see.
+In [Gilmer and colleagues’ molecular study](https://arxiv.org/pdf/1704.01212v2#page=7), the authors
+report sensitivity to spatial distances and explicit hydrogen
+nodes. A model with those inputs can have an information advantage
+over one given only bond types. Run both with the same features
+and training targets. Then vary the features within each model
+to see how much of the difference survives.
+
 ### Conditional lookup is learned model state {#conditional-memory-engram}
 
 [Engram](https://arxiv.org/abs/2601.07372v2) separates conditional memory
@@ -568,7 +596,25 @@ hash/token normalization and gate versions belong in checkpoint identity.
 [EngramEdit](data-engines-continual-learning-and-unlearning.qmd#conditional-memory-editing)
 then asks which parts of such memory can change without updating the backbone.
 
+A cheaper request can also come from a different loader. In
+[one OPT experiment](https://arxiv.org/pdf/2312.11514v3#page=7), bundling changes read time
+even when the rounded transfer volume stays the same. Another
+runtime [changes how it computes](https://arxiv.org/pdf/2312.12456v2#page=11) between a long
+prompt and the generation that follows it. Keep the model fixed
+and try those execution changes before crediting a replacement
+architecture. Repeat under [competing load](https://arxiv.org/pdf/2607.10183v2#page=11) to see
+whether the apparent advantage follows the scheduler. Then check that the consumer still accepts the output.
+
 ### Residual topology is another architectural axis {#residual-topology-and-depth-routing}
+
+A **residual stream** here carries activations through network depth.
+In the ordinary additive case, take an input of (5, 1) and a learned
+update of (−2, 4). The next layer receives (3, 5). The shortcut would
+carry the input through unchanged if the update vanished. Compare
+[equation 1 and Figure 1](https://arxiv.org/pdf/2512.24880v2#page=3)
+before interpreting a wider stream. Ask which values cross each
+network layer and how they combine. Who approves a change to the
+model is a separate question.
 
 [mHC](https://arxiv.org/abs/2512.24880v2) expands the residual stream and
 constrains its mixing toward doubly stochastic mappings using Sinkhorn–Knopp
@@ -596,6 +642,14 @@ depth routing is not the causal topology of independently adapting agents.
 Residual state, precision, kernels and recovery still belong to the kernel
 contract, while an architecture label supplies neither qualification nor a
 general efficiency advantage.
+
+Kernel English provides a useful test of that distinction. Sorenson
+[proposes matching the inference budget](../papers/kernel_english_residual_compiler.html#compute-equivalent-evaluation) and asks
+[when the comparison would count against the design](../papers/kernel_english_residual_compiler.html#falsification-thresholds). The
+[local comparison](compact-generative-systems-and-residual-honesty.qmd#worked-negative-result-when-the-compact-core-made-the-packet-larger)
+found that the full packet was larger than a simple alternative. That
+implementation fell short. Whether a different implementation could
+do more useful work at the same cost remains open.
 
 ## What the recent counterevidence changes
 
@@ -641,6 +695,14 @@ shortcuts; and use progressive mechanism ablations. Parameter count is never a
 substitute for that packet.
 
 ### Inkling: a hybrid case, not a component verdict
+
+A common allocation pool can hide two different growth laws.
+[The Kimi K3 report](https://arxiv.org/pdf/2607.24653v2#page=23)
+describes equal-sized pages holding either recurrent state or
+attention keys and values. Holding requests fixed, double the
+sequence length. The recurrent state keeps its size per request.
+The attention cache grows with the sequence. Measure both before
+predicting how much memory a longer conversation needs.
 
 Inkling is a timely example of why the stack should record topology rather than
 architecture slogans. Its official release describes a 66-layer multimodal
@@ -763,7 +825,10 @@ causal organization of learning. Architectural RSI needs a second replaceable
 surface: the process that creates, differentiates, evaluates, credits,
 integrates, archives, restores, and retires adaptive identities.
 
-Learning–Compute Topology gives that surface a substrate-neutral contract. A
+If two implementations return the same answer today, will they still
+agree after the next update? Sorenson’s *Learning–Compute Topology*
+distinguishes [ways of comparing processes](../papers/learning_compute_topology.html#equivalence-hierarchy), including whether
+the same [independent descendants](../papers/learning_compute_topology.html#fork-versus-decomposition) can learn separately. A
 kernel can participate as one persistent learner, one module in a composed
 identity, one forked candidate, one evaluator, or one integration target. The
 contract types adaptive state, evidence, judgement, credit, artifacts, control,
@@ -972,6 +1037,76 @@ utility, or support open-world, deployment, SOTA, AGI, or ASI conclusions.
 
 ## Mechanism
 
+For a discrete alternative to image generation, [expand a priority queue](planning-as-a-control-layer.qmd#pricing-the-track) with an inspectable lower bound. Then [score a pair of image patches](perception-sensor-fusion-and-observation-trust.qmd#read-the-sign) before choosing an encoder.
+
+### How many steps does a stroke need? {#two-strokes}
+
+A passenger display needs a vertical stroke. Should it run a generator
+16 times or stream a single column pattern? Predict the answer when the
+entire world contains only two equally likely $5\times5$ images, one
+vertical and one horizontal white line on black.
+
+**Forward noise.** Each grayscale pixel starts at zero or one.
+Set $x_a=a x_0+\sqrt{1-a^2}\epsilon$ with independent standard normal
+noise. At $a=0.6$ a white pixel with noise −0.5 becomes $0.6-0.4=0.2$.
+The script starts nearer pure noise at $a=0.1$, sampling the exact
+mixture so the initial condition is known.
+
+**Reverse one step.** For equal-norm templates $V,H$, subtract the two
+Gaussian log likelihoods. The log odds of vertical are
+$a x_a\cdot(V-H)/(1-a^2)$. Apply the logistic function to obtain $p$.
+Use $w=p+g(1-p)$ for guidance strength $g$ between zero and one, then
+estimate the clean image by $d=wV+(1-w)H$. The residual noise estimate
+is $(x_a-a d)/\sqrt{1-a^2}$. Carry it to a larger signal coefficient
+$b$ with $x_b=b d+\sqrt{1-b^2}\hat\epsilon$. At the example pixel
+with $d=1$ and $b=0.8$, this gives $0.8-0.3=0.5$. Recompute the
+posterior at every step. This deterministic update uses an analytic
+denoiser and access to the target class at full guidance.
+
+Here is seed zero at threshold 0.5. Each column uses the same initial noise.
+
+```text
+g=0, one step    g=0, four steps    g=1, one step
+..#..            ..#..              ..#..
+..#..            ..#..              ..#..
+..#..            ..#..              ..#..
+.....            ..#..              ..#..
+.....            ..#..              ..#..
+```
+
+Count exact vertical masks on seeds 0 through 15. The timer reports
+microseconds per image including initialization and excluding thresholding.
+Repeat the sweep on one machine and compare medians before pricing a deadline.
+
+| Guidance | 1 step | 4 steps | 16 steps |
+|---|---:|---:|---:|
+| 0 | 0 | 10 | 11 |
+| 0.5 | 9 | 13 | 14 |
+| 1 | 15 | 15 | 15 |
+
+**Exercise.** Why did 15 extra steps fail to rescue the last image at
+full guidance?
+
+<details><summary>Follow the residual</summary>
+
+With $d=V$ fixed, the residual is preserved at every step. The schedule
+ends at 0.98, leaving noise. A column counter emitting one pixel at a
+time reproduces the requested line exactly in 25 ticks with five states.
+Use it for this job. At zero guidance a horizontal output can be a valid
+unconditional sample, so vertical hits alone say little about diversity.
+
+</details>
+
+**Research question.** Does a learned denoiser beat a streaming baseline
+on unseen shapes at the same [time budget](fast-generation-architectures.qmd#stroke-budget)?
+[Ho and colleagues](https://arxiv.org/abs/2006.11239) train a probabilistic
+reverse process. This calculation isolates a schedule and a conditioning
+choice. It estimates no performance of their model.
+
+[Download the Python lab](../experiments/decision_lab/investigations.py) and run
+`python3 investigations.py 9` with Python 3.10 or later. These inputs
+are invented. [Check your answers](../experiments/decision_lab/check.py) offline.
+
 The mechanism begins with a typed request that fixes task, consumer, context,
 exact state, authority ceiling, resource budget, evidence obligations, and
 fallback before a kernel is chosen. Routing may use learned estimates, but its
@@ -1008,7 +1143,10 @@ and null results remain attached to the candidate's durable lineage.
 - Treat OneCell as one falsifiable compact recurrent candidate: shared transition weights, typed state lanes, exact external state, outer branch-preserving search, verified abstraction accumulation, and a frozen-core ratchet.
 
 ```{mermaid}
+%%| fig-cap: "Proposed replacement review. A smaller model that frequently calls the original for help still incurs the cost of both paths. Include those calls when comparing systems."
 flowchart LR
+  accTitle: How to compare different ways to perform the same task
+  accDescr: Follow the request to a fast routine, a stateful process, a search with verification or a specialist. Each returns evidence for independent review. Count both accepted and rejected work in the comparison. The next decision can limit the trial, reverse it or retire a component once migration is complete.
   Q["Typed task request"] --> R{"Route class"}
   R -->|"reflex"| K1["Qualified compact or exact kernel"]
   R -->|"reaction"| K2["Qualified recurrent or state-space kernel"]
@@ -1374,7 +1512,7 @@ interchangeable, safe, or suitable for deployment.
 | `ext_rwkv_2023` | RWKV: Reinventing RNNs for the Transformer Era | Planned use from inventory/manifest: Primary recurrent language-model comparator combining parallelizable training with recurrent inference. Reported benchmark, memory, and inference properties are not reproduced locally. |
 | `ext_xlstm_2024` | xLSTM: Extended Long Short-Term Memory | Planned use from inventory/manifest: Primary modern-LSTM comparator for revised gating, memory, and scalable recurrent language modeling. No xLSTM training, scaling, quality, or inference result is reproduced locally. |
 | `ext_ttt_layers_2024` | Learning to (Learn at Test Time): RNNs with Expressive Hidden States | Planned use from inventory/manifest: Primary test-time-training-layer comparator that treats hidden state as a learned model updated on the sequence. It motivates explicit online-state custody and rollback; no local quality or efficiency result is reproduced. |
-| `ext_titans_2025` | Titans: Learning to Memorize at Test Time | Planned use from inventory/manifest: Primary neural-memory comparator for test-time memorization and long-context sequence modeling. The paper motivates mutable-state provenance and rollback tests; no local model or benchmark result is reproduced. |
+| `ext_titans_2025` | [Titans](../appendices/H_external_sources.qmd#reading-ext_titans_2025) | The 16K comparison measures retrieval. Test saved-state compatibility and correction separately. |
 | `ext_kan_2024` | KAN: Kolmogorov-Arnold Networks | Planned use from inventory/manifest: Primary KAN proposal replacing fixed node activations/linear edge weights with learned univariate edge functions. Interpretability and scientific-task demonstrations are source-reported and do not establish a general MLP or Transformer replacement. |
 | `ext_kan_or_mlp_fairer_comparison_2024` | KAN or MLP: A Fairer Comparison | Planned use from inventory/manifest: Critical matched-comparison source for KAN versus MLP under parameter, FLOP, and task controls. It is included to prevent architecture enthusiasm from substituting for fair accounting; no local comparison is reproduced. |
 | `ext_neural_turing_machines_2014` | Neural Turing Machines | Planned use from inventory/manifest: Primary differentiable-controller/external-memory source. It motivates variable-size memory interfaces and out-of-distribution algorithmic tests; toy-task results do not establish reliable exact memory or general computation. |
@@ -1396,42 +1534,43 @@ interchangeable, safe, or suitable for deployment.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Replaceable Cognitive Substrates: Beyond Transformer Monoculture's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `learning_compute_topology` | Passage-reviewed comparator: [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Corben-authored August 2026 research paper and executable preparation package that separates model architecture, learning-process topology, execution topology, and physical compute topology. It contributes adaptive-identity tests; typed evidence, judgement, credit, state, artifact, control, and authority relations; LCT-IR; Learning Causal Normal Form; seven bounded propositions; topology metrics; a semantic compiler firewall; Adaptive Branch–Validate–Integrate; toy and analytical phase diagrams; and an explicit falsification program. The bundled reference implementation passes 11 unit tests, but implements only bounded conformance behavior and does not establish neural-training benefit, causal completeness, universal canonicality, safety, scaling superiority, or ASI. | The formal propositions hold only under their stated finite, explicit-state, interface-sufficiency, information-theoretic, and cut-capacity assumptions. The executable supplement covers a bounded IR/validator/normalizer/compiler/simulator slice; the phase diagrams are toy or analytical, the ABVI topology is proposed, and the novelty matrix is a scoped comparison rather than a global novelty proof. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_hyperscale_lottery_2026` | Passage-reviewed comparator: The Hyperscale Lottery: How State-Space Models Have Sacrificed Edge Efficiency. Supplies adversarial edge-hardware measurements showing that an architecture optimized for hyperscale GPU utilization can move cost onto smaller deployment targets. | One preprint and its selected devices do not establish a universal edge penalty or outweigh model quality; the result sets a platform-stratified measurement requirement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `relational_dimension_compiler` | Passage-reviewed comparator: [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). Separates semantic arity, primitive computational arity, and storage arity; uses typed relation-node reification for persistent arbitrary finite relations while treating pairwise, polyadic, graph, hypergraph, topological, field, symbolic, and tensor systems as replaceable computational lowerings. | Finite reification establishes representational sufficiency only; bounded primitive arity, efficient discovery, hardware advantage, natural transfer, and substrate superiority remain untested. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_llm_in_flash_2024` | Metadata-first comparator: LLM in a Flash: Efficient Large Language Model Inference with Limited Memory. Primary flash-aware inference source for on-demand parameter loading, I/O cost modeling, transfer reduction, contiguous reads, windowing, and row-column bundling. Sparse/context-adaptive loading is not an exact dense paging result. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_powerinfer_2024` | Metadata-first comparator: PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU. Primary consumer-inference source for source-reported power-law neuron locality, hot-GPU/cold-CPU placement, adaptive predictors, and sparse operators. Architecture transfer and performance are not locally reproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_atsinfer_2026` | Metadata-first comparator: Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices. Very recent preprint comparator for tensor-granular static placement, load-aware dynamic transfer, and asynchronous CPU-GPU coordination on consumer devices. Only abstract/metadata were reviewed; reported results are provisional and unreproduced. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_test_time_training_2020` | Passage-reviewed comparator: Test-Time Training with Self-Supervision for Generalization under Distribution Shifts. Provides an input-conditioned adaptation comparator in which a model updates on a self-supervised objective at inference time. | Test-time training is not automatically stable, reversible, distribution-safe, or compatible with shared-state serving; no local model was adapted. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_llada_2025` | Passage-reviewed comparator: Large Language Diffusion Models. Supplies a modern diffusion-language-model comparator for non-autoregressive token denoising and alternative generation schedules. | Source-reported quality or speed does not establish parity, lower lifecycle cost, safer decoding, or ABI compatibility. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_scaling_dllms_2026` | Passage-reviewed comparator: Scaling Beyond Masked Diffusion Language Models. Provides scaling evidence and design considerations for diffusion language models as a distinct generation substrate. | Reported scaling behavior does not establish universal superiority, deployment efficiency, or transfer to ASI Stack workloads. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_neuromorphic_computing_scale_2025` | Metadata-first comparator: Neuromorphic computing at scale. Large-scale neuromorphic systems result demonstrating event-driven hardware capabilities under reported workloads and conditions. It does not establish superiority for general AI workloads or end-to-end system cost, programmability, reliability, and governance. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_photonic_neuromorphic_2024` | Metadata-first comparator: Integrated photonic neuromorphic computing: opportunities and challenges. Review of integrated photonic neuromorphic computing opportunities and challenges. It maps device and systems tradeoffs but does not establish deployment advantage, digital replacement, or favorable full-stack energy and cost. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_quantum_ml_shadows_2024` | Metadata-first comparator: Shadows of quantum machine learning. Peer-reviewed analysis of limitations and benchmarking traps in quantum machine-learning advantage claims. It supports advantage declarations with data-loading, classical-baseline, noise, scale, and end-to-end accounting, not a claim that quantum ML is useless. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_organoid_intelligence_2023` | Metadata-first comparator: Organoid intelligence (OI): the new frontier in biocomputing and intelligence-in-a-dish. Research agenda for organoid intelligence and biohybrid computing. It motivates scientific, measurement, welfare, consent, and governance questions but does not demonstrate general intelligence, conscious experience, or practical compute superiority. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_kimi_k3_2026` | Metadata-first comparator: Kimi K3: Open Frontier Intelligence. Primary technical report and official architecture summary for KDA/Gated-MLA hybrid attention, Attention Residuals, Stable LatentMoE, Quantile Balancing, SiTU-GLU, and Per-Head Muon. The approximately 2.5x scaling-efficiency result is provider-reported for the integrated 2.8T system and does not identify a transferable component effect. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_nested_learning_hope_2025` | Passage-reviewed comparator: Nested Learning: The Illusion of Deep Learning Architectures. Represent models and learning rules as coupled optimization processes with different context flows and update frequencies. Nested Learning includes optimizer memory in its account. Continuum Memory Systems update blocks at different rates; Hope combines such memory with self-referential update mechanisms. Multiple levels are not merely extra ordinary network layers. | A multi-timescale design does not prove freedom from forgetting, unlimited retention or autonomous safe self-improvement. Existing TTT/Titans coverage supplies antecedents; no Hope implementation or local model result is added. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_end_to_end_ttt_long_context_2025` | Passage-reviewed comparator: End-to-End Test-Time Training for Long Context. Meta-learn a model initialization for next-token updates on the context supplied at inference. Uses sliding-window attention and adaptive MLP weights. The outer training objective differentiates through inner context updates; mini-batches address update efficiency and stability. This differs from updating a memory database. | Training latency remains a limitation: the reported implementation is slower than full attention at short context, despite favorable long-context prefill. Fixed per-step state/latency does not make total context processing constant cost or guarantee task retention. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_engram_conditional_memory_2026` | Passage-reviewed comparator: Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models. Adds learned, hashed n-gram lookup and context-dependent gating as an axis alongside conditional computation. Distinguish this model component from document retrieval and agent episodic memory. | Constant-time addressing is not constant physical cost. The reported CPU-offload throughput experiment uses a specific prototype, dense backbones and workload; it is not a general MoE serving result. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mhc_2025` | Passage-reviewed comparator: mHC: Manifold-Constrained Hyper-Connections. Adds constrained mixing across multiple residual streams, making network connectivity a design axis beyond token mixing, objectives and expert selection. | Doubly stochastic residual mixing is a scoped mathematical constraint, not a guarantee of whole-network stability or behavior. Efficiency depends on specialized infrastructure. Read with the finetuning counterexample below. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_attention_residuals_2026` | Passage-reviewed comparator: Attention Residuals. Adds learned softmax aggregation over network depth; its block variant trades fine-grained access for lower activation-storage and communication burden. | This is a trained architecture, not a demonstrated post-hoc upgrade to any checkpoint. Depth attention and sequence attention have different scaling variables; quoted overhead needs its distributed implementation and workload. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mhc_peft_2026` | Passage-reviewed comparator: Manifold-Constrained Hyper-Connections for Parameter-Efficient Finetuning. A necessary counterpoint: frozen-backbone finetuning can benefit from retaining identity residual mixing and learning read/write access instead. Residual topology is not one universally superior recipe. | Standalone mHC does not beat established PEFT baselines overall. Few trainable parameters do not eliminate multi-stream activation costs; LoRA and mHC timing/energy measurements use different GPU types. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_cram_2026` | Passage-reviewed comparator: Classical Energies Learn to Reason 1,000× Faster than Looped Models. A learned pairwise energy and explicit search supply a narrow specialist comparator for tiny recursive models. | Reported fits and search apply to the tested puzzle recipes. Architecture qualification, end-to-end latency, generalization and local reproduction remain open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_byteflow_2026` | Passage-reviewed comparator: ByteFlow: Language Modeling through Adaptive Byte Compression without a Tokenizer. Use local coding-rate scores to select top-K boundary positions inside a fixed computation shape. | Bits per byte and downstream scores describe those configurations. A boundary score does not certify semantic fidelity on a new language or task. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_layer_sharing_orders_2021` | Passage-reviewed comparator: Lessons on Parameter Sharing across Layers in Transformers. Consecutive, cyclic and reversed reuse change which hidden state each block sees on its next visit. | The ranking depends on the translation setting and budget. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_relaxed_recursive_2024` | Passage-reviewed comparator: Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA. A shared matrix plus small depth-specific low-rank updates lets individual passes specialize. | The proposed continuous depth-batching throughput gain was modeled. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_loop_iso_depth_2026` | Passage-reviewed comparator: How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models. A dense iso-depth sweep separates resident parameter savings from the training computation needed to recover validation loss. | The fitted recurrence exponent describes the sweep and its validation loss. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_smelt_2026` | Passage-reviewed comparator: SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers. A sparse mixture-of-experts architecture repeats the middle half twice while balancing active work, parameter count and cache. | A fitted sparse-model frontier cannot be imported as a dense inference speedup. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_no_free_loop_2026` | Passage-reviewed comparator: There Is No Free Loop: When Does Looping a Trained Model Pay for Its Inference Compute?. Retrofit a pretrained decoder and compare with keeping it untied and with alternative uses of the same inference budget. | Scale, tuning protocol and benchmark selection bound the result. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dory_loop_budget_2026` | Passage-reviewed comparator: Dory1.0-4B: A Looped Normalized-GPT. A normalized transformer reuses its middle block at different inference depths and retains the last loop’s decoding cache. | The base accuracy table gives no workload-specific latency or cost per accepted answer. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_huginn_2025` | Passage-reviewed comparator: Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach. A recurrent core between input and output layers spends compute before producing the next token. | Extra latent depth benefits selected tasks and costs another core execution. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_network_of_theseus_2025` | Passage-reviewed comparator: Network of Theseus (like the ship). Progressive conversion lets previously replaced modules adjust together while matching intermediate guide representations. | Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `learning_compute_topology` | **Author manuscript** · [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Creating competing descendants differs from dividing a task among components. Equivalence depends on what is preserved. | Matching one output leaves later learning behavior open. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Proposes a common interface for unlike implementations and separate checks on composed behavior. | Compatible shapes alone cannot establish substitutability. |
+| `ext_hyperscale_lottery_2026` | **External comparator** · The Hyperscale Lottery: How State-Space Models Have Sacrificed Edge Efficiency. Supplies adversarial edge-hardware measurements showing that an architecture optimized for hyperscale GPU utilization can move cost onto smaller deployment targets. | One preprint and its selected devices do not establish a universal edge penalty or outweigh model quality; the result sets a platform-stratified measurement requirement. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Proposes matched training and inference budgets and conditions under which a more elaborate representation could lose. | The campaign record owns the N1 finding about one implementation. The manuscript contains no result for its replacement. |
+| `relational_dimension_compiler` | **Author manuscript** · [The Relational Dimension Compiler: Adaptive Polyadic Cognition with Bounded Computational Arity and Unbounded Semantic Structure](../papers/relational_dimension_compiler.html). A record with many participants can use a sequence of simpler operations if it preserves the participants, their roles and the particular event. | An encoding that preserves the fields need not match a direct operator in latency or sample efficiency. |
+| `ext_llm_in_flash_2024` | **External comparator** · LLM in a Flash: Efficient Large Language Model Inference with Limited Memory. Data layout can change the cost of a runtime for one model. | The loading comparison does not establish interchangeability of two models for a consumer. |
+| `ext_powerinfer_2024` | **External comparator** · PowerInfer: Fast Large Language Model Serving with a Consumer-Grade GPU. A replacement may change execution strategies within a single request. | The two phases use different workloads. This comparison cannot establish that a different model preserves answers. |
+| `ext_atsinfer_2026` | **External comparator** · Automated Tensor Scheduling for Hybrid CPU-GPU LLM Inference on Consumer Devices. An unchanged model can experience a runtime effect when other applications compete for the machine. | These observations leave the value of changing the model architecture open. |
+| `ext_test_time_training_2020` | **Source note only** · Test-Time Training with Self-Supervision for Generalization under Distribution Shifts. Provides an input-conditioned adaptation comparator in which a model updates on a self-supervised objective at inference time. | Test-time training is not automatically stable, reversible, distribution-safe, or compatible with shared-state serving; no local model was adapted. |
+| `ext_llada_2025` | **Source note only** · Large Language Diffusion Models. Supplies a modern diffusion-language-model comparator for non-autoregressive token denoising and alternative generation schedules. | Source-reported quality or speed does not establish parity, lower lifecycle cost, safer decoding, or ABI compatibility. |
+| `ext_scaling_dllms_2026` | **Source note only** · Scaling Beyond Masked Diffusion Language Models. Provides scaling evidence and design considerations for diffusion language models as a distinct generation substrate. | Reported scaling behavior does not establish universal superiority, deployment efficiency, or transfer to ASI Stack workloads. |
+| `ext_neuromorphic_computing_scale_2025` | **External comparator** · Neuromorphic computing at scale. Event timing can be part of the representation at a substitute component’s boundary. | The discussion supplies no equivalence result for the chapter’s workloads. |
+| `ext_photonic_neuromorphic_2024` | **External comparator** · Integrated photonic neuromorphic computing: opportunities and challenges. Two implementations of a linear operation can expose different conversion boundaries. | The abstract gives no accuracy comparison on a shared task. |
+| `ext_quantum_ml_shadows_2024` | **External comparator** · Shadows of quantum machine learning. A replacement claim needs the family of permitted queries. | A successful approximation on one family need not transfer to a new observable. |
+| `ext_organoid_intelligence_2023` | **External comparator** · Organoid intelligence (OI): the new frontier in biocomputing and intelligence-in-a-dish. A proposal can raise a governance question before there is a demonstrated computing benefit. | The ethics framework establishes neither computational performance nor agreement from affected parties. |
+| `ext_kimi_k3_2026` | **External comparator** · Kimi K3: Open Frontier Intelligence. A common page size can support components with different memory growth. | Sharing a pool gives no guarantee of constant space for the whole model. |
+| `ext_nested_learning_hope_2025` | **External comparator** · Nested Learning: The Illusion of Deep Learning Architectures. Represent models and learning rules as coupled optimization processes with different context flows and update frequencies. Nested Learning includes optimizer memory in its account. Continuum Memory Systems update blocks at different rates; Hope combines such memory with self-referential update mechanisms. Multiple levels are not merely extra ordinary network layers. | A multi-timescale design does not prove freedom from forgetting, unlimited retention or autonomous safe self-improvement. Existing TTT/Titans coverage supplies antecedents; no Hope implementation or local model result is added. |
+| `ext_end_to_end_ttt_long_context_2025` | **External comparator** · End-to-End Test-Time Training for Long Context. Meta-learn a model initialization for next-token updates on the context supplied at inference. Uses sliding-window attention and adaptive MLP weights. The outer training objective differentiates through inner context updates; mini-batches address update efficiency and stability. This differs from updating a memory database. | Training latency remains a limitation: the reported implementation is slower than full attention at short context, despite favorable long-context prefill. Fixed per-step state/latency does not make total context processing constant cost or guarantee task retention. |
+| `ext_engram_conditional_memory_2026` | **External comparator** · Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models. Adds learned, hashed n-gram lookup and context-dependent gating as an axis alongside conditional computation. Distinguish this model component from document retrieval and agent episodic memory. | Constant-time addressing is not constant physical cost. The reported CPU-offload throughput experiment uses a specific prototype, dense backbones and workload; it is not a general MoE serving result. |
+| `ext_mhc_2025` | **External comparator** · mHC: Manifold-Constrained Hyper-Connections. Adds constrained mixing across multiple residual streams, making network connectivity a design axis beyond token mixing, objectives and expert selection. | Doubly stochastic residual mixing is a scoped mathematical constraint, not a guarantee of whole-network stability or behavior. Efficiency depends on specialized infrastructure. Read with the finetuning counterexample below. |
+| `ext_attention_residuals_2026` | **External comparator** · Attention Residuals. Adds learned softmax aggregation over network depth; its block variant trades fine-grained access for lower activation-storage and communication burden. | This is a trained architecture, not a demonstrated post-hoc upgrade to any checkpoint. Depth attention and sequence attention have different scaling variables; quoted overhead needs its distributed implementation and workload. |
+| `ext_mhc_peft_2026` | **External comparator** · Manifold-Constrained Hyper-Connections for Parameter-Efficient Finetuning. A necessary counterpoint: frozen-backbone finetuning can benefit from retaining identity residual mixing and learning read/write access instead. Residual topology is not one universally superior recipe. | Standalone mHC does not beat established PEFT baselines overall. Few trainable parameters do not eliminate multi-stream activation costs; LoRA and mHC timing/energy measurements use different GPU types. |
+| `ext_cram_2026` | **External comparator** · Classical Energies Learn to Reason 1,000× Faster than Looped Models. A learned pairwise energy and explicit search supply a narrow specialist comparator for tiny recursive models. | Reported fits and search apply to the tested puzzle recipes. Architecture qualification, end-to-end latency, generalization and local reproduction remain open. |
+| `ext_byteflow_2026` | **External comparator** · ByteFlow: Language Modeling through Adaptive Byte Compression without a Tokenizer. Use local coding-rate scores to select top-K boundary positions inside a fixed computation shape. | Bits per byte and downstream scores describe those configurations. A boundary score does not certify semantic fidelity on a new language or task. |
+| `ext_layer_sharing_orders_2021` | **External comparator** · Lessons on Parameter Sharing across Layers in Transformers. Consecutive, cyclic and reversed reuse change which hidden state each block sees on its next visit. | The ranking depends on the translation setting and budget. |
+| `ext_relaxed_recursive_2024` | **External comparator** · Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA. A shared matrix plus small depth-specific low-rank updates lets individual passes specialize. | The proposed continuous depth-batching throughput gain was modeled. |
+| `ext_loop_iso_depth_2026` | **External comparator** · How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models. A dense iso-depth sweep separates resident parameter savings from the training computation needed to recover validation loss. | The fitted recurrence exponent describes the sweep and its validation loss. |
+| `ext_smelt_2026` | **External comparator** · SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers. A sparse mixture-of-experts architecture repeats the middle half twice while balancing active work, parameter count and cache. | A fitted sparse-model frontier cannot be imported as a dense inference speedup. |
+| `ext_no_free_loop_2026` | **External comparator** · There Is No Free Loop: When Does Looping a Trained Model Pay for Its Inference Compute? Retrofit a pretrained decoder and compare with keeping it untied and with alternative uses of the same inference budget. | Scale, tuning protocol and benchmark selection bound the result. |
+| `ext_dory_loop_budget_2026` | **External comparator** · Dory1.0-4B: A Looped Normalized-GPT. A normalized transformer reuses its middle block at different inference depths and retains the last loop’s decoding cache. | The base accuracy table gives no workload-specific latency or cost per accepted answer. |
+| `ext_huginn_2025` | **External comparator** · Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach. A recurrent core between input and output layers spends compute before producing the next token. | Extra latent depth benefits selected tasks and costs another core execution. |
+| `ext_network_of_theseus_2025` | **External comparator** · Network of Theseus (like the ship). Progressive conversion lets previously replaced modules adjust together while matching intermediate guide representations. | Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs. |
+| `ext_ddpm_2020` | **External comparator** · Denoising Diffusion Probabilistic Models. A trained reverse process can generate images by progressive denoising. | An analytic template denoiser cannot reproduce the learned model or measure image diversity in the wild. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Non-silicon and non-digital substrate families
@@ -1453,11 +1592,30 @@ The abstraction boundary is an executable contract, not the word
 | Quantum | specialized sampling, optimization, or linear-algebra possibilities | data loading, noise, error correction, classical baseline, scale, verification, full workflow latency |
 | Biohybrid/organoid | adaptive biological dynamics as a research program | reproducibility, sensing and actuation, training, contamination, lifecycle, biosafety, consent, welfare, and moral uncertainty |
 
-The neuromorphic and photonic sources in the inventory establish active
-hardware programs and known systems challenges; they do not establish general
-AI superiority. `ext_quantum_ml_shadows_2024` supplies the right skepticism for
-quantum advantage claims: compare the complete classical and quantum pipeline,
-including data loading, noise, scale, tuning, and selection. The organoid
+Try three substitution tests.
+
+* Keep the number of events fixed but change their timing.
+  [Kudithipudi and colleagues](https://labs.dese.iisc.ac.in/neuronics/wp-content/uploads/sites/16/2025/01/s41586-024-08253-8.pdf#page=1)
+  describe spikes that carry temporal information. A count alone
+  may erase a distinction the original task used.
+* Draw the point where light becomes an electrical signal.
+  [Farmakidis and colleagues’ abstract](https://www.nature.com/articles/s44287-024-00050-9)
+  uses that boundary to distinguish architectures. Check the
+  representation on either side of it.
+* Ask which measurements a classical approximation supports.
+  [Jerbi and colleagues](https://arxiv.org/pdf/2306.00061v2#page=3)
+  discuss restrictions on the states or observables. Try a query
+  outside the declared family. The substitute should flag the
+  limit before returning a number.
+
+Who would get a say in continuing the project?
+Smirnova and colleagues propose in [Box 1](https://www.frontiersin.org/journals/science/articles/10.3389/fsci.2023.1017235/pdf#page=16) involving
+affected groups throughout the inquiry. Ask what concern
+could change the decision and whether anyone actually listened.
+A proposal for consultation gives no evidence of consent or
+a computing advantage.
+
+The organoid
 intelligence paper is a research agenda, not evidence of general intelligence
 or consciousness. Biohybrid evaluation must involve the moral-uncertainty
 owner before capability optimization, because uncertainty about sentience or
@@ -1473,23 +1631,17 @@ governance work.
 
 ## Summary
 
-The Transformer is a powerful implementation, not the definition of cognition.
-The ASI Stack should let reflex, reaction, deliberation, and specialist routes
-select whatever qualified substrate best fits an exact job while exact state,
-authority, evidence, recovery, and rights remain stable above it. That is the
-architectural meaning of recursive self-improvement: not merely changing weights,
-but safely proposing, testing, adopting, composing, rolling back, and retiring
-new ways to compute.
+Keep the original worker for documents that must survive a restart.
+The [proposed replacement](#problem) can load its weights and answer a new request, but nobody can tell which version of the document its saved state represents.
+A correct answer to a fresh prompt leaves that question untouched.
 
-The present account establishes the contract, taxonomy, source-grounded
-comparators, falsifiers, finite ABI transition model, and independent synthetic
-conformance trace at `argument`. It does not report a real-kernel ABI, a winning
-architecture, or evidence for OneCell. The next valid movement is a matched
-heterogeneous-kernel tournament, not stronger prose.
-
-Until those artifacts exist, every named substrate remains a workload-bounded
-candidate and every architectural-RSI benefit remains a falsifiable research
-target.
+Choose a checkpoint just before an approval.
+Give each worker the same document, interrupt it at the same point and ask which version it resumed and which edits were approved.
+Then try returning to the earlier worker.
+Count lost work, time spent checking the state and any decisions that have to be made again.
+A successful comparison could justify widening use beyond tasks that start from scratch.
+The example tells us what to check.
+It supplies no measured advantage for either architecture.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -1528,16 +1680,6 @@ Across 15 atoms, the terminal ledger records 15 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Replaceable substrates create useful diversity only when a failing candidate can
-be stopped without losing its evidence, state lineage, or recovery path.
-**Relational Dimension Compilation and Polyadic Cognition** now takes the next
-step: it gives one higher-order substrate proposal a complete lifecycle from
-typed role representation and lower-order rescue through qualification,
-compilation, adaptive order, reversible contraction, and RODIE evaluation.
-The handoff grants no authority to install a proposed relation and makes no
-claim that higher-order structure is irreducible or useful.
-
-That handoff includes primitive family, typed state, role identity, memory,
-latency, precision, energy, fallback, and retirement contracts. The relational
-compiler must remain one candidate behind those interfaces—not a new
-monoculture.
+What if the replacement restores every row of the document but exchanges the person who approved it with the person who receives it?
+In [Relational Dimension Compilation and Polyadic Cognition](relational-dimension-compilation-and-polyadic-cognition.qmd), change the order of the rows and then exchange two names.
+Predict which operation ought to change the answer before inspecting the result.

@@ -9,6 +9,7 @@ import json
 import re
 import subprocess
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,7 @@ import jsonschema
 
 from build_proof_rationalization_registry import current_theorems, normalize
 from build_proof_semantic_depth_overlay import statement_key, theorem_graph, validation_index
+from repository_custody import historical_bytes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -311,11 +313,12 @@ EXPECTED_TARGETS = {
         "transition, and closure without support or external-effect authority."
     ),
     "lean:efficiency.route_search.probe_fixture_bridge": (
-        "The independent synthetic route-search consumer computes two valid and six "
-        "expected-invalid outcomes over fourteen candidates, while the reachable "
-        "lifecycle supplies the formal cost, verification, residual, fallback, "
-        "reconciliation, and no-authority boundary; neither asset is treated as "
-        "measured efficiency or complete search."
+        "Python and Lean agree on the selected position and modeled cost "
+        "for both valid lists. The two valid traces contain eight candidate rows "
+        "and the six rejected controls contain seven. The separate lifecycle "
+        "covers cost, verification, fallback, residuals and reconciliation "
+        "without granting authority. Neither check measures efficiency or "
+        "establishes search completeness."
     ),
     "lean:failure.invariant_violation.failure_blocks_promotion": (
         "A finite incident whose authority exceeds its ceiling routes to explicit "
@@ -504,15 +507,6 @@ def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
-def git_show(commit: str, path: str) -> bytes:
-    return subprocess.run(
-        ["git", "show", f"{commit}:{path}"],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-    ).stdout
-
-
 def theorem_blocks(text: str) -> dict[str, dict[str, str]]:
     declarations = list(DECL_START.finditer(text))
     rows: dict[str, dict[str, str]] = {}
@@ -539,7 +533,7 @@ def schema_errors(ledger: dict[str, Any]) -> list[str]:
     return []
 
 
-def validation_errors(ledger: dict[str, Any], *, check_files: bool = True) -> list[str]:
+def validation_errors(ledger: dict[str, Any], *, check_files: bool = True, git_show=historical_bytes) -> list[str]:
     out = schema_errors(ledger)
     if out or not check_files:
         return out
@@ -553,7 +547,7 @@ def validation_errors(ledger: dict[str, Any], *, check_files: bool = True) -> li
 
     try:
         baseline_overlay_bytes = git_show(baseline["commit"], baseline["overlay_path"])
-    except subprocess.CalledProcessError as exc:
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
         return out + [f"immutable classification baseline cannot be read: {exc}"]
     if sha256_bytes(baseline_overlay_bytes) != baseline["overlay_sha256"]:
         out.append("classification-baseline overlay digest drifted")
@@ -585,7 +579,7 @@ def validation_errors(ledger: dict[str, Any], *, check_files: bool = True) -> li
         if module not in module_cache:
             try:
                 module_bytes_cache[module] = git_show(baseline["commit"], module)
-            except subprocess.CalledProcessError as exc:
+            except (ValueError, OSError, subprocess.SubprocessError) as exc:
                 out.append(f"{action['action_id']}: baseline module cannot be read: {exc}")
                 continue
             module_cache[module] = theorem_blocks(module_bytes_cache[module].decode("utf-8"))
@@ -1363,7 +1357,12 @@ def validation_errors(ledger: dict[str, Any], *, check_files: bool = True) -> li
 
 def main() -> None:
     ledger = load(LEDGER)
-    failures = validation_errors(ledger)
+    # Share immutable Git objects across the controls in this invocation only.
+    # Every changed commit or path still requires a fresh lookup.
+    read_snapshot = lru_cache(maxsize=32)(historical_bytes)
+    failures = validation_errors(ledger, git_show=read_snapshot)
+    if failures:
+        raise SystemExit("Proof ledger baseline failed. Controls skipped.\n - " + "\n - ".join(failures))
     mutations: list[tuple[str, dict[str, Any]]] = []
 
     def mutate(label: str, fn: Any) -> None:
@@ -1416,7 +1415,7 @@ def main() -> None:
     )
 
     for label, candidate in mutations:
-        if not validation_errors(candidate):
+        if not validation_errors(candidate, git_show=read_snapshot):
             failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit(
@@ -1426,8 +1425,9 @@ def main() -> None:
     print(
         "Proof semantic-rationalization ledger passed: 157 dependency-safe "
         "retirements, two exact scope rewrites, ninety-four public-target migrations, "
-        "1,219 live theorems, zero stronger-model actions remain, 16 rejecting "
-        "mutations, no support or release effect."
+        f"{ledger['summary']['current_live_theorem_count']:,} theorems at transaction close, "
+        f"{load(CURRENT_OVERLAY)['summary']['current_theorem_count']:,} in the current overlay, "
+        f"{len(mutations)} rejecting mutations, no support or release effect."
     )
 
 

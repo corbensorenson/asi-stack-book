@@ -7,7 +7,7 @@
   const modeCopy = {
     [aiMode]: {
       button: "AI view",
-      status: "AI/research view active. Chapter status, guardrails, source crosswalks, proof hooks, and test plans are visible."
+      status: "AI/research view active. Expand Chapter status for source review and evidence details."
     },
     [humanMode]: {
       button: "Human view",
@@ -318,7 +318,8 @@
     const original = document.createElement("div");
     original.className = overlayOriginalClass;
     Array.from(section.children).forEach((child) => {
-      if (child === heading || child.classList.contains(overlayOnlyClass)) return;
+      // Keep the route to the exercise available beside either version of the prose.
+      if (child === heading || child.id === "implementation-exercise" || child.classList.contains(overlayOnlyClass)) return;
       original.append(child);
     });
     section.append(original);
@@ -444,7 +445,11 @@
     try {
       const url = new URL(window.location.href);
       url.searchParams.set(queryParam, normalizeMode(mode));
-      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      // A deliberate view change can hide the old citation. Do not save a
+      // URL that would reopen a different view as soon as it is followed.
+      const target = document.getElementById(targetIdFromHash(url.hash));
+      if (target && modeForTarget(target) && modeForTarget(target) !== mode) url.hash = "";
+      window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
     } catch (_) {
       /* The mode still changes even if the current URL cannot be rewritten. */
     }
@@ -472,50 +477,26 @@
 
   function resolveEditionLinks(link) {
     const book = bookBaseUrl();
-    const base = new URL("reader/", book);
-    link.href = base.href;
-    const sourceFile = currentSourceFile();
-    let graphLink;
-    const graph = new URL("products/evidence-registry/knowledge-graph/", book);
-    if (sourceFile.startsWith("chapters/")) {
-      graphLink = document.createElement("a");
-      graphLink.className = "asi-reading-mode__reader-link";
-      graphLink.textContent = "Explore in graph";
-      graphLink.href = graph.href;
-      link.after(graphLink);
-    }
-    if (!sourceFile || typeof window.fetch !== "function") return;
-    let unitLink = base.href;
-    let pairs = [];
+    link.href = new URL("reader/", book).href;
+    const route = document.getElementById("edition-link");
+    if (!route) return;
+    // The rendered chapter and its link travel together, even offline.
+    const unit = route.querySelector("a").href;
+    const passages = new Map(Object.entries(JSON.parse(route.dataset.passages)));
     const update = () => {
-      const here = window.location.pathname.slice(book.pathname.length) + window.location.hash;
-      const pair = pairs.find(row => row.technical === here);
-      link.href = pair ? new URL(pair.reader, book).href : unitLink;
+      const passage = passages.get(targetIdFromHash(window.location.hash));
+      link.href = passage ? new URL(passage, book).href : unit;
     };
+    update();
     window.addEventListener("hashchange", update);
-    if (sourceFile.startsWith("chapters/")) {
-      window.fetch(new URL("passage-editions.json", book))
-        .then(response => { if (!response.ok) throw new Error("Passage map unavailable"); return response.json(); })
-        .then(payload => { pairs = payload.pairs; update(); })
-        .catch(() => {});
-    }
-    window.fetch(new URL("route-map.json", base))
-      .then((response) => {
-        if (!response.ok) throw new Error(`route map ${response.status}`);
-        return response.json();
-      })
-      .then((payload) => {
-        const route = (payload.routes || []).find((row) => row.technical_source_file === sourceFile);
-        if (route && route.reader_path) unitLink = new URL(route.reader_path, base).href;
-        update();
-        if (route && graphLink && route.chapter_id) {
-          graph.searchParams.set("node", "chapter:" + route.chapter_id);
-          graphLink.href = graph.href;
-        }
-      })
-      .catch(() => {
-        /* Keep the reader index fallback when the route map is unavailable. */
-      });
+    const graph = new URL("products/evidence-registry/knowledge-graph/", book);
+    graph.searchParams.set("node", "chapter:" + route.dataset.chapter);
+    const graphLink = document.createElement("a");
+    graphLink.className = "asi-reading-mode__reader-link";
+    graphLink.textContent = "Explore in graph";
+    graphLink.href = graph.href;
+    link.after(graphLink);
+    route.hidden = true;
   }
 
   function insertToggle() {
@@ -545,7 +526,110 @@
     }
   }
 
+  function groupReference() {
+    const data = document.getElementById("asi-reference-route");
+    const sidebar = document.querySelector("#quarto-sidebar .sidebar-menu-container");
+    if (!data || !sidebar) return;
+    const { main, groups, titles } = JSON.parse(data.textContent);
+    const entries = new Map();
+    for (const link of sidebar.querySelectorAll("a.sidebar-link[href]")) {
+      const match = link.pathname.match(/\/chapters\/([^/]+)\.html$/);
+      if (match) entries.set(match[1], link);
+    }
+    const expected = [...Object.keys(main), ...Object.values(main).flat(), ...Object.values(groups).flat()];
+    if (entries.size !== expected.length || !expected.every(key => entries.has(key))) return;
+
+    const toggle = document.createElement("button");
+    toggle.className = "asi-route-toggle";
+    toggle.type = "button";
+    sidebar.prepend(toggle);
+    const end = [...entries.values()].pop().closest("li.sidebar-item-section");
+    const moves = [], branches = [];
+    function branch(label, keys, parent) {
+      const details = document.createElement("details");
+      details.className = "asi-branch";
+      const summary = document.createElement("summary");
+      summary.textContent = label;
+      const list = document.createElement("ul");
+      list.className = "list-unstyled";
+      details.append(summary, list);
+      for (const key of keys) {
+        const link = entries.get(key);
+        const item = link.closest("li");
+        const marker = document.createComment("chapter");
+        item.before(marker);
+        moves.push({ item, marker, list });
+        if (link.classList.contains("active")) details.open = true;
+      }
+      if (parent) {
+        entries.get(parent).closest("li").append(details);
+        branches.push(details);
+      } else {
+        const wrapper = document.createElement("li");
+        wrapper.append(details);
+        end.after(wrapper);
+        branches.push(wrapper);
+      }
+    }
+    for (const [name, keys] of Object.entries(groups).reverse()) branch(name, keys);
+    const current = [...entries.keys()].find(k => entries.get(k).classList.contains("active"));
+    for (const [lead, keys] of Object.entries(main)) {
+      if (!keys.length) continue;
+      branch(titles[lead] ? "Second section" : "Technical detail (" + keys.length + ")", keys, lead);
+      const forward = current === lead;
+      if (!forward && !keys.includes(current)) continue;
+      const nav = document.createElement("nav");
+      nav.className = "asi-companions";
+      nav.setAttribute("aria-label", "Related chapters");
+      nav.append(forward ? (titles[lead] ? "Next section · " : "Technical detail · ") : "Main entry · ");
+      for (const [i, key] of (forward ? keys : [lead]).entries()) {
+        const link = document.createElement("a");
+        link.href = entries.get(key).href;
+        link.textContent = entries.get(key).textContent.trim();
+        if (i) nav.append(" · ");
+        nav.append(link);
+      }
+      document.querySelector("main #title-block-header")?.after(nav);
+    }
+    const leads = Object.keys(main);
+    const owner = leads.find(key => key === current || main[key].includes(current));
+    if (owner) {
+      const at = leads.indexOf(owner);
+      const nav = document.createElement("nav");
+      nav.className = "asi-companions asi-main-route";
+      nav.setAttribute("aria-label", "Main reading route");
+      nav.append("Main route · " + (at + 1) + " of " + leads.length);
+      for (const step of [-1, 1]) {
+        const key = leads[at + step];
+        if (!key) continue;
+        const link = document.createElement("a");
+        link.href = entries.get(key).href;
+        link.textContent = (step < 0 ? "Previous · " : "Next · ") +
+          (titles[key] || entries.get(key).textContent.trim());
+        nav.append(document.createElement("br"), link);
+      }
+      document.querySelector("main")?.append(nav);
+    }
+    const names = Object.entries(titles).map(([key, title]) => {
+      const node = entries.get(key).querySelector(".chapter-title");
+      return { node, title, original: node.textContent };
+    });
+    let all = false;
+    function display() {
+      for (const { item, marker, list } of moves) {
+        if (all) marker.after(item);
+        else list.append(item);
+      }
+      for (const element of branches) element.hidden = all;
+      for (const { node, title, original } of names) node.textContent = all ? original : title;
+      toggle.textContent = all ? "Group into " + Object.keys(main).length + " entries" : "Show all " + entries.size + " chapters";
+    }
+    toggle.addEventListener("click", () => { all = !all; display(); });
+    display();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    groupReference();
     const liveIds = markLiveSections();
     const adjacentIds = adjacentViewHeadingIds();
     markLiveTocLinks(liveIds);
@@ -557,11 +641,20 @@
     revealEvidenceTarget();
   });
 
+  function modeForTarget(target) {
+    if (target?.closest('[data-asi-live-section="true"], .asi-ai-only, .asi-live-only')) return aiMode;
+    return target?.closest(".asi-human-only") ? humanMode : "";
+  }
+
   function revealEvidenceTarget() {
     const target = document.getElementById(targetIdFromHash(window.location.hash));
-    if (!target?.closest('[data-asi-live-section="true"]')) return;
-    if (document.documentElement.getAttribute("data-asi-reading-mode") !== humanMode) return;
-    setMode(aiMode, { persist: false });
+    const details = target?.closest("details.chapter-record") ||
+      (target?.id === "chapter-status" && target.querySelector("details.chapter-record"));
+    if (details) details.open = true;
+    const needed = modeForTarget(target);
+    if (!needed || document.documentElement.getAttribute("data-asi-reading-mode") === needed) return;
+    // A citation may require the other view. Leave the reader's preference alone.
+    setMode(needed, { persist: false, updateUrl: true });
     requestAnimationFrame(() => {
       target.scrollIntoView();
       const heading = target.matches("h2,h3,h4") ? target : target.querySelector("h2,h3,h4");
@@ -572,5 +665,12 @@
     });
   }
   window.addEventListener("hashchange", revealEvidenceTarget);
+  window.addEventListener("popstate", () => {
+    const requested = modeFromUrl();
+    if (requested && requested !== document.documentElement.getAttribute("data-asi-reading-mode")) {
+      setMode(requested, { persist: false });
+    }
+    revealEvidenceTarget();
+  });
 })();
 </script>

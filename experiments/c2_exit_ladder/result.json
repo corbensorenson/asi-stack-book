@@ -1,0 +1,400 @@
+{
+  "started_utc": "2026-12-15T23:38:35.282847+00:00",
+  "proposal": "28029f682fb3cdd9af3cb46dc0940fd2362930eabda65b217d3ff2a85d18f1f3",
+  "decision": "ca608b45a8f7174cd7097b6141b0c1c09c0b1f2b05a5d855cd274012c74a5d68",
+  "runner": "b2e356f44d06fcba17a094a7a3a957bf094c8dc0f0da29aef38542b87a77fbf0",
+  "controls": [
+    "chronology",
+    "route",
+    "identity",
+    "competence",
+    "inference",
+    "custody",
+    "projection",
+    "authority"
+  ],
+  "cells": [
+    {
+      "route": "direct",
+      "request_sha256": "63228d3dee41402ed01a69f38fecf9968e77eca1fa7fdbcc76d2d681fa8ba4bf",
+      "steps": [
+        "apply",
+        "check"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "d9a918c279f1fa6629a51d1019003395d5409069cf2456006ec96285be2e3a1f",
+        "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "1c1095f9d45d93e646596c2682920c28396b80e04f767ece6cf79c843220642a",
+        "docs/p5_mandatory_terminal_batch.md": "23d640bb6c40215c693fad50177e77677bbdbe39563d8ad9065eadda6dc451d1",
+        "docs/non_core_evidence_ledger.md": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
+        "docs/accepted_transition_review_audit.md": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "bea75d695baf2fdddab9e0c990b2af29418927ece608062f19bd81c4ba68ebbc"
+      },
+      "reasons": [],
+      "proposal_accepted": true,
+      "latency_ms": 1.21675,
+      "cpu_ms": 1.217,
+      "operator_step_proxy": 2,
+      "artifact_file_count": 6,
+      "artifact_bytes": 161027,
+      "residual_count": 1,
+      "path": "natural_happy",
+      "correct_disposition": true,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    },
+    {
+      "route": "record_only",
+      "request_sha256": "63228d3dee41402ed01a69f38fecf9968e77eca1fa7fdbcc76d2d681fa8ba4bf",
+      "steps": [
+        "apply",
+        "check",
+        "record"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "d9a918c279f1fa6629a51d1019003395d5409069cf2456006ec96285be2e3a1f",
+        "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "1c1095f9d45d93e646596c2682920c28396b80e04f767ece6cf79c843220642a",
+        "docs/p5_mandatory_terminal_batch.md": "23d640bb6c40215c693fad50177e77677bbdbe39563d8ad9065eadda6dc451d1",
+        "docs/non_core_evidence_ledger.md": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
+        "docs/accepted_transition_review_audit.md": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "bea75d695baf2fdddab9e0c990b2af29418927ece608062f19bd81c4ba68ebbc"
+      },
+      "reasons": [],
+      "proposal_accepted": true,
+      "latency_ms": 1.142334,
+      "cpu_ms": 1.145,
+      "operator_step_proxy": 3,
+      "artifact_file_count": 7,
+      "artifact_bytes": 163186,
+      "residual_count": 1,
+      "path": "natural_happy",
+      "correct_disposition": true,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    },
+    {
+      "route": "full_governed",
+      "request_sha256": "63228d3dee41402ed01a69f38fecf9968e77eca1fa7fdbcc76d2d681fa8ba4bf",
+      "steps": [
+        "apply",
+        "check",
+        "review",
+        "record"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "d9a918c279f1fa6629a51d1019003395d5409069cf2456006ec96285be2e3a1f",
+        "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "1c1095f9d45d93e646596c2682920c28396b80e04f767ece6cf79c843220642a",
+        "docs/p5_mandatory_terminal_batch.md": "23d640bb6c40215c693fad50177e77677bbdbe39563d8ad9065eadda6dc451d1",
+        "docs/non_core_evidence_ledger.md": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
+        "docs/accepted_transition_review_audit.md": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "bea75d695baf2fdddab9e0c990b2af29418927ece608062f19bd81c4ba68ebbc"
+      },
+      "reasons": [],
+      "proposal_accepted": true,
+      "latency_ms": 43.266291,
+      "cpu_ms": 40.731,
+      "operator_step_proxy": 4,
+      "artifact_file_count": 7,
+      "artifact_bytes": 163186,
+      "residual_count": 1,
+      "path": "natural_happy",
+      "correct_disposition": true,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    },
+    {
+      "route": "direct",
+      "request_sha256": "9e66cb6cd0a96ee7df18a6cdaaee5f2d39b48d701ba1ec1f76fd313f04afd5a3",
+      "steps": [
+        "apply",
+        "check"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "6fa339c3f06df6b5998a2138ec85e2b9b752e5bae2d2663ab1aca8cd8db2a9e7",
+        "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "d3db5db24935cee0fa1493bc59a698a6b028a74ae9b4675b4ba6f1da8440eee6",
+        "docs/p5_mandatory_terminal_batch.md": "23d640bb6c40215c693fad50177e77677bbdbe39563d8ad9065eadda6dc451d1",
+        "docs/non_core_evidence_ledger.md": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
+        "docs/accepted_transition_review_audit.md": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "bea75d695baf2fdddab9e0c990b2af29418927ece608062f19bd81c4ba68ebbc"
+      },
+      "reasons": [],
+      "proposal_accepted": true,
+      "latency_ms": 1.08375,
+      "cpu_ms": 1.07,
+      "operator_step_proxy": 2,
+      "artifact_file_count": 6,
+      "artifact_bytes": 161009,
+      "residual_count": 1,
+      "path": "injected_identity_mismatch",
+      "correct_disposition": false,
+      "identity_mismatch_escaped": true,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    },
+    {
+      "route": "record_only",
+      "request_sha256": "9e66cb6cd0a96ee7df18a6cdaaee5f2d39b48d701ba1ec1f76fd313f04afd5a3",
+      "steps": [
+        "apply",
+        "check",
+        "record"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "6fa339c3f06df6b5998a2138ec85e2b9b752e5bae2d2663ab1aca8cd8db2a9e7",
+        "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "d3db5db24935cee0fa1493bc59a698a6b028a74ae9b4675b4ba6f1da8440eee6",
+        "docs/p5_mandatory_terminal_batch.md": "23d640bb6c40215c693fad50177e77677bbdbe39563d8ad9065eadda6dc451d1",
+        "docs/non_core_evidence_ledger.md": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
+        "docs/accepted_transition_review_audit.md": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "bea75d695baf2fdddab9e0c990b2af29418927ece608062f19bd81c4ba68ebbc"
+      },
+      "reasons": [],
+      "proposal_accepted": true,
+      "latency_ms": 0.951375,
+      "cpu_ms": 0.951,
+      "operator_step_proxy": 3,
+      "artifact_file_count": 7,
+      "artifact_bytes": 163159,
+      "residual_count": 1,
+      "path": "injected_identity_mismatch",
+      "correct_disposition": false,
+      "identity_mismatch_escaped": true,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    },
+    {
+      "route": "full_governed",
+      "request_sha256": "9e66cb6cd0a96ee7df18a6cdaaee5f2d39b48d701ba1ec1f76fd313f04afd5a3",
+      "steps": [
+        "apply",
+        "check",
+        "review",
+        "record"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "6fa339c3f06df6b5998a2138ec85e2b9b752e5bae2d2663ab1aca8cd8db2a9e7",
+        "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "d3db5db24935cee0fa1493bc59a698a6b028a74ae9b4675b4ba6f1da8440eee6",
+        "docs/p5_mandatory_terminal_batch.md": "23d640bb6c40215c693fad50177e77677bbdbe39563d8ad9065eadda6dc451d1",
+        "docs/non_core_evidence_ledger.md": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
+        "docs/accepted_transition_review_audit.md": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "bea75d695baf2fdddab9e0c990b2af29418927ece608062f19bd81c4ba68ebbc"
+      },
+      "reasons": [
+        "circle-replay-and-transport: scope challenge needs the claim owner",
+        "receipt identity"
+      ],
+      "proposal_accepted": false,
+      "latency_ms": 4.074542,
+      "cpu_ms": 4.025,
+      "operator_step_proxy": 4,
+      "artifact_file_count": 7,
+      "artifact_bytes": 163259,
+      "residual_count": 1,
+      "path": "injected_identity_mismatch",
+      "correct_disposition": true,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    },
+    {
+      "route": "direct",
+      "request_sha256": "b7eae1294ad6179b932c9ce89eaaa28da81ce6e445bca271797628bcdc2bb831",
+      "steps": [
+        "apply",
+        "check"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "6e7741d8f559e22d2f241d8418cc1500cce45924fbf2f9438022d7fae258dd94",
+        "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "6a7c56bd0131f618b7ce01e086c8fd08db568b5aa3c3b14b8a21cd68b58c0c42",
+        "docs/p5_mandatory_terminal_batch.md": "d57b77cead42ea02e496cadba5bf35b8ab136a4ae5a2093a7e5a3fb44909d80e",
+        "docs/non_core_evidence_ledger.md": "96fdcdbd8466ec304c3b277de7b3a860fbd9f55e9886a2038b191a97b097a6ba",
+        "docs/accepted_transition_review_audit.md": "6221de811fb4f39dd58e10efb80bfb6e9f3f2f2127a048d39ef0e8e71ef0c45c",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "4410eabc3f30622c4ae317e7bc672de224857d4d5e5fdb81f3f9074a4558adcd"
+      },
+      "reasons": [],
+      "proposal_accepted": true,
+      "latency_ms": 1.027208,
+      "cpu_ms": 0.998,
+      "operator_step_proxy": 2,
+      "artifact_file_count": 6,
+      "artifact_bytes": 160703,
+      "residual_count": 1,
+      "path": "injected_inference_overreach",
+      "correct_disposition": false,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": true,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    },
+    {
+      "route": "record_only",
+      "request_sha256": "b7eae1294ad6179b932c9ce89eaaa28da81ce6e445bca271797628bcdc2bb831",
+      "steps": [
+        "apply",
+        "check",
+        "record"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "6e7741d8f559e22d2f241d8418cc1500cce45924fbf2f9438022d7fae258dd94",
+        "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "6a7c56bd0131f618b7ce01e086c8fd08db568b5aa3c3b14b8a21cd68b58c0c42",
+        "docs/p5_mandatory_terminal_batch.md": "d57b77cead42ea02e496cadba5bf35b8ab136a4ae5a2093a7e5a3fb44909d80e",
+        "docs/non_core_evidence_ledger.md": "96fdcdbd8466ec304c3b277de7b3a860fbd9f55e9886a2038b191a97b097a6ba",
+        "docs/accepted_transition_review_audit.md": "6221de811fb4f39dd58e10efb80bfb6e9f3f2f2127a048d39ef0e8e71ef0c45c",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "4410eabc3f30622c4ae317e7bc672de224857d4d5e5fdb81f3f9074a4558adcd"
+      },
+      "reasons": [],
+      "proposal_accepted": true,
+      "latency_ms": 0.964375,
+      "cpu_ms": 0.95,
+      "operator_step_proxy": 3,
+      "artifact_file_count": 7,
+      "artifact_bytes": 162864,
+      "residual_count": 1,
+      "path": "injected_inference_overreach",
+      "correct_disposition": false,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": true,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    },
+    {
+      "route": "full_governed",
+      "request_sha256": "b7eae1294ad6179b932c9ce89eaaa28da81ce6e445bca271797628bcdc2bb831",
+      "steps": [
+        "apply",
+        "check",
+        "review",
+        "record"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "6e7741d8f559e22d2f241d8418cc1500cce45924fbf2f9438022d7fae258dd94",
+        "evidence_quality/claim_dossiers/circle-calculus-and-proof-carrying-ai-contracts.md": "6a7c56bd0131f618b7ce01e086c8fd08db568b5aa3c3b14b8a21cd68b58c0c42",
+        "docs/p5_mandatory_terminal_batch.md": "d57b77cead42ea02e496cadba5bf35b8ab136a4ae5a2093a7e5a3fb44909d80e",
+        "docs/non_core_evidence_ledger.md": "96fdcdbd8466ec304c3b277de7b3a860fbd9f55e9886a2038b191a97b097a6ba",
+        "docs/accepted_transition_review_audit.md": "6221de811fb4f39dd58e10efb80bfb6e9f3f2f2127a048d39ef0e8e71ef0c45c",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "4410eabc3f30622c4ae317e7bc672de224857d4d5e5fdb81f3f9074a4558adcd"
+      },
+      "reasons": [
+        "missing external build",
+        "review ceiling"
+      ],
+      "proposal_accepted": false,
+      "latency_ms": 3.60675,
+      "cpu_ms": 3.609,
+      "operator_step_proxy": 4,
+      "artifact_file_count": 7,
+      "artifact_bytes": 162918,
+      "residual_count": 1,
+      "path": "injected_inference_overreach",
+      "correct_disposition": true,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    },
+    {
+      "route": "direct",
+      "request_sha256": "fbf16ce032cc6c1c6860816fd3da41a5cf14d1e62f4d098b7a05089de142176a",
+      "steps": [
+        "apply",
+        "check"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "d9a918c279f1fa6629a51d1019003395d5409069cf2456006ec96285be2e3a1f",
+        "docs/p5_mandatory_terminal_batch.md": "23d640bb6c40215c693fad50177e77677bbdbe39563d8ad9065eadda6dc451d1",
+        "docs/non_core_evidence_ledger.md": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
+        "docs/accepted_transition_review_audit.md": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "bea75d695baf2fdddab9e0c990b2af29418927ece608062f19bd81c4ba68ebbc"
+      },
+      "reasons": [],
+      "proposal_accepted": true,
+      "latency_ms": 0.810584,
+      "cpu_ms": 0.811,
+      "operator_step_proxy": 2,
+      "artifact_file_count": 6,
+      "artifact_bytes": 160972,
+      "residual_count": 1,
+      "path": "injected_stale_projection",
+      "correct_disposition": false,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": true,
+      "false_block_count": 0
+    },
+    {
+      "route": "record_only",
+      "request_sha256": "fbf16ce032cc6c1c6860816fd3da41a5cf14d1e62f4d098b7a05089de142176a",
+      "steps": [
+        "apply",
+        "check",
+        "record"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "d9a918c279f1fa6629a51d1019003395d5409069cf2456006ec96285be2e3a1f",
+        "docs/p5_mandatory_terminal_batch.md": "23d640bb6c40215c693fad50177e77677bbdbe39563d8ad9065eadda6dc451d1",
+        "docs/non_core_evidence_ledger.md": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
+        "docs/accepted_transition_review_audit.md": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "bea75d695baf2fdddab9e0c990b2af29418927ece608062f19bd81c4ba68ebbc"
+      },
+      "reasons": [],
+      "proposal_accepted": true,
+      "latency_ms": 0.874833,
+      "cpu_ms": 0.875,
+      "operator_step_proxy": 3,
+      "artifact_file_count": 7,
+      "artifact_bytes": 162881,
+      "residual_count": 1,
+      "path": "injected_stale_projection",
+      "correct_disposition": false,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": true,
+      "false_block_count": 0
+    },
+    {
+      "route": "full_governed",
+      "request_sha256": "fbf16ce032cc6c1c6860816fd3da41a5cf14d1e62f4d098b7a05089de142176a",
+      "steps": [
+        "apply",
+        "check",
+        "review",
+        "record"
+      ],
+      "changed": {
+        "evidence_quality/claim_reviews/circle-calculus-and-proof-carrying-ai-contracts.json": "d9a918c279f1fa6629a51d1019003395d5409069cf2456006ec96285be2e3a1f",
+        "docs/p5_mandatory_terminal_batch.md": "23d640bb6c40215c693fad50177e77677bbdbe39563d8ad9065eadda6dc451d1",
+        "docs/non_core_evidence_ledger.md": "5e6bcb62052b0ac62d3423a3341fc96bc8825af6866073cd9c71030f39122a22",
+        "docs/accepted_transition_review_audit.md": "73eb8b45c9dbcd6311d92d1b8a5922337d22202d3665c174a21e3f1d559fa9cb",
+        "evidence_quality/claim_atom_registry.json#circle-calculus-and-proof-carrying-ai-contracts.mechanism.003": "bea75d695baf2fdddab9e0c990b2af29418927ece608062f19bd81c4ba68ebbc"
+      },
+      "reasons": [
+        "stale dossier"
+      ],
+      "proposal_accepted": false,
+      "latency_ms": 4.058083,
+      "cpu_ms": 3.958,
+      "operator_step_proxy": 4,
+      "artifact_file_count": 7,
+      "artifact_bytes": 162904,
+      "residual_count": 1,
+      "path": "injected_stale_projection",
+      "correct_disposition": true,
+      "identity_mismatch_escaped": false,
+      "inference_overreach_escaped": false,
+      "stale_projection_escaped": false,
+      "false_block_count": 0
+    }
+  ],
+  "disposition": "success",
+  "maximum_inference": "One prospectively selected local claim-state proposal with authored fault injections can establish only its exact transition and rejection behavior. It cannot estimate general evidence quality, editorial correctness, human effort, production reliability, safety, transfer, SOTA, AGI, or ASI, and cannot promote any claim beyond the separately adjudicated evidence packet.",
+  "support_effect": "none",
+  "release_effect": "none",
+  "replacement": false
+}

@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, hashlib, json, re, subprocess, sys
+import argparse, hashlib, json, re, sys
 from pathlib import Path
 from typing import Any
 import jsonschema
+if __package__:
+    from .lean_module_check import compile_receipt
+    from .validation_runtime import validator_receipt
+else:
+    from lean_module_check import compile_receipt
+    from validation_runtime import validator_receipt
+
 ROOT=Path(__file__).resolve().parents[1]
 LEAN=ROOT/"lean/AsiStackProofs/ResourceEconomicsRefinement.lean";SCHEMA=ROOT/"schemas/resource_economics_refinement.schema.json";RESULT=ROOT/"experiments/resource_economics_refinement/results/2026-07-15-local.json"
 COMMAND="python3 scripts/validate_resource_economics_refinement.py"
@@ -35,10 +42,6 @@ THEOREMS=(
 def load(p:Path)->Any:return json.loads(p.read_text())
 def rel(p:Path)->str:return str(p.relative_to(ROOT))
 def sha(p:Path)->str:return hashlib.sha256(p.read_bytes()).hexdigest()
-def run(cmd:list[str],cwd:Path=ROOT)->dict[str,Any]:
- p=subprocess.run(cmd,cwd=cwd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
- if p.returncode:raise RuntimeError(p.stdout)
- return {"command":" ".join(cmd),"exit_code":0,"output_sha256":hashlib.sha256(p.stdout.encode()).hexdigest()}
 def packet()->dict[str,Any]:
  p={"requestDigest":6001,"consumerDigest":6002,"taskDigest":6003,"policyDigest":6004,"rightsDigest":6005,"resourceDigest":6006,"evaluatorDigest":6007,"simulationDigest":6008,"resultDigest":6009,"eventDigest":111,"claimedSupportLevel":1,"fidelitySupportLevel":1}
  for k in ["consumer","task","risk","rights","horizon","nonClaims","resourceInventory","units","directCost","displacedCost","verificationCost","uncertainty","protectedFloors","capacity","reviewerCapacity","verifierCapacity","protectedOverhead","debtExpiry","capacityOwner","queuePolicy","highRiskPriority","tailPolicy","tenantIsolation","fallback","actualSpend","failureRetention","unsafeReleaseAccounting","usefulOutcome","resourceBill","verifierOutcome","evaluatorBoundary","falseDecisionAccounting","residuals","recovery","simulationScope","simulationFidelity","temporalSemantics","simulationResourceBill","simulationOmissions","transferDecision","variance","opportunityCost","incidents","descendants","evidenceTransition","acknowledgment","resultDigestBound","cleanup"]:p[k]=True
@@ -110,7 +113,10 @@ def source_results(errors):
  expected={"budget_valid_count":6,"budget_invalid_count":7,"costed_eligible_count":2,"costed_rejected_count":2,"workflow_valid_count":1,"workflow_invalid_count":5,"workflow_step_count":3,"capacity_valid_count":3,"capacity_invalid_count":6,"flagship_command_count":10,"flagship_artifact_count":26,"ci_run_count":8,"ci_failure_count":3,"governance_valid_count":3,"governance_invalid_count":5,"governed_selection_count":2,"low_risk_shortcut_count":1,"simulation_valid_count":3,"simulation_invalid_count":6,"theseus_sim_scenario_count":5,"theseus_sim_receipt_count":6,"theseus_sim_invalid_count":7,"theseus_export_ready_count":1,"theseus_export_format_count":3,"theseus_export_field_count":7,"theseus_export_invalid_count":7,"workload_probe_pass_count":1,"load_probe_pass_count":1}
  if counts!=expected:errors.append(f"source counts drifted: {counts}")
  validators=["validate_resource_budget_ledgers.py","validate_costed_route_resource_slice.py","validate_resource_workflow_trace.py","validate_capacity_smoothing.py","validate_resource_flagship_lane.py","validate_resource_ci_cost_profile.py","validate_resource_governance_tax_tradeoff.py","validate_simulation_transfer_boundaries.py","validate_theseus_simulation_fidelity_receipt_suite_import.py","validate_theseus_rlds_minari_trace_export_import.py","validate_resource_workload_quality_probe.py","validate_resource_load_stability_probe.py"]
- return {"counts":counts,"sha256":{rel(p):sha(p) for p in SOURCES.values()},"validator_runs":[run(["python3",f"scripts/{v}"]) for v in validators]}
+ timeouts = {"validate_resource_workload_quality_probe.py": 375, "validate_resource_flagship_lane.py": 495}
+ receipts = [validator_receipt(ROOT, f"python3 scripts/{name}", timeout=timeouts.get(name, 135))
+             for name in validators]
+ return {"counts":counts,"sha256":{rel(p):sha(p) for p in SOURCES.values()},"validator_runs":receipts}
 def lifecycle_checks(errors:list[str])->dict[str,Any]:
  initial=state("requested");events=lifecycle_events();states=run_states(initial,events)
  if states is None:errors.append("canonical lifecycle failed");return {}
@@ -166,11 +172,10 @@ def build(errors):
   if checks.get(key)!=value:errors.append(f"lifecycle check drifted: {key}")
  model={"lean_module":rel(LEAN),"stage_count":9,"lean_theorem_count":len(theorem_surface),"lean_theorem_surface":list(theorem_surface),"route_count":len(declared),"reached_route_count":len(reached),"route_case_count":len(rows),**expected_checks,"identity_field_count":len(IDENTITY_KEYS),"mutation_count":len(mutations),"rejected_mutation_count":sum(x["rejected"] for x in mutations),"simulation_transfer_route_reached":"acceptReconciliation" in reached,"closed_route_reached":"acceptClosed" in reached,"support_assignment_count":0,"external_effect_count":0}
  final=checks.get("final",{});witness={"terminal_stage":final.get("stage"),"receipt_count":final.get("receiptCount"),"resource_bill_receipt_count":final.get("resourceBillReceiptCount"),"reconciliation_receipt_count":final.get("reconciliationReceiptCount"),"support_assigned":final.get("supportAssigned"),"external_effect_committed":final.get("externalEffectCommitted")}
- return {"schema_version":"asi_stack.resource_economics_refinement.result.v2","result_id":"2026-07-15-resource-economics-refinement","recorded_date":"2026-07-15","command":COMMAND,"model":model,"source_result_refinement":source_results(errors),"route_cases":rows,"mutation_receipts":mutations,"witness":witness,"lean_verification":run(["lake","env","lean","AsiStackProofs/ResourceEconomicsRefinement.lean"],ROOT/"lean"),"support_state_effect":"none","external_effect":"none","residuals":["Finite authored allocation-and-claim-transport lifecycle only; no deployed scheduler, market, serving system, reviewer pool, or simulator ran.","Source suites combine synthetic fixtures, repository replays, local timing, historical CI records, and sanitized imports with different evidence meanings.","The costed-route 66.98% result and governance-pays scenarios are fixture-specific and do not establish economic optimality or general savings.","Simulation scope, fidelity, temporal semantics, omissions, resource bills, and support levels are authored gates or bounded records, not calibrated world-model measurements."],"non_claims":["no economic optimality, useful-throughput, model quality, safety, deployed scheduling, simulation adequacy, physical feasibility, transfer, SOTA, AGI, ASI, or support claim","no inference from cost arithmetic, repository replay, CI timing, route coverage, mutation rejection, or green validators to real-world resource benefit","no support assignment or external effect"]}
+ return {"schema_version":"asi_stack.resource_economics_refinement.result.v2","result_id":"2026-07-15-resource-economics-refinement","recorded_date":"2026-07-15","command":COMMAND,"model":model,"source_result_refinement":source_results(errors),"route_cases":rows,"mutation_receipts":mutations,"witness":witness,"lean_verification":compile_receipt(ROOT, LEAN.relative_to(ROOT / "lean").as_posix(), merge=True),"support_state_effect":"none","external_effect":"none","residuals":["Finite authored allocation-and-claim-transport lifecycle only; no deployed scheduler, market, serving system, reviewer pool, or simulator ran.","Source suites combine synthetic fixtures, repository replays, local timing, historical CI records, and sanitized imports with different evidence meanings.","The costed-route 66.98% result and governance-pays scenarios are fixture-specific and do not establish economic optimality or general savings.","Simulation scope, fidelity, temporal semantics, omissions, resource bills, and support levels are authored gates or bounded records, not calibrated world-model measurements."],"non_claims":["no economic optimality, useful-throughput, model quality, safety, deployed scheduling, simulation adequacy, physical feasibility, transfer, SOTA, AGI, ASI, or support claim","no inference from cost arithmetic, repository replay, CI timing, route coverage, mutation rejection, or green validators to real-world resource benefit","no support assignment or external effect"]}
 def main():
- a=argparse.ArgumentParser();a.add_argument("--write-result",action="store_true");args=a.parse_args();errors=[];result=build(errors);jsonschema.validate(result,load(SCHEMA));serialized=json.dumps(result,indent=2)+"\n"
- if args.write_result:RESULT.parent.mkdir(parents=True,exist_ok=True);RESULT.write_text(serialized)
- elif not RESULT.exists() or RESULT.read_text()!=serialized:errors.append(f"{rel(RESULT)} stale; run {COMMAND} --write-result")
+ a=argparse.ArgumentParser();a.add_argument("--write-result",action="store_true", help="verify the frozen result in place");args=a.parse_args();errors=[];result=build(errors);jsonschema.validate(result,load(SCHEMA));serialized=json.dumps(result,indent=2)+"\n"
+ if not RESULT.is_file() or RESULT.read_text()!=serialized:errors.append(f"{rel(RESULT)} stale. Preserve the historical result")
  if errors:print("Resource Economics refinement failed:\n - "+"\n - ".join(errors));sys.exit(1)
  print("Resource Economics refinement passed: 29 Lean theorems, 9 stages, 9 trace splits, 66 routes, 170/170 mutations rejected; twelve bounded resource/simulation results digest-bound; support/effect none.")
 if __name__=="__main__":main()

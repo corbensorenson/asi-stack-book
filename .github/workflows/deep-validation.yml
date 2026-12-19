@@ -21,7 +21,7 @@ jobs:
       - name: Run deep registry tier
         env:
           PYTHONPATH: ${{ github.workspace }}/ci/linux_mlx_preflight_stubs
-        run: python3 scripts/run_validation_registry.py --tier deep
+        run: python3 scripts/run_validation_registry.py --tier deep --ci-runtime
 
       - name: Preserve validation diagnostics
         if: always()

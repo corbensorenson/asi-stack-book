@@ -1,6 +1,6 @@
 # Defended Contribution Prior-Art Positioning
 
-Last updated: 2026-10-11
+Last updated: 2026-12-12
 
 ## Current three-contribution portfolio
 
@@ -30,6 +30,39 @@ They do not replace the frozen P5 protocol, retrospectively relabel its routes,
 open protected outcomes, or commission a new research campaign. Existing
 record-only and shape-only controls remain useful mechanism ablations; they
 are not the strongest ordinary alternative.
+
+## Which part could we omit?
+
+Start with a conventional implementation that preserves what the
+source already offers. Hide the book’s additional record and try
+to make the decision. These are proposed comparisons. The passages
+below describe the alternatives. The cases and decision rules are ours.
+
+1. **Changing a recipient.** A [signed plan](https://www.usenix.org/system/files/sec19-torres-arias.pdf#page=5)
+   in §3.2.1 of the 2019 in-toto paper can name who performs
+   a step. Give both implementations that plan and the current
+   distribution policy. The same team packages the same model
+   twice. Only the audience changes. If the ordinary workflow
+   already checks the new recipient and recovers correctly after
+   interruption, omit the additional handoff record.
+2. **Changing a number.** Look up `post9821v2` in
+   [PROV-O §3.2](https://www.w3.org/TR/2013/REC-prov-o-20130430/).
+   The example links a revised post to the first version.
+   Now compare a chart with a new color to one with a corrected
+   denominator. Both are revisions. Give a conventional register
+   both versions and the list of dependent decisions. Keep the
+   extra links only if they help a reviewer withdraw the right
+   conclusions at an acceptable maintenance cost.
+3. **Changing a witness.** [NIST SP 800-61 Rev. 3, §2.2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf#page=14)
+   distributes work across multiple parties. Replace a customer’s
+   confirmation with a second copy of the operator’s report.
+   Give both methods access to the origin of each observation.
+   If a conventional incident record keeps delivery unresolved
+   and assigns a follow-up just as reliably and cheaply, retain it.
+
+Compare [the book’s existing local observations](three_defended_contributions.md#what-would-make-the-extra-work-worthwhile)
+before designing a new study. None of these readings establishes
+that the proposed alternatives have passed the tests above.
 
 ## Conventional authority and change workflow {#ordinary-authority-workflow}
 

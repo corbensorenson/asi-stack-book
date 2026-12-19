@@ -1,0 +1,369 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Fitting and reusing a model {.unnumbered}
+
+Two passengers ask for directions from the same station. The first
+seven tokens are identical and the two continuations diverge at
+token eight. Memory comes in blocks of four slots. **Can both
+passengers put their eighth entry into the last free slot?**
+
+## Trace the fork {#copy-on-write}
+
+Call the blocks A, B and C. The allocator can place them anywhere.
+A block table maps positions in a sequence to these physical blocks.
+A reference count records how many active sequences use each block
+in this simplified allocator.
+
+| Event | First passenger | Second passenger | Active physical entries |
+|---|---|---|---:|
+| Prefill seven positions | A B | — | 7 |
+| Fork at seven | A B | A B | 7 |
+| First passenger appends X | A C | A B | 11 |
+| Second passenger appends Y | A C | A B | 12 |
+| First passenger leaves | — | A B | 8 |
+
+<details>
+<summary>Find the four entries added by one append</summary>
+
+At the fork A and B each have two readers. Writing X into B would
+change the block the second passenger expects to use. Allocate C,
+copy B's three occupied slots and append X. B now has one reader.
+The second passenger can put Y in B without making another copy.
+After both writes the two histories contain sixteen logical entries
+in twelve physical slots. Copies of positions five through seven
+account for three of those slots.
+
+</details>
+
+```{mermaid}
+flowchart TD
+  accTitle: A shared first block and two private tails
+  accDescr: Both sequences still use block A for positions one through four. The first uses C for five through seven and X. The second uses B for five through seven and Y. Leaving frees C while A remains live.
+  P[Passenger one] --> A[A · positions 1 to 4]
+  Q[Passenger two] --> A
+  P --> C[C · 5, 6, 7, X]
+  Q --> B[B · 5, 6, 7, Y]
+```
+
+[Kwon and colleagues, page 7](https://arxiv.org/pdf/2309.06180v1#page=7)
+describe this copy-on-write policy for parallel sampling. Compare
+[their physical block example](../chapters/virtual-context-abi.qmd#cache-block-trace)
+with these letters. Both examples use four slots per block. The
+logical order comes from the block table, even if physical addresses
+go backwards.
+
+**Predict.** If the common prefix ends exactly on a block boundary,
+how many old entries must be copied when the two passengers append?
+Change the prefix to eight and check.
+
+```{=html}
+<section class="infer-demo" data-inference-lab="blocks" aria-label="Shared cache blocks" hidden></section>
+```
+
+{{< include _lab.md >}}
+
+At eight, each new token starts a private block. No old entries move.
+Two full shared blocks plus two blocks containing one entry each use
+sixteen reserved slots for ten physical entries. **Six slots are
+unused**. Smaller blocks reduce this waste but require more mapping
+entries and can complicate the kernel. Distinguish unused slots inside
+allocated blocks from capacity stranded between contiguous allocations.
+
+## What kind of hit was it? {#reuse-decision}
+
+A shared prefix cache can skip computation for matching prompt tokens.
+It still takes work to read the cached state, process the rest of the
+prompt and generate the continuation. An exact completed-response
+cache can instead skip generation. It also takes responsibility for
+whether the old answer remains correct and authorized now.
+
+| Candidate | Before counting a hit | Reason to miss |
+|---|---|---|
+| Computed prefix | Same model, adapter, tokens, positions, masks, state format and authorized domain | A changed system instruction affects every later position |
+| Completed response | Same request meaning, data version, permissions and validity interval | The timetable changed at noon |
+| Semantically similar response | Independent checks on entities, numbers, rules and freshness | A one-digit difference changes the station |
+
+Even a literal match cannot grant access across tenants. Partition
+by the applicable trust domain. Invalidate on revocation and handle
+deletion across replicas. Cache-hit timing can also disclose information.
+A completed booking receipt must never cause a second booking when
+replayed. [Review the response-cache conditions](../chapters/context-transactions-snapshots-mounts-and-taint.qmd#response-cache-validity-exact-and-semantic-hits).
+
+## Keep, fetch or recompute? {#transfer-or-recompute}
+
+Suppose a reusable prefix occupies **512 MiB**. A remote store can
+deliver 4 GiB/s, with 12 ms of setup. A fresh prefill takes 110 ms.
+Assume these are illustrative end-to-end costs on an idle path with
+no overlap.
+
+**Calculate.** Should you transfer the state? What if compression
+halves its size and decompression costs 18 ms?
+
+<details>
+<summary>Price both paths in the same units</summary>
+
+The raw transfer needs $0.5/4=0.125$ seconds. Add setup to get
+**137 ms**. Recompute at 110 ms. The compressed transfer needs 62.5 ms
+for bytes, 12 ms to start and 18 ms to decode, totaling **92.5 ms**.
+If the compressed copy already exists, this saves 17.5 ms. If preparing
+it synchronously takes 25 ms, it loses. An approximate codec also needs
+a quality test. For exact compression verify a byte-for-byte round trip.
+
+</details>
+
+To break even uncompressed, the payload must arrive within 98 ms.
+The sustained payload rate must exceed $0.5/0.098$, about **5.10 GiB/s**.
+Measure under concurrent load. Prefetch can hide some of this time,
+and a bad prediction can evict a more valuable block.
+
+### The model itself may be the problem
+
+When the weights barely fit, first compare a smaller fully resident
+model that meets the same task requirement. With host offload, track
+how often a layer crosses the host-to-device link. With SSD offload,
+track cold reads, file-cache hits and small random reads separately.
+A memory-mapped file can have a large address range and few resident
+pages. A second fast run may measure DRAM instead of the drive.
+
+A 2 GiB weight shard crossing a sustained 8 GiB/s path once per
+decode step already uses 250 ms of transfer service per step. Without
+reuse or concurrent transfers on other links, this limits the shared
+path to four such sweeps per second. Grouping eight sequences into
+a sweep can raise aggregate token throughput. It still leaves each
+sequence waiting on the sweep. Compare with [a workload-specific residency
+plan](../chapters/fast-generation-architectures.qmd#qualification-is-workload-specific)
+and separate predicted ceilings from observed performance.
+
+## A real checkpoint reads the departure board {#board-trial}
+
+Two passengers ask about different services on the same board. The
+machine gets the first request at a new station. **How much of the
+first request's time would you promise to save?** The right answer
+can be zero, even when the next seven replies get much faster.
+
+### Establish the baseline
+
+We used one installed four-bit Qwen3-4B-Instruct-2507 checkpoint
+with MLX on a 16 GiB Apple M1. The [frozen plan](../experiments/inference_lab/board_protocol.json)
+names the model revision, stopping rule and decision threshold.
+The [generator](../experiments/inference_lab/board.py) makes a different
+32-service board at each station. Each question asks for a gate letter.
+Only the requested service number changes during a group of eight.
+The prompt fills **371 tokens** after the model's chat template.
+Each observed reply consisted of a letter followed by an end marker.
+
+A control group on station 0 started from an empty model cache. Model
+loading took 1.65 seconds after about 5.53 seconds of library imports.
+The first request took 3.41 seconds. The operating system's file
+cache was uncontrolled. Call this a fresh process, without claiming
+a cold storage benchmark.
+
+The next seven requests recomputed every token. Their median prompt
+pass through first selection took **3,059 ms**. Their median remaining
+generation time was **78 ms**. The prompt pass was the place to look.
+Speeding up the second token alone could save only a small part of
+these requests. Each clock includes host synchronization. These are
+observed client stages in a serial program, not isolated kernel times.
+
+### Change one thing
+
+**Fresh** creates empty state each time. **Reuse** also starts empty.
+Before the next request it finds the longest identical token prefix
+with the preceding prompt, discards the rest of the logical state
+and evaluates the new suffix. Keep at least one prompt token to
+produce the next scores. Never carry the answer, switch passengers
+between trust domains or cross a board boundary with this cache.
+
+The [serving loop](../experiments/inference_lab/serve.py) uses the
+same model, tokenizer, full-vocabulary greedy selection, four-token
+limit and answer check in both arms. The total clock includes template
+rendering, tokenization, cache handling, model work, detokenization
+and scoring. The stopwatch starts with the submitted request in an
+idle serial client. There is no network or queue. A 10-second
+deadline flags late replies even if they eventually finish.
+
+On two development boards, both paths got **30 of 32** right.
+Each of 16 distinct questions appeared twice in each arm, with arm
+order reversed. Both times service 1629 received E instead of H.
+Reusing a prefix preserved that mistake. The two paths took 105.12
+and 22.99 seconds respectively. All output IDs agreed and no request
+was truncated or late. The frozen rule required more than 10% less
+total time and these agreement checks. We selected reuse before
+running either path on the remaining four boards.
+
+### Check the selection on new boards
+
+Here is the first run's confirmation set. Each row combines eight
+groups of eight requests, including all eight cache builds per arm.
+There were **32 distinct questions** asked twice per arm. Each group
+starts on the same question in both arms.
+
+| Measurement | Fresh | Reuse |
+|---|---:|---:|
+| Exact and within deadline | 64/64 | 64/64 |
+| Sum of request times | 204.91 s | 46.26 s |
+| Median first request in a group | 3,189 ms | 3,163 ms |
+| Median later request | 3,178 ms | 351 ms |
+| Median later prompt pass through first selection | 3,086 ms | 277 ms |
+| Shortest to longest eight-request group | 25.29–26.43 s | 5.60–6.36 s |
+| Largest active allocation reported by MLX | 2.71 GiB | 2.71 GiB |
+
+All output IDs matched. In the reuse arm, 48 later requests retained
+359 positions and eight retained 360. The shared prefix can include a shared
+digit of the requested service number. Check actual IDs before calling
+a boundary reusable. The allocator can keep backing buffers larger
+than the live history. The process high-water reading of 1.44 GiB
+and the MLX active allocation are different meters. Do not sum them
+or use either alone as total device demand. No energy was measured.
+
+**Calculate.** A slide claims a ninefold speedup. Could it be quoting
+a real number from this run? Which number would you budget for the
+whole eight-request session?
+
+<details>
+<summary>Include the passenger who builds the cache</summary>
+
+Dividing the later medians gives $3178/351$, about **9.05×**.
+Dividing the totals for identical numbers of accepted requests gives
+$204.91/46.26$, about **4.43×**. The first request still reads the
+whole board. For an individual asking once there may be no gain.
+To size a service, measure the actual distribution of group lengths
+and reuse opportunities. These paired runs are repeated timings of
+four generated boards on one host. A perfect score on those boards
+leaves substantial uncertainty about other queries.
+
+</details>
+
+**What repeated?** A second process replayed all 200 requests.
+It produced exactly the same token sequences, including the wrong
+gate on the development board. The confirmation totals changed to
+189.125 s for fresh starts and 42.262 s with reuse, **4.48×**.
+Both arms again finished all 64 calls on time. This checks repeatability
+on the same host and prompts. It adds zero new timetables. You can
+[reconstruct both runs](guide.qmd#inference-lab) without the model.
+
+### Try to overturn the result
+
+Open the [200 recorded requests](../experiments/inference_lab/board_run.json).
+The eight profile calls and 64 development calls are outside the
+128-call confirmation comparison. Repeat the [audit](guide.qmd#inference-lab)
+without loading weights. Then try shorter common prefixes, new
+timetables on every call or many simultaneous sessions. Charge the
+live cache to the memory budget. Compare with an exact table lookup
+when a structured timetable already exists. The measured choice
+applies to these two implementations of an LLM service. Nothing
+in this comparison justifies replacing a database with one.
+
+
+## How far beyond a hit should you write? {#residency-study}
+
+A worker has finished reading a long request. Its first three blocks
+were already in a shared pool. The remaining nine are new. You can
+write them there in case somebody asks again. Every write costs money.
+
+Try two rules. **Grow** writes one more block than the number just
+reused. **Remember** also checks a directory of recently encountered
+prefixes, even those whose contents were never saved. It keeps up to
+one block beyond the larger of the resident match and the directory
+match. A directory entry can suggest a placement. Only resident contents
+can serve a hit.
+
+**Predict.** Suppose the directory recognizes the first eight blocks.
+How many new blocks does each rule write if there is room?
+
+<details>
+<summary>Count from the end of the resident prefix</summary>
+
+Grow adds $3+1=4$ blocks and keeps seven in total. Remember saves through
+block nine and therefore adds six. If the directory recognizes only the
+three resident blocks, Remember adds just one. Which rule writes less
+over a day depends on the requests, including the state each policy
+leaves behind.
+
+</details>
+
+### Run the same arrivals through separate pools
+
+We replayed the [Mooncake trace release](https://github.com/kvcache-ai/Mooncake/tree/5370adc8975ad6971fc1fa35938d3ae5beef39e8/FAST25-release)
+in timestamp order. A reusable unit here is a complete 512-token block.
+We match every ancestor and leave at least one input token for the final
+prediction. Each policy starts empty, completes every placement before
+the next arrival and evicts the least recently used block, deepest first
+on a tie. We never see the text or recover a user's identity.
+
+The first 5,000 conversation requests set the parameters. Remember was
+the strongest control across both capacities. We froze it before opening
+the remaining 7,031 requests and the separate 23,608 tool and agent
+requests. Charge one quarter of a hit for each new write. With $H$ hits,
+$W$ writes and $D$ eligible blocks the score is $100(H-0.25W)/D$.
+You can also save nothing and score zero. The price is an assumption.
+
+| Rule | Conversation, 512 | Conversation, 4,096 | Tools, 512 | Tools, 4,096 |
+|---|---:|---:|---:|---:|
+| Write nothing | 0 | 0 | 0 | 0 |
+| Write every block that fits | −19.19 | −12.74 | 19.86 | 25.44 |
+| Keep only the first two | 5.07 | 5.72 | 9.83 | 10.18 |
+| Add up to two per arrival | 4.08 | 9.16 | 34.72 | 38.70 |
+| Remember | 5.19 | 10.87 | 35.61 | 40.33 |
+| Grow | 3.93 | 11.02 | 34.56 | 39.50 |
+
+The column headings give pool capacity in blocks. Grow needed a one-point
+advantage over Remember in every column. **It cleared none.** Here is
+the most favorable comparison. In the larger conversation pool, Grow
+earned 20,871 hits on 16,704 writes. Remember earned 19,138 hits on
+10,691 writes. Which would you choose if writes cost a third of a hit?
+
+<details>
+<summary>Find the price that changes the decision</summary>
+
+The extra 1,733 hits cost 6,013 additional writes. At a quarter each
+they leave 229.75 hit-equivalents over 151,501 eligible blocks, or
+**0.152 point**. At a third they leave a deficit. The break-even price
+is $1733/6013$, about **0.288 hit per write**. Removing a single
+500-arrival period from the bill can also reverse the small advantage.
+
+</details>
+
+For the smaller conversation pool and the two tool pools, Grow found
+fewer hits and wrote more blocks. Its differences were −1.266, −1.050
+and −0.833 points. Even a free write could not rescue those comparisons.
+In the small tool pool, 29,061 of Grow's 30,830 placements earned no hit
+before eviction or the end of the trace. Some might have helped later.
+The 95th percentile of work left after a hit was 49 eligible blocks for
+both policies there. Better average value did little for that tail.
+
+A real directory needs memory and updates. We bounded it to one pool's
+worth of identifiers and left its operating cost unpriced. This study
+also omits network contention, active requests and generation. Before
+deploying, time directory maintenance and vary how long placement takes.
+A second arrival can outrun an unfinished write.
+
+[Recount all four comparisons](experimental-inference.qmd#residency-files)
+or [trace the allocation of one more block](../chapters/virtual-context-abi.qmd#cache-block-trace).
+
+## Researcher's bench
+
+**Transfer.** A cache-friendly scheduler groups questions about the
+same manual. It doubles the prefix hit rate. One customer working on
+a different manual keeps waiting. Would you enable it?
+
+<details>
+<summary>Measure the customer who lost</summary>
+
+Freeze arrivals, cache capacity, permissions and output rules. Compare
+arrival order, locality-first scheduling and a bounded-wait version
+on both popular and rare manuals. Record tokens actually reused,
+bytes moved, deadline misses by customer and the longest unsatisfied
+wait. Include arrivals still waiting when the test ends. The best hit
+rate can violate the service contract. Compare with [SGLang's scheduling
+assumptions](../chapters/fast-generation-architectures.qmd#reuse-is-a-scheduling-and-placement-policy)
+and explain which assumptions fail when requests arrive online.
+
+</details>
+
+[Previous · speculative generation](speculative-generation.qmd) ·
+[Course guide](guide.qmd) ·
+[Next · serving a queue](serving-a-queue.qmd)

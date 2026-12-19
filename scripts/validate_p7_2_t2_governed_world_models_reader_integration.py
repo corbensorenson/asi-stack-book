@@ -5,10 +5,10 @@ import copy
 import hashlib
 import json
 import re
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
+
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "evidence_quality/p7_2_t2_governed_world_models_reader_integration.json"
@@ -152,15 +152,18 @@ def main() -> None:
         ("erase source target", lambda value: next(row for row in value["inventory"] if row["id"] == "ext_world_models_2018")["chapter_targets"].remove(CHAPTER_ID)),
         ("duplicate source at the same count", lambda value: value["audit"]["source_crosswalk"]["primary_external_source_ids"].__setitem__(0, value["audit"]["source_crosswalk"]["primary_external_source_ids"][1])),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
-    contract = subprocess.run([sys.executable, "scripts/validate_governed_world_model_contract.py"], cwd=ROOT, text=True, capture_output=True)
+    contract = replay_validator(
+        ROOT, "python3 scripts/validate_governed_world_model_contract.py",
+        timeout=510, record_rejection=True,
+    )
     if contract.returncode:
         failures.append("governed world-model contract failed: " + (contract.stdout + contract.stderr).strip())
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P7.2-T2 reader integration failed:\n - " + "\n - ".join(failures))
     print(

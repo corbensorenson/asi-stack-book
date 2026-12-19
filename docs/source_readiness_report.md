@@ -8,8 +8,8 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 
 - `cached_existing`: 40
 - `connector_readable`: 7
-- `source_note_available_public_project`: 34
-- `source_note_available_uncached`: 583
+- `source_note_available_public_project`: 42
+- `source_note_available_uncached`: 605
 
 ## Records
 
@@ -463,7 +463,7 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 | `ext_curriculum_learning_2009` | Curriculum Learning | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_causal_calculus_1995` | A Causal Calculus for Statistical Research | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_ai_simulation_digital_twins_2025` | AI Simulation by Digital Twins: Systematic Survey, Reference Framework, and Mapping to a Standardized Architecture | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
-| `ext_nist_privacy_enhancing_cryptography_2026` | Privacy-Enhancing Cryptography | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_nist_privacy_enhancing_cryptography_2026` | Privacy-Enhancing Cryptography: Fully-Homomorphic Encryption (FHE) | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_zkllm_2024` | zkLLM: Zero Knowledge Proofs for Large Language Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_human_ai_team_meta_analysis_2024` | When combinations of humans and AI are useful: A systematic review and meta-analysis | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_human_ai_feedback_loops_2025` | Human-AI feedback loops alter human perceptual, emotional and social judgements | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
@@ -478,7 +478,7 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 | `ext_organoid_intelligence_2023` | Organoid intelligence (OI): the new frontier in biocomputing and intelligence-in-a-dish | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_nist_pqc_standards_2024` | Announcing Approval of Three Federal Information Processing Standards for Post-Quantum Cryptography | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_oecd_ai_infrastructure_competition_2025` | Competition in artificial intelligence infrastructure | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
-| `ext_eu_ai_civil_liability_2025` | Artificial intelligence and civil liability | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_eu_ai_civil_liability_2025` | Artificial Intelligence and Civil Liability: A European Perspective | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_cultural_alignment_llms_2024` | Investigating Cultural Alignment of Large Language Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_multilingual_evaluation_state_2026` | The State and Fate of Multilingual Contextual Evaluation in the NLP World | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_kimi_k3_2026` | Kimi K3: Open Frontier Intelligence | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
@@ -679,3 +679,33 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 | `ext_trace_continual_2023` | TRACE: A Comprehensive Benchmark for Continual Learning in Large Language Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_neural_text_degeneration_2020` | The Curious Case of Neural Text Degeneration | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_parity_bpe_2026` | Parity-Aware Byte-Pair Encoding: Improving Cross-lingual Fairness in Tokenization | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `circle_selector` | What can a selector actually know? | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
+| `circle_rankings` | A cap threshold for simultaneous majority failures in fixed rankings | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
+| `circle_certificates` | When one extra error costs arbitrarily many labels | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
+| `circle_decisions` | When a better estimate makes a worse decision | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
+| `circle_hindsight` | How much of an adaptive inference oracle is hindsight? | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
+| `circle_feedback` | The price of feedback with unequal probe costs and shared faults | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
+| `circle_observation` | When should an agent buy a fallible observation? | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
+| `circle_screening` | How many answers must we inspect before ruling out a router? | `source_note_available_public_project` |  |  | source note available from inspected public project source; not part of Google Drive cache manifest |
+| `ext_min_p_2024` | Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_scaling_transformer_inference_2022` | Efficiently Scaling Transformer Inference | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_gqa_2023` | GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_deepseek_v2_2024` | DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_flashattention_2022` | FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_awq_2023` | AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_orca_serving_2022` | Orca: A Distributed Serving System for Transformer-Based Generative Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_sarathi_serve_2024` | Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_distserve_2024` | DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_flexquant_2025` | FlexQuant: A Flexible and Efficient Dynamic Precision Switching Framework for LLM Quantization | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_cascade_deferral_2023` | When Does Confidence-Based Cascade Deferral Suffice? | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_prefix_recency_2026` | When Fancy Eviction Fails: Rethinking Cache Replacement For LLM Prefix Reuse | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_kvlearn_2026` | To Keep or Not to Keep: Learning KV Cache Retention in Disaggregated LLM Serving Systems | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_learned_prefix_caching_2025` | Learned Prefix Caching for Efficient LLM Inference | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_dpr_2020` | Dense Passage Retrieval for Open-Domain Question Answering | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_nlp_significance_2018` | The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_calibration_guo_2017` | On Calibration of Modern Neural Networks | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_xgboost_2016` | XGBoost: A Scalable Tree Boosting System | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_q_learning_1992` | Q-learning | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_clip_2021` | Learning Transferable Visual Models From Natural Language Supervision | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_patching_practices_2023` | Towards Best Practices of Activation Patching in Language Models: Metrics and Methods | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_ddpm_2020` | Denoising Diffusion Probabilistic Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |

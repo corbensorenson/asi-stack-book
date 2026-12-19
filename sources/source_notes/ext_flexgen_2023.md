@@ -5,15 +5,14 @@
 | Source ID | `ext_flexgen_2023` |
 | Source title | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU |
 | Ingestion date | 2026-07-23 |
-| Source version / URL | arXiv:2303.06865v2, https://arxiv.org/abs/2303.06865 |
-| Ingestion basis | Public arXiv abstract and metadata inspected; paper and code not reproduced locally. |
+| Source version / URL | arXiv:2303.06865v2, https://arxiv.org/abs/2303.06865v2 |
+| Ingestion basis | July metadata and abstract review, followed by selected primary-paper passages on 2026-12-11. No local inference run. |
 
 ## Thesis
 
-FlexGen is the clearest source for workload-aware planning across GPU, CPU, and
-disk. It targets latency-insensitive batched generation and therefore also
-provides the book with a critical negative boundary: high throughput through
-batch amortization is not interactive inference.
+FlexGen schedules work across GPU, CPU and disk for offline batches.
+Reusing a loaded weight across many prompts can raise throughput
+while one person still waits too long for an answer.
 
 ## Mechanisms
 
@@ -24,12 +23,26 @@ batch amortization is not interactive inference.
 
 ## Evidence
 
-- The abstract reports source-specific OPT-175B and HELM throughput results on
-  a single 16 GB GPU.
-- Those results are scoped to the reported workload, models, compression,
-  planning, and hardware.
-- This repository has not reproduced the planner, compressed state, throughput,
-  latency, quality, or storage behavior.
+The accelerator is one part of the system. [Table 1, p. 7](https://arxiv.org/pdf/2303.06865v2#page=7)
+lists a 16 GB T4, 208 GB of host memory and a 1.5 TB SSD.
+The **Workload** paragraph on the same page defines the rate as
+generated tokens divided by combined prefill and decoding time.
+The authors used padded synthetic inputs and dummy weights for
+timing, with real weights in a separate accuracy evaluation. They
+sometimes projected rates from shorter generations. The passage
+does not identify every projected cell. Keep this distinction
+when using a row to plan a service trial.
+
+[Table 2, p. 8](https://arxiv.org/pdf/2303.06865v2#page=8)
+separates compression settings and normalizes a multi-device
+Petals result per GPU. Equal per-device rates would still leave the
+time for one user unresolved.
+
+In [Table 4, p. 9](https://arxiv.org/pdf/2303.06865v2#page=9)
+with 512 input tokens, disabling disk leaves the displayed OPT 30B
+rate at 7.32 tokens per second. The 175B case runs out of memory.
+Inventory failed configurations alongside observed rates. Treat
+the full system and each ablation as one study.
 
 ## Failure Modes
 

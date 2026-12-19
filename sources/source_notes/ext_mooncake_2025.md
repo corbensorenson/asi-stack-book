@@ -6,7 +6,7 @@
 | Source title | Mooncake: Trading More Storage for Less Computation — A KVCache-centric Architecture for Serving LLM Chatbot |
 | Ingestion date | 2026-07-23 |
 | Source version / URL | FAST 2025 paper page, https://www.usenix.org/conference/fast25/presentation/qin |
-| Ingestion basis | Primary conference paper and official conference record inspected; no deployment or trace reproduced. |
+| Ingestion basis | FAST 2025 paper and conference record checked against selected passages on 2026-12-12. No local run. |
 
 ## Thesis
 
@@ -24,9 +24,17 @@ within a bounded operating region.
 
 ## Evidence
 
-The paper reports production-trace and serving-capacity results and received a
-FAST 2025 best-paper award. None of its deployment scale, performance, or
-economic results is reproduced by this repository.
+[Figure 10 and §5.3.2, PDF p. 12](https://www.usenix.org/system/files/fast25-qin.pdf#page=12)
+compare local and shared caches on ten prefill nodes, each with room
+for three million tokens. Output length is restricted to one token.
+The local scheduler already favors prefix matches. Sharing adds
+cross-node access and proactive migration. The reported reduction
+in prefill GPU computation time reaches 48% in the best case.
+
+Keep that maximum separate from mean request cost. The comparison
+does not time a typical long answer. Account for migration, lookup,
+validation, misses and queueing before using the saved GPU time to
+pay for another job. No local deployment or trace replay is implied.
 
 ## Failure Modes
 

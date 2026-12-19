@@ -4,7 +4,7 @@ chapter_id: "privacy-data-rights-and-information-flow-governance"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.1 integrated argument chapter"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_nist_privacy_framework_2020"
   - "ext_eu_gdpr_2016"
@@ -28,6 +28,10 @@ open_evidence_gaps:
   - "No source mechanism, attack, legal determination, or rights workflow has been reproduced locally."
   - "No group-privacy remedy or universal jurisdictional mapping is established."
 ---
+
+**What would you tell the person who asked for deletion?** Their record appears in a source row, a training file, a backup and a table of features calculated from the row. The first deletion succeeded. Draft a reply before closing the ticket.
+
+The [four-copy example](#worked-deletion-request-four-known-copies-unknown-influence) supports a precise update about the source row. The other three entries still need a decision of their own.
 
 ## Chapter status
 
@@ -59,27 +63,11 @@ failed defense can narrow an architectural claim.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The root-store baseline deletes one row and closes the ticket. The lifecycle path separately dispositions four known copies and preserves unknown-copy and learned-influence residuals.
+**Concrete lens.** Suppose a restore from yesterday's backup would put the original row back into the database.
 
-A system can keep every secret from intruders and still violate privacy. It can
-collect more than needed, reuse data for another purpose, combine it with other
-records, infer sensitive facts, leak one user's memory to another, retain it too
-long, or make correction and deletion impossible. Those are failures of
-permitted use, not necessarily failures of access control.
+Give each known copy a line and a named owner on the deletion checklist. For the training file, often called a shard, find out whether the next training job can still read it. For the backup, ask what happens during restoration. For the derived table, identify which values came from the original row.
 
-Treat each consequential information use as a transaction. The transaction
-must name whose information or interests are implicated, why the use is
-allowed, which data and recipients are necessary, how derivatives inherit
-obligations, what privacy guarantee and threat model apply, and what happens
-when a person requests access, correction, export, restriction, or deletion.
-Unknown copies and influence stay visible rather than being erased from the
-record. A technical action produces a bounded receipt; it never silently turns
-into a claim of legal compliance or total forgetting.
-
-Formal privacy accounting and empirical attacks answer different questions.
-Accounting bounds a declared mechanism under stated assumptions; attacks can
-expose tested implementation failures. Neither substitutes for purpose
-limitation, complete lineage, usable rights, or remedies.
+Even four confirmed removals leave two questions for the reply. Could another team have copied the file before the inventory was drawn up? Did earlier training leave a trace of this particular record in the model's behavior? A checklist can establish what happened to the named files while leaving both questions unanswered.
 :::
 
 ## Problem
@@ -128,7 +116,10 @@ access precedes governed use, and governed information use constrains later
 model-family custody.
 
 ```{mermaid}
+%%| fig-cap: "Proposed privacy review. Deleting an original can leave its contents in a summary. List that summary separately before telling the requester what disappeared."
 flowchart LR
+  accTitle: How far a request to delete data reaches
+  accDescr: Identify the people affected, the reason for use and the authority to act. Trace copies and derivatives. A failed check on purpose, recipients, retention or implementation stops the request for review. After acting, record what changed, where further work is due and who can offer a remedy.
   A["Proposed information use"] --> B{"Named person/group, purpose, authority, and necessity?"}
   B -- "no" --> Q["Deny or quarantine; assign residual owner"]
   B -- "yes" --> C["Trace source, context, memory, training, inference, output, audit, sharing, backup, and derivatives"]
@@ -204,6 +195,13 @@ A person requests deletion of a training record. The lifecycle inventory names f
 The request can close only with explicit residuals: unknown copies may exist, recipient systems may retain lawful exceptions, prior checkpoints may carry learned influence, and a changed model response would not prove forgetting. The finite transaction rejects fourteen lifecycle controls and all eight event kinds after terminal recording. It proves duplicate-free known-copy custody, not inventory completeness, deletion in fact, total erasure, privacy, legal compliance, behavioral forgetting, or influence removal.
 
 ### Protected computation inside the information-lifecycle transaction
+
+A service calculates a total from encrypted inputs. The
+[NIST project description](https://csrc.nist.gov/Projects/pec/fhe)
+addresses what the computing party needs to see. Now ask who
+gets the total, what purpose they declared and whether the
+intended release fits that purpose. The input representation
+cannot settle those questions.
 
 [Confidential and Verifiable AI Computation](confidential-and-verifiable-ai-computation.qmd)
 is the separately owned technical route for executing a bounded operation
@@ -542,13 +540,13 @@ stand in for the others or promote the chapter core by citation alone.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Privacy, Data Rights, and Information-Flow Governance's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_nist_privacy_enhancing_cryptography_2026` | Metadata-first comparator: Privacy-Enhancing Cryptography. NIST program material distinguishing fully homomorphic encryption, secure multiparty computation, zero-knowledge proofs, private-set intersection, and related privacy-enhancing techniques. It provides terminology and use-case context, not implementation security, usable performance, authorization, or end-to-end privacy. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_who_neurotechnology_landscape_2025` | Metadata-first comparator: Landscape analysis of the opportunities and challenges for neurotechnology in global health. WHO landscape analysis of neurotechnology opportunities, risks, governance questions, and global-health distribution. It supports a rights and equity boundary, not device efficacy, individual medical advice, or authorization for neural-data collection. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_agentciscope_2026` | Passage-reviewed comparator: AgentCIScope: Grounded Contextual Integrity Evaluation for LLM Agents. Check each protected attribute against its destination separately from completing the requested task. | The tasks use synthesized, explicit disclosure constraints and single-agent environments. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_nist_privacy_enhancing_cryptography_2026` | **External comparator** · Privacy-Enhancing Cryptography: Fully-Homomorphic Encryption (FHE). Input visibility and the information conveyed by an output are separate questions. | The definition says nothing about whether a particular result may be released. |
+| `ext_who_neurotechnology_landscape_2025` | **External comparator** · Landscape analysis of the opportunities and challenges for neurotechnology in global health. A common umbrella term can conceal different observations and purposes. | The classification gives no permission for secondary use of personal data. |
+| `ext_agentciscope_2026` | **External comparator** · AgentCIScope: Grounded Contextual Integrity Evaluation for LLM Agents. Check each protected attribute against its destination separately from completing the requested task. | The tasks use synthesized, explicit disclosure constraints and single-agent environments. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Prospective validation
@@ -633,6 +631,13 @@ influence, exception, and remedy under named ownership.
 
 ## Neural data and inferred mental state
 
+The [WHO overview](https://www.who.int/publications/i/item/9789240109049)
+separates four categories, including neuroimaging and
+brain–computer interfaces. Suppose a record originally served
+one communication task. A request to reuse it for an unrelated
+ranking calls for a new purpose review. A shared category name
+provides no evidence of permission.
+
 Neural signals, physiological measurements, interaction traces, and the mental
 states inferred from them are distinct data classes. An inference about
 attention, intention, emotion, impairment, or preference is not raw access to a
@@ -660,45 +665,25 @@ chapter owns the coupled human lifecycle.
 
 ## Summary
 
-Authorized access is only the beginning of privacy governance. A competent ASI
-stack binds each consequential information use to a named purpose and authority,
-tests minimization, follows information into memory, models, logs, backups, and
-derivatives, evaluates formal guarantees and real attacks separately, and
-executes rights through bounded receipts. It never turns one access decision,
-privacy parameter, attack result, deletion action, or formal proof into a claim
-of legal compliance or total forgetting.
+A person asks a research group to delete a record.
+The [inventory](#worked-deletion-request-four-known-copies-unknown-influence) names a source row, a curated shard, a backup and a table of derived features.
+Try listing them in every possible order.
+All 24 lists should send the group back to the same four objects.
+An order that makes a copy disappear would expose a flaw in the inventory process.
 
-The architectural payoff is separation with continuity. Security, context,
-training, model custody, evidence, and readiness keep their own authority, yet
-privacy and rights obligations remain attached across every handoff. Formal
-accounting and attacks remain complementary; storage, behavior, influence,
-privacy, and legal outcomes remain distinct; and unknown descendants remain
-owned residuals. The current implementation proves only that one finite record
-contract rejects specified mutations. The natural campaign, reproduction, and
-transfer burdens remain open.
+Now suppose the group documents removal of all four.
+It can tell the person which copies it removed and when.
+It still owes them an answer about further use, possible copies outside the inventory and the record’s influence on a model trained earlier.
+
+Keep a separate finding for each question.
+Withdrawing permission can change which uses the group allows today even while it investigates what remains from yesterday.
 
 ## Handoff
 
-Downstream layers receive constrained predicates and residuals, never a generic
-privacy or compliance approval. Each handoff carries the exact purpose lease,
-information and descendant identities, privacy-evidence scope, rights state,
-unresolved copies or influence, expiry, and owner. A consumer that cannot
-preserve those fields must deny, quarantine, or reopen review rather than
-silently accepting the artifact or action.
-
-- To **Confidential and Verifiable AI Computation**: carry purpose, consent,
-  information classes, allowed disclosures, descendants, rights, deletion
-  residuals, and unsupported properties into the distrust-boundary guarantee
-  vector. Cryptographic confidentiality or execution evidence may not erase
-  these obligations.
-- To **AI Supply-Chain Integrity**: bind privacy-relevant code, data, model,
-  accountant, and policy identities to provenance.
-- To **Data Engines**: execute admitted data updates and unlearning operations,
-  then return bounded storage, behavior, and influence evidence.
-- To **Benchmark Ratchets**: preserve independent privacy attacks, unopened
-  qualification, and denominator custody.
-- To **Readiness Gates**: deliver residual copies, influence, exceptions,
-  attacks, rights debt, and remedy status without release authority.
+Can a computation respect the promised purpose if the input is already out of bounds?
+Send the permitted use, expiry, disclosure terms and unresolved copies to [Confidential and Verifiable AI Computation](confidential-and-verifiable-ai-computation.qmd).
+Preserve the link to the source record when data curators report removals.
+Leave any claim about learned influence for independent evaluation and flag unresolved remedies before release review.
 
 ## Sources
 

@@ -4,9 +4,9 @@ from __future__ import annotations
 import copy
 import json
 import re
-import subprocess
-import sys
 from pathlib import Path
+
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "proofs/semantic_cluster_audits/evidence_claim_and_proof_custody.json"
@@ -89,28 +89,21 @@ def errors(data: dict) -> list[str]:
     return out
 
 
-def run(command: list[str]) -> str | None:
-    result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if result.returncode:
-        return f"{' '.join(command)} failed: {(result.stdout + result.stderr).strip()}"
-    return None
-
-
 def main() -> None:
     data = {"audit": load(AUDIT), "status": load(STATUS), "manifest": load(MANIFEST)}
     failures = errors(data)
     checks = [
-        [sys.executable, "scripts/validate_evidence_bundle_completeness_probe.py"],
-        [sys.executable, "scripts/validate_claim_ledger_completeness_audit.py"],
-        [sys.executable, "scripts/validate_accepted_transition_review_audit.py"],
-        [sys.executable, "scripts/validate_claim_state_transition_bridge.py"],
-        [sys.executable, "scripts/validate_claim_ledger_refinement.py"],
-        [sys.executable, "scripts/validate_proof_carrying_claims_refinement.py"],
+        ("python3 scripts/validate_evidence_bundle_completeness_probe.py", 135),
+        ("python3 scripts/validate_claim_ledger_completeness_audit.py", 135),
+        ("python3 scripts/validate_accepted_transition_review_audit.py", 135),
+        ("python3 scripts/validate_claim_state_transition_bridge.py", 135),
+        ("python3 scripts/validate_claim_ledger_refinement.py", 705),
+        ("python3 scripts/validate_proof_carrying_claims_refinement.py", 705),
     ]
-    for command in checks:
-        failure = run(command)
-        if failure:
-            failures.append(failure)
+    for command, timeout in checks:
+        result = replay_validator(ROOT, command, timeout=timeout, record_rejection=True)
+        if result.returncode:
+            failures.append(f"{command} failed: {(result.stdout + result.stderr).strip()}")
     mutations = [
         ("delete module", lambda value: value["audit"]["module_dispositions"].pop()),
         ("invent disposition", lambda value: value["audit"]["module_dispositions"][0].__setitem__("disposition", "strengthen")),
@@ -122,12 +115,12 @@ def main() -> None:
         ("invent support effect", lambda value: value["audit"].__setitem__("support_state_effect", "promotion")),
         ("reopen status", lambda value: next(row for row in value["status"]["semantic_proof_cluster_inventory"]["clusters"] if row["id"] == "evidence_claim_and_proof_custody").__setitem__("state", "strengthen")),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data)
-        mutation(candidate)
-        if not set(errors(candidate)) - baseline:
-            failures.append(f"negative mutation accepted: {label}")
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures:
         raise SystemExit("P4-C1 semantic proof cluster failed:\n - " + "\n - ".join(failures))
     print(

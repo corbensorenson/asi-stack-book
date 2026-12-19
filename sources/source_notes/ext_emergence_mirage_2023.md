@@ -52,3 +52,10 @@ abrupt mechanisms cannot occur.
 
 - Which metric families preserve operationally meaningful discontinuities?
 - How should a run stop when a risk threshold is measurement-sensitive?
+
+## Edition checked on December 12, 2026
+
+The two entries point to the same [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2023/file/adc98a266f45005c403b8311ca7e8bd7-Paper-Conference.pdf).
+Figures 3 and 4 ask different questions from Figure 6.
+Count this entry and [its companion](ext_emergent_abilities_mirage_2023.md) as one work.
+The efficiency and learning chapters use it for different decisions.

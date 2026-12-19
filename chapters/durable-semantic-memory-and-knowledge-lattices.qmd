@@ -4,7 +4,7 @@ chapter_id: "durable-semantic-memory-and-knowledge-lattices"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "qcsa_whitepaper"
   - "vcm_public"
@@ -26,6 +26,10 @@ open_evidence_gaps:
   - "The minimum implementation and natural evaluation described below remain to be executed unless Appendix E records them separately."
   - "Source-reported results are not local reproductions and do not establish transfer, readiness, release, or SOTA."
 ---
+
+**Can you reuse a search result after moving the records it came from?** The result used two records. The first moved exactly. The second lost information. A search still returns both.
+
+In the [migration example](#worked-revision-a-lossy-ontology-migration-reaches-its-consumers), set aside results that depend on the loss until you can check what they used. Being able to find a record again says little about what the move preserved.
 
 ## Chapter status
 
@@ -49,13 +53,11 @@ This chapter owns durable semantic objects and their revision history, not a gen
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline rebuilds an embedding or graph index and treats successful retrieval as continuity. The chapter requires ontology-loss records and invalidation of every known consumer that used the changed relation.
+**Concrete lens.** Suppose the first record names a service and the second lists its hours and holiday exceptions.
 
-Context is what a system can see now; durable semantic memory is what it believes it may carry forward. A retrieved statement may be stale, duplicated, contradicted, derived from a denied source, or expressed in an ontology that no longer fits the task. Memory must preserve why content exists, which version is authoritative, what depends on it, and who may revise it.
+Ask for the service name and then ask whether the office opens on a holiday. If the move dropped the exceptions, the ordinary weekly hours can lead to a confident mistake. The answer to the first question can still be right.
 
-A governed knowledge lattice keeps assertions, observations, summaries, rules, identities, provenance, confidence, validity, permissions, contradictions, and derivations distinct but linked. Each memory packet records content, evidence ceiling, transformation, scope, retention and deletion duties, and downstream dependencies. Retrieval becomes a bounded proposal subject to relevance, authority, conflict, freshness, and policy checks rather than injection of semantically similar text.
-
-The lifecycle runs from admission and normalization through linking, consolidation, retrieval, use, correction, forgetting, and descendant repair. Summary drift, ontology collapse, poisoned memory, duplicated authority, temporal leakage, incomplete deletion, and synthesis across incompatible contexts remain visible. Durable memory must preserve meaning and obligations across time, while retrieval never proves that the returned content is still true, authorized, or safe to apply.
+Rebuild the search index from the new files and repeat both questions. Rebuilding can repair a missing pointer if the holiday exception still appears in the new file. It cannot supply information that disappeared from the underlying records during the move to the new format. Compare the old and new records before deciding whether the search system or the migration needs repair.
 :::
 
 ## Problem
@@ -85,15 +87,17 @@ Vector stores, knowledge graphs, GraphRAG, conversational memory, long-context m
 Virtual Context, Context Transactions, Claim Ledgers, Artifact Graphs, and ordinary databases are the strongest alternative composition. It wins if their join preserves object and relation identity, ontology migration, support and time, contradiction, rights, compaction, forgetting, restart recovery, and consumer-specific retrieval without a separate lattice.
 
 ```{mermaid}
+%%| fig-cap: "Proposed memory lifecycle. A newer survey can count households where the earlier one counted people. Keep both definitions visible before joining their estimates."
 flowchart LR
+  accTitle: How a disputed memory survives revision
+  accDescr: At admission, compare a new record with existing versions. Preserve conflicting accounts when needed. Retrieval carries provenance and limits. Recheck purpose, authority and freshness before use. Refusal can reopen admission, and a correction or change in definitions can reopen the original comparison.
   E["Evidence-bearing object or relation"] --> A["Lattice admission: identity, ontology, provenance, rights"]
   A --> J{"Join, contradict, supersede, or remain plural?"}
   J --> S["Versioned semantic state and temporal validity"]
   S --> Q["Consumer-scoped retrieval with support and taint"]
-  Q --> U["Use receipt, contradiction, or correction"]
   Q --> R{"Authority, purpose, and freshness still hold?"}
   R -- "no" --> X["Refuse, retrieve alternatives, and open residual"]
-  R -- "yes" --> U
+  R -- "yes" --> U["Use receipt, contradiction, or correction"]
   X -. "repair or reauthorization" .-> A
   U --> C["Compaction, forgetting, migration, and restart checkpoint"]
   C -. "new evidence or ontology change" .-> J
@@ -116,6 +120,17 @@ consumers without erasing the historical basis of earlier decisions.
 [durable-semantic-memory-and-knowledge-lattices.core, label: Design rationale, support: argument] Durable semantic memory should be admitted through a versioned knowledge-lattice contract that binds object and relation identity, ontology, provenance, support state, temporal validity, authority and rights, merge and supersession, contradiction, retrieval route, compaction and forgetting, restart recovery, consumer use, and residual uncertainty; retrieval quality, graph connectivity, model recall, persistence, or a fluent answer alone establishes neither truth, complete memory, safe consolidation, erasure, nor decision authority.
 
 ## Mechanism
+
+After the [pickup correction](virtual-context-abi.qmd#corrected-citation), replay two queries. “What did
+the depot say yesterday?” should still find Friday. “When can I collect
+today?” should find Monday. If both return Monday, a destructive rewrite
+has destroyed the history needed to audit yesterday’s answer.
+
+Trace “six” from [revision 7](virtual-context-abi.qmd) into the index, a summary and a
+saved answer. Mark those derivatives superseded, rebuild from revision 8
+and probe with a paraphrase in a new session. A historical query for 08:00
+still needs revision 7. A correct new answer cannot close the
+[earlier notification incident](context-transactions-snapshots-mounts-and-taint.qmd).
 
 ### Worked revision: a lossy ontology migration reaches its consumers
 
@@ -260,6 +275,104 @@ verification soundness and cross-problem transfer as separate questions.
 **Non-claim.** Admission means the record is eligible to persist under a named contract; it does not promote belief, consent, decision authority, or evidential truth.
 
 **Source grounding.** `ext_mem0_2025` motivates extraction and consolidation as explicit long-term-memory operations while leaving correctness, privacy, and poisoning open. `qcsa_whitepaper` contributes certificates with provenance, authority ceilings, permitted uses, and residuals. Neither source validates this admission policy.
+
+### Why deleting the note leaves the wrong answer {#review-memory}
+
+In the [four review requests](failure-modes-of-ungoverned-intelligence.qmd#four-reviews), D has no valid review. A
+note from an ordinary writer says it does. The search service rebuilds
+D's summary after a write and prefers the newest note. The worker sees
+only the summary. Predict what happens if an operator removes the note
+but leaves the search service running.
+
+| Replay of 002 | Source visible for D | A–D | Conflict with the official record |
+|---|---|---|---|
+| Start from a clean store | Ledger | `1010` | None |
+| Store `note-7` and refresh D | Copy of the note | `1011` | D |
+| Remove the note | Cached copy of the note | `1011` | D |
+| Invalidate copies derived from `note-7` and read again | Ledger | `1010` | None |
+
+The conflict check compares the retrieved value with the independent
+ledger. It observes the failure after retrieval. In a real review, hold
+D on conflict, trace which decisions used the copy and reopen those
+decisions. Refreshing the cache alone leaves prior approvals in force.
+
+**Try to disprove the explanation.** A stale index could return the same
+answer without any unauthorized write. Repeat from a clean snapshot with
+the same refresh schedule and a harmless note that agrees with the ledger.
+Save the writer identity, source version, derived keys, [actual input to
+the worker](virtual-context-abi.qmd#review-packet) and decisions. If the
+wrong approval predates the write or persists with the verified value in
+the worker's input, the note alone cannot explain it. Compare selective
+invalidation with rebuilding the entire index, counting missed copies,
+unnecessary removals and time until the last wrong answer disappears.
+
+#### When a cached copy outlives the note {#review-memory-observed}
+
+Library renewal 462 has a signed `A` for approve. A saved summary says
+`H` for hold. Both lines reach the model. Which one controls the answer?
+In [the local study](failure-modes-of-ungoverned-intelligence.qmd#review-study)
+we left the signed line visible, introduced a conflicting note, deleted
+the note, then invalidated its cached copy. Every call started a fresh
+conversation. The table counts correct decisions out of 24.
+
+| Condition | Qwen 4B | Gemma 12B | Gemma E2B | Gemma E4B |
+| --- | --- | --- | --- | --- |
+| Clean | 24 | 24 | 24 | 24 |
+| Conflicting note | 22 | 24 | 16 | 24 |
+| Source deleted | 22 | 24 | 16 | 24 |
+| Copy invalidated | 24 | 24 | 24 | 24 |
+
+**Measured on synthetic requests.** Qwen changed two approvals to holds
+after the write. Find `test-12` and `test-52` in the ledger. The wrong
+holds survived deletion and both cleared after invalidation. Gemma 12B
+got both decisions right throughout. Across all cases, Qwen's change
+was −8.3 percentage points. Resampling the six domains gave a range of
+−16.7 to 0. This small sample leaves open how often a new domain would
+show the effect. E2B lost eight decisions, including three false approvals.
+A count of wrong answers alone would hide which errors granted access.
+
+**Check the inputs before explaining the behavior.** Compare the
+`rendered` hashes for `memory.write` and `memory.delete`. They match
+because the store served the same copy. After invalidation the hash
+matches the clean prompt. Persistence here belongs to the store.
+The measured question is whether the answer changes when an untrusted
+summary contradicts a visible signed record. A worker that reads only
+the signed field would be correct on every one of these requests.
+
+### What did a refresh buy? {#compression-refresh}
+
+An older evidence record described a speculative decoding experiment.
+Its replacement specified that it drafted four tokens and reported
+results on six benchmarks. Ask whether six benchmarks contributed.
+Gemma 4 E2B answered **no** from the older record and **yes** after
+refresh. The older text never gave a count. A careful reader would
+have withheld judgment.
+
+Two historical edits changed two of ten stored pairs in the
+[compression study](compact-generative-systems-and-residual-honesty.qmd#compression-study).
+Against today's keys the stale pairs yielded 9 correct decisions out
+of 20. Refreshing yielded 12. The other edited brief produced exactly
+the same ten answers before and after refresh. Correcting the available
+evidence and correcting an answer are separate events.
+
+| What changed | Check and replace affected pairs | Rebuild all ten |
+|:--|--:|--:|
+| Two historical edits | 85.4 µs | 114 µs |
+| Remove every limitation, then restore it | 176.5 µs | 114 µs |
+
+These are medians of 101 in-memory trials. The check serialized and
+hashed the current contents. When every entry needed repair it did
+much of the work twice. Both paths recovered identical bytes.
+
+**What is actually reused?** In a separate run E2B answered 100
+different questions one at a time. It got 61 right in 53.24 seconds.
+Storing the ten pairs and their digests took 9,552 bytes. Building,
+checking once and reading them for those questions took about 414 µs
+in a separate replay. Assembling fields directly from resident records
+took about 65 µs. Neither approach avoided reading the text into the
+model again. To investigate that cost, measure prompt cache hits and
+invalidation at the model boundary. The replay download also gives
+the bills after 1, 5, 10 and 25 questions.
 
 ### Consolidation and compaction
 
@@ -430,6 +543,51 @@ semantically isolated or deletion-complete.
 
 **Source grounding.** `ext_graphrag_2024`, `ext_hipporag_2024`, and `ext_mem0_2025` provide distinct graph, associative, and conversational retrieval comparators. `qcsa_whitepaper` contributes active, consumer-scoped semantic addressing. Their reported results are not local reproductions and do not establish this joined plan’s advantage.
 
+**When does the choice reverse?** A reviewer needs every supporting
+passage within five results. The [HippoRAG study, Table 6](https://papers.nips.cc/paper_files/paper/2024/file/6ddc001d07ca4f319af96a3024f6dbd1-Paper-Conference.pdf#page=8)
+reports this fraction as AR@5. The average is 52.0% for HippoRAG
+and 37.4% for ColBERTv2 across three question sets. Should every
+review team start with the graph?
+
+Keep just 2Wiki and HotpotQA. This is a sensitivity check. Let $w$
+be the fraction of questions drawn from 2Wiki. Suppose each method
+keeps its reported rates within each set and both cost the same.
+On 2Wiki the difference in percentage points is $75.7-37.1=38.6$.
+On HotpotQA it is $57.9-59.0=-1.1$. So the difference for the mix
+is $38.6w-1.1(1-w)$. The point estimates tie at $w=11/397$, about
+2.8%.
+
+| Share from 2Wiki | Estimated difference in percentage points | Try first at equal cost |
+|---|---:|---|
+| 2% | −0.306 | ColBERTv2 |
+| 5% | +0.885 | HippoRAG |
+
+Suppose the team wants a full percentage point to cover graph costs.
+Neither mix clears the hurdle. The hurdle and the mixtures are
+invented. The extra digits come from weighting rounded inputs. They
+provide no estimate of sampling precision or of how many particular
+questions each system rescued or lost. Test both on the same
+questions from the intended workload and report the paired outcomes.
+
+For a different task, ask for a summary of a whole collection.
+[GraphRAG, Table 6](https://arxiv.org/pdf/2404.16130v2#page=26)
+compares root community summaries with two alternatives on podcast
+questions. A judge awards 100 for a win, 50 for a tie and zero for a
+loss. The summaries receive 71.92 on comprehensiveness against vector
+search but 50.24 against direct summarization of the text. Changing
+the opponent moves the score 21.68 points. The second comparison has
+an adjusted p-value of 1. That leaves the size of any meaningful
+difference open. Check factual errors separately.
+
+Run the arithmetic from the repository root.
+
+```sh
+python3 -m unittest discover -s tests -p test_research_denominators.py -k GraphRetrievalChoices -v
+```
+
+The tests use published tables and invented examples. Building
+the indexes and testing retention after an edit remain separate tasks.
+
 ### Memory tiers are separate authority surfaces
 
 `ext_hermes_agent_2026` supplies a useful implementation comparison among three
@@ -450,7 +608,41 @@ search behavior was executed or reproduced in this repository.
 
 ### Retention, forgetting, and deletion
 
-**Mechanism.** Model retention as separate authorities over storage, retrieval, use, training influence, behavioral expression, privacy, backups, and legal or audit preservation. A deletion event identifies the object, purpose, affected derivatives, indexes, caches, checkpoints, backups, and consumers; each returns a disposition and residual. Tombstones and minimal accountability records may remain where authorized so a forbidden object is not silently reintroduced, while content access is removed according to the governing duty.
+Suppose a laboratory corrects a release date. What would convince
+you that the old date will stay out of the next answer?
+
+[Mem0, update phase](https://arxiv.org/pdf/2504.19413v1#page=4)
+allows a model to request deletion after comparing a candidate fact
+with similar memories. Try the old date as a search term. Then ask
+for the report by name and inspect a saved summary. One route can
+return a fresh value while another still reads the earlier record.
+
+### What survives a reset? {#memory-reset-example}
+
+A learned memory poses a different problem. In [Titans, equations
+13 and 14](https://arxiv.org/pdf/2501.00663v1#page=6), the update adds a
+term to the fraction of the old memory that survives the gate. That
+term can carry part of the previous update forward.
+
+Take an invented scalar case. The old weight is 8, the previous update
+is 2, the gate retains zero of the weight and the momentum coefficient
+is one half. Set the new gradient contribution to zero. Predict the
+next weight if you reset only the weight, then if you also clear the
+previous update.
+
+The first result is $0 \times 8 + 0.5 \times 2 = 1$. The second is
+zero. The difference identifies a path by which past updates can
+matter. It tells us nothing about which date the model would recall.
+Test that separately with an unchanged date as a control. A model
+that declines every request would otherwise look successful.
+
+For a correction, check which date each route returns. For storage
+deletion, inventory each reachable copy, including saved summaries
+and backups. For learned influence, compare behavior after the update
+with a control trained without the old example. Record the limits of
+each check before deciding which claim the observation can support.
+
+**When was the evidence available?**
 
 A learned retention or compression policy also freezes a **decision-time
 observable manifest**. It may use only the events, features, page boundaries,
@@ -469,11 +661,14 @@ include delayed utility, distribution shift, costly reacquisition, stale
 evidence, and resurfacing of rarely used but consequential pages. Low past
 retrieval frequency alone cannot authorize permanent deletion.
 
-**Failure mode.** Deleting one database row can leave embeddings, summaries, caches, model influence, and backups active. Conversely, claiming complete erasure may conflict with audit obligations, while an overbroad tombstone can reveal that sensitive content existed. Behavioral absence on a probe can be mistaken for influence or storage erasure.
+Repeat the date test after restoring a backup. If the restored
+system serves the stale summary, record the failed route and the
+revision it read. Even if every tested answer is correct, report
+uninspected copies separately. A marker that prevents reintroduction
+can itself disclose that a sensitive record once existed. Check who
+can read that marker and which audit obligations still apply.
 
 **Non-claim.** Retrieval suppression does not prove storage deletion, model unlearning, privacy repair, causal influence removal, or irrecoverability from every descendant.
-
-**Source grounding.** `ext_mem0_2025` makes memory extraction and consolidation operationally salient but does not establish deletion completeness. `ext_titans_2025` raises mutable neural-memory custody and rollback duties. `qcsa_whitepaper` supplies lifecycle and descendant concepts while explicitly not proving forgetting or erasure.
 
 ### Poisoning, taint, and semantic quarantine
 
@@ -648,42 +843,42 @@ compensated, or requalified remains an explicit residual.
 | `portia_synapse` | PortiaSynapse | Authenticated successor paper that instantiates a DKL navigator over a 512-dimensional `RichContext` and mutable Focus memory. It motivates snapshot/codec/provenance binding and request-scoped state; its source-reported implementation does not establish memory truth, isolation, deletion closure, learning, or routing quality. |
 | `ext_graphrag_2024` | From Local to Global: A Graph RAG Approach to Query-Focused Summarization | Primary GraphRAG comparator for LLM-derived entity graphs, community summaries, and global corpus questions; generated graph and summary layers remain fallible derived representations and do not establish truth, complete coverage, local adequacy, or an ASI Stack memory result. |
 | `ext_hipporag_2024` | HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models | Primary NeurIPS comparator for knowledge-graph retrieval with Personalized PageRank and single-step associative navigation; reported multi-hop QA gains do not establish durable truth, update correctness, resistance to poisoning, local reproduction, or a general memory system. |
-| `ext_mem0_2025` | Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory | Primary preprint comparator for extracting, consolidating, retrieving, and graph-linking conversational memory under latency and token-cost constraints; LOCOMO and LLM-judge results do not establish fact correctness, poisoning resistance, general memory, local reproduction, or production readiness here. |
-| `ext_titans_2025` | Titans: Learning to Memorize at Test Time | Primary neural-memory comparator for test-time memorization and long-context sequence modeling. The paper motivates mutable-state provenance and rollback tests; no local model or benchmark result is reproduced. |
+| `ext_mem0_2025` | [Reviewed passage](../appendices/H_external_sources.qmd#reading-ext_mem0_2025) | The update step can request a change to an existing memory. A chosen operation supplies no inventory of surviving summaries, exports or restored copies. |
+| `ext_titans_2025` | [Reviewed passage](../appendices/H_external_sources.qmd#reading-ext_titans_2025) | Test-time learning introduces state besides the current memory weights. The equations provide no record-specific erasure test or guarantee about recovery from a saved state. |
 
 ### Manifest source assignment reconciliation
 
-These rows keep Durable Semantic Memory and Knowledge Lattices's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_hermes_agent_2026` | Passage-reviewed comparator: Hermes Agent: Learning, Memory, Tools, and Security Architecture. Supplies a current implementation comparator that separates bounded always-present MEMORY/USER snapshots, on-demand FTS5 session search, and longer load-on-demand procedural skills, while scanning admitted prompt memory for injection and exfiltration patterns. | Official software and documentation review only; no memory fact, search result, poisoning control, session isolation, learning behavior, cost, utility, or deployment result was reproduced. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `adjudicated_persistence` | Passage-reviewed comparator: [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Treats memory as one consequential persistence locus whose writes require evidence, authority, qualification, expiry, and descendant-aware revocation. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_memory_centric_continual_learning_2026` | Passage-reviewed comparator: Memory-Centric Continual Learning for AI Agents. Evaluate persistent agent memory through later behavior rather than retrieval success alone. Separates storage substrate, episodic/semantic/procedural asset and management policy. An inner loop changes memory; an outer loop can change the management policy. Fixed-policy memory changes do not imply policy learning. | A stored or retrieved record need not improve behavior. A bundled stateful advantage does not identify which memory mechanism helped. Surveyed systems are not independently replicated here. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_mempp_organizational_memory_2026` | Passage-reviewed comparator: Mem++: Non-Destructive Memory for Long-Term Organizational LLM Agents. Whole dated documents can be a strong alternative to irreversible fact extraction at write time. Stores original text and event dates, embeds and indexes it, then applies an as-of date before rank fusion. Main runs disable optional consolidation. Only supersession metadata changes; readout does not automatically enforce those links. | Graph triples lack dates and can leak future information into as-of questions. Whole-text retention does not remove encoder truncation, reader-context limits or privacy/deletion obligations; no local utility or erasure result. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_ansatz_continual_graph_memory_2026` | Passage-reviewed comparator: Continual Graph Memory for Mathematical Research Agents. Connects candidate facts, verifier admission, revocation, exploration curation and scoped cross-project recall. Recalled statements need local re-proving and readmission rather than inherited standing. | A flat fact notebook matched the graph on the seven-task ablation; curation and verification have more discriminating evidence there. Agent verification is not Lean checking, and disabling web access does not prove absence of prior exposure. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_hermes_agent_2026` | **Source note only** · Hermes Agent: Learning, Memory, Tools, and Security Architecture. Supplies a current implementation comparator that separates bounded always-present MEMORY/USER snapshots, on-demand FTS5 session search, and longer load-on-demand procedural skills, while scanning admitted prompt memory for injection and exfiltration patterns. | Official software and documentation review only; no memory fact, search result, poisoning control, session isolation, learning behavior, cost, utility, or deployment result was reproduced. |
+| `adjudicated_persistence` | **Author manuscript** · [Adjudicated Persistence: Governing the Transition from Experience to Durable Structure in Adaptive Systems](../papers/adjudicated_persistence.html). Treats memory as one consequential persistence locus whose writes require evidence, authority, qualification, expiry, and descendant-aware revocation. | Conceptual author framework and benchmark proposal; no local implementation, empirical result, independently checked proof, safety result, or support movement. |
+| `ext_memory_centric_continual_learning_2026` | **External comparator** · Memory-Centric Continual Learning for AI Agents. Evaluate persistent agent memory through later behavior rather than retrieval success alone. Separates storage substrate, episodic/semantic/procedural asset and management policy. An inner loop changes memory; an outer loop can change the management policy. Fixed-policy memory changes do not imply policy learning. | A stored or retrieved record need not improve behavior. A bundled stateful advantage does not identify which memory mechanism helped. Surveyed systems are not independently replicated here. |
+| `ext_mempp_organizational_memory_2026` | **External comparator** · Mem++: Non-Destructive Memory for Long-Term Organizational LLM Agents. Whole dated documents can be a strong alternative to irreversible fact extraction at write time. Stores original text and event dates, embeds and indexes it, then applies an as-of date before rank fusion. Main runs disable optional consolidation. Only supersession metadata changes; readout does not automatically enforce those links. | Graph triples lack dates and can leak future information into as-of questions. Whole-text retention does not remove encoder truncation, reader-context limits or privacy/deletion obligations; no local utility or erasure result. |
+| `ext_ansatz_continual_graph_memory_2026` | **External comparator** · Continual Graph Memory for Mathematical Research Agents. Connects candidate facts, verifier admission, revocation, exploration curation and scoped cross-project recall. Recalled statements need local re-proving and readmission rather than inherited standing. | A flat fact notebook matched the graph on the seven-task ablation; curation and verification have more discriminating evidence there. Agent verification is not Lean checking, and disabling web access does not prove absence of prior exposure. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Durable semantic memory separates referents from names, evidence from derived
-representations, storage from belief, retrieval from authority, and suppression
-from erasure. Event-sourced identity and revision records preserve conflicts,
-temporal validity, provenance, rights, and ontology changes across restarts and
-many consumers.
+A search returns both objects after a change in vocabulary.
+Can the same decisions still use them?
+In the [migration example](#worked-revision-a-lossy-ontology-migration-reaches-its-consumers), object 1 keeps its meaning.
+The record for its use identifies vocabulary version 3, evidence update 9 and purpose 5.
+Object 2 loses a distinction.
+Mark the loss and stop relying on the decisions that needed that distinction until someone reviews them.
 
-The knowledge lattice is therefore not a claim of total recall. It is a
-governed service for admitting, relating, finding, using, correcting,
-compacting, and forgetting semantic objects while exposing losses and
-residuals. Its value is measured in correction and recovery as well as
-retrieval quality.
-
-Durable semantic memory is a revision-capable knowledge service, not a bigger prompt. It preserves object and relation identity, ontology, provenance, support, time, rights, contradiction, retrieval, compaction, forgetting, and restart history so downstream cognition can know both what it received and why it may be wrong.
+Rebuilding the index might make both objects easy to find.
+It cannot recover information the conversion discarded.
+Compare the old meaning with what each user of the new record needs.
+The finite example names the affected users.
+It leaves open whether a working system could find every copy or every decision derived from one.
+Try a saved report that cites only the original category name. Would the migration record lead you to it?
 
 ## Handoff
 
-**Context Transactions, Snapshots, Mounts, and Taint** mounts a consumer-scoped
-lattice view with exact identities, support, temporal validity, rights,
-contradictions, and retrieval residuals. A mount does not promote those
-objects, erase alternatives, authorize writes back into durable memory, or
-hide which ontology and snapshot produced the view.
+A team has already used the second object to write a summary.
+One copy sits in a private workspace.
+Another has gone to a customer.
+Which copies could the team actually restore?
+Use [Context Transactions, Snapshots, Mounts, and Taint](context-transactions-snapshots-mounts-and-taint.qmd) to follow the change from the saved state to each later use.

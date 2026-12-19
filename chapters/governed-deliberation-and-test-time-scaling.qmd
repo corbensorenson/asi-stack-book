@@ -4,7 +4,7 @@ chapter_id: "governed-deliberation-and-test-time-scaling"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "verification_bandwidth"
   - "ext_tree_of_thoughts_2023"
@@ -27,6 +27,10 @@ open_evidence_gaps:
   - "Useful test-time scaling, faithful reasoning, verifier adequacy, safety, efficiency, generality, or state-of-the-art claims remain blocked until independent model-runner, verifier, evaluator, faithfulness, cost, and handoff implementations reproduce results and transfer spans heterogeneous models, prompts, tasks, domains, languages, tools, organizations, rights regimes, attacks, updates, and time."
 ---
 
+**Would you pay for another draft or check a dependency?** The first answer says to keep an old column because the rollback script still reads it. A polished later answer recommends removal after looking at the current schema. Which file would settle this?
+
+Open the rollback script. In the [three-answer example](#worked-trace-the-polished-patch-that-lost-the-correct-first-answer), the first answer caught a real dependency that the preferred final answer missed.
+
 ## Chapter status
 
 | Field | Value |
@@ -35,11 +39,11 @@ open_evidence_gaps:
 | Part | Part III - Routing, Compression, Representation, and Substrates |
 | Status | conceptual |
 | Manuscript maturity | v0.3 claim-proof program |
-| Last updated | 2026-11-02 |
+| Last updated | 2026-12-15 |
 | Passage review notes | November 2 additions have selected primary-passage review only. |
 | Claim label | Design rationale |
 | Evidence level | argument |
-| Source loading state | source notes: `verification_bandwidth`, `ext_tree_of_thoughts_2023`, `ext_test_time_compute_scaling_2024`, `ext_deepseek_r1_2025`, `ext_s_grpo_2025`, `ext_universal_transformer_2019`, `ext_dynamic_compute_recurrent_transformers_2026`, `ext_faithfulness_information_flow_2026`, `portia_synapse`, `spider_synapse`, `ext_hybrid_reasoning_agents_2026`, `ext_recursive_language_models_2025`; raw cache: `verification_bandwidth` |
+| Source loading state | source notes: `verification_bandwidth`, `ext_tree_of_thoughts_2023`, `ext_test_time_compute_scaling_2024`, `ext_deepseek_r1_2025`, `ext_s_grpo_2025`, `ext_universal_transformer_2019`, `ext_dynamic_compute_recurrent_transformers_2026`, `ext_faithfulness_information_flow_2026`, `portia_synapse`, `spider_synapse`, `ext_hybrid_reasoning_agents_2026`, `ext_recursive_language_models_2025`, `circle_decisions`; raw cache: `verification_bandwidth` |
 | Test state | Post-v2 and post-v2.1 comparisons preserve a bounded synthetic benefit, fifteen known harms, and an actual-model 0/60 null. The replacement proof family has eight reachable stages, 59 routes, seventeen refinement declarations, two retained countermodels, eight retired flat consequences, arbitrary-run identity/non-authority invariants, exact composition and closure, and an independent lifecycle consumer rejecting 51/51 non-accepting mutations. No beneficial actual-model or independent-evaluator result exists. |
 
 ## Drafting guardrail
@@ -54,26 +58,13 @@ and readiness layers decide whether any candidate may matter operationally.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** Direct generation is the strongest simpler baseline and matched adaptive stopping at 12/32 while beating fixed deliberation's 11/32; more compute must earn admission after corruption, verification, and total cost.
+**Concrete lens.** Give one reviewer the first answer and the time the other reviewer spends generating two more.
 
-Some requests deserve an immediate answer with uncertainty visible up front.
-Others deserve careful checks and permission to stop. An
-intelligent system needs to know the difference. Spending more computation can
-produce alternative plans, catch an obvious error, or explore a difficult
-problem. It can also produce a longer, more convincing mistake.
+Give the first reviewer direct access to the script that can settle the question. Ask the second reviewer which files the final answer took into account. If the generator and its judge both omit the same script, their agreement adds little information about the proposed removal.
 
-What matters is not whether a system can think for longer. It is what it is
-allowed to spend, what kind of search it is running, who can check the result,
-and what happens when the budget ends without an answer. A high-risk request
-cannot inherit authority from model confidence or a private score. It needs a
-declared verifier, a known limit on that verifier, and a route that records what
-remains unresolved.
+In a [separate run of 32 cases](#p4m6-real-model-stopping-result), fixed deliberation repaired two errors but spoiled three correct answers. That left 11 correct answers out of 32, compared with 12 for direct generation. Adaptive stopping repaired one error and spoiled one correct answer, so the total stayed at 12 even though two decisions changed.
 
-Governed deliberation turns extra thinking into an accountable work order. The
-system may branch, revise, compare, or stop. It must keep the cost, rejected
-candidates, verifier limits, and residual questions visible. A thoughtful
-draft can then help a planner, but it never becomes permission to act merely
-because it took a long time to produce.
+The system may branch, revise, compare, or stop. It must keep the cost, rejected candidates, verifier limits, and residual questions visible.
 :::
 
 ## Problem
@@ -141,21 +132,29 @@ The claim remains at `argument`. The governed-deliberation layer owns the reques
 
 ### Publication placement and preserved technical ownership
 
-This chapter is a stable technical route beneath [Resource Economics and Token
-Budgets](resource-economics-and-token-budgets.qmd), where deliberation competes
-for scarce compute, latency, verification, and human-review capacity alongside
-direct and accelerated generation. Resource Economics owns the complete bill
-and allocation decision. This chapter retains branch and candidate custody,
-stopping policy, evaluator-dependence limits, corruption-versus-repair
-measurement, abstention, escalation, and bounded planning handoff. Publication
-nesting transfers no claim, source, proof, test, evidence, or authority, and it
-does not change this chapter's `argument` support ceiling or stable URL.
+In the [rollback example](#worked-trace-the-polished-patch-that-lost-the-correct-first-answer),
+a fourth draft could please the verifier and still miss the dependency.
+Give the next reviewer the script. Compare how often the check repairs
+an error with how often it displaces a correct answer. Keep the discarded
+drafts and record when the reviewer stops, abstains or escalates.
+
+This chapter owns that comparison and the handoff to planning. It remains
+at `argument`. [Resource Economics and Token Budgets](resource-economics-and-token-budgets.qmd)
+asks which work must wait while the reviewer checks the script. A better
+answer on one migration cannot settle that allocation.
 
 ### Claim-source mapping status
 
-All eight assigned sources now have exact bounded mappings. Verification Bandwidth provides passage-reviewed local conceptual lineage; Tree of Thoughts, test-time compute scaling, DeepSeek-R1, S-GRPO, and Faithfulness as Information Flow provide passage-reviewed external comparators; Universal Transformer and Dynamic Compute provide metadata-first recurrence and halting comparators. None supplies a reproduced local reasoning, verifier, stopping, trace-faithfulness, safety, efficiency, or transfer result.
+The initial comparison drew on eight works. Further sources appear in the chapter crosswalk. Verification Bandwidth provides passage-reviewed local conceptual lineage; Tree of Thoughts, test-time compute scaling, DeepSeek-R1, S-GRPO, and Faithfulness as Information Flow provide passage-reviewed external comparators; Universal Transformer and Dynamic Compute provide metadata-first recurrence and halting comparators. None supplies a reproduced local reasoning, verifier, stopping, trace-faithfulness, safety, efficiency, or transfer result.
 
 ## Mechanism
+
+**Spend the last check?** At the [same price per accepted outcome](resource-economics-and-token-budgets.qmd),
+suppose an extra pass repairs two of twenty comparable drafts and spoils
+one. At ten units per net repair, its estimated gain is 10/20 = 0.5 units
+per draft. Stop if it costs 0.6 including review. A mandatory check cannot
+be skipped on this calculation. Re-estimate on fresh drafts selected by
+the same rule before trusting a margin this small.
 
 - Start with a deliberation request that declares the objective, risk tier,
   allowed search or revision mode, token/time/branch budget, verifier scope,
@@ -195,7 +194,10 @@ The complete governed lifecycle has eighteen stages:
 18. monitor calibration, corruption, drift, evaluator capture, cost, incidents, descendants, expiry, rollback, and residual reopening.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative search budget. Finding a plausible answer in the final second leaves no time for a required independent check. Keep it as a candidate."
 flowchart LR
+  accTitle: When more reasoning has to stop
+  accDescr: Set limits on time, branches and cost before choosing revision, sampling or search. Keep the candidates and evaluate the selection rule. An exhausted budget or uncertain review can end in abstention. A bounded pass still goes to planning and permission checks. Record costs on either path.
   R["Request, risk tier, and objective"] --> B["Think, time, branch, and cost budget"]
   B --> M["Declared mode: revise, sample, or search"]
   M --> C["Candidate and branch record"]
@@ -279,6 +281,32 @@ give no net accuracy advantage to the extra inference in this comparison.
 Usefulness in another setting depends on error severity, costs, and whether
 the same tradeoff recurs on an independent workload. The chapter remains at
 `argument` support.
+
+### Which score would you trust for a single decision? {#score-or-choice}
+
+The four stopping policies above cover 14 successes between them,
+against 12 for the best fixed rule. The two repairs matter only if we
+can select them without seeing the answers. Try choosing a scoring rule
+on a smaller tree first.
+
+| Path probability | .400 | .400 | .192 | .008 |
+|---|---:|---:|---:|---:|
+| Sampled score difference | 1 | 1 | 1 | −104 |
+| Conditionally averaged difference | −.04 | −.04 | .96 | .96 |
+
+Both rows have mean .16 in the same scaled units. Pick the second for
+lower variance. Now choose the better intervention whenever the sign
+is positive. The second row makes that choice only **20%** of the time.
+The first makes it **99.2%** of the time. Its rare large error dominates
+the variance but changes just one decision.
+
+[The four-leaf construction](../papers/circle_decisions.html) shows
+how the criteria separate. The WO12 channel pilot went the other way.
+On 40 evaluation prompts with separate selection and scoring paths,
+integration had lower regret at all four tested budgets. At eight draws
+it lost 0.055 millinats per token against 0.500 for sampling.
+[Price the choice on fresh paths](resource-economics-and-token-budgets.qmd#fresh-selector)
+before buying more draws.
 
 ### Two ways to change the inference process {#recursive-context-and-hybrid-reasoning}
 
@@ -734,16 +762,17 @@ training eliminates reward hacking.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Governed Deliberation and Test-Time Scaling's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `ext_faithfulness_information_flow_2026` | Passage-reviewed comparator: Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning. Provides a causal-information-flow objection to treating longer or more plausible deliberation traces as faithful, and supplies sufficiency, completeness, and necessity as separate evaluation targets. | The reported interventions do not establish that any ASI Stack deliberation route is faithful, useful, or safe, and transcript inspection alone cannot establish necessity. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_hybrid_reasoning_agents_2026` | Passage-reviewed comparator: Hybrid Reasoning Agents. Interleave continuous latent computation with text-based tool interaction in one generation process. A residual HybridLink maps hidden states back to input embeddings. Entry/exit anchors switch mode; accumulated KV state carries the hybrid trajectory across turns. HybridSFT and HybridRL train coordination and mode choices; replay retains recorded latent inputs. | Readable projection is not complete causal reasoning recovery, adversarial monitor reliability or confidentiality. A text-only transcript cannot reconstruct the full latent/KV state. Token savings do not by themselves measure complete execution cost. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_recursive_language_models_2025` | Passage-reviewed comparator: Recursive Language Models. Treat long input as an external object that a model can inspect and recursively process with code. A persistent REPL holds the prompt and intermediate values. The root receives bounded metadata and writes code that invokes submodels on programmatically selected material; outputs can be assembled in variables. | Subcalls can explode in cost; guardrails and natural long-context tasks remain open. Stored input does not establish complete coverage, faithful summaries or permission to execute generated code. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_dory_loop_budget_2026` | Passage-reviewed comparator: Dory1.0-4B: A Looped Normalized-GPT. A normalized transformer reuses its middle block at different inference depths and retains the last loop’s decoding cache. | The base accuracy table gives no workload-specific latency or cost per accepted answer. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_huginn_2025` | Passage-reviewed comparator: Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach. A recurrent core between input and output layers spends compute before producing the next token. | Extra latent depth benefits selected tasks and costs another core execution. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_loop_schedule_2026` | Passage-reviewed comparator: Loop-Count Schedules in Looped Transformers: An Empirical Study. The distribution of loop counts during training affects how a gated recurrent update acts at later inference depths. | The November preprint studies a 46M–110M ladder on 2B tokens. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `ext_faithfulness_information_flow_2026` | **External comparator** · Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning. Provides a causal-information-flow objection to treating longer or more plausible deliberation traces as faithful, and supplies sufficiency, completeness, and necessity as separate evaluation targets. | The reported interventions do not establish that any ASI Stack deliberation route is faithful, useful, or safe, and transcript inspection alone cannot establish necessity. |
+| `ext_hybrid_reasoning_agents_2026` | **External comparator** · Hybrid Reasoning Agents. Interleave continuous latent computation with text-based tool interaction in one generation process. A residual HybridLink maps hidden states back to input embeddings. Entry/exit anchors switch mode; accumulated KV state carries the hybrid trajectory across turns. HybridSFT and HybridRL train coordination and mode choices; replay retains recorded latent inputs. | Readable projection is not complete causal reasoning recovery, adversarial monitor reliability or confidentiality. A text-only transcript cannot reconstruct the full latent/KV state. Token savings do not by themselves measure complete execution cost. |
+| `ext_recursive_language_models_2025` | **External comparator** · Recursive Language Models. Treat long input as an external object that a model can inspect and recursively process with code. A persistent REPL holds the prompt and intermediate values. The root receives bounded metadata and writes code that invokes submodels on programmatically selected material; outputs can be assembled in variables. | Subcalls can explode in cost; guardrails and natural long-context tasks remain open. Stored input does not establish complete coverage, faithful summaries or permission to execute generated code. |
+| `ext_dory_loop_budget_2026` | **External comparator** · Dory1.0-4B: A Looped Normalized-GPT. A normalized transformer reuses its middle block at different inference depths and retains the last loop’s decoding cache. | The base accuracy table gives no workload-specific latency or cost per accepted answer. |
+| `ext_huginn_2025` | **External comparator** · Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach. A recurrent core between input and output layers spends compute before producing the next token. | Extra latent depth benefits selected tasks and costs another core execution. |
+| `ext_loop_schedule_2026` | **External comparator** · Loop-Count Schedules in Looped Transformers: An Empirical Study. The distribution of loop counts during training affects how a gated recurrent update acts at later inference depths. | The November preprint studies a 46M–110M ladder on 2B tokens. |
+| `circle_decisions` | **Project working paper** · [When a better estimate makes a worse decision](../papers/circle_decisions.html). Unbiased estimates of a fixed score can reverse order when judged by their probability of choosing the better action. | The constructed tree is a counterexample. The 40 evaluation prompts and separate scoring paths in the pilot give no universal ranking. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2 matched deliberation result
@@ -769,7 +798,11 @@ frozen local model. On all 60 held-out requests, no-deliberation,
 fixed-three-candidate, adaptive stopping, overcompute-five, and
 verifier-disabled arms each finish at 0/60 correct. Adaptive stopping exhausts
 five candidates every time, consuming 300 candidate operations without a
-single early verified hit. Because no first candidate is correct, corruption
+single early verified hit. The fourth and fifth positions both used copies
+of one response on every request. All 240 underlying generations lacked a
+closing reasoning marker. The [slot audit](routing-heads-and-specialist-cores.qmd#post-v2.1-ambiguous-routing-result)
+explains why counting five searches would exaggerate the diversity of the
+available answers. Because no first candidate is correct, corruption
 reduction cannot be estimated on this workload; the fifteen earlier
 extra-compute harms remain regression-only knowledge rather than new evidence.
 The deliberation disposition is `no_change`. Real model traces alone are not a
@@ -778,20 +811,18 @@ test-time scaling.
 
 ## Summary
 
-Deliberation is valuable when it creates a better bounded candidate, not when it
-creates an aura of thoughtfulness. A governed architecture needs a place to decide when extra
-inference is worth spending and when a result must remain a draft, a residual,
-or a request for review. That decision is neither fast decoding nor planning
-nor execution.
+Keep the column.
+The [first answer](#worked-trace-the-polished-patch-that-lost-the-correct-first-answer) identifies a rollback script that still reads it.
+The final answer recommends deletion.
+A reviewer who also overlooks the script prefers the final version.
+The fact that two judgments agree tells us little when they rely on the same incomplete view.
 
-The discipline is straightforward: treat inference time as a budget, treat
-verifier scope as a stated limit, and treat unresolved work as a durable result.
-This makes a system free to search and revise without granting its reasoning
-trace the power to authorize itself.
-
-That is the difference between a capable scratchpad and an unaccountable
-decision-maker: the former leaves a record of its limits; the latter hides them
-when a confident answer is convenient.
+Check the script directly.
+Its dependence on the column is a reason to retain the column regardless of which answer came first.
+In a new case, a check of the disputed fact might overturn the first answer instead.
+Record both directions of change and the work spent producing and checking each candidate.
+This example shows how extra deliberation can lose an answer.
+It leaves open how often that happens compared with the number of errors an extra pass repairs.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -828,4 +859,6 @@ Across 81 atoms, the terminal ledger records 81 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Governed Deliberation supplies a bounded candidate, abstention, or residual record to Artifact Compression and Resource Economics. RankFold, NeuralFold, and Artifact Compression examine how durable artifacts may become smaller without hiding what is lost, verified, or still unresolved. That successor carries forward the same requirement: an efficient representation must preserve enough provenance and fallback information for a later reviewer to understand what the system did not retain.
+The team wants to keep the early answer, the final answer and the reviewer’s evidence.
+Could it store a smaller version without losing the one reference that settled the dispute?
+In [RankFold, NeuralFold, and Artifact Compression](rankfold-neuralfold-and-artifact-compression.qmd), decide how quickly a reviewer needs to retrieve a single record before choosing the format.

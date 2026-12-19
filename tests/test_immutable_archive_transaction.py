@@ -49,6 +49,56 @@ class ImmutableArchiveTransactionTests(unittest.TestCase):
     def assert_prior(self):
         self.assertEqual(self.before, file_rows(self.output))
 
+    def test_assembly_mode_survives_clean_site_archive(self):
+        marker = self.bundle / bundles.MANIFEST_NAME
+        original = json.loads(marker.read_bytes())
+        diagnostic = bundles.build_manifest(self.bundle / "site", allow_local=True)
+        self.assertEqual(original["site"], diagnostic["site"])
+        self.assertEqual(original["source_commit"], diagnostic["source_commit"])
+        self.assertFalse(original["assembly"]["allow_local"])
+        self.assertTrue(diagnostic["assembly"]["allow_local"])
+        self.assertEqual(original, archive.inspect_bundle(self.bundle, allow_local=True)["manifest"])
+        marker.write_text(json.dumps(diagnostic))
+        with self.assertRaisesRegex(ValueError, "diagnostic assembly"):
+            self.build()
+        self.assert_prior()
+        other = self.root / "diagnostic"
+        candidate = archive.build_candidate(self.bundle, other, "v9.9.9", allow_local=True,
+                                            policy_path=self.policy_path)
+        self.assertEqual(candidate["candidate_state"], "diagnostic_clean_local_candidate")
+        self.assertEqual([], validator.validate_candidate(candidate, other, self.bundle, allow_local=True,
+                                                           policy_path=self.policy_path))
+        self.assertTrue(validator.validate_candidate(candidate, other, self.bundle, allow_local=False,
+                                                     policy_path=self.policy_path))
+
+    def test_assembly_record_and_limits_must_match(self):
+        marker = self.bundle / bundles.MANIFEST_NAME
+        original = json.loads(marker.read_bytes())
+        for changed in ({"assembly": original["assembly"] | {"builder_sha256": "0" * 64}},
+                        {"assembly": original["assembly"] | {"allow_local": 0}},
+                        {"non_claims": ["Approved for every purpose"]},
+                        {"schema_version": "asi_stack.tested_site_bundle.v0"}):
+            with self.subTest(changed=changed):
+                marker.write_text(json.dumps(original | changed))
+                with self.assertRaises(ValueError):
+                    archive.inspect_bundle(self.bundle, allow_local=True)
+        self.assert_prior()
+
+    def test_separate_tree_digest_distinguishes_renders_of_one_commit(self):
+        marker = self.bundle / bundles.MANIFEST_NAME
+        original = json.loads(marker.read_bytes())
+        cmd = [sys.executable, str(Path(bundles.__file__).with_name("validate_tested_site_bundle.py")),
+               "--bundle", str(self.bundle), "--expected-commit", original["source_commit"],
+               "--expected-tree-sha256", original["site"]["tree_sha256"]]
+        first = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        self.assertEqual(first.returncode, 0, first.stderr or first.stdout)
+        (self.bundle / "site/index.html").write_text("another render")
+        marker.write_text(json.dumps(bundles.build_manifest(self.bundle / "site", allow_local=False)))
+        second = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        self.assertNotEqual(second.returncode, 0)
+        self.assertIn("independently supplied SHA-256", second.stdout)
+        self.assert_prior()
+
     def test_unowned_file_and_empty_directory_are_preserved(self):
         sentinel = self.output / "personal-fixture.txt"
         sentinel.write_text("retain authored fixture")

@@ -2,10 +2,1286 @@
 
 Status: **active canonical successor**  
 Activated: 2026-07-16  
-Substantively revised: 2026-11-02
+Substantively revised: 2026-12-18
 Authority: Corben Sorenson  
 Machine status: `roadmap_records/post_v2_3_maintenance_transfer_and_publication_status.json`  
 Experiment authority: `docs/claim_bearing_experiment_competence_standard.md`
+
+## Inference and optimization · December 18 book milestones
+
+The [inference work order](inference_work_order.md) tracks the twelve
+lessons, offline laboratory, local serving trial and original investigations.
+Use its three acceptance gates to check progress. The research standard
+above governs any claim drawn from the new experiments.
+
+## Learning and Training · December 18 book milestone
+
+The [training work order](learning_and_training_work_order.md) follows one
+small language model from raw examples through continual learning. It pairs
+eight course chapters with an offline lab and a clean reproduction check.
+Track delivery there. The original recommendations and the research results
+below keep their own completion criteria.
+
+## December 11 research work order
+
+[Scope, acceptance criteria and all 114 original recommendations](project_improvements.md#research-credibility-and-usefulness-work-order).
+This work continues under the existing book packet. These checkpoints
+record local verification. Human learning, independent replication,
+promotion and public release each require separate evidence.
+
+### Three milestones for the remaining work
+
+On December 14, Corben selected **Finish the book** as the only active
+goal. Of the 114 [original recommendations](project_improvements.md#coverage-of-the-existing-improvement-catalog),
+86 already had local verification. The 28 still open at the split each
+have one home below. The [December 15 scope change](#current-phase-3-plan)
+removes H04 from the required work. The table preserves the original split.
+This sequence supersedes earlier scheduling instructions for this work.
+
+| Milestone | Recommendations open at the split | What the reader or maintainer should get |
+|---|---|---|
+| **1 · Finish the book** · editorial handoff | J02, J05, K01, I04 (4) | A readable HTML narrative and a reference that lets someone question a claim, find the source and check the decisive calculation. |
+| **2 · Simplify and stabilize the infrastructure** · local handoff | A08, B01, B02, B06, B08, C07, C08, D01, D02, M04, M05 (11) | Dependable builds and corrections with bounded storage, verified release inputs and accurate accessible derivatives when commissioned. |
+| **3 · Advance the original research** · active | E01, E11, H01, H02, H03, H04, H05, H06, H07, H08, H09, H10, M03 (13) | A working example, fair tests against simpler alternatives and evidence about which explanations help people learn. |
+
+#### Milestone 1 · Finish the book
+
+Start with an unfamiliar reader's question. If a model picked the right
+route, why did nobody get an answer? Follow it from
+[Unit 19](../editions/reader_manuscript/current/chapters/unit-19-routing-and-replaceable-cognitive-substrates.qmd#reader-route-score)
+to the [scored records](reader_manuscript_review.md#check-the-three-lessons-and-routing).
+The reader should be able to explain which decision succeeded, which
+output was missing and what a fair comparison would have to hold fixed.
+Use that standard to prioritize the following work.
+
+1. **Make the first page worth reading.** Start with the
+   [existing decisions on the 26 units](reader_manuscript_review.md#decisions-across-the-reader)
+   and [89 reference chapters](reader_manuscript_review.md#reference-decisions-and-corrections).
+   Fix places where a list of fields obscures the failure or where an
+   explanation loses the example before the reader can make a decision.
+   Preserve useful technical detail within reach of the explanation.
+2. **Make the two editions work together.** Follow overloaded terms
+   through an example, the glossary and the relevant reference section.
+   Explain what each field changes. Resolve repetition or gaps in the
+   mechanism, simpler alternative, failure and conclusion. Keep passages
+   that already work and reuse their recorded reviews.
+3. **Make the strongest claims easy to challenge.** For a disputed
+   comparison, check the closest ordinary method against the specific
+   source passage. Give its result, conditions, uncertainty and the
+   observation that would change the decision. Narrow or qualify claims
+   where the available evidence falls short. Keep unread sources visible.
+4. **Check the reading experience.** Trace all three
+   [investigations](reader_manuscript_review.md#reproduce-the-pilot-calculations)
+   from a prediction to the evidence and back. Reproduce their saved
+   calculations locally. Check links, the private research note route,
+   keyboard use and narrow screens where edits affect them. Reuse
+   current output and remove disposable copies after inspection.
+
+**Finish line.** Account for each unit and chapter with an existing or
+updated editorial decision. Record changed passages, why the change
+matters, relevant checks and limits in the [manuscript review](reader_manuscript_review.md).
+Hand Corben a short list of any remaining author decisions with the
+relevant passages. An editorial review cannot supply K01 author approval
+or evidence of human learning. Keep those statuses explicit. Close this
+goal at the book handoff and leave the other milestones deferred.
+
+**December 14 Reader pass.** The [26 passage decisions](reader_manuscript_review.md#december-14--where-does-the-reader-make-a-decision)
+follow the question each reader needs to settle. For example, a
+reviewer can withhold a claim while failing to cite why. Follow
+[the two paths on C3](reader_manuscript_review.md#which-comparisons-can-i-reproduce)
+and count them separately. The three lesson routes, the blank note
+and 110 disclosures worked in local Chrome at two widths. Author approval remains separate.
+
+**December 14 book handoff.** J02, J05 and I04 have local verification
+for the current text. That brings the work order to **89 of 114**.
+K01 awaits [Corben’s judgment on Units 3, 5 and 26](reader_manuscript_review.md#what-remains-for-the-author).
+The editorial pass kept 77 reference chapters and [revised twelve](reader_manuscript_review.md#which-passages-changed-in-the-reference).
+Use the [versioned comparisons](reader_manuscript_review.md#which-baseline-would-make-the-proposal-work-harder)
+before relying on a cheaper route, a faster decoder or a more complete log.
+Repeat a source check when a material claim changes, a contrary result
+appears or an experiment approaches a freeze. At handoff the 24 later recommendations
+remained deferred.
+
+#### Milestone 2 · Simplify and stabilize the infrastructure
+
+**December 14 activation.** Corben selected this milestone after the
+book handoff. K01 stays with the author. Original research was deferred at that handoff.
+Start with [storage and cleanup](repository_map.md#local-storage).
+The initial `du -sh` reading was 7.7 GB for the checkout, including
+6.7 GB under `build/`. Measure what a repeat run leaves behind and
+what survives interruption. Preserve evidence and user work. Keep
+Docker testing paused and leave new media and publication for separate
+authorization.
+
+Then finish the dependency reviews, scheduled Lean and CI
+prerequisites, command effects and time limits. Exercise clean builds,
+small edits, safe chapter addition, interruption recovery, generated
+files and retention. Measure storage and repeated work. Bind public
+claims to the exact tested revision before reporting a release.
+When derivative work is authorized, check the actual script, figures,
+captions, transcript and rights together. A new format is optional.
+
+##### December 15 infrastructure handoff
+
+**Four of eleven locally verified, 93 of 114 across the work order.**
+The checkout measured 7.7 GiB including 6.7 GiB under `build/`. Three
+rejected admission trials account for 1.09 GB of retained evidence.
+Use [a disposable trial](living_update_workflow.md#try-a-chapter-without-keeping-a-workspace)
+for ordinary edits. The next useful full run needs a reviewed new
+chapter and a resolution of the six historical Reader mismatches.
+
+| Item | Local evidence | Next decision or observation |
+|---|---|---|
+| A08 · verified | [Nine pin decisions](ci_supply_chain_pinning.md#december-14-local-review) retained the existing versions. | Review again by March 14, 2027. |
+| B01 · open | Cold Lean build passed 133 jobs. Missing tools stop preflight. | Observe pinned Lean and Lake running substantive checks on a fresh scheduled runner. |
+| B02 · open | Jobs check full history, shared setup and the [installed runtime](validation_registry_and_ci_tiers.md#tiers). | Observe clean PR, deep and release runners. Linux MLX stubs establish preflight only. |
+| B06 · open | Interrupted replacements recovered in disposable copies. A conflicting edit stopped recovery. | Verify the complete output set with the D02 chapter and compare it to the intended diff. |
+| B08 · open | [All three neural CPU comparisons](reader_manuscript_review.md#what-ran-on-december-15) matched in a clean local sparse checkout. Local `origin/main` at `77cf530f8` lacks both lesson test modules, `teaching_inputs.json` and `verify.py`. | Repeat the lessons and CPU comparison from a published revision containing those files. |
+| C07 · verified | All 477 commands declare requirements and effects. The planner refused a missing prerequisite. | Recheck contracts when commands or their inputs change. |
+| C08 · verified | The registry limits time and logs and stops child processes. | Keep eight historical validators under supervision. Standalone invocations lack that protection. |
+| D01 · verified | All 27 projection owners have PR checks. Repeated repairs skipped unchanged files. | Check new owners when registered. Hosted enforcement belongs with B02. |
+| D02 · open | Restored an existing chapter in isolation. Installation and interrupted rollback used fixtures. | Pass the real deep tier with a valid new chapter in a disposable checkout. Preserve the original July decisions. |
+| M04 · conditional | [Four caption tracks](living_update_workflow.md#which-script-do-the-captions-describe) match earlier scripts. Seven freshness failures remain across the four treatments. | On authorization, compare speech, figures, captions and transcripts on the exact candidate. |
+| M05 · conditional | Existing media and format receipts are preserved. | Require provenance, rights, format inspection and release custody for an approved derivative. |
+
+##### Local trials and limits
+
+* **B06, D01 and D02.** The [chapter trial](living_update_workflow.md#try-a-chapter-without-keeping-a-workspace)
+  restored an existing chapter in isolation. All ten checks passed and
+  the three candidate files matched the originals. Separate prose, claim
+  and source edits exposed stale projections. Repeated repairs wrote
+  nothing. The temporary 89 → 90 → 89 chapter check restored the
+  generated pages and removed 441 MB. A [Reader source build](repository_map.md)
+  repeated without rewriting any of 136 files. A separate refresh of the
+  authored Reader changed only the evidence crosswalk and its manifest.
+  A repeat preserved all 181 files. A cold Lean rebuild matched all
+  3,153 theorem declarations. Repeating the audit with the cache preserved
+  the inventory and report timestamps. An HTML rehearsal edit now
+  skips Lean. Repeated proof-depth and Reader continuity checks preserved
+  both reports. The editorial initializer now preserves all 34 reviewed
+  composition states. An interrupted repair in a copy restored both the
+  preview and manifest. Retained chapter stages now check space for validation
+  and rollback. A [paper library](repository_map.md#refresh-the-paper-library)
+  rehearsal repaired one page without rewriting the other 159 files.
+  Interrupting a second repair restored all 160. The [study excerpts](product_projection_artifacts.md#refresh-the-study-excerpts)
+  and optional verifier ZIP also recovered together. A repeat of the
+  [claim and Human view checks](living_update_workflow.md#how-do-i-recover-a-refresh-that-changes-several-files)
+  preserved all 69 files. The staged scaffold passed the temporary
+  chapter insertion and removal in 38 seconds. A later rehearsal ran
+  ten source and status writers without changing any of 98 files. Two
+  intentional edits to generated lines were repaired in 1.25 seconds.
+  The [language audit](living_update_workflow.md#how-do-i-recover-a-refresh-that-changes-several-files)
+  recovered after a forced exit between replacements. A conflicting
+  edit stopped recovery. A [v2.1 source replay](repository_map.md#verify-the-v21-source-amendment)
+  in a disposable copy restored one missing chapter and preserved the
+  other 55 files. A repeat skipped generation. The [public cache](repository_map.md#verify-the-public-source-cache)
+  now checks hashes before reuse and stages exports with their records.
+  The [proof handoff](validation_registry_and_ci_tiers.md#current-dependency-planning-and-loaded-registry-custody)
+  now installs its report and JSON together. A one-byte report edit
+  failed validation. A repair left the JSON untouched. The production
+  ledger requires review of the diff. A [recovery trial](living_update_workflow.md#how-do-i-recover-a-refresh-that-changes-several-files)
+  interrupted the claim registry, proof handoff and Reader before each
+  manifest replacement. Dependent checks stopped, an intervening edit
+  survived, and all 104 outputs matched after recovery. Repeats wrote
+  nothing. [Storage checks](repository_map.md#how-much-space-can-a-replacement-use)
+  include retained stages. Full new-chapter admission and its integrated
+  replacement check remain open.
+* **D01 is locally verified for the 27 registered projections.** Each now
+  has a [pull-request check](validation_registry_and_ci_tiers.md#what-gets-checked-before-merge).
+  A proposed chapter and manifest change selected 25 owners and 243
+  checks. A changed source note selected 17 owners. An unrelated file
+  selected none. Eleven checks moved into PR and passed locally.
+  The proof comparison uses saved declarations. Deep validation still
+  compiles and queries Lean. Hosted enforcement remains unverified.
+* **C07 is locally verified.** All [477 commands](validation_registry_and_ci_tiers.md#which-checks-can-read-the-same-checkout)
+  have reviewed execution contracts. The release plan groups 355 readers
+  when prerequisites are available. The other 122 commands can write
+  ignored output. Eleven run in [disposable copies](validation_registry_and_ci_tiers.md#replaying-checks-that-rebuild-evidence).
+  A missing Quarto executable stopped preflight. A sample chapter edit
+  selected 22 projections and 230 checks. This verifies planning and
+  refusal. Adding the composition checks to the preview dependencies
+  brought the same edit to 23 projections and 230 checks. Hosted
+  execution and full coverage of optional files remain open.
+* **C08 is locally verified for registry execution.** The runner shares
+  64 MiB of logs across each selection.
+  A forced-stop test exposed a validator that survived its runner.
+  The guarded rerun stopped it before a delayed write. A timeout now
+  waits for the guardian to finish stopping writers. A separate render
+  test covered ordinary termination and forced shutdown. All seven saved
+  score files matched across five public revisions.
+  Six [optional capture paths](validation_registry_and_ci_tiers.md#what-happens-if-an-optional-review-tool-hangs)
+  now share process and log limits. Offline checks passed on the saved
+  records. Live capture and derivative approval remain outside this work.
+  An [offline v2.0 Reader check](repository_map.md#check-the-released-v20-reader)
+  verified 59 pages and 5,432 links without changing any of the 92
+  edition files. Render and sample installation tests used fixtures.
+  Fourteen calls in eight validators rely on supervised copies. Tests
+  also rejected an unrelated Python interpreter on the search path.
+  Direct historical scripts outside the runner lack those guarantees.
+  [Release, cost and August review checks](validation_registry_and_ci_tiers.md#verify-the-saved-release-and-cost-records-offline)
+  now use local Git objects.
+  Six historical Reader checks still reject current inputs. The same
+  differences appeared in the full checkout and the smaller copies.
+  Keep the original review decisions and reconcile the changed chapter,
+  source and validator identities separately.
+
+#### Milestone 3 · Advance the original research
+
+##### Current Phase 3 plan
+
+**December 15, 2026 · 8 of 12 verified, 4 open.** The owner removed
+Docker from the plan. H04 leaves the work order without a pass. Its
+P2 study remains sealed under its original conditions. No installation,
+diagnostics, provisioning, image downloads or substitute P2 run are
+requested. This decision supersedes earlier scheduling and restart
+instructions. No result below depends on restoring P2.
+
+E01, E11, H05, H06, H08, H09 and H10 retain their local findings.
+
+**Operating goal · Finish the revised research work order.** H03 went
+first. Preserve the first inconclusive run, keep consecutive intake
+open for ordinary maintenance and coordinate one invoice pilot. Close
+the milestone when the work order verifies all 12 in scope.
+Keep the original criteria, comparable baselines, costs, failures and
+uncertainty. A screening decision supplies no experimental result.
+Use local resources without paid compute and remove disposable outputs.
+
+| Research question | What starts the work | What the research team does |
+| --- | --- | --- |
+| H03 · Locally verified | [One Circle reproduction claim](../experiments/c2_exit_ladder/README.md) | Keep the accepted narrowing and all 12 outcomes. No replacement or wider inference. |
+| H01 · Can the service handle real maintenance? | The admitted synopsis receipt mismatch and a crash after mutation. | All five Qwen3-4B calls held before writing. All five final readings were missing. Keep the attempt closed and await independently necessary work. Keep the other two assignments sealed. |
+| H02 and H07 · Which step earns its cost? | The same eligible service work as H01. No extra examples are needed from the author. | The shared decision prevented a recovery comparison. Test the mechanisms when eligible work reaches the intervention. Retain ordinary retries, backups and rollback. One task can close H01 without resolving the comparison. |
+| M03 · Does seeing the invoice help a reader make a better choice? | Coordination authorized December 15. The visual owner reviews [one invoice pilot](living_update_workflow.md#which-pilot-could-teach-more-than-the-prose). | Reconcile the tax and total fields, sources and captions. Compare the reviewed explanation with the written case on changed invoices. Keep production on hold if the comparison is inconclusive. Audience recruitment and publication require separate decisions. |
+
+**December 15 intake.** Starting with the [source audit](source_evidence_audit.md#external-literature),
+we checked the first external source listed by reach. [EGGROLL §4.2](https://arxiv.org/html/2511.16652v2#S4.SS2)
+shares base weights across examples with different inputs. Their activations
+can differ. We corrected the [worked explanation](../chapters/governed-model-training-distributed-optimization-and-scaling.qmd#L519)
+and [source note](../sources/source_notes/ext_eggroll_hyperscale_es_2026.md).
+The illustration has no corresponding tracked claim to change.
+
+**H01 · First development assignment.** The first two natural reports
+remain sealed. The third reproduced a synopsis receipt mismatch against
+79 inputs in a clean revision. It received development allocation.
+The [model amendment](p5_natural_stateful_service_campaign_preregistration.md#december-15-model-amendment)
+uses the installed Qwen3-4B. Three of five exact responses passed,
+followed by six of six fresh operation choices. The
+[live replay](p5_natural_stateful_service_campaign_qualification.md#first-development-assignment)
+retains the failed zero-admission check. The [separate qualification and run](../experiments/governed_operations_argument_exit/development/block/README.md)
+covered exactly this development task. Five fresh calls chose HOLD.
+The grader found five stale receipts. No worker wrote a change or
+experienced the assigned crash. The December 16 [observations](../experiments/governed_operations_argument_exit/development/block/readings.json)
+include 15 valid readings and five missing after the clocks diverged by
+548 seconds. Count those final gaps as failures for safety and recovery.
+The case is closed without H01 credit. Keep both protected tasks sealed.
+
+**H01, H02 and H07 · Matched rehearsal.** The [offline rehearsal](../experiments/governed_operations_argument_exit/development/README.md)
+kept the 10/15 initial choices and the 15/15 choices on a clarified
+policy with new examples. All five workers exited after staging. The
+transactional method and the governed method both restored their prior
+files after persistent health failure. A conventional check on the
+previous downstream file prevented the same overwrite as the governed
+method. Both primary methods retained this check for the real task.
+
+**H02 and H07 · Crash after a write.** Four distinct payloads hid
+eight physical inserts after blind retries. Either a unique key or
+a transactional prior read kept the count at four. The
+[separate reader](p5_natural_stateful_service_campaign_qualification.md#when-is-retrying-a-write-safe)
+passed 24 authored controls. Retain both options for the conventional
+baseline. No natural advantage or elapsed recovery follows.
+
+**H03 · First qualifying proposal, December 15.** The registered
+reproduction command for the Circle claim read a saved record and
+schema without launching a build. We [froze the proposal](../experiments/c2_exit_ladder/proposal.json)
+before [deciding its scope](../experiments/c2_exit_ladder/adjudication.json).
+The June external build, the local July target and the check of saved
+results have different evidentiary roles. All methods accepted that
+narrowing. Only full review rejected the wrong parent claim, unsupported
+external rebuild and stale dossier. The [12 comparisons](../experiments/c2_exit_ladder/README.md)
+used an explicit scope and authored errors. No general detection rate,
+support change or release follows. The first result is terminal.
+
+**H02 and H07 · Conventional control.** In [ten public cases](p5_natural_stateful_service_campaign_qualification.md#can-an-ordinary-database-prevent-the-bad-write),
+an ordinary database guard prevented all three forced invalid inserts.
+The same retry budget delivered every valid payload. A later event check
+detected all three violations without that guard. With the guard in place
+we saw no separate advantage. Preserve this ordinary option wherever the
+receiver can check permission in the same transaction.
+
+**M03 · Coordinated pilot.** Two rounds of source critique informed
+[one interactive storyboard](invoice-pilot/storyboard.html). It lets a
+reviewer compare a changed reporting cutoff with a changed repair price.
+The [written case](invoice-pilot/written.html) includes the same prediction
+and a concealed answer. The [handoff](living_update_workflow.md#which-pilot-could-teach-more-than-the-prose)
+keeps production and learning claims open. The [draft comparison](invoice-pilot/comparison.md)
+adds narration, picture checks and a proposed masked assessment for 12 pairs.
+
+An ordinary report can be as short as “I saw ___ at ___ and expected
+___.” A claim question can be “This passage says ___. Does this source
+mean we should narrow it?” Keep private material and proposed fixes out
+of the first report. The team can also identify eligible cases during
+normal maintenance. Do not manufacture a case to fill a slot.
+
+Use local Python, Git and SQLite for the public checks. The natural
+service study also requires its pinned MLX model. Recheck the local
+cache only when an eligible task warrants it. Estimate missing bytes
+and seek owner agreement on storage before any large download. Preserve
+pending edits and use a clean source revision for admission. No model
+is needed for the claim review or pilot decision.
+
+The dated notes that follow preserve earlier counts and dispositions.
+Use `--work-order` for the current selection.
+
+##### Research history
+
+**December 15 activation.** Corben selected the research milestone. Seven
+infrastructure items remain open at the local handoff. K01 stays with the
+author. The [C2-EL protocol](../experiments/c2_exit_ladder/preregistration.json)
+still awaits the first independently needed claim disposition. The current
+source counts and an already edited exploratory science claim cannot supply
+a prospective decision. No eligible pending packet was identified. Keep
+all three routes frozen until admission. Preserve the zero-task natural
+service allocation and P2 resource hold.
+
+**C2-EL freeze check, December 15.** The first main commit containing
+the protocol is `d85a1b14fd7f4277a0deb1db22b30f605f3579a8`. Its parent
+matches the preregistration. The file still matches that commit exactly.
+Five edits to copies passed the previous structural check. They changed
+proposal selection, the governed route, the inconclusive disposition,
+the identity fault or the positive control while keeping the expected
+labels. The [validator](../scripts/validate_c2_exit_ladder_preregistration.py)
+now checks the original bytes before parsing. The [regression test](../tests/test_c2_freeze.py)
+rejects all five edits and two changes hidden by parsing. This establishes
+which protocol to use. It cannot establish proposal priority or an
+unknown disposition. H03 still awaits an eligible proposal.
+
+**H03 intake and compiler review, December 15.** Through local main
+`77cf530f8`, the five first-parent changes to the decision files after
+the freeze updated summaries, added two chapter decisions or revised
+wording. None supplies an undecided proposal. The 115 accepted transitions
+and two administrative records include no open review. The current
+core ledger records 22 accepted no-change and 67 no-promotion decisions.
+The benchmark and deployment chapters needed two source-count corrections
+after the Circle Math additions. Their decisions stayed fixed.
+
+In [isolated checks of old records](public_status_contract.md#can-a-claim-change-without-changing-a-count),
+the status compiler accepted a changed claim and a duplicate with the
+same totals. Even a refreshed graph could carry failed verification.
+The compiler now checks the reviewed graph and applies the existing
+transition rules before reporting counts. Those controls cannot fill
+the natural slot. No route was run, proposal admitted or claim promoted.
+
+**First local result.** In the [recovery comparison](p5_effect_complete_reference_report.md#should-the-worker-retry),
+checking before retrying saved three calls and added four reads.
+Both rules resolved the same three deliveries. Prefer the simple keyed
+retry here. Trusting an unrelated success caused four wrong decisions
+in seven cases, even in a separate process. The four-file replay ran
+in a clean environment. At that point E01 still needed a new implementer's
+account of the handoffs. This exercise stops at proposing a lesson.
+
+**December 15 goal.** Finish all 13 research items, starting with E11.
+The first local verification brought the work order to 94 of 114.
+In the [word-completion experiment](../experiments/adaptive_completion/README.md),
+learning from earlier units gained 1,309 correct suggestions and lost
+856 on the final five. A bad rule failed qualification. The conventional
+refit tied removable memory and used less storage. The local service
+expired its grant, retired memory and its index, refused a stale handle
+and reproduced the fixed model on 22,137 queries. No production or
+reader benefit has been measured.
+
+**December 15 transfer and stopping decisions.** Five of 13 locally
+verified, 98 of 114 overall. The [transfer comparison](../experiments/adaptive_completion/README.md#did-it-travel-beyond-the-reader)
+used the earlier vocabulary on all 89 technical chapters and docstrings
+from 20 Python modules. It fixed family weighting, a one-point minimum,
+omission checks, missing-data rules and a finite repair budget before
+scoring. With an ordinary document cache, the mean gain was 1.65 points
+on the book and 1.03 on Python. Dropping one family could push the Python
+gain below one point. Keep the ordinary cache there. H05, H06 and H09
+apply to these new comparisons only. No protected design changed.
+
+H10's [stopping decisions](three_defended_contributions.md#when-should-a-team-stop-paying-for-the-extra-step)
+cover the three defended contributions. Use ordinary Git for the tested
+repairs and the register first for the five corrections. With equal access
+the gateway resolved no additional cases. Price the requests and bytes
+before choosing a placement. Keep total cost open where operator work,
+maintenance and delay are unknown.
+
+**December 15 cost and evaluator review.** Six of 13 locally verified,
+99 of 114 overall. H08 covers the [complete local cost comparison](../experiments/adaptive_completion/README.md#would-a-smaller-refit-deliver-the-same-service).
+The initial instrument failed before a measurement. After joint
+qualification, a conventional refit and governed memory returned the
+same predictions, with 6,412 correct in 22,137. The refit saved 620,289
+installed bytes. Both detected the changed index in the separate stress
+runs. The calculation includes training, rejected proposals, checking,
+fallback and retirement. No continuing operator time or production
+economics can be inferred.
+
+**H02 and H07 remain open.** The [July instrument readback](p5_natural_stateful_service_campaign_qualification.md#december-15-findings)
+found that all 60 candidate packets could be matched to their arms and
+both reports came from the worker. In 18 diagnostic changes after
+reporting, the evaluator accepted the unchanged reports while direct
+inspection found the changed state. Treat July as an authored control.
+Requalify with opaque assignments, independent observations and actual
+conventional recovery opportunities before drawing any natural-task
+comparison. The frozen protocol, task slots and prior decisions stand.
+
+A [blinded local scorer](p5_natural_stateful_service_campaign_qualification.md#what-can-a-blinded-scorer-check-directly)
+found 42 mismatches and withheld judgment on 18 cases with no receiver
+evidence. It detected every one of the 18 subsequent changes. On a
+separate SQLite control it distinguished a safe retry from two inserts
+with the same final contents. No natural task or campaign arm was added.
+
+The [interrupted training comparison](p5_stateful_service_reference_report.md#which-check-stopped-a-stale-write)
+kept the ordinary receiver transaction, backup, retry and insert history
+in all 32 local runs. Eight early reads saved three restores and 24
+training steps. Earlier screening and a second log prevented no additional
+writes. This is a timing result for one local request. The [input check](p5_natural_stateful_service_campaign_qualification.md#can-this-checkout-run-the-model-now)
+found no frozen model files in the configured cache, a changed checkout
+and zero admitted tasks. Keep H01, H02 and H07 open. The historical
+canary cannot establish current runtime readiness.
+
+**H04 observation before removal from scope.** At 21:57:03 UTC on December 15, 2026,
+`shutil.disk_usage` at the checkout reported 82,363,490,304 free bytes.
+That cleared the [host floor](../evidence_quality/p2_resource_ceiling.json)
+of 53,687,091,200 bytes by 28,676,399,104. This observation expires as
+the volume changes. The original protocol required owner acceptance
+of a fresh combined preflight before any pull or materialization.
+No new receipt was issued.
+
+The previous [receipt check](../scripts/validate_p2_r3a_capacity_preflight.py)
+accepted three separate edits to each of four failed receipts in memory.
+A passing state, permission to proceed and a consistent daemon summary
+could each contradict the command results. The check now pins the four
+original files and derives the decision from free bytes and all three
+daemon probes. It rejected 56 edits. A separate in-memory comparison
+varied free bytes by −1, 0 and +1 around the floor and each probe between
+success, failure and timeout. Only two of 81 combinations allowed entry,
+both with all probes successful. These checks leave all four historical
+failures intact and say nothing about current daemon availability.
+
+**M03 remains open.** The [invoice pilot comparison](living_update_workflow.md#which-pilot-could-teach-more-than-the-prose)
+found that the tax field feeds the total check. The script's source
+contract requires both fields. All four retained chapter texts and three
+source contexts have changed since treatment. Resolve those discrepancies
+with the visual owner before testing the pilot against the written example.
+There is no current audience result.
+
+**E01 first-run check.** The [offline exercise](p5_effect_complete_reference_report.md#give-a-new-implementer-the-exercise)
+now exposes intermediate file state. The first inspector accepted both
+a missing restore and a branch reset in place of compensation. The
+revised checks rejected both. The exercise ran in an empty Python
+environment with the system Git. That replay checked execution only.
+
+**E01 independent walkthrough, December 15.** Seven of 13 research
+items and 100 of 114 recommendations are locally verified. A
+[fresh agent with only the original kit](p5_effect_complete_reference_report.md#what-did-the-first-implementer-recover)
+identified a Python version mismatch, found 3.12.5 and ran both commands
+without coaching. It explained all five handoffs and distinguished six
+observed rejections from six skips. The revised instructions and brief
+display preserved the detailed results. The same-host exercise leaves
+human understanding, general environment reproducibility and live
+deployment open.
+
+**H02 and H07, permission at insertion.** An [ordinary receiver transaction](p5_natural_stateful_service_campaign_qualification.md#can-a-later-reading-establish-permission-at-the-write)
+refused all three requests made during a temporary grant or source
+change. The test then inserted each refused effect itself. Once the
+original permission returned, all ten final snapshots matched. A
+receiver record taken at insertion distinguished the three injected
+effects from the seven ordinary writes. It added evidence for review
+and prevented no additional writes. Keep these local controls separate
+from natural campaign outcomes. The E01 account concerns a solved
+historical task and changes no tracked claim. It supplies neither a
+P5 candidate nor a C2-EL proposal.
+
+**December 15, admission review.** The P5 service controls and C2-EL
+use separate protocols and can be checked locally without starting it.
+Before the first natural task, the [P5 admission review](p5_natural_stateful_service_campaign_qualification.md#could-the-same-task-be-replayed-in-a-clean-worktree)
+found the intake seed had also been used for execution order. All 55
+synthetic order comparisons differed. The corrected command uses the
+two declared seeds, checks proposed source files against committed bytes
+and rechecks receipt assignments. All 25 rejection controls passed.
+That diagnostic preceded the [first admission](#current-phase-3-plan).
+H01 subsequently reached all five decisions under a separate qualification.
+
+**H02 and H07, elapsed observation.** The [five-minute check](p5_natural_stateful_service_campaign_qualification.md#what-can-disappear-between-two-observations)
+used six copies of one request. Adding 54 intermediate reads to 12
+endpoint reads caught a temporary file change and a missing receiver.
+Both schedules missed a three-second change. The two longer campaign
+windows remain unmeasured. These controls confer no recovery credit.
+
+**Next decisions.** Keep eligibility, resource and protected evaluation rules intact.
+Compare handoffs, claim corrections and observation
+access against competent simpler methods with uncertainty, full costs
+and stopping rules. Keep W11's private delayed exercise separate from
+optional reader studies. Test what a video adds before scaling production.
+Leave human transfer untested until there are human results.
+
+W12 applies separately at each handoff. Preserve the historical records,
+unresolved objections and actual costs of that milestone. No later study,
+media build, hosted check or deployment is a prerequisite for the
+editorial handoff.
+
+### Choosing the next change
+
+Run `python3 scripts/validate_post_v2_3_maintenance_transfer_and_publication_roadmap.py --work-order`
+for the live selection, unverified recommendations by package and open
+checks. It reads the original assignment table and the existing status
+record. A verified recommendation covers its own criterion. W11 still
+requires a separate account of human transfer even if the feedback
+route works. The dated accounts below preserve earlier decisions and
+counts. Use `remaining_validation` for current work and `verification_history`
+for the earlier reviews, including their unresolved objections.
+
+**One book packet.** In `IMPROVEMENTS-integrity-001` take one passage
+from a concrete failure through its nearest alternative to a reader
+decision. Use the following questions in order on that passage.
+Corben owns editorial choices. The roles below can share a maintainer.
+
+| Question | Owner and starting point | Stop when |
+|---|---|---|
+| J02 · What went wrong? | Reference editor, [chapter decisions](reader_manuscript_review.md#reference-decisions-and-corrections) and the local example | A reader can explain the violated rule before the field list. Each field changes a decision or names an outstanding obligation. |
+| J05 · Is the same word doing two jobs? | Terminology editor, that example and both owners of a disputed term | The local sense and ordinary meaning agree with the glossary route, or the passage names the distinction explicitly. |
+| I04 · Is there a simpler adequate method? | Research editor, [contribution comparisons](three_defended_contributions.md#what-would-make-the-extra-work-worthwhile) and the relevant versioned passage | Record the closest method, observed result, limit and effect on the baseline. An unread source stays open. Recheck before a freeze or a stronger claim. |
+| K01 · Does the explanation earn its length? | Reader editor, corresponding [unit decision](reader_manuscript_review.md#decisions-across-the-reader) and corrected reference | Resolve the specific gap or repetition in the mechanism, alternative, example, failure and conclusion. Record the reason to keep or revise. Leave author approval and learning evidence separate. |
+
+C2-EL retains its historical place in the research queue and stays
+deferred during the book goal. For each change name the reader decision, observed defect
+or cost, and smallest check that would catch a regression. If none
+changes, keep the existing owner and record the reason there. A decision
+to defer or retire work cannot establish an unmet criterion.
+
+**Local boundary.** Edit, render and replay admitted public examples
+locally. Preserve source versions, failed attempts and historical receipts.
+Keep transient logs in ignored build output and personal notes private.
+Stop at protected inputs, unapproved expenditure, rights changes, outreach,
+publication or changes to external platforms. Use the responsible owner's
+authority for each such action. Keep P2 outside the work order, its
+protected gates intact and P4.1 conditional on a named consumer. A local
+pass carries no support, deployment or transfer decision.
+
+**When should a local caveat stay?** [Try an objection in each unit](reader_manuscript_review.md#which-decision-would-the-objection-change).
+J04 has been checked locally across the current manuscript. The remaining
+seven adjacent phrase matches are claim labels, invariant lists and a
+proof-status limit. Keep their meanings consistent. Recheck the local
+decision after an edit. Author review and human transfer remain separate.
+
+**How much should a local review keep?** [Run a disposable site check](repository_map.md#repeat-a-local-html-check).
+One workspace holds the staged inputs, assembled site and browser reports.
+Reuse the Reader output when current. Reserve permanent site copies for
+specific comparisons or evidence that still needs inspection.
+
+**Which script do the captions describe?** [Check four earlier versions](living_update_workflow.md#which-script-do-the-captions-describe).
+The 55 planned beats reproduce the current narration drafts. All four
+caption tracks match earlier scripts. Each earlier revision also contains
+the retained transcript and thumbnail. Keep the media gates open.
+
+**Does a proof target count as a reviewed claim?** [Compare five decisions](reader_manuscript_review.md#what-counts-as-a-reviewed-claim).
+The index returns a reference for 89 chapters. Five rely entirely on
+14 planned targets. A separate editorial pass traced 184 concepts in
+23 chapters, corrected four section links and preserved the original
+claim identities, evidence limits and historical dispositions.
+
+**What survives an interrupted rebuild?** [Check the proof and visual manifests](living_update_workflow.md#what-happens-if-manifest-generation-stops).
+Three generators now check a staged replacement against a fresh build.
+The proof manifest has a named owner before six direct consumers. Each
+rename covers one file. Full chapter admission, other generators and
+end-to-end change coverage remain open under B06, D01 and D02.
+
+**Did a wider search correct three disagreements?** [Reconstruct the five changed comparisons](reader_manuscript_review.md#did-a-wider-search-correct-three-disagreements).
+Three became unjudged and two previously held answers disagreed. Keep
+the first-paper comparison for the cost of widening this search. Published
+abstract-level scores cannot qualify a competing citation policy.
+The remaining I04 comparisons and evidence requirements stay open.
+
+**Can these checks share a checkout?** [Inspect the validation plan](validation_registry_and_ci_tiers.md#which-checks-can-read-the-same-checkout).
+Wait for the base gate and hold inputs fixed. The plan identifies the
+eligible readers and lists exclusions for missing tools or prerequisites.
+Run writers separately. The runner executes one command at a time.
+Input declarations still need testing against optional paths and changes
+to the files selected by manifests.
+
+**What actually ran in the repository example?** [Follow a repair and a refusal](p5_effect_complete_reference_report.md#follow-a-repair-and-a-refusal).
+Twelve final states were checked. Six wrong-directory tests ran and
+rejected the change. Six were skipped, including all three cases where
+the local copy was reset after publication. The historical true flags
+include skips. Keep the nine validator controls separate. For the separate
+portable service example see the [recovery comparison](p5_effect_complete_reference_report.md#should-the-worker-retry).
+
+**Which token survives?** Try [seven checks by hand](reader_manuscript_review.md#which-token-survives).
+Follow the slot, the turn and the window before drawing a conclusion
+about retrieval. The closing studies ask different questions about a
+late test, a missed correction and a repeated estimate.
+
+**Can a test be planned if a fixture already passes?** Compare
+[the retry with the request that waited](reader_manuscript_review.md#what-did-the-test-actually-exercise).
+Six test plans and three opening source reviews now name the missing
+observation. No claim,
+test or study changed status.
+
+**Would one chapter answer both questions?** The
+[18 paired cases](reader_manuscript_review.md#which-chapter-can-change-the-decision)
+retain two routes where one decision can change independently. Seventeen
+pairs already share a Reader unit. The
+[rendered URL check](living_update_workflow.md#does-an-old-chapter-address-still-work)
+guards ten earlier folds. No additional merge is justified by this review.
+
+**Can I retire this local render?** Identify the [consumer](repository_map.md#what-would-break-if-i-removed-this)
+and compare just that directory with the retained report. Keep previous
+decisions tied to their artifacts. The [Reader guide](../editions/reader_manuscript/README.md)
+now separates the current units, reference-derived draft and frozen
+figure checks.
+
+**Which files need review after a Reader edit?** Follow the [Reader change plan](living_update_workflow.md#where-does-a-reader-edit-show-up).
+The outline and manifest also supply the editorial preview. Regenerate
+current derivatives and reconcile live counts separately from decisions
+that must retain their original record.
+
+**Which cost is missing?** Check the [three local comparisons](reader_manuscript_review.md#which-cost-is-missing).
+Displaced work, reviewer time and the delay before an individual lookup
+call for different observations. Keep the measured timings separate
+from the two worked counterexamples.
+
+**What did the handoff preserve?** Compare the [five Reader examples](reader_manuscript_review.md#what-changes-when-the-record-stays-the-same).
+A new dashboard can repeat an old omission. The same payment order
+can lead to two different outcomes. Keep the limit next to the case.
+Check the remaining chapters separately for repeated explanations.
+
+**Should I run the old builder?** Check the [historical tool guide](repository_map.md#historical-tools).
+Keep all 59 integrations and 28 reviewed builders at their current paths.
+For a missing release record, trace the original artifact and revision.
+Use the [storage guide](repository_map.md#local-storage) for temporary
+renders. The untracked P2 attempt still needs owner triage.
+
+**Can I clarify a limitation?** Keep the qualification that readers need.
+The [editing check](living_update_workflow.md#can-i-rewrite-that-sentence)
+separates a phrase worth reviewing from a duplicated paragraph. The
+current support count comes from the same manifest across the book
+and publication guide. A stale ratio or an unsupported promotion still
+stops review.
+
+**Why did a check stop?** Use [the grouped report](living_update_workflow.md#why-did-the-checks-stop)
+to distinguish a failed unit from one that never started. A producer
+can report its own rejected controls and unresolved cases. Retain
+the process status and raw log even when no details were supplied.
+In the return example, keep the [full-width questions](reader_manuscript_review.md#which-fields-explain-a-hold)
+after comparing the split field names in the earlier tables. Human
+transfer remains untested.
+
+**Would an ordinary rollout wait too?** Compare the [review window and order of disclosure](reader_manuscript_review.md#would-the-ordinary-process-decide-differently).
+A trial can meet its target before a release decision is due. Two
+independent verdicts can rely on the same selection of excerpts.
+
+**Can I tell two renders of the same commit apart?** Compare the
+[site tree](living_update_workflow.md#did-i-receive-the-same-render)
+with the value kept by the builder. A diagnostic assembly of even a
+clean site stays diagnostic when archived. No release or remote
+attestation follows from this local check.
+
+**Did the tested chapter reach the reader?** Check the [observed
+pages](living_update_workflow.md#did-the-reader-get-the-tested-chapter).
+A matching title can hide an older conclusion. An interrupted handoff
+stays uncertain until the tested bytes are observed. The local rehearsal
+leaves hosted publication open.
+
+**Did the cancellation arrive in time?** The [two local desks](reader_manuscript_review.md#which-review-decision-wins-a-race)
+use the first committed transaction to decide. A missing reply
+requires another read. A disconnected worker has no license to use
+an old copy. These examples model one authoritative store and two
+writers. A deployment with separate stores needs its own evidence.
+
+**Can two decisions about one observation coexist?** Replay the
+[ledger handoff](proof_adequacy_review.md#can-two-correct-handlers-close-the-same-case-twice)
+from the old state and the actual intermediate state. The Python
+consumer and Lean step agree over the small reachable set. The new
+test proves a property of accepted batches. Time on separate machines,
+the identity of a real object and the completeness of observations
+remain outside that property.
+
+**Which object did the reviewer inspect?** Try the [301 and 302 example](proof_adequacy_review.md#does-the-observer-identify-the-object)
+and [remove a record from one replay](reader_manuscript_review.md#could-the-right-answer-come-from-the-wrong-run).
+The finite example balances its counters even when the observation
+names a different object. The local service check needs a separate
+read of the intended receiver. A live grant change and a distributed
+decision still need their own evidence.
+
+**What must agree after a restart?** Check the [next update](reader_manuscript_review.md#can-the-model-take-the-same-next-step)
+and [intended receiver](reader_manuscript_review.md#which-receiver-got-the-prediction)
+separately. The local learner reproduced all nine files at matching
+call boundaries. The same initial prediction hid three different
+causes of divergence. A connection to the wrong database can match
+the worker’s report and still miss the intended delivery. The original
+service result and proof consumer's decision stand.
+
+**Should a late reply undo a withdrawal?** Read the [two journal entries](reader_manuscript_review.md#what-survives-a-withdrawal)
+before deciding. Account separately for what a previous reader might
+still hold. The [operator workload](reader_manuscript_review.md#how-much-useful-work-was-held)
+compares 48 and 80 verified closures across the same 288 cases.
+Both routes with the extra evidence resolved the same cases.
+
+**Which record answers the question?** Compare [one return and two decisions](reader_manuscript_review.md#which-fields-explain-a-hold)
+across the context and proof tables. Preserve the question that a
+successful check leaves unanswered. Apply the same distinction to
+[old video plans](living_update_workflow.md#did-the-old-video-plan-ever-match-the-book).
+All four plans match their original inputs. None passes against
+today's chapter. Reopen the affected reviews before using them.
+
+**How should I check a disputed result?** Keep a [report after publication](../index.qmd#report-a-problem)
+local while intake is closed. The [routing guide](../CONTRIBUTING.md#routing-a-report-after-publication)
+points to the four existing forms and their owners. As a rehearsal,
+compare the [SciFact rows](../chapters/verification-bandwidth-and-context-adequacy.qmd#citation-release-thresholds).
+The veto reduced the unsupported count from 50 to 30. The share went
+from 50/87 to 30/52. A complaint that the share fell calls for checking
+the interpretation. A different denominator on replay calls for checking
+the revision, eligibility rule and run. Preserve both receipts and
+report only the scope actually reproduced. Reopen the affected decision
+if the observation changes. Seek an outside check only after publication
+of the relevant artifact and separate authorization. No report, outreach,
+independent reproduction or human transfer result is claimed here.
+
+**What should a small correction cost?** Use the [local timings and change counts](living_update_workflow.md#what-does-a-local-check-cost)
+to separate staging, rendering and checks. All 178 roadmap edits still
+fail for the same reasons when tested individually. Sharing unedited
+records reduced peak memory in the local comparison. Repeat the
+comparison if a check starts writing to its input or changes how an
+edit looks up a record.
+
+**Which revision can I cite?** The [local comparison](living_update_workflow.md#is-that-local-pass-still-useful)
+can reject a stale check even when every rendered file still matches.
+It lists missing checks, separate source and output changes, dependency
+deadlines and earlier deployment receipts. Use the [edition record](../index.qmd#living-status)
+to identify the build in front of you. The August 13 receipt refers to
+a different revision. No public refresh or remote observation is recorded
+for these December changes. Keep the expired reviews and deployment
+verification open until their owners have current evidence.
+
+### Delivery A · Corrections and contributor workflow
+
+| Earlier reading | What the retained inputs show | Where the correction travels |
+|---|---|---|
+| The 360 failures measured 360 substantive answers. Fallback may have earned credit. | 240 generations lacked a closing reasoning marker. A list failure repeated a response in three slots on each request. None of 360 slots passed. Valid completed-answer performance has a zero denominator. All 20 credits came from abstentions and clarifications. | Unit 19, routing, deliberation, verification, readiness, their current claim records, outline, implementation horizons, changelog, public transition interpretation and agent section. The July transition and original evaluation remain intact. |
+| The 29 additional failed certifications measure 29 additional wrong labels. | Unjudged selections rose by 24 and label disagreements fell by one. Two of 32 newly released claims were certified. The third gain was previously unjudged. The interval and failure rule both disfavor adoption. | Unit 15, verification, the study section, paired JSON, graph and compact SciFact answer. First lesson and original results retained. |
+| Legacy table strings determine displayed dates and versions. | The date policy already worked. Five old version labels and three display summaries differed from the declaration. The filter now projects manuscript maturity for every declared chapter. | [Display policy](living_update_workflow.md#chapter-revision-and-source-review-dates), scaffold, rendered status and contributor fixtures. |
+
+[Offline counts and rejection controls](../tests/test_research_denominators.py)
+and the post-v2.1 outcome validator recovered the original scores. The
+December 11 local render passed the ten workflow checks, including the
+finalized Reader byte comparison, all 89 chapter status sections and
+182 technical plus 52 Reader page/viewport pairs. The plan starts at the
+main render, retains checks later in that step and rejects unknown,
+conditional or weakened checks. Run the [contributor commands](living_update_workflow.md)
+again after the next manuscript changes. This was a working-tree check.
+
+### Delivery B · Pilot investigations in progress
+
+[Contribution challenges](three_defended_contributions.md#what-would-make-the-extra-work-worthwhile)
+and [the teaching calculations](../experiments/neural_architecture_diagnostics/README.md)
+distinguish matched outcomes from causal and transfer claims. Check the
+three lessons against the frozen comparisons before extending the pattern.
+Broader claim and source review, personal research workflows, accessibility,
+eligible studies, runtime and proof review, transfer and closure remain open.
+Keep the existing C2-EL and P2 prerequisites and the author's Docker boundary.
+
+**Which check can I run without training?** Try the
+[23 saved-data tests](reader_manuscript_review.md#reproduce-the-pilot-calculations).
+The full set of 101 includes a schema check. Its dependency was
+missing from the earlier instructions. The separate
+[CPU replay](../experiments/neural_architecture_diagnostics/README.md)
+matched the saved counts and exploratory scale results in an isolated
+local checkout. These runs use the same evidence. A public revision
+and an outside reproduction remain open.
+
+### Delivery C · Reader decisions and reference access
+
+The [manuscript review](reader_manuscript_review.md#decisions-across-the-reader)
+records the 26 editorial decisions and which observation would change each.
+The existing Reader crosswalk still owns the 89 routes. The technical
+value-conflict example now distinguishes concentration of mentions
+from the number of values expressed. The dated reference disclosure
+retains the source and revision fields. Treat the Reader edits, technical
+chapter review, source audit and human transfer as separate checks.
+The [technical review](reader_manuscript_review.md#reference-decisions-and-corrections)
+records the first 18 edits and the correction to the 50% joint score.
+The [next twelve decisions](reader_manuscript_review.md#decisions-on-twelve-more-reference-chapters)
+keep two openings and revise ten. The [compilation paper review](reader_manuscript_review.md#decisions-after-reading-the-compilation-paper)
+adds seventeen decisions including sixteen revisions now in the manuscript.
+The [final 42 decisions](reader_manuscript_review.md#decisions-on-the-remaining-42-reference-chapters)
+finish the opening review of all 89 owners. The [last 39 revisions](reader_manuscript_review.md#what-changed-in-the-last-39-openings)
+bring the total to 83 changed and six retained. Nine transitions revisit
+the opening decision and name the next chapter. The checks cover the
+placement of each opening and its connection to the reference. Continue
+with the remaining chapter arguments, counterexamples and links to the
+Reader. Reader learning still needs independent observation.
+
+The [original service](reader_manuscript_review.md#when-can-a-delivery-be-closed)
+marks the outbox before observation. The [local follow-up](reader_manuscript_review.md#what-does-the-receiver-still-owe)
+checks the stored prediction, then writes and rereads a separate decision.
+A second worker exercise covers a lost reply, a changed grant, an obsolete
+source, partial restoration and conflicting retries. It does not repair
+the historical service. Real reviewer independence and authority across
+separate services remain open. The [practice case](reader_manuscript_review.md#try-the-scoring-key-before-using-it-on-a-paper)
+illustrates the scoring rule for private use. The author's answers and
+delayed comparison remain outstanding. Human transfer is untested.
+
+Use the [chapter index](../appendices/A_source_matrix.qmd#chapter-coverage)
+to check the current scope of a review. The generator now distinguishes
+review at intake from evidence for a particular chapter. This matters
+for 52 uses across 33 chapters where an intake review had supplied the
+label. At that checkpoint, 51 lacked a claim mapping and one had a
+mapping with passage review pending. The next review checked 23 of
+those uses and six others against one manuscript.
+
+### Check the location before relying on a source
+
+The [first pass](living_update_workflow.md#recover-the-version-behind-a-note-reference)
+found 54 invalid line ranges in 17 chapters. None fit the 74 committed
+versions checked. [Fresh readings](source_evidence_audit.md#replaced-note-references)
+replace those references across 40 sources. The record preserves the
+old ranges and distinguishes each source finding from a test suggested
+by the book. The two project notes record design provenance. Neither
+counts as independent confirmation. No core support changed.
+
+The [public manuscript review](source_evidence_audit.md#readings-of-public-author-manuscripts)
+follows the 29 uses of Deterministic Capability Compilation to 38
+numbered sections of a single author paper. In §4.3 the fourth dimension
+is invariant and hazard coverage. The [corrected chapter](../chapters/stable-capability-fields.qmd#capability-fields-as-compilation-units)
+asks what happened after cancellation. Section 7.2 addresses interface
+validation separately. The correction changes which observation the
+reviewer needs. It supplies no new execution result.
+
+The 24 chapter uses of *The Platonic World Model* now cite 42 sections
+of one author manuscript. Nineteen missing mappings and five readings
+previously linked only to notes now point to passages. The [delivery
+example](../chapters/claim-ledgers-and-belief-revision.qmd) asks which
+rule applied. The [proof chapter](../chapters/spinoza-verification-and-proof-carrying-claims.qmd)
+shows why knowing the rule can still leave a reviewer unable to rerun
+the decision. The [two deadlines](../chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd)
+are invented. Retain a versioned table as a comparison. No study has
+tested an advantage for the proposed design here.
+
+Two further author proposals now have passage links across 19 chapters.
+[Kernel English](../chapters/fast-generation-architectures.qmd#dual-vocabulary-generation-separates-reasoning-from-realization)
+has 13 readings. Its [shared glossary](../chapters/resource-economics-and-token-budgets.qmd#the-kernel-ratecomputefidelity-ledger)
+saves 53 bytes on the second use of one phrase. The full packet still
+lost the separate comparison on 64 records. The nine readings of *The
+Precision Contract* include a [strict cutoff](../chapters/executable-specifications-and-lean-proof-envelope.qmd#compression-as-a-verified-program-transformation)
+and a [two-case reversal](../chapters/compact-generative-systems-and-residual-honesty.qmd#progressive-numerical-precision-as-residual-honesty).
+The scores are invented. The [compression chapter](../chapters/rankfold-neuralfold-and-artifact-compression.qmd#compressed-artifact-admission-lifecycle)
+now names its fixed decoder assumption. The original minimum also
+ranges over decoders. Keep the proposed benefits open to comparison.
+
+The [cache trace](../chapters/virtual-context-abi.qmd#cache-block-trace)
+and [first external readings](source_evidence_audit.md#first-external-readings)
+distinguish physical token allocation, parameter placement and selection
+of evidence. The original eleven readings of a paper and
+two software descriptions now have six companions. The [generation
+chapter](../chapters/fast-generation-architectures.qmd#reuse-is-a-scheduling-and-placement-policy)
+compares prompt positions and answers under changed context. The
+[cost chapter](../chapters/resource-economics-and-token-budgets.qmd#optimize-useful-reuse-not-raw-hit-rate)
+charges setup and cold starts. These are two uses of each of three
+papers. The [CacheBlend reading](../appendices/H_external_sources.qmd#reading-ext_cacheblend_2025)
+now distinguishes two reported quality losses. Neither bounds the risk
+of an individual mistake.
+
+Three author manuscripts now have 34 readings in 24 chapters. Start
+with a [routing budget](../chapters/routing-heads-and-specialist-cores.qmd#does-the-router-beat-a-coin-toss-at-the-same-price).
+Paying for a cheap call before making the second changes the comparator.
+A [paired counterfactual](../papers/regret_engine.qmd#event-level-non-identifiability)
+can remain unknown even when aggregate success rates are available.
+In the [selection example](../chapters/adversarial-evaluation-sandbagging-and-training-time-deception.qmd#evaluator-channels-are-semantic-bottlenecks-and-attack-surfaces),
+duplicating one judge's report leaves eight candidates tied. See the
+[calculations and chapter readings](reader_manuscript_review.md#which-savings-come-from-choosing-a-route).
+These are proposed mechanisms and illustrative calculations. No
+independent system comparison follows from counting their citations.
+
+Would a twelvefold I/O improvement meet a fivefold latency target?
+Try the [two calculations](reader_manuscript_review.md#would-a-twelvefold-improvement-meet-a-fivefold-target)
+before reading the [serving comparison](../chapters/fast-generation-architectures.qmd#qualification-is-workload-specific).
+The [laptop exercise](../chapters/personal-compute-hives-and-federated-edge-intelligence.qmd#choose-the-adequate-model-and-machine-before-paging)
+varies starting temperature and background work separately. The
+19 chapter readings cover five papers. No local inference experiment
+was performed.
+
+Can you decide whether the fastest row qualifies from a rounded
+score? Try the [quality check](reader_manuscript_review.md#does-the-fastest-row-clear-the-quality-floor),
+then compare [waiting time](../chapters/fast-generation-architectures.qmd#reuse-is-a-scheduling-and-placement-policy)
+with [the cost of keeping a prefix](../chapters/resource-economics-and-token-budgets.qmd#cache-hit-economics-and-honest-inference-pricing).
+The two decisions can go in opposite directions. The 29 chapter
+readings draw on five papers, one runtime manual and five service
+or engine guides.
+
+Would changing a prompt language help readers understand a notice?
+Compare [the two directions of change](reader_manuscript_review.md#which-score-answers-your-question)
+and decide what to measure with the intended audience. For a training
+comparison, [recover the occupied minutes](reader_manuscript_review.md#what-did-a-ten-minute-training-result-cost).
+Check the [five corrected author credits](reader_manuscript_review.md#how-to-check-the-author-credit)
+against the publication records. For the [committee manual](reader_manuscript_review.md#who-gets-credit-for-a-committee-manual),
+distinguish the chair from the first name on the title page.
+Attribution and passage review are separate decisions.
+
+[Compare the pair with each solo performer](reader_manuscript_review.md#which-answer-changed).
+A decision about a workflow and a decision about retaining skill
+need different comparisons. Both studies now have a first reading
+in the organization chapter and a replacement for a whole-note
+reference in the symbiosis chapter.
+
+[Find the recipient after moving the rows](reader_manuscript_review.md#who-receives-the-key).
+Check the difference between a recorded qualification and an inferred
+one. Ten chapters cite one proposal for relational computation. The
+lookup exercise tests one record. Comparative learning remains open.
+
+[Follow a chapter mapping to its source](reader_manuscript_review.md#can-i-find-the-passage-from-the-graph).
+In a local build the explorer shows the note path and lines. A build
+from a clean revision can also link to those lines at that revision.
+A location tells you where to read. Check the review state separately.
+
+[Check the proposed scaling equation](reader_manuscript_review.md#does-full-scope-imply-full-demand)
+and [try the forecast before reading the answer](reader_manuscript_review.md#what-could-the-forecast-have-lost).
+The example in Unit 21 separates a prediction from a fitted value.
+The four binary tasks test whether changing the population changes
+the preferred rule.
+
+[Four scores for the same student](reader_manuscript_review.md#what-if-the-student-already-knew-the-answer)
+separate a gain over the teacher from a loss against the starting model.
+The [measurement example](../chapters/learning-theory-generalization-and-scaling-science.qmd#emergence-distinguish-a-system-transition-from-a-measurement-threshold)
+holds the decisions fixed while the probabilities change. Twelve uses
+in three chapters draw on eight papers. The examples use invented inputs.
+The review also separates the 2021 journal DOI for Deep Double Descent
+from the conference entry and the preprint used for the figure.
+
+For [the two links in a catalog entry](reader_manuscript_review.md#which-version-will-the-reader-open),
+check the printed identifier, the preprint destination and the original
+source together. Eleven rows previously sent the arXiv label to another
+site. The chapter bibliography also carries the reviewed locator and
+limit when the text cites that precise passage.
+
+After [a byline correction](living_update_workflow.md#when-a-byline-changes-a-download),
+check both the credit and the regenerated downloads. The contributor
+plan follows the study and graph input lists. The final HTML check
+compares the product inputs again to catch edits during validation.
+
+[Unit 14](../editions/reader_manuscript/current/chapters/unit-14-virtual-context-and-durable-semantic-memory.qmd#memory-deadline)
+asks which answer arrives in time. Follow the [two deadlines](../chapters/resource-economics-and-token-budgets.qmd#memory-response-budget)
+and the [reset calculation](../chapters/durable-semantic-memory-and-knowledge-lattices.qmd#memory-reset-example).
+Eight uses in seven chapters refer to two papers. See the
+[review and checks](reader_manuscript_review.md#which-date-should-the-planner-use).
+
+[Unit 23](../editions/reader_manuscript/current/chapters/unit-23-generative-compression-and-cognitive-resource-economics.qmd#count-the-whole-message)
+asks when a shorter message pays for a new format. Follow the
+[calculation](../chapters/compact-generative-systems-and-residual-honesty.qmd#make-the-decoder-boring)
+and the [checks on twelve uses of public notes](reader_manuscript_review.md#does-the-new-format-pay-for-itself).
+The twelve additions count as note-only reviews. They supply no
+independent evidence about the six proposals.
+
+[Unit 24](../editions/reader_manuscript/current/chapters/unit-24-physical-compute-energy-and-infrastructure.qmd#two-half-hours)
+asks which job should start first. Compare the
+[four schedules](../chapters/physical-compute-infrastructure-energy-and-environmental-constraints.qmd#temporal-and-local-energy-and-grid-causality)
+and the [six manuscript readings](reader_manuscript_review.md#which-job-goes-first).
+These design proposals supply questions to test. The schedules use
+invented inputs.
+
+[Count complete evidence sets](../editions/reader_manuscript/current/chapters/unit-14-virtual-context-and-durable-semantic-memory.qmd#all-the-evidence)
+before choosing a graph index. Compare the
+[question mix and baseline](../chapters/durable-semantic-memory-and-knowledge-lattices.qmd#retrieval-and-context-assembly)
+with the [eleven paper readings](reader_manuscript_review.md#which-search-finds-enough-evidence).
+The arithmetic uses rounded published figures. No local retrieval
+run or independent assessment follows from it.
+
+Try [the second choice](../editions/reader_manuscript/current/chapters/unit-06-human-intent-control-and-epistemic-security.qmd#keep-a-book)
+and [the cost of teaching](../editions/reader_manuscript/current/chapters/unit-07-constitutions-moral-uncertainty-and-objective-formation.qmd#teach-by-choosing).
+The [review guide](reader_manuscript_review.md#what-does-a-choice-tell-you)
+connects the exercises to thirteen readings. In technical HTML,
+expand **Check the evidence for this chapter** in the source
+crosswalk. The list covers 257 uses in 58 chapters. An absent link
+leaves the chapter table and assignment queue available.
+
+Find [how many tokens moved](../editions/reader_manuscript/current/chapters/unit-19-routing-and-replaceable-cognitive-substrates.qmd#how-many-moved)
+and compare [two electricity scenarios](../editions/reader_manuscript/current/chapters/unit-24-physical-compute-energy-and-infrastructure.qmd#compare-electricity).
+The [source review](reader_manuscript_review.md#what-do-the-totals-leave-out)
+includes two corrected credits for one paper, the exact readings
+and a check of all 2,520 balanced assignments in the toy case.
+
+[Follow an appeal](../editions/reader_manuscript/current/chapters/unit-08-institutions-coordination-and-societal-resilience.qmd#correct-the-record)
+and [pool two reports](../editions/reader_manuscript/current/chapters/unit-17-artifact-graphs-runtime-effects-and-operations.qmd#pool-scores).
+The [case review](reader_manuscript_review.md#which-cases-did-the-labs-share)
+explains why three identical rates leave a release decision open
+and distinguishes the author, publisher and commissioning body
+of a policy study.
+
+[Find the jobs that stopped working](../editions/reader_manuscript/current/chapters/unit-03-authority-failure-and-misuse.qmd#jobs-lost)
+and [count unreported losses](../editions/reader_manuscript/current/chapters/unit-08-institutions-coordination-and-societal-resilience.qmd#reported-losses).
+The [review guide](reader_manuscript_review.md#which-comparison-changed)
+compares two versions of one paper and two denominators in a correction.
+
+All 1,536 assignments have a mapping and a recorded review.
+The [local note list](source_evidence_audit.md#reviews-that-cite-only-local-notes)
+groups the 486 reviews that still cite only local notes.
+Check 298 uses of external literature separately from 188 uses
+of author and project records. Prioritize conclusions that
+would change if a source were wrong or shared with a comparator.
+Follow the [correction process](living_update_workflow.md#replace-a-citation-without-erasing-its-history)
+before changing a downstream inference.
+
+### Which evidence belongs to the paper?
+
+The [source comparison](defended_contribution_prior_art_positioning.md#which-part-could-we-omit)
+gives each ordinary alternative the information it could already use.
+Follow the [three attributions](reader_manuscript_review.md#what-did-the-source-actually-show)
+to a paper, a standard and a practice guide. A description of
+a mechanism leaves its comparative performance open.
+L02 covers this distinction and access to the cited passages.
+I04 remains open for the choice of competent experimental baselines.
+
+### What changes after the last example?
+
+The [ending review](reader_manuscript_review.md#which-conclusion-survives)
+covers fourteen summaries and transitions. Try the
+[site limit](../chapters/physical-compute-infrastructure-energy-and-environmental-constraints.qmd#summary)
+and the [late approval](../chapters/human-factors-and-meaningful-control-in-oversight.qmd#summary).
+Check which decision survives and what would change it.
+The [edition procedure](living_update_workflow.md#when-a-link-leaves-the-edition)
+covers references to material outside a stripped edition.
+The separate 26-unit Reader retains its previous text.
+The chapter examples do not establish reader transfer.
+
+[Why did the graph change?](living_update_workflow.md#why-did-the-graph-change)
+compares chapter records, text ranges and generated navigation data.
+Ten edited chapters had no matching change in the compared records.
+Three comparisons changed the 544 files used to look up nodes or
+relationships in each channel while the records inside stayed the same.
+D07 reaches local verification, 53 of 114 overall. Preserve exact
+artifact identities and review changed passages independently.
+
+[How much of the first build can I check?](reader_manuscript_review.md#how-much-of-the-first-build-can-i-check)
+pairs each of the 89 exercises with its minimum and longer research
+target. All 445 source values survive the move out of the four
+tables. Twelve worked answers distinguish what changes when an
+assumption changes. J07 reaches local editorial verification, 52 of
+114 overall. The proposed studies and independent transfer tests
+retain their own requirements.
+
+[Where does the arrow stop?](reader_manuscript_review.md#where-does-the-arrow-stop)
+follows 14 revised diagrams to a refusal, a missing comparison or a
+remaining obligation. Wide diagrams have a full-size reading view and
+an overview. The 131 technical diagrams bring M01 and M02 to local
+verification, 51 of 114 overall. Testing how well people can transfer
+these distinctions remains open.
+
+[Who paid for the rejected papers?](reader_manuscript_review.md#who-paid-for-the-rejected-papers)
+and [How many instruments failed?](reader_manuscript_review.md#how-many-instruments-failed)
+separate attempted work, shared observations and failed measurement.
+The worked bills, observer control and terminal decisions bring G03,
+G06 and G07 to local verification, 49 of 114 overall. No new
+confirmatory result, support movement or human transfer finding.
+
+[What if the result stands and the recommendation fails?](reader_manuscript_review.md#what-if-the-result-stands-and-the-recommendation-fails)
+keeps the Circle objection with its decision. Two opening passages now
+point to the correct methodology rules. The linked prose audit retains
+the earlier decisions. [Which 25 decisions?](reader_manuscript_review.md#which-25-decisions)
+checks the two different totals and the subset reported in public
+status. G04 and G08 bring local coverage to 46 of 114.
+Comparative benefit, independent use and transfer remain open.
+
+[What would change your mind?](reader_manuscript_review.md#what-would-change-your-mind)
+pairs a design choice with a way to investigate a narrower claim
+for all 89 chapters. G02 brings the local count to 44 of 114.
+Review of source passages, unresolved disagreements and the
+comparative evidence itself continues separately.
+
+[Would the same score justify the new decision?](reader_manuscript_review.md#would-the-same-score-justify-the-new-decision)
+checks one changed scorer against both the saved cases and an altered
+copy. The [reuse guide](evidence_quality_vectors.md#can-i-reuse-a-saved-result)
+sets out what to recheck when a dependency changes. G05 brings
+the local count to 43 of 114. G02 remains open for proposition review.
+
+[Did the two reviewers agree?](reader_manuscript_review.md#did-the-two-reviewers-agree)
+follows the exact decisions and limits for three contributions.
+G01 brings the local total to 42 of 114. The evidence guide separates
+the date of the decision from the age of the evidence. The broader
+proposition and dependency reviews remain open under G02 and G05.
+
+[What goes into the public copy?](reader_manuscript_review.md#what-goes-into-the-public-copy)
+checks 60 exact manuscripts and 37 separately named files. The bundle
+builder checks the generated routes and the two local editions before
+staging. L06 brings the local total to 41 of 114. Rights decisions,
+attachment of private inputs and release remain separate.
+
+[Do four citations give four independent results?](reader_manuscript_review.md#do-four-citations-give-four-independent-results)
+traces two pairs of records to the particular editions cited in two
+chapters. L05 brings the local count to 40 of 114. The review tool
+distinguishes direct assignments from related records. The chapter
+tables keep 559 local limits and show 84 reviews citing only notes.
+The broader W03 dependency review and J04 prose review remain open.
+
+[Which version supports this sentence?](reader_manuscript_review.md#which-version-supports-this-sentence)
+distinguishes the kind of document, its role and the version reviewed.
+The source index retains original types and venue descriptions.
+The comparison routes a reported correction to its assignments and
+separates access failures from changes to a finding. L01 and L03 bring
+local coverage to 39 of 114. Independent evidence across variants
+remains open under L05.
+
+[Does a chapter have seventeen independent sources?](reader_manuscript_review.md#does-a-chapter-have-seventeen-independent-sources)
+shows how to use the paper filters. L04 distinguishes the original
+59 entries from a later project paper. The 60 downloads keep their
+exact identities. Eleven catalog updates no longer stand in for
+manuscript dates. The local catalog count reaches 37 of 114. The
+source independence audit remains open.
+
+[Which chapters does the claim registry cover?](reader_manuscript_review.md#which-chapters-does-the-claim-registry-cover)
+separates 64 chapters in the main registry, 20 with supplemental
+records and five with core claims to inspect directly. Fourteen
+previously disconnected claims now have an ownership link. The five
+open reviews and the wider W03 evidence audit remain separate.
+
+[What can an ordinary workflow already do?](reader_manuscript_review.md#what-can-an-ordinary-workflow-already-do)
+compares ten handoffs. Try the complaint with a reviewer authorized to
+grant relief but unable to finish the queue in time. Compare the team’s
+options before adding another role. These cases leave J04 open and make
+no measured claim about a new system.
+
+[Can I read the diagram without the drawing?](reader_manuscript_review.md#can-i-read-the-diagram-without-the-drawing)
+covers the text route for all 139 Mermaid diagrams across the two
+editions and homepage, plus eleven static teaching figures. The local
+K07 review brings the count to 36 of 114. The wide figures now keep
+their text visible while the drawing scrolls. M01, M02 and human
+transfer retain their own review criteria.
+
+[Where should the arrow stop?](reader_manuscript_review.md#where-should-the-arrow-stop)
+gives six cases where an unqualified arrow could imply a use or an
+outcome. The remaining 107 technical diagrams have captions and text
+alternatives. All 131 now face the same coverage check. K07, M01 and
+M02 remain open for the other figure types and review of the outcomes.
+
+[Two reports, one source](reader_manuscript_review.md#two-reports-one-source)
+records the text alternatives and teaching purposes of 25 diagrams.
+Twelve technical figures previously appeared as code even though the
+chapter passed coverage. K07 and M01 remain open for the wider review.
+
+[Where does a saved passage reopen?](reader_manuscript_review.md#where-does-a-saved-passage-reopen)
+records the December 12 edition repair. The passage takes priority
+over the default chapter route. The 19 paired examples and browser
+history checks bring K08 and the local verified count to 35 of 114.
+The next check for a moved example is whether both passages still
+answer the same question.
+
+[Can I reach the last column?](reader_manuscript_review.md#can-i-reach-the-last-column)
+records the December 12 current Reader check. Skip to chapter now
+bypasses the sidebar. At 320 pixels and enlarged text, use the arrow
+keys on the cost table to reach the last route. K05 and K06 bring
+the locally verified total to 34 of 114. Screen-reader use and human
+transfer remain untested on this candidate.
+
+[How much can a receipt explain?](reader_manuscript_review.md#how-much-can-a-receipt-explain)
+uses the same stored prediction to ask two questions. Compare the event
+list with the sampled sends before accepting a count of retries.
+The [printer exercise](../appendices/research-experiment-templates.qmd#delivery-bill)
+asks what to do when both reports share one source.
+
+[Which reading changed the claim?](reader_manuscript_review.md#which-reading-changed-the-claim)
+compares a citation with its earlier assignment. Try the
+[chapter comparison](living_update_workflow.md#reopen-a-chapter-from-a-research-note)
+with a saved revision. The Personal Compute Hives review’s earlier count
+of 26 remains unverified. The August 2 revision has 24 mappings.
+
+[What did the verification check actually count?](reader_manuscript_review.md#what-did-the-verification-check-actually-count)
+traces three revisions. The 35 theorems in the transaction module and the
+87 rejected changes concern the treatment of supplied records. Detecting
+a contradiction in a new paper would require a different test.
+
+[What does the exercise establish?](reader_manuscript_review.md#what-does-the-exercise-establish)
+compares the 16 hand exercises with the 73 starting commands. Twenty-nine
+entries include a further check. Try [a shared practice budget](../appendices/K_implementation_horizons.qmd#check-learning-compute-topology-and-adaptive-process-architecture)
+before deciding whether the comparison is fair. The wider July replay
+and evidence of transfer remain open.
+
+[Which residual changes the decision?](reader_manuscript_review.md#which-residual-changes-the-decision)
+compares a prediction error, a stored correction, a neural connection
+and a duty to follow up. [Try the four meanings](../appendices/B_glossary.qmd#which-residual).
+The [invoice exercise](../chapters/compact-generative-systems-and-residual-honesty.qmd#problem)
+includes a Python check. Its arithmetic uses invented messages and
+leaves the cost of implementation open.
+
+**December 12 · Chapter maintenance.** The [original and changed
+records](living_update_workflow.md#when-the-original-check-already-fails)
+can both be rejected for the same reason. Five earlier chapter checks
+reported six misleading acceptances. Retain their actual failures.
+The [staging rehearsal](living_update_workflow.md#when-an-exercise-disappears-from-chapter-staging)
+also caught an omitted Appendix K helper. Explicit registration restored
+the local 89 → 90 → 89 exercise. These checks leave earlier review
+decisions and frozen results intact.
+
+[Which decision is still open?](reader_manuscript_review.md#which-decision-is-still-open)
+compares the glossary’s technical explanations with its Reader examples.
+[One invoice](../appendices/B_glossary.qmd#invoice-decisions) separates
+permission, allocation and qualification. The home page illustrates when
+to stop a release and how to count the memory used by overlapping models. The
+[README exercise](../README.md#try-one-result-before-you-rely-on-the-book)
+recounts 36 saved outputs and preserves the project study’s scoring rule.
+Cross-chapter terminology review and human transfer remain open.
+
+[Which part can I try?](reader_manuscript_review.md#which-part-can-i-try)
+records a first check and the remaining question for each of the
+89 technical chapters. Follow the exercise in Appendix K back to the
+minimum build or the research target. The [recipient example](../appendices/K_implementation_horizons.qmd#check-relational-dimension-compilation-and-polyadic-cognition)
+lets a reader compare two algorithms on the same records. No user
+study or new claim of model performance follows from that comparison.
+
+The [last 53 decisions](reader_manuscript_review.md#which-result-would-change-your-mind)
+complete the editorial review of all 89 endings for J06.
+[Try the timing example](../chapters/embodied-agency-real-time-control-and-physical-safety.qmd#summary) with the last tick hidden.
+Change that tick and see if the answer survives. The 88 transitions
+follow the manifest. The final chapter returns the question to the
+reader’s own work. The earlier counts below describe intermediate
+checks. Testing transfer still requires unfamiliar cases and readers.
+
+The [next 22 decisions](reader_manuscript_review.md#what-would-you-do-differently)
+extend this review to 36 distinct endings. The opening chapter
+keeps its previous summary. Twenty-one other summaries now
+ask readers to decide what the evidence permits. In the
+[register example](../chapters/evidence-states-and-claim-discipline.qmd#summary),
+keep both the first miss and the subsequent tie in view.
+Fifty-three endings still need an individual decision in
+this pass. Reader transfer remains untested.
+
+[Which fields explain a hold?](reader_manuscript_review.md#which-fields-explain-a-hold)
+traces a review decision through 29 revised interfaces and shows why a
+question could move a claim's scanner position without changing its
+source line. J02 remains active for field roles in the other formats.
+
+### Which route was cheapest?
+
+The [December 12 recount and replay](efficiency_route_search_probe.md)
+found eight candidate rows in the two valid traces and seven in the
+six controls. The July JSON says 14 in total and counted valid traces
+as agreements. The current check compares Python with Lean directly
+on all eight lists, 32 eligibility cases, an empty list and a tie.
+[Reprice the checked edit](../chapters/the-efficient-asi-hypothesis.qmd#summary)
+before using the result. These are synthetic costs. The matched
+workload comparison remains open.
+
+### Maintenance check · A correction from review to reader
+
+The [claim index](claim_atom_registry.md) links 64 generated dossiers
+to their chapter reviews. The historical P1 decision, these queues and
+the current book have different scopes. The [edit rehearsal](living_update_workflow.md#correct-a-claim-review)
+compares the same change under two builders. One review correction
+rewrote one of 67 outputs. An unchanged repeat rewrote none. The
+supplemental dossier stayed outside the generator.
+
+The planner now includes the source audit and Human-view ledger ahead
+of the status snapshot. Invalid assignments and invalid introductions
+must preserve their previous reports. Per-file recovery and selection
+tests do not establish recovery of the entire book or complete review
+of every dependency. Keep cross-edition correction tests and all
+unreviewed execution contracts open.
+
+The [source-note rehearsal](living_update_workflow.md#when-a-source-note-changes-a-video-review)
+found that a note could change three video records without selecting
+their ledger check. The plan now follows chapter assignments. The
+four earlier treatment discrepancies remain open. The final reading
+route check also compares the roadmap against the working source.
+It caught a local copy still reporting decisions for only 47 chapters
+after the review covered all 89.
 
 ## 2026-10-02 project-improvement implementation amendment
 
@@ -538,8 +1814,8 @@ transition or publication approval is inferred.
 The first packet, `IMPROVEMENTS-integrity-001`, occupies the previously empty
 book/maintenance slot. It groups schema correctness, CI prerequisites, strict
 browser execution, bundle source boundaries and staging, and baseline-aware
-mutation diagnostics. C2-EL keeps its separately frozen object-level slot, and
-the two-slot WIP limit remains in force. Later implementation packets replace
+mutation diagnostics. C2-EL used the separate object-level slot until its December 15
+decision. The two-slot limit remains in force. Later implementation packets replace
 this packet after review of its results; the catalog is not 114 concurrent jobs.
 EM4 and the historical P5-U1 slice stay terminal. An implementation check does
 not admit a prospective task, open protected outcomes, promote support, grant
@@ -978,10 +2254,10 @@ an exact migration target, not a quality metric: any proposed move that fails
 the semantic-custody gate stays separate under a dated amendment rather than
 being forced through to satisfy a number.
 
-The P7 book packet, `P7.1-EM`, is terminal through EM4. The active
-object-level packet is the second contribution exit-ladder attempt, `C2-EL`,
-frozen before proposal admission as `C2-EL-claim-state-proposal-001`; the book
-slot is now empty under the existing two-slot WIP limit. This does not reopen
+The P7 book packet, `P7.1-EM`, is terminal through EM4.
+`C2-EL-claim-state-proposal-001` reached its [local decision](../experiments/c2_exit_ladder/README.md).
+The [current plan](#current-phase-3-plan) covers H01 observation and intake under
+the existing two-slot limit. This does not reopen
 the terminal P5-U1 retrospective slice, open an empirical denominator, authorize new proof
 families, require external-human prepublication review, or change claim
 support. The 22-unit product remains an immutable historical candidate; the
@@ -1858,6 +3134,11 @@ the admission does not displace P2 or move support.
 
 ## Execution-ready work board
 
+**December 15 scope change.** The [current Phase 3 plan](#current-phase-3-plan)
+supersedes this earlier board wherever it would schedule P2. The
+empirical slot has no immediate execution. The P2 entries below document
+the original gates and dated decisions only.
+
 The owner's 2026-07-24 instruction authorized one bounded conceptual-
 completeness pass before returning to experiments. That transaction is now
 terminal: five distinct-owner chapters entered the manifest, seven narrower
@@ -1871,9 +3152,7 @@ executable priority while its infrastructure gates are closed. P5-U1 is
 terminal at its retrospective implementation-and-reader scope. `C1-EL` is
 terminal and inconclusive after an instrument failure, with no replacement or
 route claim. `C2-EL`, the second prospective claim-state exit-ladder attempt,
-is frozen before proposal admission and is the active object-level packet,
-with the independent P7.1 narrative and fifteen-minute
-utility route as the active book packet. P4.1 is consumer-gated: it may proceed
+reached its bounded decision on December 15. See the [current plan](#current-phase-3-plan). P4.1 is consumer-gated: it may proceed
 only when P5-U1 or one of
 the three contribution exit ladders names the theorem's runtime, evidence, or
 decision consumer. The exact 2026-07-27
@@ -1902,7 +3181,7 @@ remain closed while other work proceeds.
 |---|---|---|---|
 | Continuous custody | P0 repository and public-truth reconciliation | Always open | Clean `main`, exact generated/source boundaries, current roadmap pointers, and no stale claim or release identity. |
 | Governed-cognition exit ladder - terminal inconclusive | `C1-EL-quarto-render-db-open-001` | Admitted prospectively after the ordinary EM4 render failed, then terminated when the result writer raised after the trial-function phase | Preserve the instrument-failure receipt, no-rerun rule, no route outcome, and zero support/release effect. Do not reuse the known task as prospective evidence. |
-| Claim-state exit ladder - frozen | `C2-EL-claim-state-proposal-001` | Admit only the first independently necessary post-freeze claim-state proposal before its disposition is known | Run the matched direct, record-only, and full-governed comparison only after admission; retain natural and three fault paths, twelve outcomes, mutation sensitivity, and the one-case inference ceiling. |
+| Claim-state exit ladder · terminal | `C2-EL-claim-state-proposal-001` | First eligible proposal recorded before adjudication. | [One narrowing and three authored errors](../experiments/c2_exit_ladder/README.md). No replacement, new support or release. |
 | Object-level utility — implementation and reader route terminal; prospective evidence open | `P5-U1-minimal-useful-governed-vertical-slice` | The 2026-08-13 retrospective replay runs one real Human Reader source-link repair through direct, record-only, and fully governed routes across happy, blocked-authority, crash/recovery, and external-effect compensation paths; its first-class Human Reader route includes the command, three recipes, and implemented-versus-proposed boundary; protected P2 content remains closed | Preserve the 12/12 fresh-workspace result, nine rejecting record mutations, explicit matched governance-rent comparisons, reader route, and honest retrospective ceiling. Route broader usefulness, natural performance, observed human effort, production, safety, and transfer only through the prospective natural campaign. |
 | Existing-book integration — terminal | `P6.5-R16-A-six-chapter-atom-pack` | Completed 2026-07-26 | Thirty reviewed atoms across six chapters, six digest-bound review receipts, a separate schema and validator, identity-graph reconciliation to 4,112 canonical atoms, Appendix C projection, fourteen rejecting mutations, and zero support movement. |
 | Existing-book integration — terminal | `P7.1a-W3-admission-template-inheritance-guard` | Completed 2026-07-26 | Exact 84-chapter NFKC audit; reader-facing repeated 12-grams at spread eight reduced 812→0; copied diagram/test spread 10→0; shared lifecycle method centralized; ten chapter diffs plus eleven semantic-review reconciliations; 241 retired inherited prose IDs replaced by 177 domain-specific dispositions with 4,067 atoms unchanged and zero pending; copied fixture rejected, distinct fixture accepted; eighteen mutations; zero meaning or support movement. |
@@ -4205,8 +5484,9 @@ controls for invented or solved work,
 outcome-aware selection, late acceptance, private or human-dependent work,
 public effects, denominator overlap, prior exposure, subjective preference,
 source drift, discovery drift, and duplicate admission. This is gate
-qualification, not a natural task result. Canonical custody remains at zero
-admitted tasks and zero outcomes. Every future admission changes custody and
+qualification only. On August 14 the register held zero tasks and zero
+outcomes. The [December admission](#current-phase-3-plan) added one
+held-out task and no outcome. Every admission changes custody and
 therefore requires the campaign qualification to be rerun before any arm may
 execute. No support, release, T4, usefulness, safety, transfer, SOTA, AGI, or
 ASI inference follows.

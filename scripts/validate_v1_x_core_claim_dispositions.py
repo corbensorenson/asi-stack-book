@@ -7,6 +7,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from claim_questions import challenge_link
+from projection_files import ProjectionFiles, manifest_bytes
+
 
 ROOT = Path(__file__).resolve().parents[1]
 STRUCTURE = ROOT / "book_structure.json"
@@ -94,6 +97,17 @@ def parse_plan_rows() -> dict[str, dict[str, str]]:
     return rows
 
 
+def gap_text(cell: str, chapter_id: str) -> str:
+    """Appendix C owns the navigation. Keep the evidence obligation in the ledger."""
+    link = challenge_link(chapter_id)
+    if not link or not cell.endswith(link) or cell.count("[Test the reasoning]") != 1:
+        raise ValueError(f"{chapter_id}: expected one challenge link for this chapter at the end of the gap")
+    gap = cell.removesuffix(link).rstrip()
+    if not gap:
+        raise ValueError(f"{chapter_id}: missing the actual evidence gap")
+    return gap
+
+
 def parse_appendix_rows() -> dict[str, dict[str, str]]:
     rows: dict[str, dict[str, str]] = {}
     duplicates: set[str] = set()
@@ -116,7 +130,7 @@ def parse_appendix_rows() -> dict[str, dict[str, str]]:
             "current_evidence_summary": cells[6],
             "source_note_chapter_mapping": cells[7],
             "claim_source_mapping": cells[8],
-            "open_gap": cells[9],
+            "open_gap": gap_text(cells[9], cells[1].strip("`")),
             "appendix_promotion_path": cells[10],
         }
     if duplicates:
@@ -471,40 +485,44 @@ def validate_ledger_shape(ledger: Any, expected: dict[str, Any]) -> list[str]:
     return errors
 
 
+def install(expected: dict, report: str, before: dict[Path, bytes | None]) -> None:
+    """Recheck both products and their sources before each replacement."""
+    outputs = {DISPOSITION_LEDGER: json.dumps(expected, indent=2) + "\n", DISPOSITION_REPORT: report}
+    prior = dict(before)
+    for path, text in outputs.items():
+        if text.encode() == prior[path]:
+            continue
+
+        def check(stage: Path) -> None:
+            fresh, rendered, errors = build_expected()
+            if errors or fresh != expected or rendered != report:
+                raise ValueError("Core claim inputs changed during the refresh")
+            if stage.read_bytes() != text.encode() or any(manifest_bytes(k) != v for k, v in prior.items()):
+                raise ValueError("Core claim output changed during the refresh")
+
+        ProjectionFiles().write(path, text, check_stage=check)
+        prior[path] = text.encode()
+
+
 def main() -> None:
     write = "--write" in sys.argv
+    before = {p: manifest_bytes(p) for p in (DISPOSITION_LEDGER, DISPOSITION_REPORT)}
     expected, report, errors = build_expected()
-
-    if write:
-        DISPOSITION_LEDGER.write_text(json.dumps(expected, indent=2) + "\n", encoding="utf-8")
-        DISPOSITION_REPORT.write_text(report, encoding="utf-8")
-    else:
-        if DISPOSITION_LEDGER.exists():
-            ledger = load_json(DISPOSITION_LEDGER)
-            errors.extend(validate_ledger_shape(ledger, expected))
-        else:
-            errors.append(
-                f"{rel(DISPOSITION_LEDGER)} is missing; run "
-                "`python3 scripts/validate_v1_x_core_claim_dispositions.py --write`."
-            )
-        if DISPOSITION_REPORT.exists():
-            current_report = DISPOSITION_REPORT.read_text(encoding="utf-8")
-            if current_report != report:
-                errors.append(
-                    f"{rel(DISPOSITION_REPORT)} is stale; run "
-                    "`python3 scripts/validate_v1_x_core_claim_dispositions.py --write`."
-                )
-        else:
-            errors.append(
-                f"{rel(DISPOSITION_REPORT)} is missing; run "
-                "`python3 scripts/validate_v1_x_core_claim_dispositions.py --write`."
-            )
-
-    roadmap = ROADMAP.read_text(encoding="utf-8", errors="ignore")
+    errors.extend(validate_ledger_shape(expected, expected))
+    roadmap = ROADMAP.read_text(encoding="utf-8")
     for required in REQUIRED_ROADMAP_STRINGS:
         if required not in roadmap:
             errors.append(f"{rel(ROADMAP)} missing required disposition text: {required}")
-
+    if errors:
+        fail(errors)
+    if write:
+        install(expected, report, before)
+    if DISPOSITION_LEDGER.is_file():
+        errors.extend(validate_ledger_shape(load_json(DISPOSITION_LEDGER), expected))
+    else:
+        errors.append(f"{rel(DISPOSITION_LEDGER)} is missing. Run with --write.")
+    if manifest_bytes(DISPOSITION_REPORT) != report.encode():
+        errors.append(f"{rel(DISPOSITION_REPORT)} is missing or stale. Run with --write.")
     if errors:
         fail(errors)
 

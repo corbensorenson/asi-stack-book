@@ -4,7 +4,7 @@ chapter_id: "military-ai-autonomous-weapons-and-strategic-stability"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 concept-complete argument-level manuscript"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "ext_icrc_autonomous_weapons_ihl_2025"
   - "ext_sipri_military_ai_nuclear_escalation_2025"
@@ -17,6 +17,10 @@ open_evidence_gaps:
   - "The interaction-level test program remains a safe-simulation design; no doctrine-robust result exists."
   - "Legal and policy sources bound issues and positions but do not establish one globally settled rule."
 ---
+
+**What could an authored simulation establish about a real decision?** A fictional record says a reviewer confirmed a choice. Write down the narrowest claim that follows from that sentence.
+
+In the [public example](#worked-public-safe-simulation-gate-the-button-survives-judgment-does-not), a confirmation appears in the record. Calling it an informed judgment would require evidence about the reviewer's understanding and ability to choose. A scripted example cannot supply that evidence about a real person.
 
 ## Chapter status
 
@@ -42,30 +46,11 @@ or proving lawful use, meaningful human control, safety, or stability.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The simpler baseline counts a human confirmation interface as control. The chapter requires sufficient time, information, competence, independence, intervention reach, alternatives, and off-ramps across the command situation.
+**Concrete lens.** Read a short account twice, first as the writer of the scenario and then as a skeptical editor.
 
-Approach this material as a governance map for consequential decisions, never
-as operational guidance for designing, selecting, or using weapons. [Dangerous
-Capability Domains and Misuse
-Uplift](dangerous-capability-domains-and-misuse-uplift.qmd) asks how AI changes
-an actor's effective capacity. This layer instead asks what happens when
-sensing, recommendation, command, authorization, physical effect, and
-adversary response become one coupled system.
+Mark the facts that the writer chose in advance when setting up the simulation. On a second pass underline the observations made inside the simulation. What remains is the interpretation. For each sentence about the world outside the exercise, ask what independent source could justify it.
 
-Identify the system's actual decision role first. A detector, logistics
-forecaster, recommendation tool, defensive interlock, and actuator may occupy
-different roles. Then ask whether the declared human decision maker has enough time, information,
-competence, and practical power to exercise judgment. Merely confirming a
-machine output under severe pressure is not meaningful control because an
-approval button exists.
-
-Trace ambiguity through sensor conflict, automation bias, communication loss,
-escalation, and lost diplomatic off-ramps. Precommitted abstention and safe postures
-matter because an accurate component can still make the surrounding system
-more dangerous. Public assurance must remain no broader than disclosed
-evidence permits when operational details cannot be published. Keep component
-performance, responsible command, lawful use, and strategic stability as four
-different claims with four different evidence burdens.
+The [earlier comparison](dangerous-capability-domains-and-misuse-uplift.qmd) showed how the same total can conceal different measurements. Here the same word, “confirmed,” can conceal different meanings. Keep the simulated observation in the account and leave the broader question open until evidence about actual decisions is available.
 :::
 
 ## Problem
@@ -202,6 +187,14 @@ law. It does insist that the system make the relevant context, constraints,
 human responsibilities, and unresolved legal questions visible rather than
 burying them in an autonomy score.
 
+**Who agreed to what?** The [Singapore meeting](https://aisafetypriorities.org/files/Singapore_Consensus_2026.pdf#page=6)
+brought together researchers, officials, industry and civil
+society. The [international report](https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026_1.pdf#page=2) explicitly limits
+the role of its advisory panel. Technical input does not tell
+us how a government would vote. The [ICRC paper](https://www.icrc.org/sites/default/files/media_file/2025-10/ICRC-Position_Paper-Autonomous_Weapon_Systems_and_IHL-Selected_issues_Oct2025.pdf#page=2)
+presents that institution’s views for discussion among states.
+To claim agreement, find the decision each party actually made.
+
 ## Strategic stability is an interaction claim
 
 Military systems are observed by adversaries who change their own posture.
@@ -235,6 +228,11 @@ At least five loops need explicit treatment:
 
 A deployment claim that omits a loop is explicitly scoped to exclude it. It
 cannot quietly inherit the stronger label “strategically safe.”
+
+[Chernavskikh and Palayer](https://www.sipri.org/publications/2025/sipri-insights-peace-and-security/impact-military-artificial-intelligence-nuclear-escalation-risk) ask whether a change
+introduces a risk or amplifies one already present. Reconstruct
+the earlier decision process first. A newly documented problem
+could be an old problem that only recently became observable.
 
 ## Safe posture is not always “do nothing”
 
@@ -280,7 +278,10 @@ and accountability need institutional designs that survive secrecy.
 - Require traceable sensor-to-decision provenance, post-event reconstruction, incident reporting, remedy, suspension authority, and decommissioning.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative accountability question. A signed record can identify the reviewer while leaving open whether that person had enough time to consider a dissenting view."
 flowchart LR
+  accTitle: Human responsibility and the limits of a decision record
+  accDescr: The diagram distinguishes institutional authority, human judgment and later review. Unresolved assumptions limit what a reviewer can conclude. Subsequent events and a changed context can reopen the record. Responsibility for the decision remains with people.
   M["Mission, law, and authority envelope"] --> O["Sensors and observation trust"]
   O --> R["Recommendation with uncertainty"]
   R --> J{"Meaningful human judgment?"}
@@ -553,29 +554,20 @@ variants, and retained failures without inheriting authority from Lean.
 
 ## Summary
 
-Military AI is not just another capability domain. It sits inside command,
-legal, adversarial, and strategic feedback loops where accuracy and speed can
-change the behavior of every participant. The governing unit is the command
-and interaction system: mission and authority, meaningful judgment, bounded
-effects, adversarial and escalation analysis, safe postures, traceable
-provenance, off-ramps, and honest assurance under secrecy. The resulting design
-boundary neither authorizes a weapon nor
-claims that a particular deployment or policy is stabilizing.
+An approval appears in the record.
+Did the person have time to make a considered choice?
+The [public simulation](#worked-public-safe-simulation-gate-the-button-survives-judgment-does-not) assigns a review three units of work and initially allows five units of time.
+Give the same person less than three and the approval can look identical.
+Anyone counting recorded approvals alone would miss the change.
 
-The durable discipline is to keep decision roles explicit and require every
-handoff to carry assumptions, expiry, uncertainty, and residual risk. When
-judgment conditions or interaction assumptions fail, the system must enter an
-authored safe posture rather than improvise authority. Component success can
-inform that process, but it cannot substitute for lawful command,
-accountability, or evidence about strategic consequences.
+The exercise assumes that we know how much time a review takes.
+In a real study we would need evidence about what people understood, which alternatives they could consider and whether they could decline.
+Ask whose account is missing, especially when the consequences fall on people outside the institution making the decision.
+
+A fictional case can expose a gap in an argument about responsibility.
+It cannot establish what people did in a historical incident, settle the legal questions or justify action.
 
 ## Handoff
 
-Claims in this domain are unusually easy to overstate and unusually costly to
-get wrong. Continue by formalizing the evidence labels, transition rules, and
-non-promotion discipline needed throughout the stack:
-[Evidence States and Claim Discipline](evidence-states-and-claim-discipline.qmd).
-It receives bounded mission, interaction, uncertainty, legal-boundary, and
-maximum-inference records without inheriting an operational, lawful-use,
-stability, safety, or release conclusion. Evidence custody is the next layer;
-it is not permission to act.
+An archivist finds a signed decision, an interview and a simulation based on the interview.
+How many independent accounts of the event does she have? [Evidence States and Claim Discipline](evidence-states-and-claim-discipline.qmd) asks what each item can establish, how the accounts depend on each other and what to record when they disagree.

@@ -23,9 +23,22 @@ meaning.
 
 ## Evidence
 
-The paper reports large time-to-first-token reductions for its prototype and
-workloads. Those model, hardware, quality, and latency results are
-source-reported only.
+In the December 11 reading of arXiv:2311.04934v2, the
+[implementation on p. 7](https://arxiv.org/pdf/2311.04934v2#page=7) uses position IDs to retrieve
+rotations even with gaps. A new surrounding passage still calls for
+a fresh answer comparison.
+
+For Llama 7B, [Figure 3 and §5.2.1 on p. 8](https://arxiv.org/pdf/2311.04934v2#page=8) report a
+1.5–3× first-token speedup for modules in host memory and 5–10× in
+GPU memory over conventional KV caching. The same ratio need not
+hold for a complete response. Charge the preparation cost again each
+time the module is rebuilt.
+
+[Table 2, p. 9](https://arxiv.org/pdf/2311.04934v2#page=9) quotes
+2.5 MB per token for its 70B entry. To budget a different deployment,
+count stored key/value heads, element width, layers and replicas.
+Query head count alone does not establish the stored size. These
+results are source reports from one study across its editions.
 
 ## Failure Modes
 

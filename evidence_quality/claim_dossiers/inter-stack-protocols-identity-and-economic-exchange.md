@@ -2,11 +2,11 @@
 
 Chapter ID: `inter-stack-protocols-identity-and-economic-exchange`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/inter-stack-protocols-identity-and-economic-exchange.qmd) · [Check the review](../../evidence_quality/claim_reviews/inter-stack-protocols-identity-and-economic-exchange.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -91,9 +91,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `inter-stack-protocols-identity-and-economic-exchange.formal.inter-stack-disputed-receipt-requires-review` | `formal_target` | `formal` | `semantically_reviewed` | A disputed receipt without an explicit disposition cannot close the finite exchange lifecycle and routes to accountable review, without establishing receipt truth, dispute resolution, payment, or settlement. |
 | `inter-stack-protocols-identity-and-economic-exchange.formal.inter-stack-missing-residual-owner-requires-review` | `formal_target` | `formal` | `semantically_reviewed` | Missing residual ownership prevents finite exchange closure and routes to accountable review, without establishing residual completeness, recovery quality, payment, or settlement. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

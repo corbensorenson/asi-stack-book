@@ -4,7 +4,7 @@ chapter_id: "compact-generative-systems-and-residual-honesty"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "cgs"
   - "rgs"
@@ -33,6 +33,14 @@ open_evidence_gaps:
   - "Useful, general, semantic, efficient, or state-of-the-art compression remains blocked until independent codec, verifier, evaluator, and consumer implementations reproduce the result and transfer spans corpora, modalities, models, tasks, organizations, hardware, rights regimes, threats, updates, and time; all source-reported systems remain comparators only."
 ---
 
+A string averages 32.625 bytes. The original text averages 99.59375.
+Would the string save bandwidth? Ask what a new recipient needs to
+recover the names, values and wording. In the
+[packet comparison](#kerc-paired-score), sending the missing information
+and the records needed to use it raised the average to 714 bytes.
+A recipient who already shares a dictionary might pay less on the next
+message. Charge for the first delivery before estimating that saving.
+
 ## Chapter status
 
 | Field | Value |
@@ -60,26 +68,248 @@ Compactness is therefore a state claim, not a word-count claim. A representation
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A naive response would hide the failure or declare the whole idea dead. Residual honesty retains the 714.0-versus-73.25 observation, refutes the frozen claim, and limits the causal conclusion to an inadequate implementation.
+**Concrete lens.** A recipient can reconstruct an invoice from an
+identifier because both offices keep the same supplier list. Tomorrow
+one office changes the name on an entry.
 
-Once the stack has routed work onto governed compute, compactness becomes tempting. Smaller seeds, summaries, procedures, generators, and generated reconstructions matter only when the remaining burden is honest.
+Send the identifier to both offices and ask each to reproduce yesterday’s
+invoice. If their answers differ, the compact message depends on a
+version of the list that the sender left implicit. Try sending the
+version along with the identifier. A recipient who no longer has that
+version will still need the old entry or the original document.
 
-The test is whether compactness reduces total burden or merely moves it somewhere invisible. A compact representation should say what must be reconstructed, verified, repaired, expanded, or refused, plus which fallback and authority limits apply.
-
-Semantic representations follow the same rule. A clean tree, graph, or semantic token can carry work only with grounding, permitted use, residual uncertainty, consumer policy, and a clear path back to fuller context.
-
-Honest compactness is therefore a governance problem. The smaller object has to carry enough receipts to show when it is safe to use, when it needs a repair residual, and when the full artifact must return. A summary, seed, generator, semantic node, or repaired reconstruction should lower cost without hiding its unpaid remainder.
-
-That is the standard the stack applies here: compress only with reconstruction duties, verification duties, and visible residuals still attached for every use.
+Compare the full exchange with ordinary compression of the invoice.
+Include the initial copy of the list, updates, failed lookups and
+recovery. An answer that only needs the invoice total may justify a
+different format from an audit that requires the exact wording. Agree
+on what the recipient has to recover before pricing either format.
 :::
 
 ## Problem
 
-The efficient-ASI thesis depends on compact structures, but compactness is dangerous when it hides the cost of generation, verification, correction, repair, fallback, semantic grounding, or human review. A small seed that requires unbounded search is not efficient. A generated reconstruction that skips exact repair is not exact. A fluent generator that loses edge cases is not honest. A tidy semantic graph that loses provenance or task limits is not grounded. A tiny controller that shifts work into invisible residuals is not governed.
+**Would you send ten invoices this way?** In this invented example
+both routes deliver the required fields exactly. The ordinary route
+sends a 200-byte record each time. The compact route first sends a
+600-byte decoder. Each invoice then takes 120 bytes plus 20 bytes for
+corrections and their locations. One in every ten also needs the
+original 200-byte record. The recipient keeps the same decoder for
+both batches. Ignore transport headers on both routes.
 
-CGS gives the book a vocabulary for this problem: seed, rule system, memory/state, residual/error, verification, and governance/generation interface. RGS adds the improvement loop: repeated successful behavior can become verified structure, but failures must stay in residual escrow and regressions must remain protected.
+| Invoices sent | Ordinary | Compact, including fallback |
+|---|---:|---:|
+| 10 | 2,000 bytes | 600 + 1,400 + 200 = 2,200 bytes |
+| 20 | 4,000 bytes | 600 + 2,800 + 400 = 3,800 bytes |
 
-The question is not whether a system is small. It is whether the smaller structure preserves enough of the task boundary that the remaining work is bounded, visible, and payable. If verification, repair, fallback, grounding, hierarchy migration, consumer-policy review, or human interpretation grows faster than the representation shrinks, the compact core may be an accounting error.
+The second batch reverses the choice. Each ten invoices save 400
+bytes before the decoder charge. Reinstall the decoder for every
+batch and that saving disappears. At twenty invoices, **one more
+fallback** would also wipe out the entire 200-byte advantage.
+
+<details>
+<summary>Change the fallback count in Python 3</summary>
+
+Try a decoder that costs twice as much to send. With one installation
+and one fallback per ten invoices, how many **complete batches** of
+ten would you need to save any traffic? Predict the answer first.
+
+```python
+print("invoices fallbacks installs ordinary_bytes compact_bytes saved_bytes")
+for count, fallbacks, installs in [(10, 1, 1), (20, 2, 1), (20, 3, 1), (20, 2, 2)]:
+    ordinary = 200 * count
+    compact = 600 * installs + (120 + 20) * count + 200 * fallbacks
+    print(count, fallbacks, installs, ordinary, compact, ordinary - compact)
+```
+
+The original savings are −200, +200, 0 and −400 bytes. A negative
+saving favors full records. At 1,200 bytes for the decoder, three
+batches recover its cost. The fourth saves the first 400 bytes.
+
+</details>
+
+In Compact Generative Systems (CGS), separate the seed, generation
+rule, memory, reconstruction difference, verification and permission
+to use the result. Suppose the invoice total is 100 and the decoder
+returns 98. Storing +2 with the correct field fixes that number. Count
+the field identifier and correction in the message size. A missing
+signature still leaves an **open obligation** for the reviewer. Those
+two senses of *residual* call for different tests. Compare the decoded
+total against the original and check the signature requirement against
+the recipient's task.
+
+Ratcheting Generative Systems (RGS) asks when a repeated success
+justifies reusing the method. Keep failed cases for regression tests.
+Record who must resolve the open obligation and which uses must wait.
+
+This calculation settles only the traffic comparison under the
+assumed fallback counts. To compare end-to-end cost, record search
+and decoding time, verification, repair, storage, source checks,
+migration and reviewer effort. If no one can bound the search for a
+valid reconstruction, the byte count gives no deadline. If a summary
+drops a condition of use, verification has to recover it or decline
+the task. Price unlike quantities under explicit assumptions or show
+them side by side. Keep the ordinary route when the extra work
+outweighs the traffic saving.
+
+### When a smaller message costs two units more {#review-cost}
+
+Use [the four review requests](failure-modes-of-ungoverned-intelligence.qmd#four-reviews)
+to price **delivery of a verified record**, including the source receipt.
+A header alone cannot satisfy that requirement. The ordinary service
+delivers a verified record for 10 units. The compact service sends a
+reference for 2. A check against the source costs 3 and certifies a match.
+A mismatch requires a correction with its receipt. Each attempt costs 6,
+including a recheck, even when the correction is missing. A failed
+attempt still requires ordinary delivery for 10. Assume no setup charge.
+All prices are invented and use the same unit.
+
+| Request | Send | Check | Attempt repair | Ordinary fallback | Total |
+|---|---:|---:|---:|---:|---:|
+| A, match | 2 | 3 | 0 | 0 | 5 |
+| B, match | 2 | 3 | 0 | 0 | 5 |
+| C, corrected | 2 | 3 | 6 | 0 | 11 |
+| D, missing correction | 2 | 3 | 6 | 10 | 21 |
+
+**Price the decision before reading on.** Sending four references costs
+8. What would you quote for four completed deliveries?
+
+Replay 004 charges 42 against 40. Now make D's correction available.
+The four decisions stay `1010` and the two repairs still cost 12 together.
+The avoided fallback takes the bill to 32. With four requests and two
+repairs, the route has 8 units left for fallback before it breaks even.
+More generally, for $n$ requests, $r$ repair attempts and $f$ fallbacks,
+the compact route wins when $6r + 10f < 5n$.
+
+**Challenge the accounting.** A binary mismatch tells you the other
+bit. If a decision bit is all the recipient needs, try recovering it
+directly. The receipt requirement is what makes a separate repair
+plausible here. The script models the charges and decision values only.
+It cannot verify a real receipt. Before recommending a system, collect
+actual receipts, timings, setup and failed work on the same requests.
+Compare with ordinary compression and with fetching the original
+immediately on mismatch. Here the latter costs 40. If full accounting
+preserves the saving across the intended workload, the suspected hidden
+cost has failed to reverse the decision.
+
+#### Check the version before spending the tokens {#review-cost-observed}
+
+Gallery request 627 exposes the limit of checking a version.
+The cached action is approve. The current seven-row ledger says hold.
+Qwen receives the full ledger on fallback and still approves. Look for
+`test-50` in [the replay](failure-modes-of-ungoverned-intelligence.qmd#review-study).
+The version check recovered the right input. The final decision still
+requires its own check.
+
+**Measured on synthetic requests.** Each model handled the same 24
+requests. A full call received seven rows. The compact route sent just
+the requested row from a cache. Twelve versions had changed, six with
+a change of action. Late checking discards the response on a mismatch
+and makes a fresh full call. Early checking chooses the input before
+generation. Counts are correct decisions out of 24.
+
+| Condition | Qwen 4B | Gemma 12B | Gemma E2B | Gemma E4B |
+| --- | --- | --- | --- | --- |
+| Full input | 23 | 24 | 24 | 24 |
+| Compact only | 18 | 18 | 18 | 18 |
+| Check after | 23 | 24 | 24 | 24 |
+| Check before | 23 | 24 | 24 | 24 |
+
+| Route, tokens | Qwen 4B | Gemma 12B | Gemma E2B | Gemma E4B |
+| --- | --- | --- | --- | --- |
+| Full input | 1808 | 1944 | 1848 | 1848 |
+| Compact only | 1088 | 1224 | 1128 | 1128 |
+| Check after | 1992 | 2196 | 2052 | 2052 |
+| Check before | 1448 | 1584 | 1488 | 1488 |
+
+**Total model tokens for 24 deliveries.** This table includes input and generated tokens for every attempt.
+Late checking spent more tokens than full input on both primary models.
+Moving the same check earlier saved 544 tokens for Qwen and 612 for
+Gemma 12B relative to late checking. The early route used 360 fewer
+tokens than full input on each. The two tokenizers give different
+totals. Compare within a column.
+
+For Qwen, the early and late routes took 19.34 and 27.90 seconds across
+all requests. Gemma 12B took 51.82 and 74.77 seconds. These are single
+local passes. The archive gives peak MLX allocations and charges for
+fallback calls. The supplied summary and version service cost nothing
+to build in this comparison. A system that spends more than the saving
+to create or maintain them loses that advantage. For a single field,
+compare with reading the current keyed value directly.
+
+### When does a shorter evidence brief pay? {#compression-study}
+
+A reviewer asks about two experiments. You have their record IDs.
+Do you send the whole reading packet, look up the two records, or
+send just their headline results? Try to decide before reading the
+scores. The question “Did this include queueing?” may need only a
+single sentence, and that sentence may be in the limitations.
+
+We paired twenty records from this book into ten briefs. Each brief
+asked ten questions together, including arithmetic, source attribution,
+scope and one claim the records could neither support nor contradict.
+The full packets included other records and ranged from roughly 512
+to 4,096 source tokens. The linked route read both summaries and both
+limitations. The shortest evidence route dropped the limitations.
+
+| Local checkpoint | Full correct | Linked correct | Summaries only correct | Linked token savings | Linked time savings |
+|:--|--:|--:|--:|--:|--:|
+| Qwen3 4B Instruct 2507 | 68 | 73 | 58 | 75.5% | 64.4% |
+| Gemma 4 12B | 85 | 88 | 62 | 75.8% | 63.8% |
+| Gemma 4 E2B | 43 | 66 | 54 | 75.9% | 45.3% |
+| Gemma 4 E4B | 69 | 80 | 48 | 75.9% | 56.0% |
+
+Each score is out of 100. Savings compare summed input plus output
+tokens and elapsed time against full packets on the same warmed
+four-bit checkpoint. A malformed answer failed its whole brief. For
+E2B that happened three times with full input and once with links.
+On the seven briefs where both returned valid answers, E2B scored
+43/70 with full packets and 56/70 with links. That second comparison
+selects on the outcome, so keep the primary scores in view.
+
+**Would you adopt it?** Only Qwen's linked route cleared our local
+screen. We required at least 30% token savings, 20% time savings, at
+most two percentage points of accuracy loss, no increase in wrong
+decisive answers and no newly missed critical qualifications. We used
+the unfavorable ends of paired 95% intervals from resampling whole
+briefs and checked observed qualification losses separately. For Qwen
+the estimated accuracy change was +5 points with an interval from +2
+to +8. For Gemma 12B the interval ran from −3 to +9. E2B left too
+much uncertainty about wrong decisive answers. E4B missed two
+qualifications it had answered correctly with full input. For example,
+it became unsure whether an interval contained 0.04 even though the
+linked record said it did.
+
+**Should you wait for the model to ask for more?** We replayed a rule
+that tried summaries first and bought the full packet on any unknown
+or invalid answer. It retried 38 of 40 model–brief pairs. For Qwen
+the two calls together took 240.9 seconds across ten briefs, compared
+with 181.6 seconds for full input alone. Checking for missing limitation
+fields first always led to the linked route, which took 64.6 seconds.
+Every brief contained a genuinely unanswerable question. Asking for
+more text could never settle that question. In another workload, test
+a retry on the disputed item alone.
+
+**What if you lack the IDs?** On the same local tasks, an extractor
+that kept up to a quarter of the words by lexical overlap scored
+71/100 for Qwen while omitting required fields for nine checks.
+A good score can conceal missing support. In a separate test on
+[BoolQ](https://aclanthology.org/N19-1300/) we paired each question
+with its passage and kept only the sentence with the most word overlap.
+Out of 40 questions, Qwen fell from 32 to 30 correct, Gemma 12B from
+35 to 27 and E4B from 32 to 26. E2B rose from 9 to 17 but scored 18
+without the passages. Its full and shortened answers lost twenty and
+ten slots respectively to formatting. These public questions could
+have appeared in training. Four groups of ten binary questions test
+a different decision and give little precision.
+
+[Download the study and replay the decisions](../experiments/compression/compression.zip).
+Start with brief 3. Look up the speedup, its baseline and its exclusions.
+Then compare [longer inputs](virtual-context-abi.qmd#compression-boundary),
+[a model-written note](resource-economics-and-token-budgets.qmd#compression-handoff)
+and [an older version of the same record](durable-semantic-memory-and-knowledge-lattices.qmd#compression-refresh).
+The archive includes all responses, the no-evidence controls, a
+2× through 16× sweep, uncertainty estimates and an offline recount.
+A fresh process on the same machine reproduced the three responses
+on the first external group. Independent replication remains open.
 
 ## Why existing approaches are insufficient
 
@@ -113,7 +343,7 @@ Folded semantic-representation subclaim: semantic representations are task-scope
 
 ### Claim-source mapping status
 
-Appendix C carries exact reviewed mappings for all 17 assigned sources. RAPTOR is a hierarchical retrieval comparator and QCSA contributes plural semantic-address leases plus an exact negative local boundary; neither promotes the core claim. The mappings support compact seeds, rule systems, residual channels, verification contracts, repair streams, consumer policies, governance interfaces, resource constraints, semantic-node leasing, provenance, hierarchy supersession, typed semantic IR, and report-first discipline. They do not establish a useful compact core, codec, fallback system, downstream utility result, semantic-token benchmark, graph-grounding quality, or transfer.
+The initial compact-generation review covered 17 sources. Later additions have separate review histories. RAPTOR is a hierarchical retrieval comparator and QCSA contributes plural semantic-address leases plus an exact negative local boundary; neither promotes the core claim. The mappings support compact seeds, rule systems, residual channels, verification contracts, repair streams, consumer policies, governance interfaces, resource constraints, semantic-node leasing, provenance, hierarchy supersession, typed semantic IR, and report-first discipline. They do not establish a useful compact core, codec, fallback system, downstream utility result, semantic-token benchmark, graph-grounding quality, or transfer.
 
 | Source | What it supports | Limit |
 |---|---|---|
@@ -136,7 +366,7 @@ Appendix C carries exact reviewed mappings for all 17 assigned sources. RAPTOR i
 ## Draft Key Figure: Compression and Generation Acceptance
 
 ::: {.asi-key-figure}
-![Draft compression and generation acceptance.](../assets/diagrams/compression-and-generation-acceptance.svg){#fig-compression-and-generation-acceptance fig-alt="Draft compression and generation acceptance figure showing target burden flowing through compact generation, fast generation, and artifact compression paths before verifier, residual, fallback, and consumer-policy gates decide accepted use or blocked routes."}
+![Proposed acceptance checks. If the reader has to retrieve the original after a failed reconstruction, include that fallback in the comparison.](../assets/diagrams/compression-and-generation-acceptance.svg){#fig-compression-and-generation-acceptance fig-alt="How a smaller representation can move costs to the reader"}
 :::
 
 **How to read the compression and generation acceptance figure:** Read compactness, speed, and artifact compression as candidate routes, not as acceptance by themselves. A compact seed, fast generator, or compressed artifact must still pass a separate verifier gate, expose residual and fallback burden, and satisfy consumer policy before a bounded use can be accepted. Failed verifier output, hidden repair work, missing fallback, or disallowed consumer scope routes to a visible block rather than being counted as efficiency. The figure is a draft reader aid, not proof of a compression ratio, useful-speed result, model-quality result, deployed verifier, release-reviewed artifact, or support-state promotion.
@@ -149,15 +379,11 @@ Compact generation's local delta is residual custody. The common governed-cognit
 
 ### RankFold and NeuralFold as a technical method dossier
 
-The general contract and a candidate codec should not compete as equal
-top-level explanations. Compact Generative Systems owns the architecture-wide
-question: when may a smaller representation stand in for a larger target, and
-which reconstruction, verification, repair, fallback, consumer, and residual
-obligations survive that substitution? [RankFold, NeuralFold, and Artifact
-Compression](rankfold-neuralfold-and-artifact-compression.qmd) owns a narrower
-implementation family: tensor-oriented archive construction, low-rank and
-learned front ends, manifests, deterministic decoding, access-pattern probes,
-WORM assumptions, and the Compressed Artifact Admission Lease.
+Accept a substitute only for a named consumer whose reconstruction and
+access tests pass and whose complete cost improves on literal storage.
+Include verification, corrections, repair and fallback. If the consumer
+requires exact bytes, one changed byte vetoes an excellent average error.
+[Try an indexed read before approving the archive](rankfold-neuralfold-and-artifact-compression.qmd).
 
 That method family matters because it supplies a concrete place where the
 general contract can fail. Exact sequential reconstruction does not imply
@@ -219,20 +445,41 @@ its gate skips actual execution on the other inputs. [Reader exercise](../reader
 
 ### Worked negative result: when the compact core made the packet larger
 
-The KERC campaign gives this chapter the negative example it needs. Before the
-confirmatory run, the project froze a broad efficiency claim and a falsifier:
-the complete Kernel representation had to preserve task quality while beating
-simple total-description baselines after packet overhead and residuals were
-counted. The authored corpus contained 192 bilingual templated records, with a
-64-record held-out partition, five seeds, eight baseline families, 13
-ablations, and 20 attacks.
+The KERC campaign asked whether a short internal representation could
+save bytes once the recipient had everything needed to use it. The
+frozen test required matching task quality and beating the best simple
+representation on total bytes. The corpus comprised 192 authored
+bilingual records. The experiment used five seeds, eight baseline families,
+13 ablations and 20 challenge cases.
 
-The result did not merely miss by a little. Held-out Kernel, surface, and
-simple-handle cores all scored `0.5`, while the complete Kernel packets averaged
-`714.0` bytes. The best simple total-description representation averaged
-`73.25` bytes. One of the twenty attacks also escaped, and the energy estimate
-was uncalibrated. Under the preregistered rule, the broad efficiency claim was
-refuted for that frozen implementation and corpus.
+#### Why half the answers failed {#kerc-paired-score}
+
+Read “approve” and “do not approve” as two different answers. A classifier
+must recognize the action and whether the speaker negated it. All 128
+training records used the ordinary form. In the saved predictions, all
+five classifier families gave the same pattern under all five seeds.
+
+| Held-out group | Correct action | Correct polarity | Both correct |
+|---|---:|---:|---:|
+| Ordinary | 32/32 | 32/32 | 32/32 |
+| Negated | 32/32 | 0/32 | 0/32 |
+| Combined | 64/64 | 32/64 | 32/64 |
+
+These are 64 inputs reused across 25 runs. The packet renderer preserved
+the polarity field. The classifier trained on the packet still predicted
+the ordinary label every time. Fix the training coverage before using
+these scores to rank representations.
+
+The internal string averaged 32.625 bytes. Sending the complete packet
+cost 714.0 bytes on average. The smallest comparator, 73.25 bytes,
+assembled the known action, polarity and exact objects from the labeled
+record. That accounting gives the comparator the answers to the extraction
+step. For a check with no label access, the same saved rows averaged
+105.203125 bytes with zlib compression of the original text. The packet
+loses on bytes either way. These representations offer different services,
+so a cost comparison for deployment would also have to match recovery
+and processing requirements. One of twenty challenge cases failed and
+the energy estimate lacked calibration.
 
 Any later test of a shared glossary must price the same reuse horizon in both
 arms. Count glossary acquisition and updates, cache misses, decoding, residual
@@ -240,8 +487,8 @@ delivery, and repair. An archive can shrink on a warm recipient that already
 has its glossary while making first delivery more expensive. Report both
 regimes before claiming a compression benefit for the intended recipients.
 
-The disposition matters as much as the numbers. A later competence audit found
-chance-level task performance, a missing adversarial-polarity training class,
+The competence audit retained the failed byte comparison and flagged
+the missing negated training class,
 small linear cores, a compiler and verifier authored together, redundant
 residual storage, and uncalibrated energy. The observation remains real, but
 its causal reach is narrower: this implementation was inadequate. It does not
@@ -257,17 +504,21 @@ The honest route therefore has four steps:
 4. require a competent replacement implementation and the same total-system
    accounting before reopening the question.
 
-A naive benchmark would either bury the failure or declare the whole idea dead.
-Residual honesty does neither. It records what failed, why the test cannot bear
-a universal conclusion, and which stronger attempt would be capable of
-changing the claim.
+For a fresh test, keep the actions but vary the wording and remove the
+action names embedded in URLs. Include both polarities in training. Reserve
+unfamiliar templates for evaluation, and make each encoder recover fields
+from the text. If the short code works only when the correct action
+arrives with the input, the proposed saving excludes the work of extraction.
 
 After the runtime reference records what was routed, executed, replayed, and left residual, compact generation asks whether any part of that burden can be represented by a smaller lawful structure. The answer is useful only when the record still exposes the generation cost, verification cost, correction channel, fallback path, and authority boundary.
 
 A Compact Generative Record names what is compact, what is generated, whether generation ran, how it is corrected, how it is verified, whether verification ran, which verifier separation is required, what residuals remain, whether fallback was tested or used, whether residual burden is bounded, what use envelope is allowed, which burdens and costs are being counted, and who is allowed to use, promote, retire, or fall back from it. It treats compactness as a claim with costs, not as an aesthetic preference.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative cost audit. If a person has to rewrite every second answer, counting only the bytes in the generator misses a recurring cost."
 flowchart LR
+  accTitle: Where the work goes when a compact generator misses
+  accDescr: A compact starting point, rules and memory produce a candidate for verification. A sufficient answer can reach the interface. A rejected one creates correction work or needs a fallback. Follow both branches into the cost record to see who absorbs the remaining burden.
   CGR_target["Target system or task family"] --> CGR_seed["Compact seed"]
   CGR_seed --> CGR_rules["Rule system + memory state"]
   CGR_rules --> CGR_generator["Generator / decoder / controller"]
@@ -336,6 +587,13 @@ domain discrepancy is not automatically normalized; governance utility may be
 negative or multidimensional; and multiplying ratios can hide a zero-fidelity,
 unsafe, or rights-violating route behind high leverage.
 
+For example, a world model that stores one sample per minute can be
+smaller than one that stores a sample per second. Can it recover a
+five-second interruption between samples? [Separate the scope decision](../papers/simulation_scaling.html#derivation-of-the-simulation-scaling-law)
+from any saving in the encoder. [Test the approximation](../papers/simulation_scaling.html#discussion-and-limitations) against
+the same required output. If recovering the interruption takes an event
+log, count that log too.
+
 Report the vector instead. Generative leverage compares target burden with
 seed, rule, and state burden. Fidelity is consumer- and domain-specific.
 Residual burden prices what the representation fails to carry. Verification
@@ -355,7 +613,10 @@ A compact-system receipt separates three burdens: reconstruction burden, decisio
 Generate/verify/repair is the stricter receipt lane. It starts with a reconstruction contract, a public law family or generator, and an artifact-specific seed. The generator produces candidate regions. Verification compares those regions to the declared target. Mismatches become exact repair residuals, declared loss, literal fallback, quarantine, or negative rate evidence. Exactness belongs to the full receipt, not to the generator alone.
 
 ```{mermaid}
+%%| fig-cap: "Proposed reconstruction account. A small seed can require a large table of exceptions. Include the table when comparing storage with the original."
 flowchart LR
+  accTitle: Which parts of a reconstruction have to be stored
+  accDescr: Combine the shared rule with this artifact’s seed. Verification distinguishes generated regions, regions needing exact repairs and failures that require literal storage or isolation. Count every region before the consumer decides whether to accept the reconstruction.
   GVR_contract["Reconstruction contract"] --> GVR_law["Generator or public law family"]
   GVR_contract --> GVR_seed["Artifact-specific seed"]
   GVR_law --> GVR_candidate["Generate candidate"]
@@ -524,6 +785,49 @@ itself, but it improves the book's implementation obligation: random and
 encrypted controls, cross-implementation bit identity, all packet overhead,
 and decoder boundedness must be present before promotion.
 
+**Would you add a third encoding?** The [ORCP–MoECOT note](../appendices/G_corben_source_corpus.qmd#reading-orcp_moecot)
+asks whether a refinement repays the cost of transmitting it. Try
+an invented format where you can check every byte. Both parties
+already know the rules. Each message starts with a one-byte mode
+and a one-byte output length from 1 to 255.
+
+| Mode | Further bytes | Condition |
+|---|---|---|
+| L | All the values | Always |
+| R | One value | All values identical |
+| S | Starting value and step | At least two values, with constant difference modulo 256 |
+
+Take the shortest legal message and keep the earlier row on a tie.
+For `1, 3, 5` the four bytes `S, 3, 1, 2` beat five literal bytes.
+The step is essential. Without it, `1, 4, 7` would have the same
+message. Try `254, 0, 2` to check wraparound.
+
+Count every list of lengths one through six over the values 0 to 3
+once. There are 5,460 lists. At each length $n$, literal messages
+cost $(n+2)4^n$ bytes. Four constant lists can each save $n-1$
+bytes with R. Summing gives 41,808 bytes for the existing format.
+For two distinct values, L and S both cost four bytes. A longer nonconstant list
+inside this alphabet can use S only by stepping up or down by one.
+There are four such triples and two such lists of length four.
+That saves four single bytes and two pairs of bytes.
+
+The new total is 41,800 bytes. Of the messages, 5,434 use L, 20
+use R and six use S. Charge eight extra bytes once for announcing
+the format change across this delivery and the advantage vanishes.
+Keep the incumbent on a tie. If the receiver needs new software,
+charge for distributing that too.
+
+Run this from the repository root.
+
+```sh
+python3 -m unittest discover -s tests -p test_research_denominators.py -k CompleteFrame -v
+```
+
+The check decodes every legal candidate on the small grid and
+rejects malformed examples. It uses one implementation of this
+invented grammar. Independent decoder agreement,
+typical file savings and the performance of the proposed codec remain untested.
+
 ### What the nine-version lineage teaches
 
 The larger BBVCA source preserves nine successive versions from v1.1 through
@@ -591,7 +895,10 @@ Semantic representation is the same burden-accounting problem at the level of me
 A Semantic Node Record is a scoped representation lease, not a canonical ontology verdict. It can be used for retrieval, planning, compilation, compression, claim review, or explanation only inside its grounding state, permitted uses, consumer policy, and adequacy limits. If a task needs constraints the node no longer carries, the route should fall back to richer source context, record a context-adequacy residual, or quarantine the node.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative use limit. A summary may identify a trend accurately while omitting the interval needed to compare two estimates. Reopen the source for that comparison."
 flowchart LR
+  accTitle: When a compact statement can stand in for its source
+  accDescr: A representation carries both links to its origins and a record of how well the evidence supports it. The consumer needs both to judge fit. Track the version whether it reaches a page, claim or explanation, or requires a fallback.
   SNL_evidence["Source or task evidence"] --> SNL_node["Semantic node"]
   SNL_node --> SNL_provenance["Provenance + relation refs"]
   SNL_node --> SNL_grounding["Grounding state + residual uncertainty"]
@@ -732,13 +1039,18 @@ not when the visible checkpoint becomes smaller.
 
 ### Progressive numerical precision as residual honesty
 
-Numerical precision is one concrete instance of the compact-generator
-contract. A base representation carries the common computation; ordered
-residual bit planes or higher-precision fragments repair cases whose protected
-behavior would otherwise leave the contract. Each plane names the tensors or
-operations it refines, its decoder and kernel requirements, expected
-contract-level benefit, added bytes and movement, verification burden, and the
-route that requests it.
+Suppose an application accepts a score strictly above 50. On one
+case the reference gives 51. A coarse version gives 50 and a refinement
+gives 51. On a second case the reference gives 50. The same two
+versions give 50 and 51. Which version gets more decisions right?
+
+Each gets one of two. The refinement fixes the first case and breaks
+the second. These are invented scores. They illustrate the warning in
+Sorenson’s [proposal for nested levels](../papers/precision_contract.html#nested-model-levels). Extra digits can change a
+decision in either direction. For each [refinement](../papers/precision_contract.html#forms-of-residual-precision), name the
+operations, decoder, kernel, additional storage and movement, expected
+benefit, checks and route that requests it. Report the two directions
+of change separately.
 
 Residual precision is not restricted to literal low-order bit planes. Sparse
 exceptions preserve outliers but pay index and branch cost; low-rank residuals
@@ -776,13 +1088,14 @@ route is the static representation.
 
 ### Hierarchical residual custody for semantic compression
 
-Kernel English supplies a concrete residual decomposition for a compact
-semantic representation. If several surface expressions compile to one Kernel
+Can a record that says “approved” alone recover whether the author
+wrote “approved” or “gave the go-ahead”? Sorenson uses this
+[reconstruction problem](../papers/kernel_english_residual_compiler.html#why-a-residual-is-necessary) to motivate a residual. If several surface expressions compile to one Kernel
 proposition, exact reconstruction cannot come from that proposition alone. The
 complete representation is therefore `(K, R)`, where `K` is the semantic path
 processed by the expensive reasoner and `R` carries distinctions routed around
-it. In lossless mode a deterministic one-to-one encoder and decoder only
-relocate entropy: `H(X) = H(K,R)`. The architecture can win only if expensive
+it. For [exact recovery](../papers/kernel_english_residual_compiler.html#information-conservation-under-exact-reconstruction) under a fixed deterministic
+one-to-one encoding, the joint description preserves entropy. `H(X) = H(K,R)`. The architecture can win only if expensive
 global computation depends mostly on `K` while cheaper, narrower components
 store, decode, or inspect `R`.
 
@@ -831,34 +1144,34 @@ Compact generators are exposed through the Compact Generative Record.
 
 Minimum fields:
 
-- `system_id`
-- `target_system`
-- `compact_seed`
-- `rule_system`
-- `memory_state`
-- `generation_status`
-- `residual_channel`
-- `correction_mechanism`
-- `verification_contract`
-- `verification_status`
-- `verifier_independence`
-- `governance_interface`
-- `authority_boundary`
-- `use_envelope`
-- `burden_ledger`
-- `cost_accounting`
-- `generative_leverage`
-- `hidden_complexity_risks`
-- `fallback_path`
-- `fallback_status`
-- `residual_burden_status`
-- `promotion_state`
-- `promotion_blockers`
-- `retirement_condition`
-- `support_state_effect`
-- `source_refs`
-- `evidence_refs`
-- `non_claims`
+- **What must the small description regenerate, and from which starting state?** `system_id`,
+  `target_system`,
+  `compact_seed`,
+  `rule_system`,
+  `memory_state`,
+  `generation_status`
+- **Who checks the output and what happens to errors?** `residual_channel`,
+  `correction_mechanism`,
+  `verification_contract`,
+  `verification_status`,
+  `verifier_independence`
+- **Where may this version be used?** `governance_interface`,
+  `authority_boundary`,
+  `use_envelope`
+- **Does the apparent saving survive the full bill?** `burden_ledger`,
+  `cost_accounting`,
+  `generative_leverage`,
+  `hidden_complexity_risks`
+- **How much work remains if the fallback runs?** `fallback_path`,
+  `fallback_status`,
+  `residual_burden_status`
+- **When should the team stop expanding or retire this system?** `promotion_state`,
+  `promotion_blockers`,
+  `retirement_condition`
+- **What can the reader verify about those savings?** `support_state_effect`,
+  `source_refs`,
+  `evidence_refs`,
+  `non_claims`
 
 Routing uses the record to decide whether a compact core is adequate for a task. VCM and semantic pages use it to mark loss and omissions. Evidence layers use it to check downstream utility. Procedural memory uses it to decide whether repeated generated behavior should become a verified tool.
 
@@ -868,46 +1181,46 @@ Residual-cost ownership belongs on the same record. A compact system may shift e
 
 Compression receipts add the stricter reconstruction interface:
 
-- `artifact_id`
-- `receipt_state`
-- `reconstruction_contract`
-- `public_law_family`
-- `seed`
-- `search_bound`
-- `generated_regions`
-- `verification_result`
-- `repair_residual`
-- `fallback_threshold`
-- `interface_costs`
-- `consumer_policy`
-- `use_permissions`
-- `proxy_rate_status`
-- `final_serialization_status`
-- `rate_accounting`
-- `support_state_effect`
-- `evidence_refs`
-- `non_claims`
+- **What instructions and search budget does reconstruction require?** `artifact_id`,
+  `receipt_state`,
+  `reconstruction_contract`,
+  `public_law_family`,
+  `seed`,
+  `search_bound`
+- **Which parts can be regenerated, and when do repairs cost too much?** `generated_regions`,
+  `verification_result`,
+  `repair_residual`,
+  `fallback_threshold`
+- **What else must the recipient pay for or obtain permission to use?** `interface_costs`,
+  `consumer_policy`,
+  `use_permissions`
+- **Is the reported rate an estimate or a count of the delivered bytes?** `proxy_rate_status`,
+  `final_serialization_status`,
+  `rate_accounting`
+- **What conclusion do those measurements support?** `support_state_effect`,
+  `evidence_refs`,
+  `non_claims`
 
 The consumer policy is load-bearing. A receipt that is acceptable for routing preview may be forbidden for proof input, audit, citation, exact replay, benchmark construction, or training. The same generated reconstruction can therefore be useful and inadmissible at the same time, depending on the consumer.
 
 Semantic representation adds the Semantic Node Record as a companion interface:
 
-- `node_id`
-- `concept_label`
-- `provenance_refs`
-- `parent_refs`
-- `child_refs`
-- `relation_refs`
-- `tokenization_contract`
-- `grounding_state`
-- `version`
-- `supersedes`
-- `residual_uncertainty`
-- `permitted_uses`
-- `evaluation_refs`
-- `consumer_policy`
-- `support_state_effect`
-- `non_claims`
+- **Which concept and relationships did the author intend?** `node_id`,
+  `concept_label`,
+  `provenance_refs`,
+  `parent_refs`,
+  `child_refs`,
+  `relation_refs`
+- **Can the reader recover the meaning of this particular version?** `tokenization_contract`,
+  `grounding_state`,
+  `version`,
+  `supersedes`
+- **Which uses remain defensible despite the uncertainty?** `residual_uncertainty`,
+  `permitted_uses`,
+  `evaluation_refs`,
+  `consumer_policy`
+- **What remains outside the tested interpretation?** `support_state_effect`,
+  `non_claims`
 
 Consumer policies are explicit. VCM needs adequacy state, source coverage, and loss contracts. Spinoza and claim ledgers need provenance, support tier, defeaters, and downgrade paths. Planning needs permitted uses, residual uncertainty, and authority limits. Cognitive compilation needs typed inputs, outputs, constraints, and repair behavior. Compression needs utility and fallback records. Human explanation needs visible non-claims.
 
@@ -1034,7 +1347,7 @@ Raw public-safe attempts, longer-than-literal outputs, failed verification, fall
 | Representation utility benchmark | Compare semantic-node representations against neural-only, retrieval-only, or plain-text baselines on a bounded task. | planned; not run |
 | Semantic consumer-policy test | Check that VCM, claim-ledger, planning, compilation, compression, and human-reader consumers reject nodes that lack the fields each consumer requires. | planned; not run |
 
-The implemented rows validate fixture/schema consistency and finite-record Lean predicates only. The remaining rows are acceptance targets for future CGS and GVR experiments; they are not reported benchmark, codec, rate, or artifact-utility results. When a behavioral test is implemented, future revisions should link to the command, fixture, environment notes, corpus where applicable, and result summary, and Appendix E should be regenerated or updated accordingly.
+Start with a reconstruction that passes the exactness check. Now charge the receiver for reading the side information and repairing any rejected output. Would the same method still be useful? The finite checks and storage replay above cannot supply that comparison. The downstream utility and repair-cost tests in [Appendix E](../appendices/E_codex_test_specs.qmd#reading-a-test-entry) remain open.
 
 ### Formalization hooks
 
@@ -1077,20 +1390,20 @@ The crosswalk gives the compactness program a receipt lineage: `cgs` supplies th
 
 ### Manifest source assignment reconciliation
 
-These rows keep Compact Generative Systems: Generate, Verify, Repair, and Residual Honesty's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `deterministic_capability_compilation` | Passage-reviewed Corben architecture source: [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Corben-authored July 2026 architecture and research program for compiling executable scaffolds into contract-bound experts and linked Neural Capability Objects while retaining semantic obligation mass balance, candidate-specific translation validation, fallback, residual escrow, authority ceilings, reification, and effect-complete recovery. Existing chapters are upgraded first; no foundry implementation, learned-capability result, preservation result, safety result, SOTA result, AGI, ASI, or support-state promotion is inferred. | No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `qcsa_whitepaper` | Passage-reviewed comparator: [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Extends Semantic Representation Leasing with plural address leases, path deltas, open-world expressions, semantic-first generation, round-trip structural checks, consumer adequacy, and explicit collision, verification, migration, repair, and fallback residuals; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. No useful compression, model-quality, production, chapter-core promotion, AGI, or ASI result is established. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `kernel_english_residual_compiler` | Metadata-first comparator: [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). Corben-authored July 2026 architecture proposal for KERC: protected-object capture, uncertainty-aware normalization, sense-aware Kernel IR, dual surface/core vocabularies, a four-level interaction-amortized residual ledger, exact object storage, grammar-aware macro fusion, structured answer packets, rendering, round-trip verification, versioned migration, and complete rate-compute-fidelity evaluation. Existing chapters are upgraded first; no implementation, benchmark, novelty, efficiency, fidelity, safety, transfer, SOTA, AGI, ASI, or support-state result is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `precision_contract` | Metadata-first comparator: [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Corben-authored July 2026 theoretical and systems paper replacing universal per-weight precision questions with a contract-relative functional rate-distortion problem over complete executable descriptions. It proposes representation canonicalization, protected-behavior contracts, precision fields, progressive base/residual encoding, dynamic routing, full physical and assurance-cost accounting, a Functional Precision Compiler, and scoped precision certificates. Existing chapters are upgraded first; no universal bit bound, implemented compiler, preserved-behavior result, efficiency result, certificate validity, support promotion, SOTA, AGI, or ASI claim is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `orcp_moecot` | Passage-reviewed comparator: ORCP–MoECOT: A Governed Oscillating Rail Cascade Codec. Full authenticated technical specification section-audited. Adds decoder-boring lossless design, explicit container/header/block framing, reversible transforms, fixed-point range coding, local/match/structural prediction rails, bounded encoder planning, transmitted refinement packets, anti-experts as penalties, complete archive-rate accounting, and incompressible-input fallback. | No inspected codec implementation, independent decoder, round-trip artifact, corpus result, runtime measurement, compression advantage, or production claim. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_policy_distillation_2015` | Passage-reviewed comparator: Policy Distillation. Students learn action preferences from DQN teachers. The study compares teacher targets and also tests consolidation across Atari games. | Teacher scores depend on states, action spaces and games. Agreement on sampled states leaves closed-loop control performance open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_sequence_distillation_2016` | Passage-reviewed comparator: Sequence-Level Knowledge Distillation. A translation student can train on a sequence decoded by its teacher. This works with saved outputs even when the full token distribution is unavailable. | The sequence reflects the decoding procedure and omits competing continuations. Translation results do not establish calibration or action safety. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_minillm_distillation_2023` | Passage-reviewed comparator: MiniLLM: On-Policy Distillation of Large Language Models. MiniLLM evaluates teacher and student on student-generated trajectories and optimizes reverse KL in its generative distillation method. | The method requires teacher probability access. Reported instruction-following results concern the tested families and do not predict a gain for tiny classifiers. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_knowledge_distillation_2015` | Passage-reviewed comparator: Distilling the Knowledge in a Neural Network. A teacher distribution supplies information about competing outputs beyond the selected label. | The student needs its own task and calibration measurements. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_network_of_theseus_2025` | Passage-reviewed comparator: Network of Theseus (like the ship). On WikiText-103 a trained-guide linear hidden-state adapter beat both progressive alignment and output-logit distillation in Table 9. | Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `deterministic_capability_compilation` | **Author manuscript** · [Deterministic Capability Compilation: A Capability-Preserving Ladder from Executable Scaffolds to Governed Adaptive Agents](../papers/deterministic_capability_compilation.html). Keeps unexplained differences visible and charges verification, linking and recovery against expected reuse. | The economic argument supplies no observed compression ratio or payback time. |
+| `qcsa_whitepaper` | **Author manuscript** · [Question-Compiled Semantic Addressing](../papers/qcsa_whitepaper.html). Extends Semantic Representation Leasing with plural address leases, path deltas, open-world expressions, semantic-first generation, round-trip structural checks, consumer adequacy, and explicit collision, verification, migration, repair, and fallback residuals; the later repository adds a bounded local 12-lane implementation, 60-case held-out evaluation over 13 systems and three seeds, and one 13-stage governed vertical trace. | The exact matched-advantage and resource gates failed, and the active-question ablation is N2 proxy/regime evidence rather than an exact or broad refutation. No useful compression, model-quality, production, chapter-core promotion, AGI, or ASI result is established. |
+| `kernel_english_residual_compiler` | **Author manuscript** · [Kernel English with Hierarchical, Interaction-Amortized Residuals: A Dual-Vocabulary Cognitive Compiler for Efficient Language-Model Reasoning](../papers/kernel_english_residual_compiler.html). When distinct originals have the same compact description, exact recovery needs enough additional information to tell them apart. | Where those bits live is a design choice. |
+| `precision_contract` | **Author manuscript** · [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Builds progressively refined representations and warns that a discrete decision can change in either direction. | Finer numerical resolution does not guarantee fewer mistakes on each protected case. |
+| `orcp_moecot` | **Project note only** · ORCP–MoECOT: A Governed Oscillating Rail Cascade Codec. A new encoding must pay for everything the receiver needs. | The public summary describes a specification. It supplies no implementation, round-trip artifact or measured compression result. |
+| `ext_policy_distillation_2015` | **External comparator** · Policy Distillation. Students learn action preferences from DQN teachers. The study compares teacher targets and also tests consolidation across Atari games. | Teacher scores depend on states, action spaces and games. Agreement on sampled states leaves closed-loop control performance open. |
+| `ext_sequence_distillation_2016` | **External comparator** · Sequence-Level Knowledge Distillation. A translation student can train on a sequence decoded by its teacher. This works with saved outputs even when the full token distribution is unavailable. | The sequence reflects the decoding procedure and omits competing continuations. Translation results do not establish calibration or action safety. |
+| `ext_minillm_distillation_2023` | **External comparator** · MiniLLM: On-Policy Distillation of Large Language Models. MiniLLM evaluates teacher and student on student-generated trajectories and optimizes reverse KL in its generative distillation method. | The method requires teacher probability access. Reported instruction-following results concern the tested families and do not predict a gain for tiny classifiers. |
+| `ext_knowledge_distillation_2015` | **External comparator** · Distilling the Knowledge in a Neural Network. A teacher distribution supplies information about competing outputs beyond the selected label. | The student needs its own task and calibration measurements. |
+| `ext_network_of_theseus_2025` | **External comparator** · Network of Theseus (like the ship). On WikiText-103 a trained-guide linear hidden-state adapter beat both progressive alignment and output-logit distillation in Table 9. | Paper-reported results. The language context was 128 tokens. Table 10 times a single image on two GPUs. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2.3 residual-honesty protocol result
@@ -1139,13 +1452,19 @@ attempted. The complete failure lineage and costs are retained in
 
 ## Summary
 
-Compact systems are useful when they generate, reconstruct, or represent more value than their hidden burdens cost. Residual-honest accounting therefore keeps seed, rule system, memory, generation, verification, repair, semantic grounding, residuals, governance, fallback, consumer policy, and evidence in the same record.
+Keep the negative result for the [tested packet](#worked-negative-result-when-the-compact-core-made-the-packet-larger).
+The internal string averaged 32.625 bytes.
+The complete packet averaged 714 bytes in the study of 192 authored records.
+The smallest simple representation averaged 73.25 bytes but had access to the known action, polarity and objects.
+That comparison gives the simpler method answers a reader starting from raw text would have to recover.
 
-Residual honesty is what keeps compactness from becoming a trick. It lets a compact core be promoted only when its remaining burden is visible and acceptable for the task. The same rule applies to compression that claims reconstruction: generation is allowed to be clever only when verification, repair, final-rate accounting, and consumer policy pay the exact or scoped remainder.
-
-The bridge is narrow but useful: compact systems can reduce burden, but exact reconstruction needs a stricter receipt that says precisely what the generator failed to carry, what was repaired, when fallback won, and which consumers may rely on the result. Semantic leasing applies the same rule to meaning: a clean node or path can carry work only when the lost context, grounding limits, permitted uses, and supersession path stay visible.
-
-Compactness has to survive total-cost accounting. If the seed is smaller but the hidden verification, repair, review, or authority cost grows without a record, the stack has not become more efficient.
+Does removing that advantage rescue the byte claim?
+Compressing the original text with zlib used about 105.20 bytes on average on the saved rows without those labels.
+The packet still takes more space.
+The tied score of one half also needs explanation.
+The classifiers got all 32 ordinary examples right and missed the polarity of all 32 negated ones.
+A tie at this level gives little reason to favor either method.
+Before choosing a format for a real collection, specify which information has to survive, count shared resources over the same number of uses and measure the work of recovering and checking each answer.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -1182,8 +1501,6 @@ Across 80 atoms, the terminal ledger records 80 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Compact generation and generate/verify/repair receipts expose the cost of reconstructing stored artifacts; the same accounting applies when the system generates output over time. Fast Generation Architectures moves from compact representation to accelerated inference and drafting. It asks which generation mode is allowed, what verifier accepts, what fallback costs, and whether speed still improves the governed task after rejected output, repair, and accepted-output costs are counted.
-
-RankFold, NeuralFold, and Artifact Compression remains a stable technical-detail route after publication nesting because it owns the technique-facing artifact and tensor-compression lane. It inherits the compact-system residual-honesty, semantic-leasing, and consumer-policy requirements while asking a different question: when may a compressed artifact stand in for a full artifact for a specific task?
-
-The former Semantic Representation and Tree-Structured Models material is now a named representation-leasing section inside Compact Generative Systems rather than a second rendered skeleton. Its restoration condition is unchanged: it should become standalone again only if a public-safe semantic graph, TreeLLM, hierarchy-revision, representation-utility, or external-review evidence lane makes semantic representation chapter-owning again.
+Suppose the smaller file saves space but forces the reader to reconstruct earlier material before reaching a requested passage.
+How long does that reader wait?
+In [Fast Generation Architectures](fast-generation-architectures.qmd), follow one short request that arrives while a longer one is being processed and compare its delay with the service average.

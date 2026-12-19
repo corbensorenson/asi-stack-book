@@ -12,17 +12,20 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import shutil
 import stat
 import sys
 import tempfile
 from typing import Any
 
-from build_canonical_public_status import ROOT, load_json
-
-
+ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_NAME = "tested-site-bundle.json"
 STATUS_PATH = PurePosixPath("status/canonical-public-status.json")
+
+
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def sha256_file(path: Path) -> str:
@@ -66,6 +69,77 @@ def file_rows(site: Path) -> list[dict[str, Any]]:
     return rows
 
 
+STAGE_LIMIT = 2 * 1024**3
+FREE_RESERVE = 4 * 1024**3
+
+
+def payload_size(rows) -> int:
+    return sum(row["size"] for row in rows)
+
+
+def stage_directory(parent: Path, prefix: str, incoming: int, previous: int) -> Path:
+    """Reserve for one replacement and account for earlier unconfirmed swaps."""
+    ordinary_path(parent)
+    # Either the candidate or the displaced tree may need to remain in
+    # custody. The old live tree already occupies its space on this volume.
+    allowance = STAGE_LIMIT - max(incoming, previous) - 64 * 1024
+    remaining = 8
+    for sibling in parent.iterdir():
+        if not sibling.name.startswith(prefix):
+            continue
+        remaining -= 1
+        if remaining <= 0:
+            raise ValueError(f"inspect retained stages before retrying {parent / prefix}")
+        stack = [sibling]
+        while stack:
+            path = stack.pop()
+            info = path.lstat()
+            allowance -= info.st_size
+            if allowance < 0:
+                break
+            if stat.S_ISDIR(info.st_mode):
+                stack.extend(path.iterdir())
+        if allowance < 0:
+            break
+    if allowance < 0:
+        raise ValueError(f"staging and retained outputs exceed 2 GiB for {parent / prefix}")
+    if shutil.disk_usage(parent).free < incoming + 64 * 1024 + FREE_RESERVE:
+        raise ValueError("staging would leave less than 4 GiB free")
+    return Path(tempfile.mkdtemp(prefix=prefix, dir=parent))
+
+
+def inspected_copy(root: Path, rows: list[dict]):
+    """Bound each copy by the exact size observed before staging."""
+    sizes = {row["path"]: row["size"] for row in rows}
+
+    def copy(source, target):
+        path = Path(source)
+        relative = path.relative_to(root).as_posix()
+        expected = sizes.get(relative)
+        if expected is None:
+            raise ValueError(f"source changed before copying {relative}")
+        ordinary_path(path)
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as reader:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or info.st_size != expected:
+                raise ValueError(f"source changed before copying {relative}")
+            with open(target, "xb") as writer:
+                remaining = expected
+                while remaining:
+                    block = reader.read(min(1024 * 1024, remaining))
+                    if not block:
+                        raise ValueError(f"source changed while copying {relative}")
+                    writer.write(block)
+                    remaining -= len(block)
+                if reader.read(1):
+                    raise ValueError(f"source changed while copying {relative}")
+        shutil.copystat(source, target, follow_symlinks=False)
+        return target
+
+    return copy
+
+
 def tree_sha256(rows: list[dict[str, Any]]) -> str:
     digest = hashlib.sha256()
     for row in rows:
@@ -89,11 +163,16 @@ def build_manifest(site: Path, *, allow_local: bool) -> dict[str, Any]:
     if len(commit) != 40 or any(ch not in "0123456789abcdef" for ch in commit):
         raise ValueError("canonical status source_commit must be a full lowercase SHA")
     return {
-        "schema_version": "asi_stack.tested_site_bundle.v0",
+        "schema_version": "asi_stack.tested_site_bundle.v1",
         "artifact_name": f"asi-stack-pages-{commit}",
         "source_commit": commit,
         "source_tree_state": status.get("source_tree_state"),
         "build_context": status.get("build_context"),
+        "assembly": {
+            "builder": "scripts/build_tested_site_bundle.py",
+            "builder_sha256": sha256_file(Path(__file__)),
+            "allow_local": allow_local,
+        },
         "canonical_status": {
             "path": str(STATUS_PATH),
             "status_id": str(status.get("status_id", "")),
@@ -106,11 +185,25 @@ def build_manifest(site: Path, *, allow_local: bool) -> dict[str, Any]:
             "files": rows,
         },
         "non_claims": [
-            "Bundle integrity identifies the tested files; it does not prove chapter claims, model quality, safety, or security.",
+            "Bundle integrity identifies the supplied files. Chapter claims, model quality, safety and security remain unverified.",
+            "The builder digest identifies the assembly script. It does not attest the renderer, host, tests or workflow run.",
             "A successful deployment still requires independent post-deployment attestation.",
-            "A local-worktree bundle produced with --allow-local is diagnostic and is not deployable.",
+            "Any bundle assembled with --allow-local is diagnostic and ineligible for deployment.",
         ],
     }
+
+
+def recompute(site: Path, recorded: dict, *, allow_local: bool) -> dict[str, Any]:
+    """Inspection may permit both modes. Reproduce the original assembly choice."""
+    if not isinstance(recorded, dict) or recorded.get("schema_version") != "asi_stack.tested_site_bundle.v1":
+        raise ValueError("expected a v1 bundle. Preserve older bundles and check them with their original revision")
+    details = recorded.get("assembly")
+    if not isinstance(details, dict) or type(details.get("allow_local")) is not bool:
+        raise ValueError("bundle is missing a Boolean assembly mode")
+    diagnostic = details["allow_local"]
+    if diagnostic and not allow_local:
+        raise ValueError("diagnostic assembly requires --allow-local even for a clean site")
+    return build_manifest(site, allow_local=diagnostic)
 
 
 def exchange_directories(left: Path, right: Path) -> None:
@@ -182,6 +275,205 @@ def bundle_lock(output: Path):
         os.close(fd)
 
 
+# These inputs are copied by Quarto, including documents it discovers
+# through relative links. Adding a link does not select a new public file.
+PUBLIC_COPIES = frozenset({
+    "assets/diagrams/asi-stack-control-plane.svg",
+    "assets/diagrams/authority-to-effect-path.svg",
+    "assets/diagrams/compression-and-generation-acceptance.svg",
+    "assets/diagrams/context-transaction-lifecycle.svg",
+    "assets/diagrams/cyclic-substrate-adoption-gate.svg",
+    "assets/diagrams/evidence-state-ladder.svg",
+    "assets/diagrams/intent-to-artifact-trace.svg",
+    "assets/diagrams/living-book-release-pipeline.svg",
+    "assets/diagrams/readiness-residual-quarantine-map.svg",
+    "assets/diagrams/route-selection-budget-tradeoff.svg",
+    "assets/examples/memory-writer-routes.csv",
+    "assets/examples/model-research-routes.json",
+    "assets/examples/private-research-note.txt",
+    "assets/images/asi-stack-hero.png",
+    "assets/images/scifact-release-decisions.png",
+    "docs/contribution_novelty_ledger.md",
+    "docs/defended_contribution_prior_art_positioning.md",
+    "docs/evidence_quality_vectors.md",
+    "docs/product_contracts.md",
+    "docs/publication_readiness.md",
+    "docs/three_defended_contributions.md",
+    "experiments/decision_lab/check.py",
+    "experiments/decision_lab/four_failures.py",
+    "experiments/decision_lab/investigations.py",
+    "experiments/review_study/review-study.zip",
+    "experiments/compression/compression.zip",
+    "experiments/inference_lab/README.md",
+    "experiments/inference_lab/audit.py",
+    "experiments/inference_lab/board.py",
+    "experiments/inference_lab/board_protocol.json",
+    "experiments/inference_lab/board_run.json",
+    "experiments/inference_lab/check_tokens.py",
+    "experiments/inference_lab/compare.py",
+    "experiments/inference_lab/cpu_protocol.json",
+    "experiments/inference_lab/cpu_run.json",
+    "experiments/inference_lab/itinerary.py",
+    "experiments/inference_lab/repeat.json",
+    "experiments/inference_lab/repeat.py",
+    "experiments/inference_lab/serve.py",
+    "experiments/inference_lab/test_lab.py",
+    "experiments/inference_research/precision/README.md",
+    "experiments/inference_research/precision/audit.py",
+    "experiments/inference_research/precision/data.py",
+    "experiments/inference_research/precision/dev.json",
+    "experiments/inference_research/precision/development.md",
+    "experiments/inference_research/precision/development.sha256",
+    "experiments/inference_research/precision/evidence/cases.bin.gz",
+    "experiments/inference_research/precision/evidence/results.json",
+    "experiments/inference_research/precision/fit.py",
+    "experiments/inference_research/precision/independent.py",
+    "experiments/inference_research/precision/outcome.sha256",
+    "experiments/inference_research/precision/profile.txt",
+    "experiments/inference_research/precision/profile_dev.py",
+    "experiments/inference_research/precision/protocol.md",
+    "experiments/inference_research/precision/rank.py",
+    "experiments/inference_research/precision/registration.sha256",
+    "experiments/inference_research/precision/study.py",
+    "experiments/inference_research/residency/README.md",
+    "experiments/inference_research/residency/audit.py",
+    "experiments/inference_research/residency/dev.json",
+    "experiments/inference_research/residency/develop.py",
+    "experiments/inference_research/residency/development.md",
+    "experiments/inference_research/residency/development.sha256",
+    "experiments/inference_research/residency/evidence/requests.csv.gz",
+    "experiments/inference_research/residency/evidence/results.json",
+    "experiments/inference_research/residency/independent.py",
+    "experiments/inference_research/residency/inputs.py",
+    "experiments/inference_research/residency/model.py",
+    "experiments/inference_research/residency/outcome.sha256",
+    "experiments/inference_research/residency/protocol.md",
+    "experiments/inference_research/residency/registration.sha256",
+    "experiments/inference_research/residency/study.py",
+    "experiments/training_journeys/README.md",
+    "experiments/training_journeys/journeys.py",
+    "experiments/training_journeys/positions.json",
+    "experiments/training_journeys/positions.py",
+    "experiments/training_journeys/protocol.json",
+    "experiments/training_journeys/results.json",
+    "experiments/training_journeys/steps.py",
+    "experiments/training_journeys/test_lab.py",
+    "experiments/training_journeys/train.py",
+    "experiments/training_journeys/verify.py",
+    "experiments/neural_architecture_diagnostics/README.md",
+    "experiments/neural_architecture_diagnostics/digits/protocol.json",
+    "experiments/neural_architecture_diagnostics/digits/replay.py",
+    "experiments/neural_architecture_diagnostics/digits/results.json",
+    "experiments/neural_architecture_diagnostics/digits/scale_probe.py",
+    "experiments/neural_architecture_diagnostics/digits/scale_probe_results.json",
+    "experiments/neural_architecture_diagnostics/protocol.json",
+    "experiments/neural_architecture_diagnostics/replay.py",
+    "experiments/neural_architecture_diagnostics/results.json",
+    "experiments/neural_architecture_diagnostics/teaching_inputs.json",
+    "experiments/neural_architecture_diagnostics/template.json",
+    "experiments/neural_architecture_diagnostics/verify.py",
+    "papers/library-filter.js",
+})
+
+QUARTO_ASSETS = frozenset({
+    "site_libs/bootstrap/bootstrap-icons.css",
+    "site_libs/bootstrap/bootstrap-icons.woff",
+    "site_libs/bootstrap/bootstrap.min.js",
+    "site_libs/clipboard/clipboard.min.js",
+    "site_libs/quarto-diagram/mermaid-init.js",
+    "site_libs/quarto-diagram/mermaid.css",
+    "site_libs/quarto-diagram/mermaid.min.js",
+    "site_libs/quarto-html/anchor.min.js",
+    "site_libs/quarto-html/popper.min.js",
+    "site_libs/quarto-html/quarto.js",
+    "site_libs/quarto-html/tabsets/tabsets.js",
+    "site_libs/quarto-html/tippy.css",
+    "site_libs/quarto-html/tippy.umd.min.js",
+    "site_libs/quarto-nav/headroom.min.js",
+    "site_libs/quarto-nav/quarto-nav.js",
+    "site_libs/quarto-search/autocomplete.umd.js",
+    "site_libs/quarto-search/fuse.min.js",
+    "site_libs/quarto-search/quarto-search.js",
+})
+
+
+def check_public_inputs(site: Path, rows: list[dict]) -> None:
+    """Check new publication inputs separately from custody of earlier bundles."""
+    from build_human_reader_public_site import install as check_reader
+    from finalize_public_reading_routes import project_routes
+    from sync_paper_library import approved_downloads, paper_file_errors
+
+    indexed = {r["path"]: (r["size"], r["sha256"]) for r in rows}
+    pages = {name: value for name, value in indexed.items() if not name.startswith("latest/")}
+    mirror = {name.removeprefix("latest/"): value for name, value in indexed.items()
+              if name.startswith("latest/")}
+    if mirror != {k: v for k, v in pages.items() if k != "versions/index.json"}:
+        raise ValueError("latest must match the public selection and bytes in the root edition")
+
+    allowed = {str(STATUS_PATH), "index.html"}
+    downloads = approved_downloads()
+    errors = paper_file_errors(site, downloads)
+    if errors:
+        raise ValueError("; ".join(errors[:6]))
+    for name, expected in downloads.items():
+        if pages.get(name) != expected:
+            raise ValueError(f"paper file changed during selection at {name}")
+    allowed.update(downloads)
+    papers = {"papers/" + Path(p).stem for p in downloads if p.endswith(".md")}
+    allowed.update(name + ".html" for name in papers)
+    allowed.add("papers/index.html")
+    # Quarto can copy the generated projection of a paper cited by another
+    # manuscript. It must be that projection, never a free-form source file.
+    copies = PUBLIC_COPIES | {name + ".qmd" for name in papers if name + ".qmd" in pages}
+    for name in sorted(copies):
+        path = ROOT / name
+        ordinary_path(path)
+        if not path.is_file() or pages.get(name) != (path.stat().st_size, sha256_file(path)):
+            raise ValueError(f"missing or changed public resource {name}")
+    allowed.update(copies)
+
+    produced = project_routes(site, write=False)
+    allowed.update(produced)
+    # The Reader’s install manifest predates its final terminology links.
+    # Reconstruct the final files from the original render and check the full set.
+    check_reader(site, check=True, finalized=True)
+    allowed.update(name for name in pages if name.startswith("reader/"))
+    install = "products/projection-install-manifest.json"
+    allowed.add(install)
+    for row in load_json(site / install)["files"]:
+        name = "products/" + row["path"]
+        if pages.get(name) != (row["size"], row["sha256"]):
+            raise ValueError(f"installed resource differs at {name}")
+        allowed.add(name)
+
+    book = load_json(ROOT / "book_structure.json")
+    for source in [*book["front_matter"], *(a["file"] for a in book["appendices"])]:
+        allowed.add(Path(source).with_suffix(".html").as_posix())
+    for name in ("training", "inference"):
+        if not (course := book.get(f"{name}_course")):
+            continue
+        for source in [course["guide"], *course["chapters"]]:
+            if not re.fullmatch(rf"{name}/[a-z][a-z-]+[.]qmd", source):
+                raise ValueError("invalid learning chapter path")
+            page = Path(source).with_suffix(".html").as_posix()
+            if page not in pages:
+                raise ValueError(f"missing {name} course page {page}")
+            allowed.add(page)
+    allowed.add("versions/index.json")
+    for prefix in ("", "papers/"):
+        allowed.update(prefix + name for name in QUARTO_ASSETS)
+        allowed.update(prefix + name for name in ("robots.txt", "sitemap.xml"))
+        for pattern in (r"site_libs/bootstrap/bootstrap-[a-f0-9]{32}\.min\.css",
+                        r"site_libs/quarto-html/quarto-syntax-highlighting-[a-f0-9]{32}\.css"):
+            match = [k for k in pages if re.fullmatch(prefix + pattern, k)]
+            if len(match) != 1:
+                raise ValueError(f"unexpected Quarto stylesheet selection for {prefix or 'book'}")
+            allowed.update(match)
+    extra = sorted(pages.keys() - allowed)
+    if extra:
+        raise ValueError(f"no public producer or source identity for {extra[:6]}")
+
+
 def build_bundle(site: Path, output: Path, *, allow_local: bool) -> dict[str, Any]:
     ordinary_path(site)
     ordinary_path(output)
@@ -207,27 +499,34 @@ def stage_bundle(site: Path, output: Path, *, allow_local: bool) -> dict[str, An
         # Inspect the metadata file too before reading it.
         previous_rows = file_rows(output)
         previous = load_json(output / MANIFEST_NAME)
-        if previous != build_manifest(output / "site", allow_local=True):
+        if previous != recompute(output / "site", previous, allow_local=True):
             raise ValueError("previous bundle integrity failed; preserve it and use a new output path")
     else:
         previous_rows = None
     expected = build_manifest(site, allow_local=allow_local)
-    container = Path(tempfile.mkdtemp(prefix=f".{output.name}-stage-", dir=output.parent))
-    stage = container / "bundle"
-    stage.mkdir()
-    from projection_files import ProjectionFiles
-    state = {"schema_version": "asi_stack.bundle_install_stage.v1", "state": "incomplete",
-             "destination": str(output), "source_tree_sha256": expected["site"]["tree_sha256"],
-             "support_state_effect": "none", "release_effect": "none"}
-    def record():
-        ProjectionFiles().write(container / "staging.json", json.dumps(state, indent=2) + "\n")
-        sync_directory(container)
-    record()
+    check_public_inputs(site, expected["site"]["files"])
+    if previous_rows is not None and previous == expected:
+        if file_rows(output) != previous_rows or build_manifest(site, allow_local=allow_local) != expected:
+            raise ValueError("bundle or source changed during unchanged-output inspection")
+        print(f"Verified unchanged bundle at {output}", file=sys.stderr)
+        return expected
+    size = payload_size(expected["site"]["files"]) + len((json.dumps(expected, indent=2, ensure_ascii=False) + "\n").encode())
+    container = stage_directory(output.parent, f".{output.name}-stage-", size, payload_size(previous_rows or []))
     attempted = installed = durable = False
     try:
+        stage = container / "bundle"
+        stage.mkdir()
+        from projection_files import ProjectionFiles
+        state = {"schema_version": "asi_stack.bundle_install_stage.v1", "state": "incomplete",
+                 "destination": str(output), "source_tree_sha256": expected["site"]["tree_sha256"],
+                 "support_state_effect": "none", "release_effect": "none"}
+        def record():
+            ProjectionFiles().write(container / "staging.json", json.dumps(state, indent=2) + "\n")
+            sync_directory(container)
+        record()
         # Preserve links, including ones introduced after the source scan.
         # The staged scan rejects them instead of dereferencing outside bytes.
-        shutil.copytree(site, stage / "site", symlinks=True)
+        shutil.copytree(site, stage / "site", symlinks=True, copy_function=inspected_copy(site, expected["site"]["files"]))
         manifest = build_manifest(stage / "site", allow_local=allow_local)
         if manifest != expected:
             raise ValueError("source changed while the site bundle was being staged")
@@ -242,6 +541,7 @@ def stage_bundle(site: Path, output: Path, *, allow_local: bool) -> dict[str, An
         if build_manifest(site, allow_local=allow_local) != expected:
             raise ValueError("source changed before bundle installation")
         state["state"] = "installation_attempted"; record()
+        print(f"Installing verified stage at {output}", file=sys.stderr, flush=True)
         attempted = True
         if previous_rows is not None:
             exchange_directories(stage, output)
@@ -279,7 +579,8 @@ def main() -> None:
         raise SystemExit(f"could not build tested site bundle: {exc}") from exc
     print(
         f"Built {manifest['artifact_name']}: {manifest['site']['file_count']} files, "
-        f"{manifest['site']['total_bytes']} bytes, tree {manifest['site']['tree_sha256'][:16]}."
+        f"{manifest['site']['total_bytes']} bytes, tree {manifest['site']['tree_sha256']}, "
+        f"assembly {'diagnostic' if args.allow_local else 'tested commit'}."
     )
 
 

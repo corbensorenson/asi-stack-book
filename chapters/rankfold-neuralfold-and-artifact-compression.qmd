@@ -4,7 +4,7 @@ chapter_id: "rankfold-neuralfold-and-artifact-compression"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "rankfold_neuralfold"
   - "rankfold_compressor"
@@ -20,6 +20,10 @@ open_evidence_gaps:
   - "The causal campaign must compare literal storage, standard general-purpose and domain codecs, quantization, sparsity, low-rank, retrieval, hierarchical summary, semantic preview, RankFold/NeuralFold candidate, and full-artifact fallback routes under matched conditions and isolate residual coding, probes, exactness, fallback, metadata, admission, and expiry."
   - "Codec correctness, useful compression advantage, downstream utility, safe evidence use, generality, deployment, transfer, or SOTA remain blocked until independent implementations reproduce the result and heterogeneous transfer passes."
 ---
+
+**Would you put this index behind a verifier?** It occupies a tenth of the old space and reconstructs every byte correctly when read from the beginning. The verifier needs one theorem at a time under a deadline. Which measurement is missing?
+
+Time one lookup near the end. In the [index example](#worked-compression-lease-exact-replay-failed-random-access), the decoder has to read so much earlier material that the request arrives late.
 
 ## Chapter status
 
@@ -48,19 +52,11 @@ Compression therefore becomes an evidential firewall, not a storage trick. The s
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** The ratio baseline promotes the compact form after exact replay. The consumer lease tests the real random-access workload and rejects it.
+**Concrete lens.** Try using the same compressed file for a nightly archive and for a busy interactive service.
 
-After fast generation, the stack returns to stored artifacts and retrieval. RankFold and NeuralFold are treated as compression-architecture ideas: ways to represent large artifacts more cheaply while preserving routes back to the full object when needed.
+The archive can afford to read the whole file in order. For that job, record the storage saved and the time to restore a complete copy. For the service, draw a list of requested entries and run the same lookups against an ordinary indexed file. Count missed deadlines as well as correct results.
 
-A compressed artifact is not automatically a source of truth. Compression needs fallback, probes, residual coding, decoder discipline, and utility boundaries so a smaller representation does not quietly replace the thing it only approximates.
-
-The hard question is not whether compression is clever. It is whether a consumer can tell which property was preserved, which property was lost, and when the full artifact must be retrieved again.
-
-Approximation is acceptable only when downstream users know what kind of approximation they received.
-
-Compression should make artifacts cheaper to use without making them harder to doubt. A compressed archive should invite reconstruction, probing, and refusal when the shortcut is too thin.
-
-The compressed form earns use only when the original remains reachable enough. Compression should make review cheaper without making origin disposable during serious downstream review work.
+An extra table of starting positions might let the decoder skip earlier entries. Include its storage in the comparison. The space saved after adding that table is the figure the service owner needs when choosing between the two designs.
 :::
 
 ## Problem
@@ -103,15 +99,16 @@ The claim remains at `argument` support. The source notes support architecture d
 
 ### Publication placement and preserved technical ownership
 
-This chapter is the stable technical-method route beneath [Compact Generative
-Systems and Residual Honesty](compact-generative-systems-and-residual-honesty.qmd).
-The parent owns the general representation-leasing, reconstruction, repair,
-fallback, and residual-custody argument. RankFold/NeuralFold retains the
-candidate transforms, artifact format, decoder contract, access-pattern probes,
-WORM economics, local import and replay records, proof targets, and benchmark
-burden. Publication nesting transfers no claim, source, proof, test, evidence,
-or authority, and it does not change this chapter's `argument` support ceiling
-or stable URL.
+Offer the archive and the interactive verifier the same decoder.
+The archive can wait for the full index. For the verifier, time a
+lookup near the end and include the cost of decoding the prefix.
+An exact round trip leaves that question open.
+
+[Compact Generative Systems and Residual Honesty](compact-generative-systems-and-residual-honesty.qmd)
+explains when to repair or fall back. Cite the RankFold and NeuralFold
+transforms, format, decoder, access probes, write-once storage costs,
+imports, proof targets and replay results here. Their [limits on reuse](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+still apply. The general case for adoption remains at `argument`.
 
 ### Claim-source mapping status
 
@@ -521,9 +518,10 @@ excuses to weaken the baseline.
 
 ### Functional precision: preserve behavior, not coordinates
 
-The Precision Contract sharpens what the admission lifecycle is optimizing.
-“How many bits does this weight need?” has no representation-independent
-answer. Function-preserving rescaling, permutation, basis changes, codebooks,
+Sorenson gives two ways to change a representation while keeping
+its function. One [rescales weights](../papers/precision_contract.html#exact-rescaling-destroys-an-invariant-per-weight-scale). The other
+[redistributes bits across coordinates](../papers/precision_contract.html#bit-width-can-be-redistributed-across-coordinates). Both depend on the
+arithmetic and transformations permitted. Function-preserving rescaling, permutation, basis changes, codebooks,
 factorizations, limb decompositions, external decoders, and serialization
 choices can change apparent magnitudes and bit widths without changing the
 realized computation. Parameter distance can be useful inside a fixed
@@ -553,8 +551,12 @@ the router that chooses among them. These classes can be conjoined: a model may
 need broad distributional utility, conditional tail protection, one formally
 checked arithmetic invariant, and a conservative adaptive fallback.
 
-For a reference system $M$, candidate decoder $\mathsf{Dec}$, code $z$, and
-precision contract $\mathcal C$, the paper's target is
+Sorenson’s [optimization problem](../papers/precision_contract.html#functional-ratedistortion) searches over both an allowed
+family of decoders and an allowed family of codes. Here we **fix the
+decoder** $\mathsf{Dec}$ and vary only the code $z$. For reference system
+$M$ and contract $\mathcal C$, let $L(z)$ count the
+[complete description](../papers/precision_contract.html#complete-executable-description-length) under this decoder, including any decoder
+cost the receiver has to pay. The restricted problem is
 
 $$
 R^\star(M,\mathcal C)
@@ -563,7 +565,10 @@ R^\star(M,\mathcal C)
 \operatorname{SAT}(\mathcal C,\mathsf{Dec}(z))=1\right\}.
 $$
 
-This is a comparison target, not a computable universal constant. It is
+If the full search includes that same decoder and the same costs,
+its best feasible description is at least as short as the best one
+under the fixed decoder. Neither minimum tells us that a particular
+compressor will find it. The comparison is
 relative to the contract, candidate code family, decoder, shared side
 information, platform, and accounting boundary. Relaxing a tolerance cannot
 raise the mathematical optimum, while strengthening a contract cannot lower
@@ -620,8 +625,11 @@ The primary compressed-artifact owner uses a ten-stage compiler:
 10. **Certify:** bind scope, identities, evidence, limits, expiry, revocation,
     fallback, and non-claims.
 
-```mermaid
+```{mermaid}
+%%| fig-cap: "Proposed precision allocation. A small file may still need the reference for a rare input. The last check has to cover whichever route was used."
 flowchart LR
+  accTitle: Which version of a compressed artifact can meet the contract
+  accDescr: Prepare the reference and measure the distortion of protected behavior. Allocate a base representation and optional detail. Execution can use the base, add a precision layer, or fall back to a reference or abstention. Verify the actual choice and its limits.
     R["Reference + protected contract"] --> C["Canonicalize"]
     C --> M["Measure functional distortion"]
     M --> T["Transform and allocate"]
@@ -681,6 +689,14 @@ the architecture.
 
 ## Mechanism
 
+Apply the [substitution test](compact-generative-systems-and-residual-honesty.qmd#rankfold-and-neuralfold-as-a-technical-method-dossier)
+to a 100-byte toy block. A 45-byte payload, 20-byte decoder share,
+12-byte index and 25 bytes of corrections already cost 102 bytes. Store
+the literal block. Even if corrections shrink to five bytes, seek directly
+to the last block with a cold decoder. Check its offset, apply corrections
+and compare the reconstructed bytes. Corrupt the offset once. A sequential
+pass can still succeed while that read must fail closed or fetch the original.
+
 Artifact compression is where representation cost meets task routing. RankFold/NeuralFold supplies the archive framing: per-artifact transforms, residual coding aligned to actual bit cost, manifests, deterministic decode, WORM assumptions, and tests. BBVCA v9 supplies reconstruction-contract and repair-stream discipline. CGS supplies residual honesty, while BugBrain keeps the edge/local resource pressure visible. The routing question is not whether a compressed artifact is impressive; it is whether this task can use it without losing the constraints that matter.
 
 A compressed artifact is therefore not a cheaper source of truth. It is a routed representation candidate with a preserved full-artifact fallback. The full artifact remains the reference unless reconstruction, probe, utility, and cost records justify a narrower use. This keeps storage savings from silently becoming evidence loss.
@@ -688,7 +704,10 @@ A compressed artifact is therefore not a cheaper source of truth. It is a routed
 A Compressed Artifact Record therefore carries task family, access pattern, admission state, reconstruction, declared use envelope, metadata cost, residual, probe, fallback trigger, exact-replay status, consumer policy, support-state effect, evidence, and utility fields. The probe is the routing boundary: if the compressed form cannot answer the task's needs, the route falls back to the full artifact.
 
 ```{mermaid}
+%%| fig-cap: "Proposed fallback. A compressed map might preserve the outline while losing a small label needed for the task. Count the cost of retrieving the original."
 flowchart LR
+  accTitle: Which version to use after a compression test fails
+  accDescr: Keep the full source while encoding the artifact and its corrections. Decode it, check reconstruction and test the intended task. A pass permits the compressed route. A failure returns to the preserved source. Record cost, utility and outstanding limits for both routes.
   A["Source artifact"] --> Z["Preserved full artifact"]
   A --> B["Compression method"]
   B --> C["Codec parameters + manifest"]
@@ -735,28 +754,28 @@ Compressed artifacts hand off through the Compressed Artifact Record.
 
 Minimum fields:
 
-- `artifact_id`
-- `source_artifact`
-- `task_family`
-- `access_pattern`
-- `admission_state`
-- `compression_method`
-- `reconstruction_contract`
-- `declared_use_envelope`
-- `ratio_claim_state`
-- `codec_parameters`
-- `metadata_costs`
-- `residual_coding`
-- `probe_plan`
-- `fallback_artifact`
-- `fallback_trigger`
-- `decode_determinism`
-- `exact_replay_status`
-- `consumer_policy`
-- `utility_tests`
-- `support_state_effect`
-- `evidence_refs`
-- `non_claims`
+- **Which consumer needs which part of the original artifact?** `artifact_id`,
+  `source_artifact`,
+  `task_family`,
+  `access_pattern`,
+  `admission_state`
+- **How much fidelity does that use require?** `compression_method`,
+  `reconstruction_contract`,
+  `declared_use_envelope`,
+  `ratio_claim_state`
+- **What did the size comparison count, and how can it be challenged?** `codec_parameters`,
+  `metadata_costs`,
+  `residual_coding`,
+  `probe_plan`
+- **What can the recipient recover after a decoding failure?** `fallback_artifact`,
+  `fallback_trigger`,
+  `decode_determinism`,
+  `exact_replay_status`
+- **Did the smaller artifact still serve its intended purpose?** `consumer_policy`,
+  `utility_tests`,
+  `support_state_effect`,
+  `evidence_refs`,
+  `non_claims`
 
 Artifact graphs store compressed and full references. Routing selects the representation by task and probe. Evidence records ratio, latency, residual size, decoder determinism, utility, and fallback frequency. Resource economics decides whether encoding cost is justified by the access pattern.
 
@@ -880,7 +899,7 @@ Causal ablations remove or corrupt residual coding, task probes, exactness check
 | Access-pattern admission test | Check that cold archive, hot retrieval, exact replay, preview, benchmark, and audit consumers receive only compressed artifacts admitted for their use envelope. | planned; not run |
 | Artifact compression request-to-closure refinement | Bind full-source custody, exact identities, encoding and reconstruction obligations, probes, executable fallback, use admission, observed outcomes, residual closure, support, and effects. | implemented in `AsiStackProofs.ArtifactCompressionRefinement`: 27 theorems, eight stages, 53 routes, arbitrary-run nine-field identity custody, non-authority, exact receipts, fallback monotonicity, accepted traces, composition, closure absorption, and 143/143 rejecting mutations; exact bounded artifacts and support/effect `none`; no codec, utility, deployment, transfer, or support claim |
 
-The implemented fixture row validates schema consistency only, and the implemented lifecycle row checks only a finite modeled route. The remaining rows require an actual compressor/decoder or a bounded toy surrogate, plus baseline artifacts and task probes; they are not reported results. When a behavioral test is implemented, future work should link to the command, fixture, environment notes, corpus, and result summary, and Appendix E should be regenerated or updated accordingly.
+The public RankFold replay gives you something to inspect before choosing a codec. Pick a late lookup, fix its deadline and compare the compressed artifact with the original. Include reconstruction and the fallback read in the bill. The import check and modeled lifecycle do not settle that choice. [Appendix E](../appendices/E_codex_test_specs.qmd#reading-a-test-entry) still leaves compression ratio, fallback and downstream utility to be tested.
 
 ### Formalization hooks
 
@@ -909,26 +928,29 @@ The crosswalk keeps the implementation hypothesis bounded. `rankfold_neuralfold`
 
 ### Manifest source assignment reconciliation
 
-These rows keep RankFold, NeuralFold, and Artifact Compression's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `precision_contract` | Metadata-first comparator: [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Corben-authored July 2026 theoretical and systems paper replacing universal per-weight precision questions with a contract-relative functional rate-distortion problem over complete executable descriptions. It proposes representation canonicalization, protected-behavior contracts, precision fields, progressive base/residual encoding, dynamic routing, full physical and assurance-cost accounting, a Functional Precision Compiler, and scoped precision certificates. Existing chapters are upgraded first; no universal bit bound, implemented compiler, preserved-behavior result, efficiency result, certificate validity, support promotion, SOTA, AGI, or ASI claim is inferred. | No passage-level source claim, local implementation, reproduction, safety, performance, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `forward_transfer_program_synthesis` | Passage-reviewed comparator: [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Separates retrospective and prospective compression from causal future-task benefit and supplies a finite warning that adding valid vocabulary can worsen bounded discoverability. | No RankFold, NeuralFold, codec, search, or transfer experiment was run; compression remains candidate-generation evidence rather than utility evidence. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_ten_percent_challenge_2026` | Passage-reviewed comparator: Ten Percent Challenge: Task-Scoped Checkpoint Compression and External Feedback. Task-scoped checkpoint quantization, exact symbol coding and reduced stored structures illustrate separate disk-size, runtime-state, accuracy and complete-cost contracts. | No RankFold/NeuralFold result, general capability retention, resident-memory reduction, speedup or complete challenge win; source-reported task-specific experiment only. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_emeans_2026` | Passage-reviewed comparator: e-means: outperforming k-means (in one-tenth the epochs). Faster fitting at fixed k illustrates the separate budgets for learning a vector codebook and storing or decoding its codes. | The warm fitting protocol excludes loading, initial-center selection, warm-up and scoring. Default scaling fits are weaker for very small or low-dimensional datasets. Training labels may predate the final centers. Retrieval recall in a vector benchmark leaves downstream evidence delivery and semantic adequacy open. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
-| `ext_faiss_library_2024` | Passage-reviewed comparator: The Faiss Library. IVF and product quantization separate coarse routing, stored codes, and reconstruction costs. | A routing centroid can coexist with full stored vectors. A quantized reconstruction and search over a subset of postings have separate error and cost budgets. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `precision_contract` | **Author manuscript** · [The Precision Contract: A Functional Rate–Distortion Theory for Behavior-Preserving Neural Computation](../papers/precision_contract.html). Defines a minimum description over allowed decoder and code families subject to a behavioral contract. Rescaling can change parameter magnitudes while preserving the function. | Holding the decoder fixed restricts the search. A practical encoding need not attain either minimum. |
+| `forward_transfer_program_synthesis` | **Author manuscript** · [From Compression to Forward Transfer: Evaluating Reusable Knowledge in Program Synthesis](../papers/forward_transfer_program_synthesis.html). Separates retrospective and prospective compression from causal future-task benefit and supplies a finite warning that adding valid vocabulary can worsen bounded discoverability. | No RankFold, NeuralFold, codec, search, or transfer experiment was run; compression remains candidate-generation evidence rather than utility evidence. |
+| `ext_ten_percent_challenge_2026` | **External comparator** · Ten Percent Challenge: Task-Scoped Checkpoint Compression and External Feedback. Task-scoped checkpoint quantization, exact symbol coding and reduced stored structures illustrate separate disk-size, runtime-state, accuracy and complete-cost contracts. | No RankFold/NeuralFold result, general capability retention, resident-memory reduction, speedup or complete challenge win; source-reported task-specific experiment only. |
+| `ext_emeans_2026` | **External comparator** · e-means: outperforming k-means (in one-tenth the epochs). Faster fitting at fixed k illustrates the separate budgets for learning a vector codebook and storing or decoding its codes. | The warm fitting protocol excludes loading, initial-center selection, warm-up and scoring. Default scaling fits are weaker for very small or low-dimensional datasets. Training labels may predate the final centers. Retrieval recall in a vector benchmark leaves downstream evidence delivery and semantic adequacy open. |
+| `ext_faiss_library_2024` | **External comparator** · The Faiss Library. IVF and product quantization separate coarse routing, stored codes, and reconstruction costs. | A routing centroid can coexist with full stored vectors. A quantized reconstruction and search over a subset of postings have separate error and cost budgets. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Artifact compression is a routing decision under evidence. A compressed artifact may be cheaper to store, but it becomes usable only when reconstruction, residuals, probes, fallback, utility, and cost accounting are explicit.
+Keep the compressed [theorem index](#worked-compression-lease-exact-replay-failed-random-access) for the archive.
+Keep the current index for interactive verification.
+In the example the smaller file occupies a tenth of the space and a sequential reconstruction reproduces every byte.
+Looking up a single record takes too long because the decoder has to process a long prefix first.
 
-RankFold/NeuralFold belongs in the stack as a bounded implementation hypothesis: promising enough to specify, not proven enough to promote without a benchmark harness and deterministic decode checks. The focus then turns from artifact archives to resource accounting, where every shortcut has to pay for verification, fallback, metadata, latency, human review, and downstream repair somewhere in the stack.
-
-The bridge is that artifact compression is never only a storage question. It changes which resource budget pays for retrieval, reconstruction, verification, proof review, audit, and human interpretation.
-
-The governance stance is the same across artifact compression and resource accounting: never let an elegant representation outrun its fallback path. Compression earns authority one task, one probe, and one residual ledger at a time.
+Try adding a second index that points to places where decoding can start.
+Count its size, the work of keeping it current and the time to retrieve records near the beginning and end.
+Compare the result with the current index on the same requests.
+The example gives a reason to test that alternative.
+It leaves open whether the extra index would recover enough speed to justify its cost and still preserve the storage saving.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -965,4 +987,6 @@ Across 74 atoms, the terminal ledger records 74 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Artifact compression asks whether a cheaper stored form can reconstruct enough structure for use. Resource Economics and Token Budgets asks whether that cheaper route is still cheaper after decode cost, verification tax, fallback frequency, metadata, human review, latency, energy, and downstream failures are counted. The stack therefore moves from compressed artifacts to the resource ledger that decides when representation shortcuts are worth using at all.
+The archive and the interactive service will share a machine.
+Which costs belong to each, and how often must the archive be read before the smaller file stops saving work?
+Use [Resource Economics and Token Budgets](resource-economics-and-token-budgets.qmd) to compare the full cost of meeting the two different obligations on the same set of requests.

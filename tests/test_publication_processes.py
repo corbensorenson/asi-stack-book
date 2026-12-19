@@ -18,6 +18,47 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import validate_publication as publication
 import validation_runtime as runtime
 from admission_guard import canonical_access
+import verify_historical_comparison as history
+
+
+class ComparisonWorkspaceTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+        self.enterContext(patch.object(history, "ROOT", self.root))
+
+    def test_inventory_refuses_links_and_cross_study_paths_before_reading_blobs(self):
+        name = history.READER
+        for mode, path in [("120000", str(history.STUDIES / name / "link")),
+                           ("100644", str(history.STUDIES / "unrelated" / "file"))]:
+            inventory = f"{mode} blob {'1'*40}\t{path}\0".encode()
+            with patch.object(history, "verify_revision"), patch.object(history, "capture", return_value=inventory), \
+                    patch.object(history, "historical_files") as read, self.assertRaisesRegex(ValueError, "Unexpected"):
+                history.stage(name, "1"*40, self.root)
+            read.assert_not_called()
+
+    def test_timeout_keeps_small_diagnostic_and_removes_only_the_staged_inputs(self):
+        previous = self.root / "retained"
+        previous.write_text("original")
+        command = [sys.executable, "-c", "import time; print('started', flush=True); time.sleep(30)"]
+        with self.assertRaisesRegex(ValueError, "timed_out"), history.workspace(self.root) as work:
+            (work / "fixture").write_text("temporary")
+            history.capture(command, work, work, 2)
+        self.assertFalse(work.exists())
+        self.assertEqual(previous.read_text(), "original")
+        log, = (self.root / "build").glob("comparison-check-*")
+        self.assertIn("started", (log / "stdout").read_text())
+        self.assertEqual(json.loads((log / "result.json").read_text())["status"], "timed_out")
+
+    def test_success_does_not_retain_logs_and_truncation_cannot_pass(self):
+        with history.workspace(self.root) as work:
+            self.assertEqual(history.capture([sys.executable, "-c", "print(1)"], work, work, 5), b"1\n")
+            self.assertEqual(list((self.root / "build").glob("comparison-check-*")), [])
+            with self.assertRaisesRegex(ValueError, "truncated output"):
+                history.capture([sys.executable, "-c", "print('x' * 1200000)"], work, work, 5)
+            log, = (self.root / "build").glob("comparison-check-*")
+            self.assertLessEqual((log / "stdout").stat().st_size, history.MIB)
 
 
 class SeparateLogTests(unittest.TestCase):
@@ -255,7 +296,7 @@ class SharedGuardTests(unittest.TestCase):
         manifest = self.root / "private-descriptor-identities.json"
         setup = ("import json,stat\n"
                  "def fingerprint(s): return [s.st_dev,s.st_ino,stat.S_IFMT(s.st_mode)]\n"
-                 "private=[fingerprint(Path(sys.argv[2]).stat()),fingerprint(os.fstat(int(sys.argv[1])))]\n"
+                 "private=[fingerprint(Path(sys.argv[2]).stat()),fingerprint(os.fstat(int(sys.argv[1]))),fingerprint(os.fstat(int(sys.argv[3])))]\n"
                  "original_pipe=os.pipe\n"
                  "def observed_pipe():\n"
                  "    pair=original_pipe()\n"
@@ -266,7 +307,7 @@ class SharedGuardTests(unittest.TestCase):
         original_execute = executor.execute
         def observe(command, **kwargs):
             command = command[:]
-            needle = "raise SystemExit(run_command(Path(sys.argv[2]),sys.argv[3:],cwd=Path.cwd()))"
+            needle = "raise SystemExit(run_command(Path(sys.argv[2]),sys.argv[4:],cwd=Path.cwd(),completion_fd=int(sys.argv[3])))"
             self.assertEqual(1, command[2].count(needle))
             command[2] = command[2].replace(needle, setup + needle)
             return original_execute(command, **kwargs)
@@ -386,7 +427,26 @@ class SharedGuardTests(unittest.TestCase):
         self.assertFalse(effect.exists())
         self.assertIn("ready leader", (self.root / "build/stdout").read_text())
 
-    def test_log_setup_refusal_closes_both_owner_pipe_descriptors(self):
+    def test_timeout_returns_only_after_resistant_writer_stops(self):
+        result = self.execute("import os,signal,time\nsignal.signal(signal.SIGTERM,signal.SIG_IGN)\n"
+                              "print(os.getpid(),flush=True)\ntime.sleep(30)", budget=1)
+        self.assertEqual("timed_out", result["status"])
+        pid = int((self.root / "build/stdout").read_text())
+        with self.assertRaises(ProcessLookupError):
+            os.kill(pid, 0)
+        with canonical_access(self.root, write=True):
+            pass  # No polling or grace period after the timeout.
+
+    def test_open_completion_writer_cannot_be_mistaken_for_shutdown(self):
+        reader, writer = os.pipe()
+        try:
+            with self.assertRaises(runtime.CleanupPending):
+                runtime.wait_for_shutdown(reader, timeout=.02)
+        finally:
+            os.close(reader)
+            os.close(writer)
+
+    def test_log_setup_refusal_closes_all_private_pipe_descriptors(self):
         directory = self.root / "build/not-a-log"
         directory.mkdir()
         real_pipe = os.pipe
@@ -400,13 +460,89 @@ class SharedGuardTests(unittest.TestCase):
                 runtime.execute_guarded([sys.executable, "-c", "raise RuntimeError('must not run')"],
                     source_root=self.root, cwd=self.cwd, log=self.root / "build/stdout",
                     stderr_log=directory, timeout=5)
-        self.assertEqual(2, len(descriptors))
+        self.assertEqual(4, len(descriptors))
         for fd in descriptors:
             with self.assertRaises(OSError):
                 os.fstat(fd)
 
 
+class CanonicalCommandTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+
+    def run_cli(self, *argv):
+        scripts = Path(runtime.__file__).parent
+        code = (f"import sys; sys.path.insert(0, {str(scripts)!r}); import admission_guard as guard; "
+                "guard.ROOT=guard.Path.cwd(); guard.main()")
+        return subprocess.run([sys.executable, "-B", "-c", code, *argv], cwd=self.root,
+                              text=True, capture_output=True, timeout=15)
+
+    def test_exclusive_lease_literal_separator_and_interpreter_survive_capture(self):
+        code = """import sys, os, json, fcntl
+fd = os.open(".", os.O_RDONLY)
+try:
+    fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+except BlockingIOError:
+    print(json.dumps([sys.executable, *sys.argv[1:]]))
+else:
+    raise RuntimeError("lost the exclusive lease")
+"""
+        result = self.run_cli("--write", "--run", "python3", "-c", code, "--", "--run", "--write")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), [sys.executable, "--", "--run", "--write"])
+        self.assertFalse(list((self.root / "build").glob("canonical-command-*")))
+
+    def test_cli_timeout_retains_output_and_stops_the_descendant(self):
+        code = ("import os,sys,subprocess,time; "
+                "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)']); "
+                "print(os.getpgrp(), flush=True); time.sleep(30)")
+        result = self.run_cli("--timeout", "2", "--run", "python", "-c", code)
+        self.assertEqual(result.returncode, 124, result.stderr)
+        folder, = (self.root / "build").glob("canonical-command-*")
+        detail = json.loads((folder / "result.json").read_bytes())
+        self.assertEqual(detail["diagnostic_id"], "timed_out")
+        group = int((folder / "stdout.log").read_text())
+        deadline = time.monotonic() + 5
+        while True:
+            try:
+                os.killpg(group, 0)
+            except ProcessLookupError:
+                break
+            if time.monotonic() >= deadline:
+                self.fail("command group survived timeout")
+            time.sleep(0.05)
+        with canonical_access(self.root, write=True):
+            self.assertTrue(folder.is_dir())
+
+    def test_bad_budget_never_starts_payload(self):
+        result = self.run_cli("--timeout", "nan", "--run", "python3", "-c",
+                              "open('ran', 'w').close()")
+        self.assertNotEqual(0, result.returncode)
+        self.assertFalse((self.root / "ran").exists())
+
+
 class CompilerDiagnosticTests(unittest.TestCase):
+    def test_failed_report_never_writes_and_late_change_cancels_staging(self):
+        import validate_proof_artifact_audit as module
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            report = root / "report.md"
+            report.write_bytes(b"previous")
+            with patch.multiple(module, ROOT=root, REPORT=report), \
+                    patch.object(module, "report_inputs", return_value={"source": "old"}) as inputs, \
+                    patch.object(module, "build_report", return_value=("new", ["invalid evidence"])), \
+                    patch.object(sys, "argv", ["audit", "--write"]):
+                with self.assertRaisesRegex(SystemExit, "invalid evidence"):
+                    module.main()
+                self.assertEqual(report.read_bytes(), b"previous")
+                inputs.side_effect = [{"source": "old"}, {"source": "new"}]
+                with self.assertRaisesRegex(ValueError, "inputs changed"):
+                    module.install_report("new", {"source": "old"}, b"previous")
+                self.assertEqual(report.read_bytes(), b"previous")
+                self.assertFalse((root / "build/.proof-report-incomplete").exists())
+
     def axiom_protocol_case(self, *, wrong_version):
         import build_proof_axiom_audit as module
         with tempfile.TemporaryDirectory(prefix="asi-axiom-protocol-") as temporary:

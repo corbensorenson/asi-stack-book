@@ -22,6 +22,26 @@ results with their denominator and exact comparison.
 | Does an earlier skill survive? | Staged, interleaved and replay training at matched exposure | Change on each earlier task and new performance across orderings |
 | Does conversion buy service headroom? | Direct target training, linear hidden-state alignment and progressive replacement | Whole-service latency, memory and quality against the same target architecture |
 
+Before reading the verdict, save a copy of the [private research note](../assets/examples/private-research-note.txt)
+outside the book. Record the exact version, your prediction and the
+simplest alternative. On your return, keep the old prediction and add the
+observation that changed your decision. Check [the changelog](F_changelog.qmd)
+before treating the original claim as current.
+
+**Return to the same chapter.** Save its ID and the Git revision with your
+note. In a local checkout, try this from the project root.
+
+```bash
+python3 scripts/book.py semantic-diff --base 77cf530f8 \
+  --chapter verification-bandwidth-and-context-adequacy
+```
+
+Replace the revision and chapter ID with yours. Without `--head`, the second
+version is your working copy. The command reads public book records and
+prints the comparison. Keep your note outside the checkout. In this example,
+ask whether a new paper was assigned or a passage was attached to a paper
+already on the list. Read that passage before revising your prediction.
+
 Download [fillable experiment record](../experiments/neural_architecture_diagnostics/template.json)
 or [mechanism and symptom lookup](../assets/examples/model-research-routes.json).
 [Diagnose the failure](../chapters/learning-theory-generalization-and-scaling-science.qmd#model-failure-diagnosis)
@@ -75,6 +95,10 @@ the scan against a separately written direct reference over all held-out
 traces. For these typed inputs, the direct reference already solves the
 task without the neural reader.
 
+The original staged training timer included the update-600 evaluation.
+The replay now reports that evaluation separately. Compare scores across
+versions and measure runtime afresh on one machine. [Check all 15 runs](../experiments/neural_architecture_diagnostics/README.md).
+
 [Protocol](../experiments/neural_architecture_diagnostics/protocol.json) ·
 [Per-seed results](../experiments/neural_architecture_diagnostics/results.json) ·
 [Replay code](../experiments/neural_architecture_diagnostics/replay.py)
@@ -108,10 +132,195 @@ student would miss that comparison.
 The study used one stratified image split without handwriting-author
 holdout. The training loss weight and optimization schedule were fixed,
 and the alignment ran in one stage. It measures how the tested controls
-behave under one inexpensive recipe. A next comparison can vary the
-auxiliary-loss weight or match normalized features. Keep the final test
-images sealed when selecting among those choices.
+behave under one inexpensive recipe. An exploratory comparison changed the scale
+of the targets without changing their direction. Keep the original test
+images sealed when selecting among new recipes.
+
+On 252 images from inside the original training partition, the trained
+features averaged 88.17% at their original scale and 96.75% at the random
+features’ scale. Random features fell from 96.67% to 83.41% when enlarged.
+Labels alone averaged 96.83%. This reversal makes target size a plausible
+explanation for part of the gap. Scale changes optimization. A first-batch
+gradient measurement cannot establish the mechanism for a whole run.
+The five seeds share the same images and the question followed inspection
+of the earlier result.
+
+[Try the prediction](../reader/first-lesson.html#teacher-scale) ·
+[Scale exchange code](../experiments/neural_architecture_diagnostics/digits/scale_probe.py) ·
+[Gradients and per-seed scores](../experiments/neural_architecture_diagnostics/digits/scale_probe_results.json) ·
+[Replay and check both studies](../experiments/neural_architecture_diagnostics/README.md)
+
 [Dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) ·
 [Protocol](../experiments/neural_architecture_diagnostics/digits/protocol.json) ·
 [Results](../experiments/neural_architecture_diagnostics/digits/results.json) ·
 [Replay code](../experiments/neural_architecture_diagnostics/digits/replay.py)
+
+## Can one delivery settle the bill? {#delivery-bill}
+
+A receiving database contains one prediction for a particular request.
+The sender pays a unit for each attempt, including calls that receive
+no reply. A colleague charges one unit because there is one row. What
+would you need to see before accepting the bill?
+
+Read the [service example](../chapters/integrated-reference-architecture.qmd#retry-effect-check).
+The samples for this request show an unavailable receiver, a pending
+outbox entry, a successful send, a duplicate reply, a transport
+acknowledgement and a final observation. A separate key belongs to a
+different job. Count only sends for the request in question.
+
+<details>
+<summary>Compare the two decisions</summary>
+
+The receiver stored one row. The sender made three attempts for this
+key, including two retries. Charge three units under the stated rule.
+Change the rule to a charge per newly stored row and the bill drops to
+one unit. Neither number is a measurement of elapsed time or energy.
+
+Now delete the duplicate from the event list. Keep its send record.
+The prediction still matches. The two counts disagree, so the adapter
+can confirm the insertion and leave the bill open. Deleting the same
+entry from both lists makes the shorter history look consistent.
+Agreement cannot recover a send that the shared recorder missed.
+
+</details>
+
+**Try it locally.** In a checkout with the original revision available,
+use the project’s Python environment and local loopback access. From the
+repository root run
+
+```sh
+python3 -W error::ResourceWarning -m unittest discover -s tests -p 'service_trace*.py' -v
+```
+
+The tests start local processes in temporary directories. The retained
+service result stays intact. Only copies of the observations are shortened.
+
+**Try a different case.** A printer records one completed job. Both
+reports of the number of submissions come from its completion log.
+The contract charges per submission. Which record would you ask for?
+
+<details>
+<summary>Check the printer example</summary>
+
+Ask for a separately collected submission record that identifies the job
+and covers unsuccessful attempts. A second copy of the completion log
+would still miss submissions that never reached completion. If nobody
+collected the attempts, leave the per-submission charge unresolved.
+
+</details>
+
+## What did the winning paper cost? {#selection-cost}
+
+You have a budget of 100,000 model input tokens. A screening tool
+could read the first paper for each of 213 claims or choose among
+three. The selected papers in the wider search consumed 63,001
+tokens. Would you authorize that search?
+
+<details>
+<summary>Price the decision</summary>
+
+The tool had to read the other papers to decide which ones to keep.
+Each candidate received two readings, one with context and one of the
+cited sentences alone. Count both even when the tool withheld a verdict.
+
+| Retrieval rank | Selected | Certified after selection | Tokens read at this rank |
+|---|---:|---:|---:|
+| First | 87 | 21 | 61,267 |
+| Second | 59 | 3 | 63,259 |
+| Third | 67 | 0 | 61,056 |
+| Total | 213 | 24 | 185,582 |
+
+Only the first-paper policy fits. Its 61,267 tokens bought 21
+certifications. The wider search spent 63,001 on selected papers
+and **122,581 on the rest**. It cost 124,315 more than the reference.
+Those two differences serve different decisions. Some of the papers
+the tool rejected had already been read by the reference.
+
+The budget is invented. The [saved comparison](../products/evidence-registry/study-citation-retrieval.html#run-three-paper-selection)
+had its own rule. The descriptive interval for the gain ran from
+0 to 3.2 certifications per 100 claims. The lower endpoint had to
+exceed zero. Failed certifications also rose from 52 to 81 when the
+rule allowed no increase. Keep the first-paper policy. The 67 choices
+at rank three suggest a new question about a two-paper limit. Choosing
+that limit now would use outcomes we have already seen. Test it on
+fresh claims under a rule fixed in advance.
+
+</details>
+
+**Check the dependence.** Both policies used the same ranker, model,
+claim texts and first 426 readings. The wider policy added 852 readings.
+Mask the annotations in a copy. The selector still picks the same papers
+and labels. All citation credit disappears. That control distinguishes
+a selection from a certification. The same scoring code and annotations
+judge both policies. Another score of the same cases cannot supply an
+independent observation. The [failure breakdown](../products/evidence-registry/study-citation-retrieval.html#citation-certification-failures)
+shows why a missing judgment matters.
+
+**Try another bill.** A [routing test](../chapters/routing-heads-and-specialist-cores.qmd#post-v2.1-ambiguous-routing-result)
+credited 20 decisions on 60 requests. Should the 20 have cost zero
+generation time because the system asked for clarification or abstained?
+
+<details>
+<summary>Follow the recorded calls</summary>
+
+The comparison ran four prompts on every request to evaluate
+multiple policies. The 80 calls on the 20 credited requests used
+710.90 seconds in total. That work belongs to the comparison.
+The records cannot price a live router that would stop before generation.
+
+Across all 60 requests the 240 generation timers sum to 2,115.72
+seconds. Another 40.83 seconds lie inside the test loop but outside
+those timers. The runner started the loop after loading the model.
+It produced 360 scoring slots by reusing a response. Adding a second
+charge for those copies would overstate the generation cost. Dropping
+incomplete outputs would erase every generation. The records contain
+no completed answer on which to estimate conditional accuracy.
+
+</details>
+
+## What would make you reopen a result? {#reopen-a-result}
+
+A negative headline hides several different decisions. Start with the
+remaining observation. Decide what to keep before designing a new test.
+
+- **The instrument failed.** A check required five of six extracted
+  records to meet a specified format. Three passed. Even perfect
+  eligibility decisions could not clear that separate requirement.
+  The [terminal decision](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/evidence_transitions/post_v2_3/residual_verifier_terminal_instrument_failure.json)
+  ends the attempt. The held-out test stayed closed. A new campaign
+  would need a distinct instrument that passes on development cases,
+  independent verification and fresh tasks.
+- **The implementation fell short.** The [compression trial](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/evidence_transitions/post_v2_3/kerc_broad_efficiency_refuted.json)
+  tied at 0.5 joint accuracy while the complete packet averaged 714 bytes
+  against 73.25 for a simple representation. Reject the extra cost
+  here. The model recognized the actions but missed all 32 negations.
+  Negated examples were missing from training. First check on development
+  data whether training on that distinction fixes the failure. Then
+  compare complete representations at matched quality.
+- **The comparison hit a ceiling.** In the [question test](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/evidence_transitions/post_v2_3/qcsa_active_questions_exact_fixture_value_refute.json)
+  the version without questions already got every task decision
+  right. Keep the simpler option on these examples. To learn whether
+  asking can help, identify cases where the answer changes a decision,
+  price the interruption and freeze the comparison before collecting
+  fresh outcomes.
+
+**Would two observers settle it?** In the
+[release comparison](../products/evidence-registry/study-matched-release.html#run-paired-release-observers),
+the intended file was present but primary status was down.
+When the fallback shared the outage, both the direct caller and the
+gateway verified zero of eight files. With a separately available
+fallback, both verified eight of eight. That supports changing which
+observation survives the outage. It leaves the case for moving the
+lookup to a gateway open. Both processes used one filesystem under one
+operator. A missing change in that shared view can fool both.
+
+**Reproduce the accounts** from the checkout root with Python and
+NumPy. These checks read retained records and work on copies. They
+make no new model calls.
+
+```sh
+python3 -m unittest discover -s tests -p test_research_denominators.py -k AttemptCosts -v
+```
+
+For [a second billing exercise](#delivery-bill), predict what happens
+when both observers miss the same attempt.

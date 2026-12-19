@@ -60,3 +60,7 @@ independent, or that any ASI Stack artifact is legally adequate.
 - Which technical receipts can support—but never replace—an institutional review?
 - How are cross-border conflicts, redress, and enforcement failures escalated?
 - Which public evidence is needed to evaluate implementation rather than text?
+
+## December 12, 2026 passage review
+
+The [overview of procedural safeguards and remedies](https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence) connects access to information with the ability to contest decisions and make complaints. A chapter exercise asks what the affected person can actually recover from the notice. Check applicable law separately.

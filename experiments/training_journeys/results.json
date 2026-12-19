@@ -1,0 +1,1710 @@
+{
+  "protocol": "fd012cf7fc1209e8c463beba992cc80d5aebaa54ca633a7451a3f298f2073d7f",
+  "source": {
+    "train.py": "250c2f63efd8c752792fd858dd8c8259c428094f3a6a3f0264f9e10d75ffcffc",
+    "journeys.py": "247606982f7a5c2343567d2ad1b6335150e9192413f317633931713cba2ebc33"
+  },
+  "controls": {
+    "majority": 3,
+    "given_start": 2,
+    "arithmetic": 27
+  },
+  "runs": {
+    "13": {
+      "random": {
+        "parent": null,
+        "weights": "59be30fdd1647151c0dc5b97b5af66cffc6393ce82882d481f82b542c2a6b969",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@4",
+            "6",
+            "@4",
+            "@4",
+            "route",
+            "1",
+            "@4",
+            "@0",
+            "route",
+            "@4",
+            "west",
+            "@4",
+            "@4",
+            "@4",
+            "@4",
+            "@0",
+            "@0",
+            "route",
+            "@4",
+            "@4",
+            "@4",
+            "@4",
+            "west",
+            "@4",
+            "@4",
+            "@0",
+            "@0"
+          ],
+          "exact": 3,
+          "formatted": 20,
+          "destination": 3,
+          "raw": 0,
+          "detour": 3,
+          "valid": 3,
+          "pair_wins": 19,
+          "route_nats": 3.160474
+        }
+      },
+      "pretrain": {
+        "parent": "random",
+        "weights": "f575bf4452211fa1bd9ba50ebfe55b7488e6179721f697e00192062220bb5f20",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "<end>",
+            "2",
+            "2",
+            "east",
+            "<end>",
+            "<end>",
+            "east",
+            "east",
+            "east",
+            "2",
+            "west",
+            "<end>",
+            "east",
+            "stay",
+            "east",
+            "stay",
+            "west",
+            "stay",
+            "<end>",
+            "<end>",
+            "stay",
+            "east",
+            "stay",
+            "stay",
+            "stay",
+            "<end>",
+            "stay"
+          ],
+          "exact": 0,
+          "formatted": 0,
+          "destination": 0,
+          "raw": 1,
+          "detour": 0,
+          "valid": 0,
+          "pair_wins": 16,
+          "route_nats": 1.27081
+        },
+        "loss": [
+          [
+            1,
+            3.1605141
+          ],
+          [
+            90,
+            1.1756561
+          ],
+          [
+            180,
+            1.1076514
+          ]
+        ],
+        "rows": 8100,
+        "targets": 48600,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "sft": {
+        "parent": "pretrain",
+        "weights": "f0fef7a85045a38e7d9d3f08fd67909278e72d11a9de8340fd9e4d5f33b39df6",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@3",
+            "@4",
+            "@4",
+            "@6",
+            "@0",
+            "@0",
+            "@3",
+            "@3",
+            "@3",
+            "@5",
+            "@5",
+            "@5",
+            "@2",
+            "@1",
+            "@3",
+            "@4",
+            "@4",
+            "@5",
+            "@0",
+            "@2",
+            "@1",
+            "@3",
+            "@4",
+            "@4"
+          ],
+          "exact": 5,
+          "formatted": 27,
+          "destination": 5,
+          "raw": 4,
+          "detour": 5,
+          "valid": 3,
+          "pair_wins": 18,
+          "route_nats": 1.368102
+        },
+        "loss": [
+          [
+            1,
+            6.110589
+          ],
+          [
+            50,
+            1.5291994
+          ],
+          [
+            100,
+            0.9983334
+          ]
+        ],
+        "rows": 4500,
+        "targets": 4500,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "adapter": {
+        "parent": "pretrain",
+        "weights": "b2a0cbde099c085fc6d23b2d5c2944949b73bd61ced56d7e30ee660dc4839fba",
+        "parameters": 344,
+        "weight_bytes": 29240,
+        "metrics": {
+          "answers": [
+            "@4",
+            "@4",
+            "@4",
+            "@4",
+            "@4",
+            "@4",
+            "@2",
+            "@0",
+            "@3",
+            "@3",
+            "@1",
+            "@4",
+            "@4",
+            "@0",
+            "@0",
+            "@3",
+            "@3",
+            "@3",
+            "@4",
+            "@0",
+            "@0",
+            "@0",
+            "@0",
+            "@0",
+            "@3",
+            "@3",
+            "@5"
+          ],
+          "exact": 5,
+          "formatted": 27,
+          "destination": 5,
+          "raw": 1,
+          "detour": 7,
+          "valid": 4,
+          "pair_wins": 14,
+          "route_nats": 3.439135
+        },
+        "loss": [
+          [
+            1,
+            6.110589
+          ],
+          [
+            50,
+            2.3156319
+          ],
+          [
+            100,
+            1.9648093
+          ]
+        ],
+        "rows": 4500,
+        "targets": 4500,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "preference": {
+        "parent": "sft",
+        "weights": "45e5790351f8f2e6bef38c9ae233c5ec3f93d4def6492d16be2ee74b82293a0c",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@0",
+            "@1",
+            "@1",
+            "@2",
+            "@4",
+            "@4",
+            "@4",
+            "@6",
+            "@6",
+            "@1",
+            "@2",
+            "@3",
+            "@4",
+            "@4",
+            "@5",
+            "@6",
+            "@0",
+            "@3",
+            "@4",
+            "@4",
+            "@4",
+            "@6",
+            "@0",
+            "@1",
+            "@3",
+            "@3",
+            "@4"
+          ],
+          "exact": 1,
+          "formatted": 27,
+          "destination": 1,
+          "raw": 3,
+          "detour": 4,
+          "valid": 4,
+          "pair_wins": 18,
+          "route_nats": 1.422082
+        },
+        "loss": [
+          [
+            1,
+            0.6931471
+          ],
+          [
+            25,
+            0.4504845
+          ],
+          [
+            50,
+            0.3522003
+          ]
+        ],
+        "rows": 2250,
+        "targets": 2250,
+        "responses_per_target": 2,
+        "sampled_hits": null
+      },
+      "imitation": {
+        "parent": "sft",
+        "weights": "461e8791c9742b7a0a5f5db39813c345c4d531797c34c0f3c81b40e94d967fd6",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@4",
+            "@4",
+            "@5",
+            "@6",
+            "@6",
+            "@6",
+            "@3",
+            "@3",
+            "@3",
+            "@5",
+            "@5",
+            "@6",
+            "@2",
+            "@1",
+            "@1",
+            "@4",
+            "@4",
+            "@6",
+            "@0",
+            "@1",
+            "@1",
+            "@3",
+            "@3",
+            "@4"
+          ],
+          "exact": 5,
+          "formatted": 27,
+          "destination": 5,
+          "raw": 5,
+          "detour": 2,
+          "valid": 8,
+          "pair_wins": 18,
+          "route_nats": 1.682171
+        },
+        "loss": [
+          [
+            1,
+            0.9703745
+          ],
+          [
+            25,
+            0.8997253
+          ],
+          [
+            50,
+            0.7261015
+          ]
+        ],
+        "rows": 2250,
+        "targets": 2250,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "rl": {
+        "parent": "preference",
+        "weights": "d794e1ac007047c68883575346c439ea1e30aa8c98ae8ce4eb4961b07f0f1dc7",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@1",
+            "@2",
+            "@2",
+            "@2",
+            "@4",
+            "@4",
+            "@6",
+            "@6",
+            "@0",
+            "@2",
+            "@2",
+            "@4",
+            "@6",
+            "@5",
+            "@6",
+            "@0",
+            "@0",
+            "@0",
+            "@4",
+            "@6",
+            "@5",
+            "@0",
+            "@0",
+            "@0",
+            "@3",
+            "@3",
+            "@4"
+          ],
+          "exact": 8,
+          "formatted": 27,
+          "destination": 8,
+          "raw": 5,
+          "detour": 2,
+          "valid": 9,
+          "pair_wins": 16,
+          "route_nats": 1.648449
+        },
+        "loss": [
+          [
+            1,
+            -0.1475897
+          ],
+          [
+            30,
+            -0.2252112
+          ],
+          [
+            60,
+            -0.2947545
+          ]
+        ],
+        "rows": 2700,
+        "targets": 2700,
+        "responses_per_target": 1,
+        "sampled_hits": 1164
+      },
+      "new_only": {
+        "parent": "rl",
+        "weights": "f700c4ff8713fe5b91098fffea01a63f69ceb924b7170caaeb2425f1746d71aa",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@2",
+            "@4",
+            "@5",
+            "@6",
+            "@0",
+            "@2",
+            "@1",
+            "@3",
+            "@4",
+            "@5",
+            "@6",
+            "@1",
+            "@0",
+            "@3",
+            "@4",
+            "@4",
+            "@6",
+            "@0",
+            "@6",
+            "@6",
+            "@6",
+            "@3",
+            "@5",
+            "@4"
+          ],
+          "exact": 4,
+          "formatted": 27,
+          "destination": 4,
+          "raw": 0,
+          "detour": 10,
+          "valid": 3,
+          "pair_wins": 13,
+          "route_nats": 2.344133
+        },
+        "loss": [
+          [
+            1,
+            3.0407555
+          ],
+          [
+            30,
+            1.2556946
+          ],
+          [
+            60,
+            1.0145568
+          ]
+        ],
+        "rows": 2700,
+        "targets": 2700,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "replay": {
+        "parent": "rl",
+        "weights": "12c6be462480d70c259205ad78f72ab51e029d560734fc8df5cc435ac9d43042",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@1",
+            "@2",
+            "@2",
+            "@4",
+            "@4",
+            "@5",
+            "@6",
+            "@0",
+            "@0",
+            "@3",
+            "@3",
+            "@4",
+            "@5",
+            "@6",
+            "@5",
+            "@1",
+            "@1",
+            "@0",
+            "@4",
+            "@4",
+            "@5",
+            "@1",
+            "@6",
+            "@6",
+            "@2",
+            "@5",
+            "@4"
+          ],
+          "exact": 9,
+          "formatted": 27,
+          "destination": 9,
+          "raw": 0,
+          "detour": 14,
+          "valid": 6,
+          "pair_wins": 24,
+          "route_nats": 2.296798
+        },
+        "loss": [
+          [
+            1,
+            2.6823986
+          ],
+          [
+            30,
+            1.2233962
+          ],
+          [
+            60,
+            0.9161787
+          ]
+        ],
+        "rows": 2700,
+        "targets": 2700,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      }
+    },
+    "37": {
+      "random": {
+        "parent": null,
+        "weights": "6aab31e449f108d64d48a0e59be2134f3c8116f4f72ee5986c981d2571949af7",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "5",
+            "ask",
+            "1",
+            "@3",
+            "ask",
+            "1",
+            "5",
+            "1",
+            "stay",
+            "@6",
+            "3",
+            "3",
+            "5",
+            "5",
+            "5",
+            "@3",
+            "@3",
+            "1",
+            "3",
+            "5",
+            "5",
+            "5",
+            "@1",
+            "4",
+            "@6",
+            "3",
+            "5"
+          ],
+          "exact": 0,
+          "formatted": 6,
+          "destination": 3,
+          "raw": 2,
+          "detour": 1,
+          "valid": 1,
+          "pair_wins": 10,
+          "route_nats": 3.130811
+        }
+      },
+      "pretrain": {
+        "parent": "random",
+        "weights": "ddc4b8a47b6572a0f36e6d7584cba6f12e94af3ff02f0cb129dd0fc7c32d049c",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "<end>",
+            "west",
+            "stay",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "stay",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>"
+          ],
+          "exact": 0,
+          "formatted": 0,
+          "destination": 0,
+          "raw": 1,
+          "detour": 0,
+          "valid": 0,
+          "pair_wins": 17,
+          "route_nats": 1.286659
+        },
+        "loss": [
+          [
+            1,
+            3.1081886
+          ],
+          [
+            90,
+            1.1270066
+          ],
+          [
+            180,
+            1.0779393
+          ]
+        ],
+        "rows": 8100,
+        "targets": 48600,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "sft": {
+        "parent": "pretrain",
+        "weights": "091372ecc7cb0c24c310fa3eccb3872bc1daf8a8adb0226e8c72947864c51813",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@3",
+            "@4",
+            "@4",
+            "@6",
+            "@6",
+            "@6",
+            "@3",
+            "@3",
+            "@3",
+            "@5",
+            "@6",
+            "@5",
+            "@0",
+            "@3",
+            "@3",
+            "@4",
+            "@4",
+            "@5",
+            "@1",
+            "@1",
+            "@2",
+            "@3",
+            "@4",
+            "@4"
+          ],
+          "exact": 2,
+          "formatted": 27,
+          "destination": 2,
+          "raw": 4,
+          "detour": 1,
+          "valid": 9,
+          "pair_wins": 15,
+          "route_nats": 1.351192
+        },
+        "loss": [
+          [
+            1,
+            5.3949151
+          ],
+          [
+            50,
+            1.4062293
+          ],
+          [
+            100,
+            1.0818554
+          ]
+        ],
+        "rows": 4500,
+        "targets": 4500,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "adapter": {
+        "parent": "pretrain",
+        "weights": "1e5dcf1168fd341713856ec5fa1ece32ddf643dde757587dffb57fb5f9d14628",
+        "parameters": 344,
+        "weight_bytes": 29240,
+        "metrics": {
+          "answers": [
+            "@4",
+            "@3",
+            "@3",
+            "@4",
+            "@2",
+            "@2",
+            "@5",
+            "@5",
+            "@3",
+            "@2",
+            "@2",
+            "@2",
+            "@2",
+            "@1",
+            "@2",
+            "@2",
+            "@2",
+            "@2",
+            "@4",
+            "@2",
+            "@5",
+            "@2",
+            "@2",
+            "@2",
+            "@2",
+            "@2",
+            "@0"
+          ],
+          "exact": 5,
+          "formatted": 27,
+          "destination": 5,
+          "raw": 1,
+          "detour": 4,
+          "valid": 6,
+          "pair_wins": 14,
+          "route_nats": 2.213907
+        },
+        "loss": [
+          [
+            1,
+            5.3949151
+          ],
+          [
+            50,
+            2.1446812
+          ],
+          [
+            100,
+            1.9730376
+          ]
+        ],
+        "rows": 4500,
+        "targets": 4500,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "preference": {
+        "parent": "sft",
+        "weights": "f791ea4886bd985cb1ee4e4e71801fbca500350dcb3b3a5bd16d1f153011d274",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@1",
+            "@2",
+            "@2",
+            "@2",
+            "@4",
+            "@4",
+            "@5",
+            "@5",
+            "@6",
+            "@2",
+            "@2",
+            "@3",
+            "@4",
+            "@5",
+            "@5",
+            "@6",
+            "@0",
+            "@3",
+            "@4",
+            "@4",
+            "@5",
+            "@5",
+            "@1",
+            "@1",
+            "@3",
+            "@3",
+            "@4"
+          ],
+          "exact": 1,
+          "formatted": 27,
+          "destination": 1,
+          "raw": 1,
+          "detour": 4,
+          "valid": 3,
+          "pair_wins": 15,
+          "route_nats": 1.61871
+        },
+        "loss": [
+          [
+            1,
+            0.6931471
+          ],
+          [
+            25,
+            0.48169
+          ],
+          [
+            50,
+            0.3126975
+          ]
+        ],
+        "rows": 2250,
+        "targets": 2250,
+        "responses_per_target": 2,
+        "sampled_hits": null
+      },
+      "imitation": {
+        "parent": "sft",
+        "weights": "4d1c1e4e7a7ba90c2292df8ca0957050baa3f3c06d889b7246d597c07c3d9dd2",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@4",
+            "@4",
+            "@5",
+            "@6",
+            "@0",
+            "@6",
+            "@3",
+            "@3",
+            "@3",
+            "@5",
+            "@6",
+            "@6",
+            "@0",
+            "@0",
+            "@3",
+            "@6",
+            "@6",
+            "@5",
+            "@0",
+            "@1",
+            "@1",
+            "@3",
+            "@4",
+            "@4"
+          ],
+          "exact": 6,
+          "formatted": 27,
+          "destination": 6,
+          "raw": 3,
+          "detour": 3,
+          "valid": 6,
+          "pair_wins": 19,
+          "route_nats": 1.724315
+        },
+        "loss": [
+          [
+            1,
+            0.9291039
+          ],
+          [
+            25,
+            0.845217
+          ],
+          [
+            50,
+            0.5975062
+          ]
+        ],
+        "rows": 2250,
+        "targets": 2250,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "rl": {
+        "parent": "preference",
+        "weights": "de530824f33098837dea3746304b57b8828e96cae203c663aa77d2bf3d99a1e3",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@3",
+            "@4",
+            "@4",
+            "@6",
+            "@6",
+            "@0",
+            "@3",
+            "@3",
+            "@3",
+            "@0",
+            "@0",
+            "@0",
+            "@0",
+            "@0",
+            "@3",
+            "@4",
+            "@4",
+            "@5",
+            "@0",
+            "@1",
+            "@0",
+            "@3",
+            "@3",
+            "@4"
+          ],
+          "exact": 4,
+          "formatted": 27,
+          "destination": 4,
+          "raw": 2,
+          "detour": 1,
+          "valid": 5,
+          "pair_wins": 15,
+          "route_nats": 1.804726
+        },
+        "loss": [
+          [
+            1,
+            0.045521
+          ],
+          [
+            30,
+            -0.3725213
+          ],
+          [
+            60,
+            -0.2465842
+          ]
+        ],
+        "rows": 2700,
+        "targets": 2700,
+        "responses_per_target": 1,
+        "sampled_hits": 1347
+      },
+      "new_only": {
+        "parent": "rl",
+        "weights": "0bcf942dde66a8a24ba828659ac797f2558d6c2ef90ecfc8ceb6c3174a1f3764",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@2",
+            "@4",
+            "@5",
+            "@6",
+            "@0",
+            "@0",
+            "@6",
+            "@3",
+            "@3",
+            "@5",
+            "@5",
+            "@0",
+            "@0",
+            "@2",
+            "@0",
+            "@6",
+            "@5",
+            "@0",
+            "@0",
+            "@1",
+            "@2",
+            "@3",
+            "@4",
+            "@0"
+          ],
+          "exact": 5,
+          "formatted": 27,
+          "destination": 5,
+          "raw": 3,
+          "detour": 6,
+          "valid": 8,
+          "pair_wins": 17,
+          "route_nats": 2.124766
+        },
+        "loss": [
+          [
+            1,
+            2.5792611
+          ],
+          [
+            30,
+            1.5752363
+          ],
+          [
+            60,
+            1.0355966
+          ]
+        ],
+        "rows": 2700,
+        "targets": 2700,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "replay": {
+        "parent": "rl",
+        "weights": "01580e133605b3682d86c0424f561638badeb9b6d18d96eb634d5c77052aa812",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@3",
+            "@1",
+            "@4",
+            "@5",
+            "@0",
+            "@0",
+            "@0",
+            "@3",
+            "@3",
+            "@3",
+            "@5",
+            "@5",
+            "@0",
+            "@0",
+            "@2",
+            "@3",
+            "@6",
+            "@5",
+            "@4",
+            "@1",
+            "@1",
+            "@2",
+            "@3",
+            "@3",
+            "@4"
+          ],
+          "exact": 6,
+          "formatted": 27,
+          "destination": 6,
+          "raw": 3,
+          "detour": 8,
+          "valid": 10,
+          "pair_wins": 15,
+          "route_nats": 2.091261
+        },
+        "loss": [
+          [
+            1,
+            1.7359889
+          ],
+          [
+            30,
+            1.5290593
+          ],
+          [
+            60,
+            1.1018845
+          ]
+        ],
+        "rows": 2700,
+        "targets": 2700,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      }
+    },
+    "73": {
+      "random": {
+        "parent": null,
+        "weights": "6200d17018ea522fbf586054037e4d9be90f958ee866b2740e6fdfd3729a74cf",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "4",
+            "east",
+            "east",
+            "@2",
+            "@2",
+            "east",
+            "<end>",
+            "@3",
+            "east",
+            "west",
+            "@1",
+            "@1",
+            "stay",
+            "@1",
+            "@5",
+            "@3",
+            "west",
+            "@1",
+            "5",
+            "@2",
+            "east",
+            "5",
+            "east",
+            "east",
+            "5",
+            "@2",
+            "east"
+          ],
+          "exact": 2,
+          "formatted": 11,
+          "destination": 3,
+          "raw": 1,
+          "detour": 3,
+          "valid": 0,
+          "pair_wins": 11,
+          "route_nats": 3.114736
+        }
+      },
+      "pretrain": {
+        "parent": "random",
+        "weights": "82950b9a9984cc38d513af65e14509a9febbe614083475cc17d3dceb6cc557f1",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "<end>",
+            "<end>",
+            "<end>",
+            "west",
+            "4",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "west",
+            "west",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "east",
+            "4",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "<end>",
+            "west",
+            "east",
+            "<end>"
+          ],
+          "exact": 0,
+          "formatted": 0,
+          "destination": 0,
+          "raw": 3,
+          "detour": 0,
+          "valid": 0,
+          "pair_wins": 11,
+          "route_nats": 1.266119
+        },
+        "loss": [
+          [
+            1,
+            3.1068861
+          ],
+          [
+            90,
+            1.1379557
+          ],
+          [
+            180,
+            1.0926199
+          ]
+        ],
+        "rows": 8100,
+        "targets": 48600,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "sft": {
+        "parent": "pretrain",
+        "weights": "89f27b0a72b7df6f0e13afbcfa9435fb3a5efa72685c0c95c737e8a14898fa1d",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@1",
+            "@2",
+            "@2",
+            "@4",
+            "@5",
+            "@4",
+            "@0",
+            "@6",
+            "@6",
+            "@3",
+            "@3",
+            "@3",
+            "@5",
+            "@6",
+            "@6",
+            "@1",
+            "@3",
+            "@3",
+            "@5",
+            "@6",
+            "@6",
+            "@1",
+            "@1",
+            "@1",
+            "@3",
+            "@4",
+            "@4"
+          ],
+          "exact": 6,
+          "formatted": 27,
+          "destination": 6,
+          "raw": 7,
+          "detour": 2,
+          "valid": 8,
+          "pair_wins": 16,
+          "route_nats": 1.356453
+        },
+        "loss": [
+          [
+            1,
+            6.0855532
+          ],
+          [
+            50,
+            1.343222
+          ],
+          [
+            100,
+            1.0204595
+          ]
+        ],
+        "rows": 4500,
+        "targets": 4500,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "adapter": {
+        "parent": "pretrain",
+        "weights": "d2762b0052a5847fb7b98f8b6a2f89c904c910d8e3e92568dba0521abbe835b2",
+        "parameters": 344,
+        "weight_bytes": 29240,
+        "metrics": {
+          "answers": [
+            "@5",
+            "<end>",
+            "@6",
+            "@2",
+            "4",
+            "@6",
+            "@0",
+            "@5",
+            "@4",
+            "@6",
+            "@2",
+            "@6",
+            "@5",
+            "@5",
+            "@6",
+            "@3",
+            "@0",
+            "@4",
+            "@2",
+            "@6",
+            "@6",
+            "@6",
+            "@6",
+            "@6",
+            "@1",
+            "@6",
+            "@0"
+          ],
+          "exact": 2,
+          "formatted": 25,
+          "destination": 2,
+          "raw": 3,
+          "detour": 3,
+          "valid": 3,
+          "pair_wins": 14,
+          "route_nats": 2.633148
+        },
+        "loss": [
+          [
+            1,
+            6.0855532
+          ],
+          [
+            50,
+            2.7666142
+          ],
+          [
+            100,
+            2.1200743
+          ]
+        ],
+        "rows": 4500,
+        "targets": 4500,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "preference": {
+        "parent": "sft",
+        "weights": "e371041a2bb49e1dd08668d4af72814db781190537a471b31274fe0252f4ad61",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@1",
+            "@1",
+            "@2",
+            "@3",
+            "@3",
+            "@4",
+            "@5",
+            "@5",
+            "@6",
+            "@2",
+            "@3",
+            "@3",
+            "@4",
+            "@5",
+            "@6",
+            "@6",
+            "@0",
+            "@3",
+            "@3",
+            "@4",
+            "@4",
+            "@6",
+            "@6",
+            "@1",
+            "@3",
+            "@3",
+            "@4"
+          ],
+          "exact": 1,
+          "formatted": 27,
+          "destination": 1,
+          "raw": 3,
+          "detour": 4,
+          "valid": 6,
+          "pair_wins": 16,
+          "route_nats": 1.514105
+        },
+        "loss": [
+          [
+            1,
+            0.6931471
+          ],
+          [
+            25,
+            0.4707027
+          ],
+          [
+            50,
+            0.3234714
+          ]
+        ],
+        "rows": 2250,
+        "targets": 2250,
+        "responses_per_target": 2,
+        "sampled_hits": null
+      },
+      "imitation": {
+        "parent": "sft",
+        "weights": "7a1f985844729d7d801b27062e2a5883e06ad11cbec811214998e066b335a6f8",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@4",
+            "@5",
+            "@5",
+            "@0",
+            "@0",
+            "@0",
+            "@3",
+            "@3",
+            "@3",
+            "@6",
+            "@5",
+            "@6",
+            "@1",
+            "@1",
+            "@3",
+            "@4",
+            "@4",
+            "@5",
+            "@0",
+            "@1",
+            "@1",
+            "@3",
+            "@3",
+            "@4"
+          ],
+          "exact": 11,
+          "formatted": 27,
+          "destination": 11,
+          "raw": 5,
+          "detour": 2,
+          "valid": 11,
+          "pair_wins": 18,
+          "route_nats": 1.709563
+        },
+        "loss": [
+          [
+            1,
+            0.9316884
+          ],
+          [
+            25,
+            0.9128723
+          ],
+          [
+            50,
+            0.661968
+          ]
+        ],
+        "rows": 2250,
+        "targets": 2250,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "rl": {
+        "parent": "preference",
+        "weights": "fd38fc7190d9a6603722e78715f4f3065c36191794ab3246cd8fa73a6f3b1a73",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@5",
+            "@5",
+            "@4",
+            "@0",
+            "@0",
+            "@0",
+            "@2",
+            "@3",
+            "@3",
+            "@6",
+            "@5",
+            "@6",
+            "@0",
+            "@0",
+            "@3",
+            "@6",
+            "@6",
+            "@6",
+            "@0",
+            "@1",
+            "@0",
+            "@3",
+            "@4",
+            "@4"
+          ],
+          "exact": 9,
+          "formatted": 27,
+          "destination": 9,
+          "raw": 1,
+          "detour": 1,
+          "valid": 10,
+          "pair_wins": 17,
+          "route_nats": 1.889376
+        },
+        "loss": [
+          [
+            1,
+            -0.2010076
+          ],
+          [
+            30,
+            -0.262571
+          ],
+          [
+            60,
+            -0.2635122
+          ]
+        ],
+        "rows": 2700,
+        "targets": 2700,
+        "responses_per_target": 1,
+        "sampled_hits": 1393
+      },
+      "new_only": {
+        "parent": "rl",
+        "weights": "442b564c16948f6bc5c896ccd29d892c68659d877c28060ea757f69df8c6fdfe",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@6",
+            "@5",
+            "@6",
+            "@6",
+            "@0",
+            "@1",
+            "@2",
+            "@2",
+            "@3",
+            "@6",
+            "@6",
+            "@6",
+            "@0",
+            "@1",
+            "@4",
+            "@4",
+            "@6",
+            "@6",
+            "@0",
+            "@1",
+            "@1",
+            "@3",
+            "@4",
+            "@6"
+          ],
+          "exact": 7,
+          "formatted": 27,
+          "destination": 7,
+          "raw": 0,
+          "detour": 11,
+          "valid": 9,
+          "pair_wins": 15,
+          "route_nats": 2.350405
+        },
+        "loss": [
+          [
+            1,
+            3.7022583
+          ],
+          [
+            30,
+            1.4527736
+          ],
+          [
+            60,
+            1.0108224
+          ]
+        ],
+        "rows": 2700,
+        "targets": 2700,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      },
+      "replay": {
+        "parent": "rl",
+        "weights": "6980d9155dffcf40a347f1d4ae5bc9e9dab031df5a0119d553020d947e36dbc2",
+        "parameters": 6966,
+        "weight_bytes": 27864,
+        "metrics": {
+          "answers": [
+            "@2",
+            "@2",
+            "@2",
+            "@4",
+            "@5",
+            "@5",
+            "@6",
+            "@0",
+            "@6",
+            "@3",
+            "@3",
+            "@4",
+            "@6",
+            "@6",
+            "@6",
+            "@0",
+            "@1",
+            "@0",
+            "@4",
+            "@4",
+            "@6",
+            "@0",
+            "@1",
+            "@1",
+            "@3",
+            "@4",
+            "@4"
+          ],
+          "exact": 9,
+          "formatted": 27,
+          "destination": 9,
+          "raw": 1,
+          "detour": 7,
+          "valid": 14,
+          "pair_wins": 16,
+          "route_nats": 2.218904
+        },
+        "loss": [
+          [
+            1,
+            3.0479689
+          ],
+          [
+            30,
+            1.3050438
+          ],
+          [
+            60,
+            1.0197666
+          ]
+        ],
+        "rows": 2700,
+        "targets": 2700,
+        "responses_per_target": 1,
+        "sampled_hits": null
+      }
+    }
+  },
+  "cost": {
+    "seconds": 2.4157,
+    "stage_seconds": {
+      "13": {
+        "random": 0.00263,
+        "pretrain": 1.03221,
+        "sft": 0.07162,
+        "adapter": 0.03866,
+        "preference": 0.0476,
+        "imitation": 0.03683,
+        "rl": 0.05482,
+        "new_only": 0.03932,
+        "replay": 0.03429
+      },
+      "37": {
+        "random": 0.00116,
+        "pretrain": 0.21404,
+        "sft": 0.05784,
+        "adapter": 0.03666,
+        "preference": 0.03974,
+        "imitation": 0.02487,
+        "rl": 0.05405,
+        "new_only": 0.05342,
+        "replay": 0.0362
+      },
+      "73": {
+        "random": 0.00119,
+        "pretrain": 0.2388,
+        "sft": 0.05547,
+        "adapter": 0.03563,
+        "preference": 0.048,
+        "imitation": 0.03148,
+        "rl": 0.05243,
+        "new_only": 0.03377,
+        "replay": 0.04138
+      }
+    },
+    "max_rss_bytes": 277348352,
+    "platform": "darwin",
+    "architecture": "arm64",
+    "python": "3.9.23",
+    "torch": "2.7.1"
+  }
+}

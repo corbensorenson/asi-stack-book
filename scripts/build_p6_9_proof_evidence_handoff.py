@@ -3,10 +3,14 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
 from typing import Any
+
+from admission_guard import canonical_access, ordinary
+from projection_files import file_identity, install_file_set
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -302,6 +306,12 @@ def render_report(value: dict[str, Any]) -> str:
             "and original review dates stayed identical. A parent digest refresh",
             "does not perform or backdate a new substantive review.",
             "",
+            "On December 13, a new [section review](reader_manuscript_review.md#what-counts-as-a-reviewed-claim)",
+            "compared 23 chapter versions with their reviewed predecessors. Four learning",
+            "theory concepts now point to the sections that explain them. The 184 concept",
+            "identities and the claims they refer to are unchanged. The July date identifies",
+            "the original handoff. Each chapter carries its own review date.",
+            "",
             "The packet is bound to the terminal raw-scaffold audit and terminal W3",
             "reader-facing inheritance guard. It does not activate a proof or empirical",
             "campaign, promote support, authorize release, or turn an editorial argument",
@@ -318,12 +328,43 @@ def render_report(value: dict[str, Any]) -> str:
     )
 
 
-def main() -> None:
+def checked_stage(root: Path, *, recover: bool = False) -> Path:
+    from source_refresh import check_stages
+
+    check_stages(root, "scaffold", "claim-census")
+    stage = root / "build/.proof-handoff-incomplete"
+    ordinary(stage)
+    if stage.exists() and not recover:
+        raise ValueError(f"inspect interrupted proof handoff before proceeding: {stage}")
+    return stage
+
+
+def outputs(value: dict) -> dict[Path, str]:
+    return {REPORT: render_report(value), OUTPUT: json.dumps(value, indent=2, allow_nan=False) + "\n"}
+
+
+def proposal() -> dict:
+    from validate_p6_9_proof_evidence_handoff import validate_candidate
+
     value = build()
-    OUTPUT.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
-    REPORT.write_text(render_report(value), encoding="utf-8")
+    validate_candidate(value)
+    return value
+
+
+def main(*, recover: bool = False) -> None:
+    with canonical_access(ROOT, write=True):
+        stage = checked_stage(ROOT, recover=recover)
+        if recover:
+            from projection_recovery import resume
+            changed = resume(ROOT, stage, OUTPUT, outputs(proposal()), lambda: outputs(proposal()))
+            print(f"Resumed {changed} proof handoff files.")
+            return
+        before = {p: file_identity(p, 16 * 1024 * 1024) for p in (REPORT, OUTPUT)}
+        value = proposal()
+        changed = install_file_set(ROOT, stage, OUTPUT, outputs(value),
+                                   lambda: outputs(proposal()), expected=before)
     print(
-        "Built P6.9 proof/evidence handoff: "
+        f"P6.9 proof/evidence handoff ({changed} files changed): "
         f"{value['summary']['chapter_count']} chapters, "
         f"{value['summary']['concept_count']} concepts, "
         f"{value['summary']['missing_handoff_identity_count']} missing identities."
@@ -331,4 +372,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--resume", action="store_true", help="finish an interrupted matching handoff")
+    try:
+        main(recover=parser.parse_args().resume)
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Proof handoff refused: {error}") from error

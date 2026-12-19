@@ -3,8 +3,125 @@ project:
   type: website
   output-dir: ../_site/papers
   resources:
-    - "source/*"
-    - "assets/**"
+    - "library-filter.js"
+    - "assets/adjudicated_persistence/figures/figure1_commit_boundary.png"
+    - "assets/adjudicated_persistence/figures/figure2_architecture.png"
+    - "assets/adjudicated_persistence/figures/figure3_ecm_msp.png"
+    - "assets/adjudicated_persistence/figures/figure4_search_structure_ratchet.png"
+    - "assets/adjudicated_persistence/figures/figure5_locusbench.png"
+    - "assets/answerability_atlas_synthesis/figures/deployment_funnel.png"
+    - "assets/answerability_atlas_synthesis/figures/headroom_correction.png"
+    - "assets/assurance_shift_learning/figures/figure_1_qualified_envelope.png"
+    - "assets/assurance_shift_learning/figures/figure_2_boundary_bundle.png"
+    - "assets/assurance_shift_learning/figures/figure_3_assurance_shift_curves.png"
+    - "assets/assurance_shift_learning/figures/figure_4_grbl_lifecycle.png"
+    - "assets/circle_certificates/figure.svg"
+    - "assets/circle_decisions/figure.svg"
+    - "assets/circle_feedback/memory.svg"
+    - "assets/circle_hindsight/figure.svg"
+    - "assets/circle_observation/figure.svg"
+    - "assets/circle_screening/figure.svg"
+    - "assets/circle_selector/figure.svg"
+    - "assets/compiling_civilization_cmtq/figures/figure_1_three_axes.png"
+    - "assets/compiling_civilization_cmtq/figures/figure_2_three_loop_architecture.png"
+    - "assets/compiling_civilization_cmtq/figures/figure_3_control_envelope.png"
+    - "assets/compiling_civilization_cmtq/figures/figure_4_protocol_lifecycle.png"
+    - "assets/learning_compute_topology/figures/fig01_learning_execution_compute.png"
+    - "assets/learning_compute_topology/figures/fig02_multiplex_semantic_topologies.png"
+    - "assets/learning_compute_topology/figures/fig03_fork_vs_decompose.png"
+    - "assets/learning_compute_topology/figures/fig04_integration_forest.png"
+    - "assets/learning_compute_topology/figures/fig05_abvi_reference_architecture.png"
+    - "assets/learning_compute_topology/figures/fig06_topology_conditioned_scaling.png"
+    - "assets/learning_compute_topology/figures/fig07_lcnf_comparison.png"
+    - "assets/learning_compute_topology/figures/fig08_search_topology_phase.png"
+    - "assets/learning_compute_topology/figures/fig09_synchronization_phase.png"
+    - "assets/learning_compute_topology/figures/fig10_integration_operator_phase.png"
+    - "assets/learning_compute_topology/figures/fig11_retained_learning_bottleneck.png"
+    - "assets/learning_compute_topology/figures/fig12_adaptive_causal_refinement.png"
+    - "assets/learning_compute_topology/figures/fig13_reversible_integration.png"
+    - "assets/reflexive_model_world_systems/figures/figure_1_reflexive_closure.png"
+    - "assets/reflexive_model_world_systems/figures/figure_2_beauty_diversity.png"
+    - "assets/reflexive_model_world_systems/figures/figure_3_preference_diversity.png"
+    - "assets/reflexive_model_world_systems/figures/figure_4_counterfactual_label_mismatch.png"
+    - "assets/reflexive_model_world_systems/figures/figure_5_baseline_risk_underestimation.png"
+    - "assets/reflexive_model_world_systems/figures/figure_6_evidence_ancestry_js.png"
+    - "assets/reflexive_model_world_systems/figures/figure_7_evidence_ancestry_tail.png"
+    - "source/adjudicated_persistence.md"
+    - "source/aletheia.md"
+    - "source/alignment_field.md"
+    - "source/answerability_atlas_synthesis.md"
+    - "source/answerability_atlas_synthesis.pdf"
+    - "source/answerability_atlas_synthesis_claim_evidence.json"
+    - "source/assurance_shift_learning.md"
+    - "source/bbvca_main.md"
+    - "source/bbvca_v9.md"
+    - "source/beastbrain.md"
+    - "source/beastbrain_timeless.md"
+    - "source/benchmaxxing.md"
+    - "source/black_hole_context_manager.md"
+    - "source/bugbrain.md"
+    - "source/cgs.md"
+    - "source/circle_certificates.md"
+    - "source/circle_certificates_references.md"
+    - "source/circle_decisions.md"
+    - "source/circle_decisions_references.md"
+    - "source/circle_feedback.md"
+    - "source/circle_hindsight.md"
+    - "source/circle_hindsight_references.md"
+    - "source/circle_observation.md"
+    - "source/circle_observation_references.md"
+    - "source/circle_rankings.md"
+    - "source/circle_screening.md"
+    - "source/circle_screening_references.md"
+    - "source/circle_selector.md"
+    - "source/circle_selector_references.md"
+    - "source/cognitive_compilation.md"
+    - "source/cognitive_loop_closure.md"
+    - "source/compiling_civilization_cmtq.md"
+    - "source/context_engineer.md"
+    - "source/deterministic_capability_compilation.md"
+    - "source/eternal_code.md"
+    - "source/ethica_mechanica.md"
+    - "source/field_of_god.md"
+    - "source/forward_transfer_program_synthesis.md"
+    - "source/genesiscode.md"
+    - "source/governed_intelligence_causal_adaptation.md"
+    - "source/governed_intelligence_constitutional_governance.md"
+    - "source/governed_intelligence_intent_to_effect.md"
+    - "source/governed_intelligence_representation_resources.md"
+    - "source/governed_intelligence_self_improvement.md"
+    - "source/governed_intelligence_semantic_epistemic_state.md"
+    - "source/kernel_english_residual_compiler.md"
+    - "source/ladon_manhattan.md"
+    - "source/learning_compute_topology.md"
+    - "source/octopus_router.md"
+    - "source/planforge.md"
+    - "source/planforge_compiler_arch.md"
+    - "source/platonic_world_model.md"
+    - "source/portia_synapse.md"
+    - "source/precision_contract.md"
+    - "source/qcsa_whitepaper.md"
+    - "source/rankfold_compressor.md"
+    - "source/rankfold_neuralfold.md"
+    - "source/reflexive_model_world_systems.md"
+    - "source/reflexive_router_whitepaper.md"
+    - "source/regret_engine.md"
+    - "source/relational_dimension_compiler.md"
+    - "source/rgs.md"
+    - "source/rmi.md"
+    - "source/scf.md"
+    - "source/simulation_scaling.md"
+    - "source/software_magic_grimoire.md"
+    - "source/spider_synapse.md"
+    - "source/spinoza.md"
+    - "source/spinoza_composer.md"
+    - "source/talos.md"
+    - "source/tokenmana.md"
+    - "source/treellm.md"
+    - "source/uat.md"
+    - "source/vcm_public.md"
+    - "source/verification_bandwidth.md"
+    - "source/viea.md"
   render:
     - index.qmd
     - deterministic_capability_compilation.qmd
@@ -67,6 +184,14 @@ project:
     - governed_intelligence_representation_resources.qmd
     - governed_intelligence_constitutional_governance.qmd
     - answerability_atlas_synthesis.qmd
+    - circle_selector.qmd
+    - circle_rankings.qmd
+    - circle_certificates.qmd
+    - circle_decisions.qmd
+    - circle_hindsight.qmd
+    - circle_feedback.qmd
+    - circle_observation.qmd
+    - circle_screening.qmd
 
 lang: en-US
 
@@ -139,7 +264,17 @@ website:
           - forward_transfer_program_synthesis.qmd
           - compiling_civilization_cmtq.qmd
           - reflexive_model_world_systems.qmd
+      - section: "Project working papers"
+        contents:
           - answerability_atlas_synthesis.qmd
+          - circle_selector.qmd
+          - circle_rankings.qmd
+          - circle_certificates.qmd
+          - circle_decisions.qmd
+          - circle_hindsight.qmd
+          - circle_feedback.qmd
+          - circle_observation.qmd
+          - circle_screening.qmd
       - section: "Governed Intelligence synthesis"
         contents:
           - governed_intelligence_intent_to_effect.qmd

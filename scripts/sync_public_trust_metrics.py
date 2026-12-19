@@ -9,6 +9,7 @@ require hand-edited counters.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 from pathlib import Path
@@ -17,6 +18,8 @@ from build_canonical_public_status import build_status, public_status_summary_bl
 
 
 from projection_files import ProjectionFiles
+from source_refresh import SCAFFOLD_GROUPS, refresh
+from validate_source_evidence_audit import traceability_counts
 
 ROOT = Path(__file__).resolve().parents[1]
 STRUCTURE = ROOT / "book_structure.json"
@@ -39,7 +42,7 @@ def read_json(path: Path) -> object:
 
 
 def replace_once(text: str, pattern: str, replacement: str, path: Path) -> str:
-    updated, count = re.subn(pattern, replacement, text, count=1)
+    updated, count = re.subn(pattern, replacement, text)
     if count != 1:
         raise ValueError(f"{path.relative_to(ROOT)}: expected one match for {pattern!r}, found {count}")
     return updated
@@ -47,7 +50,10 @@ def replace_once(text: str, pattern: str, replacement: str, path: Path) -> str:
 
 def replace_optional(text: str, pattern: str, replacement: str) -> str:
     """Update legacy detail when present without making it a public-surface requirement."""
-    return re.sub(pattern, replacement, text, count=1)
+    updated, count = re.subn(pattern, replacement, text)
+    if count > 1:
+        raise ValueError(f"ambiguous optional public count: {pattern}")
+    return updated
 
 
 def chapter_count() -> int:
@@ -107,8 +113,7 @@ def no_promotion_side_lane_count() -> int:
     return total
 
 
-def sync_evidence_lane_counts(ids: list[str], files: ProjectionFiles | None = None) -> None:
-    files = files if files is not None else ProjectionFiles()
+def sync_evidence_lane_counts(ids: list[str], files: ProjectionFiles) -> None:
     plan = files.text(EVIDENCE_PLAN)
     plan = replace_once(
         plan,
@@ -180,12 +185,16 @@ def sync_evidence_lane_counts(ids: list[str], files: ProjectionFiles | None = No
         raise ValueError(f"{ACTIVE_CYCLE.relative_to(ROOT)}: missing planned-only chapter list")
     first = planned_section_match.start(1) + bullets[0].start()
     last = planned_section_match.start(1) + bullets[-1].end()
+    if any(not re.fullmatch(r"-[ \t]*`[^`]+`[ \t]*", line)
+           for line in cycle[first:last].splitlines() if line.strip()):
+        raise ValueError("unexpected prose within the planned-only chapter list")
     cycle = cycle[:first] + "\n".join(f"- `{chapter_id}`" for chapter_id in planned_ids) + cycle[last:]
     files.write(ACTIVE_CYCLE, cycle)
 
 
-def sync_public_trust_metrics(files: ProjectionFiles | None = None) -> None:
-    files = files if files is not None else ProjectionFiles()
+def sync_public_trust_metrics(files: ProjectionFiles | None = None) -> str:
+    if files is None:
+        return refresh(ROOT, SCAFFOLD_GROUPS, sync_public_trust_metrics, write=True)
     if files.exists(ROOT / ".git"):
         status = build_status()
     else:
@@ -243,8 +252,8 @@ def sync_public_trust_metrics(files: ProjectionFiles | None = None) -> None:
     )
     readme = replace_once(
         readme,
-        r"All \d+ chapter core claims remain at `argument`; \[the core-claim disposition ledger\]\(docs/core_claim_disposition_ledger\.md\) records \d+ per-chapter core-claim dispositions, \d+ accepted no-change transition dispositions, \d+ accepted no-promotion dispositions",
-        f"All {chapters} chapter core claims remain at `argument`; [the core-claim disposition ledger](docs/core_claim_disposition_ledger.md) records {disposition_chapters} per-chapter core-claim dispositions, {transitions} accepted no-change transition dispositions, {no_promotions} accepted no-promotion dispositions",
+        r"The \[core-claim disposition ledger\]\(docs/core_claim_disposition_ledger\.md\) records \d+ per-chapter core-claim dispositions, \d+ accepted no-change transition dispositions, \d+ accepted no-promotion dispositions",
+        f"The [core-claim disposition ledger](docs/core_claim_disposition_ledger.md) records {disposition_chapters} per-chapter core-claim dispositions, {transitions} accepted no-change transition dispositions, {no_promotions} accepted no-promotion dispositions",
         readme_path,
     )
     readme = replace_optional(
@@ -289,9 +298,7 @@ def sync_public_trust_metrics(files: ProjectionFiles | None = None) -> None:
     snapshot = files.text(snapshot_path)
     structure = read_json(STRUCTURE)
     chapter_rows = [chapter for part in structure["parts"] for chapter in part["chapters"]]
-    mappings = [mapping for chapter in chapter_rows for mapping in chapter.get("claim_source_mappings", [])]
-    assigned_pairs = sum(len(chapter.get("source_ids", [])) for chapter in chapter_rows)
-    reviewed = sum(mapping.get("passage_review_state") in {"reviewed", "accepted", "complete"} for mapping in mappings)
+    assigned_pairs, mapping_count, reviewed = traceability_counts(chapter_rows)
     snapshot = replace_once(
         snapshot,
         r"\| Source inventory \| \d+ public-safe source records",
@@ -301,7 +308,7 @@ def sync_public_trust_metrics(files: ProjectionFiles | None = None) -> None:
     snapshot = replace_once(
         snapshot,
         r"\| Claim/source traceability \| \d+ assigned source/chapter pairs, \d+ exact claim-source mappings, \d+ passage-reviewed mappings",
-        f"| Claim/source traceability | {assigned_pairs} assigned source/chapter pairs, {len(mappings)} exact claim-source mappings, {reviewed} passage-reviewed mappings",
+        f"| Claim/source traceability | {assigned_pairs} assigned source/chapter pairs, {mapping_count} exact claim-source mappings, {reviewed} passage-reviewed mappings",
         snapshot_path,
     )
     files.write(snapshot_path, snapshot)
@@ -314,20 +321,48 @@ def sync_public_trust_metrics(files: ProjectionFiles | None = None) -> None:
         ROOT / "docs" / "publication_readiness.md",
     ):
         text = files.text(surface)
-        pattern = r"<!-- canonical-status:generated-begin -->.*?<!-- canonical-status:generated-end -->"
-        updated, count = re.subn(pattern, lambda _: block, text, flags=re.DOTALL)
-        if count != 1:
-            raise ValueError(
-                f"{surface.relative_to(ROOT)}: expected one canonical generated-status block, found {count}"
-            )
+        updated = update_status_block(text, block, surface)
         files.write(surface, updated)
 
-    print(
-        "Synchronized public trust metrics: "
+    return (
+        "Public trust metrics: "
         f"{chapters} chapters, {sources} sources, {transitions} core transitions, "
         f"{no_promotions} core no-promotion decisions."
     )
 
 
+def update_status_block(text: str, block: str, surface: Path) -> str:
+    begin, _, end = block.splitlines()
+    if text.count(begin) != 1 or text.count(end) != 1:
+        raise ValueError(f"expected one canonical generated-status block in {surface}")
+    start = text.index(begin)
+    stop = text.index(end) + len(end)
+    previous = text[start:stop]
+    # Only counts can change automatically. Do not discard an intervening note.
+    if re.sub(r"\d+", "#", previous) != re.sub(r"\d+", "#", block):
+        raise ValueError(f"review unexpected text in the generated status block in {surface}")
+    return text[:start] + block + text[stop:]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="Identify stale public counts without writing.")
+    args = parser.parse_args()
+    if args.check:
+        def changes(files):
+            sync_public_trust_metrics(files)
+            return files.changes(ROOT)
+
+        stale = refresh(ROOT, SCAFFOLD_GROUPS, changes, write=False)
+        if stale:
+            raise SystemExit(f"Stale public trust metrics: {[item['path'] for item in stale]}")
+        print("Public trust metrics current.")
+    else:
+        print(sync_public_trust_metrics())
+
+
 if __name__ == "__main__":
-    sync_public_trust_metrics()
+    try:
+        main()
+    except (ValueError, OSError) as error:
+        raise SystemExit(f"Public trust refresh refused: {error}") from error

@@ -2,11 +2,11 @@
 
 Chapter ID: `cognitive-compilation-and-semantic-ir`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/cognitive-compilation-and-semantic-ir.qmd) · [Check the review](../../evidence_quality/claim_reviews/cognitive-compilation-and-semantic-ir.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -83,9 +83,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `cognitive-compilation-and-semantic-ir.formal.cognitive-compilation-ir-failure-blocks-promotion` | `formal_target` | `formal` | `semantically_reviewed` | A material repair returns to lowering only with localized scope, exact obligation preservation, coordinated one-step plan/ledger increments, a ledger receipt, and closed represented residuals; fresh repaired-plan validation is required before acceptance. |
 | `cognitive-compilation-and-semantic-ir.formal.cognitive-compilation-ir-semantic-lowering-route-envelope` | `formal_target` | `formal` | `semantically_reviewed` | The original finite routes are consumed alongside an eight-event reachable refinement and independent exact-build six-fixture/86-mutation consumer covering source, obligation, authority, target, version, validation, receipt, repair, ledger, residual, support, and effect failures. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

@@ -5,12 +5,13 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
 import jsonschema
+from lean_module_check import compile_receipt
+from run_validation_registry import replay_receipts
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean/AsiStackProofs/RoutingRefinement.lean"
@@ -76,21 +77,11 @@ def formal_surface() -> dict[str, Any]:
             f"missing={sorted(EXPECTED_THEOREMS - theorem_names)}, "
             f"extra={sorted(theorem_names - EXPECTED_THEOREMS)}"
         )
-    command = ["lake", "env", "lean", "AsiStackProofs/RoutingRefinement.lean"]
-    completed = subprocess.run(
-        command, cwd=ROOT / "lean", capture_output=True, text=True
-    )
-    if completed.returncode:
-        raise RuntimeError(completed.stdout + completed.stderr)
-    output = completed.stdout + completed.stderr
+    receipt = compile_receipt(ROOT, "AsiStackProofs/RoutingRefinement.lean")
     return {
         "theorem_count": len(theorem_names),
         "lean_module": str(LEAN.relative_to(ROOT)),
-        "lean_compile_receipt": {
-            "command": " ".join(command),
-            "exit_code": completed.returncode,
-            "output_sha256": hashlib.sha256(output.encode()).hexdigest(),
-        },
+        "lean_compile_receipt": receipt,
         "arbitrary_run_identity_custody": True,
         "arbitrary_run_no_support_or_external_effect": True,
         "exact_rejection_noninterference": True,
@@ -196,12 +187,6 @@ def route(stage: str, kind: str, p: dict[str, Any], last_event: int = 0) -> str:
     return "reject_wrong_stage"
 
 
-def run(command: str) -> dict[str, Any]:
-    proc = subprocess.run(command.split(), cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if proc.returncode:
-        raise RuntimeError(proc.stdout)
-    return {"command": command, "exit_code": proc.returncode, "output_sha256": hashlib.sha256(proc.stdout.encode()).hexdigest()}
-
 
 def post_v2_summary() -> dict[str, Any]:
     data = json.loads(POST_V2.read_text())
@@ -291,11 +276,11 @@ def build() -> dict[str, Any]:
         if field: p[field] = value
         mutations.append({"mutation_id": mutation_id, "rejected": route("idle", kind, p) not in ACCEPTED})
 
-    commands = [
-        run("python3 scripts/validate_routing_decision_lease.py"),
-        run("python3 scripts/validate_readiness_residual_gates.py"),
-        run("python3 scripts/validate_post_v2_routing_deliberation.py"),
-    ]
+    commands = replay_receipts(__file__, [
+        "python3 scripts/validate_routing_decision_lease.py",
+        "python3 scripts/validate_readiness_residual_gates.py",
+        "python3 scripts/validate_post_v2_routing_deliberation.py",
+    ])
     return {
         "schema_version": "asi_stack.routing_refinement.v1",
         "result_id": "routing-refinement-2026-07-15-local",
@@ -322,7 +307,7 @@ def build() -> dict[str, Any]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true"); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true",help="Legacy verification only. Preserve the July result."); args = parser.parse_args()
     result = build(); errors: list[str] = []
     if result["route_case_count"] != 42: errors.append(f"route count drifted: {result['route_case_count']}")
     if result["mutation_count"] != 47 or result["mutation_rejection_count"] != 47:
@@ -333,9 +318,9 @@ def main() -> None:
     jsonschema.validate(result, json.loads(SCHEMA.read_text()))
     serialized = json.dumps(result, indent=2) + "\n"
     if args.write:
-        RESULT.parent.mkdir(parents=True, exist_ok=True); RESULT.write_text(serialized)
-    elif not RESULT.exists() or RESULT.read_text() != serialized:
-        errors.append(f"{RESULT.relative_to(ROOT)} is stale; run {COMMAND} --write")
+        print("Verification only. The retained July result will not be replaced.", file=sys.stderr)
+    if not RESULT.exists() or RESULT.read_text() != serialized:
+        errors.append(f"Review the missing or changed July result at {RESULT.relative_to(ROOT)}")
     if errors:
         print("Routing refinement failed:"); [print(f" - {error}") for error in errors]; sys.exit(1)
     print(

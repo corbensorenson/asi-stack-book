@@ -6,17 +6,23 @@ import argparse
 import hashlib
 import json
 import shutil
-import subprocess
-import tempfile
+import re
 from pathlib import Path
 
+from admission_guard import canonical_access, ordinary
+from book_rehearsal import budget, workspace
 import build_reader_edition
+from projection_files import file_identity, install_file_set
+from repository_custody import historical_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "editions/reader_manuscript/v2_1"
 STRUCTURE = ROOT / "book_structure.json"
 PREDECESSOR = ROOT / "editions/reader_manuscript/v2_0/manifest.json"
+# The second source reconciliation contains both complete 54-chapter trees.
+REFERENCE = "f93a4d8fa51ac7cafa0db180d7360ee1fb2c498c"
+LIMIT = 16 * 1024 * 1024
 ACCEPTED = {
     "ext_faithfulness_information_flow_2026",
     "ext_monitorbench_2026",
@@ -72,14 +78,12 @@ def chapter_rows(structure: dict):
     return [chapter for part in structure["parts"] for chapter in part["chapters"]]
 
 
-def build_into(target: Path) -> dict:
-    structure = load(STRUCTURE)
+def _build_into(target: Path, structure: dict, parent: str) -> dict:
     predecessor = load(PREDECESSOR)
     chapters = chapter_rows(structure)
-    target.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="asi-reader-v2-1-") as td:
-        generated = Path(td)
-        summary = build_reader_edition.generate(generated, "reader_release", None)
+    target.mkdir()
+    with build_reader_edition.checked_workspace("reader_release", extra=[str(PREDECESSOR.relative_to(ROOT))]) as prepared:
+        generated, _, _, guard = prepared
         records = []
         for order, chapter in enumerate(chapters, 1):
             source = generated / chapter["file"]
@@ -108,6 +112,7 @@ def build_into(target: Path) -> dict:
                 "reconciliation_status": "internally_reconciled",
                 "meaning_effect": "external boundary or comparator strengthened; core claim meaning and support state unchanged",
             })
+        guard()
     source_tree = digest_bytes([STRUCTURE.read_bytes()] + [(ROOT / c["file"]).read_bytes() for c in chapters])
     reader_tree = digest_bytes([(target / "chapters" / f"{c['id']}.qmd").read_bytes() for c in chapters])
     manifest = {
@@ -125,7 +130,7 @@ def build_into(target: Path) -> dict:
         },
         "amendment_reason": "Post-v2.3 P2 passage-reviewed external anchoring for reasoning-trace faithfulness, monitorability, V-JEPA/world-model ownership, and embedded-agency limits.",
         "source_snapshot": {
-            "parent_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+            "parent_commit": parent,
             "working_tree_boundary": "chapter bytes and source-tree digest are authoritative; parent commit predates this source-only amendment",
             "book_structure_sha256": sha(STRUCTURE),
             "source_tree_sha256": source_tree,
@@ -163,29 +168,117 @@ def build_into(target: Path) -> dict:
     return manifest
 
 
+def reference() -> tuple[dict, dict[Path, bytes]]:
+    """Resolve the reviewed source and its historical inputs without touching the active book."""
+    prefix = OUT.relative_to(ROOT).as_posix()
+    manifest = f"{prefix}/manifest.json"
+    metadata = historical_files(REFERENCE, [manifest, f"{prefix}/README.md", "book_structure.json",
+                                           PREDECESSOR.relative_to(ROOT).as_posix()], root=ROOT, max_bytes=LIMIT)
+    record = json.loads(metadata[manifest])
+    structure = json.loads(metadata["book_structure.json"])
+    chapters = chapter_rows(structure)
+    rows = record["chapter_records"]
+    ids = [row["chapter_id"] for row in rows]
+    if (len(ids) != 54 or len(set(ids)) != 54 or ids != [c["id"] for c in chapters]
+            or any(not re.fullmatch("[a-z0-9-]+", cid) for cid in ids)
+            or record["release_state"] != "not_released_source_only"):
+        raise ValueError("invalid v2.1 chapter selection or release state")
+    paths = []
+    for chapter, row in zip(chapters, rows):
+        live = f"chapters/{chapter['id']}.qmd"
+        if chapter["file"] != live or row["live_source"] != live or row["reader_source"] != f"{prefix}/{live}":
+            raise ValueError("invalid historical source path")
+        paths.extend([live, row["reader_source"]])
+    sources = historical_files(REFERENCE, paths, root=ROOT, max_bytes=LIMIT)
+    snapshot = record["source_snapshot"]
+    for key, tree in (("live_source", "source_tree_sha256"), ("reader_source", "reader_tree_sha256")):
+        contents = [sources[row[key]] for row in rows]
+        if any(hashlib.sha256(data).hexdigest() != row[key + "_sha256"] for row, data in zip(rows, contents)):
+            raise ValueError(f"historical {key} digest drift")
+        if key == "live_source":
+            contents.insert(0, metadata["book_structure.json"])
+        if digest_bytes(contents) != snapshot[tree]:
+            raise ValueError(f"historical {tree} drift")
+    predecessor = metadata[PREDECESSOR.relative_to(ROOT).as_posix()]
+    if (hashlib.sha256(predecessor).hexdigest() != record["predecessor"]["manifest_sha256"]
+            or hashlib.sha256(metadata["book_structure.json"]).hexdigest() != snapshot["book_structure_sha256"]):
+        raise ValueError("historical predecessor or structure drift")
+    outputs = {ROOT / name: data for name, data in (metadata | sources).items() if name.startswith(prefix + "/")}
+    return structure, outputs
+
+
+def check_tree(directory: Path, expected: dict[Path, bytes], *, allow_missing: bool = False) -> None:
+    ordinary(directory)
+    if directory.exists() and not directory.is_dir():
+        raise ValueError(f"unexpected v2.1 destination: {directory}")
+    wanted = {directory / p.relative_to(OUT): data for p, data in expected.items()}
+    for path in directory.rglob("*"):
+        if path.is_symlink() or (path not in wanted and not (path == directory / "chapters" and path.is_dir())):
+            raise ValueError(f"preserve unexpected v2.1 entry: {path}")
+    for path, data in wanted.items():
+        identity = file_identity(path, LIMIT)
+        if identity is None and allow_missing:
+            continue
+        if not identity or identity[-1] != hashlib.sha256(data).hexdigest():
+            raise ValueError(f"missing or changed v2.1 record: {path}")
+
+
+def verify(*, saved: bool, write: bool) -> None:
+    stage = ROOT / "build/.reader-v21-incomplete"
+    with canonical_access(ROOT, write=write):
+        ordinary(stage)
+        if stage.exists():
+            raise ValueError(f"inspect interrupted v2.1 installation at {stage}")
+        structure, expected = reference()
+        path = OUT / "manifest.json"
+        record = json.loads(expected[path])
+        check_tree(OUT, expected, allow_missing=write)
+        if saved:
+            print(f"Verified 54 saved v2.1 chapters and their original sources at {REFERENCE}. No live rebuild.")
+            return
+
+        def verify_live():
+            def matches(source, digest):
+                identity = file_identity(source, LIMIT)
+                return identity is not None and identity[-1] == digest
+
+            if (not matches(STRUCTURE, record["source_snapshot"]["book_structure_sha256"])
+                    or not matches(PREDECESSOR, record["predecessor"]["manifest_sha256"])
+                    or any(not matches(ROOT / row["live_source"], row["live_source_sha256"])
+                           for row in record["chapter_records"])):
+                raise ValueError("v2.1 requires the original 54-chapter source. Use --check-saved for historical verification")
+            return expected
+
+        verify_live()
+        if write and all(p.is_file() for p in expected):
+            check_tree(OUT, expected)
+            print("All 56 reviewed files are present. No generation or installation needed.")
+            return
+        with workspace(ROOT, product_check=True) as work:
+            candidate = work / "v2_1"
+            _build_into(candidate, structure, record["source_snapshot"]["parent_commit"])
+            budget(work)
+            check_tree(candidate, expected)
+            verify_live()
+            check_tree(OUT, expected, allow_missing=write)
+            if write:
+                install_file_set(ROOT, stage, path, expected, verify_live, create_only=frozenset(expected))
+            check_tree(OUT, expected)
+        print("Reader v2.1 matched all 54 chapters and both records. No formats built.")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true")
-    parser.add_argument("--check", action="store_true")
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="restore missing exact files after live verification")
+    mode.add_argument("--check", action="store_true", help="compare live generation against the reviewed edition")
+    mode.add_argument("--check-saved", action="store_true", help="verify historical sources and saved edition offline")
     args = parser.parse_args()
-    if args.write == args.check:
-        raise SystemExit("Choose exactly one of --write or --check")
-    if args.write:
-        manifest = build_into(OUT)
-        print(f"Reader v2.1 wrote {manifest['chapter_count']} source chapters; no format artifact or release.")
-        return
-    with tempfile.TemporaryDirectory(prefix="asi-reader-v2-1-check-") as td:
-        candidate = Path(td) / "v2_1"
-        manifest = build_into(candidate)
-        expected = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*") if p.is_file())
-        actual = sorted(p.relative_to(candidate).as_posix() for p in candidate.rglob("*") if p.is_file())
-        if expected != actual:
-            raise SystemExit("Reader v2.1 file set drifted")
-        for relative in expected:
-            if (OUT / relative).read_bytes() != (candidate / relative).read_bytes():
-                raise SystemExit(f"Reader v2.1 byte drift: {relative}")
-        print(f"Reader v2.1 reproducibility check passed: {manifest['chapter_count']} source chapters byte-identical; no formats built.")
+    verify(saved=args.check_saved, write=args.write)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError, RuntimeError, KeyError) as error:
+        raise SystemExit(f"Reader v2.1 refused: {error}") from error

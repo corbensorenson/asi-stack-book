@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from pathlib import Path
 import json
 
 import book_knowledge_graph as kg
@@ -23,7 +24,8 @@ def check_published_packets(directory, graph, manifest):
     inventory = json.loads((directory / manifest["dependency_inventory"]).read_bytes())
     assert inventory == dependency_inventory(graph)
     assert sum(row["occurrences"] for row in inventory["unresolved"]) == len(graph["unresolved"])
-    assert any(row["reference"] == "privacy-rights-and-legal-constraints" for row in inventory["unresolved"])
+    assert any(row["reference"] == "privacy-rights-and-legal-constraints"
+               and row["route"] == "dependency_reading" for row in inventory["reviewed"])
     positions = [row[0] for row in catalog["records"]]
     assert positions == [node["id"] for node in graph["nodes"]]
     limits = manifest["limits"]
@@ -74,7 +76,105 @@ def check_published_packets(directory, graph, manifest):
         assert gaps == omitted[key] and len(gaps) == packet["unresolved"], key
 
 
+def check_claim_ownership(graph, nodes, read):
+    """Trace every retained row to one current owner, through the core if shared."""
+    routes = defaultdict(list)
+    for edge in graph["edges"]:
+        if edge["predicate"] == "owns_claim":
+            routes[edge["to"]].append(edge["from"])
+        if edge["predicate"] == "retained_record_for":
+            routes[edge["from"]].append(edge["to"])
+
+    for path in (kg.CLAIMS, *kg.CLAIM_ADDENDA):
+        packet = json.loads(read(path))
+        for i, row in enumerate(packet["atoms"]):
+            identity = row.get("atom_id") or row.get("id") or row["stable_claim_identity"]
+            owner, _, _ = identity.partition(".")
+            assert "chapter:" + owner in nodes, identity
+            key = "claim:" + identity
+            canonical = nodes[key]
+            origin = {"path": path, "locator": f"/atoms/{i}"}
+            if canonical["origin"] == origin:
+                retained = canonical
+            else:
+                retained = nodes[f"claim_record:{Path(path).stem}:{identity}"]
+                assert retained["origin"] == origin and routes[retained["id"]] == [key], identity
+            assert retained["owner_ref"] == owner, identity
+            assert routes[key] == ["chapter:" + owner], identity
+
+
 def main():
+    try:
+        check_compiled_graph()
+    except AssertionError:
+        from validation_runtime import report_check
+        report_check(finding="behavioral_failure", owner="scripts/validate_book_knowledge_graph.py",
+                     action="Replay the graph check and inspect the failing graph invariant.")
+        raise
+
+
+def check_reference_routes(graph, nodes, read):
+    """Compare raw occurrences with the register and the complete emitted edge set."""
+    register = json.loads(read(kg.REFERENCE_ROUTES))
+    assert kg.REFERENCE_ROUTES in graph["inputs_sha256"]
+    expected = set()
+    for path, collection, field in ((kg.INVENTORY, None, "chapter_targets"),
+                                    (kg.CLAIMS, "atoms", "dependencies")):
+        data = json.loads(read(path))
+        for i, row in enumerate(data[collection] if collection else data):
+            for j, token in enumerate(row.get(field, [])):
+                if collection:
+                    atom = row["atom_id"]
+                    head = "claim:" + atom
+                    if nodes[head]["origin"]["path"] != path:
+                        head = f"claim_record:{Path(path).stem}:{atom}"
+                    locator = f"/atoms/{i}/dependencies/{j}"
+                    for n, rule in enumerate(register["dependencies"]):
+                        if (rule["reference"] == token and atom.partition(".")[0] in rule["owners"]
+                                and atom == rule.get("atom", atom)):
+                            for tail in rule["readings"]:
+                                expected.add((head, path, locator, token, "dependency_reading",
+                                              tail, f"/dependencies/{n}"))
+                else:
+                    sid = row["id"]
+                    head = "source:" + sid
+                    locator = f"/{i}/chapter_targets/{j}"
+                    if sid in register["archive"].get(token, {}).get("sources", []):
+                        expected.add((head, path, locator, token, "historical_target",
+                                      "historical_chapter:" + token, "/archive/" + token))
+                    for n, rule in enumerate(register["source_topics"]):
+                        if token == rule["reference"] and sid in rule["sources"]:
+                            expected.add((head, path, locator, token, "source_reading",
+                                          rule["reading"], f"/source_topics/{n}"))
+    actual = []
+    for edge in graph["edges"]:
+        q = edge["qualifiers"]
+        if "review_origin" not in q:
+            continue
+        assert q["review_origin"]["path"] == kg.REFERENCE_ROUTES
+        assert q["evidence_effect"] == "none" and q["review_reason"]
+        assert edge["predicate"] not in kg.PATH_PREDICATES
+        actual.append((edge["from"], edge["origin"]["path"], edge["origin"]["locator"],
+                       q["recorded_target"], edge["predicate"], edge["to"], q["review_origin"]["locator"]))
+    assert Counter(actual) == Counter(expected), "Lost, duplicated or misdirected a reviewed reading"
+    assert {r[-1] for r in actual} == (
+        {f"/archive/{key}" for key in register["archive"]} |
+        {f"/{section}/{i}" for section in ("dependencies", "source_topics")
+         for i in range(len(register[section]))}
+    ), "Unused review decision"
+    occurrences = {r[:4] for r in actual}
+    audit = dependency_inventory(graph)
+    assert len(occurrences) == audit["reviewed_occurrences"] == 1772
+    assert len(audit["reviewed"]) == 48 and audit["reviewed_records"] == 964
+    assert Counter(r[1] for r in occurrences) == {kg.CLAIMS: 1685, kg.INVENTORY: 87}
+    assert not graph["unresolved"], f"Unreviewed references: {graph['unresolved'][:3]}"
+    assert nodes["historical_chapter:07"]["title"].endswith("Virtual Context Memory")
+    assert any(r[0] == "source:viea" and r[5] == "historical_chapter:07" for r in actual)
+    assert any(r[0].endswith("failure-modes-of-ungoverned-intelligence.failure_mode.002")
+               and r[5] == "claim:virtual-context-abi.core" for r in actual)
+
+
+def check_compiled_graph():
     def read(path):
         return (kg.ROOT / path).read_bytes()
 
@@ -83,12 +183,107 @@ def main():
 
     graph = compile_snapshot()
     nodes = {node["id"]: node for node in graph["nodes"]}
+    check_claim_ownership(graph, nodes, read)
+    check_reference_routes(graph, nodes, read)
+    exercises = [e for e in graph["edges"] if e["predicate"] == "practiced_in"]
+    assert "practiced_in" not in kg.PATH_PREDICATES and len(exercises) == 4
+    owner = "failure-modes-of-ungoverned-intelligence"
+    anchors = {"002": "review-memory", "005": "review-intent",
+               "007": "review-learning", "004": "review-cost"}
+    hub = read(f"chapters/{owner}.qmd").decode()
+    assert "{#four-reviews}" in hub
+    for edge in exercises:
+        number = edge["from"].split(".")[-1]
+        assert edge["from"] == f"claim:{owner}.failure_mode.{number}"
+        anchor = anchors.pop(number)
+        chapter = nodes[edge["to"]]
+        assert chapter["kind"] == "chapter" and edge["qualifiers"]["evidence_effect"] == "none"
+        assert edge["qualifiers"]["url"] == chapter["url"] + "#" + anchor
+        file = Path(chapter["url"]).with_suffix(".qmd")
+        article = read(str(file)).decode()
+        assert article.count("{#" + anchor + "}") == 1
+        assert f"({file.name}#{anchor})" in hub and f"({owner}.qmd#four-reviews)" in article
+        destination = "local_experiment:" + anchor
+        matches = [e for e in graph["edges"] if e["from"] == edge["from"]
+                   and e["predicate"] == "local_comparison"]
+        assert len(matches) == 1 and matches[0]["to"] == destination
+        assert matches[0]["qualifiers"]["evidence_effect"] == "none"
+        assert nodes[destination]["result_sha256"] == graph["inputs_sha256"][kg.REVIEW_RESULTS]
+        assert nodes[destination]["url"] == edge["qualifiers"]["url"] + "-observed"
+        assert article.count("{#" + anchor + "-observed}") == 1
+    assert not anchors and "local_comparison" not in kg.PATH_PREDICATES
+    study = "local_experiment:compression-study"
+    assert nodes[study]["result_sha256"] == graph["inputs_sha256"][kg.COMPRESSION_RESULTS]
+    connections = [e for e in graph["edges"] if e["to"] == study and e["predicate"] == "local_comparison"]
+    assert len({e["from"] for e in connections}) == 4
+    for edge in connections:
+        page, anchor = edge["qualifiers"]["url"].split("#")
+        assert edge["qualifiers"]["evidence_effect"] == "none" and page == nodes[edge["from"]]["url"]
+        assert read(str(Path(page).with_suffix(".qmd"))).decode().count("{#" + anchor + "}") == 1
     coverage = Counter(node["kind"] for node in nodes.values())
     book = json.loads(read(kg.STRUCTURE))
     chapters = [chapter for part in book["parts"] for chapter in part["chapters"]]
     assert coverage["chapter"] == len(chapters)
     assert coverage["reader_unit"] == len(json.loads(read(kg.READER_MANIFEST))["units"])
     assert coverage["source"] == len(json.loads(read(kg.INVENTORY)))
+    mappings = {(edge["from"], edge["to"]): edge["qualifiers"] for edge in graph["edges"]
+                if edge["predicate"] == "maps_source_passage"}
+    for chapter in chapters:
+        for mapping in chapter.get("claim_source_mappings", []):
+            pair = (f"chapter:{chapter['id']}", f"source:{mapping['source_id']}")
+            fields = mappings[pair]
+            note = f"sources/source_notes/{mapping['source_id']}.md"
+            expected = []
+            for ref in mapping.get("passage_refs", ()):
+                if ref.startswith(note + ":"):
+                    lines = list(map(int, ref.split(":")[-1].split("-")))
+                    assert len(lines) in (1, 2)
+                    assert 1 <= lines[0] <= lines[-1] <= len(read(note).decode("utf-8").splitlines())
+                    expected.append(note + "#" + "-".join(f"L{line}" for line in lines))
+            assert fields.get("note_ranges", []) == expected, pair
+            if paper := mapping.get("paper_review"):
+                urls = [ref.replace(".qmd#", ".html#") for ref in mapping["passage_refs"]
+                        if ref.startswith("papers/") and "#" in ref]
+                if "passages" in paper:
+                    assert urls == [f"papers/{mapping['source_id']}.html#original-manuscript"]
+                    assert fields["paper_passages"] == paper["passages"]
+                else:
+                    assert len(urls) == len(paper["sections"])
+                assert fields["reading_url"] == urls[0] and fields["paper_sections"] == urls
+                assert fields["review_basis"] == "author_paper" and fields["evidence_effect"] == "none"
+                assert fields["checked_on"] == paper["checked_on"]
+                assert fields["paper_sha256"] == paper["paper_sha256"]
+                assert fields["proposed_check"] == mapping["passage_review_note"]
+                continue
+            correction = mapping.get("passage_correction") or mapping.get("author_reading") or mapping.get("external_reading")
+            if not correction:
+                assert "reading_url" not in fields
+                continue
+            assert fields["evidence_effect"] == "none"
+            assert fields["finding"] == correction["finding"]
+            assert fields["proposed_check"] == mapping["passage_review_note"]
+            assert fields["location"] == correction["location"]
+            assert fields["checked_on"] == correction["checked_on"]
+            assert fields["review_basis"] == correction["basis"]
+            assert not set(fields["passages"]).intersection(correction.get("previous_refs", []))
+            author = correction["basis"] == "author_note"
+            appendix = "G_corben_source_corpus" if author else "H_external_sources"
+            assert fields["reading_url"] == f"appendices/{appendix}.html#reading-{mapping['source_id']}"
+            assert fields["passages"] == ([] if author else mapping["passage_refs"])
+    sample = "sources/source_notes/example.md"
+    review = {"source_id": "example", "passage_refs": [
+        sample + ":10-14", "sources/source_notes/other.md:1-2",
+        "private/example.md:10-14", "sources/raw/example.txt:10-14",
+    ], "passage_correction": {"previous_refs": [sample + ":4-7"]}}
+    assert kg.note_ranges(review) == [sample + "#L10-L14"]
+    assert kg.note_ranges(dict(review, passage_refs=[sample + ":7"])) == [sample + "#L7"]
+    assert kg.note_ranges(dict(review, passage_refs=[sample + ":07-008"])) == [sample + "#L7-L8"]
+    for bad in ("0", "0-4", "3-1", "1-", "1-4-extra"):
+        try:
+            kg.note_ranges(dict(review, passage_refs=[sample + ":" + bad]))
+        except ValueError:
+            continue
+        raise AssertionError(f"invalid note interval accepted: {bad}")
     papers = json.loads(read(kg.PAPER_LIBRARY))["records"]
     for position, row in enumerate(papers):
         source = nodes[f"source:{row['source_id']}"]
@@ -127,6 +322,34 @@ def main():
     cases = kg.neighborhood(graph, "study_run:verifier-process-boundary", predicates=("follows_up",))
     assert [edge["to"] for edge in cases["edges"]] == ["study_run:verifier-revision-freshness"]
     assert "active operator time" in nodes["study_run:verifier-process-boundary"]["unmeasured"]
+    routing = nodes["evidence_passage:ambiguous-routing-denominators"]
+    transition = "transition:post_v2_1.ambiguous_routing.narrow"
+    edge = next(e for e in graph["edges"] if e["from"] == transition and e["predicate"] == "proxy_for")
+    assert edge["qualifiers"]["parent_support_state_effect"] == "none"
+    assert edge["qualifiers"]["scope"]["outcome"] == nodes[transition]["summary"] == routing["summary"]
+    assert "Fallback earned none" in routing["summary"] and "240 generations" in routing["summary"]
+    assert "360 scored slots" in routing["summary"] and "Only empty normalized text" in routing["method"]
+    # Change only the public interpretation in memory. The derived conclusion
+    # should follow it without rewriting the cited transition or a peer claim.
+    def alternate_interpretation(path):
+        if path != kg.PASSAGES:
+            return read(path)
+        records = json.loads(read(path))
+        row = next(item for item in records if item["id"] == "ambiguous-routing-denominators")
+        row["summary"] = "Interpretation withheld pending reconciliation."
+        return kg.json_bytes(records)
+
+    revised = compile_snapshot(alternate_interpretation)
+    changed = {row["id"]: row for row in revised["nodes"]}
+    assert changed[transition]["summary"] == "Interpretation withheld pending reconciliation."
+    assert changed[transition]["record_sha256"] == nodes[transition]["record_sha256"]
+    assert changed[transition]["transition_origin"] == nodes[transition]["transition_origin"]
+    revised_edge = next(e for e in revised["edges"] if e["from"] == transition and e["predicate"] == "proxy_for")
+    assert revised_edge["qualifiers"]["scope"]["outcome"] == changed[transition]["summary"]
+    assert revised_edge["qualifiers"]["parent_support_state_effect"] == "none"
+    for peer in ("evidence_passage:scifact-certification-failures", "evidence_passage:atlas-corrected-decision"):
+        assert changed[peer] == nodes[peer]
+    del revised, changed
     original = "evidence_passage:atlas-original-proceed-decision"
     correction = "evidence_passage:atlas-corrected-decision"
     supersession = [edge for edge in graph["edges"] if edge["predicate"] == "supersedes_decision"]
@@ -136,6 +359,7 @@ def main():
     assert nodes[original]["record_version"] == "superseded"
     assert "0.052142" in nodes[original]["summary"] and "0.035299" in nodes[correction]["summary"]
     for query, identity in [
+        ("ambiguous routing zero parse failures", "evidence_passage:ambiguous-routing-denominators"),
         ("shipment", "evidence_passage:shipment-shared-observation"),
         ("Why did the Atlas stop after adding the buy-all baseline?", "evidence_passage:atlas-corrected-decision"),
     ]:
@@ -164,6 +388,22 @@ def main():
     def changed_bytes(path):
         return read(path) + (b"\n" if path == kg.STRUCTURE else b"")
 
+    # A similar spelling or the same label on a different owner cannot acquire a route.
+    def unreviewed(path):
+        if path == kg.INVENTORY:
+            inventory = json.loads(read(path))
+            next(r for r in inventory if r["id"] == "viea")["chapter_targets"].extend(["77", "05"])
+            return kg.json_bytes(inventory)
+        if path == kg.CLAIMS:
+            registry = json.loads(read(path))
+            registry["atoms"][0]["dependencies"].extend(["memory-engineering-vcm.core",
+                                                        "privacy-rights-and-legal-constraints"])
+            return kg.json_bytes(registry)
+        return read(path)
+
+    gaps = compile_snapshot(unreviewed)["unresolved"]
+    assert Counter(row["target_ref"] for row in gaps) == Counter([
+        "77", "05", "memory-engineering-vcm.core", "privacy-rights-and-legal-constraints"])
     assert compile_snapshot(changed_bytes)["snapshot_id"] != graph["snapshot_id"]
     assert kg.json_bytes(graph) == kg.json_bytes(compile_snapshot())
     print(f"Knowledge graph validated: {len(nodes)} nodes, {len(graph['edges'])} edges, and "

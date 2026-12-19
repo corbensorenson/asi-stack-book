@@ -7,6 +7,7 @@ import argparse
 import agent_reading
 import research_dictionary
 from hashlib import sha256
+from html import escape, unescape
 import json
 from pathlib import Path
 import posixpath
@@ -14,12 +15,16 @@ import re
 import subprocess
 from urllib.parse import quote, urlsplit, urlunsplit
 
+from implementation_readings import EXERCISES
+from html.parser import HTMLParser
 from projection_files import ProjectionFiles
+from validate_chapter_consolidation_sequence import RETIRED_CHAPTER_STUBS
 from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/corbensorenson/asi-stack-book"
 LOG = "docs/project_improvements.md"
+ROADMAP = "docs/post_v2_3_maintenance_transfer_and_publication_roadmap.md"
 SOURCE_APP = "appendices/H_external_sources.html"
 CLAIM_APP = "appendices/C_claim_evidence_matrix.html"
 GRAPH = "products/evidence-registry/knowledge-graph"
@@ -48,14 +53,17 @@ def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def log_projection(site: Path, commit: str, tracked: set[str]) -> str:
-    text = (ROOT / LOG).read_text(encoding="utf-8")
+def log_projection(site: Path, commit: str, tracked: set[str], *,
+                   source: str = LOG, changed: frozenset[str] = frozenset()) -> str:
+    text = (ROOT / source).read_text(encoding="utf-8")
 
     def rewrite(match: re.Match[str]) -> str:
-        link = urlsplit(match[1])
+        link = urlsplit(match["url"])
         if link.scheme or link.netloc or not link.path or link.path.startswith("/"):
             return match[0]
         path = posixpath.normpath(posixpath.join("docs", link.path))
+        if path == ".." or path.startswith("../"):
+            raise ValueError(f"Reference outside repository in {source}: {match['url']}")
         rendered = path
         if path.startswith("editions/reader_manuscript/current/"):
             rendered = "reader/" + path.removeprefix("editions/reader_manuscript/current/")
@@ -63,17 +71,26 @@ def log_projection(site: Path, commit: str, tracked: set[str]) -> str:
             rendered = rendered.removesuffix(".qmd") + ".html"
         if (site / rendered).is_dir():
             rendered = rendered.rstrip("/") + "/index.html"
-        if (site / rendered).is_file():
+        # Both Markdown pages are produced by this pass. A fresh render
+        # must resolve their cross-links exactly as the later check does.
+        if rendered in {LOG, ROADMAP} or (site / rendered).is_file():
             target = posixpath.relpath(rendered, "docs")
+        elif source == ROADMAP and (path in changed or path not in tracked) and (ROOT / path).is_file():
+            # The base commit cannot supply a new local file or a new section
+            # of an edited file. Give the checkout location until committed.
+            fragment = f"#{link.fragment}" if link.fragment else ""
+            return f"{match['label']} (working copy `{path}{fragment}`)"
         elif path in tracked:
             target = f"{REPO}/blob/{commit}/{quote(path)}"
         elif any(name.startswith(path.rstrip("/") + "/") for name in tracked):
             target = f"{REPO}/tree/{commit}/{quote(path)}"
         else:
-            raise ValueError(f"Unresolved improvement-log link: {match[1]}")
-        return "](" + urlunsplit((*urlsplit(target)[:3], link.query, link.fragment)) + ")"
+            raise ValueError(f"Unresolved link in {source}: {match['url']}")
+        return match["prefix"] + urlunsplit((*urlsplit(target)[:3], link.query, link.fragment)) + ")"
 
-    text = re.sub(r"\]\(([^\s)]+)\)", rewrite, text)
+    if source == ROADMAP:
+        return re.sub(r"(?P<prefix>\[(?P<label>[^\[\]]+)\]\()(?P<url>[^\s)]+)\)", rewrite, text)
+    text = re.sub(r"(?P<prefix>\]\()(?P<url>[^\s)]+)\)", rewrite, text)
     return f"[Read this audit on GitHub]({REPO}/blob/{commit}/{LOG}).\n\n{text}"
 
 
@@ -148,6 +165,115 @@ def scientific_identifiers(site):
     return entries
 
 
+# Quarto exposes these fields to Mermaid, which builds the SVG in the browser.
+# Keep the same reading available from a saved page even if the SVG never loads.
+CHART_SOURCE = re.compile(
+    r'(?:<details class="asi-diagram-text">.*?</details>\s*)?'
+    r'<div(?: data-diagram-source)?>\s*'
+    r'(?P<chart><pre class="mermaid mermaid-js">(?P<body>.*?)</pre>)\s*</div>',
+    re.S,
+)
+
+
+def diagram_readings(text: str) -> str:
+    """Provide one keyboard-accessible reading per chart without duplicating agent text."""
+    def render(match: re.Match) -> str:
+        def field(name: str) -> str:
+            rows = re.findall(r"^[ \t]*" + name + r":[ \t]*(.*)$", match["body"], re.M)
+            if len(rows) != 1 or not rows[0].strip():
+                raise ValueError(f"Expected a single Mermaid {name} in the rendered diagram")
+            return escape(unescape(rows[0].strip()), quote=False)
+
+        return (
+            '<details class="asi-diagram-text">'
+            f'<summary>Diagram in words · {field("accTitle")}</summary>'
+            f'<p>{field("accDescr")}</p></details>\n'
+            f'<div data-diagram-source>\n{match["chart"]}\n</div>'
+        )
+
+    result, count = CHART_SOURCE.subn(render, text)
+    if count != text.count('<pre class="mermaid mermaid-js">') or count != result.count('class="asi-diagram-text"'):
+        raise ValueError("Unexpected Quarto diagram markup or stale text reading")
+    return result
+
+
+def edition_link(text: str, route: dict, pairs: list[dict]) -> str:
+    """Bind the static destination and any narrower passage links to this page."""
+    text = re.sub(r'\n<!-- edition-link -->.*?<!-- /edition-link -->', '', text, flags=re.S)
+    header = re.search(r'<header id="title-block-header"[^>]*>.*?</header>', text, re.S)
+    if not header:
+        raise ValueError("Missing chapter title for " + route["chapter_id"])
+    passages = {}
+    for row in pairs:
+        path, anchor = agent_reading.section_target(row["technical"])
+        if path != route["technical_path"]:
+            continue
+        if not anchor or anchor in passages or not row["reader"].startswith("reader/"):
+            raise ValueError("Invalid alternate reading for " + path)
+        agent_reading.section_target(row["reader"])
+        passages[anchor] = row["reader"]
+    link = (
+        '\n<!-- edition-link --><nav id="edition-link" aria-label="Other edition"'
+        f' data-chapter="{escape(route["chapter_id"])}"'
+        f' data-passages="{escape(json.dumps(passages, separators=(",", ":")))}">'
+        f'<a href="../reader/{escape(route["reader_path"])}">Read the corresponding Reader unit</a>. '
+        'This page shows the full technical chapter. Open Chapter status for evidence limits.'
+        '</nav><!-- /edition-link -->'
+    )
+    return text[:header.end()] + link + text[header.end():]
+
+
+def chapter_exercise(text: str, chapter: dict) -> str:
+    """Keep a stable route to the corresponding practical exercise in Appendix K."""
+    text = re.sub(r'\n<!-- implementation-exercise -->.*?<!-- /implementation-exercise -->', '', text, flags=re.S)
+    owner = chapter["id"]
+    if owner not in EXERCISES:
+        return text
+    headings = list(re.finditer(r'<h2\b[^>]*data-anchor-id="minimum-viable-implementation"[^>]*>.*?</h2>', text, re.S))
+    if len(headings) != 1:
+        raise ValueError(f"{owner}: expected one minimum implementation heading")
+    offset = headings[0].end()
+    label = "Try the local check" if EXERCISES[owner].unit_id else "Work through the example"
+    url = f"../appendices/K_implementation_horizons.html#check-{owner}"
+    link = (
+        '\n<!-- implementation-exercise --><p id="implementation-exercise">'
+        f'<a href="{escape(url)}">{label}</a> and see what remains to test.'
+        '</p><!-- /implementation-exercise -->'
+    )
+    return text[:offset] + link + text[offset:]
+
+
+def chapter_readings(text: str, chapter: dict, inventory: dict) -> str:
+    """Place the selected readings beside the chapter's full assignment table."""
+    text = re.sub(r'\n<!-- chapter-readings -->.*?<!-- /chapter-readings -->', '', text, flags=re.S)
+    links = []
+    for row in chapter.get("claim_source_mappings", []):
+        review = row.get("passage_correction") or row.get("external_reading") or row.get("author_reading")
+        if not review:
+            continue
+        sid = row["source_id"]
+        source = inventory[sid]
+        label = source.get("citation_label") or source["title"]
+        page = "G_corben_source_corpus" if review["basis"] == "author_note" else "H_external_sources"
+        href = f"../appendices/{page}.html#reading-{sid}"
+        links.append((label.casefold(), f'<li><a href="{escape(href)}">{escape(label)}</a></li>'))
+    if not links:
+        return text
+    headings = list(re.finditer(r'<h2\b[^>]*data-anchor-id="source-crosswalk"[^>]*>.*?</h2>', text, re.S))
+    if len(headings) != 1:
+        raise ValueError(f'{chapter["id"]}: expected one source crosswalk heading')
+    rows = "\n".join(link for _, link in sorted(links))
+    block = (
+        '\n<!-- chapter-readings -->\n<details id="chapter-readings">\n'
+        f'<summary>Check the evidence for this chapter ({len(links)})</summary>\n'
+        '<p>Follow a source to the passage, its limits and the claims that use it. '
+        'The table below lists the chapter’s sources.</p>\n'
+        f'<ul>\n{rows}\n</ul>\n</details>\n<!-- /chapter-readings -->'
+    )
+    offset = headings[0].end()
+    return text[:offset] + block + text[offset:]
+
+
 def defer_reader_overlays(site, files, sources):
     asset = (ROOT / "assets/reader-overlays.html").read_text(encoding="utf-8")
     payload = json.loads(asset.split(">", 1)[1].rsplit("</script>", 1)[0])
@@ -203,14 +329,36 @@ def write_case_lookup(site, directory, rows, files):
                     json.dumps(shard, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n")
 
 
-def index_projection(site: Path, index: str, entries: list[dict]) -> str:
-    rows = [row for row in load(site / index) if not row["objectID"].startswith("asi-evidence:")]
-    for row in rows:
+def index_projection(site: Path, index: str, entries: list[dict], *, source=None) -> str:
+    rows = []
+    research_rows = set()
+    originals = load(site / index) if source is None else list(source)
+    # Quarto replaces rows by URL. A partial render can leave the previous
+    # projected URL alongside fresh rows at the original section URL.
+    fresh = {
+        (item["objectID"], item["href"])
+        for item in originals
+        if "asi_scope" not in item and not item["objectID"].startswith("asi-evidence:")
+    }
+    for original in originals:
+        if original["objectID"].startswith("asi-evidence:"):
+            continue
+        row = original.copy()
         target = urlsplit(row["href"])
         row["asi_scope"] = "history" if target.path == "appendices/F_changelog.html" else "reading"
-        if (target.path.startswith("chapters/") and target.fragment in RESEARCH_SECTIONS
-                and not target.query):
-            row["href"] = urlunsplit(("", "", target.path, "view=ai", target.fragment))
+        if target.path.startswith("chapters/") and target.fragment in RESEARCH_SECTIONS:
+            if target.query == "view=ai" and original.get("asi_scope") == "reading":
+                unprojected = target._replace(query="").geturl()
+                if (row["objectID"], unprojected) in fresh:
+                    continue
+            if not target.query:
+                row["href"] = urlunsplit(("", "", target.path, "view=ai", target.fragment))
+            # Keep distinct fresh excerpts even when they share a destination.
+            key = json.dumps(row, sort_keys=True, ensure_ascii=False)
+            if key in research_rows:
+                continue
+            research_rows.add(key)
+        rows.append(row)
 
     directory = posixpath.dirname(index) or "."
     local_alternates = {}
@@ -300,35 +448,7 @@ def book_citation_entries(site: Path, chapters: list[dict], sources: list[dict])
     return entries
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--site", required=True, type=Path)
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
-    site = args.site.resolve()
-    status = load(site / "status/canonical-public-status.json")
-    commit = status["source_commit"]
-    if not re.fullmatch(r"[0-9a-f]{40}", commit):
-        parser.error("Canonical status must provide a full source commit.")
-    tracked = set(subprocess.check_output(
-        ["git", "ls-tree", "-r", "--name-only", commit], cwd=ROOT, text=True
-    ).splitlines())
-    structure = load(ROOT / "book_structure.json")
-    chapters = [chapter for part in structure["parts"] for chapter in part["chapters"]]
-    notes = (site / SOURCE_APP).read_text(encoding="utf-8")
-    files = ProjectionFiles(write=not args.check)
-    files.write(site / LOG, log_projection(site, commit, tracked))
-    files.write(site / SOURCE_APP, re.sub(
-        re.escape(REPO) + r"/blob/(?:main|[0-9a-f]{40})/sources/source_notes/",
-        f"{REPO}/blob/{commit}/sources/source_notes/", notes
-    ))
-    defer_reader_overlays(site, files, [
-        *structure["front_matter"], *(chapter["file"] for chapter in chapters),
-        *(appendix["file"] for appendix in structure["appendices"]),
-    ])
-    research = evidence_entries(site, commit)
-    citations = book_citation_entries(site, chapters, load(ROOT / "sources/source_inventory.json"))
-    adapter = "\n".join((ROOT / path).read_text(encoding="utf-8") for path in SEARCH_ADAPTER_ASSETS)
+def search_identifiers(site, commit):
     identifiers = scientific_identifiers(site)
     dictionary = load(site / GRAPH / "dictionary.json")
     if dictionary["source_commit"] != commit:
@@ -337,6 +457,178 @@ def main() -> None:
         identifiers.append(dict(objectID="asi-evidence:dictionary:"+term["id"], href=term["url"],
                                 title=term["term"], section="AI dictionary", text=term["definition"], crumbs=[],
                                 dictionary_record=True, identifier_keys=["term:"+name.casefold() for name in (term["term"],*term["aliases"])]))
+    return identifiers
+
+
+def project_search(site, index, entries, adapter, files):
+    projected = index_projection(site, index, entries, source=json.loads(files.text(site / index)))
+    files.write(site / index, projected)
+    rows = json.loads(projected)
+    small = [row for row in rows if row.get("dictionary_record") or (
+        row.get("evidence_primary") and row.get("evidence", {}).get("measurement") != "Case identifier")]
+    write_case_lookup(site, Path(index).parent, rows, files)
+    files.write(site / Path(index).with_name("evidence-search.json"),
+                json.dumps(small, ensure_ascii=False, separators=(",", ":")) + "\n")
+    script = site / Path(index).parent / QUARTO_SEARCH_SCRIPT
+    files.write(script, quarto_search_links(files.text(script), adapter))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", required=True, type=Path)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    site = args.site.resolve()
+    try:
+        project_routes(site, write=not args.check)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print("Public documentation, citation paths and evidence search are bound to the site.")
+
+
+def build_identity(page: str, status: dict) -> str:
+    """Identify the assembled artifact without implying that deployment took place."""
+    commit = status["source_commit"]
+    if not re.fullmatch("[a-f0-9]{40}", commit):
+        raise ValueError("expected a full build revision")
+    context, tree = status["build_context"], status["source_tree_state"]
+    if (context, tree) == ("tested_commit", "clean"):
+        label = "Clean build from commit"
+    elif context == "local_worktree" and tree in ("dirty", "clean"):
+        label = "Local build with changes based on" if tree == "dirty" else "Local build from"
+    else:
+        raise ValueError("inconsistent build context and tree state")
+    stamp = escape(status["build_timestamp"])
+    identity = (
+        f'<p id="edition-build">{label} <code>{commit}</code>. '
+        f'Build timestamp <time>{stamp}</time>. '
+        'Publication and remote verification require separate records.</p>'
+    )
+    marker = r'<p id="edition-build">.*?</p>'
+    if page.count('id="edition-build"') != 1 or not re.search(marker, page, re.DOTALL):
+        raise ValueError("expected a single edition build paragraph")
+    return re.sub(marker, lambda _: identity, page, flags=re.DOTALL)
+
+
+class RetiredRoute(HTMLParser):
+    """Check both automatic navigation and the ordinary link a visitor can follow."""
+
+    def __init__(self):
+        super().__init__()
+        self.refresh = []
+        self.canonical = []
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        row = dict(attrs)
+        if tag == "meta" and (row.get("http-equiv") or "").lower() == "refresh":
+            self.refresh.append(row.get("content"))
+        if tag == "link" and "canonical" in (row.get("rel") or "").lower().split():
+            self.canonical.append(row.get("href"))
+        if tag == "a":
+            self.links.append(row.get("href"))
+
+
+def project_retired_chapters(site: Path, chapters: list[dict], tracked: set[str],
+                              files: ProjectionFiles) -> None:
+    """Retain only declared redirects. Quarto may exclude all source chapter HTML."""
+    active = {str(Path(row["file"]).with_suffix(".html")) for row in chapters}
+    outputs = {}
+    for old, current in RETIRED_CHAPTER_STUBS.items():
+        name, destination = f"chapters/{old}.html", f"{current}.html"
+        target = "chapters/" + destination
+        if name in active or target not in active or not (site / target).is_file():
+            raise ValueError(f"invalid retirement or unavailable current chapter {name} -> {target}")
+        source = ROOT / name
+        if (name not in tracked or not source.is_file() or source.is_symlink()
+                or source.parent.is_symlink()):
+            raise ValueError(f"missing ordinary tracked redirect {name}")
+        text = source.read_bytes().decode("utf-8")
+        page = RetiredRoute()
+        page.feed(text)
+        page.close()
+        if (page.refresh != ["0; url=" + destination] or page.canonical != [destination]
+                or destination not in page.links):
+            raise ValueError(f"redirect does not preserve the recorded destination {name} -> {target}")
+        outputs[site / name] = text
+    for path, text in outputs.items():
+        files.write(path, text)
+
+
+
+def project_course(site: Path, files: ProjectionFiles, course: dict, name: str) -> None:
+    """Give the unnumbered lessons the same diagram controls as the reference."""
+    pages = [course["guide"], *course["chapters"]]
+    if name not in ("training", "inference") or any(
+            not re.fullmatch(rf"{name}/[a-z][a-z-]+[.]qmd", page) for page in pages):
+        raise ValueError(f"Invalid {name} course path")
+    defer_reader_overlays(site, files, pages)
+    for source in pages:
+        page = site / Path(source).with_suffix(".html")
+        files.write(page, diagram_readings(files.text(page)))
+
+
+def project_training_course(site: Path, files: ProjectionFiles, course: dict) -> None:
+    project_course(site, files, course, "training")
+
+
+def project_routes(site: Path, *, write: bool) -> set[str]:
+    """Return exactly the routes produced by this pass, including unchanged exports."""
+    status = load(site / "status/canonical-public-status.json")
+    commit = status["source_commit"]
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("Canonical status must provide a full source commit.")
+    tracked = set(subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", commit], cwd=ROOT, text=True, timeout=30
+    ).splitlines())
+    structure = load(ROOT / "book_structure.json")
+    chapters = [chapter for part in structure["parts"] for chapter in part["chapters"]]
+    notes = (site / SOURCE_APP).read_text(encoding="utf-8")
+    files = ProjectionFiles(write=write)
+    project_retired_chapters(site, chapters, tracked, files)
+    files.write(site / LOG, log_projection(site, commit, tracked))
+    changed = frozenset(subprocess.check_output(
+        ["git", "diff", "--name-only", "-z", commit, "--"],
+        cwd=ROOT, text=True, timeout=30).split("\0"))
+    files.write(site / ROADMAP, log_projection(site, commit, tracked, source=ROADMAP, changed=changed))
+    files.write(site / SOURCE_APP, re.sub(
+        re.escape(REPO) + r"/blob/(?:main|[0-9a-f]{40})/sources/source_notes/",
+        f"{REPO}/blob/{commit}/sources/source_notes/", notes
+    ))
+    defer_reader_overlays(site, files, [
+        *structure["front_matter"], *(chapter["file"] for chapter in chapters),
+        *(appendix["file"] for appendix in structure["appendices"]),
+    ])
+    landing = site / "index.html"
+    files.write(landing, build_identity(diagram_readings(files.text(landing)), status))
+    for name in ("training", "inference"):
+        if course := structure.get(f"{name}_course"):
+            project_course(site, files, course, name)
+    sources = load(ROOT / "sources/source_inventory.json")
+    inventory = {source["id"]: source for source in sources}
+    from build_human_reader_public_site import route_map
+    pairs = load(ROOT / agent_reading.EDITION_PAIRS)
+    crosswalk = load(ROOT / "editions/reader_manuscript/current/conclusion_claim_crosswalk.json")
+    expected = route_map(crosswalk)
+    if load(site / "reader/route-map.json") != expected:
+        raise ValueError("Rendered Reader map does not match the current owner crosswalk")
+    routes = expected["routes"]
+    by_source = {route["technical_source_file"]: route for route in routes}
+    if len(by_source) != len(routes) or set(by_source) != {chapter["file"] for chapter in chapters}:
+        raise ValueError("Reader map must cover each reference chapter exactly once")
+    for chapter in chapters:
+        page = site / Path(chapter["file"]).with_suffix(".html")
+        route = by_source[chapter["file"]]
+        if (route["chapter_id"] != chapter["id"] or page != site / route["technical_path"]
+                or not (site / "reader" / route["reader_path"]).is_file()):
+            raise ValueError("Mismatched Reader route for " + chapter["id"])
+        text = edition_link(diagram_readings(files.text(page)), route, pairs)
+        text = chapter_readings(text, chapter, inventory)
+        files.write(page, chapter_exercise(text, chapter))
+    research = evidence_entries(site, commit)
+    citations = book_citation_entries(site, chapters, sources)
+    adapter = "\n".join((ROOT / path).read_text(encoding="utf-8") for path in SEARCH_ADAPTER_ASSETS)
+    identifiers = search_identifiers(site, commit)
     reader = load(ROOT / "editions/reader_manuscript/current/manifest.json")
     volumes = [(c["id"],c["title"],c["file"].replace(".qmd",".html")) for c in chapters]
     volumes += [("reader-first-lesson", "Make your first decision", "reader/first-lesson.html")]
@@ -345,20 +637,11 @@ def main() -> None:
     agent_reading.publish(site, files, commit, lambda path: (ROOT / path).read_bytes())
     for index in SEARCH_INDEXES:
         entries = (citations + research if index == "search.json" else research) + identifiers
-        projected = index_projection(site, index, entries)
-        files.write(site / index, projected)
-        rows = json.loads(projected)
-        small = [row for row in rows if row.get("dictionary_record") or (
-            row.get("evidence_primary") and row.get("evidence", {}).get("measurement") != "Case identifier")]
-        write_case_lookup(site, Path(index).parent, rows, files)
-        files.write(site / Path(index).with_name("evidence-search.json"),
-                    json.dumps(small, ensure_ascii=False, separators=(",", ":")) + "\n")
-        script = site / Path(index).parent / QUARTO_SEARCH_SCRIPT
-        files.write(script, quarto_search_links(files.text(script), adapter))
+        project_search(site, index, entries, adapter, files)
     changes = files.changes(site)
     if changes:
-        raise SystemExit(f"Public reading routes are stale: {[row['path'] for row in changes]}")
-    print("Public documentation, citation paths and evidence search are bound to the site.")
+        raise ValueError(f"Public reading routes are stale: {[row['path'] for row in changes]}")
+    return {path.relative_to(site).as_posix() for path in files.outputs}
 
 
 if __name__ == "__main__":

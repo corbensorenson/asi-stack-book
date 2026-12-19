@@ -4,7 +4,7 @@ chapter_id: "capability-thresholds-and-deployment-commitments"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-19"
 primary_sources:
   - "ext_metr_time_horizons_2025"
   - "ext_anthropic_rsp_2026"
@@ -12,10 +12,14 @@ primary_sources:
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
-  - "All six assigned sources have exact passage-reviewed mappings, but no comparator policy, assessment, task, threshold, safeguard, or deployment result is imported as local evidence."
+  - "All seven assigned sources have exact passage-reviewed mappings, but no comparator policy, assessment, task, threshold, safeguard, or deployment result is imported as local evidence."
   - "The exact local evidence is the inherited eight-case suite, a six-stage/43-route repeated-assessment consumer, 48/48 rejecting mutations, twelve refinement declarations, one readiness handoff, one version-2 reassessment, and no support/effect assignment. No model, capability assessment, real safeguard, bypass or rollback exercise, exception process, deployed invalidation, independent verification, readiness service, release, deployment, reproduction, or transfer ran."
   - "Argument exit requires natural and adversarial domain assessments, prospective policy freezing, complete assessment and decision denominators, real safeguard implementation and independent exercise, exception and portfolio governance, false-clear/false-block and latency/cost measurement, rollback/recovery, institutional reproduction, transfer, and exact release-path transitions."
 ---
+
+**Would you rely on last month's evaluation for today's decision?** Suppose the report names a version, a population and the date through which a prior exception applied. Today's proposal cites the same report after that date.
+
+Use the [comparison in this chapter](#strongest-neighbor-comparison) to separate two questions. What did the earlier evaluation establish within its scope? Which part of the present decision still has a current basis?
 
 ## Chapter status
 
@@ -24,11 +28,11 @@ open_evidence_gaps:
 | Chapter ID | `capability-thresholds-and-deployment-commitments` |
 | Part | Part IV - Evidence, Implementation, and the Living Book |
 | Status | conceptual |
-| Last updated | 2026-07-15 |
+| Last updated | 2026-12-15 |
 | Primary source records | `ext_metr_time_horizons_2025`, `ext_anthropic_rsp_2026`, `ext_openai_preparedness_framework_2025` |
 | Claim label | Design rationale |
 | Evidence level | argument |
-| Source loading state | source notes: `ext_metr_time_horizons_2025`, `ext_anthropic_rsp_2026`, `ext_openai_preparedness_framework_2025`, `benchmaxxing`, `theseus_architecture_gate`, `ext_inspect_ai_2024`; raw cache: `benchmaxxing` |
+| Source loading state | source notes: `ext_metr_time_horizons_2025`, `ext_anthropic_rsp_2026`, `ext_openai_preparedness_framework_2025`, `benchmaxxing`, `theseus_architecture_gate`, `ext_inspect_ai_2024`, `circle_rankings`; raw cache: `benchmaxxing` |
 | Test state | A six-stage repeated-assessment model preserves the eight-case suite, covers 43 routes, and rejects 48/48 mutations with no support/effect assignment. No threshold assessment, safeguard exercise, deployed invalidation, exception review, or release process has run. |
 
 ## Drafting guardrail
@@ -43,25 +47,11 @@ release authority.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** A universal readiness score is the simpler baseline, but it erases domain, assessment, safeguard, exception, authority, and expiry differences that determine the actual release consequence.
+**Concrete lens.** Copy the population, version and date from the report into a small table beside the new proposal.
 
-A threshold earns its place when it changes a decision that was specified before
-the number arrived. Otherwise it is easy to celebrate a score, explain away an
-uncomfortable result, and later call the improvisation a policy. The important
-question is what the line was meant to mean, for which task, under what test
-conditions, and what the organization had already agreed to do next.
+A match on the first two entries can make the old observation relevant even when the earlier exception has expired. Describe that observation with its original date. Ask who can decide the outstanding question today and what evidence they would need.
 
-The agreement is a deployment commitment. It records the capability being
-assessed, the relevant threat, the task and access envelope, the uncertainty
-around the result, the safeguards required at the threshold, and the person or
-body that owns an exception. It also preserves the ordinary possibility that a
-test was stale, too narrow, or unable to elicit the behavior that matters.
-
-The resulting discipline separates measurement, commitment, readiness, and
-authority. Measurement describes a bounded observation, while a threshold says
-how that observation constrains a future path; readiness and authority remain
-separate questions, so a favorable result can inform careful review without
-becoming a license to deploy.
+Now change just the population while keeping the date fixed. This time the uncertainty concerns how well the earlier result carries over to a different group. A single overall rating hides the difference between these problems. Keeping them separate makes it easier to say why the current conclusion remains open.
 :::
 
 ## Problem
@@ -138,6 +128,12 @@ promise makes the measurement or safeguard true.
 
 ## Mechanism
 
+Return to [the two monitoring conditions](adversarial-evaluation-sandbagging-and-training-time-deception.qmd). Suppose C scored
+92 and 84 percent. A prior rule requiring 90 in each blocks expansion.
+An average threshold chosen after seeing 88 would be a new decision.
+If one condition is still under review, mark it unresolved. Even a pass
+leaves [the recovery argument](safety-cases-and-structured-assurance.qmd) to inspect.
+
 The first object is a commitment written before interpretation. It names the
 capability domain and threat model, the task and evaluation envelope, success
 rule, elicitation and access conditions, threshold definition, uncertainty
@@ -166,7 +162,10 @@ what evidence it consumed, who could alter it, and why a constrained path was
 chosen instead of silently converting uncertainty into permission.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative threshold decision. An uncertainty interval spanning the threshold leaves the classification unsettled. Keep the uncertainty visible in the decision record."
 flowchart LR
+  accTitle: What follows a capability threshold decision
+  accDescr: Compare a scoped assessment with a versioned threshold and record uncertainty. An unclear or lower result may require more evidence or restrictions. Crossing the threshold triggers required checks. A failed check can block release. A pass still leaves risk, readiness and authority for review.
   A["Scoped capability assessment"] --> B["Versioned threshold commitment"]
   B --> C["Threshold decision and uncertainty"]
   C -->|"crossed"| D["Required safeguards and verification"]
@@ -185,6 +184,35 @@ named by its contract. It does not establish a general capability level or
 prove a safeguard effective. Missing verified safeguards block the affected
 path in the finite model; a separately governed readiness and authority review
 still decides whether any later action is allowed.
+
+### When must we name the deployment policy? {#commit-before-review}
+
+Two rows have recorded label 0. On both, the incumbent says 0 and the
+alternative says 1. We may escalate either row or neither. Require one
+more correct answer than escalating both. At most one label is wrong.
+
+* **Commit now.** Any one row we keep can be the erroneous one. Keeping
+  both can yield a tie. No fixed policy guarantees the required gain.
+* **Choose after adjudication.** Keep a verified zero and escalate the
+  other row. At least one zero exists. The same corrected table applies
+  to every policy.
+* **Review only part of the panel.** Even one check suffices here. If
+  the first label is 1, the second must be 0. Now allow two errors.
+  After observing a 1, the unseen row could be 0 or 1. With no checks
+  left the verdict is **unresolved**. One possible failing table cannot
+  tell us which table we have.
+
+The [fixed rankings manuscript](../papers/circle_rankings.html) asks
+when a single correction can defeat all allowed policies. Its cap
+argument for three or more fixed strict rankings requires binary
+predictions that disagree everywhere, all labels mutable, every prefix
+through the cap eligible and a strict loss. The two-row gain requirement
+above matters. At a tie threshold keeping both would already work.
+
+In the separate WO21 trial on 19 complete multiclass panels, the plan
+used 123 checks against 129 for one-step lookahead. Including the other
+modeled costs gave **4.44% savings**, below the 15% target. Neither
+correction reversed adoption.
 
 ### Eighteen-stage commitment lifecycle
 
@@ -675,23 +703,29 @@ prospectively frozen campaign.
 | `theseus_architecture_gate` | Implementation-reference comparator for versioned gates, residuals, and re-run triggers. | No clean current replay, capability assessment, threshold decision, safeguard evidence, or readiness result. |
 | `ext_inspect_ai_2024` | Evaluation-framework comparator for versioned tasks, datasets, solvers/agents, scorers, tools, sandboxes, transcripts, and logs. | Framework availability or a passing task does not define a threshold, prove safeguard coverage, or authorize deployment. |
 
+### Manifest source assignment reconciliation
+
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
+
+| Source | What the reference contributes | Where the inference stops |
+|---|---|---|
+| `circle_rankings` | **Project working paper** · [A cap threshold for simultaneous majority failures in fixed rankings](../papers/circle_rankings.html). An action chosen before label corrections can lose even when every corrected table admits a good action. | The cap result assumes fixed strict rankings, binary predictions disagreeing on every row, all labels mutable, every prefix through the cap and strict loss. The multiclass trial is separate. |
+
+<!-- manifest-source-reconciliation:end -->
 ## Summary
 
-Capability thresholds are most useful when they are promises made before a
-result is known. The promise says which domain and threat are being assessed,
-what the test can and cannot show, what uncertainty remains, which safeguards
-must be verified, who can approve an exception, and which release path is
-affected. The result then changes only that bounded path.
+Apply the policy that was agreed before the evaluation.
+In the [worked decision](#worked-trace-the-crossed-cyber-threshold-with-a-stale-exception), the policy uses the upper confidence bound.
+Reaching the threshold is enough to trigger the specified review for one use.
+That leaves uncertainty about the true level of capability.
+The same number would have a different meaning under a policy based on the point estimate.
 
-This preserves several distinctions that an aggregate score would erase. A
-measurement is not a policy. A policy is not a safeguard. A safeguard is not a
-readiness decision. A readiness decision is not authority. Each record can be
-reviewed, challenged, and revised without pretending that a favorable number
-settles the others.
-
-Adversarial evaluation turns to the integrity of the observation itself. A
-threshold commitment is only as useful as the conditions under which a system
-was asked, monitored, rewarded, and selected to reveal relevant behavior.
+An earlier exception has expired and concerns a different version of the model.
+Keep it as a record of the old decision.
+Anyone seeking a new exception needs evidence for the current version and use.
+To check the decision, reconstruct the conditions of measurement and find the rule in force at the time.
+This exercise shows how to apply a rule.
+It leaves the choice of threshold and the effectiveness of the response open.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -728,10 +762,7 @@ Across 79 atoms, the terminal ledger records 79 `blocked_after_full_attempt`.
 
 ## Handoff
 
-White-Box Evidence, Interpretability, and Activation Governance hands this chapter
-typed internal-evidence packets whose identity, assumptions, controls, coverage,
-residuals, and expiry are inspectable. Those packets may preserve, restrict,
-reject, or escalate review; they cannot establish a threshold crossing, prove a
-safeguard, or grant execution or release authority.
-
-Capability Thresholds and Deployment Commitments binds a scoped assessment to a versioned safeguard, exception, residual, and release-path contract; Adversarial Evaluation, Sandbagging, and Training-Time Deception now tests whether the observed behavior was elicited, monitored, rewarded, and selected under conditions that make that contract interpretable at all.
+The rule assumes the observed score tells us something about the capability we care about.
+What if a small change to the testing conditions moves the score?
+Take both scores to [Adversarial Evaluation, Sandbagging, and Training-Time Deception](adversarial-evaluation-sandbagging-and-training-time-deception.qmd).
+Ask which explanations fit the difference and which conclusions should wait for a more informative comparison.

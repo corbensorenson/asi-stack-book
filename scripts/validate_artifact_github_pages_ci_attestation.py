@@ -18,6 +18,9 @@ from pathlib import Path
 from typing import Any
 
 
+from review_capture import capture
+
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT / "experiments" / "artifact_github_pages_ci_attestation" / "results" / "2026-07-05-local.json"
 DOC = ROOT / "docs" / "artifact_github_pages_ci_attestation.md"
@@ -62,21 +65,12 @@ def load_json(path: Path) -> Any:
 
 
 def run_capture(args: list[str]) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        args,
-        cwd=ROOT,
-        check=False,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
+    return capture(ROOT, args, timeout=45)
 
 
 def gh_run(run_id: str) -> dict[str, Any]:
     fields = "status,conclusion,headSha,headBranch,name,workflowName,url,event,createdAt,updatedAt,displayTitle,databaseId,jobs"
     proc = run_capture(["gh", "run", "view", run_id, "--json", fields])
-    if proc.returncode != 0:
-        fail([f"gh run view {run_id} failed: {proc.stderr or proc.stdout}"])
     try:
         data = json.loads(proc.stdout)
     except json.JSONDecodeError as exc:
@@ -304,8 +298,22 @@ def main() -> None:
         errors = validate_result(result)
         if errors:
             fail(errors)
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        errors = validate_surfaces(result)
+        if errors:
+            fail(errors)
+        from admission_guard import canonical_access
+        from projection_files import install_file_set
+        data = {RESULT: json.dumps(result, indent=2) + "\n"}
+
+        def verify():
+            issues = validate_result(result) + validate_surfaces(result)
+            if issues:
+                raise ValueError("attestation inputs changed: " + ", ".join(issues))
+            return data
+
+        with canonical_access(ROOT, write=True):
+            install_file_set(ROOT, ROOT / "build/.attestation-incomplete", RESULT, data, verify,
+                             create_only=frozenset({RESULT}))
     else:
         if not RESULT.exists():
             fail([f"{rel(RESULT)} is missing; run {COMMAND} --write-result --run-id <run-id>."])
@@ -324,4 +332,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError) as error:
+        raise SystemExit(str(error)) from error

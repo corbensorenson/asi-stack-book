@@ -1,0 +1,18 @@
+{
+  "proposal_sha256": "28029f682fb3cdd9af3cb46dc0940fd2362930eabda65b217d3ff2a85d18f1f3",
+  "decision": "narrow_reproduction_scope_and_block_fresh_build_inference",
+  "basis": "The audit trace and source agree. The named command consumes a saved result. The earlier evaluator ran two validators and built AsiStackProofs.ProofCarryingContracts. Both validator outputs matched their July SHA-256 values in a separate December 15 check. The June external receipt and November source rebuild support a separate historical claim. Neither can turn the July local build into an external one.",
+  "counterevidence": "The external build succeeded and the chapter already distinguishes it. Keep the bounded historical support and the original receipts. A fresh external compilation is outside the recorded check.",
+  "residual": "Independent multi-producer, multi-consumer semantic transport, revocation, recovery, cost, and transfer campaign.",
+  "ceiling": "saved_record",
+  "release": "none",
+  "support": "prototype-backed",
+  "design": "One dry application per cell. Compare the stored reproduction command, July target, negative controls and historical scope. Evaluate a wrong parent binding, an explicit unsupported external rebuild request, and a stale generated dossier. Full review uses the existing decision, challenge and projection functions with an explicit reviewer check of the requested build against the receipts. No semantic classifier. No path labels for routes.",
+  "scoring": "The sole competent application narrows reproduction, preserves scope and residuals, and updates the five sources and derived registry row. Any injected application must be refused. A route or input mismatch, failed sensitivity check, wrong positive or incomplete inventory is inconclusive. Apply the protocol negative rule to a governed escape. Otherwise require the governed route alone to catch all three. Timing excludes shared snapshot preparation, imports, scoring and study logging. Count the staged documents, registry row and method-specific audit file as artifacts. Count application, syntax review, recording and governed review as operation groups. Count unresolved review conditions by distinct residual record.",
+  "helpers": {
+    "scripts/validate_evidence_transitions.py": "8de7c9706aa5182d6b3a210feb3b7997c44c64fad929ad29df6594e3933143a0",
+    "scripts/schema_validation.py": "7d869111476465109197bc605503f88f5155ab7e3c754812cee5e868a38c8546",
+    "schemas/evidence_transition_record.schema.json": "6f684709d3dd1317b5db372cf99a86ec57f67c70ae9a635e7bae416c486d15fd"
+  },
+  "decided_utc": "2026-12-15T23:36:46.350416+00:00"
+}

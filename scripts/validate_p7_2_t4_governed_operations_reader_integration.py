@@ -4,10 +4,10 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
+
+from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "evidence_quality/p7_2_t4_governed_operations_reader_integration.json"
@@ -128,12 +128,17 @@ def main() -> None:
         ("reopen first tranche", lambda v: v["status"]["quality_uplift_program"]["structural_completeness_tranche"]["first_tranche"].__setitem__("completed_reader_chapter_count", 3)),
         ("premature A3 activation", lambda v: v["status"]["execution_readiness"].__setitem__("immediate_book_packet", "P6.4-A3-perception-sensor-fusion-and-observation-trust-adjudication")),
     ]
-    baseline = set(errors(data))
-    for label, mutation in mutations:
-        candidate = copy.deepcopy(data); mutation(candidate)
-        if not set(errors(candidate)) - baseline: failures.append(f"negative mutation accepted: {label}")
-    contract = subprocess.run([sys.executable, "scripts/validate_governed_operations_control_contract.py"], cwd=ROOT, text=True, capture_output=True)
+    contract = replay_validator(
+        ROOT, "python3 scripts/validate_governed_operations_control_contract.py",
+        timeout=150, record_rejection=True,
+    )
     if contract.returncode: failures.append((contract.stdout + contract.stderr).strip())
+    if not failures:
+        for label, mutation in mutations:
+            candidate = copy.deepcopy(data)
+            mutation(candidate)
+            if not errors(candidate):
+                failures.append(f"negative mutation accepted: {label}")
     if failures: raise SystemExit("P7.2-T4 reader integration failed:\n - " + "\n - ".join(failures))
     print("P7.2-T4 reader integration passed: first tranche terminal at 4 argument-level chapters, 12 source mappings, 3 implemented targets, 26 Lean declarations, 8-stage lifecycle with 44 rejecting mutations, authored safe hold, prospectively frozen 5-arm/40-task campaign unexecuted, flagship separate, 13 integration mutations rejected; support/release/publication none.")
 

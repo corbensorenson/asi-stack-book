@@ -4,14 +4,14 @@
 |---|---|
 | Source ID | `ext_eggroll_hyperscale_es_2026` |
 | Source title | Evolution Strategies at the Hyperscale |
-| Source version / URL | <https://eshyperscale.github.io/>; paper: <https://arxiv.org/abs/2511.16652> |
+| Source version / URL | <https://eshyperscale.github.io/> · [Paper v2, §4.2](https://arxiv.org/html/2511.16652v2#S4.SS2) |
 | Ingestion date | 2026-08-09 |
 
 ## Thesis
 
 EGGROLL (Evolution Guided GeneRal Optimisation via Low-rank Learning) makes a
 population-based, zeroth-order update substantially more hardware-efficient by
-representing each candidate perturbation as low rank, sharing base activations
+representing each candidate perturbation as low rank, sharing base weights
 across the population, batching the low-rank paths, and reconstructing noise
 from counter-based random-number-generator state. It is evidence that useful
 learning need not require reverse-mode differentiation or even differentiable
@@ -21,8 +21,11 @@ parameters and objectives.
 
 - rank-`r` perturbations per population member whose fitness-weighted sum can
   produce a higher-rank parameter update;
-- one shared base-model forward computation plus batched low-rank population
-  branches, increasing arithmetic intensity relative to naive ES;
+- one dense matrix multiplication for a batch of member inputs against
+  common weights, plus a low-rank correction for each member. Section 4.2
+  keeps the member index on the input and on both perturbation factors.
+  Two members can therefore have different activations even before the
+  correction at that layer.
 - counter-based noise generation so perturbations can be regenerated instead
   of stored;
 - scalar, outcome-level fitness, allowing discrete objectives, integer-valued

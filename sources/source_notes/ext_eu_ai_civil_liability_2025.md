@@ -60,3 +60,9 @@ universally applicable, or empirically optimal.
   decisive system evidence?
 - Which insurance and compensation structures improve incentives without
   excluding small or public-interest deployers?
+
+## December 12, 2026 passage review
+
+The [EU Publications Office record](https://op.europa.eu/en/publication-detail/-/publication/79fb710d-6b5c-11f0-bf4e-01aa75ed71a1/language-en) gives Andrea Bertolini as the personal author. The [abstract and credits in PE 776.426](https://www.europarl.europa.eu/RegData/etudes/STUD/2025/776426/IUST_STU%282025%29776426_EN.pdf) identify the requesting Committee on Legal Affairs and the commissioning Policy Department for Justice, Civil Liberties and Institutional Affairs. The original book catalog incorrectly credited the European Parliamentary Research Service.
+
+Bertolini proposes strict liability centered on one responsible operator for high-risk systems. Treat this as an argument in a commissioned study. Distinguish the party receiving an appeal from the party with authority to resolve it. This example makes no determination about applicable law.

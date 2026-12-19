@@ -30,15 +30,15 @@ through that boundary.
 
 ## 1. The central mistake: confusing cognition with control
 
-The book's 89 chapters support three proposed contributions: contracts joining
-cognition to current authority and effects; a public process for exact claim
-and evidence transitions; and reconciliation of records with observed reality
-and unresolved obligations. These are architectural compositions and evidence
-processes with bounded implementation results, not 89 independent discoveries.
+The book proposes three ways to check a system. Connect each proposed action
+to the authority in force and the effect observed. Make the evidence for a
+change in a claim's standing public. Compare the records with what happened
+and identify who still owes a remedy. Some implementations exercise parts
+of these proposals under controlled conditions.
 A conventional orchestrator, scientific claim register, or incident workflow
 may supply the same relations at lower burden. The
 [contribution comparison](https://corbensorenson.github.io/asi-stack-book/docs/defended_contribution_prior_art_positioning.md)
-specifies those challengers; naming a join does not establish novelty.
+identifies those alternatives and explains what would favor each one.
 
 A language model can propose a plan, summarize evidence, write code, criticize
 an answer, or choose among tools. None of those abilities determines whether
@@ -526,20 +526,21 @@ deployed enforcement, or a general safety case for the ASI Stack.
 
 ## 18. The proof program’s strongest result is calibration
 
-The book began with too many claims sitting at the “argument” stage and too many
-formal artifacts that could be mistaken for broad proof. The corrective program
-decomposed the manuscript into thousands of claim atoms, reviewed every current
-chapter, rationalized the proof library, ran targeted campaigns, and reconciled
-the prose with every accepted failure and boundary.
+If a test establishes that a receipt contains a signature, how much of the
+chapter on authority has it proved? The answer depends on which claim you
+are counting. Even an authentic signature leaves open whether the signer
+had the right to authorize that action.
 
-The resulting picture is not a triumphant wall of green checks. In the frozen
-activation-era ledger, 3,745 atoms were adjudicated: 3,698 remained blocked
-after full attempt, 36 retained their prior state, nine were narrowed, and two
-bounded subordinate atoms earned limited promotion. The living book has since
-grown to 80 chapters, and all 80 current chapter-core claims remain at
-argument. <!-- claim: XA-20 -->
+The frozen review covered 55 chapters. It split their arguments into 3,745
+individual claims. After a full attempt, 3,698 remained blocked, 36 retained
+their prior standing, 9 were narrowed and 2 subordinate claims earned limited
+promotion. No chapter thesis moved up.
 
-That denominator is sobering and useful. Many atoms are design obligations that
+The current book has 89 chapters. All 89 chapter theses remain at the
+“argument” level. Dividing the two promotions by today's chapter count
+would mix different units and different versions of the book. <!-- claim: XA-20 -->
+
+Many individual claims are design obligations that
 need richer implementations, causal experiments, external reproduction, or
 transfer evidence. Some formal results are valid only for small finite models.
 Some experiments found instrument failures before they reached the claim. The

@@ -4,7 +4,7 @@ chapter_id: "coil-attention-cyclic-memory-and-recurrence-contracts"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "coil_attention_memory"
   - "circle_ai_contract_suite"
@@ -78,8 +78,14 @@ The chapter is therefore about admission control for memory structures. A cyclic
 ::: {.asi-human-only}
 ## Human Reading Path
 
-Try the slot-7 decision before reading the formal contract. Decide which bytes survive an overwrite, where you would recover an older event, and whether that event answers the question. The measured 64-record example lets you compare the price of maintaining the extra index.
+**Concrete lens.** An old invoice amount survives in a separate archive.
+A newer entry in slot 7 happens to quote the same number.
 
+Use the archive to check what the earlier invoice actually said.
+Then ask whether the question was about the amount invoiced or the
+amount paid. Even a perfect copy of the invoice leaves the payment
+unresolved. A payment record tied to that invoice could settle the
+second question without changing a single byte of the cache.
 :::
 
 ## Problem
@@ -137,7 +143,10 @@ The contract is especially useful at the boundary between VCM and model internal
 The mechanism should be viewed as a chain of custody. A VCM packet enters with address, version, authority, adequacy, and lease state. The memory contract records how that packet was mapped into finite structures. The recurrence contract records how much repeated work was authorized and when it must stop. The evidence ledger records whether those facts were merely structural or were later connected to task performance.
 
 ```{mermaid}
+%%| fig-cap: "Illustrative wraparound. A slot holding the latest note may have overwritten the earlier note the question asks about. Match the turn as well as the address."
 flowchart LR
+  accTitle: Which visit to a reused slot a reader can rely on
+  accDescr: Map the request to a slot, then check which turn supplied its contents, their origin, coverage and age. Account for repeated work. A structural pass provides a diagnostic. A failure may require fallback. The consumer decides using the freshness record and the limits of the check.
   A["Memory or attention request"] --> B["Slot / residue mapping"]
   B --> C["Winding and provenance"]
   C --> D["Coverage and freshness checks"]
@@ -203,27 +212,27 @@ Cyclic recurrence is exposed through the Cyclic Memory Contract.
 
 Minimum fields:
 
-- `contract_id`
-- `memory_target`
-- `memory_authority_scope`
-- `vcm_packet_refs`
-- `slot_count`
-- `residue_policy`
-- `winding_policy`
-- `state_carry_boundary`
-- `freshness_window`
-- `stale_read_policy`
-- `coverage_claim`
-- `recurrence_schedule`
-- `loop_exit_condition`
-- `fallback_attention`
-- `admission_state`
-- `baseline_refs`
-- `probe_requirements`
-- `authority_non_widening`
-- `residuals`
-- `non_claims`
-- `evidence_refs`
+- **Which memory may the reader use?** `contract_id`,
+  `memory_target`,
+  `memory_authority_scope`,
+  `vcm_packet_refs`
+- **What survives the return to an earlier slot?** `slot_count`,
+  `residue_policy`,
+  `winding_policy`,
+  `state_carry_boundary`
+- **Which recent observations might still be missing?** `freshness_window`,
+  `stale_read_policy`,
+  `coverage_claim`
+- **When should the loop give up and read the original context?** `recurrence_schedule`,
+  `loop_exit_condition`,
+  `fallback_attention`,
+  `admission_state`
+- **Can the proposed route match the baseline within its existing permissions?** `baseline_refs`,
+  `probe_requirements`,
+  `authority_non_widening`
+- **What might the memory still get wrong?** `residuals`,
+  `non_claims`,
+  `evidence_refs`
 
 VCM context traces expose adequacy and authority labels. Attention and memory modules consume contract fields as guardrails. Benchmark adapters and Theseus transfer lanes decide whether structural facts survive workloads. Proof contracts define only the finite boundary they actually prove.
 
@@ -389,55 +398,63 @@ obligations.
 | `ext_retnet_2023` | Retentive Network: A Successor to Transformer for Large Language Models | sequence_memory_recurrence | External comparator for the recurrence/attention boundary, recurrent inference, and chunkwise recurrent computation. | source note available; results not reproduced |
 | `ext_universal_transformer_2019`, `ext_recurrent_transformer_2026`, `ext_dynamic_compute_recurrent_transformers_2026` | Foundational and current recurrent Transformers | adaptive_recurrence | Comparators for shared-weight depth, recurrent KV memory, adaptive allocation, online halting, and extrapolation limits. | source notes available; no cyclic-memory correctness, local capability, or efficiency result |
 
-The crosswalk keeps memory claims structural. `coil_attention_memory` supplies alias, freshness, sparse-coverage, and recurrence-budget contracts; `circle_ai_contract_suite` supplies theorem-linked contract family context; `theseus_circle_transfer` supplies the report-only transfer boundary; and `vcm_public` ties these records back to governed context adequacy. The external comparators source-note ordinary recurrent, compressed-memory, and retention baselines. None of these records supports learned retrieval or reasoning quality in this repo.
+Read the next five receipts as checks on records. Use `coil_attention_memory` for alias, freshness, sparse coverage and recurrence budgets, `circle_ai_contract_suite` for theorem families, `theseus_circle_transfer` for a report-only bridge and `vcm_public` for context adequacy. The source notes suggest recurrent, compressed-memory and retention baselines. Applying the [same rule](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to) to a passing record does not create a support-state transition and does not promote any chapter core claim. The fixtures leave reasoning quality, model quality, context length, memory scaling, benchmark performance, deployment readiness, deployment safety, transfer and ASI untested.
 
 ### Concrete Circle Cyclic-Memory Receipt Boundary
+
+Cover the winding number. Which event belongs in slot `7`? All four candidates fit. Restore winding `2` and the third entry in `[7, 15, 23, 31]` identifies event 23. The index calculation does not prove retrieval quality. A reader could choose the right address and still find the wrong content there. The claim remains at `argument`.
 
 The Circle cyclic-memory slice gives this chapter one concrete proof-contract receipt instead of only source-note vocabulary. In the local external Circle checkout at commit `63b0f511`, the command `PYTHONPATH=. python3 scripts/cyclic_memory_certify.py --format json` emitted a ready `cyclic_memory_residue_winding` fixture for `CC-AI-CONTRACT-MEMORY-001`. The fixture records `bank_size=8`, `event_index=23`, `event_count=32`, `residue_slot=7`, `winding=2`, `same_residue_events=[7, 15, 23, 31]`, `same_residue_windings=[0, 1, 2, 3]`, and `max_alias_load=4`.
 
 The strict Circle receipt command accepted theorem IDs `AIM-T0001`, `AIM-T0002`, `AIM-T0004`, and `AIM-T0005`, required recommendations `MEMORY-ATTACH-WINDING-ALIAS-PROVENANCE` and `MEMORY-AUDIT-FINITE-ALIAS-LOAD`, and recorded contract fingerprint `a25d841aff585b59519919cad25d89a3f76cd8ddb11fb1549d593f7f2f09c62a`. The Circle CLI test command reported `3 passed in 2.51s`. The ASI-side validator `python3 scripts/validate_circle_cyclic_memory_receipt_slice.py` checks these facts against `docs/circle_cyclic_memory_receipt_slice.md` and the tracked result record.
 
-This receipt is useful because it shows the exact structural point: residue slot `7` is not enough without winding `2` and the alias class `[7, 15, 23, 31]`. It does not promote any chapter core claim above `argument`, does not create a support-state transition, and does not prove retrieval quality, reasoning quality, model quality, context length, speed, memory scaling, throughput, paging correctness, deployment safety, transfer, or ASI.
-
 ### Concrete Circle KV-Cache Receipt Boundary
+
+Request token 12 alongside token 28. Both map to slot 12, but only 28 lies in the live window. The sink exception protects tokens 0 through 3. It cannot rescue 12. This check of the policy does not prove deployed KV-cache behavior, paging correctness, serving throughput or memory savings. Support stays at `argument`.
 
 The Circle KV-cache slice gives the chapter one concrete ring-buffer receipt boundary without turning it into a serving or retrieval claim. In the local external Circle checkout at commit `63b0f511`, the bounded KV-cache commands emitted and accepted a `kv_cache_ring_buffer` fixture for `CC-AI-CONTRACT-KV-001`. The receipt records `cache_size=16`, `current=31`, `token=20`, `slot=4`, `current_slot=15`, `lag=11`, `retained=true`, `next_overwrite_token=36`, live-window start `16`, live-window length `16`, batch tokens `[20, 24, 29, 31]`, batch slots `[4, 8, 13, 15]`, `all_non_future=true`, `all_retained=true`, `tokens_distinct=true`, `slots_distinct=true`, `ordered_live_window_subrequest=true`, `duplicate_free_live_window_subrequest=true`, and `stale_requested_count=0`.
 
 The same receipt records the sink and stale-token boundary: `stale_probe_first_stale_token=12`, `sink_tokens=[0, 1, 2, 3]`, `sink_tokens_retained_by_policy=true`, `sink_window_exact_policy=true`, `sink_window_tokens_distinct=true`, `sink_prefix_disjoint_from_live_window=true`, and `sink_tokens_outside_ordinary_rolling_window=true`. The strict Circle receipt accepted theorem IDs `AIM-T0103`, `AIM-T0104`, and `AIM-T0149`, recorded `theorem_count=54`, required recommendations `KV-DROP-STALE-REQUEST-TOKEN` and `KV-USE-SINK-ROLLING-WINDOW-REQUEST`, and recorded contract fingerprint `bfebf150ce45d1eb124ea553bf2ba8c62008751ebec9f8600b83cc09e0526a46`. The Circle CLI test command reported `5 passed in 1.27s`. The ASI-side validator `python3 scripts/validate_circle_kv_cache_receipt_slice.py` checks these facts against `docs/circle_kv_cache_receipt_slice.md`, the tracked result record, and no-promotion decision `circle_kv_cache_receipt_no_change.json`.
 
-This receipt is useful because it makes stale-token and sink-window policy bookkeeping inspectable. It does not promote any chapter core claim above `argument`, does not create a support-state transition, and does not prove deployed KV-cache behavior, serving throughput, memory savings, paging correctness, retrieval quality, reasoning quality, model quality, context length, speed, memory scaling, deployment safety, transfer, benchmark performance, or ASI.
-
 ### Concrete Circle Sparse-Attention Receipt Boundary
+
+Ask for the value five positions back. The pattern misses it. Repairing lags five and six still leaves other gaps. The recorded fallback extends the window to 119, so a successful fallback does not prove sparse-attention coverage success. This example does not prove deployed sparse-attention behavior, long-context quality or speed. The core claim stays at `argument`.
 
 The Circle sparse-attention slice gives the chapter one concrete coverage-gap receipt boundary without turning it into an attention-quality claim. In the local external Circle checkout at commit `63b0f511`, the bounded sparse commands emitted and accepted a `sparse_attention_coverage` fixture for `CC-AI-CONTRACT-SPARSE-001`. The fixture records `sequence_length=120`, `strides=[7, 13]`, `path_length=3`, `local_window=4`, `candidate_budget_per_query=10`, `full_attention_budget=120`, `coverage_complete=false`, `covered_lag_count=10`, `uncovered_lag_count=109`, and `first_uncovered_lag=5`.
 
 The same receipt records the repair and fallback boundary: the first uncovered interval is `[5, 6]`, `complete_repair_window=119`, `complete_repair_window_additional_local_slots=115`, `complete_repair_window_covers_context=true`, `complete_repair_window_minimal_for_declared_stride_family=true`, `complete_repair_window_minimal_witness_lag=119`, `interval_repair_plan_step_count=6`, `interval_repair_plan_final_window=119`, `interval_repair_plan_covers_context=true`, `lag_collision_pair_count=0`, and `query_collision_pair_count=0`. The strict Circle receipt accepted theorem IDs `AIT-T0104` and `AIT-T0172`, recorded `theorem_count=141` in the contract-ready digest, required recommendations `SPARSE-LOCAL-FIRST-INTERVAL-REPAIR` and `SPARSE-DENSE-LOCAL-COMPLETE-FALLBACK`, and recorded contract fingerprint `c23809cef9b821b1e4f9cabf53fcac724a0757bf3f86594e1d12710fe0cd9ec1`. The Circle CLI test command reported `10 passed in 1.87s`. The ASI-side validator `python3 scripts/validate_circle_sparse_attention_receipt_slice.py` checks these facts against `docs/circle_sparse_attention_receipt_slice.md`, the tracked result record, and no-promotion decision `circle_sparse_attention_receipt_no_change.json`.
 
-This receipt is useful because it makes the failure boundary inspectable: the declared local-window plus stride-family pattern does not cover all positive lags, and the Circle record names the first repair and dense-local fallback instead of pretending the sparse pattern succeeded. It does not promote any chapter core claim above `argument`, does not create a support-state transition, does not prove sparse-attention coverage success, and does not prove deployed sparse-attention behavior, retrieval quality, reasoning quality, long-context quality, model quality, speed, memory savings, deployment safety, transfer, benchmark performance, or ASI.
-
 ### Concrete Circle Strided Fanout Receipt Boundary
+
+Here all twelve candidates appear exactly once. Put the only useful candidate last and stop after eleven visits. The full cycle still passes its check. The shorter search misses the answer. The `argument` about the budget leaves search quality, routing quality, sparse-attention quality, optimal scheduling, throughput, latency and runtime speed open.
 
 The Circle strided fanout slice gives the chapter one concrete candidate-cycle receipt boundary without turning it into a search, retrieval, or routing-quality claim. In the local external Circle checkout at commit `63b0f511`, the bounded fanout commands emitted and accepted a `strided_candidate_fanout` fixture for `CC-AI-CONTRACT-FANOUT-001`. The fixture records `context_length=12`, `stride=5`, `start_index=0`, `path_length=12`, `gcd=1`, `predicted_reach=12`, `full_coverage=true`, `candidate_budget=12`, `unique_candidate_count=12`, `effective_candidate_budget=12`, `duplicate_count=0`, `candidate_budget_shortfall=0`, `effective_budget_matches_unique_candidates=true`, and `effective_budget_reaches_predicted_reach=true`.
 
 The same receipt records the finite orbit and path boundary: `orbit=[0, 5, 10, 3, 8, 1, 6, 11, 4, 9, 2, 7]` and `candidate_path=[7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5, 0]`. The strict Circle receipt accepted theorem IDs `AIT-T0001`, `AIT-T0002`, `AIT-T0003`, and `AIT-T0173`, recorded `theorem_count=4`, required recommendations `FANOUT-USE-FULL-COVERAGE-STRIDE-CYCLE` and `FANOUT-AUDIT-DUPLICATE-COLLAPSED-BUDGET`, and recorded contract fingerprint `d4c878563747da9c9f1f55cd689f04e2a0a8e31ce9429a138341ec4e27ee3799`. The Circle CLI test command reported `3 passed in 4.65s`, and the contract-ready recommendation test reported `1 passed in 2.77s`. The ASI-side validator `python3 scripts/validate_circle_strided_fanout_receipt_slice.py` checks these facts against `docs/circle_strided_fanout_receipt_slice.md`, the tracked result record, and no-promotion decision `circle_strided_fanout_receipt_no_change.json`.
 
-This receipt is useful because it makes candidate fanout accounting inspectable: the declared finite stride covers the declared candidate context and the duplicate-collapsed budget equals the unique candidate count. It does not promote any chapter core claim above `argument`, does not create a support-state transition, and does not prove search quality, retrieval quality, routing quality, sparse-attention quality, reasoning quality, model quality, context length, throughput, latency, runtime speed, memory savings, deployment readiness, deployment safety, transfer, benchmark performance, safety, optimal scheduling, or ASI.
-
 ### Concrete Circle Recurrence Receipt Boundary
+
+The schedule counts 21 active token steps out of 40. A dense kernel could still evaluate all 40 positions before applying a mask. The count does not prove deployed recurrence behavior, learned-memory behavior or convergence. Compare actual kernel work, wall time and accepted task results before inferring an efficiency gain.
 
 The Circle recurrence slice gives the chapter one concrete loop-schedule receipt boundary without turning it into a reasoning or long-context claim. In the local external Circle checkout at commit `63b0f511`, the bounded recurrence commands emitted and accepted a `recurrence_schedule` fixture for `CC-AI-CONTRACT-RECURRENCE-001`. The receipt records `loop_period=5`, `sample_index=8`, `max_loops=7`, `required_steps=4`, `exit_step=4`, `overthinking_boundary=5`, `active_token_count_trace=[8, 6, 4, 2, 1]`, `inactive_token_count_trace=[0, 2, 4, 6, 7]`, `total_active_token_work=21`, `total_inactive_token_work=19`, `full_loop_token_work=40`, `scheduled_work_saving=19`, and `post_period_multi_extension_scheduled_work_saving=43`.
 
 The same receipt records the whole-period shift boundary: `periodic_shift_base_token=7`, `periodic_shift_passes=3`, `periodic_shift_amount=15`, `periodic_shifted_token=22`, `periodic_shift_required_steps_invariant=true`, `periodic_shift_recurrence_budget_invariant=true`, `periodic_shift_training_free_budget_invariant=true`, `periodic_shift_exit_step_invariant=true`, `periodic_shift_overthinking_boundary_invariant=true`, and `periodic_shift_active_at_step_invariant=true`. The strict Circle receipt accepted theorem IDs `AIM-T0026`, `AIM-T0130`, and `AIM-T0159`, recorded `theorem_count=64`, required recommendations `RECURRENCE-USE-ACTIVE-TOKEN-WORK-SCHEDULE` and `RECURRENCE-REUSE-WHOLE-PERIOD-SHIFT`, and recorded contract fingerprint `571edd5dce4f7b64441806de323295218a3e2293b3b540dd4772ba34b9371515`. The Circle CLI test command reported `2 passed in 2.37s`. The ASI-side validator `python3 scripts/validate_circle_recurrence_receipt_slice.py` checks these facts against `docs/circle_recurrence_receipt_slice.md`, the tracked result record, and no-promotion decision `circle_recurrence_receipt_no_change.json`.
 
-The schedule counts 21 active token steps out of 40. A dense kernel could still evaluate all 40 positions before applying a mask. Compare actual kernel work, wall time, and accepted task results to judge the efficiency of a deployed recurrence controller. The receipt remains structural evidence.
-
 ## Summary
 
-Cyclic memory contracts make structural facts visible: residue, winding, freshness, coverage gaps, recurrence depth, active token work, loop exits, and fallback. They do not prove retrieval or reasoning quality.
+Event 23 belongs in [slot 7](#worked-stale-cache-trace-the-fluent-answer-that-must-be-rejected).
+So does event 31.
+Divide each event number by eight.
+The remainders are both seven, but the quotients are two and three.
+The reader asked for lap two.
+The slot now holds a value from lap three.
+Reject the read even if the text sounds right.
 
-Coil attention stays useful only when it stays honest. Structural guardrails can protect the stack only when their non-claims are preserved. The same boundary applies to adapters, RoPE-style phase banks, and cyclic mixers, where parameter counts and exact phase facts are easy to overread.
-
-A memory contract should make the cheap fact and the hard claim impossible to confuse. Slot freshness, coverage, and loop exit are cheap facts; retrieval quality, reasoning quality, and useful long context are hard claims. The architecture should welcome cyclic memory ideas when they improve inspectability, but it should refuse to turn structure into performance mythology. A cyclic trace can tell a verifier which positions were covered, whether recurrence terminated, which fallback triggered, and where phase assumptions entered. That information is useful precisely because it narrows the claim. Once the boundary is preserved, cyclic memory can be tested as a specialist candidate rather than sold as a general route to intelligence.
+A record of the overwrite can explain why the lookup failed.
+To recover event 23, look for a separate copy with the requested identity.
+If the only copy was overwritten, leave the answer open and recheck any later conclusion that depended on the old value.
+The arithmetic establishes a collision under the stated storage rule.
+It leaves open whether a particular model will use a recovered event correctly or answer a question about a longer history.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -474,4 +491,7 @@ Across 73 atoms, the terminal ledger records 73 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Cyclic memory contracts preserve structural facts at the memory boundary; cyclic adapters and mixers need the same separation between exact structure and empirical behavior. CoilRA, MultiCoil RoPE, and Cyclic Mixers moves that discipline into position encodings, adapters, route heads, and block-cyclic substrates. It requires ordinary baselines, diagnostics, resource costs, workload fit, and failure cases before cyclic structure can influence adoption.
+A repeating pattern also lets a designer share numbers across a model’s connections.
+How many numbers would that save?
+What information might the model lose by sharing them?
+In [CoilRA, MultiCoil RoPE, and Cyclic Mixers](coilra-multicoil-rope-and-cyclic-mixers.qmd), separate a count of stored parameters from a measurement of the answers produced with them.

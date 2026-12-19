@@ -1,0 +1,158 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Serving a queue {.unnumbered}
+
+One passenger is reading directions one token at a time. A large
+request arrives. A millisecond later another passenger wants one
+ticket. **Should the server finish the large prompt in one pass?**
+
+A benchmark of the large prompt alone cannot tell you how long the
+other passengers will wait. Use a clock that keeps going even while
+the server is busy.
+
+## Run three jobs by hand {#queue-rules}
+
+All times below are invented. Our deliberately simple machine pays
+1 ms to launch a step, 1 ms per prompt token and 1 ms if it also
+advances the current reader by one token. A final prefill chunk
+produces the new passenger's only output. Results arrive at the end
+of a step. The scheduler cannot interrupt a step once launched.
+
+| Job | Arrival | Work left | Service promise |
+|---|---:|---|---|
+| Reader | Already streaming at 0 ms | Three tokens, last one seen at 0 | Each new gap at most 5 ms |
+| Long | 0 ms | Eight prompt tokens | Finish by 17 ms |
+| Short | 1 ms | Two prompt tokens | At most 8 ms from arrival |
+
+First try a **static batch**. The batch contains only the reader
+when the long request arrives. The reader finishes after three
+two-millisecond steps. Start the next batch with both waiting prompts.
+All ten prompt tokens plus one launch take 11 ms. Both answers land
+at 17 ms. The short request waited **16 ms** from arrival.
+
+In **continuous batching** the scheduler can change membership
+between steps. Allow at most one prompt per step in addition to the
+reader. Use the shortest remaining prompt first. At time zero only
+the long prompt is waiting. Without chunking, that first step lasts
+$1+8+1=10$ ms. The short prompt joins the next step and finishes at
+14 ms. The reader finishes at 16 ms. The large request wins. Both
+interactive promises fail.
+
+**Predict.** Try the same policy with a two-token limit per prompt
+chunk. At 4 ms which waiting prompt goes first?
+
+<details>
+<summary>Trace the arrivals before inspecting the chart</summary>
+
+The short job arrived at 1 ms. At 4 ms it has two prompt tokens
+remaining and the long job has six. Take the short one. Its answer
+arrives at 8 ms, after a 7 ms wait. The reader sees tokens at 4,
+8 and 12 ms. The two remaining long chunks finish at 15 and 18 ms.
+Now the long request misses by 1 ms.
+
+</details>
+
+```{mermaid}
+flowchart TD
+  accTitle: Five steps under a two-token prefill limit
+  accDescr: At four milliseconds short is waiting and wins the next slot. The reader advances once in each of the first three steps. Long finishes last at eighteen milliseconds.
+  A[0 to 4 · Long 2 and reader] --> B[4 to 8 · Short 2 and reader]
+  B --> C[8 to 12 · Long 2 and reader]
+  C --> D[12 to 15 · Long 2]
+  D --> E[15 to 18 · Long 2]
+```
+
+```{=html}
+<section class="infer-demo" data-inference-lab="queue" aria-label="Arrival trace" hidden></section>
+```
+
+{{< include _lab.md >}}
+
+The static and two-token policies each satisfy **two of three**
+promises, for different people. For these three offered requests,
+the fraction meeting the promise includes any rejected requests in
+its denominator. Report completions and rejection separately. A
+policy could make the latency of admitted customers look better
+by turning away everyone else.
+
+### Rate, goodput and fairness
+
+Throughput counts completed units per second. Choose the unit before
+measuring. For this lesson, useful completions require a correct answer
+and the promised timing. The chunked policy would deliver two qualifying
+completions in 18 ms if every answer were correct. That finite trace
+cannot estimate the largest sustainable arrival rate.
+
+For capacity planning, one definition of **goodput** asks for the
+maximum offered rate at which the required fraction of requests meet
+specified latency targets. Sweep the input rate, let each trial reach
+a defined operating state, and inspect growing backlog as well as
+completions. State the measurement interval and how unfinished requests
+count. Always distinguish a capacity estimate from a count divided by
+a single short run.
+
+A shortest-job policy can starve the long request during a steady
+stream of small jobs. Try a maximum wait, increase priority with age
+or reserve a share per customer. Preempt only where state can be
+preserved or rebuilt. Charge the transfer, resumption and discarded work.
+On a cancellation, stop scheduling new work and release only the
+resources no surviving request needs. Admission should reserve the
+growth in cache expected before the next safe stopping point.
+
+## Who drives the load? {#open-arrivals}
+
+In a **closed loop** each client waits for a reply before submitting
+another request. In an **open arrival trace**, submission times come
+from an independent schedule. Both can be realistic. A person reading
+each reply acts differently from hundreds of independent arrivals.
+
+**Calculate.** A single server stalls for 100 ms starting at time zero.
+It can complete all queued work immediately at recovery in this toy
+example. During the stall, arrivals were due at 0, 20, 40, 60 and 80 ms.
+What wait does a single client sending one at a time record?
+
+<details>
+<summary>Find the missing observations</summary>
+
+The waiting client records one delay of 100 ms and issues no further
+requests during the stall. The independent arrivals experience delays of
+100, 80, 60, 40 and 20 ms. The first test cannot recover how many
+passengers would have waited by inspecting its one response. This
+sampling problem is called coordinated omission. Record scheduled arrival,
+actual send, admission, completion and cancellation. A load generator
+that itself falls behind can hide the queue.
+
+</details>
+
+## Researcher's bench
+
+[Orca, page 2](https://www.usenix.org/system/files/osdi22-yu.pdf#page=2)
+reconsiders requests at iteration boundaries and batches selected
+operations. [Sarathi-Serve, page 3](https://www.usenix.org/system/files/osdi24-agrawal.pdf#page=3)
+adds bounded prefill chunks alongside decodes. The first paper compares
+with FasterTransformer. The second studies latency constraints across
+models and parallel configurations. Our linear step prices illustrate
+a scheduling choice and cannot reproduce those hardware results.
+
+**Transfer.** A support service reports a 30% improvement in median
+completion time after a queue change. What would you need to know
+before promising faster replies to customers with lengthy histories?
+
+<details>
+<summary>Recover the people hidden by the median</summary>
+
+Replay the same timestamped mix including bursts. Bucket by history
+length and arrival during a large prefill. Count rejections, cancellations,
+peak live state, oldest pending request, first text and longest gaps.
+Inspect per-group tails with sample sizes and repeated time windows.
+Compare equal token budgets and also give each policy an equal tuning
+budget. A workload mix change can move the median without improving
+any one group.
+
+</details>
+
+[Previous · memory](memory-and-reuse.qmd) · [Course guide](guide.qmd) ·
+[Next · many devices](distributed-inference.qmd)

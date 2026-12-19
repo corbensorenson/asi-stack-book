@@ -17,8 +17,12 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
 from typing import Any
+
+from book_rehearsal import workspace
+from validate_reader_key_figures import REFERENCE, draft_record
+from review_capture import capture, review_pair
+from repository_custody import historical_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,21 +79,9 @@ def fail(errors: list[str]) -> None:
     raise SystemExit(1)
 
 
-def run_command(cmd: list[str], cwd: Path) -> None:
-    env = os.environ.copy()
-    env.setdefault("LANG", "en_US.UTF-8")
-    env.setdefault("LC_ALL", "en_US.UTF-8")
-    proc = subprocess.run(
-        cmd,
-        cwd=str(cwd),
-        env=env,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    if proc.returncode != 0:
-        print(proc.stdout)
-        raise RuntimeError(f"Command failed with exit {proc.returncode}: {' '.join(cmd)}")
+def run_command(cmd: list[str], cwd: Path, work: Path, timeout: int) -> None:
+    capture(ROOT, cmd, cwd=cwd, work=work, timeout=timeout,
+            env={**os.environ, "LANG": "en_US.UTF-8", "LC_ALL": "en_US.UTF-8"})
 
 
 def build_and_render(output_dir: Path) -> Path:
@@ -100,9 +92,9 @@ def build_and_render(output_dir: Path) -> Path:
             "--output",
             str(output_dir),
         ],
-        ROOT,
+        ROOT, output_dir.parent, 120,
     )
-    run_command(["quarto", "render", "--to", "html"], output_dir)
+    run_command(["quarto", "render", "--to", "html"], output_dir, output_dir.parent, 900)
     site = output_dir / "_reader_site"
     if not site.exists():
         raise RuntimeError("curated reader render did not create _reader_site")
@@ -200,24 +192,24 @@ def inspect_figure(site: Path, figure: dict[str, Any]) -> tuple[dict[str, Any], 
     return row, errors
 
 
-def current_probe_result() -> dict[str, Any]:
+def current_probe_result(*, historical: bool) -> dict[str, Any]:
     # A historical reader artifact must not be rebuilt from a changed active spine.
     # The active generated reader has separate spine and Human-view validators.
-    if active_spine_differs_from_historical_snapshot():
-        if not RESULT.exists():
-            fail([f"Missing frozen historical result: {rel(RESULT)}."])
-        stored = load_json(RESULT)
-        if not isinstance(stored, dict):
-            fail([f"{rel(RESULT)} must contain an object."])
-        return stored
-
     manifest = load_json(MANIFEST)
     figures = manifest.get("reader_handoff_contract", {}).get("key_figure_targets", [])
     if not isinstance(figures, list) or len(figures) != EXPECTED_COUNT:
         fail(["reader_handoff_contract.key_figure_targets must contain exactly 10 records."])
+    if historical:
+        stored = json.loads(draft_record(RESULT))
+        draft_record(DOC)
+        targets = [(item["id"], item["draft_asset_path"], item["reader_manuscript_ref"]) for item in figures]
+        recorded = [(item["id"], item["asset"], item["reader_ref"]) for item in stored["figures"]]
+        if targets != recorded:
+            fail(["The historical HTML probe and the manifest name different figure targets."])
+        return stored
 
-    with tempfile.TemporaryDirectory(prefix="asi-reader-key-figures-html-") as temp_dir:
-        site = build_and_render(Path(temp_dir))
+    with workspace(ROOT) as work:
+        site = build_and_render(work / "reader")
         rows: list[dict[str, Any]] = []
         errors: list[str] = []
         for figure in figures:
@@ -262,7 +254,7 @@ def comparable(result: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def write_doc(result: dict[str, Any]) -> None:
+def render_doc(result: dict[str, Any]) -> str:
     lines = [
         "# Reader Key-Figure HTML Probe",
         "",
@@ -278,8 +270,8 @@ def write_doc(result: dict[str, Any]) -> None:
         "reader snapshot. When the active book spine differs from that snapshot, the",
         "validator preserves this historical result rather than rebuilding the curated",
         "manuscript from newer chapters. The active generated reader has separate spine",
-        "and Human-view validation. The recorded probe checks image references, copied SVG",
-        "assets, alt text, captions, responsive image classes, and visible non-claim",
+        "and Human-view validation. The recorded probe checks image references, copied",
+        "SVG assets, alt text, captions, responsive image classes, and visible non-claim",
         "boundary paragraphs. It is not a release approval and not final figure-artifact review.",
         "",
         "## Result",
@@ -311,17 +303,10 @@ def write_doc(result: dict[str, Any]) -> None:
             "- EPUB, DOCX, PDF, e-reader, visual-design, contrast, page-break, and audio companion review remain open.",
         ]
     )
-    DOC.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return "\n".join(lines) + "\n"
 
 
-def validate_written_surfaces(result: dict[str, Any], current: dict[str, Any]) -> list[str]:
-    errors: list[str] = []
-    if comparable(result) != comparable(current):
-        errors.append(f"{rel(RESULT)} is stale; rerun with --write-result.")
-    if not DOC.exists():
-        errors.append(f"Missing {rel(DOC)}.")
-        return errors
-    text = DOC.read_text(encoding="utf-8", errors="ignore")
+def validate_doc(text: str, errors: list[str]) -> None:
     required = [
         "python3 scripts/validate_reader_key_figure_html_probe.py --write-result",
         "not a release approval",
@@ -334,10 +319,35 @@ def validate_written_surfaces(result: dict[str, Any], current: dict[str, Any]) -
     for phrase in required:
         if phrase not in text:
             errors.append(f"{rel(DOC)} missing required phrase {phrase!r}.")
-    for row in current["figures"]:
-        if row["asset"] not in text:
-            errors.append(f"{rel(DOC)} missing asset {row['asset']}.")
-    return errors
+
+
+def verify_probe(historical: bool, write: bool) -> None:
+    def sources():
+        from build_reader_edition import source_snapshot
+        inputs = source_snapshot("reader_release", curated=True, extra=["scripts/build_curated_reader_edition.py"])
+        return [ROOT / key for key in inputs]
+
+    def observe():
+        # This dated result belongs to one particular review. A fresh timestamp
+        # or a different result must never replace the recorded observation.
+        saved = historical_files(REFERENCE, [rel(RESULT), rel(DOC)], root=ROOT)
+        prior = json.loads(saved[rel(RESULT)])
+        if (comparable(current_probe_result(historical=False)) != comparable(prior)
+                or render_doc(prior).encode() != saved[rel(DOC)]):
+            raise ValueError("preserve the dated figure probe and record the changed result separately")
+        return prior
+
+    def validate_result(value):
+        if historical != active_spine_differs_from_historical_snapshot():
+            return ["Reader selection changed before the probe"]
+        if not write and comparable(value) != comparable(current_probe_result(historical=historical)):
+            return ["Saved HTML probe differs from the observed figure targets"]
+        text = render_doc(value)
+        return [f"Missing figure {row['asset']}" for row in value["figures"] if row["asset"] not in text]
+
+    review_pair(ROOT, RESULT, DOC, observe=observe, validate_result=validate_result, render_doc=render_doc,
+                validate_doc=validate_doc, sources=sources, write_manifest=write, write_doc=write,
+                edition=MANIFEST.parent)
 
 
 def parse_args() -> argparse.Namespace:
@@ -348,21 +358,19 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    current = current_probe_result()
-    if args.write_result:
-        RESULT.parent.mkdir(parents=True, exist_ok=True)
-        RESULT.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
-        write_doc(current)
-    elif not RESULT.exists():
-        fail([f"Missing {rel(RESULT)}; run with --write-result first."])
-
-    written = load_json(RESULT)
-    errors = validate_written_surfaces(written, current)
-    if errors:
-        fail(errors)
+    historical = active_spine_differs_from_historical_snapshot()
+    if historical and args.write_result:
+        fail(["Preserve the historical HTML review. A changed spine needs a separate result."])
+    try:
+        verify_probe(historical, args.write_result)
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+        fail([str(error)])
+    if historical:
+        print(f"Reader key-figure HTML probe passed: {EXPECTED_COUNT} saved figures at {REFERENCE}. No new render.")
+        return
     print(
         "Reader key-figure HTML probe passed: "
-        f"{current['figure_count']} rendered curated-reader figure blocks checked."
+        f"{EXPECTED_COUNT} rendered curated-reader figure blocks checked."
     )
 
 

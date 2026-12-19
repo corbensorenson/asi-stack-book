@@ -41,6 +41,16 @@ architecture.
 
 ## Evidence
 
+December 12, 2026. Compare [section 2, PDF page 3](https://raw.githubusercontent.com/mlresearch/v235/main/assets/goldblum24a/goldblum24a.pdf#page=3) with
+the [conference record](https://proceedings.mlr.press/v235/goldblum24a.html). Goldblum and colleagues distinguish
+an average over equally weighted binary classification tasks from the
+existence of a task on which a learner performs poorly. The first account
+scores unseen examples. The second can include training examples.
+
+The chapter’s two-input exercise illustrates the averaging argument.
+The 3 to 1 weighting is invented. Nothing in the exercise establishes
+how often labels agree in a real application.
+
 The ICML paper develops theoretical relationships among no-free-lunch results,
 Kolmogorov complexity, and inductive bias. It does not identify a universally
 correct bias.

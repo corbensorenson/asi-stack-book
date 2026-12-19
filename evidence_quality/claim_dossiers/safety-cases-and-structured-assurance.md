@@ -2,11 +2,11 @@
 
 Chapter ID: `safety-cases-and-structured-assurance`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/safety-cases-and-structured-assurance.qmd) · [Check the review](../../evidence_quality/claim_reviews/safety-cases-and-structured-assurance.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -90,9 +90,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `safety-cases-and-structured-assurance.formal.safety-cases-unresolved-defeater-blocks-affected-release` | `formal_target` | `formal` | `semantically_reviewed` | An unresolved defeater blocks progression, while later invalidation requires cause, affected paths, and complete descendant invalidation before returning a readiness-bound case to challenge. |
 | `safety-cases-and-structured-assurance.formal.safety-cases-case-status-cannot-authorize-release` | `formal_target` | `formal` | `semantically_reviewed` | Case status cannot assign support or an external effect, and missing separation between case status and decision authority rejects the readiness handoff. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

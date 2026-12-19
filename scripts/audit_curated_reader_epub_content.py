@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import posixpath
 import re
 import sys
@@ -13,6 +12,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 from zipfile import ZipFile
+
+from review_capture import archive_entries, format_review
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,10 +59,6 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def load_manifest() -> dict[str, Any]:
-    return json.loads(MANIFEST.read_text(encoding="utf-8"))
-
-
 def href_target_exists(names: set[str], owner: str, href: str) -> bool:
     if href.startswith(("http://", "https://", "mailto:", "#")):
         return True
@@ -77,7 +74,7 @@ def observe() -> dict[str, Any]:
         fail([f"Missing EPUB artifact: {rel(EPUB)}. Run `python3 scripts/render_curated_reader_formats.py --formats epub` first."])
 
     with ZipFile(EPUB) as archive:
-        names = archive.namelist()
+        names = archive_entries(archive)
         name_set = set(names)
         xhtml_entries = sorted(name for name in names if name.endswith(".xhtml"))
         content_xhtml_entries = sorted(name for name in xhtml_entries if name.startswith("EPUB/text/ch"))
@@ -180,19 +177,8 @@ def main() -> None:
     parser.add_argument("--write-manifest", action="store_true", help="write observed EPUB audit into the curated format probe manifest")
     args = parser.parse_args()
 
-    manifest = load_manifest()
-    observed = observe()
-    errors = validate_observed(observed)
-    if errors:
-        fail(errors)
-
-    if args.write_manifest:
-        manifest["epub_content_audit"] = observed
-        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    else:
-        recorded = manifest.get("epub_content_audit")
-        if recorded != observed:
-            fail(["curated_format_probe_manifest.json epub_content_audit is stale; run `python3 scripts/audit_curated_reader_epub_content.py --write-manifest`."])
+    observed = format_review(ROOT, MANIFEST, EPUB, "epub_content_audit",
+                             write=args.write_manifest, observe=observe, validate=validate_observed)
 
     print(
         "Curated reader EPUB content audit passed: "
@@ -203,4 +189,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        raise SystemExit(str(error)) from error

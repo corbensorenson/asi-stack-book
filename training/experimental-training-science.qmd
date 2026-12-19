@@ -1,0 +1,348 @@
+---
+html-math-method: mathml
+code-fold: false
+---
+
+# Experimental training science {.unnumbered}
+
+*Two methods score five out of 27. Are they interchangeable?*
+
+One update learns 6,966 parameters. The other learns 344. Both issue
+five correct tickets on 27 test journeys. Your team wants to switch
+to the smaller update. What do you need to know about the other 22?
+
+<details><summary>Look at the cases behind the score</summary>
+
+For seed 13, only **two** journeys were solved by both full supervised
+fine-tuning and the adapter. Three went from correct to wrong, three
+from wrong to correct and nineteen remained wrong. Six cases changed
+their success status. A net difference of zero hides every one of them.
+If one lost case serves a passenger with no alternative route, an average
+alone cannot settle the choice.
+
+</details>
+
+## Six passengers get a different result {#six-passengers}
+
+Here are **all** the cases where success changed for seed 13.
+Start at the first number, add one for east, subtract one for west
+and wrap around at seven. Check the first two rows by hand. Which
+model would you prefer if a missed connection at stop 5 cost four
+times as much as any other error?
+
+| Request | Full | Adapter |
+|---|---|---|
+| `ask 1 east west west` | `@0` | `@3` |
+| `ask 4 stay east west` | `@3` | `@4` |
+| `ask 2 stay west stay` | `@1` | `@3` |
+| `ask 6 west east west` | `@5` | `@0` |
+| `ask 1 west stay stay` | `@2` | `@0` |
+| `ask 2 west stay west` | `@1` | `@0` |
+
+<details><summary>Score the missed connections</summary>
+
+The first two trips end at 0 and 4. The full model gets the first,
+the adapter the second. The remaining destinations are 1, 5, 0 and 0.
+Full misses rows 2, 5 and 6, costing three units. The adapter misses
+rows 1, 3 and 4, costing six. All other rows cost both systems the
+same under this rule, even if the wrong answers differ. Give extra
+weight to arrivals at 4 instead and see which model you choose.
+
+These costs were invented after looking at the answers. Use them to
+explore sensitivity. A real decision needs defensible costs fixed
+before comparing models. To reconstruct this table or change seeds,
+run the following in the [lab folder](guide.qmd#journey-lab).
+
+```python
+from journeys import accepts, partition
+from verify import saved
+
+run = saved()["runs"]["13"]
+full = run["sft"]["metrics"]["answers"]
+adapter = run["adapter"]["metrics"]["answers"]
+for trip, a, b in zip(partition()["test"], full, adapter):
+    if accepts(trip, a) != accepts(trip, b):
+        print("ask", *trip, a, b)
+```
+
+</details>
+
+## Turn a claim into an experiment {#design-card}
+
+Before searching for a better recipe, write down a decision and what
+would change it. Here is a design card filled from the journey lab.
+The original choices are in `protocol.json`. The paired case counts
+and loss-by-position analysis were added after the first results.
+
+| Decision | What was fixed |
+|---|---|
+| Question | Does better performance on a particular comparison imply better destination prediction? |
+| Unit | One journey defined by its start and three moves. The three training seeds reuse that same evaluation set. |
+| Primary endpoint | One top-choice answer from the entire vocabulary, exactly matching the tagged destination, on all 27 test journeys |
+| Split | 135 training, 27 validation, 27 test. Variants stay with their journey. |
+| Comparators | Arithmetic, two count rules, unchanged parents, matched training branches |
+| Stopping | Fixed updates at each stage, no checkpoint shopping or minimum required gain |
+| Safety checks for interpretation | Training identity, masks, overlap, nonfinite numbers, frozen reference and retention |
+| Scope | One finite language, one architecture, three seeds, one systematic split |
+
+For your own experiment, add a **minimum useful difference** before
+running it. Specify the cost of a missed case, the largest tolerable
+regression on an old task and the budget for selecting hyperparameters.
+If the experiment cannot distinguish a difference that small, narrow
+the claim or improve the design before collecting the final results.
+
+## Reconstruct the family tree {#experiment-branches}
+
+```{mermaid}
+flowchart TD
+  accTitle: Checkpoint parents and alternative updates
+  accDescr: Pretraining branches into full supervised tuning and an adapter. Full tuning branches into preference learning and continued imitation. Only the preference branch receives reinforcement learning. Its descendants train on detours alone or mix in old prompts.
+  A["Random"] --> B["Pretrain"]
+  B --> C["Full SFT"]
+  B --> D["Output adapter"]
+  C --> E["Pair preference"]
+  C --> F["Continued imitation"]
+  E --> G["Sampled RL"]
+  G --> H["Detours only"]
+  G --> I["Detours and replay"]
+```
+
+Trace from each fork to the question it can answer. The two branches from
+pretraining compare changing the whole network with changing a small
+piece. The two branches from full SFT compare learning from pairs with
+continuing to imitate. The last fork compares two ways of spending a
+fixed row budget. RL has no sibling receiving an equal amount of
+additional training. It supports a before-and-after description.
+
+An **ablation** removes or changes a component to see which part earns
+a result. Removing an entire optimizer to test weight decay would
+disable basic learning. Keep the optimizer and change decay alone.
+If the new setting needs a different rate, report the fixed-recipe
+contrast first and a matched tuning comparison separately. Every extra
+choice made using the test set turns that set into development data.
+
+## Read three traces {#training-traces}
+
+The table shows seed 13. The points are losses on sampled training
+batches at the first, midpoint and final update. The last column is
+**one** endpoint measurement on the test set.
+
+| Stage | First | Midpoint | Last | Exact tickets out of 27 |
+|---|---:|---:|---:|---:|
+| Pretraining | 3.161 | 1.176 | 1.108 | 0 |
+| Supervised | 6.111 | 1.529 | 0.998 | 5 |
+| Preference | 0.693 | 0.450 | 0.352 | 1 |
+
+Each line below connects just three observations. The vertical axis
+starts at zero in each panel and uses its own scale. Horizontal positions
+mark the recorded update numbers. Compare the shape within a panel.
+
+```{=html}
+<svg role="img" aria-labelledby="trace-title trace-desc" viewBox="0 0 340 232" style="width:100%;max-width:30rem;display:block;margin:1rem auto">
+  <title id="trace-title">Three sampled training losses for seed 13</title>
+  <desc id="trace-desc">The preceding table gives every value. Pretraining and supervised loss fall sharply before the midpoint. Preference loss declines more gradually. Intermediate steps were not recorded.</desc>
+  <g fill="none" stroke="currentColor" stroke-opacity=".4">
+    <path d="M142 8v45h178 M142 85v45h178 M142 162v45h178"/>
+  </g>
+  <g font-size="13" fill="currentColor">
+    <text x="1" y="32">Pretraining</text><text x="1" y="109">Supervised</text><text x="1" y="186">Preference</text>
+    <g text-anchor="end"><text x="135" y="14">3.5</text><text x="135" y="91">7</text><text x="135" y="168">0.75</text>
+      <text x="135" y="57">0</text><text x="135" y="134">0</text><text x="135" y="211">0</text></g>
+    <g text-anchor="middle">
+      <text x="142" y="69">1</text><text x="231" y="69">90</text><text x="320" y="69">180</text>
+      <text x="142" y="146">1</text><text x="230" y="146">50</text><text x="320" y="146">100</text>
+      <text x="142" y="223">1</text><text x="229" y="223">25</text><text x="320" y="223">50</text>
+    </g>
+  </g>
+  <g fill="currentColor">
+    <path fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.6" d="M142 12.4L231 37.9L320 38.8 M142 90.7L230 120.2L320 123.6 M142 165.4L229 180L320 185.9"/>
+    <circle cx="142" cy="12.4" r="3.5"/><circle cx="231" cy="37.9" r="3.5"/><circle cx="320" cy="38.8" r="3.5"/>
+    <circle cx="142" cy="90.7" r="3.5"/><circle cx="230" cy="120.2" r="3.5"/><circle cx="320" cy="123.6" r="3.5"/>
+    <circle cx="142" cy="165.4" r="3.5"/><circle cx="229" cy="180" r="3.5"/><circle cx="320" cy="185.9" r="3.5"/>
+  </g>
+</svg>
+```
+
+All three training losses fell. Their numbers measure different events.
+Pretraining scores six tokens per route, supervised learning scores
+one answer and preference learning scores a relative comparison.
+The supervised loss starts high because the new tagged targets were
+never the desired next tokens in pretraining. The preference loss
+starts near $\log 2$ because the policy initially equals its reference.
+
+Do not join these points into one continuous loss curve. Three sampled
+batches cannot locate a best checkpoint, establish monotonic improvement
+or reveal a short instability. For a new experiment, log a fixed
+validation panel at declared intervals. Plot both raw points and any
+smoothing, with a second horizontal axis for scored tokens or compute.
+Keep the final test untouched until the training and selection rules
+are fixed.
+
+| Symptom | Cheap discriminating check | If it fails |
+|---|---|---|
+| Training loss never moves | Try to overfit one tiny batch and inspect gradients | Check frozen tensors, target shift, learning rate and optimizer steps |
+| Loss spikes on one machine | Replay the same batch in higher precision from the same state | Inspect overflow, masked counts, reduction order and skipped steps |
+| Training improves while validation worsens | Compare examples, distribution and fixed-probe losses | Check memorization, split integrity, regularization and domain shift |
+| Test performance seems implausibly strong | Search near-duplicates and check whether labels entered prompts | Quarantine contaminated results and rebuild a prospective split |
+| Reward rises but exact answers fall | Replace the reward with an independent outcome check | Inspect shortcuts, ranking coverage and distribution shift |
+| Scores change after restart | Compare the very next update on an identical batch | Inspect moments, sampler, precision scaler, schedule and RNG state |
+
+An overfit-one-batch test is a plumbing check. It deliberately rewards
+memorization. Never include that batch as evidence of generalization.
+
+## Estimate the difference you actually observed {#paired-results}
+
+Run `python3 -B steps.py` from the lab. For each seed, classify each
+journey by whether training method A and method B got it right.
+Let $n_{10}$ count cases only A solved, and $n_{01}$ cases only B
+solved. The paired accuracy difference is $(n_{10}-n_{01})/27$.
+The turnover is $(n_{10}+n_{01})/27$. They answer different questions.
+
+Here A is continued imitation and B is preference optimization.
+
+| Seed | Both | Only A | Only B | Neither | A minus B |
+|---|---:|---:|---:|---:|---:|
+| 13 | 0 | 5 | 1 | 21 | 4/27 |
+| 37 | 1 | 5 | 0 | 21 | 5/27 |
+| 73 | 1 | 10 | 0 | 16 | 10/27 |
+
+The mean difference across seeds is $19/81$, about **23.5 percentage
+points**. The smallest observed difference is 14.8 points and the
+largest 37.0. These extremes describe the three runs. They give no
+coverage guarantee for other seeds, splits or tasks.
+
+### Which uncertainty matters?
+
+For the fixed test set and fixed weights, the counts are exact.
+Changing the random initialization and minibatches asks about training
+variability. Changing the held-out journeys asks about case selection.
+Changing the railway asks about transfer. Repeating the same task with
+more seeds cannot produce independent railways.
+
+Even three wins in three trials provide weak evidence about the
+direction across future runs. Under an illustrative null with independent
+equiprobable signs and no ties, the chance of all three signs agreeing
+in either direction is $2/2^3=0.25$. Those assumptions are doing work.
+This illustration is no population test for new language tasks.
+
+For a larger study, collect independently sampled task families,
+run both methods on each family and retain the pairs when resampling.
+If the claim concerns new families, resample families and keep related
+cases together. If the claim also concerns training randomness, include
+a declared seed design within families. Report missing runs and failure
+rates alongside uncertainty intervals. With a single family, a bootstrap
+over families would always draw the same one.
+
+## Reproduce, then challenge {#reproduction}
+
+Use the project directory `experiments/training_journeys`. The first
+three commands require only the Python standard library.
+
+```sh
+python3 -B verify.py
+python3 -B positions.py
+python3 -B steps.py
+```
+
+For a fresh CPU run, start from an empty directory with the lab's source
+files and design copied from the same revision. The commands below run
+from the original lab folder and keep the retained results in place.
+
+```sh
+run_dir=$(mktemp -d)
+mkdir "$run_dir/lab"
+cp journeys.py train.py protocol.json "$run_dir/lab/"
+python3 -B "$run_dir/lab/train.py" "$run_dir/results.json"
+python3 -B verify.py "$run_dir/results.json"
+python3 -B positions.py --replay
+python3 -B -m unittest -v test_lab
+```
+
+Training needs CPU-capable PyTorch, NumPy and the Unix resource module.
+The local comparison used Python 3.9.23, PyTorch 2.7.1, NumPy 1.26.4,
+one CPU thread and deterministic
+algorithms on macOS arm64. No checkpoints are downloaded or retained.
+After inspecting a match, remove only the temporary files you created.
+Keep differences and the environment record when the comparison fails.
+
+| Observation | Original | Clean-directory repeat |
+|---|---:|---:|
+| Time inside the training and evaluation loop | 2.42 s | 2.47 s |
+| Process high-water memory | 277,348,352 bytes | 278,085,632 bytes |
+| Deterministic record | Original | Matches, including weight hashes |
+
+Startup and imports are outside the loop timer. Timing includes first-use
+overhead that can distort comparisons between stages. The second run
+used the same host and packages. An independent implementation, machine
+or team would test something stronger. See
+[Pineau and colleagues, §5 and Figure 8](https://jmlr.org/papers/volume22/20-303/20-303.pdf#page=10)
+for a reproducibility checklist. A checklist can expose what is missing.
+Only running the comparison can tell you what repeated.
+
+## Write the result someone else can dispute
+
+> On one fixed 27-journey split, continued imitation from the same
+> supervised parents solved 4, 5 and 10 more journeys than the tested
+> preference update. Both arms saw the same prompt draws for 50 steps.
+> The preference arm also scored a rejected response and a reference.
+> Each rejection was the clockwise neighbor of the correct answer.
+> The comparison leaves open whether harder negatives, different
+> hyperparameters or another task would change the ordering.
+
+This statement gives a reader a concrete target. They can inspect the
+rejected answers, reproduce the counts and propose a discriminating test.
+Calling the result a general failure of learning from preferences would
+discard the very details needed to improve it.
+
+## Check yourself
+
+**Predict.** Could two methods have identical accuracy and disagree
+on every case about which one succeeded?
+
+<details><summary>Construct the extreme</summary>
+
+Yes on an even-sized test set if each gets exactly half right and their
+successes are disjoint. On 27 cases an exact split in half is impossible.
+For two scores of five here, the most turnover possible is ten cases.
+
+</details>
+
+**Calculate.** For replay versus new-only on seed 37, four journeys
+were solved by both, two only by replay, one only by new-only and
+twenty by neither. Compute net gain and turnover.
+
+<details><summary>Count changes in both directions</summary>
+
+Net gain is $(2-1)/27$, about 3.7 percentage points. Turnover is
+$(2+1)/27$, about 11.1%. A user on the lost case gets a worse result.
+
+</details>
+
+**Transfer.** A colleague reports an improvement after choosing the
+best of 30 checkpoints on the test set and comparing with a baseline's
+last checkpoint. How would you repair the study?
+
+<details><summary>Preserve the original and change the next test</summary>
+
+Label that comparison exploratory. Give both methods the same selection
+opportunity on validation data, count the cost of all 30 candidates,
+freeze the choice and evaluate on new untouched cases. If no such
+cases exist, leave confirmation open.
+
+</details>
+
+## Researcher's bench
+
+Design a new experiment in which the rule itself changes across
+networks. Split by network, choose a small development budget, name
+a cost ceiling and decide whether the unit of success is the traveller
+or the network. Compare a learned policy with a map lookup using the
+same information. Fix the required retention on familiar networks.
+State in advance which result would persuade you to keep the lookup.
+That decision is the point of training science.
+
+[Course map and lab files](guide.qmd#journey-lab)
+
+**Take the ticket machine into service.** Keep its weights fixed and
+[trace the first prediction](../inference/from-prompt-to-prediction.qmd).
+Then see [which tickets a filter removes](../inference/choosing-an-output.qmd).

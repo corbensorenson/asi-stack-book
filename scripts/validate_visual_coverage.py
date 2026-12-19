@@ -50,7 +50,7 @@ def diagram_stats(block: str) -> tuple[int, int, int, int]:
     lines = [
         line.strip()
         for line in block.splitlines()
-        if line.strip() and not line.strip().startswith("%%")
+        if line.strip() and not line.strip().startswith(("%%", "accTitle:", "accDescr:"))
     ]
     edges = sum(len(MERMAID_EDGE_RE.findall(line)) for line in lines)
     labeled_edges = sum(len(MERMAID_LABELED_EDGE_RE.findall(line)) for line in lines)
@@ -72,11 +72,31 @@ def is_substantive_diagram(block: str) -> bool:
     )
 
 
+def diagram_errors(text: str) -> list[str]:
+    """Check the rendered-book contract separately from graph complexity."""
+    errors = []
+    for number, match in enumerate(MERMAID_BLOCK_RE.finditer(text), 1):
+        if not match[0].startswith("```{mermaid}"):
+            errors.append(f"Diagram {number} is a code sample. Use a Quarto {{mermaid}} block.")
+        block = match[1]
+        if not re.match(r"^%%\|[ \t]*fig-cap:", block):
+            errors.append(f"Diagram {number} must start with a Quarto figure caption.")
+        fields = []
+        for key in (r"%%\|\s*fig-cap", "accTitle", "accDescr"):
+            values = re.findall(r"^[ \t]*" + key + r":[ \t]*(.*)$", block, re.MULTILINE)
+            if len(values) == 1:
+                fields.append(values[0].strip().strip('"').strip())
+        if len(set(fields)) != 3 or not all(fields):
+            errors.append(f"Diagram {number} needs a distinct caption, accessible title and description.")
+    return errors
+
+
 def main() -> None:
     errors: list[str] = []
 
     structure = json.loads((ROOT / "book_structure.json").read_text(encoding="utf-8"))
     checked = 0
+    diagrams = 0
     diagram_labels: dict[str, list[str]] = {}
     for part in structure.get("parts", []):
         for chapter in part.get("chapters", []):
@@ -87,6 +107,8 @@ def main() -> None:
                 errors.append(f"Chapter lacks a Mermaid interface/lifecycle diagram: {chapter['file']}")
                 continue
             checked += 1
+            diagrams += len(blocks)
+            errors.extend(f"{chapter['file']} {issue}" for issue in diagram_errors(text))
             if not any(is_substantive_diagram(block) for block in blocks):
                 best = max((diagram_stats(block) for block in blocks), default=(0, 0, 0, 0))
                 errors.append(
@@ -124,8 +146,8 @@ def main() -> None:
         fail(errors)
 
     print(
-        f"Visual coverage validation passed: {checked} chapter diagrams checked; "
-        f"diagram walkthrough notes required for {len(DIAGRAM_NOTE_REQUIRED_PARTS)} part(s)."
+        f"Visual coverage validation passed for {diagrams} diagrams in {checked} chapters. "
+        f"Diagram walkthrough notes required for {len(DIAGRAM_NOTE_REQUIRED_PARTS)} part(s)."
     )
 
 

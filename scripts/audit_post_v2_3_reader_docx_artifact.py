@@ -9,13 +9,15 @@ import hashlib
 import json
 import posixpath
 import re
-import subprocess
 import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
 from PIL import Image, ImageDraw
+
+from book_rehearsal import budget, workspace
+from reader_page_audit import run, verify_report
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,15 +48,6 @@ def sha256(path: Path) -> str:
 def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKD", text).replace("’", "'").replace("–", "-").replace("—", "-")
     return re.sub(r"\s+", " ", text).strip()
-
-
-def run(command: list[str]) -> str:
-    completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-    if completed.returncode:
-        raise RuntimeError(
-            f"command failed ({completed.returncode}): {' '.join(command)}\n{completed.stderr[-2000:]}"
-        )
-    return completed.stdout
 
 
 def paragraph_text(paragraph: ET.Element) -> str:
@@ -247,9 +240,9 @@ def inspect_package(docx: Path, manifest: dict) -> tuple[dict, list[str]]:
     }, errors
 
 
-def pdf_info(pdf: Path) -> dict[str, str]:
+def pdf_info(pdf: Path, work: Path) -> dict[str, str]:
     values: dict[str, str] = {}
-    for line in run(["pdfinfo", str(pdf)]).splitlines():
+    for line in run(work, ["pdfinfo", str(pdf)]).splitlines():
         if ":" in line:
             key, value = line.split(":", 1)
             values[key.strip()] = value.strip()
@@ -263,13 +256,11 @@ def page_number(path: Path) -> int:
     return int(match.group(1))
 
 
-def inspect_rasters(render_dir: Path) -> tuple[dict, list[str]]:
+def inspect_rasters(render_dir: Path, work: Path) -> tuple[dict, list[str]]:
     errors: list[str] = []
     pages = sorted(render_dir.glob("page-*.png"), key=page_number)
-    contacts_dir = REVIEW_DIR / "contact_sheets"
-    contacts_dir.mkdir(parents=True, exist_ok=True)
-    for old in contacts_dir.glob("contact-*.png"):
-        old.unlink()
+    contacts_dir = work / "contact_sheets"
+    contacts_dir.mkdir()
     rows = []
     thumbnails: list[tuple[int, Image.Image]] = []
     for path in pages:
@@ -310,8 +301,9 @@ def inspect_rasters(render_dir: Path) -> tuple[dict, list[str]]:
             sheet.paste(thumb, (x, y + 15))
             draw.text((x, y), f"p. {number}", fill="black")
         output = contacts_dir / f"contact-{offset // 20 + 1:03d}.png"
+        budget(work)
         sheet.save(output, optimize=True)
-        contact_paths.append(str(output.relative_to(ROOT)))
+        contact_paths.append(str((REVIEW_DIR / "contact_sheets" / output.name).relative_to(ROOT)))
     if any(row["blank"] for row in rows):
         errors.append("blank DOCX-rendered pages detected")
     if any(row["near_edge"] for row in rows):
@@ -329,6 +321,11 @@ def inspect_rasters(render_dir: Path) -> tuple[dict, list[str]]:
 
 
 def observe(docx: Path, render_dir: Path) -> dict:
+    with workspace(ROOT) as work:
+        return inspect_pages(docx, render_dir, work)
+
+
+def inspect_pages(docx: Path, render_dir: Path, work: Path) -> dict:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     package, errors = inspect_package(docx, manifest)
     # The documents-skill renderer preserves the exact input artifact stem.
@@ -340,9 +337,9 @@ def observe(docx: Path, render_dir: Path) -> dict:
         info = {}
         text = ""
     else:
-        info = pdf_info(pdf)
-        text = run(["pdftotext", "-layout", str(pdf), "-"])
-    raster, raster_errors = inspect_rasters(render_dir)
+        info = pdf_info(pdf, work)
+        text = run(work, ["pdftotext", "-layout", str(pdf), "-"])
+    raster, raster_errors = inspect_rasters(render_dir, work)
     errors.extend(raster_errors)
     pages = text.split("\f")
     if pages and not pages[-1].strip():
@@ -403,17 +400,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--docx", type=Path, default=DEFAULT_DOCX)
     parser.add_argument("--render-dir", type=Path, default=DEFAULT_RENDER_DIR)
-    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--write", action="store_true", help="verify the frozen report without replacing it")
     args = parser.parse_args()
     docx = args.docx if args.docx.is_absolute() else ROOT / args.docx
     render_dir = args.render_dir if args.render_dir.is_absolute() else ROOT / args.render_dir
     observed = observe(docx, render_dir)
+    verify_report(REPORT, observed)
     if args.write:
-        REPORT.write_text(json.dumps(observed, indent=2) + "\n", encoding="utf-8")
-    elif not REPORT.is_file() or json.loads(REPORT.read_text(encoding="utf-8")) != observed:
-        raise SystemExit("DOCX inspection report is missing or stale; run with --write")
-    if observed["errors"]:
-        raise SystemExit("DOCX inspection failed:\n - " + "\n - ".join(observed["errors"]))
+        print("The saved inspection already matches. No historical files were changed.")
     print(
         f"DOCX automated inspection passed: {observed['package']['zip_members']} OOXML members, "
         f"{observed['package']['drawings']} described drawings, "

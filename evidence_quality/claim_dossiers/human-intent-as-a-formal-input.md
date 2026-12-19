@@ -2,11 +2,11 @@
 
 Chapter ID: `human-intent-as-a-formal-input`
 
-Status: P1 semantic review pending
+Awaiting review in this chapter — 0 structured candidates and 0 prose candidates.
 
 Core support state: `argument`
 
-This dossier is generated from the manifest and review overlay. Inclusion is not proof or promotion.
+[Read the chapter](../../chapters/human-intent-as-a-formal-input.qmd) · [Check the review](../../evidence_quality/claim_reviews/human-intent-as-a-formal-input.json) · [Compare chapters](../../docs/claim_atom_registry.md)
 
 | Atom | Role | Type | Review | Proposition |
 |---|---|---|---|---|
@@ -57,9 +57,9 @@ This dossier is generated from the manifest and review overlay. Inclusion is not
 | `human-intent-as-a-formal-input.formal.intent-intake-probe-fixture-bridge` | `formal_target` | `formal` | `semantically_reviewed` | The bounded intake, re-contract, and plan-fixture surfaces are digest-bound to an independent consumer with four reachable traces, fourteen invariant prefixes, eighteen batch compositions, and forty state-noninterfering mutations. |
 | `human-intent-as-a-formal-input.formal.intent-lowering-information-boundary` | `formal_target` | `formal` | `semantically_reviewed` | A thin lowering that omits forbidden means, authority basis, affected parties, privacy boundary, acceptance evidence, and permitted consumers has distinct-intent collisions and no decoder can recover both witnesses, while the modeled full ten-field lowering is injective and changes when affected-party or privacy fields change. |
 
-## Argument-exit state
+## Check a proposition
 
-No promotion-or-refutation campaign is frozen yet. P1 must first replace every machine candidate with a semantic review and adjudicate every prose-only candidate.
+Look up its atom ID in the [registry](../claim_atom_registry.json). Compare the scope and falsifier with what the cited test measured. An empty review queue cannot establish support or rule out a missed claim.
 
 ## Non-claims
 

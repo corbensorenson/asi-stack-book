@@ -4,7 +4,7 @@ chapter_id: "open-ended-improvement-engines"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-11-20"
+last_updated: "2026-12-12"
 primary_sources:
   - "rmi"
   - "cognitive_loop_closure"
@@ -22,6 +22,16 @@ open_evidence_gaps:
   - "The seven-stage lifecycle, 81-route consumer, and 91 rejecting mutations establish only finite authored campaign custody; all objectives, legitimacy records, denominators, evaluator records, costs, hazards, stop effects, residuals, and invalidations remain trusted inputs."
   - "No independent implementation or transfer site has reproduced an adaptive campaign, qualified a candidate, observed a live stop or quarantine, or established that generated-task search improves the joint usefulness/cost/safety frontier."
 ---
+
+**Keep C-17 in the research archive.** A search for a better planning
+agent finds a candidate with more successful tasks on the development
+set. It also uses twice as many model calls and fails to stop when
+required. Would you put it in charge of the next run?
+
+The [campaign record](#worked-campaign-trace-the-faster-agent-that-loses-its-stop-boundary) gives two reasons to hesitate. Extra
+calls might explain the higher score. The missed stop alone disqualifies
+the candidate under the stated rules, even if the score improvement is
+real.
 
 ## Chapter status
 
@@ -50,30 +60,18 @@ to have something honest to decide about.
 ::: {.asi-human-only}
 ## Human Reading Path
 
-**Concrete lens.** Selecting the highest validation score is the simpler baseline, but it hides feedback repairs, repeated exposures, total cost, stop-path coverage, authority, and the difference between a reusable component and an admitted system.
+**Concrete lens.** Imagine that a conventional planner could spend its extra calls on
+retrying failed tasks. How much of C-17's advantage would survive?
 
-An improving system needs both a workshop and a release gate. The workshop may
-search for programs, tools, tests, or designs, compare alternatives, and retain
-failures. The release gate decides whether any result may change a live
-system. Letting the workshop's score grant that authority makes the search
-easy to fool with flattering tasks and proxies.
+Give both planners the same total allowance for trials, feedback and
+repairs. Decide in advance which conditions every candidate must satisfy
+before comparing scores. Keep the failed attempts in the cost calculation
+even if a later revision succeeds.
 
-The process that invents a challenge can favor challenges suited to its current
-methods. An archive can celebrate successes while hiding failures.
-A governed campaign declares its objective, task bounds, evaluator,
-resource budget, stop authority, and residual owner before results arrive.
-Candidates remain candidates until independent qualification, monitoring, and
-rollback rules permit an effect.
-
-Three ledgers should remain separate. Exploration records what was generated
-and why. Evidence records what evaluators observed, including costs and failed
-arms. Authority records which independent gate, if any, may change a live
-field. Open-ended search belongs in the first ledger and must not erase the
-other two.
-
-A successful campaign preserves stepping stones, evaluator limits, and
-rejected paths while retaining the ability to stop when no candidate
-earns release.
+An eligible revision can compete on fresh tasks after the search ends.
+If it ties the ordinary planner, keep the simpler planner in service.
+The archived failure is still useful because it tells the next search
+which behavior needs to be tested earlier.
 :::
 
 ## Problem
@@ -215,7 +213,11 @@ addressable.
 
 An improvement engine can search artifacts, policies, environments, modules,
 or model architectures while keeping the organization of learning fixed.
-Learning–Compute Topology adds a distinct search object: **process morphology**.
+Suppose two systems start from the same candidates. One changes
+which machine runs each trial. The other changes which trials can
+be combined. Sorenson’s *Learning–Compute Topology* distinguishes
+[scheduling a process from redesigning it](../papers/learning_compute_topology.html#process-superoptimization-versus-topology-synthesis). To
+[identify what helped](../papers/learning_compute_topology.html#causally-identifiable-topology-experiments), change one decision at a time.
 The controller may propose when identities split or coarsen, how evidence and
 evaluators are allocated, which integration operators act on which subsets,
 where knowledge is retained, and how commitment becomes more or less
@@ -269,7 +271,10 @@ self-verification can be useful filtering. It cannot become independent
 qualification merely because its result is written into a complete record.
 
 ```{mermaid}
+%%| fig-cap: "Proposed research workflow. A candidate chosen after hundreds of looks at the same task still needs a fresh test before anyone expands its role."
 flowchart LR
+  accTitle: Where an improvement campaign ends
+  accDescr: A fixed purpose and limits govern task generation and the stopping budget. The archive keeps candidates, lineage and evaluation exposure. A fresh qualification can refer a candidate for separate review. Disagreement or danger can halt it. Both branches contribute costs and unresolved issues to the portfolio.
   O["Frozen purpose, representation, controller, bounds"] --> T["Task / environment generator"]
   O --> S["Observed budgets + effect-tested stop"]
   T --> G["Candidate generator + exact lineage"]
@@ -719,11 +724,11 @@ effective stop and quarantine behavior.
 
 ### Manifest source assignment reconciliation
 
-These rows keep Open-Ended Improvement Engines's manifest assignments visible at their recorded review boundary. Passage review does not establish local reproduction, performance, safety, deployment, or support-state movement.
+Check local implementation, reproduction, performance, safety and deployment separately. [What can a citation establish?](asi-is-a-stack-not-a-model.qmd#what-the-stack-thesis-commits-us-to)
 
-| Source | Intake role | Boundary |
+| Source | What the reference contributes | Where the inference stops |
 |---|---|---|
-| `learning_compute_topology` | Passage-reviewed comparator: [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). Corben-authored August 2026 research paper and executable preparation package that separates model architecture, learning-process topology, execution topology, and physical compute topology. It contributes adaptive-identity tests; typed evidence, judgement, credit, state, artifact, control, and authority relations; LCT-IR; Learning Causal Normal Form; seven bounded propositions; topology metrics; a semantic compiler firewall; Adaptive Branch–Validate–Integrate; toy and analytical phase diagrams; and an explicit falsification program. The bundled reference implementation passes 11 unit tests, but implements only bounded conformance behavior and does not establish neural-training benefit, causal completeness, universal canonicality, safety, scaling superiority, or ASI. | The formal propositions hold only under their stated finite, explicit-state, interface-sufficiency, information-theoretic, and cut-capacity assumptions. The executable supplement covers a bounded IR/validator/normalizer/compiler/simulator slice; the phase diagrams are toy or analytical, the ABVI topology is proposed, and the novelty matrix is a scoped comparison rather than a global novelty proof. No local implementation, reproduction, performance, safety, deployment, support-state, or ASI result is established by this reconciliation row. |
+| `learning_compute_topology` | **Author manuscript** · [Learning–Compute Topology: Formalizing the Causal Organization of Adaptive Systems](../papers/learning_compute_topology.html). A search can reorganize the learning process or change how a fixed process is executed. | Changing the schedule and the evaluation procedure together obscures attribution. |
 
 <!-- manifest-source-reconciliation:end -->
 ## Post-v2 stopped campaign result
@@ -754,23 +759,19 @@ chapter-core decision remains `no_change`.
 
 ## Summary
 
-Open-ended improvement needs a control plane upstream of admission. The
-campaign owns generated distributions, candidates, evaluator exposure,
-selection denominators, archive and hazard custody, portfolio resources, and
-effect-tested stopping. It does not own live authority. Generation is
-permission to propose, not permission to act.
+Candidate C-17 scores better on the development tasks.
+Would you give it the next round of evaluation?
+[Read the campaign record](#worked-campaign-trace-the-faster-agent-that-loses-its-stop-boundary).
+C-17 used twice as many model calls and received repeated feedback on two invalid attempts.
+It also failed a required stop test.
+The proposed rules exclude it from selection even if the score gain survives a fair cost comparison.
 
-The current record routes and stopped update campaigns establish only narrow
-bookkeeping boundaries. They do not show that adaptive search produces useful
-novelty, preserves an honest denominator, resists evaluator gaming, stops in
-practice, handles dangerous artifacts, beats strong search baselines, or
-transfers. The next honest step is the preregistered natural adaptive campaign
-with matched comparators, fresh qualification, full attempt retention, joint
-cost and hazard accounting, stop effects, causal ablations, replication, and
-transfer.
+Keep the candidate in the research record.
+A reader who sees only the winning score cannot tell how much feedback shaped the result or which failures the experimenters excluded.
+Preserve the original attempts alongside the repairs and identify which judgments influenced later choices.
 
-Progress therefore means verified useful novelty under stopping and hazard
-constraints, not merely more generated activity.
+This invented campaign illustrates a selection decision.
+Whether a different candidate improves performance at the same cost remains an empirical question for an independent comparison.
 
 <!-- P7-EVIDENCE-RECONCILIATION:START -->
 ## Evidence reconciliation (2026-07-16)
@@ -807,7 +808,5 @@ Across 81 atoms, the terminal ledger records 81 `blocked_after_full_attempt`.
 
 ## Handoff
 
-Open-Ended Improvement Engines supplies bounded candidates and campaign
-evidence to **Autonomous Replication, Proliferation, and Containment** whenever
-an improvement could acquire resources, create descendants, persist, or widen
-its own deployment. The replication owner must preserve the candidate's exact identity, authority, lineage, failed attempts, and residuals while denying real-world replication authority by default. Improvement success cannot stand in for containment, descendant control, or recall.
+If a candidate meets every selection rule, what exactly has the review authorized? [Autonomous Replication, Proliferation, and Containment](autonomous-replication-proliferation-and-containment.qmd) asks how far the evidence from a bounded experiment reaches.
+Carry forward the failed attempts, the conditions that ended the trial and any uncertainty about work that might still be outstanding.
