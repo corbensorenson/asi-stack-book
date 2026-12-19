@@ -98,28 +98,55 @@ combinations plus six control pairs. These were local checks with the
 installed Chrome. No hosted job or deployment was requested. Repeat on
 a single final revision after M6.
 
-## M2 · Evidence and traceability — active
+## M2 · Evidence and traceability — verified locally
 
-- [ ] Audit the ten distinct chapters with substantive review changes
+- [x] Audit the ten distinct chapters with substantive review changes
   (13, 25, 31, 33, 38, 57, 59, 74, 78, 83). Reuse signed-off M1
   findings where applicable. Account for 36 count-only records separately.
-- [ ] Give reflexive world models, method transfer, work surfaces,
+- [x] Give reflexive world models, method transfer, work surfaces,
   learning–compute topology and adjudicated persistence each a scoped
   proposition, strongest alternative, counterexample, falsifier, source
   and next observation. Check each of the 14 planned proof targets
   against its actual scope. Preserve planned status until implemented.
-- [ ] Audit all source mappings by accessibility and precision. Start
+- [x] Audit all source mappings by accessibility and precision. Start
   with the training chapter and disputed claims. Locate original editions,
   sections, tables or figures. For restricted sources record the access
   limit and permitted locator. Keep private material outside the book.
-- [ ] Bind recovery to the operation, object, version and observation.
+- [x] Bind recovery to the operation, object, version and observation.
   Preserve the 301/302 counterexample. Compare changed targets, stale
   versions and repeated observations in Lean and Python and document
   exactly what remains outside any stronger result.
-- [ ] Verify claim, source, proof, graph and chapter agreement, including
+- [x] Verify claim, source, proof, graph and chapter agreement, including
   rejection of an unrelated citation, a missing locator and stale text.
 
-## M3 · Learning
+### M2 verification log
+
+Compared the ten December readings and the proof-envelope neighbor with
+the current texts. A comparison against `3c4b91cbe` separates 36
+mechanical count updates from seven renewed substance reviews. Five
+new [claim records](../evidence_quality/chapter_challenges.json) replace
+the fallback to proof targets. The split is now 64 main, 25 supplemental,
+zero proof-only. All 14 planned targets retain their original status.
+The graph checks 9,218 nodes and 53,910 edges with zero unresolved.
+
+The bibliography now exports an assignment audit. Of 1,566 assignments,
+486 cite notes alone (175 whole notes), 269 cite raw material alone
+and 811 require individual inspection. The audit describes reference
+form and available routes. It does not assert successful external access
+for every record. The new readings cover 41 external training sources
+plus the allocation example in the efficiency chapter. The three other
+training sources have a manuscript route or a public note with limits.
+
+The [recovery comparison](proof_adequacy_review.md) preserves the older
+301/302 example. Both implementations agreed on all 128 input tuples.
+The added Lean results apply only to this separate rule. The public
+manifest remains at 344 targets. Both Lean files compiled, the build
+completed 133 jobs, and 159 focused Python tests passed, including
+rejections for stale passages, foreign sources and missing locators.
+The projection, source, handoff and graph validators passed. Recheck
+the new rendered links during the publication rehearsal.
+
+## M3 · Learning — active
 
 - [ ] Lead with one prediction about a repair and a reveal. Keep the
   directory and courses easy to find. Rehearse Units 3, 5 and 26 with

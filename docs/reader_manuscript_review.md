@@ -6752,9 +6752,9 @@ would have to hold for the chapter's conclusion to follow.
 
 The [chapter index](../evidence_quality/chapter_substance_contract.json)
 can return a reference for every chapter. It takes claim records from the
-main registry for 64 chapters and supplemental files for another 20.
-For five chapters it falls back to the [proof manifest](../proofs/proof_manifest.json).
-All 14 targets in that last group are **planned**. The field
+main registry for 64 chapters and supplemental files for another 25.
+Five of the latter now have [individual propositions and proposed tests](../evidence_quality/chapter_challenges.json).
+Their 14 targets in the [proof manifest](../proofs/proof_manifest.json) remain **planned**. The field
 `atom_covered_chapter_count` counts chapters with an address in this
 index. It cannot answer how many arguments have been verified.
 
@@ -6772,8 +6772,8 @@ Keep the two decisions separate in any future claim review.
 
 These are proposed discriminating tests. The [formal review](proof_adequacy_review.md#which-planned-result-would-change-a-decision)
 gives a small executable admission example and the prerequisites for each
-target. No new experiment, proof, claim identifier or support transition
-follows from this split.
+target. Each proposition now has an address. The tests have yet to run
+and the chapters retain argument support.
 
 **A separate editorial review.** The 23 chapters with named concept
 reviews are a different population. The editorial pass compared eight sections per

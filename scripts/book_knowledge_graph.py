@@ -48,6 +48,7 @@ CLAIM_ADDENDA = (
     "evidence_quality/taxonomy_completion_claim_atoms_2026_07_24.json",
     "evidence_quality/round20_four_chapter_claim_atom_addendum.json",
     "evidence_quality/round22_concept_linked_claim_atom_addendum.json",
+    "evidence_quality/chapter_challenges.json",
 )
 SOURCE_TARGET_ALIASES = {
     "fast-generation": "fast-generation-architectures",

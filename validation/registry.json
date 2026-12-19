@@ -15027,7 +15027,9 @@
         "experiments/researcher_search_transfer/*.json",
         "experiments/scifact_retrieval_followup/ceiling.json",
         "skills/asi-stack-reader/scripts/read_book.py",
-        "status/public_status_config.json"
+        "status/public_status_config.json",
+        "scripts/chapter_challenges.py",
+        "evidence_quality/chapter_challenges.json"
       ],
       "output_assertions": [
         "22 retained candidate units and all other canonical chapters reference-routed",
@@ -30595,7 +30597,9 @@
         "scripts/admission_guard.py",
         "scripts/source_refresh.py",
         "scripts/chapter_review_comparison.py",
-        "evidence_quality/chapter_review_comparison_2026_12_19.json"
+        "evidence_quality/chapter_review_comparison_2026_12_19.json",
+        "scripts/chapter_challenges.py",
+        "evidence_quality/chapter_challenges.json"
       ],
       "output_contract": "Report registry, supplemental-only and proof-only chapter counts separately. Require the current ordered manifest, concept checks and exact review digests.",
       "output_assertions": [
@@ -34160,7 +34164,9 @@
         "scripts/validate_chapter_substance_contract.py",
         "scripts/visual_chapter_source.py",
         "scripts/chapter_review_comparison.py",
-        "evidence_quality/chapter_review_comparison_2026_12_19.json"
+        "evidence_quality/chapter_review_comparison_2026_12_19.json",
+        "scripts/chapter_challenges.py",
+        "evidence_quality/chapter_challenges.json"
       ],
       "outputs": [
         "evidence_quality/chapter_substance_contract.json"
@@ -34964,7 +34970,9 @@
         "sources/source_notes/ext_*.md",
         "status/canonical-public-status.json",
         "status/public_status_config.json",
-        "versions/index.json"
+        "versions/index.json",
+        "scripts/chapter_challenges.py",
+        "evidence_quality/chapter_challenges.json"
       ],
       "outputs": [
         "build/product_projections/**/*",

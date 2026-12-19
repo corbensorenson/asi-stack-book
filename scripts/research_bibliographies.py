@@ -265,7 +265,7 @@ def heading_anchor(title):
     return re.sub(r"^[^a-z]+", "", cleaned).replace(" ", "-")
 
 
-def chapter_entries(chapter, text, sources, records, urls, originals, reviewed):
+def chapter_entries(chapter, text, sources, records, urls, originals, reviewed, commit="main"):
     anchors = {}
     coverage = {}
     # A single paper can have several catalog IDs. Use the exact edition
@@ -359,6 +359,8 @@ def chapter_entries(chapter, text, sources, records, urls, originals, reviewed):
                 role = "Passage reference"
             coverage.setdefault(sid, {}).setdefault((anchor, role), heading)
     for (sid, slug), items in reviewed.items():
+        if all(item.get("reading_only") for item in items):
+            continue
         if slug not in anchors:
             raise ValueError(f"Missing reviewed bibliography passage: {chapter['id']}#{slug}")
         places = coverage.setdefault(sid,{})
@@ -403,17 +405,103 @@ def chapter_entries(chapter, text, sources, records, urls, originals, reviewed):
         for url, (location, limit) in cited.get(sid, {}).items():
             links.append(f'<a href="{escape(url)}">{escape(location)}</a> · {escape(limit)}')
             notes.append(f"{location} {url} · {limit}")
+        if chapter["id"] == "governed-model-training-distributed-optimization-and-scaling" and sid in training_alternatives(commit):
+            location, target, reason = training_alternatives(commit)[sid]
+            links.append(f'<a href="{escape(target)}">{escape(location)}</a> · {escape(reason)}')
+            notes.append(f"{location} {target} · {reason}")
         for (source, slug), details in reviewed.items():
             if source != sid:
                 continue
             for d in details:
-                explanation = " · ".join(d[k] for k in ("comparison","quantity","scope"))
+                explanation = d["scope"] if d.get("reading_only") else " · ".join(
+                    d[k] for k in ("comparison","quantity","scope"))
                 links.append(f'<a href="{escape(d["url"])}">{escape(d["locator"])}</a> · {escape(explanation)}')
                 notes.append(d["locator"]+" "+d["url"]+" · "+explanation)
         record["note"] += " Chapter use: " + kind + ". " + " | ".join(notes)
         entries.append(record)
         items.append(f'<li>{label} · {kind}' + ('<ul><li>'+'</li><li>'.join(links)+'</li></ul>' if links else '')+'</li>')
     return entries, items
+
+
+
+def training_alternatives(commit):
+    return {
+        "beastbrain": ("Project note · Nocturne, lines 297–308",
+                       REPO + commit + "/sources/source_notes/beastbrain.md#L297-L308",
+                       "The private draft is unavailable here. Use the note for the proposed schedule only."),
+        "corbens_trainer_project": ("Project note · snapshot and material inspected, lines 24–54",
+                                    REPO + commit + "/sources/source_notes/corbens_trainer_project.md#L24-L54",
+                                    "The underlying workspace is outside the public checkout. This is an inspection summary."),
+        "learning_compute_topology": ("Author manuscript · realization leakage",
+                                      BOOK + "papers/learning_compute_topology.html#realization-leakage",
+                                      "Check how stale updates can change the learning rule before comparing throughput."),
+    }
+
+
+def mapping_audit(chapters, sources, originals, readings, commit):
+    """Classify the declared references separately from extra reading routes."""
+    import csv
+    from collections import Counter
+    from io import StringIO
+
+    counts = Counter()
+    output = StringIO()
+    table = csv.writer(output, lineterminator="\n")
+    table.writerow(["chapter", "source", "reference_group", "locator_in_record",
+                    "available_route", "reading_location", "destination"])
+    for chapter in chapters:
+        for mapping in chapter["claim_source_mappings"]:
+            sid = mapping["source_id"]
+            refs = mapping["passage_refs"]
+            if not refs:
+                raise ValueError(f"{sid} has no recorded reference")
+            group = ("note only" if all(r.startswith("sources/source_notes/") for r in refs) else
+                     "raw only" if all(r.startswith("sources/raw/") for r in refs) else "other or mixed")
+            location = ("line range" if any(re.search(r":\d+-\d+\b", r) for r in refs) else
+                        "page or fragment" if any("#" in r for r in refs) else
+                        "whole note" if group == "note only" else
+                        "URL only" if all(re.fullmatch(r"https://\S+", r) for r in refs) else
+                        "inspect text")
+            counts[group] += 1
+            if group == "note only":
+                counts[location] += 1
+                if sources[sid]["priority"] == "external_literature":
+                    counts["external notes"] += 1
+            extra = readings.get((chapter["id"], sid))
+            if extra:
+                access, label, url = "selected primary reading", extra["locator"], extra["url"]
+            elif chapter["id"] == "governed-model-training-distributed-optimization-and-scaling" and sid in training_alternatives(commit):
+                label, url, _ = training_alternatives(commit)[sid]
+                access = "library passage" if sid == "learning_compute_topology" else "public note"
+            elif sid in originals:
+                access, label, url = "library copy", "Check edition", BOOK + "papers/" + sid + ".html"
+            elif sources[sid]["priority"] == "external_literature":
+                access, label, url = "external record", "Access untested", sources[sid]["url"]
+            else:
+                access, label = "public note", "Original access unconfirmed"
+                url = REPO + commit + "/sources/source_notes/" + sid + ".md"
+            if not url.startswith("https://") or "sources/raw/" in url:
+                raise ValueError(f"Invalid public reading destination for {sid}")
+            table.writerow([chapter["id"], sid, group, location, access, label, url])
+    return output.getvalue(), counts
+
+
+def reading_routes(records, chapters):
+    from hashlib import sha256
+    assigned = {(c["id"], m["source_id"]): m
+                for c in chapters for m in c["claim_source_mappings"]}
+    routes = {}
+    for row in records:
+        if not row.get("reading_only"):
+            continue
+        pair = row["chapter"], row["source"]
+        digest = sha256(json.dumps(assigned.get(pair), sort_keys=True).encode()).hexdigest()
+        if (pair in routes or pair not in assigned or not row["locator"].strip()
+                or not row["url"].startswith("https://") or not row["scope"].strip()
+                or row["mapping_sha256"] != digest):
+            raise ValueError(f"Check primary passage and reviewed assignment for {pair}")
+        routes[pair] = row
+    return routes
 
 
 def export(read, emit, manifest, commit):
@@ -434,13 +522,28 @@ def export(read, emit, manifest, commit):
     urls = {normalize_url(url):sid for sid, source in sources.items()
             for url in (source.get("url"), metadata.get(sid,{}).get("metadata_url")) if url}
     evidence = {}
-    for row in json.loads(read("products/worked_source_locators.json")):
+    locators = json.loads(read("products/worked_source_locators.json"))
+    readings = reading_routes(locators, chapters)
+    table, counts = mapping_audit(chapters, sources, originals, readings, commit)
+    emit("mapping-audit.csv", table)
+    sections.append(
+        '<h2>How close is the citation to the original?</h2>'
+        f'<p><a href="mapping-audit.csv" download>Download the assignment audit</a>. '
+        f'Of {sum(len(c["claim_source_mappings"]) for c in chapters):,} mappings, '
+        f'{counts["note only"]} cite only project notes, including {counts["external notes"]} for external works. '
+        f'{counts["whole note"]} point to whole notes. '
+        f'{counts["raw only"]} cite only material outside the public checkout. '
+        f'Inspect the other {counts["other or mixed"]} individually.</p>'
+        f'<p>The last columns give a separate reading route. {len(readings)} link to selected primary passages. '
+        'A page link locates text. It does not certify support for every claim or guarantee access. '
+        'Check the edition before substituting a library copy for a private draft.</p>')
+    for row in locators:
         if row["source"] not in sources:
             raise ValueError("Unknown source "+row["source"])
         evidence.setdefault(row["chapter"],{}).setdefault((row["source"],row["anchor"]),[]).append(row)
     chapter_links = []
     for c in chapters:
-        entries, items = chapter_entries(c, read(c["file"]).decode(), sources, inventory, urls, originals, evidence.get(c["id"],{}))
+        entries, items = chapter_entries(c, read(c["file"]).decode(), sources, inventory, urls, originals, evidence.get(c["id"],{}), commit)
         details = c["id"]+".html"
         title = escape(c["title"])
         chapter_links.append(group(c["id"], c["title"], entries).replace("</li>", f' · <a href="{details}">Passages and roles</a></li>'))

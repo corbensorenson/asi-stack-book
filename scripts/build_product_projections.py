@@ -164,6 +164,7 @@ class ProductInputs:
         self.capture(ROOT / bibliography.METADATA)
         self.capture(ROOT / "products/worked_source_locators.json")
         self.capture(ROOT / "scripts/research_bibliographies.py")
+        self.capture(ROOT / "scripts/chapter_challenges.py")
         self.capture(ROOT / research.RECORDS)
         for name in (release_trace_tool.EXTENSION, "scripts/release_trace_tool.py",
                      "scripts/release_crossover_sensitivity.py", "scripts/scifact_certification.py"):
@@ -1759,6 +1760,9 @@ def build_evidence(output: Path, status: dict[str, Any], *, inputs: ProductInput
     reader_resources(product_dir, status, inputs, payload)
     studies, study_cards = build_research(product_dir, status, inputs, payload)
     citation_count = build_claim_citations(product_dir, inputs, payload, status["source_commit"])
+    import chapter_challenges
+    challenges = ROOT / chapter_challenges.PATH
+    challenge_cards = chapter_challenges.cards(inputs.data[challenges] if inputs else challenges.read_bytes(), graph_link)
     published_groups: list[dict[str, Any]] = []
     for group in EVIDENCE_GROUPS:
         published_entries: list[dict[str, Any]] = []
@@ -1848,6 +1852,7 @@ def build_evidence(output: Path, status: dict[str, Any], *, inputs: ProductInput
         '<p><a href="research-agenda.html">Active research agenda</a> · <a href="search-transfer.html">Reserved search results</a> · <a href="bibliographies/index.html">Bibliography downloads</a> · <a href="proof-declarations.html">Cite a Lean declaration</a> · '
         f'<a href="research-studies.json">Study data and citations</a>{comparison_link}</p>'
         f'{compact_research_links()}<div class="grid">{study_cards}</div>'
+        f'{challenge_cards}'
         '<h2>Follow a claim into its evidence</h2>'
         '<p><a href="claim-citations.html">Cite a selected non-core claim</a> with its recorded scope and exact result.</p>'
         '<ul><li><strong>Authority at a write.</strong> Read the '

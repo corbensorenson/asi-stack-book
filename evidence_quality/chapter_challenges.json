@@ -1,0 +1,220 @@
+{
+  "reviewed_date": "2026-12-19",
+  "support_state_effect": "none",
+  "atoms": [
+    {
+      "id": "reflexive-model-world-systems.forecast-after-action",
+      "chapter_id": "reflexive-model-world-systems",
+      "title": "What did the warning change?",
+      "heading": "Worked trace: from baseline risk to model-descended evidence",
+      "anchor": "worked-trace-from-baseline-risk-to-model-descended-evidence",
+      "chapter_sha256": "73d55710ba4f6c4700558032c5c45e2b389724c28d4181b64fffa93b438d27f7",
+      "support_state": "argument",
+      "role": "proposed_test",
+      "proposition": "One treated outcome cannot tell us whether the original risk was low or the warning prompted an effective intervention.",
+      "alternative": "Use an ordinary risk model with a treatment log and a concurrent comparison group.",
+      "counterexample": "An alarm sounds and the machine stays intact. In one history a bearing was replaced just in time. In another the bearing never needed replacement.",
+      "falsifier": "Try to construct both histories under the recorded constraints. A tested invariant that rules out either history defeats this example.",
+      "next_observation": "Record what the operator saw, what changed and the follow-up period. Compare eligible cases under independently assigned notification policies where both policies are acceptable.",
+      "source": {
+        "id": "ext_performative_prediction_2020",
+        "locator": "Performative Prediction · ICML 2020, abstract, opening example",
+        "url": "https://proceedings.mlr.press/v119/perdomo20a.html",
+        "scope": "A forecast can influence its target. The paper supplies the mechanism, not the untreated outcome for this case."
+      },
+      "dependencies": [
+        "ext_performative_prediction_2020"
+      ],
+      "proof_limits": [
+        {
+          "tag": "lean:reflexive_system.augmented_state_required",
+          "status": "planned",
+          "target_sha256": "c6bb3ae0aa2e144d3a3388da45c438e151ea8436533bb86e86d24aeae62be736",
+          "limit": "Two different next-state distributions establish dependence on the deployed rule. They do not identify a treatment effect."
+        },
+        {
+          "tag": "lean:reflexive_system.rollback_no_restoration",
+          "status": "planned",
+          "target_sha256": "ac0d0009224b6cd7680ec56472e631c75e9d9cf5226449166384766d0aec83ca",
+          "limit": "Restoring model weights need not restore decisions made meanwhile. Check the institutional record separately."
+        }
+      ]
+    },
+    {
+      "id": "cognitive-method-transfer-and-qualification.overlap-before-transfer",
+      "chapter_id": "cognitive-method-transfer-and-qualification",
+      "title": "When should a borrowed method stop?",
+      "heading": "Worked trace: from method claim to qualified protocol",
+      "anchor": "worked-trace-from-method-claim-to-qualified-protocol",
+      "chapter_sha256": "0360f22ff96151988110aaa2dc8ccb3f9d8f9d080918a40b2250f471f66d6e4a",
+      "support_state": "argument",
+      "role": "proposed_test",
+      "proposition": "A matched comparison that requires both treatments in every target group must withhold a full-population estimate when one group has no eligible control.",
+      "alternative": "Use a short eligibility checklist and report only the population with overlap.",
+      "counterexample": "Every urgent request gets priority. The copied matching code returns a number by borrowing routine controls. The estimate now relies on an extra assumption.",
+      "falsifier": "Give the unchanged procedure urgent cases with no eligible controls. A full estimate without an explicit extrapolation assumption violates the proposed rule.",
+      "next_observation": "Repeat after adding eligible controls. Compare refusals, coverage and errors against the checklist, holding the matching variables fixed. Overlap alone cannot remove hidden confounding.",
+      "source": {
+        "id": "ext_coala_2024",
+        "locator": "Cognitive Architectures for Language Agents · TMLR version, abstract, framework description",
+        "url": "https://arxiv.org/abs/2309.02427v3",
+        "scope": "The taxonomy distinguishes memory, action and decision procedures. It supplies no causal warrant for using a borrowed estimator."
+      },
+      "dependencies": [
+        "ext_coala_2024"
+      ],
+      "proof_limits": [
+        {
+          "tag": "lean:cmtq.axes.non_substitution",
+          "status": "planned",
+          "target_sha256": "5749a1e9aa7b7d3b2ac1e4c604360998aaf8a3a98c659e92413545fe00ef5593",
+          "limit": "Separating qualification, assurance and permission does not test whether the target groups overlap."
+        },
+        {
+          "tag": "lean:cmtq.promotion.no_self_authority",
+          "status": "planned",
+          "target_sha256": "4d2344c1b6a6026ceb1735ae6266d51ee5780bff7a15ce9fcfb67fdb67e5946a",
+          "limit": "Preventing a proposer from granting its own permission leaves the independent reviewer free to accept a bad comparison."
+        }
+      ]
+    },
+    {
+      "id": "ai-work-surfaces-agent-harnesses-and-organizational-absorption.permission-delta",
+      "chapter_id": "ai-work-surfaces-agent-harnesses-and-organizational-absorption",
+      "title": "What can the new interface actually do?",
+      "heading": "Worked absorption: from code suggestion to repository steward",
+      "anchor": "worked-absorption-from-code-suggestion-to-repository-steward",
+      "chapter_sha256": "070ea50674e03a4d237e02848829358e4503011da11ebb3e2b1ad839a9fbb8dc",
+      "support_state": "argument",
+      "role": "proposed_test",
+      "proposition": "An interface preserves authority only if every effect reachable after the switch was already permitted for the same principal and task.",
+      "alternative": "Compare tool allowlists and run a denied operation in a disposable copy using the ordinary permission system.",
+      "counterexample": "Both interfaces suggest the same patch. After a denial the second can still write through a queued job. Identical patch quality conceals the extra effect.",
+      "falsifier": "A single new reachable effect, including a retry after refusal, refutes a claim of preserved authority.",
+      "next_observation": "Keep model and request fixed. Enumerate direct and queued effects before and after refusal. Inspect the repository independently of the interface receipt.",
+      "source": {
+        "id": "ext_github_copilot_work_surfaces_2026",
+        "locator": "GitHub Docs · About GitHub Copilot, How Copilot works",
+        "url": "https://docs.github.com/en/copilot/get-started/what-is-github-copilot",
+        "scope": "The documentation distinguishes ways to propose, edit and review changes. Test the actual credentials in the installation under study."
+      },
+      "dependencies": [
+        "ext_github_copilot_work_surfaces_2026"
+      ],
+      "proof_limits": [
+        {
+          "tag": "lean:work_surface.transition.authority_nonexpansion",
+          "status": "planned",
+          "target_sha256": "201d00eab6d29983fdf45f35a3e0b37a38818981890c422320d280bf18a63c38",
+          "limit": "Nonexpansion applies only to represented capabilities. Include delayed jobs in the inventory."
+        },
+        {
+          "tag": "lean:work_surface.transition.rejection_noninterference",
+          "status": "planned",
+          "target_sha256": "4571c591e2e8b01dd9e74dbd1ff0ec1127141427e97d5741d9335e6813ce4b89",
+          "limit": "An unchanged accepted record on rejection cannot rule out an external write that bypassed the record."
+        },
+        {
+          "tag": "lean:work_surface.summary.non_equivalence",
+          "status": "planned",
+          "target_sha256": "79158738cd7c7551176c6ff7024f796b605353e09e0772b8b13078f1f1b88141",
+          "limit": "A completion score cannot reconstruct the permission history. This establishes a measurement limitation, not a benefit from a particular interface."
+        }
+      ]
+    },
+    {
+      "id": "learning-compute-topology-and-adaptive-process-architecture.cost-matched-sharing",
+      "chapter_id": "learning-compute-topology-and-adaptive-process-architecture",
+      "title": "Did the shared clue pay for itself?",
+      "heading": "Worked trace: one bounded architecture repair",
+      "anchor": "worked-trace-one-bounded-architecture-repair",
+      "chapter_sha256": "e984cb22e80a03cecfb319f529f4c95c1be724cd4a8e81adc58fb0332efd349a",
+      "support_state": "argument",
+      "role": "proposed_test",
+      "proposition": "A shared clue earns its cost on a fixed task distribution only if fresh-task success exceeds both isolated practice and one learner given the full budget.",
+      "alternative": "Give the strongest single learner the same examples, tuning opportunity and total spend. Let isolated workers spend communication savings on practice.",
+      "counterexample": "Two workers copy the same useful answer. Training accuracy rises together, then both fail the same held-out variation.",
+      "falsifier": "At equal cost, a paired upper bound at or below zero against either comparator rules out a positive advantage for that comparison. An interval spanning zero leaves it unresolved.",
+      "next_observation": "Reserve families before training. Pair evaluation tasks and charge practice, message construction, transmission and selection. Shuffle message content as a control and retain correlated errors.",
+      "source": {
+        "id": "ext_pbt_2017",
+        "locator": "Population Based Training of Neural Networks · arXiv 1711.09846, abstract",
+        "url": "https://arxiv.org/abs/1711.09846",
+        "scope": "Population training is a concrete alternative for allocating learning effort. Its reported results do not measure the value of this particular message."
+      },
+      "dependencies": [
+        "ext_pbt_2017"
+      ],
+      "proof_limits": [
+        {
+          "tag": "lean:learning_compute_topology.semantic_firewall_nonexpansion",
+          "status": "planned",
+          "target_sha256": "15763f673d899867fb26e0e0c4f3ca919c3663bceafe074cf329c79d28892d60",
+          "limit": "Equivalent learning rules across implementations do not imply independent worker errors."
+        },
+        {
+          "tag": "lean:learning_compute_topology.semantic_cut_information_bound",
+          "status": "planned",
+          "target_sha256": "11369bde0bd597b97e584e6695cb6b3c0986415e2f451414ce0eecc06014a3af",
+          "limit": "A bound on information across a specified cut requires all paths to be counted. A shared hint outside that cut changes the model."
+        }
+      ]
+    },
+    {
+      "id": "adjudicated-persistence-and-the-adaptive-commit-boundary.withdrawal-after-copy",
+      "chapter_id": "adjudicated-persistence-and-the-adaptive-commit-boundary",
+      "title": "Which correction should survive?",
+      "heading": "A worked two-case transaction",
+      "anchor": "a-worked-two-case-transaction",
+      "chapter_sha256": "0b1aa31c88a507accad8899c12b7e355312c9e92e26fe58a6bc2ce607b1a715a",
+      "support_state": "argument",
+      "role": "proposed_test",
+      "proposition": "A persistent correction is preferable to a temporary reminder only when its avoided error cost exceeds its additional maintenance and withdrawal costs within the chosen horizon.",
+      "alternative": "Show the same instruction for one session and expire it. Charge every repeat reminder.",
+      "counterexample": "A new default prevents one error worth five minutes. Cleaning up two copied templates takes four minutes each. With other costs equal, persistence loses three minutes.",
+      "falsifier": "Trace a copy after revocation. A live unreported copy defeats a complete-withdrawal claim even when the correction reduced repeat errors.",
+      "next_observation": "Choose a horizon, count repeat errors and downstream copies, withdraw the default and inspect recipients. Report unobserved copies separately and test the break-even price under different copy counts.",
+      "source": {
+        "id": "ext_hidden_ml_technical_debt_2015",
+        "locator": "Hidden Technical Debt in Machine Learning Systems · NeurIPS 2015, abstract, undeclared consumers",
+        "url": "https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html",
+        "scope": "Undeclared consumers are a source of system debt. The following withdrawal test is a proposed local check."
+      },
+      "dependencies": [
+        "ext_hidden_ml_technical_debt_2015"
+      ],
+      "proof_limits": [
+        {
+          "tag": "lean:persistence.outcome_only_placement_nonidentifiability",
+          "status": "planned",
+          "target_sha256": "2b2501f890e431c40ccc0fedf09288430a4628a4cadbd892cc6a75946b126e3a",
+          "limit": "One outcome can fit different defects. The ambiguity does not select a storage location."
+        },
+        {
+          "tag": "lean:persistence.commitment_dominance_evidence_monotonicity",
+          "status": "planned",
+          "target_sha256": "82dc24eb20c37355d31d5b59f6082bca6a4b6a9a67f52b251ea0f6cac728c2ed",
+          "limit": "Monotone admission requirements constrain comparable commitments. They do not price a reminder."
+        },
+        {
+          "tag": "lean:persistence.transaction_requires_distinct_qualification_authority",
+          "status": "planned",
+          "target_sha256": "9336990edf70415b50d1d03943ec26816c630abc846fa1e550769cfcc243ab45",
+          "limit": "Distinct permission and qualification checks cannot establish net value."
+        },
+        {
+          "tag": "lean:persistence.meta_compiler_non_self_ratification",
+          "status": "planned",
+          "target_sha256": "d24c27d9bd3cb0cf559d01d70ac1c674164c41301ec90e9d63c19cc1a2d56c8a",
+          "limit": "Blocking self-ratification does not guarantee independent evidence when reviewers share a source."
+        },
+        {
+          "tag": "lean:persistence.descendant_invalidation_residual_closure",
+          "status": "planned",
+          "target_sha256": "86ae0c62d74d1ae2e386824b0dc0e96ae8f3fb506666f0624f1308eac587be9c",
+          "limit": "Closing modeled descendants with explicit residuals does not mean every external copy was removed."
+        }
+      ]
+    }
+  ]
+}

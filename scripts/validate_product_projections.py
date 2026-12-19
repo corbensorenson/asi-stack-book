@@ -210,6 +210,17 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
             if (not target.is_file() or load(target) != publication_measurements(run, result)
                     or f'href="{name}"' not in (registry / research.study_page(study["id"])).read_text()):
                 errors.append("Typed release measurements differ from the cited result or lack a run link: " + name)
+    import chapter_challenges
+    challenge_index = (registry / "index.html").read_text()
+    for challenge in json.loads(read(chapter_challenges.PATH))["atoms"]:
+        if not all(escape(challenge[field]) in challenge_index for field in (
+            "proposition", "alternative", "counterexample", "falsifier", "next_observation"
+        )):
+            errors.append("Missing comparison for " + challenge["id"])
+        if site:
+            chapter = site / "chapters" / (challenge["chapter_id"] + ".html")
+            if f'id="{challenge["anchor"]}"' not in chapter.read_text():
+                errors.append("Missing example for " + challenge["id"])
     citations = list(graph.claim_citations(read))
     citation_page = registry / "claim-citations.html"
     citation_data = registry / "claim-citations.json"

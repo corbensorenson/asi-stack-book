@@ -219,7 +219,8 @@ With $6\times10^{15}$ operations, a 10-million-parameter design could see
 about 100 million tokens. Doubling parameters halves the tokens at that
 budget. Which should you choose? Measure both on a common validation
 set at matched compute. Compare actual wall time and inference cost too.
-[Hoffmann and colleagues, §3.2 and Figure 3](https://arxiv.org/pdf/2203.15556#page=5)
+[Hoffmann and colleagues, §3.2](https://arxiv.org/pdf/2203.15556v1#page=5)
+and [Figure 3](https://arxiv.org/pdf/2203.15556v1#page=6)
 show how to compare loss along fixed-compute curves. A fitted optimum
 depends on the data, architecture and regime.
 

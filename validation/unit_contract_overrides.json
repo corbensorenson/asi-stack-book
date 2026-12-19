@@ -986,7 +986,9 @@
         "experiments/researcher_search_transfer/*.json",
         "experiments/scifact_retrieval_followup/ceiling.json",
         "skills/asi-stack-reader/scripts/read_book.py",
-        "status/public_status_config.json"
+        "status/public_status_config.json",
+        "scripts/chapter_challenges.py",
+        "evidence_quality/chapter_challenges.json"
       ],
       "output_contract": "Regenerate all three product routes and reject non-22 or out-of-order narrative selection, incomplete or duplicated unit ownership, hidden or stale specialist-owner routes, stale distinct responsibilities, support inflation, missing plain/normative/machine projections, unbounded machine contracts, omitted-reference loss, incomplete reference coverage, canonical-count drift, support promotion, changed evidence snapshots, or a stale unit-crosswalk digest. Verify graph navigation, evidence boundaries, and installed companion identity.",
       "output_assertions": [

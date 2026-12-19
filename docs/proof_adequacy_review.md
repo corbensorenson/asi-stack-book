@@ -49,6 +49,27 @@ python3 -B -m unittest discover -s tests -p test_proof_premises.py -v
    [separate read of the intended receiver](reader_manuscript_review.md#which-receiver-got-the-prediction).
    No step here proves byte recovery or enforces a production grant.
    [Authority dossier](../evidence_quality/proof_model_dossiers/system-boundaries-and-authority.md)
+
+   **What if recovery requires a receipt for this write?** Consider attempt
+   71, operation 201, object 301, version 11. A separate
+   [Lean rule](../tests/recovery_receipts.lean) and
+   [Python consumer](../scripts/recovery_receipts.py) check all four fields,
+   compare the version still present, require declared independence and
+   consume a previously unused observation serial. In a grid of 128
+   cases, only the matching write at version 11 with independence declared
+   and fresh serial 51 passes. Object 302, a report of version 10, a
+   concurrent update to version 12 and reuse of serial 50 each fail.
+   Reusing 51 also fails after consuming it.
+
+   Lean proves identity on admission and rejection of the same serial
+   in the returned state. The 128 cases check agreement with Python.
+   Run `python3 -B -m unittest discover -s tests -p test_recovery_receipts.py`
+   from the checkout. This separate test leaves the earlier counterexample
+   intact. It assumes truthful identifiers, globally unique observation
+   serials, a retained consumption history and an atomic version check.
+   Two workers reading the same old history can both pass. Neither the
+   check nor the proof observes a restored byte or authenticates a witness.
+
 2. **Can evidence review promote a claim?** Supply the same claim,
    proposition, obligation, predicate and current state with a fresh
    event relative to the last recorded event. The [two rejection rules](../lean/AsiStackProofs/EvidenceTransitionRefinement.lean#L180-L209)

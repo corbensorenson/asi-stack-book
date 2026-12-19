@@ -178,5 +178,425 @@
     "comparison": "Image-service exercise: DINOv2 versus Patch-MLP",
     "quantity": "1.03 versus 0.87 ms per image",
     "scope": "RTX 3090, ten single-image forward passes"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_eggroll_hyperscale_es_2026",
+    "locator": "§4.2 · hardware implementation",
+    "url": "https://arxiv.org/html/2511.16652v2#S4.SS2",
+    "scope": "The base matrix is shared across different input rows. The low-rank term varies by perturbation. This algebra alone predicts no speedup.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "389dddb12112f472c6d363594fb534c7e8ef1df1e75ff7cc0a8f29e728a61495"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_openai_es_2017",
+    "locator": "Abstract · distributed estimation",
+    "url": "https://arxiv.org/pdf/1703.03864v2#page=1",
+    "scope": "Separate communicating scalar fitness from evaluating the perturbed policies. Cheap messages still require rollouts.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "d053bc152b3687ae82ae36641b282493045154b55e8403e30065eaf21203aea7"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_mezo_2023",
+    "locator": "Figure 1 · OPT-13B",
+    "url": "https://arxiv.org/pdf/2305.17333v3#page=2",
+    "scope": "Read task scores alongside the baselines. Lower memory for a gradient estimate does not imply a lower total search cost.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "2ff02502a1e2c940d592102ed2a97742576f7bb59d3280f6228923c2b3e9dff2"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_forward_forward_2022",
+    "locator": "Abstract · positive and negative passes",
+    "url": "https://arxiv.org/pdf/2212.13345v1#page=1",
+    "scope": "The two local passes need a way to construct negative data. Include that choice in a comparison with backpropagation.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "389901a2cc87106c98342a902b056384a6d6ccc21903d3a8f315c88bbf8828e4"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_proof_of_learning_2021",
+    "locator": "Abstract · training evidence",
+    "url": "https://arxiv.org/pdf/2103.05633v1#page=1",
+    "scope": "A record of training supports a check on how weights were obtained. Model quality requires another test.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "6fc13a900796db782be52fa0c61864a6924b10fd17a42d8f2ae4079ceae95d06"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_test_time_training_2020",
+    "locator": "ICML 2020 abstract · test-time training",
+    "url": "https://proceedings.mlr.press/v119/sun20b.html",
+    "scope": "An unlabeled input supplies a self-supervised update. Decide whether it survives the request before comparing examples.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "bc41415d983809e1244ec486f2f48f0eef37fce52d7ae2f05267fa9b32eea7b9"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_curriculum_learning_2009",
+    "locator": "ICML 2009, p. 1 · abstract",
+    "url": "https://icml.cc/2009/papers/119.pdf#page=1",
+    "scope": "An ordering intervention changes what is seen first. Keep the set of examples fixed when testing order.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "1e1ff326bfff1d3eb61db08942747a23226b4f900eca9d82a28f374e36b342bc"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_llama3_herd_2024",
+    "locator": "Abstract · model family",
+    "url": "https://arxiv.org/pdf/2407.21783v3#page=1",
+    "scope": "Identify which model and training stage a comparison covers before generalizing from the largest model.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "b62b9b75dc190fa2fc99959747a844a23ebf4a651b2d33de3ebb8949d8f17241"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_megatron_distributed_training_2021",
+    "locator": "Abstract · parallelism",
+    "url": "https://arxiv.org/pdf/2104.04473v5#page=1",
+    "scope": "The measurement concerns a combination of parallelization strategies on a specified cluster. Device count alone cannot predict utilization.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "1705d280860dc473aa2fb7a9fb115d77753111f8cf148f075a4932f1228e0179"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_zero_optimizer_2019",
+    "locator": "Figure 1 · memory per device",
+    "url": "https://arxiv.org/pdf/1910.02054v3#page=3",
+    "scope": "Distinguish optimizer state, gradients and parameters. Partitioning one category leaves other allocations to account for.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "053871aa1b5c68afaa0dc29192b285d0a6a64d9aedb85a87cbf300992357398c"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_gspmd_2021",
+    "locator": "Abstract · compiler partitioning",
+    "url": "https://arxiv.org/pdf/2105.04663v2#page=1",
+    "scope": "The compiler maps graph operations to devices. Check update order and numerical differences separately.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "a1c03713a62e50bdcae8365454fb9296bc9299934d46241dc8e32bb107f73f35"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_datastates_llm_2024",
+    "locator": "Abstract · asynchronous checkpointing",
+    "url": "https://arxiv.org/pdf/2406.10707v1#page=1",
+    "scope": "Overlapping checkpoint work with training changes visible stalls. Check durability and restart separately.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "6b990045f6b1ad4cfdea64c4c77b24f050dc4b9a3228ba118a2a465fb582de02"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_pytorch_distributed_checkpoint_2026",
+    "locator": "PyTorch 2.9 · Distributed Checkpoint, differences from torch.save and torch.load",
+    "url": "https://docs.pytorch.org/docs/2.9/distributed.checkpoint.html",
+    "scope": "Check the state dictionary and loading destination. Successful deserialization alone does not reproduce a data cursor.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "c8dc5f165d4b15198e4140428cb4695713cee9f00bc3e82b04749397968f0da4"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_mlperf_training_v6_2026",
+    "locator": "MLPerf Training v6.0 release · GPT-OSS 20B workload",
+    "url": "https://mlcommons.org/2026/06/mlperf-training-v6-0-results/",
+    "scope": "The workload measures a selected portion of training. Preserve its workload and quality target when comparing results.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "99e2b3f99e7ab1dc2f67359fb1cad3512fbceaf9475bafef371fbbb7a3e7b631"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_adam_2015",
+    "locator": "Algorithm 1 · moment updates",
+    "url": "https://arxiv.org/pdf/1412.6980v9#page=2",
+    "scope": "Locate the moment estimates, step index and bias correction. A weight-only restart omits state used by the next update.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "f187248c2864d49cabedee45b94cd71a28850793cbc933f7c0a1247e7b052618"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_amsgrad_2018",
+    "locator": "ICLR 2018 abstract · convergence example",
+    "url": "https://arxiv.org/pdf/1904.09237v1#page=1",
+    "scope": "The counterexample limits a convergence claim. It does not rank optimizers across language-model training runs.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "3d1137e7b58c9cca7c53f9178d8063b817208c79e14af5ab33b51b8b54c3ebb9"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_adamw_2019",
+    "locator": "ICLR 2019 abstract · regularization",
+    "url": "https://arxiv.org/pdf/1711.05101v3#page=1",
+    "scope": "Separate weight decay from adding a penalty to the gradient. Adaptive rescaling makes this distinction consequential.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "86a0b46e2acafc24d74888c1e8c5979809891cd5f832c9e0d2218b77e8078dcc"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_adafactor_2018",
+    "locator": "ICML 2018 abstract · factored second moments",
+    "url": "https://proceedings.mlr.press/v80/shazeer18a.html",
+    "scope": "Identify which statistics a matrix factorization replaces before calculating memory saved.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "d5781c2f80f95691704460857b53bda19aed3784291e212c9428d0cdedfd10c4"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_lamb_2019",
+    "locator": "Abstract · large batches",
+    "url": "https://arxiv.org/pdf/1904.00962v5#page=1",
+    "scope": "Layerwise adaptation and the training batch change together in many recipes. Test matched batches before attributing a gain.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "f4b3636533ec058a1194686ac540a522d49c34b7ce202b992ca88f2c2d7512f2"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_shampoo_2018",
+    "locator": "ICML 2018 abstract · tensor preconditioning",
+    "url": "https://proceedings.mlr.press/v80/gupta18a.html",
+    "scope": "State cost depends on tensor dimensions. Convergence conditions in the convex analysis restrict the inference.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "74904886cd04f847b2050ad2de39c3a4ef40ecb808d8e69b307cdc17dd3dce0d"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_kfac_2015",
+    "locator": "ICML 2015 abstract · curvature approximation",
+    "url": "https://proceedings.mlr.press/v37/martens15.html",
+    "scope": "An approximate block structure replaces the full curvature calculation. Count factor formation and updates.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "42e8a7f79c704bf1215e0bd2d9fc30f601e3f57d53df4c7553559d8fad2a36f1"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_lion_2023",
+    "locator": "Abstract · program search",
+    "url": "https://arxiv.org/pdf/2302.06675v4#page=1",
+    "scope": "Distinguish searching for the optimizer from applying the selected update. Include the search budget when assessing discovery cost.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "ddfcda18c0ee4aae8015e9b9b59fd04f6374982aac2deaaa13fb71565c47ce17"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_sophia_2023",
+    "locator": "Figure 1 · GPT training",
+    "url": "https://arxiv.org/pdf/2305.14342v4#page=2",
+    "scope": "Read the horizontal cost axis and target loss before quoting a speed ratio. Curvature estimation has a separate cost.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "8afa1a3bf542cc7919e38daeb2af4fdf522e5567bbbdbb2e86e1223e4bba79c8"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_soap_2024",
+    "locator": "Abstract · preconditioned basis",
+    "url": "https://arxiv.org/pdf/2409.11321v2#page=1",
+    "scope": "Track the basis change as well as Adam state. Refresh frequency affects both cost and behavior.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "c8607c6158867f2bae7eeb5c3178554aad883e05647cc08511af56eac6fa2463"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_schedule_free_2024",
+    "locator": "Figure 1 · schedule comparison",
+    "url": "https://arxiv.org/pdf/2405.15682v4#page=2",
+    "scope": "Compare the same training horizon and evaluation weights. Removing a prescribed decay schedule does not eliminate tuning.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "d02dc781e1469a5ed5f74265dd1d4d59e7698d553d82be2a035b5f0b3ef45103"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_mup_2022",
+    "locator": "Figure 1 · learning-rate transfer",
+    "url": "https://arxiv.org/pdf/2203.03466v2#page=2",
+    "scope": "The parameterization affects whether a useful learning rate transfers across widths. Check the family before reusing a sweep.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "088ca8158bbf35422248e97bff8dbee582a2c92f5a3b0cb749ed9185f588b63c"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_modular_norm_2024",
+    "locator": "Figure 1 · modular norm",
+    "url": "https://arxiv.org/pdf/2405.14813v1#page=2",
+    "scope": "Learning-rate transfer is conditional on how modules are scaled. A change in composition can change the comparison.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "7531424cd5e406871055fea9af33f42036b7d11cde77245d475a9ff315f52bab"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_muon_scalable_2025",
+    "locator": "Figure 1 · scaling comparison",
+    "url": "https://arxiv.org/pdf/2502.16982v1#page=1",
+    "scope": "Inspect the complete optimizer recipe and model regime before attributing a scaling difference to orthogonalization.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "f1a3e34676f762240c5a20cd2cd0a0f88eed1a8e1f1653b287f3bee994d3498b"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_muon_spectral_norm_2026",
+    "locator": "Preprint v2, abstract · spectral norm",
+    "url": "https://arxiv.org/pdf/2506.15054v2#page=1",
+    "scope": "The analysis concerns a constrained optimization interpretation. Use the preprint for the mechanism, not a claim about the final version or wall time.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "52c31cab38c5875354ddfd40589bfd8889c4413eca955a9c4ffde62e0714b99e"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_simhack_2026",
+    "locator": "Figure 1 · prediction pipeline",
+    "url": "https://arxiv.org/pdf/2610.28707v1#page=2",
+    "scope": "A forecast of reward hacking depends on the training traces used to learn it. Inspect future behavior independently.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "240359b7466eb3a2c1d5a04f3960235b217fc25c3be86f682573f8fd11d5c9aa"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_expert_coupling_2026",
+    "locator": "Abstract · correlated placement",
+    "url": "https://arxiv.org/pdf/2610.09372v1#page=1",
+    "scope": "Separate moving tokens from choosing expert locations. Recheck the result when token traffic changes.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "14eeeea3939be258ff11a58d1453a51df6e28fc49e103b5b04e9ed32bfd4dcaa"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_regmix_2024",
+    "locator": "Figure 1 · data mixture comparison",
+    "url": "https://arxiv.org/pdf/2407.01492v2#page=1",
+    "scope": "Compare the proxy model ranking with the larger model ranking. A useful proxy still needs a held-out check.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "d99000d6174a230cc9957b25caa74c540ffa026e65eef0809230863bf4a45559"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_doremi_2023",
+    "locator": "Figure 1 · domain reweighting",
+    "url": "https://arxiv.org/pdf/2305.10429v4#page=2",
+    "scope": "Keep the reference model and proxy optimization in the budget when evaluating the selected mixture.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "024e217b190c6d9f77c69f636b10af6274124930cc2fed6675e05af1caea1e04"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_data_lr_schedules_2026",
+    "locator": "§2 · data and learning-rate schedules",
+    "url": "https://arxiv.org/html/2610.29348v2",
+    "scope": "Compare the timing of a mixture change with the timing of decay. Neither schedule has a context-free optimum.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "bfb026ceb57ac472d2bb736534d9d12f1cc8f9532706e8f66bbd5ca7d28b5786"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_pretraining_learning_dynamics_2026",
+    "locator": "Figure 1 · data ordering",
+    "url": "https://arxiv.org/pdf/2601.21698v2#page=2",
+    "scope": "Compare training trajectories as well as final loss. Equal endpoints can hide differences during learning.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "0298939d874db818582e0fb5a12fe4fbace173468723e61eecf980015a917b64"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_code_in_pretraining_2025",
+    "locator": "ICLR 2025, p. 1 · abstract",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/c513d1786f85531fac7050947736265f-Paper-Conference.pdf",
+    "scope": "Separate the amount of code from the total training budget and model size. The tested scales bound the comparison.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "70aec9dceebe7268d5c078e059d7329d254376c1bcc9c77422a87ca8e20ac2c1"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_instruction_pretraining_2024",
+    "locator": "EMNLP 2024 abstract · instruction pre-training",
+    "url": "https://aclanthology.org/2024.emnlp-main.148/",
+    "scope": "Distinguish supervision constructed for pretraining from instruction tuning after training.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "2046747d80fce8ffcb103001672de373fc2fb6138a4c1bd4d2019b276e9832a2"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_bilingual_grammar_order_2025",
+    "locator": "ACL 2025 abstract · bilingual representations",
+    "url": "https://aclanthology.org/2025.acl-long.1010/",
+    "scope": "The second language enters a model with an existing training history. Do not assume a symmetric effect of reversing the order.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "ca7870f0a6319f53ad369ca0492c30141d70f3846c049b14d92d17a3817cb6df"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_skill_it_2023",
+    "locator": "NeurIPS 2023 abstract · skills framework",
+    "url": "https://papers.nips.cc/paper_files/paper/2023/hash/70b8505ac79e3e131756f793cd80eb8d-Abstract-Conference.html",
+    "scope": "Check whether practicing one skill changes another before allocating the remaining examples.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "f394ed48d6cf69902d8555e3bd7352c00041c0f6a3ec3a4ad0b2c18e5beab235"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_environment_tuning_2025",
+    "locator": "Abstract · environment tuning",
+    "url": "https://arxiv.org/pdf/2510.10197v2#page=1",
+    "scope": "Changing the training environment is a separate intervention from changing the model. Evaluate on an unchanged target environment.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "75653c3e248d035012cf383221bb2db4dfe0820344bc451a33cc799a635d4b9e"
+  },
+  {
+    "chapter": "governed-model-training-distributed-optimization-and-scaling",
+    "source": "ext_kimi_k3_2026",
+    "locator": "Technical report v2, p. 19 · MoonEP",
+    "url": "https://arxiv.org/pdf/2607.24653v2#page=19",
+    "scope": "Count movement of both expert parameters and tokens. Per-rank balance is one part of the total communication bill.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "fa02e2b113eef9aa72babd0b06a227ff239871279769e0f2e5088dc96b4caff9"
+  },
+  {
+    "chapter": "the-efficient-asi-hypothesis",
+    "source": "ext_chinchilla_compute_optimal_2022",
+    "locator": "§3.2, Figure 3 · fixed compute profiles",
+    "url": "https://arxiv.org/pdf/2203.15556v1#page=6",
+    "scope": "Each curve fixes compute while model size and training tokens trade off. The fitted minimum depends on the tested family. Deployment cost is a different objective.",
+    "reading_only": true,
+    "anchor": "",
+    "mapping_sha256": "2672144798552e9a9e687e8cae6fbe4cf172e5d3885076d87df20bb459bb0879"
   }
 ]

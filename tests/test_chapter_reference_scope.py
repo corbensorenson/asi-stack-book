@@ -43,16 +43,39 @@ class ChapterReferenceScopeTests(unittest.TestCase):
 
     def test_counts_separate_claim_records_from_targets(self):
         report = substance.reference_report(self.current, self.proofs, self.chapters)
-        self.assertIn("64 in the main registry, 20 supplemental only, 5 with proof targets only", report)
-        owners = [row for row in self.rows if all(ref["source_path"] == "proofs/proof_manifest.json"
-                                                   for ref in row["atom_refs"])]
-        self.assertEqual(14, sum(len(row["atom_refs"]) for row in owners))
-        for row in owners:
-            count = len(row["atom_refs"])
-            self.assertIn(f'{row["chapter_id"]}: {count} targets, {count} planned', report)
+        self.assertIn("64 in the main registry, 25 supplemental only, 0 with proof targets only", report)
+        owners = [r for r in self.rows if r["atom_refs"][0]["source_path"] == substance.chapter_challenges.PATH]
+        self.assertEqual(5, len(owners))
+        self.assertEqual(14, sum(p["chapter_id"] in {r["chapter_id"] for r in owners}
+                                 for p in self.proofs if p["status"] == "planned"))
+
+    def test_reject_unrelated_source_missing_locator_stale_chapter_and_changed_plan(self):
+        module = substance.chapter_challenges
+        packet = substance.load(substance.ROOT / module.PATH)
+        for change in ("source", "locator", "chapter", "target", "status"):
+            candidate = copy.deepcopy(packet)
+            row = candidate["atoms"][0]
+            if change == "source":
+                row["source"]["id"] = "ext_chinchilla_compute_optimal_2022"
+                row["dependencies"] = [row["source"]["id"]]
+            elif change == "locator":
+                row["source"]["locator"] = ""
+            elif change == "chapter":
+                row["chapter_sha256"] = "0" * 64
+            elif change == "status":
+                row["proof_limits"][0]["status"] = "implemented"
+            else:
+                row["proof_limits"][0]["target_sha256"] = "0" * 64
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                module.validate(candidate, self.chapters, self.proofs)
 
     def test_mixed_foreign_duplicate_and_changed_target_rejected(self):
-        owner = next(r for r in self.rows if r["atom_refs"][0]["source_path"] == "proofs/proof_manifest.json")
+        # Keep a real proof-only example for the historical fallback contract.
+        owner = next(r for r in self.rows if r["atom_refs"][0]["source_path"] == substance.chapter_challenges.PATH)
+        owner = dict(owner, atom_refs=[dict(atom_id=p["tag"], source_path="proofs/proof_manifest.json")
+                                       for p in self.proofs if p["chapter_id"] == owner["chapter_id"]])
+        self.assertIn("1 with proof targets only", substance.reference_report(
+            {"chapter_records": [owner]}, self.proofs, self.chapters))
         for change in ("mixed", "foreign", "duplicate", "status"):
             candidate = copy.deepcopy(owner)
             refs = candidate["atom_refs"]

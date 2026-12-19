@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import chapter_challenges
 from projection_files import install_manifest, manifest_bytes
 from visual_chapter_source import canonical_chapter_sha256, canonical_chapter_text
 
@@ -28,6 +29,7 @@ ATOM_SOURCES = [
     ROOT / "evidence_quality/round_18_breadth_completion_claim_atoms.json",
     ROOT / "evidence_quality/round20_four_chapter_claim_atom_addendum.json",
     ROOT / "evidence_quality/round22_concept_linked_claim_atom_addendum.json",
+    ROOT / chapter_challenges.PATH,
     ROOT / "proofs/proof_manifest.json",
 ]
 
@@ -1066,6 +1068,8 @@ def atom_coverage() -> dict[str, list[dict[str, str]]]:
     for path in ATOM_SOURCES:
         packet = load(path)
         source = path.relative_to(ROOT).as_posix()
+        if source == chapter_challenges.PATH:
+            chapter_challenges.validate(packet, manifest_chapters(), load(ROOT / "proofs/proof_manifest.json")["records"])
         if path.name == "proof_manifest.json":
             # A post-activation owner may enter with bounded formal obligations
             # before it has a dedicated reviewed claim-atom addendum. Use those
