@@ -36,6 +36,7 @@ ADAPTER_END = "/* End ASI Stack evidence-search adapter. */\n"
 EVIDENCE_LABELS = {
     "study": "Research study",
     "study_run": "Study run",
+    "local_experiment": "Local model experiment",
     "transition": "Bounded claim",
     "evidence_passage": "Evidence passage",
     "evidence_case": "Paired case",

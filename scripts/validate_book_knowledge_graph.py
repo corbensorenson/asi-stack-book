@@ -175,6 +175,8 @@ def check_reference_routes(graph, nodes, read):
 
 
 def check_compiled_graph():
+    from finalize_public_reading_routes import EVIDENCE_LABELS
+
     def read(path):
         return (kg.ROOT / path).read_bytes()
 
@@ -182,6 +184,9 @@ def check_compiled_graph():
         return kg.compile_graph(reader, source_commit="0" * 40, worktree=True)
 
     graph = compile_snapshot()
+    kinds = {row["kind"] for row in kg.evidence_catalog(graph)["records"]}
+    missing = kinds - EVIDENCE_LABELS.keys()
+    assert not missing, f"Missing public search labels for evidence types: {sorted(missing)}"
     nodes = {node["id"]: node for node in graph["nodes"]}
     check_claim_ownership(graph, nodes, read)
     check_reference_routes(graph, nodes, read)
