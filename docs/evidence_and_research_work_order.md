@@ -14,35 +14,91 @@ for prior commitments and frozen boundaries. Work in order. Record what
 was run, on which revision, unresolved results and the next decision at
 each gate. Keep an open item open when its observation is unavailable.
 
-## M1 · Integrity — active
+## M1 · Integrity — verified locally
 
-- [ ] Separate historical input selection from current chapter data in
+- [x] Separate historical input selection from current chapter data in
   the inheritance replay. Require the original historical output after
   a current edit. Separate truly duplicated argument from shared lab
   instructions, disclosure markup and navigation. Keep rejecting controls.
-- [ ] Repair all three missing claim destinations. Expose the exact
+- [x] Repair all three missing claim destinations. Expose the exact
   parent and the owning chapter separately. Check actual rendered IDs,
   all seven citations, both Dory entry points and the deadline replay.
-- [ ] Derive library totals and roles from the inventory. Separate
+- [x] Derive library totals and roles from the inventory. Separate
   manuscripts from attachments and retain rejection of unknown files.
   Distinguish historical counts from current proof, graph and word totals.
-- [ ] Reconcile stale review dependencies in consultation with the M2
+- [x] Reconcile stale review dependencies in consultation with the M2
   evidence requirements. Review changed passages before renewing a
   decision. Preserve original review dates and authors, historical
   receipts, sealed inputs, negative results and proof limits. Check six
   chapter integrations, substance, maturity, visual plans, evidence
   handoff, historical receipts, synopsis, continuity and derived reports.
   Never pass a stale result by replacing a digest alone.
-- [ ] Recover the seven failing Python cases and all 19 validators.
+- [x] Recover the seven failing Python cases and all 19 validators.
   Register targeted coverage for both course trees, shared scripts,
   exercises, fixtures, research and downloads. Run rendered lesson tests
   and both inference browser checks on the publication candidate.
-- [ ] Verify a clean checkout. Run the base gate, full PR registry,
+- [x] Verify a clean checkout. Run the base gate, full PR registry,
   Python discovery, proof build, source and product validators, all
   three HTML builds, internal links, browser routes and package checks.
   Keep logs outside the book and summarize any residual blockers.
 
-## M2 · Evidence and traceability
+### M1 verification log
+
+The first local candidate was `737644f34`. Its 19 previously failing
+validators passed on individual reruns. The inheritance replay reproduced
+the original artifact with live chapter loading disabled. The live
+comparison rejected a deliberately repeated argument even next to the
+shared lab instructions. The July receipt still rejected the changed
+architecture chapter. A separate current replay reproduced the command
+output. Lean built all 133 jobs.
+
+The [December readings](../evidence_quality/chapter_review_comparison_2026_12_19.json)
+cover ten chapters plus the proof-envelope example used in a neighboring
+chapter's maturity review. Of 43 changed substance records, 36 needed
+only mechanical reconciliation. Seven had a new editorial decision.
+The two overlapping sets of seven reviewed chapters have four in common.
+All 184 contracted concepts passed the structural test. This review
+neither promotes a claim nor certifies learning.
+
+The six reader integrations retain their original evidence ceilings
+and check 15 additional source assignments. The proof handoff has no
+missing identities. The language audit found no prohibited generalization
+on 109 surfaces. Four historical video drafts remain open for revision.
+The upload scope is empty. The local synopsis has 24 claims and still
+requires separate platform review.
+
+A clean detached rehearsal exposed a branch check intended for active
+book edits. `ce748ca54` distinguishes clean detached validation from
+editing and retains the main-branch attestation. It also adds the new
+course commands to the contributor checker. The diagnostic run had
+115 passes including the base check, one failure and 36 checks unrun.
+A clean retest passed the base check, scaffold, roadmap and course unit.
+The original diagnostic is insufficient for accepting the candidate.
+
+On `57e3abf64` a fresh checkout passed the base gate and all 151 PR
+validators with zero skipped, timed out or unrun. Full discovery with
+the rendered lessons and local dependencies passed 1,025 tests. Both
+standalone labs passed another 21 checks including tensor updates.
+All four previously uncovered course changes now select the PR course
+check. The rendered lessons and both inference browser tests passed.
+
+The clean `737644f34` render covered the book, Reader and 68 papers.
+All seven Appendix C targets resolve. Three distinct non-core parents
+retain their own graph destinations. The Dory observation is 2,993 bytes.
+The policy links to it and the separate deadline table recounts all 72
+attempts. Historical comparisons and the corrupted-count test passed.
+
+The first full link crawl found two links to a missing release index
+in the moving mirror. `096aa4792` now builds and checks both copies.
+Applied to the same rendered content, it passed 117,200 local links
+across 710 pages, 11 channel transaction tests, the clean base,
+release and course checks, and bundle verification on 12,534 files.
+The browser report covered 182 technical and 52 Reader page/viewport
+combinations plus six control pairs. These were local checks with the
+installed Chrome. No hosted job or deployment was requested. Repeat on
+a single final revision after M6.
+
+## M2 · Evidence and traceability — active
 
 - [ ] Audit the ten distinct chapters with substantive review changes
   (13, 25, 31, 33, 38, 57, 59, 74, 78, 83). Reuse signed-off M1
