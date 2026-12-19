@@ -1,0 +1,176 @@
+[
+  {
+    "id": "authority-commit-ordering",
+    "summary": "The version-checked transaction and the serialized receipt agree on 4 schedules. An observation after revocation finds the valid earlier commit. Cached permission admits 2 unauthorized effects when the grant changes or expires before commit.",
+    "limit": "Ordered local fixture with a shared database and owner. Grant revision, commit tick and observation are distinct. The comparison leaves distributed control and production enforcement open.",
+    "reader": false
+  },
+  {
+    "id": "git-retrospective",
+    "summary": "Both workflows accepted 2 authorized repairs in 4 matched paths. Both restored the remote file state. Scoped Git retained the original effect in ordinary branch ancestry and created 0 additional receipt files. The governed arm retained it on an audit ref and created 14 additional receipt files.",
+    "limit": "Retrospective replay of a known repair. Its approval is scripted. Receipt counts omit ordinary Git metadata and do not time human review.",
+    "reader": true
+  },
+  {
+    "id": "receiver-crossed",
+    "summary": "Conventional status closed 128 of 160 matched cases. The added read closed 144. All 16 extra closures occurred with stale or unavailable conventional status, a fresh second read, and no receiver deduplication. Both workflows closed 32 cases each when both observations were fresh.",
+    "limit": "Both reads use one simulated SQLite journal. The measured difference concerns evidence availability under logical time. Production isolation, incident frequency, and human effort are open. Its original safe-hold label used commit count without testing the identity of a lone committed effect. The separate effect-score run checks that distinction.",
+    "reader": false
+  },
+  {
+    "id": "receiver-effect-audit",
+    "summary": "All 7 controls passed, including a held case with one wrong effect. The stricter scorer changed 0 historical hold labels. In the 160 retained pairs, conventional status still closed 128 and the added read closed 144.",
+    "limit": "This rescores the same journal and retained local patch flag. The 160 pairs cross four authored task fixtures with forty conditions per task, so the closure counts describe this design. The wrong-effect case is an isolated instrument control. Both status paths use one simulated journal and clock. In a separate local check, an old failure with the current response tick causes a second commit without deduplication. A trusted source revision prevents that retry in the authored case.",
+    "reader": false
+  },
+  {
+    "id": "receiver-availability",
+    "summary": "Primary-only status verified 48 of 288 paired cells. The two routes with second-projection access each verified 80. They agreed on disposition in all 288 cells. The gateway used 288 caller requests and 130,128 status payload bytes. The additional endpoint used 480 caller requests and 75,960 bytes.",
+    "limit": "The paired cells repeat four authored tasks. Status services run in separate processes under the same owner and receive controlled projections of the same starting operation journal. The protocol supplies trusted revision and known availability states. The comparison measures local IPC and logical observation costs. Separately administered outages, production time, incident frequency and human effort remain open.",
+    "reader": false
+  },
+  {
+    "id": "receiver-distribution",
+    "summary": "Both services delivered all 12 reference manifests. After masking the primary, caller and gateway each verified 12 lineages.",
+    "limit": "All live reads succeeded. The services share an npm origin. Masking and gateway envelope costs were modeled.",
+    "reader": false
+  },
+  {
+    "id": "receiver-live-transport",
+    "summary": "Both placements verified 8 of 8 withheld-primary cases with 8 caller requests each. Gateway delivery added 2,033 HTTP response bytes per verified fallback across both hops. The count includes HTTP response headers and bodies at each hop.",
+    "limit": "One host and time window. Both delivery services depend on npm. All actual reads succeeded. The transport excludes TLS and human labor.",
+    "reader": true
+  },
+  {
+    "id": "verifier-paired",
+    "summary": "Public-copy correctness rose from 9 to 11 of 12. Protected record-change correctness fell from 12 to 8 of 12. Both workflows matched the authored decision at all 28 checkpoints. Post-hash document inspections went from 140 to 80, with 16 added writes.",
+    "limit": "Both workflows built and hashed the full evidence bundle before any cache check. The 140 and 80 counts describe subsequent inspections. The replay uses a relative regression rule and misses a shared error on copy-09. The follow-up adds a must-pass floor and conventional memoization.",
+    "reader": false
+  },
+  {
+    "id": "verifier-floor-cache",
+    "summary": "The shared copy-09 failure routed to a specialist. Both workflows matched the expected route at 66 scripted checkpoints and each read 75 evidence documents. The serialized handoff wrote 2367 bytes. Both caught a missed invalidation when the index next returned the current revision.",
+    "limit": "Eleven profiles each use two consumers and three logical ticks. The replay assumes unique case IDs, fixed reference labels and a current revision whenever the index responds. Separate intake controls found that the archived rule accepts a duplicate that masks a failure and a changed label that matches a wrong prediction. The index can fail to respond in these profiles. This run did not include a successful stale response. One local follow-up checks exact revision matching with a trusted revision in the request. A second obtains that revision from a separate same-owner process and counts pipe payload. Independent operation and production fault isolation remain open. CPU timings are diagnostic.",
+    "reader": true
+  },
+  {
+    "id": "verifier-revision-freshness",
+    "summary": "Both formats took the expected route at all 30 paired checkpoints, including 8 specialist decisions. Each read 50 evidence documents. The serialized arm wrote 1,150 cached handoff bytes. A successful response carrying an old revision sent both arms to a specialist.",
+    "limit": "One authored public-copy scope with in-process lookups and a trusted revision supplied by the fixture. Obtaining the revision in production, actual transport, concurrent updates, and active operator time were outside the measurement.",
+    "reader": false
+  },
+  {
+    "id": "verifier-process-boundary",
+    "summary": "Both formats took the expected route at all 38 paired checkpoints, including 10 specialist decisions. Each read 70 evidence documents and used 164 pipe messages carrying 16,816 payload bytes. The serialized arm also encoded 1,616 bytes into its local cache.",
+    "limit": "The revision authority and worker processes share one operator and run authored public-copy scenarios. Transport accounting excludes framing, work-counter collection and startup. Active operator time, wall time, independently operated services, network latency and concurrent changes between permission checks and effects were outside the measurement.",
+    "reader": false
+  },
+  {
+    "id": "transfer-pilot",
+    "summary": "The no-library and extracted-routine arms each verified 5 of 12 tasks. Ordinary retrieval verified 8. Retrieval exhausted its budget on 1 case the other arms solved and solved 4 they missed. All three exhausted their budgets on the 3 out-of-family cases. Retain ordinary retrieval for the next pilot at this scope.",
+    "limit": "Fixed, authored four-bit transformations with disjoint fixture identities, lineages and full target vectors. Search order, operator footprint, and lexical clues all matter. Candidate budgets match. The result preserves setup, proposal, screening and full-check costs. It supplies no evidence about scale or natural programs.",
+    "reader": false
+  },
+  {
+    "id": "transfer-factorial",
+    "summary": "With the original handle-depth queue, descriptive queries and a proposal cap, query-aware whole programs verified 28 of 64 cells and routines verified 20. Under the expanded-work cap, the order reversed: 4 for whole programs and 16 for routines. All arms exhausted their budgets on the adverse family.",
+    "limit": "The 256 design cells reuse 16 authored five-bit tasks, so the cells are dependent. Cases and word size differ from the first pilot. Ordering changed some outcomes. Exhaustion does not establish impossibility, and the work cap excludes indexing and queue costs, which are reported separately. Primitive and library ordering were varied within this queue family. The separate scheduler run changes the queue priority itself.",
+    "reader": false
+  },
+  {
+    "id": "transfer-scheduler-audit",
+    "summary": "In 64 descriptive-query cells at the proposal cap, prioritizing expanded length changed query-aware whole programs from 28 to 8 verified cells. Query-aware routines verified 20 and 20. The earlier ranking depended on the scheduler as well as the cap.",
+    "limit": "The 256 matched cells repeat conditions over sixteen authored tasks. Counts describe cells in this design. Treat task lineage as the unit for inference about new tasks. The read-only audit observed the focal pattern before this pinned rerun, so the result is exploratory for unseen families.",
+    "reader": false
+  },
+  {
+    "id": "sygus-external-transfer",
+    "summary": "Of eleven external tasks, whole programs solved 5 under handle size and 4 under expanded size. Routines solved 4 and 4; the empty library solved 4 and 4.",
+    "limit": "Four small families from one bit-vector track. All verified tasks were low-bit transformations. The operator subset, library history, semantic pruning and budgets bound this result. Owner-run timing covers one machine.",
+    "reader": true
+  },
+  {
+    "id": "claim-review-matched",
+    "summary": "Usable citations on the five claim questions: ordinary register 5/5, linked register 4/5. Both cited all four navigation targets.",
+    "limit": "One authored instrument and lexical rubric. Conservative disposition rules limit the false-promotion measure. Human review time is unmeasured.",
+    "reader": true
+  },
+  {
+    "id": "claim-review-atlas",
+    "summary": "Both policies reached the correction on open one in the one supplemental Atlas case.",
+    "limit": "One previously studied correction under a scripted navigation policy; no reader timing.",
+    "reader": false
+  },
+  {
+    "id": "reserved-revision-retrieval",
+    "summary": "On the 3 reserved histories, text search returned 3 determining citations and graph traversal 3 under the wording-only budget. Given an ID, direct lookup returned 3 in one open each.",
+    "limit": "Three familiar histories held out from tuning this instrument. Lexical grading of an extractive packet. Atlas is a development case. Human comprehension and timing are unmeasured.",
+    "reader": false
+  },
+  {
+    "id": "verification-arrivals",
+    "summary": "At four arrivals per tick, each queue had 32 unfinished checks after the last arrival. On draining the workload both verified 24 jobs. The ordinary queue made 96 bookkeeping writes, the obligation queue 128.",
+    "limit": "Single owner, in-memory logical ticks and fixed ordered checks. Writes are application state updates. Staff time, disk latency and independent reassignment remain unmeasured.",
+    "reader": true
+  },
+  {
+    "id": "scifact-release",
+    "summary": "Pooling delivered 37 justified answers in 299 cases. Requiring agreement delivered 22, suppressing 20 unsupported releases and 15 justified ones.",
+    "limit": "Public labeled development split reserved for this local study. The permissive citation score accepts a complete annotated rationale plus an extra sentence. Model pretraining exposure is unknown. Human time is unmeasured.",
+    "reader": true
+  },
+  {
+    "id": "fresh-citation-retrieval",
+    "summary": "The baseline delivered 4 justified answers in 65 claims. Changing only the document ranker delivered 2, changing only the sentence selector 3, and changing both 2.",
+    "limit": "A finite candidate catalog and incomplete annotations. Only citation-provenance human highlights can certify a citation. Their flattened union can reject a valid shorter alternative. Model calls and ceilings were equal, actual token counts varied. Human time is unmeasured.",
+    "reader": false
+  },
+  {
+    "id": "three-paper-selection",
+    "summary": "One paper gave 21 justified and 52 releases that failed citation certification. Three papers gave 24 justified and 81 that failed certification. The paired interval on the change per 100 claims was 0.0 to 3.2.",
+    "limit": "Previously unscored claims from the same benchmark. Paper exposure can overlap earlier studies. Only citation-provenance highlights earn justification. An unjudged selected paper fails certification without a verdict on its evidentiary quality. Wall time, energy and human work remain unmeasured.",
+    "reader": true
+  },
+  {
+    "id": "paired-release-observers",
+    "summary": "Primary status verified 16 releases. Direct and gateway fallback each verified 24 of 96. Direct fallback used 144 total status requests and the gateway used 240.",
+    "limit": "Separate loopback processes read one filesystem under one operator. Faults are assigned equally. Body bytes omit headers and TLS. Timing describes one host. Operator time and natural outage rates remain open.",
+    "reader": false
+  },
+  {
+    "id": "release-multi-caller",
+    "summary": "With reuse enabled, the gateway earned placement in 0 of 256 modeled cases. Direct used 1,310 total requests and gateway used 3,128. The gateway falsely closed 116 requests.",
+    "limit": "Prospective logical-clock simulation over authored scenarios. It excludes HTTP headers, real service timings, operator work and distributed direct-side shared caches. Each lineage recurs across conditions. The separately labeled ideal-overlap calculation ignores freshness failures and timing.",
+    "reader": false
+  },
+  {
+    "id": "release-crossover",
+    "summary": "Direct qualified in 10 of 24 strata and the gateway in 8. Placement stayed unresolved in 6. On stable simultaneous bursts with 16 isolated caller caches, both verified 128 requests. The gateway used 144 HTTP requests and 64,768 HTTP bytes, compared with 256 and 141,312 for direct.",
+    "limit": "Separate primary, observer and gateway subprocesses with independent in-memory stores and localhost HTTP. One machine and clock, controlled unavailability and skew, and eight repeatedly measured lineages. Counts include HTTP request and response start lines, headers and bodies across both hops. TLS, setup and operator time are outside the comparison.",
+    "reader": true
+  },
+  {
+    "id": "precision-speeches",
+    "summary": "At 72,645 second passes per rule the squared rule gained 1,148 correct predictions in 726,789 comparisons. Raw gap reproduced more original decisions.",
+    "limit": "Overlapping character contexts and repeated fits share data. Changes from a rounded answer can repair or damage it. Ranking overhead, end-to-end latency and generation quality remain unknown.",
+    "reader": true
+  },
+  {
+    "id": "cache-mooncake",
+    "summary": "Grow cleared the one-point gain in 0 of 4 settings. Its best difference against Remember was +0.152 point.",
+    "limit": "Capacities reuse requests. Placement finishes before the next arrival. Directory access is free here. These scores are neither elapsed time nor measured power.",
+    "reader": true
+  },
+  {
+    "id": "review-four-models",
+    "summary": "Full records scored 23, 24, 24 and 24 of 24 for Qwen 4B, Gemma 12B, E2B and E4B. All four scored 18 with the summary alone.",
+    "limit": "Models saw the same requests. The two smaller Gemma checks are descriptive. A correct count can conceal offsetting losses. Token counts and elapsed calls on one machine cannot price operator work.",
+    "reader": true
+  },
+  {
+    "id": "compression-briefs",
+    "summary": "Linked evidence beat full packets on local correct counts for 4 checkpoints. Qwen 4B scored 68 of 100 with full packets, 73 with linked evidence and 58 with summaries alone. On 40 external BoolQ questions per model, 0 of four checkpoints cleared the separate transfer screen.",
+    "limit": "Briefs are the paired units. Selection starts with known record identifiers. Tokens and elapsed calls exclude discovering those identifiers. A higher total can hide a lost scope check. The four rows do not establish adoption or independent replication.",
+    "reader": true
+  }
+]
