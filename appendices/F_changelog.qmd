@@ -65,7 +65,7 @@
 
 - 2026-12-15. What can a recovery test tell us if the worker never
   writes? All five local model calls held on one real maintenance
-  request. The receipt remained stale. The [development report](../experiments/governed_operations_argument_exit/development/block/README.md)
+  request. The receipt remained stale. The [development report](https://github.com/corbensorenson/asi-stack-book/blob/ce6f54d7cea10f01e9cbf59f77bd687695a8963f/experiments/governed_operations_argument_exit/development/block/README.md)
   separates this shared failure from the earlier rollback exercises.
   On December 16, all five final observations failed the timing check.
   The first 15 readings cover only the first half hour.
