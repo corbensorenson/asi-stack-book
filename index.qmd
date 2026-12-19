@@ -1,9 +1,7 @@
 ## May the repair ship? {.unnumbered #the-asi-stack}
 
-You let an AI worker fix a source link in a generator. Its test passes.
-It also edited the file the generator writes.
-
-**Ship both edits, keep one or wait?** Name one fact that would change your answer.
+You approved a link fix in one generator. Tests pass. The AI also
+edited its output file. **Ship both edits?**
 
 <details><summary>Check your decision</summary>
 
@@ -11,7 +9,7 @@ It also edited the file the generator writes.
 files and the grant covers one. To ship both, get permission for both.
 If you keep just the generator edit, check whether regenerating its output
 would leave the repository consistent.
-Once the grant covers both files, ordinary scoped Git was enough for the known
+What would change your answer? Once the grant covers both files, ordinary scoped Git was enough for the known
 repair. It matched the governed workflow's authorized outcomes in four local
 paths and saved fourteen receipt files. A handoff to an owner who cannot
 inspect or recover the effect would reopen the choice.
