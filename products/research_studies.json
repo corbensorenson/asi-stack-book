@@ -1192,7 +1192,7 @@
         "experiments/compression/test_study.py"
       ],
       "method": "Local model runs. Each checkpoint answered ten checks together on each of ten authored briefs. Compare full packets with both summaries and limitations, then omit limitations. The archive separates transfer to external BoolQ questions, longer packets, handoff and refresh costs.",
-      "result_summary": "Linked evidence beat full packets on local correct counts for {improved} checkpoints. Qwen 4B scored {full} of 100 with full packets, {links} with linked evidence and {short} with summaries alone.",
+      "result_summary": "Linked evidence beat full packets on local correct counts for {improved} checkpoints. Qwen 4B scored {full} of 100 with full packets, {links} with linked evidence and {short} with summaries alone. On 40 external BoolQ questions per model, {cleared} of four checkpoints cleared the separate transfer screen.",
       "limit": "Briefs are the paired units. Selection starts with known record identifiers. Tokens and elapsed calls exclude discovering those identifiers. A higher total can hide a lost scope check. The four rows do not establish adoption or independent replication.",
       "disposition": "Keep the limitations attached. Check the source whenever the decision needs a missing field.",
       "command": "cd experiments/compression && python3 -B score.py"

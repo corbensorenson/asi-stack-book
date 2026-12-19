@@ -330,10 +330,15 @@ def metrics(format_id: str, result: dict) -> dict:
             "maximum": max(r["arms"]["compact"]["correct"] for r in rows.values())}
     if format_id == "compression_decisions":
         rows = result["baseline"]
-        if set(rows) != {"q4", "g12", "e2", "e4"}:
+        if (set(rows) != {"q4", "g12", "e2", "e4"} or set(result["transfer"]) != set(rows)
+                or any(r[arm]["count"] != n for group, n, arms in (
+                    (rows, 100, ("full", "links", "short")),
+                    (result["transfer"], 40, ("full", "extract")))
+                    for r in group.values() for arm in arms)):
             raise ValueError("Unexpected compression population")
         return {key: rows["q4"][key]["correct"] for key in ("full", "links", "short")} | {
-            "improved": sum(r["links"]["correct"] > r["full"]["correct"] for r in rows.values())}
+            "improved": sum(r["links"]["correct"] > r["full"]["correct"] for r in rows.values()),
+            "cleared": sum(r["extract"]["passes"] for r in result["transfer"].values())}
     raise ValueError(f"unknown research evidence format {format_id}")
 
 

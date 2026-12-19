@@ -712,6 +712,23 @@ def paired_case_table(run: dict, cases: list[dict], case_details=None) -> str:
 
 
 def study_outcomes(format_id: str, result: dict) -> str:
+    if format_id == "compression_decisions":
+        rows = []
+        for key, label in (("q4", "Qwen 4B"), ("g12", "Gemma 12B"), ("e2", "E2B"), ("e4", "E4B")):
+            record = result["transfer"][key]
+            full, extract = record["full"], record["extract"]
+            rows.append(
+                f'<tr><th scope="row">{label}</th><td>{full["correct"]}</td><td>{extract["correct"]}</td>'
+                f'<td>{full["invalid"]} / {extract["invalid"]}</td>'
+                f'<td>{full["tokens"]:,} / {extract["tokens"]:,}</td>'
+                f'<td>{"Yes" if extract["passes"] else "No"}</td></tr>')
+        return ('<h4>Does the result transfer?</h4>'
+                '<p>On BoolQ the shorter route selects an extract from a supplied passage. '
+                'It cannot use known record identifiers. An invalid answer is a failed check. '
+                'In the paired columns the full passage comes first.</p>'
+                + study_table("BoolQ validation, 40 questions per model",
+                              ["Model", "Full correct", "Extract correct", "Invalid", "Tokens", "Passed"],
+                              "".join(rows)))
     if format_id == "sygus_external":
         stored = result["stored_nodes"]
         case_id = "hd-17-handles"

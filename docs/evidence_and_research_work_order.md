@@ -187,19 +187,41 @@ checks at 320, 390 and 1280 pixels with and without JavaScript. The course,
 registry, Reader and roadmap validators passed. Recheck the assembled
 site with the new downloads.
 
-## M4 · Reproducibility — active
+## M4 · Reproducibility — checked locally
 
-- [ ] Offer one versioned, size-bounded lab download, with digest, source
+- [x] Offer one versioned, size-bounded lab download, with digest, source
   inventory, environment, offline smoke check and expected outputs.
   Verify the extracted copy without Git, network or local data caches.
-- [ ] Connect precision, cache placement, four-model reviews and compression
+- [x] Connect precision, cache placement, four-model reviews and compression
   to searchable evidence with a common path to unit, comparator, costs,
   observations, replay and limitations. Distinguish original runs,
   teaching examples, external results and independent replication.
-- [ ] Exercise search, citation, download and return links. Check clean
+- [x] Exercise search, citation, download and return links. Check clean
   replay and deliberate corruptions. Preserve failed comparisons.
 
-## M5 · Comparative maintenance and verification
+### M4 replay record
+
+The [course lab](../experiments/course_lab/course-lab-v1.zip) is
+1,564,987 bytes. [SHA-256](../experiments/course_lab/course-lab-v1.sha256)
+covers the archive. `python3 -B scripts/course_lab.py` extracted it
+under a temporary home outside Git. Isolated standard-library Python
+checked its inventory and recounted five exercises with network and
+process calls rejected. Truncating either training results or a compressed
+request trace stopped the check. The 2 MB compressed and 3 MB expanded
+limits apply to this lab.
+
+`8a508d8e1` checked source history and produced 13 studies and 29 runs.
+The graph contained 9,311 nodes, 54,003 edges and zero unresolved references.
+With new products on the M3 render, four Chrome searches reached the
+named run, checked its citation hash, downloaded the matching archive,
+visited its example and returned to the registry. All five M2 challenges
+reached their chapter anchors and the access CSV held 1,566 mappings.
+The last addition separates the four failed BoolQ transfer screens from
+the local compression results. The paired tables group fits within speech,
+trace and capacity, or checkpoint. The underlying archives retain the
+observations. Run the final all-edition check after M6.
+
+## M5 · Comparative maintenance and verification — active
 
 - [ ] Keep the five HOLDs on one case, zero interrupted writes and missed
   timing observations closed. Rehearse scheduling, independent observations,
