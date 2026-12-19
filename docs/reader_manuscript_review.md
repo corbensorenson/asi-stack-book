@@ -7737,6 +7737,10 @@ only under the author's publication policy.
 
 #### Proposed reader pilot
 
+The [facilitator packet](reviews/transfer_facilitator.md) supplies the
+case rotation, aids, scoring key and missing-data rule for this plan.
+Keep the key separate from the reader exercises.
+
 For a separately authorized **feasibility pilot**, freeze the prompts and
 scoring before recruitment. Plan 24 consenting participants, 12 newcomers
 and 12 researchers. Within each group assign two people to each of the six

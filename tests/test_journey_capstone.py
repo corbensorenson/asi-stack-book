@@ -21,6 +21,16 @@ class JourneyComparison(unittest.TestCase):
             self.assertEqual((27, correct, correct, 0, late),
                              tuple(counts[k] for k in ("parsed", "correct", "useful", "late", "late_calls")))
 
+    def test_repeat_checks_answers_independently_of_timing(self):
+        repeat = json.loads((compare.ROOT / "repeat.json").read_bytes())
+        scores = compare.check(repeat)
+        self.assertEqual(self.data["weights"], repeat["weights"])
+        self.assertEqual([0, 1, 1], [scores[k]["late"] for k in ("arithmetic", "full", "tickets")])
+        for before, after in zip(self.data["requests"], repeat["requests"], strict=True):
+            self.assertEqual(before["journey"], after["journey"])
+            for key, arm in before["arms"].items():
+                self.assertEqual(arm["answer"], after["arms"][key]["answer"])
+
     def test_reject_corruption(self):
         for field, break_record in (
             ("case", lambda d: d["requests"].pop()),

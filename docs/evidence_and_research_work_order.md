@@ -148,11 +148,11 @@ the new rendered links during the publication rehearsal.
 
 ## M3 · Learning — active
 
-- [ ] Lead with one prediction about a repair and a reveal. Keep the
+- [x] Lead with one prediction about a repair and a reveal. Keep the
   directory and courses easy to find. Rehearse Units 3, 5 and 26 with
   decisions before explanations and separate optional detail. Distinguish
   editorial recommendations from author acceptance.
-- [ ] Close training and inference with the same seven-stop journey
+- [x] Close training and inference with the same seven-stop journey
   decision. Freeze an unseen split, output contract, deadline and
   arithmetic comparator. Compare parsing, correct destinations, late
   answers and cost on the same requests. Include a worked failure.
@@ -161,6 +161,23 @@ the new rendered links during the publication rehearsal.
   with masked scoring and the existing reader policy. Report technical
   rehearsal separately from any genuine reader evidence. No unsolicited
   recruitment or claims of human benefit.
+
+### M3 test record
+
+The [decision rule](../experiments/journey_capstone/protocol.json)
+was frozen in `aac066dc8` before the new fit. The [first run](../experiments/journey_capstone/run.json)
+and [same-machine repeat](../experiments/journey_capstone/repeat.json)
+have identical weight digests and 81 identical answers. Arithmetic scored
+27/27 and both decoders scored 8/27. All outputs parsed. During the
+repeat, while publication checks were running, both learned decoders
+missed the median deadline on one journey, up from zero. That ticket was
+already wrong. No claim about the cause of timing variation or independent
+replication follows. See [the lesson](../inference/experimental-inference.qmd#journey-capstone).
+
+The [pilot packet](reviews/transfer_facilitator.md) follows the existing
+plan. Two mechanical checks cover rotation and the six scoring keys.
+No participants, consent records or private answers were collected.
+Author decisions on Units 3, 5 and 26 remain recommendations.
 
 ## M4 · Reproducibility
 
