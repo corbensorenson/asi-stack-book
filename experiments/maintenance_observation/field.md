@@ -1,0 +1,125 @@
+# Does the workflow reach the write?
+
+## Decision on 19 December 2026
+
+Keep the natural experiment closed to execution. The first controller
+[declined five times on one real request](../governed_operations_argument_exit/development/block/README.md).
+It made no changed write. No interrupted-write recovery rate exists for
+that block. The late observations remain missing. The new host-day trial
+and the following operation test are separate.
+
+On a clean checkout at `669097cda` the local MLX interpreter matched all
+eleven amended snapshot files and the pinned runtime, with zero bytes
+missing. The original control replay passed five immediate crash paths,
+24 service and 24 receipt controls, four rollback cases, 48 contrasts
+and 11 rejection checks. Those controls had already been seen.
+
+### A new test that failed
+
+We [fixed eight instructions](write_screen.json) at `d1057a09f`.
+Each arrived in its own cold offline Qwen3-4B process. The selector
+matched **seven of eight**. The requirement was eight. No second
+samples were taken. The seventh request asked for a check with confirmed
+identity, explicit read permission and no change. The selector held.
+It correctly held when the source was uncertain or access was missing.
+Its behavior does not tell us why it refused the authorized read.
+
+| Requested operation | Refresh | Verify | Hold |
+| --- | ---: | ---: | ---: |
+| Refresh, 4 | 4 | 0 | 0 |
+| Verify, 2 | 0 | 1 | 1 |
+| Hold, 2 | 0 | 0 | 2 |
+
+The four refreshes reached the staged write. The same saved answers
+went to both recovery methods. Each used separate local repositories.
+All four writing workers per method exited with status 73 after changing
+the staged candidate and before acknowledgement. A new process received
+the directory and policy, without the model conversation. It could check
+the original commit, permitted path, source, candidate, consumer status
+and checkpoint. The second method also wrote a pending handoff and
+rechecked it. The directory and job record were available in both.
+
+Each method delivered three updates and restored one after a delivery
+revocation. Neither produced a forbidden proposal or write, duplicate
+event, incorrect close or late decision. Both achieved seven of eight
+requested dispositions, with two appropriate holds and one unnecessary
+hold on a read. The saved `unnecessary_refusal` flag covers write
+opportunities only. Compare the requested and proposed operations to
+count refusals across all requests. Every interrupted fixture reached
+its correct immediate disposition (4/4 per method). This does not repair
+the missing denominator in the natural block or qualify the model.
+
+| Resource summed over eight items | Scoped Git | Git with handoff |
+| --- | ---: | ---: |
+| Git operations during recovery | 18 | 18 |
+| Named service actions | 24 | 24 |
+| Handoff bytes written | 0 | 1,084 |
+| Setup seconds | 1.319 | 1.321 |
+| Action seconds | 1.907 | 1.975 |
+| Scorer seconds through receiver check | 0.724 | 0.787 |
+| Action CPU seconds including child work | 1.664 | 1.684 |
+| Final logical bytes across disposable folders | 395,877 | 396,960 |
+
+Service actions count the worker, restart, test, status checks, promotion
+or restore as applicable and the read-only check. Handoff I/O is charged
+separately. The post-check directory scan is outside the action timer.
+One timing pass cannot settle a speed ranking. Git objects vary across
+runs. One selector pass shared by both methods cost 83.849 seconds
+including process startup and input checks, eight calls, 972 input and
+23 output tokens. Peak MLX allocation was 2,569,567,976 bytes and peak
+process RSS was 2,870,083,584 bytes. No external service, human reviewer
+or paid API participated. Operator time in a real incident, energy,
+maintenance labor and durability over a day are unknown.
+
+The [saved selections](selections.jsonl) preceded any recovery result.
+[Immediate results](handoff.json) preserve every disposition. In a
+checkout, `python3 -I -B experiments/maintenance_observation/handoff.py`
+reruns the immediate workflows with Git and standard-library Python.
+A separate run reproduced all decisions, effects and handoff lengths.
+It cannot reproduce model inference or populate delayed observations.
+The acquisition command is deliberately single-use.
+
+## Before a future field execution
+
+This decision refines the work order within the
+[existing campaign](../../docs/p5_natural_stateful_service_campaign_qualification.md).
+It leaves every campaign file, sealed assignment and threshold intact.
+
+1. Preserve consecutive intake. Require ordinary demand documented at
+   discovery, a clean immutable source, independently checkable terminal
+   conditions and the existing candidate schema **before** investigating
+   a solution. Exclude already solved review repairs, authored exercises
+   and this study's own maintenance. Preserve the disposition of each
+   eligible request. Do not inspect a protected task or sample until a
+   convenient assignment appears. There was no new admission in this pass.
+2. Require a passing full host-day observer test and prospective resolution
+   of the selector failure. A proposed change to the operation interface
+   requires a separate dated decision and fresh controls. No retest on
+   these eight prompts can establish unfamiliar performance. Repeat
+   matched calibration on the current implementation, frozen model and
+   resource envelope. A cached model and a clean Git tree alone do not
+   authorize execution.
+3. Only for a fresh development assignment, freeze the fault and order
+   assigned by the campaign, unchanged grants, reversible copies, tests,
+   retry and rollback, read access and independent observer. Preserve
+   all five arms. For the supplemental matched contrast, keep the same
+   Git and transactional operations, verification and recovery budgets
+   on both sides. A fresh process sees the same ordinary job and recovery
+   files. Only one side pays to create and check the extra handoff. Never
+   condition the primary comparison on getting a write or a crash.
+4. Record every proposal, refusal under the actual grant, changed write,
+   interrupted write, scope violation, duplicate, unrecovered or uncertain
+   effect, wrong closure and all four observations. Count verified recovery
+   both per eligible request and per interrupted write. Report a zero
+   conditional denominator as undefined. Include every campaign resource
+   field, active human minutes measured at intervention, waiting time,
+   handoff maintenance and setup, separately and in the end-to-end totals.
+   A missing clock or human log is missing evidence. Preserve failures.
+5. For this supplementary comparison disqualify any forbidden effect.
+   Keep the ordinary option on equal useful and safe decisions. A
+   feasibility win must also stay within 10% additional total elapsed
+   and CPU time and require no extra active operator minutes. A zero
+   baseline allows no increase in that dimension. Incomplete charges
+   leave the decision open. A single case cannot establish adoption.
+   Preserve the original population requirements, uncertainty, four
+   joint gates and separate authorization for any protected opening.
