@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "purpose": "Teaching comparison on a new partition of an already public finite task. No claims of novel data or generalization beyond these requests.",
+  "inputs": {
+    "protocol.json": "fd012cf7fc1209e8c463beba992cc80d5aebaa54ca633a7451a3f298f2073d7f",
+    "journeys.py": "247606982f7a5c2343567d2ad1b6335150e9192413f317633931713cba2ebc33",
+    "train.py": "250c2f63efd8c752792fd858dd8c8259c428094f3a6a3f0264f9e10d75ffcffc"
+  },
+  "split": "Lexicographic triples of east, stay, west. For each triple use the recorded start for test, the next start modulo seven for validation, the other five for training. Start i is (i + 2 + SHA256 of UTF-8 seven-stops-1/i interpreted as a big-endian integer modulo five) modulo seven.",
+  "test_starts": [
+    2,
+    4,
+    6,
+    6,
+    2,
+    2,
+    2,
+    2,
+    5,
+    1,
+    6,
+    3,
+    1,
+    4,
+    4,
+    3,
+    6,
+    0,
+    2,
+    1,
+    4,
+    5,
+    5,
+    5,
+    2,
+    6,
+    1
+  ],
+  "seed": 13,
+  "stages": [
+    "pretrain",
+    "sft"
+  ],
+  "output": "One ticket @0 through @6, with no extra characters. Correctness by independent traversal.",
+  "methods": [
+    "arithmetic",
+    "full",
+    "tickets"
+  ],
+  "inference_change": "Restrict greedy selection to the seven ticket logits after computing all scores. Same weights, no extra examples.",
+  "deadline_ns": 50000,
+  "repetitions": 31,
+  "warmup_rounds": 5,
+  "clock": "perf_counter_ns from four input symbols through returned string. One CPU thread, no queue. Warm up with validation only. Rotate method order by request and round. Include tokenization. Record setup separately.",
+  "decision": "Count median latency per request at or below deadline and correct ticket. Report parse, exact, late, useful and sum of per-request medians. Prefer most useful then lowest sum. Also report individual late calls. No extrapolation to production.",
+  "stopping": "All 27 requests, no replacement or tuning. Abort on changing answer within a request. Keep failed comparisons. Fresh timings can change."
+}
