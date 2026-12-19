@@ -26,3 +26,10 @@ high fraction result by 0.111328. At the higher rate the comparison
 with the simple limiter was unresolved at price 40. Preserve the
 proposed rules, grid, seeds, policies, charges and every paired
 contrast unchanged for the reserved bursts.
+
+The reserved burst grid ran after the constant record at `1180a07e7`.
+Commit `5b92a112e` retains it. All 128 burst conditions completed.
+The increase in harmful releases was 0.098633 per shift. Independent
+rerouting reduced harmful releases by 0.115234 per shift at the higher
+convincing fraction. The workload changed the comparison with limiting
+intake. No retuning or new sample followed.

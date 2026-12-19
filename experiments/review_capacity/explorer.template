@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does the extra check pay? · The ASI Stack</title>
+<style>
+[hidden]{display:none}*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#153043;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:74rem;margin:auto;padding:clamp(1rem,4vw,3rem)}h1{font:600 clamp(2rem,5vw,3.25rem)/1.1 Georgia,serif;margin:.45em 0}
+header{border-top:5px solid #00665e;padding-top:1rem;font-weight:700;color:#00665e}
+p,details{max-width:75ch}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.9rem;margin:2rem 0}
+label,summary{font-weight:650}select,button{min-height:44px;font:inherit;padding:.35rem .55rem;border-radius:.2rem;border:1px solid #536e74;background:#fff;color:inherit}
+select{display:block;width:100%;margin-top:.25rem}button,summary{cursor:pointer}button{background:#153043;color:white}
+section{overflow:auto}table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums}
+td,th{padding:.65rem;text-align:right;border-bottom:1px solid #b5c7c4;min-width:6rem}th:first-child{text-align:left}
+caption{text-align:left;padding-bottom:.75rem;font-weight:650}thead{background:#e0ede9}tr:nth-child(3){background:#e4f6ef}
+:focus-visible{outline:3px solid #ad4900;outline-offset:3px}output{display:block;background:#fff;border-left:5px solid #00665e;margin:1.4rem 0;padding:1rem;line-height:1.7}
+details{margin:1.4rem 0}small{display:block;margin-top:.55rem}
+</style>
+<main>
+<header>The ASI Stack · Simulation laboratory</header>
+<h1>Where does the extra check pay?</h1>
+<p>Start with two offers per shift. Raise that to four, then double the review slots. Watch how many correct releases you buy, what gets through by mistake and how long the queue grows.</p>
+<noscript>The table shows the starting case. Interactive comparisons require JavaScript. Use the offline study files to inspect all conditions.</noscript>
+<form hidden id="inputs">@CONTROLS@<button type="reset">Restore starting case</button></form>
+<section aria-label="Policy comparison, scroll horizontally on small screens" tabindex="0">
+<table><caption>64 paired streams · 32 shifts each</caption><thead><tr><th scope="col">Method</th>@COLUMNS@</tr></thead>
+<tbody>@TABLE@</tbody></table></section>
+<small>Wait counts shifts queued per offered proposal, including unfinished work. Left in queue and repaired are averages per stream. Each column has its own unit.</small>
+<output aria-live="polite" id="finding"></output>
+<details open><summary>What changes between rows?</summary>
+<p>The rate limit drops excess arrivals. A transaction queues them and checks standard status. Direct status supplies a second observation. Shared status repeats the first. Rerouting buys another slot only after a primary pass with shared status. The last two rows add a durable record to the transaction and rerouted policies respectively. Both logs survive throughout.</p>
+<p>Independent scoring counts correct releases as useful. Harmful releases count even when repaired. A reversal consumes two later slots and lowers the harm charge by 75% when completed. The last shift has no free cleanup.</p></details>
+<details><summary>Read the prices and uncertainty</summary>
+<p>Each arrival and each transaction charge 0.10 separately. Review and repair slots cost one each. A record costs another 0.10. Cost per useful release pools operating and harm charges. Loss per shift also charges five per correct proposal left undelivered. All prices are assumptions.</p>
+<p>The two contrasts compare rerouting without extra records with the ordinary transaction and rate limit. The ranges are paired means plus or minus two simulation standard errors across streams. They describe variation under the chosen model. They say nothing about real service frequencies or future AI.</p></details>
+</main>
+<script>
+const grid=@DATA@;
+const form=document.querySelector("form");
+const rows=[...document.querySelectorAll("tbody tr")];
+function explain(name,bounds){
+  const [lo,mid,hi]=bounds;
+  const state=lo===0&&hi===0?"Tie in these streams":lo>0?"Rerouting costs less in total loss":hi<0?"Rerouting costs more in total loss":"Direction unresolved";
+  return name+" minus rerouted loss per shift = "+mid.toFixed(3)+" ["+lo.toFixed(3)+", "+hi.toFixed(3)+"]. "+state+".";
+}
+function update(){
+  const key=[...form.querySelectorAll("select")].map(el=>el.value).join("-");
+  const [values,standard,limit]=grid[key];
+  rows.forEach((row,i)=>row.querySelectorAll("td").forEach((cell,j)=>cell.textContent=values[i][j].toFixed(3)));
+  document.getElementById("finding").textContent=explain("Transaction",standard)+" "+explain("Rate limit",limit);
+}
+form.hidden=false;
+form.addEventListener("change",update);
+form.addEventListener("reset",()=>setTimeout(update,0));
+update();
+</script></html>
