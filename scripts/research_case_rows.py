@@ -8,6 +8,11 @@ import re
 
 
 ARM_LABELS = {
+    "gap": "Raw gap", "two": "Gap divided by squared bound",
+    "grow-1": "Grow", "ghost-1": "Remember", "none-0": "Write nothing",
+    "review_full": "Full record", "review_compact": "Summary",
+    "review_before": "Verify first", "review_after": "Verify after reading",
+    "brief_full": "Full brief", "brief_links": "Linked evidence", "brief_short": "Summaries only",
     "first": "First paper", "three": "Choose among three",
     "none": "No library", "whole": "Whole programs", "routines": "Extracted routines",
     "direct": "Direct fallback", "gateway": "Gateway fallback",
@@ -444,8 +449,50 @@ def sygus_cases(result):
                    exhausted=any("cap" in v["outcome"] for v in arms.values()))
 
 
+def model_comparisons(result, reviews):
+    rows = []
+    for key, model in (("q4", "Qwen3 4B"), ("g12", "Gemma 4 12B"), ("e2", "Gemma 4 E2B"), ("e4", "Gemma 4 E4B")):
+        pointer = ["test", key, "arms"] if reviews else ["baseline", key]
+        values = result["test"][key]["arms"] if reviews else result["baseline"][key]
+        arms = {}
+        for name in (("full", "compact", "before", "after") if reviews else ("full", "links", "short")):
+            saved = values[name]
+            count = saved["correct"]
+            units = "24 requests" if reviews else "100 decisions"
+            tokens = saved["inputs"] + saved["outputs"]
+            arms[("review_" if reviews else "brief_") + name] = arm(
+                f"{count} correct of {units}, {saved['invalid']} invalid",
+                f"{tokens:,} tokens, {saved['ns'] / 1e9:.2f} s", count)
+        rows.append(case(key, model, arms, pointers=[location(*pointer)],
+                         adverse=values["compact" if reviews else "short"]["correct"] < values["full"]["correct"]))
+    return rows
+
+
 def rows_for(format_id, result):
-    if format_id == "three_papers":
+    if format_id in {"review_decisions", "compression_decisions"}:
+        rows = model_comparisons(result, format_id == "review_decisions")
+    elif format_id == "precision_recheck":
+        rows = []
+        for i, row in enumerate(result["rows"]):
+            arms = {}
+            for key in ("gap", "two"):
+                values = row["arms"][key]
+                arms[key] = arm(f"{values['correct']} correct of {row['n']}",
+                                f"{values['switched']} recomputed, {values['harm']} harmful changes", values["correct"])
+            rows.append(case(f"{row['year']}-{row['seed']}", f"Speech {row['year']}, seed {row['seed']}",
+                             arms, pointers=[location("rows", i)],
+                             adverse=arms["two"]["signature"] < arms["gap"]["signature"]))
+    elif format_id == "cache_placement":
+        rows = []
+        for name, cell in result["cells"].items():
+            arms = {}
+            for key in ("none-0", "ghost-1", "grow-1"):
+                values = cell["arms"][key]
+                arms[key] = arm(f"{100 * values['net']:.3f} points",
+                                f"{values['hits']} hits, {values['writes']} writes", values["net"])
+            rows.append(case(name, f"{name}, {cell['count']:,} requests", arms,
+                             pointers=[location("cells", name)], adverse=not cell["gate"]))
+    elif format_id == "three_papers":
         rows = [case(str(r["id"]), "Fresh claim "+str(r["id"]), {
             k:arm(a["outcome"], f'{a["readings"]} readings, {a["tokens"]} tokens; paper {a["doc"]}, sentences {a["cited"]}',a["outcome"])
             for k,a in r["arms"].items()}, pointers=[location("cases", index)], adverse=any(a["outcome"]=="unsupported" for a in r["arms"].values())) for index, r in enumerate(result["cases"])]

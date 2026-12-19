@@ -105,7 +105,8 @@ def input_paths(manifest: dict) -> set[Path]:
             *(ATLAS_EXAMPLE / name for name in ATLAS_EXAMPLE_FILES),
             *(DORY_STUDY / name for name in DORY_STUDY_FILES)} | {
         Path(path) for run in manifest["runs"] for path in [run["result"], run["protocol"], *run["inputs"]]
-    } | {Path(item["backlog"]) for item in manifest["agenda"]} | {
+    } | {Path("experiments") / row["download"] for row in manifest["studies"] if row.get("download")} | {
+        Path(item["backlog"]) for item in manifest["agenda"]} | {
         Path(item["artifact"]) for item in manifest["independent_reports"]
     }
 
@@ -300,6 +301,39 @@ def metrics(format_id: str, result: dict) -> dict:
                 **{key: sum(t["citation"] for t in held if t["method"] == method and t["identified"] == identified)
                    for key, method, identified in (("text", "text", False), ("graph", "graph", False),
                                                   ("direct", "identifier", True))}}
+    if format_id == "precision_recheck":
+        totals = result["pooled"]
+        for policy in ("gap", "two"):
+            for field in ("correct", "switched"):
+                if sum(r["arms"][policy][field] for r in result["rows"]) != totals[policy][field]:
+                    raise ValueError("Precision totals disagree")
+        delta = totals["two"]["correct"] - totals["gap"]["correct"]
+        if (delta != result["contrast"]["diff"] or totals["gap"]["switched"] != totals["two"]["switched"]
+                or sum(r["n"] for r in result["rows"]) != result["n"]):
+            raise ValueError("Precision comparison changed")
+        return dict(gain=delta, positions=result["n"], budget=totals["gap"]["switched"])
+    if format_id == "cache_placement":
+        cells = result["cells"]
+        passed = sum(c["gate"] for c in cells.values())
+        if len(cells) != 4 or result["all_cells_pass"] != (passed == 4):
+            raise ValueError("Placement gates disagree")
+        return dict(passed=passed, cells=len(cells),
+                    strongest=max(c["contrast"]["net_points"] for c in cells.values()))
+    if format_id == "review_decisions":
+        rows = result["test"]
+        if set(rows) != {"q4", "g12", "e2", "e4"} or any(r["n"] != 24 for r in rows.values()):
+            raise ValueError("Unexpected review population")
+        if len({r["arms"]["compact"]["correct"] for r in rows.values()}) != 1:
+            raise ValueError("Review summary counts differ")
+        return {k: v["arms"]["full"]["correct"] for k, v in rows.items()} | {
+            "minimum": min(r["arms"]["compact"]["correct"] for r in rows.values()),
+            "maximum": max(r["arms"]["compact"]["correct"] for r in rows.values())}
+    if format_id == "compression_decisions":
+        rows = result["baseline"]
+        if set(rows) != {"q4", "g12", "e2", "e4"}:
+            raise ValueError("Unexpected compression population")
+        return {key: rows["q4"][key]["correct"] for key in ("full", "links", "short")} | {
+            "improved": sum(r["links"]["correct"] > r["full"]["correct"] for r in rows.values())}
     raise ValueError(f"unknown research evidence format {format_id}")
 
 

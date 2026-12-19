@@ -312,7 +312,15 @@ requests separately.
 </details>
 
 [Inspect all 27 journeys and clocks](../experiments/journey_capstone/run.json) ·
-[Download the comparison](../experiments/journey_capstone/compare.py)
+[Download the comparison](../experiments/journey_capstone/compare.py) ·
+[Get both labs](guide.qmd#inference-lab)
+
+The [same-machine repeat](../experiments/journey_capstone/repeat.json)
+reproduced every answer and the fitted weight digest. Both learned
+methods now missed the median deadline once, on the same wrong ticket.
+For `6 east east west` they returned `@6`. What is the correct ticket?
+The second run was made during other work on the machine. These two
+runs cannot tell us what caused the timing change.
 
 In a checkout run `python3 -ISB experiments/journey_capstone/compare.py`.
 It walks the ring independently and checks the stored totals. Add

@@ -714,6 +714,14 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 or page_html.count("<details data-study-cases open>") != len(study["runs"])):
             errors.append(f"case view lost its disclosure or filter: {name}")
         decision = page_html.partition('<section id="current-decision">')[2].partition("</section>")[0]
+        if study.get("download"):
+            package = Path("experiments") / study["download"]
+            if (f'href="../../{package.as_posix()}"' not in page_html
+                    or f'href="../../{study["worked_example"]}"' not in page_html
+                    or sha256(ROOT / package) not in page_html):
+                errors.append(f"missing worked example, archive or digest: {name}")
+            if site and (not (site / package).is_file() or sha256(site / package) != sha256(ROOT / package)):
+                errors.append(f"mismatched public archive: {name}")
         featured = research_anchor(study["featured_run"])
         if (any(escape(study[key]) not in decision for key in ("disposition", "summary", "limit"))
                 or f'href="#{featured}"' not in decision

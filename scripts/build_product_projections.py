@@ -1502,6 +1502,19 @@ def build_research(product_dir: Path, status: dict, inputs: ProductInputs | None
                 'The follow-up below supplies the absolute floor and shared-source controls. '
                 '<a href="#independent-checks">Report an independent check</a>.</p>'
             )
+        if study.get("download"):
+            package = Path("experiments") / study["download"]
+            checksum = hashlib.sha256(read(package)).hexdigest()
+            standalone = "check.py" if package.name == "course-lab-v1.zip" else "score.py"
+            links += (
+                f'<aside id="inspect-comparison"><h3>Check this result</h3>'
+                f'<p><a href="../../{escape(study["worked_example"])}">Open the worked example</a> · '
+                f'<a href="../../{escape(package.as_posix())}">Download the offline replay</a></p>'
+                f'<p>Package SHA-256 <code>{checksum}</code>. Extract the archive and run '
+                f'<code>python3 -B {standalone}</code> next to its README with Python 3.12.</p>'
+                '<p>The rows below are grouped comparisons. Count individual outcomes from the archive. '
+                'Recounting a local study checks the recorded observations. Teaching exercises and external '
+                'input datasets supply no independent replication of the result.</p></aside>')
         links += replay_links.get(study["featured_run"], "")
         claim = study["claim"]
         comparison = forward_transfer_choices(study) if study["id"] == "forward-transfer" else ""

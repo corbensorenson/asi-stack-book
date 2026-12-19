@@ -110,10 +110,18 @@ and [the draft's first rejected move](speculative-generation.qmd#first-rejection
 Then decide [how much time a shared departure board saves](memory-and-reuse.qmd#board-trial)
 before reading the totals.
 
-Use the [lab instructions](../experiments/inference_lab/README.md).
-In a checkout, start in `experiments/inference_lab`. If saving files
-individually, keep their names. The [training lab](../training/guide.qmd#journey-lab)
-belongs in the sibling folder `training_journeys`.
+[Download both course labs and the ticket comparison](../experiments/course_lab/course-lab-v1.zip)
+(1.57 MB, version 1) · [SHA-256](../experiments/course_lab/course-lab-v1.sha256)
+
+Compare the download with the checksum, unzip it and run
+`python3 -ISB check.py` beside `inventory.json` using Python 3.12.
+The last line should read `Course lab v1 passed. Saved observations only.`
+This also recounts the precision and cache placement studies. No model
+files or network connection are needed to check the saved runs.
+
+For the [lab instructions](../experiments/inference_lab/README.md) open
+`experiments/inference_lab` beside the [training lab](../training/guide.qmd#journey-lab).
+The links below also work for inspecting individual files.
 
 | Investigation | Design and observations | Programs |
 |---|---|---|

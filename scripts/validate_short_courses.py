@@ -28,6 +28,8 @@ def main():
                        cwd=ROOT / folder, env=env, check=True, timeout=35)
     subprocess.run([sys.executable, "-ISB", "compare.py"], cwd=ROOT / "experiments/journey_capstone",
                    env=env, check=True, timeout=15)
+    subprocess.run([sys.executable, "-B", str(ROOT / "scripts/course_lab.py")],
+                   cwd=ROOT, env=env, check=True, timeout=35)
     print("Course sources, archived results and rejection controls passed."
           + (" Rendered course links passed." if args.site else ""))
 

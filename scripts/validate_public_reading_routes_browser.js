@@ -1030,6 +1030,35 @@ async function checkReplayDownload(archive, filename) {
   assert.equal(payload, require("node:crypto").createHash("sha256").update(local).digest("hex"));
 }
 
+async function checkStudyReplays(context) {
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../products/research_studies.json")));
+  const studies = manifest.studies.filter(study => study.download);
+  assert(studies.length >= 4);
+  const page = await context.newPage();
+  try {
+    for (const study of studies) {
+      const run = manifest.runs.find(row => row.id === study.featured_run);
+      const target = "products/evidence-registry/study-" + study.id + ".html";
+      const anchor = "#run-" + run.id;
+      await search(context, root, run.aliases[0],
+        new RegExp(target.replace(".html", "\\.html") + "[^#]*" + anchor + "$"));
+      assert((await page.goto(root + target + anchor)).ok());
+      assert((await page.locator(anchor).innerText()).includes(run.result_sha256));
+      const panel = page.locator("#inspect-comparison");
+      await checkReplayDownload(panel.locator('a[href$=".zip"]'), study.download);
+      await panel.getByText("Open the worked example").press("Enter");
+      await page.waitForURL(root + study.worked_example);
+      assert(await page.locator("#" + study.worked_example.split("#")[1]).isVisible());
+      await page.goBack();
+      assert(await panel.isVisible());
+      await page.getByText("Return to the Evidence Registry", {exact:true}).first().press("Enter");
+      await page.waitForURL(root + "products/evidence-registry/index.html");
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkCompressionStudy(page) {
   await page.goto(root + "#review-experiments");
   await page.locator('#review-experiments a[href$="#compression-study"]').click();
@@ -1106,6 +1135,8 @@ async function main() {
         await checkKnowledgeGraph(context, root);
         return;
       }
+      await checkStudyReplays(context);
+      if (process.argv[3] === "--studies-only") return;
       await checkFourReviews(context);
       if (process.argv[3] === "--exercises-only") return;
       await checkResearchStarts(browser);

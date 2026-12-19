@@ -86,9 +86,18 @@ of 27 previously unseen journeys. The two measures need not agree.
 
 ## Run the journey lab {#journey-lab}
 
-Use the [lab guide](../experiments/training_journeys/README.md)
-in the project folder `experiments/training_journeys` or save the
-following files together under their existing names.
+[Download both course labs and the ticket comparison](../experiments/course_lab/course-lab-v1.zip)
+(1.57 MB, version 1) · [SHA-256](../experiments/course_lab/course-lab-v1.sha256)
+
+Compare the download with the checksum, unzip it and run
+`python3 -ISB check.py` beside `inventory.json` using Python 3.12.
+The last line should read `Course lab v1 passed. Saved observations only.`
+This also recounts the precision and cache placement studies. No model
+files or network connection are needed to check the saved runs.
+
+Open the [lab guide](../experiments/training_journeys/README.md) in
+`experiments/training_journeys`. To inspect one file without downloading
+the whole package, choose it below.
 
 - **Design and observations** · [protocol.json](../experiments/training_journeys/protocol.json),
   [results.json](../experiments/training_journeys/results.json),
