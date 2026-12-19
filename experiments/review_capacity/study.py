@@ -135,7 +135,8 @@ def controls():
         require(summarize([r] * SEEDS, 4)["cost_per_useful"] is None, "Empty denominator")
         if reversible:
             r = simulate(c, bad, "transaction")
-            require((r["harmful"], r["restored"], r["outstanding"]) == (32, 32, 0), "Alternating repair shifts")
+            require((r["harmful"], r["restored"], r["outstanding"]) == (42, 42, 0) and r["pending"] == 22
+                    and r["repair_slots"] == 84, "Repair shifts with backlog")
             tail = perfect[:-1] + [(SHIFTS - 1, False, True, False)]
             r = simulate(c, tail, "transaction")
             require((r["harmful"], r["restored"], r["outstanding"]) == (1, 0, 1), "Recovery horizon")

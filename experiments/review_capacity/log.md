@@ -9,3 +9,12 @@ expected remaining repairs. Retain the failure. Require exactly 32
 releases, 32 repairs and zero pending repairs on that input. Add a
 separate last-arrival fault to require one outstanding repair and
 no restoration at cutoff. No policy, queue, price or workload changed.
+
+Second calibration, still before sampling. The initial explanation
+above overlooked the accumulating queue. The first two shifts release
+two and repair two. Shift 2 sees four waiting. From there, ten cycles
+each use one shift for four releases and two shifts for four repairs.
+This gives 42 releases and 42 repairs, 84 repair slots and 22 proposals
+still waiting. A diagnostic on just this constructed input confirmed
+the counts. Require all of them, plus the separate last-arrival
+fault. The simulator and analysis remain unchanged.
