@@ -5,6 +5,8 @@ from __future__ import annotations
 import copy, hashlib, json, re
 from pathlib import Path
 
+from reader_integration_review import ADDITIONS, matches
+
 from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +39,7 @@ def errors(data: dict) -> list[str]:
     # Freeze the admitted A2 packet as a required subset while allowing later
     # dated coverage audits to extend the living chapter bibliography.
     if not (SOURCE_IDS | LOCAL_SOURCE_IDS).issubset(set(chapter.get("source_ids", []))) or chapter.get("evidence_level") != "argument": out.append("A2 manifest source/support boundary drifted")
-    if set(chapter.get("source_queue", {}).get("primary", [])) != SOURCE_IDS or set(chapter.get("source_queue", {}).get("supporting", [])) != LOCAL_SOURCE_IDS: out.append("A2 external/local source roles drifted")
+    if set(chapter.get("source_queue", {}).get("primary", [])) != SOURCE_IDS or set(chapter.get("source_queue", {}).get("supporting", [])) != LOCAL_SOURCE_IDS.union(ADDITIONS[CHAPTER_ID]): out.append("A2 external/local source roles drifted")
     inventory = {r["id"]: r for r in data["sources"]}
     for sid in SOURCE_IDS:
         note = ROOT / f"sources/source_notes/{sid}.md"
@@ -77,7 +79,12 @@ def errors(data: dict) -> list[str]:
         if artifact_name == "chapter":
             if not (ROOT / relative).is_file(): out.append(f"living chapter missing: {relative}")
             continue
-        if not (ROOT / relative).is_file() or audit.get("artifact_sha256", {}).get(relative) != sha(ROOT / relative): out.append(f"artifact digest drifted: {relative}")
+        if not (ROOT / relative).is_file() or not matches(relative, audit.get("artifact_sha256", {}).get(relative), sha(ROOT / relative)): out.append(f"artifact digest drifted: {relative}")
+    for sid in ADDITIONS[CHAPTER_ID]:
+        if sid not in chapter.get("source_ids", []) or not any(
+            s["id"] == sid and CHAPTER_ID in s["chapter_targets"] for s in data["sources"]
+        ):
+            out.append(f"Missing supporting privacy comparison: {sid}")
     for sid in SOURCE_IDS:
         if audit.get("source_note_sha256", {}).get(sid) != sha(ROOT / f"sources/source_notes/{sid}.md"): out.append(f"source-note digest drifted: {sid}")
     for sid in LOCAL_SOURCE_IDS:

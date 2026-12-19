@@ -86,6 +86,19 @@ def committed_source_context_digest(commit: str, chapter: dict) -> str | None:
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
+def withdrawn_draft(target: dict) -> bool:
+    """Only a visibly reopened draft can retain old inputs as history."""
+    gates = target.get("gates", {})
+    return (
+        gates.get("treatment") == "revise"
+        and set(gates.values()) <= {"not_started", "revise"}
+        and target.get("youtube_state") == "not_ready"
+        and target.get("youtube_video_id") is None
+        and target.get("quarto_embed_state") == "absent"
+        and target.get("stage") in {"treated", "beat_planned"}
+    )
+
+
 def treatment_source_errors(entry: dict, treatment: dict, *,
                             stale_inputs: list[str] | None = None) -> list[str]:
     """Check current eligibility and original provenance independently."""
@@ -95,6 +108,10 @@ def treatment_source_errors(entry: dict, treatment: dict, *,
         errors.append("treatment belongs to a different chapter")
     for field, name in (("chapter_sha256", "chapter"), ("source_context_sha256", "source context")):
         if treatment.get(field) != entry.get(field):
+            # This only exempts the current-input test. The original
+            # chapter, assignments and notes must still match the commit.
+            if withdrawn_draft(entry.get("target", {})):
+                continue
             if stale_inputs is not None:
                 stale_inputs.append(f"{chapter_id}.{field}")
             errors.append(f"treatment differs from current {name}. Reopen treatment and downstream gates.")
@@ -3186,6 +3203,7 @@ def main() -> None:
     print(
         f"Manim generation-two ledger validates: {len(value['entries'])} identities, "
         "fail-closed treatment/timing/render/review gates, "
+        f"{sum(withdrawn_draft(row['target']) for row in value['entries'])} drafts awaiting revision, "
         f"{rejecting_count} rejecting controls, and no inferred learning claim."
     )
 

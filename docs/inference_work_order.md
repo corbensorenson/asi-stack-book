@@ -363,8 +363,9 @@ node scripts/validate_live_human_view_browser.js --site "$SITE" --strict --all-c
   source hygiene, currency, publication, release profiles, schema,
   protocol, source evidence, external grounding, Reader spine, roadmap,
   knowledge graph, negative-inference, visual and proof-manifest checks
-  passed. The graph still reports 1,772 existing unresolved references,
-  unchanged by this intake. The 344-target manifest was current and
+  passed. At the time of this intake the graph reported 1,772
+  unresolved references. The [later audit](knowledge_graph_reference_audit.md)
+  accounts for all 1,772 and records zero unresolved references. The 344-target manifest was current and
   a clean Lean build completed 133 jobs. These are checks of the formal
   library and do not certify either empirical result.
 - The local portable ZIP contains the offline course with 14 selected

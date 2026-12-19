@@ -868,6 +868,22 @@ class TreatmentSourceTests(unittest.TestCase):
     def errors(self):
         return production.treatment_source_errors(self.entry, self.treatment)
 
+    def test_withdrawn_treatment_requires_closed_gates_and_intact_original(self):
+        self.entry["chapter_sha256"] = "1" * 64
+        target = self.entry["target"] = {
+            "gates": {"treatment": "revise", "accepted": "not_started"},
+            "stage": "beat_planned", "youtube_state": "not_ready", "quarto_embed_state": "absent",
+        }
+        self.assertEqual([], self.errors())
+        for update in ({"youtube_video_id": "x"}, {"stage": "accepted"},
+                       {"quarto_embed_state": "published_current"}, {"youtube_state": "public_current"}):
+            with patch.dict(target, update):
+                self.assertTrue(self.errors())
+        with patch.dict(target["gates"], {"accepted": "pass"}):
+            self.assertTrue(self.errors())
+        self.treatment["chapter_sha256"] = self.entry["chapter_sha256"]
+        self.assertTrue(any("original" in error for error in self.errors()))
+
     def test_new_inputs_reopen_work_without_discrediting_history(self):
         self.entry["chapter_sha256"] = "1" * 64
         self.assertEqual(1, len(self.errors()))
@@ -905,6 +921,18 @@ class TreatmentSourceTests(unittest.TestCase):
 
 
 class ProjectionPlanTests(unittest.TestCase):
+    def test_coupled_course_changes_trigger_source_check(self):
+        root = Path(__file__).resolve().parents[1]
+        registry = json.loads((root / "validation/registry.json").read_bytes())
+        changed = sorted(["training/guide.qmd", "inference/choosing-an-output.qmd",
+                          "experiments/training_journeys/journeys.py",
+                          "experiments/inference_research/precision/audit.py",
+                          "experiments/inference_lab/new-fixture.json"])
+        unit, = (row for row in plan(registry, changed, root)["checks"]
+                 if row["script"] == "validate_short_courses.py")
+        self.assertEqual("pr", unit["tier"])
+        self.assertEqual(changed, unit["affected_inputs"])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

@@ -24,6 +24,29 @@ import validate_reader_manuscript_manifest as reader
 
 
 class FrozenRecords(unittest.TestCase):
+    def test_inheritance_does_not_load_current_chapter_data(self):
+        import build_p7_1a_w3_inheritance_guard as guard
+        with patch.object(guard, "load", side_effect=AssertionError("live read")):
+            self.assertEqual(json.loads(guard.ARTIFACT.read_bytes()), guard.build())
+
+    def test_shared_navigation_does_not_hide_shared_argument(self):
+        import build_p7_1a_w3_inheritance_guard as guard
+        sample = next(match.group() for p in sorted((ROOT / "chapters").glob("*.qmd"))
+                      if (match := guard.LAB_INSTRUCTIONS.search(p.read_text())))
+        ui = sample + "\n\n" + guard.LIFECYCLE_LINK
+        self.assertFalse(guard.without_navigation(ui).strip())
+        body = ui + "\n\nA system with a perfect log of the wrong source can still fail this test."
+        copies = {str(i): guard.without_navigation(body) for i in range(guard.MINIMUM_SPREAD)}
+        self.assertGreater(guard.ngram_metric(copies, True)["distinct_repeated_12_grams"], 0)
+
+    def test_reader_review_binds_both_versions(self):
+        import reader_integration_review as integration
+        for path, (before, after) in integration.SUCCESSORS.items():
+            self.assertTrue(integration.matches(path, before, after))
+            self.assertFalse(integration.matches(path, after, after))
+            self.assertFalse(integration.matches(path, before, "0" * 64))
+
+
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
         self.path = self.root / "results/receipt.json"

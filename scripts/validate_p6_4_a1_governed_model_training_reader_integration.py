@@ -9,6 +9,8 @@ import json
 import re
 from pathlib import Path
 
+from reader_integration_review import matches
+
 from validation_runtime import replay_validator
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,7 +135,7 @@ def errors(data: dict) -> list[str]:
             f"all {len(ids)} working-manifest chapters",
             f"Load-bearing reference | {current_role_summary.get('load_bearing_reference_count')}",
         ],
-        "replaceable": ["**Relational Dimension Compilation and Polyadic Cognition** now takes the next"],
+        "replaceable": ["[Relational Dimension Compilation and Polyadic Cognition](relational-dimension-compilation-and-polyadic-cognition.qmd)"],
         "integrated": ["Training candidates are transactions, not artifacts"],
         "glossary": ["Training Run Transaction", "Resume equivalence class"],
         "roadmap": ["P6.5-R16-A-six-chapter-atom-pack", "Terminal — admitted at argument support"],
@@ -153,11 +155,11 @@ def errors(data: dict) -> list[str]:
             if not path.is_file():
                 out.append(f"A1 living chapter missing: {relative}")
             continue
-        if not path.is_file() or artifact_hashes.get(relative) != sha(path):
+        if not path.is_file() or not matches(relative, artifact_hashes.get(relative), sha(path)):
             out.append(f"A1 artifact digest drifted: {relative}")
     for source_id in SOURCE_IDS:
         relative = f"sources/source_notes/{source_id}.md"
-        if audit.get("source_note_sha256", {}).get(source_id) != sha(ROOT / relative):
+        if not matches(relative, audit.get("source_note_sha256", {}).get(source_id), sha(ROOT / relative)):
             out.append(f"A1 source-note digest drifted: {source_id}")
 
     if any(audit.get(key) != "none" for key in ("support_state_effect", "release_effect", "publication_effect")):

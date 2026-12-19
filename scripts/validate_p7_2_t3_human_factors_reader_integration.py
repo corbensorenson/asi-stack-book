@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import copy
 import hashlib
+
+from reader_integration_review import ADDITIONS, matches
 import json
 from pathlib import Path
 from typing import Any
@@ -58,18 +60,19 @@ def errors(data: dict[str, Any]) -> list[str]:
             if isinstance(value, str) and (ROOT / value).is_file()
             else None
         )
-        if not isinstance(value, str) or not (ROOT / value).is_file() or owner.get(digest_key) != actual_digest:
+        if not isinstance(value, str) or not (ROOT / value).is_file() or not matches(value, owner.get(digest_key), actual_digest):
             out.append(f"digest or artifact drifted: {'.'.join(path_key)}")
 
     source_ids = audit.get("source_crosswalk", {}).get("primary_external_source_ids", []) + audit.get("source_crosswalk", {}).get("supporting_corben_source_ids", [])
     if set(source_ids) != set(EXPECTED_SOURCES) or audit.get("source_crosswalk", {}).get("assigned_source_count") != 10:
         out.append("source denominator drifted")
+    current_sources = set(EXPECTED_SOURCES).union(ADDITIONS[CHAPTER_ID])
     inventory = {row["id"]: row for row in data["sources"]}
-    if any(source_id not in inventory or CHAPTER_ID not in inventory[source_id].get("chapter_targets", []) for source_id in EXPECTED_SOURCES):
+    if any(source_id not in inventory or CHAPTER_ID not in inventory[source_id].get("chapter_targets", []) for source_id in current_sources):
         out.append("source inventory target missing")
     structure_chapters = [chapter for part in data["structure"]["parts"] for chapter in part["chapters"]]
     chapter = next((row for row in structure_chapters if row["id"] == CHAPTER_ID), None)
-    if chapter is None or set(chapter.get("source_ids", [])) != set(EXPECTED_SOURCES):
+    if chapter is None or sorted(chapter.get("source_ids", [])) != sorted(current_sources):
         out.append("manifest source assignment drifted")
     targets = [row for row in data["manifest"]["records"] if row.get("chapter_id") == CHAPTER_ID]
     if len(targets) != 2 or any(row.get("status") != "implemented" for row in targets):

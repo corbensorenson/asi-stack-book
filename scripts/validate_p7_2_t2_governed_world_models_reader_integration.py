@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import copy
 import hashlib
+
+from reader_integration_review import ADDITIONS, matches
 import json
 import re
 from pathlib import Path
@@ -39,7 +41,7 @@ def errors(data: dict[str, Any]) -> list[str]:
     if audit.get("reader_role") != "load-bearing-reference" or CHAPTER_ID not in data["roles"]["chapter_roles"].get("load-bearing-reference", []):
         out.append("reader-role classification drifted")
     for key, path_key in (("chapter_sha256", "chapter_path"),):
-        if audit.get(key) != digest(ROOT / audit[path_key]):
+        if not matches(audit[path_key], audit.get(key), digest(ROOT / audit[path_key])):
             out.append(f"digest drifted: {key}")
     formal = audit["formalization"]
     contract = audit["record_contract"]
@@ -63,9 +65,10 @@ def errors(data: dict[str, Any]) -> list[str]:
 
     assigned = audit["source_crosswalk"]["primary_external_source_ids"] + audit["source_crosswalk"]["supporting_corben_source_ids"]
     expected_sources = chapter_rows[0].get("source_ids", []) if len(chapter_rows) == 1 else []
-    if len(assigned) != len(expected_sources) or audit["source_crosswalk"].get("assigned_source_count") != len(expected_sources):
+    if audit["source_crosswalk"].get("assigned_source_count") != len(assigned):
         out.append("source denominator drifted")
-    if len(set(assigned)) != len(assigned) or set(assigned) != set(expected_sources):
+    assigned += ADDITIONS[CHAPTER_ID]
+    if len(assigned) != len(expected_sources) or len(set(assigned)) != len(assigned) or set(assigned) != set(expected_sources):
         out.append("source identities differ from the current manifest assignment")
     inventory = {row["id"]: row for row in data["inventory"]}
     for source_id in assigned:
@@ -104,7 +107,7 @@ def errors(data: dict[str, Any]) -> list[str]:
     required = {
         "index": ["Qualified world-model branches", "Reality-residual records"],
         "chapter": ["Why this boundary earns a chapter", "integrate at argument support", "protocol-ready and resource-isolated, not executed", "does not establish the chapter core"],
-        "previous": ["qualified branch packets", "cannot authorize an effect"],
+        "previous": ["not grant authority", "governed-world-models-and-reality-grounding.qmd", "observation that would change the plan"],
         "next": ["qualified branch packet", "may not compile an imagined consequence"],
         "glossary": ["Qualified branch packet", "Reality-residual record"],
         "claims": ["governed-world-models-and-reality-grounding.core"],

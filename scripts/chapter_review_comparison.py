@@ -21,6 +21,13 @@ WORLD = "governed-world-models-and-reality-grounding"
 WORLD_VERSION = "5fc3ddd7ec4e424ecfe8a454d3845b3c99742790"
 
 
+def december_19_readings() -> dict:
+    raw = (REVIEW.parent / "chapter_review_comparison_2026_12_19.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "1299ab510075610fd50ed3ee265d1c7d4322578e54eb82146952dbfb916cd7f3":
+        raise ValueError("December 19 comparison changed. Review the new decisions.")
+    return json.loads(raw)["chapters"]
+
+
 def editorial_review() -> dict:
     raw = REVIEW.read_bytes()
     if hashlib.sha256(raw).hexdigest() != REVIEW_SHA256:
@@ -34,6 +41,12 @@ def editorial_review() -> dict:
         " December 15 source correction. EGGROLL §4.2 shares base weights across"
         " different input rows. The arithmetic example gives no throughput evidence."
     )
+    for owner, later in december_19_readings().items():
+        for group in ("chapters", "owner_repairs"):
+            if owner in review[group]:
+                item = review[group][owner]
+                item["chapter_sha256"] = later["chapter_sha256"]
+                item["reading"] += " December 19 review. " + " ".join(later["basis"])
     return review
 
 

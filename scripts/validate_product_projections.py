@@ -13,7 +13,7 @@ from html import escape, unescape
 import json
 from pathlib import Path
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlencode, unquote, urlsplit
 
 from book_rehearsal import budget, workspace
 import release_trace_tool
@@ -222,7 +222,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
             record = html.partition(f'<section id="{identity}">')[2].partition("</section>")[0]
             if (escape(citation["proposition"]) not in record
                     or any(escape(limit) not in record for limit in citation["limits"])
-                    or f'#{citation["parent"]}' not in record):
+                    or f'href="knowledge-graph/?{urlencode({"node": "claim:" + citation["parent"]})}"' not in record
+                    or f'href="../../appendices/C_claim_evidence_matrix.html#{citation["chapter_claim"]}"' not in record):
                 errors.append(f"non-core citation lost proposition, parent, or scope: {identity}")
             for name in (citation["run"], citation["transition"]):
                 snapshot = registry / "artifacts" / name
@@ -1016,6 +1017,14 @@ def validate_rendered_site(site: Path, projection_schema: dict) -> list[str]:
             with gzip.open(archive_path, "rt", encoding="utf-8") as stream:
                 archive = json.load(stream)
             errors.extend(graph_route_errors(site, archive))
+            claim_nodes = {n["id"] for n in archive["nodes"] if n["kind"] == "claim"}
+            matrix = (site / "appendices/C_claim_evidence_matrix.html").read_text()
+            for citation in load(graph_manifest.parent.parent / "claim-citations.json"):
+                for key in ("parent", "chapter_claim"):
+                    if "claim:" + citation[key] not in claim_nodes:
+                        errors.append(f"Missing claim destination for {citation['id']}: {citation[key]}")
+                if f'id="{citation["chapter_claim"]}"' not in matrix:
+                    errors.append(f"Missing Appendix C anchor for {citation['id']}")
             try:
                 graph_checks.check_published_packets(graph_manifest.parent, archive, graph)
             except (AssertionError, KeyError, IndexError, OSError, ValueError) as error:

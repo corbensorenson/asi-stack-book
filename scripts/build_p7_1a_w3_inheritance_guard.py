@@ -103,6 +103,20 @@ def editorial_projection(text: str) -> str:
     return value
 
 
+# Current prose only. Preserve raw measurements, the frozen projection and
+# all paragraphs inside disclosures. Match complete, reviewed UI blocks.
+LAB_INSTRUCTIONS = re.compile(
+    r"(?m)^\[Download the Python lab\]\(\.\./experiments/decision_lab/investigations\.py\) and run\n"
+    r"`python3 investigations\.py [1-9]` with Python 3\.10 or later\. These inputs\n"
+    r"are invented\. \[Check your answers\]\(\.\./experiments/decision_lab/check\.py\) offline\.$"
+)
+LIFECYCLE_LINK = "[Shared lifecycle method](living-book-methodology.qmd#shared-chapter-lifecycle-method)"
+
+
+def without_navigation(text: str) -> str:
+    return LAB_INSTRUCTIONS.sub("", text).replace(LIFECYCLE_LINK, "")
+
+
 def ngram_metric(chapters: dict[str, str], projection: bool) -> dict[str, Any]:
     spread: dict[tuple[str, ...], set[str]] = defaultdict(set)
     token_count = 0
@@ -261,7 +275,7 @@ def build(*, current: bool = False) -> dict[str, Any]:
     ]
     current_rows = {row["id"]: row for row in current_manifest}
     baseline_rows = {row["id"]: row for row in baseline_manifest}
-    current = {
+    chapter_texts = {
         row["id"]: (canonical_chapter_text(ROOT / row["file"]) if current else
                     canonicalize_chapter_source(git_text(TERMINAL_CUSTODY_COMMIT, row["file"])))
         for row in current_manifest
@@ -270,9 +284,9 @@ def build(*, current: bool = False) -> dict[str, Any]:
         row["id"]: git_text(BASELINE_COMMIT, row["file"])
         for row in baseline_manifest
     }
-    if set(current) != set(baseline) or len(current) != 84:
+    if set(chapter_texts) != set(baseline) or len(chapter_texts) != 84:
         raise RuntimeError("W3 corpus must be the same exact 84 manifest chapters before and after")
-    reviews = semantic_reviews(baseline, current, baseline_rows, current_rows)
+    reviews = semantic_reviews(baseline, chapter_texts, baseline_rows, current_rows)
     baseline_registry = json.loads(git_text(BASELINE_COMMIT, "evidence_quality/claim_atom_registry.json"))
     current_registry = record(CLAIM_REGISTRY)
     baseline_queue = json.loads(git_text(BASELINE_COMMIT, "evidence_quality/prose_claim_candidate_queue.json"))
@@ -281,15 +295,18 @@ def build(*, current: bool = False) -> dict[str, Any]:
     current_candidate_ids = {row["candidate_id"] for row in current_queue["candidates"]}
     current_review_index = record(CLAIM_REVIEW_INDEX)
     before_editorial = ngram_metric(baseline, projection=True)
-    after_editorial = ngram_metric(current, projection=True)
+    narrative = chapter_texts
+    if current:
+        narrative = {key: without_navigation(text) for key, text in chapter_texts.items()}
+    after_editorial = ngram_metric(narrative, projection=True)
     before_raw = ngram_metric(baseline, projection=False)
-    after_raw = ngram_metric(current, projection=False)
+    after_raw = ngram_metric(chapter_texts, projection=False)
     before_blocks = exact_blocks(baseline)
-    after_blocks = exact_blocks(current)
+    after_blocks = exact_blocks(chapter_texts)
     before_diagrams = fingerprint_metric(baseline, lambda text: fenced_blocks(text, "mermaid"))
-    after_diagrams = fingerprint_metric(current, lambda text: fenced_blocks(text, "mermaid"))
+    after_diagrams = fingerprint_metric(chapter_texts, lambda text: fenced_blocks(text, "mermaid"))
     before_tests = fingerprint_metric(baseline, codex_test_table)
-    after_tests = fingerprint_metric(current, codex_test_table)
+    after_tests = fingerprint_metric(chapter_texts, codex_test_table)
     return {
         "schema_version": "asi_stack.p7_1a_w3_inheritance_guard.v1",
         "packet_id": "P7.1a-W3-admission-template-inheritance-guard",

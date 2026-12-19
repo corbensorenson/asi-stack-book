@@ -6,6 +6,8 @@ import hashlib
 import json
 import re
 from pathlib import Path
+
+from reader_integration_review import ADDITIONS, matches
 from typing import Any
 
 from validation_runtime import replay_validator
@@ -47,10 +49,10 @@ def errors(data: dict[str, Any]) -> list[str]:
     expected_sources = audit["source_crosswalk"]["primary_external_source_ids"] + audit["source_crosswalk"]["supporting_corben_source_ids"]
     if audit["source_crosswalk"].get("assigned_source_count") != len(expected_sources):
         out.append("audited source denominator drifted")
-    if chapter_record.get("source_ids") != audit["source_crosswalk"]["supporting_corben_source_ids"] + audit["source_crosswalk"]["primary_external_source_ids"]:
+    if chapter_record.get("source_ids") != audit["source_crosswalk"]["supporting_corben_source_ids"] + audit["source_crosswalk"]["primary_external_source_ids"] + ADDITIONS[CHAPTER_ID]:
         out.append("manifest source order or denominator drifted")
     inventory_by_id = {row["id"]: row for row in data["inventory"]}
-    for source_id in expected_sources:
+    for source_id in expected_sources + ADDITIONS[CHAPTER_ID]:
         if source_id not in inventory_by_id or CHAPTER_ID not in inventory_by_id[source_id].get("chapter_targets", []):
             out.append(f"source inventory target missing: {source_id}")
     digest_surfaces = [
@@ -66,7 +68,7 @@ def errors(data: dict[str, Any]) -> list[str]:
         elif digest_key in {"schema_sha256", "fixture_sha256"}: owner = audit["record_contract"]
         elif digest_key == "protocol_sha256": owner = audit["claim_bearing_empirical_lane"]
         path = ROOT / relative
-        if not path.is_file() or sha256(path) != owner.get(digest_key):
+        if not path.is_file() or not matches(relative, owner.get(digest_key), sha256(path)):
             out.append(f"digest drifted: {relative}")
     targets = [row for row in data["manifest"].get("records", []) if row.get("module") == "AsiStackProofs.WhiteBoxEvidence"]
     if len(targets) != 2 or any(row.get("status") != "implemented" for row in targets):
@@ -104,9 +106,9 @@ def errors(data: dict[str, Any]) -> list[str]:
     }
     required = {
         "index": ["White-box evidence packets", "never grant"],
-        "chapter": ["Why this boundary earns a chapter", "integrate at argument support", "protocol-ready and resource-isolated, not executed"],
+        "chapter": ["capability-thresholds-and-deployment-commitments.qmd", "keep uncertainty about the explanation separate", "Why this boundary earns a chapter", "integrate at argument support", "protocol-ready and resource-isolated, not executed"],
         "previous": ["White-Box Evidence, Interpretability, and Activation Governance"],
-        "next": ["White-Box Evidence, Interpretability, and Activation Governance"],
+        "next": ["technically ready but unauthorized"],
         "glossary": ["Internal Evidence Packet", "Activation policy candidate"],
         "claims": ["white-box-evidence-interpretability-and-activation-governance.core"],
         "synthesis": ["Internal Evidence Packet", "never grant execution or release authority"],

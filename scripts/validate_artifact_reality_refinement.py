@@ -298,6 +298,58 @@ def mutations() -> list[tuple[str, list[dict[str, Any]]]]:
     return rows
 
 
+# Reproduce the immutable July result and check today's consumers separately.
+# The three successor validators use supervised commands and Git custody.
+# Their new byte identities belong only to the second comparison.
+JULY = "9794918648ab2b06375f4adbc816c6597664b448"
+REVIEWED = "3c4b91cbea25757fa86dbd61c4351ae607f10d55"
+
+
+def compare_receipts():
+    import validate_receipt_repository_audit as audit
+    import run_reference_trace_replay as trace
+    errors = []
+    saved = audit.build_result(errors, snapshot=audit.historical_snapshot())
+    audit.validate_result(saved, errors, historical=True)
+    for check in (audit.validate_surfaces, audit.validate_ledger_json,
+                  audit.validate_book_structure, audit.validate_lean_shape):
+        check(errors)
+    if errors:
+        raise ValueError(errors)
+
+    # Never treat the rejected old receipt as a current attestation.
+    live_errors = []
+    audit.build_result(live_errors)
+    current = trace.build_record()
+    changed = current["changed_since_retained"]
+    expected = ["reference_trace_replay rejected: tracked_artifact_sha_mismatch=" + path + "."
+                for path in changed]
+    if (changed != ["chapters/integrated-reference-architecture.qmd"]
+            or live_errors != expected or not current["pass"]
+            or current["chapter_core_support_effect"] != "none"):
+        raise ValueError(f"Unreviewed receipt or replay change: {changed}, {live_errors}")
+    print("July receipt rejected on the changed chapter. Fresh local command matched its recorded output.")
+
+
+def compare_suites(result):
+    from repository_custody import historical_files
+    paths = ["scripts/" + spec[1] for spec in SUITES]
+    result_path = RESULT.relative_to(ROOT).as_posix()
+    old = historical_files(JULY, paths + [result_path])
+    reviewed = historical_files(REVIEWED, paths)
+    if RESULT.read_bytes() != old[result_path]:
+        raise ValueError("Retained July result changed")
+    # Compare each complete row to its historical identity, then compare the
+    # live row to its separately reviewed validator. All other fields stay exact.
+    expected = json.loads(old[result_path])
+    for row, path in zip(expected["input_suites"], paths, strict=True):
+        if row["validator_sha256"] != hashlib.sha256(old[path]).hexdigest():
+            raise ValueError("Historical validator mismatch: " + path)
+        row["validator_sha256"] = hashlib.sha256(reviewed[path]).hexdigest()
+    if expected != result:
+        raise ValueError("Live artifact reality comparison differs from the reviewed inputs or outcomes")
+
+
 def run_validator(name: str) -> None:
     limits = {"validate_artifact_live_attestation_probe.py": 195,
               "validate_artifact_randomized_attestation_audit.py": 915}
@@ -307,7 +359,10 @@ def run_validator(name: str) -> None:
 def build_result() -> dict[str, Any]:
     suite_rows = []
     for suite_id, script, result_path, valid_count, invalid_count in SUITES:
-        run_validator(script)
+        if suite_id == "receipt_repository_audit":
+            compare_receipts()
+        else:
+            run_validator(script)
         if result_path:
             value = json.loads((ROOT / result_path).read_text())
             if value.get("support_state_effect") != "none": raise AssertionError(f"{suite_id}: support effect drifted")
@@ -346,8 +401,7 @@ def build_result() -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true", help="verify the frozen result in place"); args = parser.parse_args()
     result = build_result(); jsonschema.Draft202012Validator(json.loads(SCHEMA.read_text())).validate(result)
-    if not RESULT.is_file() or json.loads(RESULT.read_text()) != result:
-        raise SystemExit(f"{RESULT.relative_to(ROOT)} is missing or stale. Preserve the historical result")
+    compare_suites(result)
     print(
         "Artifact-reality refinement passed: eight exact suites, 33 routes, 7 stages, "
         f"{result['mutation_rejection_count']} mutations rejected, "

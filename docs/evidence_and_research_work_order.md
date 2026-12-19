@@ -1,0 +1,139 @@
+# Evidence, reader learning and comparative research
+
+Opened 19 December 2026 against `3c4b91cbea25757fa86dbd61c4351ae607f10d55`.
+The 19 December review examined `e7f060b37`. Its Dory export failure was
+corrected before this baseline. The deployed build passed while 19
+pull-request validators and seven Python tests still failed in targeted
+retests. Count failing checks separately from causes.
+
+The question for this cycle is when buying an additional control improves
+the outcome enough to justify all its costs. Keep the existing 56-entry
+technical route, 89 destinations, 26 Reader units and both courses.
+Use [the maintenance roadmap](post_v2_3_maintenance_transfer_and_publication_roadmap.md)
+for prior commitments and frozen boundaries. Work in order. Record what
+was run, on which revision, unresolved results and the next decision at
+each gate. Keep an open item open when its observation is unavailable.
+
+## M1 · Integrity — active
+
+- [ ] Separate historical input selection from current chapter data in
+  the inheritance replay. Require the original historical output after
+  a current edit. Separate truly duplicated argument from shared lab
+  instructions, disclosure markup and navigation. Keep rejecting controls.
+- [ ] Repair all three missing claim destinations. Expose the exact
+  parent and the owning chapter separately. Check actual rendered IDs,
+  all seven citations, both Dory entry points and the deadline replay.
+- [ ] Derive library totals and roles from the inventory. Separate
+  manuscripts from attachments and retain rejection of unknown files.
+  Distinguish historical counts from current proof, graph and word totals.
+- [ ] Reconcile stale review dependencies in consultation with the M2
+  evidence requirements. Review changed passages before renewing a
+  decision. Preserve original review dates and authors, historical
+  receipts, sealed inputs, negative results and proof limits. Check six
+  chapter integrations, substance, maturity, visual plans, evidence
+  handoff, historical receipts, synopsis, continuity and derived reports.
+  Never pass a stale result by replacing a digest alone.
+- [ ] Recover the seven failing Python cases and all 19 validators.
+  Register targeted coverage for both course trees, shared scripts,
+  exercises, fixtures, research and downloads. Run rendered lesson tests
+  and both inference browser checks on the publication candidate.
+- [ ] Verify a clean checkout. Run the base gate, full PR registry,
+  Python discovery, proof build, source and product validators, all
+  three HTML builds, internal links, browser routes and package checks.
+  Keep logs outside the book and summarize any residual blockers.
+
+## M2 · Evidence and traceability
+
+- [ ] Audit the ten distinct chapters with substantive review changes
+  (13, 25, 31, 33, 38, 57, 59, 74, 78, 83). Reuse signed-off M1
+  findings where applicable. Account for 36 count-only records separately.
+- [ ] Give reflexive world models, method transfer, work surfaces,
+  learning–compute topology and adjudicated persistence each a scoped
+  proposition, strongest alternative, counterexample, falsifier, source
+  and next observation. Check each of the 14 planned proof targets
+  against its actual scope. Preserve planned status until implemented.
+- [ ] Audit all source mappings by accessibility and precision. Start
+  with the training chapter and disputed claims. Locate original editions,
+  sections, tables or figures. For restricted sources record the access
+  limit and permitted locator. Keep private material outside the book.
+- [ ] Bind recovery to the operation, object, version and observation.
+  Preserve the 301/302 counterexample. Compare changed targets, stale
+  versions and repeated observations in Lean and Python and document
+  exactly what remains outside any stronger result.
+- [ ] Verify claim, source, proof, graph and chapter agreement, including
+  rejection of an unrelated citation, a missing locator and stale text.
+
+## M3 · Learning
+
+- [ ] Lead with one prediction about a repair and a reveal. Keep the
+  directory and courses easy to find. Rehearse Units 3, 5 and 26 with
+  decisions before explanations and separate optional detail. Distinguish
+  editorial recommendations from author acceptance.
+- [ ] Close training and inference with the same seven-stop journey
+  decision. Freeze an unseen split, output contract, deadline and
+  arithmetic comparator. Compare parsing, correct destinations, late
+  answers and cost on the same requests. Include a worked failure.
+- [ ] Test keyboard, phone, no-script and desktop access. Prepare an
+  unseen transfer and delayed retention task against a good checklist,
+  with masked scoring and the existing reader policy. Report technical
+  rehearsal separately from any genuine reader evidence. No unsolicited
+  recruitment or claims of human benefit.
+
+## M4 · Reproducibility
+
+- [ ] Offer one versioned, size-bounded lab download, with digest, source
+  inventory, environment, offline smoke check and expected outputs.
+  Verify the extracted copy without Git, network or local data caches.
+- [ ] Connect precision, cache placement, four-model reviews and compression
+  to searchable evidence with a common path to unit, comparator, costs,
+  observations, replay and limitations. Distinguish original runs,
+  teaching examples, external results and independent replication.
+- [ ] Exercise search, citation, download and return links. Check clean
+  replay and deliberate corruptions. Preserve failed comparisons.
+
+## M5 · Comparative maintenance and verification
+
+- [ ] Keep the five HOLDs on one case, zero interrupted writes and missed
+  timing observations closed. Rehearse scheduling, independent observations,
+  write eligibility and both clocks across a full window first.
+- [ ] Freeze new decisions before observing outcomes. Admit consecutive,
+  independently needed tasks under the existing development rules. Keep
+  protected assignments sealed. Use matched, reversible copies and an
+  ordinary workflow with scoped Git, tests, retry, backup and rollback.
+  Equalize authority, access, time and observation. Vary the handoff.
+- [ ] Compare discovery and correction of an unannounced error against a
+  simple register. Compare effect verification against transactional logs
+  with equal status access. Record shared dependencies and blind spots.
+- [ ] Count all eligible requests, appropriate refusals, unnecessary holds,
+  writes, interruptions, verified recovery, omissions, duplicate effects,
+  incorrect closure, human minutes and full costs. Report conditional
+  recovery too. A forbidden effect disqualifies that use. Retain the
+  simpler option on a tie. Distinguish feasibility from replication.
+
+## M6 · Integrated capability and verification study
+
+- [ ] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
+  stopping rules. Cross capability, plausibility of errors, proposal rate,
+  reviewer capacity, observer dependence, harm and reversibility.
+- [ ] Compare a basic rate limit, a competent transactional workflow and
+  the proposed controls. Hold rate fixed in one contrast. Include
+  ablations and negative controls, paired uncertainty, sensitivity and a
+  workload reserved before tuning.
+- [ ] Report verified useful throughput, harmful releases, queue delays,
+  unresolved work, recovery and total cost per useful completion. Plot
+  where decisions change and where estimates remain too uncertain.
+  Keep simulated conditions distinct from measured behavior and any
+  prediction about future ASI.
+- [ ] Integrate the worked comparison into Units 1 and 26 and the existing
+  architecture chapter. Verify replay, caveats, search and both editions.
+  Recheck the M1 gate on the final candidate.
+
+## Operating limits
+
+Use cached models only and no Docker. Inspect free space before large
+jobs, run model work serially, bound outputs and remove only owned
+scratch. Keep small reproducible records and checksums. No model weights,
+redundant builds or private inputs in the repository. Do not publish,
+send messages externally or alter protected studies as part of this order.
+An inability to collect fresh evidence is a recorded constraint. A null
+or unfavorable result is a valid completed comparison.

@@ -1027,12 +1027,17 @@ DECEMBER_SECTION_REVIEWS = {
 
 
 def section_review(chapter_id: str) -> dict | None:
+    from chapter_review_comparison import december_19_readings
+
     if chapter_id not in DECEMBER_SECTION_REVIEWS:
         return SEMANTIC_REVIEWS.get(chapter_id)
+    later = december_19_readings().get(chapter_id)
     digest, *basis = DECEMBER_SECTION_REVIEWS[chapter_id]
+    if later:
+        digest, basis = later["chapter_sha256"], later["basis"]
     return {
         "reviewed_sha256": digest,
-        "reviewed_date": "2026-12-13",
+        "reviewed_date": "2026-12-19" if later else "2026-12-13",
         "reviewer_role": "codex_editorial_semantic_review",
         "disposition": SEMANTIC_REVIEW_DISPOSITION,
         "review_basis": basis,

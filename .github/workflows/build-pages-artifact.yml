@@ -88,6 +88,12 @@ jobs:
       - name: Validate live Human view
         run: python3 scripts/validate_live_human_view.py
 
+      - name: Check rendered training and inference courses
+        run: |
+          python3 scripts/validate_short_courses.py --site _site
+          node tests/check_inference_routes.cjs _site
+          node tests/check_inference_labs.cjs _site
+
       - name: Check public reading routes
         env:
           NODE_PATH: ${{ github.workspace }}/ci/browser/node_modules

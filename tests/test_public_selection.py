@@ -85,7 +85,24 @@ class PublicSelection(unittest.TestCase):
         listed = config.split("  resources:\n", 1)[1].split("  render:\n", 1)[0]
         selected = [json.loads(s.strip().removeprefix("- ")) for s in listed.splitlines()]
         self.assertCountEqual(selected, ["library-filter.js", *(k.removeprefix("papers/") for k in approved)])
-        self.assertEqual(sum(k.endswith(".md") for k in approved), len(records))
+        manuscripts = {f"papers/source/{r['source_id']}.md" for r in records}
+        attachments = {a["path"] for r in records for a in r.get("published_assets", [])}
+        self.assertEqual(len(manuscripts), len(records))
+        self.assertFalse(manuscripts & attachments)
+        self.assertEqual(set(approved), manuscripts | attachments)
+
+    def test_library_intro_tracks_project_addition(self):
+        from sync_public_trust_metrics import update_library
+        records = library.load_json(library.MANIFEST)["records"]
+        added = [*records, {"source_id": "example", "lineage_role": "project_working_paper"}]
+        for name in ("index.qmd", "README.md"):
+            path = library.ROOT / name
+            text = path.read_text()
+            self.assertEqual(update_library(text, records, path), text)
+            changed = update_library(text, added, path)
+            self.assertIn(f"{len(added)} entries", changed)
+            self.assertIn(f"{len(library.paper_groups(added)[2])} project working papers", changed)
+            self.assertEqual(update_library(changed, records, path), text)
 
     def test_extra_resource_prevents_bundle_copy(self):
         status = self.site / bundle.STATUS_PATH

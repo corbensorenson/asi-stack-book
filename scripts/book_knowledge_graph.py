@@ -569,6 +569,7 @@ def claim_citations(read):
         citation = {**selection, "transition": identity["transition_path"],
                "transition_id": identity["transition_id"], "relation": identity["primary_relation"],
                "url": f"{CITATION_PAGE}#{selection['id']}", "parent": identity["canonical_parent_id"],
+               "chapter_claim": identity["owner_chapter_id"] + ".core",
                "parent_effect": identity["parent_support_state_effect"],
                "proposition": transition["scope_boundary"], "state": transition["new_support_state"],
                "decision": transition["transition_effect"], "limits": transition["limitations"],

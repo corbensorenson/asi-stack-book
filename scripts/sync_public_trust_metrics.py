@@ -192,6 +192,19 @@ def sync_evidence_lane_counts(ids: list[str], files: ProjectionFiles) -> None:
     files.write(ACTIVE_CYCLE, cycle)
 
 
+def library_summary(records: list[dict]) -> str:
+    from sync_paper_library import paper_groups
+    originals, syntheses, projects = paper_groups(records)
+    return (f"The library contains {len(records)} entries. "
+            f"It includes {len(originals)} original manuscripts, "
+            f"{len(syntheses)} derived syntheses and {len(projects)} project working papers.")
+
+
+def update_library(text, records, path):
+    return replace_once(text, r"<!-- library:begin -->.*?<!-- library:end -->",
+                        f"<!-- library:begin -->{library_summary(records)}<!-- library:end -->", path)
+
+
 def sync_public_trust_metrics(files: ProjectionFiles | None = None) -> str:
     if files is None:
         return refresh(ROOT, SCAFFOLD_GROUPS, sync_public_trust_metrics, write=True)
@@ -311,6 +324,15 @@ def sync_public_trust_metrics(files: ProjectionFiles | None = None) -> str:
         f"| Claim/source traceability | {assigned_pairs} assigned source/chapter pairs, {mapping_count} exact claim-source mappings, {reviewed} passage-reviewed mappings",
         snapshot_path,
     )
+    from validate_v1_status_snapshot import WORD_RE, FRONT_MATTER_RE
+    chapter_paths = sorted((ROOT / "chapters").glob("*.qmd"))
+    chapter_texts = [files.text(path) for path in chapter_paths]
+    body = sum(len(WORD_RE.findall(FRONT_MATTER_RE.sub("", text, count=1))) for text in chapter_texts)
+    raw = sum(len(WORD_RE.findall(text)) for text in chapter_texts)
+    snapshot = replace_once(
+        snapshot, r"\| Manuscript scale \| [^|]+\|",
+        f"| Manuscript scale | {len(chapter_paths)} chapter files; {body:,} chapter words excluding YAML front matter; "
+        f"{raw:,} raw chapter-file words including metadata and live scaffolding |", snapshot_path)
     files.write(snapshot_path, snapshot)
 
     block = public_status_summary_block(status)
@@ -321,6 +343,8 @@ def sync_public_trust_metrics(files: ProjectionFiles | None = None) -> str:
         ROOT / "docs" / "publication_readiness.md",
     ):
         text = files.text(surface)
+        if surface in (ROOT / "index.qmd", ROOT / "README.md"):
+            text = update_library(text, read_json(ROOT / "papers/paper_library.json")["records"], surface)
         updated = update_status_block(text, block, surface)
         files.write(surface, updated)
 

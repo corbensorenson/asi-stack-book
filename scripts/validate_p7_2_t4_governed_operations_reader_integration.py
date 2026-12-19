@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import copy
 import hashlib
+
+from reader_integration_review import ADDITIONS, matches
 import json
 from pathlib import Path
 from typing import Any
@@ -42,7 +44,7 @@ def errors(data: dict[str, Any]) -> list[str]:
         value: Any = audit
         for key in path_keys:
             value = value.get(key, {}) if isinstance(value, dict) else {}
-        if not isinstance(value, str) or not (ROOT / value).is_file() or owner.get(digest_key) != sha(ROOT / value):
+        if not isinstance(value, str) or not (ROOT / value).is_file() or not matches(value, owner.get(digest_key), sha(ROOT / value)):
             out.append(f"digest or artifact drifted: {'.'.join(path_keys)}")
     formal = audit["formalization"]
     refinement_path = formal.get("refinement_module_path")
@@ -55,12 +57,13 @@ def errors(data: dict[str, Any]) -> list[str]:
     source_ids = audit["source_crosswalk"]["primary_external_source_ids"] + audit["source_crosswalk"]["supporting_corben_source_ids"]
     if set(source_ids) != set(EXPECTED_SOURCES) or audit["source_crosswalk"].get("assigned_source_count") != 12:
         out.append("source denominator drifted")
+    current_sources = set(EXPECTED_SOURCES).union(ADDITIONS[CHAPTER_ID])
     inventory = {row["id"]: row for row in data["sources"]}
-    if any(source_id not in inventory or CHAPTER_ID not in inventory[source_id].get("chapter_targets", []) for source_id in EXPECTED_SOURCES):
+    if any(source_id not in inventory or CHAPTER_ID not in inventory[source_id].get("chapter_targets", []) for source_id in current_sources):
         out.append("source inventory target missing")
     chapters = [chapter for part in data["structure"]["parts"] for chapter in part["chapters"]]
     chapter = next((row for row in chapters if row["id"] == CHAPTER_ID), None)
-    if chapter is None or set(chapter.get("source_ids", [])) != set(EXPECTED_SOURCES):
+    if chapter is None or sorted(chapter.get("source_ids", [])) != sorted(current_sources):
         out.append("manifest source assignment drifted")
     targets = [row for row in data["manifest"]["records"] if row.get("chapter_id") == CHAPTER_ID]
     if len(targets) != 3 or any(row.get("status") != "implemented" for row in targets):
@@ -102,8 +105,8 @@ def errors(data: dict[str, Any]) -> list[str]:
         out.append("execution board contradicts the superseding no-deferral manuscript policy")
     for key in ("support_state_effect", "release_effect", "publication_effect"):
         if audit.get(key) != "none": out.append(f"unauthorized {key}")
-    surfaces = {"index": (ROOT / "index.qmd").read_text(), "safety": (ROOT / "chapters/safety-cases-and-structured-assurance.qmd").read_text(), "policy": (ROOT / "chapters/policy-optimization-and-learning-from-feedback.qmd").read_text(), "glossary": (ROOT / "appendices/B_glossary.qmd").read_text(), "integration": (ROOT / "chapters/integrated-reference-architecture.qmd").read_text()}
-    required_fragments = {"index": ["Governed operations and incident control", "operations loop is equally non-promotional"], "safety": ["Governed Operations, Incident Command, and Graceful Degradation"], "policy": ["Governed Operations may hand this layer"], "glossary": ["Operational continuity contract", "Effect-complete recovery"], "integration": ["Governed Operations control packet", "not the natural Theseus T4 trace"]}
+    surfaces = {"operations": (ROOT / audit["chapter_path"]).read_text(), "index": (ROOT / "index.qmd").read_text(), "safety": (ROOT / "chapters/safety-cases-and-structured-assurance.qmd").read_text(), "policy": (ROOT / "chapters/policy-optimization-and-learning-from-feedback.qmd").read_text(), "glossary": (ROOT / "appendices/B_glossary.qmd").read_text(), "integration": (ROOT / "chapters/integrated-reference-architecture.qmd").read_text()}
+    required_fragments = {"index": ["Governed operations and incident control", "operations loop is equally non-promotional"], "safety": ["incident, authorize recovery"], "operations": ["Safety Cases and Structured Assurance", "fresh restored-state evidence"], "policy": ["Governed Operations may hand this layer"], "glossary": ["Operational continuity contract", "Effect-complete recovery"], "integration": ["Governed Operations control packet", "not the natural Theseus T4 trace"]}
     for surface, fragments in required_fragments.items():
         for fragment in fragments:
             if fragment not in surfaces[surface]: out.append(f"{surface} missing reader fragment: {fragment}")
