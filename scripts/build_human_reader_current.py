@@ -725,6 +725,8 @@ html:not([data-asi-reader-ready]) .asi-reader-diagram { display: none; }
     index_lines = [
         "# Human Reader Edition {.unnumbered}",
         "",
+        "**[May the two-file repair ship?](first-lesson.qmd#first-sitting)** A test passed. The worker changed a second file. Decide what you would release.",
+        "",
         "::: {#research-start}",
         "- [Diagnose a model failure](first-lesson.qmd#teacher-scale)",
         "- [Evaluate a paper](chapters/unit-15-verification-bandwidth-claim-ledgers-and-proof.qmd#reader-citation-veto)",

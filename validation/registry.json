@@ -33910,6 +33910,7 @@
         "tests/test_inference_course.py",
         "tests/test_inference_research.py",
         "tests/test_inference_timing.py",
+        "tests/test_journey_capstone.py",
         "training/alternative-learning-rules.qmd",
         "training/experimental-training-science.qmd",
         "training/guide.qmd",
@@ -33918,7 +33919,11 @@
         "training/preference-learning-and-alignment.qmd",
         "training/pretraining-foundation-models.qmd",
         "training/reinforcement-learning-and-reasoning.qmd",
-        "training/training-recipes-and-optimization.qmd"
+        "training/training-recipes-and-optimization.qmd",
+        "experiments/journey_capstone/*",
+        "experiments/journey_capstone/compare.py",
+        "experiments/journey_capstone/protocol.json",
+        "experiments/journey_capstone/run.json"
       ],
       "output_contract": "Source links, arithmetic and archived comparisons pass with Python. The publication job additionally checks the rendered site.",
       "claim_scope": "Local lesson, archive and exercise consistency.",

@@ -341,6 +341,18 @@ same information. Fix the required retention on familiar networks.
 State in advance which result would persuade you to keep the lookup.
 That decision is the point of training science.
 
+## One more decision before deployment {#ticket-choice}
+
+Your supervised model returned 27 legal tickets and got only five
+destinations right in the seed 13 run. A teammate proposes rejecting
+every output outside the seven tickets. On how many of those 27
+requests could that change the top choice?
+
+Write down a prediction. Then [run the shared station exercise](../inference/experimental-inference.qmd#journey-capstone).
+A new fit, a restricted decoder and an arithmetic rule face the same
+requests. You will need to decide how to count a correct answer that
+arrives late.
+
 [Course map and lab files](guide.qmd#journey-lab)
 
 **Take the ticket machine into service.** Keep its weights fixed and

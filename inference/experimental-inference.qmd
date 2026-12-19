@@ -259,5 +259,69 @@ new traffic mix without a new trace.
 
 </details>
 
+## Which ticket machine should the station keep? {#journey-capstone}
+
+A customer starts at stop 2 and travels east three times on a ring
+numbered 0 through 6. Return **one ticket** like `@4`. Each move goes
+one stop east, one west or stays put. Stop 6 wraps east to 0.
+
+The station can keep its arithmetic rule, fit a small network, or run
+that same network and restrict its choice to the seven tickets.
+The response deadline is **50 microseconds**. Before you see the results,
+write down the correct ticket. Could restricting the choices repair an
+answer that already looks like a ticket?
+
+The earlier supervised example returned 27 well-formed tickets and
+only five correct destinations. That test set is familiar now. For
+this exercise we [fixed a new split and decision rule](../experiments/journey_capstone/protocol.json)
+before fitting the same architecture with seed 13. Of the 189 journeys,
+135 went to training, 27 to warm-up and 27 to the final comparison.
+The last 27 were unseen by this fit. The puzzle itself is public.
+
+<details>
+<summary>Choose a machine, then inspect the wrong ticket</summary>
+
+Walk from 2 to 3, then 4, then 5. The answer is `@5`. Both decoders
+returned `@3`. The highest score already belonged to a legal ticket, so
+discarding other kinds of token could not change the winner.
+
+| Method | Parsed | Correct | Late¹ | Useful¹ | Total² |
+|---|---:|---:|---:|---:|---:|
+| Arithmetic | 27 | 27 | 0 | 27 | 18.377 µs |
+| Full vocabulary | 27 | 8 | 0 | 8 | 789.210 µs |
+| Tickets only | 27 | 8 | 0 | 8 | 797.377 µs |
+
+¹ For each journey take the median of 31 warm calls. A useful answer
+is correct and on time. A zero in the late column can hide a service
+problem. Of 837 individual calls per method, 0, 55 and 54 respectively
+missed the deadline. A customer gets one call. Check the individual
+times before promising a service level.
+
+² Sum of the 27 medians, from the input symbols through the returned
+string on one CPU thread. The learner also took about 1.60 seconds to
+initialize and fit, paid once for both decoders. The clock excludes a
+queue and network transit. These local measurements cannot resolve a
+small speed difference between the decoders.
+
+**Keep arithmetic for this route.** It wins even before charging for
+training. A different problem begins if passengers give ambiguous
+directions. Compare a learned parser followed by the same rule with an
+end-to-end learner. Hold the ticket format fixed and count clarification
+requests separately.
+
+</details>
+
+[Inspect all 27 journeys and clocks](../experiments/journey_capstone/run.json) ·
+[Download the comparison](../experiments/journey_capstone/compare.py)
+
+In a checkout run `python3 -ISB experiments/journey_capstone/compare.py`.
+It walks the ring independently and checks the stored totals. Add
+`--measure` **without** `-IS` to train and time again using the local
+PyTorch installation. The original used Python 3.12.5 and PyTorch
+2.8.0 on ARM64. Compare outputs first, then inspect timing differences.
+
+[Return to the training decision](../training/experimental-training-science.qmd#ticket-choice) ·
+[Review the inference course](guide.qmd)
+
 [Previous · adaptive inference](adaptive-inference.qmd) · [Course guide](guide.qmd) ·
 [Challenge an actual benchmark](../chapters/fast-generation-architectures.qmd#tuning-trial)

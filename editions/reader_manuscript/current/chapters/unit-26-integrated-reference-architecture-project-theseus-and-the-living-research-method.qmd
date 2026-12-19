@@ -91,10 +91,26 @@ using the comparison to justify a rollout.
 
 ## The Reference Path
 
-Take the timeout from the opening. Which step lets you say that a
-write was allowed? Which tells you whether it happened? Use the
-fourteen boundaries below as an index. Stop when you find the first
-question the team cannot answer.
+Return to the timeout. A retry could make the same change twice.
+Which of these three records would let you decide whether to retry?
+
+- **6 · Authority.** The worker had permission to send the request.
+- **7 · Execution.** The sender recorded the request and timed out.
+- **8 · Observation.** Nobody has read the receiving system yet.
+
+<details>
+<summary>Choose the next check</summary>
+
+Keep the request identity. Look for its effect at the receiver before
+sending a new request. If the receiver cannot distinguish this request
+from a different one, leave the outcome open. An earlier permission
+and a timeout are both compatible with a successful write.
+
+</details>
+
+<details>
+<summary>Trace all fourteen responsibilities</summary>
+
 
 1. **Purpose and principal.** Establish whose objective is being served and
    which institution can authorize it.
@@ -125,10 +141,7 @@ question the team cannot answer.
 14. **Stewardship and research.** Maintain artifacts, claims, sources, proofs,
     experiments, prose, and open questions as one corrigible project.
 
-Step 6 can establish permission. A successful return at step 7
-still leaves the question at step 8. If you cannot observe the
-receiver, preserve the request identity and keep the outcome open.
-A new request might repeat an effect that already happened.
+</details>
 
 These are [logical responsibilities](../index.qmd#concept-layer).
 One service can hold the permission and read the receiver. Two

@@ -20,12 +20,14 @@ def main():
             env[key] = str(args.site.resolve(strict=True))
     for folder, names in (
         ("tests", ["test_training_course", "test_inference_course",
-                   "test_inference_research", "test_inference_timing"]),
+                   "test_inference_research", "test_inference_timing", "test_journey_capstone"]),
         ("experiments/training_journeys", ["test_lab.Data", "test_lab.Lessons"]),
         ("experiments/inference_lab", ["test_lab.Archive"]),
     ):
         subprocess.run([sys.executable, "-B", "-m", "unittest", *names],
                        cwd=ROOT / folder, env=env, check=True, timeout=35)
+    subprocess.run([sys.executable, "-ISB", "compare.py"], cwd=ROOT / "experiments/journey_capstone",
+                   env=env, check=True, timeout=15)
     print("Course sources, archived results and rejection controls passed."
           + (" Rendered course links passed." if args.site else ""))
 

@@ -536,10 +536,21 @@ async function checkResearchStarts(browser) {
         for (const url of [root, root + "reader/"]) {
           assert((await page.goto(url)).ok());
           if (url === root) await checkHomeFigures(page, javaScriptEnabled);
+          const first = url === root ? page.locator("#the-asi-stack details summary").first()
+            : page.locator("a[href$='#first-sitting']").first();
+          const rect = await first.boundingBox();
+          assert(rect && rect.y >= 0 && rect.y + rect.height <= height, JSON.stringify({ url, width, rect }));
+          if (url === root) {
+            await first.focus();
+            await first.press("Enter");
+            assert(await page.getByText("Hold the pair.", {exact: true}).isVisible());
+            await first.press("Enter");
+          }
           const start = page.locator("#research-start");
           assert.deepEqual(await start.getByRole("link").allTextContents(), cases.map(([label]) => label));
           for (const [label, anchor] of cases) {
             const link = start.getByRole("link", { name: label, exact: true });
+            await link.scrollIntoViewIfNeeded();
             const box = await link.boundingBox();
             assert(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= width + 1 &&
               box.y + box.height <= height, JSON.stringify({ url, width, javaScriptEnabled, label, box }));
@@ -601,7 +612,7 @@ async function checkEditorialRoutes(context) {
     const labels = ["Read the argument", "Inspect the experiment", "Mine this for your project"];
     const primaryLinks = entry.locator(".book-route strong a");
     assert.deepEqual(await primaryLinks.allTextContents(), labels);
-    const disclosure = page.locator("details").filter({ hasText: "What happened in the source-link" }).first();
+    const disclosure = page.locator("#the-asi-stack details").first();
     assert.equal(await disclosure.getAttribute("open"), null);
     await disclosure.locator("summary").press("Enter");
     const intro = await disclosure.innerText();

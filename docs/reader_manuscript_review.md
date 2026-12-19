@@ -221,6 +221,14 @@ The [historical count of 26](#which-reading-changed-the-claim) for
 Personal Compute remains unexplained. The current manifest has 35
 assignments and 35 mappings.
 
+On 2026-12-19 the editorial walkthrough traced cancellation in Unit 3
+and the caption choice in Unit 5 before their explanations. Unit 26 now
+asks for the first unjustified transition and a permitted next move
+before opening the full trace. Retain the short decisions so that each
+reader can compare a prediction with an observable effect. This is an
+editorial recommendation. Author acceptance and unfamiliar readers'
+transfer remain unmeasured.
+
 #### What remains for the author?
 
 The editorial recommendation is to keep three choices. Corben can
