@@ -5040,7 +5040,11 @@
         "docs/publication_readiness.md",
         "docs/v1_0_candidate_status.md",
         "docs/v1_x_active_evidence_cycle.md",
-        "index.qmd"
+        "index.qmd",
+        "papers/paper_library.json",
+        "scripts/sync_paper_library.py",
+        "scripts/validate_v1_status_snapshot.py",
+        "chapters/*.qmd"
       ],
       "output_contract": "Read-only preview must find no stale generated text; report exact added/updated paths and hashes with a rebuild command when stale.",
       "output_assertions": [

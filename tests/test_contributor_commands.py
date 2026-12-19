@@ -824,7 +824,7 @@ class ContributorCommandTests(unittest.TestCase):
             target.write_text(json.dumps(value))
         path = self.root / ".github/workflows/build-pages-artifact.yml"
         path.parent.mkdir(parents=True)
-        steps = [{"name": script, "run": " ".join(["node" if script.endswith(".js") else "python3", f"scripts/{script}", *args])}
+        steps = [{"name": script, "run": " ".join(["node" if script.endswith((".js", ".cjs")) else "python3", book.html_check_path(script), *args])}
                  for script, args in book.HTML_INTERFACES.items()]
         steps.insert(0, {"name": "Render", "run": book.HTML_RENDER})
         steps.insert(0, {"name": "Source", "run": "python3 scripts/validate_book.py"})
@@ -836,7 +836,7 @@ class ContributorCommandTests(unittest.TestCase):
         site = self.root / "build/site"
         strict = book.html_plan(self.root, site, local=False)
         local = book.html_plan(self.root, site, local=True)
-        self.assertEqual(10, len(strict["checks"]))
+        self.assertEqual(13, len(strict["checks"]))
         for before, after in zip(strict["checks"], local["checks"]):
             self.assertEqual([arg for arg in before["args"] if arg != "--require-clean"], after["args"])
         browser = next(row for row in local["checks"] if row["script"] == "validate_live_human_view_browser.js")
@@ -850,6 +850,10 @@ class ContributorCommandTests(unittest.TestCase):
         self.assertEqual([row["script"] for row in rows], list(book.HTML_INTERFACES))
         args = {row["script"]: row["args"] for row in rows}
         self.assertEqual(args["validate_public_reading_routes_browser.js"], [str(site)])
+        self.assertEqual(args["validate_short_courses.py"], ["--site", str(site)])
+        for script in ("check_inference_routes.cjs", "check_inference_labs.cjs"):
+            self.assertEqual(args[script], [str(site)])
+            self.assertEqual(book.html_check_path(script), "tests/" + script)
         self.assertEqual(args["finalize_public_reading_routes.py"], ["--site", str(site), "--check"])
 
     def test_html_missing_duplicate_or_weakened_workflow_check_cannot_silently_pass(self):

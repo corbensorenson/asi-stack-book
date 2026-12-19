@@ -3107,7 +3107,10 @@ def errors(data: dict, *, snapshot_digest=frozen_hash, ancestry=is_ancestor) -> 
 
     git = data["git"]
     attestation = status.get("attestation", {})
-    if git["branch"] != "main" or attestation.get("required_branch") != "main":
+    # A clean detached checkout can replay the ancestral record in CI.
+    # It cannot issue an attestation, authorize edits or select a deployment.
+    detached_replay = git["branch"] == "" and git["dirty_count"] == 0
+    if (git["branch"] != "main" and not detached_replay) or attestation.get("required_branch") != "main":
         out.append("active book work must remain on main")
     if not ancestry(attestation.get("attested_head", ""), git["head"]):
         out.append("attested custody checkpoint is not an ancestor of current main")
@@ -3241,6 +3244,8 @@ def main() -> None:
     mutate("P5 qualification model-quality laundering", lambda c: c["p5_natural_qualification"]["model_runtime_canary"].__setitem__("model_quality_evaluated", True))
     mutate("false self-referential attestation", lambda c: c["status"]["attestation"].__setitem__("state", "commit_bound_clean"))
     mutate("attested build-run drift", lambda c: c["status"]["attestation"].__setitem__("build_run_id", 0))
+    mutate("dirty detached checkout", lambda c: c["git"].update(branch="", dirty_count=1))
+    mutate("alternate active branch", lambda c: c["git"].update(branch="other", dirty_count=0))
     mutate("branch permission", lambda c: c["status"]["attestation"].__setitem__("branches_allowed_for_book_work", True))
     mutate("reader publication laundering", lambda c: c["reader_manifest"].__setitem__("release_state", "candidate"))
     mutate("N5 deletion", lambda c: c.__setitem__("competence", c["competence"].replace("N5 — Broad claim refutation", "N5 removed", 1)))

@@ -3729,7 +3729,11 @@
         "docs/publication_readiness.md",
         "docs/v1_0_candidate_status.md",
         "docs/v1_x_active_evidence_cycle.md",
-        "index.qmd"
+        "index.qmd",
+        "papers/paper_library.json",
+        "scripts/sync_paper_library.py",
+        "scripts/validate_v1_status_snapshot.py",
+        "chapters/*.qmd"
       ],
       "output_contract": "Read-only preview must find no stale generated text; report exact added/updated paths and hashes with a rebuild command when stale.",
       "output_assertions": [
@@ -22358,7 +22362,10 @@
         "scripts/lean_module_check.py",
         "lean/lean-toolchain",
         "lean/lakefile.lean",
-        "lean/lake-manifest.json"
+        "lean/lake-manifest.json",
+        "scripts/run_reference_trace_replay.py",
+        "scripts/repository_custody.py",
+        "chapters/integrated-reference-architecture.qmd"
       ],
       "output_contract": "Reject artifact or lineage substitution, replay, authority leakage, provenance gaps, inadequate replay, missing observations/cross-checks/traps/limits, trust-root or verifier laundering, missing recursion/residual/revocation/consumer custody.",
       "output_assertions": [
@@ -23005,7 +23012,8 @@
         "scripts/repository_custody.py",
         "scripts/retained_chapter_reviews.py",
         "scripts/visual_chapter_source.py",
-        "sources/source_notes"
+        "sources/source_notes",
+        "evidence_quality/chapter_review_comparison_2026_12_19.json"
       ],
       "output_contract": "Verify the original maturity record and report, the ten current chapter bindings and one reviewed replacement passage. Preserve residuals, reader obligations and all support limits.",
       "output_assertions": [
@@ -27255,7 +27263,8 @@
         "scripts/register_p7_2_t2_and_p4_c4_tranche.py",
         "scripts/validation_runtime.py",
         "scripts/admission_guard.py",
-        "evidence_quality/p7_1a_w2_narrative_audit.json"
+        "evidence_quality/p7_1a_w2_narrative_audit.json",
+        "scripts/reader_integration_review.py"
       ],
       "execution": {
         "capabilities": [
@@ -27499,7 +27508,8 @@
         "scripts/register_p7_2_t3_and_p4_c5_tranche.py",
         "scripts/validation_runtime.py",
         "scripts/admission_guard.py",
-        "scripts/visual_chapter_source.py"
+        "scripts/visual_chapter_source.py",
+        "scripts/reader_integration_review.py"
       ],
       "execution": {
         "capabilities": [
@@ -27785,7 +27795,8 @@
         "scripts/validate_p5_natural_service_campaign_qualification.py",
         "docs/p5_natural_stateful_service_campaign_qualification.md",
         "scripts/validation_runtime.py",
-        "scripts/admission_guard.py"
+        "scripts/admission_guard.py",
+        "scripts/reader_integration_review.py"
       ],
       "execution": {
         "capabilities": [
@@ -28124,7 +28135,8 @@
         "experiments/privacy_information_flow_argument_exit/preregistration.json",
         "lean/AsiStackProofs/PrivacyInformationFlow.lean",
         "docs/post_v2_3_maintenance_transfer_and_publication_roadmap.md",
-        "sources/source_notes/theseus_synthetic_data_curation.md"
+        "sources/source_notes/theseus_synthetic_data_curation.md",
+        "scripts/reader_integration_review.py"
       ],
       "execution": {
         "capabilities": [
@@ -28587,7 +28599,8 @@
         "scripts/chapter_review_comparison.py",
         "scripts/repository_custody.py",
         "scripts/retained_chapter_reviews.py",
-        "scripts/visual_chapter_source.py"
+        "scripts/visual_chapter_source.py",
+        "evidence_quality/chapter_review_comparison_2026_12_19.json"
       ],
       "output_contract": "Verify the six retained reviews and compare their 30 claim rows with current text. Preserve historical attribution, support and denominators.",
       "output_assertions": [
@@ -29144,7 +29157,8 @@
         "scripts/projection_files.py",
         "scripts/repository_custody.py",
         "scripts/retained_chapter_reviews.py",
-        "scripts/visual_chapter_source.py"
+        "scripts/visual_chapter_source.py",
+        "evidence_quality/chapter_review_comparison_2026_12_19.json"
       ],
       "output_contract": "Verify the 104 retained rows and the exact current projection with three reviewed proposition changes and one source explanation change. Preserve support and all other claim fields.",
       "output_assertions": [
@@ -30579,7 +30593,9 @@
         "scripts/validate_chapter_substance_contract.py",
         "scripts/visual_chapter_source.py",
         "scripts/admission_guard.py",
-        "scripts/source_refresh.py"
+        "scripts/source_refresh.py",
+        "scripts/chapter_review_comparison.py",
+        "evidence_quality/chapter_review_comparison_2026_12_19.json"
       ],
       "output_contract": "Report registry, supplemental-only and proof-only chapter counts separately. Require the current ordered manifest, concept checks and exact review digests.",
       "output_assertions": [
@@ -32860,7 +32876,8 @@
         "experiments/governed_model_training_argument_exit/preregistration.json",
         "lean/AsiStackProofs/GovernedModelTraining.lean",
         "docs/post_v2_3_maintenance_transfer_and_publication_roadmap.md",
-        "evidence_quality/current_chapter_role_map.json"
+        "evidence_quality/current_chapter_role_map.json",
+        "scripts/reader_integration_review.py"
       ],
       "execution": {
         "capabilities": [
@@ -33002,7 +33019,8 @@
         "scripts/register_p7_2_t1_and_p4_c3_tranche.py",
         "scripts/validation_runtime.py",
         "scripts/admission_guard.py",
-        "evidence_quality/p7_1a_w2_narrative_audit.json"
+        "evidence_quality/p7_1a_w2_narrative_audit.json",
+        "scripts/reader_integration_review.py"
       ],
       "execution": {
         "capabilities": [
@@ -34140,7 +34158,9 @@
         "scripts/schema_validation.py",
         "scripts/source_refresh.py",
         "scripts/validate_chapter_substance_contract.py",
-        "scripts/visual_chapter_source.py"
+        "scripts/visual_chapter_source.py",
+        "scripts/chapter_review_comparison.py",
+        "evidence_quality/chapter_review_comparison_2026_12_19.json"
       ],
       "outputs": [
         "evidence_quality/chapter_substance_contract.json"
@@ -34326,7 +34346,9 @@
         "evidence_quality/round_18_breadth_completion_claim_atoms.json",
         "scripts/build_p7_2_t1d_six_chapter_maturity.py",
         "sources/source_inventory.json",
-        "sources/source_notes/*.md"
+        "sources/source_notes/*.md",
+        "scripts/chapter_review_comparison.py",
+        "evidence_quality/chapter_review_comparison_2026_12_19.json"
       ],
       "outputs": [
         "evidence_quality/p7_2_t1d_six_chapter_maturity.json",

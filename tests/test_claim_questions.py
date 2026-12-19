@@ -38,6 +38,16 @@ class ClaimQuestions(unittest.TestCase):
             self.assertIn(f"(#{key}.core)", self.matrix)
             self.assertIn(f"(../{row['file']}#core-claim)", self.matrix)
 
+    def test_specific_parents_and_chapter_anchors_remain_distinct(self):
+        from book_knowledge_graph import claim_citations
+
+        citations = list(claim_citations(lambda name: (ROOT / name).read_bytes()))
+        self.assertEqual(7, len(citations))
+        self.assertEqual(3, sum(row["chapter_claim"] != row["parent"] for row in citations))
+        for row in citations:
+            self.assertEqual(1, self.matrix.count("{#" + row["chapter_claim"] + "}"))
+            self.assertEqual(row["parent"].split(".")[0] + ".core", row["chapter_claim"])
+
     def test_new_owner_cannot_inherit_a_neighbors_review(self):
         first = self.chapters[0]
         other = dict(first, id="new-chapter")

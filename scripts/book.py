@@ -38,10 +38,18 @@ HTML_INTERFACES = {
     "validate_release_channels.py": ["--site", "_site", "--require-clean"],
     "validate_public_status_consistency.py": ["--site", "_site", "--require-clean"],
     "validate_live_human_view.py": [],
+    "validate_short_courses.py": ["--site", "_site"],
+    "check_inference_routes.cjs": ["_site"],
+    "check_inference_labs.cjs": ["_site"],
     "validate_public_reading_routes_browser.js": ["_site"],
     "validate_live_human_view_browser.js": ["--strict", "--all-chapters", "--all-viewports"],
     "validate_live_human_view_browser_report.py": ["--site", "_site"],
 }
+
+
+def html_check_path(script: str) -> str:
+    directory = "tests" if script in {"check_inference_routes.cjs", "check_inference_labs.cjs"} else "scripts"
+    return f"{directory}/{script}"
 
 
 def html_plan(root: Path, site: Path, *, local: bool) -> dict:
@@ -84,8 +92,8 @@ def html_plan(root: Path, site: Path, *, local: bool) -> dict:
             continue
         if "if" in step or step.get("continue-on-error", False):
             raise ValueError(f"required HTML check is conditional or ignores failure: {script}")
-        runtime = "node" if script.endswith(".js") else "python3"
-        if (script in found or tokens[0] != runtime or tokens[1] != f"scripts/{script}"
+        runtime = "node" if script.endswith((".js", ".cjs")) else "python3"
+        if (script in found or tokens[0] != runtime or tokens[1] != html_check_path(script)
                 or tokens[2:] != HTML_INTERFACES[script]):
             raise ValueError(f"HTML interface drifted in canonical workflow: {script}; review the adapter")
         found.add(script)
@@ -148,7 +156,12 @@ def html_inputs(root: Path, checks: list[dict]) -> dict:
               "assets/quarto-evidence-search.js",
               *product_input_paths(root),
               *knowledge_graph_inputs(lambda name: (root / name).read_bytes()),
-              *[f"scripts/{row['script']}" for row in checks],
+              *[html_check_path(row["script"]) for row in checks],
+              *[path.relative_to(root).as_posix() for pattern in (
+                  "inference/*.qmd", "training/*.qmd", "tests/test_training_course.py",
+                  "tests/test_inference*.py", "experiments/training_journeys/**/*",
+                  "experiments/inference_lab/**/*", "experiments/inference_research/**/*",
+              ) for path in root.glob(pattern) if path.is_file() and "__pycache__" not in path.parts],
               "scripts/validate_chapter_consolidation_sequence.py",
               *[f"chapters/{name}.html" for name in RETIRED_CHAPTER_STUBS],
               "scripts/sync_scaffold.py", "scripts/source_refresh.py", "scripts/implementation_readings.py", "scripts/claim_questions.py",
@@ -194,7 +207,7 @@ def check_html(result: dict, root: Path, site: Path, *, diagnostics: Path | None
             halted = True
         else:
             command = ["node" if row["runtime"] == "node" else sys.executable,
-                       str(root / "scripts" / row["script"]), *row["args"]]
+                       str(root / html_check_path(row["script"])), *row["args"]]
             if row["script"] == "validate_live_human_view_browser.js":
                 command.extend(["--report", str(output / "browser.json")])
             elif row["script"] == "validate_live_human_view_browser_report.py":
