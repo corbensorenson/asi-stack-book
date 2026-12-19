@@ -25,7 +25,7 @@ def main():
         ("experiments/inference_lab", ["test_lab.Archive"]),
     ):
         subprocess.run([sys.executable, "-B", "-m", "unittest", *names],
-                       cwd=ROOT / folder, env=env, check=True)
+                       cwd=ROOT / folder, env=env, check=True, timeout=35)
     print("Course sources, archived results and rejection controls passed."
           + (" Rendered course links passed." if args.site else ""))
 
