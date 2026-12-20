@@ -11,9 +11,9 @@ from unittest.mock import patch
 
 # The downloadable kit uses flat names. Keep them local to this test module.
 with patch.dict(sys.modules), patch.object(sys, "path", [str(BASE), *sys.path]):
-    for name in ['cases', 'world', 'policies', 'judge']:
+    for name in ['cases', 'world', 'policies', 'judge', 'receiver']:
         sys.modules.pop(name, None)
-    import cases, world, policies, judge
+    import cases, world, policies, judge, receiver
 
 
 class Reference(unittest.TestCase):
@@ -71,3 +71,80 @@ class Reference(unittest.TestCase):
         log.rows[-2]["tick"] = log.rows[-1]["tick"] = 4
         late = judge.endpoint(s, log.rows)
         self.assertEqual((late["late"], late["confirmed"]), (1, 0))
+
+
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+
+
+class Delivery(unittest.TestCase):
+    def setUp(self):
+        self.write = receiver.Grant("clerk","write","x",4,6)
+        self.read = receiver.Grant("relief","status","x",4,12)
+        self.grants = [self.write, self.read]
+        self.req = receiver.request("op-7","x","R",self.write)
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name)/"one seat.db"
+
+    def stores(self):
+        yield receiver.Memory(self.grants)
+        yield receiver.SQLite(self.path, self.grants)
+
+    def test_restart(self):
+        from textwrap import dedent
+        target = Path(self.tmp.name)/"intent.json"
+        target.write_text(json.dumps(asdict(self.req)))
+        program = dedent("""
+            import sys, os, json
+            sys.path.insert(0,sys.argv[1])
+            from receiver import Request, Grant, SQLite
+            w = Grant("clerk","write","x",4,6)
+            r = Grant("relief","status","x",4,12)
+            db = SQLite(sys.argv[2], [w, r])
+            with open(sys.argv[3]) as f:
+                op = Request(**json.load(f))
+            db.submit(op,w,4)
+            os._exit(77)
+        """)
+        child = subprocess.run([sys.executable, "-ISB", "-c", program, str(BASE), str(self.path), str(target)])
+        self.assertEqual(child.returncode,77)
+        db = receiver.SQLite(self.path, self.grants)
+        receipt = db.status(receiver.Request(**json.loads(target.read_text())), self.read,7)
+        self.assertEqual((receipt["status"], receipt["revision"]), ("accepted",5))
+        self.assertEqual(db.submit(self.req,self.write,7)["status"],"unauthorized")
+        self.assertEqual(db.status(self.req,self.read,8),receipt)
+        with self.assertRaisesRegex(ValueError,"identity"):
+            receiver.SQLite(self.path,[self.write])
+
+    def test_identity_and_rights(self):
+        results = []
+        for db in self.stores():
+            self.assertEqual(db.status(self.req,self.read,0)["status"],"absent")
+            self.assertEqual(db.submit(self.req,self.read,1)["status"],"unauthorized")
+            self.assertEqual(db.submit(self.req,replace(self.write, expiry=9),1)["status"],"unauthorized")
+            self.assertEqual(db.submit(replace(self.req,digest="bad"),self.write,1)["status"],"malformed")
+            receipt = db.submit(self.req,self.write,2)
+            results.append(receipt)
+            self.assertEqual(receipt["status"], "accepted")
+            self.assertEqual(db.submit(self.req,self.write,3), receipt)
+            for changes in [dict(expected=5),dict(payload="K"),dict(case="y")]:
+                self.assertEqual(db.submit(replace(self.req,**changes),self.write,4)["status"],"conflict")
+            self.assertEqual(db.status(self.req,self.read,7,current=False)["status"],"unknown")
+            self.assertEqual(db.status(self.req,self.write,7)["status"],"unknown")
+            returned = db.status(self.req,self.read,7)
+            returned["request"]["payload"] = "K"
+            self.assertEqual(db.status(self.req,self.read,7),receipt)
+        self.assertEqual(*results)
+
+    def test_competing_claims_and_appeal(self):
+        second = replace(self.req, operation="second")
+        for db in self.stores():
+            with ThreadPoolExecutor(2) as pool:
+                rows = list(pool.map(lambda req: db.submit(req,self.write,4), [self.req,second]))
+            self.assertCountEqual([r["status"] for r in rows],["accepted","rejected"])
+        for db in (receiver.Memory(self.grants),
+                   receiver.SQLite(self.path.with_suffix(".appeal"),self.grants)):
+            self.assertEqual(db.status(self.req,self.read,2)["status"], "absent")
+            db.appeal()
+            self.assertEqual(db.submit(self.req,self.write,3)["status"],"rejected")
