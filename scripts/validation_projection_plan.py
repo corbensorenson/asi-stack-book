@@ -221,6 +221,16 @@ def plan(registry: dict, changed: list[str], root: Path) -> dict:
         return affected_by_selector.get(selector, set())
 
     resolved_globs: dict[str, set[str]] = {}
+    # Keep unmatched files visible even when another change selects a large graph.
+    coverage = {path: {"path": path, "checks": [], "rules": [], "projections": []}
+                for path in changed}
+    for owner in selected.values():
+        for path in set(owner["changed_inputs"] + owner["changed_outputs"]):
+            record = coverage[path]
+            record["projections"].append(owner["id"])
+            record["checks"].extend(owner["checks"])
+            record["rules"].extend(rule for rule in owner["inputs"] + owner["outputs"]
+                                   if matches(path, rule))
     unit_rows = []
     unknown = []
     for unit in registry["units"]:
@@ -228,6 +238,12 @@ def plan(registry: dict, changed: list[str], root: Path) -> dict:
         if not inputs:
             unknown.append(unit["id"])
         reasons = sorted({path for selector in inputs for path in selected_paths(selector)})
+        script_path = f"scripts/{unit['script']}"
+        for selector in (*inputs, script_path):
+            for path in selected_paths(selector):
+                if path in coverage and (selector != script_path or path == selector):
+                    coverage[path]["checks"].append(unit["id"])
+                    coverage[path]["rules"].append(selector)
         if unit["id"] in consumers or reasons or f"scripts/{unit['script']}" in changed:
             unit_rows.append({"id": unit["id"], "tier": unit["execution_tier"], "script": unit["script"],
                               "args": unit["args"], "affected_inputs": reasons,
@@ -255,6 +271,15 @@ def plan(registry: dict, changed: list[str], root: Path) -> dict:
         row["projection_owners"] = [name for name, owner in selected.items() if row["id"] in owner["checks"]]
         if "selection_reason" not in row:
             row["selection_reason"] = "named_projection_consumer" if row["projection_owners"] else "declared_input_or_checker_changed"
+    for path, record in coverage.items():
+        for field in ("checks", "rules"):
+            record[field] = sorted(set(record[field]))
+        record["status"] = "matched" if record["checks"] else "unmatched"
+        if not record["checks"]:
+            for pattern, reason in registry.get("targeted_exclusions", {}).items():
+                if matches(path, pattern):
+                    record.update(status="excluded", rules=[pattern], reason=reason)
+                    break
     base = base_unit(registry)
     capabilities = sorted({name for row in unit_rows for name in row["execution_contract"].get("capabilities", [])}
                           | set(base["execution"]["capabilities"]))
@@ -265,5 +290,6 @@ def plan(registry: dict, changed: list[str], root: Path) -> dict:
             "execution_preview": {"capabilities": capabilities, "unreviewed_contracts": unreviewed,
                                   "status": "incomplete_contract_review" if unreviewed else "declared_contracts_only",
                                   "scope": "Declared prerequisites, side effects and per-unit wall-time ceilings; budgets are not duration estimates and unreviewed defaults do not establish complete capability coverage."},
+            "path_coverage": list(coverage.values()),
             "input_coverage_unknown_units": unknown,
             "scope": "Conservative invalidation for reviewed graph owners and declared validator inputs. Missing input metadata remains unknown; targeted checks cannot replace the complete CI gate. No writes or review approvals performed."}

@@ -921,6 +921,35 @@ class TreatmentSourceTests(unittest.TestCase):
 
 
 class ProjectionPlanTests(unittest.TestCase):
+    def test_lab_routes_individually(self):
+        root = Path(__file__).resolve().parents[1]
+        registry = json.loads((root / "validation/registry.json").read_bytes())
+        lab = "experiments/intelligence_development/"
+        paths = {lab + name: "exercises" for name in (
+            "oversight.md oversight.py oversight.zip oversight.json oversight.sha256 streams.json.gz "
+            "check_oversight.py acquisition.py transfer.py discovery.py package.py oversight_v2.py"
+        ).split()}
+        paths.update({lab + "dispatch.html": "dispatch", lab + "Promise.lean": "promise",
+                      "tests/test_intelligence_development.py": "exercises",
+                      "tests/test_intelligence_development_future.py": "exercises"})
+        for path, lane in paths.items():
+            with self.subTest(path=path):
+                result = plan(registry, [path], root)
+                self.assertEqual(["development:" + lane], [r["id"] for r in result["checks"]])
+                record, = result["path_coverage"]
+                self.assertEqual(record["status"], "matched")
+                self.assertTrue(record["rules"])
+        for path in ("experiments/course_lab/learning.py", "training/guide.qmd"):
+            self.assertTrue(plan(registry, [path], root)["checks"])
+
+    def test_path_misses_are_separate_from_missing_unit_metadata(self):
+        self.registry["targeted_exclusions"] = {"build/*": "Disposable output"}
+        result = plan(self.registry, ["current.json", "build/scratch", "unknown.txt"], self.root)
+        self.assertEqual(["unknown"], result["input_coverage_unknown_units"])
+        self.assertEqual(["excluded", "matched", "unmatched"],
+                         [r["status"] for r in result["path_coverage"]])
+        self.assertEqual("Disposable output", result["path_coverage"][0]["reason"])
+
     def test_coupled_course_changes_trigger_source_check(self):
         root = Path(__file__).resolve().parents[1]
         registry = json.loads((root / "validation/registry.json").read_bytes())

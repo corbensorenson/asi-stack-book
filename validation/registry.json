@@ -2426,6 +2426,7 @@
     "scripts/validate_deliberation_admission.py",
     "scripts/validate_deliberation_refinement.py",
     "scripts/validate_deployment_transition_governance.py",
+    "scripts/validate_development_lab.py",
     "scripts/validate_durable_semantic_memory_review.py",
     "scripts/validate_dynamic_spine.py",
     "scripts/validate_editorial_migration.py",
@@ -2830,6 +2831,7 @@
     "sources/source_notes/qcsa_whitepaper.md",
     "status/public_status_config.json",
     "status/versioned_release_policy.json",
+    "tests/check_dispatch.cjs",
     "tests/fixtures/p7_1a_w3_inheritance_guard/copied_scaffold.qmd",
     "tests/fixtures/p7_1a_w3_inheritance_guard/distinct_chapter.qmd",
     "tests/fixtures/proof_models/adversarial_model_security_dossier.json",
@@ -2917,6 +2919,7 @@
     "tests/test_grounding_routes.py",
     "tests/test_immutable_archive_transaction.py",
     "tests/test_implementation_readings.py",
+    "tests/test_intelligence_development.py",
     "tests/test_lean_module_check.py",
     "tests/test_lean_runtime.py",
     "tests/test_neural_teaching_replay.py",
@@ -33981,11 +33984,120 @@
           "base-gate"
         ]
       }
+    },
+    {
+      "id": "development:exercises",
+      "order": 479,
+      "script": "validate_development_lab.py",
+      "args": [
+        "exercises"
+      ],
+      "execution_tier": "pr",
+      "validation_class": "behavioral_fixture",
+      "input_contract": "Archived labs, kit integrity, replay and exercise answers.",
+      "input_artifacts": [
+        "scripts/validate_development_lab.py",
+        "experiments/intelligence_development/*.py",
+        "experiments/intelligence_development/*.md",
+        "experiments/intelligence_development/*.json*",
+        "experiments/intelligence_development/*.zip",
+        "experiments/intelligence_development/*.sha256",
+        "experiments/intelligence_development/*.gz",
+        "tests/test_intelligence_development*.py"
+      ],
+      "output_contract": "Check archived labs, kit integrity, replay and exercise answers.",
+      "claim_scope": "Local exercise consistency.",
+      "negative_controls": "Reject altered sampler, kit, dispatch outcome or ill-typed witness.",
+      "prohibited_inference": "No evidence of field reliability or transfer.",
+      "execution": {
+        "capabilities": [
+          "python",
+          "unix_process_groups"
+        ],
+        "side_effects": "ignored_outputs",
+        "review_state": "reviewed",
+        "network": "none",
+        "historical_mode": "current",
+        "timeout_seconds": 120,
+        "depends_on": [
+          "base-gate"
+        ]
+      }
+    },
+    {
+      "id": "development:dispatch",
+      "order": 480,
+      "script": "validate_development_lab.py",
+      "args": [
+        "dispatch"
+      ],
+      "execution_tier": "pr",
+      "validation_class": "behavioral_fixture",
+      "input_contract": "Interactive dispatch decisions across grants, signals and deadlines.",
+      "input_artifacts": [
+        "scripts/validate_development_lab.py",
+        "experiments/intelligence_development/dispatch.html",
+        "tests/check_dispatch.cjs"
+      ],
+      "output_contract": "Check interactive dispatch decisions across grants, signals and deadlines.",
+      "claim_scope": "Local exercise consistency.",
+      "negative_controls": "Reject altered sampler, kit, dispatch outcome or ill-typed witness.",
+      "prohibited_inference": "No evidence of field reliability or transfer.",
+      "execution": {
+        "capabilities": [
+          "python",
+          "unix_process_groups",
+          "tool:node"
+        ],
+        "side_effects": "ignored_outputs",
+        "review_state": "reviewed",
+        "network": "none",
+        "historical_mode": "current",
+        "timeout_seconds": 120,
+        "depends_on": [
+          "base-gate"
+        ]
+      }
+    },
+    {
+      "id": "development:promise",
+      "order": 481,
+      "script": "validate_development_lab.py",
+      "args": [
+        "promise"
+      ],
+      "execution_tier": "pr",
+      "validation_class": "behavioral_fixture",
+      "input_contract": "Standalone Lean common-response exercise.",
+      "input_artifacts": [
+        "scripts/validate_development_lab.py",
+        "experiments/intelligence_development/Promise.lean",
+        "lean/lean-toolchain"
+      ],
+      "output_contract": "Check standalone lean common-response exercise.",
+      "claim_scope": "Local exercise consistency.",
+      "negative_controls": "Reject altered sampler, kit, dispatch outcome or ill-typed witness.",
+      "prohibited_inference": "No evidence of field reliability or transfer.",
+      "execution": {
+        "capabilities": [
+          "python",
+          "unix_process_groups",
+          "tool:lake"
+        ],
+        "side_effects": "ignored_outputs",
+        "review_state": "reviewed",
+        "network": "none",
+        "historical_mode": "current",
+        "timeout_seconds": 120,
+        "depends_on": [
+          "base-gate"
+        ]
+      }
     }
   ],
   "summary": {
-    "required_artifact_count": 3603,
-    "unit_count": 478
+    "required_artifact_count": 3606,
+    "unit_count": 481
   },
   "non_claims": [
     "Registry coverage does not establish semantic adequacy of every validator.",
@@ -35110,5 +35222,8 @@
         "validate_chapter_packet_contract:257"
       ]
     }
-  ]
+  ],
+  "targeted_exclusions": {
+    "build/*": "Disposable local build output. Check the source owner instead."
+  }
 }

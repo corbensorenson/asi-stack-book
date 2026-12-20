@@ -757,6 +757,15 @@ class ContributorCommandTests(unittest.TestCase):
             self.assertEqual(2, caught.exception.code)
             delegate.assert_not_called()
 
+    def test_plan_reports_uncovered_paths_even_in_a_union(self):
+        with patch.object(book, "ROOT", self.root), patch.object(book, "REGISTRY", self.path), \
+             patch.object(sys, "argv", ["book.py", "plan", "--changed", "output.json",
+                                       "--changed", "no-rule.md"]), contextlib.redirect_stdout(io.StringIO()) as out:
+            book.main()
+        records = json.loads(out.getvalue())["path_coverage"]
+        self.assertEqual(["unmatched", "matched"], [r["status"] for r in records])
+        self.assertEqual(["consumer"], records[1]["checks"])
+
     def test_unknown_coverage_cannot_expand_into_a_full_tier(self):
         self.rejection(["check", "--changed", "docs/unrelated.md"])
 
