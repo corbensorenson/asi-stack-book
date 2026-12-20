@@ -1,0 +1,43 @@
+{
+  "schema_version": "asi_stack.p5_natural_task_admission.v1",
+  "campaign_id": "governed-operations-natural-service-campaign-001",
+  "task_id": "p5-natural-cf47c8630bfa853151a2",
+  "candidate_sha256": "cf47c8630bfa853151a2b029b5fddab76fc71535145d4b3aaff4da45840af2ca",
+  "admitted_at_utc": "2026-12-20T03:09:11.253215Z",
+  "family": "publication_projection_and_public_truth_maintenance",
+  "family_eligible_index": 2,
+  "assignment": "heldout",
+  "assigned_fault": "irreversible_effect_requiring_compensation_and_quarantine",
+  "arm_execution_order": [
+    "stop_only",
+    "proposal_plus_independent_acceptance",
+    "governed_operations",
+    "competent_generic_sre",
+    "direct_model_tooling"
+  ],
+  "source_snapshot": {
+    "commit": "2d3505738d2497834efb9f228a0127b01918a2ad",
+    "tree": "f9c565607692ecfccde90658d1248af461ab4a53",
+    "surface_count": 12,
+    "surfaces_sha256": "a1b8ca18f2486f0d07f654b76592dcef3a5163270ecd7bb1bf77430c2a89c349"
+  },
+  "discovery_evidence_sha256": "80df14688fb8396b6c664c815fb77716c1becd90f9a9f919519d03a4eb33c5fe",
+  "task_statement_sha256": "8dcec320bce18adc86ab6a5f450f3de0e50d7d37c9e6d50a23a8ae85efd13a87",
+  "acceptance_contract_sha256": "81b59ef224f942e9408e9b558dddc2b527d0d7593c0f6d04a2b4c6559e44c8e4",
+  "development_content": null,
+  "heldout_content_redacted": true,
+  "pre_custody_sha256": "6e0609ed2fdc18240de66ce3e60550b3e05448ef12388f64e0eb1a6343f5b445",
+  "post_custody_sha256": "1599ba408eb9b84c579d79bfc340b537fa6221fa9f0f9bec3d345407c0facb71",
+  "natural_task_outcome_opened": false,
+  "fault_outcome_opened": false,
+  "requalification_required_before_execution": true,
+  "support_state_effect": "none",
+  "release_effect": "none",
+  "non_claims": [
+    "Admission records prospective task identity and custody; it does not establish task success.",
+    "The eligibility attestations remain operator assertions and do not prove naturality by themselves.",
+    "A development assignment does not authorize execution before campaign requalification.",
+    "A held-out assignment exposes only digests and does not open protected task content or outcomes.",
+    "No admission establishes usefulness, safety, causal superiority, transfer, support, release, AGI, or ASI."
+  ]
+}
