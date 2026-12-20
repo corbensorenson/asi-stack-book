@@ -4,7 +4,7 @@
   "state": "canonical_current_editorial_crosswalk",
   "source_graph": "book_structure.json",
   "source_outline": "docs/human_reader_26_unit_outline.md",
-  "book_structure_sha256": "c5f4d575454f75080e3ff39df983a0a1f3314cdb5522dff4efdda9da111af8b1",
+  "book_structure_sha256": "c58e68b2fd7808646d6dd1a4185f995c0e44432e578c208266fe12db3f336654",
   "outline_sha256": "5aadf317460d352d4b6fdbc0f05463cabd4b3ac8a51e268cfefeea630680b8ca",
   "assignment_rule": "Every canonical technical owner routes to exactly one Human Reader unit while retaining its own claim, source, proof, test, artifact-reference, publication, support, and URL identity.",
   "unit_count": 26,
@@ -34,7 +34,7 @@
           "chapter_id": "asi-is-a-stack-not-a-model",
           "title": "ASI Is a Stack, Not a Model",
           "technical_source_file": "chapters/asi-is-a-stack-not-a-model.qmd",
-          "technical_source_sha256": "67952d45539849a126d9b4cccad932cfd647b765321ea55c450a1c51587e3ff8",
+          "technical_source_sha256": "4600037b5873c419023734826cc00f3fdd8bffa08b53bf8e827e737847e05267",
           "live_technical_path": "chapters/asi-is-a-stack-not-a-model.html",
           "human_reader_unit_id": "unit-01",
           "core_claim_id": "asi-is-a-stack-not-a-model.core",
@@ -122,7 +122,7 @@
           "artifact_refs": [
             {
               "path": "chapters/asi-is-a-stack-not-a-model.qmd",
-              "sha256": "67952d45539849a126d9b4cccad932cfd647b765321ea55c450a1c51587e3ff8"
+              "sha256": "4600037b5873c419023734826cc00f3fdd8bffa08b53bf8e827e737847e05267"
             },
             {
               "path": "lean/AsiStackProofs/StackBoundaries.lean",
@@ -1992,7 +1992,7 @@
           "chapter_id": "human-intent-as-a-formal-input",
           "title": "Human Intent as a Formal Input",
           "technical_source_file": "chapters/human-intent-as-a-formal-input.qmd",
-          "technical_source_sha256": "082ac0ee953b31234396bf2f8710eda916f08921a7eea902b356c50d2e0a3665",
+          "technical_source_sha256": "2673b70fee71454cff18df2d087bd65b4c278dfa48ca90e9cea55d2d443b918b",
           "live_technical_path": "chapters/human-intent-as-a-formal-input.html",
           "human_reader_unit_id": "unit-06",
           "core_claim_id": "human-intent-as-a-formal-input.core",
@@ -2130,7 +2130,7 @@
           "artifact_refs": [
             {
               "path": "chapters/human-intent-as-a-formal-input.qmd",
-              "sha256": "082ac0ee953b31234396bf2f8710eda916f08921a7eea902b356c50d2e0a3665"
+              "sha256": "2673b70fee71454cff18df2d087bd65b4c278dfa48ca90e9cea55d2d443b918b"
             },
             {
               "path": "lean/AsiStackProofs/IntentContracts.lean",
@@ -3141,7 +3141,7 @@
       "order": 8,
       "title": "Institutions, Coordination, and Societal Resilience",
       "human_reader_source_file": "chapters/unit-08-institutions-coordination-and-societal-resilience.qmd",
-      "human_reader_source_sha256": "414fbe5ec6c5f9a0aef005e85417ef309b3a9c3df6d2bcb0a4673cab75eeea6b",
+      "human_reader_source_sha256": "56505f1ceb4ae45cb67fb24e407b3fb9c78822ee9387a06f30551c0a464031ff",
       "public_path": "reader/chapters/unit-08-institutions-coordination-and-societal-resilience.html",
       "central_question": "What makes an AI governance decision legitimate and resilient when authority, harms, and affected parties cross institutional boundaries?",
       "conclusion_change": "Leaner institutional designs that preserve standing, remedy, coordination, and recovery with less capture and delay would justify consolidation.",
@@ -5924,7 +5924,7 @@
           "chapter_id": "executable-specifications-and-lean-proof-envelope",
           "title": "Executable Specifications and Lean Proof Envelope",
           "technical_source_file": "chapters/executable-specifications-and-lean-proof-envelope.qmd",
-          "technical_source_sha256": "34c4249e3b6437fa1562facdc532eca9c558822d48cb7a6e1ff0c6b552159859",
+          "technical_source_sha256": "fcf1dc8c79c133bd677443b110e36922587f0bc15eb2517a99bb7f378a444830",
           "live_technical_path": "chapters/executable-specifications-and-lean-proof-envelope.html",
           "human_reader_unit_id": "unit-15",
           "core_claim_id": "executable-specifications-and-lean-proof-envelope.core",
@@ -6058,7 +6058,7 @@
           "artifact_refs": [
             {
               "path": "chapters/executable-specifications-and-lean-proof-envelope.qmd",
-              "sha256": "34c4249e3b6437fa1562facdc532eca9c558822d48cb7a6e1ff0c6b552159859"
+              "sha256": "fcf1dc8c79c133bd677443b110e36922587f0bc15eb2517a99bb7f378a444830"
             },
             {
               "path": "lean/AsiStackProofs/ProofEnvelope.lean",
@@ -7415,7 +7415,7 @@
           "chapter_id": "procedural-memory-and-cognitive-loop-closure",
           "title": "Procedural Memory and Cognitive Loop Closure",
           "technical_source_file": "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
-          "technical_source_sha256": "d6e107ebcb5b9e9be63b539c9cddda840c32f741a9ec9aa4df55e000a07094c4",
+          "technical_source_sha256": "85b5f67e9984fdd69f9cb7a4379c386dba85bd203fd98100c418633cae1d54ee",
           "live_technical_path": "chapters/procedural-memory-and-cognitive-loop-closure.html",
           "human_reader_unit_id": "unit-18",
           "core_claim_id": "procedural-memory-and-cognitive-loop-closure.core",
@@ -7543,7 +7543,7 @@
           "artifact_refs": [
             {
               "path": "chapters/procedural-memory-and-cognitive-loop-closure.qmd",
-              "sha256": "d6e107ebcb5b9e9be63b539c9cddda840c32f741a9ec9aa4df55e000a07094c4"
+              "sha256": "85b5f67e9984fdd69f9cb7a4379c386dba85bd203fd98100c418633cae1d54ee"
             },
             {
               "path": "lean/AsiStackProofs/ProceduralMemory.lean",
@@ -7572,7 +7572,7 @@
       "order": 19,
       "title": "Routing and Replaceable Cognitive Substrates",
       "human_reader_source_file": "chapters/unit-19-routing-and-replaceable-cognitive-substrates.qmd",
-      "human_reader_source_sha256": "83b48844bc0ece07347eb527dd03a1b4a64962082bf1de25f505a741d4d59a7d",
+      "human_reader_source_sha256": "8280f63b5d23082d7801ef1a1929239fe143b6ce3825c03937565c232ef03db8",
       "public_path": "reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html",
       "central_question": "How should a stack choose among general models, specialists, recurrence, cyclic memory, search, tools, and future substrates?",
       "conclusion_change": "Matched natural tasks showing no accepted-useful-output advantage after routing, migration, verification, and maintenance costs would favor a simpler substrate strategy.",
@@ -7583,11 +7583,11 @@
           "chapter_id": "routing-heads-and-specialist-cores",
           "title": "Routing Heads and Specialist Cores",
           "technical_source_file": "chapters/routing-heads-and-specialist-cores.qmd",
-          "technical_source_sha256": "843aec7885a8d586cb64264add1aab2892c1daa81ada772d860f1fc04ccb595b",
+          "technical_source_sha256": "245281104c45d0ad3fa67b88ee91bb021ace3e6a662ae0a908a751fca505c6f9",
           "live_technical_path": "chapters/routing-heads-and-specialist-cores.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "routing-heads-and-specialist-cores.core",
-          "core_claim": "ASI scales through a lightweight routing head that selects bounded specialist cores with local tools, memory, and authority.",
+          "core_claim": "A lightweight router may improve useful completions when bounded specialists make complementary errors, a signal predicts which eligible answer to use before grading, and the benefit exceeds the extra cost.",
           "claim_label": "Design rationale",
           "support_state": "argument",
           "source_ids": [
@@ -7760,7 +7760,7 @@
           "artifact_refs": [
             {
               "path": "chapters/routing-heads-and-specialist-cores.qmd",
-              "sha256": "843aec7885a8d586cb64264add1aab2892c1daa81ada772d860f1fc04ccb595b"
+              "sha256": "245281104c45d0ad3fa67b88ee91bb021ace3e6a662ae0a908a751fca505c6f9"
             },
             {
               "path": "evidence_transitions/v1_x_measured/routing_decision_lease_no_change.json",
@@ -8350,7 +8350,7 @@
           "chapter_id": "governed-model-training-distributed-optimization-and-scaling",
           "title": "Governed Model Training, Distributed Optimization, and Scaling",
           "technical_source_file": "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
-          "technical_source_sha256": "cbbf9c3dab005bdd469cf021adc2d5dfae37ed36617cce3029ae7f58122a0bcd",
+          "technical_source_sha256": "735c19f3bc9db50f5ccec62aa66ec7dcf992c1ce5ad3a284593ecaf60d55630d",
           "live_technical_path": "chapters/governed-model-training-distributed-optimization-and-scaling.html",
           "human_reader_unit_id": "unit-20",
           "core_claim_id": "governed-model-training-distributed-optimization-and-scaling.core",
@@ -8492,7 +8492,7 @@
           "artifact_refs": [
             {
               "path": "chapters/governed-model-training-distributed-optimization-and-scaling.qmd",
-              "sha256": "cbbf9c3dab005bdd469cf021adc2d5dfae37ed36617cce3029ae7f58122a0bcd"
+              "sha256": "735c19f3bc9db50f5ccec62aa66ec7dcf992c1ce5ad3a284593ecaf60d55630d"
             },
             {
               "path": "lean/AsiStackProofs/GovernedModelTraining.lean",
@@ -8514,7 +8514,7 @@
           "chapter_id": "learning-compute-topology-and-adaptive-process-architecture",
           "title": "Learning–Compute Topology and Adaptive Process Architecture",
           "technical_source_file": "chapters/learning-compute-topology-and-adaptive-process-architecture.qmd",
-          "technical_source_sha256": "8fa213338a9266a74e7c7fa9d09ba7fcb3f9c928be8fcfe58c10a656b922b0ba",
+          "technical_source_sha256": "0a578d5ffe22b446eb523a50347366c89b3535e1e43cd76758b6fd01347d4a76",
           "live_technical_path": "chapters/learning-compute-topology-and-adaptive-process-architecture.html",
           "human_reader_unit_id": "unit-20",
           "core_claim_id": "learning-compute-topology-and-adaptive-process-architecture.core",
@@ -8580,7 +8580,7 @@
           "artifact_refs": [
             {
               "path": "chapters/learning-compute-topology-and-adaptive-process-architecture.qmd",
-              "sha256": "8fa213338a9266a74e7c7fa9d09ba7fcb3f9c928be8fcfe58c10a656b922b0ba"
+              "sha256": "0a578d5ffe22b446eb523a50347366c89b3535e1e43cd76758b6fd01347d4a76"
             }
           ],
           "publication": {
@@ -8734,7 +8734,7 @@
           "chapter_id": "learning-theory-generalization-and-scaling-science",
           "title": "Learning Theory, Generalization, and Scaling Science",
           "technical_source_file": "chapters/learning-theory-generalization-and-scaling-science.qmd",
-          "technical_source_sha256": "ae256121822554a82b5c42a90e65af12f3d00721b4ee444b016af38258437b2b",
+          "technical_source_sha256": "efe95b09614a4250f343d2b4d8d361fa7dbe75f26568c094f04afb693587ce05",
           "live_technical_path": "chapters/learning-theory-generalization-and-scaling-science.html",
           "human_reader_unit_id": "unit-21",
           "core_claim_id": "learning-theory-generalization-and-scaling-science.core",
@@ -8814,7 +8814,7 @@
           "artifact_refs": [
             {
               "path": "chapters/learning-theory-generalization-and-scaling-science.qmd",
-              "sha256": "ae256121822554a82b5c42a90e65af12f3d00721b4ee444b016af38258437b2b"
+              "sha256": "efe95b09614a4250f343d2b4d8d361fa7dbe75f26568c094f04afb693587ce05"
             },
             {
               "path": "lean/AsiStackProofs/LearningTheoryForecastReview.lean",

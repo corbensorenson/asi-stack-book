@@ -1,8 +1,14 @@
 # The ASI Stack
 
+Two programs get all 48 bookings right. One never reads the booked train number. **What single change exposes it?**
+
+[Try the puzzle](https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#train-puzzle) · [Run the experiment](https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#run-booking) · [Inspect the evidence](https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#booking-result)
+
+After the timetable changes, can another person still find the error and keep the promise?
+
 **The ASI Stack: A Governed Systems Architecture for Advanced AI, with ASI as the Stress Case** is Corben Sorenson's living technical book about how advanced AI systems can preserve authority, verification, effect observation, and recovery across consequential handoffs.
 
-- [Make the two-file repair decision](https://corbensorenson.github.io/asi-stack-book/#the-asi-stack)
+- [Make the two-file repair decision](https://corbensorenson.github.io/asi-stack-book/reader/first-lesson.html#first-sitting)
 - [Learn how models train](https://corbensorenson.github.io/asi-stack-book/training/guide.html) and [how they serve requests](https://corbensorenson.github.io/asi-stack-book/inference/guide.html)
 - [Read the living book](https://corbensorenson.github.io/asi-stack-book/)
 - [Mine this for your project](https://corbensorenson.github.io/asi-stack-book/agent/project-mining.json)

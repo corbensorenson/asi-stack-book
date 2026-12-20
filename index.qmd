@@ -1,4 +1,22 @@
-## May the repair ship? {.unnumbered #the-asi-stack}
+## Which program learned the rule? {.unnumbered #the-asi-stack}
+
+Two programs get all 48 bookings right. One never reads the booked train number. **What single change exposes it?**
+
+[Try the puzzle](reader/first-lesson.html#train-puzzle) · [Run the experiment](reader/first-lesson.html#run-booking) · [Inspect the evidence](reader/first-lesson.html#booking-result)
+
+After the timetable changes, can another person still find the error and keep the promise?
+
+**[Learn how to train a model](training/guide.qmd)** · Work through one
+weight update, then follow a small language model from pretraining to
+reinforcement learning. Find out how it prints 27 valid tickets and
+sends 22 travellers to the wrong stop. The CPU lab runs offline.
+
+**[Learn how to run and optimize a model](inference/guide.qmd)** ·
+Follow a single ticket from prompt to prediction. See a sampling rule
+erase the correct answer, then work out how many travellers can share
+the machine before it runs out of memory.
+
+**May the repair ship?** [Try the first authority check](reader/first-lesson.html#first-sitting).
 
 You approved a link fix in one generator. Tests pass. The AI also
 edited its output file. **Ship both edits?**
@@ -21,7 +39,7 @@ A follow-up applied three historical Click documentation changes across separate
 
 </details>
 
-[Research directory](products/evidence-registry/index.html) · [Training](training/guide.qmd) · [Inference](inference/guide.qmd)
+[Search the research directory](products/evidence-registry/index.html) · [Check source status](#60-second-trust-surface)
 
 ::: {#research-start}
 - [Diagnose a model failure](reader/first-lesson.html#teacher-scale)
@@ -59,6 +77,8 @@ Find a relevant result, its limits, and a first test.
 
 ### What the current comparisons found {#when-a-request-times-out-after-it-takes-effect}
 
+<details><summary>Browse results, study limits and replays</summary>
+
 [Compare release observers on your own trace](agent/passages/products/evidence-registry/study-matched-release/anchors/compare-your-release-trace.json) with the compact policy (JSON), analyzer download, and exact citation.
 [Read the brief crossover result](products/evidence-registry/release-crossover-result.html) for the measured tradeoffs, or use its [citable JSON](agent/passages/products/evidence-registry/study-matched-release/anchors/release-crossover-decision.json).
 
@@ -70,6 +90,8 @@ Find a relevant result, its limits, and a first test.
 The studies below link to their current decisions, scope, and replays.
 
 {{< include assets/research-studies.qmd >}}
+
+</details>
 
 ### Did the book improve a runnable project analysis? {#public-project-transfer}
 
@@ -91,23 +113,13 @@ For small models, start with the [whole-model cost finding](agent/findings/price
 or [browse all 89 chapters](products/architecture-reference/index.html#all-chapters).
 Numbers stay fixed so a citation takes you to the same place on either route.
 
-**[Learn how to train a model](training/guide.qmd)** · Work through one
-weight update, then follow a small language model from pretraining to
-reinforcement learning. Find out how it prints 27 valid tickets and
-sends 22 travellers to the wrong stop. The CPU lab runs offline.
-
-**[Learn how to run and optimize a model](inference/guide.qmd)** ·
-Follow a single ticket from prompt to prediction. See a sampling rule
-erase the correct answer, then work out how many travellers can share
-the machine before it runs out of memory.
-
 [Diagnose a model failure](chapters/learning-theory-generalization-and-scaling-science.qmd#model-failure-diagnosis) · [Compare mechanisms by observed failure](assets/examples/model-research-routes.json) · [Download an experiment template](appendices/research-experiment-templates.qmd#architecture-experiment-contract)
 
 [Look up an AI term](products/evidence-registry/knowledge-graph/dictionary.html) · [Browse the chapter subject index](terminology/subject-index.html) · [Explore the knowledge graph](products/evidence-registry/knowledge-graph/index.html)
 to follow a concept into claims, sources, and study runs.
 [Find a paper by mechanism or chapter](papers/index.html).
 <!-- library:begin -->The library contains 68 entries. It includes 53 original manuscripts, 6 derived syntheses and 9 project working papers.<!-- library:end --> Repeated claims add no independent evidence.
-[Full reference](index.html?view=ai) · [Condensed reference](index.html?view=human) ·
+Choose a display within the technical reference. [Full reference](index.html?view=ai) · [Condensed reference](index.html?view=human) ·
 [Which ideas have prior work?](docs/contribution_novelty_ledger.md)
 
 [Choose a short decision](reader/quickstart.html#short-decisions) about release, observation or model replacement. [Read with an agent](products/evidence-registry/reader-skill.html), [open the agent index](agent-index.json), or [check a saved citation](products/evidence-registry/citation-history.html).
@@ -392,6 +404,8 @@ Every major claim should carry a support state. The default state is `argument`.
 
 <p id="edition-build">This manuscript has no attached build record. Check the assembled edition before citing a revision.</p>
 
+<details><summary>Check build and release history</summary>
+
 Compare the [build record](status/canonical-public-status.json) with
 the edition you meant to cite. A local copy can include edits made
 after its base commit. The build timestamp records when the site was
@@ -420,6 +434,8 @@ is the sole active successor. Check the corresponding file
 in the same checkout. For the earlier research decisions, compare the
 [predecessor](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/docs/post_v2_3_claim_proof_and_sota_challenge_roadmap.md)
 with its [record at the review baseline](https://github.com/corbensorenson/asi-stack-book/blob/77cf530f8aa80a93157ff55e20dd8213e5ce7846/roadmap_records/post_v2_3_claim_proof_and_sota_challenge_status.json).
+
+</details>
 
 </details>
 

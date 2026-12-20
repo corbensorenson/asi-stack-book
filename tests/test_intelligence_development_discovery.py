@@ -162,6 +162,14 @@ CASES = {
     "Which train was canceled?": [agent.BOOKING],
     "booking-key": [agent.BOOKING],
     "booking join": [agent.BOOKING],
+    "booking-practice": ["technical:procedural-memory-and-cognitive-loop-closure#booking-practice"],
+    "booking-evidence": ["technical:procedural-memory-and-cognitive-loop-closure#booking-evidence"],
+    "two-perfect-rules": ["reader:unit-19#two-perfect-rules"],
+    "unseen-journeys": ["technical:learning-theory-generalization-and-scaling-science#unseen-journeys"],
+    "two-desks": ["technical:executable-specifications-and-lean-proof-envelope#two-desks"],
+    "selector-menu": ["technical:routing-heads-and-specialist-cores#selector-menu"],
+    "transfer-credit": ["technical:learning-compute-topology-and-adaptive-process-architecture#transfer-credit"],
+    "six-questions": ["technical:asi-is-a-stack-not-a-model#six-questions"],
     "withdrawal drill": ["evidence_passage:withdrawal-uniform"],
     "Could the team restore service without the assistant?": ["evidence_passage:withdrawal-uniform"],
     "mixed review and lottery": ["evidence_passage:withdrawal-uniform"],
@@ -182,6 +190,8 @@ CASES = {
     "Dory serving depth": ["evidence_passage:dory-eligible-depth-policy"],
 }
 NEGATIVE = {
+    "unseen journeys on live rail traffic": "no_relevant_indexed_evidence",
+    "proof of two real seats": "no_relevant_indexed_evidence",
     "bookng-key": "no_relevant_indexed_evidence",
     "booking join for interstellar flights": "no_relevant_indexed_evidence",
     "unfindable-sixteen-zrq": "no_relevant_indexed_evidence",

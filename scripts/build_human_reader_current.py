@@ -725,6 +725,14 @@ html:not([data-asi-reader-ready]) .asi-reader-diagram { display: none; }
     index_lines = [
         "# Human Reader Edition {.unnumbered}",
         "",
+        "Two programs get all 48 bookings right. One never reads the booked train number. **What single change exposes it?**",
+        "",
+        "[Try the puzzle](first-lesson.qmd#train-puzzle) · [Run the experiment](first-lesson.qmd#run-booking) · [Inspect the evidence](first-lesson.qmd#booking-result)",
+        "",
+        "After the timetable changes, can another person still find the error and keep the promise?",
+        "",
+        "[Train a model](https://corbensorenson.github.io/asi-stack-book/training/guide.html) and check its first weight update. [Run the model](https://corbensorenson.github.io/asi-stack-book/inference/guide.html) and trace a valid ticket to the wrong station.",
+        "",
         "**[May the two-file repair ship?](first-lesson.qmd#first-sitting)** A test passed. The worker changed a second file. Decide what you would release.",
         "",
         "::: {#research-start}",
@@ -743,13 +751,15 @@ html:not([data-asi-reader-ready]) .asi-reader-diagram { display: none; }
         "- [Inspect the receiver comparison](quickstart.qmd#crossed-receiver-comparison). The local experiment measures when a second check helps after a request times out and the receiving service may already have acted.",
         "",
         "[Choose a short decision](quickstart.qmd#short-decisions) about shipping a change, trusting a report, or replacing a solver.",
-        "**Have fifteen minutes?** [Make your first decision](first-lesson.qmd#first-sitting). Check your answer, then follow the exact result or replay when you need it.",
+        "**Have fifteen minutes?** [Check the repair authority](first-lesson.qmd#first-sitting). Check your answer, then follow the exact result or replay when you need it.",
         "",
         "The 26-unit reader manuscript is a maintained draft. The [technical evidence registry](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/index.html) links the claims, proofs, sources, and retained results behind it.",
         "",
     ]
-    index_lines.extend(concept_finder(records, structure["site_url"]))
-    index_lines.extend(["## Chapters in Order", "",
+    concepts = concept_finder(records, structure["site_url"])
+    index_lines.extend([concepts[0], "", "<details><summary>Browse concepts and examples</summary>",
+                        "", *concepts[1:], "", "</details>", ""])
+    index_lines.extend(["## Chapters in Order", "", "<details><summary>Open the 26-unit reading list and pacing guide</summary>", "",
                         "Pacing uses word-like tokens from manuscript source. Headings, tables, and link destinations count. Front matter, comments, fenced blocks, and generated includes are excluded.",
                         "", "| Unit | Chapter | Draft pacing | Source count |", "|---:|---|---|---:|"])
     for record in records:
@@ -762,7 +772,7 @@ html:not([data-asi-reader-ready]) .asi-reader-diagram { display: none; }
             "not_started": "Not started",
         }[record["state"]]
         index_lines.append(f"| {record['order']} | {title} | {state_label} | {record['visible_word_count']:,} |")
-    index_lines.extend(["", *owner_guide(records, owner_map, structure["site_url"])])
+    index_lines.extend(["", "</details>", "", *owner_guide(records, owner_map, structure["site_url"])])
     outputs[INDEX] = "\n".join(index_lines).rstrip() + "\n"
 
     crosswalk = build_crosswalk(records, owner_map)

@@ -4,6 +4,46 @@ number-sections: false
 
 # Make your first decision {.unnumbered}
 
+## Can both clerks be right? {#train-puzzle}
+
+A flexible ticket says **17, Thursday, platform B**. Wednesday's 17
+ran at B. On Thursday, 42 ran at B and 17 moved to C and was canceled.
+Rebook a canceled train. Keep a running one.
+
+One clerk checks train and day. The other takes the lowest train number
+on Thursday. Both say rebook. **Change one number so they disagree
+without changing the passenger's rights.**
+
+<details><summary>Compare your change</summary>
+
+Rename 42 to 8. The second clerk now keeps the ticket because 8 ran.
+You still hold a ticket for 17. The first clerk rebooks you. If you
+changed the passenger's destination instead, you might have changed
+what the right answer should be.
+
+</details>
+
+### Run the experiment {#run-booking}
+
+[Download the practice kit](https://corbensorenson.github.io/asi-stack-book/experiments/intelligence_development/practice.zip).
+Unzip it, open that folder in a terminal and run
+`python3 -ISB booking_probe.py` with Python 3.12. Predict the effect
+of reversing the notice order, then reversing the train numbers.
+The first two lines show what each clerk did. R means rebook,
+K means keep and H means hold for clarification.
+
+### Inspect the evidence {#booking-result}
+
+Both programs passed 48 of 48 invented bookings even with the notices
+reversed. Renumbering exposed eight mistakes by the second clerk.
+That check came after the original experiment. Inspect the
+[saved key and the ordinary competitor](https://corbensorenson.github.io/asi-stack-book/chapters/procedural-memory-and-cognitive-loop-closure.html#booking-evidence)
+before crediting the training method. Neither test establishes which
+rule a different program will use on a new timetable.
+
+Stop when you can explain why the ticket still means the same thing.
+Next ask who has permission to make the change.
+
 ## May the two-file repair ship? {#first-sitting}
 
 A maintainer asks an AI worker to fix a broken source link. The grant covers

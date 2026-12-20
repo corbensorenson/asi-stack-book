@@ -699,13 +699,18 @@ given the correct route and access to the underlying candidates, passed
 Eight required a reason that the stop button had no way to send.
 One had a good answer that nobody picked.
 
-Train 17 ran yesterday. Today it changed platforms and was canceled.
-Your ticket says train 17, today, old platform. Which fields would
-you keep? Eight examples let a program select train and day. It scored
-48/48 on new bookings. Removing that pair and fitting again gave 36.
-An ordinary two-field search also scored 48 with fewer checks. Retire
-the rule when the operator changes the format until someone verifies
-the key again. [Try the booking lab](https://corbensorenson.github.io/asi-stack-book/chapters/procedural-memory-and-cognitive-loop-closure.html#booking-key).
+### Which of two perfect rules would you trust? {#two-perfect-rules}
+
+Train 17 ran yesterday. Today it moved platforms and was canceled.
+Train 42 ran today. You booked 17 today. One clerk checks train and day,
+another takes today's lowest number. Rename 42 to 8. Who leaves you
+stranded?
+
+The second clerk. Both rules passed 48 bookings. Renumbering exposed
+eight mistakes. Eight examples picked train and day. Removing that pair
+left 36 passes. Ordinary pair search tied at 48 with fewer checks.
+[Try it](https://corbensorenson.github.io/asi-stack-book/chapters/procedural-memory-and-cognitive-loop-closure.html#booking-key).
+Hold for new terms if the format changes.
 
 ## When the Direct Route Wins
 

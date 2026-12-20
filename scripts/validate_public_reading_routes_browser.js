@@ -536,15 +536,27 @@ async function checkResearchStarts(browser) {
         for (const url of [root, root + "reader/"]) {
           assert((await page.goto(url)).ok());
           if (url === root) await checkHomeFigures(page, javaScriptEnabled);
-          const first = url === root ? page.locator("#the-asi-stack details summary").first()
-            : page.locator("a[href$='#first-sitting']").first();
+          const first = page.getByRole("link", {name:"Try the puzzle", exact:true});
+          for (const [label, hash] of [["Try the puzzle", "#train-puzzle"], ["Run the experiment", "#run-booking"],
+                                      ["Inspect the evidence", "#booking-result"]]) {
+            const link = page.getByRole("link", {name:label, exact:true});
+            assert((await link.getAttribute("href")).endsWith("first-lesson.html" + hash));
+          }
           const rect = await first.boundingBox();
           assert(rect && rect.y >= 0 && rect.y + rect.height <= height, JSON.stringify({ url, width, rect }));
+          await first.press("Enter");
+          await page.waitForURL(target => target.hash === "#train-puzzle");
+          const puzzle = page.locator("#train-puzzle");
+          assert.match(await puzzle.innerText(), /Change one number/);
+          const check = puzzle.locator("summary").first();
+          await check.press("Enter");
+          assert.match(await puzzle.innerText(), /Rename 42 to 8/);
+          assert((await page.goto(url)).ok());
           if (url === root) {
-            await first.focus();
-            await first.press("Enter");
+            const permission = page.locator("#the-asi-stack details summary").first();
+            await permission.press("Enter");
             assert(await page.getByText("Hold the pair.", {exact: true}).isVisible());
-            await first.press("Enter");
+            await permission.press("Enter");
           }
           const start = page.locator("#research-start");
           assert.deepEqual(await start.getByRole("link").allTextContents(), cases.map(([label]) => label));
