@@ -73,3 +73,27 @@ class ReviewLaws(unittest.TestCase):
             with self.assertRaises(ValueError):
                 law.review("mixed", fixture(order, bad))
 
+
+CHECK = spec_from_file_location("independent_review", LAB / "check_oversight_v2.py")
+audit = module_from_spec(CHECK)
+CHECK.loader.exec_module(audit)
+
+
+class Recount(unittest.TestCase):
+    def test_seed_swap_and_transplant(self):
+        data, report, old, original = map(audit.read, (
+            "streams_v2.json.gz", "oversight_v2.json", "streams.json.gz", "oversight.json"))
+        series = data["runs"]["2"]
+        series[0], series[1] = series[1], series[0]
+        with self.assertRaisesRegex(ValueError, "seed pairing"):
+            audit.recount(data, report, old, original)
+        series[0][0], series[1][0] = series[1][0], series[0][0]
+        with self.assertRaisesRegex(ValueError, "counts or drills"):
+            audit.recount(data, report, old, original)
+
+    def test_replay_preserves_controls(self):
+        data, report, old, original = map(audit.read, (
+            "streams_v2.json.gz", "oversight_v2.json", "streams.json.gz", "oversight.json"))
+        self.assertEqual(audit.recount(data, report, old, original), [134, 219, 168])
+        self.assertEqual(old["traces"]["mixed"][0]["checked"], [0, 3, 1, 5])
+        self.assertEqual(data["traces"]["mixed"][0]["checked"], [0, 3, 1, 6])

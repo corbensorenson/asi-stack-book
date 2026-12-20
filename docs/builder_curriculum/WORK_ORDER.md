@@ -89,6 +89,10 @@ For E3 and E4 use separate lines. Start the last field with `unmeasured` or `mea
 
 - 1 | P0 | bd5ca7c945882749691ff8f27c8bed8a2b7d20ad | K0–K2 baseline below. Archived replays pass. Targeted selection fails as documented.
 
+- 1 | A1 | 54130392d4a4d307a7a2a5082a6302edfcd50d36 | K0–K1, experiments/intelligence_development/oversight_v2.md identifies the two distributions and pins the unchanged v1 kit. The observed correction is retrospective.
+- 1 | P1 | 39149e74649c1a28c9da8a16388dd6992a6dcb53 | K1–K2, tests/test_projection_plan.py and tests/test_contributor_commands.py passed 65 and 61 tests. All 16 previously missed paths select a lab check. The three registered lanes and base gate passed together. In disposable copies the selected commands rejected a five-minute cutoff changed to four, an altered withdrawal.md in the ZIP and a reversal of lottery ordering. Original controls passed. Recheck successor exercise paths when added.
+- 1 | A2 | ea80bc2c9241c2f852ccc817d98aa091642bddd6 | K1–K2, tests/test_intelligence_development_review.py passed all four tests. A shared-ranking substitution failed test_every_bucket and a skipped first bucket failed the independent oracle. Archived replay still passes. Retain the original rule only for its original question.
+
 ### Starting observations · 20 December 2026
 
 Clean main at the revision above. The active maintenance priority remains H01-next-eligible-intake. The review census still matches all 89 owners. The 20 B5 queries against the original published lookup at `920d0ffdb` include zero results for both `booking-key` and `withdrawal drill`. The section catalogue has 3,762 sections across 89 technical and 27 Reader volumes. Neither short course appears. Recheck those public clues on the generated edition after B.

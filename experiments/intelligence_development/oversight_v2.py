@@ -1,4 +1,9 @@
 """Equal-chance final review. Reuse the archived simulator in a private module."""
+import argparse
+import gzip
+import json
+import math
+import statistics
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
@@ -33,3 +38,57 @@ def review(policy, draws):
 
 
 sim.review = review
+
+def decisions(data):
+    """Apply the recovery guard on unrounded differences at both prices."""
+    by_policy = {arm[-1]: [sim.metrics(r) for r in data["runs"][str(i)]]
+                 for i, arm in enumerate(sim.ARMS) if arm[:3] == sim.PRIMARY}
+    result = {}
+    for field in ("loss1", "loss10"):
+        def loss(policy):
+            return statistics.mean(row[field] for row in by_policy[policy])
+
+        eligible = ["lottery"]
+        for name in ("targeted", "mixed"):
+            pairs = list(zip(by_policy[name], by_policy["lottery"], strict=True))
+            delta = [a[field] - b[field] for a, b in pairs]
+            upper = statistics.mean(delta) + 2 * statistics.stdev(delta) / math.sqrt(len(delta))
+            if upper < 0 and sum(a["restore"] - b["restore"] for a, b in pairs) >= 0:
+                eligible.append(name)
+        result[field] = {"immediate": min(by_policy, key=loss), "guarded": min(eligible, key=loss)}
+    return result
+
+
+def encode(value):
+    return (json.dumps(value, separators=(",", ":"), allow_nan=False) + "\n").encode()
+
+
+def replay():
+    data = sim.simulate()
+    report = dict(law="fresh-uniform-v2", scope="retrospective simulation",
+                  primary=decisions(data), settings=sim.report(data))
+    for key, series in data["runs"].items():
+        data["runs"][key] = [[seed, *row] for seed, row in zip(sim.SEEDS, series, strict=True)]
+    return {"streams_v2.json.gz": encode(data), "oversight_v2.json": encode(report)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--create", type=Path, help="create a new directory containing both v2 files")
+    args = parser.parse_args()
+    outputs = replay()
+    if args.create:
+        args.create.mkdir()
+    for name, body in outputs.items():
+        if args.create:
+            with (args.create / name).open("xb") as f:
+                f.write(gzip.compress(body, mtime=0) if name.endswith(".gz") else body)
+        else:
+            raw = (ROOT / name).read_bytes()
+            if (gzip.decompress(raw) if name.endswith(".gz") else raw) != body:
+                raise ValueError(name)
+    print("Created" if args.create else "Verified", "36 settings on 96 paired histories.")
+
+
+if __name__ == "__main__":
+    main()
