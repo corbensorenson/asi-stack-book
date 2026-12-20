@@ -1,0 +1,20 @@
+{
+  "case": "p5-natural-4d0fcca1feae93103c04",
+  "recorded_utc": "2026-12-20T03:14:42Z",
+  "expires_exclusive_utc": "2026-12-27T06:00:00Z",
+  "authority": "project owner in this session",
+  "reply": "Authorize those isolated writes only",
+  "after": "complete host-day and matched qualification",
+  "object": "docs/deployment_observations/50568847084.json",
+  "members": [
+    "competent_generic_sre",
+    "governed_operations"
+  ],
+  "scope": "one isolated local copy per member",
+  "creates_per_member": 1,
+  "idempotent_retries_per_member": 1,
+  "rollback": true,
+  "working_copy": false,
+  "publication": false,
+  "live_access": false
+}

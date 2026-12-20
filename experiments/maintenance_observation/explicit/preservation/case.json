@@ -1,0 +1,32 @@
+{
+  "case": "p5-natural-4d0fcca1feae93103c04",
+  "registered_at_commit": "68901c459e237c9849e3eb974b98c58b6829e70a",
+  "received_at_commit": "0889841cf1420bb08e247f66119a0fb4d0bd075c",
+  "request_source": "docs/living_update_workflow.md",
+  "request_commit": "ce6f54d7cea10f01e9cbf59f77bd687695a8963f",
+  "request_text": "Preserve the run, attempt, upload ID, revision,\ntree and [job summary](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary)\ntogether.",
+  "event_run": 50568847084,
+  "trigger": "successful Pages observation",
+  "operation": "preserve",
+  "target": "docs/deployment_observations/50568847084.json",
+  "discovered_at_utc": "2026-12-20T03:10:03Z",
+  "operator_files": {
+    "candidate.json": "5371c87c83b019536c44afd40b940228ad6016d09511b9039c3fc02092c5565c",
+    "event.txt": "7162028569ba2af8cd60f41268a7d9da870ffb0f09d43cdb0b79e7cf0189b2da",
+    "entry": "79d7956f435d9c0a5027c3042e3fba30bfbab7ecec6c07b564102463ddd804d6",
+    "provider.json": "95e24aa351d22bb3db4619b5c4dd45cf79ed30f2750279a2d12cc4ea0c83507d"
+  },
+  "source_paths": [
+    ".github/workflows/build-pages-artifact.yml",
+    ".github/workflows/publish.yml",
+    "book_structure.json",
+    "docs/living_update_workflow.md",
+    "scripts/build_tested_site_bundle.py",
+    "scripts/validate_book.py",
+    "scripts/validate_public_status_consistency.py",
+    "scripts/validate_tested_site_bundle.py",
+    "tests/test_deployment_observation.py"
+  ],
+  "entry_coverage": "incomplete",
+  "execution_authorized": false
+}
