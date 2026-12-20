@@ -59,3 +59,6 @@ class IntelligenceDevelopment(unittest.TestCase):
 
     def test_discovery_kit(self):
         self.check_kit("discovery","check_discovery.py",["Checked 768 policy shifts"],"discovery.json")
+
+    def test_oversight_kit(self):
+        self.check_kit("oversight","check_oversight.py",["Checked 13824 drills"],"streams.json.gz")

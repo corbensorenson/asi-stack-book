@@ -195,16 +195,34 @@ check passed. The maintenance case remains a need without a prior request.
 
 ## M6 · Can tomorrow's reviewer still intervene?
 
-- [ ] Extend the earlier fixed-capacity model separately. Hold arrivals
+- [x] Extend the earlier fixed-capacity model separately. Hold arrivals
   and reviewer hours equal. Vary adaptation to scrutiny, practice loss,
   teaching, correlated errors and loss of independent information.
-- [ ] Compare targeted, randomized and mixed allocation with mandatory
+- [x] Compare targeted, randomized and mixed allocation with mandatory
   reviews preserved. Withdraw assistance periodically. Use independent
   scoring, paired uncertainty, sensitivity checks and reproducible traces.
-- [ ] Report useful releases, harms including delay, unfamiliar cases,
+- [x] Report useful releases, harms including delay, unfamiliar cases,
   time to discover, stop and restore, and failures to recover. Show in
   Chapters 34 and 85 and Unit 25 when reliance helps or harms oversight.
   Separate simulation assumptions from observations about humans.
+
+### M6 decision and checks · December 20
+
+[Withdrawal comparison](../experiments/intelligence_development/withdrawal.md)
+registered at `b3f730327` and implemented at `639ee8262`. Under feedback,
+practice loss and eroding sources the mixed policy beat targeting on
+immediate errors and recovery. Against lottery it prevented a mean 2.93
+harmful releases per stream while restoring 181 versus 219 of 384 drills.
+Retain lottery under the prescribed recovery condition. Static conditions
+can favor targeting instead. All learning, loss and pricing parameters
+are assumptions. No new observations of people or claims of a future
+trajectory. The original counterfactual warning challenge remains open.
+This simulation supplies a controlled comparison only in its own world.
+
+Chapters 34 and 85 and Unit 25 connect practice, observation and control.
+Repeated the complete 36-setting, 96-stream grid and checked 13,824 drills
+with four rejecting controls. The five offline lab tests, including
+archive corruption, and Reader validation passed.
 
 ## M7 · What survives a disputed mandate?
 

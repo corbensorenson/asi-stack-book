@@ -770,61 +770,33 @@ control, detect violated assumptions, and fail into bounded states.
 
 ## Improvement Can Rewrite Its Own Test
 
-A recursive improver does not change only itself. It can change the benchmark,
-tool environment, data distribution, evaluator, and institution that decide
-whether the next change looks successful. The evidence offered for an upgrade
-may therefore descend from the earlier upgrade.
+The team corrects mistakes that reviewers flag. Errors may now collect
+where nobody looks. The team also cancels the manual feed that almost
+nobody uses. Who will notice the next error there?
 
-That is why the protected evaluation channel matters as much as the protected
-objective. Improvement proposals must name which parts of their evidence were
-generated under the candidate's influence, which comparison regimes remain,
-and what would falsify the claimed gain. A candidate cannot widen its own
-authority using a benchmark or evaluator that it was solely authorized to
-reshape.
+Give ten proposals four checks, including one required check. Would
+you spend the remaining three on high-risk cases, draw them at random
+or reserve one random check alongside two targeted checks?
 
-The same rule applies to method improvement. A system may discover a better
-reasoning protocol, but it cannot certify the protocol, promote it, and expand
-its permissions through one self-contained success story. Variation may be
-automated. Ratification remains independently governed.
+In a [simulation](https://corbensorenson.github.io/asi-stack-book/chapters/integrated-reference-architecture.html#withdrawal-drill)
+the mixed approach let fewer errors through. Then the assistant went
+offline. Reviewers restored service in 181 of 384 drills under mixed
+review and 219 under random review. We assumed unused skills fade
+and neglected information sources disappear. Let assistance teach the
+reviewer instead and more recoveries succeed. Which assumption fits your
+team? Try a supervised rehearsal before withdrawing a real backup.
 
 ## Failure Modes
 
-**Self-ratification.** The candidate's score or proof authorizes adoption.
+Ask who chose the benchmark, who could change the judge and which
+failures vanished from the archive. A candidate can propose a method.
+Leave ratification with an independent authority. Compare a small direct
+fix and count delayed effects.
 
-**Objective drift by edit.** A campaign changes what success means after seeing
-results.
-
-**Evaluator capture.** The improver chooses or modifies its final judge.
-
-**Archive mythology.** Novelty and archive size become evidence of progress.
-
-**Winner-only recursion.** Failed candidates and attempts disappear.
-
-**Baseline neglect.** A rewrite beats an old system but not a small direct fix.
-
-**Canary coronation.** Early green behavior closes before delayed effects.
-
-**Partial rollback.** Code is restored while caches, data, artifacts, or effects
-remain.
-
-**Descendant laundering.** A child claims it is outside the parent's limits.
-
-**Component replication.** One copied artifact is reported as autonomous
-proliferation.
-
-**Synthetic-to-real replay.** Test authority is reused against a real provider.
-
-**Budget fission.** Each child stays under a local limit while the lineage grows
-without bound.
-
-**Quarantine erasure.** Blocked artifacts disappear from the audit trail.
-
-**Revocation without closure.** A parent stops while descendants and credentials
-remain.
-
-**Safety by paralysis.** Every proposal is blocked and the system claims success.
-
-**Recursive salami slicing.** Many local changes evade integrated requalification.
+After rollback, check caches, data, credentials and descendants. Bound
+the entire family’s spending. Test permission ends at the sandbox.
+Keep quarantined work auditable. Check useful completions alongside
+blocked actions, and retest interacting edits together.
 
 ## Could a human checklist constrain the next change? {#the-strongest-simpler-baseline}
 

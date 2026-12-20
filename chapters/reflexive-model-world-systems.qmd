@@ -4,7 +4,7 @@ chapter_id: "reflexive-model-world-systems"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "integrated_argument_chapter"
-last_updated: "2026-12-19"
+last_updated: "2026-12-20"
 primary_sources:
   - "reflexive_model_world_systems"
 evidence_level: "argument"
@@ -162,6 +162,35 @@ Candidate anchors include pre-deployment archives, randomized sentinels, shadow 
 **Reflexive debt** accumulates when deployment changes the world while the system fails to preserve enough variation and provenance to recover relevant counterfactuals. Missing exposure logs, action receipts, measurement changes, unaffected groups, randomized variation, and ontology revisions widen the set of baseline worlds compatible with the surviving record.
 
 At the limit, the lineage can become well calibrated on the world it helped create while losing the ability to estimate the pre-deployment world or meaningful alternatives. This is **epistemic capture**. Higher on-policy accuracy is then not evidence of better independent understanding.
+
+### How the next reviewer loses a practice case {#practice-case}
+
+Imagine two streams of 20 decisions. Four initial answers are wrong
+and four positions receive perfect independent checking. How many errors
+survive? Anywhere from zero to four. Put every error in a checked position,
+then move each to an unchecked one. Initial accuracy and audit coverage
+stay fixed. The overlap determines the outcome.
+
+Suppose a team repeatedly fixes the errors that reviewers flag.
+Familiar mistakes become rarer, and the remaining errors concentrate
+elsewhere. Meanwhile the team retires the manual feed for rarely reviewed
+cases. When a new mistake occurs there, who still has access to the
+independent observation? Who has practiced acting on it?
+
+[Withdraw the assistant](integrated-reference-architecture.qmd#withdrawal-drill)
+in a simulation with a constant number of mistakes. Across 96 matched
+streams under mixed review with practice loss and eroding sources,
+redistributing errors adds a mean 10.17 harmful releases per 32 shifts
+(paired range 9.58 to 10.75). Recovery in the separate drill stays
+identical because the skill update uses review frequency alone. A
+reviewer who learns more from mistakes than from correct work would
+break that assumption.
+
+Keep the changed error distribution and practice loss, then compare
+eroding sources with preserving the original feeds. Erosion cuts simulated
+restoration by 30.21 percentage points (25.53 to 34.89). Returning the
+assistant to its previous version would leave a retired feed missing.
+Check access and unaided practice separately before promising recovery.
 
 ### Formal boundaries from the source
 

@@ -4,7 +4,7 @@ chapter_id: "integrated-reference-architecture"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.3 manuscript draft"
-last_updated: "2026-12-12"
+last_updated: "2026-12-20"
 primary_sources:
   - "viea"
   - "scf"
@@ -189,6 +189,50 @@ rates and observation dependencies require local measurement. This
 exercise cannot establish service performance or a future ASI trajectory.
 
 </details>
+
+### Could the team restore service without the assistant? {#withdrawal-drill}
+
+Reserve four review slots for ten proposals every shift. One check
+is mandatory. Spend the other three on high-risk cases, draw three
+at random, or mix two high-risk checks with one random check. Which
+would you use if a different team had to take over on shift 32?
+
+[Download the withdrawal lab](../experiments/intelligence_development/oversight.zip).
+This separate simulation fixes two errors per shift. Their location can
+change after review. Practice affects the chance of diagnosis and rarely
+used independent sources can disappear. Every eight shifts the assistant
+goes offline for a six-slot drill on unfamiliar work. Diagnosis requires
+an independent signal. Stopping takes another slot. Restoring service
+takes one or two more. Even a correct diagnosis in slot six comes too late.
+
+| Review | Useful releases on time | Harmful releases | Unfamiliar cases reviewed | Successful drills |
+|---|---:|---:|---:|---:|
+| Targeted | 252.27 | 55.49 | 0 | 134/384 |
+| Lottery | 252.72 | 53.58 | 31.45 | 219/384 |
+| Mixed | 252.79 | 50.66 | 15.58 | 181/384 |
+
+The first three counts are means per 32-shift stream under redistribution,
+practice loss and erosion. Mixed review prevents 4.83 harmful releases
+against targeting (paired range 4.21 to 5.46). Against lottery it
+prevents 2.93 (2.33 to 3.53), while restoration falls by 9.90 percentage
+points (7.28 to 12.51). Ranges use twice the paired standard error across
+96 simulated streams. The scorer sees all errors. Reviewers see only
+their checks.
+
+**Make the decision before reading the last column.** Pricing a delay
+at one and an escaped error at either one or ten favors mixed review
+on immediate outcomes. The predeclared rule also requires at least
+the lottery's mean restoration rate. Keep the lottery here. With stable
+skill, stable sources and no redistribution, targeting saves 13.51 loss
+units at the lower price and ties on recovery.
+
+The [practice assumption](reflexive-model-world-systems.qmd#practice-case)
+can change too. Under mixed review, giving explanations a stipulated
+teaching benefit raises restoration by 6.25 points relative to practice
+loss (3.79 to 8.71). That calculation supplies no measurement of human
+learning. Run `python3 -ISB check_oversight.py` in the extracted lab.
+Inspect the failed drills before using average restoration time among
+successes to staff a real shift.
 
 ## Chapter status
 
