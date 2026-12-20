@@ -331,6 +331,12 @@ failed. No retries or substitution of the correct labels for failed actions.
   at the first new development assignment. A comparison still needs a
   caller order, passing time and adapter checks and scoped authority.
   Do not relabel a discovery or reuse the old case for an interruption.
+- [ ] At request entry start the [operator activity log](../experiments/maintenance_observation/explicit/activity.md).
+  Charge shared entry once to the study and in full to each standalone
+  alternative. Keep active intervention and waiting separate. An
+  unattested interval leaves the affected human cost unknown. Six
+  software tests and a three-log command check passed. These checks
+  collected no field operator time.
 
 Registration `8e2220938` preceded the December 19 search. No outstanding
 owner maintenance order or open issue or pull request supplied a job.
