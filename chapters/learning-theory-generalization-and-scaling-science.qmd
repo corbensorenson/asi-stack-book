@@ -712,6 +712,18 @@ before carrying the 50% result to a new population. Which regularity
 does your architecture, training objective or retrieval method assume,
 and how could that regularity fail?
 
+**Did successes outnumber failures?** In this illustrative adaptation
+of an OU counting example, each group is one task. A means success
+and B means failure.
+
+`AB · AA · AA · AB · A · B · B · B · B`
+
+Draw an attempt uniformly and seven of 13 succeed. Draw a task uniformly,
+then an attempt within it uniformly, and the chance of success falls
+to $(1/2 + 1 + 1 + 1/2 + 1)/9 = 4/9$. The first draw gives each
+two-attempt task twice the weight of a one-attempt task. Which draw
+matches the service you want to evaluate?
+
 The same discipline applies to identifiability. Observational agreement may
 leave multiple predictors, causal structures, reward functions, latent states,
 or world models equally compatible with the data. More scale can narrow

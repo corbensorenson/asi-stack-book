@@ -1046,6 +1046,13 @@ def section_review(chapter_id: str) -> dict | None:
             "A provider-appointed panel with only a shared register fails the hearing test under the fictional charter. The standby grant expires independently.",
             "The exercise assigns recognition as an input. Its five branches test the stated rules without establishing legitimacy or institutional performance.",
         ]
+    if chapter_id == "learning-theory-generalization-and-scaling-science":
+        date = "2026-12-20"
+        digest = "641a9aaa4b61e781035f820565f602690cfae48d42755f9ee7cb12d3a88f884c"
+        basis = [*basis,
+            "Compared with 355759cfd. The assumption ledger now samples a fixed set of outcomes by attempt or by task. This changes the weights, without changing any grade.",
+            "Seven of thirteen attempts succeed. Averaging the nine task success fractions gives four ninths. These illustrative values leave the project uncertainty example and its limits intact.",
+        ]
     return {
         "reviewed_sha256": digest,
         "reviewed_date": date,

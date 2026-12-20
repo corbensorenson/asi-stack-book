@@ -723,6 +723,41 @@ rollback thresholds. Because routing determines which subsystem sees an
 event, a small classifier regression can create a system-wide authority,
 quality, or cost regression.
 
+#### Can a cheaper answer make the bill go up? {#whole-batch-bill}
+
+In this invented service a launch covers one whole batch. U costs
+10 units and C costs 6. Pay once per service per batch, even if you
+use only one response. A checked decline is acceptable where neither
+service can verify an answer. With hindsight you know the full menu.
+
+| Batch | Request | U | C |
+|---|---|---|---|
+| 1 | x | Verified | Verified |
+| 1 | y | Decline | Decline |
+| 2 | z | Verified | Decline |
+
+U on both batches costs 20. A selector takes the cheapest verified
+answer per request and defaults to U when neither verifies. Predict
+its bill. Can you preserve both verified answers and the decline for
+less than 20? Can you verify a third request?
+
+<details>
+<summary>Charge each launch once</summary>
+
+The selector takes C for x and U for y. That costs 16 for batch 1.
+It needs U again for z, bringing the bill to **26**. Take both
+responses from C on batch 1 instead. With U on batch 2 the bill
+is **16**. This is optimal for these outcomes. Batch 1 needs at
+least one launch costing at least 6, and z requires U at 10.
+
+</details>
+
+Neither service verifies y. The [menu ceiling](#nine-misses) stays
+fixed even as the bill changes. Sixteen is a hindsight bound. What
+could the router know before launch? Charge for that information and
+test on fresh batches before claiming savings. [Run a queue by hand](../inference/serving-a-queue.qmd#queue-rules)
+to see how sharing a launch also changes waiting time.
+
 ### Fast routing policy and slow routing improvement
 
 VIEA contributes a second separation inside the routing layer. A **Fast

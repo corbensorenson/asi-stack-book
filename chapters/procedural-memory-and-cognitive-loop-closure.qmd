@@ -230,6 +230,67 @@ format. Ignoring that warning reduced the score to 42. The program
 designer supplied the rule to hold those cases. To test a reusable skill,
 change the structure of the problem as well as the names on the tickets.
 
+### Which 33 would you keep? {#which-33}
+
+A search program tries to find rules that generate integer sequences.
+A table assigns costs to program parts, so changing the table changes
+which programs get tried first. Tomorrow you can run one version. A
+learned update and a placebo each verified 33 families. The placebo
+redirected the changes subject to constraints. Before looking below,
+choose your aim. Are you restoring familiar solutions or finding new ones?
+
+This worked case uses author-reported OIA development counts (G59,
+first paired comparison). Both arms tried 35,433,921 constructions.
+The project had solved 43 families before the comparison. The two
+starting inventories shared 40. A first means new to this project
+against that prior record.
+
+| Update | Recovered from the shared 40 | Other recoveries | First solutions | Total |
+|---|---:|---:|---:|---:|
+| Learned | 32 | 0 | 1 | 33 |
+| Placebo | 24 | 1 | 8 | 33 |
+
+The runs shared 22 successes. Each reached 11 families the other
+missed. That makes 22 disagreements despite the tie. Score each
+recovery at one point. Who wins if a first solution earns two points?
+What if it earns half a point?
+
+<details>
+<summary>Find the switching point</summary>
+
+At two points the placebo wins 41 to 34. At half a point the learned
+update wins 32.5 to 29. For a first solution worth $v$, subtract the
+placebo score from the learned score to get
+$(32 + v) - (25 + 8v) = 7(1-v)$. The crossover is exactly one.
+Choose the values before comparing runs. A single placebo draw on
+development material leaves the general policy choice open.
+
+</details>
+
+**Would you pay for another update?** Separate three purchases.
+
+1. **Use the existing table.** In a separate comparison (G58), two
+   previously searched panels contained 29,321 and 29,359 clusters,
+   with one representative each. Each arm had a cap of 7,857,142 nodes
+   and 245 seconds. Frozen learned costs yielded 14 and seven verified
+   families respectively. Uniform costs yielded zero on both. That
+   favors the frozen table on those panels.
+2. **Buy the update.** The G59 table above changes which families
+   were reached at the same search budget. The total stayed at 33
+   against that placebo. Account separately for training cost.
+3. **Buy the next discovery.** A follow-up gave one copy a newly earned
+   family and withheld it from another. Only one family qualified.
+   Neither copy made a further eligible discovery. The price of reaching
+   the next one is unresolved. Only this follow-up had zero disagreements
+   on new acquisitions.
+
+For your own test, freeze the novelty ledger, retain the starting
+inventories and paired outcomes, and charge both learning and search.
+Compare [the cost of choosing the next question](governed-model-training-distributed-optimization-and-scaling.qmd#transfer-curriculum).
+The OIA examples here and below use author summaries from project
+revision `06334deecc02`. The underlying runs are private, with no
+independent replication or public replay supplied.
+
 ### Forward transfer is the admission test for reusable knowledge
 
 [From Compression to Forward Transfer](../papers/forward_transfer_program_synthesis.qmd)
@@ -247,6 +308,21 @@ contributory (R4), operationally essential under removal (R5), positive on a
 frozen future-task distribution (R6), and positive across a distinct task
 family (R7). Each transition needs its own evidence. Frequency can prioritize a
 candidate for testing; it cannot skip the ladder.
+
+**Essential under which search?** At R5 name the library snapshot,
+search policy and budget. In an author-reported OIA training replay
+(G48), the prover found a proof after 947,694 states. Removing one
+lemma exhausted the 2,000,000-state budget. Predict what happens if
+you also remove its 75 dependents.
+
+The smaller library yielded a proof in 191,109 states. Restoring the
+original library reproduced the original proof exactly. Editing the
+library can reorder a bounded search while the theorem stays true.
+Four of the 17 losses in 88 exploratory removals recovered after
+broader removal. Restoring the starting inventory reproduced all 88
+originals exactly. A separate prespecified test required three losses
+with exact restoration in ten trials. It observed two and missed the
+threshold. The exploratory recoveries cannot change that verdict.
 
 Admission also crosses a version boundary. Extraction and independent
 validation occur on development material. The knowledge state, search

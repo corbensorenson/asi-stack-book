@@ -1,5 +1,7 @@
 """Reproduce the decision exercises without MLX, credentials or network."""
+from fractions import Fraction
 import importlib.util
+from itertools import product
 from pathlib import Path
 import subprocess
 import sys
@@ -77,3 +79,55 @@ class IntelligenceDevelopment(unittest.TestCase):
         for row,(minute,forum,access,appointed,self_named) in zip(rows,scenarios):
             answers=[minute < 60,forum and access,appointed and not self_named]
             self.assertEqual([s.strip() for s in row[1:]],["Yes" if x else "No" for x in answers])
+
+    def test_recovery_and_discovery_scores(self):
+        """Check the teaching arithmetic only. The underlying search is private."""
+        chapter = LAB.parents[1]/"chapters/procedural-memory-and-cognitive-loop-closure.qmd"
+        case = chapter.read_text().split("{#which-33}", 1)[1].split("\n### ", 1)[0]
+        table = [line for line in case.splitlines() if line.startswith("|")][2:]
+        scores = {}
+        for line in table:
+            label, *cells = (c.strip() for c in line.split("|")[1:-1])
+            common, other, new, total = map(int, cells)
+            self.assertEqual(common + other + new, total)
+            self.assertEqual(total - 22, 11)
+            scores[label] = [common + other + new * v for v in (2, 1, Fraction(1, 2))]
+        self.assertEqual(scores, {"Learned": [34, 33, 32.5], "Placebo": [41, 33, 29]})
+
+    def test_whole_batch_minimum(self):
+        chapter = LAB.parents[1]/"chapters/routing-heads-and-specialist-cores.qmd"
+        case = chapter.read_text().split("{#whole-batch-bill}", 1)[1].split("\n### ", 1)[0]
+        table = [line for line in case.splitlines() if line.startswith("|")][2:]
+        prices = {"U": 10, "C": 6}
+        rows = []
+        for row in table:
+            batch, request, u, c = (cell.strip() for cell in row.split("|")[1:-1])
+            rows.append((batch, request, {"U": u, "C": c}))
+
+        def bill(plan):
+            launches = {(batch, service) for (batch, _, _), service in zip(rows, plan)}
+            return sum(prices[service] for _, service in launches)
+
+        def verified(plan):
+            return {key for (_, key, outcomes), service in zip(rows, plan)
+                    if outcomes[service] == "Verified"}
+
+        plans = list(product(prices, repeat=len(rows)))
+        ceiling = set().union(*(verified(plan) for plan in plans))
+        self.assertEqual(ceiling, {"x", "z"})
+        greedy = [min((s for s in prices if outcomes[s] == "Verified"),
+                      key=prices.get, default="U") for _, _, outcomes in rows]
+        self.assertEqual(verified(greedy), ceiling)
+        self.assertEqual((bill("UUU"), bill(greedy)), (20, 26))
+        self.assertEqual(min((bill(p), "".join(p)) for p in plans if verified(p) == ceiling),
+                         (16, "CCU"))
+
+    def test_attempt_and_task_weighting(self):
+        chapter = LAB.parents[1]/"chapters/learning-theory-generalization-and-scaling-science.qmd"
+        tasks = chapter.read_text().split("**Did successes outnumber failures?**", 1)[1]
+        groups = tasks.split("`", 2)[1].split(" · ")
+        attempts = "".join(groups)
+        self.assertEqual(set(attempts), {"A", "B"})
+        self.assertEqual(Fraction(attempts.count("A"), len(attempts)), Fraction(7, 13))
+        task_rates = [Fraction(g.count("A"), len(g)) for g in groups]
+        self.assertEqual(sum(task_rates)/len(groups), Fraction(4, 9))
