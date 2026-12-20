@@ -330,6 +330,42 @@ to one. Keep the rival.
 
 </details>
 
+**Run the comparison.** The numbers above were supplied to illustrate
+the rule. [Download a separate timetable experiment](../experiments/builder_transfer/edit_lab.py).
+In that folder use Python 3.12 to run these commands. The first writes
+a local log. Choose a fresh filename to keep an earlier attempt.
+
+```sh
+python3 -ISB edit_lab.py --json > trips.json
+python3 -ISB edit_lab.py --recount trips.json
+```
+
+In the bay exercise the timetable allows two minutes for a transfer.
+Riders with two or three minutes miss it. Four and five minutes work.
+The original editor adds one minute. Its successor tries the shortest
+successful connection, four minutes. Predict what a search confined to
+the offending station could achieve with four tries.
+
+<details><summary>Restore the search arm</summary>
+
+Both unchanged solvers pass three of ten new journeys. The one-minute
+edit brings them to six and seven. The successor brings them to nine
+and ten. It clears the two-answer requirement against those alternatives.
+Now restore search. Checking all four allowed times at the failing
+station also reaches nine and ten. The successor spends 25 units per
+target against 40 for guided search. Both preserve every old success.
+The initial four checks are common setup outside that budget. The
+difference between nine and ten comes from the second solver allowing
+extra time for the lift. The editor stayed fixed.
+
+Try the temporary change. The same four-minute edit wins on the visible
+journeys and loses four old successes on each target. A closed path
+cannot be repaired by any allowed time. The results describe authored
+cases, with one fixed random draw and a shared evaluator. They give no
+frequency for future gains. Keep the 240-family study separate.
+
+</details>
+
 Plant one visible rule that also repairs a fresh journey. Then include
 a shortcut that repairs all visible journeys but fails on a held-out
 exception. Check that the selection score and independent test can

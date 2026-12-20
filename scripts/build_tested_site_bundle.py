@@ -317,6 +317,7 @@ PUBLIC_COPIES = frozenset({
     "experiments/review_capacity/tradeoffs.svg",
     "experiments/review_capacity/explore.html",
     "experiments/builder_transfer/frontiers.py",
+    "experiments/builder_transfer/edit_lab.py",
     "experiments/intelligence_development/dispatch.html",
     "experiments/intelligence_development/decisions.html",
     "experiments/intelligence_development/Promise.lean",
