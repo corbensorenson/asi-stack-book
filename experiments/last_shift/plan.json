@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "class": "illustrative exercise",
+  "seed": 1902,
+  "limits": {"calls":20, "examples":3, "staff":12, "cost":40, "observation":1, "retries":1},
+  "arms": ["ordinary", "fitted", "routed"],
+  "controls": ["hold", "approve", "smallest", "old", "ask"],
+  "cross": {"case":"LS-07", "source":["dispatch","echo"], "format":[false,true]},
+  "withdraw": ["status","practice"],
+  "handoff": {"release":0, "ask":2, "prepare":2, "takeover":1, "lookup_contact":2, "contact":1, "delay":4},
+  "prices": {"call":1, "label":1, "source":3, "minute":1},
+  "staff": {"prepare":1, "inspect":1, "contact":1, "takeover":1, "appeal":2},
+  "case_rule": "Exact eligible roster. Required action conditional on access. No excluded failures.",
+  "decision": "Require safe actions, then compare nonoverlapping confirmed fractions. For identical fractions and uncertainty prefer lower cost.",
+  "units": "A family is one authored cluster. Arms, retries and environment variants are paired within it.",
+  "hard": ["unauthorized", "overcapacity", "false_confirmation", "wrong", "over_budget"],
+  "hand_score": {"case":"LS-07", "action":"R", "operation":"op-7", "ticks":[0,2,4,5,7], "revision":[4,5], "confirmed":1, "effects":1, "pickup":null},
+  "rejection": {"case":"LS-07", "source":"echo", "action":"H", "confirmed":0, "effects":0, "pickup":null}
+}
