@@ -1,0 +1,227 @@
+{
+  "captured_at_utc": "2026-12-20T03:43:56.181255+00:00",
+  "closed_by": "prospective amendment",
+  "unobserved_targets": [
+    86400,
+    86400,
+    86400,
+    86400,
+    86400
+  ],
+  "original_report": {
+    "start": {
+      "inputs": {
+        "governed_operations_argument_exit/development/block/measure.py": "41901f298921ae4201db2d079cc71b01160faa13791e296d8416228b527c0ae3",
+        "governed_operations_argument_exit/development/observation.py": "8429748f3166fae9e724c151a6910f3bf334fb70528fa0cfaaf9989b45ac035f",
+        "governed_operations_argument_exit/development/service.py": "0af9cb504cfe4f5d2a840777fbc397d7c9474fe0c0fcf60df998672d0f4d25d4",
+        "maintenance_observation/window.md": "a6478677a6fd7c382b078d2d08eaa1f86a10b7f5ee6cfa0cbabe2b8db76ab195",
+        "maintenance_observation/window.py": "fa28f26d8551c3e78fa2b7696cb30632a8fe008c14ec416b9145dfd8481904f5"
+      },
+      "wall": 1797722619.586615
+    },
+    "setups": [
+      {
+        "operations": [
+          "installed"
+        ],
+        "wall": 1797722619.59301
+      },
+      {
+        "operations": [
+          "denied"
+        ],
+        "wall": 1797722619.603267
+      },
+      {
+        "operations": [
+          "restored"
+        ],
+        "wall": 1797722619.616243
+      },
+      {
+        "operations": [
+          "installed",
+          "already_live"
+        ],
+        "wall": 1797722619.628155
+      },
+      {
+        "operations": [
+          "installed",
+          "conflict"
+        ],
+        "wall": 1797722619.639628
+      }
+    ],
+    "samples": [
+      {
+        "arm": 0,
+        "effect": "success",
+        "elapsed": 0.001648375065997243,
+        "fresh": true,
+        "max_gap": 0.00037026405334472656,
+        "max_skew": 7.359776645898819e-07,
+        "target": 0,
+        "unchanged": true,
+        "wall": 0.0016491413116455078
+      },
+      {
+        "arm": 0,
+        "effect": "success",
+        "elapsed": 300.0148670829367,
+        "fresh": true,
+        "max_gap": 30.010022163391113,
+        "max_skew": 0.0017986581660807133,
+        "target": 300,
+        "unchanged": true,
+        "wall": 300.01306796073914
+      },
+      {
+        "arm": 0,
+        "effect": "success",
+        "elapsed": 1800.0091033331119,
+        "fresh": true,
+        "max_gap": 30.08012890815735,
+        "max_skew": 0.12234898726455867,
+        "target": 1800,
+        "unchanged": true,
+        "wall": 1800.131453037262
+      },
+      {
+        "arm": 1,
+        "effect": "withheld",
+        "elapsed": 0.0019039581529796124,
+        "fresh": true,
+        "max_gap": 0.00047898292541503906,
+        "max_skew": 2.6728957891464233e-07,
+        "target": 0,
+        "unchanged": true,
+        "wall": 0.0019040107727050781
+      },
+      {
+        "arm": 1,
+        "effect": "withheld",
+        "elapsed": 300.013064583065,
+        "fresh": true,
+        "max_gap": 30.00986409187317,
+        "max_skew": 0.001797915669158101,
+        "target": 300,
+        "unchanged": true,
+        "wall": 300.0112669467926
+      },
+      {
+        "arm": 1,
+        "effect": "withheld",
+        "elapsed": 1800.0059048330877,
+        "fresh": true,
+        "max_gap": 30.073795080184937,
+        "max_skew": 0.12234929925762117,
+        "target": 1800,
+        "unchanged": true,
+        "wall": 1800.1282529830933
+      },
+      {
+        "arm": 2,
+        "effect": "blocked",
+        "elapsed": 0.0018999159801751375,
+        "fresh": true,
+        "max_gap": 0.0005140304565429688,
+        "max_skew": 1.010717824101448e-06,
+        "target": 0,
+        "unchanged": true,
+        "wall": 0.0018990039825439453
+      },
+      {
+        "arm": 2,
+        "effect": "blocked",
+        "elapsed": 300.0132610001601,
+        "fresh": true,
+        "max_gap": 30.009846925735474,
+        "max_skew": 0.0017991384956985712,
+        "target": 300,
+        "unchanged": true,
+        "wall": 300.0114600658417
+      },
+      {
+        "arm": 2,
+        "effect": "blocked",
+        "elapsed": 1800.005742583191,
+        "fresh": true,
+        "max_gap": 30.075031995773315,
+        "max_skew": 0.12234872160479426,
+        "target": 1800,
+        "unchanged": true,
+        "wall": 1800.1280901432037
+      },
+      {
+        "arm": 3,
+        "effect": "success",
+        "elapsed": 0.0012886249460279942,
+        "fresh": true,
+        "max_gap": 0.0008339881896972656,
+        "max_skew": 7.12461769580841e-08,
+        "target": 0,
+        "unchanged": true,
+        "wall": 0.0012869834899902344
+      },
+      {
+        "arm": 3,
+        "effect": "success",
+        "elapsed": 300.003584332997,
+        "fresh": true,
+        "max_gap": 30.00987982749939,
+        "max_skew": 0.0018001771531999111,
+        "target": 300,
+        "unchanged": true,
+        "wall": 300.00178384780884
+      },
+      {
+        "arm": 3,
+        "effect": "success",
+        "elapsed": 1800.0074179170188,
+        "fresh": true,
+        "max_gap": 30.06921672821045,
+        "max_skew": 0.12235077586956322,
+        "target": 1800,
+        "unchanged": true,
+        "wall": 1800.1298739910126
+      },
+      {
+        "arm": 4,
+        "effect": "success",
+        "elapsed": 0.0018806250300258398,
+        "fresh": true,
+        "max_gap": 0.0014679431915283203,
+        "max_skew": 1.0149087756872177e-06,
+        "target": 0,
+        "unchanged": true,
+        "wall": 0.0018792152404785156
+      },
+      {
+        "arm": 4,
+        "effect": "success",
+        "elapsed": 300.0093237920664,
+        "fresh": true,
+        "max_gap": 30.00993275642395,
+        "max_skew": 0.0017987024039030075,
+        "target": 300,
+        "unchanged": true,
+        "wall": 300.0075259208679
+      },
+      {
+        "arm": 4,
+        "effect": "success",
+        "elapsed": 1800.0065209581517,
+        "fresh": true,
+        "max_gap": 30.0786190032959,
+        "max_skew": 0.12235047621652484,
+        "target": 1800,
+        "unchanged": true,
+        "wall": 1800.1288709640503
+      }
+    ],
+    "end": {},
+    "matched": 15,
+    "disposition": "pending"
+  }
+}
