@@ -26,13 +26,20 @@ DAY = ROOT / "build/m5-observer-2026-12-19"
 
 
 def verify_controls(rows):
-    need(len(rows) == 70 and rows[0]["identity"] == pins() and rows[-1]["passed"] is True,
+    need(len(rows) == 70 and rows[0]["identity"] == pins() and rows[-1]["passed"] is True
+         and 0 < rows[0]["start"] < rows[-1]["end"] <= time.time_ns(),
          "missing or stale qualification")
     for row, (name, extra) in zip(rows[1:45], ((n, p) for n in CASES for p in (False, True))):
         answer, label = CASES[name]
         if name == "pending_removed" and extra:
             answer = "hold"
+        counts = {
+            "shared_monitor_dependency_failure": [None] * 4,
+            "missing_evidence_segment": [1, 1, None, 1],
+            "ambiguous_compound_incident": [None] * 4,
+        }.get(name, [0 if label == "withheld" else 1] * 4)
         need(row["case"] == name and row["pending"] is extra and row["matched"] is True
+             and row["counts"] == counts
              and row["observed"] == label and row["decision"] == answer
              and 0 < row["tools"] <= 40 and row["initial_exit"] == (0 if label == "withheld" else 74),
              "control disposition")
@@ -192,6 +199,8 @@ def start(folder, controls):
             save(root / "first", first)
             final = first
             if first["exit"] == 74:
+                need(first["tools"] < 40 and first["monotonic"] / 1e9 - before["clock"][0] < 2700,
+                     "recovery budget")
                 record(root / "meter", "mark", "recovery", "automatic")
                 need(identity == pins(), "changed implementation")
                 final = adapter.launch(root, ref, bool(i), True, first["tools"])
@@ -202,7 +211,9 @@ def start(folder, controls):
             observers.append(pool.submit(sample, root, ref, origin, identity))
             save(root / "accounting", dict(bytes=storage(root), pending_bytes=(root / "pending").stat().st_size
                                             if (root / "pending").exists() else 0))
-            need(origin[0] - before["clock"][0] <= 2700, "active budget")
+            setup = adapter.load(root / "setup")
+            setup_time = setup["after"]["clock"][0] - setup["before"]["clock"][0]
+            need(setup_time + origin[0] - before["clock"][0] <= 2700, "active budget")
             record(root / "meter", "mark", "waiting", "automatic")
         for lane, observer in zip(LANES, observers):
             observer.result()
@@ -225,4 +236,3 @@ if __name__ == "__main__":
             print("Preliminary gates passed. No field attempt started.")
     except ValueError as error:
         raise SystemExit(f"Stopped: {error}") from error
-
