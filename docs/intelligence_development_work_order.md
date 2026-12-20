@@ -35,15 +35,36 @@ Run focused checks at each step. Record any outstanding validation explicitly.
 
 ## M1 · What should a builder keep?
 
-- [ ] Trace the three defended contributions to the strongest ordinary
+- [x] Trace the three defended contributions to the strongest ordinary
   alternative. Separate the information available from where it is stored.
   Reconcile correction, delivery, interrupted maintenance and reviewer
   results without pooling denominators or treating missing costs as zero.
-- [ ] Give each decision an actor, assumptions, competing explanation,
+- [x] Give each decision an actor, assumptions, competing explanation,
   cost, removal test and reversal. Include a case where a later appeal
   changes the choice. Connect Chapters 7 and 89 to the Reader.
-- [ ] Recount source numbers, check links and exercise the decision rules.
+- [x] Recount source numbers, check links and exercise the decision rules.
   Preserve claim support and expose the strongest contrary case.
+
+### M1 decision and checks · December 20
+
+[Chapter 7](../chapters/evidence-states-and-claim-discipline.qmd#editor-choice)
+distinguishes source recovery from propagation. [Chapter 89](../chapters/open-research-agenda-and-bibliography-plan.qmd#keep-or-remove)
+keeps the ordinary transaction with a recoverable key, the register on
+regular exports and a consumer observation for a delivery commitment.
+Reader Unit 26 removes one record at a time, then introduces a customer
+appeal. Recovery without the digest leaves the appeal dependent on the
+original instruction. Rechecked [the original endpoint argument](https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf)
+against its existing runtime chapter treatment. The exercise infers no
+general savings or frequency from the cases.
+
+The maintenance repeat matched the 514 archived rows on non-timing fields.
+The offline recount recovered both decisions from one interrupted job.
+Both 128-cell simulation grids and the figure check reproduced. Eight
+maintenance and two capacity tests passed. Checked seven new technical
+destinations against source anchors and run IDs, reviewed seven prose
+candidates and passed the claim, substance and Reader checks. The Reader
+counter needed reconciliation after editing. No support changes. Rendered
+links and cross-edition publication checks remain in M8.
 
 ## M2 · When can the system keep its promise?
 

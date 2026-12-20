@@ -3,13 +3,13 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4244,
+    "candidate_count": 4251,
     "review_state_counts": {
       "duplicate_of_atom": 1862,
-      "editorial_or_question": 173,
-      "historical_or_source_report": 401,
+      "editorial_or_question": 176,
+      "historical_or_source_report": 402,
       "material_atom": 3,
-      "nonmaterial_explanation": 1805
+      "nonmaterial_explanation": 1808
     }
   },
   "candidates": [
@@ -4788,9 +4788,66 @@
       "target_atom_id": "evidence-states-and-claim-discipline.interface.003"
     },
     {
+      "candidate_id": "evidence-states-and-claim-discipline.prose.ad604cfd4204",
+      "chapter_id": "evidence-states-and-claim-discipline",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:201",
+      "sentence": "Should she build a dependency graph or recover the original report?",
+      "cues": [
+        "should"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Asks the editor to choose a source recovery or navigation intervention before seeing the shared omission case.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "evidence-states-and-claim-discipline.prose.e71f5e2b93ae",
+      "chapter_id": "evidence-states-and-claim-discipline",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:213",
+      "sentence": "last count measures individual copies across collections.",
+      "cues": [
+        "measures"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The 188 misses at ten opens count destinations in the working, decision and shared fault collections, with 63, 25 and 100 respectively.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "evidence-states-and-claim-discipline.prose.a5b21c38a1fe",
+      "chapter_id": "evidence-states-and-claim-discipline",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:216",
+      "sentence": "Even perfect navigation cannot recover words",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Limits the exercise to navigating stored copies. None contains the missing sentence in the shared fault, and the exercise permits no external lookup.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "evidence-states-and-claim-discipline.prose.bc5cda76aeac",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:234",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:263",
       "sentence": "**Exercise.** Review costs one unit and perfectly prevents a bad release.",
       "cues": [
         "prevents"
@@ -4809,7 +4866,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.3007b34b577d",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:283",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:312",
       "sentence": "Test-backed movement requires an evidence bundle with the command, environment, result, limitations, and negative or inconclusive results where they exist.",
       "cues": [
         "requires"
@@ -4828,7 +4885,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.cf9c8fc73fcf",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:285",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:314",
       "sentence": "It also carries the evidence-readiness state and the next evidence required before review.",
       "cues": [
         "required"
@@ -4847,7 +4904,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.23b40d820f6a",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:286",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:315",
       "sentence": "A shape-valid fixture can show that the record is well formed; it cannot accept the transition for the reader.",
       "cues": [
         "cannot",
@@ -4867,7 +4924,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.1a23c01f1edb",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:288",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:317",
       "sentence": "It lets the book say that degraded review should be routed, not that a human approval record proves reviewer correctness or deployed approval-service quality.",
       "cues": [
         "proves",
@@ -4887,7 +4944,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.99ff19e63f55",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:290",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:319",
       "sentence": "The QCSA adjudication is a worked example of why a result file cannot carry one",
       "cues": [
         "cannot"
@@ -4906,7 +4963,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.e289184856e6",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:302",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:331",
       "sentence": "The record must say which model and layer were inspected, which behavior or mechanism was in scope, which intervention or analysis produced the artifact, which counterexamples or negative controls were checked, and which broader safety, capability, deployment, or model-quality claims remain unsupported.",
       "cues": [
         "must"
@@ -4925,7 +4982,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.df8a19405cb0",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:304",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:333",
       "sentence": "It is the information that prevents the stack from ratcheting in the wrong direction.",
       "cues": [
         "prevents"
@@ -4944,7 +5001,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.b21b1721e431",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:306",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:335",
       "sentence": "Promotion should therefore be treated as a burden, not a reward.",
       "cues": [
         "should"
@@ -4963,7 +5020,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.c21f1f9d07ee",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:312",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:341",
       "sentence": "missing test file prevents a rerun.",
       "cues": [
         "prevents"
@@ -4982,7 +5039,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.37bd48cddeb6",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:313",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:342",
       "sentence": "mark current replay incomplete; missing machinery does not show that the ten",
       "cues": [
         "show"
@@ -5001,7 +5058,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.b0c69e3ed6f6",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:322",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:351",
       "sentence": "Corben's Trainer separately shows that typed runs, content-addressed artifacts, and promotion records can coexist with null seed/code identity and promotions whose inputs were later quarantined.",
       "cues": [
         "shows"
@@ -5020,7 +5077,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.830dbea57f4f",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:328",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:357",
       "sentence": "A metric on an adaptor or helper component cannot support returned-answer capability when the runtime bypasses it.",
       "cues": [
         "cannot"
@@ -5039,7 +5096,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.683c55ce13aa",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:329",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:358",
       "sentence": "Missing evidence cannot default to passed, independent, hardware-observed, or real.",
       "cues": [
         "cannot"
@@ -5058,7 +5115,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.43156b4c3303",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:348",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:377",
       "sentence": "records both surfaces so a well-formed lineage graph cannot silently become a",
       "cues": [
         "cannot"
@@ -5077,7 +5134,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.309a16fa1732",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:370",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:399",
       "sentence": "It records only distinctions capable of changing a transition decision, requires artifact references for positive causal links, and permits an exact blocker instead of demanding fabricated completeness.",
       "cues": [
         "requires"
@@ -5096,7 +5153,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.6612f855d008",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:370",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:399",
       "sentence": "If a simpler baseline reaches the same claim decision without a field, that field should be removed.",
       "cues": [
         "should"
@@ -5115,7 +5172,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.b88b4f6b569e",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:419",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:448",
       "sentence": "**Which required materials can the reviewer actually open?** `required_artifacts`,",
       "cues": [
         "required"
@@ -5134,7 +5191,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.c72f57170c3f",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:446",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:475",
       "sentence": "To claim a reproduction, show how you rebuilt and measured the package.",
       "cues": [
         "show"
@@ -5153,7 +5210,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.425f295b4632",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:460",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:489",
       "sentence": "required artifacts and an accepted claim-specific gate; adverse information",
       "cues": [
         "required"
@@ -5172,7 +5229,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.ee8d98253562",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:462",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:491",
       "sentence": "whether the recorded state should narrow, downgrade, refute, or remain unchanged.",
       "cues": [
         "should"
@@ -5191,7 +5248,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.1c5f45ab80b1",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:462",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:491",
       "sentence": "Appendix C deliberately remains conservative after source-note coverage improves because source notes are necessary context, not automatic claim promotion.",
       "cues": [
         "improves",
@@ -5211,7 +5268,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.eddc8640815d",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:464",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:493",
       "sentence": "A claim cannot inherit broader scope from a nearby chapter, source family, proof module, or benchmark run unless the evidence transition explicitly names that broader scope and its residual risks.",
       "cues": [
         "cannot"
@@ -5230,7 +5287,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.b12816e68cc3",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:467",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:496",
       "sentence": "Recency cannot cancel dependence, reproducibility cannot cancel invalidity,",
       "cues": [
         "cannot"
@@ -5249,7 +5306,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.39075c55b40b",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:468",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:497",
       "sentence": "artifact access cannot cancel a missing causal link, and adversarial strength",
       "cues": [
         "cannot"
@@ -5268,7 +5325,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.8f5159b83cdd",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:469",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:498",
       "sentence": "cannot cancel testing the wrong construct.",
       "cues": [
         "cannot"
@@ -5287,7 +5344,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.c8a458e886e8",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:493",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:522",
       "sentence": "Proof laundering happens when a small formal invariant is rhetorically expanded into a whole-system guarantee.",
       "cues": [
         "guarantee"
@@ -5306,7 +5363,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.eb8b80c5eab2",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:495",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:524",
       "sentence": "A revision improves prose by removing caveats, failed attempts, or open gaps while leaving the support state unchanged.",
       "cues": [
         "improves"
@@ -5325,7 +5382,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.e6fa0a769c6c",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:509",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:538",
       "sentence": "It does not reproduce the projects, establish that their source notes are complete, prove model capability, or move the core claim.",
       "cues": [
         "prove"
@@ -5344,7 +5401,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.4ffa2c86ac1b",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:522",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:551",
       "sentence": "The proposed composition must demonstrate a useful join or review",
       "cues": [
         "demonstrate",
@@ -5364,7 +5421,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.a22079dfa391",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:523",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:552",
       "sentence": "advantage rather than assuming those established practices cannot carry the",
       "cues": [
         "cannot"
@@ -5383,7 +5440,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.3c8efc6dacd1",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:529",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:558",
       "sentence": "notes are necessary but not sufficient for source-derived movement, and test-",
       "cues": [
         "necessary",
@@ -5403,7 +5460,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.234110a9a419",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:530",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:559",
       "sentence": "backed movement requires claim-specific bundles that keep negative, null, and",
       "cues": [
         "requires"
@@ -5422,7 +5479,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.a5446594f278",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:537",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:566",
       "sentence": "transfer require their own evidence and accepted claim-specific decisions.",
       "cues": [
         "require",
@@ -5442,7 +5499,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.b322f9a74c57",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:562",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:591",
       "sentence": "The new lifecycle proves the reusable control boundary and the independent consumer challenges every route.",
       "cues": [
         "proves"
@@ -5461,7 +5518,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.a0ceb167a1d1",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:562",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:591",
       "sentence": "These formal results do not prove source truth, semantic equivalence of the three projections, reviewer quality, artifact correctness, or the correctness of a live support decision.",
       "cues": [
         "prove"
@@ -5480,7 +5537,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.aba4b9d1e039",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:586",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:615",
       "sentence": "Support movement still requires an exact transition record, source mapping, proof, test, or external-literature citation.",
       "cues": [
         "requires"
@@ -5499,7 +5556,7 @@
     {
       "candidate_id": "evidence-states-and-claim-discipline.prose.825ab117fb1c",
       "chapter_id": "evidence-states-and-claim-discipline",
-      "source": "chapters/evidence-states-and-claim-discipline.qmd:613",
+      "source": "chapters/evidence-states-and-claim-discipline.qmd:642",
       "sentence": "Repeating the question can show that the repair works for this question.",
       "cues": [
         "show"
@@ -80699,9 +80756,85 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "open-research-agenda-and-bibliography-plan.prose.ea0fb5323b60",
+      "chapter_id": "open-research-agenda-and-bibliography-plan",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:151",
+      "sentence": "person must answer before spending the budget.",
+      "cues": [
+        "must"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Prompts readers to specify the decision and its owner before choosing among three investments.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "open-research-agenda-and-bibliography-plan.prose.23f7b938a2b0",
+      "chapter_id": "open-research-agenda-and-bibliography-plan",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:184",
+      "sentence": "Those simulated prices cannot value a customer's delay.",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The simulation assigns a slot price and an undelivered proposal charge. It supplies no measured price for a particular customer.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "open-research-agenda-and-bibliography-plan.prose.c5f857f8c7c8",
+      "chapter_id": "open-research-agenda-and-bibliography-plan",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:190",
+      "sentence": "If the handoff still improves correct recovery with a complete",
+      "cues": [
+        "improves"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Proposes testing usability if the complete-index condition still favors a handoff. No observation of that future comparison is asserted.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "open-research-agenda-and-bibliography-plan.prose.de7d4594db78",
+      "chapter_id": "open-research-agenda-and-bibliography-plan",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:193",
+      "sentence": "separately require proof of what the operator was asked to do.",
+      "cues": [
+        "require"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "An imagined appeal changes the assumed retention requirement. The immediate recovery measurement evaluated no appeals.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.6ea48f833a3e",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:192",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:243",
       "sentence": "The project has yet to demonstrate such an advantage or an independent reproduction.",
       "cues": [
         "demonstrate"
@@ -80720,7 +80853,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.f60b0bb027f5",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:287",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:338",
       "sentence": "**What the research agenda route shows:** The research agenda routes new material through inventory, access policy, source-note or backlog state, chapter-boundary decisions, claim mapping, and proof/test backlog.",
       "cues": [
         "shows"
@@ -80739,7 +80872,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.295744adb860",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:316",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:367",
       "sentence": "A consumer that cannot resolve or accept the record remains an open backlog edge with an owner and next action.",
       "cues": [
         "cannot"
@@ -80758,7 +80891,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.2aff628b428e",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:323",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:374",
       "sentence": "Separate the work streams, protect privacy and public safety, retain negative and rejected items and require an accepted review for each change in evidence.",
       "cues": [
         "require"
@@ -80777,7 +80910,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.1fbeeadc73ce",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:324",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:375",
       "sentence": "Propagate corrections, weigh usefulness against failures, burden and cost, and limit any synthesis or transfer to the cases examined.",
       "cues": [
         "transfer"
@@ -80796,7 +80929,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.3c04949d70eb",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:324",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:375",
       "sentence": "Counts of papers, notes, mappings, fixtures, theorems, checks, citations and closed tasks cannot establish an effect.",
       "cues": [
         "cannot"
@@ -80815,7 +80948,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.90c8da8be004",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:328",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:379",
       "sentence": "An expired, corrected, retracted, superseded, or consumer-rejected item cannot remain silently active.",
       "cues": [
         "cannot"
@@ -80834,7 +80967,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.2168bb3cdd54",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:332",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:383",
       "sentence": "The named falsifiers are citation drift; bibliographic hallucination; unread-source laundering; inventory theater; anthology drift; duplicate-evidence inflation; source-result inheritance; private-evidence leakage; indirect-reference laundering; triage theater; backlog rot; activity laundering; negative and conflict suppression; closure laundering; correction failure; priority capture; research overhead and false deferral; and unsupported transfer.",
       "cues": [
         "transfer"
@@ -80853,7 +80986,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.f1e030933991",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:342",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:393",
       "sentence": "No external-literature completeness, citation-accuracy study, natural intake campaign, real backlog-closure study, research-quality result, independent reproduction, transfer, or chapter-core support effect exists.",
       "cues": [
         "transfer"
@@ -80872,7 +81005,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.fde1991422d4",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:346",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:397",
       "sentence": "Multiple independent human and AI researchers should compare the contract with reference managers, systematic reviews, evidence maps, issue trackers, wikis, ordinary bibliographies, ad hoc agent research and the strongest conventional research workflow.",
       "cues": [
         "should"
@@ -80891,7 +81024,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.82585efdd854",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:348",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:399",
       "sentence": "Measure citation precision and recall, coverage and calibration, decision and claim accuracy, duplicate detection, discovery of errors and conflicts, time to usable evidence, closure quality, false admissions and deferrals, correction latency, reproduction yield and chapter churn.",
       "cues": [
         "measure"
@@ -80910,7 +81043,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.b73718a8fece",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:350",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:401",
       "sentence": "Independent reviewers should reproduce positive, negative, null, narrowed, blocked and refuted results and test transfer across repositories, institutions, disciplines, legal regimes, languages and time periods.",
       "cues": [
         "should",
@@ -80930,7 +81063,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.901d656f10ed",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:350",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:401",
       "sentence": "A well-kept bibliography alone cannot establish complete coverage, citation accuracy, research quality, sound priorities or the truth of a claim.",
       "cues": [
         "cannot"
@@ -80949,7 +81082,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.611767a6ec2c",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:350",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:401",
       "sentence": "Reproduction, transfer and any advantage over existing research practice remain open.",
       "cues": [
         "transfer"
@@ -80968,7 +81101,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.f3a4c3142916",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:370",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:421",
       "sentence": "They prove only that the authored predicates reject two exact counterexamples: a source-derived claim with neither declared source-record surface, and an accepted assignment whose declared chapter does not exist.",
       "cues": [
         "prove"
@@ -80987,7 +81120,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.4021926ab8c2",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:370",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:421",
       "sentence": "They do not prove citation accuracy, external-literature completeness, claim-to-source mapping quality, or new-paper triage quality.",
       "cues": [
         "prove"
@@ -81006,7 +81139,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.f7d5e301ee76",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:392",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:443",
       "sentence": "Private empirical results must stay out of public claims until artifact, command, environment, and publication permission are recorded.",
       "cues": [
         "must"
@@ -81025,7 +81158,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.261e2f5856a8",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:393",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:444",
       "sentence": "External references named inside source documents must be verified directly before becoming bibliography citations.",
       "cues": [
         "must"

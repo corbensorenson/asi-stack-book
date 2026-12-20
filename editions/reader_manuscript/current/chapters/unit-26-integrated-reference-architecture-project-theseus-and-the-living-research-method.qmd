@@ -833,44 +833,42 @@ earns its burden only if it preserves the missing join in practice. The
 direct and record-only trials isolate admission at the first write. Both
 omit what this competent baseline already supplies.
 
-The strongest alternative is a competent agent harness or workflow system with
-good tools, sandboxing, tests, human review, logs, and rollback. It may implement
-many useful behaviors without the full vocabulary and record surface of this
-book.
-
-The ASI Stack is worse if it adds bureaucracy, latency, and false confidence
-without improving outcomes. Internal coherence is not enough. Project Theseus
-can accidentally validate conventions designed around itself. Formal models can
-prove properties of abstractions that omit the real failure.
-
-Comparison should use natural tasks, matched resources, hidden evaluations,
-independent operators, faults, delayed outcomes, and complete cost. Ablations
-should remove specific governance layers to measure their contribution rather
-than comparing the full stack only with an intentionally weak baseline.
-
-If a simpler architecture matches useful output, safety, bounded recovery,
-descendant control, accountability, and recovery at lower lifecycle cost, the
-reference design should shrink.
-
 ## What Would Change the Architecture
 
-The stack should not be protected as doctrine. Evidence can remove layers,
-merge responsibilities, change interfaces, or reject the reference path.
+On Friday the maintainer finds a note saying that Thursday’s change
+was pending. The journal shows a commit. The customer still sees the
+old file. Someone proposes making the note mandatory. What would you
+keep if you had to pay for every check?
 
-Fresh-checkout natural campaigns might show that canonical/projection separation
-adds little beyond an ordinary database. Independent reproduction might find
-that residual escrow does not improve decisions. Governance-rent ablations
-might show that one gate catches no consequential failures. Distributed tests
-might reveal that the authority model cannot survive real partitions. Human
-studies might show that the evidence surface overwhelms reviewers.
+Cover the note. With the original job number, current permission and
+access to the receiver, can the maintainer still find the change? In
+one interrupted maintenance job both replacements could. The extra
+note took one more action. One job tells us little about the next
+maintainer facing a dozen similar changes.
 
-Positive evidence must also be specific. A successful repository slice could
-support one effect-lifecycle claim without establishing alignment. A useful
-Theseus subsystem could become prototype-backed while the integrated chapter
-remains argument-only.
+Now cover the customer’s screen. The journal could look exactly the
+same whether the customer got the new file or yesterday’s copy. In a
+separate local exercise, trusting the log alone led to 18 mistaken
+closures in 54 cases. Asking for a consumer check avoided those mistakes
+but left 42 cases open. Somebody still owes those customers an answer.
 
-The logical conclusion is not that every layer will survive. It is that every
-layer has a falsifiable job.
+Finally, imagine the customer appeals. She says the team changed the
+wrong file. The receiver can tell you which file changed. Where can
+she find what she asked for? Keep the original instruction available
+to the authorized reviewer. A short digest can help check a surviving
+copy. It cannot reconstruct a lost one.
+
+Try the same exercise on a correction to this book. Cover the original
+report. If every copy dropped the same warning, tracing the copies gives
+you a list of places to repair once you recover the warning. It cannot
+tell you what the warning said.
+
+Before removing a record, name the next person who might need it and
+the decision they face. Then give the simpler workflow its best chance.
+What can that person still establish, how long does it take and whose
+problem stays open?
+
+[Compare the three design decisions and try to overturn one](https://corbensorenson.github.io/asi-stack-book/chapters/open-research-agenda-and-bibliography-plan.html#keep-or-remove).
 
 ### Back to Thursday {#return-to-thursday}
 
