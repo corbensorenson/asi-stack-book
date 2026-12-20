@@ -634,6 +634,7 @@ def project_routes(site: Path, *, write: bool) -> set[str]:
     volumes = [(c["id"],c["title"],c["file"].replace(".qmd",".html")) for c in chapters]
     volumes += [("reader-first-lesson", "Make your first decision", "reader/first-lesson.html")]
     volumes += [(u["unit_id"],u["title"],"reader/"+u["source_file"].replace(".qmd",".html")) for u in reader["units"]]
+    volumes += research_dictionary.practical_volumes(structure, ROOT)
     research_dictionary.subject_index(site, volumes, files, commit)
     agent_reading.publish(site, files, commit, lambda path: (ROOT / path).read_bytes())
     for index in SEARCH_INDEXES:

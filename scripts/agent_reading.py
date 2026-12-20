@@ -3,11 +3,13 @@ from html.parser import HTMLParser
 from hashlib import sha256
 import json
 import re
+import textwrap
+import unicodedata
 from pathlib import PurePosixPath
 from urllib.parse import quote, unquote, urljoin, urlsplit
 
 from research_case_rows import transport_observations
-from research_dictionary import DIRECTORY, CHAPTER_INDEX_DIRECTORY
+from research_dictionary import DIRECTORY, CHAPTER_INDEX_DIRECTORY, volume_type
 from research_studies import (
     DORY_CITATION_USE, DORY_OBSERVATIONS, DORY_POLICY, DORY_POLICY_EXPORT,
     DORY_STUDY, FRESH_OBSERVATION_FORMATS, dory_policy_observations,
@@ -206,7 +208,9 @@ def passage_links(url, links):
 
 
 def chapter_record_identity(volume, headings):
-    kind = "Reader Unit" if volume["path"].startswith("reader/") else "Chapter"
+    if volume["scope"] not in {"technical", "reader"}:
+        return []
+    kind = "Reader Unit" if volume["scope"] == "reader" else "Chapter"
     number = re.match(r"(\d+)\.", next(iter(headings.values())))
     return [f"{kind} {number[1]}"] if number else []
 
@@ -216,12 +220,108 @@ def section_file(volume_id, anchor, *, compact=False):
     return f"agent/{directory}/{volume_id}/{artifact_anchor(anchor)}.json"
 
 
+# Aliases identify a particular passage, never an independently supported finding.
+SECTION_ALIASES = {
+    ("chapters/open-research-agenda-and-bibliography-plan.html", "last-shift"):
+        ["last shift without the best model"],
+    ("reader/chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.html",
+     "last-shift"): ["last shift without the best model"],
+    ("chapters/procedural-memory-and-cognitive-loop-closure.html", "booking-key"): ["booking join"],
+    ("chapters/executable-specifications-and-lean-proof-envelope.html", "common-response"):
+        ["commonResponse", "Dispatch.commonResponse", "Promise.lean"],
+    ("training/guide.html", "course-map"): ["train a model"],
+    ("inference/speculative-generation.html", "draft-trace"): ["speculative decoding"],
+}
+
+
+def normalized_heading(text):
+    text = re.sub(r"^(?:[A-Z]|\d+)(?:\.\d+)+\.?\s+", "", text)
+    return " ".join(re.findall(r"\d+(?:\.\d+)?|[^\W\d_]+", unicodedata.normalize("NFKC", text).casefold()))
+
+
+def section_identity(volume, anchor):
+    return f"{volume['scope']}:{volume['id']}#{anchor}"
+
+
+def validate_volumes(volumes):
+    ids, paths = set(), set()
+    for volume in volumes:
+        key, path = volume["id"], volume["path"]
+        if (not re.fullmatch(r"[a-z0-9_-]+", key) or key in ids or path in paths or
+                (volume["scope"], volume["kind"]) != volume_type(path)):
+            raise ValueError("Duplicate or mismatched volume " + key)
+        ids.add(key)
+        paths.add(path)
+        anchors = [item[0] for item in volume["headings"]]
+        if not anchors or len(set(anchors)) != len(anchors) or any(not a.strip() for a in anchors):
+            raise ValueError("Missing or ambiguous anchor in " + key)
+
+
+def describe_section(volume, position, text):
+    headings = volume["headings"]
+    anchor, heading = headings[position]
+    aliases = list(SECTION_ALIASES.get((volume["path"], anchor), []))
+    if position == 0 and volume["kind"] in {"lesson", "guide", "reference"}:
+        aliases.append(volume["title"])
+    kind = "proof_exercise" if "Promise.lean" in aliases else volume["kind"]
+    return dict(id=section_identity(volume, anchor), scope=volume["scope"], volume=volume["id"],
+                kind=kind, anchor=anchor, normalized_heading=normalized_heading(heading),
+                aliases=aliases, synopsis=textwrap.shorten(" ".join(text.split()), width=180, placeholder="…"),
+                neighbors={side: section_identity(volume, headings[index][0])
+                           for side, index in (("previous", position-1), ("next", position+1))
+                           if 0 <= index < len(headings)})
+
+SECTION_LOOKUP = "agent/routes/{shard}.json"
+
+
+def route_shards(volumes, lookup, source_commit, snapshot_id):
+    """One short route per normalized name. Keep the rendered anchor intact."""
+    shards = {f"{n:02x}": {} for n in range(256)}
+
+    def add(name, route, reason):
+        key = normalized_heading(name)
+        if not key:
+            return
+        shard = sha256(key.encode("utf-8")).hexdigest()[:2]
+        rows = shards[shard].setdefault(key, {})
+        rows.setdefault(route["id"], dict(route, matched_by=reason))
+
+    validate_volumes(volumes)
+    for volume in volumes:
+        for position, (anchor, heading) in enumerate(volume["headings"]):
+            section = describe_section(volume, position, "")
+            route = dict(id=section["id"], title=heading, kind=section["kind"], scope=volume["scope"],
+                         file=section_file(volume["id"], anchor))
+            add(section["id"], route, "exact_id")
+            add(anchor, route, "exact_anchor")
+            add(heading, route, "exact_heading")
+            for alias in section["aliases"]:
+                add(alias, route, "alias")
+    for row in lookup:
+        if "id" not in row:
+            raise ValueError("Missing curated identity")
+        route = dict(row, scope="evidence", kind=row["id"].split(":", 1)[0])
+        add(row["id"], route, "exact_id")
+        add(row["title"], route, "exact_heading")
+        if row.get("question"):
+            add(row["question"], route, "exact_heading")
+        for alias in row.get("aliases", []):
+            add(alias, route, "alias")
+    for shard, keys in shards.items():
+        yield SECTION_LOOKUP.format(shard=shard), dict(
+            source_commit=source_commit, snapshot_id=snapshot_id,
+            routes={key: list(entries.values()) for key, entries in keys.items()})
+
+
 def section_exports(site, files, commit):
     directory = site / "agent"
     subject = json.loads(files.text(site / "terminology/subject-index.json"))
     entries = []
     chapter_directory = []
     routes = {}
+    validate_volumes(subject["volumes"])
+    if subject["source_commit"] != commit:
+        raise ValueError("Subject index differs from the export revision")
     for volume in subject["volumes"]:
         path = volume["path"]
         parser = PassageParser()
@@ -231,6 +331,8 @@ def section_exports(site, files, commit):
         headings = dict(volume["headings"])
         children = {}
         for anchor in headings:
+            if anchor not in parser.ancestors or anchor not in parser.records:
+                raise ValueError(f"Missing rendered section {path}#{anchor}")
             ancestors = [part for part in parser.ancestors[anchor] if part in headings and part != anchor]
             if ancestors:
                 children.setdefault(ancestors[-1], []).append(anchor)
@@ -239,14 +341,16 @@ def section_exports(site, files, commit):
             local.feed(html)
         chapter_index = []
         chapter_url = BOOK + path
-        for anchor, heading in volume["headings"]:
+        for position, (anchor, heading) in enumerate(volume["headings"]):
             page_url = chapter_url + "#" + anchor
             route = section_file(volume["id"], anchor)
             if "/" in anchor or "\\" in anchor or anchor in {".", ".."}:
                 raise ValueError("Invalid agent passage anchor: " + anchor)
             heading_path = [headings[part] for part in parser.ancestors[anchor] if part in headings and part != anchor] + [heading]
             record = dict(id=anchor, title=heading, url=page_url)
-            files.write(site / route, serialize(chapter_passage(parser, anchor, volume, heading_path, page_url, commit)))
+            passage = chapter_passage(parser, anchor, volume, heading_path, page_url, commit)
+            record["section"] = describe_section(volume, position, passage["text"])
+            files.write(site / route, serialize(passage))
             sections.append(dict(anchor=anchor, heading=heading, file=route))
             routes[path, anchor] = route
             if anchor in children:
@@ -264,7 +368,11 @@ def section_exports(site, files, commit):
                                                        url=chapter_url, records=chapter_index)))
         chapter_directory.append(dict(id=volume["id"], title=volume["title"], url=chapter_url,
                                       aliases=chapter_record_identity(volume, headings), section_url=BOOK + chapter_route))
-        entries.append(dict(id=volume["id"], title=volume["title"], path=path, sections=sections))
+        entries.append(dict(id=volume["id"], title=volume["title"], path=path, sections=sections,
+                            scope=volume["scope"], kind=volume["kind"]))
+    missing = set(SECTION_ALIASES) - routes.keys()
+    if missing:
+        raise ValueError(f"Missing named routes: {sorted(missing)}")
     files.write(directory / "sections.json", serialize(dict(source_commit=commit, volumes=entries)))
     files.write(site / CHAPTER_DIRECTORY, serialize(dict(source_commit=commit, records=chapter_directory)))
     return routes
@@ -786,6 +894,7 @@ def publish(site, files, commit, read):
 - [Read the Atlas catalog](agent/topics/atlas.json) for Table 5, budget guidance, and the historical E16 decision. Use its methods packet for the inference unit, bootstrap estimator, and the oracle's scope.
 - [Find SyGuS work counters and the selector theorem](agent/topics/cost-accounting.json). Open the exact export for each question. Cite the selector export's pinned `declaration.url` for the theorem.
 - [Read the receiver runs](agent/topics/receiver.json). Open the entire list once and keep the exact run links. Use the transport run's `measurements_url` for condition totals and exact package observations. Cite the package export's `section_url` with its condition and arm when it answers the question.
+- Find a named section across chapters, Reader units, courses and practical appendices using `route_lookup` in the agent index. A lesson gives a reading destination. Check the separate evidence record before reporting a result.
 - [Look up several evidence topics in one read](agent/lookup.json). Keep the returned section URLs and open those passages together.
 - [Find Lean declarations in one pass](agent/topics/proofs.json). Keep the matching section links. Each proof export includes the exact statement, pinned source line, and a cited passage on applying the result.
 - [Find studies, cases, and Lean declarations](agent/topics/studies-and-proofs.json) in a smaller catalog. A run export gives the pinned protocol, original result, and exact case links.

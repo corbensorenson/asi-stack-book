@@ -322,7 +322,10 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
             errors.append("Terminology indexes use a different revision")
         if {r["id"] for r in works["works"]} != {"source:"+r["id"] for r in load(ROOT / graph.INVENTORY)}:
             errors.append("Works index differs from the book source inventory")
-        if len(subject["volumes"]) != len(expected) + len(load(ROOT / graph.READER_MANIFEST)["units"]):
+        practical = graph.research_dictionary.practical_volumes(load(STRUCTURE), ROOT)
+        agent_reading.validate_volumes(subject["volumes"])
+        if (len(subject["volumes"]) != len(expected) + len(load(ROOT / graph.READER_MANIFEST)["units"]) + len(practical)
+                or [(v["id"], v["title"], v["path"]) for v in subject["volumes"][-len(practical):]] != practical):
             errors.append("Subject index lacks complete edition coverage")
         if not occurrences["occurrences"].get("concept:transformer"):
             errors.append("Missing transformer concordance")
@@ -429,6 +432,12 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
             if not path.is_file() or path.read_text() != agent_reading.serialize(packet):
                 errors.append("Project mining route differs from the revision-bound evidence: " + route)
         lookup = load(site / agent["evidence_lookup"]["catalog"])
+        if agent.get("route_lookup") != dict(version=1, template=agent_reading.SECTION_LOOKUP, prefix_length=2):
+            errors.append("Missing versioned section lookup")
+        for path, shard in agent_reading.route_shards(subject["volumes"], lookup["records"],
+                                                     source_commit, agent["snapshot_id"]):
+            if not (site / path).is_file() or load(site / path) != shard:
+                errors.append("Incorrect section lookup " + path)
         if (lookup["snapshot_id"] != agent["snapshot_id"] or lookup["source_commit"] != source_commit
                 or lookup.get("reading") != agent_reading.READING
                 or lookup["records"] != agent_reading.lookup_rows(discovery["records"])):
@@ -672,8 +681,12 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 errors.append("Compact chapter index differs from the edition's rendered headings: " + identity)
             if {(row["anchor"], row["heading"]) for row in volume["sections"]} != headings.pop(volume["id"], set()):
                 errors.append("Agent section index differs from the rendered headings: " + volume["id"])
-            for row in volume["sections"]:
+            source = dict(volume, headings=[(s["anchor"], s["heading"]) for s in volume["sections"]])
+            for position, row in enumerate(volume["sections"]):
                 passage = load(site / row["file"])
+                if (row["file"] != agent_reading.section_file(identity, row["anchor"])
+                        or chapter_rows[row["anchor"]].get("section") != agent_reading.describe_section(source, position, passage["text"])):
+                    errors.append("Mismatched passage scope or section identity " + row["file"])
                 default = chapter_rows[row["anchor"]]["section_url"]
                 compact = load(site / unquote(default.removeprefix(agent_reading.BOOK)))
                 if (passage["source_commit"] != source_commit or passage["url"] != chapter_url + "#" + row["anchor"]

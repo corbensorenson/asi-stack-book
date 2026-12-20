@@ -309,6 +309,36 @@ def terminology_links(contents, identity, path):
     return projected
 
 
+PRACTICAL = {"protocol-schemas", "codex-test-specs", "implementation-horizons", "research-experiment-templates"}
+
+
+def practical_volumes(structure, root):
+    """Follow the course and appendix owners, including the guide to each course."""
+    entries = []
+    for course in ("training", "inference"):
+        owner = structure[course + "_course"]
+        for source in [owner["guide"], *owner["chapters"]]:
+            path = root / source
+            heading = re.search(r"^# (.+?)(?: \{[^}]*\})?$", path.read_text(encoding="utf-8"), re.M)
+            if not heading or path.parent != root / course:
+                raise ValueError("Missing course title or wrong course directory " + source)
+            entries.append((course + "-" + path.stem, heading[1], source.removesuffix(".qmd") + ".html"))
+    appendices = [row for row in structure["appendices"] if row["id"] in PRACTICAL]
+    if {row["id"] for row in appendices} != PRACTICAL:
+        raise ValueError("Missing practical appendix")
+    entries.extend(("appendix-" + row["id"], row["title"], row["file"].removesuffix(".qmd") + ".html")
+                   for row in appendices)
+    return entries
+
+
+def volume_type(path):
+    scope = path.split("/")[0]
+    if scope in ("training", "inference"):
+        return scope, "guide" if path.endswith("/guide.html") else "lesson"
+    return {"reader": ("reader", "lesson"), "chapters": ("technical", "chapter"),
+            "appendices": ("appendix", "reference")}[scope]
+
+
 def subject_index(site, volumes, files, commit):
     sections, data = [], []
     terms = json.loads((site/DIRECTORY/"dictionary.json").read_bytes())["terms"]
@@ -334,7 +364,8 @@ def subject_index(site, volumes, files, commit):
             term_ids = set().union(*(names.get(word, set()) | insensitive.get(word.casefold(), set()) for word in labels))
             for key in sorted(term_ids):
                 occurrences[key].append(dict(url=path+("#"+anchor if anchor else ""), chapter=title, section=headings.get(anchor, "Opening")))
-        data.append(dict(id=identity,title=title,path=path,headings=parser.items))
+        scope, kind = volume_type(path)
+        data.append(dict(id=identity, title=title, path=path, headings=parser.items, scope=scope, kind=kind))
         items = ''.join(f'<li data-entry><a href="../{path}#{escape(anchor)}">{escape(text)}</a></li>' for anchor,text in parser.items)
         sections.append(f'<section data-group id="{escape(identity)}"><h2>{escape(title)}</h2><ul>{items}</ul></section>')
         projected = terminology_links(contents, identity, path)
@@ -348,10 +379,10 @@ def subject_index(site, volumes, files, commit):
         groups.append(f'<details data-entry id="uses-{escape(slug)}"><summary>{escape(term["term"])} ({len(uses)})</summary>'
                       f'<a href="../{DIRECTORY}dictionary.html#term-{escape(slug)}">Definition</a><ul>{links}</ul></details>')
     files.write(site/"terminology"/"concordance.html", shell("AI terminology in context",
-                "Find terms and aliases in headings, paragraphs, lists, captions and table cells in both editions. Short acronyms retain case. Follow a mention to read it in context. "
+                "Find terms and aliases in headings, paragraphs, lists, captions and table cells across both editions, the courses and selected appendices. Short acronyms retain case. Follow a mention to read it in context. "
                 '<a href="concordance.json">Download occurrences</a>.', "".join(groups), rendered_index=True))
     files.write(site/"terminology"/"concordance.json",json.dumps(dict(source_commit=commit,occurrences=occurrences),ensure_ascii=False)+"\n")
     files.write(site/"terminology"/'subject-index.html' ,shell('Book subject index',
-                f'Browse every addressable section heading in {len(data)} technical chapters and Reader units. '
+                f'Browse every addressable section heading across {len(data)} chapters, Reader units, course pages and practical appendices. '
                 '<a href="subject-index.json">Download the section index</a>.',''.join(sections), rendered_index=True))
     files.write(site/"terminology"/'subject-index.json',json.dumps(dict(source_commit=commit,volumes=data),ensure_ascii=False)+'\n')
