@@ -8,7 +8,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from cases import PLAN, fingerprint, roster
-from packet import assignments
+from packet import assignments, build
 
 
 @dataclass(frozen=True)
@@ -38,7 +38,6 @@ def schedule():
 
 def correspondence():
     """Include even the riders who never reach the queue. Never feed a grade back."""
-    from packet import build
     traces, grades, _ = build()
     for name, trial in schedule().items():
         rows = traces[name]
