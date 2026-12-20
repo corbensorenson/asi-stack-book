@@ -1,0 +1,21 @@
+{
+  "study": "M5-explicit-operation-recovery-v1",
+  "round": 2,
+  "baseline": "b4dc01d21fb554fe837740daefce2ab8a2155434",
+  "frozen_inputs": {
+    "experiments/maintenance_observation/explicit/protocol.md": "a55872c81008b027f7045b9e169ffe83f285c5ac445d9a04274a3c5017238fea",
+    "experiments/maintenance_observation/explicit/registration.json": "8ae3d5111c2c853bc554610562686d761f8ee3dc2d2c1a294fc82552ec0c48f1",
+    "experiments/maintenance_observation/explicit/intake.json": "3887d539c5726949de782f931e5f73766bc82aed6a12575fb42dbcb9ab2b8469",
+    "experiments/maintenance_observation/explicit/next-intake.md": "9f5b0b3170f519c0f89d1b547dc00c275fb79e25db286f5098d34032df3db879",
+    "experiments/governed_operations_argument_exit/intake_custody.json": "6e0609ed2fdc18240de66ce3e60550b3e05448ef12388f64e0eb1a6343f5b445",
+    "experiments/governed_operations_argument_exit/preregistration.json": "0a9b3cdb146870e269bc7f84b1f79be6621a86161629a2b57b5a87641f0fb85e",
+    "scripts/admit_p5_natural_task.py": "dac6db549db27ffbb1526b03bc286c1ac1692cba4680178cca32bd4a3b53e4fd"
+  },
+  "prior_admissions": 7,
+  "prior_development": 2,
+  "prior_sealed": 5,
+  "prior_explicit_pairs": 0,
+  "stop_after_new_development": 1,
+  "execution_authorized": false,
+  "protected_opening_authorized": false
+}

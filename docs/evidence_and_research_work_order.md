@@ -325,10 +325,12 @@ failed. No retries or substitution of the correct labels for failed actions.
 - [x] Admit consecutive requests and stop at the first new development
   allocation. Check the [discovery event](../experiments/maintenance_observation/explicit/discovery.json)
   and keep eligibility separate from method decisions.
-- [ ] A future comparison needs a prospectively declared intake, an
-  independently ordered operation, passing time and adapter checks and
-  separate authority for any write. Keep this intake closed. Do not
-  relabel a discovery or reuse the old case to create an interruption.
+- [x] Declare the [next intake](../experiments/maintenance_observation/explicit/next-intake.md)
+  before a new event. Keep the first round closed with no eligible pair.
+- [ ] Capture the next independently needed maintenance request. Stop
+  at the first new development assignment. A comparison still needs a
+  caller order, passing time and adapter checks and scoped authority.
+  Do not relabel a discovery or reuse the old case for an interruption.
 
 Registration `8e2220938` preceded the December 19 search. No outstanding
 owner maintenance order or open issue or pull request supplied a job.
