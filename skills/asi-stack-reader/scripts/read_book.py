@@ -4,6 +4,7 @@ import argparse
 from hashlib import sha256
 import json
 import re
+import unicodedata
 from urllib.parse import urljoin
 from urllib.request import urlopen
 
@@ -42,44 +43,148 @@ def record(base, identity):
 
 
 def search_key(text):
-    return " ".join(re.findall(r"\d+(?:\.\d+)?|[^\W\d_]+", text.casefold()))
+    value = unicodedata.normalize("NFKC", text).casefold()
+    return " ".join(re.findall(r"\d+(?:\.\d+)?|[^\W\d_]+", value))
 
 
 def search_tokens(key):
     return set(key.split()) - STOP_WORDS
 
 
-def find_records(records, queries, *, limit=2):
-    """Rank stable IDs and exact clues before matching title and question words."""
+PRIORITY = {"exact_id": 0, "exact_anchor": 1, "exact_heading": 2, "alias": 3, "topic": 4}
+SCOPES = ("technical", "reader", "training", "inference", "appendix", "evidence")
+
+
+def ranked(rows, query, limit, scope=None, *, absent="no_relevant_indexed_evidence"):
+    """Keep distinct volumes. Collapse two pointers to the same deciding passage."""
+    if limit < 1:
+        raise ValueError("Use a positive result limit")
+    ordered = sorted(rows, key=lambda r: (r["id"] != query, PRIORITY[r["matched_by"]],
+                     -r.get("overlap", 0), r.get("record_version") == "historical", r["id"]))
+    distinct = {}
+    sections = {row["section_url"]: row for row in ordered if row["scope"] != "evidence"}
+    decisions = {row["section_url"] for row in ordered if row["scope"] == "evidence"}
+    for row in ordered:
+        if scope and row["scope"] != scope:
+            continue
+        url = row["section_url"]
+        if not scope and url in decisions and url in sections and query != sections[url]["id"]:
+            if row["scope"] != "evidence":
+                continue
+            first = sections[url]
+            row = dict(row, passage_id=first["id"], matched_by=first["matched_by"])
+        distinct.setdefault(row["id"], row)
+    matches = list(distinct.values())
+    state = absent
+    if matches:
+        state = "topic_only" if matches[0]["matched_by"] == "topic" else "routes"
+    return dict(query=query, status=state, matches=matches[:limit], ambiguous=len(matches) > 1,
+                truncated=len(matches) > limit, alternatives=[r["id"] for r in matches[1:3]],
+                follow_up="Repeat --find with a qualified ID or narrow --scope." if len(matches) > 1 else None)
+
+
+def find_records(records, queries, *, limit=2, scope=None):
+    """Also serves snapshots published before the section routes were introduced."""
     documents = []
     for row in records:
-        titles = [row.get("id", ""), row.get("title", ""), *row.get("aliases", [])]
-        named = [search_key(x) for x in titles if x]
-        question = search_key(row.get("question", ""))
-        terms = set().union(*(search_tokens(key) for key in [*named, question]))
-        documents.append((row, named + [question], terms))
+        names = [(search_key(row["id"]), "exact_id")]
+        names.extend((search_key(row[field]), "exact_heading") for field in ("title", "question") if row.get(field))
+        names.extend((search_key(alias), "alias") for alias in row.get("aliases", []))
+        terms = set().union(*(search_tokens(name) for name, _ in names))
+        documents.append((row, names, terms))
     results = []
     for query in queries:
         key = search_key(query)
         words = search_tokens(key)
-        def score(entry):
-            _, names, terms = entry
-            named = max((len(search_tokens(name)) for name in names
-                         if len(search_tokens(name)) >= 2 and f" {name} " in f" {key} "), default=0)
-            return key in names, named, len(words & terms), -len(terms)
-        ordered = sorted(documents, key=score, reverse=True) if words else []
-        matches = [row for row, _, terms in ordered if words & terms][:limit]
-        results.append(dict(query=query, matches=matches))
+        rows = []
+        for row, names, terms in documents:
+            reason = next((kind for name, kind in names if name == key and key), None)
+            common = len(words & terms)
+            if not reason:
+                if common < 2 or common * 2 < len(words):
+                    continue
+                reason = "topic"
+            phrase = max((len(search_tokens(name)) for name, _ in names
+                          if f" {name} " in f" {key} " and len(search_tokens(name)) > 1), default=0)
+            rows.append(dict(row, scope="evidence", kind=row["id"].split(":", 1)[0],
+                             matched_by=reason, overlap=phrase * 100 + common - len(terms) / 1000))
+        results.append(ranked(rows, query, limit, scope, absent="shortlist_miss"))
     return results
 
 
-def find_passages(base, queries):
-    index = json.loads(fetch(urljoin(base, "agent-index.json")))
-    catalog = json.loads(fetch(urljoin(base, index["evidence_lookup"]["catalog"])))
-    if (catalog["snapshot_id"], catalog["source_commit"]) != (index["snapshot_id"], index["source_commit"]):
-        raise ValueError("Publication changed during lookup. Retry from the agent index.")
-    matches = find_records(catalog["records"], queries)
-    return dict(book_revision=index["source_commit"], queries=matches)
+class Snapshot:
+    """One request batch, pinned to the first response. No persistent cache."""
+    def __init__(self, base):
+        self.base = base.rstrip("/") + "/"
+        self.cache = {}
+        self.reads = []
+        self.index = self.read("agent-index.json", entry=True)
+
+    def read(self, path, *, entry=False):
+        if not re.fullmatch(r"[a-zA-Z0-9._/~-]+", path) or ".." in path or path.startswith("/"):
+            raise ValueError("Invalid local catalog path")
+        key = (None if entry else self.index["source_commit"], path)
+        size = 0
+        if key not in self.cache:
+            try:
+                data = fetch(urljoin(self.base, path))
+            except OSError as exc:
+                raise ValueError(f"unavailable_index: {path}: {exc}") from exc
+            value = json.loads(data)
+            if not entry:
+                for field in ("source_commit", "snapshot_id"):
+                    if value.get(field) != self.index[field]:
+                        raise ValueError("Publication changed during lookup. Retry from the agent index.")
+            self.cache[key] = value
+            size = len(data)
+        self.reads.append(dict(path=path, bytes=size, cached=size == 0))
+        return self.cache[key]
+
+    def query(self, query, scope, limit):
+        key = search_key(query)
+        spec = self.index.get("route_lookup")
+        if "://" in query:
+            raise ValueError("A URL can name a different edition. Supply a scoped ID or anchor.")
+        rows = []
+        for label, path in self.index["evidence_lookup"].get("topics", {}).items():
+            if search_key(label) == key and scope in {None, "evidence"}:
+                for row in self.read(path)["records"]:
+                    rows.append(dict(row, scope="evidence", kind=row["id"].split(":")[0],
+                                     matched_by="topic", overlap=2 if row.get("record_version") == "current" else int("superseded_by" in row)))
+        if spec:
+            if spec["version"] != 1:
+                raise ValueError("unavailable_index: unsupported route version")
+            shard = sha256(key.encode("utf-8")).hexdigest()[:spec["prefix_length"]]
+            data = self.read(spec["template"].format(shard=shard))
+            for candidate in data["routes"].get(key, []):
+                row = dict(candidate)
+                if "file" in row:
+                    row["section_url"] = urljoin(self.index["book_url"], row.pop("file"))
+                rows.append(row)
+        if rows:
+            return ranked(rows, query, limit, scope)
+        catalog = self.read(self.index["evidence_lookup"]["catalog"])
+        result, = find_records(catalog["records"], [query], limit=limit, scope=scope)
+        if spec and not result["matches"]:
+            result["status"] = "no_relevant_indexed_evidence"
+        return result
+
+
+def find_passages(base, queries, *, scope=None, limit=2, trace=False):
+    snapshot = Snapshot(base)
+    results = []
+    offset = 0
+    for query in queries:
+        result = snapshot.query(query, scope, limit)
+        if trace:
+            reads = snapshot.reads[offset:]
+            result["trace"] = dict(reads=reads, requests=sum(not r["cached"] for r in reads),
+                                   bytes=sum(r["bytes"] for r in reads),
+                                   selected_titles=[r["title"] for r in result["matches"]])
+            offset = len(snapshot.reads)
+        results.append(result)
+    return dict(book_revision=snapshot.index["source_commit"], snapshot_id=snapshot.index["snapshot_id"],
+                queries=results)
 
 
 def read_inputs(references):
@@ -124,11 +229,14 @@ def main():
     action.add_argument("--record", metavar="ID", help="Read a graph record and typed links")
     action.add_argument("--case-inputs", metavar="ID", help="Verify hashes and resolve the exact case pointers")
     action.add_argument("--scifact-example", action="store_true", help="Recompute both outcomes for SciFact claim 7")
-    action.add_argument("--find", action="append", metavar="CLUE", help="Find up to two passage links per clue. Repeat for several clues in one request.")
+    action.add_argument("--find", action="append", metavar="CLUE", help="Find passage links per clue (default two). Repeat for several clues in one request.")
+    parser.add_argument("--scope", choices=SCOPES, help="Narrow --find by collection")
+    parser.add_argument("--limit", type=int, default=2, help="Maximum matches per clue")
+    parser.add_argument("--trace", action="store_true", help="Report reads, bytes and selected titles for --find")
     args = parser.parse_args()
     try:
         if args.find:
-            answer = find_passages(args.base, args.find)
+            answer = find_passages(args.base, args.find, scope=args.scope, limit=args.limit, trace=args.trace)
         else:
             index, packet = record(args.base, args.record or args.case_inputs or EXAMPLE)
             answer = {"book_revision": index["source_commit"], **packet}

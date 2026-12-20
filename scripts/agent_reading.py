@@ -864,7 +864,11 @@ def publish(site, files, commit, read):
     for path, packet in project_mining(json.loads(read(PROJECT_FINDINGS)),
                                       {row["id"]: row for row in enriched}, commit, manifest["snapshot_id"], analyzer).items():
         files.write(site / path, serialize(packet))
+    subject = json.loads(files.text(site / "terminology/subject-index.json"))
+    for path, packet in route_shards(subject["volumes"], lookup_rows(records), commit, manifest["snapshot_id"]):
+        files.write(site / path, serialize(packet))
     index = dict(schema_version="asi-stack.agent-index.v1", book_url=BOOK, source_commit=commit,
+                 route_lookup=dict(version=1, template=SECTION_LOOKUP, prefix_length=2),
                  snapshot_id=manifest["snapshot_id"], project_mining=PROJECT_MINING, passage_editions=PASSAGE_EDITIONS,
                  lookup=dict(algorithm="sha256", encoding="UTF-8",
                  prefix_length=manifest["shard_prefix_length"], template=DIRECTORY+manifest["shard_template"]),

@@ -61,3 +61,51 @@ class Catalog(unittest.TestCase):
                          ["technical:alpha#a-choice", "reader:beta#a-choice"])
         self.assertEqual(len(index), 256)
         self.assertEqual(agent.normalized_heading("Ａ—Choice?"), "a choice")
+
+class Client(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("client", ROOT/"skills/asi-stack-reader/scripts/read_book.py")
+        cls.client = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.client)
+
+    def fixture(self, *, legacy=False, switched=False):
+        volume = dict(id="course", path="training/start.html", scope="training", kind="lesson",
+                      title="Overview", headings=[("a-choice", "7.1 A choice?")])
+        reference = dict(id="study:prior", title="Prior test", section_url=agent.BOOK + "agent/test.json")
+        index = dict(book_url=agent.BOOK, source_commit="test", snapshot_id="version",
+                     evidence_lookup=dict(catalog="agent/lookup.json"))
+        data = {"agent-index.json": index, "agent/lookup.json": dict(source_commit="test", snapshot_id="version",
+                                                                    records=[reference])}
+        if not legacy:
+            index["route_lookup"] = dict(version=1, prefix_length=2, template=agent.SECTION_LOOKUP)
+            data.update(agent.route_shards([volume], [reference], "wrong" if switched else "test", "version"))
+        return {agent.BOOK + k: json.dumps(v).encode() for k, v in data.items()}
+
+    def test_cold_warm_scope_and_denial(self):
+        from unittest.mock import patch
+        with patch.object(self.client, "fetch", side_effect=self.fixture().__getitem__):
+            a, b = self.client.find_passages(agent.BOOK, ["#A-Choice", "Ａ choice?"], trace=True)["queries"]
+            self.assertEqual(a["matches"][0]["matched_by"], "exact_anchor")
+            self.assertEqual(a["trace"]["requests"], 2)
+            self.assertFalse(any(r["path"].endswith("sections.json") for r in a["trace"]["reads"]))
+            self.assertEqual(b["trace"]["bytes"], 0)
+            result, = self.client.find_passages(agent.BOOK, ["a choice"], scope="evidence")["queries"]
+            self.assertFalse(result["matches"])
+            for q in ("unrelated train", "service", "prior unrelated anecdote"):
+                result, = self.client.find_passages(agent.BOOK, [q])["queries"]
+                self.assertEqual(result["status"], "no_relevant_indexed_evidence")
+
+    def test_legacy_and_interrupted(self):
+        from unittest.mock import patch
+        with patch.object(self.client, "fetch", side_effect=self.fixture(legacy=True).__getitem__):
+            hit, miss = self.client.find_passages(agent.BOOK, ["study:prior", "a choice"])["queries"]
+            self.assertEqual(hit["matches"][0]["id"], "study:prior")
+            self.assertEqual(miss["status"], "shortlist_miss")
+        with patch.object(self.client, "fetch", side_effect=self.fixture(switched=True).__getitem__):
+            with self.assertRaisesRegex(ValueError, "Publication changed"):
+                self.client.find_passages(agent.BOOK, ["a choice"])
+        with patch.object(self.client, "fetch", side_effect=OSError()):
+            with self.assertRaisesRegex(ValueError, "unavailable_index"):
+                self.client.find_passages(agent.BOOK, ["a choice"])
