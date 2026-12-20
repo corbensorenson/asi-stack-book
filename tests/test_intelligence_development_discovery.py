@@ -110,6 +110,14 @@ class Client(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unavailable_index"):
                 self.client.find_passages(agent.BOOK, ["a choice"])
 
+    def test_deleted_artifact(self):
+        def missing(path):
+            if path.endswith("acquisition.zip"):
+                raise FileNotFoundError(path)
+            return (ROOT/path).read_bytes()
+        with self.assertRaises(FileNotFoundError):
+            list(agent.lab_decisions(ROOT, missing, "test", "test"))
+
     def test_decision_identity_and_offline_recount(self):
         from copy import deepcopy
         from tempfile import TemporaryDirectory
@@ -148,3 +156,100 @@ class Client(unittest.TestCase):
         self.assertEqual(agent.LAB_ROUTES[old["superseded_by"]], "oversight_v2")
         self.assertEqual(agent.LAB_ROUTES[current["predecessor"]], "oversight")
         self.assertEqual([d["observation"]["mixed"] for d in (old, current)], [181, 168])
+
+# Public development clues. A route match is not a finding about reader performance.
+CASES = {
+    "Which train was canceled?": [agent.BOOKING],
+    "booking-key": [agent.BOOKING],
+    "booking join": [agent.BOOKING],
+    "withdrawal drill": ["evidence_passage:withdrawal-uniform"],
+    "Could the team restore service without the assistant?": ["evidence_passage:withdrawal-uniform"],
+    "mixed review and lottery": ["evidence_passage:withdrawal-uniform"],
+    "Who never made a request?": ["technical:human-intent-as-a-formal-input#before-a-request"],
+    "transfer-curriculum": ["technical:governed-model-training-distributed-optimization-and-scaling#transfer-curriculum"],
+    "recipe-cross": ["training:training-experimental-training-science#recipe-cross"],
+    "train a model": ["training:training-guide#course-map"],
+    "speculative decoding": ["inference:inference-speculative-generation#draft-trace"],
+    "gradient checkpoint": [],
+    "last shift without the best model": ["reader:unit-26#last-shift",
+                                         "technical:open-research-agenda-and-bibliography-plan#last-shift"],
+    "Before you promise the ride": ["technical:asi-is-a-stack-not-a-model#promise-before-intake"],
+    "commonResponse": ["technical:executable-specifications-and-lean-proof-envelope#common-response"],
+    "Atlas correction": ["evidence_passage:atlas-corrected-decision", "evidence_passage:atlas-original-proceed-decision"],
+    "reference disagreement": ["evidence_passage:reference-disagreement"],
+    "scoped Git": ["study:scoped-git"],
+    "cost accounting": ["evidence_passage:selected_route_has_minimum_modeled_cost", "study_run:sygus-external-transfer"],
+    "Dory serving depth": ["evidence_passage:dory-eligible-depth-policy"],
+}
+NEGATIVE = {
+    "bookng-key": "no_relevant_indexed_evidence",
+    "booking join for interstellar flights": "no_relevant_indexed_evidence",
+    "unfindable-sixteen-zrq": "no_relevant_indexed_evidence",
+    "service": "no_relevant_indexed_evidence",
+    "How many people restored service in the withdrawal drill?": "missing_observation",
+    "Does mixed review improve human recovery in real offices?": "unresolved_scientific_question",
+}
+
+
+def check_site(site):
+    """Run explicitly on an assembled candidate. Print a compact reviewable trace."""
+    from collections import Counter
+    Client.setUpClass()
+    reader = Client.client
+    base = site.as_uri() + "/"
+    read = lambda path: json.loads((site/path).read_bytes())
+    revision = read("agent-index.json")["source_commit"]
+    cold = Counter()
+    for clue, wanted in {**CASES, **{q: [] for q in NEGATIVE}}.items():
+        answers = reader.find_passages(base, [clue, clue], trace=True)
+        assert answers["book_revision"] == revision
+        one, warm = answers["queries"]
+        ids = [row["id"] for row in one["matches"]]
+        assert one["matches"] == warm["matches"] and warm["trace"]["bytes"] == 0
+        assert ids[:len(wanted)] == wanted and bool(ids) == bool(wanted), (clue, ids, wanted)
+        if not wanted:
+            assert one["status"] == NEGATIVE.get(clue, "no_relevant_indexed_evidence")
+        if len(wanted) > 1:
+            assert one["ambiguous"] and one["alternatives"] and one["follow_up"]
+        if clue == "cost accounting":
+            assert one["status"] == "topic_only"
+        if clue == "booking-key":
+            assert one["trace"]["bytes"] < 64716 and one["trace"]["requests"] == 3
+        for row in one["matches"]:
+            assert row["section_url"].startswith(agent.BOOK)
+            target = read(row["section_url"].removeprefix(agent.BOOK))
+            assert target["source_commit"] == revision
+            if row["scope"] != "evidence":
+                assert row["id"].endswith("#" + target["url"].partition("#")[2])
+            if row["id"] in agent.LAB_ROUTES:
+                decision = row["decision"]
+                assert decision["url"] == target["url"] and decision["source_commit"] == revision
+                for prefix in ("", "latest/"):
+                    reader.verify_kit(site/prefix/decision["replay"]["path"], decision["replay"])
+        cold[one["status"]] += 1
+        print(clue, one["status"], ids, one["trace"]["requests"], one["trace"]["bytes"])
+    for url in [agent.BOOK + "latest/chapters/a.html#booking-key", "https://example.invalid/booking-key"]:
+        try:
+            reader.find_passages(base, [url])
+        except ValueError as exc:
+            assert "different edition" in str(exc)
+        else:
+            raise AssertionError("Accepted an unqualified edition switch")
+    all_sections = read("agent/sections.json")
+    assert all_sections["source_commit"] == revision
+    count = 0
+    for volume in all_sections["volumes"]:
+        for row in volume["sections"]:
+            packet = read(row["file"])
+            assert packet["source_commit"] == revision
+            assert packet["url"] == agent.BOOK + volume["path"] + "#" + row["anchor"]
+            if row["anchor"] == "last-shift":
+                other = read(packet["alternate_edition"]["section_url"].removeprefix(agent.BOOK))
+                assert other["alternate_edition"]["url"] == packet["url"]
+            count += 1
+    print(revision, count, "revision checks", dict(cold))
+    print("All expected leading routes and required top-two alternatives found. No false support on controls.")
+
+
+if __name__ == "__main__":
+    check_site(Path(sys.argv[1]).resolve())
