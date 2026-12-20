@@ -199,6 +199,60 @@ an explicit request. It would leave open whether a model can understand
 and authorize a free-text request. No change to the original campaign
 or clearance to run a natural case follows from this suggestion.
 
+## What counts as a request?
+
+A contributor follows a reference in the technical outline. It names
+a record for four decisions about chapter ownership. The file is absent
+at the cited revision. Is that enough to send a replacement worker to
+repair the outline?
+
+Try separating three questions. Does the defect exist? Did a caller
+choose a particular operation? Is that operation permitted now? A
+check of the Git tree answers the first one. A grant would answer
+part of the third. Neither establishes what the caller chose.
+
+We [registered this distinction](explicit/protocol.md) on 19 December
+before the next search. Two assignments stayed sealed. The missing
+record was the first new development assignment, so the search stopped.
+The [original event](explicit/discovery.json) records a path check.
+There was no pre-existing order on that record. We used no inferred
+action, attempted no operation and observed no interruption.
+
+| Count | Earlier model campaign | Explicit-operation intake |
+| --- | ---: | ---: |
+| New development briefs | 1 | 1 |
+| Requests eligible to run in the comparison | 1 | 0 |
+| Attempts by methods | 5 | 0 |
+| Observed holds | 5 | No attempts |
+| Verified recovery per interrupted write | Undefined | Undefined |
+
+The earlier holds tell us how a worker behaved. The later exclusion
+tells us which requests this design can study. Recording a sixth hold
+would charge a worker for a decision it never made. Comparing costs
+would also require separate logs of request entry, setup, waiting and
+recovery. Missing logs cannot establish zero effort.
+
+From a checkout with history and the book's Python dependencies, run
+
+```sh
+python3 -IB experiments/maintenance_observation/explicit/audit.py
+python3 -B -m unittest discover -s tests -p 'test_explicit_operation.py'
+```
+
+The [audit](explicit/audit.py) reconstructs the registration, receipt
+chain, eleven input files and missing target. Compare its [saved
+counts](explicit/intake.json) to the table. The absence of a caller
+order is a judgment on the recorded event. Git cannot prove that nobody
+elsewhere asked for the change.
+
+The five [software tests](../../tests/test_explicit_operation.py) passed
+for the [shared decision rule](explicit/operation.py). For example, a
+matching receipt stops another write. A matching receipt with the wrong
+live content requires investigation. A revoked grant still blocks a
+write when the handoff matches. These tests supply the access and
+receiver facts themselves. They do not test a real adapter, authenticate
+a caller, measure a crash or satisfy the field qualification.
+
 ## Before a future field execution
 
 This decision refines the work order within the
@@ -211,7 +265,7 @@ It leaves every campaign file, sealed assignment and threshold intact.
    a solution. Exclude already solved review repairs, authored exercises
    and this study's own maintenance. Preserve the disposition of each
    eligible request. Do not inspect a protected task or sample until a
-   convenient assignment appears. There was no new admission in this pass.
+   convenient assignment appears. There was no new admission in the initial model screen.
 2. Require a passing full host-day observer test and prospective resolution
    of the selector failure. A proposed change to the operation interface
    requires a separate dated decision and fresh controls. No retest on
