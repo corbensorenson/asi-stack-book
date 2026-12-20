@@ -232,6 +232,77 @@ NEGATIVE = {
 }
 
 
+def check_practice(site, reader):
+    import csv
+    from statistics import median
+    base = site.as_uri()+"/"
+    snap = reader.Snapshot(base)
+    data = json.loads((site/"terminology/subject-index.json").read_bytes())
+    n = 0
+    for volume in data["volumes"]:
+        for anchor, title in volume["headings"]:
+            target = agent.section_identity(volume, anchor)
+            for query in (title, target):
+                found = snap.query(query, volume["scope"], 1000)
+                routes = [row["id"] for row in found["matches"]]
+                assert target in routes, (query, target)
+                if len(routes)>1:
+                    assert found["ambiguous"] and found["follow_up"]
+                if query == target:
+                    assert routes[0] == target
+            n += 1
+    print(n, "printed and qualified headings")
+    with (ROOT/"docs/builder_curriculum/chapters.csv").open() as stream:
+        for chapter in csv.DictReader(stream):
+            anchor = "check-"+chapter["id"]
+            qualified = "appendix:appendix-implementation-horizons#"+anchor
+            for query in (anchor, "#"+anchor, qualified):
+                item = snap.query(query, None, 2)["matches"][0]
+                assert item["id"] == qualified
+            packet = json.loads((site/item["section_url"].removeprefix(agent.BOOK)).read_bytes())
+            assert packet["exercise"]["reader_entry_id"].startswith("reader:"+chapter["reader_unit"]+"#")
+            assert packet["exercise"]["technical_id"] == "technical:"+chapter["id"]+"#minimum-viable-implementation"
+            source = site/Path(chapter["source"]).with_suffix(".html")
+            assert "K_implementation_horizons.html#"+anchor in source.read_text()
+            original = chapter["checked_anchor"]
+            if not original.startswith("#"):
+                assert original.endswith("#"+anchor)
+            else:
+                assert 'id="'+original[1:]+'"' in source.read_text()
+            if int(chapter["number"]) in (53,54,59,72,85,89):
+                for q in ("Chapter "+chapter["number"], chapter["title"]):
+                    assert snap.query(q,"technical",1)["matches"][0]["id"].startswith("technical:"+chapter["id"]+"#")
+    panel = json.loads((ROOT/"tests/builder_questions.json").read_bytes())
+    for group in ("control", "question", "challenge"):
+        trials = ([(q,[a],None) for q,a in panel["challenge"]] if group == "challenge" else
+                  [(r[group],r["targets"],int(r[group+"_bytes"])) for r in panel["development"]])
+        ranks, sizes, requests = [], [], []
+        for q, targets, prior in trials:
+            result, warm = reader.find_passages(base, [q,q], trace=True)["queries"]
+            assert warm["trace"]["bytes"] == 0 and result["matches"] == warm["matches"]
+            rank = next((i for i, row in enumerate(result["matches"],1) if any(
+                row.get(k,"").endswith(t) for t in targets for k in ("id","passage_id"))), None)
+            ranks.append(rank)
+            sizes.append(result["trace"]["bytes"])
+            requests.append(result["trace"]["requests"])
+            if not rank or prior and sizes[-1]>prior:
+                print(group, q, rank, sizes[-1], "prior bytes", prior)
+        print(group, "top 1 / top 2 / total", ranks.count(1), sum(map(bool,ranks)), len(trials),
+              "cold median bytes and requests", median(sizes), median(requests))
+        if group != "challenge":
+            assert sum(map(bool,ranks)) >= (15 if group=="control" else 12)
+    for q in panel["unsupported"]:
+        result, = reader.find_passages(base,[q])["queries"]
+        assert not result["matches"], (q, result["status"])
+    for cid in list(agent.PRACTICE)+["LS-15"]:
+        result, = reader.find_passages(base,[cid])["queries"]
+        practice = result["matches"][0]["practice"]
+        if cid == "LS-15":
+            assert practice["replay"]["argv"][-1] == cid and "observation" not in practice
+        for edition in ("", "latest"):
+            reader.verify_kit(site/edition/practice["replay"]["path"], practice["replay"])
+
+
 def check_site(site):
     """Run explicitly on an assembled candidate. Print a compact reviewable trace."""
     from collections import Counter
@@ -294,6 +365,7 @@ def check_site(site):
                 other = read(packet["alternate_edition"]["section_url"].removeprefix(agent.BOOK))
                 assert other["alternate_edition"]["url"] == packet["url"]
             count += 1
+    check_practice(site, reader)
     print(revision, count, "revision checks", dict(cold))
     print("All expected leading routes and required top-two alternatives found. No false support on controls.")
 
@@ -331,3 +403,39 @@ class PrintedLookup(unittest.TestCase):
         self.assertNotIn("Later", parser.records["check-example"][0])
         self.assertIn("Answer", parser.records["check-example"][0])
         self.assertEqual(parser.ancestors["check-example"], ["part"])
+
+
+class QuestionSearch(unittest.TestCase):
+    def test_lesson_decision_and_field_claim_are_different(self):
+        from unittest.mock import patch
+        Client.setUpClass()
+        reader = Client.client
+        volume = dict(id="open-research-agenda-and-bibliography-plan", scope="technical",
+                      path="chapters/open-research-agenda-and-bibliography-plan.html", kind="chapter",
+                      title="Agenda", headings=[("last-shift-kit","89.14 What happened to op-7?")])
+        revision = "1"*40
+        data = dict(agent.word_shards([volume], revision, "s"))
+        data.update(agent.route_shards([volume], [], revision, "s"))
+        data.update(agent.lab_decisions(ROOT, lambda path:(ROOT/path).read_bytes(), revision, "s"))
+        data["agent-index.json"] = dict(source_commit=revision, snapshot_id="s", book_url=agent.BOOK,
+            route_lookup=dict(version=1, prefix_length=2, template=agent.SECTION_LOOKUP),
+            word_lookup=agent.WORD_LOOKUP, evidence_lookup=dict(catalog="unreachable"))
+        def lookup(url):
+            return agent.serialize(data[url.removeprefix(agent.BOOK)]).encode()
+        with patch.object(reader, "fetch", side_effect=lookup):
+            result = reader.find_passages(agent.BOOK, ["A lost reply to a booking", "LS-15",
+                                  "How many people recovered in the withdrawal drill?"], trace=True)
+            lead, varied, unknown = result["queries"]
+            self.assertEqual(lead["status"], "lesson_lead")
+            self.assertEqual(lead["matches"][0]["id"], agent.SHIFT)
+            self.assertNotIn("decision", varied["matches"][0])
+            self.assertEqual(varied["matches"][0]["practice"]["replay"]["argv"][-1], "LS-15")
+            self.assertEqual(unknown["boundary"], "scope rejection")
+            self.assertFalse(unknown["matches"])
+            self.assertEqual(reader.brief(result)["queries"][0]["matches"][0]["artifact"],
+                             "experiments/last_shift/last_shift.zip")
+            for name, obj in data.items():
+                if name.startswith("agent/words/"):
+                    obj["snapshot_id"] = "different"
+            with self.assertRaisesRegex(ValueError, "Publication changed"):
+                reader.find_passages(agent.BOOK, ["A lost reply to a booking"])

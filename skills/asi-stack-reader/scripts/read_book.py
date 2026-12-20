@@ -51,7 +51,7 @@ def search_tokens(key):
     return set(key.split()) - STOP_WORDS
 
 
-PRIORITY = {"exact_id": 0, "exact_anchor": 1, "exact_heading": 2, "alias": 3, "topic": 4}
+PRIORITY = {"exact_id": 0, "exact_anchor": 1, "exact_heading": 2, "alias": 3, "topic": 4, "lesson": 5}
 SCOPES = ("technical", "reader", "training", "inference", "appendix", "evidence")
 
 
@@ -140,6 +140,44 @@ class Snapshot:
         self.reads.append(dict(path=path, bytes=size, cached=size == 0))
         return self.cache[key]
 
+    def leads(self, key, scope):
+        """Suggest lessons on an exact miss. No claim is graded from shared words."""
+        template = self.index.get("word_lookup")
+        if not template or scope == "evidence":
+            return []
+        if template != "agent/words/{shard}.json":
+            raise ValueError("unavailable_index: unsupported word lookup")
+        words = list(dict.fromkeys(t for t in key.split() if len(t) >= 3 and t not in STOP_WORDS
+                         and t not in {"the", "can", "has", "did", "does", "could", "use",
+                                       "actually", "happens", "would", "should", "handle"}))[:10]
+        if len(words) < 2:
+            return []
+        matches = {}
+        for word in words:
+            for token in (word, word[:-1]) if len(word) > 4 and word.endswith("s") else (word,):
+                shard = sha256(token.encode()).hexdigest()[:2]
+                found = self.read(template.format(shard=shard))["words"].get(token, {})
+                for identity, position in found.items():
+                    if scope and not identity.startswith(scope+":"):
+                        continue
+                    item = matches.setdefault(identity, {})
+                    item.setdefault(word, (position, len(found)))
+        rows = []
+        for identity, common in matches.items():
+            if len(common) < 2 or len(common)*2 <= len(words):
+                continue
+            volume, anchor = identity.split("#", 1)
+            collection, owner = volume.split(":", 1)
+            if not re.fullmatch(r"[A-Za-z0-9._-]{1,180}", anchor):
+                anchor = "~"+sha256(anchor.encode()).hexdigest()
+            positions = [p for p, _ in common.values()]
+            neighbors = sum(b == a+1 for a, b in zip(positions, positions[1:]))
+            weight = len(common) + .12*neighbors + sum(.2/count for _, count in common.values())
+            rows.append(dict(id=identity, scope=collection,
+                             matched_by="lesson", terms=list(common), overlap=weight,
+                             section_url=self.index["book_url"]+f"agent/sections/{owner}/{anchor}.json"))
+        return rows
+
     def query(self, query, scope, limit):
         key = search_key(query)
         spec = self.index.get("route_lookup")
@@ -163,6 +201,19 @@ class Snapshot:
                 rows.append(row)
         if rows:
             return ranked(rows, query, limit, scope)
+        if self.index.get("word_lookup"):
+            terms = set(key.split())
+            if terms & {"humans", "human", "people", "passengers", "operators", "real", "live", "deployment"} and (
+                    terms & {"recovered", "restored", "humans", "deployment", "recovery", "real", "live", "operators"}):
+                result = ranked([], query, limit, scope)
+                result["reason"] = "No field outcome can be inferred from matching practice materials."
+                result["boundary"] = "scope rejection"
+                return result
+            leads = self.leads(key, scope)
+            if leads:
+                result = ranked(leads, query, limit, scope)
+                result.update(status="lesson_lead", reason="Shared terms locate a lesson only.")
+                return result
         catalog = self.read(self.index["evidence_lookup"]["catalog"])
         result, = find_records(catalog["records"], [query], limit=limit, scope=scope)
         if spec and not result["matches"]:
@@ -195,6 +246,51 @@ def check_decision(row, decision, path):
             raise ValueError("Invalid archive member or digest")
 
 
+def check_practice(row, packet, path):
+    lab = "experiments/intelligence_development/"
+    options = {
+        "booking": ("booking-practice", lab+"practice.zip", "booking_probe.py"),
+        "intake": ("before-a-request", lab+"practice.zip", "intake_probe.py"),
+        "rail": ("unseen-journeys", lab+"practice.zip", "rail_probe.py"),
+        "transfer": ("transfer-curriculum", lab+"transfer.zip", "check_transfer.py"),
+        "course": ("recipe-cross", "experiments/course_lab/course-lab-v1.zip", "check.py"),
+    }
+    name = path.removeprefix("agent/practice/").removesuffix(".json")
+    if name not in options or path != f"agent/practice/{name}.json":
+        raise ValueError("Unknown practice owner")
+    anchor, archive, command = options[name]
+    folder = "course-lab-v1" if name == "course" else "."
+    replay = packet["replay"]
+    if (packet["id"] != row["id"] or not packet["id"].endswith("#"+anchor)
+            or not packet["url"].startswith(BOOK) or not packet["url"].endswith("#"+anchor)
+            or row["section_url"] != BOOK+"agent/sections/"+row["id"].split(":",1)[1].replace("#","/")+".json"
+            or replay["path"] != archive or replay["argv"] != ["python3","-ISB",command]
+            or replay["mode"] != "development_exercise" or replay["working_directory"] != folder
+            or replay["requires_explicit_execution"] is not True
+            or not re.fullmatch("[a-f0-9]{64}", replay["sha256"])):
+        raise ValueError("Invalid practice descriptor")
+    for member, digest in replay["members"].items():
+        if (any(p in ("", ".", "..") or not re.fullmatch(r"[\w.-]+", p) for p in member.split("/"))
+                or not re.fullmatch("[a-f0-9]{64}", digest)):
+            raise ValueError("Invalid practice member")
+
+
+def brief(result):
+    for query in result["queries"]:
+        for row in query["matches"]:
+            item = row.get("decision", row.get("practice", {}))
+            summary = dict(id=row["id"], title=row["title"], confidence=row["confidence"],
+                           reason=row["matched_by"], passage=row["section_url"],
+                           decision=item.get("decision", item.get("task")), comparator=item.get("alternative"),
+                           assumption=item.get("assumptions"), limit=item.get("limit", row.get("limit")),
+                           evidence=item.get("url", row.get("url")), next_observation=item.get("unknown"),
+                           artifact=item.get("replay", {}).get("path"))
+            row.clear()
+            row.update(summary)
+        query["trace"] = {k:query["trace"][k] for k in ("requests", "bytes")}
+    return result
+
+
 def verify_kit(path, replay):
     """Check a user-selected file without extracting it or invoking any member."""
     from pathlib import Path
@@ -225,6 +321,15 @@ def find_passages(base, queries, *, scope=None, limit=2, trace=False, verify=Non
     for query in queries:
         result = snapshot.query(query, scope, limit)
         for row in result["matches"]:
+            if row["matched_by"] == "lesson":
+                exact = snapshot.query(row["id"], row["scope"], 1)["matches"]
+                if not exact or exact[0]["id"] != row["id"]:
+                    raise ValueError("Inconsistent lesson lookup")
+                for field in ("title", "kind", "practice_path", "decision_path"):
+                    if field in exact[0]:
+                        row[field] = exact[0][field]
+            row["confidence"] = {"lesson":"possible lesson", "topic":"topic only"}.get(
+                row["matched_by"], "matched index entry")
             path = row.get("decision_path")
             row["replay_availability"] = "unknown"
             if path:
@@ -234,11 +339,28 @@ def find_passages(base, queries, *, scope=None, limit=2, trace=False, verify=Non
                 if outside:
                     result.update(status=outside, reason=decision["unknown"], related=decision["url"], matches=[])
                     break
-                row.update(decision=decision, replay_availability="offline_recount")
+                variant = re.fullmatch(r"ls (0[1-9]|[12][0-9]|3[0-4])", search_key(query))
+                if variant and variant[1] != "07" and path == "agent/decisions/last_shift.json":
+                    case = "LS-"+variant[1]
+                    # Never attach LS-07's observations to a different rider.
+                    replay = dict(decision["replay"], argv=["python3", "-ISB", "run.py", "--case", case])
+                    for field in ("expected", "recounts"):
+                        replay.pop(field, None)
+                    row.update(practice=dict(case=case, task="Compare "+case+" in guide.md", replay=replay,
+                                             limit=decision["limit"], url=decision["url"]))
+                else:
+                    row.update(decision=decision)
+                row.update(replay_availability="offline_recount", replay_semantics=decision["replay"]["mode"])
+            if row.get("practice_path"):
+                exercise = snapshot.read(row["practice_path"])
+                check_practice(row, exercise, row["practice_path"])
+                row.update(practice=exercise, replay_availability="available",
+                           replay_semantics=exercise["replay"]["mode"])
         if verify:
-            if len(queries) != 1 or len(result["matches"]) != 1 or "decision" not in result["matches"][0]:
+            if len(queries) != 1 or len(result["matches"]) != 1 or not {"decision", "practice"}.intersection(result["matches"][0]):
                 raise ValueError("Select a single decision with an indexed replay")
-            result["verification"] = verify_kit(verify, result["matches"][0]["decision"]["replay"])
+            match = result["matches"][0]
+            result["verification"] = verify_kit(verify, match.get("decision", match.get("practice"))["replay"])
         if trace:
             reads = snapshot.reads[offset:]
             result["trace"] = dict(reads=reads, requests=sum(not r["cached"] for r in reads),
@@ -297,12 +419,15 @@ def main():
     parser.add_argument("--limit", type=int, default=2, help="Maximum matches per clue")
     parser.add_argument("--trace", action="store_true", help="Report reads, bytes and selected titles for --find")
     parser.add_argument("--verify-kit", metavar="LOCAL_ZIP", help="Check a downloaded archive for one --find result")
+    parser.add_argument("--brief", action="store_true", help="Summarize a lookup with cost and evidence limits")
     args = parser.parse_args()
     if args.verify_kit and not args.find:
         parser.error("Use --verify-kit with a single --find")
     try:
         if args.find:
-            answer = find_passages(args.base, args.find, scope=args.scope, limit=args.limit, trace=args.trace, verify=args.verify_kit)
+            answer = find_passages(args.base, args.find, scope=args.scope, limit=args.limit, trace=args.trace or args.brief, verify=args.verify_kit)
+            if args.brief:
+                answer = brief(answer)
         else:
             index, packet = record(args.base, args.record or args.case_inputs or EXAMPLE)
             answer = {"book_revision": index["source_commit"], **packet}

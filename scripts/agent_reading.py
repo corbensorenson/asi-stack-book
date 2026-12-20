@@ -224,12 +224,14 @@ def section_file(volume_id, anchor, *, compact=False):
 # Aliases identify a particular passage, never an independently supported finding.
 SECTION_ALIASES = {
     ("chapters/open-research-agenda-and-bibliography-plan.html", "last-shift-kit"):
-        ["LS-07", "op-7", "last shift kit"],
+        ["op-7", "last shift kit", *(f"LS-{i:02}" for i in range(1, 35))],
     ("chapters/open-research-agenda-and-bibliography-plan.html", "last-shift"):
         ["last shift without the best model"],
     ("reader/chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.html",
      "last-shift"): ["last shift without the best model"],
-    ("chapters/procedural-memory-and-cognitive-loop-closure.html", "booking-key"): ["booking join"],
+    ("chapters/procedural-memory-and-cognitive-loop-closure.html", "booking-key"): ["booking join", "acquisition.zip"],
+    ("chapters/procedural-memory-and-cognitive-loop-closure.html", "booking-practice"):
+        ["practice.zip", "booking renaming challenge"],
     ("chapters/integrated-reference-architecture.html", "withdrawal-drill"):
         ["How many people restored service in the withdrawal drill?",
          "Does mixed review improve human recovery in real offices?"],
@@ -385,7 +387,103 @@ def lab_decisions(site, read, commit, snapshot_id):
         yield f"agent/decisions/{name}.json", result
 
 
+PRACTICE = {
+    "technical:procedural-memory-and-cognitive-loop-closure#booking-practice":
+        ("booking", LAB+"practice.zip", "booking_probe.py", "Rename a train without changing the rule."),
+    "technical:human-intent-as-a-formal-input#before-a-request":
+        ("intake", LAB+"practice.zip", "intake_probe.py", "Relabel identifiers and count corrections."),
+    "technical:learning-theory-generalization-and-scaling-science#unseen-journeys":
+        ("rail", LAB+"practice.zip", "rail_probe.py", "Compare the supplied railway partitions."),
+    "technical:governed-model-training-distributed-optimization-and-scaling#transfer-curriculum":
+        ("transfer", LAB+"transfer.zip", "check_transfer.py", "Recount the supplied field mappings."),
+    "training:training-experimental-training-science#recipe-cross":
+        ("course", "experiments/course_lab/course-lab-v1.zip", "check.py", "Verify the course records."),
+}
+
+
+def practice_descriptors(site, read, commit, snapshot_id, volumes):
+    from io import BytesIO
+    from zipfile import ZipFile
+    by_id = {v["id"]: v for v in volumes}
+    for key, (name, path, entry, task) in PRACTICE.items():
+        volume, anchor = key.split(":", 1)[1].split("#")
+        owner = by_id[volume]
+        if anchor not in dict(owner["headings"]) or section_identity(owner, anchor) != key:
+            raise ValueError("Missing exercise passage "+key)
+        raw = read(path)
+        if (site/path).read_bytes() != raw:
+            raise ValueError("Exercise download differs from source "+path)
+        digest = sha256(raw).hexdigest()
+        receipt = read(path.removesuffix(".zip")+".sha256")
+        with ZipFile(BytesIO(raw)) as archive:
+            members = {p: sha256(archive.read(p)).hexdigest() for p in archive.namelist()}
+            if len(members) != len(archive.namelist()):
+                raise ValueError("Duplicate archive member")
+            if name == "course":
+                if receipt.decode().split() != [digest, "course-lab-v1.zip"]:
+                    raise ValueError("Course receipt changed")
+            else:
+                expected = {line.split()[1]: line.split()[0] for line in receipt.decode().splitlines()}
+                if members != {**expected, "SHA256SUMS": sha256(receipt).hexdigest()}:
+                    raise ValueError("Practice member mismatch")
+        folder = "course-lab-v1" if name == "course" else "."
+        if str(PurePosixPath(folder)/entry) not in members:
+            raise ValueError("Missing practice command")
+        replay = dict(mode="development_exercise", path=path, bytes=len(raw), sha256=digest,
+                      members=members, runtime="Python 3.12", working_directory=folder,
+                      argv=["python3", "-ISB", entry], requires_explicit_execution=True)
+        yield f"agent/practice/{name}.json", dict(id=key, url=BOOK+owner["path"]+"#"+anchor,
+              source_commit=commit, snapshot_id=snapshot_id, task=task, replay=replay,
+              limit="Public practice. No independent measurement or field claim.")
+
+
 SECTION_LOOKUP = "agent/routes/{shard}.json"
+
+
+# Search descriptions give a reader a destination, never support for an outcome.
+SUBJECTS = {
+    "booking-key": "booking join key learn learned model train number shortcut",
+    "booking-practice": "rename renaming renumber train shortcuts booking counterexample",
+    "withdrawal-drill": "restore service assistant withdrawal recovery drill practice",
+    "common-response": "common response theorem assumptions assume premises proof indistinguishable",
+    "last-shift-kit": "lost reply booking acknowledgement receipt reservation retry resend lookup",
+    "recipe-cross": "training improvement attribution credit deserves recipe",
+    "unseen-journeys": "railway rail trips journeys unfamiliar composition generalization split task testing",
+    "transfer-curriculum": "teach learn new field mapping transfer curriculum",
+    "selector-menu": "selector router missing candidate rescue covered output selection ceiling",
+    "before-a-request": "people count intake missing never file request invisible queue",
+    "one-ticket-clock": "repeated calls deadline metric latency clock ticket",
+    "editor-test": "editor solver improve better change search transfer",
+    "review-test": "review work missing labels disappear queue adjudication",
+    "scale-test": "adding another specialist worth cost expense scale solver",
+    "five-paths": "beginner start choose task learning path",
+    "two-desks": "two desks promise same seat booking shared capacity",
+}
+WORD_LOOKUP = "agent/words/{shard}.json"
+
+
+def word_shards(volumes, commit, snapshot_id):
+    """Index the section vocabulary separately, keeping exact reads small."""
+    from collections import defaultdict
+    from implementation_readings import EXERCISES
+    terms = defaultdict(dict)
+    for v in volumes:
+        for pos, (anchor, title) in enumerate(v["headings"]):
+            section = describe_section(v, pos, "")
+            additions = SUBJECTS.get(anchor, "")
+            if section["kind"] == "exercise":
+                additions = EXERCISES[anchor.removeprefix("check-")].question
+            terms_here = route_key(" ".join([title, *section["aliases"], additions, anchor])).split()
+            for token in set(terms_here):
+                if len(token) >= 3:
+                    terms[token][section["id"]] = terms_here.index(token)
+    shards = {f"{n:02x}": {} for n in range(256)}
+    for token, matches in sorted(terms.items()):
+        if len(matches) <= 80:
+            shard = sha256(token.encode()).hexdigest()[:2]
+            shards[shard][token] = matches
+    for shard, words in shards.items():
+        yield WORD_LOOKUP.format(shard=shard), dict(source_commit=commit, snapshot_id=snapshot_id, words=words)
 
 
 def route_shards(volumes, lookup, source_commit, snapshot_id):
@@ -400,6 +498,8 @@ def route_shards(volumes, lookup, source_commit, snapshot_id):
         rows = shards[shard].setdefault(key, {})
         if route["id"] in LAB_ROUTES:
             route = dict(route, decision_path="agent/decisions/" + LAB_ROUTES[route["id"]] + ".json")
+        if route["id"] in PRACTICE:
+            route = dict(route, practice_path="agent/practice/"+PRACTICE[route["id"]][0]+".json")
         rows.setdefault(route["id"], dict(route, matched_by=reason))
 
     validate_volumes(volumes)
@@ -1017,9 +1117,14 @@ def publish(site, files, commit, read):
     subject = json.loads(files.text(site / "terminology/subject-index.json"))
     for path, decision in lab_decisions(site, read, commit, manifest["snapshot_id"]):
         files.write(site / path, serialize(decision))
+    for path, packet in practice_descriptors(site, read, commit, manifest["snapshot_id"], subject["volumes"]):
+        files.write(site / path, serialize(packet))
+    for path, packet in word_shards(subject["volumes"], commit, manifest["snapshot_id"]):
+        files.write(site / path, serialize(packet))
     for path, packet in route_shards(subject["volumes"], lookup_rows(records), commit, manifest["snapshot_id"]):
         files.write(site / path, serialize(packet))
     index = dict(schema_version="asi-stack.agent-index.v1", book_url=BOOK, source_commit=commit,
+                 word_lookup=WORD_LOOKUP,
                  route_lookup=dict(version=1, template=SECTION_LOOKUP, prefix_length=2),
                  snapshot_id=manifest["snapshot_id"], project_mining=PROJECT_MINING, passage_editions=PASSAGE_EDITIONS,
                  lookup=dict(algorithm="sha256", encoding="UTF-8",

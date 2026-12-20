@@ -437,6 +437,15 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         for path, decision in agent_reading.lab_decisions(site, read, source_commit, agent["snapshot_id"]):
             if not (site / path).is_file() or load(site / path) != decision:
                 errors.append("Missing or stale decision and replay " + path)
+        for path, descriptor in agent_reading.practice_descriptors(site, read, source_commit,
+                                                                  agent["snapshot_id"], subject["volumes"]):
+            if not (site / path).is_file() or load(site / path) != descriptor:
+                errors.append("Missing practice descriptor " + path)
+        if agent.get("word_lookup") != agent_reading.WORD_LOOKUP:
+            errors.append("Missing word lookup")
+        for path, shard in agent_reading.word_shards(subject["volumes"], source_commit, agent["snapshot_id"]):
+            if not (site / path).is_file() or load(site / path) != shard:
+                errors.append("Incorrect word lookup " + path)
         for path, shard in agent_reading.route_shards(subject["volumes"], lookup["records"],
                                                      source_commit, agent["snapshot_id"]):
             if not (site / path).is_file() or load(site / path) != shard:
