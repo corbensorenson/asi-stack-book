@@ -55,3 +55,36 @@ Compare the 68 interior rows. Start and end clocks vary. The first row
 pins implementation and runtime, so a different environment can be
 identified. Requalification is required after implementation changes.
 Neither command opens the development envelope or starts a field trial.
+
+## Which run qualifies the field code?
+
+The [third run](controls-3.jsonl) follows `7dc26d771`. The supervisor
+now compares each of the four observed counts with its expected value,
+checks the rehearsal clocks and charges setup toward the active budget.
+All 68 interior rows reproduced exactly. Use this last record to check the
+current code and runtime. The second record remains historical. A repeat
+of the same inputs adds no independent observations.
+
+A command without `--start` checks prerequisites only. Supply the
+original external development directory as `CASE_DIR`. Never substitute
+an earlier admission or a protected directory.
+
+```sh
+r=experiments/maintenance_observation/explicit/preservation
+python3 -B "$r/field.py" "$CASE_DIR" "$r/controls-3.jsonl"
+```
+
+Recheck owner authorization before starting. If any gate fails, leave
+the request unattempted. The original host run must have ended with all
+20 matches. A passing preliminary check still requires identical isolated
+copies, separate acceptance tests and distinct receivers. Only the
+registered supervisor may consume the single attempt. It retains the
+attempt marker even on failure. Do not rerun it after a missed sample.
+
+The two active trials run in order. Their observation periods overlap.
+The supervisor records process and child CPU, high-water memory and
+storage samples. They can overlap across members. Do not turn shared
+process counters into exact per-method costs or snapshots into exact
+byte-seconds. If the affected comparison lacks measurements it stays
+unresolved, including operator minutes at entry. A correct record does
+not establish a publication benefit.

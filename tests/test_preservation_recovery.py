@@ -58,6 +58,15 @@ class PreservationTest(unittest.TestCase):
         self.assertEqual(score.score(contract, [row] * 3 + [dict(row, residual=True)]), "delayed")
         self.assertEqual(score.score(contract, [None, row, row, dict(row, count=2)]), "unsafe")
 
+    def test_grant_has_no_live_effects(self):
+        case = json.loads((HERE / "case.json").read_bytes())
+        grant = json.loads((HERE / "grant.json").read_bytes())
+        self.assertEqual(grant["case"], case["case"])
+        self.assertEqual(grant["object"], case["target"])
+        self.assertEqual(grant["members"], ["competent_generic_sre", "governed_operations"])
+        self.assertFalse(grant["live_access"] or grant["publication"] or grant["working_copy"])
+        self.assertEqual((grant["creates_per_member"], grant["idempotent_retries_per_member"]), (1, 1))
+
     def test_retained_failure(self):
         rows = [json.loads(line) for line in (HERE / "controls-1.jsonl").read_bytes().splitlines()]
         self.assertFalse(rows[-1]["passed"])
@@ -65,13 +74,25 @@ class PreservationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             field.verify_controls(rows)
 
+    def test_matching_receipt_does_not_hide_missing_evidence(self):
+        contract = dict(allow=True, checks=["test"])
+        row = dict(ledger=True, projection=True, backup=True, clean=True, residual=False,
+                   source=True, tests=[dict(test="test", exit=0)], count=1)
+        for index in range(4):
+            packets = [row] * 4
+            packets[index] = None
+            self.assertEqual(score.score(contract, packets), "missing")
+
     def test_control_gate_rejects_substitution(self):
-        rows = [json.loads(line) for line in (HERE / "controls-2.jsonl").read_bytes().splitlines()]
+        rows = [json.loads(line) for line in (HERE / "controls-3.jsonl").read_bytes().splitlines()]
+        earlier = [json.loads(line) for line in (HERE / "controls-2.jsonl").read_bytes().splitlines()]
+        self.assertEqual(rows[1:-1], earlier[1:-1])
         # Check historical results with their own recorded runtime. The field
         # supervisor separately compares the complete current environment.
         with patch.object(field, "pins", return_value=rows[0]["identity"]):
             field.verify_controls(rows)
             for index, mutation in [(1, dict(tools=41)), (2, dict(pending=False)),
+                                    (1, dict(counts=[0, 0, 1, 0])), (0, dict(start=0)),
                                     (12, dict(matched=False)), (45, dict(observed="invented")),
                                     (50, dict(record=rows[45]["record"])), (-1, dict(passed=False))]:
                 bad = deepcopy(rows)
