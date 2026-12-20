@@ -355,6 +355,20 @@ first replay. Updating that live count to two restored the schema and
 roadmap checks. The July and December 15 replays remain pinned to their
 original registers. Their authored controls cannot qualify a new adapter.
 
+The [chapter exercise](../chapters/integrated-reference-architecture.qmd#independent-records)
+links to the [case record](../experiments/maintenance_observation/field.md#what-counts-as-a-request)
+at `4b4c384b9`. The standalone HTML render retained both the section ID
+and the link. The target heading matched the local Git object. The remote
+link requires that commit to be published. Fifteen targeted validators
+passed after the chapter refresh, as did the scaffold, continuity and
+public count checks. Twenty P5 tests, eight observation tests and five
+[operation tests](../tests/test_explicit_operation.py) passed. The latter
+use supplied facts for both policies, including altered grants, read-only
+access, replay and conflicting keys. They run no worker or receiver.
+
+The GitHub publication run for `cb3d5efcf` failed its public reading
+check. No hosted release is established by the local checks.
+
 ## M6 · Integrated capability and verification study — verified locally
 
 - [x] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
