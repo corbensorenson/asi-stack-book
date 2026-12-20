@@ -1,7 +1,7 @@
 {
   "schema_version": "asi_stack.p5_natural_task_intake_custody.v1",
   "campaign_id": "governed-operations-natural-service-campaign-001",
-  "state": "heldout_intake_active",
+  "state": "development_intake_active",
   "assignment_seed": 20260728,
   "task_families": [
     "manuscript_and_source_reconciliation",
@@ -14,7 +14,8 @@
   "heldout_capacity": 40,
   "heldout_tasks_per_family": 8,
   "development_task_ids": [
-    "p5-natural-d1c0fb6aa2f5f4cfd40c"
+    "p5-natural-d1c0fb6aa2f5f4cfd40c",
+    "p5-natural-1df5a081f8a319f7d723"
   ],
   "heldout_task_ids": [
     "p5-natural-4132e182bf0b2a55489a",
@@ -23,7 +24,7 @@
     "p5-natural-71eb7e12e7ea90196889",
     "p5-natural-a9f845d2a0fa6c390322"
   ],
-  "task_content_opened": 1,
+  "task_content_opened": 2,
   "protected_outcomes_opened": false,
   "rejection_requires_pre_outcome_code": true,
   "denominator_shrink_after_protected_output_allowed": false,
