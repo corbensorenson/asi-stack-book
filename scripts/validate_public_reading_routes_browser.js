@@ -1482,10 +1482,19 @@ async function checkBuilderPaths(browser) {
         for (const id of ["fund-one-test", "editor-test", "review-test", "scale-test"]) {
           await page.goto(root + hub + "#" + id);
           const heading = page.locator("main #" + id + " > :is(h2,h3)").first();
-          const top = (await heading.boundingBox()).y;
-          const toolbar = await page.locator("#quarto-header").evaluate(el =>
-            el.getBoundingClientRect().bottom);
-          assert(top >= toolbar && top < 200, "Hidden static heading: " + id);
+          // A same-document navigation can finish before the fragment scroll.
+          // Poll from the runner because scripts are disabled in this context.
+          const deadline = Date.now() + 3000;
+          let top, toolbar;
+          do {
+            ({ top, toolbar } = await heading.evaluate(el => ({
+              top: el.getBoundingClientRect().top,
+              toolbar: document.querySelector("#quarto-header").getBoundingClientRect().bottom,
+            })));
+            if (top >= toolbar && top < 200) break;
+            await new Promise(done => setTimeout(done, 40));
+          } while (Date.now() < deadline);
+          assert(top >= toolbar && top < 200, `Hidden static heading: ${id} at ${top}, toolbar ${toolbar}`);
         }
       }
       if (width===1360) {
