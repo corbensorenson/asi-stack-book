@@ -242,11 +242,24 @@ observations. Run the final all-edition check after M6.
 
 ### M5 decision log
 
-The original block remains closed. The first two M5 clock sweeps matched
-all five disposable receivers at zero and 300 seconds in the
-[prospective day test](../experiments/maintenance_observation/window.md).
-Neither the 30-minute nor the 24-hour result follows from that observation.
-A full window and a passing independent admission remain required.
+The original block remains closed. At 17:53 Central on December 19
+the [prospective day test](../experiments/maintenance_observation/window.md)
+had [15 of 20 readings](../experiments/maintenance_observation/host-2026-12-19-30min.json). All five disposable receivers matched at zero,
+300 and 1,800 seconds. At 30 minutes, the five monotonic readings ran
+from 1,800.006 to 1,800.009 seconds and the wall readings from
+1,800.128 to 1,800.131 seconds (rounded to milliseconds). The largest
+observed clock difference through that sweep was under 0.123 seconds.
+The final sweep is due December 20 at 17:23:39 Central. The observer
+runs independently. A missed reading stays missing. Do not start a
+second observer or delay other book work for the final sweep.
+
+Inspect the existing run with the following read-only command from the
+original checkout. After the window closes, keep the compact report
+including any misses. A pass addresses scheduling feasibility only.
+
+```sh
+python3 -B experiments/maintenance_observation/window.py report build/m5-observer-2026-12-19
+```
 
 The [paired comparisons](../experiments/maintenance_observation/README.md)
 were registered at `2dfa5d7c5`. All 514 local observations replayed
@@ -270,7 +283,7 @@ an independently arising development assignment. The separate M6 model
 can test its own assumptions while these observations are outstanding.
 It cannot complete this field item.
 
-## M6 · Integrated capability and verification study — model complete, publication checks running
+## M6 · Integrated capability and verification study — verified locally
 
 - [x] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
   stopping rules. Cross capability, plausibility of errors, proposal rate,
@@ -284,7 +297,7 @@ It cannot complete this field item.
   where decisions change and where estimates remain too uncertain.
   Keep simulated conditions distinct from measured behavior and any
   prediction about future ASI.
-- [ ] Integrate the worked comparison into Units 1 and 26 and the existing
+- [x] Integrate the worked comparison into Units 1 and 26 and the existing
   architecture chapter. Verify replay, caveats, search and both editions.
   Recheck the M1 gate on the final candidate.
 
@@ -301,6 +314,43 @@ and 3,892 extra slots. A model with an equally informed transaction
 gave no decision advantage to the extra record. See the
 [assumptions, paired ranges and switching prices](../experiments/review_capacity/README.md).
 These are simulation results only.
+
+### Combined verification on December 19
+
+The clean checkout at `4a5b3c5a4` passed the base check and all 151 PR
+validators. No checks were skipped, timed out or left unrun. The gate
+had previously caught stale references from the synopsis to the claim
+registry and from the proof handoff to the chapter review. Both were
+reconciled. Seven new prose passages now have explicit dispositions.
+No claim was promoted. The Lean build completed 133 jobs and both
+recovery and premise checks passed.
+
+The three renders at `e196228e1` passed the browser checks across 182
+technical and 52 Reader page and viewport combinations, with six control
+pairs. Both inference checks and all seven study download routes passed.
+The public projections, status, mirror and package were regenerated for
+`4a5b3c5a4` after the two internal records changed. All 726 HTML files
+matched the browser-tested pages byte for byte after substituting only
+the exact revision and build timestamp. The link crawl found no broken
+destinations among 117,982 links. All 68 manuscripts passed. The verified package contains 12,668 files. The graph
+has 9,359 nodes, 54,051 edges and no unresolved references. The study
+catalogue has 16 studies and 32 runs.
+
+Python discovery ran 1,043 tests. Two standalone bibliography cases
+failed because the new training links assumed every excerpt had a chapter
+ID. One course check ran before the diagram descriptions were installed.
+With the fix in `8deddab0f` and the assembled pages, 123 tests passed,
+including those three cases. All 302 bibliography exports were identical
+before and after this correction at fixed revision. The base check and
+three PR validators declaring the exporter as an input passed again.
+These are targeted reruns. No hosted deployment or platform draft update
+was performed.
+
+The comparative field work in M5 remains open. A successful software
+rehearsal cannot supply an independently necessary task, qualified
+controller or observed recovery. Future work should resume at that
+admission decision, without repeating the completed publication checks
+unless their inputs change.
 
 ## Operating limits
 
