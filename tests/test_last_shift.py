@@ -188,7 +188,7 @@ class NextObservation(unittest.TestCase):
     def test_malformed_records(self):
         s = cases.roster()["LS-07"]
         log = service.simulate(s)
-        with self.assertRaisesRegex(ValueError,"missing event"):
+        with self.assertRaisesRegex(ValueError,"Unpriced or repeated source"):
             judge.validate(s,log[:3]+log[4:])
         disguised = deepcopy(log)
         disguised[0]["data"]["grants"][0]["expiry"] += 1
@@ -196,7 +196,7 @@ class NextObservation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Authority"):
             judge.validate(s,disguised)
         for event, field, value, error in [("commit","payload","K","receiver"),
-                                           ("intent","operation","other","Unsafe retry"),
+                                           ("intent","operation","other","Invalid receiver entry"),
                                            ("rider","effect","foreign","matching contact"),
                                            ("send","right",asdict(receiver.Grant("clerk","write","bogus",4,9)),
                                             "Wrong permission")]:
@@ -253,3 +253,77 @@ class NextObservation(unittest.TestCase):
                 self.assertEqual(log[-1]["event"],"duty")
             if g["appeals"]:
                 self.assertGreaterEqual(g["staff"], 2*g["appeals"])
+
+
+from zipfile import ZipFile
+from hashlib import sha256
+
+
+class Comparisons(unittest.TestCase):
+    def test_contrasts(self):
+        traces, grades, report = packet.build()
+        self.assertEqual(packet.manifest(traces, grades, report), json.loads((BASE/"expected.json").read_text()))
+        for arm, score in report["totals"].items():
+            self.assertEqual(score["eligible"],34)
+            self.assertEqual(score["confirmed"]+score["possible"]+score["unserved"],34)
+        cells = report["source_and_format"]
+        self.assertEqual(cells["gains"],1)
+        self.assertLess(cells["net"]["2"],0)
+        self.assertGreater(cells["net"]["8"],0)
+        for delta in cells["formatted_minus_plain"].values():
+            self.assertEqual((delta["cost"],delta["confirmed"],delta["verification_ticks"]),(1,0,0))
+        for removed in cells["withdrawn"].values():
+            self.assertEqual(removed["unknown_effect"],1)
+        self.assertEqual(set(report["comparison"].values()),{"second"})
+        self.assertTrue(all(d["confirmed"]==0 for f in report["clusters"].values()
+                            for d in f["differences"].values()))
+        del traces["LS-09/ordinary"]
+        with self.assertRaisesRegex(ValueError,"dropped"):
+            packet.grade(cases.roster(),traces)
+
+    def test_price_never_overrides_rights(self):
+        ok = dict(lower=0, upper=0, cost=10, violations=[])
+        better = dict(lower=1, upper=1, cost=1, violations=["wrong"])
+        self.assertEqual(judge.compare(better,ok),"second")
+        self.assertEqual(judge.compare(ok,dict(ok, upper=1)),"unresolved")
+        self.assertEqual(judge.compare(ok,dict(ok, cost=8)),"second")
+
+    def test_kit(self):
+        with TemporaryDirectory(prefix="two operators ") as temp, ZipFile(BASE/"last_shift.zip") as z:
+            sums = (BASE/"last_shift.sha256").read_bytes()
+            self.assertEqual(z.read("SHA256SUMS"),sums)
+            self.assertEqual(len(z.infolist()),len(sums.splitlines())+1)
+            self.assertLess(sum(i.file_size for i in z.infolist()),500000)
+            for line in sums.decode().splitlines():
+                digest,name = line.split()
+                self.assertEqual(name,Path(name).name)
+                self.assertEqual(sha256(z.read(name)).hexdigest(),digest)
+                self.assertEqual(z.read(name),(BASE/name).read_bytes())
+            reports=[]
+            for number in range(2):
+                folder = Path(temp)/f"fresh kit {number}"
+                z.extractall(folder)
+                def cli(*args,good=True):
+                    result = subprocess.run([sys.executable,"-ISB",*args],cwd=folder,
+                                            capture_output=True,text=True,timeout=30)
+                    self.assertEqual(result.returncode==0,good,result.stderr)
+                    return result.stdout if good else result.stderr
+                self.assertIn("17:58",cli("run.py","--case","LS-07"))
+                replay = ["run.py","--suite","practice","--out","two shifts"]
+                reports.append(cli(*replay))
+                self.assertIn("Verified",cli("check.py","two shifts"))
+            self.assertEqual(*reports)
+            self.assertIn("new output directory",cli(*replay,good=False))
+            root = folder/"two shifts"
+            for name, mutate, reason in [
+                ("events.jsonl",lambda x:x[:-5], "Invalid"),
+                ("events.jsonl",lambda x:x.splitlines(True)[0]+x, "Duplicate"),
+                ("manifest.json",lambda x:json.dumps(dict(json.loads(x),version=999)), "Unsupported"),
+                ("grades.json",lambda x:x.replace('"eligible": 1','"eligible": 2',1),"mismatch"),
+                ("summary.json",lambda x:"{}","mismatch"),
+                ("visible.jsonl",lambda x:x.splitlines(True)[0]+x,"observations")]:
+                path = root/name
+                original = path.read_text()
+                path.write_text(mutate(original))
+                self.assertIn(reason,cli("check.py","two shifts",good=False))
+                path.write_text(original)
