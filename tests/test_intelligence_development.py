@@ -56,3 +56,6 @@ class IntelligenceDevelopment(unittest.TestCase):
 
     def test_transfer_kit(self):
         self.check_kit("transfer","check_transfer.py",["Verified 3456 conditions"],"transfer.json")
+
+    def test_discovery_kit(self):
+        self.check_kit("discovery","check_discovery.py",["Checked 768 policy shifts"],"discovery.json")

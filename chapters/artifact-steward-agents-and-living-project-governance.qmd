@@ -4,7 +4,7 @@ chapter_id: "artifact-steward-agents-and-living-project-governance"
 part_id: "evidence-implementation-living-book"
 status: "conceptual"
 draft_maturity: "v0.4 manuscript draft"
-last_updated: "2026-12-12"
+last_updated: "2026-12-20"
 primary_sources:
   - "viea"
   - "talos"
@@ -146,6 +146,50 @@ independently addressable.
 ## Mechanism
 
 An artifact steward is built from seven project records: `Artifact Steward Charter`, `Project Work Contract`, `Contribution Ledger Entry`, `Treasury Policy Record`, `Event Taint Record`, `Steward Action Decision`, and `Sunset Review Record`.
+
+### Which problems deserve an inspection? {#inquiry-budget}
+
+Suppose a transport program checks every appeal in its inbox. People who
+renew at the counter cannot submit one. An independently maintained
+roster contains 24 renewals, half online and half at the counter. In this
+invented shift six suspensions in each half are wrong. The scorer knows
+which ones. The steward sees an alert, whether a request arrived and
+permission to inspect. A granted inspection reveals the correct finding.
+Each discovered error becomes a proposal. Some corrections need a different
+official, so discovery alone never settles the intervention.
+
+[Download the inquiry lab](../experiments/intelligence_development/discovery.zip).
+Give each method eight inspection places. Rotate the starting point
+through all 24 positions. Count the same 12 needs on every rotation.
+These 288 opportunities represent repeated decisions about one roster.
+
+| Which records are opened? | Records opened | Errors found | Online corrections | Counter corrections | Assumed minutes |
+|---|---:|---:|---:|---:|---:|
+| Only requests | 96 | 72 | 48 | 0 | 408 |
+| In roster order | 192 | 96 | 38 | 38 | 672 |
+| Alternate requests and roster | 192 | 113 | 65 | 18 | 723 |
+| Rank by alerts plus requests | 192 | 134 | 48 | 45 | 786 |
+
+Which would you choose if your scorecard showed only the online column?
+Alternating leads with 65. Count both groups and ranking by signals
+delivers 93 corrections against 83. It opens 58 correct records along
+the way and leaves 195 needs unresolved across rotations. At two minutes
+per inspection and three more per proposal it spends 63 more minutes
+than alternating. An empty request queue would hide those unpaid duties.
+
+Change the alert feed so that most alerts point to correct records.
+Ranking now delivers 67 corrections against 76 for ordinary rotation.
+Restore the more informative feed and let both groups submit requests.
+Ordinary intake ties ranking at 96 corrections on the same time and
+exposure budget. Keep intake there. Before buying a ranking system,
+check the missing channel, the quality of the alerts and the cost to
+people whose records an inquiry exposes.
+
+Run `python3 -ISB check_discovery.py` to check the four policies across
+both capacity limits. The separate roster makes missed needs countable.
+If a person appears in neither source, the apparent coverage says nothing
+about them. Seek a lawful independent route for challenges. A search for
+omissions supplies no general permission to inspect.
 
 ### Worked steward trace: three preparations and no inherited authority
 

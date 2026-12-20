@@ -166,15 +166,32 @@ those decisions. Prior dated review files remain intact.
 
 ## M5 · Who gets a problem onto the agenda?
 
-- [ ] Start before intake in Chapters 9 and 84 and Units 6 and 26. Separate
+- [x] Start before intake in Chapters 9 and 84 and Units 6 and 26. Separate
   permission to notice, investigate, propose, prioritize and intervene.
   Revisit the broken reference that generated no eligible request.
-- [ ] Compare request-only intake, a routine audit and directed discovery
+- [x] Compare request-only intake, a routine audit and directed discovery
   on a bounded benchmark with an independent list of needs. Vary omission,
   noisy alerts and limited review places. Include a neglected stakeholder.
-- [ ] Count undetected needs, unjustified interventions, unresolved cases,
+- [x] Count undetected needs, unjustified interventions, unresolved cases,
   time, attention and privacy costs. Show how incomplete reference coverage
   changes conclusions. Use invented records without inspecting private data.
+
+### M5 decision and checks · December 20
+
+The [inquiry comparison](../experiments/intelligence_development/intake.md)
+followed plan `0733839ac` and implementation `d1f6f1bff`. Under exclusion
+at eight places, directing attention by the informative signals found
+134 errors and corrected 93 against 83 corrections for alternating intake
+and audit. It took 63 more assumed minutes. Scoring only online users
+reversed the ranking. With both request channels working, ordinary intake
+tied the informative ranking. Four controls on the ranking conditions
+come from crossing the channel and feed settings. No privacy valuation
+or population estimate follows. The 24 starts rotate the same records.
+
+Chapters 9 and 84 and Units 6 and 26 distinguish the inquiry grant
+from the decision to intervene. The replay checked 768 policy shifts
+and rejected five invalid actions. All four lab tests and the Reader
+check passed. The maintenance case remains a need without a prior request.
 
 ## M6 · Can tomorrow's reviewer still intervene?
 

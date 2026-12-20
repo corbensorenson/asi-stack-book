@@ -4,7 +4,7 @@ chapter_id: "human-intent-as-a-formal-input"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-12-19"
+last_updated: "2026-12-20"
 source_reviewed_on: "2026-12-12"
 source_review_scope: "Survey matching and persona selection in AlKhamissi et al. v2."
 primary_sources:
@@ -107,6 +107,26 @@ An intent contract should also preserve the human texture of the request without
 
 The same boundary applies to approval fatigue and human oversight degradation. A user may confirm intent, and a reviewer may approve a later action, but those are different control states. Intent capture should preserve what the human asked for, what remains unresolved, and what still needs review; it should not treat a tired approval click, a trust-laden request, or an automation-shaped suggestion as durable authority for downstream execution.
 
+### Who never made a request? {#before-a-request}
+
+A technical outline linked to a missing file. The [maintenance record](integrated-reference-architecture.qmd#independent-records)
+counts one real need, zero eligible requests and zero worker attempts.
+A perfect worker could have left the link broken indefinitely. Who had
+the job of noticing?
+
+Start the design one step earlier. A charter can allow a steward to
+notice a broken public link and file a report. That leaves several
+decisions open. May anyone search a private archive? Who may contact
+the affected editor, reserve review time or restore the file? A title
+can point to material intentionally withdrawn. Offer the alternative
+of correcting the pointer and ask which outcome the owner needs.
+
+Now give a transport desk an objective of closing every submitted appeal.
+Disconnect the counter from the queue. The score can improve while
+riders lose access to review. Ask who can challenge the objective and
+how they would discover omissions. [Test the queue against a separate roster](artifact-steward-agents-and-living-project-governance.qmd#inquiry-budget)
+before expanding anyone's access to personal records.
+
 ## Why existing approaches are insufficient
 
 Prompts, goal-oriented requirements models, preference feedback, inferred
@@ -198,8 +218,14 @@ The stack admits human purpose through an Intent Contract: a loss-control bounda
 %%| fig-cap: "Illustrative interpretation of a request. Permission to prepare a letter leaves sending it open. A useful draft can be the right stopping point."
 flowchart LR
   accTitle: How an ambiguous request can end in a draft
-  accDescr: Separate the goal, the proposed means and permission. Uncertainty can lead to a question or a limited draft. A clear request can still fail review. Send the issue back for clarification if the contract is inadmissible or permission to act is missing.
-  A["Request"] --> B["Intent intake"] --> C["Goal, means and authority"]
+  accDescr: A noticed need can become a request after authorized inquiry and owner acceptance. Separate the goal, the proposed means and permission. Uncertainty can lead to a question or a limited draft. A clear request can still fail review. Send the issue back for clarification if the contract is inadmissible or permission to act is missing.
+  N["Need noticed"] --> Q{"Inquiry allowed?"}
+  Q -- "yes" --> P["Inspect within scope and propose a task"]
+  P --> R{"Owner accepts?"}
+  R -- "yes" --> A["Request"]
+  R -- "no" --> U["Unresolved need"]
+  Q -- "no" --> U
+  A --> B["Intent intake"] --> C["Goal, means and authority"]
   J --> K["Review feedback and unresolved needs with requester"]
   C --> D{"Ambiguity, missing authority, or high risk?"}
   D -- "yes" --> E["Clarify, bounded draft, abstain, or residual"]
