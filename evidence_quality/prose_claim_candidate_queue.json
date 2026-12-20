@@ -3,13 +3,13 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4278,
+    "candidate_count": 4286,
     "review_state_counts": {
       "duplicate_of_atom": 1861,
-      "editorial_or_question": 182,
+      "editorial_or_question": 185,
       "historical_or_source_report": 413,
       "material_atom": 3,
-      "nonmaterial_explanation": 1819
+      "nonmaterial_explanation": 1824
     }
   },
   "candidates": [
@@ -40127,9 +40127,66 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b2f60063ee00",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:232",
+      "sentence": "allowing any nonempty set of required fields.",
+      "cues": [
+        "required"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The question varies the allowed key sizes before asking for a prediction.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.28b03ee32307",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:237",
+      "sentence": "Uncertainty about the whole rule need not prevent",
+      "cues": [
+        "prevent"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "In the worked mask both surviving keys reject when the first bit differs. Agreement here says nothing about other inputs.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.1e6c3b63313a",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:249",
+      "sentence": "before treating either perfect score as evidence of transfer.",
+      "cues": [
+        "transfer"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The reader is asked to break the finite exercise by testing a different relation.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f8ac0ece864e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:236",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:261",
       "sentence": "Require all three fields and nothing",
       "cues": [
         "require"
@@ -40148,7 +40205,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0234c2c6b01d",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:237",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:262",
       "sentence": "A selector choosing among these answers cannot offer rebooking,",
       "cues": [
         "cannot"
@@ -40167,7 +40224,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a76718860fb7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:275",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:300",
       "sentence": "**When should the key stop working?** Six notices declared a changed",
       "cues": [
         "should"
@@ -40186,7 +40243,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.52cc29e6a9d4",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:347",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:372",
       "sentence": "to a verified solution, and contribute without being necessary.",
       "cues": [
         "necessary"
@@ -40205,7 +40262,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f0fb0b7fa2de",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:348",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:373",
       "sentence": "operationally necessary abstraction can fail to improve the outcome once its",
       "cues": [
         "improve",
@@ -40225,7 +40282,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a1563c03d56a",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:357",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:382",
       "sentence": "candidate for testing; it cannot skip the ladder.",
       "cues": [
         "cannot"
@@ -40244,7 +40301,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.80c0c130661e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:370",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:395",
       "sentence": "A separate prespecified test required three losses",
       "cues": [
         "required"
@@ -40263,7 +40320,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.87e699f9d43d",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:372",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:397",
       "sentence": "The exploratory recoveries cannot change that verdict.",
       "cues": [
         "cannot"
@@ -40282,7 +40339,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d47a93f91d25",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:387",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:412",
       "sentence": "evidence that any current procedure transfers.",
       "cues": [
         "transfers"
@@ -40301,7 +40358,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f1d87337fb64",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:417",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:442",
       "sentence": "transfer tests with every attempt retained.",
       "cues": [
         "transfer"
@@ -40320,7 +40377,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c355fe2434e6",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:418",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:443",
       "sentence": "Measure useful success, wrong or unsafe reuse, false refusal, latency,",
       "cues": [
         "measure"
@@ -40339,7 +40396,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a70bb414fe85",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:449",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:474",
       "sentence": "Comparable traces justify detection; detection leads to invariant abstraction, parameter discovery, preconditions, postconditions, and then candidate synthesis.",
       "cues": [
         "leads to"
@@ -40358,7 +40415,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.57c5078c368c",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:464",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:489",
       "sentence": "It cannot tell whether the third case falls inside the tested limits.",
       "cues": [
         "cannot"
@@ -40377,7 +40434,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c9e231067cf9",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:466",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:491",
       "sentence": "A tool card should name source traces, invariant structure, parameters, preconditions, postconditions, verification result, risk tier, runtime tier, monitoring plan, residuals, regressions, lifecycle state, and retirement criteria.",
       "cues": [
         "should"
@@ -40396,7 +40453,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.7e3b741c2a97",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:468",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:493",
       "sentence": "A loop detector that only sees successes will overgeneralize; a tool card without failed cases cannot say where the procedure stops.",
       "cues": [
         "cannot"
@@ -40415,7 +40472,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c89d60d8df8e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:485",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:510",
       "sentence": "a named human or supervisory question when a dependency cannot be inferred",
       "cues": [
         "cannot"
@@ -40434,7 +40491,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.3068b0120b49",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:492",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:517",
       "sentence": "A suspected dependency that cannot be represented safely becomes a",
       "cues": [
         "cannot"
@@ -40453,7 +40510,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d4c1e04cf502",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:498",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:523",
       "sentence": "disclose sensitive state; a physical perturbation can cause an irreversible",
       "cues": [
         "cause"
@@ -40472,7 +40529,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.dadd5363f487",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:507",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:532",
       "sentence": "ran; a trace can show an observed route and effect, but it does not become a",
       "cues": [
         "show"
@@ -40491,7 +40548,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.20dafbd310bd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:510",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:535",
       "sentence": "and requires a passing regression suite plus a rehearsed rollback route.",
       "cues": [
         "requires"
@@ -40510,7 +40567,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d0f896b28ac7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:536",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:561",
       "sentence": "Eligibility requires complete comparable traces rather than repeated fluent",
       "cues": [
         "requires"
@@ -40529,7 +40586,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c5d8da090913",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:540",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:565",
       "sentence": "the candidate must not run, including ambiguity, stale evidence, OOD inputs,",
       "cues": [
         "must"
@@ -40548,7 +40605,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.cc90b5678bdc",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:555",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:580",
       "sentence": "A reflex that cannot expire, quarantine, roll back,",
       "cues": [
         "cannot"
@@ -40567,7 +40624,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c3ea324e73cd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:564",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:589",
       "sentence": "The compiler consumes admitted Boundary Evidence Bundles rather than outcome labels: preserved prefixes and protected positives define what must survive, repair counterexamples define negative space, causal uncertainty limits generalization, and recurrence plus transfer justify amortizing a test, guard, procedure, tool, or recovery routine.",
       "cues": [
         "must",
@@ -40587,7 +40644,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.9790555d72b4",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:583",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:608",
       "sentence": "card must retain the relation schema and role semantics, branch and time",
       "cues": [
         "must"
@@ -40606,7 +40663,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c3db73f0af1b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:591",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:616",
       "sentence": "must also invalidate its cached relations, macro-objects, downstream routes,",
       "cues": [
         "must"
@@ -40625,7 +40682,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.81a6a34571a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:594",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:619",
       "sentence": "that cannot reopen its source structure or route disputed cases through the",
       "cues": [
         "cannot"
@@ -40644,7 +40701,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.fd18599c0f4c",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:599",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:624",
       "sentence": "At equal quality, extra work must average less than 6 ms to save time.",
       "cues": [
         "must"
@@ -40663,7 +40720,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8d94e2bd4671",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:611",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:636",
       "sentence": "The candidate must still name the expanded sequence, typed",
       "cues": [
         "must"
@@ -40682,7 +40739,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.5ffaf673f000",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:617",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:642",
       "sentence": "Promotion to a shared registry requires representative",
       "cues": [
         "requires"
@@ -40701,7 +40758,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0afab59bb8a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:622",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:647",
       "sentence": "identity, or authority, or when a plain expanded Kernel sequence transfers",
       "cues": [
         "transfers"
@@ -40720,7 +40777,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.e681b0e5fbed",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:637",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:662",
       "sentence": "instruction-set optimization loop; it provides no trained macro, transfer",
       "cues": [
         "transfer"
@@ -40739,7 +40796,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2fa09e6ea249",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:665",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:690",
       "sentence": "memory, open-ended procedure discovery, or transfer.",
       "cues": [
         "transfer"
@@ -40758,7 +40815,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.04893476b5a5",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:680",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:705",
       "sentence": "cannot distinguish stale text from the correction or show an advantage",
       "cues": [
         "cannot",
@@ -40778,7 +40835,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a40b81ca2fb7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:697",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:722",
       "sentence": "The desk key stays the same, but Tuesday’s answer must change",
       "cues": [
         "must"
@@ -40797,7 +40854,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8f98842f944f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:710",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:735",
       "sentence": "outperforms its scaffold, a disagreement tribunal first classifies the event as",
       "cues": [
         "outperforms"
@@ -40816,7 +40873,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.407811c889c5",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:717",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:742",
       "sentence": "Reification prevents procedural memory from becoming unreviewable behavioral",
       "cues": [
         "prevents"
@@ -40835,7 +40892,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d4cc28e9a4a7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:721",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:746",
       "sentence": "class failure mode and must preserve the original disagreement, evaluator,",
       "cues": [
         "must"
@@ -40854,7 +40911,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b1fd4980d43b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:730",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:755",
       "sentence": "A high-confidence cluster should preserve a",
       "cues": [
         "should"
@@ -40873,7 +40930,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a7020f3e200e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:733",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:758",
       "sentence": "If that pair cannot be supported, the episode remains",
       "cues": [
         "cannot"
@@ -40892,7 +40949,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f80f4264223b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:737",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:762",
       "sentence": "recurrence multiplied by preventable burden, uncovered mitigation, and transfer",
       "cues": [
         "transfer"
@@ -40911,7 +40968,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0fd3acb215a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:739",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:764",
       "sentence": "artifact that can prevent recurrence: test, monitor, checklist, guard, route,",
       "cues": [
         "prevent"
@@ -40930,7 +40987,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.3560579d7611",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:744",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:769",
       "sentence": "cases so the system cannot improve its failure ledger by forgetting what worked.",
       "cues": [
         "cannot",
@@ -40950,7 +41007,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.de348c24fd5d",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:747",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:772",
       "sentence": "causal clustering, transfer, or recurrence reduction.",
       "cues": [
         "transfer"
@@ -40969,7 +41026,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.13330473db08",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:792",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:817",
       "sentence": "VIEA prevents the jump from “this pattern recurred” to “the system may execute",
       "cues": [
         "prevents"
@@ -40988,7 +41045,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b3064bc92fbe",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:805",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:830",
       "sentence": "Robotics, fabrication, deployment, finance, and security procedures require",
       "cues": [
         "require"
@@ -41007,7 +41064,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.1f678e601af6",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:843",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:868",
       "sentence": "A successful procedure cannot become a true fact by reuse.",
       "cues": [
         "cannot"
@@ -41026,7 +41083,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.082b3645161e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:849",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:874",
       "sentence": "procedural memory cannot grant itself permission.",
       "cues": [
         "cannot"
@@ -41045,7 +41102,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.6d9850bfffa2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:867",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:892",
       "sentence": "**Why generalize this edit?** Show the candidate traces alongside rejected repairs and near misses.",
       "cues": [
         "show"
@@ -41064,7 +41121,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8f38bc9438dd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:868",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:893",
       "sentence": "**What must survive?** Name the Stable Capability Field (SCF) and benchmark floor.",
       "cues": [
         "must"
@@ -41083,7 +41140,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.51dd1115bb30",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:868",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:893",
       "sentence": "Show evidence for the input conditions and the promised output, including the unchanged quotation and code example.",
       "cues": [
         "show"
@@ -41102,7 +41159,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.809b1d45aede",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:869",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:894",
       "sentence": "**When should we stop using it?** State the risk tier, required permission and limits of the claim.",
       "cues": [
         "required",
@@ -41122,7 +41179,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.93eade8758d0",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:892",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:917",
       "sentence": "**Which effects require monitoring or a fallback?** `authority_and_permissions`,",
       "cues": [
         "require"
@@ -41141,7 +41198,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.dbfa7798030f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:900",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:925",
       "sentence": "**When should the maintainer withdraw the tool?** `lifecycle_state`,",
       "cues": [
         "should"
@@ -41160,7 +41217,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2d405d6cfedd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:925",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:950",
       "sentence": "Synthesis is reproducible from bound traces and cannot silently widen task,",
       "cues": [
         "cannot"
@@ -41179,7 +41236,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f70f74c53a3f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:933",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:958",
       "sentence": "Routable state requires current regressions, hidden holdouts, negative",
       "cues": [
         "requires"
@@ -41198,7 +41255,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2cc4694a7ae3",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:948",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:973",
       "sentence": "The generated tool may be narrower than the traces that inspired it, but it should not be broader unless new evidence justifies the expansion.",
       "cues": [
         "should"
@@ -41217,7 +41274,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b334640742bd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:948",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:973",
       "sentence": "Tool cards should prefer small verified envelopes over broad automation that is hard to falsify.",
       "cues": [
         "should"
@@ -41236,7 +41293,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.63be367a7eb8",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:973",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:998",
       "sentence": "failing hidden natural work, transfer, or delayed outcomes.",
       "cues": [
         "transfer"
@@ -41255,7 +41312,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2b789a9b3c5f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1013",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1038",
       "sentence": "Its exact twenty-one-theorem surface proves, for every finite event list, preservation of procedure, version, source-set, trace-cluster, abstraction, regression-suite, SCF, policy, and consumer identity plus zero support/effect authority.",
       "cues": [
         "proves"
@@ -41274,7 +41331,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.53b8040df89f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1015",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1040",
       "sentence": "It shows how the book expects a procedure candidate to cite source traces, preserve failures, narrow scope, and deny routable promotion when regressions or retirement triggers fire.",
       "cues": [
         "shows"
@@ -41293,7 +41350,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.7546f801f077",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1038",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1063",
       "sentence": "refusal, generalization, transfer, route drift, authority, privacy, latency,",
       "cues": [
         "transfer"
@@ -41312,7 +41369,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.20c8028b43cc",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1045",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1070",
       "sentence": "should widen reuse into known failures.",
       "cues": [
         "should"
@@ -41331,7 +41388,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.75d561ad2551",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1048",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1073",
       "sentence": "Removing scoped routing should increase authority and",
       "cues": [
         "increase",
@@ -41351,7 +41408,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.016d5b6724c3",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1049",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1074",
       "sentence": "Removing retirement should increase stale reuse.",
       "cues": [
         "increase",
@@ -41371,7 +41428,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.939b7f3d4c34",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1052",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1077",
       "sentence": "A separately implemented evaluator must reproduce the conclusions across",
       "cues": [
         "must"
@@ -41390,7 +41447,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.5506a486a039",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1081",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1106",
       "sentence": "The companion synthetic harness makes loop-qualification record discipline executable, but neither Lean nor the harness proves deployed loop detection, invariant abstraction quality, parameter-discovery quality, synthesized tool correctness, monitoring quality, regression quality, or retirement automation.",
       "cues": [
         "proves"
@@ -41409,7 +41466,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8be780e08814",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1086",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1111",
       "sentence": "establishes trace comparability, causal abstraction, parameter quality,",
       "cues": [
         "establishes"
@@ -41428,7 +41485,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.56b29efcc0c9",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1138",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1163",
       "sentence": "No mapping establishes a working loop-closure pipeline.",
       "cues": [
         "establishes"
@@ -41447,7 +41504,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c8690a372e93",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1169",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1194",
       "sentence": "If the procedure cannot distinguish them, send that page back for individual review.",
       "cues": [
         "cannot"
@@ -41466,7 +41523,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.02854d1e808b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1212",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1237",
       "sentence": "Can you tell which pages require the slower one before paying for both?",
       "cues": [
         "require"
@@ -44155,9 +44212,85 @@
       "target_atom_id": null
     },
     {
-      "candidate_id": "learning-theory-generalization-and-scaling-science.prose.2e1752081c4f",
+      "candidate_id": "learning-theory-generalization-and-scaling-science.prose.c4ccab20c572",
+      "chapter_id": "learning-theory-generalization-and-scaling-science",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:244",
+      "sentence": "**Change the relation.** Require the train and at least one of day or",
+      "cues": [
+        "require"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Instruction to change the invented eligibility relation in the counterexample.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "learning-theory-generalization-and-scaling-science.prose.d229d3614b2b",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
       "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:251",
+      "sentence": "A document clerk learns which of three unnamed fields must match.",
+      "cues": [
+        "must"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "This defines the document task. The finite fit selects among slot conjunctions on paid demonstrations.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "learning-theory-generalization-and-scaling-science.prose.27a4e22fae26",
+      "chapter_id": "learning-theory-generalization-and-scaling-science",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:253",
+      "sentence": "Change which fields the office requires and it",
+      "cues": [
+        "requires"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Direct enumeration after exchanging slots 2 and 3 gives two disagreements among eight masks. This is a worked truth table.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "learning-theory-generalization-and-scaling-science.prose.fc768245c6a4",
+      "chapter_id": "learning-theory-generalization-and-scaling-science",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:256",
+      "sentence": "It never establishes what the field names mean.",
+      "cues": [
+        "establishes"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The learner sees masks without document field meanings. The statement limits the interpretation of this authored example.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "learning-theory-generalization-and-scaling-science.prose.2e1752081c4f",
+      "chapter_id": "learning-theory-generalization-and-scaling-science",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:266",
       "sentence": "at least 95% over learning, the returned rule must accept no negative",
       "cues": [
         "must"
@@ -44176,7 +44309,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.98ff4c51bc4c",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:254",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:269",
       "sentence": "take more evidence to dispute the guarantee over repeated training runs.",
       "cues": [
         "guarantee"
@@ -44195,7 +44328,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.7525a3c8094c",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:255",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:270",
       "sentence": "The definition also requires polynomial running time under the specified",
       "cues": [
         "requires"
@@ -44214,7 +44347,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.50b0d4a65a15",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:265",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:280",
       "sentence": "For a foundation model, the practical contract must additionally identify",
       "cues": [
         "must"
@@ -44233,7 +44366,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.0fc84513da71",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:269",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:284",
       "sentence": "i.i.d. concept class cannot be presented as a guarantee under open-world shift.",
       "cues": [
         "cannot",
@@ -44253,7 +44386,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.66a2c09e03cb",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:280",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:295",
       "sentence": "correctness, robustness, safety, or transfer outside its distribution and",
       "cues": [
         "transfer"
@@ -44272,7 +44405,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.5969759fc5d9",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:317",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:332",
       "sentence": "In general we cannot compute that minimum.",
       "cues": [
         "cannot"
@@ -44291,7 +44424,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.65ba31110299",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:333",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:348",
       "sentence": "necessary and sufficient for maximizing the probability of generalizing from a",
       "cues": [
         "necessary",
@@ -44311,7 +44444,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.be25d6d63f37",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:334",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:349",
       "sentence": "A constructed counterexample then shows that a",
       "cues": [
         "shows"
@@ -44330,7 +44463,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.cee791bdcb68",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:343",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:358",
       "sentence": "networks, natural task distributions, transfer, safety, or the paper's later",
       "cues": [
         "transfer"
@@ -44349,7 +44482,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.0cec593208ae",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:355",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:370",
       "sentence": "**Explicit non-claim.** The paper does not show that maximizing weakness trains",
       "cues": [
         "show"
@@ -44368,7 +44501,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.bce790c49df4",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:361",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:376",
       "sentence": "A reusable abstraction does not have one context-free transfer value.",
       "cues": [
         "transfer"
@@ -44387,7 +44520,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.aba264eb8096",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:369",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:384",
       "sentence": "Within-family transfer and cross-family transfer receive different labels;",
       "cues": [
         "transfer"
@@ -44406,7 +44539,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.2592883329fd",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:370",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:385",
       "sentence": "lineage-related tasks cannot be counted as independent evidence merely because",
       "cues": [
         "cannot"
@@ -44425,7 +44558,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.f21f3fb7ba70",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:375",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:390",
       "sentence": "*From Compression to Forward Transfer* turns these constraints into proposed",
       "cues": [
         "transfer"
@@ -44444,7 +44577,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.44076255b1ba",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:380",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:395",
       "sentence": "A student can outperform a weak teacher and still lose to its own",
       "cues": [
         "outperform"
@@ -44463,7 +44596,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.89a188ae35fa",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:385",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:400",
       "sentence": "before attributing a gain to the transfer of knowledge.",
       "cues": [
         "transfer"
@@ -44482,7 +44615,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.1c3163582009",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:399",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:414",
       "sentence": "and forecast horizon before the held-out scales are observed.",
       "cues": [
         "scales"
@@ -44501,7 +44634,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.f0f670a62c2d",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:409",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:424",
       "sentence": "For demand to equal one at full scope, speed must equal efficiency.",
       "cues": [
         "must"
@@ -44520,7 +44653,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.6510d11d6d12",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:440",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:455",
       "sentence": "A squared-loss, whitened spectral case establishes uniqueness under an",
       "cues": [
         "establishes"
@@ -44539,7 +44672,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.d3b896a5326d",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:450",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:465",
       "sentence": "invariances or prove that finite training finds its population solution.",
       "cues": [
         "prove"
@@ -44558,7 +44691,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.1c039ffecd86",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:467",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:482",
       "sentence": "objective and an empirical metric must be recorded separately.",
       "cues": [
         "must"
@@ -44577,7 +44710,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.87f78626edb1",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:479",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:494",
       "sentence": "A result cannot silently replace one with another because both",
       "cues": [
         "cannot"
@@ -44596,7 +44729,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.4b6eead6a719",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:486",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:501",
       "sentence": "It does not prove that the estimator finds a globally",
       "cues": [
         "prove"
@@ -44615,7 +44748,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.45866ce86418",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:490",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:505",
       "sentence": "small-scale experiments are not a generalization theory for foundation models.",
       "cues": [
         "scale"
@@ -44634,7 +44767,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.7d13ebef1654",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:532",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:547",
       "sentence": "for a change of mechanism, predict both measures at unseen scales",
       "cues": [
         "measures",
@@ -44654,7 +44787,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.872060e63fe6",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:545",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:560",
       "sentence": "Supplying the correct intermediate answer measures what could be",
       "cues": [
         "measures"
@@ -44673,7 +44806,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.94a3251693e0",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:578",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:593",
       "sentence": "A replay with corrected history measures a different",
       "cues": [
         "measures"
@@ -44692,7 +44825,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.8b9eb7ca4cff",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:606",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:621",
       "sentence": "Under the shared lifecycle method, quantifiers remain explicit, interpolation is not transfer, metric transformation cannot manufacture emergence, retrospective fit is not prospective prediction, and each new scale or distribution can invalidate the record.",
       "cues": [
         "cannot",
@@ -44713,7 +44846,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.26dff41cdcbc",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:624",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:639",
       "sentence": "Evaluation must compare multiple plausible functional forms and simpler baselines, reserve future scales or tasks, expose selection and correction, and measure calibration as well as point error.",
       "cues": [
         "measure",
@@ -44734,7 +44867,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.97a3e999b24a",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:624",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:639",
       "sentence": "Positive controls use synthetic regimes with known breakpoints; an underpowered scale range cannot refute discontinuity or generalization mechanisms.",
       "cues": [
         "cannot",
@@ -44754,7 +44887,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.bf98b29439b4",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:628",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:643",
       "sentence": "The notebook should emit an immutable forecast card before opening each held-out",
       "cues": [
         "should"
@@ -44773,7 +44906,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.2a49ae648aea",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:635",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:650",
       "sentence": "Freeze candidate curve families and explanatory lenses, hold out scale points and task families, record failed runs and tuning, test breakpoint alternatives, and compare prediction intervals for loss, calibration, and downstream tasks.",
       "cues": [
         "scale"
@@ -44792,7 +44925,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.932a76315cd7",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:641",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:656",
       "sentence": "Argument exit requires repeated prospective forecasts across model families, task families, compute regimes, and distribution shifts, with preregistered alternatives, held-out scales, calibration, breakpoint sensitivity, and independent reanalysis.",
       "cues": [
         "requires",
@@ -44812,7 +44945,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.706cc8b030c9",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:649",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:664",
       "sentence": "calibration across new scales, tasks, data regimes, optimizers, and",
       "cues": [
         "scales"
@@ -44831,7 +44964,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.4d6375611e87",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:654",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:669",
       "sentence": "campaigns isolate or factorially vary the suspected causes.",
       "cues": [
         "causes"
@@ -44850,7 +44983,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.1acfbb1c6d17",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:655",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:670",
       "sentence": "thresholded metrics, in-distribution and transfer tasks, average and subgroup",
       "cues": [
         "transfer"
@@ -44869,7 +45002,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.eee218d0073e",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:661",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:676",
       "sentence": "extrapolation, constant elasticity, nearest-neighbor scale, or no forecast.",
       "cues": [
         "scale"
@@ -44888,7 +45021,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.68cd692a529d",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:662",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:677",
       "sentence": "Useful science should improve interval coverage, resource planning, experiment",
       "cues": [
         "improve",
@@ -44908,7 +45041,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.d81471708d9b",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:667",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:682",
       "sentence": "A mature scaling science says not merely that performance rose, but which assumptions generated a forecast, where it failed, what changed at the boundary, and how much confidence survives transfer.",
       "cues": [
         "transfer"
@@ -44927,7 +45060,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.cda620fe973f",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:682",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:697",
       "sentence": "The mechanized core proves forecast custody rather than forecast truth.",
       "cues": [
         "proves"
@@ -44946,7 +45079,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.8b06c333ab13",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:682",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:697",
       "sentence": "A complete denominator must count each attempt, while an omitted attempt or unscored preregistered alternative rejects completeness.",
       "cues": [
         "must"
@@ -44965,7 +45098,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.eda788983be2",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:684",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:699",
       "sentence": "Two information-loss constructions show why equal retrospective-fit signals cannot determine prospective held-out coverage and why equal threshold-metric signals cannot determine whether an underlying mechanism changed.",
       "cues": [
         "cannot",
@@ -44985,7 +45118,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.2ae627879bed",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:684",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:699",
       "sentence": "These are theorems about encoded records and transitions; the model does not prove generalization, transfer, emergence, scaling accuracy, calibration, safety, deployment readiness, support, or release.",
       "cues": [
         "prove",
@@ -45005,7 +45138,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.84423a796f77",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:684",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:699",
       "sentence": "Those claims require the Project Theseus prospective forecast campaign across model, task, data, optimizer, architecture, metric, scale, and distribution-shift families.",
       "cues": [
         "require",
@@ -45025,7 +45158,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.ae6054223ac0",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:795",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:810",
       "sentence": "Write down both forecasts before looking at the larger scale.",
       "cues": [
         "scale"
@@ -45044,7 +45177,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.7c859014e727",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:798",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:813",
       "sentence": "Score both proposed curves on the same held-out result and show the error for the simple prediction alongside them.",
       "cues": [
         "show"
@@ -45063,7 +45196,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.e8cdcd101f49",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:801",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:816",
       "sentence": "Losing a run changes what it cost to make the forecast and may change which scales the study can cover.",
       "cues": [
         "scales"
@@ -45082,7 +45215,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.a90688131d1b",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:802",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:817",
       "sentence": "If a curve wins only after seeing the new result and adjusting its form, test it again on an untouched scale.",
       "cues": [
         "scale"
@@ -45101,7 +45234,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.48e0ce7fc9c3",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:809",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:824",
       "sentence": "Which required behavior could get worse while the average improves?",
       "cues": [
         "improves",
@@ -81614,9 +81747,28 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "open-research-agenda-and-bibliography-plan.prose.af9eb04d9fb9",
+      "chapter_id": "open-research-agenda-and-bibliography-plan",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:498",
+      "sentence": "None of these invented shifts measures real service.",
+      "cues": [
+        "measures"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The service exercise explicitly rules out inference to observed riders or deployments.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.f3a4c3142916",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:552",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:574",
       "sentence": "They prove only that the authored predicates reject two exact counterexamples: a source-derived claim with neither declared source-record surface, and an accepted assignment whose declared chapter does not exist.",
       "cues": [
         "prove"
@@ -81635,7 +81787,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.4021926ab8c2",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:552",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:574",
       "sentence": "They do not prove citation accuracy, external-literature completeness, claim-to-source mapping quality, or new-paper triage quality.",
       "cues": [
         "prove"
@@ -81654,7 +81806,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.f7d5e301ee76",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:574",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:596",
       "sentence": "Private empirical results must stay out of public claims until artifact, command, environment, and publication permission are recorded.",
       "cues": [
         "must"
@@ -81673,7 +81825,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.261e2f5856a8",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:575",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:597",
       "sentence": "External references named inside source documents must be verified directly before becoming bibliography citations.",
       "cues": [
         "must"
