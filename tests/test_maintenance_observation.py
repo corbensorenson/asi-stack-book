@@ -12,6 +12,37 @@ DIR = ROOT / "experiments/maintenance_observation"
 
 
 class ObservationStudy(unittest.TestCase):
+    def test_explicit_round_rejects_substitution_and_opened_outcomes(self):
+        from datetime import datetime
+        from experiments.maintenance_observation.explicit import audit
+        rows = [json.loads(path.read_bytes()) for path in audit.RECEIPTS]
+        start = datetime.fromisoformat("2026-12-19T19:20:25-06:00")
+        digest = json.loads((DIR / "explicit/registration.json").read_bytes())["frozen_inputs"][
+            str(audit.CUSTODY.relative_to(ROOT))]
+        sealed, other, first = rows[4:7]
+        self.assertEqual(audit.first_development(iter([sealed, other, first, None]), digest, start),
+                         (first, 2))
+        for sequence in ([other, first], [sealed, first], [sealed, other],
+                         [dict(sealed, development_content={}), other, first],
+                         [dict(sealed, admitted_at_utc="2026-12-18T12:00:00Z"), other, first],
+                         [sealed, other, dict(first, fault_outcome_opened=True)],
+                         [sealed, other, dict(first, natural_task_outcome_opened=True)]):
+            with self.assertRaises(ValueError):
+                audit.first_development(sequence, digest, start)
+
+    def test_no_operation_is_not_a_measured_hold(self):
+        from experiments.maintenance_observation.explicit import audit
+        saved = json.loads((DIR / "explicit/intake.json").read_bytes())
+        self.assertEqual((saved["eligible_pairs"], saved["arm_attempts"]), (0, 0))
+        self.assertIs(saved["execution_authorized"], False)
+        for key in ("caller_operation", "refusals", "interrupted_writes", "recovery_per_request",
+                    "recovery_per_interrupted_write", "operator_minutes", "costs"):
+            self.assertIsNone(saved[key])
+        # Source archives and shallow checkouts may lack the prospective commit.
+        if subprocess.run(["git", "cat-file", "-e", audit.FREEZE + "^{commit}"], cwd=ROOT,
+                          capture_output=True).returncode == 0:
+            self.assertEqual(audit.audit(), saved)
+
     def test_standalone(self):
         with TemporaryDirectory() as tmp, ZipFile(DIR / "replay.zip") as kit:
             names = ["README.md", "comparisons.md", "catalog.json", "corrections.py", "effects.py",

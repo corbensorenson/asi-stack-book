@@ -374,7 +374,8 @@ def main() -> None:
         from check_p5_local_inputs import effective_protocol
         from validate_p5_natural_task_admission import live_custody, ADMISSIONS
         source = load(evidence)
-        task_id, = live_custody()["development_task_ids"]
+        # The pinned December receipt is for the first development case only.
+        task_id = live_custody()["development_task_ids"][0]
         binding = load(ADMISSIONS / task_id / "admission.json")
         model = effective_protocol()["service"]["model_custody"]
         if source != dict(task_id=task_id, source=binding["source_snapshot"], verified_files=len(model["file_sha256"]),

@@ -3046,8 +3046,8 @@ def errors(data: dict, *, snapshot_digest=frozen_hash, ancestry=is_ancestor) -> 
     if qualification_status != expected_qualification_status:
         out.append("P5 qualification result and roadmap status diverged")
     live = data["p5_live_intake"]
-    if (live.get("state") != "heldout_intake_active" or len(live.get("development_task_ids", [])) != 1
-            or len(live.get("heldout_task_ids", [])) != 3 or live.get("task_content_opened") != 1
+    if (live.get("state") != "development_intake_active" or len(live.get("development_task_ids", [])) != 2
+            or len(live.get("heldout_task_ids", [])) != 5 or live.get("task_content_opened") != 2
             or live.get("protected_outcomes_opened") is not False):
         out.append("P5 live admission count or closed evaluation boundary drifted")
     block = p5_campaign.get("development_block", {})

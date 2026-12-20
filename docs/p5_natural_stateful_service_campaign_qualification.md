@@ -7,6 +7,23 @@ Campaign: `governed-operations-natural-service-campaign-001`
 July decision · **authored implementation and instrument qualification passed**.
 The original receipt covers only the zero-admission register.
 
+## Seventh admission
+
+The [prospective recovery protocol](../experiments/maintenance_observation/explicit/protocol.md)
+preceded the next search on December 19. Assignments
+[five](../experiments/governed_operations_argument_exit/task_admissions/p5-natural-71eb7e12e7ea90196889/admission.json)
+and [six](../experiments/governed_operations_argument_exit/task_admissions/p5-natural-a9f845d2a0fa6c390322/admission.json)
+remain sealed. The [seventh receipt](../experiments/governed_operations_argument_exit/task_admissions/p5-natural-1df5a081f8a319f7d723/admission.json)
+is the second development assignment. The search stopped there.
+
+A check of the technical outline found a missing record for four
+ownership decisions. A maintainer needs to establish what authorized
+those decisions. The discovery event contains no caller-selected
+operation on that record. The new comparison therefore has zero
+eligible pairs. No arm ran or refused a request. No protected outcome
+was opened. The old five-method block and the new intake have separate
+denominators. The live audit now checks all seven assignments.
+
 ## Fourth admission
 
 On December 19 the frozen allocation placed the fourth eligible request
@@ -17,7 +34,7 @@ The admission command keeps the candidate outside the repository.
 
 The historical audit checks the [December 15 register](../experiments/governed_operations_argument_exit/qualification/2026-12-15-intake.json)
 and the original helper against the recorded input digests. It verifies
-the current register against all four receipts separately. A replay
+the then-current register against all four receipts separately. A replay
 does not consume the new assignment. The original execution command
 still requires its exact original inputs.
 

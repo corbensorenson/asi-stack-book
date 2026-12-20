@@ -83,10 +83,10 @@ def check_source(root, envelope, interpreter):
     from validate_p5_natural_task_admission import ADMISSIONS, CANDIDATE_SCHEMA
     intake = live_custody()
     verify_probes()
-    if (intake["task_content_opened"] != 1 or intake["protected_outcomes_opened"]
-            or len(intake["heldout_task_ids"]) != 3):
+    # This helper can verify only the original case, even as intake grows.
+    task_id, = load(REPLAY_REGISTER)["development_task_ids"]
+    if task_id not in intake["development_task_ids"] or intake["protected_outcomes_opened"]:
         raise ValueError("unexpected development custody")
-    task_id, = intake["development_task_ids"]
     record = load(ADMISSIONS / task_id / "admission.json")
     if record["assignment"] != "development" or record["heldout_content_redacted"]:
         raise ValueError("not a development assignment")
@@ -113,7 +113,8 @@ def check_source(root, envelope, interpreter):
     result = subprocess.run([str(interpreter), "-I", "-B", Path(__file__).with_name("check_p5_local_inputs.py"),
                              "--source", root], capture_output=True, check=True, timeout=90)
     local = json.loads(result.stdout)
-    if local["issues"] or local["intake_counts"] != {"development": 1, "heldout": 3}:
+    if local["issues"] or local["intake_counts"] != {
+            key: len(intake[key + "_task_ids"]) for key in ("development", "heldout")}:
         raise ValueError("source or model gate failed")
     return dict(task_id=task_id, source=snapshot, verified_files=len(local["files"]),
                 unverified_bytes=local["unverified_pinned_file_bytes"], snapshot=local["snapshot"],

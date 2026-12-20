@@ -211,7 +211,7 @@ def check(targets):
     recorded = versions()
     helper = "scripts/recheck_p5_development.py"
     archived = ROOT / "experiments/governed_operations_argument_exit/qualification/2026-12-15-recheck.py.txt"
-    demand(recorded[helper] == "f0ee5173525ccb9e4b9095f0897fc31eaec5040980a2d78855e024c525442e94"
+    demand(recorded[helper] == "3ac4c909e7c7617b54dcf0281b5ad9a233bd9a388d266046d3c3157ecfd9c78e"
            and not archived.is_symlink(), "development helper drift")
     recorded[helper] = sha(archived)
     demand(sha(CERT)==CERT_DIGEST==attempt["qualification"] and cert["inputs"]==recorded

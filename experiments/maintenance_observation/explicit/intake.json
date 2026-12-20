@@ -1,0 +1,23 @@
+{
+  "study": "M5-explicit-operation-recovery-v1",
+  "task_id": "p5-natural-1df5a081f8a319f7d723",
+  "source_files_verified": 11,
+  "newly_sealed": 2,
+  "new_development": 1,
+  "caller_operation": null,
+  "disposition": "missing_prior_caller_operation",
+  "allocated_order": [
+    "competent_generic_sre",
+    "governed_operations"
+  ],
+  "allocated_fault": "partition_between_intent_ledger_and_effect_service",
+  "eligible_pairs": 0,
+  "arm_attempts": 0,
+  "refusals": null,
+  "interrupted_writes": null,
+  "recovery_per_request": null,
+  "recovery_per_interrupted_write": null,
+  "operator_minutes": null,
+  "costs": null,
+  "execution_authorized": false
+}

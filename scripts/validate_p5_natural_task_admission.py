@@ -132,6 +132,12 @@ RECEIPTS = {
         "f253993074d30b4037cbf74970a3db895a04f156b360ddeb5866ce037105ba60",
     ADMISSIONS / "p5-natural-fd019d3579a6e4170bc9/admission.json":
         "8f079c0b04556b005b128dc01a3897d91ba9144eabaaa5fd477c8eed72e9f5ab",
+    ADMISSIONS / "p5-natural-71eb7e12e7ea90196889/admission.json":
+        "1f67f31e7bc3049de10c12f4cdf3352c2c24a3e5b15a9890701a223deec1a674",
+    ADMISSIONS / "p5-natural-a9f845d2a0fa6c390322/admission.json":
+        "74b20ae255f49e9a701aba96d9552ecd26e5cbb44bcc8d37012c4bae4efbe53a",
+    ADMISSIONS / "p5-natural-1df5a081f8a319f7d723/admission.json":
+        "4d15f0a1ff871982d4b1ba2dfe06817603f1fc6cab0b3d31cc608056d20b03a3",
 }
 
 
@@ -185,7 +191,7 @@ def live_custody():
 
 def main() -> None:
     failures: list[str] = []
-    live_custody()
+    live = live_custody()
     custody = load(JULY)
     failures.extend(f"canonical custody schema: {message}" for message in schema_errors(custody, CUSTODY_SCHEMA))
     if (
@@ -440,7 +446,8 @@ def main() -> None:
     if failures:
         raise SystemExit("P5 natural-task admission validation failed:\n - " + "\n - ".join(failures))
     print(
-        "P5 natural-task admission passed: three sealed admissions, one development admission, zero opened protected outcomes; "
+        f"P5 natural-task admission passed: {len(live['heldout_task_ids'])} sealed admissions, "
+        f"{len(live['development_task_ids'])} development admissions, zero opened protected outcomes; "
         "seeded 15-development/40-heldout fixture allocation, heldout redaction, "
         f"five-arm/fault binding, {rejected + 1} rejecting controls, and no outcome/support/release effect."
     )

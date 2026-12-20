@@ -318,12 +318,42 @@ requests. Across six conditions per request the service rule returned
 known actions. The direct input row is a software control. The classifier
 failed. No retries or substitution of the correct labels for failed actions.
 
-For the original M5 comparison, keep the existing qualification and timing
-rules. Continue consecutive admission before solution work. For a distinct
-recovery question, consider a [caller-selected action](../experiments/maintenance_observation/field.md#what-would-let-the-recovery-comparison-proceed)
-where the request is already explicit in ordinary work. Require a new
-prospective protocol before using it. Neither study can inherit a pass
-from the other.
+### Explicit operations · first intake closed without a pair
+
+- [x] Register the [separate recovery comparison](../experiments/maintenance_observation/explicit/protocol.md)
+  before searching. Preserve the original controller and its failures.
+- [x] Admit consecutive requests and stop at the first new development
+  allocation. Check the [discovery event](../experiments/maintenance_observation/explicit/discovery.json)
+  and keep eligibility separate from method decisions.
+- [ ] A future comparison needs a prospectively declared intake, an
+  independently ordered operation, passing time and adapter checks and
+  separate authority for any write. Keep this intake closed. Do not
+  relabel a discovery or reuse the old case to create an interruption.
+
+Registration `8e2220938` preceded the December 19 search. No outstanding
+owner maintenance order or open issue or pull request supplied a job.
+A repeated build failure counted once. Across two batches, 37 existing
+checks passed. Checks of public documentation, source notes and research
+instructions included relative links and 641 pinned or branch GitHub
+destinations in the book and notes. The four public packages for the
+course lab, review study, compression and queue experiment passed ten
+offline replay commands from separate empty folders. Those checks cover
+local artifacts. They do not establish a successful deployment.
+
+The [next three assignments](p5_natural_stateful_service_campaign_qualification.md#seventh-admission)
+were sealed, sealed and development, in order. Seven admissions now
+include five sealed assignments and two development briefs. The [recount](../experiments/maintenance_observation/explicit/intake.json)
+checks all eleven source files for the missing ownership record at
+`a261494ca`. The original external envelope also matched locally. No
+caller had selected an operation on the record. Stop before execution.
+The allocated partition was never injected. Neither a refusal rate nor
+a recovery rate nor a cost comparison can be calculated. No protected
+outcome was opened. The original five-arm study retains its own gates.
+
+The roadmap schema still specified one opened development brief on its
+first replay. Updating that live count to two restored the schema and
+roadmap checks. The July and December 15 replays remain pinned to their
+original registers. Their authored controls cannot qualify a new adapter.
 
 ## M6 · Integrated capability and verification study — verified locally
 
@@ -388,11 +418,9 @@ three PR validators declaring the exporter as an input passed again.
 These are targeted reruns. No hosted deployment or platform draft update
 was performed.
 
-The comparative field work in M5 remains open. A successful software
-rehearsal cannot supply an independently necessary task, qualified
-controller or observed recovery. Future work should resume at that
-admission decision, without repeating the completed publication checks
-unless their inputs change.
+The comparative field work in M5 remains open. The latest development
+brief lacks an independent operation order. Follow the M5 decision log
+above. Repeat publication checks when their inputs change.
 
 ## Operating limits
 
