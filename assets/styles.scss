@@ -512,6 +512,34 @@ code {
   line-height: 1.4;
 }
 @media (max-width: 576px) {
+  // Keep the opening exercise within reach when system fonts wrap differently.
+  // Only the technical homepage has this title and introductory section.
+  main.content:has(> #the-asi-stack) #title-block-header {
+    .subtitle {
+      font-size: 1rem;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+    }
+
+    .quarto-title-meta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .quarto-title-meta > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 0.55rem;
+    }
+
+    .quarto-title-meta-heading { margin-top: 0; }
+  }
+
+  #the-asi-stack > h2:first-child {
+    font-size: 1.25rem;
+    margin-block: 0.65rem;
+  }
+
   #interfaces ul:has(> li > strong:first-child + code) {
     padding-inline-start: min(1rem, 6vw);
     margin-inline: -0.85rem;
