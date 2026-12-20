@@ -145,6 +145,18 @@ Run `python3 -ISB experiments/last_shift/run.py --case LS-07` or [recover it by 
 
 Next run `python3 -ISB docs/builder_curriculum/plan.py --task H3`. Give each audience a stopping decision before testing uptake.
 
+- 5 | H3 H4 | 52e77fb8a22475c7e88e6fda78fa6de0676454f4 | K3–K6. Five paths in [the experiment appendix](../../appendices/research-experiment-templates.qmd#five-paths) with 26 return routes. Compared the first two screens of 54, 55, 63, 73 and 85 at 390 and 1360 in both views. The new opening decisions begin 252–316 px down on mobile. Deeper checks remain, including the alternative comparison that reduces the Atlas mean to 0.035299. Screen position measures access only.
+- 5 | H5 H6 | 52e77fb8a22475c7e88e6fda78fa6de0676454f4 | K2–K6. Ten evidence challenges with source, scope and reversal checked alongside the five paths. [Three decisions](../../experiments/intelligence_development/decisions.html) have keyboard and static answers. tests/test_intelligence_development_decisions.py compares the answers to the service, graph and oversight examples. The 4,064 atoms and 4,278 prose candidates keep their scope.
+- 5 | E1 | 9d3f8de2893ecf59fa6f4efa6d95a23b68a6b879 | K8. [Earlier evaluations](../../experiments/builder_transfer/prior.md) separate access, ceiling and scope failures. Existing summaries only. No sealed input or pooled estimate.
+- 5 | E2 | 3a930c6907c42818152387603ad597278fb47b01 | K2 K8. [Frozen design](../../experiments/builder_transfer/protocol.md). python3 -ISB experiments/builder_transfer/calibrate.py checked 24 authored controls on eight families. Three conditions, equal available facts, separate budgets and population decisions. The conservative precision bound would already need 3,685 independent families. No invitation or admission.
+- 5 | R2 | 3a930c6907c42818152387603ad597278fb47b01 | K0–K8 applicable checks. Same environment. Empty-site render, 133 Lean jobs, 9,361 graph nodes with zero unresolved, 120,010 links. All seven archives matched both surfaces. 60 retrieval probes, 4,052 section packets and all 3,763 former addresses. Index SHA-256 29fcdecf24f542aa0aea1e9aa22ff750bf0c99ae9a3eec796e267e32c51c4e18. Browser checks covered 182 technical, 52 Reader and six controls.
+- 5 | R3 | 4cfa096facee3f40780d7a1a4bbc160afe15d17c | Planned 85 changed paths and one review binding. The first PR run stopped on the Chapter 27 counterargument digest. Checked the added return link and unchanged objection. Renewed only that binding and reran the check and remaining units. 155 distinct passes across both runs. No rendered owner changed.
+
+### Resume after delivery 5
+
+Use `python3 -ISB docs/builder_curriculum/plan.py --task E3` and replay the fictional assignments before any audience decision. If a trail breaks, keep the chapter and earlier exercise at their existing URLs and withdraw the affected shortcut. If a scorer check fails, preserve the failing input and withhold adoption. Keep authored examples out of a future comparative panel.
+
+
 ### Starting observations · 20 December 2026
 
 Clean main at the revision above. The active maintenance priority remains H01-next-eligible-intake. The review census still matches all 89 owners. The 20 B5 queries against the original published lookup at `920d0ffdb` include zero results for both `booking-key` and `withdrawal drill`. The section catalogue has 3,762 sections across 89 technical and 27 Reader volumes. Neither short course appears. Recheck those public clues on the generated edition after B.
