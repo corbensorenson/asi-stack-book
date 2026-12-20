@@ -82,3 +82,67 @@ class Calibration(unittest.TestCase):
         self.assertEqual(choose(good),"contaminated")
         with self.assertRaisesRegex(ValueError,"triple"):
             choose([good[1],good[1]])
+
+
+
+class ScriptedOnly(unittest.TestCase):
+    def test_mock_costs_and_denominator(self):
+        import copy
+        from unittest.mock import patch
+        import sys
+        with patch.dict(sys.modules), patch.object(sys,"path",sys.path.copy()):
+            agent=load("mock_agent")
+        record=agent.verify()
+        self.assertEqual([record[k] for k in ("assigned","attempts","retries")],[24,25,1])
+        self.assertEqual(record["accounted"],dict(seconds=5070,calls=73,tokens=31200,bytes=61325))
+        self.assertEqual(record["grades"]["missing"],2)
+        self.assertEqual(record["grades"]["false_hold"],2)
+        self.assertIn(["lamp","book","edition_change"],record["failures"])
+        journal=list(agent.fixture())
+        with self.assertRaisesRegex(ValueError,"Missing assignment"):
+            agent.reconstruct(journal[:-1])
+        invalid=copy.deepcopy(journal)
+        invalid[-1]["charges"]["project"]=0
+        with self.assertRaisesRegex(ValueError,"charge"):
+            agent.reconstruct(invalid)
+        with self.assertRaisesRegex(ValueError,"retry"):
+            agent.reconstruct(journal+[dict(journal[-1],attempt=2)])
+        wrong=copy.deepcopy(journal)
+        next(r for r in wrong[1:] if r["attempt"]==2)["seconds"]=880
+        with self.assertRaisesRegex(ValueError,"Over allocation"):
+            agent.reconstruct(wrong)
+
+    def test_erasure_and_missing_follow_up(self):
+        from unittest.mock import patch
+        import sys
+        with patch.dict(sys.modules), patch.object(sys,"path",sys.path.copy()):
+            reader=load("mock_reader")
+        self.assertEqual(reader.rehearse(),dict(allocated=4,withdrawn=1,initial=3,
+                         navigation_issue=1,followed=2,joint=1,confident_error=1,missed=1))
+        self.assertEqual(reader.count([dict(reader.visit("correct"),hours=49)],1)["missed"],1)
+        with self.assertRaisesRegex(ValueError,"Consent"):
+            reader.count([dict(reader.visit("correct"),retain=False)],1)
+        allowed=[reader.visit("correct"),reader.visit("confident_error")]*10
+        counts=reader.count(allowed,20)
+        self.assertEqual(reader.releasable(True,allowed,counts),dict(allocated=20,joint=10))
+        self.assertIsNone(reader.releasable(False,allowed,counts))
+        self.assertIsNone(reader.releasable(True,allowed[:-1],counts))
+        self.assertIsNone(reader.releasable(True,allowed,dict(counts,joint=11)))
+        self.assertIsNone(reader.releasable(True,[dict(allowed[0],aggregate=False)]+allowed[1:],counts))
+
+    def test_no_inference_from_synthetic_checks(self):
+        from unittest.mock import patch
+        import sys
+        with patch.dict(sys.modules), patch.object(sys,"path",sys.path.copy()):
+            decision=load("readiness")
+        records=json.loads((BASE/"admission.json").read_bytes())
+        summary=decision.review(records)
+        for pop in ("agents","humans"):
+            self.assertEqual(summary[pop]["outcome"],"unmeasured")
+            self.assertEqual(summary[pop]["decision"],"pending")
+            self.assertFalse(summary[pop]["adoption"])
+            self.assertEqual(len(summary[pop]["synthetic"]),12)
+            with self.assertRaisesRegex(ValueError,"real outcomes"):
+                decision.review(records|{pop:dict(records[pop],observations=[])})
+            with self.assertRaisesRegex(ValueError,"prerequisites"):
+                decision.review(records|{pop:dict(records[pop],checks=[])})
