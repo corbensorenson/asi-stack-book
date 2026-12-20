@@ -11,9 +11,9 @@ from unittest.mock import patch
 
 # The downloadable kit uses flat names. Keep them local to this test module.
 with patch.dict(sys.modules), patch.object(sys, "path", [str(BASE), *sys.path]):
-    for name in ['cases', 'world', 'policies', 'judge', 'receiver']:
+    for name in ['cases', 'world', 'policies', 'judge', 'receiver', 'service']:
         sys.modules.pop(name, None)
-    import cases, world, policies, judge, receiver
+    import cases, world, policies, judge, receiver, service
 
 
 class Reference(unittest.TestCase):
@@ -164,3 +164,28 @@ class NextObservation(unittest.TestCase):
             self.assertEqual(learned["arms"]["privileged"]["labels"], 0)
         self.assertEqual(learned["arms"]["old"]["correct"],6)
         self.assertEqual(policies.learn(lambda mask:False)["selected"], (0,2))
+
+    def test_hand_trace(self):
+        s = cases.roster()["LS-07"]
+        log = service.simulate(s)
+        events = {e["event"]:e for e in log}
+        self.assertEqual([events[k]["tick"] for k in ("prepare","observation","commit","takeover","rider")],
+                         cases.PLAN["hand_score"]["ticks"])
+        self.assertEqual(events["commit"]["data"]["revision"],5)
+        self.assertEqual(events["commit"]["data"]["operation"],"op-7")
+        self.assertEqual([e["data"]["action"] for e in log if e["event"]=="propose"],["H","R"])
+
+    def test_restart_cuts(self):
+        def count(rows,name):
+            return sum(e["event"]==name for e in rows)
+        with TemporaryDirectory() as d:
+            for n in (7,13,14,15,16,17,18,25,27,34):
+                s = cases.roster()[f"LS-{n:02}"]
+                rows = service.simulate(s,database=Path(d)/str(n),journal=Path(d)/(str(n)+".jsonl"))
+                self.assertEqual(rows, service.simulate(s))
+                self.assertLessEqual(count(rows,"commit"),1)
+                self.assertEqual(count(rows,"send"),2 if n in (13,18) else 1)
+                if n in (15,25):
+                    self.assertEqual(world.recover(rows).known,"unknown")
+                if n in (7,13,14):
+                    self.assertEqual(count(rows,"rider"),1)
