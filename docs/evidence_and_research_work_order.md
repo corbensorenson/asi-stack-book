@@ -448,6 +448,27 @@ Human effort and total cost remain unresolved. The original five-arm
 campaign stays closed to execution. No day-long, deployment or general
 advantage claim follows.
 
+### M5 verification
+
+The [offline recount](../experiments/maintenance_observation/explicit/recount_immediate_pair.py)
+recomputed both recoveries from the masked receipts. Eighteen preservation
+tests passed, including altered intermediate reads, wrong worker decisions,
+unbound setup clocks and invented day results. Both isolated deployment
+records and their commit headers matched before removing the disposable
+repository copies. Only compact evidence remains.
+
+The clean local render of `678a0ceb9` produced 127 technical book pages
+and the Reader edition. All 89 Reader routes installed. The strict
+desktop and mobile browser report passed for 182 technical, 52 Reader
+and six control pairs. The new chapter section, evidence destination
+at `12bb943c0` and changelog link were checked locally. No edition source
+changed after that render. The evidence link requires publication of
+the local commit before remote use. The local book, publication,
+claim registry, roadmap, chapter substance, visual coverage, schema,
+fixture and Reader checks passed. The existing Lean build passed 133
+jobs. It supplies no proof of the empirical result. No hosted push,
+publication or platform draft refresh was performed for M5.
+
 ## M6 · Integrated capability and verification study — verified locally
 
 - [x] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
