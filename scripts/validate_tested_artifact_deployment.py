@@ -236,7 +236,18 @@ def negative_controls(build: str, deploy: str) -> list[str]:
     return failures
 
 
+def experiment_copy_errors(resources: list[str], copies: frozenset[str]) -> list[str]:
+    """Catch drift before rendering. Quarto cannot authorize a download by itself."""
+    declared = {p for p in resources if p.startswith("experiments/")}
+    approved = {p for p in copies if p.startswith("experiments/")}
+    return [f"experiment missing bundle approval: {p}" for p in sorted(declared - approved)] + [
+        f"experiment missing Quarto resource: {p}" for p in sorted(approved - declared)
+    ]
+
+
 def main() -> None:
+    from build_tested_site_bundle import PUBLIC_COPIES
+
     errors: list[str] = []
     for path in (BUILD, DEPLOY):
         if not path.exists():
@@ -247,6 +258,8 @@ def main() -> None:
     deploy = DEPLOY.read_text(encoding="utf-8", errors="ignore")
     errors.extend(validate_text(build, deploy))
     errors.extend(negative_controls(build, deploy))
+    resources = yaml.safe_load((ROOT / "_quarto.yml").read_bytes())["project"]["resources"]
+    errors.extend(experiment_copy_errors(resources, PUBLIC_COPIES))
     fail(errors)
     print("Tested-artifact deployment validation passed: mandatory publication source checks, successful-run handoff, exact-main selection, guarded renders, strict browser/report gates, commit binding, no deploy rebuild, and 20 rejecting negative controls.")
 

@@ -169,6 +169,17 @@ class PublicationObservation(unittest.TestCase):
         self.assertEqual(summary.read_text(), initial)
         self.assertNotIn("Observed the tested", initial)
 
+    def test_experiment_resources_require_separate_bundle_approval(self):
+        resources = yaml.safe_load((workflow.ROOT / "_quarto.yml").read_bytes())["project"]["resources"]
+        copies = bundles.PUBLIC_COPIES
+        self.assertEqual(workflow.experiment_copy_errors(resources, copies), [])
+        kit = "experiments/last_shift/last_shift.zip"
+        self.assertIn(kit, resources)
+        self.assertEqual(workflow.experiment_copy_errors(resources, copies - {kit}),
+                         [f"experiment missing bundle approval: {kit}"])
+        self.assertEqual(workflow.experiment_copy_errors([p for p in resources if p != kit], copies),
+                         [f"experiment missing Quarto resource: {kit}"])
+
     def test_workflow_must_carry_observation_through(self):
         build, deploy = workflow.BUILD.read_text(), workflow.DEPLOY.read_text()
         self.assertEqual(workflow.validate_text(build, deploy), [])
