@@ -725,7 +725,7 @@ html:not([data-asi-reader-ready]) .asi-reader-diagram { display: none; }
     index_lines = [
         "# Human Reader Edition {.unnumbered}",
         "",
-        "Two programs get all 48 bookings right. One never reads the booked train number. **What single change exposes it?**",
+        "Both score 48/48. One ignores your train number. **Expose it with one edit.**",
         "",
         "[Try the puzzle](first-lesson.qmd#train-puzzle) · [Run the experiment](first-lesson.qmd#run-booking) · [Inspect the evidence](first-lesson.qmd#booking-result)",
         "",
@@ -757,8 +757,9 @@ html:not([data-asi-reader-ready]) .asi-reader-diagram { display: none; }
         "",
     ]
     concepts = concept_finder(records, structure["site_url"])
+    story = next(i for i, line in enumerate(concepts) if "{#repository-example}" in line)
     index_lines.extend([concepts[0], "", "<details><summary>Browse concepts and examples</summary>",
-                        "", *concepts[1:], "", "</details>", ""])
+                        "", *concepts[1:story], "", "</details>", "", *concepts[story:]])
     index_lines.extend(["## Chapters in Order", "", "<details><summary>Open the 26-unit reading list and pacing guide</summary>", "",
                         "Pacing uses word-like tokens from manuscript source. Headings, tables, and link destinations count. Front matter, comments, fenced blocks, and generated includes are excluded.",
                         "", "| Unit | Chapter | Draft pacing | Source count |", "|---:|---|---|---:|"])

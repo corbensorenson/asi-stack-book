@@ -572,6 +572,15 @@ async function checkResearchStarts(browser) {
           }
         }
       }
+      for (const mode of javaScriptEnabled ? ["human", "ai"] : ["ai"]) {
+        const chapter = "chapters/executable-specifications-and-lean-proof-envelope.html";
+        assert((await page.goto(root + chapter + "?view=" + mode + "#two-desks")).ok());
+        const test = page.locator("main #two-desks");
+        await test.waitFor();
+        assert(await test.locator("a[href$='practice.zip']").isVisible());
+        assert.equal(await test.locator("xpath=ancestor::*[contains(@class, 'asi-reader-overlay-original')]").count(), 0);
+        assert(await page.locator("main #common-response .math.display").count() >= 1);
+      }
       await page.emulateMedia({ forcedColors: "active" });
       await page.setViewportSize({ width: 320, height: 640 });
       assert((await page.goto(root + "appendices/B_glossary.html")).ok());

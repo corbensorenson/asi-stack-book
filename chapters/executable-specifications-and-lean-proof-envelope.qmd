@@ -305,92 +305,6 @@ remain visible.
 
 </details>
 
-### One choice for every case that still looks alike {#common-response}
-
-[Try the two-rider exercise](../experiments/intelligence_development/dispatch.html)
-before reading the proof. Suppose the register answers at 17:59. If
-dispatch has authority, it can give the last seat to Leena for a current
-receipt and to the other rider for an old one. Take away authority and
-the clerk's answer leaves no feasible allocation. Change the information
-instead, giving dispatch only the portal, and **each case still has a
-solution**. The dispatcher has no way to choose between them.
-
-Fix a finite set of possible worlds \(W\) and the last time a choice can
-be made. Let \(o(w)\) be everything the actor can lawfully use by that
-time, including prior replies. Write \(F(w)\) for the actions available
-to that actor which meet the promise in world \(w\). Exclude actions
-that break another protected commitment, exceed the budget, lack authority
-or finish late. Include required confirmation in the completion time.
-Assume the stated effects of feasible actions are reliable.
-
-A rule based on those observations can guarantee the promise exactly when
-
-\[
-  \forall s \in o(W),\quad \bigcap_{w:\,o(w)=s} F(w) \ne \varnothing .
-\]
-
-**Necessity.** A rule gives one answer to the same observation. That
-answer belongs to every feasible set behind that observation.
-
-**Sufficiency.** For each reachable observation, choose one member of
-the intersection. Store it against that observation. Looking up the
-actual observation now gives an acceptable action in every possible case.
-The lookup and execution must fit the assumed budget. Randomizing among
-actions cannot give certainty if every action fails somewhere in the group.
-
-**Check the whole group.** Suppose three indistinguishable cases permit
-respectively \(\{a,b\}\), \(\{b,c\}\) and \(\{a,c\}\). Every pair shares
-an answer. None works for all three. Another trap is to test promises
-separately. Two services can each use the same last seat when considered
-alone. To promise both together, test joint assignments with that seat
-charged once and reserved at most once.
-
-**Move back one step.** At 17:55, calling the clerk is a plan with
-branches. Work backwards from the last choices. Keep a first action only
-if every possible reply, including silence when allowed by the model,
-leaves a feasible continuation within the remaining time. A standby
-service that needs an immediate booking may disappear while you wait.
-If the clerk might be late, choosing standby at the start can be the only
-guarantee. A policy that accepts delay risk needs a stated tolerance,
-a justified probability model and someone authorized to accept the loss.
-
-**Check what was promised.** A vehicle can break down after confirmation.
-For guaranteed arrival include that failure among possible continuations
-and budget a replacement. For verified arrival also identify a timely
-observation at the destination. A later refund can discharge a separate
-remedy duty without getting the rider to the appointment.
-
-[Inspect the standalone Lean exercise](../experiments/intelligence_development/Promise.lean).
-The theorem `Dispatch.commonResponse` uses classical choice over reachable
-signals. It proves the logical equivalence without computing the policy.
-Four examples test a shared portal, standby, a timely clerk and a late clerk.
-Run `lake env lean ../experiments/intelligence_development/Promise.lean`
-from the Lean workspace. The model takes feasibility as input. It checks
-neither the register's reliability nor the multi-step planning discussion.
-This exercise is separate from the chapter's proof targets.
-
-#### What if two desks promise the same seat? {#two-desks}
-
-For **each reachable observation**, find **one action** acceptable in
-**every world** that could have produced it. Choosing an action separately
-after seeing each hidden world would answer an easier question.
-Classical choice supplies neither a search budget nor a way of discovering
-which worlds the model omitted.
-
-Write each desk's demand as a bit. Each clerk can promise its own
-customer a seat whenever the bit is one. With one shared seat the joint
-assignments are 00, 01 and 10. Each serves the corresponding demand,
-and none serves 11. Even seeing both requests perfectly cannot create
-capacity. Remove 11 and the proof obligation passes in the smaller world.
-
-[Run the four cases](../experiments/intelligence_development/practice.zip)
-with `python3 -ISB counterexamples.py`. A shared reservation record
-checked and updated before promising can prevent the second commitment.
-Someone still goes unserved. A genuine second place meets both original
-promises. Offering a wait with a named refund duty changes the promise
-and requires the rider's agreement. Ask who checks the reservation
-across desks and who follows up at 18:05.
-
 ### Governed Transition Calculus
 
 The chapter-specific contracts share a small transition kernel. A governed
@@ -590,6 +504,92 @@ reference/transformed pair against a bounded equivalence or refinement
 condition. `pass`, `fail`, and `unknown` are all valid results. An unknown
 protected property routes to more precision, the reference implementation,
 abstention, or escalation; it never becomes equivalence by default.
+
+## One choice for every case that still looks alike {#common-response}
+
+[Try the two-rider exercise](../experiments/intelligence_development/dispatch.html)
+before reading the proof. Suppose the register answers at 17:59. If
+dispatch has authority, it can give the last seat to Leena for a current
+receipt and to the other rider for an old one. Take away authority and
+the clerk's answer leaves no feasible allocation. Change the information
+instead, giving dispatch only the portal, and **each case still has a
+solution**. The dispatcher has no way to choose between them.
+
+Fix a finite set of possible worlds $W$ and the last time a choice can
+be made. Let $o(w)$ be everything the actor can lawfully use by that
+time, including prior replies. Write $F(w)$ for the actions available
+to that actor which meet the promise in world $w$. Exclude actions
+that break another protected commitment, exceed the budget, lack authority
+or finish late. Include required confirmation in the completion time.
+Assume the stated effects of feasible actions are reliable.
+
+A rule based on those observations can guarantee the promise exactly when
+
+$$
+  \forall s \in o(W),\quad \bigcap_{w:\,o(w)=s} F(w) \ne \varnothing .
+$$
+
+**Necessity.** A rule gives one answer to the same observation. That
+answer belongs to every feasible set behind that observation.
+
+**Sufficiency.** For each reachable observation, choose one member of
+the intersection. Store it against that observation. Looking up the
+actual observation now gives an acceptable action in every possible case.
+The lookup and execution must fit the assumed budget. Randomizing among
+actions cannot give certainty if every action fails somewhere in the group.
+
+**Check the whole group.** Suppose three indistinguishable cases permit
+respectively $\{a,b\}$, $\{b,c\}$ and $\{a,c\}$. Every pair shares
+an answer. None works for all three. Another trap is to test promises
+separately. Two services can each use the same last seat when considered
+alone. To promise both together, test joint assignments with that seat
+charged once and reserved at most once.
+
+**Move back one step.** At 17:55, calling the clerk is a plan with
+branches. Work backwards from the last choices. Keep a first action only
+if every possible reply, including silence when allowed by the model,
+leaves a feasible continuation within the remaining time. A standby
+service that needs an immediate booking may disappear while you wait.
+If the clerk might be late, choosing standby at the start can be the only
+guarantee. A policy that accepts delay risk needs a stated tolerance,
+a justified probability model and someone authorized to accept the loss.
+
+**Check what was promised.** A vehicle can break down after confirmation.
+For guaranteed arrival include that failure among possible continuations
+and budget a replacement. For verified arrival also identify a timely
+observation at the destination. A later refund can discharge a separate
+remedy duty without getting the rider to the appointment.
+
+[Inspect the standalone Lean exercise](../experiments/intelligence_development/Promise.lean).
+The theorem `Dispatch.commonResponse` uses classical choice over reachable
+signals. It proves the logical equivalence without computing the policy.
+Four examples test a shared portal, standby, a timely clerk and a late clerk.
+Run `lake env lean ../experiments/intelligence_development/Promise.lean`
+from the Lean workspace. The model takes feasibility as input. It checks
+neither the register's reliability nor the multi-step planning discussion.
+This exercise is separate from the chapter's proof targets.
+
+### What if two desks promise the same seat? {#two-desks}
+
+For **each reachable observation**, find **one action** acceptable in
+**every world** that could have produced it. Choosing an action separately
+after seeing each hidden world would answer an easier question.
+Classical choice supplies neither a search budget nor a way of discovering
+which worlds the model omitted.
+
+Write each desk's demand as a bit. Each clerk can promise its own
+customer a seat whenever the bit is one. With one shared seat the joint
+assignments are 00, 01 and 10. Each serves the corresponding demand,
+and none serves 11. Even seeing both requests perfectly cannot create
+capacity. Remove 11 and the proof obligation passes in the smaller world.
+
+[Run the four cases](../experiments/intelligence_development/practice.zip)
+with `python3 -ISB counterexamples.py`. A shared reservation record
+checked and updated before promising can prevent the second commitment.
+Someone still goes unserved. A genuine second place meets both original
+promises. Offering a wait with a named refund duty changes the promise
+and requires the rider's agreement. Ask who checks the reservation
+across desks and who follows up at 18:05.
 
 ## Interfaces
 

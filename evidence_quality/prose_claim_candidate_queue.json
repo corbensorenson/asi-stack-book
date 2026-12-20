@@ -63524,142 +63524,9 @@
       "target_atom_id": null
     },
     {
-      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.3a23ba377e5c",
-      "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:323",
-      "sentence": "Include required confirmation in the completion time.",
-      "cues": [
-        "required"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Defines admissible actions for a confirmation promise. The exercise includes a minute to allocate and acknowledge the ride.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d09a73eeaf65",
-      "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:326",
-      "sentence": "A rule based on those observations can guarantee the promise exactly when",
-      "cues": [
-        "guarantee"
-      ],
-      "review_state": "historical_or_source_report",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Reports Dispatch.commonResponse in experiments/intelligence_development/Promise.lean. The equivalence quantifies only over realizable observations with a supplied feasible relation. It confers no operational guarantee.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d98e777d2bd3",
-      "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:338",
-      "sentence": "The lookup and execution must fit the assumed budget.",
-      "cues": [
-        "must"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Specifies the time assumed available for the worked policy. The existence proof gives no bound on extracting or running a policy.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.3cf5d6c0c5f5",
-      "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:339",
-      "sentence": "actions cannot give certainty if every action fails somewhere in the group.",
-      "cues": [
-        "cannot"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "For a finite last choice, any action sampled with positive probability fails in some world if the intersection is empty. This explanation concerns certainty and does not generalize to repeated games.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.f171c9e97780",
-      "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:365",
-      "sentence": "It proves the logical equivalence without computing the policy.",
-      "cues": [
-        "proves"
-      ],
-      "review_state": "historical_or_source_report",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "The reverse implication of Dispatch.commonResponse uses Classical.choose. The Lean source supplies a proof of existence, with no extraction or runtime claim.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d5c24bd22b8f",
-      "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:383",
-      "sentence": "Even seeing both requests perfectly cannot create",
-      "cues": [
-        "cannot"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "This one-seat illustration has three feasible assignments, none covering joint demand.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.987d1ca693ef",
-      "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:388",
-      "sentence": "checked and updated before promising can prevent the second commitment.",
-      "cues": [
-        "prevent"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Continuation of the shared reservation example under the stipulated pre-promise update order.",
-      "target_atom_id": null
-    },
-    {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.340a8269d0cb",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:405",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:319",
       "sentence": "obligations that must be discharged; \\(E\\) is the evidence actually available;",
       "cues": [
         "must"
@@ -63678,7 +63545,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d07eba1d70a1",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:415",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:329",
       "sentence": "authority cannot escalate merely because a transition is useful;",
       "cues": [
         "cannot"
@@ -63697,7 +63564,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.cf8ca7f664b4",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:416",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:330",
       "sentence": "evidence cannot promote without an accepted evidence transition;",
       "cues": [
         "cannot"
@@ -63716,7 +63583,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9aba30cbf436",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:417",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:331",
       "sentence": "context cannot become authority by being present;",
       "cues": [
         "cannot"
@@ -63735,7 +63602,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b153677ad8fa",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:418",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:332",
       "sentence": "a plan cannot be counted as an effect;",
       "cues": [
         "cannot"
@@ -63754,7 +63621,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.f93ead8aedb8",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:419",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:333",
       "sentence": "a receipt cannot replace independent observation;",
       "cues": [
         "cannot"
@@ -63773,7 +63640,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.ca0cad43c55d",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:420",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:334",
       "sentence": "unresolved residuals must be conserved across handoffs;",
       "cues": [
         "must"
@@ -63792,7 +63659,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.02ed0ee8af6e",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:421",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:335",
       "sentence": "expiry and revocation must reach consumers and descendants;",
       "cues": [
         "must"
@@ -63811,7 +63678,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e306bfe41589",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:422",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:336",
       "sentence": "a replacement cannot inherit the predecessor's qualification;",
       "cues": [
         "cannot"
@@ -63830,7 +63697,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.069c317d8653",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:423",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:337",
       "sentence": "rollback must close the declared effect surface or retain an explicit",
       "cues": [
         "must"
@@ -63849,7 +63716,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.0e42794f56ba",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:427",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:341",
       "sentence": "identity must survive composition across specification, implementation,",
       "cues": [
         "must"
@@ -63868,7 +63735,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.89404bbd6ef2",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:429",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:343",
       "sentence": "the subject of a protected change cannot solely ratify its own authority,",
       "cues": [
         "cannot"
@@ -63887,7 +63754,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6b84a13c299b",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:435",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:349",
       "sentence": "The calculus prevents those owners from inventing incompatible",
       "cues": [
         "prevents"
@@ -63906,7 +63773,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e9a55a795ef3",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:444",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:358",
       "sentence": "formal target should therefore receive a separate semantic-depth label:",
       "cues": [
         "should"
@@ -63925,7 +63792,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b239eba3f333",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:470",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:384",
       "sentence": "A field-presence predicate establishes that a record contains a",
       "cues": [
         "establishes"
@@ -63944,7 +63811,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.29563cf17885",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:471",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:385",
       "sentence": "A finite route establishes the modeled output for one bounded state.",
       "cues": [
         "establishes"
@@ -63963,7 +63830,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.95fb6972f341",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:473",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:387",
       "sentence": "executable-model bridge shows that a tracked program and formal vocabulary",
       "cues": [
         "shows"
@@ -63982,7 +63849,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.8664fc67dc37",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:502",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:416",
       "sentence": "This still does not prove that the abstraction map is correct; it makes",
       "cues": [
         "prove"
@@ -64001,7 +63868,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.7b7b03ee3e84",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:515",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:429",
       "sentence": "A refinement checker proves the encoded",
       "cues": [
         "proves"
@@ -64020,7 +63887,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.1efc8c4920ae",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:517",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:431",
       "sentence": "does not prove that a field measures the intended property, that the bound is",
       "cues": [
         "measures",
@@ -64040,7 +63907,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.2b717b7024c0",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:556",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:470",
       "sentence": "whether the transformed package—including decoder, scales, codebooks, indices,",
       "cues": [
         "scales"
@@ -64059,7 +63926,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9bf163f46f9f",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:579",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:493",
       "sentence": "and an independently checked implementation bound establishes",
       "cues": [
         "establishes"
@@ -64078,7 +63945,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.808b1cf5a906",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:581",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:495",
       "sentence": "declared region, then that property transfers on that region.",
       "cues": [
         "transfers"
@@ -64093,6 +63960,139 @@
       ],
       "disposition_rationale": "P6.10 section-level semantic review maps this complete proposition within `Compression as a verified program transformation` to existing reviewed atom `executable-specifications-and-lean-proof-envelope.minimum.001`. It refines the bounded argument or source limitation without creating a new support-bearing atom or importing source-reported efficacy.",
       "target_atom_id": "executable-specifications-and-lean-proof-envelope.minimum.001"
+    },
+    {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.3a23ba377e5c",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:523",
+      "sentence": "Include required confirmation in the completion time.",
+      "cues": [
+        "required"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Defines admissible actions for a confirmation promise. The exercise includes a minute to allocate and acknowledge the ride.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d09a73eeaf65",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:526",
+      "sentence": "A rule based on those observations can guarantee the promise exactly when",
+      "cues": [
+        "guarantee"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Reports Dispatch.commonResponse in experiments/intelligence_development/Promise.lean. The equivalence quantifies only over realizable observations with a supplied feasible relation. It confers no operational guarantee.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d98e777d2bd3",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:538",
+      "sentence": "The lookup and execution must fit the assumed budget.",
+      "cues": [
+        "must"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Specifies the time assumed available for the worked policy. The existence proof gives no bound on extracting or running a policy.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.3cf5d6c0c5f5",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:539",
+      "sentence": "actions cannot give certainty if every action fails somewhere in the group.",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "For a finite last choice, any action sampled with positive probability fails in some world if the intersection is empty. This explanation concerns certainty and does not generalize to repeated games.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.f171c9e97780",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:565",
+      "sentence": "It proves the logical equivalence without computing the policy.",
+      "cues": [
+        "proves"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The reverse implication of Dispatch.commonResponse uses Classical.choose. The Lean source supplies a proof of existence, with no extraction or runtime claim.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d5c24bd22b8f",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:583",
+      "sentence": "Even seeing both requests perfectly cannot create",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "This one-seat illustration has three feasible assignments, none covering joint demand.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.987d1ca693ef",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:588",
+      "sentence": "checked and updated before promising can prevent the second commitment.",
+      "cues": [
+        "prevent"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Continuation of the shared reservation example under the stipulated pre-promise update order.",
+      "target_atom_id": null
     },
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b0326d185d62",

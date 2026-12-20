@@ -153,7 +153,7 @@ def editorial_review() -> dict:
             ("735c19f3bc9db50f5ccec62aa66ec7dcf992c1ce5ad3a284593ecaf60d55630d",
              "The four-call example prices supplied mappings and labels. Checkpoint claims are unchanged."),
         "34c4249e3b6437fa1562facdc532eca9c558822d48cb7a6e1ff0c6b552159859":
-            ("fcf1dc8c79c133bd677443b110e36922587f0bc15eb2517a99bb7f378a444830",
+            ("a01c176b8d129928ff92748aab1d589b7b074077fb59d373a225cff27cbab855",
              "The two-desk enumeration supplies no adapter or register observation. The objection remains."),
     }
     for group in ("chapters", "owner_repairs"):
