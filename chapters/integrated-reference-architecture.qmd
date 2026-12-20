@@ -197,7 +197,14 @@ is mandatory. Spend the other three on high-risk cases, draw three
 at random, or mix two high-risk checks with one random check. Which
 would you use if a different team had to take over on shift 32?
 
-[Download the withdrawal lab](../experiments/intelligence_development/oversight.zip).
+**Who gets the last check?** Shuffle nine tickets, three marked high
+risk. Take the first two high tickets. If you take the first remaining
+ticket in that same order, the third high ticket wins only when all
+three high tickets were at the front. Just one of 84 sets of positions
+qualifies. Draw afresh and the third high ticket has one chance in
+seven. Both teams can honestly say they used a random order.
+
+[Try the equal-chance withdrawal lab](../experiments/intelligence_development/oversight_v2.zip).
 This separate simulation fixes two errors per shift. Their location can
 change after review. Practice affects the chance of diagnosis and rarely
 used independent sources can disappear. Every eight shifts the assistant
@@ -209,13 +216,13 @@ takes one or two more. Even a correct diagnosis in slot six comes too late.
 |---|---:|---:|---:|---:|
 | Targeted | 252.27 | 55.49 | 0 | 134/384 |
 | Lottery | 252.72 | 53.58 | 31.45 | 219/384 |
-| Mixed | 252.79 | 50.66 | 15.58 | 181/384 |
+| Mixed, fresh draw | 252.74 | 50.96 | 13.59 | 168/384 |
 
 The first three counts are means per 32-shift stream under redistribution,
-practice loss and erosion. Mixed review prevents 4.83 harmful releases
-against targeting (paired range 4.21 to 5.46). Against lottery it
-prevents 2.93 (2.33 to 3.53), while restoration falls by 9.90 percentage
-points (7.28 to 12.51). Ranges use twice the paired standard error across
+practice loss and erosion.
+Mixed review prevents 4.53 harmful releases against targeting (paired range 3.92 to 5.15).
+Against lottery it prevents 2.625 (1.94 to 3.31), while restoration falls by 13.28 percentage points (10.14 to 16.42).
+Ranges use twice the paired standard error across
 96 simulated streams. The scorer sees all errors. Reviewers see only
 their checks.
 
@@ -228,11 +235,21 @@ units at the lower price and ties on recovery.
 
 The [practice assumption](reflexive-model-world-systems.qmd#practice-case)
 can change too. Under mixed review, giving explanations a stipulated
-teaching benefit raises restoration by 6.25 points relative to practice
-loss (3.79 to 8.71). That calculation supplies no measurement of human
-learning. Run `python3 -ISB check_oversight.py` in the extracted lab.
+teaching benefit raises restoration by 7.03 points relative to practice
+loss (4.50 to 9.56). That calculation supplies no measurement of human
+learning. Run `python3 -ISB check_oversight_v2.py` in the extracted lab.
 Inspect the failed drills before using average restoration time among
 successes to staff a real shift.
+
+### Why did the old lab report 181 recoveries? {#withdrawal-shared-ranking}
+
+The [archived lab](../experiments/intelligence_development/oversight.zip)
+reused the ranking. Mixed review restored service in 181/384 drills
+under that rule. The [equal-chance replay](#withdrawal-drill) changed
+the final draw on the same simulated histories after the results were
+known. The lottery still restored service more often. Cite the draw rule
+alongside the count. Replaying a different rule supplies no independent
+confirmation.
 
 ## Chapter status
 

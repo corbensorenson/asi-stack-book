@@ -6,6 +6,9 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 KITS = {"oversight": "oversight.md oversight.py streams.json.gz oversight.json check_oversight.py withdrawal.md",
+        "oversight_v2": ("oversight.md oversight.py oversight.json streams.json.gz "
+                         "oversight_v2.md oversight_v2.py oversight_v2.json streams_v2.json.gz "
+                         "check_oversight_v2.py withdrawal_v2.md"),
         "discovery": "discovery.md discovery.py discovery.json check_discovery.py intake.md",
         "transfer": "transfer.md transfer.py transfer.json check_transfer.py fit.jsonl acquisition.md library.md",
         "acquisition": "acquisition.md acquisition.py check_acquisition.py fit.jsonl answers.jsonl booking.md"}

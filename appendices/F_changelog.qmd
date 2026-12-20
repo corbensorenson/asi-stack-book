@@ -2,6 +2,11 @@
 
 ## Current maintenance {.unnumbered}
 
+- 2026-12-20. The [withdrawal lab](../chapters/integrated-reference-architecture.qmd#withdrawal-drill)
+  now draws the last check uniformly from seven cases. Mixed review recovered
+  168 times in 384 simulated drills. The [shared-ranking replay](../chapters/integrated-reference-architecture.qmd#withdrawal-shared-ranking)
+  remains available with 181 recoveries. Both favor lottery under the recovery rule.
+
 - 2026-12-20. [Follow a ticket through six checkpoints](../training/experimental-training-science.qmd#watch-the-tickets).
   The course supplement tests [backward credit](../inference/attention-and-state.qmd#cache-backward),
   order shortcuts, delayed rewards and proxy failures. Compare assisted

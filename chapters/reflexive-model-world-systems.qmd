@@ -179,16 +179,16 @@ independent observation? Who has practiced acting on it?
 
 [Withdraw the assistant](integrated-reference-architecture.qmd#withdrawal-drill)
 in a simulation with a constant number of mistakes. Across 96 matched
-streams under mixed review with practice loss and eroding sources,
-redistributing errors adds a mean 10.17 harmful releases per 32 shifts
-(paired range 9.58 to 10.75). Recovery in the separate drill stays
+streams under mixed review with a fresh final draw, practice loss and eroding sources,
+redistributing errors adds a mean 12.00 harmful releases per 32 shifts
+(paired range 11.34 to 12.66). Recovery in the separate drill stays
 identical because the skill update uses review frequency alone. A
 reviewer who learns more from mistakes than from correct work would
 break that assumption.
 
 Keep the changed error distribution and practice loss, then compare
 eroding sources with preserving the original feeds. Erosion cuts simulated
-restoration by 30.21 percentage points (25.53 to 34.89). Returning the
+restoration by 31.51 percentage points (26.76 to 36.27). Returning the
 assistant to its previous version would leave a retired feed missing.
 Check access and unaided practice separately before promising recovery.
 

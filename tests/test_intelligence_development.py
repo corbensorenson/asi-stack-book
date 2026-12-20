@@ -65,6 +65,10 @@ class IntelligenceDevelopment(unittest.TestCase):
     def test_oversight_kit(self):
         self.check_kit("oversight","check_oversight.py",["Checked 13824 drills"],"streams.json.gz")
 
+    def test_equal_chance_kit(self):
+        self.check_kit("oversight_v2", "check_oversight_v2.py",
+                       ["13824 drills", "'mixed': 168"], "streams_v2.json.gz")
+
     def test_disputed_board_exercise(self):
         """Check the hypothetical charter's answer key, without judging legitimacy."""
         chapter = LAB.parents[1]/"chapters/institutions-international-coordination-and-public-legitimacy.qmd"

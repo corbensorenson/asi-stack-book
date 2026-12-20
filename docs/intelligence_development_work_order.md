@@ -224,6 +224,14 @@ Repeated the complete 36-setting, 96-stream grid and checked 13,824 drills
 with four rejecting controls. The five offline lab tests, including
 archive corruption, and Reader validation passed.
 
+### Clarification · 20 December 2026
+
+The preceding M6 record describes shared ranking. For an equal-chance
+final choice use the [retrospective amendment](../experiments/intelligence_development/oversight_v2.md)
+and [worked recount](../experiments/intelligence_development/withdrawal_v2.md).
+Mixed review restores 168 times against lottery's 219 in 384 drills on
+the same histories. The recovery rule still retains lottery.
+
 ## M7 · What survives a disputed mandate?
 
 - [x] Extend Units 3 and 8 and the existing authority and institutional
