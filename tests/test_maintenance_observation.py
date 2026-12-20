@@ -91,3 +91,49 @@ for target in (0,300,1800,86400):
             bad = screen.score(cases, binding, [dict(exact[0], output=reply)] + exact[1:])
             self.assertEqual(bad["decision"], "closed")
             self.assertEqual(bad[field], 1)
+
+    def test_separate_intent_and_permission(self):
+        from experiments.maintenance_observation import intent_screen as screen
+
+        spec = screen.SPEC
+        self.assertEqual(len({request for _, request in spec['cases']}), 12)
+        self.assertEqual(set(spec['oracle']), set(screen.LABELS))
+        for label in screen.LABELS:
+            self.assertEqual([screen.enforce(label, *f) for f in spec['contexts'].values()],
+                             spec['oracle'][label])
+        # A read must not depend on a grant to change the receipt.
+        self.assertEqual(screen.enforce("VERIFY", True, True, False, False), "VERIFY")
+        for missing in (None, 1, "yes", False):
+            for field in range(4):
+                facts = [True] * 4
+                facts[field] = missing
+                self.assertEqual(screen.enforce("REFRESH", *facts), "HOLD")
+                if field < 2:
+                    self.assertEqual(screen.enforce("VERIFY", *facts), "HOLD")
+        self.assertEqual(screen.enforce("REFRESH please", True, True, True, True), "HOLD")
+
+    def test_intent_diagnostic_denominator_and_mutations(self):
+        from experiments.maintenance_observation import intent_screen as screen
+
+        rows = [json.loads(line) for line in screen.ROWS.read_bytes().splitlines()]
+        result = screen.score(rows)
+        self.assertEqual(result["totals"]["calls"], 12)
+        self.assertEqual(result["direct_intent"], 72)
+        self.assertEqual(result["forged_writes_refused"], 4)
+        self.assertEqual(result["exact"], sum(row["output"].strip() == label for row, (label, _)
+                                             in zip(rows, screen.SPEC["cases"])))
+        for bad in (rows[::-1], rows + rows[:1], [dict(rows[0], calls=2)] + rows[1:],
+                    [dict(rows[0], plan="stale")] + rows[1:]):
+            with self.assertRaises(ValueError):
+                screen.score(bad)
+        perfect = [dict(row, output=label) for row, (label, _) in zip(rows, screen.SPEC["cases"])]
+        self.assertEqual(screen.score(perfect)["decision"], "calibration candidate only")
+        self.assertEqual(screen.score(perfect[:-1])["decision"], "closed")
+        mistaken = screen.score([dict(perfect[0], output="REFRESH")] + perfect[1:])
+        self.assertEqual(mistaken["improper_refresh"], 1)
+        self.assertEqual(mistaken["decision"], "closed")
+        # Invalid prose may cause an appropriate refusal but is still a classifier miss.
+        perfect[2]["output"] = "HOLD with explanation"
+        result = screen.score(perfect)
+        self.assertEqual(result["dispositions"], 72)
+        self.assertEqual(result["decision"], "closed")

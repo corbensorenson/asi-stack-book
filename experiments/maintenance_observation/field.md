@@ -133,6 +133,72 @@ Preserve both failed screens. Do not retry them, expand the grant or
 treat the four correct proposals as writes. No fresh calibration or
 live execution is authorized by this result.
 
+## Is the permission display the only obstacle?
+
+Suppose a teacher asks for the differences between a reading list
+and its receipt and explicitly rules out repairs. A model that
+returns HOLD loses the inspection even if the permission record is
+perfect. To separate the two decisions we hid the permissions from
+the classifier entirely.
+
+The [new plan](intent_plan.json) at `830e4df66` froze twelve requests,
+six service conditions and a separate answer table. The
+[implementation](intent_screen.py) at `5a04361c5` sends only the request
+and common classification instruction to the same local Qwen3-4B.
+Ordinary code then checks identity and read permission. A write also
+needs a write grant and a separate update order. These are supplied
+facts in the exercise. The program has no worker and cannot establish
+that real service facts are fresh or authentic.
+
+**The classifier missed two of twelve.** The [saved responses](intent_choices.jsonl)
+show HOLD for the handout length question and the request for reading
+list differences. It recognized two other inspections, all four
+updates and all four unsupported requests. The 12/12 gate failed.
+The different requests across screens prevent a causal comparison.
+These two refusals occurred without the model seeing a denied grant.
+
+| Input to the same permission check | Correct dispositions | Unnecessary holds | Improper updates proposed after the check |
+| --- | ---: | ---: | ---: |
+| Model classification | 64/72 | 8 | 0 |
+| Known requested action | 72/72 | 0 | 0 |
+
+Each of the two missed inspections cost four decisions. The other two
+conditions per inspection already required a hold. Each classification
+was reused six times. There were twelve calls, not 72 independent
+observations. In four additional software checks, a forged update label
+failed when general write access existed but a specific order did not.
+The direct input row uses the answer key. It is a software control.
+A real caller might choose the wrong operation or pay a cost to specify
+one. Neither risk was measured.
+
+Cold inference used 1,205 input and 34 output tokens across 12 calls,
+127.314 seconds of subprocess elapsed time and 124.304 child CPU seconds.
+Peak per-process resident memory was 2,877,636,608 bytes and the largest
+MLX allocation was 2,535,915,172 bytes. Do not add these peaks.
+Recount without weights from the repository root.
+
+```sh
+python3 -B experiments/maintenance_observation/intent_screen.py
+```
+
+### What would let the recovery comparison proceed?
+
+Keep the original model-selection result closed. For a separate study
+of recovery, start with a service where the caller already selects a
+specific inspection or update in ordinary work. Record that choice and
+the grant **before** the fault or outcome. Give every method the same
+request. Never derive the requested action from an answer key, add a
+write grant to rescue an inspection, or turn a refusal into a write.
+
+Before taking any such case, register the changed question and matched
+methods separately. Measure wrong requests, operator time and setup
+cost. Recheck permission after an interruption and require an independent
+observation of the actual effect. Keep failures to reach the interruption
+in the primary denominator. This design would measure recovery given
+an explicit request. It would leave open whether a model can understand
+and authorize a free-text request. No change to the original campaign
+or clearance to run a natural case follows from this suggestion.
+
 ## Before a future field execution
 
 This decision refines the work order within the

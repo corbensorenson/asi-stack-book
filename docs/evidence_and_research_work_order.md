@@ -302,6 +302,29 @@ targeted source validators, the scaffold, continuity and public count
 checks and four maintenance tests passed. This follow-up did not repeat
 the full-site rehearsal documented below.
 
+### Follow-up after GitHub synchronization
+
+The [fourth admission](p5_natural_stateful_service_campaign_qualification.md#fourth-admission)
+was assigned to the held-out set. Three requests are sealed. The only
+development brief has been used. No protected work or outcome was opened.
+The validator reconciles the current chain separately from the July and
+December 15 replays. The first development block still has zero crash
+exposures and five missing day readings.
+
+A [separate intent test](../experiments/maintenance_observation/field.md#is-the-permission-display-the-only-obstacle)
+hid the permission fields from the model. It matched 10/12 fresh
+requests. Across six conditions per request the service rule returned
+64/72 correct dispositions with the model labels and 72/72 with the
+known actions. The direct input row is a software control. The classifier
+failed. No retries or substitution of the correct labels for failed actions.
+
+For the original M5 comparison, keep the existing qualification and timing
+rules. Continue consecutive admission before solution work. For a distinct
+recovery question, consider a [caller-selected action](../experiments/maintenance_observation/field.md#what-would-let-the-recovery-comparison-proceed)
+where the request is already explicit in ordinary work. Require a new
+prospective protocol before using it. Neither study can inherit a pass
+from the other.
+
 ## M6 · Integrated capability and verification study — verified locally
 
 - [x] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
