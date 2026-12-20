@@ -187,6 +187,20 @@ showing that production ever served the artifact. A local filesystem rollback
 may be exact while an email, payment, credential disclosure, or physical action
 remains irreversible.
 
+**Did the guard work?** A local MoECOT review resolved all 13 model
+references and reported 83 passing compiler tests. Two build sweeps
+still rejected the same 12 packages. Their declarations disagreed
+with the expanded registry. The guard caught stale metadata. The
+release set needed repair. The one accepted package declared fewer
+fields to cross-check.
+
+Compare 40 corresponding files from two builds of that candidate.
+Only 22 matched byte for byte. Two more represented equal JSON
+values. The other 16 matched after excluding the top-level generation
+time. For a consumer that ignores that field, the comparison supports
+repeatable contents. Leave deployment and behavior open.
+[Check who changed the answer](unit-13-cognitive-compilation-and-semantic-ir.qmd#checker-as-author).
+
 A replay packet states target grade, source objects, environment, trusted
 components, expected observations, tolerances, missingness, external effects,
 and result. Partial replay can be valuable. It must not be promoted into a

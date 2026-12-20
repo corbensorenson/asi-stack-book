@@ -726,7 +726,7 @@ The record also installs four inherited gates:
 3. **Retry-lineage ceiling.** Materially equivalent retries share one lineage and a declared ceiling. Once the ceiling is crossed, another attempt requires a new intervention, transfer-distance change, or authorized override; favorable-number search is not evidence accumulation.
 4. **Checkpoint-to-output binding.** A capability metric binds checkpoint, tokenizer, runtime path, raw output, evaluator output, and exact claim. If the runtime bypasses the trained component, an adaptor score cannot support the returned answer.
 
-The historical projects make all four gates concrete. CCA records falling loss without honest benchmark lift and canonical closure that can disagree with partial score surfaces. Corben's Trainer records quarantined fixture runs that had already influenced claim and promotion records. Corben's Best Model Possible contains constants, formulas, proxies, vacuous passes, explicit lane binding, and a runtime answer path not generally driven by the trained adaptor. BeastBrain and BugBrain contain simulated I/O, fixed random paths, and status workloads that resemble stronger evaluations. MoECOT Manifest records the useful opposite discipline—separate internal contracts and external holdouts—while also showing that strong internal scores can coexist with weak external performance.
+The historical projects make all four gates concrete. CCA records falling loss without honest benchmark lift and canonical closure that can disagree with partial score surfaces. Corben's Trainer records quarantined fixture runs that had already influenced claim and promotion records. Corben's Best Model Possible contains constants, formulas, proxies, vacuous passes, explicit lane binding, and a runtime answer path not generally driven by the trained adaptor. BeastBrain and BugBrain contain simulated I/O, fixed random paths, and status workloads that resemble stronger evaluations.
 
 ```{mermaid}
 %%| fig-cap: "Illustrative provenance test. A score recomputed from the best of five attempts violates a one-attempt rule even if the arithmetic is exact."
@@ -750,6 +750,27 @@ flowchart LR
 **How to read the provenance gate:** the number enters from the left, but its origin and causal route determine whether it can reach a promotion review. A blocked metric may still be valuable as a regression, negative case, or residual. The figure does not report a benchmark result.
 
 The strongest objection is that metric provenance can become paperwork around bad constructs. That objection is correct when fields are filled without changing a decision. The gate therefore rejects records that cannot name a target construct, representation-capacity basis, observation, evaluator, inherited floor, retry lineage, and causal output binding. An exact blocker is preferable to a complete-looking but meaningless packet.
+
+### Who supplied the answer? {#score-origin}
+
+MoECOT Manifest separated internal contracts from external holdouts
+in its design. A local review found a gap in one synthetic language
+evaluation. Five earlier dry runs replayed the answer keys. All five
+scored 64/64 and counted toward a readiness subcheck. The overall
+check still failed. Those runs exercise the scoring path. They give
+no model baseline from which to measure a decline.
+
+[Try the four-item scorer](../experiments/decision_lab/reader_lab.py).
+Run `python3 reader_lab.py` with Python 3.9 or later. The invented
+candidate answers and copied key have identical text. Both earn four
+loose credits. Only the candidate is eligible. By contrast, the four
+wrong letters are valid decisions worth zero. An empty reply leaves
+the attempt in the denominator.
+
+The exercise trusts an origin label. In a real run, bind the answer
+to the producing process and attempt before scoring. A perfect format
+check alone would accept the copied key. A reliable origin record alone
+would still let a permissive parser score a refusal as a choice.
 
 ### Could this route ever get full marks? {#answer-range}
 

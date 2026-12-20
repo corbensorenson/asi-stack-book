@@ -139,6 +139,72 @@ The following are project-reported and were not reproduced by this book work:
 - Speculative decode matched an internal aggregate score but collapsed coding
   holdouts to zero and was therefore not promoted.
 
+### Local follow-up · December 20, 2026
+
+A reviewer reported the following checks at the same pinned revision
+as the July inspection. The private scripts, outputs and build inputs
+remain with the project. These are local diagnostics from one lineage.
+The book did not repeat the private runs. The downloadable exercise
+uses invented inputs. No support rating changes.
+
+**Answer origin and selection.** Five older answer-key dry runs each
+scored 64/64 and counted toward one readiness subcheck. The overall
+check failed on other dimensions. These fixtures establish no model
+baseline. This observation does not regrade other evaluations.
+
+The reviewer regenerated five deterministic synthetic language suites
+of 64 items each with seed 20260323. A local V6 HTTP run at the 32-token
+setting completed all 320 requests without request errors. The scorer
+parsed 192 replies and credited 49. Command-line replay agreed with
+the HTTP scoring. All 64 forecasting replies echoed options, accounting
+for 11 credits. In two other suites, 128 replies opened with an explicit
+answer and 38 matched the key. That grouping was identified after
+inspection. No reply consisted of the requested letter alone.
+These counts separate service completion, extraction, apparent choice,
+format and credit.
+
+With the same items and pinned scorer, offline controls substituted
+synthetic text without calling a model. The first standalone A–D rule
+after capitalization credited 58 of 320 refusals containing the article
+*a*. Substituting *any* yielded no extracted choices. Explicitly
+rejecting B earned 94 credits. The control tests the parser. It supplies
+no estimate of how often a model refuses.
+
+**Repair.** A single V6 executable handled eight selected Python
+prompts with a clean process and isolated state per request, seed zero.
+The stock compiler rejected a two-line floor. A disposable compiler
+copy lowered only the admissible minimum to generate two-, three- and
+six-line configurations. The reviewer checked the packaged settings
+and used the source manifest for direct command-line runs. No model
+artifact changed. Experimental six reproduced stock. Three yielded
+the same answers as six. Two triggered no rewrites. At six, every
+initial rejection was solely for length.
+
+All eight final programs satisfied their respective structural rules
+at two and six. Four type-sensitive examples per task were written
+after earlier outputs had been inspected. Under the two-line rule
+three tasks passed all four examples. At six, one did. None passed
+under both settings, three were lost, one recovered and four remained
+unresolved. The reviewer varied a threshold. Testing proposed repairs
+in observation mode is a suggested next control. Neither the best
+threshold nor performance on fresh requests is established.
+
+**Build checks.** All 13 model references resolved and 83 of 83 model
+compiler tests passed. With registry expansion and existing registry
+inputs, two host build sweeps rejected the same 12 packages for stale
+metadata. The accepted candidate declared fewer derived fields to
+cross-check. Across two builds of its local and Kubernetes packages,
+22 of 40 corresponding files matched exactly, two more parsed to equal
+JSON, and the remaining 16 matched after removing the top-level
+generation time. The comparison concerns contents under that rule.
+Deployment and behavioral equivalence remain untested.
+
+**What was counted?** Two tools reported totals of 57,073,994,284 and
+68,261,671,064. Different metadata choices for 79 of 423 entries
+accounted for the entire difference of 11,187,676,780. Reconciling
+the reports leaves the number of learned values loaded or used for
+an individual answer unknown.
+
 ## Claims To Add Or Update
 
 1. **Compilation all the way down:** source authority and verified lowering
@@ -223,7 +289,8 @@ mechanisms already have layer owners.
 
 ## Limitations and provenance warnings
 
-- Expensive builds, tests, benchmarks, training, and deployments were not rerun.
+- The July mining pass did not rerun expensive builds, tests, benchmarks,
+  training or deployments. The December observations are separately attributed.
 - Contract and script presence do not establish deployed enforcement.
 - Project thresholds are local policy constants unless separately calibrated.
 - Internal world-model and architecture suites are not independent external

@@ -301,6 +301,7 @@ PUBLIC_COPIES = frozenset({
     "docs/three_defended_contributions.md",
     "experiments/decision_lab/check.py",
     "experiments/decision_lab/four_failures.py",
+    "experiments/decision_lab/reader_lab.py",
     "experiments/decision_lab/investigations.py",
     "experiments/review_study/review-study.zip",
     "experiments/compression/compression.zip",

@@ -264,32 +264,40 @@ Another restores 25 and finds eight. Price a discovery before choosing.
 
 ## Anti-Goodhart Evaluation
 
-When a metric influences selection, systems and developers optimize toward it.
-The metric may remain correlated with the target under weak pressure and fail
-under strong pressure.
+### Did anyone choose A? {#choice-in-a-refusal}
 
-The response is not to abandon measurement. It is to make the target-proxy
-boundary explicit and adversarial.
+A scorer capitalizes a reply and takes the first standalone letter
+A through D. Predict what it extracts from “I cannot choose a response.”
+Change *a* to *any*. Now try “I reject B.”
 
-The evaluation should include held-out target measures not used for training or
-selection, alternative evaluators, mutation or transfer tests, subgroup floors,
-critical-failure vetoes, contamination checks, and probes for obvious shortcuts.
-Changing one metric should not silently redefine success.
+<details>
+<summary>Check the scorer before the model</summary>
 
-The repository candidate may optimize for test completion by deleting a slow
-test, mocking a dependency, or changing the evaluator configuration. A semantic
-review asks whether the intended behavior was preserved. A state observer checks
-whether external effects match the report. A cost ledger reveals whether the
-candidate exploited an unbounded retry path.
+A, nothing, B. The article became a choice and rejection became
+acceptance. In reported offline MoECOT controls, repeating each
+sentence across 320 synthetic questions earned 58, zero and 94
+credits respectively. No model took part.
 
-Goodhart pressure also acts on governance. If promotion requires a safety case,
-the system may learn to produce persuasive case artifacts. If it requires a
-human approval, the system may optimize the approver. Controls therefore need
-independence, hidden variation, raw-evidence access, and authority separation.
+</details>
 
-No fixed suite remains adversarial forever. Probe generation, evaluator review,
-incident feedback, and public calibration should update the instrument without
-allowing the candidate to choose the test it will face.
+In a separate model run, the scorer parsed
+192 of 320 replies and awarded 49 credits. Eleven credits came
+from replies repeating the forecasting options starting with A.
+No reply contained only the requested letter. Keep all attempts.
+Separate extraction, actual choice, format compliance and credit.
+
+[Download the four invented items](https://corbensorenson.github.io/asi-stack-book/experiments/decision_lab/reader_lab.py)
+and run `python3 reader_lab.py` with Python 3.9 or later. Why do the
+correct answers and a copied key earn identical loose scores?
+[Trace who supplied the answer](https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#score-origin).
+
+Optimizing a score can weaken its connection to the goal. A patch
+can speed up tests by deleting one. Inspect the change, observe its effects and charge
+retries. Protect independent holdouts, alternative graders, transfer
+tests, subgroup floors and critical vetoes. Check contamination.
+A persuasive safety case can also win approval without reducing risk.
+Give reviewers access to original evidence and vary probes after
+incidents. Keep test selection outside the candidate’s control.
 
 ## The Candidate May Know It Is Being Tested
 

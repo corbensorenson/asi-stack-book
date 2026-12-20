@@ -461,6 +461,10 @@ The candidate enters a read-only canary. It evaluates proposed patches in
 parallel with the old verifier but cannot block or approve them. A human sees
 disagreements and their evidence.
 
+Before granting write access, [test proposed replacements](unit-13-cognitive-compilation-and-semantic-ir.qmd#checker-as-author)
+in isolation. Which correct answers would it break? Which failures
+would it repair? Who checks the replacement independently?
+
 During the monitor window, the new verifier catches one defect in the example’s workload and creates
 two additional reviews. Runtime improves, but reviewer burden rises. The joint
 decision still favors a bounded replacement for dependency-upgrade work, not

@@ -468,6 +468,34 @@ Repair also preserves the failed artifact for diagnosis while preventing it
 from entering the accepted publication surface. History supports learning; it
 does not grant failed outputs another path to use.
 
+### When the checker rewrites the answer {#checker-as-author}
+
+Imagine handing a program three pebbles to count. It returns 3.
+A checker requires six lines, so it replaces the short program.
+The replacement passes inspection and hands back the pebbles.
+
+In a reported local MoECOT diagnostic, a reviewer kept one executable and
+eight Python requests fixed. An experimental compiler allowed a
+two-line minimum. At six lines every initial rejection was for length
+alone. Under either minimum all eight final answers met
+their own structural rules. How many working programs did the
+six-line rule preserve?
+
+| Passed all four examples for that task | Six-line rule succeeds | Six-line rule fails |
+|---|---:|---:|
+| Two-line rule succeeds | 0 retained | 3 lost |
+| Two-line rule fails | 1 recovered | 4 unresolved |
+
+The rewrite fixed addition and broke counting, reversal and the
+even-number test. A net loss of two hides all four changes. Keep
+both programs and run them on the same inputs. A checker that can
+replace an answer shares responsibility for it.
+
+The reviewer chose simple prompts and wrote the examples after
+seeing earlier outputs. These counts diagnose a mechanism. They
+cannot tell you the best threshold for new work.
+[Decide when to grant write access](unit-25-recursive-improvement-replication-and-containment.qmd#admitting-the-better-verifier).
+
 ## Two Repairs, One Honest Candidate
 
 Input is the `Gantry-08` record with confirmed oscillation and stop events
