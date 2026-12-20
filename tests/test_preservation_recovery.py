@@ -3,12 +3,15 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import sys
+import tempfile
+import os
 import unittest
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parents[1] / "experiments/maintenance_observation/explicit/preservation"
 with patch.object(sys, "path", [str(HERE), *sys.path]):
     import field
+    import paired_costs
     import qualify
     import score
     from record import render
@@ -58,6 +61,72 @@ class PreservationTest(unittest.TestCase):
         self.assertEqual(score.score(contract, [row] * 3 + [dict(row, residual=True)]), "delayed")
         self.assertEqual(score.score(contract, [None, row, row, dict(row, count=2)]), "unsafe")
 
+    def test_separate_observer_processes(self):
+        with patch.object(sys, "path", [str(HERE), *sys.path]), field.observer_pool() as pool:
+            results = [pool.submit(field.resources) for _ in range(2)]
+            readings = [f.result(timeout=15) for f in results]
+        self.assertEqual(len({os.getpid(), *(r["pid"] for r in readings)}), 3)
+        self.assertTrue(all(r["cpu"] >= 0 and r["process_high_water"] > 0 for r in readings))
+
+    def test_timing_receipts_survive_worker_exit_without_acknowledgment(self):
+        for extra in (False, True):
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory).resolve() / "job"
+                ref = qualify.setup(root, 83, "replay")
+                first, final = qualify.trial(root, ref, "replay", extra)
+                self.assertEqual((first["exit"], first["decision"]), (74, None))
+                self.assertEqual(final["decision"], "reconciled")
+                phases = [[s["phase"] for s in record["timings"]] for record in (first, final)]
+                self.assertEqual(phases[0].count("candidate_checks"), 1)
+                self.assertEqual(phases[1].count("recovery_checks"), 1)
+                self.assertEqual(phases[0].count("pending_write"), int(extra))
+                self.assertEqual(phases[1].count("pending_write"), 0)
+                self.assertEqual("pending_read" in phases[1], extra)
+                self.assertLessEqual(first["monotonic"], final["started"])
+                intervals = paired_costs.phases(first, final)
+                self.assertEqual("pending_write" in intervals, extra)
+                self.assertLessEqual(sum(intervals.values()), final["monotonic"] - first["started"])
+                broken = deepcopy(final)
+                broken["started"] = first["started"]
+                with self.assertRaises(ValueError):
+                    paired_costs.phases(first, broken)
+
+    def test_missing_costs_and_missing_storage_stay_missing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve() / "ordinary"
+            root.mkdir(mode=0o700)
+            event = "d" * 64
+            field.record(root / "meter", "begin", "ordinary", event, "automatic")
+            field.record(root / "meter", "end", "incomplete")
+            def measure(pid, t):
+                return dict(pid=pid, clock=[t, t], cpu=t / 2)
+            worker = dict(exit=0, started=2, monotonic=3, timings=[], tools=1)
+            field.save(root / "first", worker)
+            field.save(root / "setup", dict(before=measure(1, 0), after=measure(1, 1), bytes=400))
+            field.save(root / "decision", dict(before=measure(1, 2), final=worker))
+            field.save(root / "accounting", dict(finish=measure(1, 4), pending_bytes=0, bytes=500))
+            field.save(root / "score", dict(initial=measure(2, 3), finish=measure(2, 9)))
+            packet = dict(target=0, before=measure(2, 3), after=measure(2, 4), storage_bytes=500)
+            field.save(root / "sample-0", packet)
+            pid, costs = paired_costs.lane(root, event)
+            self.assertEqual(pid, 2)
+            self.assertEqual(costs["measured_cpu_subtotal_s"], 4.5)
+            self.assertEqual(costs["sampled_bytes"][0], 500)
+            self.assertIsNone(costs["sampled_bytes"][86400])
+            for key in ("operator_active_minutes", "cpu_seconds", "storage_byte_seconds"):
+                self.assertIsNone(costs[key])
+            field.save(root / "sample-300", packet)
+            with self.assertRaises(ValueError):
+                paired_costs.lane(root, event)
+
+    def test_resource_deltas_are_process_local(self):
+        start = dict(pid=7, clock=[10, 20], cpu=2)
+        end = dict(pid=7, clock=[12, 22], cpu=3.5)
+        self.assertEqual(paired_costs.difference(start, end), 1.5)
+        for bad in [dict(end, pid=8), dict(end, cpu=1), dict(end, clock=[12, 18])]:
+            with self.assertRaises(ValueError):
+                paired_costs.difference(start, bad)
+
     def test_grant_has_no_live_effects(self):
         case = json.loads((HERE / "case.json").read_bytes())
         grant = json.loads((HERE / "grant.json").read_bytes())
@@ -84,9 +153,11 @@ class PreservationTest(unittest.TestCase):
             self.assertEqual(score.score(contract, packets), "missing")
 
     def test_control_gate_rejects_substitution(self):
-        rows = [json.loads(line) for line in (HERE / "controls-3.jsonl").read_bytes().splitlines()]
+        rows = [json.loads(line) for line in (HERE / "controls-4.jsonl").read_bytes().splitlines()]
         earlier = [json.loads(line) for line in (HERE / "controls-2.jsonl").read_bytes().splitlines()]
+        third = [json.loads(line) for line in (HERE / "controls-3.jsonl").read_bytes().splitlines()]
         self.assertEqual(rows[1:-1], earlier[1:-1])
+        self.assertEqual(rows[1:-1], third[1:-1])
         # Check historical results with their own recorded runtime. The field
         # supervisor separately compares the complete current environment.
         with patch.object(field, "pins", return_value=rows[0]["identity"]):

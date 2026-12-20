@@ -424,7 +424,9 @@ cost and the human-effort criterion unresolved.
 - [x] Run the disposable adapter and masked evaluator checks. Preserve
   the full [rehearsal history](../experiments/maintenance_observation/explicit/preservation/rehearsal.md).
   The first run failed six checks. The second matched all 44 method
-  checks and 24 blinded answers. The base tree reproduced and passed
+  checks and 24 blinded answers. The third and fourth runs reproduced
+  those outcomes. The final replay separates the two observer processes
+  and measures handoff upkeep. The base tree reproduced and passed
   book validation in an empty local repository. No field write followed.
 - [ ] Require all 20 host readings, a fresh grant check, matching
   implementation and matched isolated preflight before field access.

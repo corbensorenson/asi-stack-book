@@ -61,9 +61,13 @@ Neither command opens the development envelope or starts a field trial.
 The [third run](controls-3.jsonl) follows `7dc26d771`. The supervisor
 now compares each of the four observed counts with its expected value,
 checks the rehearsal clocks and charges setup toward the active budget.
-All 68 interior rows reproduced exactly. Use this last record to check the
-current code and runtime. The second record remains historical. A repeat
-of the same inputs adds no independent observations.
+All 68 interior rows reproduced exactly.
+
+The [fourth run](controls-4.jsonl) follows `600c7641e`. It repeats all
+44 method checks and 24 blinded cases after separating CPU accounting
+and adding worker timing records. All 68 decisions and counts matched
+the third run. Use this fourth record for the current implementation.
+Repeating the same inputs adds no independent observations.
 
 A command without `--start` checks prerequisites only. Supply the
 original external development directory as `CASE_DIR`. Never substitute
@@ -71,7 +75,7 @@ an earlier admission or a protected directory.
 
 ```sh
 r=experiments/maintenance_observation/explicit/preservation
-python3 -B "$r/field.py" "$CASE_DIR" "$r/controls-3.jsonl"
+python3 -B "$r/field.py" "$CASE_DIR" "$r/controls-4.jsonl"
 ```
 
 Recheck owner authorization before starting. If any gate fails, leave
@@ -82,9 +86,18 @@ registered supervisor may consume the single attempt. It retains the
 attempt marker even on failure. Do not rerun it after a missed sample.
 
 The two active trials run in order. Their observation periods overlap.
-The supervisor records process and child CPU, high-water memory and
-storage samples. They can overlap across members. Do not turn shared
-process counters into exact per-method costs or snapshots into exact
-byte-seconds. If the affected comparison lacks measurements it stays
-unresolved, including operator minutes at entry. A correct record does
-not establish a publication benefit.
+Each observer has a dedicated scheduler process. CPU deltas cover setup,
+active work and observation separately. Time spent reading or writing
+the pending note and running acceptance checks falls inside worker
+time. Never add those intervals a second time. The worker emits timing
+records before the assigned exit without claiming delivery.
+
+After the pair ends, run `python3 -B "$r/../paired_costs.py" "$CASE_DIR"`.
+The [accounting reader](../paired_costs.py) rejects mixed observer
+identities and overlapping worker intervals. It reports measured CPU
+subtotals, elapsed time from setup through scoring and storage samples.
+Launch overhead, shared intake and some engineering time are unassigned.
+The high-water marks are process readings. They cannot establish a
+simultaneous memory peak for an entire process tree. Sampled sizes cannot
+establish exact byte-seconds. Operator entry is incomplete. The total
+cost comparison stays unresolved.
