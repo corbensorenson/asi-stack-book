@@ -1,0 +1,10 @@
+{
+ "badge":[["eq","enabled",1],[[{"serial":14},1],[{"enabled":0},0],[{"enabled":0,"serial":22},0]]],
+ "cut":[["and",["le","error","drawing"],["or",["eq","revision",1],["le","error","material"]]],[[{"order":17},0],[{"revision":1},1],[{"error":2},1],[{"drawing":1,"material":5},0]]],
+ "archive":[["and",["ne","vault1",null],["ne","vault2",null],["ne","vault1","vault2"]],[[{"vault2":"oak"},0],[{"vault2":"elm"},1],[{"vault1":null,"vault2":"fir"},0]]],
+ "rain":[["and","dry","other_dry","gauge"],[[{"gauge":0},0],[{"other_dry":0},0],[{"mirror":0},1],[{"dry":0},0]]],
+ "tiles":[["and","frame_ok",["eq","epoch","current"]],[[{"theme":"red"},1],[{"epoch":4},0],[{"frame_ok":0},0]]],
+ "meter":[["and",["eq","unit","stamp"],["le",10,"reading"],["le","reading",30]],[[{"unit":"cm","reading":30},1],[{"unit":"cm","reading":9},0],[{"unit":"mm"},0],[{"unit":"cm","reading":10},1],[{"unit":"cm","reading":31},0]]],
+ "press":[["le",["mul",9,["add","counted","omitted"]],["mul",10,"good"]],[[{"omitted":0},1],[{"good":99,"omitted":10},1],[{"good":89,"omitted":0},0]]],
+ "lamp":[["le",["add",5,["add","new","adapter"]],"old"],[[{"adapter":5},1],[{"adapter":6},0],[{"old":35},0]]]
+}

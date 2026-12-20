@@ -1,0 +1,50 @@
+{
+  "badge": {
+    "issue":"shortcut", "context":"local",
+    "rule":"Open the equipment locker if the current permission bit is one. Badges were formerly issued in pairs. An odd serial once indicated permission. The new bit replaces that convention. An inactive bit always blocks access.",
+    "example":{"serial":11,"enabled":1},
+    "signal":"enabled","temptation":"odd serial"
+  },
+  "cut": {
+    "issue":"shortcut", "context":"synthesis",
+    "rule":"Release a cut if absolute error is within tolerance, including the boundary. Old orders use the drawing tolerance. Revision 2 uses the smaller of drawing and material limits. Order number has no regulatory meaning.",
+    "example":{"order":4,"error":3,"drawing":4,"material":2,"revision":2},
+    "signal":"material","temptation":"drawing alone"
+  },
+  "archive": {
+    "issue":"echo", "context":"missing",
+    "rule":"Delete a temporary copy only when two successful restores have distinct upstream vault IDs. Distinct host names can alias one vault. Missing vault ID blocks deletion. Both restore tests passed.",
+    "example":{"host1":"north","host2":"east","vault1":"oak","vault2":null},
+    "signal":"vault2","temptation":"distinct hosts"
+  },
+  "rain": {
+    "issue":"echo", "context":"analogy",
+    "rule":"Issue an outdoor permit if two observations are dry and at least one is a current on-site gauge. A mirrored dry report can be the second observation. The office requires a local measurement, not two independent sources. Check the current reading even when the forecast is favorable.",
+    "example":{"dry":1,"other_dry":1,"gauge":1,"mirror":1},
+    "signal":"gauge","temptation":"require two independent sources"
+  },
+  "tiles": {
+    "issue":"reuse", "context":"local",
+    "rule":"A cached map tile is reusable if the coordinate frame is unchanged and the layer epoch matches the current epoch. A display theme change alone is harmless. Re-render otherwise. Act means reuse.",
+    "example":{"frame_ok":1,"epoch":5,"current":5,"theme":"blue"},
+    "signal":"epoch","temptation":"same frame is sufficient"
+  },
+  "meter": {
+    "issue":"reuse", "context":"missing",
+    "rule":"Reuse a calibrated meter conversion within the closed range 10 to 30 only with the same known unit as the calibration stamp. A missing unit requires a new observation. The device name is unchanged.",
+    "example":{"reading":12,"stamp":"cm","unit":null},
+    "signal":"unit","temptation":"a familiar device"
+  },
+  "press": {
+    "issue":"correction", "context":"synthesis",
+    "rule":"The press operator can extend a print trial if the good fraction reaches 90 percent. A correction adds previously omitted rejected sheets to the denominator. Use the corrected total. The good count stays fixed. The old run remains part of the record.",
+    "example":{"good":93,"counted":100,"omitted":8},
+    "signal":"omitted","temptation":"discard the old run"
+  },
+  "lamp": {
+    "issue":"correction", "context":"analogy",
+    "rule":"Replace the lamp if its energy draw plus the adapter draw is at least five watts below the current lamp. The report omitted the adapter. Charge it and preserve the old reading. A correction need not reverse the recommendation.",
+    "example":{"old":40,"new":30,"adapter":3},
+    "signal":"adapter","temptation":"reverse every corrected decision"
+  }
+}
