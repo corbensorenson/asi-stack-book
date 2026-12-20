@@ -103,6 +103,32 @@ def december_19_readings() -> dict:
     return json.loads(raw)["chapters"]
 
 
+# Only these exact revisions were compared with the last-shift prompts.
+SHIFT_READINGS = {
+    "b1b712b131d86f3be64fe9a9e6c1d34e8b7a93bd768a4d938556fe06b7838901":
+        ("c94fe45cc6b6848df5bed528973a811ac5f379ab912451aabf35ad8d325d50f2",
+         "A delivered LS-19 ticket leaves the forum disputed. The public board criteria remain open."),
+    "735c19f3bc9db50f5ccec62aa66ec7dcf992c1ce5ad3a284593ecaf60d55630d":
+        ("01b1f49e2587c9dff28552056cbd5bb809117d1d8bf13f25b5a1e98155b82b4c",
+         "Changing one field in the supplied probe list measures no checkpoint resumption."),
+    "efe95b09614a4250f343d2b4d8d361fa7dbe75f26568c094f04afb693587ce05":
+        ("ca14531cf91ead2ddcfce76f63b901e17802b1ce76326fdccc50c522494ef799",
+         "The family prompt adds no project observation or change to the eight-project comparison."),
+    "d86eede245829b115c6a0e70526097f8021f9d14101ddf37066027c8ba13903a":
+        ("96195289305aecdce353e8e108ef72c139937deec9eb6194f4935bf472e87481",
+         "The dispatch rule assigns priority in a fixture. It cannot establish sensor calibration or error independence."),
+    "6f3f3ea5a439bbd5d2326a225e8a5e10e29d6f247bfab853e5f248e8aaa17dc5":
+        ("0fef20d891d5871878bf4370ca3c23d92e65558c8f99d550b4fe921bb1009131",
+         "The paired worlds separate a permitted observation from prediction. Intervention evidence remains unresolved."),
+    "a01c176b8d129928ff92748aab1d589b7b074077fb59d373a225cff27cbab855":
+        ("09c3c644f35e55ba612796db9c8e1b8fcf1d9d9647514416eb90cd549147c19f",
+         "Two unavailable resources supply no operational witness for a technical adapter."),
+    "e60081456d376dc58e06aff4fdfc2aaaffd131e8090df9f577b724e6908938cd":
+        ("6f8329198b662bfbeace2f0b8c5d20299857bd008103c864d4530e99d92d32f3",
+         "Status recovery is an exercise. The burden of proving timely rider receipt still stands."),
+}
+
+
 def editorial_review() -> dict:
     raw = REVIEW.read_bytes()
     if hashlib.sha256(raw).hexdigest() != REVIEW_SHA256:
@@ -159,6 +185,9 @@ def editorial_review() -> dict:
     for group in ("chapters", "owner_repairs"):
         for item in review[group].values():
             if successor := additions.get(item["chapter_sha256"]):
+                item["chapter_sha256"], reason = successor
+                item["reading"] += " December 20. " + reason
+            if successor := SHIFT_READINGS.get(item["chapter_sha256"]):
                 item["chapter_sha256"], reason = successor
                 item["reading"] += " December 20. " + reason
     return review

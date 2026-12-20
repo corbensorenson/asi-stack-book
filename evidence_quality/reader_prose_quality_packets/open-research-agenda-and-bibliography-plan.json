@@ -2,7 +2,7 @@
   "schema_version": "asi_stack.p7_1c_reader_prose_quality_packet.v1",
   "chapter_id": "open-research-agenda-and-bibliography-plan",
   "chapter_file": "chapters/open-research-agenda-and-bibliography-plan.qmd",
-  "chapter_sha256": "25a65fc1f16b8492d254b87d7d17e97e0446de47c2aa073ab21ecb59a9850562",
+  "chapter_sha256": "fdd784b35be52226dc964f5648eb62aeb8bcdc23fa627a01c93a084384f997a4",
   "chapter_role": "speculative-research",
   "reader_spine_unit": "unit-22-living-book-and-agenda",
   "review_state": "digest_bound_editorial_pass",
@@ -17,8 +17,17 @@
   },
   "worked_trace": {
     "heading": "Reference-use trace: four ways a source can enter without becoming evidence",
-    "state_labels": ["intake", "deduplication_and_boundary_check", "routing_decision", "required_work", "no_support_change"],
-    "source_or_fixture_refs": ["tests/fixtures/protocol_records/new_paper_triage_scenario.valid.json", "scripts/validate_protocol_examples.py"],
+    "state_labels": [
+      "intake",
+      "deduplication_and_boundary_check",
+      "routing_decision",
+      "required_work",
+      "no_support_change"
+    ],
+    "source_or_fixture_refs": [
+      "tests/fixtures/protocol_records/new_paper_triage_scenario.valid.json",
+      "scripts/validate_protocol_examples.py"
+    ],
     "maximum_inference": "The fixture validates four synthetic source-routing decision shapes and their blockers; it does not evaluate a real source, add a chapter, prove citation accuracy, or change support."
   },
   "counterexample_or_simpler_baseline": "A static bibliography keeps every title and encourages inference from source count. The admission gate instead records the owner, direct-review state, deduplication result, blockers, and exact route before prose changes.",
@@ -29,7 +38,12 @@
     "support_state": "argument",
     "anchor": "Research Backlog Admission and Closure Contract"
   },
-  "claim_atom_and_source_links": ["open-research-agenda-and-bibliography-plan.core", "verification_bandwidth", "benchmaxxing", "ext_lean4_theorem_proving"],
+  "claim_atom_and_source_links": [
+    "open-research-agenda-and-bibliography-plan.core",
+    "verification_bandwidth",
+    "benchmaxxing",
+    "ext_lean4_theorem_proving"
+  ],
   "caveat_consolidation": {
     "local_caveat": "The scene explicitly identifies itself as a synthetic reference-use trace rather than a real paper review.",
     "consolidated_disposition": "Citation accuracy, source access, permission, direct passage review, chapter-boundary, reproduction, and support limitations remain in the relevant agenda and source-crosswalk surfaces.",
@@ -46,7 +60,7 @@
   },
   "editorial_diagnostics": {
     "mega_sentence_disposition": "The reader claim and rule present the route before the retained exact admission-and-closure contract.",
-    "hedge_disposition": "The reference-use exemption states its synthetic boundary once and preserves distinct source and evidence limits elsewhere. 20 December 2026. The final exercise now links the equal-chance replay. The service-wide comparison remains prospective and the source-use boundaries remain unchanged. The last shift now stands outside Source crosswalk in both modes. The position of the worked answer changes, with the same synthetic problem and limits.",
+    "hedge_disposition": "The reference-use exemption states its synthetic boundary once and preserves distinct source and evidence limits elsewhere. 20 December 2026. The final exercise now links the equal-chance replay. The service-wide comparison remains prospective and the source-use boundaries remain unchanged. The last shift now stands outside Source crosswalk in both modes. The position of the worked answer changes, with the same synthetic problem and limits. December 20. The LS-07 prompt on op-7, a priced recovery is inspectable practice. It adds no measured outcome.",
     "table_disposition": "The routing table is retained as the primary reference interaction, while exhaustive backlog bookkeeping remains off the narrative path."
   },
   "non_claims": [

@@ -174,10 +174,13 @@ def check_decision(row, decision, path):
     """Metadata is inert. Never run a command supplied by a search response."""
     replay = decision["replay"]
     name = path.removeprefix("agent/decisions/").removesuffix(".json")
-    if (name not in {"acquisition", "oversight", "oversight_v2"}
+    shift = name == "last_shift"
+    directory = "last_shift" if shift else "intelligence_development"
+    arguments = ["run.py", "--case", "LS-07"] if shift else [f"check_{name}.py"]
+    if (name not in {"acquisition", "oversight", "oversight_v2", "last_shift"}
             or path != f"agent/decisions/{name}.json"
-            or replay["path"] != f"experiments/intelligence_development/{name}.zip"
-            or replay["argv"] != ["python3", "-ISB", f"check_{name}.py"]
+            or replay["path"] != f"experiments/{directory}/{name}.zip"
+            or replay["argv"] != ["python3", "-ISB", *arguments]
             or not replay["requires_explicit_execution"]
             or not re.fullmatch("[a-f0-9]{40}", decision["evidence_revision"])
             or not re.fullmatch("[a-f0-9]{64}", replay["sha256"])

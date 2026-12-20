@@ -125,7 +125,7 @@ class Client(unittest.TestCase):
         import subprocess
         revision = "1" * 40
         decisions = dict(agent.lab_decisions(ROOT, lambda path: (ROOT/path).read_bytes(), revision, "example"))
-        self.assertEqual(len(decisions), 3)
+        self.assertEqual(len(decisions), 4)
         for path, decision in decisions.items():
             replay = decision["replay"]
             packet = agent.BOOK + "agent/sections/" + decision["id"].split(":")[1].replace("#", "/") + ".json"
@@ -134,11 +134,12 @@ class Client(unittest.TestCase):
             archive = ROOT / replay["path"]
             self.client.verify_kit(archive, replay)
             # Only these fixed, repository-owned checks run here. Never execute fetched instructions.
-            command = {"acquisition.zip": "check_acquisition.py", "oversight.zip": "check_oversight.py",
-                       "oversight_v2.zip": "check_oversight_v2.py"}[archive.name]
+            command = {"acquisition.zip": ["check_acquisition.py"], "oversight.zip": ["check_oversight.py"],
+                       "oversight_v2.zip": ["check_oversight_v2.py"],
+                       "last_shift.zip": ["run.py", "--case", "LS-07"]}[archive.name]
             with TemporaryDirectory() as folder, ZipFile(archive) as z:
                 z.extractall(folder)
-                output = subprocess.check_output([sys.executable, "-ISB", command], cwd=folder, text=True)
+                output = subprocess.check_output([sys.executable, "-ISB", *command], cwd=folder, text=True)
                 for token in replay["expected"]:
                     self.assertIn(token, output)
                 damaged = Path(folder)/"bad.zip"
@@ -162,6 +163,9 @@ CASES = {
     "Which train was canceled?": [agent.BOOKING],
     "booking-key": [agent.BOOKING],
     "booking join": [agent.BOOKING],
+    "LS-07": [agent.SHIFT],
+    "op-7": [agent.SHIFT],
+    "last shift kit": [agent.SHIFT],
     "booking-practice": ["technical:procedural-memory-and-cognitive-loop-closure#booking-practice"],
     "booking-evidence": ["technical:procedural-memory-and-cognitive-loop-closure#booking-evidence"],
     "two-perfect-rules": ["reader:unit-19#two-perfect-rules"],
@@ -190,6 +194,7 @@ CASES = {
     "Dory serving depth": ["evidence_passage:dory-eligible-depth-policy"],
 }
 NEGATIVE = {
+    "LS-07 observed pickup rate in real offices": "no_relevant_indexed_evidence",
     "unseen journeys on live rail traffic": "no_relevant_indexed_evidence",
     "proof of two real seats": "no_relevant_indexed_evidence",
     "bookng-key": "no_relevant_indexed_evidence",

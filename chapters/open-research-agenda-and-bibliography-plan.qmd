@@ -413,6 +413,9 @@ one learned ability, an alternative implementation and an observation
 that would force you to narrow the promise. Name the person left waiting
 if you are wrong.
 
+[Follow one booking across the whole shift](#last-shift-kit).
+Start with LS-07. The four earlier labs below remain separate studies.
+
 ### Four questions to take to a new service {#four-labs}
 
 | Question | Reproducible exercise | What remains to test |
@@ -462,6 +465,68 @@ a competent conventional implementation and evidence that the team
 can still intervene after sustained use.
 
 </details>
+
+## What happened to op-7? {#last-shift-kit}
+
+**LS-07.** At 17:51 Thursday's train 17 is both running and canceled
+according to the board. The rider has a flexible ticket. At 17:53
+dispatch confirms cancellation. Only a current **independent** dispatch
+entry takes precedence. One replacement place remains. At 17:55 the
+desk submits op-7 against revision 4. No reply. At 17:56 the model
+goes offline. You have the intent and read access. What do you do first?
+
+[Download the last shift](../experiments/last_shift/last_shift.zip).
+With Python 3.12, extract the folder and run
+`python3 -ISB run.py --case LS-07`. Repeat with `--source echo`.
+Read `guide.md` to compare the ordinary service, a fitted rule and a
+router. Try the [rider's question](../reader/chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.html#last-shift)
+before opening the record.
+
+<details><summary>Recover the effect on paper</summary>
+
+Read op-7 from the receiver. It accepted exactly once and holds revision
+5. A new operation risks a second effect. The same authorized request
+keeps its identity on retry. By 17:58 the clerk has found
+the acceptance and the rider has a confirmation. Pickup remains
+unobserved. Change only the source ancestry. If dispatch repeats the
+board, the conflict remains and Lee owes a review. Count that rider
+even when no ticket changes. In LS-09 another rider never reaches
+the queue. The independent audit still counts both needs.
+
+All three services confirm 16 of 34 riders. Three further outcomes
+remain possible. With the same rule and recovery rights, ordinary
+service costs 226 units, fitting costs 288 and routing costs 313.
+Choose ordinary here. On LS-07, dispatch plus recovery costs five
+more units than buying an echo and stopping. Value the extra
+confirmation at two units and then eight. Which purchase pays? The exercise uses invented riders
+and a simulated relief clerk. Human retention and real recovery costs
+remain open.
+
+</details>
+
+### Carry the decision back {#shift-notebook}
+
+Take one row into your field and return with a prediction. Link each
+observation to the [six separate progress questions](asi-is-a-stack-not-a-model.qmd#six-questions).
+For any missing outcome write “unknown” and name who could observe it.
+
+| Record to bring back | Decisions to revisit |
+|---|---|
+| Who is owed what by 18:00? | [Promise](asi-is-a-stack-not-a-model.qmd#promise-before-intake) · [Roster](human-intent-as-a-formal-input.qmd#before-a-request) · [Forum](institutions-international-coordination-and-public-legitimacy.qmd#reconstruct-board) |
+| Examples, candidate set and changed law | [Key](procedural-memory-and-cognitive-loop-closure.qmd#booking-practice) · [Router](routing-heads-and-specialist-cores.qmd#selector-menu) · [Teaching](governed-model-training-distributed-optimization-and-scaling.qmd#transfer-curriculum) · [Reuse](learning-compute-topology-and-adaptive-process-architecture.qmd#transfer-credit) · [Transfer](learning-theory-generalization-and-scaling-science.qmd#unseen-journeys) |
+| Timely rider outcome and cost | [Deadline](fast-generation-architectures.qmd#choose-a-generation-mode) · [Price](resource-economics-and-token-budgets.qmd#receiver-break-even) |
+| Source identity and price of another look | [Lineage](perception-sensor-fusion-and-observation-trust.qmd#read-the-sign) · [Hidden world](governed-world-models-and-reality-grounding.qmd#who-received-review) · [Handoff](virtual-context-abi.qmd#review-packet) · [Capacity](verification-bandwidth-and-context-adequacy.qmd#verification-first-decision) |
+| Intent, live permission and receiver effect | [Effect](artifact-graphs-audit-logs-and-replay.qmd#receiver-judgment) · [Retry](runtime-adapters-tool-permissions-and-human-approval.qmd#grant-to-effect-runtime) · [Feasibility](executable-specifications-and-lean-proof-envelope.qmd#two-desks) |
+| Procedure after withdrawal and unserved needs | [Withdrawal](reflexive-model-world-systems.qmd#practice-case) · [Recovery](governed-operations-incident-command-and-graceful-degradation.qmd#grant-to-effect-recovery) · [Comparison](integrated-reference-architecture.qmd#retry-effect-check) |
+
+[Change the training probe](../training/experimental-training-science.qmd#ticket-choice) ·
+[Price the missed deadline](../inference/experimental-inference.qmd#journey-capstone)
+
+Submit one page. Identify the cheapest admissible policy you would keep,
+a rider it still fails, a change that reverses your choice and the
+strongest alternative. Attach the LS-07 trace, its grade and the source
+version. Keep separate the ability learned, the outcome delivered and
+the remaining power to correct it.
 
 ## Codex test plan
 

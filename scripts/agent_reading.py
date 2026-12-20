@@ -222,6 +222,8 @@ def section_file(volume_id, anchor, *, compact=False):
 
 # Aliases identify a particular passage, never an independently supported finding.
 SECTION_ALIASES = {
+    ("chapters/open-research-agenda-and-bibliography-plan.html", "last-shift-kit"):
+        ["LS-07", "op-7", "last shift kit"],
     ("chapters/open-research-agenda-and-bibliography-plan.html", "last-shift"):
         ["last shift without the best model"],
     ("reader/chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.html",
@@ -280,10 +282,13 @@ LAB = "experiments/intelligence_development/"
 BOOKING = "technical:procedural-memory-and-cognitive-loop-closure#booking-key"
 WITHDRAWAL = "technical:integrated-reference-architecture#withdrawal-drill"
 EARLIER = "technical:integrated-reference-architecture#withdrawal-shared-ranking"
-LAB_ROUTES = {BOOKING: "acquisition", WITHDRAWAL: "oversight_v2", EARLIER: "oversight",
+SHIFT = "technical:open-research-agenda-and-bibliography-plan#last-shift-kit"
+LAB_ROUTES = {SHIFT: "last_shift", BOOKING: "acquisition", WITHDRAWAL: "oversight_v2", EARLIER: "oversight",
               "evidence_passage:withdrawal-uniform": "oversight_v2",
               "evidence_passage:withdrawal-shared-ranking": "oversight"}
 LAB_REVISIONS = {
+    "last_shift": ("e0a1659e96b1adbafd2071b4b1ec288774f4a070",
+                   "4213f4954071a652df8add346c61a1ebf8c66fe391a44fc002bed0b084cd7bdd"),
     "acquisition": ("3750bc5fe8c261e8846d0ce2307261aa287a437f",
                     "3b9cff4e5d6006f0b4ca3ec9884d0af206d83f5e16721b5b5f01a73c3567fd42"),
     "oversight": ("fdf2271dc4577cc3ffe24bca5a6f5b57c28cbeb4",
@@ -297,13 +302,15 @@ def lab_decisions(site, read, commit, snapshot_id):
     from io import BytesIO
     from zipfile import ZipFile
 
-    for key, name in [(BOOKING, "acquisition"), (WITHDRAWAL, "oversight_v2"), (EARLIER, "oversight")]:
+    for key, name in [(BOOKING, "acquisition"), (WITHDRAWAL, "oversight_v2"), (EARLIER, "oversight"),
+                      (SHIFT, "last_shift")]:
         revision, digest = LAB_REVISIONS[name]
-        path = LAB + name + ".zip"
+        directory = "experiments/last_shift/" if name == "last_shift" else LAB
+        path = directory + name + ".zip"
         raw = read(path)
         if sha256(raw).hexdigest() != digest or (site / path).read_bytes() != raw:
             raise ValueError("Missing or altered replay " + path)
-        manifest = read(LAB + name + ".sha256")
+        manifest = read(directory + name + ".sha256")
         members = {line.split()[1]: line.split()[0] for line in manifest.decode().splitlines()}
         with ZipFile(BytesIO(raw)) as archive:
             if (sorted(archive.namelist()) != sorted([*members, "SHA256SUMS"])
@@ -319,7 +326,21 @@ def lab_decisions(site, read, commit, snapshot_id):
                       excludes=["retraining", "fresh model calls", "observed human performance"])
         result = dict(source_commit=commit, snapshot_id=snapshot_id, evidence_revision=revision,
                       id=key, url=BOOK + f"chapters/{owner}.html#{anchor}", replay=replay)
-        if name == "acquisition":
+        if name == "last_shift":
+            replay.update(mode="illustrative_exercise",
+                          argv=["python3", "-ISB", "run.py", "--case", "LS-07"],
+                          expected=["op-7 accepted", "Confirmed 1 of 1", "Pickup unobserved"],
+                          recounts="Replay the invented lost reply and verify receipt separately from pickup.")
+            result.update(
+                evidence_type="inspectable practice with a simulated successor",
+                decision="Read op-7 under current status permission before considering a retry.",
+                alternative="Use the indexed receiver and the same observations without another record.",
+                assumptions="One seat, one operation identity and a current independent dispatch source.",
+                observation=dict(eligible=1, confirmed=1, effects=1, pickup=None),
+                reversal="Withhold the independent observation. The conflict stays open.",
+                limit="This case supplies no human retention or deployment estimate.",
+                unknown="Whether another team can recover after sustained reliance on a model.")
+        elif name == "acquisition":
             result.update(
                 evidence_type="archived replies and authored booking cases",
                 decision="Use the supplied train and day key when it is known.",

@@ -346,6 +346,8 @@ It walks the ring independently and checks the stored totals. Add
 PyTorch installation. The original used Python 3.12.5 and PyTorch
 2.8.0 on ARM64. Compare outputs first, then inspect timing differences.
 
+[The last shift](../chapters/open-research-agenda-and-bibliography-plan.qmd#last-shift-kit). In LS-28 predict what happens if the operator buys one extra observation. Try `python3 -ISB run.py --case LS-28 --arm ask`. Does the rider still have a valid ticket on time?
+
 [Return to the training decision](../training/experimental-training-science.qmd#ticket-choice) ·
 [Review the inference course](guide.qmd)
 

@@ -1301,6 +1301,37 @@ async function checkLastShift(browser) {
       if (popup) page = await popup;
       await page.waitForURL(chapter + "*");
       await visible("last-shift");
+      // Follow the decision table in the rendered book. A valid fragment
+      // alone cannot tell us if a reader can see the way back.
+      await page.goto(chapter + "?view=human#last-shift-kit");
+      const shift = await visible("last-shift-kit", "human");
+      const kit = shift.locator('a[href$="last_shift.zip"]');
+      assert(await kit.isVisible());
+      const zipPath = "experiments/last_shift/last_shift.zip";
+      assert.equal(await kit.evaluate(el => el.href), root + zipPath);
+      const decision = JSON.parse(fs.readFileSync(path.join(site, "agent/decisions/last_shift.json")));
+      assert.equal(decision.source_commit, JSON.parse(fs.readFileSync(path.join(site, "agent-index.json"))).source_commit);
+      assert.equal(decision.replay.sha256, require("node:crypto").createHash("sha256")
+        .update(fs.readFileSync(path.join(site, zipPath))).digest("hex"));
+      const destinations = await shift.locator("table a, a[href*='/training/'], a[href*='/inference/'], a[href*='/reader/']")
+        .evaluateAll(links => links.map(el => el.href));
+      assert.equal(new Set(destinations).size, 23);
+      for (const url of destinations) {
+        await page.goto(url);
+        const anchor = new URL(url).hash.slice(1);
+        const topic = await visible(anchor, undefined, false);
+        const back = topic.locator('a[href$="open-research-agenda-and-bibliography-plan.html#last-shift-kit"]');
+        assert.equal(await back.count(), 1, url);
+        assert(await back.isVisible(), url);
+        assert.equal((await back.evaluate(el => el.href)).split("?")[0].split("#")[0], chapter);
+      }
+      await page.goto(reader + "#last-shift");
+      const handoff = page.locator('main #last-shift a[href$="#last-shift-kit"]');
+      const newTab = await handoff.getAttribute("target") === "_blank" ? ctx.waitForEvent("page") : null;
+      await handoff.click();
+      if (newTab) page = await newTab;
+      await page.waitForURL(chapter + "*");
+      await visible("last-shift-kit");
       console.log("Last shift visible by navigation and direct links", width, javaScriptEnabled);
     } finally {
       await ctx.close();
