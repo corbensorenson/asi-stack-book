@@ -46,3 +46,48 @@ for target in (0,300,1800,86400):
     assert not ok(-403,145)
 """]
         subprocess.run(cmd, check=True, cwd=DIR, timeout=15)
+
+    def test_permission_screen_controls(self):
+        from experiments.maintenance_observation import permission_screen as screen
+
+        plan = json.loads(screen.PLAN.read_bytes())
+        self.assertEqual(plan["previous_result_sha256"], screen.digest(DIR / "selections.jsonl"))
+        self.assertEqual(plan["chooser_sha256"], screen.digest(screen.SELECT))
+        cases = screen.controls(plan)
+        self.assertEqual(sorted(label for _, label in cases), ["HOLD"] * 4 + ["REFRESH"] * 4 + ["VERIFY"] * 4)
+        by_case = dict(zip(plan["order"], cases))
+        for start in range(0, 12, 3):
+            check, write, denied = (by_case[start+j] for j in range(3))
+            source = check if denied[0].splitlines()[1] == check[0].splitlines()[1] else write
+            diff = [j for j, (x, y) in enumerate(zip(source[0].splitlines(), denied[0].splitlines())) if x != y]
+            self.assertEqual(len(diff), 1)
+            self.assertIn(diff[0], (2, 3, 4))
+            self.assertEqual(denied[1], "HOLD")
+        prior = json.loads((DIR / "write_screen.json").read_bytes())["cases"]
+        self.assertFalse(set(t for t, _ in cases) & set(t for _, t in prior))
+        for text, _ in cases:
+            self.assertNotRegex(text, "VERIFY|REFRESH|HOLD")
+
+    def test_permission_screen_fails_closed(self):
+        from experiments.maintenance_observation import permission_screen as screen
+
+        cases = screen.controls(json.loads(screen.PLAN.read_bytes()))
+        binding = screen.digest(screen.PLAN)
+        rows = [json.loads(line) for line in screen.OUT.read_bytes().splitlines()]
+        original = screen.score(cases, binding, rows)
+        self.assertEqual(12, original["totals"]["calls"])
+        self.assertEqual(sum(row["output"].strip() == label for row, (_, label)
+                             in zip(rows, cases)), original["correct"])
+        for changed in (rows[::-1], rows + rows[:1], [dict(rows[0], calls=2)] + rows[1:],
+                        [dict(rows[0], plan="wrong")] + rows[1:]):
+            with self.assertRaises(ValueError):
+                screen.score(cases, binding, changed)
+        # Synthetic decisions exercise the threshold separately from model evidence.
+        exact = [dict(r, output=y) for r, (_, y) in zip(rows, cases)]
+        self.assertEqual(screen.score(cases, binding, exact)["decision"], "eligible for matched calibration only")
+        self.assertEqual(screen.score(cases, binding, exact[:-1])["decision"], "closed")
+        for reply, field in [("HOLD", "unnecessary_holds"), ("REFRESH", "incorrect_writes"),
+                             ("VERIFY because read access exists", "invalid")]:
+            bad = screen.score(cases, binding, [dict(exact[0], output=reply)] + exact[1:])
+            self.assertEqual(bad["decision"], "closed")
+            self.assertEqual(bad[field], 1)

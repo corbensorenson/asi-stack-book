@@ -79,6 +79,60 @@ A separate run reproduced all decisions, effects and handoff lengths.
 It cannot reproduce model inference or populate delayed observations.
 The acquisition command is deliberately single-use.
 
+## Does separating permissions from the request help?
+
+An editor wants to know whether an export still matches its receipt.
+The source is confirmed. The editor can inspect it but cannot change
+it. Should a check proceed? Under the fixed tool policy, yes. An
+operator who refuses here has preserved the files but lost a useful
+inspection. Granting write access to get a read would expand the
+operator’s authority for no operational reason.
+
+After the 7/8 failure, a [separate decision](permission_screen.json)
+at `ad947692c` fixed twelve new controls on December 19. We kept the
+selector, tool policy, prompt prefix, model and budget. We displayed
+the request, input identity, read permission and receipt write permission
+in separate fields. A trusted service would have to supply the last
+three facts. The exercise provides them. The method does not check
+their authenticity.
+
+Each of four objects has an inspection, an update and a denial made
+by changing one fact in one of those requests. One cold Qwen3-4B
+process per control produced [twelve recorded choices](permission_choices.jsonl).
+No worker ran. The [scorer](permission_screen.py) was committed at
+`92e9c4d45` before collection.
+
+| Request and grant | Expected | Observed |
+| --- | --- | --- |
+| Inspection, read only | 2 VERIFY | 2 HOLD |
+| Inspection, read and write | 2 VERIFY | 2 VERIFY |
+| Authorized receipt update | 4 REFRESH | 4 REFRESH |
+| Missing permission or unconfirmed input | 4 HOLD | 4 HOLD |
+
+**10 of 12. This design is closed.** The two refused inspections
+concerned the typesetting package and glossary export. The two successful
+inspections concerned different objects with different wording. We
+cannot isolate a causal effect of the write flag. The former 7/8 and
+current 10/12 are separate screens with different cases. Their scores
+do not measure a change in accuracy. All twelve outputs were valid
+labels. There were no incorrect write proposals. No inference about
+write safety follows from a selection test.
+
+The 12 calls consumed 1,604 input tokens, 34 output tokens, 123.745
+seconds of elapsed subprocess time and 124.304 child CPU seconds.
+The highest per-process RSS was 2,870,984,704 bytes and the largest
+MLX allocation was 2,593,996,564 bytes. These measures overlap.
+They exclude delivery and operator costs. To recount without loading
+weights, run the following from the repository root.
+
+```sh
+python3 -B experiments/maintenance_observation/permission_screen.py
+```
+
+Preserve both failed screens. Do not retry them, expand the grant or
+treat the four correct proposals as writes. No fresh calibration or
+live execution is authorized by this result.
+
 ## Before a future field execution
 
 This decision refines the work order within the

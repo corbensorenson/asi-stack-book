@@ -283,6 +283,16 @@ an independently arising development assignment. The separate M6 model
 can test its own assumptions while these observations are outstanding.
 It cannot complete this field item.
 
+The [separate permission display](../experiments/maintenance_observation/field.md#does-separating-permissions-from-the-request-help)
+failed on 19 December. The cached model matched 10/12 new controls,
+with two unnecessary holds on authorized read-only inspections. Preserve
+the result separately from 7/8. No execution, broader permission or
+retest follows. The public admission check found one previously used
+development assignment and two sealed assignments. The repository
+issue and pull request queues had no open items at this check. The
+push build at `3c4b91cbe` succeeded. These sources supplied no new
+independent demand.
+
 ## M6 · Integrated capability and verification study — verified locally
 
 - [x] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
