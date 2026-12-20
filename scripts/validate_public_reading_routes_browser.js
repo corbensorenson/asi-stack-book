@@ -160,6 +160,10 @@ async function checkCompactResearchLinks(context) {
       ["Choose a Dory serving depth", "eligible-depth-policy.json", "eligible-depth-policy"],
     ]) {
       await page.goto(root);
+      const studies = page.locator("#when-a-request-times-out-after-it-takes-effect details summary")
+        .filter({hasText: "Browse results, study limits and replays"});
+      assert(await studies.isVisible());
+      if (!await studies.evaluate(el => el.parentElement.open)) await studies.press("Enter");
       const link = page.getByRole("link", {name: label, exact: true});
       assert(await link.isVisible());
       const [response] = await Promise.all([
@@ -549,7 +553,7 @@ async function checkResearchStarts(browser) {
           const puzzle = page.locator("#train-puzzle");
           assert.match(await puzzle.innerText(), /Change one number/);
           const check = puzzle.locator("summary").first();
-          await check.press("Enter");
+          if (!await check.evaluate(el => el.parentElement.open)) await check.press("Enter");
           assert.match(await puzzle.innerText(), /Rename 42 to 8/);
           assert((await page.goto(url)).ok());
           if (url === root) {
