@@ -148,3 +148,19 @@ class Delivery(unittest.TestCase):
             self.assertEqual(db.status(self.req,self.read,2)["status"], "absent")
             db.appeal()
             self.assertEqual(db.submit(self.req,self.write,3)["status"],"rejected")
+
+
+from copy import deepcopy
+
+
+class NextObservation(unittest.TestCase):
+    def test_acquisition(self):
+        for version, count in (("v1",1),("v2",2)):
+            learned = policies.acquisition(version)
+            self.assertEqual(learned["fit"]["selected"], policies.LAW[version])
+            self.assertEqual(learned["arms"]["fitted"]["labels_to_criterion"], count)
+            self.assertEqual(learned["arms"]["lookup"]["covered"], 3)
+            self.assertIsNone(learned["arms"]["lookup"]["labels_to_criterion"])
+            self.assertEqual(learned["arms"]["privileged"]["labels"], 0)
+        self.assertEqual(learned["arms"]["old"]["correct"],6)
+        self.assertEqual(policies.learn(lambda mask:False)["selected"], (0,2))
