@@ -1,0 +1,185 @@
+{
+  "development": [
+    {
+      "control": "booking-key",
+      "question": "How can I tell whether a model learned the booking key?",
+      "control_bytes": "18618",
+      "question_bytes": "91968",
+      "targets": [
+        "#booking-key",
+        "#booking-practice"
+      ]
+    },
+    {
+      "control": "withdrawal drill",
+      "question": "What happens to recovery after assistant withdrawal?",
+      "control_bytes": "19541",
+      "question_bytes": "97028",
+      "targets": [
+        "#withdrawal-drill"
+      ]
+    },
+    {
+      "control": "commonResponse",
+      "question": "What does the common response theorem assume?",
+      "control_bytes": "13725",
+      "question_bytes": "106998",
+      "targets": [
+        "#common-response"
+      ]
+    },
+    {
+      "control": "LS-07",
+      "question": "How should I handle a lost booking reply?",
+      "control_bytes": "16245",
+      "question_bytes": "84558",
+      "targets": [
+        "#last-shift-kit",
+        "#last-shift"
+      ]
+    },
+    {
+      "control": "recipe-cross",
+      "question": "Which training improvement deserves credit?",
+      "control_bytes": "14165",
+      "question_bytes": "90389",
+      "targets": [
+        "#recipe-cross"
+      ]
+    },
+    {
+      "control": "unseen-journeys",
+      "question": "Does the railway task actually test composition?",
+      "control_bytes": "9107",
+      "question_bytes": "83153",
+      "targets": [
+        "#unseen-journeys"
+      ]
+    },
+    {
+      "control": "transfer-curriculum",
+      "question": "How would I teach a model a new field mapping?",
+      "control_bytes": "11659",
+      "question_bytes": "86816",
+      "targets": [
+        "#transfer-curriculum"
+      ]
+    },
+    {
+      "control": "selector-menu",
+      "question": "Can a better selector rescue a missing candidate?",
+      "control_bytes": "37262",
+      "question_bytes": "90186",
+      "targets": [
+        "#selector-menu"
+      ]
+    },
+    {
+      "control": "before-a-request",
+      "question": "How do we count people who never file a request?",
+      "control_bytes": "11898",
+      "question_bytes": "87515",
+      "targets": [
+        "#before-a-request"
+      ]
+    },
+    {
+      "control": "one-ticket-clock",
+      "question": "Which deadline metric should we use for repeated calls?",
+      "control_bytes": "11928",
+      "question_bytes": "84750",
+      "targets": [
+        "#one-ticket-clock"
+      ]
+    },
+    {
+      "control": "editor-test",
+      "question": "Does a better solver make a better editor?",
+      "control_bytes": "16262",
+      "question_bytes": "88212",
+      "targets": [
+        "#editor-test",
+        "#fund-one-test"
+      ]
+    },
+    {
+      "control": "review-test",
+      "question": "Did review work or did labels disappear?",
+      "control_bytes": "14943",
+      "question_bytes": "89762",
+      "targets": [
+        "#review-test"
+      ]
+    },
+    {
+      "control": "scale-test",
+      "question": "When is adding another specialist worth the cost?",
+      "control_bytes": "16707",
+      "question_bytes": "86168",
+      "targets": [
+        "#scale-test"
+      ]
+    },
+    {
+      "control": "five-paths",
+      "question": "Where should a beginner start?",
+      "control_bytes": "12622",
+      "question_bytes": "89538",
+      "targets": [
+        "#five-paths"
+      ]
+    },
+    {
+      "control": "two-desks",
+      "question": "Can two desks promise the same seat?",
+      "control_bytes": "13227",
+      "question_bytes": "90895",
+      "targets": [
+        "#two-desks"
+      ]
+    }
+  ],
+  "revision": "72653e1326631cd535efbaba426c4d72d5372198",
+  "challenge": [
+    [
+      "No acknowledgement came back for a reservation. Should I resend?",
+      "#last-shift-kit"
+    ],
+    [
+      "Testing composition with unfamiliar rail trips",
+      "#unseen-journeys"
+    ],
+    [
+      "Which queue members stayed invisible before intake?",
+      "#before-a-request"
+    ],
+    [
+      "Credit for the improvement after training changes",
+      "#recipe-cross"
+    ],
+    [
+      "Two booking agents, one remaining seat",
+      "#two-desks"
+    ],
+    [
+      "Could a new specialist repay the expense?",
+      "#scale-test"
+    ],
+    [
+      "If my best generated option fails can a router help?",
+      "#selector-menu"
+    ],
+    [
+      "What prerequisites does commonResponse need?",
+      "#common-response"
+    ]
+  ],
+  "unsupported": [
+    "Did a real station restore service after losing its assistant?",
+    "Did mixed review help human operators?",
+    "How many people recovered in the withdrawal drill?",
+    "Did humans learn better from the book?",
+    "Did a better editor transfer to other labs in deployment?",
+    "How many real passengers got the last seat?"
+  ]
+}
