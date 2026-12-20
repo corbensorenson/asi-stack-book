@@ -1,17 +1,24 @@
 # Preface {.unnumbered}
 
-This book asks how advanced AI systems can preserve authority, verification,
-observation of effects, and recovery when work passes between people, models,
-and tools. A single application can enforce many of these boundaries. Separate
-components have to improve an outcome enough to justify their coordination and
-failure costs. The evidence ranges from architectural arguments to local tests
-of specific decisions and handoffs.
+An assistant learns to repair a mistake. A month later it handles most
+cases without help. Has the service improved? Ask what the assistant
+learned, whose problem it solved and what the team could still do if
+the assistant disappeared tomorrow.
 
-The project began by comparing papers, local prototypes, and design notes.
-The resulting architecture assigns responsibilities for governance, planning,
-memory, reasoning, execution, routing, compression, evidence, and improvement.
-The interfaces describe what must hold across handoffs. Specific systems can
-combine responsibilities when their checks remain enforceable.
+The proposal in this book is to design the means of acquiring a skill
+alongside the means of checking, using and withdrawing it. A useful
+improvement widens the set of problems people can solve within their
+constraints. It can also change which problems they notice, which skills
+they practice and which alternatives survive. We use ASI as the hardest
+case for that argument. How would people challenge a system that can
+change the conditions of its own supervision faster than they can
+reconstruct them?
+
+Start with [a promise about one ride](chapters/asi-is-a-stack-not-a-model.qmd#promise-before-intake).
+Follow [the rule that matches a train](chapters/procedural-memory-and-cognitive-loop-closure.qmd#booking-key)
+into a different domain. At the end, [design a service that can lose
+its best model](chapters/open-research-agenda-and-bibliography-plan.qmd#last-shift).
+Keep track of what a single model with ordinary tools could do just as well.
 
 This repository now contains the canonical current 89-chapter living book.
 The mutable root site and `/latest/` track the current manifest; versioned tags

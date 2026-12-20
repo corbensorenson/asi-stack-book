@@ -253,4 +253,19 @@ check, the claim registry, 89 prose packets and the chapter substance
 check passed. All eight original institutional concept sections remain
 unchanged. The new branches sit outside that earlier review.
 
-## M8 ·
+## M8 · What survives a stronger alternative?
+
+- [ ] Compare a single model, specialists, tools, continual adaptation,
+  collective systems, neuro-symbolic methods and the proposed integration.
+  Identify overlapping designs, evidence, predictions, disconfirming cases
+  and costs. State what survives if a single model wins.
+- [ ] Revise the opening and closing argument in both editions. Connect
+  growth, useful service, oversight and evidence in one final exercise.
+  Reconcile the claim ledger, source mappings, navigation and changelog.
+- [ ] Replay artifacts and negative controls. Verify clean local publication
+  inputs, scaffold, proofs, publication and release profiles, book, Reader,
+  evidence, graph, visuals, schemas, fixtures, affected tests and PR checks.
+  Render all HTML editions. Check internal links, downloads, interactions,
+  desktop and mobile routes and the tested package. Record exact scope,
+  revisions, resource use and remaining scientific limits. Leave deployment
+  separate from local validation.

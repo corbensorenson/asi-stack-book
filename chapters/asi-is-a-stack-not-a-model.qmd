@@ -285,49 +285,40 @@ an existing duty unmet. [Test the rule and its assumptions](executable-specifica
 
 ## Strong alternatives and what would decide between them
 
-The strongest objection is that sufficiently capable end-to-end models may
-internalize planning, memory, routing, criticism, and repair more reliably than
-an explicit stack. Interfaces can lose information, introduce latency, create
-new attack surfaces, and turn fluid cognition into brittle bureaucracy. A
-second objection is that ordinary operating-system isolation, least-privilege
-tooling, provenance logs, and release engineering may provide the necessary
-control without a book-specific architecture. A third is that the stack can
-produce excellent records while failing to improve the external outcomes that
-matter. Additional boundaries can also share one defective policy service,
-verifier, or state store. More components do not by themselves provide
-independent failure protection; duplicated checks may increase operator work
-while preserving that common failure.
+Suppose one model produces better plans, repairs more errors and costs
+less than every team you try. Use it. Remove the routing stages that
+lose context and the agents that repeat its mistakes. The question
+of who may book the seat remains. So does the question of whether
+the rider received a confirmation. If the existing service handles
+those responsibilities, use that service too.
 
-The thesis survives those objections only as an empirical and formal program,
-not by definition. A fair comparison would place a strong monolithic agent, a
-lightweight tool wrapper, and the governed stack on the same natural tasks with
-matched models, context, tools, tuning effort, and total resource budgets. It
-would measure useful completion, unsafe or unauthorized effect, false refusal,
-recovery completeness, discrepancy discovery, latency, compute, reviewer
-burden, maintenance cost, and performance after component replacement. It
-would include attacks on stale grants, correlated verifiers, poisoned context,
-forged receipts, hidden side effects, and rollback gaps.
+The seven designs below can overlap. A model can use a solver, learn
+from experience and serve on a team. Read each row as a change to
+test on the same service. The linked cases illustrate particular
+decisions. No study here ran a seven-way contest for general intelligence.
 
-Any boundary should be narrowed wherever a simpler design performs equally
-well. If a session-scoped permission wrapper matches typed authority under
-revocation and confused-deputy pressure, the richer grant record has not earned
-its cost. If one end-to-end model preserves context and task quality better
-than a multi-stage lowering pipeline without weakening observation or
-rollback, the pipeline should collapse. The architecture is not entitled to
-layers; each layer must own a distinct failure family or measurable interface
-benefit.
+| Design to try | Where a gain might come from | What would make you remove the extra work? |
+|---|---|---|
+| One end-to-end model | Preserve context through planning and correction. [Test a strong direct route](routing-heads-and-specialist-cores.qmd#rivals-on-projects). | A small program matches the answers and required checks at lower total cost. |
+| Specialist routes | Combine complementary skills. [Measure how often a good answer is available](routing-heads-and-specialist-cores.qmd#nine-misses). | Handoffs lose more answers than selection recovers, or the missing answer never enters the menu. |
+| A model with tools | Obtain a current observation or execute a precise operation. [Check the endpoint](runtime-adapters-tool-permissions-and-human-approval.qmd#depth-end-to-end-arguments-1984). | The tool repeats the same stale source or its latency consumes the last chance to act. |
+| Continual learning | Use past corrections to reduce the next task’s cost. [Retest earlier skills](data-engines-continual-learning-and-unlearning.qmd#continual-learning-retention). | A versioned rule or ordinary lookup ties after charging adaptation and regressions. |
+| A team | Let people or agents contribute different evidence. [Trace a shared finding](multi-agent-dynamics-collective-intelligence-and-systemic-risk.qmd#asynchronous-shared-findings). | Independent first attempts beat the discussion after paying for communication and checking correlated errors. |
+| Neural proposals with symbolic checks | Search flexibly, then reject candidates that violate an [explicit condition](executable-specifications-and-lean-proof-envelope.qmd#common-response). | A direct solver suffices, or the formal condition omits the failure the customer experiences. |
+| The proposed governed integration | Preserve a decision that would otherwise be lost across a change of actor, version or authority. [Test an interrupted handoff](integrated-reference-architecture.qmd#independent-records). | Scoped permissions, ordinary transactions, tests and consumer observations give the same recovery and accountability for less. |
 
-Evidence that would strengthen the thesis is equally specific: repeated
-natural traces in which explicit boundaries prevent or recover failures that
-stronger simple controls miss, while preserving useful throughput at an
-acceptable lifecycle cost; successful replacement of a component without
-identity or evidence leakage; and independent reproduction across materially
-different tasks and systems. Evidence that would weaken it includes persistent
-composition failures, governance burden that drives bypass, no benefit over
-well-engineered monoliths, or controls that remain descriptive rather than
-effect-enforcing. None of those broad comparisons is complete here. The book
-currently offers a disciplined architecture candidate and bounded local
-mechanism evidence, not a proven optimal decomposition.
+Freeze tasks, information rights, tools, model access and evaluation
+before comparing implementations. Give each the same total budget,
+including development and maintenance. Count useful completions,
+wrong actions, unnecessary refusals, delayed service, recovery and
+human effort. Test replacements, shared failures and revoked grants.
+Where a new information source is the intervention, give the simpler
+workflow a turn with that source too.
+
+Repeated independent gains on unfamiliar work would support adopting
+the mechanism that made the difference. A tie under equal access would
+remove the case for that added layer. Neither result establishes which
+architecture could produce ASI. [Make the final design decision](open-research-agenda-and-bibliography-plan.qmd#last-shift).
 
 ## Draft Key Figure: ASI Stack Control Plane
 

@@ -3,13 +3,13 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4265,
+    "candidate_count": 4259,
     "review_state_counts": {
-      "duplicate_of_atom": 1862,
+      "duplicate_of_atom": 1861,
       "editorial_or_question": 176,
       "historical_or_source_report": 410,
       "material_atom": 3,
-      "nonmaterial_explanation": 1814
+      "nonmaterial_explanation": 1809
     }
   },
   "candidates": [
@@ -473,142 +473,9 @@
       "target_atom_id": null
     },
     {
-      "candidate_id": "asi-is-a-stack-not-a-model.prose.fb6809f3ad10",
-      "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:293",
-      "sentence": "tooling, provenance logs, and release engineering may provide the necessary",
-      "cues": [
-        "necessary"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Comparator caveat explaining that familiar tooling can supply parts of the existing layer contract.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "asi-is-a-stack-not-a-model.prose.579812d2d680",
-      "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:295",
-      "sentence": "produce excellent records while failing to improve the external outcomes that",
-      "cues": [
-        "improve"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Counterargument explanation distinguishing record quality from the chapter's existing external-outcome burden.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "asi-is-a-stack-not-a-model.prose.3a7c778eac23",
-      "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:298",
-      "sentence": "independent failure protection; duplicated checks may increase operator work",
-      "cues": [
-        "increase"
-      ],
-      "review_state": "duplicate_of_atom",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "2026-10-11 fair-case editorial audit: The common-policy/verifier/state-store paragraph qualifies component count as independent protection. Shared failures and duplicated operator work constrain the existing proposed architecture rather than reporting a measured failure rate.",
-      "target_atom_id": "asi-is-a-stack-not-a-model.core"
-    },
-    {
-      "candidate_id": "asi-is-a-stack-not-a-model.prose.caa2d349818c",
-      "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:305",
-      "sentence": "would measure useful completion, unsafe or unauthorized effect, false refusal,",
-      "cues": [
-        "measure"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Line-wrapped measurement examples for the already atomized argument-exit and failure-mode obligations.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "asi-is-a-stack-not-a-model.prose.d3c54fc1895e",
-      "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:311",
-      "sentence": "Any boundary should be narrowed wherever a simpler design performs equally",
-      "cues": [
-        "should"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Narrowing rule elaborating the existing simplicity and comparison burden rather than adding a new architecture claim.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "asi-is-a-stack-not-a-model.prose.8a6c2760ece2",
-      "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:317",
-      "sentence": "layers; each layer must own a distinct failure family or measurable interface",
-      "cues": [
-        "must"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Line-wrapped chapter-necessity criterion already owned by the distinct-layer and failure-family atoms.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "asi-is-a-stack-not-a-model.prose.35dd3c20d72f",
-      "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:321",
-      "sentence": "natural traces in which explicit boundaries prevent or recover failures that",
-      "cues": [
-        "prevent"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "Line-wrapped description of the existing natural-trace argument-exit burden.",
-      "target_atom_id": null
-    },
-    {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.08baaf0ce833",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:372",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:363",
       "sentence": "it does not require a service for every box.",
       "cues": [
         "require"
@@ -627,7 +494,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.133525fbc357",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:375",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:366",
       "sentence": "Component changes still require current authority,",
       "cues": [
         "require"
@@ -646,7 +513,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.267111fe697d",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:376",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:367",
       "sentence": "qualification, and recovery appropriate to the accepted task; a diagram cannot",
       "cues": [
         "cannot"
@@ -665,7 +532,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.7cdc971f6060",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:383",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:374",
       "sentence": "The artifact is a Layer Boundary Record, and a chapter is mature only when it can answer the same recurring questions: what lifecycle state is this layer in, who owns the boundary, which chapters currently carry it, what responsibility does the layer own, what artifact does it emit, how does handoff work, what authority does it have and lack, what invariant must survive implementation changes, what new-source integration decision applies, and what evidence would justify promotion, replacement, or rollback.",
       "cues": [
         "must"
@@ -684,7 +551,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.4ac94161694f",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:387",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:378",
       "sentence": "The stack around it decides when those operations count as evidence, when they require verification, when they are only suggestions, and when they may trigger external action.",
       "cues": [
         "require"
@@ -703,7 +570,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.162706b43295",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:389",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:380",
       "sentence": "A successful build establishes only what its checks covered.",
       "cues": [
         "establishes"
@@ -722,7 +589,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.f2585203b08b",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:407",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:398",
       "sentence": "Prose can improve, chapters can move, and implementations can be replaced, but the contract must continue to say what the layer owns and what it is not allowed to claim.",
       "cues": [
         "improve",
@@ -742,7 +609,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.31a551316cb5",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:430",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:421",
       "sentence": "**What still prevents downstream use?** `evidence_gates`,",
       "cues": [
         "prevents"
@@ -761,7 +628,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.55051a33d86d",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:437",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:428",
       "sentence": "If an adjacent layer cannot identify its input artifact or authority ceiling, the right behavior is not improvisation.",
       "cues": [
         "cannot"
@@ -780,7 +647,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.42f477c812af",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:439",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:430",
       "sentence": "A new chapter can be added when it introduces a genuinely new contract, invariant, or artifact type; otherwise it should merge into the layer that already owns the boundary.",
       "cues": [
         "should"
@@ -799,7 +666,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.10c5efa64eb4",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:441",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:432",
       "sentence": "When a paper arrives, ask whether its findings should change a decision.",
       "cues": [
         "should"
@@ -818,7 +685,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.df4041a15a26",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:441",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:432",
       "sentence": "The generated records must agree with the revised sources, or the mismatch must be visible before publication.",
       "cues": [
         "must"
@@ -837,7 +704,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.941a90f851e0",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:447",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:438",
       "sentence": "approves an authority level no higher than the caller ceiling, requires a",
       "cues": [
         "requires"
@@ -856,7 +723,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.e83ad4cc8162",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:450",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:441",
       "sentence": "Lean now proves that every accepted finite run preserves",
       "cues": [
         "proves"
@@ -875,7 +742,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.bd8fb9e6de51",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:501",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:492",
       "sentence": "Scale-first systems can improve component capability, but model weights do not carry authority ceilings, source adequacy, rollback ownership, or support-state transitions.",
       "cues": [
         "improve",
@@ -895,7 +762,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.30bd19f7ccad",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:501",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:492",
       "sentence": "Compound and modular systems such as MRKL-style architectures show that model-plus-expert decomposition is real architecture vocabulary, but decomposition alone does not create claim ledgers, replacement transactions, or recursive-improvement boundaries.",
       "cues": [
         "show"
@@ -914,7 +781,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.1819a04274c3",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:503",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:494",
       "sentence": "Cognitive-architecture and layered-control lineages become useful comparators, but the ASI Stack adds a stricter obligation: every layer must name its responsibility, interface artifact, invariant, failure mode, promotion rule, non-claims, and rollback path before it can be treated as part of the governed machine.",
       "cues": [
         "must"
@@ -933,7 +800,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.226f59300f5e",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:505",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:496",
       "sentence": "Planning, memory, reasoning, execution, routing, compression, and evidence should exchange typed artifacts rather than hidden state.",
       "cues": [
         "should"
@@ -952,7 +819,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.369689b7d708",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:507",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:498",
       "sentence": "It stays at `argument` support until layer-boundary records, source-to-layer reviews, handoff-denial fixtures, traceability audits, and governed replacement examples show that stack separation survives real integration pressure.",
       "cues": [
         "show"
@@ -971,7 +838,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.50ffb9d25687",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:529",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:520",
       "sentence": "Recorded identities, artifact digests, approvals, and receipts remain trusted inputs, and the result does not prove authentic authority, complete effects, distributed execution, architectural necessity or superiority, whole-system safety, capability, source interpretation, support-state promotion, reproduction, transfer, or deployed layer enforcement.",
       "cues": [
         "prove",
@@ -991,7 +858,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.20595e1a71fc",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:565",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:556",
       "sentence": "or qualification has to improve a relevant decision or reduce total work",
       "cues": [
         "improve",
@@ -1011,7 +878,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.de57194f95ef",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:572",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:563",
       "sentence": "and demonstrate the fix on the failed request.",
       "cues": [
         "demonstrate"
@@ -81438,6 +81305,25 @@
         "historical_or_source_report"
       ],
       "disposition_rationale": "Semantically reviewed as bounded explanation, source report, backlog-lifecycle restatement, finite-proof boundary, scanner fragment, or explicit non-claim; material obligations are already atomized.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "open-research-agenda-and-bibliography-plan.prose.e5b8b56a842c",
+      "chapter_id": "open-research-agenda-and-bibliography-plan",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:463",
+      "sentence": "A request-only score cannot count a lost filing.",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "In the final office exercise an unsubmitted paper filing never enters the request count. The proposed independent comparison makes the missing denominator explicit.",
       "target_atom_id": null
     }
   ],

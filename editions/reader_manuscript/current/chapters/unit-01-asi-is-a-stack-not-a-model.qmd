@@ -31,6 +31,12 @@ requests remain untested.
 
 </details>
 
+Suppose the assistant learns to catch this mistake and the team lets
+it handle the next hundred upgrades. On the hundred and first, the
+assistant is unavailable. Who still knows which customer to call,
+how to test the old default and when to stop the rollout? Carry that
+question to [the last shift](unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.qmd#last-shift).
+
 The maintainer opens the change record. She can see the approved patch, the
 green checks, and the version running in production. She still needs to know
 whether the downstream test had been run. If it passed, she would investigate
