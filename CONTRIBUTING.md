@@ -57,7 +57,34 @@ requires its own evidence decision.
 
 ## Internal change gate
 
-Run:
+Start with the [current maintenance record](roadmap_records/post_v2_3_maintenance_transfer_and_publication_status.json).
+Read `current_priority` and `execution_readiness` together. The
+[H01 intake decision](docs/post_v2_3_maintenance_transfer_and_publication_roadmap.md#current-phase-3-plan)
+keeps the five holds on record. There was no post-write recovery comparison.
+Another independently needed task must pass admission before collecting new
+evidence. For book work, use the [reader review](docs/reader_manuscript_review.md)
+and the [active builder work order](docs/builder_curriculum/WORK_ORDER.md).
+
+| Change | First local check | Environment |
+|---|---|---|
+| Recount a lesson | In the extracted booking kit run `python3 -ISB check_acquisition.py` | Python 3.12 standard library, offline |
+| Edit a chapter | `python3 scripts/book.py plan --changed chapters/asi-is-a-stack-not-a-model.qmd` with the actual path, then use `check` with the same arguments | Author Python environment and Quarto for the preview |
+| Verify the full candidate | `python3 scripts/book.py doctor --tier pr`, then `python3 scripts/book.py check --full --tier pr` | Use the target platform's validation environment. [Linux validation](ci/linux_cpu_requirements.lock) and [Pages assembly](ci/publication_requirements.txt) have different dependencies. |
+
+The [registry](validation/registry.json) owns check selection.
+`python3 scripts/build_validation_registry.py --check` verifies its format.
+The December 20 Mac preflight identified a missing PDF reader dependency.
+An isolated environment with the pinned pypdf 6.10.0 passed preflight.
+This dependency is unnecessary for the standalone lab.
+
+For chapter dates, edit `last_updated` only for a chapter revision.
+Use `source_reviewed_on` with `source_review_scope` for a dated review.
+Leave either date unchanged when formatting a status table. The
+[render filter](assets/filters/chapter-freshness.lua) supplies the current
+rows from front matter. Observation dates belong to the study records.
+Earlier public releases keep their own [history](appendices/F_changelog.qmd).
+
+For integration, check generated changes before installing them.
 
 ```bash
 python3 scripts/sync_scaffold.py

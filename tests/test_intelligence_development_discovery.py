@@ -243,6 +243,12 @@ def check_site(site):
             packet = read(row["file"])
             assert packet["source_commit"] == revision
             assert packet["url"] == agent.BOOK + volume["path"] + "#" + row["anchor"]
+            if row["anchor"] == "chapter-status" and volume["scope"] == "technical":
+                import re
+                raw = (ROOT/Path(volume["path"]).with_suffix(".qmd")).read_text()
+                declared = re.search(r'(?m)^last_updated: *["\x27]?(\d{4}-\d{2}-\d{2})', raw)[1]
+                assert "Chapter revision | " + declared in " ".join(packet["text"].split()), volume["id"]
+                assert "| Last updated |" not in raw
             if row["anchor"] == "last-shift":
                 other = read(packet["alternate_edition"]["section_url"].removeprefix(agent.BOOK))
                 assert other["alternate_edition"]["url"] == packet["url"]

@@ -21,6 +21,81 @@ WORLD = "governed-world-models-and-reality-grounding"
 WORLD_VERSION = "5fc3ddd7ec4e424ecfe8a454d3845b3c99742790"
 
 
+# Compared against 3fa7e116c. Exactly one status row points to last_updated.
+# Keep both exact digests. Any subsequent prose or metadata edit needs review.
+STATUS_ROW_SUCCESSORS = {
+    # adversarial-machine-learning-and-model-attack-surface
+    "7bccb2097974fc89ac28e0e52c675158a62b50b61c4a7536ea802ef084d3da2d":
+        "9fc1753b8d2040ae7fc5923ad10eb1e56f0ff39ae259a45183ee8b186bcc5d97",
+    # ai-deployment-transition-distribution-and-human-agency
+    "6f5a248c177897eb7ac67228b84d0ab6523c8949158d913385b9fd35edfe1044":
+        "1f4f10265727650c375a521e500b0b57e4f019dbbfa681e48f8d0caf6ca6df3d",
+    # autonomous-replication-proliferation-and-containment
+    "4be1b4d19130ec8063fcce19045f701bde017c313aaf95cab4ac9181fec9e135":
+        "ea00de72d8ab81abc239a2b95d0590c968914906226762b99ee0453cc0a9f68d",
+    # confidential-and-verifiable-ai-computation
+    "026316ecb6b7e7eccdaca74e88160a6b09806d6456d39290e186db9bd7ee6cc8":
+        "1011d754bc530d4ef8cc62c0cfb5572d59bab2beecb4c568f9be2aa16255fd49",
+    # content-authenticity-watermarking-and-synthetic-media-integrity
+    "4c9a70637eaa48db307e1b9233688d8561bb067222eb6cae62d3729a96b5813d":
+        "6eb4b8888bbbe1aaba3495535e9317ba41186449c227a2adb76ff0fc3c8abb68",
+    # data-engines-continual-learning-and-unlearning
+    "3ecdb7bcda6543a36ca1a4ae95e095f4ed1cb6d880af78d37674153d39a84508":
+        "3d3059d3321fd3aa5e7ff362dd5ab8a5734e0f1aac9eabd5e595aa87fcd3bbf8",
+    # durable-semantic-memory-and-knowledge-lattices
+    "fa1ab86a83d6397789e50c9f6dba9d9f3a78dbc25c065bccc735fe757a7a916a":
+        "7bde2b05d599c1d6d9c6555fc3054472f69bc195b0ddd9fbccbd3b0f64d9664b",
+    # executable-specifications-and-lean-proof-envelope
+    "4b0e8734a4c2041c4d382f3546d6f00ac2919710e28b4a779e67ccea0bf35e74":
+        "34c4249e3b6437fa1562facdc532eca9c558822d48cb7a6e1ff0c6b552159859",
+    # governed-model-training-distributed-optimization-and-scaling
+    "a229e62505a613c213e57378b244496555368dc4eba0cddf29c50a32fcba3ad5":
+        "cbbf9c3dab005bdd469cf021adc2d5dfae37ed36617cce3029ae7f58122a0bcd",
+    # governed-objective-formation-value-learning-and-goal-integrity
+    "a24aefc2481655dbf6fdffc15b30b72699e632bc7c69955d49d17ac6d37aaacf":
+        "073a44b8b9649aaa1e227830b4d8d0bab5b5253600a3417165a69ac437433aa2",
+    # governed-operations-incident-command-and-graceful-degradation
+    "113cdfec8810fb5499312bb0819e8297025bad36b0974c0f50445c59eac6c6bc":
+        "e60081456d376dc58e06aff4fdfc2aaaffd131e8090df9f577b724e6908938cd",
+    # governed-world-models-and-reality-grounding
+    "b70f81fdf25706192888f1912e9e1627355df8336d7e789636e417bae1e771cc":
+        "6f3f3ea5a439bbd5d2326a225e8a5e10e29d6f247bfab853e5f248e8aaa17dc5",
+    # human-ai-communication-persuasion-and-epistemic-security
+    "7deffbd73c1c411f409e3f99eebd6bd603091baf3674f9c8e7d8fae108d46d7e":
+        "67d50690009199f18e0e23b53a0e2e9f64ba17f2c11945299fb0cbe685b13574",
+    # human-ai-symbiosis-neurotechnology-and-cognitive-sovereignty
+    "718f5b7a46eccd299c8bb22ff88ff226d7422704a0c6f14e5a979d9d5f187482":
+        "b0e33f5aa9b86526e391ea5b9c4c670bcc95d40cc1b20aff771b78d003fbb3a1",
+    # human-factors-and-meaningful-control-in-oversight
+    "1b2ac17679b497e11ed17f06500949364c4d1e0c1fa99f36a8d1af7f666b3e73":
+        "2332f717f7984b6c6bc4dab5fd6fa2e1711cb6945ae492bcfe5b4307e89fbcff",
+    # institutions-international-coordination-and-public-legitimacy
+    "0bc44ef6bf959d2fe88d8a18fef6aeb2fbd884db4176d7f5176a6d62be0bb5b3":
+        "b1b712b131d86f3be64fe9a9e6c1d34e8b7a93bd768a4d938556fe06b7838901",
+    # learning-theory-generalization-and-scaling-science
+    "641a9aaa4b61e781035f820565f602690cfae48d42755f9ee7cb12d3a88f884c":
+        "ae256121822554a82b5c42a90e65af12f3d00721b4ee444b016af38258437b2b",
+    # military-ai-autonomous-weapons-and-strategic-stability
+    "e4cf687a5070d300126d5761a587fa5169a73d816e95c6c990ffff786b317962":
+        "61d1f1705d73eca8e75ad1274fe8a42f89e069a90f27354a4c63bcce0fe20a56",
+    # physical-compute-infrastructure-energy-and-environmental-constraints
+    "34dcf2a063af3e45ffd923b4e1c733b37d9120f3462a7eadb1f7cacd83c28ec5":
+        "333b620e1ba5e8dd056447a4bcd3941ef98d704668e459f7d130230c500230a7",
+    # relational-dimension-compilation-and-polyadic-cognition
+    "b52b873a56bf256c0953d80609487d6e6a717dceaa690d4a23df5a97e96d6dda":
+        "b9479da7fbf830a8d0ca6f743eca8b26aa805ac997f3e3dbc212e83809e6a66f",
+    # scientific-discovery-and-experimental-governance
+    "c261d2caea05a339e4683b26ce517ff68a93a2a12bc6350907c77a0ff7b34a6d":
+        "bedd22218dca12ae4c8db4998a56d1d87da9ac4040a3d0b68ebef9b224ac5c08",
+    # societal-resilience-and-misuse-defense
+    "eb92fd2b400b9f6895f88934909b4dd7557858ef1fd44ed76381d5e59cf37ad3":
+        "da421968ca21bd2181002afaa024243731185debc11f08311569ffc03d68fafe",
+    # white-box-evidence-interpretability-and-activation-governance
+    "9712271de253f966035f04f7d9131923b3313d48d8891d453972a79472d0f53a":
+        "89fba14a690ba425da6ac09ef244c593b61c23712bbdd624d4911f41b7a3284a",
+}
+
+
 def december_19_readings() -> dict:
     raw = (REVIEW.parent / "chapter_review_comparison_2026_12_19.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != "1299ab510075610fd50ed3ee265d1c7d4322578e54eb82146952dbfb916cd7f3":
@@ -65,6 +140,12 @@ def editorial_review() -> dict:
         " It issues no evidence about the adapter, runtime or service and"
         " adds no manifest target. The original adapter objection stands."
     )
+    for group in ("chapters", "owner_repairs"):
+        for item in review[group].values():
+            before = item["chapter_sha256"]
+            if before in STATUS_ROW_SUCCESSORS:
+                item["chapter_sha256"] = STATUS_ROW_SUCCESSORS[before]
+                item["reading"] += " December 20. Only the redundant chapter date row changed."
     return review
 
 

@@ -80,6 +80,20 @@ def declarations(text: str, *, as_of: date | None = None) -> dict:
     return result
 
 
+def duplicate_dates(text: str) -> list[str]:
+    """A current chapter's raw status can point to YAML, never mirror an event."""
+    section = text.partition("## Chapter status")[2].split("\n## ", 1)[0]
+    issues = []
+    for match in re.finditer(r"(?im)^\s*\|\s*(Last updated|Chapter revision|Source review)\s*\|([^\n|]*)", section):
+        label, value = match.groups()
+        if label.lower() == "source review" and not re.search(r"\b\d{4}-\d{2}-\d{2}\b", value):
+            continue  # A description of reviewed material need not declare a date.
+        field = "source_reviewed_on" if label.lower() == "source review" else "last_updated"
+        if label.lower() == "last updated" or not value.strip().startswith(f"See `{field}` in the front matter"):
+            issues.append(f"Use the front matter field {field} for {label}")
+    return issues
+
+
 class StatusTables(HTMLParser):
     """Read visible table cells only in the chapter-status section."""
     def __init__(self):

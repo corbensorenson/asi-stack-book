@@ -243,12 +243,14 @@ def coverage_errors(chapter: dict, text: str) -> list[str]:
 
 
 def validate_chapter_frontmatter(chapters: list[dict]) -> None:
+    from chapter_freshness import duplicate_dates
     stale = []
     coverage = []
     for chapter in chapters:
         path = ROOT / chapter["file"]
         text = path.read_text(encoding="utf-8", errors="ignore")
         coverage.extend(f"{chapter['file']}: {error}" for error in coverage_errors(chapter, text))
+        coverage.extend(f"{chapter['file']}: {error}" for error in duplicate_dates(text))
         if 'last_updated: "YYYY-MM-DD"' in text:
             stale.append(path.relative_to(ROOT))
         if f'chapter_id: "{chapter["id"]}"' not in text:

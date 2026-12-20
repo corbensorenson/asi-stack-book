@@ -19,6 +19,17 @@ def html(rows):
     return '<section id="chapter-status"><h2>Chapter status</h2><table>'+''.join('<tr><td>'+k+'</td><td>'+v+'</td></tr>' for k,v in rows)+'</table></section>'
 
 class ChapterFreshnessTests(unittest.TestCase):
+    def test_status_has_one_date_owner(self):
+        from chapter_freshness import duplicate_dates
+        stale = source('last_updated: "2026-07-16"')
+        self.assertTrue(duplicate_dates(stale))
+        self.assertTrue(duplicate_dates(stale.replace('Last updated', 'Chapter revision')))
+        current = stale.replace('Last updated | 1999-12-31',
+                                'Chapter revision | See `last_updated` in the front matter')
+        self.assertFalse(duplicate_dates(current))
+        self.assertEqual(declarations(current, as_of=TODAY), declarations(stale, as_of=TODAY))
+        self.assertNotIn('source_reviewed_on', declarations(current, as_of=TODAY))
+
     def test_coverage_route_must_be_visible_in_the_correct_chapter_row(self):
         expected = {"last_updated": "2026-10-03"}
         route = ('<a href="../appendices/A_source_matrix.html#coverage-abc">'

@@ -1029,6 +1029,18 @@ DECEMBER_SECTION_REVIEWS = {
 
 
 def section_review(chapter_id: str) -> dict | None:
+    from chapter_review_comparison import STATUS_ROW_SUCCESSORS
+
+    decision = prior_section_review(chapter_id)
+    if decision and decision["reviewed_sha256"] in STATUS_ROW_SUCCESSORS:
+        return dict(decision, reviewed_sha256=STATUS_ROW_SUCCESSORS[decision["reviewed_sha256"]],
+                    review_basis=[*decision["review_basis"],
+                                  "Compared with 3fa7e116c. Only the chapter date row changed. "
+                                  "All concept sections and the scope of the earlier review are unchanged."])
+    return decision
+
+
+def prior_section_review(chapter_id: str) -> dict | None:
     from chapter_review_comparison import december_19_readings
 
     if chapter_id not in DECEMBER_SECTION_REVIEWS:

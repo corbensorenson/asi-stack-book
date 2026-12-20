@@ -13,15 +13,15 @@ from __future__ import annotations
 SUCCESSORS = {
     "chapters/governed-world-models-and-reality-grounding.qmd": [
         "8c3089bdd05fbbb584c06ba1f74a2187c54fc6ffe836491645a2ec205ab22565",
-        "b70f81fdf25706192888f1912e9e1627355df8336d7e789636e417bae1e771cc"
+        "6f3f3ea5a439bbd5d2326a225e8a5e10e29d6f247bfab853e5f248e8aaa17dc5"
     ],
     "chapters/human-factors-and-meaningful-control-in-oversight.qmd": [
         "56faca92fd7591844209f7096df261f5b092da25cd6252586e5f658a74833c27",
-        "1b2ac17679b497e11ed17f06500949364c4d1e0c1fa99f36a8d1af7f666b3e73"
+        "2332f717f7984b6c6bc4dab5fd6fa2e1711cb6945ae492bcfe5b4307e89fbcff"
     ],
     "chapters/governed-operations-incident-command-and-graceful-degradation.qmd": [
         "3cb68633ddf32ea5693bce7db585bfe887755b428d9813593b7c0ade8e9b90df",
-        "113cdfec8810fb5499312bb0819e8297025bad36b0974c0f50445c59eac6c6bc"
+        "e60081456d376dc58e06aff4fdfc2aaaffd131e8090df9f577b724e6908938cd"
     ],
     "scripts/validate_information_lifecycle_transaction.py": [
         "9148631b1f260530d6645afff7982859c8f73c0ab222a6000fdf4e91a7edbec3",
@@ -37,7 +37,7 @@ SUCCESSORS = {
     ],
     "chapters/white-box-evidence-interpretability-and-activation-governance.qmd": [
         "7b17b3d83b4317fecc7e4fed6503d2374f1394c9483e98b87b2e38000e7ffccc",
-        "9712271de253f966035f04f7d9131923b3313d48d8891d453972a79472d0f53a"
+        "89fba14a690ba425da6ac09ef244c593b61c23712bbdd624d4911f41b7a3284a"
     ]
 }
 
