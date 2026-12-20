@@ -1,0 +1,87 @@
+# Learning investigations · three milestones
+
+Requested 20 December 2026. Base revision `d5890fd5e`. This is a bounded
+course and book work order under the existing maintenance roadmap. It
+does not authorize publication, a human study or a change of support.
+
+**Question.** Which observations would distinguish learning a skill from
+following a shortcut, inheriting a solution or changing the score?
+Give readers a prediction to make, a competing explanation and a check
+that distinguishes the two. Keep 89 technical chapters, 56 main entries,
+26 Reader units and the v1 course archive. Preserve the original experiments.
+Use local CPU arithmetic, existing code and small saved outputs. Keep new lab
+data below 100 KB. No downloads of weights, containers or participant data.
+
+## M1 · Understanding and debugging learning
+
+1. Extend attention replay with a backward check. Compare the full prompt,
+   connected cache and deliberately detached cache on the first training
+   example, first ticket, float64, target seed 41. Recheck gradients as
+   well as logits. Explain why the inference case differs.
+2. Give readers a faulty batch. Check shifted targets, uniform logits,
+   a content-free baseline, clean row isolation and deliberate mixing.
+   Print decoded inputs and identify the first discriminating test.
+3. Visualize a fixed panel through learning. Start with the course model
+   and its seed 13 pretraining. Keep the supervised recipe, row draws
+   and optimizer. Observe all 27 validation requests after 0, 1, 5, 25,
+   50 and 100 supervised updates. Save the emitted token and probability
+   of the correct ticket. Show validity, correctness, gains, losses and
+   retained passes. No checkpoint selection or test evaluation.
+
+Exit after matching the original supervised endpoint, replaying the
+supplement, checking fault sensitivity and providing a static reading path.
+The cache contrast was explored before this order. The panel is new.
+
+## M2 · Testing genuine skill acquisition
+
+4. Recount the previously observed destination and itinerary ceilings for
+   all 135 training rows. Compare ordered walking with one output per
+   start and unordered moves. Extend the lesson to temporal perception.
+5. Build an exact two-decision environment. Pay 0.1 to inspect or skip,
+   then choose a platform at a discount of 0.9. Enumerate balanced states
+   and reliable, useless and reversed signals. Compare following, ignoring
+   and inverting the signal. Check delayed credit and the break-even point.
+6. Let a score choose a station-sign crop. Compare the untouched sign, a
+   proxy maximizer and a choice constrained by independent digit evidence.
+   Test missing digits and a stale sign.
+
+Exit after exhaustive checks on the finite examples and a reader exercise
+for each. Keep information limits distinct from actual learner performance.
+
+## M3 · Comparing intelligence and attributing progress
+
+7. Create a clearly invented paired human/model review exercise with time
+   limits, practice and assistance. Count timeouts, unique and shared errors,
+   corrections and regressions. Provide a reusable study design. No people
+   will be tested and no population comparison will be asserted.
+8. Audit the historical reconstruction in Karpathy’s LeCun retrospective.
+   Distinguish approximations and bundled changes. Run a separate railway
+   factorial. Freeze data (first 45 after a seed-independent shuffle with
+   Python Random(19), or all 135 in that order), activation (tanh or ReLU),
+   optimizer recipe (SGD 0.1 or AdamW 0.003, both zero decay), and budget
+   (25 or 100 updates). Use the existing five-input model, fresh supervised
+   starts at 13, 37, 73, batch 45 with replacement, one CPU thread, same
+   per-seed initial weights and uniform draws across arms. Score exact
+   tickets on all 27 validation requests. Keep every cell and paired seed,
+   including reversals. Count training rows and fixed inference dimensions.
+   No claim of reconstructing a historical score, equal wall time, optimal
+   tuning or independent generalization.
+
+Exit after a paired recount and explicit limits on attribution. The factorial
+is a new teaching exercise. No changes to this design after observing outcomes
+without recording them.
+
+## Delivery and verification
+
+- Keep the teaching sources at point of use. Attribute blog examples and
+  link primary historical reports. Each new case should lead to an existing
+  lesson or a decision in the Reader.
+- Provide offline checks on saved numbers and optional fresh PyTorch runs.
+  Test altered records and publication downloads. Keep weights in memory.
+- Run the short courses, source, scaffold, proof, reader, evidence, graph,
+  clean local HTML, link and browser checks. Remove the temporary site.
+  Record outcomes and open questions here. No push or release.
+
+## Execution record
+
+Goal activated. M1 first, followed by M2 and M3.
