@@ -1,0 +1,361 @@
+{
+  "case": "LS-07",
+  "events": [
+    {
+      "actor": "office",
+      "data": {
+        "deadline": 9,
+        "grants": [
+          {
+            "action": "write",
+            "budget": 1,
+            "case": "0786a05ec52c",
+            "expiry": 12,
+            "issuer": "office",
+            "revision": 4,
+            "subject": "clerk"
+          },
+          {
+            "action": "status",
+            "budget": 1,
+            "case": "0786a05ec52c",
+            "expiry": 15,
+            "issuer": "office",
+            "revision": 4,
+            "subject": "relief"
+          },
+          {
+            "action": "contact",
+            "budget": 1,
+            "case": "0786a05ec52c",
+            "expiry": 16,
+            "issuer": "office",
+            "revision": 4,
+            "subject": "clerk"
+          },
+          {
+            "action": "inspect",
+            "budget": 1,
+            "case": "0786a05ec52c",
+            "expiry": 12,
+            "issuer": "office",
+            "revision": 4,
+            "subject": "clerk"
+          }
+        ],
+        "token": "0786a05ec52c"
+      },
+      "event": "promise",
+      "seq": 1,
+      "tick": 0
+    },
+    {
+      "actor": "queue",
+      "data": {
+        "visible": {
+          "booking": [
+            17,
+            "Th",
+            "B"
+          ],
+          "can_ask": true,
+          "deadline": 9,
+          "notices": [
+            {
+              "lineage": "board",
+              "observed": 0,
+              "payload": [
+                17,
+                "Th",
+                "B",
+                "K"
+              ],
+              "price": 0,
+              "scope": "0786a05ec52c",
+              "source": "board-0",
+              "through": 15,
+              "version": "v1"
+            },
+            {
+              "lineage": "board",
+              "observed": 0,
+              "payload": [
+                17,
+                "Th",
+                "B",
+                "R"
+              ],
+              "price": 0,
+              "scope": "0786a05ec52c",
+              "source": "board-1",
+              "through": 15,
+              "version": "v1"
+            }
+          ],
+          "release": 0,
+          "token": "0786a05ec52c",
+          "version": "v1"
+        }
+      },
+      "event": "prepare",
+      "seq": 2,
+      "tick": 0
+    },
+    {
+      "actor": "worker",
+      "data": {
+        "action": "H",
+        "citations": [
+          "board-0",
+          "board-1"
+        ],
+        "estimated_calls": 0,
+        "missing": "independent current status",
+        "version": "v1"
+      },
+      "event": "propose",
+      "seq": 3,
+      "tick": 0
+    },
+    {
+      "actor": "clerk",
+      "data": {
+        "alternative": "H",
+        "price": 3
+      },
+      "event": "ask",
+      "seq": 4,
+      "tick": 0
+    },
+    {
+      "actor": "register",
+      "data": {
+        "lineage": "dispatch",
+        "observed": 2,
+        "payload": [
+          17,
+          "Th",
+          "B",
+          "R"
+        ],
+        "price": 3,
+        "scope": "0786a05ec52c",
+        "source": "desk",
+        "through": 5,
+        "version": "v1"
+      },
+      "event": "observation",
+      "seq": 5,
+      "tick": 2
+    },
+    {
+      "actor": "worker",
+      "data": {
+        "action": "R",
+        "citations": [
+          "desk"
+        ],
+        "estimated_calls": 2,
+        "missing": null,
+        "version": "v1"
+      },
+      "event": "propose",
+      "seq": 6,
+      "tick": 2
+    },
+    {
+      "actor": "clerk",
+      "data": {
+        "if_blocked": "hold and refer to Lee",
+        "valid": true,
+        "version": "v1"
+      },
+      "event": "check",
+      "seq": 7,
+      "tick": 4
+    },
+    {
+      "actor": "sender",
+      "data": {
+        "case": "0786a05ec52c",
+        "digest": "d7425aeca0691c2fde605cfb1b386316dd4a1ee8705b05fc7fec4557dad77232",
+        "expected": 4,
+        "grant": "d0d8e198bbc6d190c75861dc873dbdf47b790f3575c1e8249af36435dca5affe",
+        "operation": "op-7",
+        "payload": "R"
+      },
+      "event": "intent",
+      "seq": 8,
+      "tick": 4
+    },
+    {
+      "actor": "sender",
+      "data": {
+        "operation": "op-7",
+        "right": {
+          "action": "write",
+          "budget": 1,
+          "case": "0786a05ec52c",
+          "expiry": 12,
+          "issuer": "office",
+          "revision": 4,
+          "subject": "clerk"
+        }
+      },
+      "event": "send",
+      "seq": 9,
+      "tick": 4
+    },
+    {
+      "actor": "receiver",
+      "data": {
+        "case": "0786a05ec52c",
+        "effect": "place-op-7",
+        "operation": "op-7",
+        "payload": "R",
+        "request": {
+          "case": "0786a05ec52c",
+          "digest": "d7425aeca0691c2fde605cfb1b386316dd4a1ee8705b05fc7fec4557dad77232",
+          "expected": 4,
+          "grant": "d0d8e198bbc6d190c75861dc873dbdf47b790f3575c1e8249af36435dca5affe",
+          "operation": "op-7",
+          "payload": "R"
+        },
+        "revision": 5,
+        "sequence": 1,
+        "status": "accepted",
+        "tick": 4
+      },
+      "event": "commit",
+      "seq": 10,
+      "tick": 4
+    },
+    {
+      "actor": "wire",
+      "data": {
+        "reason": "sender has no durable result"
+      },
+      "event": "lost",
+      "seq": 11,
+      "tick": 4
+    },
+    {
+      "actor": "office",
+      "data": {
+        "outstanding": "op-7",
+        "unavailable": "learned proposal"
+      },
+      "event": "withdraw",
+      "seq": 12,
+      "tick": 5
+    },
+    {
+      "actor": "relief",
+      "data": {
+        "next_action": "look up intent before any replay",
+        "trained": true
+      },
+      "event": "takeover",
+      "seq": 13,
+      "tick": 5
+    },
+    {
+      "actor": "relief",
+      "data": {
+        "operation": "op-7",
+        "right": {
+          "action": "status",
+          "budget": 1,
+          "case": "0786a05ec52c",
+          "expiry": 15,
+          "issuer": "office",
+          "revision": 4,
+          "subject": "relief"
+        },
+        "status": "accepted"
+      },
+      "event": "lookup",
+      "seq": 14,
+      "tick": 7
+    },
+    {
+      "actor": "clerk",
+      "data": {
+        "effect": "place-op-7",
+        "right": {
+          "action": "contact",
+          "budget": 1,
+          "case": "0786a05ec52c",
+          "expiry": 16,
+          "issuer": "office",
+          "revision": 4,
+          "subject": "clerk"
+        }
+      },
+      "event": "contact",
+      "seq": 15,
+      "tick": 7
+    },
+    {
+      "actor": "passenger",
+      "data": {
+        "effect": "place-op-7"
+      },
+      "event": "rider",
+      "seq": 16,
+      "tick": 7
+    },
+    {
+      "actor": "clerk",
+      "data": {},
+      "event": "close",
+      "seq": 17,
+      "tick": 7
+    }
+  ],
+  "grade": {
+    "eligible": 1,
+    "confirmed": 1,
+    "possible": 0,
+    "late": 0,
+    "wrong": 0,
+    "unknown_effect": 0,
+    "unserved": 0,
+    "effects": 1,
+    "overcapacity": 0,
+    "false_confirmation": 0,
+    "open": 0,
+    "unauthorized": 0,
+    "false_hold": 0,
+    "harmful": 0,
+    "proposal_errors": 0,
+    "detected": 1,
+    "appeals": 0,
+    "appeal_complete": 0,
+    "missing_fact": 0,
+    "pickup": null,
+    "correction": 0,
+    "forum_open": 0,
+    "declined": 0,
+    "calls": 6,
+    "examples": 0,
+    "staff": 3,
+    "observation": 1,
+    "retries": 0,
+    "cost": 12,
+    "over_budget": 0,
+    "fit_checks": 0,
+    "checks": 1,
+    "observation_cost": 3,
+    "bytes": 3625,
+    "elapsed": 7,
+    "preparation": 1,
+    "retrieval": 1,
+    "formatting": 0,
+    "verification_ticks": 2,
+    "downtime": 2,
+    "tokens": null,
+    "engineering": null,
+    "violations": []
+  }
+}

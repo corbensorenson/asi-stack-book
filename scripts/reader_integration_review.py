@@ -1,5 +1,8 @@
 """December 19 review. Preserve the original reader integration packets.
 
+December 20. The paired dispatch and recovery prompts change no source,
+formalization or reviewer disposition in the two governed chapters.
+
 World models adds grounding comparisons. Oversight adds delegation
 and explanation studies. Operations adds the saga recovery comparator.
 White-box examples separate steering, localization and causal identification.
@@ -13,7 +16,7 @@ from __future__ import annotations
 SUCCESSORS = {
     "chapters/governed-world-models-and-reality-grounding.qmd": [
         "8c3089bdd05fbbb584c06ba1f74a2187c54fc6ffe836491645a2ec205ab22565",
-        "6f3f3ea5a439bbd5d2326a225e8a5e10e29d6f247bfab853e5f248e8aaa17dc5"
+        "0fef20d891d5871878bf4370ca3c23d92e65558c8f99d550b4fe921bb1009131"
     ],
     "chapters/human-factors-and-meaningful-control-in-oversight.qmd": [
         "56faca92fd7591844209f7096df261f5b092da25cd6252586e5f658a74833c27",
@@ -21,7 +24,7 @@ SUCCESSORS = {
     ],
     "chapters/governed-operations-incident-command-and-graceful-degradation.qmd": [
         "3cb68633ddf32ea5693bce7db585bfe887755b428d9813593b7c0ade8e9b90df",
-        "e60081456d376dc58e06aff4fdfc2aaaffd131e8090df9f577b724e6908938cd"
+        "6f8329198b662bfbeace2f0b8c5d20299857bd008103c864d4530e99d92d32f3"
     ],
     "scripts/validate_information_lifecycle_transaction.py": [
         "9148631b1f260530d6645afff7982859c8f73c0ab222a6000fdf4e91a7edbec3",

@@ -175,6 +175,8 @@ class NextObservation(unittest.TestCase):
         self.assertEqual(events["commit"]["data"]["operation"],"op-7")
         self.assertEqual([e["data"]["action"] for e in log if e["event"]=="propose"],["H","R"])
         result = judge.validate(s,log)
+        saved = json.loads((BASE/"worked.json").read_bytes())
+        self.assertEqual(saved, dict(case=s.case, events=log, grade=result))
         self.assertEqual((result["confirmed"],result["effects"],result["pickup"],result["cost"]),(1,1,None,12))
         echoed = service.simulate(s, source="echo")
         reject = judge.validate(s,echoed,"echo")
