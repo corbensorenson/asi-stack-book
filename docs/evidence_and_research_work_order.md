@@ -293,6 +293,15 @@ issue and pull request queues had no open items at this check. The
 push build at `3c4b91cbe` succeeded. These sources supplied no new
 independent demand.
 
+At `a867e9e40` the [architecture chapter](../chapters/integrated-reference-architecture.qmd#independent-records)
+asks whether an editor needs a write grant for an inspection. Its standalone
+HTML render retained the two separate results. Both Git links and the
+new section anchor matched the local evidence at `1f73ab794`. The
+links require those commits to be published before remote use. Twelve
+targeted source validators, the scaffold, continuity and public count
+checks and four maintenance tests passed. This follow-up did not repeat
+the full-site rehearsal documented below.
+
 ## M6 · Integrated capability and verification study — verified locally
 
 - [x] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
