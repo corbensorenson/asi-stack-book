@@ -87,6 +87,17 @@ At execution time add a line of the following form for each verified task or set
 
 For E3 and E4 use separate lines. Start the last field with `unmeasured` or `measured` and point to the population-specific decision record. The former still requires the full local rehearsal. See each task below for its gates.
 
+- 1 | P0 | bd5ca7c945882749691ff8f27c8bed8a2b7d20ad | K0–K2 baseline below. Archived replays pass. Targeted selection fails as documented.
+
+### Starting observations · 20 December 2026
+
+Clean main at the revision above. The active maintenance priority remains H01-next-eligible-intake. The review census still matches all 89 owners. The 20 B5 queries against the original published lookup at `920d0ffdb` include zero results for both `booking-key` and `withdrawal drill`. The section catalogue has 3,762 sections across 89 technical and 27 Reader volumes. Neither short course appears. Recheck those public clues on the generated edition after B.
+
+Python 3.12.5, Quarto 1.9.38, Node 22.15.0, Playwright 1.63.0 and Lean 4.31.0. About 12 GiB free. K0 initially lacked pypdf. A disposable system-site-packages environment with just pypdf 6.10.0 from the pinned SHA-256 passed PR preflight. Keep lab replays standard library only.
+
+* K1 passed all nine original tests, all four offline audits, the full oversight replay and standalone Lean check. The four kit manifests match every archived member at this commit. The booking comparison ties at 48/48. Replaying the historical diagnostic gives 34 versus 434 third-high reviews, 181 versus 168 restorations. See A1 for the law and the visible Chapter 85 withdrawal drill link. Preserve the original archive by digest.
+* K2 passed 63 projection and 60 contributor tests plus both registry checks. The negative control `python3 scripts/book.py check --changed experiments/intelligence_development/oversight.py` exited 2 with no declared check. Each of the ten sampled lab paths and the test file selected zero units. Chapter 85 selected 232 units and 22 projections. P1 must catch a bad selection under the actual targeted command.
+
 ## P · Prepare the baseline and targeted validation
 
 ### P0 · Record a recoverable start
