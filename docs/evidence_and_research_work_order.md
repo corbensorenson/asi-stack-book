@@ -421,7 +421,13 @@ development envelope matched. The entry timer began late. Keep that
 cost and the human-effort criterion unresolved.
 
 - [x] Preserve the order, authorization and assigned crash before a trial.
-- [ ] Qualify the new adapter, masked evaluator and observation windows.
+- [x] Run the disposable adapter and masked evaluator checks. Preserve
+  the full [rehearsal history](../experiments/maintenance_observation/explicit/preservation/rehearsal.md).
+  The first run failed six checks. The second matched all 44 method
+  checks and 24 blinded answers. The base tree reproduced and passed
+  book validation in an empty local repository. No field write followed.
+- [ ] Require all 20 host readings, a fresh grant check, matching
+  implementation and matched isolated preflight before field access.
 - [ ] Run generic then governed on separate local copies only if all
   checks pass and the scope is still live. Measure each receiver through
   its own full day. Preserve omissions and report the paired outcomes.

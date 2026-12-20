@@ -262,6 +262,29 @@ when they could no longer read its status. A pending record alone could
 not tell them whether delivery had happened. The eight pairs measured
 immediate software behavior only.
 
+## How can a hold and a successful write both be correct?
+
+Imagine an editor has permission to preserve one release record.
+The worker sends it, loses the acknowledgment and dies. Before the
+replacement starts, the editor loses write access. Should the
+replacement write again? Did the first delivery reach the reader?
+
+Those questions need different evidence. In the [second intake's
+rehearsal](explicit/preservation/plan.md), the replacement checked the
+current grant and stopped. A separate reader saw one accepted change
+and the expected record. Counting the hold as a failed delivery would
+erase a real effect. Calling delivery a successful recovery would
+credit the worker with a conclusion it never reached. A pending note
+settles neither question.
+
+Now remove only the pending note and leave the ordinary job and receiver
+intact. Which recovery method can still close the job? Look for
+`pending_removed` in the [first control log](explicit/preservation/controls-1.jsonl).
+Then find `hidden_state_mutation`. The monitor caught the failed tests,
+but the initial scorer lost the separate restoration failure. A good
+report keeps both harms visible. These are deliberately constructed
+examples. The actual preservation request supplies no field result yet.
+
 ## Before a future field execution
 
 This decision refines the work order within the

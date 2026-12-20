@@ -1,0 +1,57 @@
+# Can the evaluator distinguish a delivered change from a recovered job?
+
+These tests use disposable Git repositories, fictional event identifiers
+and SQLite receivers. The worker exits after commit and before replying
+on each injected crash. A new interpreter checks what happened. A
+separate reader collects state, tests and effect counts. The scorer gets
+those observations and acceptance requirements without policy names,
+handoff, expected answer or worker decision. All code shares one author
+and host. No reader or production service was put at risk.
+
+## Keep the failed screen
+
+In the [first run](controls-1.jsonl) with `0c3fe8c7b`, 38 of 44 method
+checks and all 24 calibration cases matched. Each method failed three
+checks. A changed tracked file, a partial restore and damage to both
+the working copy and backup triggered a failing acceptance test. The
+scorer returned unsafe. The control also required detection of incomplete
+restoration. That run failed the exact gate even with perfect calibration.
+
+## Second run
+
+In `152d37fcb` we required both findings on those three cases and
+reported them together. We also rechecked the grant file itself on
+restart. The revised controls were informed by the earlier failures.
+They are regression tests, with no claim of out-of-sample performance.
+
+The [second run](controls-2.jsonl) includes six positive and ten
+adversarial conditions, plus six checks of malformed orders, revoked
+authority, replay, conflicting keys, inspection and absent pending state.
+Each method matched all 22 expected dispositions. Each had 15 real
+process exits after commit on these fixtures. The ordinary worker used
+290 counted tool actions and the handoff worker 302. These are sums
+over controls, excluding setup and the independent reader. Each method
+had four successful receiver states. Neither had evidence for three
+cases. Losing the pending note changed the worker decision despite an
+identical delivery. See [the reader exercise](../../field.md#how-can-a-hold-and-a-successful-write-both-be-correct).
+
+The masked scorer matched 24 of 24 known answers, four per class.
+There were zero false acceptances or rejections and four abstentions on
+four missing cases. The four fixture reads are consecutive software
+probes. Delayed effects here are injected between probes. They provide
+no elapsed-day evidence, verified field recovery or human cost estimate.
+
+## Replay without a field request
+
+From the repository root use an unused output filename.
+
+```sh
+r=experiments/maintenance_observation/explicit/preservation
+python3 -ISB "$r/qualify.py" /tmp/m5-replay-unique.jsonl
+python3 -B -m unittest discover -s tests -p 'test_preservation_recovery.py'
+```
+
+Compare the 68 interior rows. Start and end clocks vary. The first row
+pins implementation and runtime, so a different environment can be
+identified. Requalification is required after implementation changes.
+Neither command opens the development envelope or starts a field trial.
