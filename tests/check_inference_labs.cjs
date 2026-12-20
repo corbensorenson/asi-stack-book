@@ -10,6 +10,42 @@ const course = require("../book_structure.json").inference_course;
 const pages = [course.guide, ...course.chapters];
 const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const config = process.env.CHROME_PATH || (fs.existsSync(chrome) ? chrome : undefined);
+// The two courses share a checkpoint viewer and one archive. Exercise the
+// installed supplement and the actual rendered control without a network.
+async function checkTickets(page, js) {
+  const file = path.join(root, "training/experimental-training-science.html");
+  await page.goto(pathToFileURL(file).href);
+  const records = JSON.parse(fs.readFileSync(
+    path.join(root, "experiments/course_lab/learning.json"), "utf8")).panel.observations;
+  assert.equal(await page.locator("#watch-the-tickets tbody tr").count(), records.length);
+  const viewer = page.locator("#ticket-viewer");
+  if (!js) {
+    assert.equal(await viewer.isVisible(), false);
+    await page.locator("#watch-the-tickets summary").first().press("Enter");
+    assert.match(await page.locator("#watch-the-tickets").innerText(), /23.9%/);
+    return;
+  }
+  const menu = viewer.locator("select");
+  await menu.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await menu.locator("option").count(), 27);
+  assert.equal(await menu.inputValue(), "18");
+  assert.ok(await viewer.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "ticket overflow");
+  const labels = viewer.locator("#ticket-trace > div:first-child > span");
+  assert.equal(await labels.count(), 4);
+  assert.ok(await labels.evaluateAll(cells => cells.every(cell => {
+    const range = document.createRange();
+    range.selectNodeContents(cell);
+    return range.getClientRects().length === 1 && cell.scrollWidth <= cell.clientWidth + 1;
+  })), "ticket header wrapped or overflowed");
+  for (let i = 0; i < 27; i++) {
+    await menu.selectOption(String(i));
+    const values = await viewer.locator("#ticket-trace > div").evaluateAll(
+      lines => lines.slice(1).map(row => row.children[3].textContent));
+    assert.deepEqual(values, records.map(r => (100*r.p[i]).toFixed(2)+"%"));
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({headless:true, executablePath:config});
   try {
@@ -167,6 +203,7 @@ async function run() {
         }
       }
       assert.equal(count,js?11:0);
+      await checkTickets(page, js);
       assert.deepEqual(errors,[]);
       console.log(width,js?"JS":"static",pages.length,"pages",count,"active experiments");
       await page.close();
