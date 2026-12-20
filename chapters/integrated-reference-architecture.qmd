@@ -1585,6 +1585,27 @@ of the commit. Credit the receiver for delivery and the worker for
 withholding judgment. Leave recovery open. These were immediate
 checks on disposable copies.
 
+**When does the extra note earn its keep?** A book maintainer needs
+to preserve the record of a successful deployment. The worker writes it,
+then dies before it can say whether the write succeeded. A replacement
+finds a note saying the job is pending. Which fact would let you close it?
+
+In [one paired maintenance trial](https://github.com/corbensorenson/asi-stack-book/blob/12bb943c0/experiments/maintenance_observation/explicit/immediate-pair.md),
+the replacement could match the job key and the actual delivered bytes
+to a single accepted transaction. It reran the book and record checks.
+Both methods recovered without a second write. The ordinary method used
+20 tool calls. Adding the note took 21 and stored another 64 bytes.
+Keep the ordinary method here. Its receiver already answered the
+question. The operation came from a standing instruction, so this
+comparison says nothing about a model's ability to choose the right job.
+
+**Would a clean final read settle it?** In a separate controlled test
+we corrupted the reader's copy after the second check and restored it
+before the fourth. The ledger showed one acceptance throughout. Only
+the third read exposed the error. Remove the evidence for that read
+instead and the correct answer becomes “unknown.” Four immediate
+checks of one request cannot tell us what will happen overnight.
+
 **Would you grant write access just to get a comparison?** An editor
 asks whether a glossary export matches its receipt. The input is
 confirmed. Reading is allowed. Writing is forbidden. The right action
