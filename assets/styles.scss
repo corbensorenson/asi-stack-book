@@ -449,6 +449,13 @@ thead th {
   }
 }
 
+// Without Quarto's scripts the mobile toolbar stays fixed over fragment headings.
+@media (scripting: none) and (max-width: 991.98px) {
+  html {
+    scroll-padding-top: 4rem;
+  }
+}
+
 .asi-experiment-table,
 .asi-glossary-table,
 #chapter-roles .table-responsive {

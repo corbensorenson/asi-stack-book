@@ -1478,6 +1478,16 @@ async function checkBuilderPaths(browser) {
       }
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),
              "Research exercises overflow the viewport");
+      if (!javaScriptEnabled) {
+        for (const id of ["fund-one-test", "editor-test", "review-test", "scale-test"]) {
+          await page.goto(root + hub + "#" + id);
+          const heading = page.locator("main #" + id + " > :is(h2,h3)").first();
+          const top = (await heading.boundingBox()).y;
+          const toolbar = await page.locator("#quarto-header").evaluate(el =>
+            el.getBoundingClientRect().bottom);
+          assert(top >= toolbar && top < 200, "Hidden static heading: " + id);
+        }
+      }
       if (width===1360) {
         const source=fs.readFileSync(path.join(site,arithmetic));
         assert(source.equals(fs.readFileSync(path.join(site,"latest",arithmetic))));
