@@ -139,4 +139,3 @@ class Corrections(unittest.TestCase):
 
 if __name__ == "__main__":
     print(json.dumps(affected(json.loads(read(LAB / "oversight_v2.json")), related_passages()), indent=2))
-
