@@ -19,6 +19,16 @@ def load(path):
 
 
 class ScopeChallenge(unittest.TestCase):
+    def test_registry_stays_lossless_and_diffable_under_github_warning_size(self):
+        raw = build.REGISTRY.read_bytes()
+        registry = json.loads(raw)
+        self.assertLess(len(raw), 50 * 1024 * 1024)
+        self.assertEqual(build.dump_registry(registry).encode(), raw)
+        lines = raw.split(b'"atoms": [\n', 1)[1].split(b'\n]', 1)[0].split(b'\n')
+        self.assertEqual(len(lines), len(registry["atoms"]))
+        for line, atom in zip(lines, registry["atoms"]):
+            self.assertEqual(json.loads(line.rstrip(b",")), atom)
+
     @classmethod
     def setUpClass(cls):
         cls.chapter = "circle-calculus-and-proof-carrying-ai-contracts"

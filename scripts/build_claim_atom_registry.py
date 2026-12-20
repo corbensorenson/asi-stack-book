@@ -158,6 +158,21 @@ def dump(data: Any) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
+def dump_registry(registry: dict[str, Any]) -> str:
+    """Keep ordinary JSON and one diffable line per atom without repeated indentation."""
+    def compact(value: Any) -> str:
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+    fields = []
+    for key, value in registry.items():
+        if key == "atoms":
+            body = "[\n" + ",\n".join(compact(atom) for atom in value) + "\n]"
+        else:
+            body = compact(value)
+        fields.append(f"{compact(key)}: {body}")
+    return "{\n" + ",\n".join(fields) + "\n}\n"
+
+
 def chapters(structure: dict[str, Any]) -> list[dict[str, Any]]:
     # The working projection and original P1 receipt have different chapter sets.
     # Supplemental reviews retain their own owners.
@@ -675,14 +690,14 @@ def build() -> tuple[dict[str, Any], dict[str, Any], str, dict[str, str]]:
     return registry, queue, "\n".join(report_lines), dossiers
 
 
-# The current registry alone occupies about 53 MiB. This covers the queue,
+# The compact registry alone occupies about 48 MiB. This covers the queue,
 # report and chapter dossiers as well, without copying the whole repository.
 MAX_OUTPUT_BYTES = 80 * 1024 * 1024
 
 
 def candidate() -> tuple[dict[Path, str], str]:
     registry, queue, report, dossiers = build()
-    expected = {REGISTRY: dump(registry), QUEUE: dump(queue), REPORT: report}
+    expected = {REGISTRY: dump_registry(registry), QUEUE: dump(queue), REPORT: report}
     for chapter_id, body in dossiers.items():
         if not chapter_id or Path(chapter_id).name != chapter_id or chapter_id in {".", ".."}:
             raise ValueError(f"invalid claim dossier name: {chapter_id}")
