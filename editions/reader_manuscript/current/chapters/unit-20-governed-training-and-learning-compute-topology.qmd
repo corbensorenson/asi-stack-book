@@ -567,6 +567,22 @@ their own topology records. Agreement is not expected on every ambiguous
 boundary. Useful disagreement should identify missing evidence or consumer-
 relative identity, not arbitrary annotation preference.
 
+### Which question would you ask first? {#library-question}
+
+Take the train rule from Unit 19 to a library. Each desk matches a
+reservation using two of title, pickup day and branch. A colleague
+suggests that the branch can change just as a platform can. Ask the
+librarian to change only the branch on an otherwise matching slip.
+If the slip still works, what did you learn? If it fails, what should
+you ask next?
+
+The first answer leaves title and day as the only pair. A failure
+means the branch matters. Change just the title on a fresh copy.
+A second failure identifies title and branch. A success identifies
+day and branch. One good guess can save a question, and one bad
+analogy can cost a question. [Try every order](https://corbensorenson.github.io/asi-stack-book/chapters/governed-model-training-distributed-optimization-and-scaling.html#transfer-curriculum)
+before deciding whom to imitate.
+
 ## Learning Extends Beyond Parameters
 
 The repository stack can improve without changing model weights. It can add a

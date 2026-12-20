@@ -47,6 +47,21 @@ def editorial_review() -> dict:
                 item = review[group][owner]
                 item["chapter_sha256"] = later["chapter_sha256"]
                 item["reading"] += " December 19 review. " + " ".join(later["basis"])
+    # December 20 editorial comparisons. Each addition is a teaching
+    # exercise. Keep all original packet identities and dispositions.
+    training["chapter_sha256"] = "09222b97339c8d76766d39d46cf32dc15bccc2de83566c6dee73f8956ee8f44e"
+    training["reading"] += (
+        " December 20. The two-desk curriculum varies a query order and"
+        " supplies the mapping. Its 180-question tie leaves the checkpoint"
+        " restart boundary and all optimizer claims unchanged."
+    )
+    envelope = review["owner_repairs"]["executable-specifications-and-lean-proof-envelope"]
+    envelope["chapter_sha256"] = "4b0e8734a4c2041c4d382f3546d6f00ac2919710e28b4a779e67ccea0bf35e74"
+    envelope["reading"] += (
+        " December 20. The standalone choice theorem assumes feasibility."
+        " It issues no evidence about the adapter, runtime or service and"
+        " adds no manifest target. The original adapter objection stands."
+    )
     return review
 
 

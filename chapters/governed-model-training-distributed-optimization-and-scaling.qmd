@@ -4,7 +4,7 @@ chapter_id: "governed-model-training-distributed-optimization-and-scaling"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "integrated argument chapter; formal/protocol contract complete; optimizer and maintenance-learning integrated"
-last_updated: "2026-12-19"
+last_updated: "2026-12-20"
 primary_sources:
   - "learning_compute_topology"
   - "beastbrain"
@@ -278,6 +278,37 @@ Describe a phase by what produces its learning signal. In **document prediction*
 **Worked design.** Freeze two equal pools by supervised-token count. One contains peer dialogue. The other contains assistant turns that use or correct a result. Train three copies of the same checkpoint: peer first, result first, and a shuffled mixture. Preserve the internal order of turns in each dialogue. Match processed input tokens, target tokens per family, packing, updates, optimizer schedule and decoding. If the original recipe resets its optimizer halfway, give all three arms the same reset or run a separate reset comparison. Evaluate midway, at the end, and after an identical short mixed continuation to detect a temporary advantage for the most recently seen task.
 
 Ask about two items with the same price, change only one, then switch to an ordinary conversation. Score which field supplied each answer, whether the model spoke as the assistant, whether the conversational answer was useful, and whether an action claim has a receipt. Keep whole dialogue families and tool schemas out of tuning. Repeat a promising order across seeds. A specialist gain accompanied by a conversational regression is a trade-off. If shuffled training meets the same requirements within uncertainty, keep the simpler schedule. This is a proposed comparison.
+
+### Can a good guess waste a training example? {#transfer-curriculum}
+
+Take the [train and day rule](procedural-memory-and-cognitive-loop-closure.qmd#booking-key)
+to a library. A person maps train to title, travel day to pickup day and
+platform to branch. The library matches exactly two fields. Your first
+guess is title and day. You may ask the librarian to label one change
+to an otherwise matching record. Which question would teach you most?
+
+Change only the branch. If the record still applies, you have identified
+both fields under the two-field assumption. If it fails, you still need
+to distinguish title plus branch from day plus branch. Changing the title
+next will do it. A student can give correct answers on every test item
+before obtaining evidence that eliminates the alternatives.
+
+[Download the library exercise](../experiments/intelligence_development/transfer.zip).
+We varied the three possible field pairs, six column orders and six orders
+of questions. The ordinary learner starts with the first two columns.
+Both learners can ask about their first guess's omitted field first.
+With title and day preserved, the transferred guess needed 36 labels
+across 36 settings, against 60 for the ordinary learner. With either
+changed rule it took 144 against 120 across 72 settings. Both spent
+180 labels to identify the key throughout this particular grid. Neither
+the mix of rules nor the price of mapping columns came from real libraries.
+
+**Would you reuse the curriculum?** If the old relationship often
+survives, checking it first can save a question. When new rules usually
+break the analogy, the same habit can waste one. Preserve the competing
+order and measure each on new task families before changing a training
+schedule. This small search over rules isolates one curriculum decision.
+[Separate what was remembered from what was asked](learning-compute-topology-and-adaptive-process-architecture.qmd#transfer-credit).
 
 ## Mechanism
 

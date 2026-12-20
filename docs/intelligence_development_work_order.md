@@ -134,15 +134,35 @@ and deployment harness checks passed. Publication integration remains in M8.
 
 ## M4 · Does the ability travel?
 
-- [ ] Freeze a distinct transfer distribution, changed vocabulary, novel
+- [x] Freeze a distinct transfer distribution, changed vocabulary, novel
   combinations, misleading similarities and a second domain. Compare
   retraining, generic rules, retrieved cases and reusable abstractions.
-- [ ] Measure examples and work to criterion, errors induced by reuse,
+- [x] Measure examples and work to criterion, errors induced by reuse,
   composition and the cost of adaptation. Test removal and the limits of
   extrapolating from the selected families. Preserve failed transfers.
-- [ ] Connect Chapters 57–58 and Units 20–21 to the earlier transfer studies.
+- [x] Connect Chapters 57–58 and Units 20–21 to the earlier transfer studies.
   Explain representation, analogy, causal hypotheses, curriculum, learning
   to learn and experiments that distinguish them from memorization.
+
+### M4 decision and checks · December 20
+
+[Library transfer](../experiments/intelligence_development/library.md)
+at plan `783391cb1` and runner `0cc059b9a` checked 3,456 settings.
+The inherited question saved 24 labels on preserved relationships and
+cost 24 more on changed ones. Keep ordinary active inquiry at these
+weights. Preferring the old key alone can produce wrong approvals.
+Chapters 57–58 and Units 20–21 explicitly credit the supplied representation,
+analogy and composition rule. The test concerns question selection and
+fitting, without evidence of autonomous abstraction or open-ended learning.
+
+All three lab tests passed, including the second joint scorer and archive
+corruptions. Reader, chapter substance and 89 prose packets passed.
+Compared the eight edited chapters' original scenes and their inference
+limits. The cost-matched sharing challenge still requires an isolated
+and single-learner comparison. This exercise supplies neither. The
+training and proof reviews retain the original restart and adapter
+objections. R16-A, maturity and Round 22 checks passed after recording
+those decisions. Prior dated review files remain intact.
 
 ## M5 · Who gets a problem onto the agenda?
 

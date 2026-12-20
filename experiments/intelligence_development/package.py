@@ -5,7 +5,8 @@ import sys
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-KITS = {"acquisition": "acquisition.md acquisition.py check_acquisition.py fit.jsonl answers.jsonl booking.md"}
+KITS = {"transfer": "transfer.md transfer.py transfer.json check_transfer.py fit.jsonl acquisition.md library.md",
+        "acquisition": "acquisition.md acquisition.py check_acquisition.py fit.jsonl answers.jsonl booking.md"}
 
 
 def build(name):

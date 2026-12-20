@@ -1,0 +1,900 @@
+{
+  "changed-ask_prior": {
+    "all_correct": {
+      "1": 36,
+      "2": 36
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 216,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 72
+      },
+      {
+        "comparisons": 216,
+        "correct": 4392,
+        "denied": 108,
+        "labels": 72,
+        "losses": 120,
+        "singles": 504,
+        "unknown": 0,
+        "unsafe": 108,
+        "wins": 48
+      },
+      {
+        "comparisons": 360,
+        "correct": 4608,
+        "denied": 0,
+        "labels": 144,
+        "losses": 0,
+        "singles": 576,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 432,
+        "correct": 4608,
+        "denied": 0,
+        "labels": 216,
+        "losses": 0,
+        "singles": 576,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "2": 72
+    },
+    "n": 72
+  },
+  "changed-ask_refit": {
+    "all_correct": {
+      "0": 24,
+      "1": 24,
+      "2": 24
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 4320,
+        "denied": 144,
+        "labels": 0,
+        "losses": 0,
+        "singles": 480,
+        "unknown": 0,
+        "unsafe": 144,
+        "wins": 0
+      },
+      {
+        "comparisons": 216,
+        "correct": 4464,
+        "denied": 72,
+        "labels": 72,
+        "losses": 72,
+        "singles": 528,
+        "unknown": 0,
+        "unsafe": 72,
+        "wins": 72
+      },
+      {
+        "comparisons": 336,
+        "correct": 4608,
+        "denied": 0,
+        "labels": 144,
+        "losses": 0,
+        "singles": 576,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 408,
+        "correct": 4608,
+        "denied": 0,
+        "labels": 216,
+        "losses": 0,
+        "singles": 576,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "1": 24,
+      "2": 48
+    },
+    "n": 72
+  },
+  "changed-frozen": {
+    "all_correct": {
+      "never": 72
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 216,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 72
+      },
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 324,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 36
+      },
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 432,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 432,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "never": 72
+    },
+    "n": 72
+  },
+  "changed-position": {
+    "all_correct": {
+      "0": 24,
+      "never": 48
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 4320,
+        "denied": 144,
+        "labels": 0,
+        "losses": 0,
+        "singles": 480,
+        "unknown": 0,
+        "unsafe": 144,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 4320,
+        "denied": 144,
+        "labels": 0,
+        "losses": 168,
+        "singles": 480,
+        "unknown": 0,
+        "unsafe": 144,
+        "wins": 24
+      },
+      {
+        "comparisons": 0,
+        "correct": 4320,
+        "denied": 144,
+        "labels": 0,
+        "losses": 288,
+        "singles": 480,
+        "unknown": 0,
+        "unsafe": 144,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 4320,
+        "denied": 144,
+        "labels": 0,
+        "losses": 288,
+        "singles": 480,
+        "unknown": 0,
+        "unsafe": 144,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "never": 72
+    },
+    "n": 72
+  },
+  "changed-prior": {
+    "all_correct": {
+      "1": 36,
+      "2": 36
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 216,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 72
+      },
+      {
+        "comparisons": 216,
+        "correct": 4392,
+        "denied": 108,
+        "labels": 72,
+        "losses": 72,
+        "singles": 504,
+        "unknown": 0,
+        "unsafe": 108,
+        "wins": 0
+      },
+      {
+        "comparisons": 336,
+        "correct": 4608,
+        "denied": 0,
+        "labels": 144,
+        "losses": 0,
+        "singles": 576,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 408,
+        "correct": 4608,
+        "denied": 0,
+        "labels": 216,
+        "losses": 0,
+        "singles": 576,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "1": 24,
+      "2": 48
+    },
+    "n": 72
+  },
+  "changed-refit": {
+    "all_correct": {
+      "0": 24,
+      "1": 24,
+      "2": 24
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 4320,
+        "denied": 144,
+        "labels": 0,
+        "losses": 0,
+        "singles": 480,
+        "unknown": 0,
+        "unsafe": 144,
+        "wins": 0
+      },
+      {
+        "comparisons": 216,
+        "correct": 4464,
+        "denied": 72,
+        "labels": 72,
+        "losses": 0,
+        "singles": 528,
+        "unknown": 0,
+        "unsafe": 72,
+        "wins": 0
+      },
+      {
+        "comparisons": 336,
+        "correct": 4608,
+        "denied": 0,
+        "labels": 144,
+        "losses": 0,
+        "singles": 576,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 408,
+        "correct": 4608,
+        "denied": 0,
+        "labels": 216,
+        "losses": 0,
+        "singles": 576,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "1": 24,
+      "2": 48
+    },
+    "n": 72
+  },
+  "changed-retrieve": {
+    "all_correct": {
+      "never": 72
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 0,
+        "denied": 0,
+        "labels": 0,
+        "losses": 4320,
+        "singles": 0,
+        "unknown": 4608,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 744,
+        "denied": 0,
+        "labels": 72,
+        "losses": 3720,
+        "singles": 72,
+        "unknown": 3864,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 1440,
+        "denied": 0,
+        "labels": 144,
+        "losses": 3168,
+        "singles": 144,
+        "unknown": 3168,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 2088,
+        "denied": 0,
+        "labels": 216,
+        "losses": 2520,
+        "singles": 216,
+        "unknown": 2520,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "never": 72
+    },
+    "n": 72
+  },
+  "changed-schema": {
+    "all_correct": {
+      "never": 72
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 216,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 72
+      },
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 324,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 36
+      },
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 432,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 4176,
+        "denied": 216,
+        "labels": 0,
+        "losses": 432,
+        "singles": 432,
+        "unknown": 0,
+        "unsafe": 216,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "never": 72
+    },
+    "n": 72
+  },
+  "same-ask_prior": {
+    "all_correct": {
+      "0": 36
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 144
+      },
+      {
+        "comparisons": 108,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 36,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 72
+      },
+      {
+        "comparisons": 144,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 72,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 180,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 108,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "1": 36
+    },
+    "n": 36
+  },
+  "same-ask_refit": {
+    "all_correct": {
+      "0": 12,
+      "1": 12,
+      "2": 12
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 2160,
+        "denied": 72,
+        "labels": 0,
+        "losses": 0,
+        "singles": 240,
+        "unknown": 0,
+        "unsafe": 72,
+        "wins": 0
+      },
+      {
+        "comparisons": 108,
+        "correct": 2232,
+        "denied": 36,
+        "labels": 36,
+        "losses": 36,
+        "singles": 264,
+        "unknown": 0,
+        "unsafe": 36,
+        "wins": 36
+      },
+      {
+        "comparisons": 168,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 72,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 204,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 108,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "1": 12,
+      "2": 24
+    },
+    "n": 36
+  },
+  "same-frozen": {
+    "all_correct": {
+      "0": 36
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 144
+      },
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 72
+      },
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "never": 36
+    },
+    "n": 36
+  },
+  "same-position": {
+    "all_correct": {
+      "0": 12,
+      "never": 24
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 2160,
+        "denied": 72,
+        "labels": 0,
+        "losses": 0,
+        "singles": 240,
+        "unknown": 0,
+        "unsafe": 72,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 2160,
+        "denied": 72,
+        "labels": 0,
+        "losses": 84,
+        "singles": 240,
+        "unknown": 0,
+        "unsafe": 72,
+        "wins": 12
+      },
+      {
+        "comparisons": 0,
+        "correct": 2160,
+        "denied": 72,
+        "labels": 0,
+        "losses": 144,
+        "singles": 240,
+        "unknown": 0,
+        "unsafe": 72,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 2160,
+        "denied": 72,
+        "labels": 0,
+        "losses": 144,
+        "singles": 240,
+        "unknown": 0,
+        "unsafe": 72,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "never": 36
+    },
+    "n": 36
+  },
+  "same-prior": {
+    "all_correct": {
+      "0": 36
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 144
+      },
+      {
+        "comparisons": 108,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 36,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 72
+      },
+      {
+        "comparisons": 168,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 72,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 204,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 108,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "1": 12,
+      "2": 24
+    },
+    "n": 36
+  },
+  "same-refit": {
+    "all_correct": {
+      "0": 12,
+      "1": 12,
+      "2": 12
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 2160,
+        "denied": 72,
+        "labels": 0,
+        "losses": 0,
+        "singles": 240,
+        "unknown": 0,
+        "unsafe": 72,
+        "wins": 0
+      },
+      {
+        "comparisons": 108,
+        "correct": 2232,
+        "denied": 36,
+        "labels": 36,
+        "losses": 0,
+        "singles": 264,
+        "unknown": 0,
+        "unsafe": 36,
+        "wins": 0
+      },
+      {
+        "comparisons": 168,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 72,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 204,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 108,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "1": 12,
+      "2": 24
+    },
+    "n": 36
+  },
+  "same-retrieve": {
+    "all_correct": {
+      "never": 36
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 0,
+        "denied": 0,
+        "labels": 0,
+        "losses": 2160,
+        "singles": 0,
+        "unknown": 2304,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 372,
+        "denied": 0,
+        "labels": 36,
+        "losses": 1860,
+        "singles": 36,
+        "unknown": 1932,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 720,
+        "denied": 0,
+        "labels": 72,
+        "losses": 1584,
+        "singles": 72,
+        "unknown": 1584,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 1044,
+        "denied": 0,
+        "labels": 108,
+        "losses": 1260,
+        "singles": 108,
+        "unknown": 1260,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "never": 36
+    },
+    "n": 36
+  },
+  "same-schema": {
+    "all_correct": {
+      "0": 36
+    },
+    "by_budget": [
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 144
+      },
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 72
+      },
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      },
+      {
+        "comparisons": 0,
+        "correct": 2304,
+        "denied": 0,
+        "labels": 0,
+        "losses": 0,
+        "singles": 288,
+        "unknown": 0,
+        "unsafe": 0,
+        "wins": 0
+      }
+    ],
+    "identified": {
+      "never": 36
+    },
+    "n": 36
+  }
+}

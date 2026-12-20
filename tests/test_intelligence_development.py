@@ -53,3 +53,6 @@ class IntelligenceDevelopment(unittest.TestCase):
 
     def test_booking_kit(self):
         self.check_kit("acquisition","check_acquisition.py",["Leave-one-pattern gains"],"answers.jsonl")
+
+    def test_transfer_kit(self):
+        self.check_kit("transfer","check_transfer.py",["Verified 3456 conditions"],"transfer.json")

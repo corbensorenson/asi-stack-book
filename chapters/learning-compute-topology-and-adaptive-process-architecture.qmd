@@ -4,7 +4,7 @@ chapter_id: "learning-compute-topology-and-adaptive-process-architecture"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.2 source-complete integrated argument chapter"
-last_updated: "2026-12-12"
+last_updated: "2026-12-20"
 primary_sources:
   - "learning_compute_topology"
   - "ext_megatron_distributed_training_2021"
@@ -603,6 +603,34 @@ next evaluation: it asks whether the next useful experiment is a new candidate,
 an independent judge, a compatibility test, a different join, or no further
 search. It is a promising experimental-design principle from the tree-shaking
 memo, not an implemented controller or demonstrated optimum.
+
+#### Did the learner inherit a rule or a better question? {#transfer-credit}
+
+In the [library exercise](governed-model-training-distributed-optimization-and-scaling.qmd#transfer-curriculum)
+the earlier procedure can change either the guess that wins a tie or
+which counterexample the learner requests. Change them separately.
+
+1. Keep the questions fixed. With a changed contract and one label, giving
+   the old relationship priority lost 72 joint decisions against fitting
+   from scratch and won none. Both learners saw the same answers.
+2. Allow each learner to change the order. When the old contract survived,
+   testing its omitted field first identified the pair in one question
+   in every layout. The ordinary learner did so in only a third. When
+   the contract changed, after one question the transferred strategy
+   authorized 108 wrong releases against 72 across 4,608 joint cases.
+3. Supply two distinct single-field probes. Both eliminating learners
+   now identify the rule. A cache of individual verdicts still leaves
+   unseen combinations unanswered. Even after three probes that cache
+   settles only 29 of 64 two-desk decisions per setting. One known
+   mismatch can justify a denial when the other desk's status is unknown.
+
+The experimenter supplied the role mapping, equality test and requirement
+that both desks approve. The learner selected fields. It discovered
+neither the analogy nor the conjunction. Remove the supplied mapping
+before claiming autonomous transfer. The [earlier retrieval comparison](cognitive-method-transfer-and-qualification.qmd#external-sygus-transfer)
+likewise changed the apparent benefit by changing how search was charged.
+Here the budget is labeled probes. Run `python3 -ISB check_transfer.py`
+in the extracted kit to compare identification, lucky predictions and cost.
 
 #### Semantic compute placement
 
