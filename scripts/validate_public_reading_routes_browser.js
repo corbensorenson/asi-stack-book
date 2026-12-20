@@ -1440,12 +1440,16 @@ async function checkBuilderPaths(browser) {
         const rect = await start.boundingBox();
         assert(rect.y >= 0 && rect.y + rect.height <= 870, "Task link below fold at "+entry);
         assert.equal(await start.evaluate(a=>a.href),root+hub+"#five-paths");
+        const popup = await start.getAttribute("target") === "_blank" ?
+          ctx.waitForEvent("page", {timeout:6000}) : null;
         await start.press("Enter");
-        await page.waitForURL(root+hub+"#five-paths");
-        await page.reload();
-        assert(await page.locator("main #five-paths").isVisible());
-        assert.equal(await page.locator('main #five-paths a[href$="desk.zip"]').first().evaluate(a=>a.href),
+        const destination = popup ? await popup : page;
+        await destination.waitForURL(root+hub+"#five-paths", {timeout:6000});
+        await destination.reload();
+        assert(await destination.locator("main #five-paths").isVisible());
+        assert.equal(await destination.locator('main #five-paths a[href$="desk.zip"]').first().evaluate(a=>a.href),
                      root+"experiments/last_shift/desk.zip");
+        if (popup) await destination.close();
       }
       const routes=await page.locator("main #five-paths section[id^=path-]").evaluateAll(sections =>
         sections.map(s=>[s.id,Array.from(s.querySelectorAll("a[href]"),a=>a.href)

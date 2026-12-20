@@ -209,6 +209,13 @@ class Snapshot:
                 result["reason"] = "No field outcome can be inferred from matching practice materials."
                 result["boundary"] = "scope rejection"
                 return result
+            # Preserve the curated catalog for short subject searches, where
+            # two shared words would otherwise let a chapter displace a study.
+            if scope is None and len(key.split()) == 2:
+                records = self.read(self.index["evidence_lookup"]["catalog"])["records"]
+                topic, = find_records(records, [query], limit=limit)
+                if topic["matches"]:
+                    return topic
             leads = self.leads(key, scope)
             if leads:
                 result = ranked(leads, query, limit, scope)

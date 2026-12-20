@@ -269,9 +269,9 @@ def check_practice(site, reader):
                 assert original.endswith("#"+anchor)
             else:
                 assert 'id="'+original[1:]+'"' in source.read_text()
-            if int(chapter["number"]) in (53,54,59,72,85,89):
-                for q in ("Chapter "+chapter["number"], chapter["title"]):
-                    assert snap.query(q,"technical",1)["matches"][0]["id"].startswith("technical:"+chapter["id"]+"#")
+            number = "Chapter "+chapter["number"]
+            for q in (number, chapter["title"], number+" "+chapter["title"]):
+                assert snap.query(q,"technical",1)["matches"][0]["id"].startswith("technical:"+chapter["id"]+"#")
     panel = json.loads((ROOT/"tests/builder_questions.json").read_bytes())
     for group in ("control", "question", "challenge"):
         trials = ([(q,[a],None) for q,a in panel["challenge"]] if group == "challenge" else
@@ -296,7 +296,7 @@ def check_practice(site, reader):
         assert not result["matches"], (q, result["status"])
     desk = site/"experiments/last_shift/desk.zip"
     verified = reader.find_passages(base, ["desk.zip"], verify=desk)
-    assert "no execution" in verified["verification"]
+    assert "no execution" in verified["queries"][0]["verification"]
     packet = verified["queries"][0]["matches"][0]["practice"]["replay"]
     assert packet["argv"] == ["python3", "-ISB", "practice_desk.py", "starter.json"]
     for cid in list(agent.PRACTICE)+["LS-15"]:
@@ -411,6 +411,24 @@ class PrintedLookup(unittest.TestCase):
 
 
 class QuestionSearch(unittest.TestCase):
+    def test_short_subject_preserves_catalog_and_explicit_lesson_scope(self):
+        from unittest.mock import patch
+        Client.setUpClass()
+        reader = Client.client
+        snap = object.__new__(reader.Snapshot)
+        snap.index = {"word_lookup": agent.WORD_LOOKUP, "evidence_lookup":{"catalog":"catalog"}}
+        study = dict(id="study:ordinary-repairs", title="When ordinary repairs suffice",
+                     section_url=agent.BOOK+"agent/example.json")
+        lesson = dict(id="reader:repair#cost", scope="reader", matched_by="lesson",
+                      section_url=agent.BOOK+"agent/lesson.json")
+        with patch.object(snap, "read", return_value=dict(records=[study])), \
+             patch.object(snap, "leads", return_value=[lesson]):
+            result = snap.query("ordinary repairs",None,2)
+            self.assertEqual(result["status"],"topic_only")
+            self.assertEqual(result["matches"][0]["id"], study["id"])
+            self.assertEqual(snap.query("ordinary repairs","reader",2)["matches"], [lesson])
+            self.assertEqual(snap.query("other repairs",None,2)["matches"], [lesson])
+
     def test_lesson_decision_and_field_claim_are_different(self):
         from unittest.mock import patch
         Client.setUpClass()
