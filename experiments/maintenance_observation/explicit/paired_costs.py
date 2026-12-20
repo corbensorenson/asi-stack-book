@@ -49,8 +49,18 @@ def lane(root, event):
     setup, first, decision, accounting, verdict = map(get, ("setup", "first", "decision", "accounting", "score"))
     monitor = verdict["initial"]["pid"]
     supervisor = setup["before"]["pid"]
-    if supervisor != decision["before"]["pid"] or supervisor == monitor:
+    active = decision["before"]["pid"]
+    if monitor in (supervisor, active):
         raise ValueError("observer accounting not isolated")
+    if supervisor != active:
+        # Only the first setup finished before moving both directories.
+        # Authenticate the split. No CPU subtraction crosses a process.
+        old = json.loads(read(root.parent / "continuation"))["time"]
+        new = json.loads(read(root.parent / "placement"))["time"]
+        if (root.name != "ordinary" or supervisor != old["pid"] or active != new["pid"]
+                or not all(old["clock"][i] <= setup["before"]["clock"][i] <= setup["after"]["clock"][i]
+                           <= new["clock"][i] <= decision["before"]["clock"][i] for i in (0, 1))):
+            raise ValueError("unbound setup interruption")
     meter = summarize([json.loads(line) for line in read(root / "meter").splitlines()])
     if not meter["closed"] or meter["lane"] != root.name or meter["event_sha256"] != event:
         raise ValueError("wrong activity record")
@@ -73,6 +83,7 @@ def lane(root, event):
     if elapsed <= 0:
         raise ValueError("elapsed order")
     return monitor, dict(
+        setup_process_changed=supervisor != active,
         elapsed_from_setup_through_score_s=elapsed, cpu_by_phase_s=cpu,
         measured_cpu_subtotal_s=sum(cpu.values()), worker_intervals_ns=phases(first, final),
         tool_calls=final["tools"], model_generation_calls=0, model_input_and_output_tokens=0,

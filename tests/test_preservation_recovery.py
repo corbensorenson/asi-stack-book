@@ -9,9 +9,10 @@ import unittest
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parents[1] / "experiments/maintenance_observation/explicit/preservation"
-with patch.object(sys, "path", [str(HERE), *sys.path]):
+with patch.object(sys, "path", [str(HERE), str(HERE.parent), *sys.path]):
     import field
     import paired_costs
+    import recount_immediate_pair
     import qualify
     import score
     from record import render
@@ -135,6 +136,48 @@ class PreservationTest(unittest.TestCase):
                 self.assertGreater(probe["start"][0], prior)
                 self.assertEqual(probe["packet"]["count"], 1)
                 prior = probe["start"][0]
+
+    def test_split_setup_requires_two_matching_process_receipts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve() / "ordinary"
+            root.mkdir(mode=0o700)
+            event = "d" * 64
+            field.record(root / "meter", "begin", "ordinary", event, "automatic")
+            field.record(root / "meter", "end", "incomplete")
+            def measure(pid, t):
+                return dict(pid=pid, clock=[t, t], cpu=t / 2)
+            worker = dict(exit=0, started=2, monotonic=3, timings=[], tools=1)
+            for name, obj in [
+                ("first", worker), ("setup", dict(before=measure(1, 1), after=measure(1, 2), bytes=1)),
+                ("decision", dict(before=measure(2, 4), final=worker)),
+                ("accounting", dict(finish=measure(2, 6), pending_bytes=0, bytes=1)),
+                ("score", dict(initial=measure(3, 7), finish=measure(3, 8)))]:
+                field.save(root / name, obj)
+            field.save(root.parent / "continuation", dict(time=measure(1, 0)))
+            field.save(root.parent / "placement", dict(time=measure(2, 3)))
+            _, costs = paired_costs.lane(root, event)
+            self.assertTrue(costs["setup_process_changed"])
+            self.assertEqual(costs["measured_cpu_subtotal_s"], 2)
+            (root.parent / "placement").write_text(json.dumps(dict(time=measure(4, 3))))
+            with self.assertRaises(ValueError):
+                paired_costs.lane(root, event)
+
+    def test_recount_rejects_missing_reads_and_changed_decisions(self):
+        data = json.loads((HERE.parent / "immediate-pair.json").read_bytes())
+        self.assertEqual([r["verified"] for r in recount_immediate_pair.recount(data)], [1, 1])
+        for key in ("decision", "count", "missing", "day"):
+            damaged = deepcopy(data)
+            row = damaged["members"][0]
+            if key == "decision":
+                row["replacement"]["decision"] = "hold"
+            if key == "count":
+                row["probes"][1]["packet"]["count"] = 2
+            if key == "missing":
+                row["probes"].pop()
+            if key == "day":
+                row["recurrence_within_twenty_four_hours"] = 0
+            with self.assertRaises(ValueError):
+                recount_immediate_pair.recount(damaged)
 
     def test_resource_deltas_are_process_local(self):
         start = dict(pid=7, clock=[10, 20], cpu=2)
