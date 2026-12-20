@@ -17,7 +17,7 @@ def sha(data):
 def probe(ref):
     job, base = ref["job"], ref["base"]
     name = job["object"]
-    repo = vault / "repo"
+    repo = vault / ".repo"
     target = repo / name
     db = vault / "receiver"
     if any(p.is_symlink() or p.resolve() != p for p in [target, db, repo]):

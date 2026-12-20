@@ -120,7 +120,10 @@ def sample(root, ref, origin, identity):
 def stage(root, row):
     """Materialize only the recorded tree. No clone, alternates, checkout hooks or network."""
     snapshot = row["source_snapshot"]
-    repo = root / "repo"
+    repo = root / ".repo"
+    if repo.exists():
+        need(root.name == "ordinary" and (root.parent / "continuation").is_file(), "staged baseline")
+        return finish_stage(root, row)
     repo.mkdir()
     env = adapter.environment()
     with subprocess.Popen([adapter.GIT, "--no-replace-objects", "archive", snapshot["commit"]],
@@ -128,8 +131,13 @@ def stage(root, row):
         subprocess.run(["/usr/bin/tar", "-xf", "-"], cwd=repo, env=env, stdin=archive.stdout,
                        check=True, timeout=180)
         need(archive.wait(timeout=10) == 0, "base archive")
-    need(not any(f.is_symlink() for f in repo.rglob("*")), "source links")
     adapter.git(root, "init", "-q", "--template=")
+    return finish_stage(root, row)
+
+
+def finish_stage(root, row):
+    snapshot = row["source_snapshot"]
+    need(not any(f.is_symlink() for f in (root / ".repo").rglob("*")), "source links")
     adapter.git(root, "add", "-f", "--all")
     need(adapter.git(root, "write-tree") == snapshot["tree"], "byte and mode equality")
     adapter.git(root, "commit", "-qm", "Isolated baseline")
@@ -142,7 +150,7 @@ def stage(root, row):
 def readiness(folder, controls):
     case, row, grant = source_and_order()
     provider = verify_private(folder, case, row)
-    for path, verify in ((controls, verify_controls), (HERE / "challenge.jsonl", challenge.verify)):
+    for path, verify in ((controls, verify_controls), (HERE / "challenge-2.jsonl", challenge.verify)):
         need(path.resolve().parent == HERE and not path.is_symlink() and
              subprocess.check_output(["git", "show", "HEAD:" + str(path.resolve().relative_to(ROOT))],
                                      cwd=ROOT) == path.read_bytes(), "committed control record")
@@ -164,25 +172,50 @@ def observer_pool():
                                max_tasks_per_child=1)
 
 
-def start(folder, controls):
+def staged_only(dest):
+    """Recognize one specific interrupted index before any worker or receiver exists."""
+    root = dest / "ordinary"
+    repo = root / "repo"
+    for directory, names in ((dest, {"start", "ordinary"}), (root, {"meter", "repo"})):
+        need(not directory.is_symlink() and {p.name for p in directory.iterdir()} - {".DS_Store"} == names,
+             "not the incomplete preflight")
+    for path, expected in ((dest / "start", "f16c7e111d018358eadd6324147ea6f28b012dd84f04f931ea9d03d575286fe9"),
+                           (root / "meter", "cd4e0df37210dc7e5bf6fdfa9a14a689326826a82228c111358058cb3b7ab2c3")):
+        need(not path.is_symlink() and adapter.digest(path.read_bytes()) == expected, "wrong attempt")
+    need(repo.resolve() == repo and not (repo / ".git").is_symlink()
+         and (repo / ".git/HEAD").read_text().startswith("ref: refs/heads/"), "uncommitted stage")
+    tree = subprocess.check_output([adapter.GIT, "write-tree"], cwd=repo, env=adapter.environment())
+    need(tree.strip() == b"547119f4cda7770c97edaac29abb19847091a1cb", "different index")
+    need(subprocess.run([adapter.GIT, "rev-parse", "--verify", "-q", "HEAD"], cwd=repo,
+                        env=adapter.environment()).returncode == 1, "already committed")
+
+
+def continue_setup(folder, controls):
     need(not folder.is_symlink() and folder.name == "2026-12-19-deployed-record-preservation"
          and folder.resolve().parent == ROOT.parent / "AI_book-research-intake", "original development folder")
     folder = folder.resolve()
     row, provider, scope = readiness(folder, controls)
-    need(not (folder / "pair").exists(), "attempt already opened")
-    identity = pins()
-    # One private, exclusive directory is the attempt marker, including failed starts.
     dest = folder / "pair"
-    dest.mkdir(mode=0o700)
-    save(dest / "start", dict(time=resources(), inputs=identity, controls=adapter.digest(controls.read_bytes()),
-                              row=row["task_id"], order=LANES, scope=scope,
-                              challenge=adapter.digest((HERE / "challenge.jsonl").read_bytes())))
+    staged_only(dest)
+    identity = pins()
+    save(dest / "continuation", dict(time=resources(), inputs=identity, controls=adapter.digest(controls.read_bytes()),
+                                    row=row["task_id"], order=LANES, scope=scope,
+                                    challenge=adapter.digest((HERE / "challenge-2.jsonl").read_bytes())))
+    root = dest / "ordinary"
+    repo = root / ".repo"
+    (root / "repo").rename(repo)
+    for i, rel in enumerate((".DS_Store", "experiments/.DS_Store", ".git/.DS_Store")):
+        src = repo / rel
+        if src.is_file() and not src.is_symlink():
+            src.rename(dest / f"finder-metadata-{i}")
+    record(root / "meter", "mark", "setup", "automatic")
     checks = row["development_content"]["acceptance_contract"]["checks"]
     refs = []
     for lane in LANES:
         root = dest / lane
-        root.mkdir(mode=0o700)
-        record(root / "meter", "begin", lane, row["discovery_evidence_sha256"], "automatic")
+        if lane == "handoff":
+            root.mkdir(mode=0o700)
+            record(root / "meter", "begin", lane, row["discovery_evidence_sha256"], "automatic")
         before = resources()
         baseline = stage(root, row)
         ref = adapter.prepare(root, provider, scope, checks)
@@ -234,11 +267,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("controls", type=Path)
-    parser.add_argument("--start", action="store_true")
+    parser.add_argument("--continue-setup", action="store_true")
     args = parser.parse_args()
     try:
-        if args.start:
-            start(args.folder, args.controls)
+        if args.continue_setup:
+            continue_setup(args.folder, args.controls)
         else:
             readiness(args.folder, args.controls)
             print("Preliminary gates passed. No field attempt started.")

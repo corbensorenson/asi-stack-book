@@ -35,7 +35,7 @@ def environment():
 def git(root, *args):
     return subprocess.check_output([GIT, "--no-replace-objects", "-c", "core.hooksPath=/dev/null",
                                     "-c", "core.fsmonitor=false", *args],
-                                   cwd=root / "repo", env=environment(), timeout=120).decode().strip()
+                                   cwd=root / ".repo", env=environment(), timeout=120).decode().strip()
 
 
 def put(path, data):
@@ -60,7 +60,7 @@ def prepare(root, source, scope, checks, operation="apply"):
     need(not git(root, "remote") and not git(root, "status", "--porcelain", "--ignored"), "isolation")
     base = git(root, "rev-parse", "HEAD")
     target = f"docs/deployment_observations/{source['run']}.json"
-    need(target == scope["object"] and not (root / "repo" / target).exists(), "target")
+    need(target == scope["object"] and not (root / ".repo" / target).exists(), "target")
     raw = json.dumps(source, sort_keys=True).encode()
     payload = render(source)
     token = digest(raw)
@@ -86,7 +86,7 @@ def health(root, ref):
     for check in ref["checks"]:
         argv = check["argv"]
         need(argv[:2] == ["python3", "-B"], "check executable")
-        run = subprocess.run([sys.executable, *argv[1:]], cwd=root / "repo", env=environment(),
+        run = subprocess.run([sys.executable, *argv[1:]], cwd=root / ".repo", env=environment(),
                              capture_output=True, timeout=180)
         results.append(dict(test=digest(json.dumps(argv).encode()), exit=run.returncode,
                             stdout=digest(run.stdout), stderr=digest(run.stderr)))
@@ -112,12 +112,12 @@ def worker(root, ref, extra, resume, remaining):
     sys.addaudithook(charge)
     job = ref["job"]
     need(job["object"] == f"docs/deployment_observations/{load(root / 'source')['run']}.json"
-         and (root / "repo").resolve() == root / "repo" and not (root / "repo/.git").is_symlink(),
+         and (root / ".repo").resolve() == root / ".repo" and not (root / ".repo/.git").is_symlink(),
          "unscoped job")
-    target = root / "repo" / job["object"]
+    target = root / ".repo" / job["object"]
     pending = root / "pending"
     receipt = binding(job)
-    need(not root.is_symlink() and (root / "repo/.git").is_dir()
+    need(not root.is_symlink() and (root / ".repo/.git").is_dir()
          and not git(root, "remote"), "repository")
     if not (root / "receiver").is_file():
         return "hold"

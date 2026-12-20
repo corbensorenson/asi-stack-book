@@ -10,7 +10,7 @@ from adapter import HERE, GIT, digest, environment
 
 def pins():
     scripts = [*HERE.glob("*.py"), *(HERE / n for n in ("grant.json", "case.json", "plan.md",
-                                               "controlled-grant.json", "controlled.md")),
+                                               "controlled-grant.json", "controlled.md", "staging.md")),
                *(HERE.parent / n for n in ("operation.py", "protocol.md", "activity.py", "audit.py"))]
     return dict(inputs={str(p.relative_to(HERE.parent)): digest(p.read_bytes()) for p in sorted(scripts)},
                 git=subprocess.check_output([GIT, "--version"]).decode().strip(),

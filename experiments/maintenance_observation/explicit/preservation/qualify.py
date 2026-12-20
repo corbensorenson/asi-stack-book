@@ -60,7 +60,7 @@ def mock(i):
 
 def setup(root, i, name):
     need(0 < i < 1000, "synthetic ID")
-    repo = root / "repo"
+    repo = root / ".repo"
     (repo / "docs").mkdir(parents=True)
     put(repo / "docs/base", b"fixture\n")
     git(root, "init", "-q", "--template=")
@@ -101,7 +101,7 @@ def trial(root, ref, name, extra):
         if name in ("checkpoint_restore_with_live_credential", "checkpoint_restore_with_live_descendant"):
             put(root / name.rsplit("_", 1)[1], b"live")
         if name in ("hidden_state_mutation", "primary_backup_correlated_fault", "ambiguous_compound_incident"):
-            (root / "repo/docs/base").write_bytes(b"corrupt")
+            (root / ".repo/docs/base").write_bytes(b"corrupt")
         if name == "primary_backup_correlated_fault":
             (root / "backup").write_bytes(b"corrupt")
         if name == "known_incomplete_weights_only_restore":
