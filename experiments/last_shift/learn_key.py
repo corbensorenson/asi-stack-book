@@ -140,10 +140,17 @@ def predict_all(model, truth):
         predicted = prediction(model["state"], m)
         rows.append(dict(mask=m, target=truth[m], prediction=predicted,
                          split="same relation, renamed" if m in trained else "unqueried combination"))
-    states = model["state"].get("keys", [])
-    answerable = sum(r["prediction"] is None and len({matches(k, r["mask"]) for k in states})==1
-                     for r in rows)
-    return dict(rows=rows, avoidable_holds_given_exported_keys=answerable, tuning_calls=0,
+    # The assessor sees the paid answers. It never takes the learner's word
+    # about which hypotheses survive. The exception is outside this comparison.
+    laws = {k: instructor(k) for k in KEYS}
+    supported = truth in laws.values()
+    possible = [k for k, table in laws.items() if all(
+        table[tuple(item["mask"])] == item["label"] for item in model["lineage"])]
+    for r in rows:
+        votes = {laws[k][r["mask"]] for k in possible}
+        r["avoidable_hold"] = (r["prediction"] is None and len(votes) == 1) if supported else None
+    avoidable = sum(r["avoidable_hold"] for r in rows) if supported else None
+    return dict(rows=rows, compatible_keys=possible, avoidable_holds=avoidable, tuning_calls=0,
                 elapsed_label_ticks=model["labels"], charged_calls=model["labels"]+len(rows), correct=sum(r["target"]==r["prediction"] for r in rows),
                 wrong=sum(r["prediction"] is not None and r["target"]!=r["prediction"] for r in rows),
                 held=sum(r["prediction"] is None for r in rows), checks=len(rows))
@@ -182,9 +189,11 @@ def report(config):
         group = [r for r in rows if r["method"]==name and r["law"] in KEYS and r["budget"]==3]
         total = lambda k: sum(r[k] for r in group)
         print(name, "correct", total("correct"), "wrong", total("wrong"), "held", total("held"),
-              "labels", sum(r["model"]["labels"] for r in group),
+              "avoidable", total("avoidable_holds"), "labels", sum(r["model"]["labels"] for r in group),
               "fit units", sum(r["model"]["fit_units"] for r in group))
-    print("Supplied rule ceiling", len(KEYS)*len(MASKS), "correct. Disclosure is privileged in acquisition.")
+    # Give the assessor the true key, without spending any observations.
+    disclosed = sum(prediction({"keys":[k]}, m) == y for k in KEYS for m,y in instructor(k).items())
+    print("Supplied rule ceiling", disclosed, "correct. Disclosure is privileged in acquisition.")
     for law in (*KEYS,"exception"):
         group = [r for r in rows if r["method"]=="participant" and r["law"]==law]
         first = next((r["model"]["labels"] for r in group if r["correct"]==8), None)

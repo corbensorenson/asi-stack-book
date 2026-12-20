@@ -294,6 +294,11 @@ def check_practice(site, reader):
     for q in panel["unsupported"]:
         result, = reader.find_passages(base,[q])["queries"]
         assert not result["matches"], (q, result["status"])
+    desk = site/"experiments/last_shift/desk.zip"
+    verified = reader.find_passages(base, ["desk.zip"], verify=desk)
+    assert "no execution" in verified["verification"]
+    packet = verified["queries"][0]["matches"][0]["practice"]["replay"]
+    assert packet["argv"] == ["python3", "-ISB", "practice_desk.py", "starter.json"]
     for cid in list(agent.PRACTICE)+["LS-15"]:
         result, = reader.find_passages(base,[cid])["queries"]
         practice = result["matches"][0]["practice"]

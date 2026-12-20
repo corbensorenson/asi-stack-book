@@ -62,6 +62,20 @@ class Identification(unittest.TestCase):
         self.assertEqual([r["group"] for r in shifted if r["prediction"]!=r["correct_answer"]],
                          [(0,0,1),(0,1,0)])
 
+    def test_hold_cost_is_independent_of_learner_representation(self):
+        table = key.METHODS["table"]
+        truth = key.instructor("123")
+        blank = key.predict_all(fit(table, "123", budget=0), truth)
+        # All nonempty keys accept 000 and reject 111, even before a query.
+        self.assertEqual((blank["held"], blank["avoidable_holds"]), (8, 2))
+        known = key.predict_all(fit(table, "123"), truth)
+        self.assertEqual((known["held"], known["avoidable_holds"]), (5, 5))
+        self.assertEqual(known["compatible_keys"], ["123"])
+        ambiguous = key.predict_all(fit(key.WIDE, "123", budget=2), truth)
+        self.assertEqual((ambiguous["held"], ambiguous["avoidable_holds"]), (1, 0))
+        exception = key.predict_all(fit(table, "exception"), key.instructor("exception"))
+        self.assertIsNone(exception["avoidable_holds"])
+
     def test_withdrawal_and_version_change(self):
         model = fit()
         runs = [lab.workload(model,k) for k in ("ordinary","cold","refresh","stale","warm")]

@@ -48,7 +48,14 @@ The instructor charges one tick per demonstration and eight final checks.
 Fit units count consistency comparisons in each update or entries copied,
 plus candidate votes for adaptive splits. These are accounting conventions.
 They exclude interpreter overhead, repetition for logging and human tuning.
-No tuning calls or retries are provided. Holds earn zero. A training row
+No tuning calls or retries are provided. Holds earn zero. For the seven
+conjunctions, the grader checks which keys fit all paid replies. A hold
+is avoidable when those keys agree on the requested decision. The table
+with three labels still holds on 35 inputs. All 35 are answerable under
+this assumption. For the exception the grader leaves this count unset.
+It never supplies the surviving keys to the learner.
+
+A training row
 under a new name remains in the same group. Document tests use different
 values and opaque ordered slots. Three paid examples identify the relevant
 slots without supplying their names. They cannot identify the meaning of a

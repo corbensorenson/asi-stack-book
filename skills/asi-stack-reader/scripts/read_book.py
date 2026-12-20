@@ -253,6 +253,7 @@ def check_practice(row, packet, path):
         "intake": ("before-a-request", lab+"practice.zip", "intake_probe.py"),
         "rail": ("unseen-journeys", lab+"practice.zip", "rail_probe.py"),
         "transfer": ("transfer-curriculum", lab+"transfer.zip", "check_transfer.py"),
+        "desk": ("last-shift", "experiments/last_shift/desk.zip", "practice_desk.py"),
         "course": ("recipe-cross", "experiments/course_lab/course-lab-v1.zip", "check.py"),
     }
     name = path.removeprefix("agent/practice/").removesuffix(".json")
@@ -261,10 +262,11 @@ def check_practice(row, packet, path):
     anchor, archive, command = options[name]
     folder = "course-lab-v1" if name == "course" else "."
     replay = packet["replay"]
+    args = ["starter.json"] if name == "desk" else []
     if (packet["id"] != row["id"] or not packet["id"].endswith("#"+anchor)
             or not packet["url"].startswith(BOOK) or not packet["url"].endswith("#"+anchor)
             or row["section_url"] != BOOK+"agent/sections/"+row["id"].split(":",1)[1].replace("#","/")+".json"
-            or replay["path"] != archive or replay["argv"] != ["python3","-ISB",command]
+            or replay["path"] != archive or replay["argv"] != ["python3","-ISB",command,*args]
             or replay["mode"] != "development_exercise" or replay["working_directory"] != folder
             or replay["requires_explicit_execution"] is not True
             or not re.fullmatch("[a-f0-9]{64}", replay["sha256"])):

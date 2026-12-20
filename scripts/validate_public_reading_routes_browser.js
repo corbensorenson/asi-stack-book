@@ -1437,6 +1437,8 @@ async function checkBuilderPaths(browser) {
         await page.goto(root+entry);
         const start = page.getByRole("link", {name:"Choose a task", exact:true});
         assert(await start.isVisible());
+        const rect = await start.boundingBox();
+        assert(rect.y >= 0 && rect.y + rect.height <= 870, "Task link below fold at "+entry);
         assert.equal(await start.evaluate(a=>a.href),root+hub+"#five-paths");
         await start.press("Enter");
         await page.waitForURL(root+hub+"#five-paths");

@@ -226,7 +226,7 @@ SECTION_ALIASES = {
     ("chapters/open-research-agenda-and-bibliography-plan.html", "last-shift-kit"):
         ["op-7", "last shift kit", *(f"LS-{i:02}" for i in range(1, 35))],
     ("chapters/open-research-agenda-and-bibliography-plan.html", "last-shift"):
-        ["last shift without the best model"],
+        ["last shift without the best model", "desk.zip", "editable desk", "learner.json"],
     ("reader/chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.html",
      "last-shift"): ["last shift without the best model"],
     ("chapters/procedural-memory-and-cognitive-loop-closure.html", "booking-key"): ["booking join", "acquisition.zip"],
@@ -388,6 +388,9 @@ def lab_decisions(site, read, commit, snapshot_id):
 
 
 PRACTICE = {
+    "technical:open-research-agenda-and-bibliography-plan#last-shift":
+        ("desk", "experiments/last_shift/desk.zip", "practice_desk.py",
+         "Read desk.md and choose a next action. Then change learner.json using learning.md."),
     "technical:procedural-memory-and-cognitive-loop-closure#booking-practice":
         ("booking", LAB+"practice.zip", "booking_probe.py", "Rename a train without changing the rule."),
     "technical:human-intent-as-a-formal-input#before-a-request":
@@ -414,8 +417,9 @@ def practice_descriptors(site, read, commit, snapshot_id, volumes):
         if (site/path).read_bytes() != raw:
             raise ValueError("Exercise download differs from source "+path)
         digest = sha256(raw).hexdigest()
-        receipt = read(path.removesuffix(".zip")+".sha256")
         with ZipFile(BytesIO(raw)) as archive:
+            receipt = (archive.read("SHA256SUMS") if name == "desk"
+                       else read(path.removesuffix(".zip")+".sha256"))
             members = {p: sha256(archive.read(p)).hexdigest() for p in archive.namelist()}
             if len(members) != len(archive.namelist()):
                 raise ValueError("Duplicate archive member")
@@ -429,9 +433,14 @@ def practice_descriptors(site, read, commit, snapshot_id, volumes):
         folder = "course-lab-v1" if name == "course" else "."
         if str(PurePosixPath(folder)/entry) not in members:
             raise ValueError("Missing practice command")
+        args = ["starter.json"] if name == "desk" else []
+        if name == "desk":
+            for member in ("starter.json", "learner.json", "learn_key.py", "desk.md", "learning.md", entry):
+                if members[member] != sha256(read("experiments/last_shift/"+member)).hexdigest():
+                    raise ValueError("Desk archive is stale")
         replay = dict(mode="development_exercise", path=path, bytes=len(raw), sha256=digest,
                       members=members, runtime="Python 3.12", working_directory=folder,
-                      argv=["python3", "-ISB", entry], requires_explicit_execution=True)
+                      argv=["python3", "-ISB", entry, *args], requires_explicit_execution=True)
         yield f"agent/practice/{name}.json", dict(id=key, url=BOOK+owner["path"]+"#"+anchor,
               source_commit=commit, snapshot_id=snapshot_id, task=task, replay=replay,
               limit="Public practice. No independent measurement or field claim.")
