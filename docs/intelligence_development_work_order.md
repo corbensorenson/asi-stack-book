@@ -1,0 +1,135 @@
+# How intelligence grows and remains governable
+
+Opened 20 December 2026 at `baeb648ad`. This is the execution record for
+the cycle following [evidence and comparative research](evidence_and_research_work_order.md)
+under the [maintenance roadmap](post_v2_3_maintenance_transfer_and_publication_roadmap.md).
+The earlier M1–M6 keep their original scope. References below use the new numbering.
+
+**Question for the reader.** What new outcome does the proposed system make
+possible, for whom, at what cost, and who could still correct it a year later?
+
+## Working agreement
+
+Work down the list in order. Each milestone ends with a decision, the
+evidence for it and a reader exercise with a possible wrong answer.
+Record checks and unresolved questions here. Keep integration in existing
+owners, trimming repetition. Preserve 89 technical destinations, the 56-entry
+main path, 26 Reader units, both courses and existing URLs. Reuse the
+transport and maintenance cases, and identify invented variations.
+
+Check original literature and competing accounts before theoretical claims.
+Use the source intake workflow for new papers. Keep arguments, finite proofs,
+teaching examples, simulations and measurements distinct. Prospective
+protocols must enter Git **before** consequential runs. Specify units,
+partitions, alternatives, budgets, outcomes, uncertainty, exclusions,
+stopping, failure handling and reversal conditions. Preserve first attempts,
+amendments, ties and negative outcomes. No outcome requires a positive effect.
+Keep held-out maintenance material sealed. No recruitment or external posting.
+
+Use local models when they address the question. No weight downloads, Docker,
+unnecessary waits or concurrent model runs. Check free space before large
+operations. Prefer small offline replays and deterministic counterexamples.
+Keep one render set, log locally, remove owned scratch and retain compact
+inputs, outputs and versioned checks. Batch derived publication work at M8.
+Run focused checks at each step. Record any outstanding validation explicitly.
+
+## M1 · What should a builder keep?
+
+- [ ] Trace the three defended contributions to the strongest ordinary
+  alternative. Separate the information available from where it is stored.
+  Reconcile correction, delivery, interrupted maintenance and reviewer
+  results without pooling denominators or treating missing costs as zero.
+- [ ] Give each decision an actor, assumptions, competing explanation,
+  cost, removal test and reversal. Include a case where a later appeal
+  changes the choice. Connect Chapters 7 and 89 to the Reader.
+- [ ] Recount source numbers, check links and exercise the decision rules.
+  Preserve claim support and expose the strongest contrary case.
+
+## M2 · When can the system keep its promise?
+
+- [ ] Extend Leena's appeal in Units 7–8. Give readers a keyboard-accessible
+  exercise and a static worked answer. Vary timing, observations, authority
+  and fallback. Distinguish confirmation, arrival, verification and remedy.
+- [ ] In Chapters 1 and 72 state and prove the finite last-choice criterion.
+  Mechanize the bounded result in Lean. Give necessity, sufficiency, a shared
+  response and counterexamples to a stronger guarantee.
+- [ ] Check all settings independently. Extend to contingent choices, shared
+  budgets, unreliable action, risk and infeasibility. Explain when to
+  change the commitment. Do not infer real service reliability from a proof.
+
+## M3 · Where can a missing ability come from?
+
+- [ ] Diagnose the 21/23/24 menus and nine failures in Chapter 54. Separate
+  an absent saved answer from inability. Specify development and untouched
+  cases with missing evidence, changed keys and justified abstentions.
+- [ ] Compare direct solution, fixed selection, conventional joining and
+  discovery plus reuse against identical information. Charge development,
+  search, storage, execution and checking. Freeze the procedure before test.
+- [ ] Remove the learned operation, vary the search budget and test negative
+  examples. In Chapters 53–54 and Reader Unit 19 show one failure through
+  discovery, verification, retention and retirement. Publish a replay.
+
+## M4 · Does the ability travel?
+
+- [ ] Freeze a distinct transfer distribution, changed vocabulary, novel
+  combinations, misleading similarities and a second domain. Compare
+  retraining, generic rules, retrieved cases and reusable abstractions.
+- [ ] Measure examples and work to criterion, errors induced by reuse,
+  composition and the cost of adaptation. Test removal and the limits of
+  extrapolating from the selected families. Preserve failed transfers.
+- [ ] Connect Chapters 57–58 and Units 20–21 to the earlier transfer studies.
+  Explain representation, analogy, causal hypotheses, curriculum, learning
+  to learn and experiments that distinguish them from memorization.
+
+## M5 · Who gets a problem onto the agenda?
+
+- [ ] Start before intake in Chapters 9 and 84 and Units 6 and 26. Separate
+  permission to notice, investigate, propose, prioritize and intervene.
+  Revisit the broken reference that generated no eligible request.
+- [ ] Compare request-only intake, a routine audit and directed discovery
+  on a bounded benchmark with an independent list of needs. Vary omission,
+  noisy alerts and limited review places. Include a neglected stakeholder.
+- [ ] Count undetected needs, unjustified interventions, unresolved cases,
+  time, attention and privacy costs. Show how incomplete reference coverage
+  changes conclusions. Use invented records without inspecting private data.
+
+## M6 · Can tomorrow's reviewer still intervene?
+
+- [ ] Extend the earlier fixed-capacity model separately. Hold arrivals
+  and reviewer hours equal. Vary adaptation to scrutiny, practice loss,
+  teaching, correlated errors and loss of independent information.
+- [ ] Compare targeted, randomized and mixed allocation with mandatory
+  reviews preserved. Withdraw assistance periodically. Use independent
+  scoring, paired uncertainty, sensitivity checks and reproducible traces.
+- [ ] Report useful releases, harms including delay, unfamiliar cases,
+  time to discover, stop and restore, and failures to recover. Show in
+  Chapters 34 and 85 and Unit 25 when reliance helps or harms oversight.
+  Separate simulation assumptions from observations about humans.
+
+## M7 · What survives a disputed mandate?
+
+- [ ] Extend Units 3 and 8 and the existing authority and institutional
+  chapters. Trace a challenged governor, compromised common evidence,
+  failed quorum, absent successor and essential service under a separate grant.
+- [ ] Work through expiry, challenge, reconstruction and a branch with no
+  recognized forum. Distinguish legitimate succession, service continuity,
+  correct individual outcomes, meaningful appeals and outstanding losses.
+- [ ] Test the branches, including rejection of self-authorization. Identify
+  what a technical system cannot settle and how to preserve human alternatives.
+
+## M8 · What survives a stronger alternative?
+
+- [ ] Compare a single model, specialists, tools, continual adaptation,
+  collective systems, neuro-symbolic methods and the proposed integration.
+  Identify overlapping designs, evidence, predictions, disconfirming cases
+  and costs. State what survives if a single model wins.
+- [ ] Revise the opening and closing argument in both editions. Connect
+  growth, useful service, oversight and evidence in one final exercise.
+  Reconcile the claim ledger, source mappings, navigation and changelog.
+- [ ] Replay artifacts and negative controls. Verify clean local publication
+  inputs, scaffold, proofs, publication and release profiles, book, Reader,
+  evidence, graph, visuals, schemas, fixtures, affected tests and PR checks.
+  Render all HTML editions. Check internal links, downloads, interactions,
+  desktop and mobile routes and the tested package. Record exact scope,
+  revisions, resource use and remaining scientific limits. Leave deployment
+  separate from local validation.
