@@ -65,6 +65,54 @@ proxy, adapter, lineage, and closure metrics can disagree.
   They remain local-project implementation context until a scoped reproduction
   or accepted evidence transition exists.
 
+### How to read the staged diagnostics
+
+The following are reported inspections and retained diagnostics at
+the pinned project revision. No underlying runs were repeated for
+these examples. The examples describe particular paths and defaults.
+
+- **Training ancestry.** The April 26 staged report separates about
+  6.17 hours of outer work from 115 optimizer steps for the selected
+  candidate. Its reported total loss fell from about 71.65 to 28.93.
+  Missing evidence kept diagnostic scores out of headline use. In
+  the inspected training-pack path, a downstream stage creates fresh
+  candidates with a tokenizer and schedule but without upstream lane
+  weights. Check selection and auxiliary programs separately. The
+  inspection alone cannot attribute that historical run to this path.
+- **What entered training?** Registry entries described datasets and
+  environments. An optimizer path built synthetic batches. Inspect
+  consumed examples before claiming corpus exposure. Separate corpus
+  readers and later task objectives also exist.
+- **Targets and feedback.** Five extraction-count labels share the predictor’s
+  length and punctuation rules. A separate online loop simulates reward
+  from progress, competence and difficulty. Both are useful for checking
+  machinery. Neither supplies an independent task judgment.
+- **Answer contract.** The optional default integer menu spans 0 through
+  128. Of 100 local exact numeric targets, 65 exceed the upper bound.
+  The other 35 are integers in range. Masking digits leaves one prompt
+  pattern. The unchanged-menu ceiling
+  of 35 applies only if this route supplies every answer. It gives no
+  score for a past run or an official suite.
+- **Measurement.** One gate credited verified full-score rows. Keep valid
+  failure records even when they earn no promotion credit. An April 28
+  one-case code smoke check explicitly disclaimed a broader result.
+  The inspected solution adapted a curriculum body to a new signature.
+  Treat a pass as reuse evidence for that case.
+- **Memory.** The lattice supports persistent, append-only corrections.
+  Default API initialization starts with empty in-memory state. Verify
+  which source served the answer after a cold restart. The retained
+  retrieval check reported six of six expected factual keys. A separate
+  review of the supplied fixture selected the certified record with
+  the largest embedding value on each query’s sole active coordinate.
+  It found six unique correct winners out of six before updates and
+  again after taking the last update per key. Two facts changed text
+  without changing keys or vectors. This limited comparison concerns
+  key selection alone. It leaves separate revision checks open.
+
+Reader Units 20–22 teach the corresponding controls. The technical
+examples appear in Procedural Memory and Benchmark Ratchets. The
+room move and payment sentences are invented exercises.
+
 ## Failure Modes
 
 - Treating lower training loss or higher proxy score as capability evidence.

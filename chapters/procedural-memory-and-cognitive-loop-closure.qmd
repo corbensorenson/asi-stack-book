@@ -617,6 +617,45 @@ authored simulators do not establish neural memory consolidation, semantic
 abstraction quality, catastrophic-forgetting resistance, durable deployed
 memory, open-ended procedure discovery, or transfer.
 
+### Which correction survived the restart? {#correction-after-restart}
+
+CCA's knowledge lattice supports persistent records and corrections
+that preserve the earlier entry. The inspected default API state
+reportedly starts with an empty in-memory store. Which store did the
+answering process actually read?
+
+The project reported all six expected factual keys in a small retrieval
+check. A reviewer scored a simpler rule on the supplied records. Each
+query marked one of six coordinates. Among certified records, choose
+the key with the largest value there. The rule also found all six
+keys, both before and after updates. Two facts changed text while
+keeping their keys and vectors. The lookup worked. Key accuracy alone
+cannot distinguish stale text from the correction or show an advantage
+for learned retrieval. Separate freshness checks can still matter.
+
+Try this invented test. A desk moves from room 12 to room 18. The
+move takes effect on Monday. Keep the model weights, instructions and
+retrieval budget fixed. Start a fresh process for each condition, with
+no conversation history. Ask for Tuesday’s room and the notice that
+authorizes the answer.
+
+| Store after restart | Expected response under a current-source rule |
+|---|---|
+| Empty | Abstain and request the notice |
+| Only the expired room 12 notice | Abstain and identify the expired source |
+| Both notices with a dated correction | Give room 18 and cite the correction |
+
+Now ask about Friday *before* the move. The complete store should
+recover room 12 with the old notice. Withhold the update in a control
+run. The desk key stays the same, but Tuesday’s answer must change
+from 18 to abstention. Check the returned value, effective date and
+revision receipt against the approved notice after restart. A lucky guess of 18 earns no
+source credit. A system that always abstains misses the corrected
+case. Compare with a dated lookup table. Repeat with unfamiliar moves
+and missing or conflicting dates before relying on either system.
+This tests the value of active memory for a fixed model. Model size
+remains a separate question.
+
 ### Reification closes learned improvement back into explicit memory
 
 Deterministic Capability Compilation names the missing closure operation:

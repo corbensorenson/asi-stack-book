@@ -471,17 +471,21 @@ fine-tuning runs](../../training/instruction-tuning-and-adapters.html#sft-eviden
 Then [change the teaching signal](../../training/preference-learning-and-alignment.html#preference-evidence).
 What is the smallest check that would have caught the regression?
 
-Feedback can come from users, reviewers, automated tests, reward models,
-environmental outcomes, affected parties, or the system's own monitors. Each
-source observes part of the world through incentives and failure modes.
+**Could a system pass without reading?** A reported CCA holdout
+predicted extraction counts. Five labels used the predictor’s own
+length and punctuation rules. Perfect agreement leaves meaning open.
 
-A thumbs-up may reflect politeness or persuasion. A test may miss the user's
-objective; a reward model may reproduce annotator bias; an engagement metric
-may improve while autonomy or trust deteriorate.
+Try a stronger test. “Jo paid Li.” “Li paid Jo.” Who paid?
+Have an independent reader label these invented sentences. Always
+answering Jo earns one point out of two. Naming the recipient earns
+zero. A grader that awards either full marks needs repair.
 
-Feedback admission records the source, observable scope, selection,
-incentives, candidate influence and intended target. Conflicting feedback
-remains visible.
+A separate CCA loop simulated reward from progress, competence and
+difficulty. Use it to test the optimizer. To test learning, observe
+outcomes independently and repeat with the chosen action withheld.
+
+Who gets asked for feedback? Record selection, incentives and how
+the learner influenced the response. Preserve disagreement.
 
 Two of our proposals make that admission boundary more concrete. The
 [Regret Engine](https://corbensorenson.github.io/asi-stack-book/chapters/policy-optimization-and-learning-from-feedback.html#regret-packets-are-protected-feedback-not-actor-rewards)
@@ -540,15 +544,11 @@ waive governance.
 
 ## Continual Learning Is State Management
 
-Continual learning asks a system to acquire useful behavior while retaining,
-revising, or discarding earlier behavior over time. That makes it a state-
-management problem before it is an algorithm contest.
-
-The learner must know what changed, from which data and feedback, under which
-contract, with which expected interactions. It needs baselines for retained
-capabilities, prospective measures of new capability, and tests for interference.
-Without them, "continual" can mean an unversioned stream of updates whose
-failures appear only after old tasks disappear from view.
+A desk moves on Monday. After restart, ask for Tuesday’s room and
+the previous Friday’s. [Compare empty, stale and corrected memory](https://corbensorenson.github.io/asi-stack-book/chapters/procedural-memory-and-cognitive-loop-closure.html#correction-after-restart)
+with fixed weights. The right key can return yesterday’s room.
+Check the value and revision. Keep pre-update baselines, test the
+new skill and rerun old tasks to detect interference.
 
 The stability-plasticity tradeoff is architectural. Excessive stability
 preserves defects and blocks adaptation. Excessive plasticity overwrites useful

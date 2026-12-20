@@ -75,9 +75,42 @@ history does not authorize copying prohibited training payloads into permanent
 logs, and required deletion may reduce later replay fidelity. A selected checkpoint retains the family of
 candidates from which it was chosen.
 
-This makes a training result challengeable. A reviewer can ask whether the
-reported outcome came from the frozen process, a valid amendment, or an
-unacknowledged change.
+### Which learner took the exam? {#reader-checkpoint-ancestry}
+
+A training report shows loss falling from about 71.65 to 28.93.
+The selected candidate took 115 optimizer steps. The surrounding
+workflow lasted about 6.17 hours. How much of that time trained the
+model that answered the questions?
+
+You cannot tell from those numbers. They come from an April 26
+Compiled Cognitive Architecture (CCA) project report. The project
+withheld diagnostic scores from headline use while evidence was
+missing. The book has not repeated the run.
+
+A separate inspection of one staged training path explains the risk.
+An earlier stage passed along a tokenizer and a round schedule.
+A later stage created fresh candidates without taking the earlier
+learner’s weights. The tokenizer can still matter. So can the rule
+that selects the winner. A genuine loss curve can belong to a
+different learner.
+
+Trace one batch too. A registry may describe a corpus while the
+optimizer processes synthetic examples. Both appeared in the CCA
+inspection. A corpus reader elsewhere in the system leaves the
+question open. Which examples supplied this update?
+
+**Try to break the connection.** Swap the earlier weights for an
+untrained copy. Freeze the tokenizer, examples, schedule, seeds,
+selection rule, tools and stored programs. Trace which parameters
+enter the next stage. Export its selected candidate, load it in a
+fresh process and compare its identity and outputs with the one
+evaluated. A matching cold load checks delivery. If the later stage
+never reads the swapped weights, investigate selection or a stored
+program before crediting those gradient steps. Test each channel
+separately. Equal answers alone cannot tell you which state was read.
+
+[Check what the answering route could express](https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#answer-range)
+before spending another training hour.
 
 ## Data Order Is Part of the Mechanism
 

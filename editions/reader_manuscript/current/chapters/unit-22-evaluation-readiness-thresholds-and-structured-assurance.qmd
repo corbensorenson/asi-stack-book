@@ -90,21 +90,16 @@ which version and evaluator produced the judgment. Keep disagreements
 visible. If one task takes five tries, those tries cost real time
 but supply only one task toward coverage.
 
-Decide which cases count before viewing the results. A reviewer who
-can replace a difficult task or keep only the best seed can improve
-the displayed score without improving the system. If the grader later
-changes, retain the first judgment beside the correction.
+**Would you enter zero?** Two runs return the same wrong answer.
+Another loses the output. A fourth adapts a known solution and passes.
+[Compare the records](https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#score-or-record).
+The first two are measured failures. The missing answer stays unknown.
+The last shows reuse. None establishes fresh synthesis.
 
-Subgroups matter. An average can rise while a critical class collapses. The
-repository system may improve ordinary package updates and fail every migration
-that crosses a database boundary. A readiness decision should see the subgroup
-floor and the severity-weighted failures, not only the mean.
-
-Cost travels alongside the performance denominators: tokens, compute, wall
-time, tool calls, human review, failed attempts, and recovery. Resource units
-are not added to task counts. A system that gains one point by
-using ten times the resources has made a different trade than its headline
-suggests.
+Freeze eligibility before scoring. Keep the first grade beside any
+correction. Report critical groups separately. A higher average can
+hide failure on every database migration. Charge retries, tools,
+time, compute, human review and recovery separately from task counts.
 
 Ten tasks are eligible. The candidate attempts eight and declines two. Six
 attempts are confirmed correct, one is wrong, and one remains ungraded because
