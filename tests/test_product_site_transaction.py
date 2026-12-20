@@ -295,8 +295,10 @@ class ProductTransactionIntegrationTests(unittest.TestCase):
                                   source_tree_state_override="dirty")
 
     def setUp(self):
-        self.root = self.enterContext(workspace(products.ROOT, product_check=True)) / "fixture"
-        self.root.mkdir()
+        # A desktop file browser can retain a watch on the last output path.
+        # Use a fresh path and keep the full tree comparison, including dotfiles.
+        work = self.enterContext(workspace(products.ROOT, product_check=True))
+        self.root = Path(tempfile.mkdtemp(prefix="fixture-", dir=work))
         self.output = self.root / "products"
         self.status_path = self.root / "status.json"
         self.status_path.write_text(json.dumps(self.status))
