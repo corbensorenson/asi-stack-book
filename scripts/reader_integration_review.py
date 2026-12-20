@@ -1,6 +1,6 @@
 """December 19 review. Preserve the original reader integration packets.
 
-December 20. The paired dispatch and recovery prompts change no source,
+December 20. The paired dispatch and recovery prompts and return link change no source,
 formalization or reviewer disposition in the two governed chapters.
 
 World models adds grounding comparisons. Oversight adds delegation
@@ -16,7 +16,7 @@ from __future__ import annotations
 SUCCESSORS = {
     "chapters/governed-world-models-and-reality-grounding.qmd": [
         "8c3089bdd05fbbb584c06ba1f74a2187c54fc6ffe836491645a2ec205ab22565",
-        "0fef20d891d5871878bf4370ca3c23d92e65558c8f99d550b4fe921bb1009131"
+        "05df03f1348852497986213f9fa60832103992eff52b3f88d06ff7fb039adbd8"
     ],
     "chapters/human-factors-and-meaningful-control-in-oversight.qmd": [
         "56faca92fd7591844209f7096df261f5b092da25cd6252586e5f658a74833c27",

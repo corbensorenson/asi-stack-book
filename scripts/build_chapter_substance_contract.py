@@ -1029,7 +1029,7 @@ DECEMBER_SECTION_REVIEWS = {
 
 
 def section_review(chapter_id: str) -> dict | None:
-    from chapter_review_comparison import STATUS_ROW_SUCCESSORS, SHIFT_READINGS
+    from chapter_review_comparison import STATUS_ROW_SUCCESSORS, SHIFT_READINGS, PATH_READINGS
 
     decision = prior_section_review(chapter_id)
     if decision and decision["reviewed_sha256"] in STATUS_ROW_SUCCESSORS:
@@ -1043,6 +1043,9 @@ def section_review(chapter_id: str) -> dict | None:
                                   "December 20. Both 15-row fits share cyclic translation. Coverage changes "
                                   "with overlap. The project uncertainty example and its limits stand."])
     if decision and (change := SHIFT_READINGS.get(decision["reviewed_sha256"])):
+        decision = dict(decision, reviewed_sha256=change[0],
+                        review_basis=[*decision["review_basis"], "December 20. " + change[1]])
+    if decision and (change := PATH_READINGS.get(decision["reviewed_sha256"])):
         decision = dict(decision, reviewed_sha256=change[0],
                         review_basis=[*decision["review_basis"], "December 20. " + change[1]])
     return decision

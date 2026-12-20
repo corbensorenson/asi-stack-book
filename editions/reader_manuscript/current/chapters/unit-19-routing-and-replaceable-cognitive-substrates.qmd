@@ -408,7 +408,9 @@ learning is a separate claim from fast inference.
 
 Freeze the workloads, exclusions, interventions, metrics and stop rules. Give each deployable baseline the same tuning budget and access to tools, caches and batching. Count failed candidates. Price retrieval, verification, fallback, host work and human cleanup alongside latency, memory and energy.
 
-On a maze with one path, CRAM learns to erase dead ends. On a harder maze with loops, it left six extra squares in all three runs. A path checker catches that branch. Keep breadth-first search for a service promising shortest paths on unit-cost mazes until the specialist delivers more verified paths before the same deadline, including repair and fallback.
+[Check two paths of equal length](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#two-shortest-paths) before choosing a solver.
+
+CRAM learns to erase dead ends on a single-path maze. With loops, all three runs left six extra squares. A path checker catches that branch. Keep breadth-first search on unit-cost mazes until a specialist delivers more verified shortest paths by the deadline, including repair and fallback.
 [Technical case](https://corbensorenson.github.io/asi-stack-book/chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html#cram-learned-constraint-search)
 
 ### Would either image model qualify? {#theseus-image-service}
@@ -680,15 +682,13 @@ admissible complete system for this purpose, population, and authority.
 
 ## One Task, Five Qualified Routes
 
-On the repository request, an analyzer extracts dependencies. A retrieval
-service finds documentation. A specialist proposes a patch. A general
-model explains uncertain choices. A verifier checks the lockfile and
-artifact. Each receives only the access its job needs. None can release
-the patch. Keep the rollback procedure from Unit 18 available.
+An analyzer extracts dependencies, a retriever finds documentation and
+a specialist proposes a patch. A general model explains uncertain
+choices. A verifier checks the lockfile and artifact. Give each only
+the access it needs. None can release. Keep Unit 18’s rollback procedure.
 
-If a new manifest feature defeats the analyzer, check the fallback’s
-scope, readiness and cost. A larger model can lack permission. A promising
-log reader still needs a benchmark before handling real traffic.
+If the analyzer fails, check fallback readiness, cost and permission.
+Benchmark a new log reader before admitting live traffic.
 
 ### Why did the menu run out?
 
@@ -697,7 +697,7 @@ Perfect hindsight over seven policies reached 23. A different procedure,
 given the correct route and access to the underlying candidates, passed
 24. [Open the nine misses](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#nine-misses).
 Eight required a reason that the stop button had no way to send.
-One had a good answer that nobody picked.
+One had a good answer that nobody picked. [What would you buy next?](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#spend-one-unit)
 
 ### Which of two perfect rules would you trust? {#two-perfect-rules}
 
@@ -711,6 +711,8 @@ eight mistakes. Eight examples picked train and day. Removing that pair
 left 36 passes. Ordinary pair search tied at 48 with fewer checks.
 [Try it](https://corbensorenson.github.io/asi-stack-book/chapters/procedural-memory-and-cognitive-loop-closure.html#booking-key).
 Hold for new terms if the format changes.
+
+[Back to the curious beginner path](https://corbensorenson.github.io/asi-stack-book/appendices/research-experiment-templates.html#path-curious)
 
 ## When the Direct Route Wins
 

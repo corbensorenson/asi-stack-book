@@ -1339,6 +1339,155 @@ async function checkLastShift(browser) {
   }
 }
 
+async function checkThreeDecisions(browser) {
+  for (const width of [390,1360]) for (const javaScriptEnabled of [true,false]) {
+    const ctx = await browser.newContext({viewport:{width,height:870},javaScriptEnabled,reducedMotion:"reduce"});
+    await serveCandidate(ctx);
+    try {
+      const page = await ctx.newPage();
+      await page.goto(root + "experiments/intelligence_development/decisions.html");
+      await page.evaluate(() => document.documentElement.style.fontSize="150%");
+      async function fits() {
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
+      await fits();
+      const summaries = page.locator("summary");
+      assert.equal(await summaries.count(),5);
+      await page.keyboard.press("Tab");
+      assert.equal(await page.evaluate(()=>document.activeElement.hash),"#booking");
+      if (javaScriptEnabled) {
+        await page.locator("#rename").press("Space");
+        assert.match(await page.locator("#ticket").innerText(),/8, keep/);
+        const slots = page.locator("#slots button");
+        assert.equal(await slots.count(),7);
+        for (const [i,id] of [2,4,5,6,7,8,9].entries()) {
+          await slots.nth(i).press("Enter");
+          assert((await page.locator("#draw").innerText()).includes("Inspect case "+id));
+          await fits();
+        }
+        await page.locator("#lookup").press("Enter");
+        assert.equal(await page.locator("#readback").innerText(),"Read revision 5");
+      } else {
+        assert.equal(await page.locator("button:visible").count(),0);
+      }
+      for (let i=0;i<5;i++) {
+        const summary=summaries.nth(i);
+        await summary.press(i%2?"Enter":"Space");
+        assert(await summary.evaluate(el=>el.parentElement.open && getComputedStyle(el).outlineStyle!=="none"));
+      }
+      await fits();
+      const revealed = await page.locator("main").innerText();
+      for (const phrase of ["8 in LS-26","1/84","1/7","revision 5","Pickup is unobserved","LS-19"]) {
+        assert(revealed.includes(phrase), phrase);
+      }
+      if (javaScriptEnabled) {
+        for (const button of await page.getByRole("button",{name:"Reset"}).all()) await button.press("Enter");
+        assert.equal(await page.locator('details[open], [aria-pressed="true"]').count(),0);
+        assert.equal(await page.locator("#effect").innerText(),"Hidden");
+      }
+    } finally { await ctx.close(); }
+  }
+}
+
+async function checkBuilderPaths(browser) {
+  const hub = "appendices/research-experiment-templates.html";
+  const index = JSON.parse(fs.readFileSync(path.join(site,"agent/sections.json")));
+  const packets = new Map(index.volumes.flatMap(v => v.sections.map(s => [v.path+"#"+s.anchor,s.file])));
+  const cases = [
+  [
+    "chapters/routing-heads-and-specialist-cores.html",
+    "spend-one-unit",
+    "selector-menu"
+  ],
+  [
+    "chapters/integrated-reference-architecture.html",
+    "missing-reply",
+    "retry-effect-check"
+  ],
+  [
+    "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html",
+    "two-shortest-paths",
+    "cram-learned-constraint-search"
+  ],
+  [
+    "chapters/fast-generation-architectures.html",
+    "one-ticket-clock",
+    "choose-a-generation-mode"
+  ],
+  [
+    "chapters/benchmark-ratchets-and-anti-goodhart-evidence.html",
+    "reopen-the-screen",
+    "atlas-baseline-correction"
+  ]
+];
+  function checkPacket(target) {
+    assert(packets.has(target), "Unindexed section "+target);
+    const packet = JSON.parse(fs.readFileSync(path.join(site,packets.get(target))));
+    assert.equal(packet.source_commit,index.source_commit);
+    assert.equal(packet.url,root+target);
+    return packet;
+  }
+  for (const [width,javaScriptEnabled] of [[390,true],[1360,true],[390,false]]) {
+    const ctx = await browser.newContext({viewport:{width,height:870},javaScriptEnabled,reducedMotion:"reduce"});
+    await serveCandidate(ctx);
+    const page=await ctx.newPage();
+    page.setDefaultTimeout(6000);
+    try {
+      await page.goto(root+"index.html");
+      const start = page.locator('main a[href$="#five-paths"]').first();
+      assert(await start.isVisible());
+      await start.click();
+      await page.waitForURL(root+hub+"*");
+      const routes=await page.locator("main #five-paths section[id^=path-]").evaluateAll(sections =>
+        sections.map(s=>[s.id,Array.from(s.querySelectorAll("a[href]"),a=>a.href)
+          .filter(h=>h.includes(".html#")&&!h.includes("research-experiment-templates.html#"))]));
+      assert.deepEqual(routes.map(r=>r[1].length),[2,5,6,6,7]);
+      for(const id of await page.locator('main section[id^="audit-"]').evaluateAll(els=>els.map(e=>e.id))) {
+        const packet = checkPacket(hub+"#"+id);
+        assert(packet.text.length>200,id);
+        const row=page.locator("main #"+id);
+        assert(await row.isVisible());
+        assert(await row.locator("p a[href]").count()>=1,id);
+      }
+      assert.equal(await page.locator('main section[id^="audit-"]').count(),10);
+      for(const [id,targets] of routes) {
+        checkPacket(hub+"#"+id);
+        for(const url of targets) {
+          checkPacket(url.slice(root.length));
+          await page.goto(url);
+          const section=page.locator("main "+new URL(url).hash);
+          assert(await section.isVisible(), url);
+          const back=section.locator('a[href$="#'+id+'"]');
+          assert.equal(await back.count(),1,url);
+          assert(await back.isVisible(), url);
+          assert.equal(await back.evaluate(a=>a.href),root+hub+"#"+id);
+        }
+      }
+      for (const [file,task,deep] of cases) {
+        checkPacket(file+"#"+task);
+        for(const mode of javaScriptEnabled?["ai","human"]:["human"]) {
+          await page.goto(root+file+"?view="+mode);
+          if (javaScriptEnabled) await page.waitForFunction(m=>document.documentElement.dataset.asiReadingMode===m,mode);
+          const opening=page.locator("main #"+task);
+          assert(await opening.isVisible(),file);
+          assert((await opening.boundingBox()).y<870,file);
+          const reveal=opening.locator("details summary").first();
+          await reveal.press("Enter");
+          assert(await reveal.evaluate(el=>el.parentElement.open));
+          const visit=opening.locator('a[href$="#'+deep+'"]').first();
+          assert(await visit.isVisible(),file);
+          await visit.click();
+          const back=page.locator('main #'+deep+' a[href$="#'+task+'"]').first();
+          assert(await back.isVisible(),file+" "+mode);
+          await back.click();
+          assert.equal(new URL(page.url()).hash,"#"+task);
+        }
+      }
+      console.log("Five paths, 26 returns, ten audits and five opening decisions",width,javaScriptEnabled);
+    } finally {await ctx.close();}
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined,
@@ -1364,6 +1513,8 @@ async function main() {
       if (process.argv[3] === "--studies-only") return;
       await checkFourReviews(context);
       await checkLastShift(browser);
+      await checkThreeDecisions(browser);
+      await checkBuilderPaths(browser);
       if (process.argv[3] === "--exercises-only") return;
       await checkResearchStarts(browser);
       await checkCurrentUnits(browser);

@@ -71,6 +71,28 @@ open_evidence_gaps:
   - "Campaign 5 adds a prospectively frozen two-environment, five-seed, ten-arm causal packet and one bounded non-core synthetic transition; it does not validate the authored simulators, establish general transfer, or promote this chapter core."
 ---
 
+## Would you pay for another experiment? {#reopen-the-screen}
+
+At budget 128 the estimated advantage is +0.052142. Continue only
+with a mean of at least 0.04 and a 95% lower limit above 0.02.
+Two affordable rivals are missing. Write down a fresh test, including
+the rival list, before reading the correction.
+
+<details><summary>Restore the missing rivals</summary>
+
+The [Atlas screen](#atlas-baseline-correction) went from six rivals
+to eight on the **same 24 worlds**. The corrected mean is +0.035299
+and the lower limit +0.021985. Only the second clears its threshold.
+Stop. A positive advantage can still be too small to fund. At a
+hypothetical mean cutoff of 0.03 both decisions would be to continue.
+
+Keep the original rule. Could the result survive on independently
+constructed worlds with all eight rivals fixed before inspection?
+The corrected interval includes 0.04. Rescoring cannot settle that
+question.
+
+</details>
+
 ## Both routes score 99 out of 100. What can you recommend? {#benchmark-first-decision}
 
 **Hold the recommendation.** An exact-answer service is testing a cache against ordinary independent evaluation. The cache avoids 20 of 100 evaluations, twice its savings threshold. Both routes miss the same required reference. The ordinary evaluator therefore fails the exactness gate too. If an independent check supports correcting the reference and both routes score 100 out of 100 on replay, recommend the cache for this workload. With perfect agreement and only nine saved evaluations, keep the ordinary evaluator.
@@ -344,6 +366,8 @@ privilege. Charge the search that finds it, then
 
 ### Atlas case: completing the baseline changes the decision {#atlas-baseline-correction}
 
+[Return to the opening decision](#reopen-the-screen)
+
 **Decision at budget 128.** Should the paid-oracle experiment continue? Completing the comparator pool changed estimated headroom from +0.052142 to +0.035299, below the required mean of 0.04. Stop under the declared screen. The same 24 authored worlds were rescored after inspecting the outcomes. The corrected interval still includes 0.04. A new population claim would require fresh worlds and a comparator pool fixed in advance.
 
 [Run the estimator on synthetic worlds](../products/evidence-registry/atlas-estimator-example.html) to see how conditioning on the same world indices and reselecting the strongest rival inside each draw changes the headroom. The accompanying scores are invented for the exercise.
@@ -385,6 +409,8 @@ The same source shows why calibration needs a regime label. Phase 2's nominal
 coverage was about 0.585. Preserve that aggregate result while rejecting an
 unsupported claim of calibration in every regime. Neither an attractive
 summary statistic nor a useful archive establishes a better discovery policy.
+
+[Back to the researcher path](../appendices/research-experiment-templates.qmd#path-researcher)
 
 ### A reusable-knowledge benchmark needs causal controls
 

@@ -160,6 +160,27 @@ class Client(unittest.TestCase):
 
 # Public development clues. A route match is not a finding about reader performance.
 CASES = {
+    "path-curious": ["appendix:appendix-research-experiment-templates#path-curious"],
+    "path-programmer": ["appendix:appendix-research-experiment-templates#path-programmer"],
+    "path-agent-builder": ["appendix:appendix-research-experiment-templates#path-agent-builder"],
+    "path-researcher": ["appendix:appendix-research-experiment-templates#path-researcher"],
+    "path-operator": ["appendix:appendix-research-experiment-templates#path-operator"],
+    "audit-booking": ["appendix:appendix-research-experiment-templates#audit-booking"],
+    "audit-router": ["appendix:appendix-research-experiment-templates#audit-router"],
+    "audit-composition": ["appendix:appendix-research-experiment-templates#audit-composition"],
+    "audit-reuse": ["appendix:appendix-research-experiment-templates#audit-reuse"],
+    "audit-intake": ["appendix:appendix-research-experiment-templates#audit-intake"],
+    "audit-review": ["appendix:appendix-research-experiment-templates#audit-review"],
+    "audit-promise": ["appendix:appendix-research-experiment-templates#audit-promise"],
+    "audit-receipt": ["appendix:appendix-research-experiment-templates#audit-receipt"],
+    "audit-atlas": ["appendix:appendix-research-experiment-templates#audit-atlas"],
+    "audit-programming": ["appendix:appendix-research-experiment-templates#audit-programming"],
+    "spend-one-unit": ["technical:routing-heads-and-specialist-cores#spend-one-unit"],
+    "missing-reply": ["technical:integrated-reference-architecture#missing-reply"],
+    "two-shortest-paths": ["technical:replaceable-cognitive-substrates-beyond-transformer-monoculture#two-shortest-paths"],
+    "one-ticket-clock": ["technical:fast-generation-architectures#one-ticket-clock"],
+    "reopen-the-screen": ["technical:benchmark-ratchets-and-anti-goodhart-evidence#reopen-the-screen"],
+
     "Which train was canceled?": [agent.BOOKING],
     "booking-key": [agent.BOOKING],
     "booking join": [agent.BOOKING],

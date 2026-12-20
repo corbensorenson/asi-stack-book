@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three decisions on the last shift · The ASI Stack</title>
+<style>
+:root{color-scheme:light;--ink:#102f37;--accent:#006454;--pale:#e3f3ec;--line:#92afa8;
+ font:112.5%/1.5 system-ui,sans-serif;background:#faf9f4;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:44rem;padding:1rem;overflow-wrap:anywhere}
+h1,h2{font:normal 2rem/1.15 Georgia,serif;letter-spacing:-.03em;margin:.45em 0}
+h1{font-size:2.5rem}
+h3,p{margin:.72rem 0}
+a{color:var(--accent);text-underline-offset:.17em}
+nav{display:flex;gap:.9rem;flex-wrap:wrap}
+section{border-top:2px solid var(--ink);padding:1rem 0;margin:1.6rem 0}
+small{font-weight:bold;letter-spacing:.08em;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+caption{text-align:left;font-weight:bold;margin:.6rem 0}
+th,td{text-align:left;padding:.5rem .25rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead{background:var(--ink);color:white}
+details{border-left:4px solid var(--accent);background:var(--pale);padding:.8rem;margin:.7rem 0}
+summary,button{cursor:pointer;font-weight:650}
+button{font:inherit;border:1px solid var(--accent);border-radius:.4rem;min-width:2.8rem;min-height:2.6rem;background:white;color:var(--accent);padding:.25rem .6rem;margin:.15rem}
+button[aria-pressed=true]{background:var(--accent);color:white}
+:focus-visible{outline:3px solid #923704;outline-offset:3px}
+ol{padding:0;display:flex;gap:.25rem;list-style:none;flex-wrap:wrap}
+li{min-width:2rem;flex:1 1 auto;text-align:center;border:1px solid var(--line);padding:.4rem .2rem;background:white}
+li strong{display:block;color:var(--accent)}
+mark{background:#ffdf95;color:#462900;padding:0 .16em}
+output{display:block;margin:.65rem 0;border-left:4px solid #9b5200;padding-left:.75rem}
+@media(max-width:30rem){body{padding:.75rem}table{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header><small>THE ASI STACK / PRACTICE</small>
+<h1>Three decisions on the last shift</h1>
+<p>Write a prediction before you reveal each answer. The tickets are invented. The review order comes from a simulation.</p>
+<nav aria-label="Try a decision"><a href="#booking">01 Ticket</a><a href="#review">02 Review</a><a href="#reply">03 Lost reply</a></nav></header>
+<main>
+<section id="booking">
+<small>01 / LS-32 → LS-26</small>
+<h2>Will changing someone else’s number strand you?</h2>
+<p>Your flexible ticket says <b>17, Thursday, B</b>. Keep a running train and replace a canceled one. Both clerks agree when the other train is 42. Will both still rebook you if it becomes 8?</p>
+<table><caption>Thursday board · same two services</caption>
+<thead><tr><th>Case</th><th>Running at B</th><th>Canceled at C</th></tr></thead>
+<tbody><tr><th>LS-32</th><td>42</td><td>17</td></tr><tr><th>LS-26</th><td>8</td><td>17</td></tr></tbody></table>
+<div hidden data-live>
+<button id="rename" type="button" aria-pressed="false">Rename 42 to 8</button>
+<output id="ticket" aria-live="polite">LS-32 · Train and day choose 17, replace. Lowest number chooses 17, replace.</output>
+</div>
+<details><summary>Compare the two matches on paper</summary>
+<p>Train and day keep pointing to 17 in both rows. The other rule picks 17 in LS-32 and <mark>8 in LS-26</mark>. It would keep a ticket for a canceled train. In this exercise the checking clerk intercepts that proposal.</p>
+</details>
+<a href="../../chapters/procedural-memory-and-cognitive-loop-closure.html#booking-practice">Change the rule itself</a>
+</section>
+<section id="review">
+<small>02 / SEED 20261220 · SHIFT 1</small>
+<h2>Who gets the last inspection?</h2>
+<p>Case 0 always gets a check. Take the first two high cases in the order below. Will the first remaining case be equally likely to be any one of the seven?</p>
+<ol aria-label="Optional cases in priority order">
+<li>5</li><li>9</li><li>3<strong>High</strong></li><li>4</li><li>8</li><li>1<strong>High</strong></li><li>7</li><li>6</li><li>2<strong>High</strong></li>
+</ol>
+<p>The pair is 3 and 1. Reusing the order picks 5. Now assign seven equal intervals to the remaining cases in ascending order. Choose an interval to see the fresh draw.</p>
+<div hidden data-live><div id="slots" role="group" aria-label="Choose a seventh of the interval"></div>
+<output id="draw" aria-live="polite">Which interval contains 0.53539?</output></div>
+<details><summary>Work out both chances</summary>
+<p>In order the slots contain 2, 4, 5, <mark>6</mark>, 7, 8, 9. The simulated draw 0.5353917699631412 falls in the fourth interval, between 3/7 and 4/7. Case 6 gets the inspection.</p>
+<p>For the remaining high case to win under the shared ordering, all three highs must occupy the first three positions. There are 9 × 8 × 7 ÷ 6 = 84 equally likely triples of positions. Only one works. A fresh draw gives that remaining high case one slot out of seven. The chances are 1/84 and 1/7 before seeing the ordering.</p>
+</details>
+<a href="../../chapters/integrated-reference-architecture.html#withdrawal-drill">Check the recovery decision</a>
+</section>
+<section id="reply">
+<small>03 / LS-07</small>
+<h2>Is the seat already taken?</h2>
+<p>Independent dispatch confirmed cancellation at 17:53. The desk sends op-7 against revision 4. The reply never arrives. Does the sender know whether to book again?</p>
+<table><caption>One operation · two histories</caption>
+<thead><tr><th>Time</th><th>Desk</th><th>Receiver</th></tr></thead>
+<tbody><tr><th>17:55</th><td>Sent op-7</td><td id="effect">Hidden</td></tr>
+<tr><th>17:56</th><td>Assistant offline</td><td>Index available</td></tr>
+<tr><th>17:58</th><td id="readback">Read permitted</td><td>Lookup by operation</td></tr></tbody></table>
+<div hidden data-live><button type="button" id="lookup" aria-pressed="false">Read op-7</button>
+<output id="result" aria-live="polite">No acknowledgment. Both commitment and absence fit the sender’s log.</output></div>
+<details><summary>What did the receiver commit?</summary><p>At 17:55 it spent the last seat once and accepted op-7 at revision 5. The replacement clerk finds that decision at 17:58. No new booking is due.</p></details>
+<details><summary>What reached the rider?</summary><p>In LS-07 the rider receipt at 17:58 meets the 18:00 deadline. Pickup is unobserved. Remove the receipt in LS-17 and confirmation remains unknown.</p></details>
+<details><summary>What if the appeal board is disputed?</summary><p>Change cases to LS-19. Delivery succeeds and the board still faces a challenge. Leave the appeal with an independent reviewer. LS-07 alone supplies no ruling on an appeal.</p></details>
+<a href="../../chapters/open-research-agenda-and-bibliography-plan.html#last-shift-kit">Download and check LS-07</a>
+</section>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const original = get("ticket").textContent;
+function toggle(button) {
+  const active = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed",String(active));
+  return active;
+}
+get("rename").onclick = function () {
+  const renamed=toggle(this);
+  get("ticket").textContent=original;
+  if(renamed){
+    const change=document.createElement("mark");
+    change.textContent="8, keep";
+    get("ticket").replaceChildren("LS-26 · Train and day choose 17, replace. Lowest number chooses ",change,". The rider would be stranded.");
+  }
+};
+[2,4,5,6,7,8,9].forEach((id,i)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent=String(i+1);
+  button.setAttribute("aria-pressed","false");
+  button.onclick=()=>{
+    for(const other of get("slots").children) other.setAttribute("aria-pressed",String(other===button));
+    get("draw").textContent="Slot "+(i+1)+" · From "+i+"/7 up to "+(i+1)+"/7. Inspect case "+id+(id===2?" (high).":".");
+  };
+  get("slots").append(button);
+});
+get("lookup").onclick = function () {
+  const known=toggle(this);
+  get("effect").textContent=known?"Spent one seat":"Hidden";
+  get("readback").textContent=known?"Read revision 5":"Read permitted";
+  get("result").textContent=known?"Accepted once. Check for a rider receipt before closing.":"No acknowledgment. Both commitment and absence fit the sender’s log.";
+};
+for (const group of document.querySelectorAll("[data-live]")){
+  group.hidden=false;
+  const section=group.closest("section");
+  const reset=document.createElement("button");
+  reset.type="button";
+  reset.textContent="Reset";
+  reset.onclick=()=>{
+    if(section.id==="booking" && get("rename").getAttribute("aria-pressed")==="true") get("rename").click();
+    if(section.id==="reply" && get("lookup").getAttribute("aria-pressed")==="true") get("lookup").click();
+    if(section.id==="review"){
+      for(const b of get("slots").children) b.setAttribute("aria-pressed","false");
+      get("draw").textContent="Which interval contains 0.53539?";
+    }
+    for(const d of section.querySelectorAll("details")) d.open=false;
+  };
+  group.append(reset);
+}
+</script>
+</body>
+</html>

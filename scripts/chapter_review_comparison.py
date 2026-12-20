@@ -129,6 +129,20 @@ SHIFT_READINGS = {
 }
 
 
+# Compared after inserting the five audience routes.
+PATH_READINGS = {
+    "ca14531cf91ead2ddcfce76f63b901e17802b1ce76326fdccc50c522494ef799":
+        ("1b2c77aef40f3b37775daee8111502e28e956e6442f2d377242b8d25d522b51a",
+         "The research path points back from the independent unit choice. The paired split and project arguments stand."),
+    "0fef20d891d5871878bf4370ca3c23d92e65558c8f99d550b4fe921bb1009131":
+        ("05df03f1348852497986213f9fa60832103992eff52b3f88d06ff7fb039adbd8",
+         "The researcher return link changes neither the intervention nor the earlier grounding judgment."),
+    "bedd22218dca12ae4c8db4998a56d1d87da9ac4040a3d0b68ebef9b224ac5c08":
+        ("ba7a03c3418e72c6627f3c08127d4d18be570559067d991486a16bc22fe62f8a",
+         "The return link adds no new Atlas data. The correction is still retrospective."),
+}
+
+
 def editorial_review() -> dict:
     raw = REVIEW.read_bytes()
     if hashlib.sha256(raw).hexdigest() != REVIEW_SHA256:
@@ -188,6 +202,9 @@ def editorial_review() -> dict:
                 item["chapter_sha256"], reason = successor
                 item["reading"] += " December 20. " + reason
             if successor := SHIFT_READINGS.get(item["chapter_sha256"]):
+                item["chapter_sha256"], reason = successor
+                item["reading"] += " December 20. " + reason
+            if successor := PATH_READINGS.get(item["chapter_sha256"]):
                 item["chapter_sha256"], reason = successor
                 item["reading"] += " December 20. " + reason
     return review

@@ -84,6 +84,37 @@ open_evidence_gaps:
   - "Campaign 5 executes the typed observation/world/belief/prediction/intervention/effect interface with a non-neural Bayesian count-table substrate in two finite authored environments; it does not establish substrate superiority, neural world modeling, open-world transfer, or this chapter core."
 ---
 
+## Has the maze solver actually failed? {#two-shortest-paths}
+
+Your reference says **S → A → T**. The proposed replacement returns
+**S → B → T**. A second run gives **S → B → C → T**. Which output
+would make you change the solver? Each arrow below costs one move.
+
+| From | Permitted next cells |
+|---|---|
+| S | A, B |
+| A | T |
+| B | C, T |
+| C | T |
+| T | None |
+
+<details><summary>Check the moves, then the distance</summary>
+
+Both start at S, end at T and use only listed edges. Breadth-first
+search reaches A and B after one move, C and T after two. No direct
+edge joins S to T. The first answer ties the shortest length and the
+second is one move too long. Reject S → C → T even though its length
+is two. The first move is illegal.
+
+For a shortest-path service fix the exact-match grader first. Keep
+breadth-first search as the baseline. Does a [learned search](#cram-learned-constraint-search)
+deliver more valid shortest paths by the deadline after verification?
+This paper exercise leaves that comparison open.
+
+</details>
+
+### Which part loses the information? {#where-information-disappears}
+
 A repository specialist loses a permission change between two otherwise identical
 documents. Its operator can change what the model predicts, where it spends
 computation, or how it searches for an answer. Which change addresses the failure?
@@ -513,6 +544,8 @@ Give a packet three valuable internal boundaries and a budget of two. ByteFlow c
 Table 3 compares chunking rules inside the same 0.6B architecture trained on the reported 50B-token scale and averages three runs. Bits per byte and downstream scores describe those configurations. A boundary score does not certify semantic fidelity on a new language or task. [ByteFlow: Language Modeling through Adaptive Byte Compression without a Tokenizer](https://arxiv.org/html/2603.03583v1)
 
 ## CRAM learns costs for a constrained search {#cram-learned-constraint-search}
+
+[Return to the opening decision](#two-shortest-paths)
 
 **Replacement decision.** For a unit-cost maze, compare CRAM with breadth-first search under the same shortest-path check. A warm fit measures training; failed searches, path verification and fallback also count at serving time. In the reported harder maze variant, all three runs left the same extra six-cell branch on one board. Keep the conventional solver for a service promising a legal shortest path until the specialist delivers more verified paths within its deadline. The book has no matched serving-latency result for that switch.
 

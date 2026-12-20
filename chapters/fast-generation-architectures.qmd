@@ -65,7 +65,30 @@ open_evidence_gaps:
   - "Useful, general, verifier-preserving, resource-efficient, serving, or state-of-the-art speed claims remain blocked until independent generator, verifier, evaluator, serving, and measurement implementations reproduce the result and transfer spans models, workloads, languages, contexts, hardware, runtimes, organizations, rights regimes, attacks, load states, failures, updates, and time; all external reports remain comparators only."
 ---
 
+## Would you promise a ticket in 50 microseconds? {#one-ticket-clock}
+
+All 27 request medians meet the deadline on the first run. Each
+traveller gets one call. Out of 31 calls per request, how many could
+miss the deadline without moving any median past it?
+
+<details><summary>Give the passenger a single draw</summary>
+
+As many as 15 per request, or 405 calls. In the
+[recorded restricted run](../inference/experimental-inference.qmd#journey-capstone),
+54 of 837 were late. All parsed, 248 were exact and only **219**
+were exact in time. On repeat the last count was 236. Arithmetic
+delivered all 837 correctly on time in both records. Keep it for
+these journeys. The 31 repeats share a request.
+
+Which change would help the next passenger more, faster decoding
+or a rule that sends them to the right station? [Compare the clocks](#choose-a-generation-mode)
+before carrying this decision to a different service.
+
+</details>
+
 ## Which generation mode should serve this request? {#choose-a-generation-mode}
+
+[Return to the opening decision](#one-ticket-clock)
 
 New to serving? [Follow one request through the inference course](../inference/guide.qmd).
 Work out [when a faster chip can help](../inference/inference-cost.qmd#roofline-arithmetic)
