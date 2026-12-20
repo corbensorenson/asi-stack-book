@@ -1052,6 +1052,12 @@ def section_review(chapter_id: str) -> dict | None:
         decision = dict(decision, reviewed_sha256="3fc2818d6f9d3136da91e13563ceb6fdd6504135e61a0b81bf6ad4f39a827ccb",
                         review_basis=[*decision["review_basis"],
                                       "December 20. The separate timetable design tests removal of a rival. The Atlas correction and the closed study retain their scope."])
+    if decision and decision["reviewed_sha256"] == "1b2c77aef40f3b37775daee8111502e28e956e6442f2d377242b8d25d522b51a":
+        decision = dict(decision, reviewed_sha256="587d03ea8e0e9933bbdbc989b0bc27177686515f0b98e33ac5ed2ad245a8583e",
+                        review_basis=[*decision["review_basis"],
+                          "Compared with 20229f991. Only the mechanism section changed among the eight concepts. Replayed the document split and checked the two disagreements at fixed first field against the old and new relations.",
+                          "The interaction at (0,1,1) refutes the singleton fit. Neither a relabeled example nor a fresh combination establishes transfer to a changed rule. All counts describe the authored exercise.",
+                        ])
     return decision
 
 
@@ -1075,12 +1081,10 @@ def prior_section_review(chapter_id: str) -> dict | None:
         ]
     if chapter_id == "learning-theory-generalization-and-scaling-science":
         date = "2026-12-20"
-        digest = "587d03ea8e0e9933bbdbc989b0bc27177686515f0b98e33ac5ed2ad245a8583e"
+        digest = "641a9aaa4b61e781035f820565f602690cfae48d42755f9ee7cb12d3a88f884c"
         basis = [*basis,
             "Compared with 355759cfd. The assumption ledger now samples a fixed set of outcomes by attempt or by task. This changes the weights, without changing any grade.",
             "Seven of thirteen attempts succeed. Averaging the nine task success fractions gives four ninths. These illustrative values leave the project uncertainty example and its limits intact.",
-            "Compared with 20229f991. Only the mechanism section changed among the eight concepts. Replayed the document split and checked the two disagreements at fixed first field against the old and new relations.",
-            "The interaction at (0,1,1) refutes the singleton fit. Neither a relabeled example nor a fresh combination establishes transfer to a changed rule. All counts describe the authored exercise.",
         ]
     return {
         "reviewed_sha256": digest,
