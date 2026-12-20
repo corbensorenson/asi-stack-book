@@ -5,7 +5,12 @@ import sys
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-KITS = {"oversight": "oversight.md oversight.py streams.json.gz oversight.json check_oversight.py withdrawal.md",
+EXTERNAL = {name: ROOT.parent/"journey_capstone"/name for name in ("run.json", "repeat.json")}
+EXTERNAL["journeys.py"] = ROOT.parent/"training_journeys"/"journeys.py"
+KITS = {"practice": ("practice.md replay.py booking_probe.py practice.py intake_probe.py rail_probe.py "
+                     "reuse_probe.py counterexamples.py acquisition.py discovery.py discovery.json "
+                     "journeys.py run.json repeat.json"),
+        "oversight": "oversight.md oversight.py streams.json.gz oversight.json check_oversight.py withdrawal.md",
         "oversight_v2": ("oversight.md oversight.py oversight.json streams.json.gz "
                          "oversight_v2.md oversight_v2.py oversight_v2.json streams_v2.json.gz "
                          "check_oversight_v2.py withdrawal_v2.md"),
@@ -15,7 +20,7 @@ KITS = {"oversight": "oversight.md oversight.py streams.json.gz oversight.json c
 
 
 def build(name):
-    members = {item:(ROOT/item).read_bytes() for item in KITS[name].split()}
+    members = {item:EXTERNAL.get(item, ROOT/item).read_bytes() for item in KITS[name].split()}
     sums = "".join(f"{sha256(data).hexdigest()}  {file}\n" for file,data in sorted(members.items()))
     (ROOT/(name+".sha256")).write_text(sums)
     members["SHA256SUMS"] = sums.encode()
