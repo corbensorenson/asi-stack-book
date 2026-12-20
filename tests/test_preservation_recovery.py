@@ -145,7 +145,7 @@ class PreservationTest(unittest.TestCase):
                 paired_costs.difference(start, bad)
 
     def test_controlled_failures_keep_the_intermediate_evidence(self):
-        rows = [json.loads(line) for line in (HERE / "challenge-2.jsonl").read_bytes().splitlines()]
+        rows = [json.loads(line) for line in (HERE / "challenge-3.jsonl").read_bytes().splitlines()]
         with patch.object(field.challenge, "pins", return_value=rows[0]["identity"]):
             field.challenge.verify(rows)
             for index, mutation in [(1, dict(decisions=["reconciled"])),
@@ -206,7 +206,7 @@ class PreservationTest(unittest.TestCase):
             self.assertEqual(score.score(contract, packets), "missing")
 
     def test_control_gate_rejects_substitution(self):
-        rows = [json.loads(line) for line in (HERE / "controls-6.jsonl").read_bytes().splitlines()]
+        rows = [json.loads(line) for line in (HERE / "controls-7.jsonl").read_bytes().splitlines()]
         earlier = [json.loads(line) for line in (HERE / "controls-2.jsonl").read_bytes().splitlines()]
         third = [json.loads(line) for line in (HERE / "controls-3.jsonl").read_bytes().splitlines()]
         self.assertEqual(rows[1:-1], earlier[1:-1])
