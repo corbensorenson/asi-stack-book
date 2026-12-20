@@ -137,7 +137,7 @@ def worker(root, ref, extra, resume, remaining):
 
     def action(staged=False):
         grant = root / ref["scope"]
-        if ((root.parent.parent / "revoked").exists() or not grant.is_file()
+        if (Path(ref.get("revocation", root.parent.parent / "revoked")).exists() or not grant.is_file()
                 or grant.is_symlink() or digest(grant.read_bytes()) != job["grant"]):
             return "hold"
         if (not (root / "source").is_file() or not (root / "backup").is_file()

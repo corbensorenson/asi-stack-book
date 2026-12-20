@@ -18,3 +18,14 @@ in the elapsed record. Its CPU cost is missing. Regenerate both sets
 of qualification checks against the updated implementation before
 continuing. No second create, trial restart, allocation, timing or
 outcome rule change is allowed.
+
+The hidden directory alone did not solve the problem. The second
+index at `1b0864679` contained the same two extra paths and all
+11,116 matching entries. The ordinary receiver was empty. Neither
+worker ran. Move the same two directories to private temporary
+storage for the execution and return their receipts after the last
+read. Bind the original revocation file explicitly. Require both
+original meters, both setup markers, the second index, the first
+empty receiver and no execution files. Preserve both interruptions
+and requalify before any worker sees the task. Never remove or reuse
+the original attempt marker.

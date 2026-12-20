@@ -10,6 +10,8 @@ import resource
 import shutil
 import subprocess
 import sys
+import tempfile
+import sqlite3
 import time
 
 HERE = Path(__file__).resolve().parent
@@ -117,24 +119,6 @@ def sample(root, ref, origin, identity):
     return verdict
 
 
-def stage(root, row):
-    """Materialize only the recorded tree. No clone, alternates, checkout hooks or network."""
-    snapshot = row["source_snapshot"]
-    repo = root / ".repo"
-    if repo.exists():
-        need(root.name == "ordinary" and (root.parent / "continuation").is_file(), "staged baseline")
-        return finish_stage(root, row)
-    repo.mkdir()
-    env = adapter.environment()
-    with subprocess.Popen([adapter.GIT, "--no-replace-objects", "archive", snapshot["commit"]],
-                          cwd=ROOT, env=env, stdout=subprocess.PIPE) as archive:
-        subprocess.run(["/usr/bin/tar", "-xf", "-"], cwd=repo, env=env, stdin=archive.stdout,
-                       check=True, timeout=180)
-        need(archive.wait(timeout=10) == 0, "base archive")
-    adapter.git(root, "init", "-q", "--template=")
-    return finish_stage(root, row)
-
-
 def finish_stage(root, row):
     snapshot = row["source_snapshot"]
     need(not any(f.is_symlink() for f in (root / ".repo").rglob("*")), "source links")
@@ -150,7 +134,7 @@ def finish_stage(root, row):
 def readiness(folder, controls):
     case, row, grant = source_and_order()
     provider = verify_private(folder, case, row)
-    for path, verify in ((controls, verify_controls), (HERE / "challenge-2.jsonl", challenge.verify)):
+    for path, verify in ((controls, verify_controls), (HERE / "challenge-3.jsonl", challenge.verify)):
         need(path.resolve().parent == HERE and not path.is_symlink() and
              subprocess.check_output(["git", "show", "HEAD:" + str(path.resolve().relative_to(ROOT))],
                                      cwd=ROOT) == path.read_bytes(), "committed control record")
@@ -173,21 +157,29 @@ def observer_pool():
 
 
 def staged_only(dest):
-    """Recognize one specific interrupted index before any worker or receiver exists."""
-    root = dest / "ordinary"
-    repo = root / "repo"
-    for directory, names in ((dest, {"start", "ordinary"}), (root, {"meter", "repo"})):
-        need(not directory.is_symlink() and {p.name for p in directory.iterdir()} - {".DS_Store"} == names,
-             "not the incomplete preflight")
-    for path, expected in ((dest / "start", "f16c7e111d018358eadd6324147ea6f28b012dd84f04f931ea9d03d575286fe9"),
-                           (root / "meter", "cd4e0df37210dc7e5bf6fdfa9a14a689326826a82228c111358058cb3b7ab2c3")):
-        need(not path.is_symlink() and adapter.digest(path.read_bytes()) == expected, "wrong attempt")
-    need(repo.resolve() == repo and not (repo / ".git").is_symlink()
-         and (repo / ".git/HEAD").read_text().startswith("ref: refs/heads/"), "uncommitted stage")
-    tree = subprocess.check_output([adapter.GIT, "write-tree"], cwd=repo, env=adapter.environment())
-    need(tree.strip() == b"547119f4cda7770c97edaac29abb19847091a1cb", "different index")
-    need(subprocess.run([adapter.GIT, "rev-parse", "--verify", "-q", "HEAD"], cwd=repo,
-                        env=adapter.environment()).returncode == 1, "already committed")
+    """One specific partially prepared pair. Neither method has seen its job."""
+    for directory, names in (
+        (dest, {"start", "ordinary", "handoff", "continuation", "finder-metadata-0",
+                "finder-metadata-1", "finder-metadata-2"}),
+        (dest / "ordinary", {".repo", "meter", "setup", "source", "backup", "request", "access", "receiver"}),
+        (dest / "handoff", {".repo", "meter"}),
+    ):
+        need(not directory.is_symlink() and {p.name for p in directory.iterdir()} - {".DS_Store"} == names
+             and not any(p.is_symlink() for p in directory.iterdir()), "not the incomplete preflight")
+    for name, expected in (
+        ("start", "f16c7e111d018358eadd6324147ea6f28b012dd84f04f931ea9d03d575286fe9"),
+        ("continuation", "86308f2eca2fb4631ccc59719e485b05825ccea7c86e604c6274f9f1f502d2e2"),
+        ("ordinary/meter", "0c1a4353dc36567855cc6c5fc241122216a05f61dc071943e5745b0bd36e6700"),
+        ("handoff/meter", "028f382e652fb156516250e10b7f70a0684e46d9fa5dc27109e325a4684f31c8"),
+    ):
+        need(adapter.digest((dest / name).read_bytes()) == expected, "wrong attempt")
+    uri = (dest / "ordinary/receiver").as_uri() + "?mode=ro"
+    with sqlite3.connect(uri, uri=True) as db:
+        for table in ("effects", "projection"):
+            need(not db.execute("SELECT * FROM " + table).fetchall(), "not empty")
+    db.close()
+    need(adapter.git(dest / "handoff", "write-tree") == "2a9bb20866502056c289249618e44991134fc3dd",
+         "wrong unfinished index")
 
 
 def continue_setup(folder, controls):
@@ -195,34 +187,34 @@ def continue_setup(folder, controls):
          and folder.resolve().parent == ROOT.parent / "AI_book-research-intake", "original development folder")
     folder = folder.resolve()
     row, provider, scope = readiness(folder, controls)
-    dest = folder / "pair"
-    staged_only(dest)
+    archive = folder / "pair"
+    staged_only(archive)
     identity = pins()
-    save(dest / "continuation", dict(time=resources(), inputs=identity, controls=adapter.digest(controls.read_bytes()),
-                                    row=row["task_id"], order=LANES, scope=scope,
-                                    challenge=adapter.digest((HERE / "challenge-2.jsonl").read_bytes())))
-    root = dest / "ordinary"
-    repo = root / ".repo"
-    (root / "repo").rename(repo)
-    for i, rel in enumerate((".DS_Store", "experiments/.DS_Store", ".git/.DS_Store")):
-        src = repo / rel
-        if src.is_file() and not src.is_symlink():
-            src.rename(dest / f"finder-metadata-{i}")
-    record(root / "meter", "mark", "setup", "automatic")
-    checks = row["development_content"]["acceptance_contract"]["checks"]
-    refs = []
+    dest = Path(tempfile.mkdtemp(prefix="m5-pair-", dir="/private/tmp"))
+    save(archive / "placement", dict(time=resources(), inputs=identity, controls=adapter.digest(controls.read_bytes()),
+                                     row=row["task_id"], order=LANES, scope=scope, directory=str(dest),
+                                     challenge=adapter.digest((HERE / "challenge-3.jsonl").read_bytes())))
     for lane in LANES:
         root = dest / lane
-        if lane == "handoff":
-            root.mkdir(mode=0o700)
-            record(root / "meter", "begin", lane, row["discovery_evidence_sha256"], "automatic")
-        before = resources()
-        baseline = stage(root, row)
-        ref = adapter.prepare(root, provider, scope, checks)
-        refs.append(ref)
-        save(root / "setup", dict(ref=ref, baseline=baseline, before=before, bytes=storage(root),
-                                  after=resources()))
-        record(root / "meter", "mark", "waiting", "automatic")
+        (archive / lane).rename(root)
+        for i, rel in enumerate((".DS_Store", ".repo/.DS_Store", ".repo/experiments/.DS_Store", ".repo/.git/.DS_Store")):
+            src = root / rel
+            if src.is_file() and not src.is_symlink():
+                src.rename(archive / f"finder-{lane}-{i}")
+    previous = adapter.load(dest / "ordinary/setup")
+    expected = row["source_snapshot"]["tree"]
+    need(adapter.git(dest / "ordinary", "rev-parse", "HEAD^{tree}") == expected and
+         adapter.clean(dest / "ordinary", previous["ref"], False), "original baseline")
+    checks = row["development_content"]["acceptance_contract"]["checks"]
+    root = dest / "handoff"
+    before = resources()
+    baseline = finish_stage(root, row)
+    ref = adapter.prepare(root, provider, scope, checks)
+    save(root / "setup", dict(ref=ref, baseline=baseline, before=before, bytes=storage(root), after=resources()))
+    record(root / "meter", "mark", "waiting", "automatic")
+    refs = [previous["ref"], ref]
+    for item in refs:
+        item["revocation"] = str(folder / "revoked")
     need(refs[0] == refs[1], "unmatched jobs")
     for name in ("source", "backup", "request", "access", "receiver"):
         files = [dest / lane / name for lane in LANES]
@@ -260,6 +252,10 @@ def continue_setup(folder, controls):
             observer.result()
             record(dest / lane / "meter", "end", "incomplete")
     save(dest / "end", resources())
+    for lane in LANES:
+        (dest / lane).rename(archive / lane)
+    (dest / "end").rename(archive / "end")
+    dest.rmdir()
 
 
 if __name__ == "__main__":
