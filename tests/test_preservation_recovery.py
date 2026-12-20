@@ -106,16 +106,16 @@ class PreservationTest(unittest.TestCase):
             field.save(root / "decision", dict(before=measure(1, 2), final=worker))
             field.save(root / "accounting", dict(finish=measure(1, 4), pending_bytes=0, bytes=500))
             field.save(root / "score", dict(initial=measure(2, 3), finish=measure(2, 9)))
-            packet = dict(target=0, before=measure(2, 3), after=measure(2, 4), storage_bytes=500)
-            field.save(root / "sample-0", packet)
+            packet = dict(probe=1, before=measure(2, 3), after=measure(2, 4), storage_bytes=500)
+            field.save(root / "probe-1", packet)
             pid, costs = paired_costs.lane(root, event)
             self.assertEqual(pid, 2)
             self.assertEqual(costs["measured_cpu_subtotal_s"], 4.5)
-            self.assertEqual(costs["sampled_bytes"][0], 500)
-            self.assertIsNone(costs["sampled_bytes"][86400])
+            self.assertEqual(costs["sampled_bytes"][1], 500)
+            self.assertIsNone(costs["sampled_bytes"][4])
             for key in ("operator_active_minutes", "cpu_seconds", "storage_byte_seconds"):
                 self.assertIsNone(costs[key])
-            field.save(root / "sample-300", packet)
+            field.save(root / "probe-2", packet)
             with self.assertRaises(ValueError):
                 paired_costs.lane(root, event)
 

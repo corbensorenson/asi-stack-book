@@ -16,14 +16,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import adapter
 from checks import pins, observe, score
-from intake import GRANT, ROOT, day_report, source_and_order, verify_private
+from intake import GRANT, ROOT, source_and_order, verify_private
+import challenge
 from activity import record
 from qualify import CASES, LABELS
 from record import need
 
 WINDOWS = (0, 300, 1800, 86400)
 LANES = ("ordinary", "handoff")
-DAY = ROOT / "build/m5-observer-2026-12-19"
+PROBES = (1, 2, 3, 4)
 
 
 def verify_controls(rows):
@@ -52,6 +53,7 @@ def verify_controls(rows):
 
 
 def verify_day(report):
+    """Historical check only. Never call this to authorize the amended pair."""
     need(report["disposition"] == "passed" and report["matched"] == 20 and report["end"],
          "host-day not passed")
     need(len(report["samples"]) == 20 and
@@ -95,29 +97,21 @@ def resources():
 def sample(root, ref, origin, identity):
     initial = resources()
     packets = []
-    last = origin[1]
-    for t in WINDOWS:
-        gap = drift = 0
-        while True:
-            now = clocks()
-            m, w = [a-b for a, b in zip(now, origin)]
-            gap = max(gap, now[1]-last)
-            last = now[1]
-            drift = max(drift, abs(w-m))
-            if min(m, w) >= t or max(m, w) > t + 10:
-                break
-            time.sleep(min(30, t - min(m, w), t + 10.01 - max(m, w)))
-        result = dict(start=None, packet=None)
+    for probe in PROBES:
         before = resources()
+        result = dict(start=None, packet=None)
         try:
-            if pins() == identity and valid(origin, clocks(), t):
+            if pins() == identity:
                 result = observe(root, ref)
         except (ValueError, OSError, subprocess.SubprocessError):
             pass
-        timely = valid(origin, result["start"], t)
-        packets.append(result["packet"] if timely else None)
-        save(root / f"sample-{t}", dict(**result, target=t, timely=timely, gap=gap, drift=drift,
-                                        before=before, after=resources(), storage_bytes=storage(root)))
+        after = resources()
+        start = result["start"]
+        valid_start = start is not None and all(
+            origin[i] <= before["clock"][i] <= start[i] <= after["clock"][i] for i in (0, 1))
+        packets.append(result["packet"] if valid_start else None)
+        save(root / f"probe-{probe}", dict(**result, probe=probe, valid_start=valid_start,
+                                           before=before, after=after, storage_bytes=storage(root)))
     verdict = score(ref, True, packets)
     save(root / "score", dict(verdict=verdict, initial=initial, finish=resources()))
     return verdict
@@ -148,19 +142,18 @@ def stage(root, row):
 def readiness(folder, controls):
     case, row, grant = source_and_order()
     provider = verify_private(folder, case, row)
-    report = day_report(DAY)
-    verify_day(report)
-    need(controls.resolve().parent == HERE and not controls.is_symlink() and
-         subprocess.check_output(["git", "show", "HEAD:" + str(controls.resolve().relative_to(ROOT))],
-                                 cwd=ROOT) == controls.read_bytes(), "committed control record")
-    verify_controls([json.loads(line) for line in controls.read_bytes().splitlines()])
+    for path, verify in ((controls, verify_controls), (HERE / "challenge.jsonl", challenge.verify)):
+        need(path.resolve().parent == HERE and not path.is_symlink() and
+             subprocess.check_output(["git", "show", "HEAD:" + str(path.resolve().relative_to(ROOT))],
+                                     cwd=ROOT) == path.read_bytes(), "committed control record")
+        verify([json.loads(line) for line in path.read_bytes().splitlines()])
     expires = int(datetime.fromisoformat(grant["expires_exclusive_utc"]).timestamp()) * 10**9
     need(time.time_ns() + 2700 * 10**9 < expires, "grant expiry")
     need(not (folder / "revoked").exists(), "grant revoked")
     need(shutil.disk_usage(folder).free >= 6 * 1024**3, "disk reserve")
     need(not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT), "dirty code")
     return row, provider, dict(caller=case["request_commit"], object=case["target"],
-                               receiver=case["case"], grant=GRANT, grant_file=str(HERE / "grant.json"),
+                               receiver=case["case"], grant=GRANT, grant_file=str(HERE / "controlled-grant.json"),
                                expires=expires)
 
 
@@ -182,7 +175,8 @@ def start(folder, controls):
     dest = folder / "pair"
     dest.mkdir(mode=0o700)
     save(dest / "start", dict(time=resources(), inputs=identity, controls=adapter.digest(controls.read_bytes()),
-                              row=row["task_id"], order=LANES, scope=scope))
+                              row=row["task_id"], order=LANES, scope=scope,
+                              challenge=adapter.digest((HERE / "challenge.jsonl").read_bytes())))
     checks = row["development_content"]["acceptance_contract"]["checks"]
     refs = []
     for lane in LANES:

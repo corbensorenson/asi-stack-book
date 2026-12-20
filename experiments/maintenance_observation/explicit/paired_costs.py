@@ -58,13 +58,13 @@ def lane(root, event):
                active=difference(decision["before"], accounting["finish"]),
                observation=difference(verdict["initial"], verdict["finish"]))
     samples = {}
-    for t in (0, 300, 1800, 86400):
-        path = root / f"sample-{t}"
+    for t in (1, 2, 3, 4):
+        path = root / f"probe-{t}"
         if not path.exists():
             samples[t] = None
             continue
         sample = get(path.name)
-        if (sample["target"] != t or sample["before"]["pid"] != monitor
+        if (sample["probe"] != t or sample["before"]["pid"] != monitor
                 or sample["after"]["pid"] != monitor):
             raise ValueError("mismatched observation")
         samples[t] = sample.get("storage_bytes")

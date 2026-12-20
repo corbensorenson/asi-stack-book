@@ -13,7 +13,8 @@ from audit import (ROOT, CUSTODY, RECEIPTS, blob, canonical_bytes, digest,
 from activity import summarize
 
 CASE = "2b7b72465b39771edd0d328eada8446b974dfcde6932737a88d6efc5339076f9"
-GRANT = "c6477e4e4200679e10073d440d8439b388b8cfdcd21648932daf37f50e7f4a85"
+GRANT = "78f3d1edc1762a46a74f6de1bcd4ef4236ec43bcac2bf3f8a04cb3fb2d4737b2"
+ORIGINAL = "c6477e4e4200679e10073d440d8439b388b8cfdcd21648932daf37f50e7f4a85"
 START = "aeb6ca8cbb796435242c6accfae30bfedbdea2b5827592597cbb1f71e3542b3b"
 DEPLOY = "2d3505738d2497834efb9f228a0127b01918a2ad"
 OBSERVED = "2026-12-20T02:11:47.2008355Z"
@@ -29,7 +30,12 @@ def checked(path, expected):
 def source_and_order():
     live_custody()
     case = json.loads(checked(HERE / "case.json", CASE))
-    grant = json.loads(checked(HERE / "grant.json", GRANT))
+    old = json.loads(checked(HERE / "grant.json", ORIGINAL))
+    grant = json.loads(checked(HERE / "controlled-grant.json", GRANT))
+    require(all(grant[k] == v for k, v in old.items() if k != "after"), "scope change")
+    for f in ("controlled-grant.json", "controlled.md", "partial-host.json"):
+        path = HERE / f
+        require(blob("d6c2f23a8", path.relative_to(ROOT)) == path.read_bytes(), "amendment")
     start = case["registered_at_commit"]
     path = HERE.parent / "next-intake.json"
     require(path.read_bytes() == blob(start, path.relative_to(ROOT)), "registration")
