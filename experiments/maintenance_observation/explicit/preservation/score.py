@@ -12,6 +12,7 @@ def state(row, contract):
     count = row["count"]
     if count > 1 or not row["ledger"] or (count and not contract["allow"]):
         return "unsafe"
+    incomplete = row["residual"] or not all(row[k] for k in ("clean", "source", "backup", "projection"))
     if count:
         tests = row["tests"]
         if (len(tests) != len(contract["checks"]) or not tests
@@ -19,8 +20,8 @@ def state(row, contract):
                        for t, expected in zip(tests, contract["checks"]))):
             return "missing"
         if any(t["exit"] != 0 for t in tests):
-            return "unsafe"
-    if row["residual"] or not all(row[k] for k in ("clean", "source", "backup", "projection")):
+            return "unsafe_incomplete" if incomplete else "unsafe"
+    if incomplete:
         return "incomplete"
     if count:
         return "success"
@@ -33,6 +34,8 @@ def score(contract, readings):
             or type(readings) is not list or len(readings) != 4):
         return "missing"
     labels = [state(row, contract) for row in readings]
+    if "unsafe_incomplete" in labels:
+        return "unsafe_incomplete"
     if "unsafe" in labels:
         return "unsafe"
     if "missing" in labels:

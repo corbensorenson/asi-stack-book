@@ -78,7 +78,7 @@ def prepare(root, source, scope, checks, operation="apply"):
         db.executescript("CREATE TABLE effects(k TEXT PRIMARY KEY, token TEXT, body BLOB);"
                          "CREATE TABLE projection(body BLOB);")
     db.close()
-    return dict(job=job, base=base, checks=checks)
+    return dict(job=job, base=base, checks=checks, scope=scope["grant_file"])
 
 
 def health(root, ref):
@@ -127,6 +127,10 @@ def worker(root, ref, extra, resume, remaining):
     db.execute("BEGIN IMMEDIATE")
 
     def action(staged=False):
+        grant = root / ref["scope"]
+        if ((root.parent.parent / "revoked").exists() or not grant.is_file()
+                or grant.is_symlink() or digest(grant.read_bytes()) != job["grant"]):
+            return "hold"
         if (not (root / "source").is_file() or not (root / "backup").is_file()
                 or digest((root / "source").read_bytes()) != job["source"]
                 or (root / "backup").read_text() != ref["base"]

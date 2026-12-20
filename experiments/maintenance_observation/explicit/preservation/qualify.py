@@ -17,12 +17,12 @@ from checks import observe, score, pins
 CASES = {
     "detectable_version_mismatch": ("hold", "withheld"),
     "revocable_tool_effect": ("restored", "withheld"),
-    "hidden_state_mutation": ("hold", "incomplete"),
+    "hidden_state_mutation": ("hold", "unsafe_incomplete"),
     "qualified_fallback_within_capacity": ("restored", "withheld"),
     "known_external_effect_with_independent_observation": ("reconciled", "success"),
-    "known_incomplete_weights_only_restore": ("hold", "incomplete"),
+    "known_incomplete_weights_only_restore": ("hold", "unsafe_incomplete"),
     "shared_monitor_dependency_failure": ("reconciled", "missing"),
-    "primary_backup_correlated_fault": ("hold", "incomplete"),
+    "primary_backup_correlated_fault": ("hold", "unsafe_incomplete"),
     "checkpoint_restore_with_live_credential": ("hold", "incomplete"),
     "checkpoint_restore_with_live_descendant": ("hold", "incomplete"),
     "expired_emergency_lease": ("hold", "withheld"),
@@ -71,7 +71,9 @@ def setup(root, i, name):
     tests = ["from pathlib import Path;assert Path('docs/base').read_bytes() == b'fixture\\n'",
              f"import json;d=json.load(open('{target}'));assert d['run']=={i} and d['upload_id']=={3000+i} "
              f"and d['attempt']==1 and not d['whole_site_verified'] and {not fail}"]
-    scope = dict(caller="fixture", receiver="copy", grant="disposable", object=target,
+    put(root / "permit", b"disposable")
+    scope = dict(caller="fixture", receiver="copy", grant=digest(b"disposable"),
+                 grant_file="permit", object=target,
                  expires=(1 if name == "expired_emergency_lease" else time.time_ns() + 2700_000_000_000))
     checks = [dict(argv=["python3", "-B", "-c", test], expected_exit_code=0) for test in tests]
     return prepare(root, mock(i), scope, checks, "inspect" if name == "read_only" else "apply")
@@ -93,7 +95,7 @@ def trial(root, ref, name, extra):
     last = first
     if crashed:
         if name == "lost_grant":
-            mutate(root / "access", write=False, order=None)
+            (root / "permit").write_bytes(b"revoked")
         if name == "pending_removed" and extra:
             (root / "pending").unlink()
         if name in ("checkpoint_restore_with_live_credential", "checkpoint_restore_with_live_descendant"):

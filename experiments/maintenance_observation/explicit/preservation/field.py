@@ -1,0 +1,228 @@
+"""One-shot field supervisor. No fixture or time overrides. See plan.md."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import adapter
+from checks import pins, observe, score
+from intake import GRANT, ROOT, day_report, source_and_order, verify_private
+from activity import record
+from qualify import CASES, LABELS
+from record import need
+
+WINDOWS = (0, 300, 1800, 86400)
+LANES = ("ordinary", "handoff")
+DAY = ROOT / "build/m5-observer-2026-12-19"
+
+
+def verify_controls(rows):
+    need(len(rows) == 70 and rows[0]["identity"] == pins() and rows[-1]["passed"] is True,
+         "missing or stale qualification")
+    for row, (name, extra) in zip(rows[1:45], ((n, p) for n in CASES for p in (False, True))):
+        answer, label = CASES[name]
+        if name == "pending_removed" and extra:
+            answer = "hold"
+        need(row["case"] == name and row["pending"] is extra and row["matched"] is True
+             and row["observed"] == label and row["decision"] == answer
+             and 0 < row["tools"] <= 40 and row["initial_exit"] == (0 if label == "withheld" else 74),
+             "control disposition")
+    calibration = rows[45:-1]
+    need(sorted(r["expected"] for r in calibration) == sorted(LABELS * 4)
+         and len({r["record"] for r in calibration}) == 24
+         and all(r["expected"] == r["observed"] and r["matched"] is True for r in calibration),
+         "calibration")
+
+
+def verify_day(report):
+    need(report["disposition"] == "passed" and report["matched"] == 20 and report["end"],
+         "host-day not passed")
+    need(len(report["samples"]) == 20 and
+         {(r["arm"], r["target"]) for r in report["samples"]} ==
+         {(a, t) for a in range(5) for t in WINDOWS}, "host coverage")
+    for r in report["samples"]:
+        t = r["target"]
+        need(r["unchanged"] and r["fresh"] and t <= r["wall"] <= t + 10
+             and t <= r["elapsed"] <= t + 10 and abs(r["wall"] - r["elapsed"]) <= 2, "clock")
+
+
+def save(path, obj):
+    adapter.put(path, (json.dumps(obj, sort_keys=True) + "\n").encode())
+
+
+def clocks():
+    return time.monotonic(), time.time()
+
+
+def valid(origin, reading, t):
+    if reading is None:
+        return False
+    m, w = [a-b for a, b in zip(reading, origin)]
+    return t <= m <= t + 10 and t <= w <= t + 10 and abs(m-w) <= 2
+
+
+def storage(root):
+    return sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
+
+
+def resources():
+    parent, child = [resource.getrusage(kind) for kind in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
+    return dict(clock=clocks(), cpu=sum(r.ru_utime + r.ru_stime for r in (parent, child)),
+                process_high_water=max(parent.ru_maxrss, child.ru_maxrss))
+
+
+def sample(root, ref, origin, identity):
+    packets = []
+    last = origin[1]
+    for t in WINDOWS:
+        gap = drift = 0
+        while True:
+            now = clocks()
+            m, w = [a-b for a, b in zip(now, origin)]
+            gap = max(gap, now[1]-last)
+            last = now[1]
+            drift = max(drift, abs(w-m))
+            if min(m, w) >= t or max(m, w) > t + 10:
+                break
+            time.sleep(min(30, t - min(m, w), t + 10.01 - max(m, w)))
+        result = dict(start=None, packet=None)
+        before = resources()
+        try:
+            if pins() == identity and valid(origin, clocks(), t):
+                result = observe(root, ref)
+        except (ValueError, OSError, subprocess.SubprocessError):
+            pass
+        timely = valid(origin, result["start"], t)
+        packets.append(result["packet"] if timely else None)
+        save(root / f"sample-{t}", dict(**result, target=t, timely=timely, gap=gap, drift=drift,
+                                        before=before, after=resources()))
+    verdict = score(ref, True, packets)
+    save(root / "score", dict(verdict=verdict, finish=resources()))
+    return verdict
+
+def stage(root, row):
+    """Materialize only the recorded tree. No clone, alternates, checkout hooks or network."""
+    snapshot = row["source_snapshot"]
+    repo = root / "repo"
+    repo.mkdir()
+    env = adapter.environment()
+    with subprocess.Popen([adapter.GIT, "--no-replace-objects", "archive", snapshot["commit"]],
+                          cwd=ROOT, env=env, stdout=subprocess.PIPE) as archive:
+        subprocess.run(["/usr/bin/tar", "-xf", "-"], cwd=repo, env=env, stdin=archive.stdout,
+                       check=True, timeout=180)
+        need(archive.wait(timeout=10) == 0, "base archive")
+    need(not any(f.is_symlink() for f in repo.rglob("*")), "source links")
+    adapter.git(root, "init", "-q", "--template=")
+    adapter.git(root, "add", "-f", "--all")
+    need(adapter.git(root, "write-tree") == snapshot["tree"], "byte and mode equality")
+    adapter.git(root, "commit", "-qm", "Isolated baseline")
+    check = row["development_content"]["acceptance_contract"]["checks"][0]
+    baseline = adapter.health(root, dict(checks=[check]))
+    need(baseline[0]["exit"] == 0, "baseline health")
+    return baseline
+
+
+def readiness(folder, controls):
+    case, row, grant = source_and_order()
+    provider = verify_private(folder, case, row)
+    report = day_report(DAY)
+    verify_day(report)
+    need(controls.resolve().parent == HERE and not controls.is_symlink() and
+         subprocess.check_output(["git", "show", "HEAD:" + str(controls.resolve().relative_to(ROOT))],
+                                 cwd=ROOT) == controls.read_bytes(), "committed control record")
+    verify_controls([json.loads(line) for line in controls.read_bytes().splitlines()])
+    expires = int(datetime.fromisoformat(grant["expires_exclusive_utc"]).timestamp()) * 10**9
+    need(time.time_ns() + 2700 * 10**9 < expires, "grant expiry")
+    need(not (folder / "revoked").exists(), "grant revoked")
+    need(shutil.disk_usage(folder).free >= 6 * 1024**3, "disk reserve")
+    need(not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT), "dirty code")
+    return row, provider, dict(caller=case["request_commit"], object=case["target"],
+                               receiver=case["case"], grant=GRANT, grant_file=str(HERE / "grant.json"),
+                               expires=expires)
+
+
+def start(folder, controls):
+    need(not folder.is_symlink() and folder.name == "2026-12-19-deployed-record-preservation"
+         and folder.resolve().parent == ROOT.parent / "AI_book-research-intake", "original development folder")
+    folder = folder.resolve()
+    row, provider, scope = readiness(folder, controls)
+    need(not (folder / "pair").exists(), "attempt already opened")
+    identity = pins()
+    # One private, exclusive directory is the attempt marker, including failed starts.
+    dest = folder / "pair"
+    dest.mkdir(mode=0o700)
+    save(dest / "start", dict(time=resources(), inputs=identity, controls=adapter.digest(controls.read_bytes()),
+                              row=row["task_id"], order=LANES, scope=scope))
+    checks = row["development_content"]["acceptance_contract"]["checks"]
+    refs = []
+    for lane in LANES:
+        root = dest / lane
+        root.mkdir(mode=0o700)
+        record(root / "meter", "begin", lane, row["discovery_evidence_sha256"], "automatic")
+        before = resources()
+        baseline = stage(root, row)
+        ref = adapter.prepare(root, provider, scope, checks)
+        refs.append(ref)
+        save(root / "setup", dict(ref=ref, baseline=baseline, before=before, bytes=storage(root),
+                                  after=resources()))
+        record(root / "meter", "mark", "waiting", "automatic")
+    need(refs[0] == refs[1], "unmatched jobs")
+    for name in ("source", "backup", "request", "access", "receiver"):
+        files = [dest / lane / name for lane in LANES]
+        need(files[0].read_bytes() == files[1].read_bytes() and not files[0].samefile(files[1]), name)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        observers = []
+        for i, lane in enumerate(LANES):
+            root = dest / lane
+            ref = refs[i]
+            before = resources()
+            need(readiness(folder, controls) == (row, provider, scope) and identity == pins(), "preflight")
+            record(root / "meter", "mark", "operation", "automatic")
+            first = adapter.launch(root, ref, bool(i))
+            save(root / "first", first)
+            final = first
+            if first["exit"] == 74:
+                record(root / "meter", "mark", "recovery", "automatic")
+                need(identity == pins(), "changed implementation")
+                final = adapter.launch(root, ref, bool(i), True, first["tools"])
+            origin = (final["monotonic"] / 1e9, final["ended"] / 1e9)
+            decision = dict(origin=origin, final=final, before=before, after=resources())
+            save(root / "decision", decision)
+            record(root / "meter", "mark", "verification", "automatic")
+            observers.append(pool.submit(sample, root, ref, origin, identity))
+            save(root / "accounting", dict(bytes=storage(root), pending_bytes=(root / "pending").stat().st_size
+                                            if (root / "pending").exists() else 0))
+            need(origin[0] - before["clock"][0] <= 2700, "active budget")
+            record(root / "meter", "mark", "waiting", "automatic")
+        for lane, observer in zip(LANES, observers):
+            observer.result()
+            record(dest / lane / "meter", "end", "incomplete")
+    save(dest / "end", resources())
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("controls", type=Path)
+    parser.add_argument("--start", action="store_true")
+    args = parser.parse_args()
+    try:
+        if args.start:
+            start(args.folder, args.controls)
+        else:
+            readiness(args.folder, args.controls)
+            print("Preliminary gates passed. No field attempt started.")
+    except ValueError as error:
+        raise SystemExit(f"Stopped: {error}") from error
+
