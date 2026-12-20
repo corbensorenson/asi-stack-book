@@ -1,0 +1,29 @@
+{
+  "study": "M5-explicit-operation-recovery-v1",
+  "baseline": "cb3d5efcfe08b5c51b928105e285bfb20c5e1db0",
+  "frozen_inputs": {
+    "experiments/maintenance_observation/explicit/protocol.md": "a55872c81008b027f7045b9e169ffe83f285c5ac445d9a04274a3c5017238fea",
+    "experiments/maintenance_observation/window.md": "a6478677a6fd7c382b078d2d08eaa1f86a10b7f5ee6cfa0cbabe2b8db76ab195",
+    "experiments/maintenance_observation/window.py": "fa28f26d8551c3e78fa2b7696cb30632a8fe008c14ec416b9145dfd8481904f5",
+    "experiments/governed_operations_argument_exit/preregistration.json": "0a9b3cdb146870e269bc7f84b1f79be6621a86161629a2b57b5a87641f0fb85e",
+    "experiments/governed_operations_argument_exit/intake_custody.json": "038573c5a8cdc871c3094836301067dc438f5bb067c302d831e090c3db647cbf",
+    "scripts/admit_p5_natural_task.py": "dac6db549db27ffbb1526b03bc286c1ac1692cba4680178cca32bd4a3b53e4fd",
+    "schemas/p5_natural_task_candidate.schema.json": "83df5ce1b7b6c4bdb6c1fafa19ebe540752dbda3b9ed099e414ab45811287e4e"
+  },
+  "paired_order_from": [
+    "competent_generic_sre",
+    "governed_operations"
+  ],
+  "max_development_cases": 1,
+  "model_calls": 0,
+  "external_effects": false,
+  "clock_targets_s": [
+    0,
+    300,
+    1800,
+    86400
+  ],
+  "max_extra_cpu_and_elapsed_ratio": 0.1,
+  "extra_operator_minutes": 0,
+  "observations_before_field": 20
+}
