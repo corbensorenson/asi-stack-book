@@ -14,9 +14,10 @@ def run(lane):
     elif lane == "promise":
         subprocess.run(["lake", "env", "lean", LAB / "Promise.lean"], cwd=ROOT / "lean", check=True)
     elif lane == "exercises":
-        suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), "test_intelligence_development*.py")
-        if not suite.countTestCases() or not unittest.TextTestRunner().run(suite).wasSuccessful():
-            raise SystemExit("Missing or failing development tests")
+        for pattern in ("test_intelligence_development*.py", "test_last_shift*.py"):
+            suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern)
+            if not suite.countTestCases() or not unittest.TextTestRunner().run(suite).wasSuccessful():
+                raise SystemExit(f"Missing or failing development tests for {pattern}")
         subprocess.run([sys.executable, "-ISB", LAB / "oversight.py"], check=True)
     else:
         raise ValueError(lane)
