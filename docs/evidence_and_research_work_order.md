@@ -369,6 +369,31 @@ access, replay and conflicting keys. They run no worker or receiver.
 The GitHub publication run for `cb3d5efcf` failed its public reading
 check. No hosted release is established by the local checks.
 
+### Lost acknowledgment · immediate rehearsal only
+
+The [design](../experiments/maintenance_observation/explicit/acknowledgment.md)
+at `864bc5047` preceded the code at `d246ce3f5` and the
+[first log](../experiments/maintenance_observation/explicit/attempt-01.jsonl)
+at `f0a9f3336`. All 24 masked control classifications matched. In eight
+pairs both methods had six interrupted operations. Each confirmed three
+deliveries, restored twice and correctly withheld judgment once. The
+monitor observed four acceptances and no duplicate per method. A pending
+file did not settle the missing status. The ordinary method used 88
+counted tool actions against 94. Keep it for this immediate exercise.
+
+The [recount and limits](../experiments/maintenance_observation/explicit/immediate.md)
+separate measured CPU, elapsed and storage from unmeasured operator and
+full resource costs. Readback followed each interruption immediately.
+No host-day readings, accepted field task, calibrated field adapter or
+verified field recovery follows. The parent controls must run on the
+actual frozen implementation. Keep the original Qwen failures closed.
+
+The architecture chapter links to `97d527c63`. Its standalone HTML
+and the Git destinations matched locally. The new material passed 15
+targeted validators, the scaffold, continuity and count checks, and 16
+tests of observation, operation checks and the retained log. The link
+depends on publishing that revision.
+
 ## M6 · Integrated capability and verification study — verified locally
 
 - [x] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and

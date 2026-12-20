@@ -1572,6 +1572,19 @@ an extra handoff, a fresh process delivered three and restored one
 after revocation. Those four authored cases cannot replace the missing
 exposure in the natural maintenance attempt.
 
+**The receiver commits. The worker dies before answering. Would you
+send the change again?** In [eight paired controls](https://github.com/corbensorenson/asi-stack-book/blob/97d527c63/experiments/maintenance_observation/explicit/immediate.md),
+each method faced six interrupted writes. Each replacement confirmed
+three deliveries, restored two prior states and left one job open.
+Neither sent a duplicate. The extra handoff took six more tool calls.
+
+A separate monitor saw four accepted changes per method. Why did the
+replacement confirm only three? In the last case it lost access to
+receiver status. The pending record looked the same on either side
+of the commit. Credit the receiver for delivery and the worker for
+withholding judgment. Leave recovery open. These were immediate
+checks on disposable copies.
+
 **Would you grant write access just to get a comparison?** An editor
 asks whether a glossary export matches its receipt. The input is
 confirmed. Reading is allowed. Writing is forbidden. The right action
