@@ -1,6 +1,6 @@
 # How intelligence grows and remains governable
 
-Opened 20 December 2026 at `baeb648ad`. This is the execution record for
+Completed locally on 20 December 2026. Started at `baeb648ad`. This is the execution record for
 the cycle following [evidence and comparative research](evidence_and_research_work_order.md)
 under the [maintenance roadmap](post_v2_3_maintenance_transfer_and_publication_roadmap.md).
 The earlier M1–M6 keep their original scope. References below use the new numbering.
@@ -255,17 +255,93 @@ unchanged. The new branches sit outside that earlier review.
 
 ## M8 · What survives a stronger alternative?
 
-- [ ] Compare a single model, specialists, tools, continual adaptation,
+- [x] Compare a single model, specialists, tools, continual adaptation,
   collective systems, neuro-symbolic methods and the proposed integration.
   Identify overlapping designs, evidence, predictions, disconfirming cases
   and costs. State what survives if a single model wins.
-- [ ] Revise the opening and closing argument in both editions. Connect
+- [x] Revise the opening and closing argument in both editions. Connect
   growth, useful service, oversight and evidence in one final exercise.
   Reconcile the claim ledger, source mappings, navigation and changelog.
-- [ ] Replay artifacts and negative controls. Verify clean local publication
+- [x] Replay artifacts and negative controls. Verify clean local publication
   inputs, scaffold, proofs, publication and release profiles, book, Reader,
   evidence, graph, visuals, schemas, fixtures, affected tests and PR checks.
   Render all HTML editions. Check internal links, downloads, interactions,
   desktop and mobile routes and the tested package. Record exact scope,
   revisions, resource use and remaining scientific limits. Leave deployment
   separate from local validation.
+
+### M8 decision and checks · December 20
+
+[Chapter 1](../chapters/asi-is-a-stack-not-a-model.qmd) gives seven
+overlapping choices, each with a reason to prefer it and a reason to
+switch. Take the simplest one that keeps the promise under the same
+budget, evidence and rights. Even a single winning model leaves an
+obligation to check delivery and provide a way to appeal.
+[The last shift](../chapters/open-research-agenda-and-bibliography-plan.qmd#last-shift)
+and Reader Units 1 and 26 bring the changed timetable, missing filings,
+contested authority and a model withdrawal into one design exercise.
+The exercise asks what would change the decision. It supplies no new
+head-to-head measurement of the seven architectures.
+
+The local publication candidate is `e0f8899eb`. Fourteen existing technical
+chapters and ten Reader units changed during this cycle. All 89 chapter
+destinations, 56 main entries and 26 Reader units remain. Review history
+for seven superseded Chapter 1 passages is preserved. Registry checks
+covered 4,064 structured atoms and 4,259 prose candidates. All 184
+priority concepts passed. The two chapters below the diagnostic trigger
+remain visible. Graph checks counted 9,359 nodes, 54,051 edges and zero
+unresolved references. No paper assignments or claim support changed.
+
+The Lean build passed 133 jobs. The standalone dispatch theorem and
+its four examples passed separately. Proof manifest, 131 diagrams,
+96 fixtures and 17 release records passed. All historical comparisons
+and the corrupted measurement check passed. Across 247 targeted Python
+tests, four initially skipped Reader custody tests passed separately
+with the locally installed pinned PDF library. The four labs reproduced
+offline, rejected damaged inputs and rebuilt byte for byte (91,553
+archive bytes total). Model generations were recounted from saved logs.
+
+The base check and all 151 PR units passed across three registry runs.
+Diagnostic mode ran 115 units in addition to the base. Another 35
+ran under ordinary execution and the frozen Reader check ran separately
+with local pypdf 6.10.0. Compared unit IDs and registry hashes across
+all three reports. No unit remained untested. Forty-three further tests
+passed with the rendered training and inference pages available.
+
+Quarto first encountered a temporary comparison directory that disappeared
+mid-scan. The three renders ran in a clean detached checkout of the same
+revision. All 68 manuscripts passed. Finder metadata changed the mirror
+inventory during installation and cleanup. Removed the temporary site’s
+Finder files, protected the output directories and repeated channel and
+status checks. The mirror passed. The release validator checked 118,210
+local links across 728 HTML files, deduplicated per page. A separate
+crawl including canonical site URLs found no broken destinations. Compared
+the four downloads, exercise and Lean file at root and in the mirror
+against source bytes. At 390 and 1280 pixels Chrome followed the link
+from Unit 1 to Unit 26, opened Chapter 89 and its worked answer and
+verified all four lab files by digest.
+
+The inference exercises passed with scripting on and off. Browser tests
+covered public search, citation and paper navigation, the dispatch
+exercise, 182 technical and 52 Reader page and viewport pairs, plus six
+control pairs. Finder metadata also interfered with the first package
+stage. Packaging into a separate temporary directory succeeded. The
+tested package contained 12,740 files and 542,446,258 bytes. Its validator
+confirmed the commit and tree and rejected three negative controls.
+Tree SHA-256 was
+`60865dd9e06faadf332d890a43a644c1091f8c7ccfa132d3fd8dc9d96b8809ae`.
+The temporary checkout, renders and package copies were removed.
+The lab directory occupies about 400 KiB. No weight downloads or Docker.
+
+**What would change the conclusion?** Test discovery beyond the supplied
+rule language, transfer without a supplied analogy, inclusion against an
+independent reference sample and real teams' unaided intervention after
+sustained use. Run a matched service comparison before attributing any
+overall advantage to architectural complexity. The booking token cap
+precludes a useful estimate of model ability. The teaching examples,
+finite results and simulated outcomes cannot resolve those questions.
+
+This closes M1–M8 locally. The final record is documentation only.
+The two links to Git revision `2d429437f` in the routing chapter resolve
+in local history and require publication of that commit for remote access.
+No external publication, platform edit or deployment was performed.
