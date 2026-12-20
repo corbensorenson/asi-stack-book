@@ -81404,9 +81404,28 @@
       "target_atom_id": "open-research-agenda-and-bibliography-plan.beyond_sota.001"
     },
     {
+      "candidate_id": "open-research-agenda-and-bibliography-plan.prose.e5b8b56a842c",
+      "chapter_id": "open-research-agenda-and-bibliography-plan",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:433",
+      "sentence": "A request-only score cannot count a lost filing.",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "In the final office exercise an unsubmitted paper filing never enters the request count. The proposed independent comparison makes the missing denominator explicit.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.f3a4c3142916",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:421",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:484",
       "sentence": "They prove only that the authored predicates reject two exact counterexamples: a source-derived claim with neither declared source-record surface, and an accepted assignment whose declared chapter does not exist.",
       "cues": [
         "prove"
@@ -81425,7 +81444,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.4021926ab8c2",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:421",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:484",
       "sentence": "They do not prove citation accuracy, external-literature completeness, claim-to-source mapping quality, or new-paper triage quality.",
       "cues": [
         "prove"
@@ -81444,7 +81463,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.f7d5e301ee76",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:443",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:506",
       "sentence": "Private empirical results must stay out of public claims until artifact, command, environment, and publication permission are recorded.",
       "cues": [
         "must"
@@ -81463,7 +81482,7 @@
     {
       "candidate_id": "open-research-agenda-and-bibliography-plan.prose.261e2f5856a8",
       "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:444",
+      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:507",
       "sentence": "External references named inside source documents must be verified directly before becoming bibliography citations.",
       "cues": [
         "must"
@@ -81477,25 +81496,6 @@
         "historical_or_source_report"
       ],
       "disposition_rationale": "Semantically reviewed as bounded explanation, source report, backlog-lifecycle restatement, finite-proof boundary, scanner fragment, or explicit non-claim; material obligations are already atomized.",
-      "target_atom_id": null
-    },
-    {
-      "candidate_id": "open-research-agenda-and-bibliography-plan.prose.e5b8b56a842c",
-      "chapter_id": "open-research-agenda-and-bibliography-plan",
-      "source": "chapters/open-research-agenda-and-bibliography-plan.qmd:463",
-      "sentence": "A request-only score cannot count a lost filing.",
-      "cues": [
-        "cannot"
-      ],
-      "review_state": "nonmaterial_explanation",
-      "allowed_dispositions": [
-        "material_atom",
-        "nonmaterial_explanation",
-        "duplicate_of_atom",
-        "editorial_or_question",
-        "historical_or_source_report"
-      ],
-      "disposition_rationale": "In the final office exercise an unsubmitted paper filing never enters the request count. The proposed independent comparison makes the missing denominator explicit.",
       "target_atom_id": null
     }
   ],

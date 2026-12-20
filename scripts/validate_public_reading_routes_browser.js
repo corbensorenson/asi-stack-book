@@ -1211,6 +1211,78 @@ async function checkFourReviews(context) {
   }
 }
 
+async function checkLastShift(browser) {
+  const chapter = root + "chapters/open-research-agenda-and-bibliography-plan.html";
+  const reader = root + "reader/chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.html";
+  for (const [width, javaScriptEnabled] of [[390, true], [1280, true], [390, false]]) {
+    const ctx = await browser.newContext({viewport:{width, height:850}, javaScriptEnabled, reducedMotion:"reduce"});
+    await serveCandidate(ctx);
+    try {
+      let page = await ctx.newPage();
+      page.setDefaultTimeout(8000);
+      async function visible(anchor, mode, direct = true) {
+        if (mode && javaScriptEnabled) {
+          await page.waitForFunction(() => !!document.documentElement.dataset.asiReadingMode);
+          assert.equal(await page.locator("html").getAttribute("data-asi-reading-mode"), mode, page.url());
+        }
+        const section = page.locator("main #" + anchor);
+        assert.equal(await section.count(), 1);
+        assert(await section.isVisible(), [width, mode, anchor, page.url()].join(" "));
+        if (direct) {
+          assert.equal(new URL(page.url()).hash, "#" + anchor);
+          await page.waitForFunction(id => {
+            const rect = document.getElementById(id).getBoundingClientRect();
+            return rect.top < innerHeight && rect.bottom > 0;
+          }, anchor);
+        }
+        return section;
+      }
+      if (javaScriptEnabled) {
+        await page.goto(root + "chapters/living-book-methodology.html?view=ai");
+        await page.locator('[data-asi-reading-choice="human"]').click();
+        await page.locator('.page-navigation a[href*="open-research-agenda-and-bibliography-plan"]').first().click();
+        await page.waitForURL(chapter + "*");
+        await visible("last-shift", "human", false);
+        await visible("four-labs", "human", false);
+        await page.reload();
+        await visible("last-shift", "human", false);
+      }
+      for (const mode of javaScriptEnabled ? ["human", "ai"] : ["human"]) {
+        await page.goto(chapter + "?view=" + mode + "#last-shift");
+        const task = await visible("last-shift", mode);
+        const prompt = task.locator("details summary").first();
+        if (!await prompt.evaluate(el => el.parentElement.open)) await prompt.press("Enter");
+        const link = task.locator('details a[href$="#four-labs"]').first();
+        await link.click();
+        const labs = await visible("four-labs", mode);
+        assert.equal(await labs.locator('a[href$=".zip"]').count(), 4);
+        await page.goBack();
+        await visible("last-shift", mode);
+        await page.goForward();
+        await visible("four-labs", mode);
+        await page.reload();
+        await visible("four-labs", mode);
+        await page.goto("about:blank");
+        await page.goto(chapter + "?view=" + mode + "#four-labs");
+        await visible("four-labs", mode);
+        assert.equal(await page.locator("main #source-crosswalk #last-shift").count(), 0);
+      }
+      await page.goto(reader + "#last-shift");
+      const unit = await visible("last-shift");
+      assert.match(await unit.innerText(), /A rider.s paper appeal/);
+      const toTechnical = unit.locator('a[href$="open-research-agenda-and-bibliography-plan.html#last-shift"]');
+      const popup = await toTechnical.getAttribute("target") === "_blank" ? ctx.waitForEvent("page") : null;
+      await toTechnical.click();
+      if (popup) page = await popup;
+      await page.waitForURL(chapter + "*");
+      await visible("last-shift");
+      console.log("Last shift visible by navigation and direct links", width, javaScriptEnabled);
+    } finally {
+      await ctx.close();
+    }
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined,
@@ -1235,6 +1307,7 @@ async function main() {
       await checkStudyReplays(context);
       if (process.argv[3] === "--studies-only") return;
       await checkFourReviews(context);
+      await checkLastShift(browser);
       if (process.argv[3] === "--exercises-only") return;
       await checkResearchStarts(browser);
       await checkCurrentUnits(browser);
