@@ -360,6 +360,7 @@ def check_compiled_graph():
     supersession = [edge for edge in graph["edges"] if edge["predicate"] == "supersedes_decision"]
     assert [(edge["from"], edge["to"], edge["qualifiers"]["evidence_effect"]) for edge in supersession] == [
         (correction, original, "none"),
+        ("evidence_passage:withdrawal-uniform", "evidence_passage:withdrawal-shared-ranking", "none"),
     ]
     assert nodes[original]["record_version"] == "superseded"
     assert "0.052142" in nodes[original]["summary"] and "0.035299" in nodes[correction]["summary"]

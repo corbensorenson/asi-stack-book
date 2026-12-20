@@ -2153,5 +2153,60 @@
         "target": "claim:routing-heads-and-specialist-cores.core"
       }
     ]
+  },
+  {
+    "id": "withdrawal-uniform",
+    "title": "Withdrawal drill with a fresh uniform final draw",
+    "record_version": "current",
+    "url": "chapters/integrated-reference-architecture.html#withdrawal-drill",
+    "question": "Could the team restore service without the assistant?",
+    "summary": "Mixed review restored service in 168 of 384 simulated drills. Lottery restored 219 and targeted review restored 134. Mixed review reduced immediate losses at both prices.",
+    "limit": "Retrospective replay on the same 96 seed histories after outcome inspection. Skill loss and source erosion are assumptions. No human recovery rate was measured.",
+    "disposition": "Retain lottery under the original recovery condition. The amended sampling rule changed the count and preserved the decision.",
+    "measurement": "Retrospective simulation",
+    "method": "Keep the first two high-risk choices and draw uniformly from the remaining seven.",
+    "source_section": "Withdrawal drill, fresh draw table and oversight_v2.zip",
+    "aliases": [
+      "withdrawal drill",
+      "mixed review and lottery",
+      "equal-chance withdrawal",
+      "oversight_v2",
+      "fresh uniform final draw"
+    ],
+    "links": [
+      {
+        "predicate": "supersedes_decision",
+        "target": "evidence_passage:withdrawal-shared-ranking"
+      },
+      {
+        "predicate": "discusses_claim",
+        "target": "claim:integrated-reference-architecture.core"
+      }
+    ]
+  },
+  {
+    "id": "withdrawal-shared-ranking",
+    "title": "Archived withdrawal drill under shared ranking",
+    "record_version": "superseded",
+    "url": "chapters/integrated-reference-architecture.html#withdrawal-shared-ranking",
+    "question": "Why did the old lab report 181 recoveries?",
+    "summary": "Mixed review restored service in 181 of 384 simulated drills using shared ranking. Lottery restored 219. The historical recommendation retained lottery.",
+    "limit": "Valid for shared ranking only. Follow the correction for an equal-chance final draw. The comparison reuses simulated cases.",
+    "disposition": "Keep for archival reproduction. Use the fresh draw for the equal-chance question.",
+    "measurement": "Archived simulation",
+    "method": "Take the first remaining item under the original priority order.",
+    "source_section": "Shared-ranking replay and oversight.zip",
+    "aliases": [
+      "withdrawal-shared-ranking",
+      "181 of 384",
+      "oversight.zip",
+      "shared ranking withdrawal"
+    ],
+    "links": [
+      {
+        "predicate": "discusses_claim",
+        "target": "claim:integrated-reference-architecture.core"
+      }
+    ]
   }
 ]
