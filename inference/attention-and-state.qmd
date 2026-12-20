@@ -216,6 +216,50 @@ This deliberately changed one path at initialization, with seed 41,
 float64 and one loss. It tells us where credit stopped. It cannot tell
 us which trained model would do better.
 
+### Does the machine need the order? {#does-order-matter}
+
+Two passengers start at 2. One travels east, west, stay. The other
+travels west, east, stay. A machine sees only the start and counts of
+the three kinds of move. Give it any amount of compute. Can it tell
+the passengers apart?
+
+<details><summary>Check the ceiling before training</summary>
+
+The first visits 3, 2, 2. The second visits 1, 2, 2. Adding the number
+of east moves and subtracting west moves, modulo seven, solves both
+destinations. Even a perfect counter cannot tell which itinerary to print.
+
+Group the 135 training requests by start and move counts. There are
+64 groups, 41 with several routes. Within a group, two different orders
+first diverge at a move that sends them to different stops. The requests
+are distinct, so any one full itinerary can serve just one member.
+
+| Information available | Final stops | Exact itineraries |
+|---|---:|---:|
+| Start and counts, best possible lookup | 135/135 | 64/135 |
+| Start and ordered walk | 135/135 | 135/135 |
+
+These are attainable limits on the training list. The lookup can store
+one correct route per group. Drawing a random answer from that same
+information cannot improve its expected count. None of these numbers
+measures the trained Transformer. Run `route_ceiling` in the
+[course supplement](../training/guide.qmd#learning-supplement).
+
+</details>
+
+[Karpathy noticed a related shortcut in sports video](https://karpathy.github.io/2014/07/03/feature-learning-escapades/).
+A pool may give away the sport in one frame. To test motion instead,
+show three lights around a triangle. Use ABC, BCA and CAB for clockwise
+and ACB, CBA and BAC for counterclockwise. Each light occurs equally
+often at every fixed position in both classes. One frame can get at
+most three of six right. Two consecutive frames suffice. Even a perfect
+score here would leave longer memory untested.
+
+**Design a fair comparison.** Record one model’s full output once.
+Score the final stop and all stops on those same outputs, including
+malformed tickets. Pair the two orders before fitting. Changing the
+model and the supervision together would obscure the cause.
+
 ## Run the four-position check {#itinerary-replay}
 
 The first ticket machine in this course read five symbols and printed

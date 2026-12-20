@@ -41,3 +41,28 @@ class Learning(unittest.TestCase):
             corrupt(data)
             with self.assertRaises(ValueError), redirect_stdout(io.StringIO()):
                 lab.recount(data)
+
+    def test_decisions(self):
+        from itertools import permutations
+        import math
+        angles = {"ABC", "BCA", "CAB"}
+        words = ["".join(t) for t in permutations("ABC")]
+        for i in range(3):
+            for token in "ABC":
+                self.assertEqual(sorted(w in angles for w in words if w[i] == token), [False, True])
+        self.assertEqual(len({w[:2] for w in words}), 6)
+        self.assertEqual(lab.route_ceiling(), (64, 41, 135, 64))
+        lesson = (ROOT / "training/reinforcement-learning-and-reasoning.qmd").read_text()
+        for i in (1, 2, 3):
+            cells = " | ".join(f"{v:.3f}" for v in lab.platform(i).values())
+            self.assertIn(f"| {i*25}% | {cells} |", lesson)
+        def value(z, delayed):
+            p = 1/(1+math.exp(-z))
+            arm = lab.platform(3)
+            return (1-p)*arm["skip"] + p*arm["follow"] if delayed else -.1*p
+        for delayed, exact in ((True, .03125), (False, -.025)):
+            h = 1e-5
+            self.assertAlmostEqual((value(h, delayed)-value(-h, delayed))/(2*h), exact)
+        self.assertIsNone(lab.cropping("7", False)[2])
+        self.assertIsNone(lab.cropping("missing", True)[2])
+        self.assertEqual(lab.cropping("7", True), ((.25, True), (1, False), (.5, True)))

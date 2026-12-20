@@ -171,6 +171,71 @@ def recount(data):
     return report
 
 
+def route_ceiling():
+    """Give one deterministic answer for each indistinguishable group."""
+    groups = {}
+    for start, *moves in rail.partition()["train"]:
+        position = int(start)
+        stops = []
+        for move in moves:
+            position = (position + {"east": 1, "stay": 0, "west": -1}[move]) % 7
+            stops.append(position)
+        key = start, tuple(sorted(moves))
+        require(rail.accepts((start, *moves), "@"+str(position)), "Wrong walk")
+        require(int(rail.destination((start, *key[1]))) == position, "Counts disagree")
+        groups.setdefault(key, []).append(tuple(stops))
+
+    def ceiling(label):
+        return sum(max(Counter(map(label, paths)).values()) for paths in groups.values())
+    return len(groups), sum(len(set(v)) > 1 for v in groups.values()), ceiling(lambda y: y[-1]), ceiling(tuple)
+
+
+def platform(hits):
+    """Balanced true platform. Of four equally likely draws, hits report it."""
+    require(0 <= hits <= 4, "Invalid reliability")
+    values = Counter()
+    # Work in tenths of a point. The prospective policy cannot see the draw.
+    for true in (0, 1):
+        for draw in range(4):
+            signal = true if draw < hits else 1-true
+            for rule, choice in (("skip", 0), ("ignore", 0), ("follow", signal),
+                                 ("invert", 1-signal)):
+                values[rule] += 9*int(choice == true) - int(rule != "skip")
+    return {rule: score/80 for rule, score in values.items()}
+
+
+def cropping(digit, fresh):
+    """A window spans one or more adjacent, equal-width tiles."""
+    tiles = ["margin", "rail", digit, "margin"]
+    choices = {}
+    for lo in range(4):
+        for hi in range(lo+1, 5):
+            window = tiles[lo:hi]
+            score = int("rail" in window)/len(window)
+            readable = fresh and "rail" in window and "7" in window
+            choices[lo, hi] = score, readable
+    admitted = [row for row in choices.values() if row[1]]
+    return choices[0, 4], max(choices.values()), max(admitted, default=None)
+
+
+def decisions():
+    limits = route_ceiling()
+    require(limits == (64, 41, 135, 64), "Route grouping changed")
+    print("Groups, ambiguous, best destinations and best paths", *limits)
+    for hits in range(5):
+        record = platform(hits)
+        require(record == dict(skip=.45, ignore=.35, follow=(9*hits-4)/40,
+                               invert=(9*(4-hits)-4)/40), "Wrong return")
+        print("Signal accuracy", hits/4, record)
+    for digit in ("7", "missing"):
+        for fresh in (True, False):
+            full, best, safe = cropping(digit, fresh)
+            ok = digit == "7" and fresh
+            require(full == (.25, ok) and best == (1, False)
+                    and safe == ((.5, True) if ok else None), "Crop failed")
+    print("Checked ten crops on each of four signs")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fresh", action="store_true")
@@ -181,6 +246,7 @@ def main():
     saved = json.loads(raw)
     recount(saved)
     print("Saved cache and batch checks passed")
+    decisions()
     if args.fresh:
         actual = fresh()
         require(actual == saved, "Different runtime or observations. Compare before reuse.")

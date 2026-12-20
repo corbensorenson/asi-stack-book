@@ -53,6 +53,51 @@ and earns one on the next step has return 0.8 at $\gamma=0.9$.
 Changing the discount can alter the preferred path. In a one-action
 episode return is simply its reward.
 
+### Would you pay to see the platform? {#delayed-credit}
+
+At the first decision, pay 0.10 to read a signal or skip it. At the
+second, choose platform A or B. Both are equally likely. A correct
+choice pays one, a miss pays zero. Both policies choose at the same
+time, with discount 0.9. Without the signal, always choosing A earns
+$0.9/2=0.45$ on average.
+
+Suppose you inspect, follow the signal and board the right train.
+You see an immediate cost and a later success. Should you inspect
+more often? [Karpathy’s Pong example](https://karpathy.github.io/2016/05/31/rl/)
+poses the same challenge of assigning credit across time.
+
+<details><summary>Try three different signal sources</summary>
+
+For a signal correct with probability $q$, following it gives
+$-0.1+0.9q$. Ignoring it after paying gives 0.35. Skipping wins
+unless following increases success by more than $1/9$ over guessing,
+with a tie at exactly that improvement.
+
+| Signal correct | Skip | Buy and ignore | Buy and follow | Buy and invert |
+|---:|---:|---:|---:|---:|
+| 75% | 0.450 | 0.350 | 0.575 | 0.125 |
+| 50% | 0.450 | 0.350 | 0.350 | 0.350 |
+| 25% | 0.450 | 0.350 | 0.125 | 0.575 |
+
+The last source has value if its reversal is known ahead of time.
+Choosing a rule after observing the true platform would give the
+passenger information the policy never had.
+
+</details>
+
+**Which way does learning move?** Let a single logit control buying
+with probability $p$, then always follow a purchased signal. From
+the first decision, the expected return is
+$(1-p)0.45+p(-0.1+0.9q)$. Its derivative with respect to that logit
+is $p(1-p)(-0.1+0.9q-0.45)$. At $p=1/2$ and $q=3/4$ the gradient
+is **+0.03125**. Crediting only the immediate cost gives **−0.025**.
+The update points the wrong way.
+
+The [companion script](guide.qmd#learning-supplement) enumerates both
+platforms and four equally likely draws for each signal quality.
+This exact two-decision example is separate from the single-action
+training run below.
+
 ## Derive one update {#reinforce}
 
 For one prompt, write $J=\sum_a p_\theta(a)r(a)$ with fixed rewards.
@@ -180,6 +225,34 @@ reward a convincing story written after the fact. Intervene on a
 specific intermediate state and check the downstream decision. Even
 a successful intervention on displayed text may say little about
 unobserved computation.
+
+### The best crop loses the platform {#crop-choice}
+
+[Karpathy tried choosing a crop with a learned score](https://karpathy.github.io/2015/10/25/selfie/).
+Try an invented version on the [station sign](../chapters/perception-sensor-fusion-and-observation-trust.qmd#read-the-sign).
+There are four equal tiles, in order.
+
+```text
+[ margin ][ rail icon ][ 7 ][ margin ]
+```
+
+The selector may keep any contiguous nonempty window. It scores the
+fraction occupied by the rail icon. Which of the ten windows wins?
+Can the passenger still tell where to board?
+
+<details><summary>Compare the crop with the untouched sign</summary>
+
+The full sign scores 1/4. Keeping only the icon scores 1 and loses
+the platform. First require a current sign showing both the icon
+and a readable digit. The best remaining window keeps the two middle
+tiles and scores 1/2. If the digit is missing or the image stale,
+no crop qualifies. Request another observation.
+
+</details>
+
+In `cropping`, a separate check sees the original time and the visible
+tiles. Try removing the freshness check. What false success would an
+old photograph of the correct platform earn?
 
 ### Thinking and tool budgets
 

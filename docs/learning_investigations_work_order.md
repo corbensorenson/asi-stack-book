@@ -97,3 +97,13 @@ The original training baseline and course archive remain unchanged.
 Fresh CPU replay, offline checks, the two viewer and mutation tests and
 source course validation passed. No inference about performance between
 checkpoints or on a new population follows.
+
+### M2 verified
+
+The order-blind training ceiling is 135 destinations and 64 full paths.
+Each single position in the six light sequences is balanced. The platform
+exercise checked all eight outcomes at each of five reliabilities, including
+the endpoints. Finite differences reproduced the change in gradient sign.
+Ten windows on each of four signs reproduced the loss of the digit and the
+two reasons to abstain. Short-course source validation passed. These are
+finite examples and provide no evidence of an actual learner using a shortcut.

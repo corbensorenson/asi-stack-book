@@ -26,6 +26,12 @@ task perfectly. Our question is what the learner acquires from examples.
 
 </details>
 
+**Try to fool the exam.** Begin at 2. Take east, west, stay.
+Now take west, east, stay. Suppose the ticket machine sorts its
+instructions before reading them. Can it still get every final stop
+right? What changes if passengers ask for each stop along the way?
+[Check the limit on the same training journeys](../inference/attention-and-state.qmd#does-order-matter).
+
 ## Choose your route {#course-map}
 
 **Pretraining** asks the model to predict what comes next in a route.
