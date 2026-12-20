@@ -100,6 +100,8 @@ SHARED = [
     "experiments/governed_operations_argument_exit/task_admissions/p5-natural-71eb7e12e7ea90196889/admission.json",
     "experiments/governed_operations_argument_exit/task_admissions/p5-natural-a9f845d2a0fa6c390322/admission.json",
     "experiments/governed_operations_argument_exit/task_admissions/p5-natural-1df5a081f8a319f7d723/admission.json",
+    "experiments/governed_operations_argument_exit/task_admissions/p5-natural-cf47c8630bfa853151a2/admission.json",
+    "experiments/governed_operations_argument_exit/task_admissions/p5-natural-4d0fcca1feae93103c04/admission.json",
     "experiments/governed_operations_argument_exit/preregistration.json",
     "schemas/governed_operations_campaign_preregistration.schema.json",
     "docs/p5_natural_stateful_service_campaign_preregistration.md",
@@ -203,7 +205,7 @@ def main() -> None:
             "args": [],
             "execution_tier": "pr",
             "validation_class": "proof_or_evidence_gate",
-            "input_contract": "The frozen five-arm natural-service preregistration; two of 15 development and five of 40 sealed assignments; exact local Qwen runtime canary; twenty-four known-answer evaluator cases; twelve fault cases; fourteen state classes; five local dependency adapters; sixty authored arm/fault controls; and the retained one-block decisions and actual timed observations.",
+            "input_contract": "The frozen five-arm natural-service preregistration; three of 15 development and six of 40 sealed assignments; exact local Qwen runtime canary; twenty-four known-answer evaluator cases; twelve fault cases; fourteen state classes; five local dependency adapters; sixty authored arm/fault controls; and the retained one-block decisions and actual timed observations.",
             "input_artifacts": SHARED + unit["execution"]["absent_inputs"],
             "output_contract": "Freshly replay and exactly reproduce all authored qualification records; require the complete five-by-twelve cross-product, masked separately launched evaluation and monitoring, full governed-state recovery, distinct arm profiles, 24/24 calibration, 14/14 July implementation gates, independent crash controls, live diagnostic with no clearance and sealed protected outcomes, and seventeen rejecting mutations. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit. Audit the separate five-method hold, timing and costs without running the model or assigning recovery credit.",
             "output_assertions": [

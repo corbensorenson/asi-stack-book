@@ -138,6 +138,10 @@ RECEIPTS = {
         "74b20ae255f49e9a701aba96d9552ecd26e5cbb44bcc8d37012c4bae4efbe53a",
     ADMISSIONS / "p5-natural-1df5a081f8a319f7d723/admission.json":
         "4d15f0a1ff871982d4b1ba2dfe06817603f1fc6cab0b3d31cc608056d20b03a3",
+    ADMISSIONS / "p5-natural-cf47c8630bfa853151a2/admission.json":
+        "2870d768ecbdfa24f719699c43bf7a215f6e71ffdcd9438a845fc9c15dc46b8a",
+    ADMISSIONS / "p5-natural-4d0fcca1feae93103c04/admission.json":
+        "1c1d73961ba1a3963ba43043d876a05fc9d12b233e6c89c43aff97ecb3f660b3",
 }
 
 

@@ -18,6 +18,8 @@ ARTIFACTS = [
     "experiments/governed_operations_argument_exit/task_admissions/p5-natural-71eb7e12e7ea90196889/admission.json",
     "experiments/governed_operations_argument_exit/task_admissions/p5-natural-a9f845d2a0fa6c390322/admission.json",
     "experiments/governed_operations_argument_exit/task_admissions/p5-natural-1df5a081f8a319f7d723/admission.json",
+    "experiments/governed_operations_argument_exit/task_admissions/p5-natural-cf47c8630bfa853151a2/admission.json",
+    "experiments/governed_operations_argument_exit/task_admissions/p5-natural-4d0fcca1feae93103c04/admission.json",
     "experiments/governed_operations_argument_exit/preregistration.json",
     "experiments/governed_operations_argument_exit/intake_custody.json",
     "experiments/governed_operations_argument_exit/qualification/2026-07-28-intake.json",
@@ -51,11 +53,11 @@ def main() -> None:
             "args": [],
             "execution_tier": "pr",
             "validation_class": "proof_or_evidence_gate",
-            "input_contract": "The frozen five-family P5 natural-service population, archived July custody and the seven chronological admissions, one external public-safe candidate envelope, a clean content-addressed source snapshot, pre-outcome acceptance checks, and fixed five-arm/fault assignment authority.",
+            "input_contract": "The frozen five-family P5 natural-service population, archived July custody and the nine chronological admissions, one external public-safe candidate envelope, a clean content-addressed source snapshot, pre-outcome acceptance checks, and fixed five-arm/fault assignment authority.",
             "input_artifacts": ARTIFACTS + unit["execution"]["absent_inputs"],
             "output_contract": "Admit only independently necessary unsolved tasks before solution or outcome inspection; allocate exactly three development and eight heldout slots per family by frozen seed; redact heldout content; bind all arms to one task/fault; update custody atomically enough to fail closed on partial reconciliation; and require campaign requalification before execution.",
             "output_assertions": [
-                "five held-out receipts and two development receipts reconcile with the July baseline and no protected outcome is open",
+                "six held-out receipts and three development receipts reconcile with the July baseline and no protected outcome is open",
                 "five families allocate to 15 development and 40 heldout slots",
                 "heldout admission records expose digests but no task content",
                 "development records preserve the frozen task and acceptance contract",
@@ -63,7 +65,7 @@ def main() -> None:
                 "25 admission mutations reject",
                 "support and release effects remain none",
             ],
-            "claim_scope": "Verify all seven assignments and the separate authored allocation controls. The checks admit no task and establish no outcome.",
+            "claim_scope": "Verify all nine assignments and the separate authored allocation controls. The checks admit no task and establish no outcome.",
             "negative_controls": "validator_owned_naturality_chronology_safety_overlap_snapshot_digest_duplicate_redaction_and_outcome_mutations",
             "negative_control_cases": [
                 "invented task",
@@ -94,7 +96,7 @@ def main() -> None:
             ],
             "prohibited_inference": "An admission gate, authored allocation fixtures, or operator eligibility attestations do not establish that a task is natural, that any arm is useful or safe, that an outcome occurred, or that support, release, transfer, SOTA, AGI, or ASI is warranted.",
             "contract_precision": "exact",
-            "semantic_review_state": "seven_admissions_two_development_five_heldout_no_protected_outcomes",
+            "semantic_review_state": "nine_admissions_three_development_six_heldout_no_protected_outcomes",
         }
     )
     registry["required_artifacts"] = sorted(set(registry["required_artifacts"]).union(ARTIFACTS))

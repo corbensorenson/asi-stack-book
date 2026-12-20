@@ -7,6 +7,20 @@ Campaign: `governed-operations-natural-service-campaign-001`
 July decision · **authored implementation and instrument qualification passed**.
 The original receipt covers only the zero-admission register.
 
+## Ninth admission
+
+The [second prospective intake](../experiments/maintenance_observation/explicit/next-intake.md)
+began after seven assignments. The [eighth](../experiments/governed_operations_argument_exit/task_admissions/p5-natural-cf47c8630bfa853151a2/admission.json)
+stays sealed. The [ninth](../experiments/governed_operations_argument_exit/task_admissions/p5-natural-4d0fcca1feae93103c04/admission.json)
+is development. Stop here. Six assignments remain sealed and three
+development briefs have been opened. No protected outcome was opened.
+
+The [standing instruction](living_update_workflow.md#did-the-reader-get-the-tested-chapter)
+requires preserving evidence for a deployment. The successful deployment
+triggered that work. This is independent of the earlier repair. No
+rebuild, redeployment, external modification or credit for recovery
+follows from admission. The historical five-arm block stays closed.
+
 ## Seventh admission
 
 The [prospective recovery protocol](../experiments/maintenance_observation/explicit/protocol.md)
@@ -22,7 +36,7 @@ those decisions. The discovery event contains no caller-selected
 operation on that record. The new comparison therefore has zero
 eligible pairs. No arm ran or refused a request. No protected outcome
 was opened. The old five-method block and the new intake have separate
-denominators. The live audit now checks all seven assignments.
+denominators. The audit at that revision checked all seven assignments.
 
 ## Fourth admission
 

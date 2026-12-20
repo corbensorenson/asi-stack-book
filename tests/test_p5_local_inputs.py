@@ -146,7 +146,7 @@ class AdmissionInventory(unittest.TestCase):
     def test_live_assignment_cannot_disappear_into_july_replay(self):
         import validate_p5_natural_task_admission as admission
         live = admission.live_custody()
-        self.assertEqual((live["task_content_opened"], len(live["heldout_task_ids"])), (2, 5))
+        self.assertEqual((live["task_content_opened"], len(live["heldout_task_ids"])), (3, 6))
         with patch.object(admission, "CUSTODY", admission.JULY):
             with self.assertRaises(ValueError):
                 admission.live_custody()

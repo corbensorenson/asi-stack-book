@@ -4,7 +4,7 @@
 
 **Frozen:** 2026-07-28
 
-**Current state** · Two development briefs admitted. Five held-out assignments sealed. The [second brief](p5_natural_stateful_service_campaign_qualification.md#seventh-admission) has no caller order. [Five methods held before the assigned crash](../experiments/governed_operations_argument_exit/development/block/README.md).
+**Current state** · Three development briefs admitted. Six held-out assignments sealed. See the [latest admission](p5_natural_stateful_service_campaign_qualification.md#ninth-admission). The [second brief](p5_natural_stateful_service_campaign_qualification.md#seventh-admission) has no caller order. [Five methods held before the assigned crash](../experiments/governed_operations_argument_exit/development/block/README.md).
 The single-use development authorization is spent. Keep delayed observations
 separate from July's authored qualification.
 
