@@ -1480,9 +1480,11 @@ async function checkBuilderPaths(browser) {
              "Research exercises overflow the viewport");
       if (!javaScriptEnabled) {
         for (const id of ["fund-one-test", "editor-test", "review-test", "scale-test"]) {
-          await page.goto(root + hub + "#" + id);
-          const heading = page.locator("main #" + id + " > :is(h2,h3)").first();
-          // A same-document navigation can finish before the fragment scroll.
+          // Test a cold deep link. The tab used for the keyboard exercise
+          // has an active table and can retain its previous scroll position.
+          const direct = await ctx.newPage();
+          await direct.goto(root + hub + "#" + id);
+          const heading = direct.locator("main #" + id + " > :is(h2,h3)").first();
           // Poll from the runner because scripts are disabled in this context.
           const deadline = Date.now() + 3000;
           let top, toolbar;
@@ -1495,6 +1497,7 @@ async function checkBuilderPaths(browser) {
             await new Promise(done => setTimeout(done, 40));
           } while (Date.now() < deadline);
           assert(top >= toolbar && top < 200, `Hidden static heading: ${id} at ${top}, toolbar ${toolbar}`);
+          await direct.close();
         }
       }
       if (width===1360) {
