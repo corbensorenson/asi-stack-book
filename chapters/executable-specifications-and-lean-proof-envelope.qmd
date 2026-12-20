@@ -369,6 +369,28 @@ from the Lean workspace. The model takes feasibility as input. It checks
 neither the register's reliability nor the multi-step planning discussion.
 This exercise is separate from the chapter's proof targets.
 
+#### What if two desks promise the same seat? {#two-desks}
+
+For **each reachable observation**, find **one action** acceptable in
+**every world** that could have produced it. Choosing an action separately
+after seeing each hidden world would answer an easier question.
+Classical choice supplies neither a search budget nor a way of discovering
+which worlds the model omitted.
+
+Write each desk's demand as a bit. Each clerk can promise its own
+customer a seat whenever the bit is one. With one shared seat the joint
+assignments are 00, 01 and 10. Each serves the corresponding demand,
+and none serves 11. Even seeing both requests perfectly cannot create
+capacity. Remove 11 and the proof obligation passes in the smaller world.
+
+[Run the four cases](../experiments/intelligence_development/practice.zip)
+with `python3 -ISB counterexamples.py`. A shared reservation record
+checked and updated before promising can prevent the second commitment.
+Someone still goes unserved. A genuine second place meets both original
+promises. Offering a wait with a named refund duty changes the promise
+and requires the rider's agreement. Ask who checks the reservation
+across desks and who follows up at 18:05.
+
 ### Governed Transition Calculus
 
 The chapter-specific contracts share a small transition kernel. A governed

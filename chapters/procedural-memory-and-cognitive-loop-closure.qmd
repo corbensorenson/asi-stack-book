@@ -184,7 +184,46 @@ The operator reports three events. Train 17 ran on Wednesday at B.
 Train 42 ran on Thursday at B. Train 17 moved to C on Thursday and was
 canceled. A matching cancellation permits rebooking. A matching running
 notice means keep the ticket. Missing or conflicting evidence requires
-a hold. Which fields identify the service?
+a hold. A restricted cancellation keeps the ticket under this exercise policy.
+
+**Two programs get all 48 bookings right.** One matches train and day.
+The other takes the smallest train number on the right day, ignoring
+the number on the ticket. Both say rebook here. Change one number
+without changing who should travel. Which program changes its answer?
+
+<details><summary>Check both predictions</summary>
+
+Rename 42 to 8. The smallest Thursday train is now running. That program
+says keep. Train 17 still matches the ticket and the day, so the join
+says rebook. A platform change alone leaves the match intact. If nobody
+matches, the reports disagree about that train or the format has changed
+without new instructions, hold for review.
+
+</details>
+
+#### Try to break the rule {#booking-practice}
+
+[Download the practice files](../experiments/intelligence_development/practice.zip).
+Extract them and run `python3 -ISB booking_probe.py` in that folder
+with Python 3.12. Look for the first change in the error counts.
+`python3 -ISB replay.py` runs the whole sequence offline. See
+`practice.md` for the worked answers.
+
+Both programs pass the eight development examples. Reversing notice
+order leaves both perfect on the 48 tests. Replace every train number
+$n$ with $1000-n$ on tickets and notices together. In this retrospective
+check the join still gets 48 right. The shortcut gets **40**. It keeps
+four tickets that require rebooking and rebooks four it should keep.
+The original score leaves the operation ambiguous. We can inspect
+the saved program's key to learn what it actually used.
+
+Now run `python3 -ISB practice.py`. A new service sells seats by
+platform and day. Name a case where the old join should lose and one
+where the clerk should wait for the new terms. The
+[Reader's two rules](../reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#two-perfect-rules)
+offer a quick check.
+
+#### What did the search buy? {#booking-evidence}
 
 Try four routines. Match only the train and you see conflicting reports.
 Match only the day and the reports conflict again. Match the platform
@@ -209,7 +248,9 @@ that key before opening the 48 test bookings, six per pattern.
 | Try only the three ordinary two-field joins | 24 | 48/48 |
 | Give the program the designer's train and day rule | 0 | 48/48 |
 
-Each development check scores one trial on one example. The expanded
+Each development check scores one trial on one example.
+Trying the three pairs costs 72 field comparisons against 144 for
+the full menu. The expanded
 search recovered all four bookings without a passing initial answer.
 They were variations of one pattern. Removing either of the two patterns
 where selection lost reduced the twelve gains to six. Trying only five

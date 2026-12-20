@@ -98,13 +98,13 @@
     "review_state_counts": {
       "semantically_reviewed": 4064
     },
-    "prose_candidate_count": 4268,
+    "prose_candidate_count": 4278,
     "prose_review_state_counts": {
       "duplicate_of_atom": 1861,
-      "editorial_or_question": 177,
-      "historical_or_source_report": 412,
+      "editorial_or_question": 182,
+      "historical_or_source_report": 413,
       "material_atom": 3,
-      "nonmaterial_explanation": 1815
+      "nonmaterial_explanation": 1819
     },
     "support_state_effect": "none"
   },
@@ -2203,8 +2203,8 @@
       "chapter_title": "ASI Is a Stack, Not a Model",
       "owner": "asi-is-a-stack-not-a-model",
       "role": "prose",
-      "ordinal": 33,
-      "manifest_pointer": "chapters/asi-is-a-stack-not-a-model.qmd:428",
+      "ordinal": 35,
+      "manifest_pointer": "chapters/asi-is-a-stack-not-a-model.qmd:460",
       "proposition": "A handoff whose consumer cannot identify its required input artifact or authority ceiling should fail closed with an explicit missing-contract record.",
       "proposition_type": "executable",
       "claim_label": "Design rationale",
@@ -269973,7 +269973,7 @@
       "role": "core",
       "ordinal": 1,
       "manifest_pointer": "core",
-      "proposition": "ASI scales through a lightweight routing head that selects bounded specialist cores with local tools, memory, and authority.",
+      "proposition": "A lightweight router may improve useful completions when bounded specialists make complementary errors, a signal predicts which eligible answer to use before grading, and the benefit exceeds the extra cost.",
       "proposition_type": "composite",
       "claim_label": "Design rationale",
       "support_state": "argument",

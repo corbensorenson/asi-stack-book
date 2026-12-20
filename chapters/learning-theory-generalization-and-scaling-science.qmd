@@ -205,6 +205,38 @@ are invented. [Check your answers](../experiments/decision_lab/check.py) offline
 
 **Closure.** Challenge transfer and compositionality under natural shift, targeted shift, new task structure, optimizer change, architecture replacement, and data contamination.
 
+### When is a journey new? {#unseen-journeys}
+
+A train moves three times around seven stations. Should a test reserve
+new departures or new combinations of moves? Predict whether a table of
+whole trips could tie a rule that adds the effects of individual moves.
+
+Both methods get a substantial gift. A trip's displacement works from
+any start, modulo seven. Only the second assumes moves add independently.
+Try all 343 assignments of three offsets. If the surviving rules disagree
+on an answer, abstain. A table with no entry also abstains.
+
+| Training rows | Test strings seen in training | Table correct / attempted | Additive correct / attempted |
+|---|---:|---:|---:|
+| Course, 135 | 27/27 | 27/27 | 27/27 |
+| Same move repeated, 15 | 0/24 | 0/0 | 24/24 |
+| Mixed moves, 15 | 15/24 | 15/15 | 24/24 |
+
+No complete start and move tuple crosses the course partitions. Every
+partition contains all 27 strings. For the last two rows keep the same
+24 mixed tests. For each training start in the second row take the first
+unused mixed string available at that start in training order, ignoring
+labels. All three panels give a unique additive fit. The middle table's
+conditional accuracy is undefined. Its coverage is zero.
+
+Make east from zero jump to station 2, leaving all other steps alone.
+From zero, east, west, stay finishes at 1. West, east, stay finishes at
+0. A sum must give both the same answer. Which mechanism would you try
+now? [Repeat the split and clock checks](../experiments/intelligence_development/practice.zip)
+with `python3 -ISB rail_probe.py`. These are illustrative fits. The
+[learned ticket machine](../training/experimental-training-science.qmd#ticket-choice)
+could use another mechanism entirely.
+
 ### Sample complexity: expose the quantifiers before quoting the bound
 
 Can a classifier make only one mistake in a thousand and still

@@ -19703,7 +19703,7 @@
           },
           "problem": "The architecture needs to allocate cognition across specialists rather than force one system to do every task.",
           "insufficient": "Monolithic scaling, static tool lists, and branded runtime references do not provide local memories, bounded authority, specialist lifecycle, readiness-aware routing, replay, or source-state separation.",
-          "core_claim": "ASI scales through a lightweight routing head that selects bounded specialist cores with local tools, memory, and authority.",
+          "core_claim": "A lightweight router may improve useful completions when bounded specialists make complementary errors, a signal predicts which eligible answer to use before grading, and the benefit exceeds the extra cost.",
           "claim_source_mappings": [
             {
               "source_id": "octopus_router",

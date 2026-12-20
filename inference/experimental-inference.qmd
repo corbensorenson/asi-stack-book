@@ -311,6 +311,24 @@ requests separately.
 
 </details>
 
+**Which clock did you promise?** If each call serves a passenger,
+predict whether zero late request medians would guarantee timely service.
+
+<details><summary>Count individual calls</summary>
+
+Each of 27 requests has 31 timings. At 50 microseconds, all 837
+restricted calls parse and 248 are exact in each record. On the first
+run, zero medians miss, yet 54 calls across nine requests run late.
+Of 783 timely calls, 219 are correct. On repeat, one median misses,
+51 calls across five requests run late and 236 of 786 timely calls are
+correct. Arithmetic gets all 837 right on time twice. The repeated
+clocks share requests. Keep those groups together in any uncertainty
+estimate. [Run the recount](../experiments/intelligence_development/practice.zip)
+with `python3 -ISB rail_probe.py` after extraction. The [split check](../chapters/learning-theory-generalization-and-scaling-science.qmd#unseen-journeys)
+asks a separate question about recognizing unfamiliar journeys.
+
+</details>
+
 [Inspect all 27 journeys and clocks](../experiments/journey_capstone/run.json) ·
 [Download the comparison](../experiments/journey_capstone/compare.py) ·
 [Get both labs](guide.qmd#inference-lab)

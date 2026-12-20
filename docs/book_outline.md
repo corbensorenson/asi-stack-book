@@ -5495,7 +5495,7 @@ the declared alternatives.
 
 Nearest overlapping owners: [Readiness Gates, Residual Escrow, and Quarantine](../chapters/readiness-gates-residual-escrow-and-quarantine.qmd); [Replaceable Cognitive Substrates: Beyond Transformer Monoculture](../chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd).
 
-Core claim: ASI scales through a lightweight routing head that selects bounded specialist cores with local tools, memory, and authority.
+Core claim: A lightweight router may improve useful completions when bounded specialists make complementary errors, a signal predicts which eligible answer to use before grading, and the benefit exceeds the extra cost.
 
 Source loading queue:
 

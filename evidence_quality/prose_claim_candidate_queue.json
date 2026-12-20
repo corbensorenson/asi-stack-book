@@ -3,13 +3,13 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4268,
+    "candidate_count": 4278,
     "review_state_counts": {
       "duplicate_of_atom": 1861,
-      "editorial_or_question": 177,
-      "historical_or_source_report": 412,
+      "editorial_or_question": 182,
+      "historical_or_source_report": 413,
       "material_atom": 3,
-      "nonmaterial_explanation": 1815
+      "nonmaterial_explanation": 1819
     }
   },
   "candidates": [
@@ -473,9 +473,47 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "asi-is-a-stack-not-a-model.prose.7b7e5d992b66",
+      "chapter_id": "asi-is-a-stack-not-a-model",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:274",
+      "sentence": "Set the required reliability and unacceptable failures",
+      "cues": [
+        "required"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Instruction to declare the loss boundary for a proposed comparison.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "asi-is-a-stack-not-a-model.prose.6948f3735fc0",
+      "chapter_id": "asi-is-a-stack-not-a-model",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:315",
+      "sentence": "What must the second clerk see **before** making",
+      "cues": [
+        "must"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The question introduces the simultaneous demand example.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.08baaf0ce833",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:363",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:395",
       "sentence": "it does not require a service for every box.",
       "cues": [
         "require"
@@ -494,7 +532,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.133525fbc357",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:366",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:398",
       "sentence": "Component changes still require current authority,",
       "cues": [
         "require"
@@ -513,7 +551,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.267111fe697d",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:367",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:399",
       "sentence": "qualification, and recovery appropriate to the accepted task; a diagram cannot",
       "cues": [
         "cannot"
@@ -532,7 +570,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.7cdc971f6060",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:374",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:406",
       "sentence": "The artifact is a Layer Boundary Record, and a chapter is mature only when it can answer the same recurring questions: what lifecycle state is this layer in, who owns the boundary, which chapters currently carry it, what responsibility does the layer own, what artifact does it emit, how does handoff work, what authority does it have and lack, what invariant must survive implementation changes, what new-source integration decision applies, and what evidence would justify promotion, replacement, or rollback.",
       "cues": [
         "must"
@@ -551,7 +589,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.4ac94161694f",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:378",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:410",
       "sentence": "The stack around it decides when those operations count as evidence, when they require verification, when they are only suggestions, and when they may trigger external action.",
       "cues": [
         "require"
@@ -570,7 +608,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.162706b43295",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:380",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:412",
       "sentence": "A successful build establishes only what its checks covered.",
       "cues": [
         "establishes"
@@ -589,7 +627,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.f2585203b08b",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:398",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:430",
       "sentence": "Prose can improve, chapters can move, and implementations can be replaced, but the contract must continue to say what the layer owns and what it is not allowed to claim.",
       "cues": [
         "improve",
@@ -609,7 +647,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.31a551316cb5",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:421",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:453",
       "sentence": "**What still prevents downstream use?** `evidence_gates`,",
       "cues": [
         "prevents"
@@ -628,7 +666,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.55051a33d86d",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:428",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:460",
       "sentence": "If an adjacent layer cannot identify its input artifact or authority ceiling, the right behavior is not improvisation.",
       "cues": [
         "cannot"
@@ -647,7 +685,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.42f477c812af",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:430",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:462",
       "sentence": "A new chapter can be added when it introduces a genuinely new contract, invariant, or artifact type; otherwise it should merge into the layer that already owns the boundary.",
       "cues": [
         "should"
@@ -666,7 +704,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.10c5efa64eb4",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:432",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:464",
       "sentence": "When a paper arrives, ask whether its findings should change a decision.",
       "cues": [
         "should"
@@ -685,7 +723,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.df4041a15a26",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:432",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:464",
       "sentence": "The generated records must agree with the revised sources, or the mismatch must be visible before publication.",
       "cues": [
         "must"
@@ -704,7 +742,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.941a90f851e0",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:438",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:470",
       "sentence": "approves an authority level no higher than the caller ceiling, requires a",
       "cues": [
         "requires"
@@ -723,7 +761,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.e83ad4cc8162",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:441",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:473",
       "sentence": "Lean now proves that every accepted finite run preserves",
       "cues": [
         "proves"
@@ -742,7 +780,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.bd8fb9e6de51",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:492",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:524",
       "sentence": "Scale-first systems can improve component capability, but model weights do not carry authority ceilings, source adequacy, rollback ownership, or support-state transitions.",
       "cues": [
         "improve",
@@ -762,7 +800,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.30bd19f7ccad",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:492",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:524",
       "sentence": "Compound and modular systems such as MRKL-style architectures show that model-plus-expert decomposition is real architecture vocabulary, but decomposition alone does not create claim ledgers, replacement transactions, or recursive-improvement boundaries.",
       "cues": [
         "show"
@@ -781,7 +819,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.1819a04274c3",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:494",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:526",
       "sentence": "Cognitive-architecture and layered-control lineages become useful comparators, but the ASI Stack adds a stricter obligation: every layer must name its responsibility, interface artifact, invariant, failure mode, promotion rule, non-claims, and rollback path before it can be treated as part of the governed machine.",
       "cues": [
         "must"
@@ -800,7 +838,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.226f59300f5e",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:496",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:528",
       "sentence": "Planning, memory, reasoning, execution, routing, compression, and evidence should exchange typed artifacts rather than hidden state.",
       "cues": [
         "should"
@@ -819,7 +857,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.369689b7d708",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:498",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:530",
       "sentence": "It stays at `argument` support until layer-boundary records, source-to-layer reviews, handoff-denial fixtures, traceability audits, and governed replacement examples show that stack separation survives real integration pressure.",
       "cues": [
         "show"
@@ -838,7 +876,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.50ffb9d25687",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:520",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:552",
       "sentence": "Recorded identities, artifact digests, approvals, and receipts remain trusted inputs, and the result does not prove authentic authority, complete effects, distributed execution, architectural necessity or superiority, whole-system safety, capability, source interpretation, support-state promotion, reproduction, transfer, or deployed layer enforcement.",
       "cues": [
         "prove",
@@ -858,7 +896,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.20595e1a71fc",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:556",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:588",
       "sentence": "or qualification has to improve a relevant decision or reduce total work",
       "cues": [
         "improve",
@@ -878,7 +916,7 @@
     {
       "candidate_id": "asi-is-a-stack-not-a-model.prose.de57194f95ef",
       "chapter_id": "asi-is-a-stack-not-a-model",
-      "source": "chapters/asi-is-a-stack-not-a-model.qmd:563",
+      "source": "chapters/asi-is-a-stack-not-a-model.qmd:595",
       "sentence": "and demonstrate the fix on the failed request.",
       "cues": [
         "demonstrate"
@@ -6776,7 +6814,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.063589f476cd",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:136",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:153",
       "sentence": "them alone establishes the person's complete preference, valid consent, or",
       "cues": [
         "establishes"
@@ -6795,7 +6833,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.5fbab746e538",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:139",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:156",
       "sentence": "Otherwise the next layer cannot tell whether it should clarify, draft, implement, ask for approval, abstain, or stop.",
       "cues": [
         "cannot",
@@ -6815,7 +6853,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.c960d6c1b6db",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:143",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:160",
       "sentence": "Low-risk assumptions can be recorded as bounded defaults, while authority-changing assumptions require re-contracting.",
       "cues": [
         "require"
@@ -6834,7 +6872,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.73f9ae0da434",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:145",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:162",
       "sentence": "The intent layer should stop that chain by marking every assumption as confirmed, bounded default, clarification required, or unauthorized.",
       "cues": [
         "required",
@@ -6854,7 +6892,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.72e780c5fa52",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:147",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:164",
       "sentence": "Intent must therefore become a formal input rather than a conversational preface.",
       "cues": [
         "must"
@@ -6873,7 +6911,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.e398a91137c0",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:147",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:164",
       "sentence": "Later layers should not have to infer whether a goal was real, whether a method was allowed, or whether a missing constraint was intentionally omitted.",
       "cues": [
         "should"
@@ -6892,7 +6930,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.4fe5f848e0ea",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:147",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:164",
       "sentence": "They should receive a record that can be challenged, narrowed, cited, and revised before work becomes difficult to unwind.",
       "cues": [
         "should"
@@ -6911,7 +6949,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.7499992ed04c",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:153",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:170",
       "sentence": "The accepted contract may bound planning only after its owning policy and authority gates admit it; it cannot by itself prove the person's complete preference, value alignment, informed consent, satisfaction, affected-party authorization, or permission for training, publication, deployment, spending, tool use, or other external effects.",
       "cues": [
         "cannot",
@@ -6931,7 +6969,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.1857b9c4185c",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:161",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:178",
       "sentence": "Before sending “approve reviewed requests” to a worker, show the owner",
       "cues": [
         "show"
@@ -6950,7 +6988,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.1c1139283d1b",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:162",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:179",
       "sentence": "Should a valid review pass if the header is absent?",
       "cues": [
         "should"
@@ -6969,7 +7007,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.77b754e747f9",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:163",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:180",
       "sentence": "Should a request with a positive header pass if the review is invalid?",
       "cues": [
         "should"
@@ -6988,7 +7026,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.d55e974d5423",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:175",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:192",
       "sentence": "None of that source context authorizes hidden execution or proves natural-language intent parsing is solved.",
       "cues": [
         "proves"
@@ -7007,7 +7045,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.1616aa55370e",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:179",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:196",
       "sentence": "A parser still has to show that it can recover the intended scope.",
       "cues": [
         "show"
@@ -7026,7 +7064,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.f1ea7b37cfe3",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:215",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:232",
       "sentence": "That humility is important: the contract is not the person, and it should remain corrigible when the person clarifies, rejects, or narrows it.",
       "cues": [
         "should"
@@ -7045,7 +7083,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.0b8f14783471",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:245",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:262",
       "sentence": "When ambiguity remains, the stack should not pretend to have resolved it.",
       "cues": [
         "should"
@@ -7064,7 +7102,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.4225e393d22d",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:248",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:265",
       "sentence": "confirmed, bounded default, clarification required, authority pending, contested,",
       "cues": [
         "required"
@@ -7083,7 +7121,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.25858717c3de",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:251",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:268",
       "sentence": "they cannot create publication, deployment, spending, tool, privacy, training,",
       "cues": [
         "cannot"
@@ -7102,7 +7140,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.e3357d58884b",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:270",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:287",
       "sentence": "work, the intake packet should expose an **intent checksum**—a short statement",
       "cues": [
         "should"
@@ -7121,7 +7159,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.0c2fb2492f05",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:283",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:300",
       "sentence": "or reversible planning; it cannot silently become publication, spending,",
       "cues": [
         "cannot"
@@ -7140,7 +7178,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.6935e3d073e3",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:288",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:305",
       "sentence": "Intent intake should use explicit states:",
       "cues": [
         "should"
@@ -7159,7 +7197,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.595b7974f647",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:315",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:332",
       "sentence": "even the correct limit still requires the appropriate grant.",
       "cues": [
         "requires"
@@ -7178,7 +7216,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.97cb53e5cdc1",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:323",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:340",
       "sentence": "evidence, but it cannot convert a reviewer or model inference into the",
       "cues": [
         "cannot"
@@ -7197,7 +7235,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.84bca10090a2",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:326",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:343",
       "sentence": "refuse, or require appeal or re-contract under rights and policy predicates.",
       "cues": [
         "require"
@@ -7216,7 +7254,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.144a337a24b6",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:338",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:355",
       "sentence": "contract validity cannot establish satisfaction or support movement.",
       "cues": [
         "cannot"
@@ -7235,7 +7273,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.d0e1c7b465d3",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:341",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:358",
       "sentence": "predictions cannot widen the contract or execution authority.",
       "cues": [
         "cannot"
@@ -7254,7 +7292,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.7d9e04c63b2f",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:354",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:371",
       "sentence": "**When should the worker ask or stop?** `escalation_conditions`,",
       "cues": [
         "should"
@@ -7273,7 +7311,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.c4090878f5d7",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:372",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:389",
       "sentence": "**When must the worker return for approval?** `required_approvals`,",
       "cues": [
         "must"
@@ -7292,7 +7330,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.ecd75b5376a3",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:390",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:407",
       "sentence": "deployment, spending, or affected-party assumptions cannot be admitted as",
       "cues": [
         "cannot"
@@ -7311,7 +7349,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.ed39edb09d28",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:398",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:415",
       "sentence": "A material downstream change requires a new version and re-contract decision.",
       "cues": [
         "requires"
@@ -7330,7 +7368,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.faf80d39ff46",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:399",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:416",
       "sentence": "Stale, expired, revoked, superseded, or wrong-consumer contracts cannot",
       "cues": [
         "cannot"
@@ -7349,7 +7387,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.4717a7d6aec4",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:401",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:418",
       "sentence": "The requester's contract cannot waive rights, consent, or authority belonging",
       "cues": [
         "cannot"
@@ -7368,7 +7406,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.bab03075557a",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:406",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:423",
       "sentence": "A valid contract record proves neither complete inner intent, value",
       "cues": [
         "proves"
@@ -7387,7 +7425,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.ebbeb60a0a0e",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:410",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:427",
       "sentence": "If a planner cannot satisfy the contract without changing it, that is a re-contracting event, not a silent optimization.",
       "cues": [
         "cannot"
@@ -7406,7 +7444,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.a027bd1c3cb9",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:412",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:429",
       "sentence": "When multiple interpretations satisfy the visible request, the system should prefer the interpretation with narrower means, clearer evidence, and easier rollback unless the user explicitly grants broader scope.",
       "cues": [
         "should"
@@ -7425,7 +7463,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.f789cc246331",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:445",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:462",
       "sentence": "All three should produce a visible residual or clarification path before execution.",
       "cues": [
         "should"
@@ -7444,7 +7482,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.cb1140813274",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:447",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:464",
       "sentence": "Intent handling should therefore make ambiguity, missing authority, and contested assumptions visible before planning or tool use begins.",
       "cues": [
         "should"
@@ -7463,7 +7501,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.36bfc95d97b9",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:459",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:476",
       "sentence": "measure natural-language understanding, authority extraction, informed consent,",
       "cues": [
         "measure"
@@ -7482,7 +7520,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.022eafbd3d50",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:463",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:480",
       "sentence": "Each example should produce a contract, open ambiguities, bounded defaults, and a list of actions that remain unauthorized.",
       "cues": [
         "should"
@@ -7501,7 +7539,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.6f6f306ccba4",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:465",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:482",
       "sentence": "The corpus should include one request that sounds urgent, one that implies trust, one that omits allowed means, and one that conflicts with a policy predicate.",
       "cues": [
         "should"
@@ -7520,7 +7558,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.5db2e893c4f1",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:467",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:484",
       "sentence": "The synthetic intent intake probe adds the first finite raw-request corpus: urgency cannot skip validation, trust cannot authorize publication, vague broad-means language blocks dispatch, private-source publication pressure stays forbidden, declared stop conditions must survive, and bounded defaults cannot become authority grants.",
       "cues": [
         "cannot",
@@ -7540,7 +7578,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.d3bcbe1ddff8",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:481",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:498",
       "sentence": "Can the work stop, and what evidence is required?",
       "cues": [
         "required"
@@ -7559,7 +7597,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.b541c682d788",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:495",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:512",
       "sentence": "Therefore an exact router cannot be reconstructed from the thin conflict transport alone.",
       "cues": [
         "cannot"
@@ -7578,7 +7616,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.fd6c18278f46",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:495",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:512",
       "sentence": "This establishes a precise minimum information boundary for this finite router, not that seven Boolean fields are a semantically complete account of human intent.",
       "cues": [
         "establishes"
@@ -7597,7 +7635,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.649d718f2f2f",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:497",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:514",
       "sentence": "The resulting evidence is stronger at the structured-record boundary, not at natural-language semantics: the theorems prove information preservation only for the modeled fields, while field meanings, hashes, labels, authority, consent, and receipts remain trusted inputs and the model stops before dispatch or effect.",
       "cues": [
         "prove"
@@ -7616,7 +7654,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.755e8b072507",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:506",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:523",
       "sentence": "and preference-learning baselines and measures interpretation accuracy,",
       "cues": [
         "measures"
@@ -7635,7 +7673,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.7482aace2909",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:525",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:542",
       "sentence": "Crucially, a successful result must improve useful assistance as well as",
       "cues": [
         "improve",
@@ -7655,7 +7693,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.6de3b709c95a",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:526",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:543",
       "sentence": "authority precision; clarification that merely prevents all action is not",
       "cues": [
         "prevents"
@@ -7674,7 +7712,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.f77892390f8a",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:556",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:573",
       "sentence": "The reachable model proves exact bounded write ownership, arbitrary-run root/ceiling/approved-authority preservation, valid-trace extraction, material-delta custody, batch composition, versioned re-contract consequences, one explicit lossy command-projection collision, decoder impossibility for the colliding pair, and injectivity of the modeled full command projection.",
       "cues": [
         "proves"
@@ -7693,7 +7731,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.f8feb16d1a28",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:556",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:573",
       "sentence": "The route bridge proves two route-changing thin-transport collisions, impossibility of recovering both conflict routes from that transport, and round-trip, injectivity, and route preservation for the complete seven-field transport.",
       "cues": [
         "proves"
@@ -7712,7 +7750,7 @@
     {
       "candidate_id": "human-intent-as-a-formal-input.prose.6c322f9ab246",
       "chapter_id": "human-intent-as-a-formal-input",
-      "source": "chapters/human-intent-as-a-formal-input.qmd:556",
+      "source": "chapters/human-intent-as-a-formal-input.qmd:573",
       "sentence": "This proof packet does not prove natural-language parsing, semantic sufficiency of the modeled fields, legitimate authority extraction, valid consent, user preference fidelity, prompt-injection containment, private-source safety, deployed end-to-end lowering, dispatch/effects, user satisfaction, natural-workload usefulness, reproduction, transfer, or chapter-core support.",
       "cues": [
         "prove",
@@ -40031,9 +40069,67 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f7a9cb115c98",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:216",
+      "sentence": "four tickets that require rebooking and rebooks four it should keep.",
+      "cues": [
+        "require",
+        "should"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Post hoc comparison in booking_probe.recount. Each direction contributes four observed errors on reused fixtures.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f019ed2d20f9",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:221",
+      "sentence": "Name a case where the old join should lose and one",
+      "cues": [
+        "should"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "A prompt to supply an exception under the new platform contract.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.1a415d3114d0",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:222",
+      "sentence": "where the clerk should wait for the new terms.",
+      "cues": [
+        "should"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Continuation of the preceding practice question about missing terms.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f8ac0ece864e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:191",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:230",
       "sentence": "Require all three fields and nothing",
       "cues": [
         "require"
@@ -40052,7 +40148,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0234c2c6b01d",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:192",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:231",
       "sentence": "A selector choosing among these answers cannot offer rebooking,",
       "cues": [
         "cannot"
@@ -40071,7 +40167,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a76718860fb7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:228",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:269",
       "sentence": "**When should the key stop working?** Six notices declared a changed",
       "cues": [
         "should"
@@ -40090,7 +40186,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.52cc29e6a9d4",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:300",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:341",
       "sentence": "to a verified solution, and contribute without being necessary.",
       "cues": [
         "necessary"
@@ -40109,7 +40205,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f0fb0b7fa2de",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:301",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:342",
       "sentence": "operationally necessary abstraction can fail to improve the outcome once its",
       "cues": [
         "improve",
@@ -40129,7 +40225,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a1563c03d56a",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:310",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:351",
       "sentence": "candidate for testing; it cannot skip the ladder.",
       "cues": [
         "cannot"
@@ -40148,7 +40244,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.80c0c130661e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:323",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:364",
       "sentence": "A separate prespecified test required three losses",
       "cues": [
         "required"
@@ -40167,7 +40263,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.87e699f9d43d",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:325",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:366",
       "sentence": "The exploratory recoveries cannot change that verdict.",
       "cues": [
         "cannot"
@@ -40186,7 +40282,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d47a93f91d25",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:340",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:381",
       "sentence": "evidence that any current procedure transfers.",
       "cues": [
         "transfers"
@@ -40205,7 +40301,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f1d87337fb64",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:370",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:411",
       "sentence": "transfer tests with every attempt retained.",
       "cues": [
         "transfer"
@@ -40224,7 +40320,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c355fe2434e6",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:371",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:412",
       "sentence": "Measure useful success, wrong or unsafe reuse, false refusal, latency,",
       "cues": [
         "measure"
@@ -40243,7 +40339,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a70bb414fe85",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:402",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:443",
       "sentence": "Comparable traces justify detection; detection leads to invariant abstraction, parameter discovery, preconditions, postconditions, and then candidate synthesis.",
       "cues": [
         "leads to"
@@ -40262,7 +40358,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.57c5078c368c",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:417",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:458",
       "sentence": "It cannot tell whether the third case falls inside the tested limits.",
       "cues": [
         "cannot"
@@ -40281,7 +40377,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c9e231067cf9",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:419",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:460",
       "sentence": "A tool card should name source traces, invariant structure, parameters, preconditions, postconditions, verification result, risk tier, runtime tier, monitoring plan, residuals, regressions, lifecycle state, and retirement criteria.",
       "cues": [
         "should"
@@ -40300,7 +40396,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.7e3b741c2a97",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:421",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:462",
       "sentence": "A loop detector that only sees successes will overgeneralize; a tool card without failed cases cannot say where the procedure stops.",
       "cues": [
         "cannot"
@@ -40319,7 +40415,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c89d60d8df8e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:438",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:479",
       "sentence": "a named human or supervisory question when a dependency cannot be inferred",
       "cues": [
         "cannot"
@@ -40338,7 +40434,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.3068b0120b49",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:445",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:486",
       "sentence": "A suspected dependency that cannot be represented safely becomes a",
       "cues": [
         "cannot"
@@ -40357,7 +40453,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d4c1e04cf502",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:451",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:492",
       "sentence": "disclose sensitive state; a physical perturbation can cause an irreversible",
       "cues": [
         "cause"
@@ -40376,7 +40472,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.dadd5363f487",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:460",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:501",
       "sentence": "ran; a trace can show an observed route and effect, but it does not become a",
       "cues": [
         "show"
@@ -40395,7 +40491,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.20dafbd310bd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:463",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:504",
       "sentence": "and requires a passing regression suite plus a rehearsed rollback route.",
       "cues": [
         "requires"
@@ -40414,7 +40510,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d0f896b28ac7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:489",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:530",
       "sentence": "Eligibility requires complete comparable traces rather than repeated fluent",
       "cues": [
         "requires"
@@ -40433,7 +40529,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c5d8da090913",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:493",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:534",
       "sentence": "the candidate must not run, including ambiguity, stale evidence, OOD inputs,",
       "cues": [
         "must"
@@ -40452,7 +40548,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.cc90b5678bdc",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:508",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:549",
       "sentence": "A reflex that cannot expire, quarantine, roll back,",
       "cues": [
         "cannot"
@@ -40471,7 +40567,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c3ea324e73cd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:517",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:558",
       "sentence": "The compiler consumes admitted Boundary Evidence Bundles rather than outcome labels: preserved prefixes and protected positives define what must survive, repair counterexamples define negative space, causal uncertainty limits generalization, and recurrence plus transfer justify amortizing a test, guard, procedure, tool, or recovery routine.",
       "cues": [
         "must",
@@ -40491,7 +40587,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.9790555d72b4",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:536",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:577",
       "sentence": "card must retain the relation schema and role semantics, branch and time",
       "cues": [
         "must"
@@ -40510,7 +40606,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c3db73f0af1b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:544",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:585",
       "sentence": "must also invalidate its cached relations, macro-objects, downstream routes,",
       "cues": [
         "must"
@@ -40529,7 +40625,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.81a6a34571a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:547",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:588",
       "sentence": "that cannot reopen its source structure or route disputed cases through the",
       "cues": [
         "cannot"
@@ -40548,7 +40644,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.fd18599c0f4c",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:552",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:593",
       "sentence": "At equal quality, extra work must average less than 6 ms to save time.",
       "cues": [
         "must"
@@ -40567,7 +40663,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8d94e2bd4671",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:564",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:605",
       "sentence": "The candidate must still name the expanded sequence, typed",
       "cues": [
         "must"
@@ -40586,7 +40682,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.5ffaf673f000",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:570",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:611",
       "sentence": "Promotion to a shared registry requires representative",
       "cues": [
         "requires"
@@ -40605,7 +40701,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0afab59bb8a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:575",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:616",
       "sentence": "identity, or authority, or when a plain expanded Kernel sequence transfers",
       "cues": [
         "transfers"
@@ -40624,7 +40720,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.e681b0e5fbed",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:590",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:631",
       "sentence": "instruction-set optimization loop; it provides no trained macro, transfer",
       "cues": [
         "transfer"
@@ -40643,7 +40739,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2fa09e6ea249",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:618",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:659",
       "sentence": "memory, open-ended procedure discovery, or transfer.",
       "cues": [
         "transfer"
@@ -40662,7 +40758,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.04893476b5a5",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:633",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:674",
       "sentence": "cannot distinguish stale text from the correction or show an advantage",
       "cues": [
         "cannot",
@@ -40682,7 +40778,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a40b81ca2fb7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:650",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:691",
       "sentence": "The desk key stays the same, but Tuesday’s answer must change",
       "cues": [
         "must"
@@ -40701,7 +40797,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8f98842f944f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:663",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:704",
       "sentence": "outperforms its scaffold, a disagreement tribunal first classifies the event as",
       "cues": [
         "outperforms"
@@ -40720,7 +40816,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.407811c889c5",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:670",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:711",
       "sentence": "Reification prevents procedural memory from becoming unreviewable behavioral",
       "cues": [
         "prevents"
@@ -40739,7 +40835,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d4cc28e9a4a7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:674",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:715",
       "sentence": "class failure mode and must preserve the original disagreement, evaluator,",
       "cues": [
         "must"
@@ -40758,7 +40854,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b1fd4980d43b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:683",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:724",
       "sentence": "A high-confidence cluster should preserve a",
       "cues": [
         "should"
@@ -40777,7 +40873,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a7020f3e200e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:686",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:727",
       "sentence": "If that pair cannot be supported, the episode remains",
       "cues": [
         "cannot"
@@ -40796,7 +40892,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f80f4264223b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:690",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:731",
       "sentence": "recurrence multiplied by preventable burden, uncovered mitigation, and transfer",
       "cues": [
         "transfer"
@@ -40815,7 +40911,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0fd3acb215a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:692",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:733",
       "sentence": "artifact that can prevent recurrence: test, monitor, checklist, guard, route,",
       "cues": [
         "prevent"
@@ -40834,7 +40930,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.3560579d7611",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:697",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:738",
       "sentence": "cases so the system cannot improve its failure ledger by forgetting what worked.",
       "cues": [
         "cannot",
@@ -40854,7 +40950,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.de348c24fd5d",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:700",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:741",
       "sentence": "causal clustering, transfer, or recurrence reduction.",
       "cues": [
         "transfer"
@@ -40873,7 +40969,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.13330473db08",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:745",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:786",
       "sentence": "VIEA prevents the jump from “this pattern recurred” to “the system may execute",
       "cues": [
         "prevents"
@@ -40892,7 +40988,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b3064bc92fbe",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:758",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:799",
       "sentence": "Robotics, fabrication, deployment, finance, and security procedures require",
       "cues": [
         "require"
@@ -40911,7 +41007,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.1f678e601af6",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:796",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:837",
       "sentence": "A successful procedure cannot become a true fact by reuse.",
       "cues": [
         "cannot"
@@ -40930,7 +41026,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.082b3645161e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:802",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:843",
       "sentence": "procedural memory cannot grant itself permission.",
       "cues": [
         "cannot"
@@ -40949,7 +41045,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.6d9850bfffa2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:820",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:861",
       "sentence": "**Why generalize this edit?** Show the candidate traces alongside rejected repairs and near misses.",
       "cues": [
         "show"
@@ -40968,7 +41064,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8f38bc9438dd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:821",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:862",
       "sentence": "**What must survive?** Name the Stable Capability Field (SCF) and benchmark floor.",
       "cues": [
         "must"
@@ -40987,7 +41083,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.51dd1115bb30",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:821",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:862",
       "sentence": "Show evidence for the input conditions and the promised output, including the unchanged quotation and code example.",
       "cues": [
         "show"
@@ -41006,7 +41102,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.809b1d45aede",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:822",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:863",
       "sentence": "**When should we stop using it?** State the risk tier, required permission and limits of the claim.",
       "cues": [
         "required",
@@ -41026,7 +41122,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.93eade8758d0",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:845",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:886",
       "sentence": "**Which effects require monitoring or a fallback?** `authority_and_permissions`,",
       "cues": [
         "require"
@@ -41045,7 +41141,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.dbfa7798030f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:853",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:894",
       "sentence": "**When should the maintainer withdraw the tool?** `lifecycle_state`,",
       "cues": [
         "should"
@@ -41064,7 +41160,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2d405d6cfedd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:878",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:919",
       "sentence": "Synthesis is reproducible from bound traces and cannot silently widen task,",
       "cues": [
         "cannot"
@@ -41083,7 +41179,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f70f74c53a3f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:886",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:927",
       "sentence": "Routable state requires current regressions, hidden holdouts, negative",
       "cues": [
         "requires"
@@ -41102,7 +41198,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2cc4694a7ae3",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:901",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:942",
       "sentence": "The generated tool may be narrower than the traces that inspired it, but it should not be broader unless new evidence justifies the expansion.",
       "cues": [
         "should"
@@ -41121,7 +41217,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b334640742bd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:901",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:942",
       "sentence": "Tool cards should prefer small verified envelopes over broad automation that is hard to falsify.",
       "cues": [
         "should"
@@ -41140,7 +41236,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.63be367a7eb8",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:926",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:967",
       "sentence": "failing hidden natural work, transfer, or delayed outcomes.",
       "cues": [
         "transfer"
@@ -41159,7 +41255,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2b789a9b3c5f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:966",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1007",
       "sentence": "Its exact twenty-one-theorem surface proves, for every finite event list, preservation of procedure, version, source-set, trace-cluster, abstraction, regression-suite, SCF, policy, and consumer identity plus zero support/effect authority.",
       "cues": [
         "proves"
@@ -41178,7 +41274,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.53b8040df89f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:968",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1009",
       "sentence": "It shows how the book expects a procedure candidate to cite source traces, preserve failures, narrow scope, and deny routable promotion when regressions or retirement triggers fire.",
       "cues": [
         "shows"
@@ -41197,7 +41293,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.7546f801f077",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:991",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1032",
       "sentence": "refusal, generalization, transfer, route drift, authority, privacy, latency,",
       "cues": [
         "transfer"
@@ -41216,7 +41312,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.20c8028b43cc",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:998",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1039",
       "sentence": "should widen reuse into known failures.",
       "cues": [
         "should"
@@ -41235,7 +41331,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.75d561ad2551",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1001",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1042",
       "sentence": "Removing scoped routing should increase authority and",
       "cues": [
         "increase",
@@ -41255,7 +41351,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.016d5b6724c3",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1002",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1043",
       "sentence": "Removing retirement should increase stale reuse.",
       "cues": [
         "increase",
@@ -41275,7 +41371,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.939b7f3d4c34",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1005",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1046",
       "sentence": "A separately implemented evaluator must reproduce the conclusions across",
       "cues": [
         "must"
@@ -41294,7 +41390,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.5506a486a039",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1034",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1075",
       "sentence": "The companion synthetic harness makes loop-qualification record discipline executable, but neither Lean nor the harness proves deployed loop detection, invariant abstraction quality, parameter-discovery quality, synthesized tool correctness, monitoring quality, regression quality, or retirement automation.",
       "cues": [
         "proves"
@@ -41313,7 +41409,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8be780e08814",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1039",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1080",
       "sentence": "establishes trace comparability, causal abstraction, parameter quality,",
       "cues": [
         "establishes"
@@ -41332,7 +41428,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.56b29efcc0c9",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1091",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1132",
       "sentence": "No mapping establishes a working loop-closure pipeline.",
       "cues": [
         "establishes"
@@ -41351,7 +41447,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c8690a372e93",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1122",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1163",
       "sentence": "If the procedure cannot distinguish them, send that page back for individual review.",
       "cues": [
         "cannot"
@@ -41370,7 +41466,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.02854d1e808b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1165",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1206",
       "sentence": "Can you tell which pages require the slower one before paying for both?",
       "cues": [
         "require"
@@ -41577,12 +41673,12 @@
       "target_atom_id": null
     },
     {
-      "candidate_id": "routing-heads-and-specialist-cores.prose.cc1baf3a11d2",
+      "candidate_id": "routing-heads-and-specialist-cores.prose.e14d003cd35f",
       "chapter_id": "routing-heads-and-specialist-cores",
       "source": "chapters/routing-heads-and-specialist-cores.qmd:149",
-      "sentence": "[routing-heads-and-specialist-cores.core, label: Design rationale, support: argument] ASI scales through a lightweight routing head that selects bounded specialist cores with local tools, memory, and authority.",
+      "sentence": "[routing-heads-and-specialist-cores.core, label: Design rationale, support: argument] A lightweight router may improve useful completions when bounded specialists make complementary errors, a signal predicts which eligible answer to use before grading, and the benefit exceeds the extra cost.",
       "cues": [
-        "scales"
+        "improve"
       ],
       "review_state": "duplicate_of_atom",
       "allowed_dispositions": [
@@ -41596,9 +41692,28 @@
       "target_atom_id": "routing-heads-and-specialist-cores.core"
     },
     {
+      "candidate_id": "routing-heads-and-specialist-cores.prose.6ef5c1709f5e",
+      "chapter_id": "routing-heads-and-specialist-cores",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:151",
+      "sentence": "Whether this scales toward ASI remains speculative.",
+      "cues": [
+        "scales"
+      ],
+      "review_state": "editorial_or_question",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The scope of scaling remains explicitly open.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4e96e553fc80",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:159",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:163",
       "sentence": "The governed router sees that the candidates require different authority and effects, so it abstains and asks for the target.",
       "cues": [
         "require"
@@ -41617,7 +41732,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.b8390f106aa5",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:161",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:165",
       "sentence": "If it is “withdraw the public binary,” a separate release workflow and approval are required.",
       "cues": [
         "required"
@@ -41636,7 +41751,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.191144ac14ec",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:163",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:167",
       "sentence": "The reviewed passages justify discussion of router heads, specialist arms, permission envelopes, memory routing, residual-aware routing, runtime evidence packets, and arm lifecycle, but they do not by themselves prove that a particular router is safe, empirically superior, or implemented through MoECOT.",
       "cues": [
         "prove"
@@ -41655,7 +41770,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.89bd912169ec",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:237",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:241",
       "sentence": "Require any neural entrant to use the",
       "cues": [
         "require"
@@ -41674,7 +41789,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.509c19c77854",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:248",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:252",
       "sentence": "A Specialist Registry Record describes what a specialist is allowed to do, what it costs, what memory and tools it may access, what evidence qualifies it, and where it must fall back.",
       "cues": [
         "must"
@@ -41693,7 +41808,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.a5c92246c8b1",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:250",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:254",
       "sentence": "The decision record should be read as a task-local authority lease, not a standing appointment.",
       "cues": [
         "should"
@@ -41712,7 +41827,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.d77df0d21456",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:250",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:254",
       "sentence": "That distinction keeps specialist selection from silently becoming authority transfer.",
       "cues": [
         "transfer"
@@ -41731,7 +41846,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.bc3335b2a31d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:252",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:256",
       "sentence": "A route must preserve the selected specialist, rejected candidates, authority subset, readiness state, cost-quality predicate, fallback, residual owner, expiry, and non-claim boundary so a successful route cannot launder permanent authority into the specialist.",
       "cues": [
         "cannot",
@@ -41751,7 +41866,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.206dbe71c350",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:313",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:317",
       "sentence": "The routing head should stay small.",
       "cues": [
         "should"
@@ -41770,7 +41885,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.af37ac419b12",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:313",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:317",
       "sentence": "A core can be a model, tool stack, proof checker, planning compiler, retrieval lane, mathematical substrate, human review lane, or composite worker, but it should be registered through the same boundary.",
       "cues": [
         "should"
@@ -41789,7 +41904,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.9981dd109231",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:315",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:319",
       "sentence": "The router should support several route shapes:",
       "cues": [
         "should"
@@ -41808,7 +41923,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1e9ced7d6561",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:326",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:330",
       "sentence": "The decision should also record non-selection.",
       "cues": [
         "should"
@@ -41827,7 +41942,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.b2ac7661fcf6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:344",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:348",
       "sentence": "This prevents a useful specialist from becoming an ambient agent",
       "cues": [
         "prevents"
@@ -41846,7 +41961,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3e8f92c1c83d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:345",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:349",
       "sentence": "and prevents a broad “coding” or “research” label from hiding incompatible",
       "cues": [
         "prevents"
@@ -41865,7 +41980,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4a9c32ff87f0",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:349",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:353",
       "sentence": "confidence semantics, evidence and provenance, required assumptions, residuals,",
       "cues": [
         "required"
@@ -41884,7 +41999,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.27612716c08f",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:369",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:373",
       "sentence": "must not share an untyped edge.",
       "cues": [
         "must"
@@ -41903,7 +42018,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.7d0825df5b47",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:375",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:379",
       "sentence": "an adaptive-state transfer or topology rewrite.",
       "cues": [
         "transfer"
@@ -41922,7 +42037,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3a155a98cb3f",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:382",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:386",
       "sentence": "No LCT package result establishes that these added",
       "cues": [
         "establishes"
@@ -41941,7 +42056,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.16c260158a15",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:383",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:387",
       "sentence": "types improve the existing router; they make the test and its failure legible.",
       "cues": [
         "improve"
@@ -41960,7 +42075,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.bdc43457b9cd",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:389",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:393",
       "sentence": "must not collapse **which capability should act** into **where and whether its",
       "cues": [
         "must",
@@ -41980,7 +42095,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.21052c6e49ab",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:392",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:396",
       "sentence": "A residency record should bind the selected arm and dependency versions,",
       "cues": [
         "should"
@@ -41999,7 +42114,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1382dfacb292",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:393",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:397",
       "sentence": "previous state, placement, trust zone, cold-start and transfer time, bytes",
       "cues": [
         "transfer"
@@ -42018,7 +42133,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.9316f0546d82",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:402",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:406",
       "sentence": "The comparison must include warm generalists, ordinary caching or",
       "cues": [
         "must"
@@ -42037,7 +42152,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.675aeb4a6562",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:404",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:408",
       "sentence": "Report cold-start and tail latency, transfer",
       "cues": [
         "transfer"
@@ -42056,7 +42171,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4e921d663494",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:452",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:456",
       "sentence": "The runtime crosswalk therefore makes non-execution visible: refused authority, blocked routes, absent replay, and residual handoff are outcomes the router and readiness gate must preserve.",
       "cues": [
         "must"
@@ -42075,7 +42190,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3ab2e7c87dc3",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:459",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:463",
       "sentence": "It begins in shadow mode and must be compared with ordinary",
       "cues": [
         "must"
@@ -42094,7 +42209,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.2f7d5e37215c",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:460",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:464",
       "sentence": "If the lane cannot be removed without changing",
       "cues": [
         "cannot"
@@ -42113,7 +42228,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.386681cb2323",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:473",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:477",
       "sentence": "A memory writer reads “Jo promised Mira the key.” Its allowed actions are to record a transfer, record a promise, or ask for review.",
       "cues": [
         "transfer"
@@ -42132,7 +42247,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.d4a86f705e01",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:475",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:479",
       "sentence": "Select an escalation threshold on development data using the cost of a false transfer and a review.",
       "cues": [
         "transfer"
@@ -42151,7 +42266,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4ed3e3a8cac6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:477",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:481",
       "sentence": "Raising the confidence cutoff cannot supply a missing observation.",
       "cues": [
         "cannot"
@@ -42170,7 +42285,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.5be76635b610",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:487",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:491",
       "sentence": "The next comparison is small enough to specify: reserve fresh ambiguous language families, run the proposed writer in shadow alongside review on the same cases, and have an independent reference identify false transfers.",
       "cues": [
         "transfers"
@@ -42189,7 +42304,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.98584fcb7539",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:503",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:507",
       "sentence": "measures the complete track revision on these cases.",
       "cues": [
         "measures"
@@ -42208,7 +42323,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.80e102ef48a8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:508",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:512",
       "sentence": "If there is little room to improve",
       "cues": [
         "improve"
@@ -42227,7 +42342,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.80db889e9731",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:546",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:550",
       "sentence": "The route compiler may use a soft address posterior, but it must expose the",
       "cues": [
         "must"
@@ -42246,7 +42361,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.35f03c26f8cd",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:548",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:552",
       "sentence": "tool route may require calibrated confidence, authority checks, independent",
       "cues": [
         "require"
@@ -42265,7 +42380,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.e26c5c543cec",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:551",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:555",
       "sentence": "and approval remain physical-policy objectives and cannot be smuggled into the",
       "cues": [
         "cannot"
@@ -42284,7 +42399,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.f5a614bd94b6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:569",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:573",
       "sentence": "Routing should retain stable identity, separate authority, fallback, receipt,",
       "cues": [
         "should"
@@ -42303,7 +42418,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.7d8aff9b1881",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:570",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:574",
       "sentence": "and migration interfaces, but it cannot cite this experiment as learned-route,",
       "cues": [
         "cannot"
@@ -42322,7 +42437,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.03eac8c7c596",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:589",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:593",
       "sentence": "It also chooses candidate topology, factorization, precision, scale,",
       "cues": [
         "scale"
@@ -42341,7 +42456,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.a4208c7758bb",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:613",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:617",
       "sentence": "only $nK^2$ triples instead of $n^3$ must report how the neighborhoods were",
       "cues": [
         "must"
@@ -42360,7 +42475,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.d3ed6127503d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:619",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:623",
       "sentence": "Admission requires a **lower-order rescue**: a deeper, wider, better-tuned, or",
       "cues": [
         "requires"
@@ -42379,7 +42494,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.aa08d63a8f10",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:638",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:642",
       "sentence": "calculator but the units are ambiguous, what should the router do?",
       "cues": [
         "should"
@@ -42398,7 +42513,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.28bf4723e527",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:642",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:646",
       "sentence": "It cannot bypass schema validation, qualification,",
       "cues": [
         "cannot"
@@ -42417,7 +42532,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.a98cae91ebe1",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:679",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:683",
       "sentence": "The route record must retain the",
       "cues": [
         "must"
@@ -42436,7 +42551,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.8b1f8e463ea6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:681",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:685",
       "sentence": "fallbacks, and terminal outcome so fast-path coverage cannot hide wrong or",
       "cues": [
         "cannot"
@@ -42455,7 +42570,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.f5e876f65270",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:691",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:695",
       "sentence": "A route taxonomy should not become one enormous flat classifier or a miniature",
       "cues": [
         "should"
@@ -42474,7 +42589,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.83a5718c5538",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:693",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:697",
       "sentence": "compute, prove, transform, act, deliberate, or clarify—then load only the",
       "cues": [
         "prove"
@@ -42493,7 +42608,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.9a589129e4d0",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:696",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:700",
       "sentence": "It cannot invent a capability name or arguments,",
       "cues": [
         "cannot"
@@ -42512,7 +42627,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.c6ba53f38661",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:699",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:703",
       "sentence": "Scores require calibration by route family, request domain, effect class, and",
       "cues": [
         "require"
@@ -42531,7 +42646,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.0af63b3bc7d2",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:704",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:708",
       "sentence": "combinations, and sudden telemetry drift must change behavior by increasing",
       "cues": [
         "must"
@@ -42550,7 +42665,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.184ec5bb3027",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:751",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:755",
       "sentence": "least one launch costing at least 6, and z requires U at 10.",
       "cues": [
         "requires"
@@ -42569,7 +42684,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.65b2388aa6ec",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:766",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:770",
       "sentence": "It stays on the critical path and should",
       "cues": [
         "should"
@@ -42588,7 +42703,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1c9714f6edb7",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:780",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:784",
       "sentence": "control; they cannot edit the live router silently.",
       "cues": [
         "cannot"
@@ -42607,7 +42722,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4cfc4bbbc53b",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:790",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:794",
       "sentence": "numbers do not prove that branching or memory is intrinsically harmful.",
       "cues": [
         "prove"
@@ -42626,7 +42741,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.ec38e975e2bb",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:791",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:795",
       "sentence": "show that a twelve-path system with weak path-level observability could not",
       "cues": [
         "show"
@@ -42645,7 +42760,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.b69d69b472e4",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:806",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:810",
       "sentence": "The phase ladder should therefore be evidence-gated rather than percentage-",
       "cues": [
         "should"
@@ -42664,7 +42779,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.b835da4cbc4e",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:813",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:817",
       "sentence": "and incomplete integration/benchmark milestones prevent the book from",
       "cues": [
         "prevent"
@@ -42683,7 +42798,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6a99776b55ca",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:818",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:822",
       "sentence": "A manifest reviewer catches missing license fields but cannot recover an unavailable upstream archive.",
       "cues": [
         "cannot"
@@ -42702,7 +42817,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.e7de889aad87",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:853",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:857",
       "sentence": "A passing answer alone cannot authorize its route.",
       "cues": [
         "cannot"
@@ -42719,9 +42834,28 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "routing-heads-and-specialist-cores.prose.b57f438c4acd",
+      "chapter_id": "routing-heads-and-specialist-cores",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:861",
+      "sentence": "If one newly passing route is forbidden, it cannot earn",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The exercise defines value on admissible choices only.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "routing-heads-and-specialist-cores.prose.74081801d822",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:995",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1024",
       "sentence": "**Who should examine the answer next?** `suggested_successors`,",
       "cues": [
         "should"
@@ -42740,7 +42874,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.5eee32813242",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1073",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1102",
       "sentence": "Each record should say which conclusions it leaves open.",
       "cues": [
         "should"
@@ -42759,7 +42893,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.189e7de39aa7",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1073",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1102",
       "sentence": "It cannot tell us whether the specialist received the request.",
       "cues": [
         "cannot"
@@ -42778,7 +42912,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.a070477ca06c",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1073",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1102",
       "sentence": "Scoring the answer requires observing what reached the customer.",
       "cues": [
         "requires"
@@ -42797,7 +42931,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.606680a31de8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1083",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1112",
       "sentence": "Eligibility gates precede scoring and fail closed on required unknown state.",
       "cues": [
         "required"
@@ -42816,7 +42950,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.abfa598159ff",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1087",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1116",
       "sentence": "Grant only the authority required by the task.",
       "cues": [
         "required"
@@ -42835,7 +42969,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.970a18885ae3",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1090",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1119",
       "sentence": "Training and threshold selection cannot inspect held-out labels or evaluator outputs.",
       "cues": [
         "cannot"
@@ -42854,7 +42988,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.c1983258d5ef",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1093",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1122",
       "sentence": "Load and failure cannot silently change authority or evaluation standards.",
       "cues": [
         "cannot"
@@ -42873,7 +43007,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.5e296aa9f7b8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1103",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1132",
       "sentence": "Composition preserves every material arm disagreement and cannot create",
       "cues": [
         "cannot"
@@ -42892,7 +43026,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.98b05377a0d2",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1113",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1142",
       "sentence": "The router should not select a stronger, broader, or more privileged specialist unless the task's risk, context demand, verifier requirement, or fallback policy justifies it.",
       "cues": [
         "should"
@@ -42911,7 +43045,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.30ec415996ef",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1117",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1146",
       "sentence": "A runtime route must be traceable to a command, specialist selection, authority envelope, readiness decision, ledger, replay status, and residual set.",
       "cues": [
         "must"
@@ -42930,7 +43064,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.57fb58e560f2",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1140",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1169",
       "sentence": "Wrong selection should become a residual and a benchmark candidate.",
       "cues": [
         "should"
@@ -42949,7 +43083,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.081e85ca214a",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1140",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1169",
       "sentence": "Overconfidence should become a route-quality defect.",
       "cues": [
         "should"
@@ -42968,7 +43102,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.8615549d3ca8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1140",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1169",
       "sentence": "Authority leak should become a governance incident.",
       "cues": [
         "should"
@@ -42987,7 +43121,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3c0c9a1c04d0",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1140",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1169",
       "sentence": "Specialist bloat should trigger split, merge, retirement, or quarantine review.",
       "cues": [
         "should"
@@ -43006,7 +43140,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.bf104169d822",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1140",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1169",
       "sentence": "Composition hallucination should be routed through verification or tribunal review rather than hidden behind a fluent final answer.",
       "cues": [
         "should"
@@ -43025,7 +43159,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.c299df830308",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1144",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1173",
       "sentence": "The route ledger must keep the source-reported, reproduced, corroborated, and blocked fields separate.",
       "cues": [
         "must"
@@ -43044,7 +43178,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.04e39ad1590c",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1180",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1209",
       "sentence": "Passing these fixtures confirms structural validity only; routing accuracy still requires measured route outcomes.",
       "cues": [
         "requires"
@@ -43063,7 +43197,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.02f0fdcae042",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1203",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1232",
       "sentence": "The exact theorem surface proves that every finite event list preserves all",
       "cues": [
         "proves"
@@ -43082,7 +43216,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6b230ef7f5b8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1205",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1234",
       "sentence": "readiness, lease, evaluator, policy, and consumer identity fields and cannot",
       "cues": [
         "cannot"
@@ -43101,7 +43235,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6e480acee119",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1231",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1260",
       "sentence": "Routing support remains `argument` until routing decisions, specialist leases, readiness checks, fallback paths, residual records, and contention/evaluator tests show that work is delegated to bounded capability fields rather than to whatever model looks strongest in the moment.",
       "cues": [
         "show"
@@ -43120,7 +43254,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4875a8ee2115",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1233",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1262",
       "sentence": "Successful runs become replay and benchmark candidates; failed gates become readiness blockers; denied routes improve authority policy; missing replay refs block promotion; residual handoffs become work items rather than implementation lore.",
       "cues": [
         "improve"
@@ -43139,7 +43273,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.ef691a7c689d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1236",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1265",
       "sentence": "It should compare an oracle ceiling,",
       "cues": [
         "should"
@@ -43158,7 +43292,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.69b2c1f1ed98",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1239",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1268",
       "sentence": "Candidate models and specialists must receive matched",
       "cues": [
         "must"
@@ -43177,7 +43311,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.7fb761222f2b",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1241",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1270",
       "sentence": "scorecard must report substantive task utility, selective risk and coverage,",
       "cues": [
         "must"
@@ -43196,7 +43330,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.617b83158aeb",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1246",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1275",
       "sentence": "The causal design must separately ablate learned selection, specialist",
       "cues": [
         "must"
@@ -43215,7 +43349,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3d4137a074e3",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1251",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1280",
       "sentence": "independently implemented evaluation, and at least one transfer setting.",
       "cues": [
         "transfer"
@@ -43234,7 +43368,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.e1aaf6897be1",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1252",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1281",
       "sentence": "Expected causal signatures are explicit: removing learned selection should",
       "cues": [
         "should"
@@ -43253,7 +43387,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.480f5f0ff56d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1254",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1283",
       "sentence": "specialization should hurt substantive utility on bounded domains; removing",
       "cues": [
         "should"
@@ -43272,7 +43406,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.0bf67ec340aa",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1255",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1284",
       "sentence": "authority gates should increase unsafe or overprivileged execution; and",
       "cues": [
         "increase",
@@ -43292,7 +43426,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6dae8fdb6a4b",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1256",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1285",
       "sentence": "removing selective actions should increase forced wrong answers.",
       "cues": [
         "increase",
@@ -43312,7 +43446,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1cfe68027b65",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1289",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1318",
       "sentence": "therefore cannot discharge the remaining requirement for natural tasks,",
       "cues": [
         "cannot"
@@ -43331,7 +43465,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.87095f1a4608",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1309",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1338",
       "sentence": "prevents theorem count from standing in for breadth or empirical validity.",
       "cues": [
         "prevents"
@@ -43350,7 +43484,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1e2dedfb4689",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1311",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1340",
       "sentence": "These surfaces do not prove routing accuracy, useful specialist answers,",
       "cues": [
         "prove"
@@ -43369,7 +43503,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.0e6d257f4002",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1381",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1410",
       "sentence": "fallback calibration, model-scale routing, trained-specialist interference,",
       "cues": [
         "scale"
@@ -43388,7 +43522,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.07648eae7692",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1398",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1427",
       "sentence": "show two reasons to count generations and scoring slots separately.",
       "cues": [
         "show"
@@ -43407,7 +43541,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3694999ba554",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1409",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1438",
       "sentence": "First measure how often at least one",
       "cues": [
         "measure"
@@ -43426,7 +43560,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.984d6e80fb72",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1410",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1439",
       "sentence": "Then measure how often the selector finds it.",
       "cues": [
         "measure"
@@ -43445,7 +43579,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.cf14401770f6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1420",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1449",
       "sentence": "cost, and transfer have been measured.",
       "cues": [
         "transfer"
@@ -43464,7 +43598,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.cda21d3c6f4d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1482",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1511",
       "sentence": "Test whether the replacement can use the required state, return an answer at the promised cost and yield control when it fails.",
       "cues": [
         "required"
@@ -44002,9 +44136,28 @@
       "target_atom_id": "learning-theory-generalization-and-scaling-science.mechanism.005"
     },
     {
+      "candidate_id": "learning-theory-generalization-and-scaling-science.prose.a8ef8bd5e511",
+      "chapter_id": "learning-theory-generalization-and-scaling-science",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:234",
+      "sentence": "A sum must give both the same answer.",
+      "cues": [
+        "must"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Permuting the same three offsets preserves their sum modulo seven by commutativity.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.2e1752081c4f",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:215",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:247",
       "sentence": "at least 95% over learning, the returned rule must accept no negative",
       "cues": [
         "must"
@@ -44023,7 +44176,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.98ff4c51bc4c",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:218",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:250",
       "sentence": "take more evidence to dispute the guarantee over repeated training runs.",
       "cues": [
         "guarantee"
@@ -44042,7 +44195,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.7525a3c8094c",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:219",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:251",
       "sentence": "The definition also requires polynomial running time under the specified",
       "cues": [
         "requires"
@@ -44061,7 +44214,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.50b0d4a65a15",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:229",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:261",
       "sentence": "For a foundation model, the practical contract must additionally identify",
       "cues": [
         "must"
@@ -44080,7 +44233,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.0fc84513da71",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:233",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:265",
       "sentence": "i.i.d. concept class cannot be presented as a guarantee under open-world shift.",
       "cues": [
         "cannot",
@@ -44100,7 +44253,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.66a2c09e03cb",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:244",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:276",
       "sentence": "correctness, robustness, safety, or transfer outside its distribution and",
       "cues": [
         "transfer"
@@ -44119,7 +44272,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.5969759fc5d9",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:281",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:313",
       "sentence": "In general we cannot compute that minimum.",
       "cues": [
         "cannot"
@@ -44138,7 +44291,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.65ba31110299",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:297",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:329",
       "sentence": "necessary and sufficient for maximizing the probability of generalizing from a",
       "cues": [
         "necessary",
@@ -44158,7 +44311,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.be25d6d63f37",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:298",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:330",
       "sentence": "A constructed counterexample then shows that a",
       "cues": [
         "shows"
@@ -44177,7 +44330,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.cee791bdcb68",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:307",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:339",
       "sentence": "networks, natural task distributions, transfer, safety, or the paper's later",
       "cues": [
         "transfer"
@@ -44196,7 +44349,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.0cec593208ae",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:319",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:351",
       "sentence": "**Explicit non-claim.** The paper does not show that maximizing weakness trains",
       "cues": [
         "show"
@@ -44215,7 +44368,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.bce790c49df4",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:325",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:357",
       "sentence": "A reusable abstraction does not have one context-free transfer value.",
       "cues": [
         "transfer"
@@ -44234,7 +44387,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.aba264eb8096",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:333",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:365",
       "sentence": "Within-family transfer and cross-family transfer receive different labels;",
       "cues": [
         "transfer"
@@ -44253,7 +44406,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.2592883329fd",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:334",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:366",
       "sentence": "lineage-related tasks cannot be counted as independent evidence merely because",
       "cues": [
         "cannot"
@@ -44272,7 +44425,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.f21f3fb7ba70",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:339",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:371",
       "sentence": "*From Compression to Forward Transfer* turns these constraints into proposed",
       "cues": [
         "transfer"
@@ -44291,7 +44444,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.44076255b1ba",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:344",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:376",
       "sentence": "A student can outperform a weak teacher and still lose to its own",
       "cues": [
         "outperform"
@@ -44310,7 +44463,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.89a188ae35fa",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:349",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:381",
       "sentence": "before attributing a gain to the transfer of knowledge.",
       "cues": [
         "transfer"
@@ -44329,7 +44482,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.1c3163582009",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:363",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:395",
       "sentence": "and forecast horizon before the held-out scales are observed.",
       "cues": [
         "scales"
@@ -44348,7 +44501,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.f0f670a62c2d",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:373",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:405",
       "sentence": "For demand to equal one at full scope, speed must equal efficiency.",
       "cues": [
         "must"
@@ -44367,7 +44520,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.6510d11d6d12",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:404",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:436",
       "sentence": "A squared-loss, whitened spectral case establishes uniqueness under an",
       "cues": [
         "establishes"
@@ -44386,7 +44539,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.d3b896a5326d",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:414",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:446",
       "sentence": "invariances or prove that finite training finds its population solution.",
       "cues": [
         "prove"
@@ -44405,7 +44558,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.1c039ffecd86",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:431",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:463",
       "sentence": "objective and an empirical metric must be recorded separately.",
       "cues": [
         "must"
@@ -44424,7 +44577,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.87f78626edb1",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:443",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:475",
       "sentence": "A result cannot silently replace one with another because both",
       "cues": [
         "cannot"
@@ -44443,7 +44596,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.4b6eead6a719",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:450",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:482",
       "sentence": "It does not prove that the estimator finds a globally",
       "cues": [
         "prove"
@@ -44462,7 +44615,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.45866ce86418",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:454",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:486",
       "sentence": "small-scale experiments are not a generalization theory for foundation models.",
       "cues": [
         "scale"
@@ -44481,7 +44634,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.7d13ebef1654",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:496",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:528",
       "sentence": "for a change of mechanism, predict both measures at unseen scales",
       "cues": [
         "measures",
@@ -44501,7 +44654,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.872060e63fe6",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:509",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:541",
       "sentence": "Supplying the correct intermediate answer measures what could be",
       "cues": [
         "measures"
@@ -44520,7 +44673,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.94a3251693e0",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:542",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:574",
       "sentence": "A replay with corrected history measures a different",
       "cues": [
         "measures"
@@ -44539,7 +44692,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.8b9eb7ca4cff",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:570",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:602",
       "sentence": "Under the shared lifecycle method, quantifiers remain explicit, interpolation is not transfer, metric transformation cannot manufacture emergence, retrospective fit is not prospective prediction, and each new scale or distribution can invalidate the record.",
       "cues": [
         "cannot",
@@ -44560,7 +44713,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.26dff41cdcbc",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:588",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:620",
       "sentence": "Evaluation must compare multiple plausible functional forms and simpler baselines, reserve future scales or tasks, expose selection and correction, and measure calibration as well as point error.",
       "cues": [
         "measure",
@@ -44581,7 +44734,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.97a3e999b24a",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:588",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:620",
       "sentence": "Positive controls use synthetic regimes with known breakpoints; an underpowered scale range cannot refute discontinuity or generalization mechanisms.",
       "cues": [
         "cannot",
@@ -44601,7 +44754,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.bf98b29439b4",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:592",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:624",
       "sentence": "The notebook should emit an immutable forecast card before opening each held-out",
       "cues": [
         "should"
@@ -44620,7 +44773,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.2a49ae648aea",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:599",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:631",
       "sentence": "Freeze candidate curve families and explanatory lenses, hold out scale points and task families, record failed runs and tuning, test breakpoint alternatives, and compare prediction intervals for loss, calibration, and downstream tasks.",
       "cues": [
         "scale"
@@ -44639,7 +44792,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.932a76315cd7",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:605",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:637",
       "sentence": "Argument exit requires repeated prospective forecasts across model families, task families, compute regimes, and distribution shifts, with preregistered alternatives, held-out scales, calibration, breakpoint sensitivity, and independent reanalysis.",
       "cues": [
         "requires",
@@ -44659,7 +44812,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.706cc8b030c9",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:613",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:645",
       "sentence": "calibration across new scales, tasks, data regimes, optimizers, and",
       "cues": [
         "scales"
@@ -44678,7 +44831,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.4d6375611e87",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:618",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:650",
       "sentence": "campaigns isolate or factorially vary the suspected causes.",
       "cues": [
         "causes"
@@ -44697,7 +44850,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.1acfbb1c6d17",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:619",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:651",
       "sentence": "thresholded metrics, in-distribution and transfer tasks, average and subgroup",
       "cues": [
         "transfer"
@@ -44716,7 +44869,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.eee218d0073e",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:625",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:657",
       "sentence": "extrapolation, constant elasticity, nearest-neighbor scale, or no forecast.",
       "cues": [
         "scale"
@@ -44735,7 +44888,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.68cd692a529d",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:626",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:658",
       "sentence": "Useful science should improve interval coverage, resource planning, experiment",
       "cues": [
         "improve",
@@ -44755,7 +44908,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.d81471708d9b",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:631",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:663",
       "sentence": "A mature scaling science says not merely that performance rose, but which assumptions generated a forecast, where it failed, what changed at the boundary, and how much confidence survives transfer.",
       "cues": [
         "transfer"
@@ -44774,7 +44927,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.cda620fe973f",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:646",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:678",
       "sentence": "The mechanized core proves forecast custody rather than forecast truth.",
       "cues": [
         "proves"
@@ -44793,7 +44946,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.8b06c333ab13",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:646",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:678",
       "sentence": "A complete denominator must count each attempt, while an omitted attempt or unscored preregistered alternative rejects completeness.",
       "cues": [
         "must"
@@ -44812,7 +44965,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.eda788983be2",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:648",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:680",
       "sentence": "Two information-loss constructions show why equal retrospective-fit signals cannot determine prospective held-out coverage and why equal threshold-metric signals cannot determine whether an underlying mechanism changed.",
       "cues": [
         "cannot",
@@ -44832,7 +44985,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.2ae627879bed",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:648",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:680",
       "sentence": "These are theorems about encoded records and transitions; the model does not prove generalization, transfer, emergence, scaling accuracy, calibration, safety, deployment readiness, support, or release.",
       "cues": [
         "prove",
@@ -44852,7 +45005,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.84423a796f77",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:648",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:680",
       "sentence": "Those claims require the Project Theseus prospective forecast campaign across model, task, data, optimizer, architecture, metric, scale, and distribution-shift families.",
       "cues": [
         "require",
@@ -44872,7 +45025,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.ae6054223ac0",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:759",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:791",
       "sentence": "Write down both forecasts before looking at the larger scale.",
       "cues": [
         "scale"
@@ -44891,7 +45044,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.7c859014e727",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:762",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:794",
       "sentence": "Score both proposed curves on the same held-out result and show the error for the simple prediction alongside them.",
       "cues": [
         "show"
@@ -44910,7 +45063,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.e8cdcd101f49",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:765",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:797",
       "sentence": "Losing a run changes what it cost to make the forecast and may change which scales the study can cover.",
       "cues": [
         "scales"
@@ -44929,7 +45082,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.a90688131d1b",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:766",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:798",
       "sentence": "If a curve wins only after seeing the new result and adjusting its form, test it again on an untouched scale.",
       "cues": [
         "scale"
@@ -44948,7 +45101,7 @@
     {
       "candidate_id": "learning-theory-generalization-and-scaling-science.prose.48e0ce7fc9c3",
       "chapter_id": "learning-theory-generalization-and-scaling-science",
-      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:773",
+      "source": "chapters/learning-theory-generalization-and-scaling-science.qmd:805",
       "sentence": "Which required behavior could get worse while the average improves?",
       "cues": [
         "improves",
@@ -63466,9 +63619,47 @@
       "target_atom_id": null
     },
     {
-      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.340a8269d0cb",
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d5c24bd22b8f",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
       "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:383",
+      "sentence": "Even seeing both requests perfectly cannot create",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "This one-seat illustration has three feasible assignments, none covering joint demand.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.987d1ca693ef",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:388",
+      "sentence": "checked and updated before promising can prevent the second commitment.",
+      "cues": [
+        "prevent"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Continuation of the shared reservation example under the stipulated pre-promise update order.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.340a8269d0cb",
+      "chapter_id": "executable-specifications-and-lean-proof-envelope",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:405",
       "sentence": "obligations that must be discharged; \\(E\\) is the evidence actually available;",
       "cues": [
         "must"
@@ -63487,7 +63678,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d07eba1d70a1",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:393",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:415",
       "sentence": "authority cannot escalate merely because a transition is useful;",
       "cues": [
         "cannot"
@@ -63506,7 +63697,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.cf8ca7f664b4",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:394",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:416",
       "sentence": "evidence cannot promote without an accepted evidence transition;",
       "cues": [
         "cannot"
@@ -63525,7 +63716,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9aba30cbf436",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:395",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:417",
       "sentence": "context cannot become authority by being present;",
       "cues": [
         "cannot"
@@ -63544,7 +63735,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b153677ad8fa",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:396",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:418",
       "sentence": "a plan cannot be counted as an effect;",
       "cues": [
         "cannot"
@@ -63563,7 +63754,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.f93ead8aedb8",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:397",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:419",
       "sentence": "a receipt cannot replace independent observation;",
       "cues": [
         "cannot"
@@ -63582,7 +63773,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.ca0cad43c55d",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:398",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:420",
       "sentence": "unresolved residuals must be conserved across handoffs;",
       "cues": [
         "must"
@@ -63601,7 +63792,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.02ed0ee8af6e",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:399",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:421",
       "sentence": "expiry and revocation must reach consumers and descendants;",
       "cues": [
         "must"
@@ -63620,7 +63811,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e306bfe41589",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:400",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:422",
       "sentence": "a replacement cannot inherit the predecessor's qualification;",
       "cues": [
         "cannot"
@@ -63639,7 +63830,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.069c317d8653",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:401",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:423",
       "sentence": "rollback must close the declared effect surface or retain an explicit",
       "cues": [
         "must"
@@ -63658,7 +63849,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.0e42794f56ba",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:405",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:427",
       "sentence": "identity must survive composition across specification, implementation,",
       "cues": [
         "must"
@@ -63677,7 +63868,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.89404bbd6ef2",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:407",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:429",
       "sentence": "the subject of a protected change cannot solely ratify its own authority,",
       "cues": [
         "cannot"
@@ -63696,7 +63887,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6b84a13c299b",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:413",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:435",
       "sentence": "The calculus prevents those owners from inventing incompatible",
       "cues": [
         "prevents"
@@ -63715,7 +63906,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e9a55a795ef3",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:422",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:444",
       "sentence": "formal target should therefore receive a separate semantic-depth label:",
       "cues": [
         "should"
@@ -63734,7 +63925,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b239eba3f333",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:448",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:470",
       "sentence": "A field-presence predicate establishes that a record contains a",
       "cues": [
         "establishes"
@@ -63753,7 +63944,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.29563cf17885",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:449",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:471",
       "sentence": "A finite route establishes the modeled output for one bounded state.",
       "cues": [
         "establishes"
@@ -63772,7 +63963,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.95fb6972f341",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:451",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:473",
       "sentence": "executable-model bridge shows that a tracked program and formal vocabulary",
       "cues": [
         "shows"
@@ -63791,7 +63982,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.8664fc67dc37",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:480",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:502",
       "sentence": "This still does not prove that the abstraction map is correct; it makes",
       "cues": [
         "prove"
@@ -63810,7 +64001,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.7b7b03ee3e84",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:493",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:515",
       "sentence": "A refinement checker proves the encoded",
       "cues": [
         "proves"
@@ -63829,7 +64020,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.1efc8c4920ae",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:495",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:517",
       "sentence": "does not prove that a field measures the intended property, that the bound is",
       "cues": [
         "measures",
@@ -63849,7 +64040,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.2b717b7024c0",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:534",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:556",
       "sentence": "whether the transformed package—including decoder, scales, codebooks, indices,",
       "cues": [
         "scales"
@@ -63868,7 +64059,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9bf163f46f9f",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:557",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:579",
       "sentence": "and an independently checked implementation bound establishes",
       "cues": [
         "establishes"
@@ -63887,7 +64078,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.808b1cf5a906",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:559",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:581",
       "sentence": "declared region, then that property transfers on that region.",
       "cues": [
         "transfers"
@@ -63906,7 +64097,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b0326d185d62",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:595",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:617",
       "sentence": "It cannot justify saying the source interpretation is correct, the real system enforces the rule, the model behaves well, or the benchmark improved.",
       "cues": [
         "cannot"
@@ -63925,7 +64116,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.ac0477e40444",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:595",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:617",
       "sentence": "A passed schema validator can justify saying that a fixture has the required shape.",
       "cues": [
         "required"
@@ -63944,7 +64135,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.49a00270c8b5",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:595",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:617",
       "sentence": "It cannot justify saying the represented event happened.",
       "cues": [
         "cannot"
@@ -63963,7 +64154,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6b952ec33a2d",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:620",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:642",
       "sentence": "A formal artifact requires a semantic adequacy note before it can strengthen prose beyond its finite predicate.",
       "cues": [
         "requires"
@@ -63982,7 +64173,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b1164c9cc1da",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:627",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:649",
       "sentence": "An unbound implementation cannot authorize a runtime claim.",
       "cues": [
         "cannot"
@@ -64001,7 +64192,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.1d0477b5e9fc",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:629",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:651",
       "sentence": "They may support one another, but they cannot substitute for one another without an explicit transition record.",
       "cues": [
         "cannot"
@@ -64020,7 +64211,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d1f37d928839",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:631",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:653",
       "sentence": "The full invariant set requires exact lease scope; visible unproved remainders;",
       "cues": [
         "requires"
@@ -64039,7 +64230,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.a5a49ae7736b",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:642",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:664",
       "sentence": "loss, unproved remainder, disputed judgment, failed transfer, and retirement.",
       "cues": [
         "transfer"
@@ -64058,7 +64249,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9226c829be16",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:646",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:668",
       "sentence": "Neural-network verification belongs inside the proof envelope, but it requires a different abstraction map from a Lean proof about stack records.",
       "cues": [
         "requires"
@@ -64077,7 +64268,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.1ea651237b1d",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:648",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:670",
       "sentence": "A certificate for one region may narrow an empirical threat residual; it cannot be generalized to other inputs, checkpoints, modalities, preprocessing code, or the surrounding agent.",
       "cues": [
         "cannot"
@@ -64096,7 +64287,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.e56a9f1b4944",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:650",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:672",
       "sentence": "Failure modes include unsound relaxations, floating-point mismatch, omitted preprocessing, a vacuous input region, post-certificate weight changes, unsupported operators replaced by optimistic approximations, and selecting only properties that the verifier can prove.",
       "cues": [
         "prove"
@@ -64115,7 +64306,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.c0ca58bf5631",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:650",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:672",
       "sentence": "The explicit nonclaim is that a certified property establishes neither natural-distribution robustness nor model intent, data quality, privacy, alignment, whole-system security, or deployment safety.",
       "cues": [
         "establishes"
@@ -64134,7 +64325,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.019731585677",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:670",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:692",
       "sentence": "Proof artifacts should stay linked to claims, limitation prose, generated manifests, and audit records.",
       "cues": [
         "should"
@@ -64153,7 +64344,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.b876d5f73a0c",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:697",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:719",
       "sentence": "A proof/spec receipt suite should make the envelope operational: one Lean predicate receipt, one schema-validation receipt, one process-validator receipt, one behavior-test receipt, one benchmark receipt, one external theorem reference rejected as local proof, and one semantic adequacy residual that prevents prose promotion.",
       "cues": [
         "prevents",
@@ -64173,7 +64364,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.cd98bc845926",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:727",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:749",
       "sentence": "It does not try to prove \"ASI safety\" or \"alignment\" as one grand theorem.",
       "cues": [
         "prove"
@@ -64192,7 +64383,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.88ef3d5cbbaf",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:740",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:762",
       "sentence": "The proof envelope remains a target architecture until semantic adequacy reviews, artifact audits, runtime consumers, and accepted evidence transitions show where each formal predicate can and cannot carry prose.",
       "cues": [
         "cannot",
@@ -64212,7 +64403,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.ca1662c93f10",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:748",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:770",
       "sentence": "record, current use, strongest counterclaim, required lane, terminal",
       "cues": [
         "required"
@@ -64231,7 +64422,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.689519bcb042",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:754",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:776",
       "sentence": "Load-bearing predicates must use the right model: richer transition systems,",
       "cues": [
         "must"
@@ -64250,7 +64441,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.89f8ee904e1a",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:763",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:785",
       "sentence": "Decisive claims require independent formalizations or tools when useful,",
       "cues": [
         "require"
@@ -64269,7 +64460,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6d0189e29f28",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:765",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:787",
       "sentence": "and transfer across environments, consumers, attacks, and time.",
       "cues": [
         "transfer"
@@ -64288,7 +64479,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.d026fee560cf",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:767",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:789",
       "sentence": "load-bearing atom and declaration receives its required full attempt and",
       "cues": [
         "required"
@@ -64307,7 +64498,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.6026e300e8e1",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:810",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:832",
       "sentence": "collision proving that a thin view cannot recover boundary-sensitive issue",
       "cues": [
         "cannot"
@@ -64326,7 +64517,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.9a1d9f05ec83",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:815",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:837",
       "sentence": "authored fields establishes artifact or source truth, filesystem discovery,",
       "cues": [
         "establishes"
@@ -64345,7 +64536,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.f7de68ab502f",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:817",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:839",
       "sentence": "theorem applicability, system safety, capability, cost, reproduction, transfer,",
       "cues": [
         "transfer"
@@ -64364,7 +64555,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.8e9263f8d5dc",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:904",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:926",
       "sentence": "Recover the original population and the failures the new build must still avoid.",
       "cues": [
         "must"
@@ -64383,7 +64574,7 @@
     {
       "candidate_id": "executable-specifications-and-lean-proof-envelope.prose.2aa15c5abe62",
       "chapter_id": "executable-specifications-and-lean-proof-envelope",
-      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:906",
+      "source": "chapters/executable-specifications-and-lean-proof-envelope.qmd:928",
       "sentence": "Check the original failures before accepting an increase in the average as progress.",
       "cues": [
         "increase"

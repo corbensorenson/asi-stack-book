@@ -146,6 +146,21 @@ def editorial_review() -> dict:
             if before in STATUS_ROW_SUCCESSORS:
                 item["chapter_sha256"] = STATUS_ROW_SUCCESSORS[before]
                 item["reading"] += " December 20. Only the redundant chapter date row changed."
+    # The two teaching additions do not sign new observations on behalf of
+    # earlier reviewers. Bind this reading only to the compared text.
+    additions = {
+        "cbbf9c3dab005bdd469cf021adc2d5dfae37ed36617cce3029ae7f58122a0bcd":
+            ("735c19f3bc9db50f5ccec62aa66ec7dcf992c1ce5ad3a284593ecaf60d55630d",
+             "The four-call example prices supplied mappings and labels. Checkpoint claims are unchanged."),
+        "34c4249e3b6437fa1562facdc532eca9c558822d48cb7a6e1ff0c6b552159859":
+            ("fcf1dc8c79c133bd677443b110e36922587f0bc15eb2517a99bb7f378a444830",
+             "The two-desk enumeration supplies no adapter or register observation. The objection remains."),
+    }
+    for group in ("chapters", "owner_repairs"):
+        for item in review[group].values():
+            if successor := additions.get(item["chapter_sha256"]):
+                item["chapter_sha256"], reason = successor
+                item["reading"] += " December 20. " + reason
     return review
 
 
