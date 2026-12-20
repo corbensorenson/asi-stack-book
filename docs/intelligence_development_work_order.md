@@ -68,15 +68,36 @@ links and cross-edition publication checks remain in M8.
 
 ## M2 · When can the system keep its promise?
 
-- [ ] Extend Leena's appeal in Units 7–8. Give readers a keyboard-accessible
+- [x] Extend Leena's appeal in Units 7–8. Give readers a keyboard-accessible
   exercise and a static worked answer. Vary timing, observations, authority
   and fallback. Distinguish confirmation, arrival, verification and remedy.
-- [ ] In Chapters 1 and 72 state and prove the finite last-choice criterion.
+- [x] In Chapters 1 and 72 state and prove the finite last-choice criterion.
   Mechanize the bounded result in Lean. Give necessity, sufficiency, a shared
   response and counterexamples to a stronger guarantee.
-- [ ] Check all settings independently. Extend to contingent choices, shared
+- [x] Check all settings independently. Extend to contingent choices, shared
   budgets, unreliable action, risk and infeasibility. Explain when to
   change the commitment. Do not infer real service reliability from a proof.
+
+### M2 decision and checks · December 20
+
+Offer confirmation if every group indistinguishable at the last choice
+has a common feasible response. The standby example works even without
+learning the contested fact. Chapters 1 and 72 and Units 7–8 separate this
+test from pickup, arrival, appeal and remedy. The [exercise](../experiments/intelligence_development/dispatch.html)
+adapts the design review's two-rider example. The literature check compared
+the observation restriction with [Chatterjee et al., §2 and Theorem 3.9](https://lmcs.episciences.org/1094/pdf).
+That work addresses strategies over histories and richer winning conditions.
+Treat this one-choice exercise as pedagogy, without a priority claim.
+It introduces no new paper assignment or chapter support change.
+
+From `lean/`, `lake env lean ../experiments/intelligence_development/Promise.lean`
+checked the equivalence and four examples. A separate action enumeration
+in the reading-route test matched all 56 UI states in local Chrome.
+Keyboard reset, static answer and overflow checks passed at widths 320,
+390, 768, 821 and 1200 with scripting on and off where applicable.
+Reader, claim, substance and deployment harness checks passed. The
+generated resource list includes both exercise files. Test packaged
+links and all editions together in M8.
 
 ## M3 · Where can a missing ability come from?
 

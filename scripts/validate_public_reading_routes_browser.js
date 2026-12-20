@@ -1032,6 +1032,59 @@ async function checkReplayDownload(archive, filename) {
   assert.equal(payload, require("node:crypto").createHash("sha256").update(local).digest("hex"));
 }
 
+// Enumerate actual actions in each possible world, intersect by observed reply.
+// The exercise itself uses a closed-form decision rule.
+async function checkDispatch(context) {
+  const page = await context.newPage();
+  try {
+    await page.setViewportSize({width:320, height:720});
+    const response = await page.goto(root + "experiments/intelligence_development/dispatch.html");
+    assert(response.ok());
+    await page.getByLabel("Portal copy").press("ArrowRight");
+    assert.equal(await page.locator("#verdict").innerText(), "One seat is enough");
+    await page.getByRole("button", {name:"Reset"}).press("Enter");
+    await page.waitForFunction(() => document.querySelector("#board").dataset.open === "no");
+    const options = await page.evaluate(() => {
+      const form = document.querySelector("form");
+      const results = [];
+      for (const source of ["copy", "clerk"])
+        for (const grant of ["dispatch", "none"])
+          for (const spare of ["no", "yes"])
+            for (let lag = 0; lag <= 6; lag++) {
+              const inputs = { source, grant, spare, lag };
+              for (const [name, value] of Object.entries(inputs)) form.elements.namedItem(name).value = value;
+              form.dispatchEvent(new Event("input", {bubbles:true}));
+              results.push({...inputs, actual:document.querySelector("#board").dataset.open,
+                verdict:document.querySelector("#verdict").innerText,
+                width:document.documentElement.scrollWidth});
+            }
+      return results;
+    });
+    assert.equal(options.length, 56);
+    for (const {source, grant, spare, lag, actual, verdict, width} of options) {
+      const groups = new Map();
+      for (const priority of ["Leena","waiting"]) {
+        const reply = source === "clerk" ? priority : "no upload";
+        const actions = [
+          {name:priority, granted:grant === "dispatch", finish:55+lag+1},
+          {name:"standby", granted:spare === "yes", finish:56},
+        ].filter(a => a.granted && a.finish <= 60).map(a => a.name);
+        const previous = groups.get(reply) ?? actions;
+        groups.set(reply, previous.filter(a => actions.includes(a)));
+      }
+      const choices = [...groups.values()];
+      const possible = choices.every(actions => actions.length > 0);
+      const oneSeat = choices.every(actions => actions.some(a => a !== "standby"));
+      assert.equal(actual, possible ? "yes" : "no");
+      assert.equal(verdict, oneSeat ? "One seat is enough" :
+        possible ? "Both rides can be confirmed" : "No guaranteed confirmation");
+      assert(width <= 320, "Dispatch exercise overflows a phone screen");
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkCapacityExplorer(context) {
   const page = await context.newPage();
   try {
@@ -1177,6 +1230,7 @@ async function main() {
         await checkKnowledgeGraph(context, root);
         return;
       }
+      await checkDispatch(context);
       await checkCapacityExplorer(context);
       await checkStudyReplays(context);
       if (process.argv[3] === "--studies-only") return;

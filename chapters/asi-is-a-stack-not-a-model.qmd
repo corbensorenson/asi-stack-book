@@ -4,7 +4,7 @@ chapter_id: "asi-is-a-stack-not-a-model"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-12-12"
+last_updated: "2026-12-20"
 primary_sources:
   - "viea"
   - "beastbrain"
@@ -258,6 +258,30 @@ can enforce and audit them. Conversely, a graph of many agents is not a
 governed stack when they share unbounded credentials, copy unversioned context,
 approve one another, and report success without independent effect checks.
 Modularity is an implementation choice; accountable separation is the thesis.
+
+### Before you promise the ride {#promise-before-intake}
+
+At 17:55 a dispatcher promises to confirm a ride for the person with
+priority by 18:00. Two people are waiting. The computer shows no upload
+for Leena. She has a paper receipt. Does it cover this renewal? If it
+does, she gets the last seat. Otherwise the other rider gets it.
+A pause is permitted. At 18:00 a pause still leaves someone without a
+confirmation.
+
+[Try dispatching the ride](../experiments/intelligence_development/dispatch.html).
+A copy of the portal leaves both cases possible. The clerk can tell them
+apart. With a minute needed to allocate and confirm, a correct reply at
+18:00 comes too late. Even an instant reply helps only if somebody on duty
+can act on it. There is another solution. A separately authorized standby
+service could take both people without asking which renewal the receipt
+covers. That costs a second place and leaves eligibility unsettled.
+
+Before accepting work, list the situations that will still look alike
+when action must begin. Is there a permitted response in each group that
+works throughout that group? If the answer is no, buy earlier evidence,
+change the available actions or narrow the offer while there is still
+time to seek another service. A well-documented refusal can still leave
+an existing duty unmet. [Test the rule and its assumptions](executable-specifications-and-lean-proof-envelope.qmd#common-response).
 
 ## Strong alternatives and what would decide between them
 

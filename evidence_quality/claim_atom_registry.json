@@ -98,13 +98,13 @@
     "review_state_counts": {
       "semantically_reviewed": 4064
     },
-    "prose_candidate_count": 4251,
+    "prose_candidate_count": 4256,
     "prose_review_state_counts": {
       "duplicate_of_atom": 1862,
       "editorial_or_question": 176,
-      "historical_or_source_report": 402,
+      "historical_or_source_report": 404,
       "material_atom": 3,
-      "nonmaterial_explanation": 1808
+      "nonmaterial_explanation": 1811
     },
     "support_state_effect": "none"
   },
@@ -2204,7 +2204,7 @@
       "owner": "asi-is-a-stack-not-a-model",
       "role": "prose",
       "ordinal": 40,
-      "manifest_pointer": "chapters/asi-is-a-stack-not-a-model.qmd:413",
+      "manifest_pointer": "chapters/asi-is-a-stack-not-a-model.qmd:437",
       "proposition": "A handoff whose consumer cannot identify its required input artifact or authority ceiling should fail closed with an explicit missing-contract record.",
       "proposition_type": "executable",
       "claim_label": "Design rationale",
