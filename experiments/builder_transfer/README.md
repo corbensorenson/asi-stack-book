@@ -48,3 +48,73 @@ usage counters with observed logs, preserve first attempts, report
 family contrasts with uncertainty and dissent, and apply the rule only
 to the measured population. A new measured analysis requires a separate
 reviewed entry point. This rehearsal rejects real data by design.
+
+## Three proposed research decisions
+
+The [experiment appendix](../../appendices/research-experiment-templates.qmd#fund-one-test)
+owns the version 1 designs, comparators, budgets, stop rules and worked
+answers. From this folder run `python3 -ISB frontiers.py --json` to
+recount the invented examples. The script tests decisions on supplied
+counts. It neither trains a system nor simulates the policies. It
+cannot establish a win rate or license a new study. Keep these design
+checks outside the transfer pilot.
+
+| Question | Canonical design rationale and narrow prospective proxy | What a failure could change |
+|---|---|---|
+| [F1](../../appendices/research-experiment-templates.qmd#editor-test) | `recursive-self-improvement-boundaries.core` · independent selection of a proposed change on two fresh targets | If matched search wins on the other target, withhold the editing job. A solver improvement can still be useful. |
+| [F2](../../appendices/research-experiment-templates.qmd#review-test) | `reflexive-model-world-systems.core` · practice affects timely restoration while observation changes | If only visibility improves, restore independent labels before changing staffing. A different training schedule remains possible. |
+| [F3](../../appendices/research-experiment-templates.qmd#scale-test) | `routing-heads-and-specialist-cores.core` · a larger menu changes timely verified delivery | If coverage saturates, test the checking budget before adding specialists. A different search order remains possible. |
+
+### Requirements for a future measurement
+
+No outcome-bearing run is admitted. Preserve the [competence standard](../../docs/claim_bearing_experiment_competence_standard.md)
+and the [study rule](../../appendices/research-experiment-templates.qmd#frontier-gate).
+A later team must commit a separately reviewed implementation and
+sampling frame, specific generators and source rights, independence
+and overlap audit, tool versions, resource conversion to actual compute
+and labor, approval and named custody. The unit is a family. Draw a
+fresh generator seed per family and split by parent before any tuning.
+Counterbalance order within blocks. Use a second seed on practice to
+check stability. Repeated draws from one parent share one vote. Keep
+all three questions separate from claims of general intelligence.
+
+1. Give simple and proposed methods equal engineering time, lawful
+   information, recovery chances and instrumentation. Include failed
+   runs and evaluation work. Freeze participant and grader access
+   separately. Limit every method to declared structured actions.
+   No external effects. Keep the hidden scorer outside all writable
+   state. Any grader access or shared search cache invalidates the run.
+2. On disjoint development cases check that edits actually load on
+   a fresh start, that a practice intervention changes a later action,
+   and that each added solver contributes a distinct candidate. Verify
+   a planted two-case advantage, a one-case shortfall, an exact tie
+   and a one-case regression. Try a hand-constructed best choice before
+   tuning. Diagnose and repair once on practice within the same budget
+   for every arm. Reserve one of the eight settings for an independently
+   implemented challenger. Require a competent ordinary reference and
+   realistic headroom. Do not spend confirmation cases on debugging.
+3. Keep a clause-by-clause independent judge, separate from selection.
+   Freeze blinded calibration with safe refusals, needless refusals,
+   bad formats, wrong decisions, unsafe changes and correct effects.
+   Record raw attempts, disagreements, false accepts and rejects, missing
+   counts, clock overruns and actual resource use per arm. If the judges
+   disagree on a primary grade, preserve both records and suspend that
+   comparison. Do not convert broken evidence into a failed task.
+4. Validate the sample assumptions with independent development data.
+   The proposed bound assumes independent binary block wins and a
+   common target distribution. It allows any within-family dependence.
+   Five percent loss removes up to twelve assured wins from 240. With
+   180 apparent wins, twelve unresolved wins leave 168, just enough
+   to clear the lower limit. Thirteen leave the decision open. Recheck
+   sensitivity to clock prices, generator mix and the ordering seed
+   on practice. If infeasible, redesign before opening. Freeze the
+   entire denominator. Retain invalid and missing outcomes with reason.
+   No post-opening tuning, rule changes or second tries.
+
+Classify a failed measurement once. N0 covers broken instruments, N1
+implementation failure and N2 the wrong proxy or regime. A competent
+negative in one setting reaches at most N3. N4 needs convergent tests
+of independent competent implementations. N5 needs natural settings,
+independent reproduction and the stronger safeguards in the standard.
+An unresolved interval supplies no negative verdict. None of these
+levels is earned merely by running the examples here.
