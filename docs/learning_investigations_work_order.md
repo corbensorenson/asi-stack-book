@@ -85,3 +85,15 @@ without recording them.
 ## Execution record
 
 Goal activated. M1 first, followed by M2 and M3.
+
+### M1 verified
+
+Seed 13 matched the saved parent and supervised weight digests. At steps
+50 and 100 three tickets were right each time, with only one shared.
+The viewer carries all 162 observations. The connected prefix retained
+the early position gradient (0.06460), the detached one lost it and the
+planted row swap changed the cross-row gradient norm from 0 to 0.228.
+The original training baseline and course archive remain unchanged.
+Fresh CPU replay, offline checks, the two viewer and mutation tests and
+source course validation passed. No inference about performance between
+checkpoints or on a new population follows.

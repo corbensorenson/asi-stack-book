@@ -125,9 +125,23 @@ For a [fresh CPU run](experimental-training-science.qmd#reproduction),
 use a Unix environment with PyTorch and NumPy installed. The measured loop took about
 2.4 seconds on one Apple silicon machine. Allow extra time for imports.
 Process high water was about 278 MB. No external dataset, model download
-or online account is needed. Only the original experiment and its
-labeled follow-up on these journeys were run. Larger-scale comparisons,
+or online account is needed. The v1 archive retains its original runs. The new observations below
+travel separately. Larger-scale comparisons,
 homework extensions and alternative training designs remain exercises.
+
+### Watch a ticket change {#learning-supplement}
+
+[Download the companion script](../experiments/course_lab/learning.py)
+and [its small record](../experiments/course_lab/learning.json). Save both
+with those filenames beside `check.py` in the extracted v1 folder.
+Run `python3 -ISB learning.py` with Python 3.12. This checks the saved
+observations without fitting a model. The [checkpoint viewer](experimental-training-science.qmd#watch-the-tickets)
+also works without installing Python.
+
+To repeat the calculations and fitting, use `python3 -B learning.py --fresh`
+with PyTorch 2.8.0 and NumPy on CPU. The script checks exact results on
+the original runtime. A different numerical library may produce different
+weights. Inspect the first disagreement before comparing scores.
 
 ## Connect the course to the book
 

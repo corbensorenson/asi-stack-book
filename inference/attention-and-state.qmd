@@ -183,6 +183,39 @@ Report token changes separately from numerical differences.
 
 </details>
 
+### Same scores, different lesson {#cache-backward}
+
+A cache passes every forward check. Can you use it unchanged for training?
+Imagine photocopying a page of calculations. You can read the numbers.
+Can you still trace how each number depends on an earlier choice?
+
+[Karpathy’s microGPT](https://karpathy.github.io/2026/02/12/microgpt/)
+keeps earlier keys and values connected to the computation that produced
+them. In our [CPU exercise](../training/guide.qmd#learning-supplement),
+read `ask 2 east east east` and predict **the first stop**, `@3`.
+Split just before the last word. Compare a single pass with two ways
+of carrying the first four tokens forward. Detaching the cache keeps
+its values and cuts the backward paths through them.
+
+| How the model read the prompt | Loss | Gradient norm for positions 0–3 |
+|---|---:|---:|
+| All five tokens together | 3.0960624 | 0.06460 |
+| Connected prefix | 3.0960624 | 0.06460 |
+| Detached prefix | 3.0960624 | 0 |
+
+The largest score difference was below $10^{-10}$ in both comparisons.
+The connected computation also matched the full parameter gradient to
+that tolerance in Euclidean norm. With detachment the gradient difference
+had norm 1.091. Why check position embeddings? A word like *east* occurs
+on both sides. Its shared embedding can still receive credit from the last
+word. Only the prefix used positions zero through three.
+
+For serving, no update is requested. For full backpropagation, test the
+[derivative](../training/how-neural-networks-learn.qmd#pencil-step) too.
+This deliberately changed one path at initialization, with seed 41,
+float64 and one loss. It tells us where credit stopped. It cannot tell
+us which trained model would do better.
+
 ## Run the four-position check {#itinerary-replay}
 
 The first ticket machine in this course read five symbols and printed

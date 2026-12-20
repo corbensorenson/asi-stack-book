@@ -174,6 +174,10 @@ interpreter. The finite difference costs two forward evaluations for
 one coordinate. Doing that for 6,966 coordinates would take 13,932
 evaluations. Reverse differentiation shares intermediate calculations.
 
+[Try the same prediction with two different gradients](../inference/attention-and-state.qmd#cache-backward).
+Predict which earlier inputs lose their learning signal when a cache
+stores only their numerical values.
+
 ## Why a correct step can still fail
 
 **Initialization.** Give every hidden unit identical input and output

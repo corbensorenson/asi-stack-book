@@ -338,6 +338,8 @@ def write_quarto(structure: dict, files: ProjectionFiles | None = None) -> None:
         "experiments/journey_capstone/protocol.json",
         "experiments/journey_capstone/run.json",
         "experiments/journey_capstone/repeat.json",
+        "experiments/course_lab/learning.py",
+        "experiments/course_lab/learning.json",
         "experiments/course_lab/course-lab-v1.zip",
         "experiments/maintenance_observation/replay.zip",
         "experiments/review_capacity/replay.zip",

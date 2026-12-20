@@ -190,6 +190,134 @@ are fixed.
 An overfit-one-batch test is a plumbing check. It deliberately rewards
 memorization. Never include that batch as evidence of generalization.
 
+### Whose journey changed my answer? {#broken-batch}
+
+Two rows enter a ticket machine. Both passengers travel east three
+times. One starts at 2 and the other at 3. The loss is falling.
+A colleague changes only the second passenger’s start and the first
+passenger’s score moves. Where would you look first?
+
+<details><summary>Open the batch at the model boundary</summary>
+
+1. Decode what the model actually received. The two inputs must read
+   `ask 2 east east east` and `ask 3 east east east`. Walk each route.
+   The targets must be `@5` and `@6` in that order. Swapping the labels
+   leaves the batch histogram intact. Our independent walk rejects it.
+2. Force all 22 logits equal. Each response then costs $\log 22$,
+   about 3.091 nats. The swapped labels pass this check too. Random
+   weights need not give uniform scores.
+3. Hide the entire journey. Stops 2, 3 and 4 tie for the most training
+   destinations. Taking the first observed winner, `@2`, gets three
+   validation journeys right. How often does the learner beat that?
+4. Differentiate the first passenger’s correct-ticket score with respect
+   to the **second row’s input embeddings**. This model processes rows
+   independently. The norm was zero. We split both rows in half and
+   deliberately exchanged the two inner halves with a transpose.
+   The batch kept its shape, but the norm rose to 0.228. Inspect
+   `diagnose` in the [companion script](guide.qmd#learning-supplement).
+
+</details>
+
+This adapts [Karpathy’s debugging recipe](https://karpathy.github.io/2019/04/25/recipe/).
+A shared weight can affect both rows. Test the individual inputs.
+If the architecture deliberately aggregates across examples, derive
+the expected dependencies before treating a connection as a fault.
+
+### Which passengers changed trains? {#watch-the-tickets}
+
+[Karpathy sampled text during training](https://karpathy.github.io/2015/05/21/rnn-effectiveness/).
+Here we follow the same 27 validation requests at six fixed points.
+We repeated seed 13 with the original pretraining and supervised
+updates. Both sets of weights matched the archived digests.
+At update zero the learner has seen routes but has yet to learn
+the ticket format. Each row compares with the preceding observation.
+
+| Updates | Valid | Right | Kept | Gained | Lost | Still wrong |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | — | — | — | — |
+| 1 | 0 | 0 | 0 | 0 | 0 | 27 |
+| 5 | 6 | 2 | 0 | 2 | 0 | 25 |
+| 25 | 27 | 1 | 0 | 1 | 2 | 24 |
+| 50 | 27 | 3 | 0 | 3 | 1 | 23 |
+| 100 | 27 | 3 | 1 | 2 | 2 | 22 |
+
+**Predict.** At update 50 a passenger starting at 5 travels west,
+east, east and receives the correct `@6`. By update 100 the model
+assigns that ticket a higher probability. Does it still print it?
+
+```{=html}
+<div id="ticket-viewer" hidden>
+  <label for="ticket-journey">Choose a validation journey</label>
+  <select id="ticket-journey"></select>
+  <div aria-live="polite" aria-atomic="true">
+    <p id="ticket-answer"></p>
+    <div id="ticket-trace"></div>
+  </div>
+</div>
+<style>
+#ticket-viewer{background:#f4f8f6;color:#153332;border:1px solid #92b4ab;border-radius:12px;padding:1em;margin:1.25em 0;font-size:.94em}
+#ticket-viewer label{font-weight:650;display:block}
+#ticket-journey{width:100%;font:inherit;padding:.5em;border:1px solid #447469;border-radius:6px;margin:.4em 0 .85em;background:white;color:#163638}
+#ticket-journey:focus-visible{outline:3px solid #b05524}
+#ticket-trace>div{display:grid;grid-template-columns:3ch minmax(4em,1fr) 4.3em 5.1em;gap:.4em;align-items:center;font-variant-numeric:tabular-nums;padding:.4em 0;border-top:1px solid #ceded9}
+#ticket-trace .prob{display:block;grid-column:1/-1;height:.48em;border-radius:4px;background:linear-gradient(to right,var(--bar) var(--p),#d9e5e3 var(--p))}
+@media(max-width:420px){#ticket-viewer{font-size:.84em;padding:.7em}}
+</style>
+<script>
+(() => {
+  const journeys = [["1 east east east","@4",[["2",0.009676],["2",0.0180774],["@4",0.1169434],["@2",0.0570012],["@2",0.0375173],["@2",0.0321162]]],["2 east east stay","@4",[["2",0.004471],["2",0.0093461],["2",0.1046821],["@2",0.0652984],["@2",0.0371005],["@2",0.0362805]]],["3 east east west","@4",[["east",0.0058591],["west",0.0128172],["@4",0.1190901],["@2",0.0746873],["@2",0.049916],["@2",0.0781347]]],["4 east stay east","@6",[["\u003cend>",0.002809],["\u003cend>",0.0060325],["@4",0.0472479],["@4",0.0610335],["@3",0.11204],["@4",0.1769634]]],["5 east stay stay","@6",[["\u003cend>",0.0031198],["\u003cend>",0.006511],["\u003cend>",0.0615418],["@5",0.0797968],["@5",0.1776609],["@6",0.272578]]],["6 east stay west","@6",[["east",0.0022161],["\u003cend>",0.0047288],["\u003cend>",0.0468376],["@5",0.1066782],["@5",0.2481191],["@5",0.2808781]]],["0 east west east","@1",[["east",0.0012751],["east",0.002821],["east",0.0379974],["@2",0.1345375],["@6",0.119429],["@0",0.2448384]]],["1 east west stay","@1",[["east",0.0045192],["east",0.0092751],["@6",0.0755295],["@2",0.1604573],["@2",0.0946951],["@2",0.1699327]]],["2 east west west","@1",[["east",0.0015737],["east",0.0034005],["2",0.0484691],["@2",0.1855876],["@2",0.119474],["@2",0.2287062]]],["3 stay east east","@5",[["west",0.0018735],["west",0.003737],["@4",0.0284035],["@2",0.0695614],["@3",0.0585618],["@3",0.0455986]]],["4 stay east stay","@5",[["\u003cend>",0.0014983],["\u003cend>",0.003404],["\u003cend>",0.0311784],["@4",0.120842],["@3",0.1623193],["@4",0.168705]]],["5 stay east west","@5",[["\u003cend>",0.0018499],["\u003cend>",0.0035906],["\u003cend>",0.0342431],["@2",0.1522952],["@5",0.1976898],["@6",0.1926925]]],["6 stay stay east","@0",[["stay",0.0018524],["stay",0.004015],["stay",0.068328],["@0",0.2015158],["@6",0.1891822],["@0",0.3331613]]],["0 stay stay stay","@0",[["east",0.001793],["east",0.0039458],["east",0.0791924],["@2",0.192141],["@0",0.2105915],["@0",0.3362623]]],["1 stay stay west","@0",[["stay",0.0011276],["stay",0.0025124],["west",0.0379707],["@2",0.1484655],["@2",0.1207793],["@2",0.1362987]]],["2 stay west east","@2",[["stay",0.0010832],["stay",0.0023386],["3",0.0263021],["@3",0.1906082],["@3",0.2083014],["@3",0.2838661]]],["3 stay west stay","@2",[["stay",0.000672],["stay",0.001517],["stay",0.0324833],["@3",0.1725013],["@3",0.1339006],["@3",0.1405971]]],["4 stay west west","@2",[["\u003cend>",0.0021541],["\u003cend>",0.0043781],["\u003cend>",0.0300347],["@4",0.0810836],["@3",0.0379184],["@3",0.0540147]]],["5 west east east","@6",[["\u003cend>",0.002314],["\u003cend>",0.0054134],["@4",0.0648001],["@0",0.0955799],["@6",0.1971496],["@0",0.2393639]]],["6 west east stay","@6",[["stay",0.0032081],["\u003cend>",0.0066748],["\u003cend>",0.0581991],["@0",0.112464],["@0",0.2482576],["@0",0.238002]]],["0 west east west","@6",[["west",0.0012146],["west",0.0029209],["west",0.0384379],["@0",0.0994861],["@0",0.2018772],["@0",0.2348429]]],["1 west stay east","@1",[["stay",0.0025071],["stay",0.0062848],["stay",0.0843693],["@2",0.1669324],["@2",0.123234],["@2",0.2195984]]],["2 west stay stay","@1",[["stay",0.0028819],["stay",0.0065976],["route",0.0780186],["@2",0.1860985],["@3",0.1345928],["@2",0.2876933]]],["3 west stay west","@1",[["stay",0.0008892],["stay",0.0021711],["stay",0.0510383],["@4",0.1856301],["@3",0.1042021],["@3",0.1793481]]],["4 west west east","@3",[["\u003cend>",0.0032216],["\u003cend>",0.0062729],["route",0.0317903],["@4",0.1677551],["@4",0.343118],["@4",0.1959572]]],["5 west west stay","@3",[["\u003cend>",0.0051295],["\u003cend>",0.0095233],["route",0.0444706],["@4",0.0766084],["@5",0.0738795],["@4",0.0424349]]],["6 west west west","@3",[["stay",0.0035113],["stay",0.0064919],["stay",0.0331976],["@4",0.0601638],["@5",0.0534883],["@4",0.022728]]]];
+  const select = document.getElementById('ticket-journey');
+  const trace = document.getElementById('ticket-trace');
+  journeys.forEach(([prompt], i) => select.add(new Option('ask ' + prompt, i)));
+  select.value = '18';
+  function draw() {
+    const [,target, steps] = journeys[select.value];
+    document.getElementById('ticket-answer').textContent =
+      'Correct ticket ' + target + ' · Each bar shows its probability on a 0–100% scale.';
+    trace.replaceChildren();
+    const labels = ['Step', 'Output', 'Result', 'Chance'];
+    const row = fields => {
+      const line = document.createElement('div');
+      for (const s of fields) {
+        const field = document.createElement('span');
+        field.textContent = s;
+        line.append(field);
+      }
+      trace.append(line);
+      return line;
+    };
+    row(labels).style.fontWeight = 'bold';
+    steps.forEach(([token,p], i) => {
+      const hit = token === target;
+      const result = hit ? 'Right' : token.startsWith('@') ? 'Wrong' : 'Invalid';
+      const line = row([[0,1,5,25,50,100][i],token,result,(100*p).toFixed(2)+'%']);
+      const bar = document.createElement('span');
+      bar.className = 'prob';
+      bar.style.setProperty('--p', (100*p)+'%');
+      bar.style.setProperty('--bar', hit ? '#006452' : '#a24714');
+      line.append(bar);
+    });
+  }
+  select.addEventListener('change',draw);
+  draw();
+  document.getElementById('ticket-viewer').hidden = false;
+})();
+</script>
+```
+
+<details><summary>What the unchanged total hides</summary>
+
+It prints `@0`. The probability of `@6` rose from 19.7% to 23.9%,
+but a rival overtook it. Only one of the three correct answers at
+update 50 stayed correct. Two others replaced the two lost passes.
+Even the final three matches tie the constant rule above.
+
+</details>
+
+These are development observations from one run. They cannot tell us
+what happened between checkpoints. No step was selected for deployment.
+Keep the [earlier test comparison](#six-passengers) separate.
+
 ## Estimate the difference you actually observed {#paired-results}
 
 Run `python3 -B steps.py` from the lab. For each seed, classify each

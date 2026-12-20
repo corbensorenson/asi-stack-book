@@ -112,6 +112,11 @@ separately. Equal answers alone cannot tell you which state was read.
 [Check what the answering route could express](https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#answer-range)
 before spending another training hour.
 
+Two programs can even agree on every score while teaching different
+lessons. [Cut the backward path](https://corbensorenson.github.io/asi-stack-book/inference/attention-and-state.html#cache-backward),
+then [follow one passenger across six checkpoints](https://corbensorenson.github.io/asi-stack-book/training/experimental-training-science.html#watch-the-tickets).
+Which correct tickets survive?
+
 ## Data Order Is Part of the Mechanism
 
 A dataset is not just a bag of examples. Selection, filtering, weighting,
