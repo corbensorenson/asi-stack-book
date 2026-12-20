@@ -20,7 +20,7 @@ Lee responsible for review. Compare LS-13 (absence), LS-15 (unknown),
 LS-16 (late), LS-19 (confirmation with a dispute) and LS-31 (pickup).
 
 Now save a copy as `mine.json`. Change only `read` from `always` to
-`conflict`. Predict which of LS-07 and LS-28 will change. Try `never` as well.
+`conflict`. Predict which of LS-07 and LS-28 will change. Try `never` as well. Use the unchanged `starter.json` to reset.
 
 ```sh
 python3 -ISB practice_desk.py mine.json --suite

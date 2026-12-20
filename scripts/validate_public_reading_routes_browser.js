@@ -1433,11 +1433,18 @@ async function checkBuilderPaths(browser) {
     const page=await ctx.newPage();
     page.setDefaultTimeout(6000);
     try {
-      await page.goto(root+"index.html");
-      const start = page.locator('main a[href$="#five-paths"]').first();
-      assert(await start.isVisible());
-      await start.click();
-      await page.waitForURL(root+hub+"*");
+      for (const entry of ["reader/", "reader/first-lesson.html", "index.html"]) {
+        await page.goto(root+entry);
+        const start = page.getByRole("link", {name:"Choose a task", exact:true});
+        assert(await start.isVisible());
+        assert.equal(await start.evaluate(a=>a.href),root+hub+"#five-paths");
+        await start.press("Enter");
+        await page.waitForURL(root+hub+"#five-paths");
+        await page.reload();
+        assert(await page.locator("main #five-paths").isVisible());
+        assert.equal(await page.locator('main #five-paths a[href$="desk.zip"]').first().evaluate(a=>a.href),
+                     root+"experiments/last_shift/desk.zip");
+      }
       const routes=await page.locator("main #five-paths section[id^=path-]").evaluateAll(sections =>
         sections.map(s=>[s.id,Array.from(s.querySelectorAll("a[href]"),a=>a.href)
           .filter(h=>h.includes(".html#")&&!h.includes("research-experiment-templates.html#"))]));

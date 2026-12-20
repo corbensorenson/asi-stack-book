@@ -48,6 +48,29 @@ or [mechanism and symptom lookup](../assets/examples/model-research-routes.json)
 
 ## Five ways to try the book {#five-paths}
 
+**Start with a failure.** [Download the desk](../experiments/last_shift/desk.zip).
+Extract it into an empty folder. Open a terminal there with Python 3.12.
+Run `python3 -ISB practice_desk.py starter.json --view review --case LS-28`.
+The rider receives a late answer. Copy `starter.json` to `mine.json`,
+change `always` to `conflict` and run the same command with `mine.json`.
+Go back to the original file to restore the default. No installation or
+account is needed.
+
+On paper, the rider has three minutes. Deciding takes two minutes and
+contact takes one. A second read costs two more. Compare a clear board
+with [two conflicting notices](../chapters/open-research-agenda-and-bibliography-plan.qmd#last-shift-kit).
+What can the clerk safely skip? A timely answer here counts for one
+invented rider. Whether anyone learns to make this decision is open.
+
+Copy these four lines before following a path. Save your own copy locally.
+
+```text
+My first prediction and the exact link to resume
+One fact I changed and the alternative I kept fixed
+What happened, what I paid and who remains unserved
+What would change my mind next
+```
+
 Pick one job. The times are planning estimates. Follow only the linked
 passages until you have something to hand back. The beginner and
 operator read the Human Reader. Builders and researchers use the
