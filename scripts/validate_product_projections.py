@@ -434,6 +434,9 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
         lookup = load(site / agent["evidence_lookup"]["catalog"])
         if agent.get("route_lookup") != dict(version=1, template=agent_reading.SECTION_LOOKUP, prefix_length=2):
             errors.append("Missing versioned section lookup")
+        for path, decision in agent_reading.lab_decisions(site, read, source_commit, agent["snapshot_id"]):
+            if not (site / path).is_file() or load(site / path) != decision:
+                errors.append("Missing or stale decision and replay " + path)
         for path, shard in agent_reading.route_shards(subject["volumes"], lookup["records"],
                                                      source_commit, agent["snapshot_id"]):
             if not (site / path).is_file() or load(site / path) != shard:

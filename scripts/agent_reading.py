@@ -227,6 +227,9 @@ SECTION_ALIASES = {
     ("reader/chapters/unit-26-integrated-reference-architecture-project-theseus-and-the-living-research-method.html",
      "last-shift"): ["last shift without the best model"],
     ("chapters/procedural-memory-and-cognitive-loop-closure.html", "booking-key"): ["booking join"],
+    ("chapters/integrated-reference-architecture.html", "withdrawal-drill"):
+        ["How many people restored service in the withdrawal drill?",
+         "Does mixed review improve human recovery in real offices?"],
     ("chapters/executable-specifications-and-lean-proof-envelope.html", "common-response"):
         ["commonResponse", "Dispatch.commonResponse", "Promise.lean"],
     ("training/guide.html", "course-map"): ["train a model"],
@@ -271,6 +274,88 @@ def describe_section(volume, position, text):
                            for side, index in (("previous", position-1), ("next", position+1))
                            if 0 <= index < len(headings)})
 
+# An archive proves what can be recounted at this revision. The publication
+# can be newer, and the change to a policy question can be narrower.
+LAB = "experiments/intelligence_development/"
+BOOKING = "technical:procedural-memory-and-cognitive-loop-closure#booking-key"
+WITHDRAWAL = "technical:integrated-reference-architecture#withdrawal-drill"
+EARLIER = "technical:integrated-reference-architecture#withdrawal-shared-ranking"
+LAB_ROUTES = {BOOKING: "acquisition", WITHDRAWAL: "oversight_v2", EARLIER: "oversight",
+              "evidence_passage:withdrawal-uniform": "oversight_v2",
+              "evidence_passage:withdrawal-shared-ranking": "oversight"}
+LAB_REVISIONS = {
+    "acquisition": ("3750bc5fe8c261e8846d0ce2307261aa287a437f",
+                    "3b9cff4e5d6006f0b4ca3ec9884d0af206d83f5e16721b5b5f01a73c3567fd42"),
+    "oversight": ("fdf2271dc4577cc3ffe24bca5a6f5b57c28cbeb4",
+                  "ac229097e888a26ce864d6e4ce9107b828a2021b0fe61dfb88c242c4739589e8"),
+    "oversight_v2": ("73fb50fd7a51585e189a5ee56dc3da5b5a812496",
+                     "9b39266ed5c855b283355630ec77b9045c2a90e439909598f51591231faa7d8d"),
+}
+
+
+def lab_decisions(site, read, commit, snapshot_id):
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    for key, name in [(BOOKING, "acquisition"), (WITHDRAWAL, "oversight_v2"), (EARLIER, "oversight")]:
+        revision, digest = LAB_REVISIONS[name]
+        path = LAB + name + ".zip"
+        raw = read(path)
+        if sha256(raw).hexdigest() != digest or (site / path).read_bytes() != raw:
+            raise ValueError("Missing or altered replay " + path)
+        manifest = read(LAB + name + ".sha256")
+        members = {line.split()[1]: line.split()[0] for line in manifest.decode().splitlines()}
+        with ZipFile(BytesIO(raw)) as archive:
+            if (sorted(archive.namelist()) != sorted([*members, "SHA256SUMS"])
+                    or archive.read("SHA256SUMS") != manifest
+                    or any(sha256(archive.read(file)).hexdigest() != value for file, value in members.items())):
+                raise ValueError("Replay manifest mismatch " + path)
+        owner, anchor = key.removeprefix("technical:").split("#")
+        command = "check_" + name + ".py"
+        replay = dict(mode="offline_recount", path=path, sha256=digest, bytes=len(raw),
+                      members={**members, "SHA256SUMS": sha256(manifest).hexdigest()},
+                      runtime="Python 3.12, standard library", working_directory="extracted archive root",
+                      argv=["python3", "-ISB", command], requires_explicit_execution=True,
+                      excludes=["retraining", "fresh model calls", "observed human performance"])
+        result = dict(source_commit=commit, snapshot_id=snapshot_id, evidence_revision=revision,
+                      id=key, url=BOOK + f"chapters/{owner}.html#{anchor}", replay=replay)
+        if name == "acquisition":
+            result.update(
+                evidence_type="archived replies and authored booking cases",
+                decision="Use the supplied train and day key when it is known.",
+                alternative="When the key is unknown, try the three two-field joins on the same eight examples.",
+                assumptions="The schema and permitted joins are fixed. A platform may change.",
+                observation=dict(bookings=48, patterns=8, supplied=48, pairs=48, expanded=48,
+                                 four_routine_oracle=44, fixed=36, after_removal=36),
+                reversal="Requalify on a changed schema or matching rule.",
+                limit="Tied scores do not identify the operation used or demonstrate a new comparison operator.",
+                unknown="Reliability with new service patterns and longer generation budgets.")
+            replay.update(recounts="Regrade saved replies and fixed joins against the authored cases.",
+                          expected=["pairs correct 48", "learned correct 48", "removed correct 36"])
+        else:
+            old = name == "oversight"
+            if not old:
+                result["outside_scope"] = {
+                    "how many people restored service in the withdrawal drill": "missing_observation",
+                    "does mixed review improve human recovery in real offices": "unresolved_scientific_question"}
+            result.update(
+                evidence_type="original simulation" if old else "retrospective simulation on the same streams",
+                decision="Keep lottery when recovery must match lottery at both loss prices.",
+                alternative="Use mixed review for immediate loss alone.",
+                assumptions="Feedback, practice loss and erosion. " +
+                            ("Reuse the first ranking." if old else "Draw uniformly among the last seven."),
+                observation=dict(histories=96, drills=384, mixed=181 if old else 168, lottery=219, targeted=134),
+                reversal="Reconsider targeting with fixed skill, stable sources and no redistribution.",
+                limit="Repeated drills share histories. These are simulated recoveries.",
+                unknown="Whether people would retain the ability to restore a real service.",
+                correction_scope="Equal chance in the last slot only. The guarded choice did not change.")
+            result["superseded_by" if old else "predecessor"] = (
+                "evidence_passage:withdrawal-uniform" if old else "evidence_passage:withdrawal-shared-ranking")
+            replay.update(recounts="Recompute 36 settings from paired histories and four drills per history.",
+                          expected=["13824 drills", "mixed 181"] if old else ["13824 drills", "'mixed': 168"])
+        yield f"agent/decisions/{name}.json", result
+
+
 SECTION_LOOKUP = "agent/routes/{shard}.json"
 
 
@@ -284,6 +369,8 @@ def route_shards(volumes, lookup, source_commit, snapshot_id):
             return
         shard = sha256(key.encode("utf-8")).hexdigest()[:2]
         rows = shards[shard].setdefault(key, {})
+        if route["id"] in LAB_ROUTES:
+            route = dict(route, decision_path="agent/decisions/" + LAB_ROUTES[route["id"]] + ".json")
         rows.setdefault(route["id"], dict(route, matched_by=reason))
 
     validate_volumes(volumes)
@@ -865,6 +952,8 @@ def publish(site, files, commit, read):
                                       {row["id"]: row for row in enriched}, commit, manifest["snapshot_id"], analyzer).items():
         files.write(site / path, serialize(packet))
     subject = json.loads(files.text(site / "terminology/subject-index.json"))
+    for path, decision in lab_decisions(site, read, commit, manifest["snapshot_id"]):
+        files.write(site / path, serialize(decision))
     for path, packet in route_shards(subject["volumes"], lookup_rows(records), commit, manifest["snapshot_id"]):
         files.write(site / path, serialize(packet))
     index = dict(schema_version="asi-stack.agent-index.v1", book_url=BOOK, source_commit=commit,

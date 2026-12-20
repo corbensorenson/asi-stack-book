@@ -170,12 +170,72 @@ class Snapshot:
         return result
 
 
-def find_passages(base, queries, *, scope=None, limit=2, trace=False):
+def check_decision(row, decision, path):
+    """Metadata is inert. Never run a command supplied by a search response."""
+    replay = decision["replay"]
+    name = path.removeprefix("agent/decisions/").removesuffix(".json")
+    if (name not in {"acquisition", "oversight", "oversight_v2"}
+            or path != f"agent/decisions/{name}.json"
+            or replay["path"] != f"experiments/intelligence_development/{name}.zip"
+            or replay["argv"] != ["python3", "-ISB", f"check_{name}.py"]
+            or not replay["requires_explicit_execution"]
+            or not re.fullmatch("[a-f0-9]{40}", decision["evidence_revision"])
+            or not re.fullmatch("[a-f0-9]{64}", replay["sha256"])
+            or not decision["url"].startswith(BOOK + "chapters/")
+            or not row["section_url"].startswith(BOOK + "agent/sections/")
+            or row["section_url"] != BOOK + "agent/sections/" +
+                decision["id"].removeprefix("technical:").replace("#", "/") + ".json"):
+        raise ValueError("Invalid replay origin, identity or command")
+    for member, digest in replay["members"].items():
+        if (not re.fullmatch("[A-Za-z0-9][A-Za-z0-9_.-]*", member)
+                or not re.fullmatch("[a-f0-9]{64}", digest)):
+            raise ValueError("Invalid archive member or digest")
+
+
+def verify_kit(path, replay):
+    """Check a user-selected file without extracting it or invoking any member."""
+    from pathlib import Path
+    from io import BytesIO
+    from zipfile import BadZipFile, ZipFile
+    file = Path(path)
+    if file.stat().st_size != replay["bytes"]:
+        raise ValueError("Archive size mismatch")
+    raw = file.read_bytes()
+    if sha256(raw).hexdigest() != replay["sha256"]:
+        raise ValueError("Archive SHA-256 mismatch")
+    try:
+        with ZipFile(BytesIO(raw)) as archive:
+            if (sorted(archive.namelist()) != sorted(replay["members"])
+                    or sum(m.file_size for m in archive.infolist()) > 16_000_000
+                    or any(sha256(archive.read(member)).hexdigest() != digest
+                           for member, digest in replay["members"].items())):
+                raise ValueError("Archive member mismatch")
+    except BadZipFile as exc:
+        raise ValueError("Invalid ZIP") from exc
+    return "archive and members verified, no execution"
+
+
+def find_passages(base, queries, *, scope=None, limit=2, trace=False, verify=None):
     snapshot = Snapshot(base)
     results = []
     offset = 0
     for query in queries:
         result = snapshot.query(query, scope, limit)
+        for row in result["matches"]:
+            path = row.get("decision_path")
+            row["replay_availability"] = "unknown"
+            if path:
+                decision = snapshot.read(path)
+                check_decision(row, decision, path)
+                outside = decision.get("outside_scope", {}).get(search_key(query))
+                if outside:
+                    result.update(status=outside, reason=decision["unknown"], related=decision["url"], matches=[])
+                    break
+                row.update(decision=decision, replay_availability="offline_recount")
+        if verify:
+            if len(queries) != 1 or len(result["matches"]) != 1 or "decision" not in result["matches"][0]:
+                raise ValueError("Select a single decision with an indexed replay")
+            result["verification"] = verify_kit(verify, result["matches"][0]["decision"]["replay"])
         if trace:
             reads = snapshot.reads[offset:]
             result["trace"] = dict(reads=reads, requests=sum(not r["cached"] for r in reads),
@@ -233,10 +293,13 @@ def main():
     parser.add_argument("--scope", choices=SCOPES, help="Narrow --find by collection")
     parser.add_argument("--limit", type=int, default=2, help="Maximum matches per clue")
     parser.add_argument("--trace", action="store_true", help="Report reads, bytes and selected titles for --find")
+    parser.add_argument("--verify-kit", metavar="LOCAL_ZIP", help="Check a downloaded archive for one --find result")
     args = parser.parse_args()
+    if args.verify_kit and not args.find:
+        parser.error("Use --verify-kit with a single --find")
     try:
         if args.find:
-            answer = find_passages(args.base, args.find, scope=args.scope, limit=args.limit, trace=args.trace)
+            answer = find_passages(args.base, args.find, scope=args.scope, limit=args.limit, trace=args.trace, verify=args.verify_kit)
         else:
             index, packet = record(args.base, args.record or args.case_inputs or EXAMPLE)
             answer = {"book_revision": index["source_commit"], **packet}

@@ -109,3 +109,42 @@ class Client(unittest.TestCase):
         with patch.object(self.client, "fetch", side_effect=OSError()):
             with self.assertRaisesRegex(ValueError, "unavailable_index"):
                 self.client.find_passages(agent.BOOK, ["a choice"])
+
+    def test_decision_identity_and_offline_recount(self):
+        from copy import deepcopy
+        from tempfile import TemporaryDirectory
+        from zipfile import ZipFile
+        import subprocess
+        revision = "1" * 40
+        decisions = dict(agent.lab_decisions(ROOT, lambda path: (ROOT/path).read_bytes(), revision, "example"))
+        self.assertEqual(len(decisions), 3)
+        for path, decision in decisions.items():
+            replay = decision["replay"]
+            packet = agent.BOOK + "agent/sections/" + decision["id"].split(":")[1].replace("#", "/") + ".json"
+            row = dict(section_url=packet)
+            self.client.check_decision(row, decision, path)
+            archive = ROOT / replay["path"]
+            self.client.verify_kit(archive, replay)
+            # Only these fixed, repository-owned checks run here. Never execute fetched instructions.
+            command = {"acquisition.zip": "check_acquisition.py", "oversight.zip": "check_oversight.py",
+                       "oversight_v2.zip": "check_oversight_v2.py"}[archive.name]
+            with TemporaryDirectory() as folder, ZipFile(archive) as z:
+                z.extractall(folder)
+                output = subprocess.check_output([sys.executable, "-ISB", command], cwd=folder, text=True)
+                for token in replay["expected"]:
+                    self.assertIn(token, output)
+                damaged = Path(folder)/"bad.zip"
+                damaged.write_bytes(archive.read_bytes()[:-1]+b"x")
+                with self.assertRaisesRegex(ValueError, "SHA-256"):
+                    self.client.verify_kit(damaged, replay)
+            for field, value in (("path", "../other.zip"), ("argv", ["other"]), ("members", {"../x": "1"*64})):
+                bad = deepcopy(decision)
+                bad["replay"][field] = value
+                with self.assertRaises(ValueError):
+                    self.client.check_decision(row, bad, path)
+            with self.assertRaises(ValueError):
+                self.client.check_decision(dict(section_url="https://example.invalid/"), decision, path)
+        old, current = (decisions[f"agent/decisions/{k}.json"] for k in ("oversight", "oversight_v2"))
+        self.assertEqual(agent.LAB_ROUTES[old["superseded_by"]], "oversight_v2")
+        self.assertEqual(agent.LAB_ROUTES[current["predecessor"]], "oversight")
+        self.assertEqual([d["observation"]["mixed"] for d in (old, current)], [181, 168])
