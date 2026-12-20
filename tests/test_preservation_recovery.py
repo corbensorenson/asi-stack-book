@@ -145,7 +145,7 @@ class PreservationTest(unittest.TestCase):
                 paired_costs.difference(start, bad)
 
     def test_controlled_failures_keep_the_intermediate_evidence(self):
-        rows = [json.loads(line) for line in (HERE / "challenge.jsonl").read_bytes().splitlines()]
+        rows = [json.loads(line) for line in (HERE / "challenge-2.jsonl").read_bytes().splitlines()]
         with patch.object(field.challenge, "pins", return_value=rows[0]["identity"]):
             field.challenge.verify(rows)
             for index, mutation in [(1, dict(decisions=["reconciled"])),
@@ -156,6 +156,18 @@ class PreservationTest(unittest.TestCase):
                 damaged[index].update(mutation)
                 with self.assertRaises(ValueError):
                     field.challenge.verify(damaged)
+
+    def test_setup_continuation_refuses_a_worker_or_another_attempt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder)
+            (dest / "start").touch()
+            (dest / "ordinary").mkdir()
+            for path in ("handoff", "continuation", "ordinary/first", "ordinary/receiver"):
+                extra = dest / path
+                extra.touch()
+                with self.assertRaises(ValueError):
+                    field.staged_only(dest)
+                extra.unlink()
 
     def test_controlled_scope_preserves_authority(self):
         original = json.loads((HERE / "grant.json").read_bytes())
@@ -194,7 +206,7 @@ class PreservationTest(unittest.TestCase):
             self.assertEqual(score.score(contract, packets), "missing")
 
     def test_control_gate_rejects_substitution(self):
-        rows = [json.loads(line) for line in (HERE / "controls-5.jsonl").read_bytes().splitlines()]
+        rows = [json.loads(line) for line in (HERE / "controls-6.jsonl").read_bytes().splitlines()]
         earlier = [json.loads(line) for line in (HERE / "controls-2.jsonl").read_bytes().splitlines()]
         third = [json.loads(line) for line in (HERE / "controls-3.jsonl").read_bytes().splitlines()]
         self.assertEqual(rows[1:-1], earlier[1:-1])
