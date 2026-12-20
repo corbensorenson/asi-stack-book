@@ -241,6 +241,21 @@ could use another mechanism entirely.
 
 [Last shift · transfer](open-research-agenda-and-bibliography-plan.qmd#last-shift-kit). Would renaming train 17 produce a fresh task family? Design a test whose matching relation the learner has never seen.
 
+**Change the relation.** Require the train and at least one of day or
+platform. Single-field changes make this look like train alone. Predict
+the answer when both day and platform differ. The true rule rejects.
+A learner that kept only train accepts. A fourth observation can expose
+a missing hypothesis even after the three-query exercise has ended.
+
+Run `python3 -ISB field_split.py` from the [editable lab](../experiments/last_shift/desk.zip).
+A document clerk learns which of three unnamed fields must match.
+On renamed documents the rule gets three familiar patterns and five
+new combinations right. Change which fields the office requires and it
+gets six of eight. The two misses have exactly one of fields 2 and 3
+changed while field 1 agrees. The demonstration buys a choice of slots.
+It never establishes what the field names mean.
+[Inspect the assumption](procedural-memory-and-cognitive-loop-closure.qmd#booking-practice).
+
 ### Sample complexity: expose the quantifiers before quoting the bound
 
 Can a classifier make only one mistake in a thousand and still

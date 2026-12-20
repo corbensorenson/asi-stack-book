@@ -1,0 +1,108 @@
+"""No model calls. Verify what the supervised signal can identify and what it cannot."""
+from itertools import permutations
+from pathlib import Path
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+BASE = Path(__file__).resolve().parents[1]/"experiments/last_shift"
+with patch.dict(sys.modules), patch.object(sys, "path", [str(BASE), *sys.path]):
+    for name in ("cases","world","policies","judge","receiver","service","packet","practice_desk",
+                 "schedule","learn_key","handoff_lab","field_split"):
+        sys.modules.pop(name,None)
+    import handoff_lab as lab, learn_key as key, field_split, policies
+
+
+def fit(config=key.PAIR, law="12", version="v1", budget=3):
+    return key.fit(config,key.instructor(law).__getitem__,budget,version)
+
+
+class Identification(unittest.TestCase):
+    def test_reproduces_legacy_in_and_out_of_class(self):
+        for k in key.KEYS:
+            old = policies.learn(key.instructor(k).__getitem__)
+            model = fit(law=k)
+            self.assertEqual(model["state"]["keys"], ["".join(str(i+1) for i in old["selected"])])
+            self.assertEqual(len(k)==2,key.predict_all(model,key.instructor(k))["correct"]==8)
+        self.assertEqual(field_split.transcript_limit(), 4)
+        for order in permutations([1,2,3]):
+            for law in key.KEYS:
+                model = fit(key.WIDE | {"order":list(order)},law)
+                self.assertEqual(model["state"]["keys"], [law])
+        possible = fit(key.WIDE, "123", budget=2)["state"]
+        self.assertEqual(possible["keys"], ["13","123"])
+        self.assertIsNone(key.prediction(possible,(0,1,0)))
+        self.assertFalse(key.prediction(possible,(1,1,0)))
+        self.assertEqual(len(fit(key.WIDE,budget=0)["state"]["keys"]),7)
+        self.assertEqual(field_split.interaction(),dict(before={"keys":["1"]},
+                         counterexample=(0,1,1),after={"keys":[]}))
+        for label in (True,False):
+            with self.assertRaises(ValueError):
+                key.infer(key.WIDE, [((1,0,0),True),((1,0,0),label)])
+        with self.assertRaises(ValueError):
+            key.instructor("unknown")
+        with self.assertRaises(ValueError):
+            key.fit(key.WIDE, lambda _:True,3,"v1",lambda c,d,b:((0,0,1),0))
+
+    def test_full_budget_and_document_split(self):
+        records = list(key.panel(key.PAIR))
+        for name, scores in {"table":(21,0,35,21), "pair":(49,7,0,11), "wide":(56,0,0,20),
+                             "membership":(56,0,0,21), "wide adaptive":(56,0,0,20)}.items():
+            rows = [r for r in records if r["method"]==name and r["law"] in key.KEYS and r["budget"]==3]
+            self.assertEqual(tuple(sum(r[k] for r in rows) for k in ("correct","wrong","held"))+
+                             (sum(r["model"]["labels"] for r in rows),), scores)
+        shifted = list(field_split.documents(key.WIDE))
+        samples = {k:{r["group"] for r in shifted if r["split"]==k}
+                   for k in ("renamed control","new combination")}
+        self.assertFalse(set.intersection(*samples.values()))
+        self.assertEqual(set.union(*samples.values()), set(key.MASKS))
+        self.assertEqual([r["group"] for r in shifted if r["prediction"]!=r["correct_answer"]],
+                         [(0,0,1),(0,1,0)])
+
+    def test_withdrawal_and_version_change(self):
+        model = fit()
+        runs = [lab.workload(model,k) for k in ("ordinary","cold","refresh","stale","warm")]
+        self.assertEqual([(r["correct"],r["priced"]) for r in runs], [(3,17),(3,21),(3,20),(2,15),(2,15)])
+        self.assertTrue(runs[3]["rows"][2]["blocked"])
+        self.assertEqual(runs[4]["rows"][2]["avoidable_hold"],1)
+        trials = [lab.withdrawal(model,k) for k in
+                  ("none","inference","artifact","source","fallback","inference+fallback")]
+        self.assertEqual(len({r["old_intent"] for r in trials}),1)
+        self.assertEqual([[a["correct"] for a in r["rows"]] for r in trials],
+                         [[1,1,0],[1,1,0],[1,1,0],[1,0,0],[0,1,0],[0,0,0]])
+        self.assertTrue(all(r["old_confirmed"]==r["old_effects"]==1 and r["remaining"]>=0 for r in trials))
+        self.assertTrue(lab.withdrawal(model, staff=12)["rows"][-1]["late"])
+
+    def test_cold_load_and_single_intervention(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"state.json"
+            key.save(path,fit())
+            output = subprocess.check_output([sys.executable,"-ISB", BASE/"handoff_lab.py",path,"--json"])
+            self.assertEqual(json.loads(output)["runs"][0]["correct"],3)
+            raw = json.loads(path.read_bytes())
+            raw["model"]["state"]["keys"] = ["23"]
+            path.write_text(json.dumps(raw))
+            with self.assertRaisesRegex(ValueError,"Damaged"):
+                key.load(path)
+            raw["sha256"] = key.fingerprint(raw["model"])
+            path.write_text(json.dumps(raw))
+            with self.assertRaisesRegex(ValueError,"disagrees"):
+                key.load(path)
+        old, fresh = (lab.decide("LS-06",lab.use(fit(key.WIDE,k,"v2"))) for k in ("12","23"))
+        self.assertEqual((old["moves"],fresh["moves"]),(["R"],["K"]))
+        self.assertEqual((old["effects"],fresh["effects"]),(0,1))
+
+    def test_download_runs_without_repository(self):
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as folder, ZipFile(BASE/"desk.zip") as archive:
+            archive.extractall(folder)
+            def run(*args):
+                return subprocess.check_output([sys.executable, "-ISB", *args], cwd=folder, text=True, timeout=10)
+            result = run("learn_key.py","learner.json","--law","12","--save","start.json")
+            self.assertIn("pair correct 49 wrong 7", result)
+            self.assertIn("wide correct 56 wrong 0", result)
+            self.assertIn("changed roles 6 of 8",run("field_split.py"))
+            self.assertIn("refresh confirmed 3 labels 3 price 20",run("handoff_lab.py","start.json"))

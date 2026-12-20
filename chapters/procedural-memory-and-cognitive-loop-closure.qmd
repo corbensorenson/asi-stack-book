@@ -225,6 +225,31 @@ offer a quick check.
 
 [Watch the two clerks choose](../experiments/intelligence_development/decisions.html#booking).
 
+**Which question did the designer answer for you?** Mark a changed
+field with 1 and a match with 0. Suppose changing field 3 alone or field
+1 alone makes a record ineligible. Can you now accept (0,1,0)? Write
+your answer twice, first assuming exactly two fields matter, then
+allowing any nonempty set of required fields.
+
+<details><summary>Buy one more label or act?</summary>
+
+Keys 13 and 123 both fit the two observations. Only 13 accepts (0,1,0).
+Both reject (1,0,0). Uncertainty about the whole rule need not prevent
+a particular decision. Two binary replies can separate at most four
+possibilities. Seven nonempty keys need three in the worst case.
+Changing one field at a time suffices if the rule is a conjunction.
+
+[Download the editable learner](../experiments/last_shift/desk.zip).
+Open `learning.md` and run `python3 -ISB learn_key.py learner.json`.
+Allow the extra keys by changing `widths` to `[1,2,3]` in a copy.
+Across seven keys and eight masks per key, the pair learner made seven
+confident errors. Wider elimination got 56 of 56 using 20 labels.
+Testing every field once also got 56, using 21. Adaptive questioning
+saved no further label here. Try an [exception to the rule](learning-theory-generalization-and-scaling-science.qmd#unseen-journeys)
+before treating either perfect score as evidence of transfer.
+
+</details>
+
 [Last shift · key](open-research-agenda-and-bibliography-plan.qmd#last-shift-kit). Try LS-26 and LS-32 with the smallest-number rule. Predict which proposal the clerk will stop.
 
 [Back to the agent builder path](../appendices/research-experiment-templates.qmd#path-agent-builder)

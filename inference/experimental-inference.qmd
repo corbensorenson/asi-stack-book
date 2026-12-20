@@ -261,6 +261,14 @@ new traffic mix without a new trace.
 
 ## Which ticket machine should the station keep? {#journey-capstone}
 
+**What survives a restart?** In the separate [editable lab](../experiments/last_shift/desk.zip),
+follow `learning.md` to export `start.json`. Run
+`python3 -ISB handoff_lab.py start.json`. On LS-06, a changed rule turns
+a stale proposal to replace the ticket into a blocked write. A version
+check alone holds. A refreshed key keeps the ticket. Ordinary code given
+the new rule can keep it without training. Compare the [training costs](../training/experimental-training-science.qmd#recipe-cross)
+before attributing the success to learning.
+
 A customer starts at stop 2 and travels east three times on a ring
 numbered 0 through 6. Return **one ticket** like `@4`. Each move goes
 one stop east, one west or stays put. Stop 6 wraps east to 0.

@@ -455,6 +455,11 @@ and [check what changed between evaluations](../chapters/benchmark-ratchets-and-
 
 ### Which improvement deserves the credit? {#recipe-cross}
 
+**Change only the learner.** The [three-field lab](../experiments/last_shift/desk.zip)
+keeps the teacher and scorer fixed. Open `learning.md`, predict the first
+miss and change the allowed key widths. Record labels spent separately
+from correct decisions. [Load the resulting rule in a fresh process](../inference/experimental-inference.qmd#journey-capstone).
+
 [LeCun and colleagues](https://doi.org/10.1162/neco.1989.1.4.541) trained
 a network to read handwritten postal digits. In his [reconstruction](https://karpathy.github.io/2022/03/14/lecun1989/),
 Karpathy resized MNIST digits to stand in for the earlier data and

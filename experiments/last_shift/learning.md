@@ -1,0 +1,89 @@
+# What did the learner get for free?
+
+Extract the desk ZIP into an empty folder. Open a terminal in it. Python 3.12
+and its standard library suffice. All inputs are invented and visible. Use
+a new filename for each saved state. No network or model download is needed.
+
+## Make a prediction
+
+A mask records three mismatches. Zero means equal. The teacher accepts a
+record exactly when every required field agrees. You can choose which
+question to ask. Suppose fields 3 and 1 each proved necessary. Could
+changing field 2 alone matter? Write down both answers before running
+
+```sh
+python3 -ISB learn_key.py learner.json --law 123 --budget 2
+```
+
+Read the first line. Only key 13 remains, yet the first miss is (0,1,0).
+The starter assumes **exactly two** fields matter. Save a copy of
+`learner.json` as `mine.json`. Change `widths` to `[1,2,3]`. Run again
+with `mine.json`, first at budget 2 and then at 3. Try reversing the order
+or setting `adaptive` to true. To reset, use the original JSON.
+
+With the wider prior, 13 and 123 both survive the first two answers.
+You can reject (1,0,0) under either key. For (0,1,0) you must ask.
+The eight possible questions give 512 depth-two trees including repeats.
+No tree has more than four terminal answers. Three singleton interventions
+tell you exactly which fields matter, assuming some conjunction is right.
+
+Run `python3 -ISB field_split.py`. An exception accepts a matching train and
+either a matching day or a matching platform. The singleton demonstrations
+are consistent with train alone. One **extra** check at (0,1,1) empties the
+set. The teacher had that exception all along. You had evidence against
+the entire class only after this check. An inconsistent repeated label is
+a different defect. Repair the instrument first.
+
+## Compare equal information
+
+`python3 -ISB learn_key.py mine.json --json` prints each query, surviving
+state, prediction and error for budgets zero through three. The table stores
+only literal answers. Membership sets a bit per singleton. Elimination
+removes inconsistent programs. Adaptive search minimizes the imbalance
+between the two answer groups in the specified order. Ties go to the
+first option. A public rule is a privileged ceiling during learning.
+No incorrect proposal can buy another label from the final grader.
+
+The instructor charges one tick per demonstration and eight final checks.
+Fit units count consistency comparisons in each update or entries copied,
+plus candidate votes for adaptive splits. These are accounting conventions.
+They exclude interpreter overhead, repetition for logging and human tuning.
+No tuning calls or retries are provided. Holds earn zero. A training row
+under a new name remains in the same group. Document tests use different
+values and opaque ordered slots. Three paid examples identify the relevant
+slots without supplying their names. They cannot identify the meaning of a
+name or a changed rule. A classifier trained on the same three bits would
+still need a prior about interactions. The document exercise tests that
+assumption directly. It supplies no estimate for text understanding.
+
+## Can the next clerk use it?
+
+```sh
+python3 -ISB learn_key.py learner.json --law 12 --version v1 --save start.json
+python3 -ISB handoff_lab.py start.json
+python3 -ISB handoff_lab.py start.json --json
+```
+
+The second command starts a fresh process. It checks the file and reconstructs
+the state from its labels. This catches corruption, not a dishonest teacher.
+LS-01 and LS-02 reuse the original fields. LS-06 announces v2. A warm
+policy holds. Ignoring the change proposes R, blocked by the operator.
+A refresh proposes K. LS-33 announces no usable version. Hold it open.
+
+Compare the ordinary rule with fits only when the operator has the law.
+For a hidden rule compare learners with equal observations in the first
+experiment. On the service ledger every demonstration costs one. Reusing a
+fit saves its setup cost on the second identical role. With the law supplied,
+ordinary code needs zero setup labels at every workload. No price for acquiring
+the law was measured. The simulated label work happens before release.
+The training clock is separate from the delivery clock.
+
+The relief clerk first resolves the old LS-07 intent by status, then makes
+new decisions under separate grants. The old seat is never offered again.
+Both new correct requests keep existing trains. The staff ledger starts at
+eight. The late appeal needs five staff units. If those units are gone, name
+the outstanding duty instead of recording a free correction. Removing model
+inference or its file leaves an ordinary fallback. Removing that fallback as
+well stops the work. Taking away only independent observation loses the
+second confirmation. Inspect the per-case moves, charged calls, checks,
+elapsed ticks, unknown pickup and unserved obligation separately.

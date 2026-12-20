@@ -1,0 +1,217 @@
+"""Three public fields. A learner may buy labels, never read the instructor's law."""
+from itertools import combinations, product
+import json
+from pathlib import Path
+import sys
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cases import canonical, fingerprint
+
+MASKS = tuple(product((0, 1), repeat=3))
+SINGLES = tuple(m for m in MASKS if sum(m) == 1)
+KEYS = tuple("".join(k) for width in range(1,4) for k in combinations("123", width))
+PAIR = dict(method="eliminate", widths=[2], order=[3,1,2], adaptive=False)
+WIDE = PAIR | {"widths":[1,2,3]}
+METHODS = {"table": WIDE | {"method":"table"}, "pair": PAIR, "pair adaptive": PAIR | {"adaptive":True},
+           "membership": WIDE | {"method":"membership"}, "wide": WIDE,
+           "wide adaptive": WIDE | {"adaptive":True}}
+
+
+def instructor(law):
+    """Enumerate the accepting set independently of the candidate match operation."""
+    if law == "exception":
+        return {m: m[0] == 0 and 0 in m[1:] for m in MASKS}
+    if law not in KEYS:
+        raise ValueError("Unknown teaching role")
+    accepted = {(0,0,0)}
+    for i in range(3):
+        if str(i+1) not in law:
+            accepted |= {m[:i]+(1,)+m[i+1:] for m in accepted}
+    return {m:m in accepted for m in MASKS}
+
+
+def validate(config):
+    if (type(config) is not dict or config.keys() != PAIR.keys()
+            or config["method"] not in ("table", "eliminate", "membership")
+            or type(config["adaptive"]) is not bool
+            or any(type(config[k]) != list or not config[k] or any(type(x) != int or x not in (1,2,3)
+                   for x in config[k]) or len(set(config[k])) != len(config[k]) for k in ("widths","order"))
+            or len(config["order"]) != 3 or config["method"] != "eliminate" and
+            (config["adaptive"] or config["widths"] != [1,2,3])):
+        raise ValueError("Check learner.json. Choose distinct widths, a field permutation and a valid strategy.")
+
+
+def matches(key, mask):
+    return all(mask[int(field)-1] == 0 for field in key)
+
+
+def infer(config, demonstrations):
+    """Public state only. Membership stores three ternary bits rather than a set of programs."""
+    if len(dict(demonstrations)) != len(demonstrations):
+        raise ValueError("Repeated or inconsistent demonstration")
+    if config["method"] == "table":
+        return dict(examples=[(list(m), y) for m,y in demonstrations])
+    if config["method"] == "membership":
+        if any(m not in SINGLES for m,_ in demonstrations):
+            raise ValueError("Membership needs a single-field intervention")
+        bits = [None]*3
+        for m,y in demonstrations:
+            bits[m.index(1)] = int(not y)
+        return dict(bits=bits)
+    return dict(keys=[k for k in KEYS if len(k) in config["widths"]
+                      and all(matches(k,m)==y for m,y in demonstrations)])
+
+
+def prediction(state, mask):
+    if "examples" in state:
+        return next((y for m,y in state["examples"] if tuple(m)==mask), None)
+    if "bits" in state:
+        bits = state["bits"]
+        if bits == [0,0,0]:
+            return None
+        if any(b == 1 and d for b,d in zip(bits, mask)):
+            return False
+        if any(b is None and d for b,d in zip(bits, mask)):
+            return None
+        return True
+    votes = {matches(k, mask) for k in state["keys"]}
+    return votes.pop() if len(votes)==1 else None
+
+
+def choose(config, demonstrations, remaining):
+    """Return a mismatch mask or stop. Charge one comparison for each key tested."""
+    state = infer(config, demonstrations)
+    if not remaining or len(state.get("keys", KEYS)) <= 1:
+        return None, 0
+    options = [tuple(int(i==field) for i in (1,2,3)) for field in config["order"]]
+    if config["adaptive"]:
+        options.extend(m for m in MASKS if sum(m)>1)
+    options = [m for m in options if m not in dict(demonstrations)]
+    if not options:
+        return None, 0
+    if not config["adaptive"]:
+        return options[0], 0
+    keys = state["keys"]
+    def imbalance(m):
+        return abs(len(keys)-2*sum(matches(k,m) for k in keys))
+    return min(options, key=imbalance), len(keys)*len(options)
+
+
+def fit(config, ask, budget, version, choose_query=choose):
+    validate(config)
+    if type(budget) != int or budget not in range(4) or version not in ("v1", "v2"):
+        raise ValueError("Unknown version or label budget")
+    demos = []
+    work = 0
+    history = []
+    for i in range(budget):
+        query, price = choose_query(config, tuple(demos), budget-i)
+        work += price
+        if query is None:
+            break
+        if (query not in MASKS or any(type(x) != int for x in query) or query in dict(demos)):
+            raise ValueError("Invalid or repeated request")
+        answer = ask(query)
+        if type(answer) != bool:
+            raise ValueError("Unknown teaching response")
+        demos.append((query, answer))
+        state = infer(config, demos)
+        # Count the consistency comparisons executed in each recomputation.
+        if config["method"] == "eliminate":
+            for key in KEYS:
+                if len(key) in config["widths"]:
+                    for m,y in demos:
+                        work += 1
+                        if matches(key,m) != y:
+                            break
+        else:
+            work += len(demos)
+        history.append(dict(mask=list(query), label=answer, remaining=state))
+    return dict(schema="three ordered mismatches v1", version=version, learner=config, budget=budget,
+                lineage=history, state=infer(config,demos), labels=len(demos), fit_units=work,
+                scope="Public conjunction practice only", invalidate="on changed version or contradictory evidence")
+
+
+def predict_all(model, truth):
+    rows = []
+    trained = {tuple(r["mask"]) for r in model["lineage"]}
+    for m in MASKS:
+        predicted = prediction(model["state"], m)
+        rows.append(dict(mask=m, target=truth[m], prediction=predicted,
+                         split="same relation, renamed" if m in trained else "unqueried combination"))
+    states = model["state"].get("keys", [])
+    answerable = sum(r["prediction"] is None and len({matches(k, r["mask"]) for k in states})==1
+                     for r in rows)
+    return dict(rows=rows, avoidable_holds_given_exported_keys=answerable, tuning_calls=0,
+                elapsed_label_ticks=model["labels"], charged_calls=model["labels"]+len(rows), correct=sum(r["target"]==r["prediction"] for r in rows),
+                wrong=sum(r["prediction"] is not None and r["target"]!=r["prediction"] for r in rows),
+                held=sum(r["prediction"] is None for r in rows), checks=len(rows))
+
+
+def save(path, model):
+    with Path(path).open("x", encoding="utf-8") as out:
+        json.dump(dict(model=model, sha256=fingerprint(model)), out, indent=2)
+
+
+def load(path):
+    raw = json.loads(Path(path).read_bytes())
+    model = raw["model"]
+    if raw.get("sha256") != fingerprint(model):
+        raise ValueError("Damaged state")
+    labels = {tuple(r["mask"]):r["label"] for r in model["lineage"]}
+    replay = fit(model["learner"], labels.__getitem__, model["budget"], model["version"])
+    if canonical(replay) != canonical(model):
+        raise ValueError("State disagrees with demonstrations")
+    return model
+
+
+def panel(config):
+    for name, learner in {**METHODS, "participant":config}.items():
+        for law in (*KEYS, "exception"):
+            truth = instructor(law)
+            for budget in range(4):
+                model = fit(learner, truth.__getitem__, budget, "v1")
+                yield dict(method=name, law=law, budget=budget, model=model, **predict_all(model,truth))
+
+
+def report(config):
+    rows = list(panel(config))
+    print("Three labels at most. Each key has eight checks. A hold earns zero.")
+    for name in [*METHODS,"participant"]:
+        group = [r for r in rows if r["method"]==name and r["law"] in KEYS and r["budget"]==3]
+        total = lambda k: sum(r[k] for r in group)
+        print(name, "correct", total("correct"), "wrong", total("wrong"), "held", total("held"),
+              "labels", sum(r["model"]["labels"] for r in group),
+              "fit units", sum(r["model"]["fit_units"] for r in group))
+    print("Supplied rule ceiling", len(KEYS)*len(MASKS), "correct. Disclosure is privileged in acquisition.")
+    for law in (*KEYS,"exception"):
+        group = [r for r in rows if r["method"]=="participant" and r["law"]==law]
+        first = next((r["model"]["labels"] for r in group if r["correct"]==8), None)
+        loss = next((r for r in group[-1]["rows"] if r["prediction"]!=r["target"]), None)
+        print(law, "labels to 8/8", first, "first miss", loss)
+
+
+def main():
+    import argparse
+    p = argparse.ArgumentParser(description="Editable conjunction exercise. No external measurements.")
+    p.add_argument("config", type=Path)
+    p.add_argument("--law", default="123", choices=(*KEYS, "exception"))
+    p.add_argument("--budget", type=int, choices=range(4), default=3)
+    p.add_argument("--version", choices=("v1", "v2"), default="v1")
+    p.add_argument("--save", type=Path)
+    p.add_argument("--json", action="store_true")
+    args = p.parse_args()
+    config = json.loads(args.config.read_bytes())
+    if args.json:
+        print(canonical(list(panel(config))))
+        return
+    model = fit(config, instructor(args.law).__getitem__, args.budget, args.version)
+    if args.save:
+        save(args.save, model)
+    print(canonical(model))
+    report(config)
+
+
+if __name__ == "__main__":
+    main()
