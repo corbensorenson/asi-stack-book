@@ -58,3 +58,31 @@ Run `python3 -ISB experiments/last_shift/schedule.py --rows` to reconstruct the
 perturbation, source and control endpoints. Its frozen digest protects this
 baseline alone. Two arms may have identical v1 event bytes. Only an independently
 retained assignment can distinguish them.
+
+## Delivery 1 · Grading and alternative solutions
+
+At `bbc460fd9`, K3 runs with `python3 -B -m unittest discover -s tests -p test_last_shift_practice.py`.
+All 1,122 substitutions and all seven audit alterations fail before credit. The archive
+retains 278 grades. The new [desk guide](../../experiments/last_shift/desk.md) compares
+conditional and unconditional lookup. LS-28 changes from late at cost 10 to timely
+at cost 5. On LS-07 both succeed. LS-03 still requires a hold. A separate
+two-claimant test awards one place per shared receiver. No inference about live
+capacity follows. Simulation and verification share transition code. A common
+error can survive, even with separate grading of receiver and rider evidence.
+
+K6 runs from the root with `python3 -ISB experiments/builder_transfer/stress.py` and
+the same invocation for `calibrate.py`, `mock_agent.py`, `mock_reader.py`, `readiness.py`
+and `frontiers.py --json`. The unchanged v1 runs pass. The new 487-input grid
+rejects both the stale tile and disabled serial 13 programs. No automatic prose
+grade is awarded. The two paraphrase checks use scripted votes, with no
+independent author or assessor available. A rule memorizing the grid could pass.
+An unassessed endpoint blocks a positive rehearsal even with zero recorded harm.
+Both populations remain unmeasured.
+
+The targeted command below passed the base gate and exercise suite. K5 will
+assemble the integrated edition once its navigation, lessons and downloads are
+together. The desk archive was independently extracted and its commands tested.
+
+```sh
+python3 scripts/book.py check --changed experiments/last_shift/practice_desk.py --changed experiments/builder_transfer/stress.py --changed tests/test_last_shift_practice.py --changed tests/test_builder_transfer_stress.py
+```

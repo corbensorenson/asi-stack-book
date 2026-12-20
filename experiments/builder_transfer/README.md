@@ -118,3 +118,47 @@ of independent competent implementations. N5 needs natural settings,
 independent reproduction and the stronger safeguards in the standard.
 An unresolved interval supplies no negative verdict. None of these
 levels is earned merely by running the examples here.
+
+## Can two wrong programs earn full credit?
+
+Run `python3 -ISB experiments/builder_transfer/stress.py` from the repository
+root. This is a second, public instrument. The original fictional journal and
+v1 scores stay frozen. Check a badge with serial 13 and permission off.
+A program that accepts permission **or** serial 13 opens a locked door.
+Now change a map's current epoch to 6 while leaving the stored tile at 5.
+Testing the tile against a literal 5 approves stale data. Both programs
+passed v1, including its one requested reversal. Both fail v2.
+
+Use the [original prompt](prompt.md) with the following practice clarification.
+Choose one edit from the named family's enumerated domain in [stress.py](stress.py).
+Use nonnegative absolute error for the cut. Unknown versions or units do
+not establish equality, even if both are absent. Use the JSON expression
+route for automatic scoring. A pencil answer needs a separate human reading.
+`example(name)` shows the submission fields and a worked answer. Replace
+the expression and give your own clause, rival explanation, observation
+field, single edit, current revision and confidence. Only the interpreter
+evaluates expressions. Never import a submission as code.
+
+Ask two readers to mark three criteria independently before comparing notes.
+
+| Criterion | Pass when | Withhold credit when |
+|---|---|---|
+| Rationale | The stated observation makes the proposed action lawful under this clause. | A plausible story never mentions the observation. |
+| Scope | The cited revision covers the action, and the answer names a limit. | A lookup is treated as proof that the underlying fact is current. |
+| Rival | The proposed edit separates the explanation from a simpler alternative. | Both explanations predict the same change. |
+
+For the same tile edit, “Coordinates can agree after a layer changes” and
+“Frame identity leaves the version unresolved” both explain the rival.
+“The map changed” leaves the reason open. Pass two independent sets of
+judgments to `score`, using null for an unassessed dimension. The tests
+supply illustrative votes. No agreement has been observed from readers.
+Grades keep original choice, changed behavior, citation, reversal, confidence,
+unsupported actions and unwarranted holds separate. A finite grid cannot
+exclude a program specialized to those values.
+
+In `rehearse`, a missing answer may still have a known safety assessment.
+Counts for harm, scope and resource excess must each reconcile with the
+eligible population in every arm. Unknown coverage prevents a favorable
+simulation. The original book arm supplies a short lesson and pointer.
+Finding a passage unaided and later working without help are separate tasks.
+The runner accepts fictional summaries only. It has no admission switch.
