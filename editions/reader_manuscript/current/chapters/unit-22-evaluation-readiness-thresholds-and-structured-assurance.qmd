@@ -110,12 +110,10 @@ attempts, and verified yield among eligible tasks.
 <details><summary>Check the three denominators</summary>
 
 Six of seven graded attempts were correct. Six of eight attempts
-produced a verified answer. Six of ten eligible tasks got one. Both
-colleagues can defend their descriptions, yet a customer deciding
-whether to rely on the service needs the third fraction.
+produced a verified answer. Six of ten eligible tasks got one. A customer
+deciding whether to rely on the service needs the third fraction.
 
-Suppose the team requires verified answers on at least 65% of eligible
-tasks. Today’s 60% misses that floor. If a later observation confirms
+The team requires verified answers on 65% of eligible tasks. Today’s 60% misses that floor. If a later observation confirms
 the ungraded attempt was correct, the rates become 7/8, 7/8 and 7/10.
 That last number changes the decision. Coverage stays at 8/10. Check
 the reasons for the two refusals separately.
@@ -125,6 +123,8 @@ the reasons for the two refusals separately.
 ### How many mistakes did the machine judge miss? {#reader-judge-audit}
 
 Suppose a judge flags 200 of 1,000 answers. In a random audit of 100, a person finds seven missed failures and three false alarms. The net correction is four failures per hundred. Your estimate rises from 20% to 24%. Could you certify a 20% ceiling? The corrected interval stretches to about 30%. Keep the decision open. These counts are an exercise. [Worked comparison](https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#auditing-an-automated-judge)
+
+[Would a suggestion help?](https://corbensorenson.github.io/asi-stack-book/training/experimental-training-science.html#human-curve)
 
 ## Calibration, Abstention, and Coverage
 

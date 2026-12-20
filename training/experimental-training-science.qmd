@@ -194,7 +194,7 @@ memorization. Never include that batch as evidence of generalization.
 
 Two rows enter a ticket machine. Both passengers travel east three
 times. One starts at 2 and the other at 3. The loss is falling.
-A colleague changes only the second passenger’s start and the first
+A colleague changes only the second passenger’s start. The first
 passenger’s score moves. Where would you look first?
 
 <details><summary>Open the batch at the model boundary</summary>
@@ -406,6 +406,117 @@ or team would test something stronger. See
 [Pineau and colleagues, §5 and Figure 8](https://jmlr.org/papers/volume22/20-303/20-303.pdf#page=10)
 for a reproducibility checklist. A checklist can expose what is missing.
 Only running the comparison can tell you what repeated.
+
+### Who counts as the human baseline? {#human-curve}
+
+[Karpathy describes learning the ImageNet label set](https://karpathy.github.io/2014/09/02/what-i-learned-from-competing-against-a-convnet-on-imagenet/)
+with examples, search and practice. The [challenge report, §6.4.1](https://arxiv.org/pdf/1409.0575#page=31)
+compares people and classifiers. Before asking which won, ask what
+the person could see, how long they had and what counted as success.
+
+**Try eight invented reviews.** The machine gets the first four right
+and misses the rest, `11110000`. Read each column of digits in the
+same case order. A one means correct, a zero means wrong and T means
+time ran out. Every case counts. Would you show people the suggestion?
+
+| Practice | Seconds per case | Alone | With suggestion |
+|---|---:|---|---|
+| New | 10 | `100T11TT` | `111100TT` |
+| New | 60 | `1101110T` | `1111100T` |
+| Practiced | 10 | `1011110T` | `1111011T` |
+| Practiced | 60 | `10111111` | `11110110` |
+
+<details><summary>Start with the last reviewer</summary>
+
+At 60 seconds the practiced reviewer gets seven. Alone, the machine
+can supply the one missing success. A selector with the answer key
+could get eight. Actual assisted performance in the example is **six**.
+The suggestion fixes case two but loses five and eight.
+
+For the new reviewer at ten seconds, two successes belong only to the
+person and three only to the machine. Both miss the last two. Assistance
+recovers three and loses two. Timeouts fall from three to two. Comparing
+only completed rows would change the denominator. The other two rows
+go from five to five and from five to six.
+
+</details>
+
+**Design the real test.** Reserve separate practice items and define
+qualification before testing. Randomize access to the suggestion within
+experience and time groups. Rotate disjoint case blocks across people
+so a person never sees the same answer twice. Balance order and fatigue.
+Freeze the label menu, examples, search access and time including reading
+the suggestion. Record missing options, refusals, timeouts, corrections,
+new mistakes and harm severity. Use independent grading. Estimate
+uncertainty across both people and cases. These invented rows let you
+check the accounting. They say nothing about real reviewers.
+[Count which suggestions people accept](../chapters/human-factors-and-meaningful-control-in-oversight.qmd#depth-complementary-team-explanations-2021)
+and [check what changed between evaluations](../chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd#rater-effects-and-evidence-currency).
+
+### Which improvement deserves the credit? {#recipe-cross}
+
+[LeCun and colleagues](https://doi.org/10.1162/neco.1989.1.4.541) trained
+a network to read handwritten postal digits. In his [reconstruction](https://karpathy.github.io/2022/03/14/lecun1989/),
+Karpathy resized MNIST digits to stand in for the earlier data and
+filled in missing connectivity details. Imagine inheriting the code.
+What would you have to recover to call this an exact replay?
+
+| Change in the reconstruction | What to compare next |
+|---|---|
+| A different set of digits at the intended resolution | Identify the original examples, split and preprocessing before attributing an error difference to the model. |
+| A choice about which hidden units connect | Run plausible alternatives on the same data with matched initializations. |
+| An optimizer change that also introduced decay | Cross the optimizer with decay on and off. |
+| Shifted images and more passes | Include an equally long run without shifts. Count examples processed and inference cost separately. |
+
+**Try the comparison on the railway.** Which would you buy, a larger
+pool of examples or more updates? This is a separate CPU exercise. We
+started the five-token network from scratch with supervised tickets.
+We crossed two pool sizes, two activations, two optimizer recipes and
+two training budgets, keeping every combination. Read each cell in
+seed order 13, 37, 73. Each number counts correct tickets out of the
+same 27 **validation** journeys.
+
+| Pool | Activation | Recipe | 25 updates | 100 updates |
+|---:|---|---|---|---|
+| 45 | tanh | SGD | 4 / 2 / 1 | 2 / 2 / 2 |
+| 45 | tanh | AdamW | 2 / 1 / 1 | 2 / 2 / 1 |
+| 45 | relu | SGD | 4 / 2 / 1 | 5 / 1 / 2 |
+| 45 | relu | AdamW | 1 / 1 / 1 | 1 / 1 / 1 |
+| 135 | tanh | SGD | 0 / 2 / 0 | 1 / 2 / 0 |
+| 135 | tanh | AdamW | 0 / 1 / 0 | 1 / 0 / 0 |
+| 135 | relu | SGD | 0 / 3 / 1 | 0 / 1 / 0 |
+| 135 | relu | AdamW | 0 / 0 / 1 | 0 / 0 / 0 |
+
+<details><summary>Change one column of the design at a time</summary>
+
+With the small pool, ReLU and SGD, training longer moved seed 13 from
+four to five. Seed 37 went from two to one. Across all 24 matched
+contrasts, the longer run won six, tied twelve and lost six. A tie in
+the number of wins hides **13 newly solved and 15 lost** case matches.
+
+Holding the number of updates fixed, expanding the pool won once,
+tied six times and lost 17 times. No run exceeded five correct. An
+arithmetic walk gets all 27. The constant `@2` gets three. The apparent
+advantage of the small pool is fragile evidence for choosing a recipe.
+
+</details>
+
+Each update draws 45 rows with replacement. At 25 updates that is
+1,125 presentations, or 25 per small-pool example in expectation and
+only 8⅓ per large-pool example. Increasing the pool changes both which
+journeys appear and how often each is practiced. Try 75 large-pool
+updates against 25 small-pool updates to equalize expected exposures
+per example. What happens to the compute comparison?
+
+The [replay](guide.qmd#learning-supplement) uses one fixed shuffle
+(seed 19) and its first 45 rows. Each seed shares starting weights
+and uniform draws across treatments. SGD uses 0.1 and AdamW 0.003,
+both without decay. The comparison includes the learning rate. Neither
+recipe was tuned. The input, hidden width and 22 outputs stay fixed.
+Identical shapes do not guarantee equal latency. These contrasts reuse
+cases and training histories. Before recommending a pool size, repeat
+with new subsets, network layouts and fresh journeys, then compare
+against the counting rule under the intended service budget.
 
 ## Write the result someone else can dispute
 

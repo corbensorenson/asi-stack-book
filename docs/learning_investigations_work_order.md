@@ -107,3 +107,22 @@ the endpoints. Finite differences reproduced the change in gradient sign.
 Ten windows on each of four signs reproduced the loss of the digit and the
 two reasons to abstain. Short-course source validation passed. These are
 finite examples and provide no evidence of an actual learner using a shortcut.
+
+### M3 verified
+
+The eight-case exercise is invented. Every input, timeout and paired
+change can be recounted. The historical comparison distinguishes stand-in
+digits, missing design information, optimizer defaults and training time.
+
+The railway experiment used Python 3.12.5, PyTorch 2.8.0 and NumPy 2.4.2
+on macOS CPU. All 48 observations (24 starts and two budgets) retained
+all 27 emitted token IDs each. Increasing the pool won 1, tied 6 and lost
+17 times. Increasing steps won 6, tied 12 and lost 6. These are dependent
+descriptions with weak learners on a single split. Pool size also changed
+practice per example. Vary subsets and match exposures before generalizing.
+
+A fresh extraction of the unmodified v1 ZIP plus the two supplement files
+passed offline and fitted replay. Five supplement tests check the static
+tables, interactive data, finite examples, paired counts and corruptions.
+All 26 Reader units are in range. No human participants, historical model
+replication, support promotion or external publication are implied.

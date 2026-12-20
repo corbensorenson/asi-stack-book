@@ -573,6 +573,10 @@ capacity. Widening communication changes integration and correlated failure.
 The same compute budget can therefore implement causally different scaling
 experiments.
 
+If you triple the training pool and hold the number of updates fixed,
+each example gets less practice on average. [Compare every recipe](https://corbensorenson.github.io/asi-stack-book/training/experimental-training-science.html#recipe-cross)
+before buying more data. Which cost would you hold fixed?
+
 ## Topology Claims Need Causal Experiments
 
 A topology diagram can explain a process after the fact without predicting
