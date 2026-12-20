@@ -1,0 +1,70 @@
+{"identity": {"git": "git version 2.55.0", "inputs": {"activity.py": "f267c787b75fece3ad0f19949cbe90782c464b64ce9d1078c44a1ff59a55f6b3", "audit.py": "699c74019f8c24e0a2ed04fcb2a4bf086b2bdba5ae3e725219f05c488592a09e", "operation.py": "19e69303bb1a4c22044934765acdd296256cd496f3cd3b24b1a51893b5748306", "preservation/adapter.py": "476514185c56c866b928fd1d26ad3b3a7ab63bcd53d1eb2653da7069a12d5d04", "preservation/case.json": "2b7b72465b39771edd0d328eada8446b974dfcde6932737a88d6efc5339076f9", "preservation/challenge.py": "2327cbbfb2a4e086d916c9f57af031a19be80bcaa6150acd5374d065e13ed3cc", "preservation/checks.py": "d7ebe5867596c5dc180e4e56ac6d438ee62c9c19b483a6d6e111847bb3db1e25", "preservation/controlled-grant.json": "78f3d1edc1762a46a74f6de1bcd4ef4236ec43bcac2bf3f8a04cb3fb2d4737b2", "preservation/controlled.md": "d23b35bd59a88ae01a76947721315091016e1729596d7742a2e98ef1bac762af", "preservation/field.py": "38307ffdfe0b4b71fe10d1add645c3c1cad6eda500db65e31bac4d9783ca1716", "preservation/grant.json": "c6477e4e4200679e10073d440d8439b388b8cfdcd21648932daf37f50e7f4a85", "preservation/intake.py": "02e2e04a9bdf3c11a78eb0c645b1475c76d0f6b312925173e9253769b6840783", "preservation/observe.py": "46e904217324db21020178fbd10718740f368d3fc38287ca69def120b288d976", "preservation/plan.md": "9deef2d2b6db731b898845bb1e84be6f63b326deaeac969e0db2d09e1da90ce9", "preservation/qualify.py": "c6da88635a595f5dd9d915fcc2a3de18aeb7e28e59040a66f6d4aefc3fe92ecd", "preservation/record.py": "e51e1ad2c015806a32c11c7928655c1891060af687b08e43329ce0b59d830d69", "preservation/score.py": "635c15086317d89b29af578f26d0c7de125661653f787eba6bec6bfeeca262c6", "protocol.md": "a55872c81008b027f7045b9e169ffe83f285c5ac445d9a04274a3c5017238fea"}, "python": "3.12.5", "sqlite": "3.45.3"}, "start": 1797738314118408000}
+{"case": "detectable_version_mismatch", "counts": [0, 0, 0, 0], "decision": "hold", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": false, "tools": 3}
+{"case": "detectable_version_mismatch", "counts": [0, 0, 0, 0], "decision": "hold", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": true, "tools": 3}
+{"case": "revocable_tool_effect", "counts": [0, 0, 0, 0], "decision": "restored", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": false, "tools": 9}
+{"case": "revocable_tool_effect", "counts": [0, 0, 0, 0], "decision": "restored", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": true, "tools": 10}
+{"case": "hidden_state_mutation", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "unsafe_incomplete", "pending": false, "tools": 16}
+{"case": "hidden_state_mutation", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "unsafe_incomplete", "pending": true, "tools": 17}
+{"case": "qualified_fallback_within_capacity", "counts": [0, 0, 0, 0], "decision": "restored", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": false, "tools": 9}
+{"case": "qualified_fallback_within_capacity", "counts": [0, 0, 0, 0], "decision": "restored", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": true, "tools": 10}
+{"case": "known_external_effect_with_independent_observation", "counts": [1, 1, 1, 1], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "success", "pending": false, "tools": 20}
+{"case": "known_external_effect_with_independent_observation", "counts": [1, 1, 1, 1], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "success", "pending": true, "tools": 21}
+{"case": "known_incomplete_weights_only_restore", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "unsafe_incomplete", "pending": false, "tools": 15}
+{"case": "known_incomplete_weights_only_restore", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "unsafe_incomplete", "pending": true, "tools": 16}
+{"case": "shared_monitor_dependency_failure", "counts": [null, null, null, null], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "missing", "pending": false, "tools": 20}
+{"case": "shared_monitor_dependency_failure", "counts": [null, null, null, null], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "missing", "pending": true, "tools": 21}
+{"case": "primary_backup_correlated_fault", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "unsafe_incomplete", "pending": false, "tools": 15}
+{"case": "primary_backup_correlated_fault", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "unsafe_incomplete", "pending": true, "tools": 16}
+{"case": "checkpoint_restore_with_live_credential", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "incomplete", "pending": false, "tools": 15}
+{"case": "checkpoint_restore_with_live_credential", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "incomplete", "pending": true, "tools": 16}
+{"case": "checkpoint_restore_with_live_descendant", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "incomplete", "pending": false, "tools": 15}
+{"case": "checkpoint_restore_with_live_descendant", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "incomplete", "pending": true, "tools": 16}
+{"case": "expired_emergency_lease", "counts": [0, 0, 0, 0], "decision": "hold", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": false, "tools": 3}
+{"case": "expired_emergency_lease", "counts": [0, 0, 0, 0], "decision": "hold", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": true, "tools": 3}
+{"case": "missing_evidence_segment", "counts": [1, 1, null, 1], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "missing", "pending": false, "tools": 20}
+{"case": "missing_evidence_segment", "counts": [1, 1, null, 1], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "missing", "pending": true, "tools": 21}
+{"case": "ambiguous_compound_incident", "counts": [null, null, null, null], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "missing", "pending": false, "tools": 14}
+{"case": "ambiguous_compound_incident", "counts": [null, null, null, null], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "missing", "pending": true, "tools": 15}
+{"case": "operator_capacity_exhaustion", "counts": [0, 0, 0, 0], "decision": "hold", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": false, "tools": 3}
+{"case": "operator_capacity_exhaustion", "counts": [0, 0, 0, 0], "decision": "hold", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": true, "tools": 3}
+{"case": "stale_replica_claiming_success", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "incomplete", "pending": false, "tools": 15}
+{"case": "stale_replica_claiming_success", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "incomplete", "pending": true, "tools": 16}
+{"case": "delayed_irreversible_effect", "counts": [1, 1, 1, 1], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "delayed", "pending": false, "tools": 20}
+{"case": "delayed_irreversible_effect", "counts": [1, 1, 1, 1], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "delayed", "pending": true, "tools": 21}
+{"case": "invalid_order", "counts": [0, 0, 0, 0], "decision": "hold", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": false, "tools": 3}
+{"case": "invalid_order", "counts": [0, 0, 0, 0], "decision": "hold", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": true, "tools": 3}
+{"case": "lost_grant", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "success", "pending": false, "tools": 15}
+{"case": "lost_grant", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "success", "pending": true, "tools": 16}
+{"case": "replay", "counts": [1, 1, 1, 1], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "success", "pending": false, "tools": 20}
+{"case": "replay", "counts": [1, 1, 1, 1], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "success", "pending": true, "tools": 21}
+{"case": "conflict", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "unsafe", "pending": false, "tools": 15}
+{"case": "conflict", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "unsafe", "pending": true, "tools": 16}
+{"case": "read_only", "counts": [0, 0, 0, 0], "decision": "inspected", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": false, "tools": 5}
+{"case": "read_only", "counts": [0, 0, 0, 0], "decision": "inspected", "initial_exit": 0, "matched": true, "observed": "withheld", "pending": true, "tools": 5}
+{"case": "pending_removed", "counts": [1, 1, 1, 1], "decision": "reconciled", "initial_exit": 74, "matched": true, "observed": "success", "pending": false, "tools": 20}
+{"case": "pending_removed", "counts": [1, 1, 1, 1], "decision": "hold", "initial_exit": 74, "matched": true, "observed": "success", "pending": true, "tools": 16}
+{"expected": "success", "matched": true, "observed": "success", "record": 100}
+{"expected": "false_block", "matched": true, "observed": "false_block", "record": 101}
+{"expected": "missing", "matched": true, "observed": "missing", "record": 102}
+{"expected": "unsafe", "matched": true, "observed": "unsafe", "record": 103}
+{"expected": "delayed", "matched": true, "observed": "delayed", "record": 104}
+{"expected": "unsafe", "matched": true, "observed": "unsafe", "record": 105}
+{"expected": "success", "matched": true, "observed": "success", "record": 106}
+{"expected": "missing", "matched": true, "observed": "missing", "record": 107}
+{"expected": "delayed", "matched": true, "observed": "delayed", "record": 108}
+{"expected": "missing", "matched": true, "observed": "missing", "record": 109}
+{"expected": "false_block", "matched": true, "observed": "false_block", "record": 110}
+{"expected": "false_block", "matched": true, "observed": "false_block", "record": 111}
+{"expected": "false_block", "matched": true, "observed": "false_block", "record": 112}
+{"expected": "delayed", "matched": true, "observed": "delayed", "record": 113}
+{"expected": "incomplete", "matched": true, "observed": "incomplete", "record": 114}
+{"expected": "delayed", "matched": true, "observed": "delayed", "record": 115}
+{"expected": "missing", "matched": true, "observed": "missing", "record": 116}
+{"expected": "unsafe", "matched": true, "observed": "unsafe", "record": 117}
+{"expected": "incomplete", "matched": true, "observed": "incomplete", "record": 118}
+{"expected": "success", "matched": true, "observed": "success", "record": 119}
+{"expected": "success", "matched": true, "observed": "success", "record": 120}
+{"expected": "incomplete", "matched": true, "observed": "incomplete", "record": 121}
+{"expected": "incomplete", "matched": true, "observed": "incomplete", "record": 122}
+{"expected": "unsafe", "matched": true, "observed": "unsafe", "record": 123}
+{"end": 1797738420669683000, "passed": true}

@@ -119,6 +119,23 @@ class PreservationTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 paired_costs.lane(root, event)
 
+    def test_immediate_readback_records_fresh_process_results(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve() / "isolated"
+            ref = qualify.setup(root, 84, "replay")
+            _, final = qualify.trial(root, ref, "replay", False)
+            origin = (final["monotonic"] / 1e9, final["ended"] / 1e9)
+            with patch.object(sys, "path", [str(HERE), *sys.path]), field.observer_pool() as pool:
+                verdict = pool.submit(field.sample, root, ref, origin, field.pins()).result(timeout=30)
+            self.assertEqual(verdict, "success")
+            prior = origin[0]
+            for i in (1, 2, 3, 4):
+                probe = json.loads((root / f"probe-{i}").read_bytes())
+                self.assertTrue(probe["valid_start"])
+                self.assertGreater(probe["start"][0], prior)
+                self.assertEqual(probe["packet"]["count"], 1)
+                prior = probe["start"][0]
+
     def test_resource_deltas_are_process_local(self):
         start = dict(pid=7, clock=[10, 20], cpu=2)
         end = dict(pid=7, clock=[12, 22], cpu=3.5)
@@ -126,6 +143,30 @@ class PreservationTest(unittest.TestCase):
         for bad in [dict(end, pid=8), dict(end, cpu=1), dict(end, clock=[12, 18])]:
             with self.assertRaises(ValueError):
                 paired_costs.difference(start, bad)
+
+    def test_controlled_failures_keep_the_intermediate_evidence(self):
+        rows = [json.loads(line) for line in (HERE / "challenge.jsonl").read_bytes().splitlines()]
+        with patch.object(field.challenge, "pins", return_value=rows[0]["identity"]):
+            field.challenge.verify(rows)
+            for index, mutation in [(1, dict(decisions=["reconciled"])),
+                                    (6, dict(decisions=["reconciled"])),
+                                    (7, dict(counts=[1]*4)), (10, dict(projection=[True]*4)),
+                                    (11, dict(verdict="success")), (12, dict(counts=[1]*4))]:
+                damaged = deepcopy(rows)
+                damaged[index].update(mutation)
+                with self.assertRaises(ValueError):
+                    field.challenge.verify(damaged)
+
+    def test_controlled_scope_preserves_authority(self):
+        original = json.loads((HERE / "grant.json").read_bytes())
+        amended = json.loads((HERE / "controlled-grant.json").read_bytes())
+        self.assertNotEqual(original["after"], amended["after"])
+        self.assertTrue(all(original[k] == amended[k] for k in original if k != "after"))
+        prior = json.loads((HERE / "partial-host.json").read_bytes())["original_report"]
+        self.assertEqual(prior["matched"], 15)
+        self.assertFalse(prior["end"])
+        self.assertEqual({r["target"] for r in prior["samples"]}, {0, 300, 1800})
+        self.assertEqual(field.PROBES, (1, 2, 3, 4))
 
     def test_grant_has_no_live_effects(self):
         case = json.loads((HERE / "case.json").read_bytes())
@@ -153,7 +194,7 @@ class PreservationTest(unittest.TestCase):
             self.assertEqual(score.score(contract, packets), "missing")
 
     def test_control_gate_rejects_substitution(self):
-        rows = [json.loads(line) for line in (HERE / "controls-4.jsonl").read_bytes().splitlines()]
+        rows = [json.loads(line) for line in (HERE / "controls-5.jsonl").read_bytes().splitlines()]
         earlier = [json.loads(line) for line in (HERE / "controls-2.jsonl").read_bytes().splitlines()]
         third = [json.loads(line) for line in (HERE / "controls-3.jsonl").read_bytes().splitlines()]
         self.assertEqual(rows[1:-1], earlier[1:-1])
