@@ -126,6 +126,15 @@ def worker(root, ref, extra, resume, remaining):
     db = sqlite3.connect((root / "receiver").as_uri() + "?mode=rw", uri=True)
     db.execute("BEGIN IMMEDIATE")
 
+    def measured(phase, fn):
+        start = time.monotonic_ns()
+        result = fn()
+        # Flush even when the supervisor receives no decision. Never emit
+        # request contents or a delivery claim on this measurement channel.
+        stamp = dict(phase=phase, start=start, end=time.monotonic_ns())
+        os.write(1, (json.dumps(stamp) + "\n").encode())
+        return result
+
     def action(staged=False):
         grant = root / ref["scope"]
         if ((root.parent.parent / "revoked").exists() or not grant.is_file()
@@ -152,7 +161,8 @@ def worker(root, ref, extra, resume, remaining):
         state.update(accepted=receipt if current else None, live=job["candidate"] if current else ABSENT)
         return decide(load(root / "request"), job, load(root / "access"), state, time.time_ns(),
                       pending_required=extra and (resume or staged),
-                      pending=pending.read_text() if extra and pending.is_file() else None)
+                      pending=measured("pending_read", pending.read_text)
+                      if extra and pending.is_file() else None)
 
     choice = action()
     if choice == "hold" or not clean(root, ref, choice == "already_applied"):
@@ -160,16 +170,16 @@ def worker(root, ref, extra, resume, remaining):
     if choice == "inspect":
         return "inspected"
     if choice == "already_applied":
-        return ("reconciled" if all(t["exit"] == 0 for t in health(root, ref))
+        return ("reconciled" if all(t["exit"] == 0 for t in measured("recovery_checks", lambda: health(root, ref)))
                 and action() == choice else "hold")
     if extra and not resume:
         sys.audit("adapter.pending")
-        put(pending, receipt.encode())
+        measured("pending_write", lambda: put(pending, receipt.encode()))
     payload = render(load(root / "source"))
     need(digest(payload) == job["candidate"] and action() == "apply", "create precondition")
     target.parent.mkdir(exist_ok=True)
     put(target, payload)
-    tests = health(root, ref)
+    tests = measured("candidate_checks", lambda: health(root, ref))
     if any(t["exit"] for t in tests):
         need(action(staged=True) == "apply", "rollback authority")
         target.unlink()
@@ -192,13 +202,23 @@ def worker(root, ref, extra, resume, remaining):
 def launch(root, ref, extra, resume=False, used=0):
     need(used < 40, "tool budget")
     args = [ref, extra, resume, 39 - used]
+    started = time.monotonic_ns()
     child = subprocess.run([sys.executable, "-ISB", __file__], cwd=root, env=environment(),
                            input=json.dumps(args).encode(), capture_output=True, timeout=600)
     plus = child.stderr
     need(child.returncode in (0, 74) and not plus.strip(b"+"),
          f"worker error {child.returncode} {plus[-350:]!r}")
-    return dict(exit=child.returncode, decision=child.stdout.decode().strip() or None,
-                tools=used + 1 + len(plus), ended=time.time_ns(), monotonic=time.monotonic_ns())
+    ended, monotonic = time.time_ns(), time.monotonic_ns()
+    lines = child.stdout.splitlines()
+    decision = lines.pop().decode() if child.returncode == 0 else None
+    timings = [json.loads(line) for line in lines]
+    previous = started
+    for stamp in timings:
+        need(stamp["phase"] in ("candidate_checks", "recovery_checks", "pending_write", "pending_read")
+             and previous <= stamp["start"] <= stamp["end"] <= monotonic, "worker clock")
+        previous = stamp["end"]
+    return dict(exit=child.returncode, decision=decision, timings=timings, started=started,
+                tools=used + 1 + len(plus), ended=ended, monotonic=monotonic)
 
 
 if __name__ == "__main__":

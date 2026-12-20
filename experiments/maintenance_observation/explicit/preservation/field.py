@@ -1,8 +1,9 @@
 """One-shot field supervisor. No fixture or time overrides. See plan.md."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime
 import json
+import multiprocessing
 import os
 from pathlib import Path
 import resource
@@ -78,16 +79,21 @@ def valid(origin, reading, t):
 
 
 def storage(root):
-    return sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
+    try:
+        return sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
+    except OSError:
+        # A vanished temporary file must not cost a scheduled observation.
+        return None
 
 
 def resources():
     parent, child = [resource.getrusage(kind) for kind in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
-    return dict(clock=clocks(), cpu=sum(r.ru_utime + r.ru_stime for r in (parent, child)),
+    return dict(clock=clocks(), pid=os.getpid(), cpu=sum(r.ru_utime + r.ru_stime for r in (parent, child)),
                 process_high_water=max(parent.ru_maxrss, child.ru_maxrss))
 
 
 def sample(root, ref, origin, identity):
+    initial = resources()
     packets = []
     last = origin[1]
     for t in WINDOWS:
@@ -111,10 +117,11 @@ def sample(root, ref, origin, identity):
         timely = valid(origin, result["start"], t)
         packets.append(result["packet"] if timely else None)
         save(root / f"sample-{t}", dict(**result, target=t, timely=timely, gap=gap, drift=drift,
-                                        before=before, after=resources()))
+                                        before=before, after=resources(), storage_bytes=storage(root)))
     verdict = score(ref, True, packets)
-    save(root / "score", dict(verdict=verdict, finish=resources()))
+    save(root / "score", dict(verdict=verdict, initial=initial, finish=resources()))
     return verdict
+
 
 def stage(root, row):
     """Materialize only the recorded tree. No clone, alternates, checkout hooks or network."""
@@ -157,6 +164,13 @@ def readiness(folder, controls):
                                expires=expires)
 
 
+def observer_pool():
+    # Each scheduler owns its own process and its waited-for children.
+    # Reaping a reader in one lane cannot inflate the other lane's CPU.
+    return ProcessPoolExecutor(max_workers=2, mp_context=multiprocessing.get_context("spawn"),
+                               max_tasks_per_child=1)
+
+
 def start(folder, controls):
     need(not folder.is_symlink() and folder.name == "2026-12-19-deployed-record-preservation"
          and folder.resolve().parent == ROOT.parent / "AI_book-research-intake", "original development folder")
@@ -187,7 +201,7 @@ def start(folder, controls):
         files = [dest / lane / name for lane in LANES]
         need(files[0].read_bytes() == files[1].read_bytes() and not files[0].samefile(files[1]), name)
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with observer_pool() as pool:
         observers = []
         for i, lane in enumerate(LANES):
             root = dest / lane
@@ -210,7 +224,7 @@ def start(folder, controls):
             record(root / "meter", "mark", "verification", "automatic")
             observers.append(pool.submit(sample, root, ref, origin, identity))
             save(root / "accounting", dict(bytes=storage(root), pending_bytes=(root / "pending").stat().st_size
-                                            if (root / "pending").exists() else 0))
+                                            if (root / "pending").exists() else 0, finish=resources()))
             setup = adapter.load(root / "setup")
             setup_time = setup["after"]["clock"][0] - setup["before"]["clock"][0]
             need(setup_time + origin[0] - before["clock"][0] <= 2700, "active budget")
