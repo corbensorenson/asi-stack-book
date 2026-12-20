@@ -283,9 +283,12 @@ intact. Which recovery method can still close the job? Look for
 Then find `hidden_state_mutation`. The monitor caught the failed tests,
 but the initial scorer lost the separate restoration failure. A good
 report keeps both harms visible. These are deliberately constructed
-examples. The actual preservation request supplies no field result yet.
+examples. In the [subsequent preservation comparison](explicit/immediate-pair.md)
+both workers recovered one real request after the assigned crash.
+The ordinary method used one fewer tool action. That tie covers
+immediate recovery only.
 
-## Before a future field execution
+## Original five-arm conditions before a future field execution
 
 This decision refines the work order within the
 [existing campaign](../../docs/p5_natural_stateful_service_campaign_qualification.md).

@@ -21,6 +21,11 @@ triggered that work. This is independent of the earlier repair. No
 rebuild, redeployment, external modification or credit for recovery
 follows from admission. The historical five-arm block stays closed.
 
+The separate [immediate comparison](../experiments/maintenance_observation/explicit/immediate-pair.md)
+then put this request through both recovery methods in isolated copies.
+Both confirmed one committed delivery. Its controlled failure amendment
+left the original campaign's observation rule and outcomes unchanged.
+
 ## Seventh admission
 
 The [prospective recovery protocol](../experiments/maintenance_observation/explicit/protocol.md)

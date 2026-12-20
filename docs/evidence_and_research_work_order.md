@@ -221,12 +221,13 @@ the local compression results. The paired tables group fits within speech,
 trace and capacity, or checkpoint. The underlying archives retain the
 observations. Run the final all-edition check after M6.
 
-## M5 · Comparative maintenance and verification — field gate open for evidence
+## M5 · Comparative maintenance and verification — immediate comparison complete
 
-- [ ] Keep the five HOLDs on one case, zero interrupted writes and missed
-  timing observations closed. Rehearse scheduling, independent observations,
-  write eligibility and both clocks across a full window first.
-- [ ] Freeze new decisions before observing outcomes. Admit consecutive,
+- [x] Keep the original five holds, zero interrupted writes and missed
+  readings closed. Preserve the partial host rehearsal. Apply the
+  [controlled failure amendment](../experiments/maintenance_observation/explicit/preservation/controlled.md)
+  to the supplementary comparison only. No day-long qualification.
+- [x] Freeze new decisions before observing outcomes. Admit consecutive,
   independently needed tasks under the existing development rules. Keep
   protected assignments sealed. Use matched, reversible copies and an
   ordinary workflow with scoped Git, tests, retry, backup and rollback.
@@ -234,9 +235,9 @@ observations. Run the final all-edition check after M6.
 - [x] Compare discovery and correction of an unannounced error against a
   simple register. Compare effect verification against transactional logs
   with equal status access. Record shared dependencies and blind spots.
-- [ ] Count all eligible requests, appropriate refusals, unnecessary holds,
+- [x] Count all eligible requests, appropriate refusals, unnecessary holds,
   writes, interruptions, verified recovery, omissions, duplicate effects,
-  incorrect closure, human minutes and full costs. Report conditional
+  incorrect closure, measured costs and missing human or total costs. Report conditional
   recovery too. A forbidden effect disqualifies that use. Retain the
   simpler option on a tie. Distinguish feasibility from replication.
 
@@ -249,17 +250,13 @@ had [15 of 20 readings](../experiments/maintenance_observation/host-2026-12-19-3
 from 1,800.006 to 1,800.009 seconds and the wall readings from
 1,800.128 to 1,800.131 seconds (rounded to milliseconds). The largest
 observed clock difference through that sweep was under 0.123 seconds.
-The final sweep is due December 20 at 17:23:39 Central. The observer
-runs independently. A missed reading stays missing. Do not start a
-second observer or delay other book work for the final sweep.
+The owner removed both passive waits before either worker ran. The
+observer was stopped at 15/20 and the scheduled follow-up cancelled.
+The remaining five observations were never made. No catch-up readings.
 
-Inspect the existing run with the following read-only command from the
-original checkout. After the window closes, keep the compact report
-including any misses. A pass addresses scheduling feasibility only.
-
-```sh
-python3 -B experiments/maintenance_observation/window.py report build/m5-observer-2026-12-19
-```
+Read the [archived partial report](../experiments/maintenance_observation/explicit/preservation/partial-host.json)
+for the actual clocks. Its pre-stop disposition was pending. No host-day
+pass was recorded.
 
 The [paired comparisons](../experiments/maintenance_observation/README.md)
 were registered at `2dfa5d7c5`. All 514 local observations replayed
@@ -329,14 +326,12 @@ failed. No retries or substitution of the correct labels for failed actions.
   before a new event. Keep the first round closed with no eligible pair.
 - [x] Capture the next independently needed maintenance request. Stop
   at the first new development assignment. A comparison still needs a
-  caller order, passing time and adapter checks and scoped authority.
+  caller order, passing adapter and controlled failure checks and scoped authority.
   Do not relabel a discovery or reuse the old case for an interruption.
-- [ ] At request entry start the [operator activity log](../experiments/maintenance_observation/explicit/activity.md).
-  Charge shared entry once to the study and in full to each standalone
-  alternative. Keep active intervention and waiting separate. An
-  unattested interval leaves the affected human cost unknown. Six
-  software tests and a three-log command check passed. These checks
-  collected no field operator time.
+- [x] Audit the [operator activity log](../experiments/maintenance_observation/explicit/activity.md).
+  The timer started after discovery. Preserve the missing entry interval.
+  Shared entry, active intervention and total human costs remain unknown.
+  No estimate of zero or claim of human-time parity.
 
 Registration `8e2220938` preceded the December 19 search. No outstanding
 owner maintenance order or open issue or pull request supplied a job.
@@ -425,14 +420,33 @@ cost and the human-effort criterion unresolved.
   the full [rehearsal history](../experiments/maintenance_observation/explicit/preservation/rehearsal.md).
   The first run failed six checks. The second matched all 44 method
   checks and 24 blinded answers. The third and fourth runs reproduced
-  those outcomes. The final replay separates the two observer processes
-  and measures handoff upkeep. The base tree reproduced and passed
+  those outcomes. The fourth replay separated the two observer processes
+  and measured handoff upkeep. The base tree reproduced and passed
   book validation in an empty local repository. No field write followed.
-- [ ] Require all 20 host readings, a fresh grant check, matching
-  implementation and matched isolated preflight before field access.
-- [ ] Run generic then governed on separate local copies only if all
-  checks pass and the scope is still live. Measure each receiver through
-  its own full day. Preserve omissions and report the paired outcomes.
+- [x] Replace the day gate with six additional controlled failures per
+  method at `d6c2f23a8`. Recheck authority, exact source identity,
+  implementation and matching baselines. Preserve both [setup stops](../experiments/maintenance_observation/explicit/preservation/staging.md).
+- [x] Run the ordinary method then the handoff on isolated local copies,
+  verify the actual interruptions and report the paired outcomes.
+
+### M5 result under the amendment
+
+The [field record](../experiments/maintenance_observation/explicit/immediate-pair.md)
+at `12bb943c0` reports one admitted task, one interrupted write per
+method, one independent delivery per method and no duplicate, unsafe
+effect or false closure. Both recovered immediately. Four cold readbacks
+per member passed both admission tests. The ordinary method used 20
+worker actions. The other used 21 and stored a 64-byte digest. Retain
+the ordinary workflow for this case under the tie rule.
+
+Fixture requalification at `a92bb66bc` matched 44 method checks, 24
+masked cases and 12 additional interventions. Repeated checks add no
+independent requests. The [architecture chapter](../chapters/integrated-reference-architecture.qmd#independent-records)
+at `678a0ceb9` separates the natural case from the temporary replica
+fault. The claim review at `708f76d08` leaves no pending prose candidate.
+Human effort and total cost remain unresolved. The original five-arm
+campaign stays closed to execution. No day-long, deployment or general
+advantage claim follows.
 
 ## M6 · Integrated capability and verification study — verified locally
 
@@ -497,8 +511,9 @@ three PR validators declaring the exporter as an input passed again.
 These are targeted reruns. No hosted deployment or platform draft update
 was performed.
 
-The comparative field work in M5 remains open. The second intake
-has a preservation order. Follow the M5 decision log above. Repeat publication checks when their inputs change.
+M5 is complete under the controlled failure amendment. Its immediate
+result and the limitations on cost and time are recorded above.
+Repeat publication checks when their inputs change.
 
 ## Operating limits
 

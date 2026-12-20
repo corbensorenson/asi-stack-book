@@ -128,3 +128,8 @@ source and candidate digests, tool counts, test receipts and masked
 readbacks. The operator envelope and raw inputs remain private. A recount
 checks internal consistency. It cannot authenticate the operator or
 recreate the original provider event independently.
+
+After verification we kept the original record bytes, two commit
+headers, receiver, probes, clocks and digests for each method. We removed
+the disposable Git copies. The starting tree remains available from
+the admitted commit. No publication or separate live write followed.

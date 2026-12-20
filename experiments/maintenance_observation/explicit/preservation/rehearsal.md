@@ -56,7 +56,7 @@ pins implementation and runtime, so a different environment can be
 identified. Requalification is required after implementation changes.
 Neither command opens the development envelope or starts a field trial.
 
-## Which run qualifies the field code?
+## Historical qualification before the timing amendment
 
 The [third run](controls-3.jsonl) follows `7dc26d771`. The supervisor
 now compares each of the four observed counts with its expected value,
@@ -66,24 +66,18 @@ All 68 interior rows reproduced exactly.
 The [fourth run](controls-4.jsonl) follows `600c7641e`. It repeats all
 44 method checks and 24 blinded cases after separating CPU accounting
 and adding worker timing records. All 68 decisions and counts matched
-the third run. Use this fourth record for the current implementation.
+the third run. That implementation was later superseded.
 Repeating the same inputs adds no independent observations.
 
-A command without `--start` checks prerequisites only. Supply the
-original external development directory as `CASE_DIR`. Never substitute
-an earlier admission or a protected directory.
+## Final immediate comparison
 
-```sh
-r=experiments/maintenance_observation/explicit/preservation
-python3 -B "$r/field.py" "$CASE_DIR" "$r/controls-4.jsonl"
-```
-
-Recheck owner authorization before starting. If any gate fails, leave
-the request unattempted. The original host run must have ended with all
-20 matches. A passing preliminary check still requires identical isolated
-copies, separate acceptance tests and distinct receivers. Only the
-registered supervisor may consume the single attempt. It retains the
-attempt marker even on failure. Do not rerun it after a missed sample.
+The [amendment](controlled.md) replaced both 24-hour waits before either
+method ran. The [staging record](staging.md) documents the two setup
+stops. Controls 5, 6 and 7 and their corresponding challenge logs preserve
+the implementation changes. The last [68 checks](controls-7.jsonl) and
+[12 challenges](challenge-3.jsonl) qualified the single attempt.
+Read the [paired results](../immediate-pair.md) or run the offline
+recount. Do not repeat the field attempt.
 
 The two active trials run in order. Their observation periods overlap.
 Each observer has a dedicated scheduler process. CPU deltas cover setup,
@@ -92,7 +86,11 @@ the pending note and running acceptance checks falls inside worker
 time. Never add those intervals a second time. The worker emits timing
 records before the assigned exit without claiming delivery.
 
-After the pair ends, run `python3 -B "$r/../paired_costs.py" "$CASE_DIR"`.
+The operator reviewed costs with `python3 -B "$r/../paired_costs.py" "$CASE_DIR"`.
+The ordinary setup and active work had different process IDs after
+the staging interruption. An initial accounting check rejected the
+split. Both clock sequences and process IDs were matched against the
+saved continuation and placement receipts before reporting the phases.
 The [accounting reader](../paired_costs.py) rejects mixed observer
 identities and overlapping worker intervals. It reports measured CPU
 subtotals, elapsed time from setup through scoring and storage samples.
