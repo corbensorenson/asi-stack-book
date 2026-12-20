@@ -253,6 +253,15 @@ write when the handoff matches. These tests supply the access and
 receiver facts themselves. They do not test a real adapter, authenticate
 a caller, measure a crash or satisfy the field qualification.
 
+## What if a reply disappears after delivery?
+
+In the [lost acknowledgment exercise](explicit/immediate.md), the
+receiver committed a change and the worker exited before answering.
+Both replacements avoided a duplicate. Both left the job unresolved
+when they could no longer read its status. A pending record alone could
+not tell them whether delivery had happened. The eight pairs measured
+immediate software behavior only.
+
 ## Before a future field execution
 
 This decision refines the work order within the
