@@ -1,6 +1,6 @@
 # Learning investigations · three milestones
 
-Requested 20 December 2026. Base revision `d5890fd5e`. This is a bounded
+**Completed locally on 20 December 2026.** Base revision `d5890fd5e`. This is a bounded
 course and book work order under the existing maintenance roadmap. It
 does not authorize publication, a human study or a change of support.
 
@@ -84,7 +84,7 @@ without recording them.
 
 ## Execution record
 
-Goal activated. M1 first, followed by M2 and M3.
+The design was committed in `d30f9dc2f` before the new observations. M1, M2 and M3 were completed in that order.
 
 ### M1 verified
 
@@ -126,3 +126,27 @@ passed offline and fitted replay. Five supplement tests check the static
 tables, interactive data, finite examples, paired counts and corruptions.
 All 26 Reader units are in range. No human participants, historical model
 replication, support promotion or external publication are implied.
+
+### Final local verification
+
+The clean render at `29074b5c1` includes the viewer width fix and a
+regression test that rejected the original wrapped label. All 152 PR
+checks passed. The rendered course suite passed 53 tests. The full
+browser sweep covered 182 technical and 52 Reader page and viewport
+pairs plus six controls. The focused check compared all 162 displayed
+choices and probabilities with the saved data at two widths and opened
+the worked answer without JavaScript. The links from Units 10, 20 and
+22 and both downloadable files passed. Both local channels matched.
+
+The link check covered 118,338 links across 728 pages. The graph had
+zero unresolved references. The 133-job Lean build and the source,
+schema and publication checks passed. The book structure and course
+v1 ZIP are unchanged. The two new download files total 38,025 bytes.
+Both temporary render checkouts were removed. The closing entry is
+documentation only.
+
+For a local replay from the repository root run
+`python3 -ISB experiments/course_lab/learning.py`. Add the tensor
+runtime for `python3 -B experiments/course_lab/learning.py --fresh`.
+The [course guide](../training/guide.qmd#learning-supplement) explains
+the path for readers without a checkout.
