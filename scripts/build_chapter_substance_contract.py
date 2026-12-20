@@ -1048,6 +1048,10 @@ def section_review(chapter_id: str) -> dict | None:
     if decision and (change := PATH_READINGS.get(decision["reviewed_sha256"])):
         decision = dict(decision, reviewed_sha256=change[0],
                         review_basis=[*decision["review_basis"], "December 20. " + change[1]])
+    if decision and decision["reviewed_sha256"] == "ba7a03c3418e72c6627f3c08127d4d18be570559067d991486a16bc22fe62f8a":
+        decision = dict(decision, reviewed_sha256="3fc2818d6f9d3136da91e13563ceb6fdd6504135e61a0b81bf6ad4f39a827ccb",
+                        review_basis=[*decision["review_basis"],
+                                      "December 20. The separate timetable design tests removal of a rival. The Atlas correction and the closed study retain their scope."])
     return decision
 
 

@@ -1450,6 +1450,38 @@ async function checkBuilderPaths(browser) {
         assert(await row.locator("p a[href]").count()>=1,id);
       }
       assert.equal(await page.locator('main section[id^="audit-"]').count(),10);
+      const arithmetic="experiments/builder_transfer/frontiers.py";
+      const download=page.locator('main #fund-one-test a[href$="frontiers.py"]');
+      assert.equal(await download.evaluate(a=>a.href),root+arithmetic);
+      for (const id of ["fund-one-test","frontier-gate","editor-test","review-test","scale-test"]) {
+        const packet=checkPacket(hub+"#"+id);
+        assert(packet.text.length>200,id);
+        const section=page.locator("main #"+id);
+        assert(await section.isVisible(),id);
+        if (!id.endsWith("-test") || id==="fund-one-test") continue;
+        const reveal=section.locator("details summary").first();
+        await reveal.press("Enter");
+        assert(await reveal.evaluate(s=>s.parentElement.open), id);
+        const region=section.locator(".asi-experiment-table");
+        await region.focus();
+        assert(await region.evaluate(node=>node===document.activeElement), id);
+        if (width===390) {
+          await region.press("ArrowRight");
+          const until=Date.now()+3000;
+          while (Date.now()<until && !await region.evaluate(el=>el.scrollLeft>0)) {
+            await new Promise(done=>setTimeout(done,40));
+          }
+          assert(await region.evaluate(el=>el.scrollLeft>0),id);
+        }
+        const table=region.locator("table").first();
+        assert(await table.isVisible(),id);
+      }
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),
+             "Research exercises overflow the viewport");
+      if (width===1360) {
+        const source=fs.readFileSync(path.join(site,arithmetic));
+        assert(source.equals(fs.readFileSync(path.join(site,"latest",arithmetic))));
+      }
       for(const [id,targets] of routes) {
         checkPacket(hub+"#"+id);
         for(const url of targets) {

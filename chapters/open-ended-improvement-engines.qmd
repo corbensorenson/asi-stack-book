@@ -353,6 +353,12 @@ right to select the next campaign objective. The trace demonstrates the central
 separation: exploration can retain information from a failed candidate while
 the operational stack remains unaffected.
 
+**A fair rematch.** Give the original and successor editors four
+proposal slots each on fresh copies of both solvers. If the successor
+uses a fifth, keep that attempt in the cost record and stop its campaign.
+[Score the legal alternatives](../appendices/research-experiment-templates.qmd#editor-test)
+against a hand change and matched search before spending another round.
+
 ## Interfaces
 
 - **Data Engines** own provenance, rights, deletion, contamination, and cohort

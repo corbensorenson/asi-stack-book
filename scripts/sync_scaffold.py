@@ -347,6 +347,7 @@ def write_quarto(structure: dict, files: ProjectionFiles | None = None) -> None:
         "experiments/review_capacity/explore.html",
         "experiments/intelligence_development/dispatch.html",
         "experiments/intelligence_development/decisions.html",
+        "experiments/builder_transfer/frontiers.py",
         "experiments/intelligence_development/Promise.lean",
         "experiments/intelligence_development/practice.zip",
         "experiments/last_shift/last_shift.zip",

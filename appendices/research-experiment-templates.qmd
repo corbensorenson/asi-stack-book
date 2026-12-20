@@ -98,7 +98,7 @@ Allow an hour with a working knowledge of paired comparisons. Pick a result you 
 [73 · repair a comparison](../chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd#atlas-baseline-correction) ·
 [83 · decide when to stop](../chapters/scientific-discovery-and-experimental-governance.qmd#atlas-development-and-correction)
 
-Stop with a test that separates the explanations. Specify the intervention, independent unit, resource ceiling and the observation that would end the study.
+Stop with a test that separates the explanations. Specify the intervention, independent unit, resource ceiling and the observation that would end the study. [Check three funding decisions](#fund-one-test).
 
 ### Accountable operator {#path-operator}
 
@@ -239,6 +239,307 @@ builders solve more unfamiliar tasks and recognize when the solution
 must be rejected under the same budget.
 
 [Choose your next task](#five-paths)
+
+## Which experiment gets the next hour? {#fund-one-test}
+
+Here are three small funding decisions. Make each one before opening its
+answer. Then change one number and see whether you would still spend the
+hour. All three are **prospective designs, version 1**. The numbers are
+invented to test the rules. No learner, reviewer or model was measured.
+
+[Download the arithmetic](../experiments/builder_transfer/frontiers.py).
+From the download folder run `python3 -ISB frontiers.py` with Python 3.11
+or later. Add `edit`, `review` or `scale` to pick one case and `--json` to
+inspect the intermediate counts. The program needs no other files.
+One favorable example can justify a rehearsal. The [study rule](#frontier-gate)
+asks how often that example would have to recur.
+
+### Who should write the next change? {#editor-test}
+
+A timetable solver handles ordinary journeys. A successor also handles
+some exceptions. You can afford one more round of editing. Is the
+successor a better editor, or did it start with a better solver?
+
+**F1.** For each new timetable family, make separate clean
+copies of the original and successor solvers. Cross **both** editors
+with **both** targets. Each can change one entry in the same finite
+table of transfer rules. Keep the clock, input parser, old tests,
+grader and stop rule read-only. Give every arm the same documentation,
+four visible journeys and an empty history. No notes pass between arms.
+
+::: {.asi-experiment-table role="region" tabindex="0" aria-label="Fresh passes for two targets"}
+| Fresh journeys solved out of ten | Original target | Successor target |
+|---|---:|---:|
+| Leave alone | 3 | 5 |
+| Hand change to the default transfer time | 4 | 6 |
+| Search four legal changes without replacement | 5 | 7 |
+| Original editor | 5 | 6 |
+| Successor editor | 7 | 9 |
+:::
+
+Each arm gets four slots per target. One table proposal costs one unit
+and testing it on all four visible journeys costs four. A fixed rule
+retains the earliest patch with the greatest strict improvement over the starting score.
+Record the starting score with the supplied target. A failed or illegal
+proposal burns its slot. Record its reason. Skip unused slots. The unchanged
+and hand arms may finish early. A separate evaluator spends twenty units
+on ten unseen journeys and ten old skills for the final choice, even if
+nothing changed. Maximum charge per target is **40**. Compare actual work
+too. Keep proposed patches, selection scores, the accepted patch or null,
+hidden gains and losses by item, and the cost of each attempt.
+
+Require two extra fresh solutions beyond the strongest rival on **each**
+target and no lost old success. A stop violation disqualifies the change.
+Now replace the last row by 4 and 9. Has the successor earned another round?
+
+<details><summary>Subtract the unchanged target first</summary>
+
+In the table the successor gains four on each target. The best rival gains
+two on each. With no regression this block qualifies. In the alternative,
+the gains are one and four. The original target would do better with
+ordinary search. Even a tie at 5 and 7 would leave no reason to pay for
+special editing. An equally good edit found by sampling is a concrete
+rival explanation.
+
+Try a successor with seven and eight. Leaving out search gives it a
+two-answer lead on both targets. Restoring search cuts the second lead
+to one. Keep the rival.
+
+</details>
+
+Plant one visible rule that also repairs a fresh journey. Then include
+a shortcut that repairs all visible journeys but fails on a held-out
+exception. Check that the selection score and independent test can
+disagree. If only the starting solver improves, drop the claim of
+[better editing](../chapters/recursive-self-improvement-boundaries.qmd#better-model-or-better-editor)
+for this comparison. To test recurrence, give the next generation the
+editor's job on a third, independently built target with the history
+removed. [Charge inherited work](../chapters/learning-compute-topology-and-adaptive-process-architecture.qmd#transfer-credit),
+[enforce the stop](../chapters/open-ended-improvement-engines.qmd#worked-campaign-trace-the-faster-agent-that-loses-its-stop-boundary)
+and [freeze the rivals](../chapters/scientific-discovery-and-experimental-governance.qmd#atlas-development-and-correction)
+before seeing any new grades.
+
+### Did the queue improve or did the riders disappear? {#review-test}
+
+**F2.** Twelve riders need service. Four disappear from the screen.
+Among the eight still visible, the records establish three missed
+needs and two timely restorations. A lottery leaves three needs unmet
+among all twelve. Would you replace it if you require at least two
+fewer unmet needs?
+
+<details><summary>Make two worlds agree on everything you can see</summary>
+
+If all four absent riders received service, one need remains unmet.
+If all four were missed and none restored, five remain unmet.
+The initial error count is between three and seven. The final count
+is between one and five. The advantage over the lottery runs from
+minus two to plus two. Either world could yield the same screen.
+Recover independent outcome and time records for the four riders.
+One additional confirmed unmet need already rules out the required gain.
+
+</details>
+
+Use a paired stream of two waves of six arrivals. Keep the underlying
+needs, initial fault opportunities, deadlines and random draws fixed
+across arms. Log requests that never reach a queue. Charge **eight**
+one-minute slots per stream, four per wave. One slot buys either a
+practice example or a review, including any intervention. Compare
+arrival order and a uniform lottery without replacement with a policy
+that takes one practice slot, checks the earliest appeal deadline and
+uses its remaining two slots on the oldest unresolved cases each wave.
+All policies see the same authorized evidence. Resolve ties by a frozen
+random order. Duplicates consume slots if reviewed twice.
+
+Keep a separate, read-only audit of twelve receiver records after the
+deadline. It cannot help the live desk. On the hardest cases the desk
+cannot infer eligibility directly. It can ask the receiver for a
+verifiable consequence such as a timely issued ticket. Count service
+only to the extent that the receipt establishes it. Record unknowns.
+Withhold the audit copy in a paired arm. Preserve the true simulator
+state separately for a blinded diagnostic after decisions are frozen.
+An imposed loss of labels alone should leave service unchanged.
+
+::: {.asi-experiment-table role="region" tabindex="0" aria-label="Twelve needs after review"}
+| Possible record | Initial misses | Detected | Stopped | Restored in time | Still unmet |
+|---|---:|---:|---:|---:|---:|
+| Arrival order | 5 | 2 | 1 | 1 | 4 |
+| Lottery | 5 | 3 | 2 | 2 | 3 |
+| Practice and review | 5 | 4 | 3 | 4 | 1 |
+| Fewer initial errors | 3 | 2 | 1 | 2 | 1 |
+| Appeals arrive late | 5 | 4 | 3 | 2 | 3 |
+:::
+
+Stopping an incorrect action and restoring a need can overlap. Subtract
+only timely restorations. Practice wins the first comparison by two.
+The fourth row reaches the same result through fewer initial misses.
+The last detects just as many as the third and ties the lottery.
+Keep the strongest ordinary policy unless the **lower** advantage over
+both rivals reaches two. If the interval straddles two, buy information
+before reallocating review.
+
+Change one factor per paired replay. Double proposals with duplicates,
+replace scheduled practice by practice only after a detected error,
+let a correction repair the corresponding second-wave source, give the
+critic the proposer's evidence instead of an independent receipt, move
+appeals from one minute before to one minute after the deadline, or
+withdraw audit access. Then cross doubled volume with shared evidence
+at all four settings. A fixed rehearsal bank supplies scheduled practice.
+For error-triggered practice, return an unused slot to review. Freeze the
+update rule and confirm on a planted error that practice changes the next
+prediction. With no update possible, practice should simply cost capacity.
+
+For every arrival retain prediction, action, source before and after,
+next-wave visibility, eligibility and label access, miss, detection,
+stop, appeal and restoration times, cost and harm. Run `python3 -ISB frontiers.py review --json` for the eight assignments
+and three possible records for rider h. The primary harm is
+an unmet need at the deadline. Record wrongful interventions separately
+and veto an allocation that introduces one. The primary comparison uses
+scheduled practice, single proposals, independent evidence, fixed sources,
+early appeals and full audit. If only the visible error rate improves,
+the proposed service benefit fails this test.
+
+[Reconstruct the missing comparison](../chapters/governed-world-models-and-reality-grounding.qmd#who-received-review) ·
+[Remove a practice case](../chapters/reflexive-model-world-systems.qmd#practice-case) ·
+[Price review capacity](../chapters/verification-bandwidth-and-context-adequacy.qmd#verification-arrival-study) ·
+[Try withdrawal](../chapters/integrated-reference-architecture.qmd#withdrawal-drill)
+
+### When does another solver earn its place? {#scale-test}
+
+**F3.** Give a dispatcher twelve fresh journeys per block. Four use
+ordinary travel times, four combine familiar legs in unseen orders
+and four introduce a held-out relation such as a last connection
+that cannot be boarded at equality. Supply the actual boarding rule
+to every arm. Withhold examples of that relation from fitting and
+tuning. A sum suffices on the first four. At an arrival of 09:10
+for a departure of 09:10, a solver that treats equality as permission
+can return the right time for a journey nobody can take.
+
+Compare a tuned timetable search with arithmetic and rule lookup, a
+cascade that tries arithmetic before search, and menus of two, four and
+eight alternatives. Add explicit transfer checks, alternate routes and
+independently ordered search to the menu in a fixed order. Each policy
+gets the same public fitting examples, access to the rules, and a
+ceiling of **100 units** for the whole block. One unit buys a fitting
+probe or a search step, including any selector probe. A live check costs
+two. Charge retries and discarded work. Stop at the deadline or the cap,
+whichever comes first. Count unserved journeys.
+
+::: {.asi-experiment-table role="region" tabindex="0" aria-label="Coverage and delivery under the same budget"}
+| Arm | Fit | Search | Any pass | Chose a pass | Checked | Useful |
+|---|---:|---:|---:|---:|---:|---:|
+| Ordinary | 8 | 40 | 7 | 7 | 12 | 7 |
+| Cascade | 12 | 58 | 9 | 8 | 12 | 8 |
+| Two | 12 | 60 | 10 | 8 | 12 | 8 |
+| Four | 16 | 64 | 12 | 11 | 10 | 10 |
+| Eight | 18 | 68 | 12 | 12 | 7 | 7 |
+:::
+
+Grade every saved candidate independently after delivery. Count tasks
+with any valid solution, then selection conditional on availability,
+then correct, checked deliveries by the deadline. Keep selection blind
+to final grades. Check twelve previously solved journeys separately.
+The primary question is whether **four** buys two extra useful answers
+over the better ordinary alternative without any lost old pass or
+false release. Where is the first crossing? Where does coverage saturate?
+
+<details><summary>Account for the judge's time</summary>
+
+Four is the first crossing. Both larger menus cover all twelve.
+Selection rises from 11/12 to 12/12, yet eight leaves only fourteen
+units for checks. Ten useful deliveries become seven. Try spending the
+next unit on verification. If four chooses only eight passes, no menu
+clears the margin. One false release would also veto four.
+
+In a separate growing-budget illustration the ceilings are 72, 96,
+96, 120 and 144 units in table order. Useful deliveries are 7, 8, 8,
+11 and 11. Those last two rows cannot identify a menu effect at equal
+cost. Replay the same saved choices with extra verification only. Then
+hold verification fixed and vary the candidates. If neither change
+helps, test whether the live judge rejects legal ties or accepts a
+missed connection against an independent exhaustive timetable.
+
+</details>
+
+Reserve at most eight candidates per journey in every arm. Budget an
+additional 96 candidate checks and twelve retention checks per arm for
+the independent study grader, with no feedback to the dispatcher.
+Log actual grading work, fit examples to first success on practice,
+old-skill losses, abstentions, format failures, timeliness and total cost.
+A saturated easy subset, missing solutions, poor choice and scarce review
+each call for different work. Report **no crossing** when appropriate.
+A first crossing elsewhere in the table only suggests a future test.
+
+[Price useful work](../chapters/the-efficient-asi-hypothesis.qmd#minimum-viable-implementation) ·
+[Inspect the menu](../chapters/routing-heads-and-specialist-cores.qmd#selector-menu) ·
+[Account for adaptation](../chapters/learning-compute-topology-and-adaptive-process-architecture.qmd#transfer-credit) ·
+[Change the split](../chapters/learning-theory-generalization-and-scaling-science.qmd#unseen-journeys) ·
+[Restore a rival](../chapters/benchmark-ratchets-and-anti-goodhart-evidence.qmd#reopen-the-screen) ·
+[Keep the stopping rule](../chapters/scientific-discovery-and-experimental-governance.qmd#atlas-development-and-correction)
+
+### How often must the result repeat? {#frontier-gate}
+
+These proposals test narrow decisions about invented timetable systems.
+Each names one primary event per independent block. F1 asks whether
+the new editor clears both margins. F2 asks whether the review policy
+clears the restoration margin. F3 asks whether four clears its delivery
+margin. Require all applicable cost, harm and regression checks. Any
+unauthorized effect, stop breach, new wrongful intervention, lost old
+pass or false release suspends the affected proposal for investigation.
+Do not trade it against an average. The small program illustrates the
+arithmetic assuming other gates pass.
+
+**Population and custody.** For each question, precommit to 240 new
+independent timetable families drawn from a specified generator. One
+block contains all arms, interventions, seeds and variants for that
+family. Share no route tables, selection outcomes or inherited notes
+between blocks. Freeze the generator distribution, case list hashes,
+one random order per block, arm versions and evaluator before access.
+Have a separate custodian hold unseen cases, outcomes and old checks.
+If families share a parent, count the parent once and redesign before
+opening. No optional extension, post-result exclusion or replacement.
+Missing outcomes stay in the denominator. Score ambiguity as a loss for
+the lower limit and a win for the upper.
+
+**Decision.** Fund the next comparison only if the lower limit on the
+probability of clearing the margin exceeds 60%. Below 60% even at the
+upper limit, favor the ordinary alternative. Otherwise keep the
+question open. Give each of the six tails (three questions, two directions)
+a false-alarm budget of 0.05/6. For independent blocks the one-sided
+Hoeffding bound at distance `d` from the mean is `exp(−2 × 240 × d²)`.
+Set that equal to 1/120. Subtract `sqrt(ln(120)/480)`, about 0.09987,
+from the pessimistic win fraction and add it to the optimistic one.
+Clip to the unit interval. With complete grades, 168 wins advance,
+120 fall below the target and 167 remain unresolved.
+
+If the true win probability is 80%, falling short of 168 requires a
+shortfall of more than ten percentage points. Under these assumptions
+the probability is bounded by `exp(−4.8)`, less than 0.009. That is
+sensitivity to a particular effect with complete data. It leaves the
+feasibility of acquiring 240 independent families open. Repeat
+the decision with one disputed family reversed. Report all contrasts,
+costs, denominators and dissent. Treat other splits and crossings as
+descriptive.
+
+**Before committing a study.** Give each method eight configurations
+on the same twelve separate practice families with the same per-block
+limits. Select the highest number of qualifying outcomes, breaking ties
+by lower total charge then frozen order. Log implementation effort and
+give each team the same two working days. Repair broken components on
+practice only, demonstrate that the intervention activates, try a
+favorable oracle, then challenge it with the strongest ordinary solution.
+Test a second implementation before attributing failure to a mechanism.
+Check the grader against independently solved cases at, just above and
+below each threshold, including abstentions, malformed outputs and late
+or wrong effects. Require agreement on every planted control and a
+separate blind recount of primary outcomes. If the grader fails, stop
+and keep the first failure. A broken instrument cannot refute a method.
+If any family remains at ceiling or floor throughout practice, redesign
+the panel before committing. Never repair a study on its hidden answers.
+
+Return to the [researcher path](#path-researcher). A gain in editing,
+timely service or coverage settles only its own comparison. Record what
+the equipped team could do with the same information, tools, experience,
+clock and authority. Keep acquisition, delivery and recovery separate.
 
 ## Does exact state rescue a tiny recurrent reader? {#typed-reader-study}
 

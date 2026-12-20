@@ -33994,7 +33994,7 @@
       ],
       "execution_tier": "pr",
       "validation_class": "behavioral_fixture",
-      "input_contract": "Archived labs, kit integrity, replay and exercise answers.",
+      "input_contract": "Archived labs, replay kits, chapter decisions and prospective exercise tables.",
       "input_artifacts": [
         "scripts/validate_development_lab.py",
         "experiments/intelligence_development/*.py",
@@ -34023,11 +34023,20 @@
         "skills/asi-stack-reader/scripts/read_book.py",
         "experiments/p4_routing_deliberation/labels.json",
         "experiments/p4_routing_deliberation/raw/heldout_candidates.json",
-        "experiments/p4_routing_deliberation/results/confirmatory_result.json"
+        "experiments/p4_routing_deliberation/results/confirmatory_result.json",
+        "docs/builder_curriculum/chapters.csv",
+        "docs/builder_curriculum/WORK_ORDER.md",
+        "docs/builder_curriculum/plan.py",
+        "appendices/research-experiment-templates.qmd",
+        "appendices/K_implementation_horizons.qmd",
+        "chapters/recursive-self-improvement-boundaries.qmd",
+        "chapters/open-ended-improvement-engines.qmd",
+        "chapters/learning-compute-topology-and-adaptive-process-architecture.qmd",
+        "chapters/scientific-discovery-and-experimental-governance.qmd"
       ],
-      "output_contract": "Check archived labs, kit integrity, replay and exercise answers.",
+      "output_contract": "Check replay, answers, reviewed locators and arithmetic for the three study designs.",
       "claim_scope": "Local exercise consistency.",
-      "negative_controls": "Reject altered sampler, kit, dispatch outcome or ill-typed witness.",
+      "negative_controls": "Reject altered sampler, missing answer, impossible observation or broken comparison.",
       "prohibited_inference": "No evidence of field reliability or transfer.",
       "execution": {
         "capabilities": [

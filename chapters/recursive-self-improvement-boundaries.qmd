@@ -189,6 +189,12 @@ In SELFWRITE, the current model wrote candidate low-rank edits. An external grad
 
 Repeated selection can also teach a harness the quirks of its scoring set. RRSI constrains proposals, screens changes and prunes them. Its Table 1 separates performance on the evolution tasks from performance on other workplace tasks. RecurSciBench freezes the resulting systems and tests transfer across scientific tasks. Individual tasks regress even under some positive aggregate results. Retain those losses in the release decision, alongside the parent, the history it saw and the authority that accepted its child. [Regularized RSI](https://arxiv.org/html/2609.24972v3) · [RecurSciBench](https://arxiv.org/html/2611.32508v1)
 
+**Try it.** Give each editor the same two starting solvers. Subtract
+what each target already solved, then compare the gains with four
+ordinary search attempts. In the [crossed timetable test](../appendices/research-experiment-templates.qmd#editor-test),
+suppose the successor solves four extra cases on its own target.
+Would you trust it to edit the other one?
+
 [Back to the researcher path](../appendices/research-experiment-templates.qmd#path-researcher)
 
 ### Strongest objection
