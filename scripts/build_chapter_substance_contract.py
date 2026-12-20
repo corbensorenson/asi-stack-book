@@ -1035,11 +1035,20 @@ def section_review(chapter_id: str) -> dict | None:
         return SEMANTIC_REVIEWS.get(chapter_id)
     later = december_19_readings().get(chapter_id)
     digest, *basis = DECEMBER_SECTION_REVIEWS[chapter_id]
+    date = "2026-12-19" if later else "2026-12-13"
     if later:
         digest, basis = later["chapter_sha256"], later["basis"]
+    if chapter_id == "institutions-international-coordination-and-public-legitimacy":
+        date = "2026-12-20"
+        digest = "0bc44ef6bf959d2fe88d8a18fef6aeb2fbd884db4176d7f5176a6d62be0bb5b3"
+        basis = [
+            "The eight concept sections retain the baseline text at baeb648ad. The new board exercise separates service, challenge and succession.",
+            "A provider-appointed panel with only a shared register fails the hearing test under the fictional charter. The standby grant expires independently.",
+            "The exercise assigns recognition as an input. Its five branches test the stated rules without establishing legitimacy or institutional performance.",
+        ]
     return {
         "reviewed_sha256": digest,
-        "reviewed_date": "2026-12-19" if later else "2026-12-13",
+        "reviewed_date": date,
         "reviewer_role": "codex_editorial_semantic_review",
         "disposition": SEMANTIC_REVIEW_DISPOSITION,
         "review_basis": basis,

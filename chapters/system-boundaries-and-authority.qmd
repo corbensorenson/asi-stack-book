@@ -4,7 +4,7 @@ chapter_id: "system-boundaries-and-authority"
 part_id: "foundations-alignment-governance"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-12-12"
+last_updated: "2026-12-20"
 primary_sources:
   - "viea"
   - "scf"
@@ -383,6 +383,34 @@ The transition record should classify the permission being requested. At minimum
 | approve | authorize a high-impact action or promotion | Requires independent authority and cannot be self-issued. |
 
 These classes are intentionally mundane. Most authority failures are mundane too: the system does something plausible under the wrong permission class. The record forces the mismatch into view.
+
+### Who can keep a ride running while the board is disputed? {#disputed-board}
+
+In an invented transport program, the board that wrote a rule loses
+its quorum. Its own selection process is under challenge. The service
+operator still has a working administrator credential. May it appoint
+a replacement board so that dispatch can continue?
+
+Separate the operations. Suppose an independent cooperative issued a
+one-ride grant before the dispute. It names a particular dispatcher,
+two riders, a route and an expiry of 18:00. It allows one standby
+booking for both riders, with no right to change eligibility, disclose
+the register, renew the grant or appoint a reviewer. The service accepts
+a booking only if it commits **before** expiry. Verify capacity, current
+scope, revocation and remaining use when it commits. A request sent at
+17:59 and received at 18:00 is late under these rules. This is a
+different clock from the inclusive confirmation cutoff in the
+[one-seat exercise](asi-is-a-stack-not-a-model.qmd#promise-before-intake).
+
+A reply may disappear. Check the original operation before retrying.
+A later grant expiry leaves a prior booking possible. Use separately
+authorized readback to find out. If that too is unavailable, tell the
+riders what remains unknown through a permitted channel. Neither a
+missing reply nor urgency gives the operator a second use.
+
+Remove the cooperative's mandate and leave the credential intact. Which
+writes survive? None under this example. [Try reconstructing the board](institutions-international-coordination-and-public-legitimacy.qmd#reconstruct-board)
+without asking the dispatcher to decide who governs it.
 
 ## Invariants
 

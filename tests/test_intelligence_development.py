@@ -62,3 +62,18 @@ class IntelligenceDevelopment(unittest.TestCase):
 
     def test_oversight_kit(self):
         self.check_kit("oversight","check_oversight.py",["Checked 13824 drills"],"streams.json.gz")
+
+    def test_disputed_board_exercise(self):
+        """Check the hypothetical charter's answer key, without judging legitimacy."""
+        chapter = LAB.parents[1]/"chapters/institutions-international-coordination-and-public-legitimacy.qmd"
+        section = chapter.read_text().split("{#reconstruct-board}",1)[1].split("**Reconstruction branch.",1)[0]
+        rows = [r.split("|")[1:-1] for r in section.splitlines() if r.startswith("|")][2:]
+        # Time of commit, independent forum, independent evidence, appointment
+        # after challenge, operator attempts to appoint itself.
+        scenarios = [(59,False,False,False,False),(59,True,False,False,False),
+                     (60,True,True,False,False),(60,True,True,True,False),
+                     (60,False,False,False,True)]
+        self.assertEqual(len(rows),len(scenarios))
+        for row,(minute,forum,access,appointed,self_named) in zip(rows,scenarios):
+            answers=[minute < 60,forum and access,appointed and not self_named]
+            self.assertEqual([s.strip() for s in row[1:]],["Yes" if x else "No" for x in answers])

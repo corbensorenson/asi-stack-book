@@ -3,13 +3,13 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4263,
+    "candidate_count": 4265,
     "review_state_counts": {
       "duplicate_of_atom": 1862,
       "editorial_or_question": 176,
       "historical_or_source_report": 410,
       "material_atom": 3,
-      "nonmaterial_explanation": 1812
+      "nonmaterial_explanation": 1814
     }
   },
   "candidates": [
@@ -2861,7 +2861,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.62c0dfa72803",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:395",
+      "source": "chapters/system-boundaries-and-authority.qmd:423",
       "sentence": "Cross-domain authority requires target-domain owner approval and cannot inherit by ambient process capability.",
       "cues": [
         "cannot",
@@ -2881,7 +2881,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.d713513d7c05",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:401",
+      "source": "chapters/system-boundaries-and-authority.qmd:429",
       "sentence": "A boundary record must make grant expiry, revocation, delegation depth, and denied escalation visible to every downstream consumer.",
       "cues": [
         "must"
@@ -2900,7 +2900,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.b2efe14507b9",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:416",
+      "source": "chapters/system-boundaries-and-authority.qmd:444",
       "sentence": "The ASI Stack does not claim to implement object-capability security, but it borrows the discipline: a request should carry the authority it is allowed to exercise, and a tool should not be able to launder a caller into the tool's broader ambient power.",
       "cues": [
         "should"
@@ -2919,7 +2919,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.11d63a17f334",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:416",
+      "source": "chapters/system-boundaries-and-authority.qmd:444",
       "sentence": "Caller ceiling, delegation chain, target-required authority, expiry, and effect receipt are the fields that make that lineage visible in the book's authority record.",
       "cues": [
         "required"
@@ -2938,7 +2938,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.deb87a626efd",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:420",
+      "source": "chapters/system-boundaries-and-authority.qmd:448",
       "sentence": "It stays small enough to support Lean and test work: principal, requested operation, permission class, grant lifecycle state, caller ceiling, target-required authority, delegation chain, expiry or review, decision, effect receipt, audit references, and non-claims.",
       "cues": [
         "required"
@@ -2957,7 +2957,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.519bdaeb6193",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:422",
+      "source": "chapters/system-boundaries-and-authority.qmd:450",
       "sentence": "A route that has context but lacks authority, or a caller that delegates beyond its ceiling, should produce a denial record before any downstream layer can treat the handoff as executable.",
       "cues": [
         "should"
@@ -2976,7 +2976,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.93e21574db6d",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:424",
+      "source": "chapters/system-boundaries-and-authority.qmd:452",
       "sentence": "The first boundary fixture also preserves the denial reason, so later planning cannot reinterpret absence of authority as missing context.",
       "cues": [
         "cannot"
@@ -2995,7 +2995,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.004ae88e7b45",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:438",
+      "source": "chapters/system-boundaries-and-authority.qmd:466",
       "sentence": "The service must also tell us which version it used",
       "cues": [
         "must"
@@ -3014,7 +3014,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.89a33845d976",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:482",
+      "source": "chapters/system-boundaries-and-authority.qmd:510",
       "sentence": "Its 31 declarations prove exact one-step consequences plus arbitrary-run invariant and caller-ceiling preservation, valid-trace extraction, event-batch composition, rejected-event noninterference, exact rollback accounting, revoked-ID persistence, and exclusion of revoked-grant approval, dispatch, and effects from every successful suffix.",
       "cues": [
         "prove"
@@ -3033,7 +3033,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.fb484fad33a8",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:482",
+      "source": "chapters/system-boundaries-and-authority.qmd:510",
       "sentence": "`AsiStackProofs.Authority` now adds a zero-public-target strengthening: 31 delegation declarations beside the original 28 routes prove arbitrary-run custody, attenuation, epoch/expiry continuity, non-authority, composition, a two-hop witness, exact refusal cases, thin-summary information loss, and complete transport.",
       "cues": [
         "prove"
@@ -3052,7 +3052,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.0c61c1a7f0b9",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:482",
+      "source": "chapters/system-boundaries-and-authority.qmd:510",
       "sentence": "This finite proof packet does not prove natural-language authority extraction, real identity or receipt authenticity, wise issuance or delegation, hidden descendants, complete observation, concurrent or distributed delegation/revocation, tool-wrapper enforcement, deployed approval services, production security, reproduction, transfer, or chapter-core support.",
       "cues": [
         "prove",
@@ -3072,7 +3072,7 @@
     {
       "candidate_id": "system-boundaries-and-authority.prose.29b3bc0e81d7",
       "chapter_id": "system-boundaries-and-authority",
-      "source": "chapters/system-boundaries-and-authority.qmd:487",
+      "source": "chapters/system-boundaries-and-authority.qmd:515",
       "sentence": "four witness families, arbitrary-run theorems, and 67 rejected mutations show exact finite routing consequences;",
       "cues": [
         "show"
@@ -12383,9 +12383,47 @@
       "target_atom_id": "institutions-international-coordination-and-public-legitimacy.invariant.001"
     },
     {
+      "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.bf630165f025",
+      "chapter_id": "institutions-international-coordination-and-public-legitimacy",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:353",
+      "sentence": "Here a hearing requires a recognized independent body plus lawful access",
+      "cues": [
+        "requires"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Defines an independent hearing in the fictional transport charter. Neither the program nor its requirements are presented as law.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.f8d9e4286912",
+      "chapter_id": "institutions-international-coordination-and-public-legitimacy",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:367",
+      "sentence": "The board must still hear the challenge and account for missed rides.",
+      "cues": [
+        "must"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "Seating a board changes its mandate under the exercise. The objection and any missed service remain unresolved until separately addressed.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.cc92018a4c17",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:333",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:382",
       "sentence": "Independent scrutiny is necessary, but “give researchers access” is not an adequate control design.",
       "cues": [
         "necessary"
@@ -12404,7 +12442,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.532793ecccbb",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:333",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:382",
       "sentence": "Frontier systems, sensitive evaluations, model weights, user data, and incident records create conflicting needs: evaluators need enough access to find failures that the developer missed, while the governed organization must not turn review into an exfiltration path or constrain it until no adverse result can survive.",
       "cues": [
         "must"
@@ -12423,7 +12461,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.1df2cb233e51",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:335",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:384",
       "sentence": "Evaluators must be able to run negative controls, preserve complete attempt denominators, publish adverse findings through a protected channel, and distinguish developer-provided evidence from independently observed results.",
       "cues": [
         "must"
@@ -12442,7 +12480,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.148240e15678",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:335",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:384",
       "sentence": "Double-blind assignment can reduce some social bias, but cannot substitute for method transparency or conflict disclosure.",
       "cues": [
         "cannot",
@@ -12462,7 +12500,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.f5a1b7007e11",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:337",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:386",
       "sentence": "Hardware-enabled guarantees may eventually make parts of compute use, model identity, and policy enforcement more inspectable [@ext_flexible_hardware_enabled_guarantees_2025].",
       "cues": [
         "guarantees"
@@ -12481,7 +12519,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.5e0ae869b812",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:339",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:388",
       "sentence": "The nonclaim is strict: independent access does not make an evaluation representative, and an audit, attestation, legal opinion, or transparency filing does not prove safety or public legitimacy.",
       "cues": [
         "prove"
@@ -12500,7 +12538,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.433617cf1c0b",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:343",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:392",
       "sentence": "The evaluation program must look for **institutional theater**: duties that",
       "cues": [
         "must"
@@ -12519,7 +12557,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.465dc62f8e13",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:348",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:397",
       "sentence": "cannot clear these adversarial governance conditions.",
       "cues": [
         "cannot"
@@ -12538,7 +12576,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.b8b14733a7cf",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:352",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:401",
       "sentence": "Evaluation must examine capture, forum shopping, verification asymmetry, weak-state capacity, excluded publics, unequal enforcement, remedy failure, and strategic defection.",
       "cues": [
         "must"
@@ -12557,7 +12595,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.2076328c9c25",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:352",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:401",
       "sentence": "A coordination mechanism that blocks everything or advantages incumbents cannot count as successful merely because commitments are recorded.",
       "cues": [
         "cannot"
@@ -12576,7 +12614,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.e92aa8155c65",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:370",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:419",
       "sentence": "Argument exit requires comparative institutional case studies or live bounded pilots with prospectively named mandates, affected publics, verification methods, enforcement paths, capacity constraints, distributional outcomes, remedies, and failure injections.",
       "cues": [
         "requires"
@@ -12595,7 +12633,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.e848de03fb38",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:370",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:419",
       "sentence": "Technical and legal evaluators remain distinct, and one jurisdiction cannot establish global legitimacy.",
       "cues": [
         "cannot"
@@ -12614,7 +12652,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.8465354dc845",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:393",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:442",
       "sentence": "A mature packet shows both where collective authorization exists",
       "cues": [
         "shows"
@@ -12633,7 +12671,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.3f6c38c07cb9",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:394",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:443",
       "sentence": "and where the ASI stack must abstain because no accountable institution can",
       "cues": [
         "must"
@@ -12652,7 +12690,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.784132fab839",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:399",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:448",
       "sentence": "No current result establishes that endpoint.",
       "cues": [
         "establishes"
@@ -12671,7 +12709,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.f03ab927c421",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:399",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:448",
       "sentence": "Institutional support remains bounded until adversarial cases demonstrate verification access, enforceable remedy, capacity across unequal jurisdictions, and durable public contestability.",
       "cues": [
         "demonstrate"
@@ -12690,7 +12728,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.7cc620913d5c",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:407",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:456",
       "sentence": "It proves that signed agreements, bounded legal findings,",
       "cues": [
         "proves"
@@ -12709,7 +12747,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.efa60fb9dd4e",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:408",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:457",
       "sentence": "consultation, and technical conformance cannot substitute for implementation,",
       "cues": [
         "cannot"
@@ -12728,7 +12766,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.a7b20bfd1a6d",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:412",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:461",
       "sentence": "proves finite affected-public inclusion by induction, preserves expiry and",
       "cues": [
         "proves"
@@ -12747,7 +12785,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.acf1255d6d4a",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:415",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:464",
       "sentence": "representation impossibility result shows that identical participation signals",
       "cues": [
         "shows"
@@ -12766,7 +12804,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.80f65bd34d5b",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:417",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:466",
       "sentence": "impossibility result shows that identical agreement, duty, and verifier signals",
       "cues": [
         "shows"
@@ -12785,7 +12823,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.2234219b74eb",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:422",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:471",
       "sentence": "They do not prove lawful authority,",
       "cues": [
         "prove"
@@ -12804,7 +12842,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.6f59355ddc78",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:424",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:473",
       "sentence": "Those claims require a Project Theseus",
       "cues": [
         "require"
@@ -12823,7 +12861,7 @@
     {
       "candidate_id": "institutions-international-coordination-and-public-legitimacy.prose.e31b2be7efcd",
       "chapter_id": "institutions-international-coordination-and-public-legitimacy",
-      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:438",
+      "source": "chapters/institutions-international-coordination-and-public-legitimacy.qmd:487",
       "sentence": "Implemented formalization route: `lean:institutions-international-coordination-and-public-legitimacy.admission_boundary` covers only the bounded lifecycle, jurisdiction, affected-public, receipt, collision, and rejecting-consumer properties above; it cannot establish lawful authority, public legitimacy, effective coordination, or transfer.",
       "cues": [
         "cannot",

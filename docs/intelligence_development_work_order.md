@@ -226,28 +226,31 @@ archive corruption, and Reader validation passed.
 
 ## M7 · What survives a disputed mandate?
 
-- [ ] Extend Units 3 and 8 and the existing authority and institutional
+- [x] Extend Units 3 and 8 and the existing authority and institutional
   chapters. Trace a challenged governor, compromised common evidence,
   failed quorum, absent successor and essential service under a separate grant.
-- [ ] Work through expiry, challenge, reconstruction and a branch with no
+- [x] Work through expiry, challenge, reconstruction and a branch with no
   recognized forum. Distinguish legitimate succession, service continuity,
   correct individual outcomes, meaningful appeals and outstanding losses.
-- [ ] Test the branches, including rejection of self-authorization. Identify
+- [x] Test the branches, including rejection of self-authorization. Identify
   what a technical system cannot settle and how to preserve human alternatives.
 
-## M8 · What survives a stronger alternative?
+### M7 decision and checks · December 20
 
-- [ ] Compare a single model, specialists, tools, continual adaptation,
-  collective systems, neuro-symbolic methods and the proposed integration.
-  Identify overlapping designs, evidence, predictions, disconfirming cases
-  and costs. State what survives if a single model wins.
-- [ ] Revise the opening and closing argument in both editions. Connect
-  growth, useful service, oversight and evidence in one final exercise.
-  Reconcile the claim ledger, source mappings, navigation and changelog.
-- [ ] Replay artifacts and negative controls. Verify clean local publication
-  inputs, scaffold, proofs, publication and release profiles, book, Reader,
-  evidence, graph, visuals, schemas, fixtures, affected tests and PR checks.
-  Render all HTML editions. Check internal links, downloads, interactions,
-  desktop and mobile routes and the tested package. Record exact scope,
-  revisions, resource use and remaining scientific limits. Leave deployment
-  separate from local validation.
+[The fictional charter](../chapters/institutions-international-coordination-and-public-legitimacy.qmd#reconstruct-board)
+holds the individual decision correct while varying authority, evidence
+and expiry. Chapters 3 and 16 (authority and institutional legitimacy)
+and Reader Units 3 and 8 address self-appointment and the branch with no
+recognized forum. The branch rules check consistency within the example.
+They provide no legal conclusion or test of real legitimacy. Compared
+the [governance manuscript's capture exercises](../papers/governed_intelligence_constitutional_governance.qmd#governance-capture-exercises)
+and the public input scope of [Huang et al.](https://arxiv.org/abs/2406.07814)
+before drafting. Participation alone leaves the succession problem open.
+
+All five charter branches matched the stated decision rule, including
+the expired grant and failed self-appointment. Six lab tests, the Reader
+check, the claim registry, 89 prose packets and the chapter substance
+check passed. All eight original institutional concept sections remain
+unchanged. The new branches sit outside that earlier review.
+
+## M8 ·
