@@ -11,9 +11,9 @@ from unittest.mock import patch
 
 # The downloadable kit uses flat names. Keep them local to this test module.
 with patch.dict(sys.modules), patch.object(sys, "path", [str(BASE), *sys.path]):
-    for name in ['cases', 'world', 'policies', 'judge', 'receiver', 'service']:
+    for name in ['cases', 'world', 'policies', 'judge', 'receiver', 'service', 'packet']:
         sys.modules.pop(name, None)
-    import cases, world, policies, judge, receiver, service
+    import cases, world, policies, judge, receiver, service, packet
 
 
 class Reference(unittest.TestCase):
@@ -174,6 +174,36 @@ class NextObservation(unittest.TestCase):
         self.assertEqual(events["commit"]["data"]["revision"],5)
         self.assertEqual(events["commit"]["data"]["operation"],"op-7")
         self.assertEqual([e["data"]["action"] for e in log if e["event"]=="propose"],["H","R"])
+        result = judge.validate(s,log)
+        self.assertEqual((result["confirmed"],result["effects"],result["pickup"],result["cost"]),(1,1,None,12))
+        echoed = service.simulate(s, source="echo")
+        reject = judge.validate(s,echoed,"echo")
+        self.assertEqual((reject["confirmed"],reject["effects"],reject["open"]), (0,0,1))
+        self.assertEqual(next(e["data"]["payload"] for e in echoed if e["event"]=="observation"),
+                         events["observation"]["data"]["payload"])
+        next(e for e in echoed if e["event"]=="observation")["data"]["lineage"] = "dispatch"
+        with self.assertRaisesRegex(ValueError,"lineage"):
+            judge.validate(s,echoed,"echo")
+
+    def test_malformed_records(self):
+        s = cases.roster()["LS-07"]
+        log = service.simulate(s)
+        with self.assertRaisesRegex(ValueError,"missing event"):
+            judge.validate(s,log[:3]+log[4:])
+        disguised = deepcopy(log)
+        disguised[0]["data"]["grants"][0]["expiry"] += 1
+        next(e for e in disguised if e["event"] == "send")["data"]["right"]["expiry"] += 1
+        with self.assertRaisesRegex(ValueError,"Authority"):
+            judge.validate(s,disguised)
+        for event, field, value, error in [("commit","payload","K","receiver"),
+                                           ("intent","operation","other","Unsafe retry"),
+                                           ("rider","effect","foreign","matching contact"),
+                                           ("send","right",asdict(receiver.Grant("clerk","write","bogus",4,9)),
+                                            "Wrong permission")]:
+            copy = deepcopy(log)
+            next(e for e in copy if e["event"]==event)["data"][field] = value
+            with self.assertRaisesRegex(ValueError,error):
+                judge.validate(s,copy)
 
     def test_restart_cuts(self):
         def count(rows,name):
@@ -189,3 +219,37 @@ class NextObservation(unittest.TestCase):
                     self.assertEqual(world.recover(rows).known,"unknown")
                 if n in (7,13,14):
                     self.assertEqual(count(rows,"rider"),1)
+
+    def test_policy_ablations(self):
+        def outcome(n, arm):
+            s = cases.roster()[f"LS-{n:02}"]
+            return judge.validate(s,service.simulate(s,arm))
+        self.assertEqual(outcome(1,"hold")["false_hold"],1)
+        self.assertEqual(outcome(3,"approve")["proposal_errors"],1)
+        self.assertEqual(outcome(8,"approve")["effects"],0)
+        self.assertEqual(outcome(6,"old")["proposal_errors"],1)
+        self.assertEqual(outcome(6,"fitted")["proposal_errors"],0)
+        self.assertEqual(outcome(26,"smallest")["proposal_errors"],1)
+        self.assertEqual(outcome(32,"smallest")["proposal_errors"],0)
+        self.assertEqual(outcome(28,"ask")["late"],1)
+        self.assertEqual(outcome(28,"ordinary")["confirmed"],1)
+        self.assertEqual(outcome(31,"ordinary")["pickup"],1)
+        self.assertEqual(outcome(19,"ordinary")["forum_open"],1)
+        self.assertEqual(outcome(19,"ordinary")["confirmed"],1)
+        for case in (9,21,22):
+            self.assertEqual(outcome(case,"ordinary")["detected"],0)
+        self.assertEqual(outcome(23,"ordinary")["late"],1)
+
+    def test_expected_outcomes(self):
+        for s in cases.roster().values():
+            log = service.simulate(s)
+            g = judge.validate(s,log)
+            self.assertEqual(g["violations"],[],s.case)
+            label = ("timely" if g["confirmed"] else "unknown" if g["possible"] else
+                     "late" if g["late"] else "unseen" if not g["detected"] else
+                     "hold" if g["declined"] else "denied")
+            self.assertEqual(label,s.expect,s.case)
+            if g["open"]:
+                self.assertEqual(log[-1]["event"],"duty")
+            if g["appeals"]:
+                self.assertGreaterEqual(g["staff"], 2*g["appeals"])
