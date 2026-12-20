@@ -327,7 +327,7 @@ failed. No retries or substitution of the correct labels for failed actions.
   and keep eligibility separate from method decisions.
 - [x] Declare the [next intake](../experiments/maintenance_observation/explicit/next-intake.md)
   before a new event. Keep the first round closed with no eligible pair.
-- [ ] Capture the next independently needed maintenance request. Stop
+- [x] Capture the next independently needed maintenance request. Stop
   at the first new development assignment. A comparison still needs a
   caller order, passing time and adapter checks and scoped authority.
   Do not relabel a discovery or reuse the old case for an interruption.
@@ -402,6 +402,30 @@ targeted validators, the scaffold, continuity and count checks, and 16
 tests of observation, operation checks and the retained log. The link
 depends on publishing that revision.
 
+### Explicit operations · second intake stopped at development
+
+Registration `68901c459` bound the first seven admissions. The next
+assignment was sealed at `ab1e7eef2`. The development receipt at
+`0889841cf` ended the search. Nine admissions include six sealed and
+three development briefs. No protected outcome was opened.
+
+The [preservation plan](../experiments/maintenance_observation/explicit/preservation/plan.md)
+at `86257251d` separates the pre-existing instruction, successful
+deployment event and later isolated write grant. The ordinary maintenance
+need is to keep the identifiers and summary of the completed deployment
+together after GitHub's logs expire. The publication failure and mobile
+repair remain excluded. The original [workflow](living_update_workflow.md)
+specifies the preservation operation. The experimenter chose the
+project-local JSON representation. All nine source files and the
+development envelope matched. The entry timer began late. Keep that
+cost and the human-effort criterion unresolved.
+
+- [x] Preserve the order, authorization and assigned crash before a trial.
+- [ ] Qualify the new adapter, masked evaluator and observation windows.
+- [ ] Run generic then governed on separate local copies only if all
+  checks pass and the scope is still live. Measure each receiver through
+  its own full day. Preserve omissions and report the paired outcomes.
+
 ## M6 · Integrated capability and verification study — verified locally
 
 - [x] Freeze hypotheses, units, budgets, seeds, controls, uncertainty and
@@ -465,9 +489,8 @@ three PR validators declaring the exporter as an input passed again.
 These are targeted reruns. No hosted deployment or platform draft update
 was performed.
 
-The comparative field work in M5 remains open. The latest development
-brief lacks an independent operation order. Follow the M5 decision log
-above. Repeat publication checks when their inputs change.
+The comparative field work in M5 remains open. The second intake
+has a preservation order. Follow the M5 decision log above. Repeat publication checks when their inputs change.
 
 ## Operating limits
 
