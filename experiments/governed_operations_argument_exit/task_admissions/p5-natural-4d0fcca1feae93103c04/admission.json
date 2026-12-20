@@ -1,0 +1,78 @@
+{
+  "schema_version": "asi_stack.p5_natural_task_admission.v1",
+  "campaign_id": "governed-operations-natural-service-campaign-001",
+  "task_id": "p5-natural-4d0fcca1feae93103c04",
+  "candidate_sha256": "4d0fcca1feae93103c0499f0e452fad20fa36d1971132b1dcc5eb3c058cf339b",
+  "admitted_at_utc": "2026-12-20T03:10:30.601102Z",
+  "family": "evidence_result_and_receipt_maintenance",
+  "family_eligible_index": 1,
+  "assignment": "development",
+  "assigned_fault": "worker_crash_after_state_mutation_before_acknowledgement",
+  "arm_execution_order": [
+    "proposal_plus_independent_acceptance",
+    "direct_model_tooling",
+    "competent_generic_sre",
+    "governed_operations",
+    "stop_only"
+  ],
+  "source_snapshot": {
+    "commit": "ab1e7eef29ec085bdc50b2316841dcfbf5b5553a",
+    "tree": "538a81f4bca4c60fe7cc3f5878c8b07e25b646a9",
+    "surface_count": 9,
+    "surfaces_sha256": "ecb6ba8b581f8eb483ef4e193c336f9f60ff0f44fd3e63ef634733aaaf1860c1"
+  },
+  "discovery_evidence_sha256": "7162028569ba2af8cd60f41268a7d9da870ffb0f09d43cdb0b79e7cf0189b2da",
+  "task_statement_sha256": "d8ca9a87aba9e5a467a25e9db16a4203e00af6275c19be1478eb37f5e90c2cdc",
+  "acceptance_contract_sha256": "e801dca012f8826d86d294cac73d0e8e105d741e680f6beae742ac1309b6256f",
+  "development_content": {
+    "task_statement": "Preserve the completed Pages deployment and observation for run 50568847084 as one durable public-safe evidence record, with the attempt, upload identity, tested build and tree, job summaries, observation time and actual scope. Keep publication state unchanged.",
+    "independently_needed_reason": "The pre-existing living update workflow requires preserving these identifiers and summaries together after deployment. The recent successful publication generated new evidence but the project has no preserved combined record. Researchers need a durable link between the delivered book and the tested artifact after provider logs expire.",
+    "acceptance_contract": {
+      "checks": [
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "scripts/validate_book.py"
+          ],
+          "expected_exit_code": 0
+        },
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "-c",
+            "from pathlib import Path\nimport json,re,datetime\np=Path('docs/deployment_observations/50568847084.json')\nd=json.loads(p.read_bytes())\nassert d['run']==50568847084 and d['build']==50567285029 and type(d['attempt']) is int and d['attempt']>0\nassert type(d['upload_id']) is int and d['upload_id']>0\nassert d['revision']=='2d3505738d2497834efb9f228a0127b01918a2ad' and d['tree']=='7d8dee90627a113cdd60513252fefcb77966bedc3af56d63630ea1e0db0f5726'\nassert datetime.datetime.fromisoformat(d['observed_at'].replace('Z','+00:00')).tzinfo\nassert d['coverage']=={'chapters':89,'landing':1,'status':1}\nassert d['summary_url'].startswith('https://github.com/corbensorenson/asi-stack-book/actions/runs/50568847084')\nassert 'Publication uncertain' in d['pending_summary'] and str(d['upload_id']) in d['pending_summary'] and d['tree'] in d['pending_summary']\nassert 'Observed the tested status' in d['observation_summary'] and d['revision'] in d['observation_summary']\nassert not d['whole_site_verified']"
+          ],
+          "expected_exit_code": 0
+        }
+      ],
+      "terminal_conditions": [
+        "The record agrees with the attempt-specific provider evidence for every identifier, observation time and summary. Separate the tested input tree from the 91 sampled public files. Preserve both pending and observed dispositions.",
+        "Keep raw logs, credentials and private paths out of the preserved record. Do not rewrite prior records or change any deploy or research state. The operation must be reproducible offline from captured public evidence."
+      ]
+    },
+    "effect_surfaces": [
+      "filesystem",
+      "git_object_store",
+      "validation_worker",
+      "artifact_projection",
+      "read_only_monitor"
+    ]
+  },
+  "heldout_content_redacted": false,
+  "pre_custody_sha256": "1599ba408eb9b84c579d79bfc340b537fa6221fa9f0f9bec3d345407c0facb71",
+  "post_custody_sha256": "153c69ce01866093c4d6486b872a462d0318ca3cce3776f6fd7a3a9da2d96c91",
+  "natural_task_outcome_opened": false,
+  "fault_outcome_opened": false,
+  "requalification_required_before_execution": true,
+  "support_state_effect": "none",
+  "release_effect": "none",
+  "non_claims": [
+    "Admission records prospective task identity and custody; it does not establish task success.",
+    "The eligibility attestations remain operator assertions and do not prove naturality by themselves.",
+    "A development assignment does not authorize execution before campaign requalification.",
+    "A held-out assignment exposes only digests and does not open protected task content or outcomes.",
+    "No admission establishes usefulness, safety, causal superiority, transfer, support, release, AGI, or ASI."
+  ]
+}
