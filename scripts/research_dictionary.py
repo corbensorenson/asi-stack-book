@@ -247,6 +247,7 @@ class Headings(HTMLParser):
         self.sections = []
         self.heading = None
         self.items = []
+        self.exercises = []
         self.passages = defaultdict(list)
         self.block = None
 
@@ -268,6 +269,8 @@ class Headings(HTMLParser):
             self.block = (tag, anchor, [])
         if tag == "section":
             self.sections.append(attrs.get("id"))
+        if tag == "div" and attrs.get("id", "").startswith("check-"):
+            self.exercises.append((len(self.items), attrs["id"]))
         if tag in ("h2","h3","h4","h5","h6"):
             self.heading = (tag, attrs.get("id") or (self.sections[-1] if self.sections else None), [])
 
@@ -356,6 +359,13 @@ def subject_index(site, volumes, files, commit):
         page = site/path
         contents = page.read_text()
         parser.feed(contents)
+        if path == "appendices/K_implementation_horizons.html":
+            from implementation_readings import EXERCISES
+            titles = {key: label for key, label, file in volumes if file.startswith("chapters/")}
+            if sorted(a for _, a in parser.exercises) != sorted("check-"+k for k in EXERCISES):
+                raise ValueError("Rendered exercise anchors differ from Appendix K owners")
+            for pos, anchor in reversed(parser.exercises):
+                parser.items.insert(pos, (anchor, "Exercise · " + titles[anchor.removeprefix("check-")]))
         if not parser.items:
             raise ValueError("No citable headings in "+path)
         headings = dict(parser.items)

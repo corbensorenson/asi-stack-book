@@ -300,3 +300,34 @@ def check_site(site):
 
 if __name__ == "__main__":
     check_site(Path(sys.argv[1]).resolve())
+
+
+class PrintedLookup(unittest.TestCase):
+    def test_printed_and_short_names(self):
+        from hashlib import sha256
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("standalone", ROOT/"skills/asi-stack-reader/scripts/read_book.py")
+        reader = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reader)
+        titles = [("booking-key","53.7.1 Which train was canceled?"),
+                  ("quantity","53.8 At 115.2 units"), ("name","LS-07 and op-7"),
+                  ("proof","K.1 A → B"), ("decimal","115.2")]
+        volume = dict(id="example", title="Before buying a ticket", scope="technical",
+                      path="chapters/example.html", kind="chapter", headings=titles)
+        shards = dict(agent.route_shards([volume], [], "rev", "snapshot"))
+        for anchor, title in titles + [("booking-key","Chapter 53"), ("booking-key","Which train was canceled?"),
+                                       ("booking-key","Chapter 53 Before buying a ticket")]:
+            key = reader.search_key(title)
+            self.assertEqual(key, agent.route_key(title))
+            path = agent.SECTION_LOOKUP.format(shard=sha256(key.encode()).hexdigest()[:2])
+            self.assertEqual(shards[path]["routes"][key][0]["id"], "technical:example#"+anchor)
+
+    def test_exercise_in_part_keeps_both_passages(self):
+        parser = agent.PassageParser()
+        html = ('<main><section id="part"><h2>Part I</h2><div id="check-example"><p>Read</p>'
+                '<details><summary>Reveal</summary>Answer</details></div><p>Later</p></section></main>')
+        parser.feed(html)
+        self.assertIn("Later", parser.records["part"][0])
+        self.assertNotIn("Later", parser.records["check-example"][0])
+        self.assertIn("Answer", parser.records["check-example"][0])
+        self.assertEqual(parser.ancestors["check-example"], ["part"])

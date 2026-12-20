@@ -112,7 +112,8 @@ class PassageParser(HTMLParser):
         frame = {"tag": tag, "id": identity, "blocked": blocked, "parts": [], "links": [],
                  "cells": [], "rows": [], "targets": [],
                  "case_listing": tag == "details" and "data-study-cases" in attrs}
-        if identity and (tag == "section" or tag in HEADINGS):
+        if identity and (tag == "section" or tag in HEADINGS or
+                         tag == "div" and identity.startswith("check-")):
             self.ancestors[identity] = [f["id"] for f in self.stack if f["tag"] == "section" and f["id"]]
         if tag not in VOID:
             self.stack.append(frame)
@@ -182,7 +183,7 @@ class PassageParser(HTMLParser):
             self.tables.append((section_ids, frame["rows"]))
         if frame["id"]:
             item = (text, frame["links"])
-            if tag == "section" or tag in HEADINGS:
+            if tag == "section" or tag in HEADINGS or tag == "div" and frame["id"].startswith("check-"):
                 self.records[frame["id"]] = item
             if tag == "li" and frame["id"].startswith("fn"):
                 self.footnotes[frame["id"]] = item
@@ -239,9 +240,12 @@ SECTION_ALIASES = {
 }
 
 
-def normalized_heading(text):
-    text = re.sub(r"^(?:[A-Z]|\d+)(?:\.\d+)+\.?\s+", "", text)
+def route_key(text):
     return " ".join(re.findall(r"\d+(?:\.\d+)?|[^\W\d_]+", unicodedata.normalize("NFKC", text).casefold()))
+
+
+def normalized_heading(text):
+    return route_key(re.sub(r"^(?:[A-Z]|\d+)(?:\.\d+)+\.?\s+", "", text))
 
 
 def section_identity(volume, anchor):
@@ -266,9 +270,13 @@ def describe_section(volume, position, text):
     headings = volume["headings"]
     anchor, heading = headings[position]
     aliases = list(SECTION_ALIASES.get((volume["path"], anchor), []))
-    if position == 0 and volume["kind"] in {"lesson", "guide", "reference"}:
+    if position == 0 and volume["kind"] in {"chapter", "lesson", "guide", "reference"}:
         aliases.append(volume["title"])
+        for label in chapter_record_identity(volume, dict(headings)):
+            aliases.extend((label, label+" "+volume["title"]))
     kind = "proof_exercise" if "Promise.lean" in aliases else volume["kind"]
+    if volume["id"] == "appendix-implementation-horizons" and anchor.startswith("check-"):
+        kind = "exercise"
     return dict(id=section_identity(volume, anchor), scope=volume["scope"], volume=volume["id"],
                 kind=kind, anchor=anchor, normalized_heading=normalized_heading(heading),
                 aliases=aliases, synopsis=textwrap.shorten(" ".join(text.split()), width=180, placeholder="…"),
@@ -385,7 +393,7 @@ def route_shards(volumes, lookup, source_commit, snapshot_id):
     shards = {f"{n:02x}": {} for n in range(256)}
 
     def add(name, route, reason):
-        key = normalized_heading(name)
+        key = route_key(name)
         if not key:
             return
         shard = sha256(key.encode("utf-8")).hexdigest()[:2]
@@ -403,6 +411,8 @@ def route_shards(volumes, lookup, source_commit, snapshot_id):
             add(section["id"], route, "exact_id")
             add(anchor, route, "exact_anchor")
             add(heading, route, "exact_heading")
+            if section["normalized_heading"] != route_key(heading):
+                add(section["normalized_heading"], route, "exact_heading")
             for alias in section["aliases"]:
                 add(alias, route, "alias")
     for row in lookup:
@@ -421,6 +431,31 @@ def route_shards(volumes, lookup, source_commit, snapshot_id):
             routes={key: list(entries.values()) for key, entries in keys.items()})
 
 
+def exercise_packet(passage, anchor, volumes, pairing):
+    """Resolve a single rendered Appendix K exercise without executing its instructions."""
+    from implementation_readings import EXERCISES
+    owner = anchor.removeprefix("check-")
+    task = EXERCISES[owner]
+    text = passage["text"]
+    commands = re.findall(r"python3 scripts/validate_[a-z0-9_]+\.py", text)
+    expected = ["python3 scripts/" + unit.split(":")[0].removesuffix(".py") + ".py"
+                for unit in (task.unit_id, task.companion_id) if unit]
+    if commands != expected or any(route_key(value) not in route_key(text)
+                                    for value in (task.question, task.scope, task.follow_up)):
+        raise ValueError(f"Changed rendered exercise for {owner}")
+    technical = volumes[owner]
+    reader = volumes[pairing[owner]]
+    return dict(exercise_id="appendix:appendix-implementation-horizons#"+anchor,
+                technical_id=section_identity(technical, "minimum-viable-implementation"),
+                reader_entry_id=section_identity(reader, reader["headings"][0][0]),
+                case_id=task.unit_id, companion_id=task.companion_id,
+                evidence_kind="registered check" if commands else "pencil exercise",
+                question=task.question, commands=commands, reveal=task.scope,
+                next_test=task.follow_up, source_commit=passage["source_commit"],
+                url=passage["url"], return_url=BOOK+technical["path"]+"#minimum-viable-implementation",
+                limit="Practice instructions. A related passage supplies no independent replication.")
+
+
 def section_exports(site, files, commit):
     directory = site / "agent"
     subject = json.loads(files.text(site / "terminology/subject-index.json"))
@@ -428,6 +463,9 @@ def section_exports(site, files, commit):
     chapter_directory = []
     routes = {}
     validate_volumes(subject["volumes"])
+    volumes = {v["id"]: v for v in subject["volumes"]}
+    pairing = {r["chapter_id"]: r["unit_id"] for r in
+               json.loads(files.text(site / "reader/route-map.json"))["routes"]}
     if subject["source_commit"] != commit:
         raise ValueError("Subject index differs from the export revision")
     for volume in subject["volumes"]:
@@ -457,6 +495,10 @@ def section_exports(site, files, commit):
             heading_path = [headings[part] for part in parser.ancestors[anchor] if part in headings and part != anchor] + [heading]
             record = dict(id=anchor, title=heading, url=page_url)
             passage = chapter_passage(parser, anchor, volume, heading_path, page_url, commit)
+            if volume["id"] == "appendix-implementation-horizons" and anchor.startswith("check-"):
+                passage["exercise"] = exercise_packet(passage, anchor, volumes, pairing)
+            elif volume["scope"] == "technical" and anchor == "minimum-viable-implementation":
+                passage["exercise_id"] = "appendix:appendix-implementation-horizons#check-" + volume["id"]
             record["section"] = describe_section(volume, position, passage["text"])
             files.write(site / route, serialize(passage))
             sections.append(dict(anchor=anchor, heading=heading, file=route))

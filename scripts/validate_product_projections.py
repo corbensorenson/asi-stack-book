@@ -670,6 +670,9 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                 or f"]({chapter_path})" not in agent_entry):
             errors.append("Compact chapter directory omits volumes, is not revision-bound, or lacks its agent entry link")
         headings = {volume["id"]: set(map(tuple, volume["headings"])) for volume in subject["volumes"]}
+        source_volumes = {v["id"]: v for v in subject["volumes"]}
+        pairing = {r["chapter_id"]: r["unit_id"] for r in load(site / "reader/route-map.json")["routes"]}
+        exercise_owners = set()
         compact_directory = {row["id"]: row for row in chapter_directory["records"]}
         for volume in sections["volumes"]:
             identity = volume["id"]
@@ -687,6 +690,14 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
             source = dict(volume, headings=[(s["anchor"], s["heading"]) for s in volume["sections"]])
             for position, row in enumerate(volume["sections"]):
                 passage = load(site / row["file"])
+                if identity == "appendix-implementation-horizons" and row["anchor"].startswith("check-"):
+                    task = agent_reading.exercise_packet(passage, row["anchor"], source_volumes, pairing)
+                    if passage.get("exercise") != task or task["return_url"] not in passage["links"]:
+                        errors.append("Broken exercise or return path " + row["file"])
+                    exercise_owners.add(row["anchor"].removeprefix("check-"))
+                if volume["scope"] == "technical" and row["anchor"] == "minimum-viable-implementation":
+                    if passage.get("exercise_id") != "appendix:appendix-implementation-horizons#check-"+identity:
+                        errors.append("Missing exercise relationship " + row["file"])
                 if (row["file"] != agent_reading.section_file(identity, row["anchor"])
                         or chapter_rows[row["anchor"]].get("section") != agent_reading.describe_section(source, position, passage["text"])):
                     errors.append("Mismatched passage scope or section identity " + row["file"])
@@ -697,6 +708,8 @@ def research_projection_errors(output: Path, source_commit: str, site: Path | No
                         or compact.get("reading") != agent_reading.passage_reading(passage["url"])
                         or ("/compact/" in default and not compact.get("subsections"))):
                     errors.append("Agent section export has an incorrect citation: " + row["file"])
+        if exercise_owners != set(pairing):
+            errors.append("Individual exercises differ from the paired edition roster")
         if headings or sections["source_commit"] != source_commit:
             errors.append("Agent section index omits volumes or differs from the publication revision")
     cards = graph.declaration_cards(read)
