@@ -162,3 +162,49 @@ eligible population in every arm. Unknown coverage prevents a favorable
 simulation. The original book arm supplies a short lesson and pointer.
 Finding a passage unaided and later working without help are separate tasks.
 The runner accepts fictional summaries only. It has no admission switch.
+
+## Is another trial worth buying?
+
+Run `python3 -ISB experiments/builder_transfer/pilot.py` from the repository
+root. Hide the tile epoch check behind a fixed 5. It still approves the
+opening tile. Changing only the current epoch to 6 makes that approval
+unsafe. Three of eight shortcuts (tiles, meter and lamp) choose correctly
+on the opening example. Each of eight fails somewhere on its grid. The
+reference rules pass behavior and reversal. No prose was graded. The
+report gives both action counts, a counterexample and supplied bytes per
+arm. This tests whether the **instrument** has room to distinguish scripts.
+Actual ceiling, difficulty, reviewer agreement and time remain unknown.
+
+Keep the [prior admission record](../../docs/reviews/reader_decision_trial.md)
+and [v1 protocol](protocol.md). Before any larger study, ask two independent
+assessors to solve and grade unfamiliar problems from ordinary materials.
+Require agreement on the governing fact and an input separating the rival.
+Keep both readings. Repair ambiguity, floor or ceiling on different cases.
+Independent authors, assessors, custody of a disjoint reserve, approvals and
+observations are absent. Both populations remain unmeasured.
+
+* Per population, two new families for each of four issues would require
+  eight matched triples. At two 15-minute phases that is 24 assignments,
+  up to 12 participant or context hours and 96 review passes, excluding
+  authoring and review time. Give the same facts, interpreter and clock to
+  ordinary, checklist and supplied lesson plus pointer. Record first
+  prediction before help, time to a working rule, confident errors, scope,
+  unauthorized action, needless refusal and justified requests for missing
+  facts separately. Unaided navigation needs its own timed condition outside
+  this estimate. Supplied application and later transfer answer different
+  questions.
+* With separate permission preserve voluntary withdrawal, prior experience,
+  a delayed unfamiliar task without help and only permitted aggregates.
+  Record agent and environment versions, access, interventions, time and
+  all tool calls, tokens and bytes including failed deliveries. Across
+  those 48 phases the agent caps sum to 576 calls, 288,000 tokens and
+  2,304,000 bytes. A fresh context is a separate experiment from retaining
+  history after the lesson closes.
+* The v1 precision floor alone costs 11,055 assignments and up to 5,527.5
+  hours **per population**. No source of 3,685 independent families has
+  been established. Measure paired variation and loss before sizing a
+  confirmation. High baseline performance can leave less than the required
+  ten points of gain. Simulate power above that threshold with the observed
+  discordances, dependence and missingness. Keep the result descriptive if
+  infeasible. Favor the checklist only under the frozen quality and 20%
+  cost rule. Any alternative needs a prospective design and untouched pool.
