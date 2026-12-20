@@ -280,16 +280,15 @@ credits respectively. No model took part.
 
 </details>
 
-In a separate model run, the scorer parsed
-192 of 320 replies and awarded 49 credits. Eleven credits came
-from replies repeating the forecasting options starting with A.
-No reply contained only the requested letter. Keep all attempts.
-Separate extraction, actual choice, format compliance and credit.
+In a separate model run, 192 of 320 replies parsed. Eleven of 49
+credits came from echoed forecasting options starting with A.
+No reply contained only the requested letter. Keep every attempt.
+“I choose A.” makes a choice outside the required format. Score
+extraction, affirmative choice, format and correctness separately.
 
-[Download the four invented items](https://corbensorenson.github.io/asi-stack-book/experiments/decision_lab/reader_lab.py)
-and run `python3 reader_lab.py` with Python 3.9 or later. Why do the
-correct answers and a copied key earn identical loose scores?
-[Trace who supplied the answer](https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#score-origin).
+[Download four invented items](https://corbensorenson.github.io/asi-stack-book/experiments/decision_lab/reader_lab.py).
+Run `python3 reader_lab.py` with Python 3.9 or later. Why does a copied
+key earn full loose credit? [Trace the answer’s origin](https://corbensorenson.github.io/asi-stack-book/chapters/benchmark-ratchets-and-anti-goodhart-evidence.html#score-origin).
 
 Optimizing a score can weaken its connection to the goal. A patch
 can speed up tests by deleting one. Inspect the change, observe its effects and charge

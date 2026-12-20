@@ -443,14 +443,11 @@ classify loss of its budget as an error and reacquire resources through a child.
 
 ## Admitting the Better Verifier
 
-Continue the hypothetical campaign. The candidate verifier passes its own suite
-and the frozen development tasks; these events are teaching assumptions, not
-new observations of this repository.
-The independent semantic evaluator finds that its graph misses dynamically
-loaded configuration. The candidate is repaired under the same campaign, and
-the failed version remains in the attempt population and cost account.
-Changing repair code within a declared allowance is different from changing the
-held-out evidence or success criterion after seeing it.
+In this hypothetical campaign the verifier passes its suite and frozen
+development tasks. Independent evaluation finds that its graph misses
+dynamically loaded configuration. A permitted repair keeps the failure
+and its cost on record. Changing the holdout or success criterion
+after seeing it would invalidate the comparison.
 
 On protected holdouts, the repaired candidate catches more dependency defects
 without exceeding the declared false-block ceiling. Mutation tests show that removing its
@@ -461,11 +458,20 @@ The candidate enters a read-only canary. It evaluates proposed patches in
 parallel with the old verifier but cannot block or approve them. A human sees
 disagreements and their evidence.
 
-Before granting write access, [test proposed replacements](unit-13-cognitive-compilation-and-semantic-ir.qmd#checker-as-author)
-in isolation. Which correct answers would it break? Which failures
-would it repair? Who checks the replacement independently?
+**May it replace answers automatically?** For now, flag problems
+and propose changes in isolation. For the [program checker](unit-13-cognitive-compilation-and-semantic-ir.qmd#checker-as-author),
+predeclare fresh task families, independent hidden tests, one
+admission rule, equal budgets and a regression limit. Compare
+keeping the original, forced rewriting, blind selection between
+both, equally costly fresh generation and formatting that preserves
+behavior. Freeze policies before revealing grades.
 
-During the monitor window, the new verifier catches one defect in the example’s workload and creates
+Grant bounded replacement only if it delivers more verified solutions
+than both the best fixed policy and fresh generation within cost and
+regression limits. Report [availability, selection, losses and recoveries](https://corbensorenson.github.io/asi-stack-book/chapters/governed-model-training-distributed-optimization-and-scaling.html#four-capability-questions),
+coverage, cost and transfer separately.
+
+Back in the hypothetical campaign, the verifier catches one defect and creates
 two additional reviews. Runtime improves, but reviewer burden rises. The joint
 decision still favors a bounded replacement for dependency-upgrade work, not
 all verification.

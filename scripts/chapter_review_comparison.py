@@ -49,11 +49,14 @@ def editorial_review() -> dict:
                 item["reading"] += " December 19 review. " + " ".join(later["basis"])
     # December 20 editorial comparisons. Each addition is a teaching
     # exercise. Keep all original packet identities and dispositions.
-    training["chapter_sha256"] = "09222b97339c8d76766d39d46cf32dc15bccc2de83566c6dee73f8956ee8f44e"
+    training["chapter_sha256"] = "a229e62505a613c213e57378b244496555368dc4eba0cddf29c50a32fcba3ad5"
     training["reading"] += (
         " December 20. The two-desk curriculum varies a query order and"
         " supplies the mapping. Its 180-question tie leaves the checkpoint"
         " restart boundary and all optimizer claims unchanged."
+        " The added comparison separates candidate availability, hidden-grade"
+        " selection, delivery and scoring. These are proposed measurements."
+        " They add no evidence for faithful checkpoint resume."
     )
     envelope = review["owner_repairs"]["executable-specifications-and-lean-proof-envelope"]
     envelope["chapter_sha256"] = "4b0e8734a4c2041c4d382f3546d6f00ac2919710e28b4a779e67ccea0bf35e74"

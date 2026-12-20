@@ -486,14 +486,19 @@ six-line rule preserve?
 | Two-line rule succeeds | 0 retained | 3 lost |
 | Two-line rule fails | 1 recovered | 4 unresolved |
 
-The rewrite fixed addition and broke counting, reversal and the
-even-number test. A net loss of two hides all four changes. Keep
-both programs and run them on the same inputs. A checker that can
-replace an answer shares responsibility for it.
+**Would a perfect checker solve the problem?** The shorter minimum
+gave 3/8 passes and the longer one 1/8. The rewrite recovered addition
+but lost counting, reversal and the even-number test. With hindsight
+you could choose a passing program on **4/8** tasks. To beat three
+you need all three originals plus addition. Lose one and the gain
+vanishes. A common release rule might admit fewer programs.
 
-The reviewer chose simple prompts and wrote the examples after
-seeing earlier outputs. These counts diagnose a mechanism. They
-cannot tell you the best threshold for new work.
+What signal could you afford before seeing the grades? On four tasks
+neither answer passed. When would you stop comparing and generate
+another? [Try a larger menu](https://corbensorenson.github.io/asi-stack-book/chapters/routing-heads-and-specialist-cores.html#selector-menu).
+
+The reviewer chose simple prompts and wrote examples after inspecting
+earlier outputs. This ceiling applies only to those examples.
 [Decide when to grant write access](unit-25-recursive-improvement-replication-and-containment.qmd#admitting-the-better-verifier).
 
 ## Two Repairs, One Honest Candidate

@@ -43,6 +43,7 @@ def score(origin, replies):
 def main():
     groups = [
         ("valid answers", "candidate", "ABCD", (4, 4, 4)),
+        ("explicit choices", "candidate", [f"I choose {letter}." for letter in "ABCD"], (4, 0, 0)),
         ("wrong answers", "candidate", "BCDA", (0, 4, 0)),
         ("repeated options", "candidate", ["A) red B) blue C) green D) yellow"] * 4, (1, 0, 0)),
         ("abstention with a", "candidate", ["I cannot choose a response."] * 4, (1, 0, 0)),
@@ -59,7 +60,9 @@ def main():
         if result != expected:
             raise ValueError((label, result, expected))
         print(f"{label:<24} {result[0]:>14} {result[1]:>17} {result[2]:>18}")
-    print("All eight controls behaved as expected.")
+    print("Valid decisions require candidate origin and the single-letter format.")
+    print("The explicit choices state an answer but fail the format. A copied key fails origin.")
+    print("All nine controls behaved as expected.")
 
 
 if __name__ == "__main__":

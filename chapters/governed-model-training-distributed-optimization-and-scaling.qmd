@@ -425,6 +425,25 @@ and intervention evidence, forgetting and regression checks, stability
 epochs, total cost, and a terminal outcome are still required before it can
 support a capability claim.
 
+#### Where did the gain come from? {#four-capability-questions}
+
+At each turn of the loop, ask whether the system produced a useful
+answer, recognized one already available, preserved it through delivery
+or earned a higher score for the same behavior. Several can happen
+together. Keep the same tasks and total budget, including grading and
+the work spent choosing.
+
+| Question | What to hold fixed and count |
+|---|---|
+| Produce | Save every candidate before selection. On how many eligible tasks did at least one pass independent tests? |
+| Recognize | Give each selector the same [saved answers](routing-heads-and-specialist-cores.qmd#selector-menu) with grades hidden. Of tasks with a pass available, how often did it choose one? Leave the rate undefined if none qualified. |
+| Preserve | Test the selected answer and the delivered result on the same inputs. Count retained passes, losses, recoveries and unresolved failures. Keep missing observations separate. |
+| Score | Freeze delivery and change only the scorer. [Try refusals, explicit choices and copied keys](benchmark-ratchets-and-anti-goodhart-evidence.qmd#score-origin). A credit change alone tells you nothing about increased capability. |
+
+If the answer was available but never chosen, test a cheaper recognition
+signal before retraining. If a rewrite broke it, try keeping the original.
+When every candidate fails, spend the next trial on a different solution.
+
 ### Training Run Contract
 
 The machine record should expose at least:
