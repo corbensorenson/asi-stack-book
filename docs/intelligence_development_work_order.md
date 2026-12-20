@@ -101,15 +101,36 @@ links and all editions together in M8.
 
 ## M3 · Where can a missing ability come from?
 
-- [ ] Diagnose the 21/23/24 menus and nine failures in Chapter 54. Separate
+- [x] Diagnose the 21/23/24 menus and nine failures in Chapter 54. Separate
   an absent saved answer from inability. Specify development and untouched
   cases with missing evidence, changed keys and justified abstentions.
-- [ ] Compare direct solution, fixed selection, conventional joining and
+- [x] Compare direct solution, fixed selection, conventional joining and
   discovery plus reuse against identical information. Charge development,
   search, storage, execution and checking. Freeze the procedure before test.
-- [ ] Remove the learned operation, vary the search budget and test negative
+- [x] Remove the learned operation, vary the search budget and test negative
   examples. In Chapters 53–54 and Reader Unit 19 show one failure through
   discovery, verification, retention and retirement. Publish a replay.
+
+### M3 decision and checks · December 20
+
+The [nine-row recount](../experiments/intelligence_development/menu.py)
+matched all 32 identifiers and the archived answer bank and label digests.
+Eight gold routes returned only the stop name where the rubric also
+demanded reasons. The ninth had two passing raw candidates. This changes
+the diagnosis, leaving the original grades and safety findings intact.
+
+Plan `ff2aed6df`, runner `0290e8b55`, development lock `7afed1512`.
+The [booking comparison](../experiments/intelligence_development/booking.md)
+recovered four absent answers with a two-field key. The conventional
+pair search tied seven-key search on 48/48 with fewer development checks.
+Removing that key lost twelve. The model proposal and 48 direct answers
+all ran out of tokens while explaining. Treat the invalid proposal as
+one failure with 48 downstream consequences. No model ability ranking.
+The local offline Qwen3-4B run required no new weights. Chapters 53 and
+54 and Unit 19 distinguish menu coverage, parameter fitting and skill
+creation. Two tests covering the historical menu and the extracted kit
+including deliberate truncation passed. Reader, claim, chapter substance
+and deployment harness checks passed. Publication integration remains in M8.
 
 ## M4 · Does the ability travel?
 

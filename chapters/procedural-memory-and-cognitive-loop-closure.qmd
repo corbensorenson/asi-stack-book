@@ -4,7 +4,7 @@ chapter_id: "procedural-memory-and-cognitive-loop-closure"
 part_id: "planning-memory-reasoning-execution"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-12-14"
+last_updated: "2026-12-20"
 primary_sources:
   - "cognitive_loop_closure"
   - "rmi"
@@ -176,6 +176,59 @@ that procedure becomes ordinarily routable and System Boundaries still decides
 whether it may cause an effect.
 
 RMI and RGS connect this path to the broader ratchet: benchmark pressure creates traces, traces expose repeated structure, verified structure becomes tools, residuals remain visible, and regressions protect the floor. Benchmaxxing keeps promotion tied to evaluation rather than enthusiasm. Theseus adds the report-first implementation boundary: a tool is not routable just because a trace looked useful; it needs a card, checks, ledgers, and retirement criteria.
+
+### Which train was canceled? {#booking-key}
+
+A rider with a flexible ticket booked train 17 for Thursday at platform B.
+The operator reports three events. Train 17 ran on Wednesday at B.
+Train 42 ran on Thursday at B. Train 17 moved to C on Thursday and was
+canceled. A matching cancellation permits rebooking. A matching running
+notice means keep the ticket. Missing or conflicting evidence requires
+a hold. Which fields identify the service?
+
+Try four routines. Match only the train and you see conflicting reports.
+Match only the day and the reports conflict again. Match the platform
+and you find two running trains. Require all three fields and nothing
+matches. A selector choosing among these answers cannot offer rebooking,
+even with the grades in hand. Match train **and** day while allowing a
+platform change and the cancellation becomes visible.
+
+[Download the offline booking lab](../experiments/intelligence_development/acquisition.zip)
+and run `python3 -ISB check_acquisition.py` after extraction. The example
+above uses fresh names for pattern 3. Eight labeled bookings supplied the
+development feedback. A small program tried equality tests on subsets of
+three fields, counted correct decisions and stored the best key. Freeze
+that key before opening the 48 test bookings, six per pattern.
+
+| What changed? | Development checks | Correct bookings |
+|---|---:|---:|
+| Choose among the four routines once | 32 | 36/48 |
+| Pick the best of their answers after grading each booking | Unavailable in use | 44/48 |
+| Also try the three pairs | 56 | 48/48 |
+| Remove train plus day and fit again | 48 | 36/48 |
+| Try only the three ordinary two-field joins | 24 | 48/48 |
+| Give the program the designer's train and day rule | 0 | 48/48 |
+
+Each development check scores one trial on one example. The expanded
+search recovered all four bookings without a passing initial answer.
+They were variations of one pattern. Removing either of the two patterns
+where selection lost reduced the twelve gains to six. Trying only five
+keys also worked because train and day happened to come fifth. Keep the
+ordinary join here. The search selected two fields within a grammar
+provided by the designer. It learned no new comparison operator.
+
+The cached Qwen3-4B model began an explanation on every direct query.
+None of its 48 replies fit the one-letter contract within twelve generated
+tokens. A separate single request to propose the key also failed to
+return it in time. That one failure affected all 48 downstream bookings.
+The experiment leaves open what the model would answer with more room.
+The lab includes the raw replies, token counts, elapsed times and field
+comparisons. These give no common price for model work and engineering.
+
+**When should the key stop working?** Six notices declared a changed
+format. Ignoring that warning reduced the score to 42. The program
+designer supplied the rule to hold those cases. To test a reusable skill,
+change the structure of the problem as well as the names on the tickets.
 
 ### Forward transfer is the admission test for reusable knowledge
 

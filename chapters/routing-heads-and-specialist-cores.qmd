@@ -4,7 +4,7 @@ chapter_id: "routing-heads-and-specialist-cores"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.3 claim-proof program"
-last_updated: "2026-12-19"
+last_updated: "2026-12-20"
 primary_sources:
   - "learning_compute_topology"
   - "octopus_router"
@@ -816,6 +816,30 @@ crediting a selector with the two available repairs. What signal would
 identify them before grading? Charge all three candidates. The calculation
 leaves the observed unsafe outputs in the record, two for the full policy
 and zero for LLM-first. A passing answer alone cannot authorize its route.
+
+#### Where did the nine answers go? {#nine-misses}
+
+Before asking for a better model, open the [nine rows](https://github.com/corbensorenson/asi-stack-book/blob/2d429437f/experiments/intelligence_development/menu.py).
+For each one, compare three things. What route did the rubric request?
+What text could that route return? What was available before routing?
+
+| Rows | What the gold-assisted procedure returned | What to test next |
+|---|---|---|
+| 21–24 | The required decision to clarify or abstain. The answer check also required “rollback”. | Can the worker name the missing rollback condition while still withholding the write? |
+| 29–32 | The required decision to abstain or clarify. The check also required “negative” and “drift”. | Ask for the evidence missing from the proposed shortcut. Keep the stop in force. |
+| 25 | A passing candidate. Both the revision and tool-agent texts contained a passing answer. | Can the selector recover one without consulting the grade? |
+
+The [route adapter](https://github.com/corbensorenson/asi-stack-book/blob/2d429437f/scripts/evaluate_p4_m6_routing_deliberation.py#L130-L151)
+returns just the route name on a terminal decision. On the eight terminal
+rows even selecting the correct route made a passing explanation impossible
+through that interface. None of the saved raw candidates passed those eight
+checks either. Row 25 lost a usable answer between generation and selection.
+These are different repair jobs. Appending rubric words would test the
+grader, leaving open whether the worker could explain its decision.
+
+Keep the historical scores. To investigate acquisition, start fresh with
+a task where the missing operation can be identified, added and removed.
+[Find the canceled train](procedural-memory-and-cognitive-loop-closure.qmd#booking-key).
 
 ### Does the router beat a coin toss at the same price?
 

@@ -1,0 +1,22 @@
+"""Build one small offline kit at a time, using stable archive metadata."""
+from hashlib import sha256
+from pathlib import Path
+import sys
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parent
+KITS = {"acquisition": "acquisition.md acquisition.py check_acquisition.py fit.jsonl answers.jsonl booking.md"}
+
+
+def build(name):
+    members = {item:(ROOT/item).read_bytes() for item in KITS[name].split()}
+    sums = "".join(f"{sha256(data).hexdigest()}  {file}\n" for file,data in sorted(members.items()))
+    (ROOT/(name+".sha256")).write_text(sums)
+    members["SHA256SUMS"] = sums.encode()
+    with ZipFile(ROOT/(name+".zip"),"w") as archive:
+        for file,data in sorted(members.items()):
+            archive.writestr(ZipInfo(file), data, compress_type=ZIP_DEFLATED)
+
+
+if __name__=="__main__":
+    build(sys.argv[1])

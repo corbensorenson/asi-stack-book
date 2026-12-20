@@ -1,0 +1,55 @@
+"""Reproduce the decision exercises without MLX, credentials or network."""
+import importlib.util
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+LAB = Path(__file__).resolve().parents[1]/"experiments/intelligence_development"
+
+
+class IntelligenceDevelopment(unittest.TestCase):
+    def test_archived_routing_menu(self):
+        spec = importlib.util.spec_from_file_location("booking_menu", LAB/"menu.py")
+        menu = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(menu)
+        r = menu.recount()
+        self.assertEqual((r["best"],r["ceiling"],r["oracle"]),(21,23,24))
+        missed = r["missing"]
+        self.assertEqual(set(missed),{f"m6-{i}" for i in (21,22,23,24,25,29,30,31,32)})
+        self.assertEqual(missed["m6-25"]["passing_raw"],["revision","tool_agent"])
+        for case,record in missed.items():
+            if case == "m6-25":
+                self.assertTrue(record["gold_pass"])
+                continue
+            self.assertTrue(record["bare_terminal"])
+            self.assertFalse(record["passing_raw"])
+            self.assertFalse(record["gold_pass"])
+            self.assertTrue(set(record["required"]) - {record["route"]})
+
+    def check_kit(self, name, checker, expected, mutation):
+        with TemporaryDirectory() as tmp, ZipFile(LAB/(name+".zip")) as kit:
+            self.assertLess(sum(x.file_size for x in kit.infolist()),2_000_000)
+            self.assertEqual(kit.read("SHA256SUMS"),(LAB/(name+".sha256")).read_bytes())
+            for file in kit.namelist():
+                self.assertEqual(Path(file).name,file)
+                if file != "SHA256SUMS":
+                    self.assertEqual(kit.read(file),(LAB/file).read_bytes())
+            kit.extractall(tmp)
+            def run():
+                return subprocess.run([sys.executable,"-ISB",checker],cwd=tmp,
+                                      capture_output=True,text=True,timeout=30)
+            result = run()
+            self.assertEqual(result.returncode,0,result.stderr)
+            for fragment in expected:
+                self.assertIn(fragment,result.stdout)
+            damaged = Path(tmp)/mutation
+            damaged.write_bytes(damaged.read_bytes()[:-10])
+            result = run()
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn(mutation,result.stderr)
+
+    def test_booking_kit(self):
+        self.check_kit("acquisition","check_acquisition.py",["Leave-one-pattern gains"],"answers.jsonl")

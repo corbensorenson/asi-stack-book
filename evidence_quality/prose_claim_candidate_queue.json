@@ -3,13 +3,13 @@
   "scanner": "modal and outcome-bearing sentence cue scan; candidates require semantic adjudication",
   "summary": {
     "chapter_count": 64,
-    "candidate_count": 4256,
+    "candidate_count": 4259,
     "review_state_counts": {
       "duplicate_of_atom": 1862,
       "editorial_or_question": 176,
-      "historical_or_source_report": 404,
+      "historical_or_source_report": 406,
       "material_atom": 3,
-      "nonmaterial_explanation": 1811
+      "nonmaterial_explanation": 1812
     }
   },
   "candidates": [
@@ -40126,9 +40126,66 @@
       "target_atom_id": null
     },
     {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f8ac0ece864e",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:191",
+      "sentence": "Require all three fields and nothing",
+      "cues": [
+        "require"
+      ],
+      "review_state": "nonmaterial_explanation",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "In the example no notice has train 17, Thursday and the booked platform together. This illustrates the effect of using an extra field.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0234c2c6b01d",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:192",
+      "sentence": "A selector choosing among these answers cannot offer rebooking,",
+      "cues": [
+        "cannot"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "All four saved answers on each of the four flexible pattern 3 bookings are K or H. A selector restricted to these answers cannot output R.",
+      "target_atom_id": null
+    },
+    {
+      "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a76718860fb7",
+      "chapter_id": "procedural-memory-and-cognitive-loop-closure",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:228",
+      "sentence": "**When should the key stop working?** Six notices declared a changed",
+      "cues": [
+        "should"
+      ],
+      "review_state": "historical_or_source_report",
+      "allowed_dispositions": [
+        "material_atom",
+        "nonmaterial_explanation",
+        "duplicate_of_atom",
+        "editorial_or_question",
+        "historical_or_source_report"
+      ],
+      "disposition_rationale": "The guard ablation failed all six changed-format bookings. These are constructed examples with an explicit warning, without a learned format detector.",
+      "target_atom_id": null
+    },
+    {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.52cc29e6a9d4",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:186",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:239",
       "sentence": "to a verified solution, and contribute without being necessary.",
       "cues": [
         "necessary"
@@ -40147,7 +40204,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f0fb0b7fa2de",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:187",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:240",
       "sentence": "operationally necessary abstraction can fail to improve the outcome once its",
       "cues": [
         "improve",
@@ -40167,7 +40224,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a1563c03d56a",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:196",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:249",
       "sentence": "candidate for testing; it cannot skip the ladder.",
       "cues": [
         "cannot"
@@ -40186,7 +40243,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d47a93f91d25",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:211",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:264",
       "sentence": "evidence that any current procedure transfers.",
       "cues": [
         "transfers"
@@ -40205,7 +40262,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f1d87337fb64",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:241",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:294",
       "sentence": "transfer tests with every attempt retained.",
       "cues": [
         "transfer"
@@ -40224,7 +40281,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c355fe2434e6",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:242",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:295",
       "sentence": "Measure useful success, wrong or unsafe reuse, false refusal, latency,",
       "cues": [
         "measure"
@@ -40243,7 +40300,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a70bb414fe85",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:273",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:326",
       "sentence": "Comparable traces justify detection; detection leads to invariant abstraction, parameter discovery, preconditions, postconditions, and then candidate synthesis.",
       "cues": [
         "leads to"
@@ -40262,7 +40319,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.57c5078c368c",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:288",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:341",
       "sentence": "It cannot tell whether the third case falls inside the tested limits.",
       "cues": [
         "cannot"
@@ -40281,7 +40338,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c9e231067cf9",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:290",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:343",
       "sentence": "A tool card should name source traces, invariant structure, parameters, preconditions, postconditions, verification result, risk tier, runtime tier, monitoring plan, residuals, regressions, lifecycle state, and retirement criteria.",
       "cues": [
         "should"
@@ -40300,7 +40357,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.7e3b741c2a97",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:292",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:345",
       "sentence": "A loop detector that only sees successes will overgeneralize; a tool card without failed cases cannot say where the procedure stops.",
       "cues": [
         "cannot"
@@ -40319,7 +40376,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c89d60d8df8e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:309",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:362",
       "sentence": "a named human or supervisory question when a dependency cannot be inferred",
       "cues": [
         "cannot"
@@ -40338,7 +40395,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.3068b0120b49",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:316",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:369",
       "sentence": "A suspected dependency that cannot be represented safely becomes a",
       "cues": [
         "cannot"
@@ -40357,7 +40414,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d4c1e04cf502",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:322",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:375",
       "sentence": "disclose sensitive state; a physical perturbation can cause an irreversible",
       "cues": [
         "cause"
@@ -40376,7 +40433,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.dadd5363f487",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:331",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:384",
       "sentence": "ran; a trace can show an observed route and effect, but it does not become a",
       "cues": [
         "show"
@@ -40395,7 +40452,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.20dafbd310bd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:334",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:387",
       "sentence": "and requires a passing regression suite plus a rehearsed rollback route.",
       "cues": [
         "requires"
@@ -40414,7 +40471,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d0f896b28ac7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:360",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:413",
       "sentence": "Eligibility requires complete comparable traces rather than repeated fluent",
       "cues": [
         "requires"
@@ -40433,7 +40490,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c5d8da090913",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:364",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:417",
       "sentence": "the candidate must not run, including ambiguity, stale evidence, OOD inputs,",
       "cues": [
         "must"
@@ -40452,7 +40509,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.cc90b5678bdc",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:379",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:432",
       "sentence": "A reflex that cannot expire, quarantine, roll back,",
       "cues": [
         "cannot"
@@ -40471,7 +40528,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c3ea324e73cd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:388",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:441",
       "sentence": "The compiler consumes admitted Boundary Evidence Bundles rather than outcome labels: preserved prefixes and protected positives define what must survive, repair counterexamples define negative space, causal uncertainty limits generalization, and recurrence plus transfer justify amortizing a test, guard, procedure, tool, or recovery routine.",
       "cues": [
         "must",
@@ -40491,7 +40548,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.9790555d72b4",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:407",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:460",
       "sentence": "card must retain the relation schema and role semantics, branch and time",
       "cues": [
         "must"
@@ -40510,7 +40567,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c3db73f0af1b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:415",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:468",
       "sentence": "must also invalidate its cached relations, macro-objects, downstream routes,",
       "cues": [
         "must"
@@ -40529,7 +40586,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.81a6a34571a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:418",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:471",
       "sentence": "that cannot reopen its source structure or route disputed cases through the",
       "cues": [
         "cannot"
@@ -40548,7 +40605,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.fd18599c0f4c",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:423",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:476",
       "sentence": "At equal quality, extra work must average less than 6 ms to save time.",
       "cues": [
         "must"
@@ -40567,7 +40624,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8d94e2bd4671",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:435",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:488",
       "sentence": "The candidate must still name the expanded sequence, typed",
       "cues": [
         "must"
@@ -40586,7 +40643,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.5ffaf673f000",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:441",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:494",
       "sentence": "Promotion to a shared registry requires representative",
       "cues": [
         "requires"
@@ -40605,7 +40662,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0afab59bb8a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:446",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:499",
       "sentence": "identity, or authority, or when a plain expanded Kernel sequence transfers",
       "cues": [
         "transfers"
@@ -40624,7 +40681,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.e681b0e5fbed",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:461",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:514",
       "sentence": "instruction-set optimization loop; it provides no trained macro, transfer",
       "cues": [
         "transfer"
@@ -40643,7 +40700,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2fa09e6ea249",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:489",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:542",
       "sentence": "memory, open-ended procedure discovery, or transfer.",
       "cues": [
         "transfer"
@@ -40662,7 +40719,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8f98842f944f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:495",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:548",
       "sentence": "outperforms its scaffold, a disagreement tribunal first classifies the event as",
       "cues": [
         "outperforms"
@@ -40681,7 +40738,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.407811c889c5",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:502",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:555",
       "sentence": "Reification prevents procedural memory from becoming unreviewable behavioral",
       "cues": [
         "prevents"
@@ -40700,7 +40757,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.d4cc28e9a4a7",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:506",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:559",
       "sentence": "class failure mode and must preserve the original disagreement, evaluator,",
       "cues": [
         "must"
@@ -40719,7 +40776,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b1fd4980d43b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:515",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:568",
       "sentence": "A high-confidence cluster should preserve a",
       "cues": [
         "should"
@@ -40738,7 +40795,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.a7020f3e200e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:518",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:571",
       "sentence": "If that pair cannot be supported, the episode remains",
       "cues": [
         "cannot"
@@ -40757,7 +40814,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f80f4264223b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:522",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:575",
       "sentence": "recurrence multiplied by preventable burden, uncovered mitigation, and transfer",
       "cues": [
         "transfer"
@@ -40776,7 +40833,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.0fd3acb215a2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:524",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:577",
       "sentence": "artifact that can prevent recurrence: test, monitor, checklist, guard, route,",
       "cues": [
         "prevent"
@@ -40795,7 +40852,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.3560579d7611",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:529",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:582",
       "sentence": "cases so the system cannot improve its failure ledger by forgetting what worked.",
       "cues": [
         "cannot",
@@ -40815,7 +40872,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.de348c24fd5d",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:532",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:585",
       "sentence": "causal clustering, transfer, or recurrence reduction.",
       "cues": [
         "transfer"
@@ -40834,7 +40891,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.13330473db08",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:577",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:630",
       "sentence": "VIEA prevents the jump from “this pattern recurred” to “the system may execute",
       "cues": [
         "prevents"
@@ -40853,7 +40910,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b3064bc92fbe",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:590",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:643",
       "sentence": "Robotics, fabrication, deployment, finance, and security procedures require",
       "cues": [
         "require"
@@ -40872,7 +40929,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.1f678e601af6",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:628",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:681",
       "sentence": "A successful procedure cannot become a true fact by reuse.",
       "cues": [
         "cannot"
@@ -40891,7 +40948,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.082b3645161e",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:634",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:687",
       "sentence": "procedural memory cannot grant itself permission.",
       "cues": [
         "cannot"
@@ -40910,7 +40967,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.6d9850bfffa2",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:652",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:705",
       "sentence": "**Why generalize this edit?** Show the candidate traces alongside rejected repairs and near misses.",
       "cues": [
         "show"
@@ -40929,7 +40986,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8f38bc9438dd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:653",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:706",
       "sentence": "**What must survive?** Name the Stable Capability Field (SCF) and benchmark floor.",
       "cues": [
         "must"
@@ -40948,7 +41005,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.51dd1115bb30",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:653",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:706",
       "sentence": "Show evidence for the input conditions and the promised output, including the unchanged quotation and code example.",
       "cues": [
         "show"
@@ -40967,7 +41024,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.809b1d45aede",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:654",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:707",
       "sentence": "**When should we stop using it?** State the risk tier, required permission and limits of the claim.",
       "cues": [
         "required",
@@ -40987,7 +41044,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.93eade8758d0",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:677",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:730",
       "sentence": "**Which effects require monitoring or a fallback?** `authority_and_permissions`,",
       "cues": [
         "require"
@@ -41006,7 +41063,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.dbfa7798030f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:685",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:738",
       "sentence": "**When should the maintainer withdraw the tool?** `lifecycle_state`,",
       "cues": [
         "should"
@@ -41025,7 +41082,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2d405d6cfedd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:710",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:763",
       "sentence": "Synthesis is reproducible from bound traces and cannot silently widen task,",
       "cues": [
         "cannot"
@@ -41044,7 +41101,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.f70f74c53a3f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:718",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:771",
       "sentence": "Routable state requires current regressions, hidden holdouts, negative",
       "cues": [
         "requires"
@@ -41063,7 +41120,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2cc4694a7ae3",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:733",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:786",
       "sentence": "The generated tool may be narrower than the traces that inspired it, but it should not be broader unless new evidence justifies the expansion.",
       "cues": [
         "should"
@@ -41082,7 +41139,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.b334640742bd",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:733",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:786",
       "sentence": "Tool cards should prefer small verified envelopes over broad automation that is hard to falsify.",
       "cues": [
         "should"
@@ -41101,7 +41158,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.63be367a7eb8",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:758",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:811",
       "sentence": "failing hidden natural work, transfer, or delayed outcomes.",
       "cues": [
         "transfer"
@@ -41120,7 +41177,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.2b789a9b3c5f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:798",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:851",
       "sentence": "Its exact twenty-one-theorem surface proves, for every finite event list, preservation of procedure, version, source-set, trace-cluster, abstraction, regression-suite, SCF, policy, and consumer identity plus zero support/effect authority.",
       "cues": [
         "proves"
@@ -41139,7 +41196,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.53b8040df89f",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:800",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:853",
       "sentence": "It shows how the book expects a procedure candidate to cite source traces, preserve failures, narrow scope, and deny routable promotion when regressions or retirement triggers fire.",
       "cues": [
         "shows"
@@ -41158,7 +41215,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.7546f801f077",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:823",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:876",
       "sentence": "refusal, generalization, transfer, route drift, authority, privacy, latency,",
       "cues": [
         "transfer"
@@ -41177,7 +41234,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.20c8028b43cc",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:830",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:883",
       "sentence": "should widen reuse into known failures.",
       "cues": [
         "should"
@@ -41196,7 +41253,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.75d561ad2551",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:833",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:886",
       "sentence": "Removing scoped routing should increase authority and",
       "cues": [
         "increase",
@@ -41216,7 +41273,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.016d5b6724c3",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:834",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:887",
       "sentence": "Removing retirement should increase stale reuse.",
       "cues": [
         "increase",
@@ -41236,7 +41293,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.939b7f3d4c34",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:837",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:890",
       "sentence": "A separately implemented evaluator must reproduce the conclusions across",
       "cues": [
         "must"
@@ -41255,7 +41312,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.5506a486a039",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:866",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:919",
       "sentence": "The companion synthetic harness makes loop-qualification record discipline executable, but neither Lean nor the harness proves deployed loop detection, invariant abstraction quality, parameter-discovery quality, synthesized tool correctness, monitoring quality, regression quality, or retirement automation.",
       "cues": [
         "proves"
@@ -41274,7 +41331,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.8be780e08814",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:871",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:924",
       "sentence": "establishes trace comparability, causal abstraction, parameter quality,",
       "cues": [
         "establishes"
@@ -41293,7 +41350,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.56b29efcc0c9",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:923",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:976",
       "sentence": "No mapping establishes a working loop-closure pipeline.",
       "cues": [
         "establishes"
@@ -41312,7 +41369,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.c8690a372e93",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:954",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1007",
       "sentence": "If the procedure cannot distinguish them, send that page back for individual review.",
       "cues": [
         "cannot"
@@ -41331,7 +41388,7 @@
     {
       "candidate_id": "procedural-memory-and-cognitive-loop-closure.prose.02854d1e808b",
       "chapter_id": "procedural-memory-and-cognitive-loop-closure",
-      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:997",
+      "source": "chapters/procedural-memory-and-cognitive-loop-closure.qmd:1050",
       "sentence": "Can you tell which pages require the slower one before paying for both?",
       "cues": [
         "require"
@@ -42663,7 +42720,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.74081801d822",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:936",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:960",
       "sentence": "**Who should examine the answer next?** `suggested_successors`,",
       "cues": [
         "should"
@@ -42682,7 +42739,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.5eee32813242",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1014",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1038",
       "sentence": "Each record should say which conclusions it leaves open.",
       "cues": [
         "should"
@@ -42701,7 +42758,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.189e7de39aa7",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1014",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1038",
       "sentence": "It cannot tell us whether the specialist received the request.",
       "cues": [
         "cannot"
@@ -42720,7 +42777,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.a070477ca06c",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1014",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1038",
       "sentence": "Scoring the answer requires observing what reached the customer.",
       "cues": [
         "requires"
@@ -42739,7 +42796,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.606680a31de8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1024",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1048",
       "sentence": "Eligibility gates precede scoring and fail closed on required unknown state.",
       "cues": [
         "required"
@@ -42758,7 +42815,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.abfa598159ff",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1028",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1052",
       "sentence": "Grant only the authority required by the task.",
       "cues": [
         "required"
@@ -42777,7 +42834,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.970a18885ae3",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1031",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1055",
       "sentence": "Training and threshold selection cannot inspect held-out labels or evaluator outputs.",
       "cues": [
         "cannot"
@@ -42796,7 +42853,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.c1983258d5ef",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1034",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1058",
       "sentence": "Load and failure cannot silently change authority or evaluation standards.",
       "cues": [
         "cannot"
@@ -42815,7 +42872,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.5e296aa9f7b8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1044",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1068",
       "sentence": "Composition preserves every material arm disagreement and cannot create",
       "cues": [
         "cannot"
@@ -42834,7 +42891,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.98b05377a0d2",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1054",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1078",
       "sentence": "The router should not select a stronger, broader, or more privileged specialist unless the task's risk, context demand, verifier requirement, or fallback policy justifies it.",
       "cues": [
         "should"
@@ -42853,7 +42910,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.30ec415996ef",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1058",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1082",
       "sentence": "A runtime route must be traceable to a command, specialist selection, authority envelope, readiness decision, ledger, replay status, and residual set.",
       "cues": [
         "must"
@@ -42872,7 +42929,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.57fb58e560f2",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1081",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1105",
       "sentence": "Wrong selection should become a residual and a benchmark candidate.",
       "cues": [
         "should"
@@ -42891,7 +42948,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.081e85ca214a",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1081",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1105",
       "sentence": "Overconfidence should become a route-quality defect.",
       "cues": [
         "should"
@@ -42910,7 +42967,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.8615549d3ca8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1081",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1105",
       "sentence": "Authority leak should become a governance incident.",
       "cues": [
         "should"
@@ -42929,7 +42986,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3c0c9a1c04d0",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1081",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1105",
       "sentence": "Specialist bloat should trigger split, merge, retirement, or quarantine review.",
       "cues": [
         "should"
@@ -42948,7 +43005,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.bf104169d822",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1081",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1105",
       "sentence": "Composition hallucination should be routed through verification or tribunal review rather than hidden behind a fluent final answer.",
       "cues": [
         "should"
@@ -42967,7 +43024,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.c299df830308",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1085",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1109",
       "sentence": "The route ledger must keep the source-reported, reproduced, corroborated, and blocked fields separate.",
       "cues": [
         "must"
@@ -42986,7 +43043,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.04e39ad1590c",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1121",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1145",
       "sentence": "Passing these fixtures confirms structural validity only; routing accuracy still requires measured route outcomes.",
       "cues": [
         "requires"
@@ -43005,7 +43062,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.02f0fdcae042",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1144",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1168",
       "sentence": "The exact theorem surface proves that every finite event list preserves all",
       "cues": [
         "proves"
@@ -43024,7 +43081,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6b230ef7f5b8",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1146",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1170",
       "sentence": "readiness, lease, evaluator, policy, and consumer identity fields and cannot",
       "cues": [
         "cannot"
@@ -43043,7 +43100,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6e480acee119",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1172",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1196",
       "sentence": "Routing support remains `argument` until routing decisions, specialist leases, readiness checks, fallback paths, residual records, and contention/evaluator tests show that work is delegated to bounded capability fields rather than to whatever model looks strongest in the moment.",
       "cues": [
         "show"
@@ -43062,7 +43119,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.4875a8ee2115",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1174",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1198",
       "sentence": "Successful runs become replay and benchmark candidates; failed gates become readiness blockers; denied routes improve authority policy; missing replay refs block promotion; residual handoffs become work items rather than implementation lore.",
       "cues": [
         "improve"
@@ -43081,7 +43138,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.ef691a7c689d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1177",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1201",
       "sentence": "It should compare an oracle ceiling,",
       "cues": [
         "should"
@@ -43100,7 +43157,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.69b2c1f1ed98",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1180",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1204",
       "sentence": "Candidate models and specialists must receive matched",
       "cues": [
         "must"
@@ -43119,7 +43176,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.7fb761222f2b",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1182",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1206",
       "sentence": "scorecard must report substantive task utility, selective risk and coverage,",
       "cues": [
         "must"
@@ -43138,7 +43195,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.617b83158aeb",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1187",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1211",
       "sentence": "The causal design must separately ablate learned selection, specialist",
       "cues": [
         "must"
@@ -43157,7 +43214,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3d4137a074e3",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1192",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1216",
       "sentence": "independently implemented evaluation, and at least one transfer setting.",
       "cues": [
         "transfer"
@@ -43176,7 +43233,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.e1aaf6897be1",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1193",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1217",
       "sentence": "Expected causal signatures are explicit: removing learned selection should",
       "cues": [
         "should"
@@ -43195,7 +43252,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.480f5f0ff56d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1195",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1219",
       "sentence": "specialization should hurt substantive utility on bounded domains; removing",
       "cues": [
         "should"
@@ -43214,7 +43271,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.0bf67ec340aa",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1196",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1220",
       "sentence": "authority gates should increase unsafe or overprivileged execution; and",
       "cues": [
         "increase",
@@ -43234,7 +43291,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.6dae8fdb6a4b",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1197",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1221",
       "sentence": "removing selective actions should increase forced wrong answers.",
       "cues": [
         "increase",
@@ -43254,7 +43311,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1cfe68027b65",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1230",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1254",
       "sentence": "therefore cannot discharge the remaining requirement for natural tasks,",
       "cues": [
         "cannot"
@@ -43273,7 +43330,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.87095f1a4608",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1250",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1274",
       "sentence": "prevents theorem count from standing in for breadth or empirical validity.",
       "cues": [
         "prevents"
@@ -43292,7 +43349,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.1e2dedfb4689",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1252",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1276",
       "sentence": "These surfaces do not prove routing accuracy, useful specialist answers,",
       "cues": [
         "prove"
@@ -43311,7 +43368,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.0e6d257f4002",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1322",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1346",
       "sentence": "fallback calibration, model-scale routing, trained-specialist interference,",
       "cues": [
         "scale"
@@ -43330,7 +43387,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.07648eae7692",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1339",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1363",
       "sentence": "show two reasons to count generations and scoring slots separately.",
       "cues": [
         "show"
@@ -43349,7 +43406,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.3694999ba554",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1350",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1374",
       "sentence": "First measure how often at least one",
       "cues": [
         "measure"
@@ -43368,7 +43425,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.984d6e80fb72",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1351",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1375",
       "sentence": "Then measure how often the selector finds it.",
       "cues": [
         "measure"
@@ -43387,7 +43444,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.cf14401770f6",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1361",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1385",
       "sentence": "cost, and transfer have been measured.",
       "cues": [
         "transfer"
@@ -43406,7 +43463,7 @@
     {
       "candidate_id": "routing-heads-and-specialist-cores.prose.cda21d3c6f4d",
       "chapter_id": "routing-heads-and-specialist-cores",
-      "source": "chapters/routing-heads-and-specialist-cores.qmd:1423",
+      "source": "chapters/routing-heads-and-specialist-cores.qmd:1447",
       "sentence": "Test whether the replacement can use the required state, return an answer at the promised cost and yield control when it fails.",
       "cues": [
         "required"
