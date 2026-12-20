@@ -7,6 +7,20 @@ Campaign: `governed-operations-natural-service-campaign-001`
 July decision · **authored implementation and instrument qualification passed**.
 The original receipt covers only the zero-admission register.
 
+## Fourth admission
+
+On December 19 the frozen allocation placed the fourth eligible request
+in the held-out set. The [redacted receipt](../experiments/governed_operations_argument_exit/task_admissions/p5-natural-fd019d3579a6e4170bc9/admission.json)
+extends the chain to one development assignment and three sealed
+assignments. There is no new development authority or protected outcome.
+The admission command keeps the candidate outside the repository.
+
+The historical audit checks the [December 15 register](../experiments/governed_operations_argument_exit/qualification/2026-12-15-intake.json)
+and the original helper against the recorded input digests. It verifies
+the current register against all four receipts separately. A replay
+does not consume the new assignment. The original execution command
+still requires its exact original inputs.
+
 ## First development assignment
 
 **December 15, 2026.** Two assignments are sealed. The third eligible
@@ -65,8 +79,8 @@ This establishes only that these six responses could be parsed.
 The [authored replay](../experiments/governed_operations_argument_exit/qualification/2026-12-15-development.json)
 ran 60 cases with 24/24 known answers. It consumed stored runtime
 evidence. The model did not generate the 60 actions. Only 13/14 July
-gates held. The old check expects zero open briefs. The present register
-requires exactly one admitted development brief and two sealed assignments.
+gates held. The old check expects zero open briefs. The December 15 register
+contained one admitted development brief and two sealed assignments.
 Resetting the register would invalidate custody. Keep the failed check
 visible. The separate [December qualification](../experiments/governed_operations_argument_exit/development/block/qualification.json)
 bound the admitted source, independent observations and actual matched

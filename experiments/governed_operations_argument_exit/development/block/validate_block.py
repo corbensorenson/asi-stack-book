@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from run_block import (ATTEMPT, CERT, HELPER, HERE, ORDER, PLAN, ROOT, load, plan, sha, versions)
+from run_block import (ATTEMPT, BASE, CERT, COMMIT, HELPER, HERE, ORDER, PLAN, ROOT, load, sha, versions)
 from qualify import rehearse, demand
 from judge import judge
 
@@ -182,11 +182,39 @@ def policy_bounds():
                 possible_hit_differences=sorted(contrasts),fixed_example_denominator=6)
 
 
+def recorded_plan():
+    """Check the frozen assignment and live chain without reopening the runner."""
+    from validate_p5_natural_task_admission import live_custody
+    live = live_custody()
+    demand(sha(HERE / "design.json") == PLAN, "changed development plan")
+    design = load(HERE / "design.json")
+    for name, identity in design["parents"].items():
+        path = (BASE / "qualification/2026-12-15-intake.json"
+                if name == "intake_custody.json" else BASE / name)
+        demand(not path.is_symlink() and sha(path) == identity, "changed parent " + name)
+    demand(design["task"] in live["development_task_ids"], "unrecognized development task")
+    record = load(BASE / "task_admissions" / design["task"] / "admission.json")
+    demand(record["assignment"] == "development" and record["assigned_fault"] == design["fault"]
+           and record["arm_execution_order"] == ORDER == design["order"]
+           and record["source_snapshot"]["commit"] == COMMIT
+           and design["instruction"].startswith(record["development_content"]["task_statement"]), "assignment")
+    return design
+
+
 def check(targets):
-    design=plan()
+    design=recorded_plan()
     cert=load(CERT)
     attempt=load(ATTEMPT)
-    demand(sha(CERT)==CERT_DIGEST==attempt["qualification"] and cert["inputs"]==versions()
+    # The completed block used the pre-admission helper. Reconcile that one
+    # version explicitly, pinning both files. The live runner still checks its
+    # own inputs and receives no new execution authority.
+    recorded = versions()
+    helper = "scripts/recheck_p5_development.py"
+    archived = ROOT / "experiments/governed_operations_argument_exit/qualification/2026-12-15-recheck.py.txt"
+    demand(recorded[helper] == "f0ee5173525ccb9e4b9095f0897fc31eaec5040980a2d78855e024c525442e94"
+           and not archived.is_symlink(), "development helper drift")
+    recorded[helper] = sha(archived)
+    demand(sha(CERT)==CERT_DIGEST==attempt["qualification"] and cert["inputs"]==recorded
            and cert["plan"]==PLAN and cert["test_helper"]==HELPER
            and stamp(design["frozen_at_utc"])<stamp(cert["start"])<stamp(cert["qualified"])<stamp(attempt["start"])
            and attempt["task"]==design["task"] and attempt["order"]==ORDER and attempt["fault"]==design["fault"]

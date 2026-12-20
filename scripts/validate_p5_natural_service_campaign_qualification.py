@@ -366,7 +366,7 @@ def main() -> None:
     from recheck_p5_development import replay, EXPECTED
     if (sha256(EXPECTED) != "d60fe0f2a625da7b6d47152529955713dc92f2a997996f83e5789757899d0823"
             or replay() != load(EXPECTED)):
-        failures.append("live diagnostic drifted")
+        failures.append("December 15 diagnostic drifted")
     evidence = BASE / "qualification/2026-12-15-source-model.json"
     if sha256(evidence) != "f8c1f80ace88890e21d5f5617b8a3211fe2f26f9147533bdfaed254fe4df7947":
         failures.append("source binding changed")
@@ -404,7 +404,7 @@ def main() -> None:
     print(
         "P5 July qualification replay passed: 60 authored controls, "
         "213 isolated launches, 24/24 evaluator cases, 14/14 gates, exact fresh "
-        "replay, and 17/17 rejecting mutations; live replay 13/14, separate crash calibration 24/24. One development block held before mutation in all five arms. 15 valid readings, five missing at 24 hours. No recovery credit or new execution clearance."
+        "replay, and 17/17 rejecting mutations; December 15 replay 13/14, separate crash calibration 24/24. One development block held before mutation in all five arms. 15 valid readings, five missing at 24 hours. No recovery credit or new execution clearance."
     )
 
 

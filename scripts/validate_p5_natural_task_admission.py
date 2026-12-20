@@ -130,6 +130,8 @@ RECEIPTS = {
         "5c4299259ad34a029cd03dcf0d71c53ce9bf3b89433b18a1b084ed9ef90f168b",
     ADMISSIONS / "p5-natural-d1c0fb6aa2f5f4cfd40c/admission.json":
         "f253993074d30b4037cbf74970a3db895a04f156b360ddeb5866ce037105ba60",
+    ADMISSIONS / "p5-natural-fd019d3579a6e4170bc9/admission.json":
+        "8f079c0b04556b005b128dc01a3897d91ba9144eabaaa5fd477c8eed72e9f5ab",
 }
 
 
@@ -438,7 +440,7 @@ def main() -> None:
     if failures:
         raise SystemExit("P5 natural-task admission validation failed:\n - " + "\n - ".join(failures))
     print(
-        "P5 natural-task admission passed: two sealed admissions, one development admission, zero outcomes; "
+        "P5 natural-task admission passed: three sealed admissions, one development admission, zero opened protected outcomes; "
         "seeded 15-development/40-heldout fixture allocation, heldout redaction, "
         f"five-arm/fault binding, {rejected + 1} rejecting controls, and no outcome/support/release effect."
     )

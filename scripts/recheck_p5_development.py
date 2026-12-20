@@ -10,18 +10,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_p5_natural_service_campaign_qualification as harness
 from check_p5_local_inputs import (BASE, DESIGN, AMENDMENT_HASH, INTERFACE_HASH,
                                    effective_protocol, amendment, interface)
-from validate_p5_natural_task_admission import live_custody, CUSTODY, sha, load
+from validate_p5_natural_task_admission import live_custody, sha, load
 
 QUAL = BASE / "qualification"
 SCREEN = QUAL / "2026-12-15-4b-screen.json"
 OPERATIONS = QUAL / "2026-12-15-operations.json"
 EXPECTED = QUAL / "2026-12-15-development.json"
+REPLAY_REGISTER = QUAL / "2026-12-15-intake.json"
 
 
 def verify_probes():
     change, menu = amendment(), interface()
     model = effective_protocol()["service"]["model_custody"]
-    if (menu["amendment_sha256"] != AMENDMENT_HASH or sha(CUSTODY) != menu["intake_sha256"]
+    if (menu["amendment_sha256"] != AMENDMENT_HASH or REPLAY_REGISTER.is_symlink()
+            or sha(REPLAY_REGISTER) != menu["intake_sha256"]
             or sha(SCREEN) != menu["original_screen_sha256"]
             or sha(OPERATIONS) != "27646c175c4bf99bfc6a489410a19d49c01a2c09878bf5d8c7825778da8ca5b6"):
         raise ValueError("screen or register drift")
@@ -43,15 +45,18 @@ def verify_probes():
 
 
 def replay():
-    intake = live_custody()
+    # Validate the current chain separately. The older diagnostic measured
+    # a specific earlier population, pinned by the operation interface.
+    live_custody()
     design = effective_protocol()
     counts = verify_probes()
+    intake = load(REPLAY_REGISTER)
     with tempfile.TemporaryDirectory(prefix="p5-development-") as temp:
         root = Path(temp)
         protocol = root / "effective.json"
         protocol.write_text(json.dumps(design, sort_keys=True))
         output = root / "result.json"
-        harness.run_campaign(output, preregistration=protocol, register=CUSTODY, runtime=SCREEN)
+        harness.run_campaign(output, preregistration=protocol, register=REPLAY_REGISTER, runtime=SCREEN)
         raw = load(output)
     gates = raw["qualification_gates"]
     failed = sorted(k for k, v in gates.items() if not v)
@@ -79,7 +84,7 @@ def check_source(root, envelope, interpreter):
     intake = live_custody()
     verify_probes()
     if (intake["task_content_opened"] != 1 or intake["protected_outcomes_opened"]
-            or len(intake["heldout_task_ids"]) != 2):
+            or len(intake["heldout_task_ids"]) != 3):
         raise ValueError("unexpected development custody")
     task_id, = intake["development_task_ids"]
     record = load(ADMISSIONS / task_id / "admission.json")
@@ -108,7 +113,7 @@ def check_source(root, envelope, interpreter):
     result = subprocess.run([str(interpreter), "-I", "-B", Path(__file__).with_name("check_p5_local_inputs.py"),
                              "--source", root], capture_output=True, check=True, timeout=90)
     local = json.loads(result.stdout)
-    if local["issues"] or local["intake_counts"] != {"development": 1, "heldout": 2}:
+    if local["issues"] or local["intake_counts"] != {"development": 1, "heldout": 3}:
         raise ValueError("source or model gate failed")
     return dict(task_id=task_id, source=snapshot, verified_files=len(local["files"]),
                 unverified_bytes=local["unverified_pinned_file_bytes"], snapshot=local["snapshot"],

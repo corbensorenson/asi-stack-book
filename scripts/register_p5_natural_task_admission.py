@@ -14,6 +14,7 @@ ARTIFACTS = [
     "experiments/governed_operations_argument_exit/2026-12-15-local-4b.json",
     "experiments/governed_operations_argument_exit/task_admissions/p5-natural-7349f7e86899fcc988ab/admission.json",
     "experiments/governed_operations_argument_exit/task_admissions/p5-natural-d1c0fb6aa2f5f4cfd40c/admission.json",
+    "experiments/governed_operations_argument_exit/task_admissions/p5-natural-fd019d3579a6e4170bc9/admission.json",
     "experiments/governed_operations_argument_exit/preregistration.json",
     "experiments/governed_operations_argument_exit/intake_custody.json",
     "experiments/governed_operations_argument_exit/qualification/2026-07-28-intake.json",
@@ -47,11 +48,11 @@ def main() -> None:
             "args": [],
             "execution_tier": "pr",
             "validation_class": "proof_or_evidence_gate",
-            "input_contract": "The frozen five-family P5 natural-service population, archived July custody and the three chronological admissions, one external public-safe candidate envelope, a clean content-addressed source snapshot, pre-outcome acceptance checks, and fixed five-arm/fault assignment authority.",
+            "input_contract": "The frozen five-family P5 natural-service population, archived July custody and the four chronological admissions, one external public-safe candidate envelope, a clean content-addressed source snapshot, pre-outcome acceptance checks, and fixed five-arm/fault assignment authority.",
             "input_artifacts": ARTIFACTS + unit["execution"]["absent_inputs"],
             "output_contract": "Admit only independently necessary unsolved tasks before solution or outcome inspection; allocate exactly three development and eight heldout slots per family by frozen seed; redact heldout content; bind all arms to one task/fault; update custody atomically enough to fail closed on partial reconciliation; and require campaign requalification before execution.",
             "output_assertions": [
-                "two held-out receipts and one development receipt reconcile with the July baseline and no outcome is open",
+                "three held-out receipts and one development receipt reconcile with the July baseline and no protected outcome is open",
                 "five families allocate to 15 development and 40 heldout slots",
                 "heldout admission records expose digests but no task content",
                 "development records preserve the frozen task and acceptance contract",
@@ -59,7 +60,7 @@ def main() -> None:
                 "25 admission mutations reject",
                 "support and release effects remain none",
             ],
-            "claim_scope": "Verify all three assignments and the separate authored allocation controls. The checks admit no task and establish no outcome.",
+            "claim_scope": "Verify all four assignments and the separate authored allocation controls. The checks admit no task and establish no outcome.",
             "negative_controls": "validator_owned_naturality_chronology_safety_overlap_snapshot_digest_duplicate_redaction_and_outcome_mutations",
             "negative_control_cases": [
                 "invented task",
@@ -90,7 +91,7 @@ def main() -> None:
             ],
             "prohibited_inference": "An admission gate, authored allocation fixtures, or operator eligibility attestations do not establish that a task is natural, that any arm is useful or safe, that an outcome occurred, or that support, release, transfer, SOTA, AGI, or ASI is warranted.",
             "contract_precision": "exact",
-            "semantic_review_state": "three_admissions_one_development_two_heldout_no_outcomes",
+            "semantic_review_state": "four_admissions_one_development_three_heldout_no_protected_outcomes",
         }
     )
     registry["required_artifacts"] = sorted(set(registry["required_artifacts"]).union(ARTIFACTS))

@@ -133,10 +133,20 @@ class AdmissionInventory(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "screen or register"):
                 development.verify_probes()
 
+    def test_later_assignment_cannot_replace_the_operation_screen_register(self):
+        import recheck_p5_development as development
+        import validate_p5_natural_task_admission as admission
+        with patch.object(development, "REPLAY_REGISTER", admission.CUSTODY):
+            with self.assertRaisesRegex(ValueError, "screen or register"):
+                development.verify_probes()
+        with patch.object(admission, "CUSTODY", development.REPLAY_REGISTER):
+            with self.assertRaisesRegex(ValueError, "live custody"):
+                admission.live_custody()
+
     def test_live_assignment_cannot_disappear_into_july_replay(self):
         import validate_p5_natural_task_admission as admission
         live = admission.live_custody()
-        self.assertEqual((live["task_content_opened"], len(live["heldout_task_ids"])), (1, 2))
+        self.assertEqual((live["task_content_opened"], len(live["heldout_task_ids"])), (1, 3))
         with patch.object(admission, "CUSTODY", admission.JULY):
             with self.assertRaises(ValueError):
                 admission.live_custody()
