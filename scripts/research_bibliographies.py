@@ -405,7 +405,7 @@ def chapter_entries(chapter, text, sources, records, urls, originals, reviewed, 
         for url, (location, limit) in cited.get(sid, {}).items():
             links.append(f'<a href="{escape(url)}">{escape(location)}</a> · {escape(limit)}')
             notes.append(f"{location} {url} · {limit}")
-        if chapter["id"] == "governed-model-training-distributed-optimization-and-scaling" and sid in training_alternatives(commit):
+        if chapter.get("id") == "governed-model-training-distributed-optimization-and-scaling" and sid in training_alternatives(commit):
             location, target, reason = training_alternatives(commit)[sid]
             links.append(f'<a href="{escape(target)}">{escape(location)}</a> · {escape(reason)}')
             notes.append(f"{location} {target} · {reason}")
