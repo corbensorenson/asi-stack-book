@@ -1,0 +1,21 @@
+<p>Notes stay in this browser. Export a backup before switching devices or addresses. The agent packet carries public context and only the settings you select.</p>
+<p id="notes-status" role="status">Enable JavaScript to edit locally. The <a href="/explore/frontier/">source readings</a> remain available.</p>
+<div id="shelf"></div>
+<form id="note" hidden>
+<label>Source <select id="subject"></select></label>
+<p id="original"></p><p id="now"></p>
+<div id="fields"></div>
+<label>Attach an architecture/2 export <input type="file" id="scenario" accept=".json"></label>
+<p id="selected"></p>
+<div class="row"><button class="btn primary">Save locally</button><button type="button" id="fresh" class="btn">New</button><button type="button" id="remove" class="btn">Delete</button></div>
+</form>
+<h2>Move or revisit your work</h2>
+<button class="btn" id="backup">Export private backup</button>
+<label>Restore or merge <input type="file" id="restore" accept=".json"></label>
+<h2>Hand to an agent</h2>
+<label><input type="checkbox" id="include"> Include the selected comparison</label>
+<pre id="preview"></pre>
+<button class="btn" id="packet">Download preview</button>
+<label>Check an agent’s returned comparison <input type="file" id="reply" accept=".json"></label>
+<p id="changes"></p><button class="btn" id="apply" hidden>Apply as a new note</button>
+<script src="/explore/calculator.js" defer></script><script src="/explore/notebook.js" defer></script>

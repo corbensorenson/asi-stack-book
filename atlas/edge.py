@@ -35,6 +35,7 @@ def blocks(root,store):
     flush()
     save(store/'edition.json',edition)
     print(edition['id'],len(edition['blocks']),sum((store/k).stat().st_size for k in edition['blocks']))
+    if (root/'explore/tools.js').exists():shutil.copyfile(root/'explore/tools.js',store/'tools.js')
     return edition
 
 def worker(store,stage,current,prepare):
@@ -44,12 +45,14 @@ def worker(store,stage,current,prepare):
     conf=read(hosting)
     conf.pop('static',None)
     conf['r2']='BUCKET'
+    enable=(current/'tools.js').exists()
+    if enable:conf['capabilities']=['mcp']
     save(hosting,conf)
     server=stage/'dist/server'
     server.mkdir(parents=True,exist_ok=True)
     save(stage/'dist/.openai/hosting.json',conf)
     (stage/'.gitignore').write_text('.DS_Store\n')
-    (server/'index.js').write_bytes(b'const edition='+encode(edition)+b';\nconst pending='+encode(pending)+b';\n'+(HERE/'edge/worker.js').read_bytes())
+    (server/'index.js').write_bytes(b'const edition='+encode(edition)+b';\nconst pending='+encode(pending)+b';\n'+((current/'tools.js').read_bytes() if enable else b'')+(HERE/'edge/worker.js').read_bytes())
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

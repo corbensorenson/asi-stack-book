@@ -1,7 +1,7 @@
 """Project an approved, fully tested book onto the private Sites installation."""
 import argparse, hashlib, html, json, mimetypes, os, re, shutil, subprocess, sys
 from pathlib import Path
-import reader, discover, collections_site
+import reader, discover, collections_site, research, augment
 from urllib.parse import urlsplit, unquote, urlencode
 
 HERE = Path(__file__).resolve().parent
@@ -112,13 +112,18 @@ def build(src, dest, manifest):
             target=dest/key
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(data)
+    augment.tabsets(src,dest)
     for old,new in read(HERE/'aliases.json').items():
         for prefix in ['','latest/']:
             shutil.copyfile(dest/(prefix+new),dest/(prefix+old))
     save(out/'routes.json' ,dict(source_commit=BOOK,anchors=routes,volumes=volumes,crosswalk=read(src/'reader/route-map.json')['routes']))
     pages(src,out,nodes,ui,models,volumes)
+    for file in out.rglob('*.html'):
+        content=file.read_text()
+        if '<link rel="canonical"' not in content:
+            file.write_text(content.replace('</head>','<meta name="robots" content="noindex,nofollow"></head>'))
     urls=['/'+p for p in sorted(routes) if 'http-equiv="refresh"' not in (src/p).read_text().lower()]
-    (dest/'sitemap.xml').write_bytes((src/'sitemap.xml').read_bytes())
+
     (out/'collections.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+esc(PUBLIC+x[1:])+'</loc></url>' for x in urls)+'</urlset>')
     save(out/'release.json',dict(schema='asi-stack/site-1',source_commit=BOOK,frontend=ui,book_tree=manifest['site']['tree_sha256'],access='owner-only',canonical=PUBLIC))
     rows={}
@@ -132,6 +137,8 @@ def build(src, dest, manifest):
 def enhance(p,doc,ui,src,nodes):
     if p.startswith('papers/') and p!='papers/index.html':
         doc=doc.replace('</head>','<meta name="atlas-paper" content="'+p+'"></head>')
+    doc=doc.replace('return filterRegex.test(href) || localhostRegex.test(href)','return new URL(href, location.href).origin === location.origin || filterRegex.test(href) || localhostRegex.test(href)')
+    doc=doc.replace('site_libs/quarto-html/quarto.js"', 'site_libs/quarto-html/atlas-quarto.js"')
     doc=reader.augment(src,p,doc,BOOK)
     head=f'<meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}"><link rel="stylesheet" href="/explore/book.css"><script defer src="/explore/book.js"></script>'
     if 'rel="canonical"' not in doc: head+=f'<link rel="canonical" href="{PUBLIC+p}">'
@@ -141,7 +148,7 @@ def enhance(p,doc,ui,src,nodes):
         doc=doc.replace('</html>', '<script>'+v1[v1.index('function plain('):v1.index('const murl')]+'</script></html>')
         head+='<script defer src="/explore/experiment.js"></script>'
         doc=doc.replace('<section class="compare" id="compare">','<section class="compare" id="compare"><div class="atlas-lab"><a href="/explore/gemma/">Predict the 12B result</a> · <a href="#branches">Inspect global keys</a> · <a href="/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader">Return to Unit 19</a><div id="geometry"></div><details><summary>Restore a historical Atlas v1 file</summary><input type="file" id="historical" accept=".json" aria-label="Historical scenario"><p id="conversion" role="status"></p></details></div>')
-    nav='<aside id="atlas-bar" aria-label="Research edition"><a href="/explore/">Explore the stack</a><a href="/explore/search/">Search</a><a href="/reader/">Reader</a><a href="/products/architecture-reference/">Reference</a><a href="/products/evidence-registry/">Evidence</a></aside>'
+    nav='<aside id="atlas-bar" aria-label="Research edition"><a href="/explore/">Explore the stack</a><a href="/explore/search/">Search</a><a href="/reader/">Reader</a><a href="/products/architecture-reference/">Reference</a><a href="/products/evidence-registry/">Evidence</a><a href="/explore/notebook/">Notebook</a></aside>'
     base='../'*p.count('/')
     head=head.replace('href="/explore/', 'href="'+base+'explore/').replace('src="/explore/','src="'+base+'explore/')
     doc=doc.replace('src="/explore/reader.js"','src="'+base+'explore/reader.js"')
@@ -161,9 +168,9 @@ def pages(src,out,nodes,ui,models,volumes):
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}">
 <link rel="icon" href="/explore/stack.svg"><link rel="stylesheet" href="/explore/style.css"><script defer src="/explore/book.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="bar wrap"><a class="brand" href="/explore/"><img width="34" height="34" src="/explore/stack.svg" alt="">The ASI Stack</a>
-<nav><a href="/">Book</a><a href="/reader/">Reader</a><a href="/architecture/">Architectures</a><a href="/explore/map/">Map</a></nav>
+<nav><a href="/">Book</a><a href="/reader/">Reader</a><a href="/architecture/">Architectures</a><a href="/explore/map/">Map</a><a href="/explore/notebook/">Notebook</a></nav>
 <div class="actions"><a class="btn" href="/explore/search/">Search</a></div></div></header>
-<main id="main">{body}</main><footer><div class="wrap top"><a href="/">Complete book</a><a href="/agent-index.json">Agent index</a><a href="/explore/guide.json">Reader text, profiles and directory (JSON)</a><a href="/explore/release.json">Edition {BOOK[:9]}</a></div></footer></body></html>''')
+<main id="main">{body}</main><footer><div class="wrap top"><a href="/">Complete book</a><a href="/explore/agents/">Research tools</a><a href="/agent-index.json">Agent index</a><a href="/explore/guide.json">Reader text, profiles and directory (JSON)</a><a href="/explore/release.json">Edition {BOOK[:9]}</a></div></footer></body></html>''')
     js='import {stack,thumb} from "./art.js";console.log(JSON.stringify([stack(),thumb(0),thumb(1),thumb(2)]))'
     art=json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=out))
     art[0]=re.sub(r'#map/(\d+)',lambda m:'/explore/map/#unit-'+m[1].zfill(2),art[0])
@@ -172,7 +179,8 @@ def pages(src,out,nodes,ui,models,volumes):
     page('index.html','Explore',f'''<div class="cover"><div class="hero wrap"><div class="copy"><div class="eyebrow"><i></i>Interactive field guide</div><h1>The ASI Stack</h1><p>What makes an AI system more capable? Trace a decision from a model’s layers to the evidence behind it.</p>
 <div class="row"><a class="btn primary" href="/reader/first-lesson.html#train-puzzle">Try the train puzzle</a><a class="btn" href="/explore/search/">Ask a question</a></div></div>{art[0]}</div></div>
 <div class="wrap portals"><h2>Explore the guide</h2><div class="tiles">{tiles}</div></div>
-<div class="wrap investigations"><h2>Questions to investigate</h2><a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">How can two 48-layer models differ?<span>Gemma 3 and 4</span></a><a href="/training/guide.html">How does training change a model?</a><a href="/inference/guide.html">What makes inference slow?</a><a href="/papers/">Which papers can I read here?</a><a href="/explore/library/">Where does the book use each paper?</a><a href="/explore/evidence/">What could change a claim?</a><a href="/explore/kits/">Which experiments can I replay?</a><a href="/reader/quickstart.html">What can I try in twelve decisions?</a></div>''')
+<div class="wrap investigations"><h2>Questions to investigate</h2><a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">How can two 48-layer models differ?<span>Gemma 3 and 4</span></a><a href="/training/guide.html">How does training change a model?</a><a href="/inference/guide.html">What makes inference slow?</a><a href="/papers/">Which papers can I read here?</a><a href="/explore/frontier/">Which conclusions have changed?</a><a href="/explore/library/">Where does the book use each paper?</a><a href="/explore/evidence/">What could change a claim?</a><a href="/explore/kits/">Which experiments can I replay?</a><a href="/reader/quickstart.html">What can I try in twelve decisions?</a></div>''')
+    research.install(src,out,page,save,BOOK)
     collections_site.views(src,out,page,nodes,save,BOOK)
     investigation=read(src/'agent-index.json')['investigations']
     branch=investigation['branches']
@@ -185,11 +193,11 @@ def pages(src,out,nodes,ui,models,volumes):
 <label><input id="all-tokens" type="checkbox"> Retain all local tokens</label><p id="bill" role="status"></p>
 <p>Full retention raises the common local cost to 2,560 MiB. Neither fits. Test an early amendment and ask for an exact quotation before making any judgment about retrieval quality.</p></details>
 <h2>Make the decision reproducible</h2><p><a id="launch" href="{launch}">Open the pair with these settings</a> and export the comparison. The general calculator declines the specialized Gemma 4 estimate. The exercise above adds explicit array assumptions. Its allocation is illustrative.</p>
-<p>Save <a href="/architecture/compare.py" download>compare.py</a>, <a href="/architecture/layers.json" download>layers.json</a> and <a href="/architecture/sources.json" download>sources.json</a> alongside the export. Run <code>python3 -ISB compare.py --verify comparison.json</code> to check the profile and exchange.</p><p><a href="/{investigation['reader']}">Return to the exact Reader passage</a> · <a href="/architecture/#branches">Read the derivation</a></p></div>''')
+<p>Save <a href="/architecture/compare.py" download>compare.py</a>, <a href="/architecture/layers.json" download>layers.json</a> and <a href="/architecture/sources.json" download>sources.json</a> alongside the export. Run <code>python3 -ISB compare.py --verify comparison.json</code> to check the profile and exchange.</p><p><a href="/{investigation['reader']}">Return to the exact Reader passage</a> · <a href="/architecture/#branches">Read the derivation</a> · <a href="/explore/notebook/?id=gemma-budget">Save a prediction</a></p></div>''')
     page('search/index.html','Search','''<div class="wrap page story"><h1>Find a question or record</h1>
 <form id="ask"><label for="question">Question, title or exact identifier</label><input type="search" maxlength="300" id="question" name="question" class="field" required placeholder="Why do two Gemma 12B models need different caches?"><div class="row"><select name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source'])+'''</select><button class="btn primary">Search</button></div></form>
 <p role="status" id="search-status"></p><ol id="hits"></ol>
-<p><a href="/explore/gemma/">Compare two 12B models</a> · <a href="/products/architecture-reference/">Chapter directory</a> · <a href="/products/evidence-registry/">Evidence</a> · <a href="/agent-index.json">Agent index</a></p></div><script defer src="/explore/search.js"></script>''')
+<p><a href="/explore/gemma/">Compare two 12B models</a> · <a href="/products/architecture-reference/">Chapter directory</a> · <a href="/products/evidence-registry/">Evidence</a> · <a href="/explore/agents/">Research tools</a><a href="/agent-index.json">Agent index</a></p></div><script defer src="/explore/search.js"></script>''')
     page('../404.html','Missing record','<div class="wrap page"><h1>Record unavailable</h1><p>Check the edition or the spelling of the identifier.</p><a href="/explore/search/">Search by exact ID</a> · <a href="/versions/index.json">Edition history</a> · <a href="/explore/">Explore the book</a></div>')
 
 if __name__=='__main__':

@@ -19,6 +19,19 @@ async function serve(request,bucket) {
   const url=new URL(request.url);
   let path;
   try { path=decodeURIComponent(url.pathname.slice(1)); } catch { return failure(400,"Invalid path"); }
+  if (path==='mcp' && request.method==='POST'){
+    if(+(request.headers.get('content-length')||0)>90000)return failure(413,'Too large');
+    const raw=await request.text();if(raw.length>90000)return failure(413,'Too large');
+    let data;try{data=JSON.parse(raw)}catch{return failure(400,'JSON required')}
+    if(!data||data.jsonrpc!=='2.0')return failure(400,'Invalid RPC');
+    if(data.method==='notifications/initialized')return new Response(null,{status:202});
+    const get=async file=>{
+      const result=await serve(new Request(new URL('/'+file,url.origin)),bucket);
+      if(!result.ok)throw Error();
+      return new Uint8Array(await result.arrayBuffer());
+    };
+    return Response.json(await rpc(data,edition.book,get),{headers:{'Cache-Control':'no-store'}});
+  }
   if (request.method==='POST' && path.startsWith('_stage/')) return stage(request,bucket,path.slice(7));
   if (!['GET','HEAD'].includes(request.method)) return failure(405,'Read only');
   const rawCopy=path.startsWith('_edition/');
