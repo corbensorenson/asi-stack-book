@@ -1,81 +1,85 @@
-"""Assemble the reviewed v4 handback from local evidence. Never deploy it."""
-import csv
-from collections import Counter
-import hashlib
-import json
+"""Test-derived evidence. A hand-authored result or an unexecuted command cannot pass."""
 from pathlib import Path
-import sys
-from unpack import EXPECTED
+from datetime import datetime, timezone
+import csv, hashlib, json, platform, subprocess, sys, time, os, re
 
-here = Path(__file__).parent / "tests"
-audit, out = map(Path, sys.argv[1:])
-checks = out / "checks"
-rc = checks / "rc"
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+def digest(path):
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def read(p):return json.loads(p.read_bytes())
+def write(p,x):p.write_text(json.dumps(x,indent=2,sort_keys=True)+'\n')
+def stamp():return datetime.now(timezone.utc).isoformat()
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
 
+def identity(out):
+    d=read(out/'candidate.json')
+    return {k:d[k] for k in ('book','adapter','worker','manifest','directory')}
 
-def read(path):
-    return json.loads(path.read_bytes())
+def execute(out,key,cmd,ids,observed,artifacts=(),scope='local',timeout=1500):
+    """Run an actual probe then parse its assertions. A parser cannot mask a command failure."""
+    scripts={x:digest(Path(x)) for x in cmd if x.startswith(('atlas/','tests/','scripts/')) and Path(x).is_file()}
+    require(scripts,'No probe script')
+    start=stamp()
+    path=out/(key+'.log')
+    with path.open('wb') as stdout:
+        result=subprocess.run(cmd,cwd=ROOT,stdout=stdout,stderr=subprocess.STDOUT,timeout=timeout)
+    values=observed(path.read_text()) if not result.returncode else {}
+    raw=dict(key=key,started=start,ended=stamp(),scope=scope,environment=dict(system=platform.platform(),
+          python=sys.version.split()[0],node=subprocess.check_output(['node','-v'],text=True).strip()),
+          identity=identity(out),expected=ids,denominator=len(ids),observed=values,excluded=[],exit=result.returncode,
+          stdout=digest(path),command=cmd,inputs=scripts,artifacts={str(x.relative_to(out)):digest(x) for x in artifacts})
+    write(out/(key+'.json'),raw)
+    validate(out,raw,ids)
+    return raw
 
+def validate(out,r,expected):
+    require(r['scope'] in ('local','independent arithmetic','shared logic','browser automation','developmental'),'External or unexecuted gate')
+    require(r['identity']==identity(out),'wrong release')
+    require(r['exit']==0 and r['started']<=r['ended'] and r['command'] and r['environment'],'execution')
+    require(len(set(expected))==r['denominator']==len(expected)>0 and r['expected']==expected,'denominator')
+    require(set(r['observed'])==set(expected),'missing or extra checks')
+    for key in expected:
+        row=r['observed'][key]
+        require(row['expected']==row['actual'] and row['expected'] is not None and row['n']>0,key)
+    log=out/(r['key']+'.log')
+    require(digest(log)==r['stdout'] and log.stat().st_size,'changed transcript')
+    require(r['inputs'] and all(p in r['command'] and digest(ROOT/p)==sha for p,sha in r['inputs'].items()),'missing or changed probe')
+    for p,sha in r['artifacts'].items():
+        f=out/p
+        require(f.resolve().is_relative_to(out.resolve()) and digest(f)==sha,'changed artifact')
+        if f.suffix=='.png':
+            b=f.read_bytes()
+            require(b.startswith(b'\x89PNG\r\n\x1a\n') and b[-8:-4]==b'IEND' and b'IDAT' in b,'capture')
+    return True
 
-def rows(path):
-    with path.open(newline="") as f:
-        return list(csv.DictReader(f, delimiter="|" if path.suffix == ".psv" else ","))
+def summarize(out,plan):
+    entries=[]
+    mapping=read(plan)
+    cases=['QA%02d'%i for i in range(1,43)]+['R%02d'%i for i in range(1,15)]
+    require(set(mapping['cases'])==set(cases),'incomplete case plan')
+    for key in cases:
+        spec=mapping['cases'][key];issues=[];verified=[]
+        for test in spec['checks']:
+            try:
+                result=read(out/(test+'.json'))
+                require(result['key']==test,'substituted run')
+                validate(out,result,mapping['expected'][test])
+                verified.append(test)
+            except Exception as e:issues.append(f'{test} {e}')
+        gates=spec.get('gates',[])
+        require(spec['checks'] or gates,'empty case')
+        outcome='failed' if issues else ('bounded' if verified else 'pending') if gates else 'passed'
+        entries.append(dict(id=key,status=outcome,checks=' '.join(verified),issues=' | '.join(issues),
+                 gates=' | '.join(gates),date=stamp()[:10],**identity(out)))
+    write(out/'matrix.json',entries)
+    with (out/'matrix.csv').open('w',newline='')as f:
+        w=csv.DictWriter(f,fieldnames=list(entries[0]),lineterminator='\n');w.writeheader();w.writerows(entries)
+    (out/'checklist.md').write_text('# Local evidence review\n\nNo deployment or owner signature.\n\n'+'\n'.join(
+        f"- [{'x' if e['status']=='passed' else ' '}] {e['id']} · {e['status']} · {e['checks']} {e['issues']} {e['gates']}" for e in entries)+'\n')
+    require(not any(r['issues'] for r in entries),'failed probes')
+    return entries
 
-
-def write(name, data):
-    with (out / name).open("w", newline="") as f:
-        writer = csv.DictWriter(f, list(data[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(data)
-
-
-def sha(path):
-    return hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
-
-
-manifest = out / "manifest.json"
-assert sha(manifest) == EXPECTED == read(rc / "inventory.json")["manifest"]
-release = read(manifest)["release"]
-revision = release["source_commit"]
-versions = read(checks / "versions.json")
-base = versions["site"]["url"]
-native = versions["site"]["versions"][0][1]["commit_sha"]
-assert native.startswith("dbd3310b") and versions["site"]["users"] == ["owner"]
-for name, count in (("hosted", 102), ("restored", 16), ("reverted", 16)):
-    test = read(checks / (name + ".json"))
-    assert len(test["samples"]) == count and all(r["ok"] for r in test["samples"])
-    assert test["edition"] == (read(out / "objects1/edition.json")["id"] if name == "reverted" else EXPECTED)
-qa = rows(audit / "acceptance.csv")
-assert qa == rows(here / "acceptance.csv") and len(qa) == 42
-for q, result in zip(qa, rows(here / "results.psv"), strict=True):
-    assert q["id"] == result["id"]
-    q.update(result, revision=revision, manifest=EXPECTED, owner="Owner" if result["status"] == "Pending" else "Atlas engineering")
-    evidence = [(checks / p).resolve() for p in result["evidence"].split()]
-    assert all(p.stat().st_size > 0 for p in evidence)
-    q["evidence"] = " ".join(str(p.relative_to(out.resolve())) for p in evidence)
-write("acceptance.csv", qa)
-tasks = rows(here / "tasks.psv")
-assert len(tasks) == 16
-for item, record in zip(tasks, read(audit / "work-items.json")["items"], strict=True):
-    assert item["id"] == record["id"]
-    cases = [q for q in qa if q["ticket"] == item["id"]]
-    item.update(title=record["title"], checks=" ".join(q["id"] for q in cases), sample=base+item["destination"],
-                revision=revision, receipt=" ".join(sorted({p for q in cases for p in q["evidence"].split()})))
-write("tasks.csv", tasks)
-records = rows(rc / "paths.csv")
-records.append(dict(path="explore/manifest.json", object="release manifest", destination="/explore/manifest.json",
-                    status="native", revision=revision, sha256=EXPECTED, bytes=manifest.stat().st_size, media="application/json",
-                    ticket="M01", fallback="explore/release.json", verification="external SHA-256", limitation="Self hash held outside manifest"))
-baseline = {r["path"]:r["local_build_sha256"] for r in rows(audit / "files.csv")}
-assert set(baseline) <= {r["path"] for r in records} and len(records) == 14890
-for r in records:
-    r.update(access="owner-only", receipt="checks/worker.log", sample=base + r["destination"])
-    if r["path"] in baseline:
-        assert baseline[r["path"]] == r["original_audit"]
-write("paths.csv", records)
-print("Audit to approved changes", sum(r["path"] in baseline and r["approved"] != baseline[r["path"]] for r in records))
-receipt = dict(release, site=base, version=4, native=native, history=versions["history"], frontend_commit="28532e8348bbb309853c899b10ed53e7096025a9",
-               deployment_package=sha(out/"private.tar"), actions_zip=sha(out/"ci.zip"), manifest_sha256=EXPECTED,
-               results=dict(Counter(q["status"] for q in qa)), routes=len(records), objects=read(out/"release/edition.json")["blocks"])
-(out/"receipt.json").write_text(json.dumps(receipt, indent=2)+"\n")
-print(receipt["results"])
+if __name__=='__main__':
+    summarize(Path(sys.argv[1]),HERE/'tests/plan.json')
