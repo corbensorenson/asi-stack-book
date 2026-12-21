@@ -66,3 +66,35 @@ if(document.getElementById('all-tokens')){
     const u=new URL(launch.href);u.searchParams.set('retention',el.checked?'full':'bounded');launch.href=u.href;
   };el.onchange();
 }
+(() => {
+  const bar=document.getElementById('atlas-bar'),page=document.querySelector('[name=atlas-path]')?.content;
+  const zoom=document.getElementById('mapzoom');
+  if(zoom)zoom.oninput=()=>{document.querySelector('#overview svg').style.width=zoom.value+'%'};
+  if(!bar)return;
+  const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;bar.append(b);return b};
+  const isPaper=/^papers\/[a-zA-Z0-9_.-]+\.html$/.test(page)&&page!=='papers/index.html';
+  if(isPaper){
+    const b=add('Pin paper',()=>{
+      try{localStorage.setItem('atlas.paper',page);b.textContent='Pinned for reading'}catch{b.textContent='Storage unavailable'}
+    });
+    const a=document.createElement('a');a.textContent='Chapter citations';a.href='/explore/library/#'+page.slice(7,-5);bar.append(a);
+  }
+  if(page?.startsWith('chapters/')||page?.startsWith('reader/chapters/')){
+    let saved;try{saved=localStorage.getItem('atlas.paper')}catch{}
+    if(/^papers\/[a-zA-Z0-9_.-]+\.html$/.test(saved)){
+      const side=document.createElement('aside');side.className='paper-side';side.hidden=true;
+      side.innerHTML='<button type="button">Close</button> <button type="button">Unpin</button><iframe title="Pinned manuscript" loading="lazy"></iframe>';
+      const b=add('Read beside paper',()=>{side.hidden=false;side.lastChild.src='/'+saved;side.firstChild.focus()});
+      side.firstChild.onclick=()=>{side.hidden=true;b.focus()};
+      side.children[1].onclick=()=>{try{localStorage.removeItem('atlas.paper');b.remove();side.remove()}catch{}};
+      document.body.append(side);
+    }
+  }
+  if(page?.startsWith('reader/chapters/')){
+    const b=add('Quiet reading',()=>{b.textContent=document.body.classList.toggle('quiet-book')?'Show contents':'Quiet reading'});
+  }
+  if(page==='products/evidence-registry/knowledge-graph/index.html'){
+    const labels=document.querySelectorAll('h1');
+    if(labels.length){const a=document.createElement('a');a.href='/explore/map/';a.textContent='Return to reading connections';labels[0].after(a)}
+  }
+})();

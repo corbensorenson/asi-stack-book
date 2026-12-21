@@ -15,6 +15,13 @@ def records(src,out,volumes,models,read,save,book):
                    ('editor-test','walking transfer minimum','rule patch threshold solver'),
                    ('parameter-history','blocks layers retention evict eviction','conversation second keep fit cache'),
                    ('parameter-history','gemma','12b 12 comparison same'))
+    # Additional intervention pairs after the first independent wording check.
+    special+=(
+        ('five-paths','exercise practice beginner','offline laptop local network'),
+        ('notice-skill','approvals label reviewer','afford uncertain money priority'),
+        ('notice-budget','refusals decline declining','customer answers accuracy error'),
+        ('notice-budget','notices approval approver','strategy policy fit fitted'),
+    )
     anchors={k for k,*_ in (*special,*client['ACTIVITIES'],*client['SYMPTOMS'])}
     quick=[];allrows=[]
     for v in volumes:

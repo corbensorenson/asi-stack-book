@@ -1542,3 +1542,7 @@ article details p {
 @media(max-width:760px){header .bar{flex-wrap:wrap;height:auto;padding:12px 0;gap:12px}header nav{display:flex;position:static;order:3;width:100%;flex-direction:row;justify-content:space-between;padding:0;gap:8px;border:0}header nav a{font-size:14px;padding:4px}header .actions{gap:4px}header .actions .btn,header .actions button{font-size:14px;padding:6px}header .brand{font-size:16px}header .brand img{width:24px}header{height:auto;position:static}footer .top{flex-wrap:wrap;gap:10px}}
 @media print{header,.actions,footer{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.story article{padding:1em 0;border-top:1px solid var(--line);margin-top:1.5rem;scroll-margin-top:6rem}
+.story article:target,.story details:target{border-left:4px solid var(--blue);padding-left:1em}
+.story p a,.story li a{overflow-wrap:anywhere}
+.story code{font-size:15px;white-space:pre-wrap}

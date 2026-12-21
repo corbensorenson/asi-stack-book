@@ -13,9 +13,9 @@
  const hit=(terms,s)=>s.split(' ').some(w=>terms.has(w));
  function investigate(query,d){
    const raw=key(query),literal=tokens(raw),terms=tokens(raw),has=s=>hit(terms,s);
-   if(has('unbeatable superintelligence superintelligent outperforming'))return {gap:'No universal performance or intelligence threshold is established.'};
-   if(has('latency speed fastest throughput')&&has('device gpu measured laptop hardware'))return {gap:'No matched runtime measurement on that device.'};
-   if(has('classroom students people learners human humans staff participants crews agents operators')&&has('study test trial improved improves faster helped scores finished quicker outcomes benefit learned transfer')){
+   if(has('unbeatable superintelligence superintelligent outperforming') || (has('always universal')&&has('beat prove guaranteed')))return {gap:'No universal performance or intelligence threshold is established.'};
+   if(has('latency speed fastest throughput milliseconds')&&has('device gpu measured laptop hardware'))return {gap:'No matched runtime measurement on that device.'};
+   if(has('classroom students people learners human humans staff participants crews agents operators')&&has('study test trial improved improves better faster helped scores finished quicker outcomes benefit learned transfer')){
      return {gap:'No participant or operational benefit is established. Practice is a separate question.',targets:has('try practice rehearse')?['notice-budget']:[]};
    }
    for(const group of d.groups)if(has(group))for(const w of group.split(' '))terms.add(w);
@@ -74,7 +74,7 @@
        const scored=[];
        for(const r of [...d.quick,...catalog.rows]){
          if(!ok(r))continue;
-         const t=key(r[1]),id=r[0].toLowerCase(),exact=id===lower||r[1].toLowerCase()===lower;
+         const t=key(r[1]),id=r[0].toLowerCase(),exact=id===lower||id.slice(id.indexOf(':')+1)===lower||r[1].toLowerCase()===lower;
          const score=exact?1000:t===v?90:t.includes(v)?45:words.length>=2&&words.every(w=>t.includes(w))?20:0;
          if(score)scored.push([score,r]);
        }

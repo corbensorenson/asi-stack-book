@@ -1,7 +1,7 @@
 """Project an approved, fully tested book onto the private Sites installation."""
 import argparse, hashlib, html, json, mimetypes, os, re, shutil, subprocess, sys
 from pathlib import Path
-import reader, discover
+import reader, discover, collections_site
 from urllib.parse import urlsplit, unquote, urlencode
 
 HERE = Path(__file__).resolve().parent
@@ -36,7 +36,7 @@ def media(p):
 
 def source_id():
     return sha(encode({p:sha(f.read_bytes()) for p,f in files(HERE)
-                  if p.split('/')[0] in {'web','v1','map.json'} or p.endswith('.py')}))
+                  if p.split('/')[0] in {'web','v1','map.json','aliases.json','edge','approved.sha256'} or p.endswith('.py')}))
 
 def local(url):
     return '/' + url[len(PUBLIC):] if url.startswith(PUBLIC) else url
@@ -83,7 +83,7 @@ def guide(src, out, volumes, models):
 
 def build(src, dest, manifest):
     out=dest/'explore'
-    shutil.copytree(HERE/'web',out)
+    shutil.copytree(HERE/'web',out,ignore=shutil.ignore_patterns('.DS_Store'))
     volumes=read(src/'agent/sections.json')['volumes']
     models=read(src/'architecture/layers.json')
     require([m['id'] for m in models['models']]==read(src/'agent-index.json')['investigations']['checkpoints'],'profile order or identity')
@@ -112,8 +112,14 @@ def build(src, dest, manifest):
             target=dest/key
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(data)
-    save(out/'routes.json',dict(source_commit=BOOK,anchors=routes,volumes=volumes,crosswalk=read(src/'reader/route-map.json')['routes']))
+    for old,new in read(HERE/'aliases.json').items():
+        for prefix in ['','latest/']:
+            shutil.copyfile(dest/(prefix+new),dest/(prefix+old))
+    save(out/'routes.json' ,dict(source_commit=BOOK,anchors=routes,volumes=volumes,crosswalk=read(src/'reader/route-map.json')['routes']))
     pages(src,out,nodes,ui,models,volumes)
+    urls=['/'+p for p in sorted(routes) if 'http-equiv="refresh"' not in (src/p).read_text().lower()]
+    (dest/'sitemap.xml').write_bytes((src/'sitemap.xml').read_bytes())
+    (out/'collections.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+esc(PUBLIC+x[1:])+'</loc></url>' for x in urls)+'</urlset>')
     save(out/'release.json',dict(schema='asi-stack/site-1',source_commit=BOOK,frontend=ui,book_tree=manifest['site']['tree_sha256'],access='owner-only',canonical=PUBLIC))
     rows={}
     for p,f in files(dest):
@@ -124,9 +130,12 @@ def build(src, dest, manifest):
     print('Release',sha(encode(index)),len(rows)+1,'files',sum(r[1] for r in rows.values())+len(encode(index)),'bytes')
 
 def enhance(p,doc,ui,src,nodes):
+    if p.startswith('papers/') and p!='papers/index.html':
+        doc=doc.replace('</head>','<meta name="atlas-paper" content="'+p+'"></head>')
     doc=reader.augment(src,p,doc,BOOK)
     head=f'<meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}"><link rel="stylesheet" href="/explore/book.css"><script defer src="/explore/book.js"></script>'
     if 'rel="canonical"' not in doc: head+=f'<link rel="canonical" href="{PUBLIC+p}">'
+    head+='<meta name="atlas-path" content="'+esc(p)+'">'
     if p=='architecture/index.html':
         v1=(HERE/'v1/app.js').read_text()
         doc=doc.replace('</html>', '<script>'+v1[v1.index('function plain('):v1.index('const murl')]+'</script></html>')
@@ -151,16 +160,17 @@ def pages(src,out,nodes,ui,models,volumes):
 <body><a class="skip" href="#main">Skip to content</a><header><div class="bar wrap"><a class="brand" href="/explore/"><img width="34" height="34" src="/explore/stack.svg" alt="">The ASI Stack</a>
 <nav><a href="/">Book</a><a href="/reader/">Reader</a><a href="/architecture/">Architectures</a><a href="/explore/map/">Map</a></nav>
 <div class="actions"><a class="btn" href="/explore/search/">Search</a></div></div></header>
-<main id="main">{body}</main><footer><div class="wrap top"><a href="/">Complete book</a><a href="/agent-index.json">Agent index</a><a href="/explore/guide.json">Reader guide JSON</a><a href="/explore/release.json">Edition {BOOK[:9]}</a></div></footer></body></html>''')
+<main id="main">{body}</main><footer><div class="wrap top"><a href="/">Complete book</a><a href="/agent-index.json">Agent index</a><a href="/explore/guide.json">Reader text, profiles and directory (JSON)</a><a href="/explore/release.json">Edition {BOOK[:9]}</a></div></footer></body></html>''')
     js='import {stack,thumb} from "./art.js";console.log(JSON.stringify([stack(),thumb(0),thumb(1),thumb(2)]))'
     art=json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=out))
+    art[0]=re.sub(r'#map/(\d+)',lambda m:'/explore/map/#unit-'+m[1].zfill(2),art[0])
     cards=[('Reader','26 units','Follow the book from first principles to recursive improvement.','/reader/'),('Architecture explorer','53 models','Compare model families, layer patterns and memory costs.','/architecture/'),('Reading connections','26 concepts','Trace links between memory, planning and learning.','/explore/map/')]
     tiles=''.join(f'<a class="tile t{i}" href="{url}"><div class="art">{art[i+1]}</div><div class="info"><small>{count}</small><h3>{name}</h3><p>{text}</p></div></a>' for i,(name,count,text,url) in enumerate(cards))
     page('index.html','Explore',f'''<div class="cover"><div class="hero wrap"><div class="copy"><div class="eyebrow"><i></i>Interactive field guide</div><h1>The ASI Stack</h1><p>What makes an AI system more capable? Trace a decision from a model’s layers to the evidence behind it.</p>
-<div class="row"><a class="btn primary" href="/reader/first-lesson.html">Start the first lesson</a><a class="btn" href="/explore/search/">Ask a question</a></div></div>{art[0]}</div></div>
+<div class="row"><a class="btn primary" href="/reader/first-lesson.html#train-puzzle">Try the train puzzle</a><a class="btn" href="/explore/search/">Ask a question</a></div></div>{art[0]}</div></div>
 <div class="wrap portals"><h2>Explore the guide</h2><div class="tiles">{tiles}</div></div>
-<div class="wrap investigations"><h2>Questions to investigate</h2><a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">How can two 48-layer models differ?<span>Gemma 3 and 4</span></a><a href="/training/guide.html">How does training change a model?</a><a href="/inference/guide.html">What makes inference slow?</a><a href="/papers/">Which papers can I read here?</a></div>''')
-    page('map/index.html','Reading connections','<div class="wrap page"><h1>Reading connections</h1>'+''.join(f'<article id="{n["id"]}"><h2>{esc(n["label"])}</h2><p>{esc(n["question"])}</p><a href="/{n["path"]}">{esc(n["title"])}</a></article>'for n in nodes)+'</div>')
+<div class="wrap investigations"><h2>Questions to investigate</h2><a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">How can two 48-layer models differ?<span>Gemma 3 and 4</span></a><a href="/training/guide.html">How does training change a model?</a><a href="/inference/guide.html">What makes inference slow?</a><a href="/papers/">Which papers can I read here?</a><a href="/explore/library/">Where does the book use each paper?</a><a href="/explore/evidence/">What could change a claim?</a><a href="/explore/kits/">Which experiments can I replay?</a><a href="/reader/quickstart.html">What can I try in twelve decisions?</a></div>''')
+    collections_site.views(src,out,page,nodes,save,BOOK)
     investigation=read(src/'agent-index.json')['investigations']
     branch=investigation['branches']
     launch=pair(*(r['id'] for r in branch))

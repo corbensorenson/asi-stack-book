@@ -17,3 +17,12 @@ body.atlas-night,body.atlas-night main,body.atlas-night :is(nav,aside,header,.si
 body.atlas-night :is(a,h1,h2,h3,h4,h5,summary,code,.chapter-title,.chapter-number){color:#b3cbff!important}
 body.atlas-night :is(.cell-output,.mermaid,figure img){background-color:white;color:#182136}
 @media print{.atlas-reader,.atlas-actions,.atlas-modal,.atlas-progress{display:none!important}}
+.quiet-book :is(#quarto-sidebar,#quarto-margin-sidebar,.asi-edition-switch){display:none!important}
+.quiet-book main.content{grid-column:1/-1!important;max-width:44rem;width:calc(100% - 2em);margin:auto}
+.paper-side{position:fixed;right:0;top:0;width:min(45vw,720px);height:100dvh;background:white;color:#101a30;padding:1em;z-index:1300;box-shadow:0 0 28px #10244455}
+.paper-side iframe{display:block;width:100%;height:calc(100% - 3em);border:none}
+body:has(.paper-side:not([hidden])){margin-right:min(45vw,720px)}
+.atlas-lab{font-size:16px;overflow-wrap:anywhere;padding-block:1rem}
+.atlas-lab input{max-width:100%}
+@media(max-width:800px){.paper-side{width:100%;height:55dvh;top:auto;bottom:0}body:has(.paper-side:not([hidden])){margin-right:0;margin-bottom:55dvh}}
+@media print{.paper-side{display:none!important}}

@@ -25,7 +25,7 @@ const engine=process.env.ENGINE||'chromium',tag=engine+'-';
  const matches=[];
  for(const [group,q,w] of questions){
    const found=await lookup(q);
-   const pass=group==='limit'? (found.length===0||q.includes('where do I try')) :w.split(' or ').some(x=>found.some(f=>f.includes(x.replaceAll(' ','-'))));
+   const scope=await p.textContent('#search-status'); const pass=group==='limit'? (scope.startsWith('No ')&&!scope.includes('matching record')&&(found.length===0||q.includes('where do I try'))) :w.split(' or ').some(x=>found.some(f=>f.includes(x.replaceAll(' ','-'))));
    matches.push({group,q,w,found,pass,scope:await p.textContent('#search-status')});
  }
  fs.writeFileSync(folder+'/'+tag+'questions.json',JSON.stringify(matches,null,2));
