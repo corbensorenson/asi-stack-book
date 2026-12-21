@@ -64,7 +64,7 @@ function researchStore() {
           d.uid='legacy-'+row.checksum+'-'+i;d.version=1;
         }
         check(/^[a-z0-9-]{15,96}$/.test(d.uid)&&Number.isSafeInteger(d.version)&&d.version>=1,'Invalid note identity');
-        valid.push(await seal(d));
+        const stored=await seal(d);Object.defineProperty(stored,'position',{value:i+1});valid.push(stored);
       }catch{invalid.push(i+1)}
     }
     return {valid,invalid,count:obj.notes.length};

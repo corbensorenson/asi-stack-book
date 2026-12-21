@@ -114,6 +114,17 @@
      $('raw').onclick=()=>download('unchanged-private-notes',raw);
      for(const k of ['repair','copies','subset'])$(k).disabled=true;
      const {valid,invalid,count}=await store.decode(raw);
+     if(valid.some(r=>r.data.citation)){
+       const routes=await get('routes'),archive=await citations.history();
+       if(routes.source_commit!==revision)throw Error('Refresh this edition before importing.');
+       for(let i=valid.length-1;i>=0;i--){
+         const c=valid[i].data.citation;
+         if(!c)continue;
+         if(c.edition===revision&&routes.anchors[c.page]?.includes(c.heading))continue;
+         if(c.edition===archive.previous&&Object.hasOwn(archive.pages[c.page]?.entries||{},c.heading))continue;
+         invalid.push(valid[i].position||i+1);valid.splice(i,1);
+       }
+     }
      $('counts').textContent=count+' original · '+valid.length+' validated · '+invalid.length+' quarantined'+(invalid.length?' at rows '+invalid.join(', '):'')+'. Original retained.';
      const select=valid.map((row,i)=>{
        const label=msg(list,'label',(i+1)+' · '+row.data.fields[0].slice(0,80));
@@ -163,7 +174,7 @@
      try{
        const citation=JSON.parse(localStorage.getItem('atlas.passage'));
        const routes=await get('routes');
-       if(citation.edition!==revision||!routes.anchors[citation.page]?.includes(citation.heading))throw Error();
+       if(routes.source_commit!==revision||citation.edition!==revision||!routes.anchors[citation.page]?.includes(citation.heading))throw Error();
        await open();passage=citation;
        fields[0].value='What would change the conclusion in '+citation.title+'?';
        fields[2].value=citation.canonical;

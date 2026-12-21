@@ -38,8 +38,12 @@ def install(out,save,book):
             put(prefix+':'+ident,row)
     if (out/'sources.json').is_file():
         for s in read('sources.json')['records']:
-            row=['source:'+s['id'],s['title'],'/explore/library/#source-'+s['id'],'Source',s['status'],'passage']
-            for k in s['aliases']:put(k,row)
+            row=['source:'+s['id'],s['title'],s['path'],'Source',s['status'],'passage']
+            for k in s['aliases']:
+                if k!='source:'+s['id']:
+                    group=buckets[shard(k)][fold(k)]
+                    group[:]=[x for x in group if x[0]!=row[0]]
+                    put(k,row)
     for i in range(256):
         key=f'{i:02x}'
         save(out/'addresses'/(key+'.json'),dict(book=book,schema='addresses/1',entries=buckets[key]))
@@ -63,7 +67,7 @@ def bind(out,save,book):
     here=Path(__file__).parent
     table=collections.defaultdict(dict)
     for path in ['seek.json','addresses/*.json','records/*.json','frontier.json','claims.json',
-                 'sources.json','calculator.json','downloads.json','paths.json','history.json']:
+                 'sources.json','sources/*.json','calculator.json','downloads.json','paths.json','history.json']:
         for f in out.glob(path):
             name=f.relative_to(out.parent).as_posix()
             table[shard(name)][name]=sha256(f.read_bytes()).hexdigest()
@@ -75,7 +79,7 @@ def bind(out,save,book):
         f=out/'integrity'/(k+'.json')
         save(f,dict(book=book,entries=row))
         pins[k]=sha256(f.read_bytes()).hexdigest()
-    binding=json.dumps(dict(book=book,pins=pins),sort_keys=True,separators=(',',':'))
+    binding=json.dumps(dict(book=book,pins=pins,library=int((out/'sources.json').exists())),sort_keys=True,separators=(',',':'))
     js='const trustedEdition='+binding+';\n'+(here/'web/resolve.js').read_text()
     (out/'resolve.js').write_text(js)
     api=(out/'calculator.js').read_text()+js+(here/'edge/tools.js').read_text()

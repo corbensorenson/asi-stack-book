@@ -1552,3 +1552,8 @@ article details p {
 #preview{white-space:pre-wrap;word-break:break-word;padding:1em;background:var(--wash);font:14px/1.5 Plex,monospace}
 #note [hidden],.story [hidden]{display:none!important}
 @media(max-width:880px){header nav{flex-wrap:wrap}header .bar{justify-content:space-between}}
+#sources label{display:block;margin:.6em 0}
+#sources :is(select,input){max-width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid currentColor;padding:.45rem}
+article[id^="source-"]{overflow-wrap:anywhere;scroll-margin-top:6rem}
+article[id^="source-"]:target{border-inline-start:3px solid var(--blue);padding-inline-start:1rem}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere}

@@ -59,8 +59,8 @@ async function research(name,args,book,read){
       const record=doc.records.find(d=>d.id===key);
       if(record)return answer(record.source,{...info,...record,id},record.limit,record.next);
     }
-    if(kind==='Source' && url.startsWith('/explore/library/')){
-      const source=(await local('sources.json')).records.find(s=>'source:'+s.id===id);
+    if(kind==='Source'&&trustedEdition.library){
+      const source=(await local('sources/'+bucket(id.slice(7))+'.json')).entries[id.slice(7)];
       if(!source)throw Error('Missing record');
       return answer(url,{...info,source},source.status,'Read the listed uses and check their limits.');
     }

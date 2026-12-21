@@ -57,11 +57,12 @@ def views(src,out,page,nodes,save,book):
         sources={n['id'][7:] for n in items.values() if n['kind']=='source' and n.get('url')==path}|{id}
         owners={owner for s in sources for owner,_ in by[s] if owner in unit_of}
         notes=''.join(f'<li>{link("/chapters/"+c+".html",items["chapter:"+c]["title"])} · {link("/"+REG+"bibliographies/"+c+".html","Bibliography")} · {link("/"+REG+"bibliographies/"+c+".bib","BibTeX")} · {link("/reader/"+unit_of[c]["reader_path"],"Reader unit")}</li>' for c in sorted(owners))
-        if not owners:notes='<li>No chapter bibliography mapped to this title. Check its source note.</li>'
+        if not owners:notes='<li>Derived from the book. No assigned chapter bibliography. Suggested chapter targets do not count as independent evidence.</li>'
         pages.append(f'<details id="{id}"><summary>{e(title)}</summary><p>{link("/"+path,"Read the paper")} · {link(graph("source:"+id),"Source record") if "source:"+id in items else link("/papers/","Library")}</p><ul>{notes}</ul></details>')
     if not pages or len(pages)!=len(set(pages)):raise ValueError('Missing or duplicate paper')
     save(out/'directory.json',lookup)
-    page('library/index.html','Sources in context',box('Sources in context','<p>Follow a paper into the chapters that cite it. A citation records a use. Check the scope of the passage before treating it as support. Pin the original while reading a chapter.</p><p><a href="/papers/">Filtered library</a> · <a href="/products/evidence-registry/bibliographies/">Bibliographies</a></p>'+''.join(pages)))
+    import library
+    library.build(src,out,page,save,book,by,''.join(pages))
     citations=load(reg/'claim-citations.json')
     arguments={c['id']:c for c in load(out/'claims.json')['records']}
     claims=[]

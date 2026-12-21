@@ -83,8 +83,8 @@ class Reader:
             data=self.get('explore/'+('claims' if kind=='Claim' else 'frontier')+'.json')
             for r in data['records']:
                 if r['id']==re.sub('^(study|claim):','',k):return r
-        if kind=='Source':
-            for r in self.get('explore/sources.json')['records']:
+        if kind=='Source' and PIN['library']:
+            for r in self.get('explore/sources/'+shard(k[7:])+'.json')['entries'].values():
                 if 'source:'+r['id']==k:return r
         if ':' in k:
             return self.get('explore/records/'+shard(k)+'.json')['entries'].get(k,{'open':url})

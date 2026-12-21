@@ -1,0 +1,107 @@
+"""Registered sources, assigned chapters and hosted manuscripts are different sets."""
+from pathlib import Path
+import json, re, collections, html
+from html import escape as e
+from addresses import shard
+from collections_site import REG, link, box, load
+
+ROOT=Path(__file__).resolve().parents[1]
+SHAW='ext_shaw_transformer_mdl_2026'
+def build(src,out,page,save,book,by,papers):
+    bib=src/REG/'bibliographies'
+    catalog={r['source_id']:r for r in load(ROOT/'papers/paper_library.json')['records']}
+    inventory=load(ROOT/'sources/source_inventory.json')
+    chapters={c['id']:c for p in load(ROOT/'book_structure.json')['parts'] for c in p['chapters']}
+    external={r['id']:r for r in load(bib/'external.json')}
+    assert set(catalog)=={f.stem for f in (src/'papers').glob('*.html') if f.stem!='index'}
+    assert set(external)=={r['id'] for r in inventory if r['priority']=='external_literature'}
+    assignments=collections.defaultdict(list)
+    for k,c in chapters.items():
+        assert set(c['source_ids'])=={x['source_id'] for x in c['claim_source_mappings']}
+        for m in c['claim_source_mappings']:
+            i=m['source_id']
+            entry=next(r for chapter,r in by[i] if chapter==k)
+            refs=re.findall(r'/chapters/'+re.escape(k)+r'[.]html#([\w.-]+)',entry.get('note',''))
+            path='/chapters/'+k+'.html'
+            locators=[x for x in m['passage_refs'] if x.startswith('https://arxiv.org/')]
+            uses=list(dict.fromkeys(path+'#'+a.rstrip('.') for a in refs if not a.startswith('manifest-source-assignment')))
+            u=dict(chapter=k,title=c['title'],url=uses[0] if uses else path,passages=uses,locators=locators,
+                   bibliography='/'+REG+'bibliographies/'+k+'.html',evidence_effect='none')
+            if i==SHAW:
+                anchor='parity-start' if 'learning-theory' in k else 'prefix-length-cost'
+                assert path+'#'+anchor in uses
+                section=load(src/'agent/sections'/k/(anchor+'.json'))
+                html=(src/path[1:]).read_text().split('id="'+anchor+'"',1)[1].split('</section>',1)[0]
+                locators=sorted(set(re.findall(r'https://arxiv.org/pdf/2509[.]22445v3#page=\d+',html)))
+                assert set(m['passage_refs'])<=set(locators)
+                u.update(url=path+'#'+anchor,locators=locators,claim=m['mapped_support'],limit=m['limits'],
+                        result=m['external_reading']['finding'],proposal=m['passage_review_note'],packet='/agent/sections/'+k+'/'+anchor+'.json')
+            assignments[i].append(u)
+    records=[];chunks=collections.defaultdict(dict)
+    for n,x in enumerate(sorted(inventory,key=lambda a:a['title'].casefold())):
+        i=x['id'];b=external.get(i,{})
+        paper=catalog.get(i,{})
+        authors=[author.get('literal') or ' '.join(filter(None,[author.get('given'),author.get('family')])) for author in b.get('author',[])]
+        year=str(b.get('issued',{}).get('date-parts',[[str(x.get('published',''))[:4]]])[0][0])
+        credit=', '.join(authors) or (paper.get('author_credit','Corben Sorenson') if paper else x.get('citation_label','Unspecified'))
+        status='External reference' if b else ('Hosted manuscript' if paper else 'Registered reference')
+        path='/explore/library/list-%02d.html#source-'%(1+n//24)+i
+        title=x['title'];arxiv=x.get('arxiv_id','');doi=x.get('doi','')
+        aliases=[i,'source:'+i,title,doi,arxiv,x.get('citation_label','')]
+        if i==SHAW:aliases+=['Shaw','Peter Shaw','Shaw et al.','arXiv:'+arxiv,arxiv+'v3','transformer description length','bridging kolmogorov complexity','Shaw transformer MDL','asymptotically optimal description length']
+        kind=paper.get('document_class') or b.get('type') or x.get('source_type') or 'reference'
+        hosted='/papers/'+i+'.html' if paper else ''
+        original=b.get('URL','')
+        if original and not original.startswith(('https://','http://')):original=''
+        uses=assignments[i]
+        reason=''
+        if paper and not uses:
+            assert paper.get('series_id') and i.startswith('governed_intelligence_')
+            reason='Derived synthesis of the book. The proposed chapter targets are not bibliography assignments. This manuscript supplies no independent confirmation.'
+        version=('Manuscript in edition '+book[:9] if hosted else ('arXiv v3' if i==SHAW else 'Check the cited record'))
+        r=dict(id=i,title=title,aliases=sorted(set(a for a in aliases if a)),kind=kind,year=year,credit=credit,arxiv=arxiv,doi=doi,
+               status=status,version=version,path=path,hosted=hosted,original=original,uses=uses,unmapped=reason,
+               reuse='Attribution retained. No additional redistribution rights inferred.')
+        records.append(r);chunks[shard(i)][i]=r
+    save(out/'sources.json',dict(book=book,records=records))
+    for k,v in chunks.items():save(out/'sources'/(k+'.json'),dict(book=book,entries=v))
+    nav=[];search=[]
+    for j in range(0,len(records),24):
+        subset=records[j:j+24];file=subset[0]['path'].split('#')[0]
+        label=f'{j+1}–{j+len(subset)} · '+subset[0]['title'][:20]+' …'
+        nav.append(link(file,label));items=''
+        for r in subset:
+            i=r['id']
+            search.append([r['title'],r['path'],r['kind'],r['credit'],r['year'],r['status'],[u['chapter'] for u in r['uses']],' '.join(r['aliases']+[u['url'] for u in r['uses']]),bool(r['hosted'])])
+            actions=[]
+            if r['hosted']:actions.append(link(r['hosted'],'Read manuscript'))
+            if r['original']:actions.append(link(r['original'],'External record'))
+            if r['doi']:actions.append(link('https://doi.org/'+r['doi'],'DOI '+r['doi']))
+            if r['arxiv']:actions.append(link('https://arxiv.org/abs/'+r['arxiv'],'arXiv '+r['arxiv']))
+            target='external' if i in external else r['uses'][0]['chapter'] if r['uses'] else None
+            if target:
+                actions.append(link('/'+REG+'bibliographies/'+target+'.bib','Download bibliography'))
+            detail=''
+            if i==SHAW:
+                raw=(bib/'external.bib').read_text()
+                citation=re.search(r'^@\w+\{'+i+r',.*?^\}',raw,re.M|re.S)[0]
+                detail=f'<p>Reported measurements from the paper. The compiled start supplies a rule. Existence, discovery and the cost of sending a program are separate questions. The fourth condition is proposed and unobserved here.</p><details><summary>Copy BibTeX</summary><pre>{e(citation)}</pre><button class="btn" data-copy>Copy entry</button><span role="status"></span></details>'
+            uses=''
+            for u in r['uses']:
+                refs=' · '.join(link(url,'PDF page '+url.split('=')[-1]) for url in u['locators'] if '#page=' in url)
+                lead='Passage' if u['passages'] else 'Chapter'
+                note=''.join(f'<p><strong>{name}</strong> · {e(u[key])}</p>' for key,name in [('claim','Interpretation'),('result','Paper'),('limit','Limit'),('proposal','Try next')] if key in u)
+                uses+=f'<li>{lead} · {link(u["url"],u["title"])} · {link(u["bibliography"],"Bibliography")} {refs}{note}</li>'
+            items+=f'''<article id="source-{i}"><small>{e(r['status'])} · {e(r['kind'])} · {e(r['year'] or 'Year unavailable')}</small>
+<h2>{e(r['title'])}</h2><p>{e(r['credit'])} · {e(r['version'])}</p><p>{' · '.join(actions)}</p>{detail}
+<p>{e(r['reuse'])}</p><p>{e(r['unmapped'])}</p><ol>{uses}</ol><p>{link(r['path'],'Permanent record')} · <a href="/explore/library/">Return to sources</a></p></article>'''
+        page(file.removeprefix('/explore/'),'Source register',box('Source register',link('/explore/library/','Find another source')+items+'<script defer src="/explore/library.js"></script>'))
+    searches=json.dumps(search,ensure_ascii=False).replace('<','\\u003c')
+    filters=''
+    for k,options in [('kind',{r['kind'] for r in records}),('year',{r['year'] for r in records}),('status',{r['status'] for r in records}),('chapter',set(chapters))]:
+        filters+=f'<label>{k.title()} <select name="{k}"><option value="">All</option>'+''.join(f'<option>{e(v)}</option>' for v in sorted(options) if v)+'</select></label>'
+    page('library/index.html','Sources in context',box('Sources in context',f'''<p>{len(records)} registered sources · {len(external)} external references · {len(catalog)} hosted manuscripts. <a href="/products/evidence-registry/bibliographies/">Browse the chapter bibliographies</a> or <a href="/papers/">open the paper library</a>. A chapter use records where to read. Check the claim separately.</p>
+<form id="sources" hidden><label>Title, phrase or identifier <input name="words" type="search" class="field"></label><label>Author or credit <input name="credit" type="search"></label><div class="row">{filters}<label><input type="checkbox" name="hosted"> Available here</label><button type="reset" class="btn">Reset</button></div></form>
+<p id="found" role="status"></p><ol id="matches"></ol><script id="register" type="application/json">{searches}</script><script defer src="/explore/library.js"></script>
+<h2>Browse by title</h2><p>Each list contains up to 24 entries. <a href="/explore/sources.json">Download the register</a>.</p><div class="row">{' · '.join(nav)}</div>
+<h2>Hosted papers and their uses</h2><p>Pin a paper while reading. When credits or dates are missing, consult the title page.</p><div id="hosted">{papers}</div>'''))
