@@ -2,10 +2,12 @@ const $=id=>document.getElementById(id),{models:rows,legend}=JSON.parse($('recor
 const {projections,rank}=JSON.parse($('records').textContent),passes=new Map();
 const colors={G:'#126960',L:'#586c90',D:'#377067',A:'#9b4927',Q:'#803f75',M:'#295c84',S:'#834671',C:'#2c7358',H:'#765324',W:'#536785',E:'#346b63',U:'#84567f',T:'#695789',B:'#924729',F:'#4a6770'};
 const groups=[['Same depth',"Qwen/Qwen2-7B","Qwen/Qwen2-57B-A14B",'Identical attention geometry. A bank of feed-forward experts accounts for almost the entire difference in stored weights.'],['Same size class',"Qwen/Qwen3-32B","Qwen/Qwen3-30B-A3B",'Similar reported totals. One uses 64 dense blocks, the other selects eight experts in each of 48 narrower blocks.'],['Qwen → Qwen4',"Qwen/Qwen-7B","Qwen/Qwen4-35B-A3B",'The original 32 blocks all use global attention. Qwen4 interleaves 30 state updates with ten sparse reads.'],['Qwen 35B',"Qwen/Qwen3.5-35B-A3B","Qwen/Qwen4-35B-A3B",'Look at every fourth block. Same dimensions and routing, different access to the past.'],['Gemma 27B',"google/gemma-2-27b","google/gemma-3-27b-pt",'The deeper stack has 13 fewer global layers. Try the cache experiment below.'],['DeepSeek 61',"deepseek-ai/DeepSeek-V3","deepseek-ai/DeepSeek-V4-Pro",'Both have 61 blocks at width 7,168. The size of each expert, the routing pool and the way history is compressed have changed.'],['Reading vs writing',"deepseek-ai/DeepSeek-V4-Flash","deepseek-ai/DeepSeek-V4.1-Flash",'The newer model distinguishes the cost of processing incoming tokens from that of generating outgoing tokens.'],['Looped depth',"ByteDance/Ouro-2.6B","tomg-group-umd/huginn-0125",'Underlined blocks are the reused core. One model repeats its full stack. The other surrounds a small recurrent core with fixed outer blocks.']];
+groups.push(['Gemma 12B','google/gemma-3-12b-pt','google/gemma-4-12B-it','Same 48 blocks. Compare the global key width, position limit and cache representation.']);
+const ordinary=r=>!/[BFT]/.test(r.pattern);
 function show(r){
  const entries=[],pair=(a,b)=>entries.push('<dt>'+a+'</dt><dd>'+b+'</dd>'),n=r.blocks,exec=r.applications,head=!r.q_heads?'No attention heads':r.q_heads+' Q'+(r.kv_heads?' / '+r.kv_heads+' KV':'')+(r.head_dim?' · '+r.head_dim+' per head':'');
  const start=r.n_layers_in_prelude||0;
- let s='<div class="big">'+n+' blocks</div><div class="minor">'+(r.release_date||r.year)+' · '+num(r.width)+' wide · '+r.method+'</div>';
+ let s='<div class="big">'+n+' '+projections[r.id].facts.unit+'</div><div class="minor">'+(r.release_date||r.year)+' · '+num(r.width)+' wide · '+r.method+'</div>';
  s+='<div aria-hidden="true" class="strip">'+[...r.pattern].map((a,i)=>'<span class="'+(i>=start&&i<start+r.loop_core?'tied':'')+'" title="Block '+(i+1)+' · '+legend[a]+'" style="--c:'+colors[a]+'">'+a+'</span>').join('')+'</div>';
  s+='<div class="key">'+Object.entries(r.counts).map(([a,k])=>'<div><i style="--c:'+colors[a]+'">'+a+'</i><b>'+k+'</b> '+legend[a]+'</div>').join('')+'</div>';
  pair('Size',r.headline_b?num(r.headline_b)+'B · '+r.basis:'Unassigned');
@@ -24,8 +26,9 @@ function show(r){
  pair('Heads',head+(r.global_dim_override?'<small>Global · '+(r.global_kv_override??r.kv_heads)+' KV × '+r.global_dim_override+'</small>':'')+(r.linear_key_heads?'<small>DeltaNet · '+r.linear_key_heads+' key / '+r.linear_value_heads+' value</small>':'')+(r.latent_rank?'<small>Latent KV rank '+r.latent_rank+'</small>':''));
  if(r.window)pair('Local window',num(r.window)+' tokens');
  if(r.moe_blocks)pair('Experts',r.top_k+' of '+r.pool+' routed · '+r.moe_blocks+' MoE blocks<small>'+num(r.expert_width)+' wide per expert'+(r.shared_count?' · '+r.shared_count+' shared':'')+(r.shared_width?' · shared width '+num(r.shared_width):'')+'</small>');
+ else if(!ordinary(r))pair('Path',r.pattern.includes('T')?'State only':'Interleaved operation slots');
  else pair('Feed-forward','Dense'+(r.dense_width?' · '+num(r.dense_width)+' wide':''));
- if(r.loop_core)pair('Reused core',r.loop_core+' blocks × '+r.passes+' passes ('+r.execution+')');
+ if(r.loop_core)pair('Reused core',(start?'After '+start+' prelude blocks, ':'From the start, ')+r.loop_core+' blocks × '+r.passes+' passes ('+r.execution+') · '+(r.n_layers_in_coda||0)+' coda blocks');
  pair('Applications',exec+' · '+(r.execution==='decode'?'main decode path':r.execution==='mean'?'expected':'all passes'));
  if(r.aux_depth)pair('Auxiliary',r.aux_depth+' prediction '+(r.aux_depth===1?'block':'blocks')+' excluded');
  s+='<dl>'+entries.join('')+'</dl><p class="notes">'+r.note+'</p><div class="sources">';
@@ -46,22 +49,26 @@ groups.forEach(([,a,b],i)=>{ $('pair'+i).onclick=()=>{$('a').value=a;$('b').valu
 const families={'Qwen':'#136c60','Gemma':'#984023','DeepSeek':'#3c5e96','Loop studies':'#7c4180','Controls':'#785621'};
 const choices=['All',...Object.keys(families)];
 $('families').innerHTML=choices.map((f,i)=>'<button id="fam'+i+'">'+f+'</button>').join('')+'<style>#families button[aria-pressed=true]{color:white;background:#164b49}</style>';
+let family='All';
+$('blocksOnly').onchange=()=>chart(family);
 function chart(f){
+ family=f;
  activity(f);
  const x=p=>60+Math.log10(p)*238,y=b=>296-2.65*b,tx=(a,b,t,c='#466060',other='')=>'<text x="'+a+'" y="'+b+'" fill="'+c+'" font-family="system-ui" font-size="13" '+other+'>'+t+'</text>';
- let s=tx(20,18,'Unique blocks'),shown=rows.filter(r=>r.headline_b && (f==='All'||r.family===f));
+ let s=tx(20,18,'Unique blocks'),shown=rows.filter(r=>r.headline_b && (!$('blocksOnly').checked||ordinary(r)) && (f==='All'||r.family===f));
  choices.forEach((v,i)=>$('fam'+i).setAttribute('aria-pressed',f===v));
  for(let l=0;l<=100;l+=20)s+='<path d="M 57 '+y(l)+' h 825" stroke="#d5dbd4"/>'+tx(24,y(l)+4,l);
  for(let p of [1,3,10,30,100,300,1000,2400])s+=tx(x(p),319,p+'B','#466060','text-anchor="middle"');
  for(const r of shown){
    const c=families[r.family],a=x(r.headline_b),b=y(r.blocks);
-   s+='<circle cx="'+a+'" cy="'+b+'" stroke-width="2.6" stroke="'+c+'" fill="'+(r.moe_blocks?'#fffef9':c)+'" r="5"><title>'+name(r)+' · '+r.headline_b+'B · '+r.blocks+' blocks</title></circle>';
+   s+='<circle cx="'+a+'" cy="'+b+'" stroke-width="2.6" stroke="'+c+'" fill="'+(r.moe_blocks?'#fffef9':c)+'" r="5"><title>'+name(r)+' · '+r.headline_b+'B · '+r.blocks+' '+projections[r.id].facts.unit+'</title></circle>';
  }
  const mark=f==='Controls'?[]:f==='All'?["deepseek-ai/deepseek-llm-67b-base","Qwen/Qwen2-57B-A14B","deepseek-ai/DeepSeek-V4-Pro","Qwen/Qwen3.8-2.4T-A95B","tomg-group-umd/huginn-0125"]:f==='Gemma'?["google/gemma-2b","google/gemma-2-27b","google/gemma-3-27b-pt","google/gemma-4-26B-A4B-it"]:f==='DeepSeek'?["deepseek-ai/deepseek-llm-67b-base","deepseek-ai/deepseek-moe-16b-base","deepseek-ai/DeepSeek-V4-Pro","deepseek-ai/DeepSeek-V4.1-Flash"]:f==='Qwen'?["Qwen/Qwen-7B","Qwen/Qwen2-57B-A14B","Qwen/Qwen3-32B","Qwen/Qwen3-235B-A22B","Qwen/Qwen3.8-2.4T-A95B"]:["ByteDance/Ouro-2.6B","tomg-group-umd/huginn-0125"];
  for(const i of mark){
   const r=by(i),a=x(r.headline_b),b=y(r.blocks),right=a>700,txt=name(r).replace('deepseek-llm-','DeepSeek ').replace('-base','');
   s+=tx(a+(right?-9:9),b+(i==="Qwen/Qwen2-57B-A14B"?18:-8),txt,families[r.family],'text-anchor="'+(right?'end':'start')+'" style="paint-order:stroke;stroke:#fffef9;stroke-width:4px"');
  }
+ if(shown.some(r=>r.pattern.includes('B')))s+=tx(85,18,'Nemotron counts operation slots · Mamba counts state blocks');
  s+=tx(452,342,'Parameter label · logarithmic scale','#466060','text-anchor="middle"');
  $('plot').innerHTML=s;
  $('chartNote').innerHTML=shown.length+' profiles plotted &nbsp; '+Object.entries(families).filter(([k])=>f==='All'||f===k).map(([k,v])=>'<strong style="color:'+v+'">● '+k+'</strong>').join(' &nbsp; ');
@@ -90,16 +97,30 @@ for(const i of ["ByteDance/Ouro-2.6B","tomg-group-umd/huginn-0125"]){
  };
  $(id).refresh=refresh;refresh();
 }
-const timeline=[...rows].sort((a,b)=>a.year-b.year||
+const timeline=[...rows].sort((a,b)=>a.family.localeCompare(b.family)||a.year-b.year||
  (a.release_date||'9999').localeCompare(b.release_date||'9999'));
 let year="";
+const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const neighbors={
+ 'gemma-4-12B-it':'gemma-3-12b-pt','gemma-3-27b-pt':'gemma-2-27b','gemma-4-E4B':'gemma-3n-E4B',
+ 'Qwen4-35B-A3B':'Qwen3.5-35B-A3B','Qwen2-57B-A14B':'Qwen2-7B','DeepSeek-V4-Pro':'DeepSeek-V3',
+ 'DeepSeek-V4.1-Flash':'DeepSeek-V4-Flash','DeepSeek-V4.1-Flash-1214':'DeepSeek-V4.1-Flash'
+};
+function neighbor(r,i){
+ const candidates=timeline.slice(0,i).filter(x=>x.family===r.family&&ordinary(x)&&ordinary(r)&&x.year<r.year);
+ const prior=rows.find(x=>name(x)===neighbors[name(r)])||
+   candidates.sort((x,y)=>Math.abs(x.width-r.width)-Math.abs(y.width-r.width)||y.year-x.year)[0];
+ if(!prior)return r.family+' · '+projections[r.id].facts.unit;
+ const change=['blocks','width','pool','extra_lookup_b','pattern'].filter(k=>r[k]!==prior[k]).map(k=>k==='pattern'?'access changes':k+' '+(prior[k]??'?')+' → '+(r[k]??'?'));
+ return 'vs '+name(prior)+' · '+(change.join(', ')||'same depth, width, pool, lookup label and schedule');
+}
 function index(){
  const term=$('search').value.toLowerCase().trim(),f=$('route').value;
  let n=0;
  $('allrows').innerHTML=timeline.map((r,i)=>{
- if((year&&r.year!==year)||!(r.id+' '+r.family).toLowerCase().includes(term)||(f==='moe'&&!r.pool)||(f==='dense'&&r.pool)||(f==='loops'&&!r.loop_core)||(f==='mixed'&&Object.keys(r.counts).length<2))return '';
+ if((year&&r.year!==year)||!normalize(r.id+' '+r.family).includes(normalize(term))||(f==='moe'&&!r.pool)||(f==='dense'&&(r.pool||!ordinary(r)))||(f==='loops'&&!r.loop_core)||(f==='mixed'&&Object.keys(r.counts).length<2))return '';
  n++;
- return '<tr>'+[name(r),r.release_date||r.year,r.headline_b??'—',r.basis,r.prefill_b?r.prefill_b+' / '+r.decode_b:r.active_b??'—',r.blocks,num(r.width),r.pool?r.top_k+' / '+r.pool:'—','<div class="flex">'+['a','b'].map(k=>'<button data-id="'+r.id+'" data-side="'+k+'" aria-label="Load '+name(r)+' as '+k.toUpperCase()+'">'+k.toUpperCase()+'</button>').join('')+'</div>'].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+ return '<tr>'+[name(r)+'<small>'+neighbor(r,i)+'</small>',(r.release_date||r.year)+'<small>'+(r.evidence.release?.date_basis??(r.release_date?'reported date':'year only'))+'</small>',r.headline_b??'—',r.basis+(r.effective_b?' · '+r.effective_b+'B effective':''),r.prefill_b?r.prefill_b+' / '+r.decode_b:r.active_b??'—',r.blocks,num(r.width),r.pool?r.top_k+' / '+r.pool:'—','<div class="flex">'+['a','b'].map(k=>'<button data-id="'+r.id+'" data-side="'+k+'" aria-label="Load '+name(r)+' as '+k.toUpperCase()+'">'+k.toUpperCase()+'</button>').join('')+'</div>'].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
  }).join('');
  $('nrows').textContent=n+' of '+rows.length;
 }
@@ -256,6 +277,9 @@ for(const y of ['',...new Set(rows.map(r=>r.year).sort())]){
  $('years').append(b);
 }
 const params=new URLSearchParams(location.search);
+if(location.hash==='#branches'&&!params.size){
+ $('pair8').click();$('branches').open=true;
+}
 if(params.size){
  try{
    const overrides={};

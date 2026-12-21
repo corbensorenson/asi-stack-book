@@ -408,51 +408,37 @@ promotion. The candidate cannot use its proposed improvement to ratify itself.
 
 ## Where did the parameters go? {#parameter-history-reader}
 
-Your team wants to replace the model that reads release notes. It has
-space for a larger set of weights. The part of memory reserved for
-remembering the current conversation is already full. Would moving
-from seven billion parameters to fifty-seven billion force you to
-shorten every conversation?
+Your release assistant has room for more weights but its conversation
+memory is full. Will moving from seven to fifty-seven billion weights
+force shorter conversations?
 
-Try the two Qwen2 models. Both have 28 blocks. In each block, one
-operation reads from the conversation and another transforms the
-current token. A token travels between blocks as a list of 3,584
-numbers. Keep the reader and that list length fixed. Replace the
-transformation with a bank of 64 experts. Each token uses eight,
-plus a shared path. Nearly fifty billion extra weights fit on this
-side alone. Different tokens can visit different experts. You
-still need access to the bank.
+Compare two Qwen2 models. Each of 28 blocks reads the conversation
+and transforms a list of 3,584 numbers. Replace the transformation with
+64 experts. A token uses eight plus a shared path. Nearly fifty billion
+extra weights fit here alone. The bank must still be accessible.
 
-What did we have to remember about the conversation? Each earlier
-token leaves a key to match against and a value to retrieve. In both
-models four groups each store a key and a value of 128 numbers at
-every block. At two bytes per number, one token costs
-`28 × 4 × 2 × 128 × 2 = 57,344` bytes. Multiply by 4,096 tokens and
-divide by 1,048,576. Both need 224 MiB for the saved keys and values.
-The bigger bank can still overflow the machine. Ask for the weight
-and workspace budgets separately.
+Each remembered token leaves a key and a value of 128 numbers for
+each of four groups. Both spend `28 × 4 × 2 × 128 × 2 = 57,344` bytes
+per token. At 4,096 tokens both need 224 MiB.
 
-**Change the implementation.** Your next two candidates both say
-27B. Gemma 2 has 46 blocks. Gemma 3 has 62. Which fits a 1,280 MiB
-allowance for an 8,192-token conversation?
+**Change the implementation.** Which 27B model fits 1,280 MiB at
+8,192 tokens? With local eviction Gemma 2 keeps 23 full histories
+and 23 windows of 4,096. Gemma 3 keeps ten full histories and 52
+windows of 1,024. At 8,192 bytes per position per block, only Gemma 3
+fits, 1,056 MiB against 2,208. Keep every entry and neither fits.
+Two independent conversations also break the budget.
 
-Suppose you discard old entries as soon as a local block stops
-reading them. Gemma 2 keeps 23 full histories and 23 windows of
-4,096. Gemma 3 keeps ten full histories and 52 windows of 1,024.
-Both save 8,192 bytes per retained position per block. Only Gemma 3
-fits, at 1,056 MiB against 2,208. Now keep every entry. The smaller
-allocation goes to Gemma 2 and neither fits. Ask the serving team to
-show when the memory actually becomes available again.
+**Now keep the diagram.** Both 12B models repeat five local blocks
+and one global block eight times. Would you reserve equal space?
+[Trace the two branches](https://corbensorenson.github.io/asi-stack-book/architecture/index.html#branches).
+A global key shrinks from eight heads of 256 numbers in Gemma 3 to
+one of 512 in Gemma 4. Check which arrays survive eviction.
 
-Before switching, hide a permission change near the start of the
-release notes. Ask the system to quote the current permission and
-identify its source. Move the change near the end and repeat. A
-cheaper history that loses the decisive sentence fails this job.
-
-[Inspect the schedules and reverse the cache decision](https://corbensorenson.github.io/asi-stack-book/architecture/index.html#memory).
-The [field guide](https://corbensorenson.github.io/asi-stack-book/architecture/index.html)
-also shows why repeating a pattern with new weights differs from
-asking the same learned blocks to work on a token again.
+Hide a permission change near the beginning, then the end.
+Require the current quotation and source before switching.
+[Try another retention rule](https://corbensorenson.github.io/asi-stack-book/architecture/index.html#memory).
+Repeating a pattern can use fresh weights each time. A recurrent
+core uses the same weights again.
 
 ## Transformer Monoculture Is a Risk, Not a Refutation
 

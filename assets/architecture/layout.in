@@ -88,6 +88,11 @@ code,.notes,summary,dd,#message{overflow-wrap:anywhere}
 meter{width:100%;accent-color:var(--sea)}
 @media(max-width:620px){.block{flex-direction:column}.block b{transform:rotate(90deg)}.block div{width:92%}#listing{columns:1}}
 @media print{#compare,#depth,#loop,#memory,#catalog{display:none}.scroll table{min-width:0}article>*{max-width:100%}a{color:inherit}#listing{font-size:9pt}}
+.branch-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;text-align:center}
+.branch-pair div{background:#e6f1ee;color:#173734;padding:.7rem;overflow-wrap:anywhere;border-bottom:4px solid #22695e}
+.branch-pair b{color:#783d19}.branches summary{cursor:pointer;font-weight:700;padding:1rem 0}
+#deltas{overflow-wrap:anywhere}#exact{width:8em}
+@media print{.branches::details-content{display:block;content-visibility:visible} .branches>*{display:block!important}.branches .branch-pair{display:grid!important}}
 </style>
 <nav id="top" aria-label="Field guide"><b><a href="../index.html">THE ASI STACK</a></b><a href="#compare">Compare</a><a href="#memory">Cache lab</a><a href="#loop">Loops</a><a href="#catalog">All models</a></nav>
 <article>

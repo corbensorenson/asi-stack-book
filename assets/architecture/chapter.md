@@ -118,6 +118,26 @@ At the same nominal 27B scale, Gemma 3 adds 16 blocks while removing 13 direct g
 
 <!--MEMORY-->
 
+### Can the same diagram use a different cache?
+
+A release reviewer has room for **600 MiB** of saved keys and values. She wants to carry an 8,192-token document from [Gemma 3 12B][ref-_gemma.py] to [Gemma 4 12B][ref-gemma-4-12B-it:config]. Both stacks have width 3,840 and 16 query heads. Trace five local reads and one global read, repeated eight times. You pass 40 local blocks and eight global ones in exactly the same order. Predict whether either model fits before opening the global branch.
+
+<details class="branches" id="branches"><summary>Open the branch where the estimates separate</summary>
+
+<!--BRANCHES-->
+
+For both stacks, a local key carries 8 × 256 coordinates. The global key shrinks from 2,048 to 512 even though each head gets **wider**. [Google’s reference class][ref-_gemma.py] sets one head geometry for both paths. The newer text config overrides both dimensions on the global path. Its configured position limit rises from 131,072 to 262,144. A longer position range promises neither successful retrieval nor a particular allocation.
+
+Count **one** sequence, BF16 (two bytes per element), no shared prefix, separate K and V arrays and immediate eviction beyond 1,024 local tokens. The local bill is the same, `40 × 1,024 × 8 × 256 × 2` elements, or 320 MiB. The eight global reads keep the full document. They add 512 MiB for Gemma 3 and 128 MiB for Gemma 4. That gives **832 versus 448 MiB**. Only the newer candidate fits this paper budget.
+
+If a backend could keep one global array and reconstruct both uses, its 128 MiB term would fall to 64. Do not assume it does. Gemma 4 ties the global projection, while the [reference code][ref-gemma4-modeling] rotates the key and treats the value separately. A shared input is different from identical final vectors. With full local retention the local term alone grows eightfold. Neither fits. To choose a backend inspect actual cache shapes, aliasing and eviction, then measure peak allocation under load. The ordinary calculator abstains on mixed head dimensions.
+
+This compares a pretraining reference with an instruction checkpoint. To test quality, hide an amendment early in the document and check the returned revision and quotation. A geometry calculation cannot tell you which model will find it.
+
+</details>
+
+**One more customer.** Go back to the 27B decision. Two independent Gemma 3 conversations cost 2 × 1,056 = **2,112 MiB** before overhead. With no prefix reuse and 1,280 MiB shared, the second full conversation breaks the budget. If they have equal length above 1,024, each gets 640 MiB. Subtract 416 MiB for local windows. Ten global layers at 8,192 bytes per token per layer leave room for 2,867 tokens each. The next token per sequence tips the decision.
+
 ### Three more ways to change what fits
 
 1. **Reuse stored context across layers.** [Gemma 3n E4B][ref-gemma3n/_gemma3n.py] has 35 blocks with 20 initially unshared KV layers. The remaining 15 share KV. The [Gemma 4 E4B config][ref-gemma-4-E4B:config] specifies 18 sharing layers out of 42. Each layer can still have its own transformations. Sharing a cache does not turn the stack into a loop.
@@ -251,6 +271,8 @@ python3 -ISB compare.py --verify comparison.json
 python3 -ISB compare.py google/gemma-2-27b google/gemma-3-27b-pt --tokens 8192 --retention full --save return.json
 python3 -ISB compare.py --performance
 ```
+
+Select **Looped depth**, set Huginn to eight passes and verify the export. Expect 36 selected applications beside 132 at the reported mean. Repeat with `python3 -ISB compare.py ByteDance/Ouro-2.6B tomg-group-umd/huginn-0125 --passes 8 --tokens 4097`. The mean does not specify how often a model stops early. Older version 1 files check only the original fields. They cannot recover an unsaved slider choice.
 
 Select **Gemma 27B**, export the comparison, verify it and open the return file above. Only the retention rule has changed. Record the same inputs before comparing a different pair. Exact IDs and revisions identify the training artifacts, not an endorsement of their downstream use. The licensing of original book materials follows the [book rights record](https://github.com/corbensorenson/asi-stack-book/blob/main/LICENSE.md). Publisher files retain their own terms.
 

@@ -13,7 +13,7 @@ SOURCE = Path(__file__).resolve().parents[1]/"assets/architecture"
 PANELS = {
 'EXPLORER':"""<section class="compare" id="compare">
 <div class="cap">01 &nbsp; / &nbsp; Interactive atlas</div><h2>Read the blocks side by side</h2>
-<p>Each letter is one distinct text block, read left to right in rows of twenty. The letters show how the block mixes information across the sequence. The expert selection happens within the block.</p>
+<p>Each letter marks a block or, for Nemotron, an operation slot, read left to right in rows of twenty. The letters show how the block mixes information across the sequence. The expert selection happens within the block.</p>
 <div id="presets" class="flex"></div>
 <div class="grid"><div class="panel"><label for="a" class="cap">A · Checkpoint</label><select id="a"></select><div id="pa"></div></div>
 <div class="panel"><label for="b" class="cap">B · Checkpoint</label><select id="b"></select><div id="pb"></div></div></div>
@@ -29,6 +29,7 @@ PANELS = {
 </section>""",
 'CHART':"""<section id="depth"><div class="cap">02 &nbsp; / &nbsp; Size and depth</div><h2>How far does a billion weights go?</h2>
 <p>Horizontal position is the reported or nominal size on a log scale. Vertical position is the number of distinct blocks. Hollow circles mark models with expert routing. Select a family to separate overlapping points.</p>
+<label><input id="blocksOnly" type="checkbox"> Compare ordinary block counts only</label>
 <div id="families" class="flex"></div><div class="scroll" id="chartWrap" role="region" tabindex="0" aria-label="Model size scatter plot"><svg id="plot" viewBox="0 0 920 352" role="img" aria-label="Parameter scale against block count. All coordinates are listed in the model index."></svg></div>
 <h3>Stored versus active</h3><p>Both axes are logarithmic. Only explicit per-token activation labels enter this plot. Phase-specific and effective counts remain separate in the index.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Activation plot"><svg id="active" viewBox="0 0 920 300" role="img" aria-label="Stored versus activated billions. Use the checkpoint index for exact values."></svg></div>
@@ -39,7 +40,7 @@ PANELS = {
 <label><input type="checkbox" id="evict" checked> Discard expired local entries</label><div class="grid" id="kvResult" aria-live="polite"></div></section>""",
 'LOOP':"""<section id="loop"><div class="cap">04 &nbsp; / &nbsp; Shared weights</div><h2>Choose how many passes to buy</h2><p>Use the sliders for arithmetic scenarios. These counts assume complete passes through each loop. Five times as many blocks need not mean five times the latency.</p><div class="grid" id="loopResult"></div></section>""",
 'CATALOG':"""<section id="catalog"><div class="cap">Index &nbsp; / &nbsp; All checkpoints</div><h2>Follow the timeline</h2>
-<p>Filter by year. Entries without a known day appear last within that year. Choose A or B to load a row into the comparison above. A dash means no figure is assigned here. The two numbers for DeepSeek-V4.1 refer to prefill and decode. Sizes are in billions.</p>
+<p>Filter by year. Each named comparison uses a design neighbor, which can be a parallel branch. A date can mark an announcement or service release. Weight availability needs separate evidence. Entries without a known day appear last within that year. Choose A or B to load a row into the comparison above. A dash means no figure is assigned here. The two numbers for DeepSeek-V4.1 refer to prefill and decode. Sizes are in billions.</p>
 <div class="flex" id="years" aria-label="Generation year"></div><div class="flex"><input type="search" id="search" aria-label="Find checkpoints" placeholder="Search names or families"><select id="route" aria-label="Filter architecture"><option value="">All architectures</option><option value="moe">MoE</option><option value="dense">Dense FFN</option><option value="loops">Looped depth</option><option value="mixed">Multiple mixers</option></select><span id="nrows" role="status"></span></div>
 <div class="scroll" role="region" aria-label="Checkpoint table" tabindex="0"><table><thead><tr><th>Checkpoint</th><th>Release</th><th>Size</th><th>Basis</th><th>Active</th><th>Blocks</th><th>Width</th><th>Top k / pool</th><th>Compare</th></tr></thead><tbody id="allrows"></tbody></table></div>
 </section>"""}
@@ -86,6 +87,14 @@ def project_facts(text, data):
                      f'| {n} × {r["head_dim"]} | {g["value"]} × {r["global_dim_override"]}'
                      f'{" inherited count" if g["basis"]=="inherited" else ""} | {r["kv_shared_layers"]} '
                      f'| {branch} | [{label}]({r["card"]}) |')
+    diagrams = []
+    for key in ("gemma-3-12b-pt","gemma-4-12B-it"):
+        r = by_name[key]
+        g = api["field"](r,"global_kv_heads")["value"]
+        diagrams.append(f'<div><strong>{key}</strong><br>Local · {r["kv_heads"]} × {r["head_dim"]}'
+                        f'<br>↓ × 5<br><b>Global · {g} × {r["global_dim_override"] or r["head_dim"]}</b>'
+                        f'<br>Repeat × {r["counts"]["G"]}</div>')
+    text = text.replace("<!--BRANCHES-->",'<div class="branch-pair">'+"".join(diagrams)+'</div>')
     return text.replace("<!--GEMMA4-->","\n".join(table))
 
 
@@ -104,7 +113,7 @@ def project(site, files):
         writer.writerow({k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in row.items()})
         ref = row["config"] or row["references"][0]
         index.append(f'<p><a href="{escape(ref)}">{escape(row["id"])}</a> · {row["release_date"] or row["year"]} · '
-                     f'{str(row["headline_b"])+"B" if row["headline_b"] else "size unassigned"} · {row["blocks"]} blocks · '
+                     f'{str(row["headline_b"])+"B" if row["headline_b"] else "size unassigned"} · {row["blocks"]} {"operation slots" if "B" in row["pattern"] else "blocks"} · '
                      f'{escape(row["basis"])} · {escape(row["method"])}<br><code>{row["pattern"]}</code><br>'
                      f'{escape(row["note"])}</p>')
     files.write(dest/"layers.csv",csv_data.getvalue())
