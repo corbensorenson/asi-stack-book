@@ -113,13 +113,14 @@ def fit(config, ask, budget, version, choose_query=choose):
         query, price = choose_query(deepcopy(config), tuple(demos), budget-i)
         if type(price) is not int or price < 0:
             raise ValueError("Query work must be a nonnegative integer")
+        if query is not None and (type(query) is not tuple or query not in MASKS
+                                  or any(type(x)!=int for x in query) or query in dict(demos)):
+            raise ValueError("Invalid or repeated request")
         if choose_query is not choose:
             decisions.append(dict(mask=None if query is None else list(query), work=price))
         work += price
         if query is None:
             break
-        if (query not in MASKS or any(type(x) != int for x in query) or query in dict(demos)):
-            raise ValueError("Invalid or repeated request")
         answer = ask(query)
         if type(answer) != bool:
             raise ValueError("Unknown teaching response")
@@ -187,16 +188,18 @@ def save(path, model):
 
 def load(path):
     raw = json.loads(Path(path).read_bytes())
+    if type(raw) is not dict or set(raw)!={"model","sha256"} or type(raw["model"]) is not dict:
+        raise ValueError("Malformed state envelope")
     model = raw["model"]
     if raw.get("sha256") != fingerprint(model):
         raise ValueError("Damaged state")
-    labels = {tuple(r["mask"]):r["label"] for r in model["lineage"]}
     # Never import a saved strategy. Replay only its public actions and charges.
     def recorded(config, demos, left):
         row = model["choices"][len(demos)]
         return (None if row["mask"] is None else tuple(row["mask"])), row["work"]
 
     try:
+        labels = {tuple(r["mask"]):r["label"] for r in model["lineage"]}
         replay = fit(model["learner"], labels.__getitem__, model["budget"], model["version"],
                      recorded if "choices" in model else choose)
         if "representation" in model:

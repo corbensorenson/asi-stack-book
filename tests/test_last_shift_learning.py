@@ -142,6 +142,21 @@ class CustomLearner(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"nonnegative"):
                 key.fit(key.WIDE,lambda x:self.fail("unpaid read"),1,"v1",lambda *_:((1,1,0),cost))
 
+    def test_malformed_query_and_state(self):
+        for request in (4,"100",(1,False,0),[0,1,0],(0,1)):
+            with self.assertRaisesRegex(ValueError,"Invalid or repeated"):
+                key.fit(key.WIDE,lambda m:self.fail("unpaid read"),1,"v1",lambda *_:(request,0))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"learner.json"
+            for obj in ({},None,{"model":None,"sha256":None}):
+                path.write_text(json.dumps(obj))
+                with self.assertRaisesRegex(ValueError,"Malformed"):
+                    key.load(path)
+            path.unlink()
+            key.save(path,fit() | {"lineage":[{}]})
+            with self.assertRaisesRegex(ValueError,"disagrees"):
+                key.load(path)
+
     def test_participant_export_without_code(self):
         from zipfile import ZipFile
         with tempfile.TemporaryDirectory() as folder, ZipFile(BASE/"desk.zip") as archive:
@@ -208,5 +223,31 @@ class Investigations(unittest.TestCase):
                     item = item["rows"][0]
                 item[field] = "different"
                 path.write_text(json.dumps(data))
-                self.assertNotEqual(run("check_investigation.py",path).returncode,0)
+                rejection=run("check_investigation.py",path)
+                self.assertNotEqual(rejection.returncode,0)
+                self.assertEqual(rejection.stdout,"")
                 self.assertNotEqual(run("investigate.py","--recount",path).returncode,0)
+
+    def test_previously_accepted_score_substitutions(self):
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as folder, ZipFile(BASE/"desk.zip") as archive:
+            archive.extractall(folder)
+            raw = subprocess.check_output([sys.executable,"-ISB","investigate.py","--json"],cwd=folder)
+            for change in ("erase loss","omit attempt","remove review","inject current answer"):
+                log = json.loads(raw)
+                if change=="erase loss":
+                    log["edits"][5]["old"][2] = None
+                elif change=="omit attempt":
+                    log["edits"][3]["attempts"].pop(0)
+                elif change=="remove review":
+                    log["waves"][0]["rows"][0]["checked"] = False
+                else:
+                    value = [2,"Return orders within 45 days."]
+                    log["scale"][0]["rows"][0].update(pool=[value],checks=[2],sent=value)
+                path = Path(folder)/"run.json"
+                path.write_text(json.dumps(log))
+                for cmd in (["check_investigation.py"],["investigate.py","--recount"]):
+                    result = subprocess.run([sys.executable,"-ISB",*cmd,path],cwd=folder,
+                                            capture_output=True,timeout=10)
+                    self.assertNotEqual(result.returncode,0,change)
+                    self.assertEqual(result.stdout,b"",change)
