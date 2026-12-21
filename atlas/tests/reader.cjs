@@ -53,11 +53,13 @@ const data=value=>({name:'data.json',mimeType:'application/json',buffer:Buffer.f
  const fresh=await open();await visit(fresh,'explore/notebook/');await fresh.waitForSelector('#note:visible');
  await fresh.setInputFiles('#restore',data(backup));await fresh.waitForSelector('#shelf button');
  assert.equal(await fresh.locator('#fields textarea').nth(4).inputValue(),'private-note-control');
- await fresh.setInputFiles('#reply',dir+'/bounded.json');await fresh.waitForSelector('#apply:visible');await fresh.click('#apply');await fresh.waitForSelector('#shelf button:nth-of-type(2)');
+ await fresh.setInputFiles('#reply',dir+'/bounded.json');await fresh.waitForSelector('#apply:visible');await fresh.click('#apply');await fresh.locator('#shelf button').nth(1).waitFor();
+ const forked=await download(fresh,'#backup','forked.json');
+ assert.deepEqual(forked.notes.map(r=>r.data.scenario.retention).sort(),['bounded','full']);
  await fresh.locator('#shelf button').first().click();assert.match(await fresh.textContent('#selected'),/full/);
  backup.notes[0].data.fields[0]='modified';await fresh.setInputFiles('#restore',data(backup));await fresh.waitForSelector('#notes-status:text("Rejected")');
  assert.equal(await fresh.locator('#shelf button').count(),2);
- await fresh.click('#remove');assert.equal(await fresh.locator('#shelf button').count(),1);
+ await fresh.click('#remove');await fresh.waitForFunction(()=>document.querySelectorAll('#shelf button').length===1);assert.equal(await fresh.locator('#shelf button').count(),1);
  await fresh.close();
  const m=await open();
  for(const path of ['explore/','explore/search/','explore/gemma/','explore/map/','explore/library/','explore/evidence/','explore/frontier/','explore/kits/','explore/notebook/','architecture/','reader/first-lesson.html','papers/viea.html']){
