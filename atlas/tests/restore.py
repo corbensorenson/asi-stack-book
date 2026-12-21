@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as t:
     (temp/'stage').unlink();shutil.copytree(root/'stage',temp/'stage')
     (temp/'stage/dist/server/index.js').write_text('changed')
     reject('changed worker',lambda:candidate.inspect(temp,pin))
-    for field,v in [('book','0'*40),('pin',''),('adapter','0'*40)]:
+    for field,v in [('book',candidate.git('rev-parse','7d5de135b')),('pin',''),('adapter','0'*40)]:
         opts=dict(book=d['book'],adapter=d['adapter'],pin=d['book_pin'],bundle=bundle,out=temp/'refused',history=old)
         opts[field]=v
         reject('unexpected '+field,lambda:candidate.build(argparse.Namespace(**opts)))

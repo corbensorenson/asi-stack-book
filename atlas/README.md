@@ -1,6 +1,6 @@
 # The ASI Stack · private Site
 
-The book repository remains the editorial source. The owner-only Site uses the verified production book from Actions run 50792995182 at `9dc787ac7689b98563782e649a5ab4a42f7c58e8`. The official index lives at the root and the new interface and its distinct index live under `/explore/`. See [progress](PROGRESS.md) and [launch decisions](LAUNCH.md). No deployment is performed by the verification workflow.
+The book repository remains the editorial source. See [the local Shaw revision](REVISION.md) for the current candidate and its verification procedure. The instructions below describe historical v4. The owner-only Site uses the verified production book from Actions run 50792995182 at `9dc787ac7689b98563782e649a5ab4a42f7c58e8`. The official index lives at the root and the new interface and its distinct index live under `/explore/`. See [progress](PROGRESS.md) and [launch decisions](LAUNCH.md). No deployment is performed by the verification workflow.
 
 ## Restore the working build
 
@@ -39,7 +39,6 @@ R="$PWD" P="$PWD/build/p01-p10" T="$S" python -ISB "$A/accept-order.py"
 node tests/check_architecture.cjs "$S"
 node tests/check_notice_budget.cjs "$S/appendices/research-experiment-templates.html"
 python -ISB tests/test_intelligence_development_discovery.py "$S"
-python -B atlas/receipts.py "$A" "$D"
 ```
 
 The optional third rebuild argument runs the original audit reconciliation. Keep the audit directory private. Rebuild uses Git archive of `28532e8348bbb309853c899b10ed53e7096025a9` because the historical frontend fingerprint includes the Python adapter files. The Worker wrapper and tests were finalized afterwards. The separately reproduced Worker SHA-256 is `541a3a6ac7fe78f8e4a3e2102df1ed9dc9ad3a6d596c83d9c2484edf81eecae1`. A new edition must update the approved source, aliases, frozen routes where needed, new adapter commit, checksums and release receipts together. Do not discard a mismatch to promote a new build. CI runs manually on a full checkout. Time-limited Actions artifacts can expire. The deployment step is separate and restricted.

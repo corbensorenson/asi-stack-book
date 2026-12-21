@@ -88,4 +88,3 @@ print('without producer grader',e.lift_recount(log),e.verify_attempt(attempt,pla
 log['rows'][0]['passes']=77
 reject('77 passes',lambda:e.lift_recount(log))
 reject('plan renamed',lambda:e.verify_attempt(attempt,dict(plan,arm='custom:new')))
-
