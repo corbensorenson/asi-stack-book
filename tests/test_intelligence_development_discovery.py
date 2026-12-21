@@ -336,6 +336,45 @@ def check_practice(site, reader):
             reader.verify_kit(site/edition/practice["replay"]["path"], practice["replay"])
 
 
+def check_investigations(site,reader):
+    from copy import deepcopy
+    from statistics import median
+    for prefix in ("","latest"):
+        root=(site/prefix).as_uri()+"/"
+        sample=reader.find_passages(root,["parameter-history","Gemma 4","Qwen 4","DeepSeek V4.1","Ouro-2.6B"],trace=True)
+        copy=deepcopy(sample)
+        short=reader.brief(sample)["queries"]
+        assert copy==sample
+        match=short[0]["matches"][0]
+        assert all(match[k] for k in ("decision","comparator","limit","artifact","next_observation"))
+        assert match["companion"]["url"].startswith(root)
+        assert [x["global_key"] for x in match["companion"]["example"]]==[[8,256],[1,512]]
+        assert [len(x["checkpoints"]) for x in short[1:]]==[5,1,2,1]
+        for question in ("Gemma 4 88B","Qwen/Qwen4-1000B"):
+            reply=reader.find_passages(root,[question])["queries"][0]
+            assert not reply["matches"] and reply["boundary"]=="unknown checkpoint"
+    for r in json.loads((site/"architecture/layers.json").read_bytes())["models"]:
+        reply=reader.find_passages(root,[r["id"]])["queries"][0]
+        assert reply["checkpoints"]==[r["id"]],r["id"]
+    panel=json.loads((ROOT/"tests/investigation_questions.json").read_text())
+    hits=[0,0,0]
+    sizes,requests=[],[]
+    for i,(question,expected) in enumerate(panel):
+        q,again=reader.find_passages(root,[question,question],trace=True)["queries"]
+        assert again["trace"]["bytes"]==0 and q["matches"]==again["matches"]
+        if i>=24:
+            assert q["boundary"]=="scope rejection" and bool(q["matches"])==(i==25),question
+        else:
+            sizes.append(q["trace"]["bytes"])
+            requests.append(q["trace"]["requests"])
+            if any(m["id"].endswith("#"+expected) for m in q["matches"]):
+                hits[i//8]+=1
+            elif q["matches"]:
+                assert q["matches"][0]["confidence"]=="possible lesson",question
+    assert min(hits)>=6 and sum(hits)>=20 and median(sizes)<=81920 and median(requests)<=6,(hits,sizes,requests)
+    print("Investigation development hits",hits,"median",median(sizes),median(requests))
+
+
 def check_site(site):
     """Run explicitly on an assembled candidate. Print a compact reviewable trace."""
     from collections import Counter
@@ -399,6 +438,7 @@ def check_site(site):
                 assert other["alternate_edition"]["url"] == packet["url"]
             count += 1
     check_practice(site, reader)
+    check_investigations(site, reader)
     print(revision, count, "revision checks", dict(cold))
     print("All expected leading routes and required top-two alternatives found. No false support on controls.")
 

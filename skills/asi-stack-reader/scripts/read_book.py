@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read ASI Stack records and verify the SciFact example with Python's standard library."""
 import argparse
+from copy import deepcopy
 from hashlib import sha256
 import json
 import re
@@ -205,6 +206,102 @@ def symptom_routes(key):
             if terms.intersection(first.split()) and terms.intersection(second.split())]
 
 
+def compact_name(text):
+    return re.sub("[^a-z0-9]","",text.casefold())
+
+
+def checkpoints(query,names):
+    """Prefer a publisher-qualified identity. A generation may identify several variants."""
+    slug=compact_name(query)
+    if not slug:
+        return []
+    exact=[n for n in names if slug in (compact_name(n),compact_name(n.split("/")[-1]))]
+    if exact:
+        return exact
+    matches=[]
+    for n in names:
+        label=compact_name(n.split("/")[-1])
+        generation = re.match(r"(?:gemma-|qwen|deepseek-v)\d+(?:\.\d+)?", n.split("/")[-1].lower())
+        if label.startswith(slug) and len(slug)>=4 and (
+                not slug[-1].isdigit() or generation and slug==compact_name(generation[0])):
+            matches.append(n)
+        elif slug in ("gemmae2b","gemmae4b") and label.startswith("gemma") and label.endswith(slug[-3:]):
+            matches.append(n)
+        elif label.endswith(slug) and re.fullmatch(r"e\db|\d+b[a-z]\d+b",slug):
+            matches.append(n)
+        elif label.endswith(("it","pt","instruct","base")) and re.sub("(it|pt|instruct|base)$","",label)==slug:
+            matches.append(n)
+    return matches
+
+
+def terms_for(key):
+    words=set(re.findall(r"[a-z]+|[0-9]+",key.lower()))
+    for group in (
+        "head heads", "weight weights parameter parameters", "layer layers depth block blocks",
+        "check checks inspect inspection verify validate validation verification", "notice bulletin announcement memo",
+        "revision revisions amendment version drafts draft", "approval approved signoff corrected correction",
+        "customer customers", "label labels feedback", "buy buying pay paid purchase priced",
+        "lift elevator", "train station railway rail", "booking reservation seat", "receipt acknowledgement acknowledgment",
+        "application execution computation passes", "tied tying shared repeated repeating recurring recurrent recurrence",
+        "memory footprint cache kv", "restore recovery recover outage", "practice rehearse simulate",
+        "cost price cheapest afford", "download editable offline kit", "hold withheld refusal abstain",
+        "missed missed opportunity miss", "time timed timeout", "expert experts"):
+        if words.intersection(group.split()):
+            words.update(group.split())
+    return words
+
+
+def investigate(key, library, method="hybrid"):
+    """Rank descriptions using two independent concepts, then consult older activity cues."""
+    original=symptom_routes(key) or activity_routes(key)
+    if not library or method=="phrase":
+        return original
+    terms=terms_for(key)
+    literal=set(key.split())
+    scores={}
+    for target,(words,*_) in library["lessons"].items():
+        common=terms.intersection(words.split())
+        if len(common)>=2 and len(literal & set(words.split()))>=2:
+            scores[target]=len(common)
+    if method=="lexical":
+        return sorted(scores,key=lambda k:-scores[k])
+    rules=(
+        ("parameter-history","qwen gemma deepseek ouro huginn mamba nemotron mixtral","token layer memory release experts models attention pattern architecture config card count write reply used mean activated activation equivalent"),
+        ("parameter-history","layer cache weight heads prefill experts","memory context width expert parameter recurrence model models block depth"),
+        ("notice-skill","labels feedback","buy paid wrong repay cost examples"),
+        ("notice-skill","signoff corrected","old notice revision"),
+        ("notice-skill","learned shortcut","loses loss ordinary simple rival"),
+        ("notice-budget","draft translation notice revision publisher kiosk desk","customer first verify cost inspect check file bill result saved browser phone"),
+        ("notice-budget","missed opportunity","refusal hold release"),
+        ("notice-budget","agent","open browser return exchange"),
+        ("last-shift-kit","reservation transaction","receipt retry acknowledgement timeout click"),
+        ("withdrawal-drill","status source","reservation disappeared missing old"),
+        ("withdrawal-drill","service system","recovery outage practice"),
+        ("editor-test","station lift","rule transfer connection walking passenger"),
+        ("five-paths","exercise lesson","editable offline python reset"),
+    )
+    hits=[]
+    for target,left,right in rules:
+        a,b=terms.intersection(left.split()),terms.intersection(right.split())
+        if a and b and len(a|b)>=2 and target not in hits:
+            hits.append(target)
+    # Preserve precise symptom pairs, with the more specific loss or transaction first.
+    if hits:
+        return list(dict.fromkeys(hits+original))
+    return original or [k for k in sorted(scores,key=lambda k:-scores[k]) if scores[k]>=3]
+
+
+def evidence_gap(terms):
+    if terms & {"superintelligence","superintelligent","outperforming","unbeatable"}:
+        return "No justified universal performance or intelligence threshold."
+    if terms & {"speed","latency","throughput","timed","fastest"} and terms & {"gpu","device","laptop","hardware","measured"}:
+        return "No matched runtime measurement for that device."
+    if (terms & {"classroom","students","people","learners","staff","operators","human","crews"} and
+        terms & {"trial","study","improved","improves","finished","quicker","faster","sooner","unaided","scores"}):
+        return "No participant or operational outcome is established by these examples."
+    return None
+
+
 class Snapshot:
     """One request batch, pinned to the first response. No persistent cache."""
     def __init__(self, base):
@@ -296,23 +393,36 @@ class Snapshot:
             return ranked(rows, query, limit, scope)
         if self.index.get("word_lookup"):
             terms = set(key.split())
-            outside = scope_limit(terms)
-            mixed = outside and terms.intersection({"practice","simulate","exercise"}) and "and" in terms
+            library = self.index.get("investigations")
+            names = checkpoints(query,library["checkpoints"]) if library and scope in (None,"technical") else []
+            gap = evidence_gap(terms)
+            practice = terms & {"practice","simulate","exercise","rehearse","try","drill"}
+            outside = gap or scope_limit(terms)
+            if practice and not gap and not terms & {"did","has","howmany","observed","helped","improved","faster","help","recovered"}:
+                outside = False
+            mixed = outside and practice and "and" in terms
+            # Reject bare checkpoint-like names only. Longer questions need intent matching.
+            if library and not names and ("/" in query or len(terms)<=6) and re.fullmatch(r"(?:(?:google|qwen|deepseekai|bytedance)?(?:qwen|gemma|deepseek|ouro|huginn))v?\d+[a-z0-9]*",compact_name(query)) and not set(key.split())&{"why","how","can","what","does","uses","versus","vs","compare","with"}:
+                result = ranked([],query,limit,scope)
+                result.update(reason="Checkpoint unavailable in this snapshot.",boundary="unknown checkpoint")
+                return result
             if outside and not mixed:
                 result = ranked([], query, limit, scope)
-                result.update(reason="Independent field or learning outcomes are unavailable from practice.",
+                result.update(reason=gap or "Independent field or learning outcomes are unavailable from practice.",
                               boundary="scope rejection")
                 return result
             # Preserve the curated catalog for short subject searches, where
             # two shared words would otherwise let a chapter displace a study.
-            if scope is None and len(key.split()) == 2:
+            if scope is None and len(key.split()) == 2 and not names:
                 records = self.read(self.index["evidence_lookup"]["catalog"])["records"]
                 topic, = find_records(records, [query], limit=limit)
                 if topic["matches"]:
                     return topic
             if spec and scope != "evidence":
                 suggestions = []
-                targets = symptom_routes(key) or activity_routes(key)
+                targets = ["parameter-history"] if names else investigate(key,library)
+                if mixed and "notice" in terms:
+                    targets = ["notice-budget"]
                 if mixed and not targets:
                     targets = ["five-paths"]
                 for target in targets[:2]:
@@ -329,8 +439,11 @@ class Snapshot:
                 if suggestions:
                     result = ranked(suggestions, query, limit, scope)
                     result.update(status="lesson_lead",reason="Related symptom and task. Check the lesson before drawing a conclusion.")
+                    if names:
+                        result.update(checkpoints=names,ambiguous=len(names)>1,
+                                      follow_up="Choose a checkpoint by full ID." if len(names)>1 else None)
                     if mixed:
-                        result.update(boundary="scope rejection",reason="Practice only. Independent outcome unavailable.")
+                        result.update(boundary="scope rejection",reason=gap or "Practice only. Independent outcome unavailable.")
                     return result
             leads = self.leads(key, scope)
             if leads:
@@ -403,11 +516,12 @@ def check_practice(row, packet, path):
 
 
 def brief(result):
+    result=deepcopy(result)
     for query in result["queries"]:
         for row in query["matches"]:
             item = row.get("decision", row.get("practice", {}))
             summary = dict(id=row["id"], title=row["title"], confidence=row["confidence"],
-                           reason=row.get("cue",row["matched_by"]), passage=row["section_url"],
+                           reason=row.get("cue",row["matched_by"]), passage=row.get("local_section",row["section_url"]),
                            decision=item.get("decision", item.get("task")), comparator=item.get("alternative"),
                            assumption=item.get("assumptions"), limit=item.get("limit", row.get("limit")),
                            evidence=item.get("url", row.get("url")), next_observation=item.get("unknown"),
@@ -417,9 +531,20 @@ def brief(result):
                 summary.update(decision=summary["decision"] or task, comparator=summary["comparator"] or comparator,
                                next_observation=summary["next_observation"] or probe,
                                limit=summary["limit"] or "Lesson lead only. Check the cited scope before use.")
+            if "investigation" in row:
+                _,decision,rival,test,limit=row["investigation"]
+                summary.update(decision=summary["decision"] or decision,comparator=summary["comparator"] or rival,
+                    next_observation=summary["next_observation"] or test,limit=summary["limit"] or limit)
+            if "local_section" in row:
+                summary["evidence"]=row["local_section"]
+            if "companion" in row:
+                c=row["companion"]
+                summary.update(companion=c,artifact=c["offline"],passage=c["url"],evidence=c["sources"],
+                               assumption="One BF16 sequence, explicit eviction, no shared prefix")
             row.clear()
             row.update(summary)
-        query["trace"] = {k:query["trace"][k] for k in ("requests", "bytes")}
+        if "trace" in query:
+            query["trace"] = {k:query["trace"][k] for k in ("requests", "bytes")}
     return result
 
 
@@ -460,6 +585,22 @@ def find_passages(base, queries, *, scope=None, limit=2, trace=False, verify=Non
                 for field in ("title", "kind", "practice_path", "decision_path", "companion"):
                     if field in exact[0]:
                         row[field] = exact[0][field]
+            library = snapshot.index.get("investigations",{})
+            anchor=row["id"].partition("#")[2]
+            if anchor in library.get("lessons",{}):
+                row["investigation"]=library["lessons"][anchor]
+                row["local_section"]=urljoin(snapshot.base,row["section_url"].removeprefix(BOOK))
+            if "companion" in row:
+                c=row["companion"]
+                if (c.get("version")!="architecture/1" or c.get("requires_explicit_execution") is not True
+                    or c.get("url")!=BOOK+"architecture/index.html" or any(
+                    c.get(k)!="architecture/"+f for k,f in (("profiles","layers.json"),("sources","sources.json"),("offline","compare.py")))):
+                    raise ValueError("Unrecognized comparison companion")
+                row["companion"]=dict(c,url=urljoin(snapshot.base,"architecture/index.html"),
+                     comparison="architecture/2" if library else "architecture/1",
+                     reader=urljoin(snapshot.base,"reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader") if library else None,
+                     comparison_url=urljoin(snapshot.base,"architecture/index.html#branches") if library else None,
+                     example=library.get("branches"),disagreement=library.get("disagreement"),checkpoints=result.get("checkpoints",[]))
             row["confidence"] = {"lesson":"possible lesson", "topic":"topic only"}.get(
                 row["matched_by"], "matched index entry")
             path = row.get("decision_path")

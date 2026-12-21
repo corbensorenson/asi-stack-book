@@ -1076,6 +1076,35 @@ def link_editions(site, files, commit, read, routes):
     files.write(site / PASSAGE_EDITIONS, serialize(dict(source_commit=commit, pairs=pairs)))
 
 
+def investigations(data):
+    """Small discovery vocabulary. Facts here are projections of the checked profiles."""
+    index = {r["id"]:r for r in data["models"]}
+    a,b = (index["google/gemma-"+suffix] for suffix in ("3-12b-pt","4-12B-it"))
+    branch = [dict(id=r["id"],global_key=[r["global_kv_override"] or r["kv_heads"],
+                       r["global_dim_override"] or r["head_dim"]],
+                   source=r["config"] or r["evidence"]["inheritance"]["locator"]) for r in (a,b)]
+    return dict(checkpoints=list(index),branches=branch,
+                disagreement=dict(id="ByteDance/Ouro-2.6B",card_layers=24,
+                                  config_layers=index["ByteDance/Ouro-2.6B"]["blocks"],
+                                  report=index["ByteDance/Ouro-2.6B"]["references"][0]),
+                reader="reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader",
+                lessons={
+        "parameter-history": ["architecture parameter weight attention depth layer head expert sparse cache context recurrence block prefill decode footprint",
+                              "Compare access and stored weights", "same schedule", "Change eviction. Inspect retained arrays.", "No measured speed or intelligence threshold"],
+        "notice-budget": ["notice bulletin customer draft inspect revision kiosk translation verification check hold refusal available missed release browser",
+                          NOTICES["notice-budget"], "newest first", "Trace which request runs out of checks", "Fictional service"],
+        "notice-skill": ["training acquisition purchase publisher correction approval signoff stale observation label feedback cost learner",
+                         NOTICES["notice-skill"], "free cue", "Buy a different rank and replay at equal cost", "Constructed worlds only"],
+        "editor-test": ["edit lift transfer walking station railway threshold diagnostic patch arithmetic solver elevator",
+                        "Choose a threshold after a paid diagnostic", "target arithmetic", "Count retained and lost trips", "Synthetic transfers"],
+        "last-shift-kit": ["rider receiver lost retry reservation booking transaction duplicate receipt request",
+                           "Recover an uncertain effect", "retry immediately", "Count duplicate effects", "No field trial"],
+        "withdrawal-drill": ["recovery service restore fallback outage withdrawal missing status source",
+                            "Remove a source", "ordinary fallback", "Inspect unclosed obligations", "Simulated only"],
+        "five-paths": ["offline editable code exercise phone paper download start lesson browser",
+                       "Choose a starting mode", "paper", "Predict and change one input", "Practice only"]})
+
+
 def publish(site, files, commit, read):
     from book_knowledge_graph import PASSAGES
 
@@ -1153,6 +1182,7 @@ def publish(site, files, commit, read):
     for path, packet in route_shards(subject["volumes"], lookup_rows(records), commit, manifest["snapshot_id"]):
         files.write(site / path, serialize(packet))
     index = dict(schema_version="asi-stack.agent-index.v1", book_url=BOOK, source_commit=commit,
+                 investigations=investigations(json.loads(read("assets/architecture/layers.json"))),
                  word_lookup=WORD_LOOKUP,
                  route_lookup=dict(version=1, template=SECTION_LOOKUP, prefix_length=2),
                  snapshot_id=manifest["snapshot_id"], project_mining=PROJECT_MINING, passage_editions=PASSAGE_EDITIONS,
