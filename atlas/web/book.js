@@ -98,3 +98,19 @@ if(document.getElementById('all-tokens')){
     if(labels.length){const a=document.createElement('a');a.href='/explore/map/';a.textContent='Return to reading connections';labels[0].after(a)}
   }
 })();
+(() => {
+ const menu=document.querySelector('.atlas-menu');
+ if(menu){
+   menu.onkeydown=e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}};
+   document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+   menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
+ }
+ const target=document.querySelector('main');
+ if(target)target.addEventListener('click',e=>{
+   const a=e.target.closest('a'),section=a?.closest('section[id]');
+   if(a&&section&&a.origin===location.origin&&a.pathname!==location.pathname)
+     history.replaceState(history.state,'','#'+encodeURIComponent(section.id));
+ });
+ addEventListener('beforeprint',()=>document.querySelectorAll('main details:not([open])').forEach(el=>{el.dataset.printOpen='';el.open=true}));
+ addEventListener('afterprint',()=>document.querySelectorAll('[data-print-open]').forEach(el=>{el.open=false;delete el.dataset.printOpen}));
+})();

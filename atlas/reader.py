@@ -22,6 +22,11 @@ def augment(src,p,doc,revision):
 <a data-hop href="/explore/evidence/#{owner['core_claim_id']}">Check this claim</a></p>'''
     action='Show the technical basis' if here else 'Reader and evidence'
     lead='' if here else f'<p><a data-hop href="/{u["public_path"]}">Owning Reader unit · {e(u["title"])}</a></p>'
+    if here:
+        entries='<p>These chapters contribute to the whole unit. A chapter link may cover more than this passage.</p>'+entries
+    else:
+        k=p.split('/')[-1][:-5]
+        entries+=f'<p><a href="/explore/library/?chapter={k}">Chapter sources</a> · <a href="/products/evidence-registry/bibliographies/{k}.html">Citations and passage references</a></p>'
     source=u['human_reader_source_sha256'] if here else next(o['technical_source_sha256'] for o in u['owners'] if o['live_technical_path']==p)
     panel=f'''<div class="atlas-reader" data-unit="{u['unit_id']}" data-source="{source}" data-reader="{u['human_reader_source_sha256']}" data-page="{p}">
 <details><summary>{action}</summary><p>{e(u['central_question'])}</p>{lead}{entries}

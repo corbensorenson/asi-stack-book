@@ -145,7 +145,7 @@ def enhance(p,doc,ui,src,nodes):
     doc=doc.replace('return filterRegex.test(href) || localhostRegex.test(href)','return new URL(href, location.href).origin === location.origin || filterRegex.test(href) || localhostRegex.test(href)')
     doc=doc.replace('site_libs/quarto-html/quarto.js"', 'site_libs/quarto-html/atlas-quarto.js"')
     doc=reader.augment(src,p,doc,BOOK)
-    head=f'<meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}"><link rel="stylesheet" href="/explore/book.css"><script defer src="/explore/book.js"></script>'
+    head=f'<meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}"><link rel="stylesheet" href="/explore/book.css"><link rel="stylesheet" href="/explore/menu.css"><script defer src="/explore/book.js"></script>'
     if 'rel="canonical"' not in doc: head+=f'<link rel="canonical" href="{PUBLIC+p}">'
     head+='<meta name="atlas-path" content="'+esc(p)+'">'
     if p=='architecture/index.html':
@@ -153,7 +153,9 @@ def enhance(p,doc,ui,src,nodes):
         doc=doc.replace('</html>', '<script>'+v1[v1.index('function plain('):v1.index('const murl')]+'</script></html>')
         head+='<script defer src="/explore/experiment.js"></script>'
         doc=doc.replace('<section class="compare" id="compare">','<section class="compare" id="compare"><div class="atlas-lab"><a href="/explore/gemma/">Predict the 12B result</a> · <a href="#branches">Inspect global keys</a> · <a href="/reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html#parameter-history-reader">Return to Unit 19</a><div id="geometry"></div><details><summary>Restore a historical Atlas v1 file</summary><input type="file" id="historical" accept=".json" aria-label="Historical scenario"><p id="conversion" role="status"></p></details></div>')
-    nav='<aside id="atlas-bar" aria-label="Research edition"><a href="/explore/">Explore the stack</a><a href="/explore/search/">Search</a><a href="/reader/">Reader</a><a href="/products/architecture-reference/">Reference</a><a href="/products/evidence-registry/">Evidence</a><a href="/explore/notebook/">Notebook</a></aside>'
+    nav='<aside id="atlas-bar" aria-label="Research edition"><a href="/explore/">The ASI Stack</a><a href="/reader/first-lesson.html#train-puzzle">Try the train puzzle</a><a href="/explore/search/">Ask or find an ID</a>'+menu()+'<a href="/explore/notebook/">Notebook</a></aside>'
+    if p.endswith('.html'):
+        doc=doc.replace('id="quarto-search"', 'id="quarto-search" aria-label="Find words in this volume" title="Find words in this volume"')
     base='../'*p.count('/')
     head=head.replace('href="/explore/', 'href="'+base+'explore/').replace('src="/explore/','src="'+base+'explore/')
     doc=doc.replace('src="/explore/reader.js"','src="'+base+'explore/reader.js"')
@@ -165,17 +167,29 @@ def enhance(p,doc,ui,src,nodes):
         return re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+nav,doc,count=1,flags=re.I)
     return re.sub(r'<(?:header|main|nav|article|h1|section)\b',lambda m:nav+m[0],doc,count=1,flags=re.I)
 
+def menu():
+    return """<details class="atlas-menu"><summary>Browse</summary><div>
+<a href="/reader/">Reader</a> · 26 units for a continuous explanation
+<a href="/products/architecture-reference/">Technical reference</a> · all 89 chapters
+<a href="/explore/map/">Reading connections</a>
+<a href="/explore/evidence/">Research evidence</a>
+<a href="/explore/library/">Sources</a>
+<a href="/architecture/">Models</a>
+<a href="/explore/agents/">Agent access</a>
+<a href="/products/narrative-book/">Historical candidate</a> · 22 entries in an earlier condensed edition
+</div></details>"""
+
 def pages(src,out,nodes,ui,models,volumes):
     def page(name,title,body):
         target=out/name
         target.parent.mkdir(exist_ok=True,parents=True)
         target.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title} · The ASI Stack</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="book-revision" content="{BOOK}"><meta name="atlas-build" content="{ui}">
-<link rel="icon" href="/explore/stack.svg"><link rel="stylesheet" href="/explore/style.css"><script defer src="/explore/book.js"></script></head>
+<link rel="icon" href="/explore/stack.svg"><link rel="stylesheet" href="/explore/style.css"><link rel="stylesheet" href="/explore/menu.css"><script defer src="/explore/book.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="bar wrap"><a class="brand" href="/explore/"><img width="34" height="34" src="/explore/stack.svg" alt="">The ASI Stack</a>
-<nav><a href="/">Book</a><a href="/reader/">Reader</a><a href="/architecture/">Architectures</a><a href="/explore/map/">Map</a><a href="/explore/notebook/">Notebook</a></nav>
-<div class="actions"><a class="btn" href="/explore/search/">Search</a></div></div></header>
-<main id="main">{body}</main><footer><div class="wrap top"><a href="/">Complete book</a><a href="/explore/agents/">Research tools</a><a href="/agent-index.json">Agent index</a><a href="/explore/guide.json">Reader text, profiles and directory (JSON)</a><a href="/explore/release.json">Edition {BOOK[:9]}</a></div></footer></body></html>''')
+<nav aria-label="Edition"><a href="/reader/first-lesson.html#train-puzzle">Try the train puzzle</a>{menu()}<a href="/explore/notebook/">Notebook</a></nav>
+<div class="actions"><a class="btn" href="/explore/search/">Ask or find an ID</a></div></div></header>
+<main id="main">{body}</main><footer><div class="wrap top"><a href="/">Complete book</a><a href="/explore/agents/">Agent access</a> · <a href="/agent-index.json">Agent index</a><a href="/explore/guide.json">Reader text, profiles and directory (JSON)</a><a href="/explore/release.json">Edition {BOOK[:9]}</a></div></footer></body></html>''')
     js='import {stack,thumb} from "./art.js";console.log(JSON.stringify([stack(),thumb(0),thumb(1),thumb(2)]))'
     art=json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=out))
     art[0]=re.sub(r'#map/(\d+)',lambda m:'/explore/map/#unit-'+m[1].zfill(2),art[0])
@@ -202,7 +216,7 @@ def pages(src,out,nodes,ui,models,volumes):
     page('search/index.html','Search','''<div class="wrap page story"><h1>Find a question or record</h1>
 <form id="ask"><label for="question">Question, title or exact identifier</label><input type="search" maxlength="300" id="question" name="question" class="field" required placeholder="Why do two Gemma 12B models need different caches?"><div class="row"><select name="collection" aria-label="Collection"><option value="">All collections</option>'''+''.join(f'<option>{c}</option>' for c in ['Model','Reader','Chapter','Passage','Paper','Proof','Case','Term','Claim','Study','Run','Source'])+'''</select><button class="btn primary">Search</button></div></form>
 <p role="status" id="search-status"></p><ol id="hits"></ol>
-<p><a href="/explore/gemma/">Compare two 12B models</a> · <a href="/products/architecture-reference/">Chapter directory</a> · <a href="/products/evidence-registry/">Evidence</a> · <a href="/explore/agents/">Research tools</a><a href="/agent-index.json">Agent index</a></p></div><script defer src="/explore/resolve.js"></script><script defer src="/explore/search.js"></script>''')
+<p><a href="/explore/gemma/">Compare two 12B models</a> · <a href="/products/architecture-reference/">Chapter directory</a> · <a href="/products/evidence-registry/">Evidence</a> · <a href="/explore/agents/">Agent access</a> · <a href="/agent-index.json">Agent index</a></p></div><script defer src="/explore/resolve.js"></script><script defer src="/explore/search.js"></script>''')
     page('../404.html','Missing record','<div class="wrap page"><h1>Record unavailable</h1><p>Check the edition or the spelling of the identifier.</p><a href="/explore/search/">Search by exact ID</a> · <a href="/versions/index.json">Edition history</a> · <a href="/explore/">Explore the book</a></div>')
 
 if __name__=='__main__':

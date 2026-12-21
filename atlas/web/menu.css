@@ -1,0 +1,8 @@
+.atlas-menu{position:relative;max-width:100%;font:500 15px/1.5 system-ui,sans-serif}
+.atlas-menu summary{cursor:pointer;display:list-item}
+.atlas-menu>div{position:absolute;z-index:1100;left:50%;transform:translateX(-50%);top:2em;background:#102444;color:#fff;border:1px solid #8499b9;border-radius:.65rem;box-shadow:0 12px 32px #10244430;width:min(19rem,88vw);max-height:68vh;overflow:auto;padding:.9rem 1.2rem}
+.atlas-menu>div a{display:block!important;color:white!important;text-decoration:underline;height:auto;padding:.28rem 0}
+@media(max-width:760px){.atlas-menu>div{position:fixed;top:6rem}.atlas-menu[open]{z-index:1010}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){button,summary,select{border:1px solid ButtonText}svg text{fill:CanvasText}svg line{stroke:CanvasText}}
+@media print{.atlas-menu{display:none!important}main details{break-inside:auto}main details>*{display:block}main a[href^="https://"]::after{content:" (" attr(href) ")";overflow-wrap:anywhere;font-size:80%}}

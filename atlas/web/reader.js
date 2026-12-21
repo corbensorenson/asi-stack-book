@@ -74,16 +74,29 @@
         if(!keep('atlas.passage',passage)){tell('Storage unavailable. Copy the citation before opening the notebook.');return}
         location.href='/explore/notebook/?from=passage';
       });
-      const anchor=s.id;
+      button(editionBox,'Copy citation',async()=>{
+        choose(s);const r=await snapshot(book());
+        const citation=[r.title,document.title,r.canonical,'Book '+r.edition,'Source '+r.source,'Section '+r.section].join(' · ');
+        try{await navigator.clipboard.writeText(citation);tell('Copied citation for '+r.title)}
+        catch{const t=document.createElement('textarea');t.readOnly=true;t.value=citation;t.setAttribute('aria-label','Citation');editionBox.append(t);t.select()}
+      });
+      const owner=page.split('/').pop().replace('.html','');
+      const anchor=(page.startsWith('reader/')?unit:owner)+'#'+s.id;
       citations.link(editionBox,'/explore/search/#q='+encodeURIComponent(anchor),'Look up this heading');
-      citations.link(editionBox,'/explore/library/?chapter='+encodeURIComponent(page.split('/').pop().replace('.html','')),'Chapter sources');
+      if(page.startsWith('reader/'))citations.link(editionBox,'/explore/map/#'+unit,'How this unit connects');
+      if(['prefix-length-cost','parity-start'].includes(s.id))citations.link(editionBox,'/explore/search/#q=Shaw','Find Shaw and both chapter uses');
       editionBox.querySelectorAll('a').forEach(a=>a.onclick=()=>choose(s));
     });
     actions.append(editionBox);h.after(actions);
   }
   button(box,'Smaller',()=>{size=zoom(Math.max(90,size-10));keep('atlas.size',size)});
   button(box,'Larger',()=>{size=zoom(Math.min(180,size+10));keep('atlas.size',size)});
+  button(box,'Reset size',()=>{size=zoom(110);keep('atlas.size',size)});
   button(box,'Saved passages',library);
+  modal.setAttribute('aria-label','Saved passages');
+  panel.querySelectorAll('a[data-hop]').forEach(a=>a.addEventListener('click',()=>{
+    const s=sections.find(s=>s.id===location.hash.slice(1))||current();if(s)choose(s)
+  }));
   button(box,'Export bookmarks',()=>{
     const a=document.createElement('a');a.download='asi-passages.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'passages/3',marks:marks()})]));
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);

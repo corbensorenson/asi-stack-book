@@ -1557,3 +1557,9 @@ article details p {
 article[id^="source-"]{overflow-wrap:anywhere;scroll-margin-top:6rem}
 article[id^="source-"]:target{border-inline-start:3px solid var(--blue);padding-inline-start:1rem}
 article pre{white-space:pre-wrap;overflow-wrap:anywhere}
+header .bar,header nav,header .actions{flex-wrap:wrap;height:auto;gap:.8rem;min-width:0}
+header .bar{padding:.8rem 0}
+header nav{align-items:center}
+header nav a{height:auto}
+@media(max-width:1050px){header{position:static}}
+@media print{.story{max-width:none}body,main,.story{background:white!important;color:black!important}.story *{color:black!important}}
