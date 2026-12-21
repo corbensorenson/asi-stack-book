@@ -301,3 +301,31 @@ its visible menu, history and balance. Legacy `notice/1` replays have weaker
 handles. A trace alone cannot choose in a new state. A count table can,
 but its decisions alone establish neither how it was acquired nor who
 made a prediction or when.
+
+### Audit the purchases and the handoff
+
+Run `python3 -ISB notice_fit.py --audit fitted.json`. Counts can be
+internally consistent while the training story is false. The public answer
+sheet in `notice_check.py` verifies lineage, feature, rank purchases,
+unobserved nulls, outcomes, charges and updates in order. Without that
+assignment only a state can be inspected. The file cannot authenticate
+its author. Compare `--fit passive` with `--fit second` for opposite
+one-rank purchasing rules. The default panel is still available with
+`--panel`.
+
+Start another incident with the first Pine English web request, n1-1,
+and the visible pool [3, 2]. This is a fresh eight units. The saved
+policy chooses again. Neither a check nor release authority carries over.
+
+```sh
+python3 -ISB notice_fit.py --resume fitted.json --next propose check send change send lookup
+```
+
+The receiver has already accepted the first send. The next send is
+denied while delivery is uncertain. Lookup closes the original duty.
+The correction points to that earlier intent and still needs fresh
+authority. Try moving the change after lookup. The original delivery
+stays closed in both cases. A proposal recorded before a file loss
+can be reused because the paid pair and request survive. It supplies
+no current label. Without the learner file the action can be replayed,
+but its attribution to that learner cannot be checked from that action alone.

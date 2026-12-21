@@ -8,13 +8,13 @@ import sys
 if __name__=="__main__":
     sys.path.insert(0,str(Path(__file__).resolve().parent))
 from notice_game import result, settings
-from notice_check import verify
+from notice_check import verify, check_acquisition
 
 # Each demonstration concerns a different revision lineage. Neither Pine nor
 # Cedar participates. The archive name is a perfect shortcut during fitting.
 TRAIN = (("Vale","returns","en",1),("Delta","tickets","fr",0),
          ("Vale","passes","en",1),("Delta","licenses","fr",0))
-MODES = ("full","passive","explore","query","shuffled","noise","blind","cold","publisher")
+MODES = ("full","passive","explore","query","shuffled","noise","blind","cold","publisher","second")
 
 
 def update(counts, cue, labels):
@@ -40,6 +40,8 @@ def fit(mode="full"):
         inspected = [0,1]
         if mode=="passive":
             inspected = [0]
+        elif mode=="second":
+            inspected = [1]
         elif mode=="explore":
             inspected = [i%2]
         elif mode=="query":
@@ -50,7 +52,10 @@ def fit(mode="full"):
             win = int(i>=2)
         labels = [win==j if j in inspected else None for j in range(2)]
         update(state,cue,labels)
-        history.append(dict(lineage=[press,doc,1],feature=cue,labels=labels,
+        cost=2*len(inspected)
+        history.append(dict(task="notice-order/v2",slot=i+1,ranks=[j+1 for j in inspected],
+                            cost=cost,cumulative=(history[-1]["cumulative"] if history else 0)+cost,
+                            lineage=[press,doc,1],feature=cue,labels=labels,
                             before=before,after=scores(state,cue)))
     n = sum(x is not None for h in history for x in h["labels"])
     return seal(mode,state,history,n)
@@ -60,21 +65,22 @@ def checksum(data):
     return sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
 
 
-def seal(mode,state,history,n):
-    saved = dict(task="notice-order/v1",role="return-v1",features=["publisher","locale","pool rank"],
+def seal(mode,state,history,n,task="notice-order/v2"):
+    saved = dict(task=task,role="return-v1",features=["publisher","locale","pool rank"],
                 actions=["newest","second","remaining","hold"],tie="newest",
                 invalidate="role or ordering contract changes",mode=mode,counts=state,
                 paid=history,bill=dict(labels=n,checks=2*n,fit_updates=n,tuning=0,selection=0))
     return saved | dict(checksum=checksum(saved))
 
 
-def load(path):
+def _load(path):
     data = json.loads(path.read_bytes())
-    if not isinstance(data,dict) or "mode" not in data or not data.get("task")=="notice-order/v1":
+    if not isinstance(data,dict) or "mode" not in data or data.get("task") not in ("notice-order/v1","notice-order/v2"):
         raise ValueError("Wrong learner")
     # Accidental damage check only. Grade actions separately even on a valid file.
     if data.pop("checksum",None)!=checksum(data) or data["mode"] not in MODES:
         raise ValueError("Stale role or altered history")
+    check_acquisition(data)
     counts = {}
     n = 0
     for row in data["paid"]:
@@ -86,11 +92,18 @@ def load(path):
         n += sum(x is not None for x in row["labels"])
         if row["after"]!=scores(counts,cue):
             raise ValueError("Incorrect update")
-    expected = seal(data["mode"],counts,data["paid"],n)
+    expected = seal(data["mode"],counts,data["paid"],n,data["task"])
     if checksum(data)!=expected["checksum"]:
         raise ValueError("Stale role, altered counts or bill")
     data = expected
     return data
+
+
+def load(path):
+    try:
+        return _load(path)
+    except (KeyError,TypeError,IndexError,AttributeError) as exc:
+        raise ValueError("Malformed acquisition record") from exc
 
 
 def chooser(model):
@@ -122,10 +135,14 @@ def compare():
 
 # A single pending delivery. Persist only accepted event prefixes, plus denials.
 # On restart the operator recovers authority by replay, never by trusting a flag.
-def recover(events, model, loss="none", prior=None):
+def recover(events, model, loss="none", prior=None, policy_id=None):
     if loss not in ("none","inference","file","source","fallback","both"):
         raise ValueError("Unknown loss")
     epoch, left, proposed, approved, intent, receipt = 1, 8, None, None, None, None
+    correction = None
+    # A fresh incident with the same visible Pine web request. No delivery authority crosses.
+    case = dict(parent="n1-1",request=["Pine","web","en"],menu=[3,2],fresh_balance=8)
+    policy = None
     ledger = []
     for event in events:
         action, unavailable = event if isinstance(event,tuple) else (event,loss)
@@ -139,15 +156,25 @@ def recover(events, model, loss="none", prior=None):
                 view = dict(request=("Pine","web","en"), choices=[3,2],history=[],observation="pending")
                 if unavailable in ("file","inference"):
                     proposed = 3
+                    policy = "fallback/newest"
                 elif model is None:
                     if prior not in (2,3):
                         raise ValueError("Missing observed proposal")
                     proposed = prior
+                    policy = policy_id
                 else:
                     proposed = chooser(model)(view)[1]
+                    policy = model["checksum"]
                 left -= 2
-        elif action=="change" and epoch==1 and not intent:
-            epoch, approved = 2, None
+        elif action=="change" and unavailable!="source" and not correction:
+            if intent:
+                correction=dict(parent=list(intent),epoch=epoch+1,duty="obtain fresh correction authority")
+                epoch+=1
+                approved=None
+            elif epoch==1:
+                epoch, approved = 2, None
+            else:
+                reason="denied"
         elif action=="check" and proposed and not approved and not intent and left>=2:
             if unavailable=="source":
                 reason = "no authority"
@@ -165,7 +192,9 @@ def recover(events, model, loss="none", prior=None):
             receipt = intent
         else:
             reason = "denied"
-        ledger.append(dict(action=action,loss=unavailable,epoch=epoch,chosen=proposed,approved=approved,
+        ledger.append(dict(case=case,policy=policy,correction=correction,
+                           choice_basis="previous paid proposal, pending validation" if proposed and not approved and not intent else None,
+                           action=action,loss=unavailable,epoch=epoch,chosen=proposed,approved=approved,
                            sent=intent,receipt=receipt,reason=reason,left=left,
                            duty="closed" if receipt else "query receipt" if intent else "send approved text" if approved else "obtain current approval"))
     return ledger
@@ -179,10 +208,20 @@ def main():
     p.add_argument("--history",type=Path)
     p.add_argument("--next",nargs="+",choices=["propose","check","change","send","lookup"])
     p.add_argument("--loss",default="none")
+    p.add_argument("--audit",type=Path)
     p.add_argument("--panel",action="store_true")
     args = p.parse_args()
+    if args.audit:
+        if args.save or args.fit or args.resume or args.history or args.next or args.panel or args.loss!="none":
+            p.error("Audit requires only a saved state")
+        model=load(args.audit)
+        print(json.dumps(dict(state="consistent",history=check_acquisition(model),policy=model["checksum"],
+                              limit="Without the public assignment history is unavailable. No signer or trusted clock.")))
+        return
     if args.panel and (args.fit or args.resume or args.save or args.next or args.history or args.loss!="none"):
         p.error("The panel uses all modes without overrides")
+    if args.history and not args.resume:
+        p.error("Resume a saved policy with --history")
     if args.fit and args.resume or (args.history or args.loss!="none") and not args.next:
         p.error("Use one model and supply --next with history or loss")
     if not any((args.fit,args.save,args.resume,args.next)):
@@ -200,11 +239,14 @@ def main():
             json.dump(model,f,indent=2)
     if args.next:
         past = json.loads(args.history.read_bytes()) if args.history else []
+        if args.history and not past:
+            p.error("Missing incident history")
+        policy_id = next((r["policy"] for r in past if r["policy"]), None)
         actions = [(r["action"],r["loss"]) for r in past]
         prior = next((r["chosen"] for r in past if r["action"]=="propose" and r["chosen"]),None)
-        if json.loads(json.dumps(recover(actions,model,args.loss,prior)))!=past:
+        if json.loads(json.dumps(recover(actions,model,args.loss,prior,policy_id)))!=past:
             raise ValueError("Unverified prefix")
-        print(json.dumps(recover(actions+args.next,model,args.loss,prior),indent=2))
+        print(json.dumps(recover(actions+args.next,model,args.loss,prior,policy_id),indent=2))
     elif not args.save:
         print(json.dumps(model))
 

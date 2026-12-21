@@ -267,7 +267,7 @@ available even when the desk cannot afford to check it.
   const version="notice/2", revision="228af61f0:revisions.csv";
   function validatePolicy(policy){
     if(!policy || Object.keys(policy).sort().join()!=="counts,kind,mode" ||
-       policy.kind!=="rank-counts/1" || !["full","passive","explore","query","cold","shuffled","noise","blind","publisher"].includes(policy.mode)) throw Error();
+       policy.kind!=="rank-counts/1" || !["full","passive","explore","query","cold","shuffled","noise","blind","publisher","second"].includes(policy.mode)) throw Error();
     const keys={cold:"",publisher:"Delta,Vale",blind:"*"}[policy.mode]??"en,fr";
     if(!policy.counts || Array.isArray(policy.counts) || typeof policy.counts!=="object" ||
        Object.keys(policy.counts).sort().join()!==keys)throw Error();

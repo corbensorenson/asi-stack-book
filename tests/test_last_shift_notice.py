@@ -154,3 +154,46 @@ class Assignment(unittest.TestCase):
         y["run"]["actions"].append(y["run"]["actions"][0])
         with self.assertRaises(ValueError):
             checker.verify(y)
+
+class Acquisitions(unittest.TestCase):
+    def test_paid_schedule(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"state"
+            for mode in fit.MODES:
+                original=fit.fit(mode)
+                path.write_text(json.dumps(original))
+                with patch.object(fit,"TRAIN",None),patch.object(fit,"fit",side_effect=AssertionError):
+                    self.assertEqual(fit.load(path),original)
+            original=fit.fit()
+            for field,value in [("lineage",original["paid"][1]["lineage"]),("feature","answer"),
+                                ("slot",2),("ranks",[2]),("cost",1),("labels",[True,False]),
+                                ("mode","passive"),("role","other"),("task","unknown"),
+                                ("actions",["newest"]),("bill",{}),("paid",[])]:
+                with self.subTest(field=field):
+                    trial=deepcopy(original)
+                    (trial if field in trial else trial["paid"][0])[field]=value
+                    trial.pop("checksum")
+                    trial["checksum"]=fit.checksum(trial)
+                    path.write_text(json.dumps(trial))
+                    with self.assertRaises(ValueError):
+                        fit.load(path)
+
+    def test_late_amendment(self):
+        model=fit.fit()
+        events=["propose","check","send","change","send","lookup","send"]
+        r=fit.recover(events,model)
+        self.assertEqual(r[4]["reason"],"denied")
+        self.assertEqual(r[-1]["receipt"],(1,2))
+        self.assertEqual(r[-1]["correction"]["parent"],[1,2])
+        self.assertEqual(r[-1]["duty"],"closed")
+        self.assertIsNone(r[2]["correction"])
+        self.assertIsNone(r[3]["approved"])
+        self.assertEqual(fit.recover(["propose","check","send","lookup","change"],model)[-1]["correction"],r[-1]["correction"])
+        for i in range(len(events)+1):
+            for loss in ("source","file","inference","both","fallback"):
+                replay=fit.recover([(e,"none") for e in events[:i]]+events[i:],model,loss)
+                self.assertEqual(replay[:i],r[:i])
+                if loss=="source":
+                    self.assertTrue(all(x["left"]==y["left"] for x,y in zip(replay[i:],replay[i+1:]) if y["action"]=="check"))
+                    if i<=2:
+                        self.assertIsNone(replay[-1]["sent"])

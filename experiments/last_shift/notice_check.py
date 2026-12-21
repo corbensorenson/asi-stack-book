@@ -16,7 +16,7 @@ def check(actual, wanted, where):
 def count_choice(strategy,i,available,events):
     # Inert deployment state. An action match makes no acquisition-history claim.
     if (set(strategy)!={"kind","counts","mode"} or strategy["kind"]!="rank-counts/1"
-            or strategy["mode"] not in ("full","passive","explore","query","shuffled","noise","blind","cold","publisher")):
+            or strategy["mode"] not in ("full","passive","explore","query","shuffled","noise","blind","cold","publisher","second")):
         raise ValueError("Unknown policy")
     counts = strategy["counts"]
     mode=strategy["mode"]
@@ -117,3 +117,42 @@ def verify(item, assigned=None, *, expected=None, exercise=None, revision=None):
                                   if a!=b),None),"first change")
     except (KeyError,TypeError,IndexError,AttributeError) as error:
         raise ValueError("Malformed run") from error
+
+def check_acquisition(record):
+    """Reconstruct the public purchases without invoking the learner or its update code."""
+    # Independent answer sheet in assignment order. Only the checker sees the hidden columns.
+    roster = (("Vale","returns","en",2),("Delta","tickets","fr",1),
+              ("Vale","passes","en",2),("Delta","licenses","fr",1))
+    mode=record["mode"]
+    if mode=="cold":
+        roster=()
+    cells={}
+    spent=0
+    if len(record["paid"])!=len(roster):
+        raise ValueError("Missing or duplicate acquisition event")
+    for i,((press,doc,language,correct),event) in enumerate(zip(roster,record["paid"],strict=True)):
+        cue={"blind":"*","publisher":press}.get(mode,language)
+        counts=cells.setdefault(cue,[[0,0],[0,0]])
+        def mean():
+            return [(1+a)/(2+b) for a,b in counts]
+        ranks={"passive":[1],"second":[2],"explore":[1+i%2],
+               "query":[1 if counts[0][1]<=counts[1][1] else 2]}.get(mode,[1,2])
+        if mode=="shuffled":
+            correct=roster[(i+1)%len(roster)][-1]
+        elif mode=="noise":
+            correct=1 if i<2 else 2
+        values=[rank==correct if rank in ranks else None for rank in (1,2)]
+        expected=dict(lineage=[press,doc,1],feature=cue,labels=values,before=mean())
+        for rank in ranks:
+            counts[rank-1][0]+=int(rank==correct)
+            counts[rank-1][1]+=1
+        expected["after"]=mean()
+        spent+=2*len(ranks)
+        if record["task"]=="notice-order/v2":
+            expected.update(task=record["task"],slot=i+1,ranks=ranks,cost=2*len(ranks),cumulative=spent)
+        for key,wanted in expected.items():
+            check(event.get(key),wanted,f"purchase {i+1} {key}")
+        check(event,expected,f"purchase {i+1}")
+    check(record["counts"],cells,"resulting cells")
+    check(record["bill"]["checks"],spent,"acquisition cost")
+    return "verified acquisition for this public fixture"
