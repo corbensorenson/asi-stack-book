@@ -98,3 +98,12 @@ identity. The tests reject altered edits, outcomes and deliveries. All 32
 last-shift tests passed. No independent solver population, human review
 effect or model scaling claim follows. Revisit with owner-resolved cases
 and previously unseen families before using these comparisons for selection.
+
+### M6 · Interactive budget
+
+Use [the budget exercise](../../appendices/research-experiment-templates.qmd#notice-budget)
+with or without JavaScript. Vary one setting before comparing the
+per-request trace. The check `node tests/check_notice_budget.cjs` compares
+all twelve browser states to the command-line run at 390 and 1360 pixels,
+including keyboard reset and script-free behavior. It passed on the source
+block. Pass the assembled appendix path as an argument for the page test.
