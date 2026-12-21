@@ -8,7 +8,7 @@ const errors=[],results=[],interactions=[],prints=[];
  try{
  const ctx=await b.newContext(options);ctx.setDefaultTimeout(6500);
  await ctx.route('https://**/*',r=>r.abort());
- const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
+ const p=await ctx.newPage();p.on('pageerror',e=>errors.push([p.url(),e.message.slice(0,120)]));
  const nav=async path=>{const res=await p.goto(base+path);if(res)assert.equal(res.status(),200,path);await p.evaluate(()=>document.fonts.ready)};
  const key=async(sel,k='Enter')=>{
    const el=p.locator(sel).first();await el.focus();assert.ok(await el.evaluate(e=>document.activeElement===e),sel);
@@ -18,6 +18,7 @@ const errors=[],results=[],interactions=[],prints=[];
    await nav(path);
    for(const [width,height,size,name]of [[320,640,1,'reflow-1280/4'],[390,844,1,'phone'],[768,1024,1,'tablet'],[844,390,1,'landscape'],[1366,768,1,'desktop'],[640,480,2,'text'],[390,844,1,'dark'],[320,640,1,'forced']]){
      await p.setViewportSize({width,height});
+     await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
      await p.emulateMedia({forcedColors:name==='forced'?'active':'none',colorScheme:name==='dark'?'dark':'light',reducedMotion:'reduce'});
      const m=await p.evaluate(async([scale,dark])=>{
        const root=document.documentElement;root.style.fontSize=scale===2?'200%':'';

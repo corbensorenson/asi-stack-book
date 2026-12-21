@@ -3,7 +3,17 @@ import concurrent.futures,getpass,hashlib,json,sys,time,urllib.parse,subprocess,
 from pathlib import Path
 import service as s
 
-def sample(edition,path):
+def insertion(body,digest,approved):
+    """Only an externally reviewed exact insert at its declared offset may be discounted."""
+    if not approved:return None
+    start,size=approved['at'],approved['bytes']
+    if start<0 or size<1 or start+size>len(body):return None
+    added=body[start:start+size]
+    if (hashlib.sha256(added).hexdigest()!=approved['sha256'] or
+        hashlib.sha256(body[:start]+body[start+size:]).hexdigest()!=digest):return None
+    return dict(approved,kind='exact reviewed insertion')
+
+def sample(edition,path,approved=None):
     start=time.monotonic()
     code,h,b=s.call(path)
     name=urllib.parse.unquote(path.partition('?')[0]).removeprefix('latest/')
@@ -12,12 +22,7 @@ def sample(edition,path):
     info=edition['files'][name]
     transform=None
     if info[-2]=='text/html' and checksum!=info[-1]:
-        import re
-        # Permit only a single identifiable provider insertion. Log its digest independently.
-        for m in reversed(list(re.finditer(b'<script[^>]*>.*?</script>',b,re.S))):
-            if hashlib.sha256(b[:m.start()]+b[m.end():]).hexdigest()==info[-1]:
-                transform=dict(kind="one added script",at=m.start(),bytes=len(m[0]),sha256=hashlib.sha256(m[0]).hexdigest())
-                break
+        transform=insertion(b,info[-1],approved)
     ok=(code==200 and h.get('X-Atlas-Release')==edition['id'] and (checksum==info[-1] or transform is not None) and h.get_content_type()==info[-2])
     return dict(path=path,status=code,original=info[-1],transform=transform,mime=h.get_content_type(),sha256=checksum,cache=h.get('cache-control'),etag=h.get('etag'),size=len(b),seconds=round(time.monotonic()-start,3),ok=ok)
 

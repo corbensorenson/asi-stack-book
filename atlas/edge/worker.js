@@ -55,9 +55,10 @@ async function serve(request,bucket) {
   const headers={'Content-Type':type+(/^(text\/|application\/(json|javascript|xml))/.test(type)?'; charset=utf-8':''),
     'X-Content-Type-Options':'nosniff','X-Book-Revision':edition.book,'X-Atlas-Release':edition.id,
     'Cache-Control':missing?'no-store':'private, no-cache','ETag':'"'+hash+'"','Referrer-Policy':'same-origin'};
+  if(!missing&&/\.(?:zip|py)$/.test(path))headers['Content-Disposition']='attachment; filename="'+path.split('/').pop()+'"';
   if (rawCopy && !missing){
     headers['Content-Type']='application/octet-stream';
-    headers['Content-Disposition']='attachment';
+    headers['Content-Disposition']='attachment; filename="artifact"; filename*=UTF-8\'\''+encodeURIComponent(path.split('/').pop());
   }
   if (!missing && request.headers.get('If-None-Match')===headers.ETag) return new Response(null,{status:304,headers});
   const packed=await bucket.get(key(edition.blocks[i]),{range:{offset,length}});

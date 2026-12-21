@@ -149,6 +149,7 @@ def enhance(p,doc,ui,src,nodes):
     if 'rel="canonical"' not in doc: head+=f'<link rel="canonical" href="{PUBLIC+p}">'
     head+='<meta name="atlas-path" content="'+esc(p)+'">'
     if p=='architecture/index.html':
+        doc=doc.replace('<article>', '<article role="main">',1)
         v1=(HERE/'v1/app.js').read_text()
         doc=doc.replace('</html>', '<script>'+v1[v1.index('function plain('):v1.index('const murl')]+'</script></html>')
         head+='<script defer src="/explore/experiment.js"></script>'
@@ -170,14 +171,14 @@ def enhance(p,doc,ui,src,nodes):
 def menu():
     return """<details class="atlas-menu"><summary>Browse</summary><div>
 <a href="/reader/">Reader</a> · 26 units for a continuous explanation
-<a href="/products/architecture-reference/">Technical reference</a> · all 89 chapters
+<a href="/products/architecture-reference/">Technical reference</a> · all 89 chapters. Condensed hides repeated workflow sections in the same technical text.
 <a href="/explore/paths/">Three investigations</a>
 <a href="/explore/map/">Reading connections</a>
 <a href="/explore/evidence/">Research evidence</a>
 <a href="/explore/library/">Sources</a>
 <a href="/architecture/">Models</a>
 <a href="/explore/agents/">Agent access</a>
-<a href="/products/narrative-book/">Historical candidate</a> · 22 entries in an earlier condensed edition
+<a href="/products/narrative-book/">Historical candidate</a> · 22 entries in an earlier editorial projection
 </div></details>"""
 
 def pages(src,out,nodes,ui,models,volumes):
