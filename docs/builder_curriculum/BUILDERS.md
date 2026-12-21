@@ -121,3 +121,34 @@ collection followed. Reopen each population separately with its listed
 owners, two new families per issue and an untouched confirmation reserve.
 Point estimates, confidence intervals and a recommendation for adoption
 would be premature. No scheduled delay resolves these dependencies.
+
+## Integrated verification and remaining decisions
+
+The site candidate at `4e0716f5b` passed clean technical, Reader and paper
+renders and the local bundle check. Later changes extend only the paired
+rehearsal, its tests and the independent author brief. The revised
+rehearsal tests all four complete transitions and twelve incomplete
+pairs per fictional population. [Independent design brief](../../experiments/builder_transfer/independent_brief.md)
+is the starting point for task design. Keep actual pilot outcomes open.
+
+* `python3 scripts/book.py check --full --tier pr` passed 155 checks.
+  The final targeted run passed the base check and 103 exercise tests.
+  `python3 -B -m unittest discover -v -s tests` ran 1,196 tests. Both
+  site-dependent skips passed separately against the assembly. Lean
+  built 133 jobs. Historical comparison checks passed.
+* Reproduce with the local steps of the Pages build through site
+  validation. Run the M2 and M6 commands above against the assembled
+  site. All 4,150 indexed sections matched the revision. Exact and
+  ordinary questions each reached 15/15, extra phrasings 8/8 and symptom
+  questions 7/7. All seven unsupported probes had no matches. The same
+  team prepared these questions. Independent relevance remains open.
+* The release check counted 120,306 links across 730 pages. Both
+  editions matched the practice archive. Browser checks passed for 182
+  technical and 52 Reader page/viewport combinations and six controls.
+  All 68 papers passed. The 14,752-file local bundle rejected three
+  altered controls. The temporary checkout was removed. Nothing was
+  published.
+
+The exercises are ready for practice. Independent generalization, a
+measured advantage over simple engineering and educational transfer
+remain open. Revisit those questions separately from site integrity.
