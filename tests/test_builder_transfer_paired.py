@@ -41,6 +41,9 @@ class Rehearsal(unittest.TestCase):
                 for row in summary["phases"][arm]:
                     self.assertEqual(row["eligible"],8)
                     self.assertEqual("tokens" in row,population=="agents")
-            self.assertGreater(sum(x["incomplete"] for x in summary["transitions"].values()),0)
+            transitions = summary["transitions"].values()
+            totals = {k:sum(arm[k] for arm in transitions)
+                      for k in ("incomplete","retained","lost","recovered","neither")}
+            self.assertEqual(totals,dict(incomplete=12,retained=3,lost=3,recovered=3,neither=3))
         with self.assertRaises(ValueError):
             testbed.report("pooled")

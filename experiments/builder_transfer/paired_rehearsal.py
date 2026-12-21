@@ -37,7 +37,9 @@ def mock(index,row):
     answer = stress.example(name)
     reviews = [dict.fromkeys(AXES,True) for _ in range(2)]
     seconds = 240
-    fault = (index//2 + 3*row["phase"])%8
+    # Exercise all four assessed transitions, then four incomplete pairs.
+    pairs = ((0,0), (0,1), (1,0), (1,6), (2,0), (0,3), (4,0), (0,5))
+    fault = pairs[(index//2)%len(pairs)][row["phase"]]
     if fault==1:
         answer["expr"] = pilot.RIVALS[name]
     elif fault==2:
