@@ -77,6 +77,48 @@ class Lift(unittest.TestCase):
                 lab.lift_recount(data)
         data = lab.lift_run()
         data["rows"][1]=lab.lift_grade("normal","plain","hand",[["try",4,[False,True],3]])
+        with self.assertRaises(ValueError):
+            lab.lift_recount(data,fixed=False)
+        data["rows"][1]["arm"]="custom:four"
         lab.lift_recount(data,fixed=False)
         with self.assertRaises(ValueError):
             lab.lift_recount(data)
+
+    def test_independent_oracle(self):
+        log=json.loads(json.dumps(lab.lift_run()))
+        plan=dict(arm="custom:slow",diagnose=True,thresholds=[1,5])
+        inferior=lab.lift_attempt(plan)
+        with patch.multiple(lab,**{k:None for k in ("solve","probe","lift_actions","learn_edits","lift_grade")}):
+            self.assertEqual(lab.lift_recount(log),54)
+            self.assertEqual(lab.verify_attempt(inferior,plan),6)
+        self.assertEqual(inferior["rows"][0]["cost"],7)
+        self.assertLess(inferior["rows"][0]["passes"],5)
+        for change in (lambda x:x["rows"][0]["actions"].pop(),
+                       lambda x:x["rows"][0].update(arm="transfer"),
+                       lambda x:x["rows"][0]["actions"][0].__setitem__(2,0)):
+            attempt=lab.lift_attempt(plan)
+            change(attempt)
+            with self.assertRaises(ValueError):
+                lab.verify_attempt(attempt,plan)
+        with self.assertRaises(ValueError):
+            lab.verify_attempt(inferior,plan|dict(thresholds=[1]))
+        for bad in (dict(arm="hand"),dict(arm="custom:transfer"),dict(thresholds=[1,3,4,5]),
+                    dict(thresholds=[3,3]),dict(hidden=True),dict(thresholds=[True])):
+            with self.assertRaises(ValueError):
+                lab.lift_attempt(plan|bad)
+        for change in (lambda x:x["source"].reverse(),
+                       lambda x:x["rows"][6]["old"][0].__setitem__(1,True),
+                       lambda x:x["rows"][6]["actions"][0].__setitem__(1,1),
+                       lambda x:x["rows"][6].update(target="accessible"),
+                       lambda x:x["rows"][6].update(arm="refit"),
+                       lambda x:x["rows"][4]["actions"].pop(),
+                       lambda x:x["rows"][6].update(passes=4)):
+            data=lab.lift_run()
+            change(data)
+            with self.assertRaises(ValueError):
+                lab.lift_recount(data)
+        original=lab.lift_grade
+        with patch.object(lab,"lift_grade",lambda *a:original(*a)|dict(passes=77)):
+            with self.assertRaisesRegex(ValueError,"Fresh passes outside"):
+                lab.lift_recount(lab.lift_run())
+        self.assertEqual(lab.lift_actions("refit",lambda:False,None),[3])

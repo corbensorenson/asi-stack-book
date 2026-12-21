@@ -230,6 +230,9 @@ def learn_edits():
 
 
 def lift_actions(arm, diagnose, source):
+    if arm=="refit":
+        # Infer the lift delay from the target alone. No source access.
+        return [4 if diagnose() else 3]
     lookup = {flag:n for flag,n,hits in source if hits==[False,True]}
     if arm=="unchanged":
         return []
@@ -246,8 +249,6 @@ def lift_actions(arm, diagnose, source):
     if arm=="shuffled":
         lookup = {not k:v for k,v in lookup.items()}
     answer = diagnose()
-    if arm=="refit":
-        return [4 if answer else 3]
     return [lookup[answer]] if answer in lookup else []
 
 
@@ -260,7 +261,7 @@ def lift_run():
             seen = probe(target,2,2)
             actions.append(["diagnose",seen,1])
             return seen
-        menu = lift_actions(arm,diagnose,source)
+        menu = lift_actions(arm,diagnose,source if arm in ("fixed","transfer","shuffled") else ())
         for n in menu:
             hits = [probe(target,n,g) for g in (3,4)]
             actions.append(["try",n,hits,3])
@@ -303,23 +304,107 @@ def lift_grade(block,target,arm,actions):
                 lost=[g for g,y,b,a in fresh+old if b==y!=a])
 
 
+def exact(left,right):
+    # JSON booleans, numbers and strings must not substitute for one another.
+    return json.dumps(left,sort_keys=True)==json.dumps(right,sort_keys=True)
+
+
+def instructions(arm,target):
+    # Assigned actions, independent of editor and recorded scores.
+    plain = target=="plain"
+    thresholds = dict(unchanged=[],hand=[3],fixed=[4],uniform=Random(SEED).sample([1,3,4,5],4),
+                      guided=[3,4,5],refit=[4 if plain else 3],transfer=[4 if plain else 3],
+                      removed=[],shuffled=[3 if plain else 4])
+    return arm in ("refit","transfer","removed","shuffled"),thresholds[arm]
+
+
+def validate_plan(plan):
+    demand(isinstance(plan,dict) and set(plan)=={"arm","diagnose","thresholds"},"Expected a public plan")
+    arm,diag,menu = plan["arm"],plan["diagnose"],plan["thresholds"]
+    demand(isinstance(arm,str) and arm.startswith("custom:") and arm[7:].isalnum() and
+           arm[7:].casefold() not in LIFT_ARMS,"Choose a new custom:name")
+    demand(type(diag)==bool and isinstance(menu,list) and
+           all(type(n)==int and n in (1,3,4,5) for n in menu) and len(set(menu))==len(menu)
+           and int(diag)+3*len(menu)<=12,"Illegal proposal plan")
+    return arm,diag,menu
+
+
+def audit_actions(target,actions,diag,menu):
+    """Replay visible observations and all debits before opening any final cases."""
+    lift_minutes = int(target=="accessible")
+    expected = [["diagnose",lift_minutes==0,1]] if diag else []
+    selected,best = 2,1
+    for n in menu:
+        threshold = n+lift_minutes
+        expected.append(["try",n,[threshold<=3,threshold<=4],3])
+        correct = 2 if threshold==4 else 1
+        if correct>best:
+            selected,best = n,correct
+    demand(exact(actions,expected),"Fixed history changed or proposal evidence missing")
+    cost = 3*len(menu)+int(diag)
+    demand(cost<=12,"Over cap")
+    return selected,cost
+
+
+def audit_lift(row,block,target,arm,diag,menu):
+    """Independent outcome oracle. Only the assignment and paid actions determine the result."""
+    demand(isinstance(row,dict) and (row.get("block"),row.get("target"),row.get("arm"))==
+           (block,target,arm),"Wrong assigned trial")
+    demand(type(row.get("passes"))==int and 0<=row["passes"]<=5,"Fresh passes outside 0..5")
+    selected,cost = audit_actions(target,row.get("actions"),diag,menu)
+    fresh_yes = {"normal":{4,5,8},"temporary":{3,4,5,8},"closed":set()}[block]
+    extra = int(target=="accessible")
+    def cases(gaps,accepted,minutes):
+        return [[g,g in accepted,g-extra>=2,g-extra>=minutes] for g in gaps]
+    fresh = cases((2,3,4,5,8),fresh_yes,selected)
+    old = cases((2,3,4),{3,4},selected if block=="temporary" else 2)
+    def correct(items,index):
+        return {r[0] for r in items if r[index]==r[1]}
+    before,after = correct(fresh,2),correct(fresh,3)
+    former,now = correct(old,2),correct(old,3)
+    expected = dict(block=block,target=target,arm=arm,start=2,actions=row["actions"],
+                    selected=selected,cost=cost,fresh=fresh,old=old,passes=len(after),
+                    invalid=len({r[0] for r in fresh if r[3]}-fresh_yes),retained=len(former & now),
+                    gained=sorted(after-before),lost=sorted(before-after)+sorted(former-now))
+    demand(exact(row,expected),"Changed grade or state")
+
+
 def lift_recount(log, fixed=True):
-    source = [[True,3,[True,True]],[True,4,[False,True]],
-              [False,3,[False,True]],[False,4,[False,False]]]
-    demand(log["source"]==source and set(log)=={"source","rows"},"Source history changed")
+    source = [[delay==0,n,[n+delay<=3,n+delay<=4]] for delay in (0,1) for n in (3,4)]
+    demand(isinstance(log,dict) and set(log)=={"source","rows"} and exact(log["source"],source)
+           and isinstance(log["rows"],list),"Source history changed")
     for (block,target,arm),row in zip(product(LIFT_BLOCKS,TARGETS,LIFT_ARMS),log["rows"],strict=True):
-        actions = row["actions"]
-        if fixed:
-            # Reference instructions, independent of the editor under test.
-            signal = target=="plain"
-            prescribed = dict(unchanged=[],hand=[3],fixed=[4],uniform=Random(SEED).sample([1,3,4,5],4),
-                              guided=[3,4,5],refit=[4 if signal else 3],transfer=[4 if signal else 3],
-                              removed=[],shuffled=[3 if signal else 4])
-            demand([e[0] for e in actions]==["diagnose"]*int(arm in LIFT_ARMS[5:])+
-                   ["try"]*len(prescribed[arm]) and
-                   [e[1] for e in actions if e[0]=="try"]==prescribed[arm],"Fixed history changed")
-        expected = lift_grade(block,target,arm,actions)
-        demand(json.dumps(row,sort_keys=True)==json.dumps(expected,sort_keys=True),"Changed grade or state")
+        if not fixed and isinstance(row,dict) and row.get("arm")!=arm:
+            # Legacy in-memory inspection can assess an explicitly renamed trace.
+            # The file exchange below also binds an independently supplied plan.
+            actions = row.get("actions")
+            demand(isinstance(actions,list) and all(isinstance(e,list) and len(e)>=2 for e in actions),
+                   "Malformed trace")
+            arm,diag,menu = validate_plan(dict(arm=row.get("arm"),
+                diagnose=any(e[0]=="diagnose" for e in actions),thresholds=[e[1] for e in actions if e[0]=="try"]))
+        else:
+            diag,menu = instructions(arm,target)
+        audit_lift(row,block,target,arm,diag,menu)
+    return len(log["rows"])
+
+
+def lift_attempt(plan):
+    arm,diag,menu = validate_plan(plan)
+    rows = []
+    for block,target in product(LIFT_BLOCKS,TARGETS):
+        actions = [["diagnose",probe(target,2,2),1]] if diag else []
+        for n in menu:
+            actions.append(["try",n,[probe(target,n,g) for g in (3,4)],3])
+        rows.append(lift_grade(block,target,arm,actions))
+    return dict(plan=plan,rows=rows)
+
+
+def verify_attempt(log,plan):
+    arm,diag,menu = validate_plan(plan)
+    demand(isinstance(log,dict) and set(log)=={"plan","rows"} and exact(log["plan"],plan)
+           and isinstance(log["rows"],list),"Wrong declared plan")
+    for (block,target),row in zip(product(LIFT_BLOCKS,TARGETS),log["rows"],strict=True):
+        audit_lift(row,block,target,arm,diag,menu)
     return len(log["rows"])
 
 
@@ -329,7 +414,18 @@ if __name__=="__main__":
     mode.add_argument("--json",action="store_true")
     mode.add_argument("--recount",type=Path)
     parser.add_argument("--lift",action="store_true")
+    mode.add_argument("--attempt",type=Path,help="Evaluate a custom plan and emit JSON")
+    mode.add_argument("--verify-attempt",type=Path,help="Check a custom log against --plan")
+    parser.add_argument("--plan",type=Path)
     args = parser.parse_args()
+    if bool(args.plan)!=bool(args.verify_attempt) or (args.attempt or args.verify_attempt) and not args.lift:
+        parser.error("Use --lift --attempt PLAN or --lift --verify-attempt LOG --plan PLAN")
+    if args.attempt or args.verify_attempt:
+        plan = json.loads((args.attempt or args.plan).read_bytes())
+        log = lift_attempt(plan) if args.attempt else json.loads(args.verify_attempt.read_bytes())
+        count = verify_attempt(log,plan)
+        print(json.dumps(log) if args.attempt else f"{count} verified trials for {plan['arm']}")
+        raise SystemExit
     if args.lift:
         log = json.loads(args.recount.read_bytes()) if args.recount else lift_run()
         count = lift_recount(log)
@@ -337,6 +433,7 @@ if __name__=="__main__":
             print(json.dumps(log))
         else:
             print(count,"public trials. Source cost 14 = two probes + four proposals with two checks each")
+            print("Refit uses zero source units. Columns: block target strategy threshold target-cost fresh/5 old-retained invalid gains losses")
             for r in log["rows"]:
                 print(*(r[k] for k in ("block","target","arm","selected","cost","passes","retained","invalid","gained","lost")))
         raise SystemExit

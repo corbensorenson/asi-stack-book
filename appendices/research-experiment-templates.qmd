@@ -967,6 +967,27 @@ an impossible eight-minute rejection are different failures. These two
 solvers share a template. To claim transfer would still require independent
 families, competent rivals, enough trials and a prospective decision rule.
 
+**Send a worse editor.** Save
+`{"arm":"custom:slow","diagnose":true,"thresholds":[1,5]}` in
+`plan.json`. Predict whether it will keep either edit. Run
+
+```sh
+python3 -ISB edit_lab.py --lift --attempt plan.json > slow.json
+python3 -ISB edit_lab.py --lift --verify-attempt slow.json --plan plan.json
+```
+
+The starting rule gets one of the two visible lift journeys right.
+Neither proposal beats it. The editor keeps two minutes and still owes
+seven units on each target. Try 4 alone without a diagnostic. On which
+target does that cheaper bet pay off? Preserve both plans. A plan can
+specify only a new name, the probe and an ordered list of distinct
+thresholds from 1, 3, 4 and 5 within twelve units. Only the evaluator
+assigns the target, intervention, old and fresh outcomes. They are
+public for practice. Keep the original plan separately to detect a
+missing attempt. The fixed replay also checks the order of source
+receipts. A successful recount certifies the arithmetic for that
+assignment. It cannot establish that the author never saw a test.
+
 Plant one visible rule that also repairs a fresh journey. Then include
 a shortcut that repairs all visible journeys but fails on a held-out
 exception. Check that the selection score and independent test can
