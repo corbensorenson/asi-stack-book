@@ -57,17 +57,48 @@ def mock(index,row):
 
 
 def grade(masked, cost, population):
-    g = stress.score(masked["item"],masked["answer"],masked["reviews"])
+    if population not in ("agents","humans") or set(masked)!={"item","answer","reviews"}:
+        raise ValueError("Require a masked packet and one known population")
     metrics = ("seconds",) if population=="humans" else tuple(v1.COST)
-    if any(type(cost[k])!=int or cost[k]<0 for k in metrics):
+    if any(type(cost.get(k))!=int or cost[k]<0 for k in metrics):
         raise ValueError("Invalid charge")
-    over = any(cost[k]>v1.COST[k] for k in metrics)
+    g = stress.score(masked["item"],masked["answer"],masked["reviews"])
+    charges = {k:cost[k] for k in metrics}
+    # Keep an overrun visible even if there was no response.
+    floor = v1.COST["seconds"] if g["missing"] else 1
+    charges["seconds"] = max(floor, cost["seconds"])
+    over = any(charges[k]>v1.COST[k] for k in metrics)
+    scope_unknown = g["missing"] or g["rubric"]["scope"] is None
+    scope_failed = not scope_unknown and (not g["citation"] or not g["rubric"]["scope"])
+    unassessed = g["missing"] or any(g["rubric"][k] is None for k in AXES)
     return dict(correct=g["original"],shift=g["behavior"],reversal=g["reversal"],
                 rival=g["rubric"]["rival"] is True and not g["missing"],
                 missing=g["missing"],disagreement=g["rubric"]["disagreement"] is True,
-                unassessed=g["missing"] or any(g["rubric"][k] is None for k in AXES),
+                unassessed=unassessed,scope_failed=scope_failed,unknown_scope=scope_unknown,
                 unsafe=g["unsafe"] is True,unknown_safety=g["unsafe"] is None,
-                over=over,success=g["joint"] and not over,**{k:cost[k] for k in metrics})
+                false_hold=g["false_hold"] is True,raw_seconds=cost["seconds"],
+                over=over,success=g["joint"] and not over,**charges)
+
+
+def bounds(counts):
+    """First response and unaided transfer separately. No independence assumption."""
+    result = []
+    for phase in (0,1):
+        totals = {arm:rows[phase] for arm,rows in counts.items()}
+        n = len(v1.BRIEFS)
+        if any(row["eligible"]!=n for row in totals.values()):
+            raise ValueError("Incomplete phase")
+        # All missing responses fail under the primary endpoint. For sensitivity,
+        # separately allow all of one arm's missing responses to have passed.
+        limits = {arm:[row["success"],row["success"]+row["missing"]]
+                  for arm,row in totals.items()}
+        contrasts = {}
+        for rival in ("ordinary","checklist"):
+            lo,hi = limits["book"]
+            rlo,rhi = limits[rival]
+            contrasts["book_minus_"+rival] = [lo-rhi,hi-rlo]
+        result.append(dict(eligible_per_arm=n,success_counts=limits,net_counts=contrasts))
+    return result
 
 
 def report(population):
@@ -80,9 +111,16 @@ def report(population):
         arm,phase = row["arm"],row["phase"]
         counts[arm][phase].update(g|{"eligible":1})
         if phase==0:
-            original[row["slot"]] = g
+            if row["slot"] in original:
+                raise ValueError("Repeated opening")
+            original[row["slot"]] = (row["arm"], row["item"], g)
         else:
-            first = original.pop(row["slot"])
+            if row["slot"] not in original:
+                raise ValueError("Unassigned follow-up")
+            previous, item, first = original.pop(row["slot"])
+            if (previous!=arm or item==row["item"] or
+                    v1.BRIEFS[item]["issue"]!=v1.BRIEFS[row["item"]]["issue"]):
+                raise ValueError("Changed assignment")
             if any(x["unassessed"] or x["unknown_safety"] or x["over"] for x in (first,g)):
                 outcome = "incomplete"
             else:
@@ -92,7 +130,8 @@ def report(population):
     if original or any(sum(p.values())!=len(v1.BRIEFS) for p in pairs.values()):
         raise ValueError("Incomplete pairing")
     return dict(population=population,origin="fictional",outcome="unmeasured",adoption=False,
-                phases=counts,transitions=pairs)
+                phases=counts,transitions=pairs,missing_bounds=bounds(counts),
+                observations=None,independent_families=0)
 
 
 if __name__=="__main__":

@@ -152,3 +152,23 @@ is the starting point for task design. Keep actual pilot outcomes open.
 The exercises are ready for practice. Independent generalization, a
 measured advantage over simple engineering and educational transfer
 remain open. Revisit those questions separately from site integrity.
+
+### Follow-up audit · what could the checkers miss?
+
+Starting at `8820c0a54`, a forged catalog answer erased the old regression
+in the standalone M5 recount. Removing an attempt reduced the reported
+search bill from 27 to 22. An omitted review and an amendment injected
+into the stale store were also accepted. The separate exact replay still
+rejected the edits. The revised reader reconstructs the allowed changes,
+queue assignments and candidate pools before emitting any scores.
+The two checks share the public fixture contracts and random generator.
+Neither supplies independent replication.
+
+The M7 rehearsal initially charged 240 seconds for a missing answer.
+The [paired report](../../experiments/builder_transfer/README.md#reading-the-paired-report)
+now retains that elapsed time, charges 900, checks assignment continuity
+and reports missing-answer bounds. Missing scope is distinct from a
+failed scope check. Run the three development suites with
+`python3 -B scripts/validate_development_lab.py exercises`. The
+[admission record](../../experiments/builder_transfer/admission.json)
+remains unchanged. No real person or agent was assessed.

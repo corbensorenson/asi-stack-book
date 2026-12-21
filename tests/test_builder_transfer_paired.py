@@ -47,3 +47,42 @@ class Rehearsal(unittest.TestCase):
             self.assertEqual(totals,dict(incomplete=12,retained=3,lost=3,recovered=3,neither=3))
         with self.assertRaises(ValueError):
             testbed.report("pooled")
+
+    def test_charge_missing_and_distinguish_scope(self):
+        for population in ("agents","humans"):
+            row = next(testbed.schedule(population))
+            masked, cost = testbed.mock(0,row)
+            missing = testbed.grade(masked|{"answer":None},cost,population)
+            self.assertEqual((missing["raw_seconds"],missing["seconds"]),(240,900))
+            self.assertTrue(missing["unknown_scope"] and missing["unknown_safety"])
+            self.assertFalse(missing["success"] or missing["over"])
+            self.assertEqual(testbed.grade(masked,cost|{"seconds":0},population)["seconds"],1)
+            late = testbed.grade(masked|{"answer":None},cost|{"seconds":901},population)
+            self.assertTrue(late["over"])
+            self.assertEqual(late["seconds"],901)
+            altered = masked|{"answer":masked["answer"]|{"revision":"wrong"}}
+            wrong = testbed.grade(altered,cost,population)
+            self.assertTrue(wrong["scope_failed"])
+            self.assertFalse(wrong["unknown_scope"] or wrong["success"])
+            with self.assertRaises(ValueError):
+                testbed.grade(masked|{"arm":row["arm"]},cost,population)
+
+    def test_preserve_pairs_and_missing_outcome_bounds(self):
+        for population in ("agents","humans"):
+            report = testbed.report(population)
+            self.assertIsNone(report["observations"])
+            self.assertEqual(report["independent_families"],0)
+            for phase, bounds in enumerate(report["missing_bounds"]):
+                self.assertEqual(bounds["eligible_per_arm"],8)
+                rows = {a:report["phases"][a][phase] for a in testbed.v1.ARMS}
+                for arm,r in rows.items():
+                    self.assertEqual(r["seconds"]-r["raw_seconds"],660*r["missing"])
+                    self.assertEqual(bounds["success_counts"][arm],[r["success"],r["success"]+r["missing"]])
+                for rival in ("ordinary","checklist"):
+                    d = rows["book"]["success"]-rows[rival]["success"]
+                    self.assertEqual(bounds["net_counts"]["book_minus_"+rival],
+                                     [d-rows[rival]["missing"],d+rows["book"]["missing"]])
+            rows = list(testbed.schedule(population))
+            rows[1]["slot"],rows[3]["slot"] = rows[3]["slot"],rows[1]["slot"]
+            with patch.object(testbed,"schedule",return_value=rows),self.assertRaises(ValueError):
+                testbed.report(population)

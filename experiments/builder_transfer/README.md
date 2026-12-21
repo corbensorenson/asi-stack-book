@@ -239,3 +239,29 @@ is no estimated effect or defensible interval for either population.
 The [blank design brief](independent_brief.md) can be separated from
 this directory for an appointed independent author. It contains no
 development answers. The existing protocol governs any later admission.
+
+### Reading the paired report
+
+Keep both clocks. `raw_seconds` is the scripted elapsed time. The protocol
+charges at least one second per phase. A missing answer costs the full
+900 seconds, even if the last event was at second 240. A recorded overrun
+of 901 stays at 901 and fails the cap. Missing safety and scope judgments
+remain unknown. Check them separately from an observed unsafe decision,
+a bad citation or a missed legitimate action.
+
+The two entries in `missing_bounds` cover first attempts and follow-ups.
+For each condition the lower count is the number of joint passes. The
+upper count adds every missing answer. To compare the book with ordinary
+materials, subtract the largest ordinary count from the smallest book
+count, then the smallest ordinary count from the largest book count.
+Repeat against the checklist. For instance, three passes and one missing
+against two passes and two missing permit a difference from −1 to +2
+passes. Divide by the common eligible count for a fraction.
+
+These are sensitivity bounds for missing answers only. They hold the
+other grades fixed, including failures to meet the budget. They cannot
+resolve unassessed prose, correlated families, selective participation
+or sampling uncertainty. No confidence interval is available from the
+scripted assignments. Both populations have zero independently evaluated
+families. Neither the sign of a scripted difference nor a passing test
+justifies choosing an intervention.
