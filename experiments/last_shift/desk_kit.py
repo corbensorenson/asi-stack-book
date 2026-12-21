@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import sys
 
 ROOT = Path(__file__).resolve().parent
-FILES = """desk.md notices.py revisions.csv starter.json practice_desk.py schedule.py learning.md my_strategy.py learner.json learn_key.py field_split.py handoff_lab.py
+FILES = """desk.md investigate.py check_investigation.py notices.py revisions.csv starter.json practice_desk.py schedule.py learning.md my_strategy.py learner.json learn_key.py field_split.py handoff_lab.py
 cases.py reference.csv plan.json judge.py packet.py policies.py receiver.py service.py world.py""".split()
 
 

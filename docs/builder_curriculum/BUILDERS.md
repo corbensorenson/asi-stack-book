@@ -84,3 +84,17 @@ connects ten changes to existing acquisition, training and research sections.
 Recalculate the first-choice costs and key swap against the finite teacher.
 The cases demonstrate assumptions in a supplied class. A change of prior
 based on a previous key is a proposed experiment, not a meta-learning result.
+
+### M5 · Three executable development tests
+
+See [the exercises and commands](../../appendices/research-experiment-templates.qmd#notice-tests).
+The same editor changes two string processing services. A fresh catalog gain
+hides an old loss and incompatible labels under normalization. A practice
+priority costs a review and can miss people who disappear from the second
+queue. Width two gives four available answers but delivers only three with
+two checks and a twenty-unit cap. The independent calculation reads saved
+actions without importing the policies. Exact replay separately checks
+identity. The tests reject altered edits, outcomes and deliveries. All 32
+last-shift tests passed. No independent solver population, human review
+effect or model scaling claim follows. Revisit with owner-resolved cases
+and previously unseen families before using these comparisons for selection.

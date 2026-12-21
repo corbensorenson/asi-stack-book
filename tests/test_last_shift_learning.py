@@ -180,3 +180,33 @@ class NoticeService(unittest.TestCase):
             path = Path(folder)/"revisions.csv"
             path.write_text(path.read_text().replace("45 days","99 days"))
             self.assertEqual(scores()["learned"]["miss"],2)
+
+
+class Investigations(unittest.TestCase):
+    def test_recount_and_controls(self):
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as folder, ZipFile(BASE/"desk.zip") as archive:
+            archive.extractall(folder)
+            def run(*args):
+                return subprocess.run([sys.executable,"-ISB",*args],cwd=folder,
+                                      capture_output=True,text=True,timeout=10)
+            path = Path(folder)/"run.json"
+            raw = run("investigate.py","--json")
+            self.assertEqual(raw.returncode,0,raw.stderr)
+            path.write_text(raw.stdout)
+            check = run("check_investigation.py",path)
+            self.assertEqual(check.returncode,0,check.stderr)
+            self.assertIn("catalog transfer 4 1 17",check.stdout)
+            self.assertIn("catalog search 3 0 27",check.stdout)
+            self.assertIn("scale 2 True 1 4 1 16",check.stdout)
+            self.assertIn("scale 2 True 2 4 3 20",check.stdout)
+            self.assertEqual(run("investigate.py","--recount",path).stdout,run("investigate.py").stdout)
+            for which,field in (("waves","unmet"),("scale","sent"),("edits","selected")):
+                data = json.loads(raw.stdout)
+                item = data[which][0]
+                if "rows" in item:
+                    item = item["rows"][0]
+                item[field] = "different"
+                path.write_text(json.dumps(data))
+                self.assertNotEqual(run("check_investigation.py",path).returncode,0)
+                self.assertNotEqual(run("investigate.py","--recount",path).returncode,0)
