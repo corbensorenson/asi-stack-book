@@ -1,5 +1,12 @@
 <p>Notes stay in this browser. Export a backup before switching devices or addresses. The agent packet carries public context and only the settings you select.</p>
 <p id="notes-status" role="status">Enable JavaScript to edit locally. The <a href="/explore/frontier/">source readings</a> remain available.</p>
+<aside id="recovery" hidden aria-label="Recovery">
+<h2>Recover previous work</h2><p id="counts"></p>
+<button id="raw" class="btn">Download unchanged original</button>
+<button id="subset" class="btn">Export checked rows</button>
+<button id="repair" class="btn">Import checked rows</button>
+<button id="copies" class="btn">Import checked rows as new copies</button>
+<details><summary>Choose records</summary><div id="salvage"></div></details></aside>
 <div id="shelf"></div>
 <form id="note" hidden>
 <label>Source <select id="subject"></select></label>
@@ -7,10 +14,15 @@
 <div id="fields"></div>
 <label>Attach an architecture/2 export <input type="file" id="scenario" accept=".json"></label>
 <p id="selected"></p>
-<div class="row"><button class="btn primary">Save locally</button><button type="button" id="fresh" class="btn">New</button><button type="button" id="remove" class="btn">Delete</button></div>
+<div class="row"><button class="btn primary">Save locally</button><button type="button" id="fresh" class="btn">New</button><button type="button" id="remove" class="btn">Delete</button>
+<button type="button" class="btn" id="fork">Save as a copy</button>
+<button type="button" class="btn" id="draft">Export current draft</button></div>
 </form>
 <h2>Move or revisit your work</h2>
 <button class="btn" id="backup">Export private backup</button>
+<p>Check individual notes above to export only those rows. With none checked, export all saved notes. A backup holds up to 300 notes and 5 MB.</p>
+<details><summary>Recover a version 4 notebook</summary>
+<p>Keep the original browser profile. Close other editing tabs. If a save looks empty, stop writing and keep an unchanged copy before importing. On the old origin, export your private backup and check its count. If that count is wrong, use the browser storage inspector to save the complete local value of <code>atlas.notebook.v1</code> as a private JSON file. Do not send it to anyone. Import on the new origin, check the count and export recovered rows in small groups. Preserve the original until a second profile can read your backup. Missing rows overwritten before backup cannot be reconstructed from an empty export.</p></details>
 <label>Restore or merge <input type="file" id="restore" accept=".json"></label>
 <h2>Hand to an agent</h2>
 <label><input type="checkbox" id="include"> Include the selected comparison</label>
@@ -18,4 +30,4 @@
 <button class="btn" id="packet">Download preview</button>
 <label>Check an agent’s returned comparison <input type="file" id="reply" accept=".json"></label>
 <p id="changes"></p><button class="btn" id="apply" hidden>Apply as a new note</button>
-<script src="/explore/calculator.js" defer></script><script src="/explore/notebook.js" defer></script>
+<script src="/explore/store.js" defer></script><script src="/explore/calculator.js" defer></script><script src="/explore/notebook.js" defer></script>
