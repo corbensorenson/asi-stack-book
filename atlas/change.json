@@ -1,0 +1,58 @@
+{
+  "previous": "e407d5036ded4f5d34236ef275ec284046a6dcb76ca6c0a379f2a014a9ecd099",
+  "commit": "970684fc660f1dea6e2b99848c72ba7dfcafa4da",
+  "nodes": [
+    "source:ext_shaw_transformer_mdl_2026"
+  ],
+  "edges": [
+    [
+      "chapter:learning-theory-generalization-and-scaling-science",
+      "lists_source",
+      "source:ext_shaw_transformer_mdl_2026",
+      1
+    ],
+    [
+      "chapter:learning-theory-generalization-and-scaling-science",
+      "maps_source_passage",
+      "source:ext_shaw_transformer_mdl_2026",
+      1
+    ],
+    [
+      "chapter:rankfold-neuralfold-and-artifact-compression",
+      "lists_source",
+      "source:ext_shaw_transformer_mdl_2026",
+      1
+    ],
+    [
+      "chapter:rankfold-neuralfold-and-artifact-compression",
+      "maps_source_passage",
+      "source:ext_shaw_transformer_mdl_2026",
+      1
+    ],
+    [
+      "source:ext_shaw_transformer_mdl_2026",
+      "assigned_to",
+      "chapter:learning-theory-generalization-and-scaling-science",
+      1
+    ],
+    [
+      "source:ext_shaw_transformer_mdl_2026",
+      "assigned_to",
+      "chapter:rankfold-neuralfold-and-artifact-compression",
+      1
+    ]
+  ],
+  "headings": [
+    "learning-theory-generalization-and-scaling-science#parity-start",
+    "rankfold-neuralfold-and-artifact-compression#prefix-length-cost"
+  ],
+  "counts": {
+    "sources": 701,
+    "assignments": 1574,
+    "headings": 4154,
+    "nodes": 9368,
+    "edges": 54078,
+    "unresolved": 0,
+    "manuscripts": 68
+  }
+}
