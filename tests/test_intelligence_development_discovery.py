@@ -294,6 +294,15 @@ def check_practice(site, reader):
     for q in panel["unsupported"]:
         result, = reader.find_passages(base,[q])["queries"]
         assert not result["matches"], (q, result["status"])
+    for prompt, target in json.loads((ROOT/"tests/builder_symptoms.json").read_bytes()):
+        raw = reader.find_passages(base,[prompt], trace=True)
+        query, = reader.brief(raw)["queries"]
+        if target is None:
+            assert not query["matches"], prompt
+        else:
+            first = query["matches"][0]
+            assert first["id"].endswith("#"+target) and first["confidence"] == "possible lesson", prompt
+            assert first["next_observation"] and first["comparator"] and first["limit"], prompt
     desk = site/"experiments/last_shift/desk.zip"
     verified = reader.find_passages(base, ["desk.zip"], verify=desk)
     assert "no execution" in verified["queries"][0]["verification"]
@@ -460,5 +469,9 @@ class QuestionSearch(unittest.TestCase):
             for name, obj in data.items():
                 if name.startswith("agent/words/"):
                     obj["snapshot_id"] = "different"
+            with self.assertRaisesRegex(ValueError, "Publication changed"):
+                reader.find_passages(agent.BOOK, ["Unmatched lexical probe"])
+            target = reader.sha256(b"last shift kit").hexdigest()[:2]
+            data[agent.SECTION_LOOKUP.format(shard=target)]["snapshot_id"] = "different"
             with self.assertRaisesRegex(ValueError, "Publication changed"):
                 reader.find_passages(agent.BOOK, ["A lost reply to a booking"])

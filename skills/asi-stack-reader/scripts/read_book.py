@@ -112,6 +112,45 @@ def find_records(records, queries, *, limit=2, scope=None):
     return results
 
 
+# Failures have several vocabularies. Require independent cues. Resolve
+# through this edition's own index, never synthesize a finding or run code.
+SYMPTOMS = (
+    ("two-desks", "two both concurrent competing double simultaneous", "seat seats allocation inventory reservation"),
+    ("scale-test", "specialist specialists scale scaling", "worth justify price expense budget cost costs repay"),
+    ("selector-menu", "router routing selector selection rerank", "option options candidate candidates generated missing answers"),
+    ("common-response", "commonresponse", "conditions assumption assumptions premises prerequisites required needs"),
+    ("booking-practice", "shortcut shortcuts feature features cue cues", "test wrong model learned learning perfect accuracy"),
+    ("editor-test", "edit editor editing patch patches", "solver solvers search improvement debugging"),
+    ("desk.zip", "learners learner", "implement create design start started building build train"),
+    ("last-shift-kit", "reply response acknowledgement confirmation", "missing lost retry resend timeout"),
+    ("unseen-journeys", "journeys trips railway", "unfamiliar composition combinations generalization"),
+    ("recipe-cross", "training train trained", "credit attribution caused cause"),
+    ("before-a-request", "intake queue request", "invisible unseen missing never"),
+)
+
+
+# Suggested actions only. The cited passage governs any numerical claim.
+TRY = {
+    "two-desks": ("Reserve the last seat twice", "one shared receiver", "Count distinct confirmations"),
+    "scale-test": ("Add a specialist", "more ordinary attempts", "Charge each launch and compare verified coverage"),
+    "selector-menu": ("Choose from saved candidates", "best fixed choice", "Count requests with no passing candidate"),
+    "common-response": ("Check each premise", "drop one premise", "Construct two conflicting obligations"),
+    "booking-practice": ("Renumber the trains", "ignore the booking key", "Find the first changed decision"),
+    "editor-test": ("Edit two solvers", "failure-guided search", "Recount new passes and old losses"),
+    "desk.zip": ("Fit a field rule", "test each field once", "Reload the state and change a field"),
+    "last-shift-kit": ("Resolve a lost reply", "lookup before retry", "Check how many effects were committed"),
+    "unseen-journeys": ("Change the split", "memorized table", "Separate new combinations from renaming"),
+    "recipe-cross": ("Change a training signal", "unchanged recipe", "Keep the split and evaluator fixed"),
+    "before-a-request": ("Count missing needs", "visible requests", "Compare against an independent roster"),
+}
+
+
+def symptom_routes(key):
+    terms = set(key.split())
+    return [target for target, first, second in SYMPTOMS
+            if terms.intersection(first.split()) and terms.intersection(second.split())]
+
+
 class Snapshot:
     """One request batch, pinned to the first response. No persistent cache."""
     def __init__(self, base):
@@ -216,6 +255,28 @@ class Snapshot:
                 topic, = find_records(records, [query], limit=limit)
                 if topic["matches"]:
                     return topic
+            if terms & {"people","humans","participants","students","agents"} and (
+                    terms & {"improve","improved","learned","benefited","learn","outperform"}):
+                result = ranked([], query, limit, scope)
+                result.update(reason="Learning outcomes need independent assessment.", boundary="scope rejection")
+                return result
+            if spec and scope != "evidence":
+                suggestions = []
+                for target in symptom_routes(key):
+                    route = search_key(target)
+                    shard = sha256(route.encode()).hexdigest()[:spec["prefix_length"]]
+                    data = self.read(spec["template"].format(shard=shard))
+                    for row in data["routes"].get(route, []):
+                        if row["scope"] == "evidence" or scope and row["scope"] != scope:
+                            continue
+                        if "file" not in row:
+                            continue
+                        suggestions.append(dict(row, matched_by="lesson", cue=target,
+                                                section_url=urljoin(self.index["book_url"], row["file"])))
+                if suggestions:
+                    result = ranked(suggestions, query, limit, scope)
+                    result.update(status="lesson_lead",reason="Related symptom and task. Check the lesson before drawing a conclusion.")
+                    return result
             leads = self.leads(key, scope)
             if leads:
                 result = ranked(leads, query, limit, scope)
@@ -289,11 +350,16 @@ def brief(result):
         for row in query["matches"]:
             item = row.get("decision", row.get("practice", {}))
             summary = dict(id=row["id"], title=row["title"], confidence=row["confidence"],
-                           reason=row["matched_by"], passage=row["section_url"],
+                           reason=row.get("cue",row["matched_by"]), passage=row["section_url"],
                            decision=item.get("decision", item.get("task")), comparator=item.get("alternative"),
                            assumption=item.get("assumptions"), limit=item.get("limit", row.get("limit")),
                            evidence=item.get("url", row.get("url")), next_observation=item.get("unknown"),
                            artifact=item.get("replay", {}).get("path"))
+            if row.get("cue") in TRY:
+                task, comparator, probe = TRY[row["cue"]]
+                summary.update(decision=summary["decision"] or task, comparator=summary["comparator"] or comparator,
+                               next_observation=summary["next_observation"] or probe,
+                               limit=summary["limit"] or "Lesson lead only. Check the cited scope before use.")
             row.clear()
             row.update(summary)
         query["trace"] = {k:query["trace"][k] for k in ("requests", "bytes")}

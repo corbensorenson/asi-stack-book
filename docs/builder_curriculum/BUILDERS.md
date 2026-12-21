@@ -45,3 +45,23 @@ remains self-reported. Do not compare CPU efficiency from these counters.
 All 30 last-shift tests passed, including extraction, rejection and cold
 load. Run `python3 -B -m unittest discover -s tests -p 'test_last_shift*.py'`
 and `python3 -ISB experiments/last_shift/desk_kit.py`.
+
+### M2 · From symptoms to experiments
+
+The reader now uses pairs of cues such as competition and scarce inventory
+after exact lookup. A suggestion has to resolve against the current edition.
+Use `--find "Two clerks competing for a seat" --brief` for a comparator,
+a check and a passage. Match quality is still sensitive to vocabulary.
+The snapshot test now switches both a lexical shard and a shortcut shard.
+
+Against the hosted parent, the revised client found 15/15 exact controls,
+15/15 development questions, 8/8 extra phrasings (previously 4) and 7/7
+diagnostic questions (previously 2). The six negative probes and the added
+learning question had no matches. Median development reads went from
+eight to five and bytes from 80,238 to 68,925. Diagnostic median was four
+requests and 56,028.5 bytes. Repeat queries consumed zero additional bytes.
+Median elapsed for a diagnostic and its warm repeat was 505 ms in one run
+with shared transport caching. Neither a latency guarantee nor independent
+relevance testing follows. All 45 intelligence-development tests passed.
+Run `python3 -ISB tests/test_intelligence_development_discovery.py _site`
+after assembly. Preserve these as development cases for a separate evaluator.
