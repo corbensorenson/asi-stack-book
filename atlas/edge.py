@@ -52,7 +52,7 @@ def worker(store,stage,current,prepare):
     server.mkdir(parents=True,exist_ok=True)
     save(stage/'dist/.openai/hosting.json',conf)
     (stage/'.gitignore').write_text('.DS_Store\n')
-    (server/'index.js').write_bytes(b'const edition='+encode(edition)+b';\nconst pending='+encode(pending)+b';\n'+((current/'tools.js').read_bytes() if enable else b'')+(HERE/'edge/worker.js').read_bytes())
+    (server/'index.js').write_bytes(b'const edition='+encode(edition)+b';\nconst pending='+encode(pending)+b';\n'+(b'const callTool=(()=>{'+(current/'tools.js').read_bytes()+b'\nreturn rpc;})();\n' if enable else b'')+(HERE/'edge/worker.js').read_bytes().replace(b'await rpc(data,',b'await callTool(data,'))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

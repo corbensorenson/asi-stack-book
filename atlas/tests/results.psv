@@ -1,0 +1,43 @@
+id|status|actual|evidence
+QA01|Pass|Two fresh trees, clean Git archive and scripted replay produced the same manifest. The latter also reproduced the deployed Worker byte for byte.|rc-build.log repeat.log archive.log rebuild.log
+QA02|Pass|Rejected changed unit, map, diagram, reordered profiles and a changed case. ZIP, tested manifest, source tree and final digest are separate gates.|negative.log rebuild.log
+QA03|Pass|CI original, reviewed frontend, packaging script, native v4 source, manifest and restored endpoint agree.|verified-ci.log versions.json restored.json
+QA04|Pass|All audited paths accounted for including 10 folds and three CSS aliases. 107190 internal reference occurrences checked in the primary tree. Mirror hashes checked separately.|rc/inventory.json rc/paths.csv worker.log
+QA05|Pass|Reversed runtime lists with frozen numeric table intact. Reader 19, map 19 and 27 versus 33 restored to their stable identities.|bookmarks.log
+QA06|Pass|Seven invalid numeric links stay at a recovery message. Missing and case-shifted data returned real 404 responses.|bookmarks.log hosted.json
+QA07|Pass|Blocked Pages during the featured question, Reader, return, export, map and notebook paths. Client replay also uses a pinned external GitHub source.|rc-chromium.log readerrc.log bridge-final/clients.log
+QA08|Pass|Train answer initially hidden. Keyboard reveal, close, quickstart, owner and return passed.|readerrc.log
+QA09|Pass|Enlarged text and reopened final heading from a new tab with the same profile. Verified passage and revision-tagged marks.|bookmarks.log rc-chromium.log
+QA10|Pass|Denied storage displayed temporary status. Export retained the passage. Upstream tab preferences needed a local adapter.|readerrc.log
+QA11|Pass|26 Reader units and 688 DOM section IDs including 576 v1 positions, plus 89 two-way owner mappings.|bookmarks.log
+QA12|Pass|All owner pairs, 14 appendices, headings and internal targets checked. Browser sweep covered the technical and Reader routes. No individual editorial reassessment of diagrams.|rc-browser.log collections2.log rc/inventory.json
+QA13|Pass|Kept the original 56-entry technical route, 89 reference owners, separate 22-entry narrative candidate and 26 Reader units.|rc/paths.csv bookmarks.log
+QA14|Pass|53 profile identities. All 1378 unordered pairs under two policies. The exhaustive test uses shared calculation code. Browser and Python exchange sampled separately.|rc-independent.log rc-order.log rc-chromium.log
+QA15|Pass|Huginn 4097 tokens, eight passes, 36 selected versus 132 expected. Converted historic file and current exchange verified. Changed depth rejected.|rc-independent.log rc-chromium.log
+QA16|Pass|Gemma geometry, prediction, 600 MiB decision, retention change, independent Python file check and return to Unit 19. Capacity reversal remains analytical.|rc-order.log host-browser.log host-verify.log
+QA17|Pass|Invalid depth, malformed or changed records and stale revisions rejected in contract and notebook tests. Prior records survived.|rc-order.log worker.log readerrc.log
+QA18|Pass|Fetched all 22 course documents. Isolated training and inference lab scripts, archive checks, course navigation and interactive exercises passed.|collections2.log negative.log rc-routes.log rc-labs.log
+QA19|Pass|Full strategy delivered four on 122 and 132, spending 16 and 20. A changed assignment was refused.|office.log rc-independent.log
+QA20|Pass|384 plans and 36864 decisions recounted. Resealed observation mode and lineage modifications failed.|rc-independent.log
+QA21|Pass|Without producer grading, 54 fixed and six alternative rows. Changed pass count and plan refused.|rc-independent.log
+QA22|Pass|Local byte and MIME replay of all routes, authorized remote hashes for all 29 ZIPs and 42 Python files, downloaded kit tests and cancelled archive rejection.|worker.log hosted.json negative.log bridge-final/offline.log
+QA23|Pass|68 paper and 90 bibliography HTML responses with headings and exact hashes. Metadata and attributions retained from approved sources. Rights review is separate.|collections2.log rc/paths.csv
+QA24|Pass|Reopened exact article fragment. Fetched BibTeX and the manuscript PDF with matching digests. PDF also sampled remotely.|collections2.log hosted.json
+QA25|Pass|Opened a core claim, proof declarations, citation history, scoped Git and the corrected comparison. Specific case tested through reader client.|collections2.log bridge-final/clients.log
+QA26|Pass|Both CLI generations replayed SciFact against both editions. Bad source digest and interrupted kit rejected.|bridge-final/clients.log bridge-final/offline.log negative.log
+QA27|Pass|Navigated numbered map to typed graph and back. Text list and relationship details available without relying on colour.|readerrc.log
+QA28|Pass|Resolved AST alias, subject entry and concordance to real DOM targets with history return.|collections2.log
+QA29|Pass|Both client versions, both input revisions, old pinned and latest paths, scoped no-fit and integrity probes passed on loopback.|bridge-final/clients.log bridge-final/offline.log rc-order.log
+QA30|Pass|4152 compact targets, 132 identity queries, 24 established questions and eight scope controls. Resource measurements in report.|rc-order.log rc-chromium.log bench.json
+QA31|Mixed|First independently worded panel routed 5 of 9. No affirmative proof on the three unsupported prompts but two generic misses and one lesson lead. Revised regression 9 of 9 and three explicit limits. No blind post-change evaluation.|../first/chromium-questions.json ../second/chromium-questions.json bench.json
+QA32|Qualified|Owner-only install, 102 authorized samples. Eleven HTML representations changed by one provider script. Four raw HTML originals exact. Remote content in Chromium by authenticated relay. Direct signed-in user session untested.|hosted.json service-api.json host-browser.log
+QA33|Pass|Invalid object rejected, prior publication remained reachable. Exercised real v4 to v3 to v4 recovery with 16 probes per switch.|rollback.json reverted.json restored.json versions.json
+QA34|Pass|Root and latest verified, version index retains five records. Four historic release artifacts remain hosted by GitHub. v1.0.0 has no preserved site. No new mirror of historic releases.|hosted.json worker.log rc/paths.csv
+QA35|Qualified|JS off, interrupted request, map and model resource blocking, denied storage and offline retry tested. No full two-tab live cache race during hosting switch.|readerrc.log collections2.log bridge-final/offline.log
+QA36|Partial|Chromium, Firefox, WebKit, keyboard, forced colours, rotation, reduced motion, enlarged text, dark and print tested. Native Safari automation disabled. Human screen-reader session outstanding.|safari.log readerrc.log rc-webkit.log rc-firefox.log rc-chromium.log
+QA37|Qualified|Screened primary files for private markers, package boundaries and default handoff. Two external script origins. No blanket legal rights or privacy certification.|privacy.log readerrc.log
+QA38|Pending|Private access check returned 401. Public signed-out, crawler, share, identity and external client checks require approval first.|hosted.json ../LAUNCH.md
+QA39|Pending|Compatibility and recovery rehearsal passed. Pages continues serving original clients. Public redirects, legacy support period and any retirement require separate decisions.|bridge-final/clients.log restored.json ../LAUNCH.md
+QA40|Qualified|Clean-profile backup, restore, corrected interpretation, one-change reply, original selection, tamper rejection, deletion and private exclusion passed. Correction uses retained historical records within this edition. No future release tested.|readerrc.log ../captures/public.json
+QA41|Pass|Checked 22 records, correction, different task conditions, unobserved forecasts, rivals and next observations. Forecasts retain open status.|collections2.log worker.log
+QA42|Qualified|Browser, local JSON-RPC and CLI compared. Seven read operations plus invalid inputs tested locally. Remote MCP requires a connected user and returned 401 for service access.|bench.json worker.log service-api.json
