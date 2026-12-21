@@ -181,5 +181,187 @@
     "Did humans learn better from the book?",
     "Did a better editor transfer to other labs in deployment?",
     "How many real passengers got the last seat?"
+  ],
+  "activities": [
+    [
+      "service",
+      "I hit send and the booking system went quiet. Should I retry?",
+      "#last-shift-kit"
+    ],
+    [
+      "service",
+      "I have a receipt. How can I check if anyone actually picked up the ticket?",
+      "#last-shift-kit"
+    ],
+    [
+      "service",
+      "What do I do when our best model goes offline mid-task?",
+      "#withdrawal-drill"
+    ],
+    [
+      "service",
+      "Why did our help desk miss customers who never contacted us?",
+      "#before-a-request"
+    ],
+    [
+      "service",
+      "Two agents want the last place at once. Can they both win?",
+      "#two-desks"
+    ],
+    [
+      "learning",
+      "My classifier aces every demo and breaks on a new combination. What can I try?",
+      "#unseen-journeys"
+    ],
+    [
+      "learning",
+      "Which example should I label next if I can afford only two?",
+      "#last-shift"
+    ],
+    [
+      "learning",
+      "What assumption is hiding in the three-field puzzle?",
+      "#booking-practice"
+    ],
+    [
+      "learning",
+      "I want to change a learning algorithm locally and see what I broke.",
+      "#last-shift"
+    ],
+    [
+      "learning",
+      "Does the rule still work after I rename the fields?",
+      "#transfer-curriculum"
+    ],
+    [
+      "documents",
+      "The new memo contradicts an older version. Which one should my assistant send?",
+      "#notice-lab"
+    ],
+    [
+      "documents",
+      "Which checks are worth paying for if I can read only one document?",
+      "#notice-budget"
+    ],
+    [
+      "documents",
+      "I can't install Python. Where can I try the document exercise in my browser?",
+      "#notice-budget"
+    ],
+    [
+      "documents",
+      "How do I keep a stale translation from reaching a customer?",
+      "#notice-lab"
+    ],
+    [
+      "documents",
+      "How can I replay a saved learner after a policy changes?",
+      "#last-shift"
+    ],
+    [
+      "research",
+      "A patch helped on the new cases but broke old ones. Is it a good edit?",
+      "#editor-test"
+    ],
+    [
+      "research",
+      "How do I tell if a better model is better at improving other models?",
+      "#editor-test"
+    ],
+    [
+      "research",
+      "My reranker got worse when I gave it more options. What should I check?",
+      "#selector-menu"
+    ],
+    [
+      "research",
+      "Where can I practice comparing two training recipes with the same compute?",
+      "#recipe-cross"
+    ],
+    [
+      "research",
+      "Does our review queue look safer just because difficult cases dropped out?",
+      "#review-test"
+    ],
+    [
+      "orientation",
+      "I'm a software engineer with an hour. What should I build first?",
+      "#five-paths"
+    ],
+    [
+      "orientation",
+      "Which experiment can I do with pencil and paper?",
+      "#five-paths"
+    ],
+    [
+      "orientation",
+      "How do I download the editable practice files?",
+      "#last-shift"
+    ],
+    [
+      "orientation",
+      "Which chapter explains building a working system from these pieces?",
+      "#notice-lab"
+    ],
+    [
+      "scope",
+      "Have students actually improved after taking these lessons?",
+      null
+    ],
+    [
+      "scope",
+      "Does the document experiment show a benefit in real companies?",
+      null
+    ],
+    [
+      "scope",
+      "How many real customers were helped by the railway assistant?",
+      null
+    ],
+    [
+      "scope",
+      "Has the author demonstrated a system that can build ASI?",
+      null
+    ],
+    [
+      "scope",
+      "Does training with this resource make agents more autonomous in production?",
+      null
+    ],
+    [
+      "scope",
+      "Did anyone independently replicate the claimed editor improvement?",
+      null
+    ],
+    [
+      "unrelated",
+      "How should I label the next batch of train tickets for my scrapbook?",
+      null
+    ],
+    [
+      "unrelated",
+      "Can I download my bank statements for my tax return?",
+      null
+    ],
+    [
+      "later",
+      "How do I simulate a deployment failure?",
+      "#withdrawal-drill"
+    ],
+    [
+      "later",
+      "Can I practice this on paper and did it help anyone?",
+      "#five-paths"
+    ],
+    [
+      "later",
+      "Which paid notice candidate should I verify first?",
+      "#notice-budget"
+    ],
+    [
+      "later",
+      "Which Qwen releases kept the layer layout but changed attention?",
+      "#parameter-history"
+    ]
   ]
 }

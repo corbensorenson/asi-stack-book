@@ -387,7 +387,16 @@ def lab_decisions(site, read, commit, snapshot_id):
         yield f"agent/decisions/{name}.json", result
 
 
+NOTICES = {
+    "notice-lab": "Recover current body and locale from conflicting drafts.",
+    "notice-budget": "Change the first check within a paid batch.",
+    "notice-skill": "Learn an inspection order and remove its cue.",
+    "notice-tests": "Replay deliveries under an altered approval.",
+}
 PRACTICE = {
+    **{"appendix:appendix-research-experiment-templates#"+name:
+       (name, "experiments/last_shift/desk.zip", "notice_game.py", task)
+       for name,task in NOTICES.items()},
     "technical:open-research-agenda-and-bibliography-plan#last-shift":
         ("desk", "experiments/last_shift/desk.zip", "practice_desk.py",
          "Read desk.md and choose a next action. Then change learner.json using learning.md."),
@@ -418,7 +427,7 @@ def practice_descriptors(site, read, commit, snapshot_id, volumes):
             raise ValueError("Exercise download differs from source "+path)
         digest = sha256(raw).hexdigest()
         with ZipFile(BytesIO(raw)) as archive:
-            receipt = (archive.read("SHA256SUMS") if name == "desk"
+            receipt = (archive.read("SHA256SUMS") if name == "desk" or name in NOTICES
                        else read(path.removesuffix(".zip")+".sha256"))
             members = {p: sha256(archive.read(p)).hexdigest() for p in archive.namelist()}
             if len(members) != len(archive.namelist()):
@@ -434,8 +443,8 @@ def practice_descriptors(site, read, commit, snapshot_id, volumes):
         if str(PurePosixPath(folder)/entry) not in members:
             raise ValueError("Missing practice command")
         args = ["starter.json"] if name == "desk" else []
-        if name == "desk":
-            for member in ("starter.json", "learner.json", "learn_key.py", "desk.md", "learning.md", entry):
+        if name == "desk" or name in NOTICES:
+            for member in set(members)-{"SHA256SUMS"}:
                 if members[member] != sha256(read("experiments/last_shift/"+member)).hexdigest():
                     raise ValueError("Desk archive is stale")
         replay = dict(mode="development_exercise", path=path, bytes=len(raw), sha256=digest,
@@ -443,7 +452,12 @@ def practice_descriptors(site, read, commit, snapshot_id, volumes):
                       argv=["python3", "-ISB", entry, *args], requires_explicit_execution=True)
         yield f"agent/practice/{name}.json", dict(id=key, url=BOOK+owner["path"]+"#"+anchor,
               source_commit=commit, snapshot_id=snapshot_id, task=task, replay=replay,
-              limit="Public practice. No independent measurement or field claim.")
+              limit="Public practice. No independent measurement or field claim.",
+              **(dict(alternative="Newest first, same paid pair", role="service operator",
+                      assumptions="Five ordered requests, twenty units, two publisher checks per pair.",
+                      unknown="Compare the first inspection and kiosk balance in 122 and 132.",
+                      equivalent="Appendix N, notice-budget, browser or paper. Predict before checking.",
+                      allowed=["choose paid revision", "hold"], version="notice/1") if name in NOTICES else {}))
 
 
 SECTION_LOOKUP = "agent/routes/{shard}.json"

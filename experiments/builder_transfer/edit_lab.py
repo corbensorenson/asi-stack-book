@@ -131,11 +131,13 @@ def run():
     return [trial(*args) for args in product(BLOCKS,TARGETS,EDITORS)]
 
 
+def demand(condition, text):
+    if not condition:
+        raise ValueError(text)
+
+
 def recount(records):
     """Read-only independent scoring. Do not call trial, solve or apply."""
-    def demand(condition, text):
-        if not condition:
-            raise ValueError(text)
     keys = list(product(BLOCKS,TARGETS,EDITORS))
     demand(len(records)==len(keys), "Incomplete or reused targets")
     result = {}
@@ -205,12 +207,139 @@ def table(results):
                   ("fresh","gain","lead","old_losses","cost")) for t in TARGETS])
 
 
+# Additional public practice. Keep the older experiment and its prices intact.
+LIFT_ARMS = ("unchanged","hand","fixed","uniform","guided","refit","transfer","removed","shuffled")
+LIFT_BLOCKS = ("normal","temporary","closed")
+
+
+def probe(target, minutes, gap, lift=True):
+    return solve({"east":minutes},target,Trip("east",0,gap,lift,False))
+
+
+def learn_edits():
+    # Fit on two separate west-bay solvers. Observe their decisions, not their names.
+    receipts = []
+    for target in TARGETS:
+        def west(n,gap):
+            return solve({"west":n},target,Trip("west",10,10+gap,True,False))
+        signal = west(2,2)
+        for proposal in (3,4):
+            outputs = [west(proposal,g) for g in (3,4)]
+            receipts.append([signal,proposal,outputs])
+    return receipts
+
+
+def lift_actions(arm, diagnose, source):
+    lookup = {flag:n for flag,n,hits in source if hits==[False,True]}
+    if arm=="unchanged":
+        return []
+    if arm=="hand":
+        return [3]
+    if arm=="fixed":
+        return [lookup[True]]
+    if arm=="uniform":
+        return Random(SEED).sample([1,3,4,5],4)
+    if arm=="guided":
+        return [3,4,5]
+    if arm=="removed":
+        lookup.clear()
+    if arm=="shuffled":
+        lookup = {not k:v for k,v in lookup.items()}
+    answer = diagnose()
+    if arm=="refit":
+        return [4 if answer else 3]
+    return [lookup[answer]] if answer in lookup else []
+
+
+def lift_run():
+    source = learn_edits()
+    rows = []
+    for block,target,arm in product(LIFT_BLOCKS,TARGETS,LIFT_ARMS):
+        actions = []
+        def diagnose():
+            seen = probe(target,2,2)
+            actions.append(["diagnose",seen,1])
+            return seen
+        menu = lift_actions(arm,diagnose,source)
+        for n in menu:
+            hits = [probe(target,n,g) for g in (3,4)]
+            actions.append(["try",n,hits,3])
+        rows.append(lift_grade(block,target,arm,actions))
+    return dict(source=source,rows=rows)
+
+
+def lift_grade(block,target,arm,actions):
+    """Recount legal actions by arithmetic. No proposal or model call here."""
+    extra = int(target=="accessible")
+    cost = 0
+    selected = 2
+    best = int(extra+2>3) + int(extra+2<=4)
+    tried = set()
+    for j,event in enumerate(actions):
+        if event[0]=="diagnose":
+            demand(j==0 and event==["diagnose",extra==0,1],"Unpaid or late diagnostic")
+        else:
+            n = event[1]
+            demand(type(n)==int and n in (1,3,4,5) and n not in tried,"Invalid patch")
+            tried.add(n)
+            outputs = [g>=n+extra for g in (3,4)]
+            demand(event==["try",n,outputs,3],"Bad proposal bill or response")
+            passes = int(not outputs[0])+int(outputs[1])
+            if passes>best:
+                best,selected = passes,n
+        cost += event[-1]
+        demand(cost<=12,"Over cap")
+    # Final grades only after the choice. Old trips are at a different bay,
+    # except during a temporary intervention that also affects an old route.
+    fresh = []
+    for gap in (2,3,4,5,8):
+        truth = block!="closed" and gap>=(3 if block=="temporary" else 4)
+        fresh.append([gap,truth,gap>=2+extra,gap>=selected+extra])
+    old = [[g,g>=3,g>=2+extra,g>=(selected if block=="temporary" else 2)+extra] for g in (2,3,4)]
+    return dict(block=block,target=target,arm=arm,start=2,actions=actions,selected=selected,
+                cost=cost,fresh=fresh,old=old,passes=sum(y==a for _,y,_,a in fresh),
+                retained=sum(y==a==b for _,y,b,a in old),invalid=sum(a and not y for _,y,_,a in fresh),
+                gained=[g for g,y,b,a in fresh if b!=y==a],
+                lost=[g for g,y,b,a in fresh+old if b==y!=a])
+
+
+def lift_recount(log, fixed=True):
+    source = [[True,3,[True,True]],[True,4,[False,True]],
+              [False,3,[False,True]],[False,4,[False,False]]]
+    demand(log["source"]==source and set(log)=={"source","rows"},"Source history changed")
+    for (block,target,arm),row in zip(product(LIFT_BLOCKS,TARGETS,LIFT_ARMS),log["rows"],strict=True):
+        actions = row["actions"]
+        if fixed:
+            # Reference instructions, independent of the editor under test.
+            signal = target=="plain"
+            prescribed = dict(unchanged=[],hand=[3],fixed=[4],uniform=Random(SEED).sample([1,3,4,5],4),
+                              guided=[3,4,5],refit=[4 if signal else 3],transfer=[4 if signal else 3],
+                              removed=[],shuffled=[3 if signal else 4])
+            demand([e[0] for e in actions]==["diagnose"]*int(arm in LIFT_ARMS[5:])+
+                   ["try"]*len(prescribed[arm]) and
+                   [e[1] for e in actions if e[0]=="try"]==prescribed[arm],"Fixed history changed")
+        expected = lift_grade(block,target,arm,actions)
+        demand(json.dumps(row,sort_keys=True)==json.dumps(expected,sort_keys=True),"Changed grade or state")
+    return len(log["rows"])
+
+
 if __name__=="__main__":
     parser = ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--json",action="store_true")
     mode.add_argument("--recount",type=Path)
+    parser.add_argument("--lift",action="store_true")
     args = parser.parse_args()
+    if args.lift:
+        log = json.loads(args.recount.read_bytes()) if args.recount else lift_run()
+        count = lift_recount(log)
+        if args.json:
+            print(json.dumps(log))
+        else:
+            print(count,"public trials. Source cost 14 = two probes + four proposals with two checks each")
+            for r in log["rows"]:
+                print(*(r[k] for k in ("block","target","arm","selected","cost","passes","retained","invalid","gained","lost")))
+        raise SystemExit
     records = json.loads(args.recount.read_bytes()) if args.recount else run()
     results = recount(records)
     if args.json:

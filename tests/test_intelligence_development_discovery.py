@@ -289,8 +289,27 @@ def check_practice(site, reader):
                 print(group, q, rank, sizes[-1], "prior bytes", prior)
         print(group, "top 1 / top 2 / total", ranks.count(1), sum(map(bool,ranks)), len(trials),
               "cold median bytes and requests", median(sizes), median(requests))
-        if group != "challenge":
+        if group == "challenge":
+            assert all(ranks), ranks
+        else:
             assert sum(map(bool,ranks)) >= (15 if group=="control" else 12)
+    from collections import Counter
+    hits = Counter()
+    for group,q,anchor in panel["activities"]:
+        r,w = reader.find_passages(base,[q,q],trace=True)["queries"]
+        assert w["trace"]["bytes"] == 0 and w["matches"] == r["matches"]
+        if not anchor:
+            assert not r["matches"], q
+            continue
+        assert any(m["id"].endswith(anchor) for m in r["matches"]),q
+        if "did it help" in q:
+            assert r["boundary"] == "scope rejection"
+        hits[group]+=1
+    print("Activity hits", hits)
+    for name in agent.NOTICES:
+        r, = reader.find_passages(base,[name],verify=site/"experiments/last_shift/desk.zip")["queries"]
+        task = r["matches"][0]["practice"]
+        assert task["task"]==agent.NOTICES[name] and task["alternative"] and task["unknown"]
     for q in panel["unsupported"]:
         result, = reader.find_passages(base,[q])["queries"]
         assert not result["matches"], (q, result["status"])

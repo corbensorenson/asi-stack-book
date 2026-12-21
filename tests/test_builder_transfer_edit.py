@@ -49,3 +49,34 @@ class Edit(unittest.TestCase):
             change(log)
             with self.assertRaises(ValueError):
                 lab.recount(log)
+
+
+class Lift(unittest.TestCase):
+    def test_discriminating_probe(self):
+        self.assertEqual([lab.probe(t,2,2,False) for t in lab.TARGETS],[True,True])
+        self.assertEqual([lab.probe(t,2,2) for t in lab.TARGETS],[True,False])
+        data = lab.lift_run()
+        with patch.object(lab,"lift_actions",side_effect=AssertionError),patch.object(lab,"solve",side_effect=AssertionError):
+            self.assertEqual(lab.lift_recount(data),54)
+        rows = data["rows"]
+        self.assertEqual([rows[i]["selected"] for i in (6,15)],[4,3])
+        for i in (6,15):
+            self.assertEqual((rows[i]["passes"],rows[i]["cost"]),(5,4))
+            self.assertEqual(rows[i]["passes"],rows[i-1]["passes"])
+            self.assertLess(rows[i+2]["passes"],rows[i]["passes"])
+        self.assertTrue(all(r["invalid"] for r in rows[-18:]))
+        self.assertTrue(rows[33]["lost"])
+
+    def test_public_recount(self):
+        for mutate in (lambda r:r.update(start=4),lambda r:r["actions"].pop(),
+                       lambda r:r.update(hidden=True),lambda r:r["old"].pop(),
+                       lambda r:r["actions"][0].pop()):
+            data = lab.lift_run()
+            mutate(data["rows"][6])
+            with self.assertRaises(ValueError):
+                lab.lift_recount(data)
+        data = lab.lift_run()
+        data["rows"][1]=lab.lift_grade("normal","plain","hand",[["try",4,[False,True],3]])
+        lab.lift_recount(data,fixed=False)
+        with self.assertRaises(ValueError):
+            lab.lift_recount(data)

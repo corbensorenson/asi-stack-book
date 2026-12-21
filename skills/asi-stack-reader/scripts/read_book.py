@@ -145,6 +145,60 @@ TRY = {
 }
 
 
+# Two independent vocabularies per decision. These descriptions are leads,
+# resolved through the selected snapshot. They carry no evidence of outcomes.
+ACTIVITIES = (
+    ("last-shift-kit","booking ticket receipt send rider passenger","quiet retry pickup picked confirm acknowledgement"),
+    ("withdrawal-drill","model service assistant deployment","failure offline disappears lose lost recovery withdrawal"),
+    ("before-a-request","customer user desk request intake","miss never contact invisible absent"),
+    ("two-desks","agents clerks concurrent both twice","last place seat simultaneous"),
+    ("unseen-journeys","classifier model demo example","combination generalize breaks unfamiliar"),
+    ("desk.zip","example learner learning algorithm","label afford budget next change local replay saved policy"),
+    ("desk.zip","editable download files","practice files desk"),
+    ("booking-practice","field puzzle booking","three assumption shortcut"),
+    ("transfer-curriculum","field mapping role rule","rename swap transfer"),
+    ("notice-lab","memo translation revision draft document policy","send stale contradict older customer live current"),
+    ("notice-budget","document notice draft candidate returned","check inspect pay read browser install verify first"),
+    ("notice-skill","notice order learner","fit observation retention"),
+    ("editor-test","patch model solver edit","old improving improve broke regression"),
+    ("selector-menu","rerank reranker selector options","answer option candidate worse"),
+    ("recipe-cross","training recipe","compute comparing compare budget"),
+    ("review-test","review queue","safer drop missing difficult"),
+    ("five-paths","engineer beginner project","start hour first build choose model"),
+    ("five-paths","experiment example exercise practice","paper pencil locally local"),
+    ("notice-lab","working system components pieces","build building assemble"),
+    ("parameter-history","qwen gemma deepseek weight parameter architecture","layer attention cache release change compare depth sharing"),
+)
+TRY.update({
+    "withdrawal-drill":("Withdraw inference","ordinary fallback","Check the remaining duty"),
+    "transfer-curriculum":("Rename a field","frozen key","Find the first changed mask"),
+    "review-test":("Audit review coverage","arrival order","Count unmet needs including absences"),
+    "five-paths":("Pick a first exercise","paper ledger","Predict a missed customer"),
+    "parameter-history":("Compare layer schedules","retain all KV","Change eviction and recompute"),
+})
+
+
+def activity_routes(key):
+    def stems(words):
+        return {re.sub(r"(?:ing|ed|es|s)$","",t) if len(t)>5 else t for t in words.split()}
+    terms = stems(key.replace("rerankers","reranker").replace("verfiy","verify"))
+    scores = {}
+    for name,left,right in ACTIVITIES:
+        a,b = terms & stems(left),terms & stems(right)
+        if a and b and len(a|b)>=2:
+            scores[name] = max(scores.get(name,0),len(a|b))
+    return sorted(scores,key=lambda k:-scores[k])
+
+
+def scope_limit(terms):
+    benefit = terms & {"benefit","benefited","improved","improve","helped","learned","learn","outperform","autonomous"}
+    return bool((terms & {"real","live"} and terms & {"proof","traffic","observed","offices","outcomes"}) or
+                terms & {"replicate","replicated","demonstrated","companies","production"} or
+                (terms & {"people","anyone","students","agents","participants","humans"} and benefit) or
+                (terms & {"humans","human","people","passengers","operators","real","live","deployment"}
+                 and terms & {"recovered","restored","restore","recovery","operators","helped","transfer","got"}))
+
+
 def symptom_routes(key):
     terms = set(key.split())
     return [target for target, first, second in SYMPTOMS
@@ -242,11 +296,12 @@ class Snapshot:
             return ranked(rows, query, limit, scope)
         if self.index.get("word_lookup"):
             terms = set(key.split())
-            if terms & {"humans", "human", "people", "passengers", "operators", "real", "live", "deployment"} and (
-                    terms & {"recovered", "restored", "humans", "deployment", "recovery", "real", "live", "operators"}):
+            outside = scope_limit(terms)
+            mixed = outside and terms.intersection({"practice","simulate","exercise"}) and "and" in terms
+            if outside and not mixed:
                 result = ranked([], query, limit, scope)
-                result["reason"] = "No field outcome can be inferred from matching practice materials."
-                result["boundary"] = "scope rejection"
+                result.update(reason="Independent field or learning outcomes are unavailable from practice.",
+                              boundary="scope rejection")
                 return result
             # Preserve the curated catalog for short subject searches, where
             # two shared words would otherwise let a chapter displace a study.
@@ -255,14 +310,12 @@ class Snapshot:
                 topic, = find_records(records, [query], limit=limit)
                 if topic["matches"]:
                     return topic
-            if terms & {"people","humans","participants","students","agents"} and (
-                    terms & {"improve","improved","learned","benefited","learn","outperform"}):
-                result = ranked([], query, limit, scope)
-                result.update(reason="Learning outcomes need independent assessment.", boundary="scope rejection")
-                return result
             if spec and scope != "evidence":
                 suggestions = []
-                for target in symptom_routes(key):
+                targets = symptom_routes(key) or activity_routes(key)
+                if mixed and not targets:
+                    targets = ["five-paths"]
+                for target in targets[:2]:
                     route = search_key(target)
                     shard = sha256(route.encode()).hexdigest()[:spec["prefix_length"]]
                     data = self.read(spec["template"].format(shard=shard))
@@ -271,11 +324,13 @@ class Snapshot:
                             continue
                         if "file" not in row:
                             continue
-                        suggestions.append(dict(row, matched_by="lesson", cue=target,
+                        suggestions.append(dict(row, matched_by="lesson", cue=target, overlap=2-targets.index(target),
                                                 section_url=urljoin(self.index["book_url"], row["file"])))
                 if suggestions:
                     result = ranked(suggestions, query, limit, scope)
                     result.update(status="lesson_lead",reason="Related symptom and task. Check the lesson before drawing a conclusion.")
+                    if mixed:
+                        result.update(boundary="scope rejection",reason="Practice only. Independent outcome unavailable.")
                     return result
             leads = self.leads(key, scope)
             if leads:
@@ -321,6 +376,8 @@ def check_practice(row, packet, path):
         "intake": ("before-a-request", lab+"practice.zip", "intake_probe.py"),
         "rail": ("unseen-journeys", lab+"practice.zip", "rail_probe.py"),
         "transfer": ("transfer-curriculum", lab+"transfer.zip", "check_transfer.py"),
+        **{name:(name, "experiments/last_shift/desk.zip", "notice_game.py")
+           for name in ("notice-budget","notice-lab","notice-tests","notice-skill")},
         "desk": ("last-shift", "experiments/last_shift/desk.zip", "practice_desk.py"),
         "course": ("recipe-cross", "experiments/course_lab/course-lab-v1.zip", "check.py"),
     }

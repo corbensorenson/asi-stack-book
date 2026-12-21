@@ -33,8 +33,48 @@ const panel = JSON.parse(execFileSync("python3",["-ISB",path.join(root,"experime
           const paid = trial.rows.reduce((n,r)=>n+r.pool.length+2*r.checks.length,0);
           const available=trial.rows.filter((r,i)=>r.pool.some(([rev])=>rev===[2,2,1,null,2][i])).length;
           assert.equal(await id("score").innerText(),available+" available · "+sent+" delivered · "+paid+" of 20 spent");
-          assert.equal(await id("log").locator("li").count(),5);
+          const lines=await id("log").locator("li").allTextContents();
+          assert.equal(lines.length,5);
+          let balance=20;
+          for(const [i,r] of trial.rows.entries()){
+            balance-=r.pool.length+2*r.checks.length;
+            assert(lines[i].includes("proposed "+(r.pool.map(x=>x[0]).join(", ")||"none")+
+              " · checked "+(r.checks.join(", ")||"none")+" · "));
+            assert(lines[i].endsWith(" · "+balance+" left"));
+            assert.equal(lines[i].includes("sent revision "),Boolean(r.sent));
+          }
           assert.ok(await id("desk").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+        }
+        if(process.argv[2]){
+          const tmp=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"desk exchange "));
+          const game=(...args)=>execFileSync("python3",["-ISB",path.join(root,"experiments/last_shift/notice_game.py"),...args]);
+          try{
+            await id("width").selectOption("2");
+            await id("checks").selectOption("2");
+            await id("order").selectOption("reverse");
+            await id("prediction").selectOption("Pine English kiosk");
+            const [download]=await Promise.all([p.waitForEvent("download"),id("export").click()]);
+            const saved=path.join(tmp,"one.json");
+            await download.saveAs(saved);
+            game("--verify",saved);
+            const incoming=path.join(tmp,"reply.json");
+            game("--world","132","--save",incoming);
+            const other=await browser.newPage({viewport:{width,height:870}});
+            await other.route(/^https?:/,route=>route.abort());
+            await other.goto(await id("share").evaluate(a=>a.href),{waitUntil:"domcontentloaded"});
+            assert.equal(await other.locator("#notice-score").innerText(),"4 available · 4 delivered · 18 of 20 spent");
+            const file=other.locator("#notice-import");
+            await file.setInputFiles(incoming);
+            await other.getByText("Verified. Approvals 122 → 132.").waitFor({timeout:3000});
+            assert.equal(await other.locator("#notice-score").innerText(),"4 available · 3 delivered · 20 of 20 spent");
+            const forged=JSON.parse(fs.readFileSync(saved));
+            forged.run.rows[0].left=17;
+            fs.writeFileSync(saved,JSON.stringify(forged));
+            await file.setInputFiles(saved);
+            await other.getByText(/Rejected inconsistent/).waitFor({timeout:3000});
+            assert.equal(await other.locator("#notice-world").inputValue(),"132");
+            await other.close();
+          }finally{fs.rmSync(tmp,{recursive:true,force:true})}
         }
         await id("reset").press("Enter");
         assert.equal(await id("score").innerText(),initial);

@@ -48,9 +48,22 @@ or [mechanism and symptom lookup](../assets/examples/model-research-routes.json)
 
 ## Five ways to try the book {#five-paths}
 
+**Who loses the last two units?** You have five requests, two drafts
+per supported request and twenty units. A draft costs one and checking
+it costs two. Will the kiosk get an answer?
+
+- [Try in browser](#notice-budget) · five minutes, no installation. Predict a missed customer and save a result.
+- [Work on paper](#paper-notice) · ten minutes, pencil. Write five balances.
+- [Edit the program](#edit-notice) · fifteen minutes, Python 3.12. Return a checked alternative.
+
 **Start with a failure.** [Download the desk](../experiments/last_shift/desk.zip).
 Extract it into an empty folder. Open a terminal there with Python 3.12.
-Run `python3 -ISB practice_desk.py starter.json --view review --case LS-28`.
+Run the following command.
+
+```sh
+python3 -ISB practice_desk.py starter.json --view review --case LS-28
+```
+
 The rider receives a late answer. Copy `starter.json` to `mine.json`,
 change `always` to `conflict` and run the same command with `mine.json`.
 Go back to the original file to restore the default. No installation or
@@ -67,12 +80,10 @@ see what survives when the model goes away.
 
 Copy these four lines before following a path. Save your own copy locally.
 
-```text
-My first prediction and the exact link to resume
-One fact I changed and the alternative I kept fixed
-What happened, what I paid and who remains unserved
-What would change my mind next
-```
+- My first prediction and the exact link to resume
+- One fact I changed and the alternative I kept fixed
+- What happened, what I paid and who remains unserved
+- What would change my mind next
 
 Pick one job. The times are planning estimates. Follow only the linked
 passages until you have something to hand back. The beginner and
@@ -192,6 +203,8 @@ available even when the desk cannot afford to check it.
 ```{=html}
 <style>
 #notice-desk {border:1px solid currentColor; border-radius:.6rem; padding:1rem; margin-block:1rem; min-width:0}
+#notice-desk input,#notice-desk select {max-width:100%}
+#notice-desk label {min-width:0;max-width:100%}
 #notice-desk .options {display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
 #notice-desk select,#notice-desk button {font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem;padding:.25rem .55rem}
 #notice-desk :focus-visible {outline:3px solid currentColor;outline-offset:3px}
@@ -199,62 +212,179 @@ available even when the desk cannot afford to check it.
 #notice-desk ol {margin-bottom:0}
 </style>
 <div id="notice-desk" hidden role="group" aria-label="Return notice budget">
+  <label>Predict the missed customer
+    <select id="notice-prediction"><option>unspecified</option><option>none</option></select>
+  </label>
+  <details><summary>Hint</summary>Pay for the whole pool first. After a rejection, can you still spend two?</details>
   <div class="options">
     <label>Proposals <select id="notice-width"><option>1</option><option>2</option><option>3</option></select></label>
     <label>Checks <select id="notice-checks"><option>1</option><option>2</option></select></label>
     <label><input type="checkbox" id="notice-current" checked> Include amendments</label>
-    <button type="button" id="notice-reset">Reset</button>
+    <label>Approvals <select id="notice-world"></select></label>
+    <label>Order <select id="notice-order"><option>newest</option><option>reverse</option><option disabled>custom</option></select></label>
+    <label>Compare with <select id="notice-baseline"><option>newest</option><option>reverse</option></select></label>
+    <label><input type="checkbox" id="notice-source" checked> Online</label>
+    <label><input type="checkbox" id="notice-early"> Kiosk second</label>
   </div>
-  <output aria-live="polite" id="notice-score"></output>
-  <ol id="notice-log"></ol>
+  <p>Read the three digits as Cedar English, Pine English and Pine French. Try 122, then 132.</p>
+  <div class="options">
+    <button type="button" id="notice-reveal">Reveal</button>
+    <button type="button" id="notice-reset">Reset</button>
+    <a id="notice-share" href="#notice-budget">Link to settings</a>
+    <button type="button" id="notice-export">Save result</button>
+    <label>Verify a result <input id="notice-import" type="file" accept=".json"></label>
+  </div>
+  <p id="notice-msg" role="status"></p>
+  <div id="notice-answer" hidden>
+    <output aria-live="polite" id="notice-score"></output>
+    <p id="notice-diff"></p>
+    <ol id="notice-log"></ol>
+  </div>
 </div>
 <script>
 (() => {
-  const field = name => document.getElementById("notice-" + name);
-  const width = field("width"), checks = field("checks"), current = field("current");
-  const cases = [
-    ["Pine English web", [3,2,1], 2],
-    ["Pine French print", [2,1], 2],
-    ["Cedar English web", [2,1], 1],
-    ["Cedar French web", [], null],
-    ["Pine English kiosk", [3,2,1], 2]
-  ];
-  function update() {
-    let left = 20, available = 0, sent = 0;
-    field("log").replaceChildren();
-    for (const [name, revisions, approved] of cases) {
-      const pool = revisions.filter(r => current.checked || r === 1)
-        .slice(0, Math.min(left, Number(width.value)));
-      left -= pool.length;
-      if (pool.includes(approved)) available++;
-      const tried = [];
-      let result = pool.length ? "held" : "no proposal";
-      for (const r of pool.slice(0, Number(checks.value))) {
-        if (left < 2) {result = "out of time"; break;}
-        left -= 2;
-        tried.push(r);
-        if (r === approved) {sent++; result = "sent revision " + r; break;}
+  const field = name => document.getElementById("notice-"+name);
+  const cases = [["Pine English web", ["Return orders within 30 days.", "Return orders within 45 days.", "Unlimited returns."], 1], ["Pine French print", ["Retours sous 14 jours.", "Retours sous 21 jours."], 2], ["Cedar English web", ["Returns by appointment.", "No returns accepted."], 0], ["Cedar French web", [], 3], ["Pine English kiosk", ["Return orders within 30 days.", "Return orders within 45 days.", "Unlimited returns."], 1]];
+  const worlds = [];
+  for(const c of "12") for(const e of "123") for(const f of "12"){
+    worlds.push(c+e+f);
+    field("world").add(new Option(c+e+f));
+  }
+  for(const [name] of cases) field("prediction").add(new Option(name));
+  const defaults = {world:"122",order:"newest",width:1,checks:1,current:true,source:true,early:false,baseline:"newest"};
+  const options = {world:worlds,order:["newest","reverse","custom"],width:[1,2,3],checks:[1,2],
+                   current:[true,false],source:[true,false],early:[false,true],baseline:["newest","reverse"]};
+  function validate(s){
+    if (Object.keys(s).length!==8 || Object.entries(options).some(([k,v])=>!v.includes(s[k]))) throw Error("Unsupported settings");
+  }
+  function play(s,order,choices){
+    let left=20, delivered=0;
+    const rows=[],actions=[];
+    for(const i of s.early?[0,4,1,2,3]:[0,1,2,3,4]){
+      const [request,bodies,position]=cases[i], id="n1-"+(i+1), before=left;
+      const goal=Number(s.world[position])||null;
+      const pool=bodies.map((_,j)=>j+1).reverse().filter(v=>s.current||v===1).slice(0,Math.min(s.width,left));
+      left-=pool.length;
+      const proposed=left, checks=[], todo=pool.slice();
+      let sent=null,reason;
+      while(true){
+        if(!todo.length) reason=pool.length?"rejected":"no proposal";
+        else if(!s.source) reason="offline";
+        else if(checks.length===s.checks) reason="limit";
+        else if(left<2) reason="budget";
+        else {
+          const obs=id+"/"+checks.length+"/"+left;
+          const v=order==="custom"?choices[actions.length][1]:todo[order==="reverse"?todo.length-1:0];
+          actions.push([obs,v]);
+          if(v===0){reason="voluntary";break}
+          if(!todo.includes(v)) throw Error("Invalid decision "+obs);
+          todo.splice(todo.indexOf(v),1);
+          left-=2;
+          checks.push([obs,v,v===goal,left]);
+          if(v!==goal) continue;
+          sent=[v,bodies[v-1]];
+          delivered++;
+          reason="approved";
+        }
+        break;
       }
-      const line = document.createElement("li");
-      line.textContent = name + " · proposed " + (pool.join(", ") || "none") +
-        " · checked " + (tried.join(", ") || "none") + " · " + result + " · " + left + " left";
+      rows.push({id,request,before,pool,proposed,source:s.source,checks,sent,left,reason,
+        disposition:sent?"delivered":goal?"miss":"required hold",duty:sent?"none":goal?"resolve":"abstain"});
+    }
+    return {rows,actions,spent:20-left,delivered};
+  }
+  function make(settings,prediction,actions){
+    validate(settings);
+    if(!Array.from(field("prediction").options).some(o=>o.value===prediction)) throw Error("Invalid prediction");
+    const run=play(settings,settings.order,actions), baseline=play(settings,settings.baseline);
+    const first=run.rows.find((r,i)=>JSON.stringify(r)!==JSON.stringify(baseline.rows[i]))?.id??null;
+    return {exercise:"notice/1",revision:"228af61f0:revisions.csv",inputs:["request","pool","balance","history","source","choices","observation"],
+            settings,prediction,run,baseline,first};
+  }
+  const canonical = x=>x&&typeof x==="object"?(Array.isArray(x)?x.map(canonical):
+    Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
+  let record;
+  function show(data,reveal=true){
+    record=data;
+    const {settings:s,run,baseline,first}=record;
+    for(const [k,v] of Object.entries(s)) field(k)[typeof v==="boolean"?"checked":"value"]=v;
+    field("prediction").value=data.prediction;
+    field("answer").hidden=!reveal;
+    field("log").replaceChildren();
+    let available=0;
+    for(const [j,r] of run.rows.entries()){
+      const [, ,index]=cases[Number(r.id.slice(-1))-1];
+      if(r.pool.includes(Number(s.world[index]))) available++;
+      const line=document.createElement("li");
+      const tried=r.checks.map(x=>x[1]);
+      const outcome=r.sent?"sent revision "+r.sent[0]:r.reason==="budget"?"out of time":r.pool.length?"held":"no proposal";
+      line.textContent=r.request+" · proposed "+(r.pool.join(", ")||"none")+" · checked "+(tried.join(", ")||"none")+" · "+outcome+" · "+r.left+" left";
+      line.title=r.disposition+" · "+r.reason+" · comparator "+baseline.rows[j].left+" left";
       field("log").append(line);
     }
-    field("score").textContent = available + " available · " + sent + " delivered · " + (20-left) + " of 20 spent";
+    const missed=run.rows.filter(r=>r.disposition==="miss").map(r=>r.request);
+    field("score").textContent=available+" available · "+run.delivered+" delivered · "+run.spent+" of 20 spent";
+    field("diff").textContent="Missed possible releases — "+(missed.join(", ")||"none")+". Cedar French requires a hold. "+
+      "First change — "+(first?run.rows.find(r=>r.id===first).request:"none")+". "+s.baseline+" delivers "+
+      baseline.delivered+" for "+baseline.spent+". A paid draft still needs a check. Each failed check leaves two fewer units.";
+    field("share").hidden=s.order==="custom";
+    if(location.protocol!=="about:"){
+      const url=new URL(location.href);
+      url.search="?notice=1&"+new URLSearchParams(s);
+      url.hash="notice-budget";
+      field("share").href=url.href;
+    }
   }
-  field("desk").addEventListener("change",update);
-  field("reset").onclick = () => {
-    width.value = checks.value = "1";
-    current.checked = true;
-    update();
+  function update(){
+    const s={};
+    for(const [k,v] of Object.entries(defaults)){
+      const e=field(k);
+      s[k]=typeof v==="boolean"?e.checked:typeof v==="number"?Number(e.value):e.value;
+    }
+    if(s.order==="custom") s.order="newest";
+    field("msg").textContent="";
+    show(make(s,field("prediction").value));
+  }
+  for(const k of Object.keys(options)) field(k).onchange=update;
+  field("prediction").onchange=()=>{record.prediction=field("prediction").value};
+  field("reveal").onclick=()=>show(record);
+  field("reset").onclick=()=>{field("msg").textContent="";show(make(defaults,"unspecified"))};
+  field("export").onclick=()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
+    a.download="notice-"+record.settings.world+".json";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   };
-  update();
-  field("desk").hidden = false;
+  field("import").onchange=async e=>{
+    const f=e.target.files[0];
+    if(!f)return;
+    try{
+      if(f.size>50000) throw Error("Too large");
+      const item=JSON.parse(await f.text()), other=make(item.settings,item.prediction,item.run.actions);
+      if(JSON.stringify(canonical(item))!==JSON.stringify(canonical(other))) throw Error("Mismatch");
+      const prior=record.settings.world;
+      show(other);
+      field("msg").textContent="Verified. Approvals "+prior+" → "+other.settings.world+".";
+    }catch{field("msg").textContent="Rejected inconsistent or unsupported result. Previous result retained."}
+    e.target.value="";
+  };
+  show(make(defaults,"unspecified"),false);
+  const p=new URLSearchParams(location.search);
+  if(p.has("notice")){
+    try{
+      if(p.get("notice")!=="1"||Array.from(p).length!==9)throw Error();
+      const s=Object.fromEntries(Object.entries(options).map(([k,v])=>[k,v.find(x=>String(x)===p.get(k))]));
+      if(s.order==="custom")throw Error();
+      show(make(s,"unspecified"));
+    }catch{field("msg").textContent="Unsupported link. Reset to the original exercise."}
+  }
+  field("desk").hidden=false;
 })();
 </script>
 ```
 
-**On paper.** Take the following rows in order. The numbers are
+[On paper]{#paper-notice}**.** Take the following rows in order. The numbers are
 revisions, newest first. Without amendments keep only revision 1.
 Pay one for each proposal up to your chosen width. Inspect them in
 order at two units per check until you find the approved one, reach
@@ -267,6 +397,49 @@ your check limit or run out of money. Carry the balance forward.
 | Cedar English web | 2, 1 | 1 |
 | Cedar French web | none | none |
 | Pine English kiosk | 3, 2, 1 | 2 |
+
+**Predict before checking.** Set width and checks to two. Pine web
+costs two to propose and four to check newest first. Fourteen remain.
+Try the other order on the same paid pair. Does the saving last?
+
+| Customer | Newest checks · balance | Reverse checks · balance |
+|---|---|---|
+| Pine web | 3, 2 · 14 | 2 · 16 |
+| Pine print | 2 · 10 | 1, 2 · 10 |
+| Cedar English | 2, 1 · 4 | 1 · 6 |
+| Cedar French | required hold · 4 | required hold · 6 |
+| Pine kiosk | 3 rejected · 0 | 2 · 2 |
+
+**Worked exchange one.** I predicted the kiosk would wait. My partner
+reversed the checks. Pine print spent the first saving. Cedar English
+earned it back. The kiosk got revision 2. Four arrived for 18 instead of
+three for 20. Even buying each newest-first proposal just in time needs
+seven prefix elements at three each, or 21. That assumes fresh checks,
+no cache and no free filtering. Generating only the five proposals tried
+in reverse costs 15 including checks. That changes the purchasing rule.
+
+**Worked exchange two.** I kept reverse and predicted another four.
+Change only Pine English approval to 3 (world 132). Now newest wins
+four for 18 against three for 20. The kiosk waits again. Across the
+twelve triples each order wins three times and six tie on delivery.
+Move the kiosk second in 122. Newest now misses Cedar English instead.
+The same total can conceal a different loss. The two Pine English
+requests share one decision about truth.
+
+[Edit the order]{#edit-notice} in the [desk download](../experiments/last_shift/desk.zip).
+Extract it and run these commands in the extracted folder. Use a fresh
+filename each time. If the download fails, use the paper ledger above.
+
+```sh
+python3 -ISB notice_game.py --verify notice-122.json
+python3 -ISB notice_game.py --world 132 --save reply.json
+python3 -ISB notice_game.py --panel
+```
+
+Save the reversed browser result first. Open the reply with **Verify a
+result**. The link shares settings only. A saved file also carries the
+prediction, decisions and baseline. The checker rebuilds the bill and
+answer sheet. Change a charge and see where it refuses the file.
 
 **Debug it.** A colleague reports four successes with two proposals and
 one check. Circle the first row where finding a candidate and delivering
@@ -283,19 +456,28 @@ fails. The kit's `learning.md` explains the commands and the grader.
 
 1. **Representation.** Can project and channel identify a notice?
    Compare English and French Pine web entries. They collide on both
-   features. No amount of repetition separates identical inputs. Replace
+   features. Of those two inputs at most one language can be right.
+   Run `python3 -ISB notices.py pine --json` after setup and inspect
+   the shortcut’s first rejection. No amount of repetition separates identical inputs. Replace
    channel with locale and try the [renaming challenge](#audit-booking).
 2. **Credit assignment.** Keep retrieval fixed and remove the approval
    check. Three wrong answers appear. Keep checking and stop after the
    first candidate. Three answerable requests go unanswered. Recovery
-   needs both rejection and another proposal. [Change one factor at a time](../training/experimental-training-science.qmd#recipe-cross).
+   needs both rejection and another proposal. Fill the fourth cell.
+   Without checking, permitting a retry changes nothing because the
+   first answer is already released. Stop after counting wrong sends and misses. [Change one factor at a time](../training/experimental-training-science.qmd#recipe-cross).
 3. **Active learning.** Assume any nonempty subset of fields might be
    required. There are seven possibilities. Two yes/no replies have at
    most four patterns. Test each field alone and eliminate the alternatives
-   after every reply. Three questions suffice under this assumption.
+   after every reply. Run `learn_key.py` at budget two with the wide
+   prior, then with pairs only. A hold on 010 under law 123 becomes a
+   confident mistake with the wrong prior. Stop when only one key survives
+   or when your budget expires.
 4. **Curriculum.** With exactly two required fields, try key 13. Testing
    field 2 first gets an acceptance and leaves one possible key. Testing
-   field 1 first gets a rejection and leaves two. Reverse the order in
+   field 1 first gets a rejection and leaves two. Across all six
+   orders each key costs one question twice and two four times. Mean
+   cost is 5/3. A free peek at tomorrow’s key would bias the comparison. Reverse the order in
    `learner.json`. A better first question for this key can be worse for 12.
 5. **Composition.** With only single-field examples, predict 101 and
    010 for key 13. The first fails, the second passes. Try an exception
@@ -305,15 +487,21 @@ fails. The kit's `learning.md` explains the commands and the grader.
 6. **Continual learning.** Change key 13 to 12. On 010 a previous pass
    becomes a rejection. On 001 a rejection becomes a pass. Six of eight
    predictions survive. Score the old version again after the update.
-   Can you keep both with [versioned reuse](#audit-reuse)?
+   Reuse `learn_key.py --mode single` with each role and keep both
+   files. Replacing the old mapping retains six, selecting the right
+   version restores eight. Can you keep both with [versioned reuse](#audit-reuse)?
 7. **World model.** Draw the path after rejecting revision 3. A planner
    expecting no further matches stops. One predicting a second candidate
    spends one more check to return revision 2. Remove the publisher.
-   The same plan now spends a check without obtaining authorization.
+   A known outage permits no check. In 112 the same initial rejection
+   leads to another rejection. Spend two only if the chance of rescue
+   times its value exceeds two plus the opportunity cost.
 8. **Learning to learn.** Suppose yesterday's key was 13. Start by testing
    field 2 again. A repeat takes one query under the pair assumption.
    After a switch to 12 you need another. Compare adaptation costs on
-   new sequences before crediting a [better editor](#editor-test).
+   new sequences. For three transitions all repeats cost three, all
+   switches six, two repeats and a switch four. Always testing 2 costs
+   three on 13,13,13 but five on 12,13,12. Compare these bills before crediting a [better editor](#editor-test).
 9. **Exploration.** For key 12, compare asking 110, 100, 010 with
    asking three singletons. Two rejections already imply the first one.
    Spend that slot on 001 instead. Use `my_strategy.py` to hold the
@@ -321,7 +509,29 @@ fails. The kit's `learning.md` explains the commands and the grader.
 10. **Abstraction.** Transfer the operation “match required fields” from
     the booking desk to Pine. Transplanting key 12 itself loses two of
     eight mask decisions under 13. Refit the slots and repeat. What
-    transferred was the procedure. The field meanings still cost labels.
+    transferred was the procedure. Swap positions 2 and 3 instead.
+   With the permutation disclosed, 12 maps to 13 without buying labels. The field meanings still cost labels.
+
+**Carry one choice through a restart.** In the extracted kit, fit a
+table using different publishers. Predict which of two English revisions
+to check. One historical rejection and one approval cost four. From
+one simulated win and loss per rank, the newest score falls from 1/2
+to 1/3. The second rises to 2/3. Inspect `paid[0]` and `counts.en`.
+
+```sh
+python3 -ISB notice_fit.py --save fitted.json
+python3 -ISB notice_game.py --learner fitted.json --save chosen.json
+python3 -ISB notice_fit.py --resume fitted.json --next propose check > before.json
+python3 -ISB notice_fit.py --resume fitted.json --history before.json --next change send check check send send lookup
+```
+
+Open the chosen file in the [browser](#notice-budget). A supplied rule
+that checks second first in English reaches the same four for 16 without
+the eight paid training labels. In 132 the learned rule spends 20 and
+newest needs 18. In the separate eight-unit restart ledger, approval of 2
+expires at the change. Send fails. Four remaining units buy rejection of
+2 and approval of 3. After sending, query the receipt instead of sending
+twice. Stop only when the duty closes.
 
 [Return to the five paths](#five-paths) or [choose a research test](#fund-one-test).
 
@@ -624,6 +834,34 @@ cases, with one fixed random draw and a shared evaluator. They give no
 frequency for future gains. Keep the 240-family study separate.
 
 </details>
+
+**Buy the missing distinction.** None of those visible examples used
+the lift. Try a separate public experiment. The earlier arithmetic is a
+design illustration and the catalog transfers a literal edit. Here
+earlier attempts actually determine a proposal.
+
+```sh
+python3 -ISB edit_lab.py --lift --json > lift.json
+python3 -ISB edit_lab.py --lift --recount lift.json
+```
+
+With a two-minute threshold and two minutes available, both solvers say
+yes on a level path. Pay one unit to ask about the lift. Plain says yes.
+Accessible adds a minute and says no. Suppose a lift journey should need
+four minutes. What threshold should each store?
+
+Earlier probes at the west bay paired yes with the successful edit 4
+and no with 3. Applying this table at the east bay gives five of five
+fresh decisions on each normal target. Each costs four of twelve units,
+one diagnostic, one proposal and two checks. Swap the learned associations
+and neither edit improves the visible score. A fixed four helps only
+plain. A hand edit of three helps only accessible. Searching all four
+reaches both for twelve. But target-only arithmetic also reaches both
+for four and avoids fourteen units of source work. No tuning was bought.
+Try the temporary reversal and the closure. A lost old connection and
+an impossible eight-minute rejection are different failures. These two
+solvers share a template. To claim transfer would still require independent
+families, competent rivals, enough trials and a prospective decision rule.
 
 Plant one visible rule that also repairs a fresh journey. Then include
 a shortcut that repairs all visible journeys but fails on a held-out
