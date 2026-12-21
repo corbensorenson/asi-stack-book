@@ -34,6 +34,21 @@ const manifest=json('manifest').files;
   for(const path of ['explore/evidence/#asi-is-a-stack-not-a-model.core','products/evidence-registry/proof-declarations.html','products/evidence-registry/citation-history.html','products/evidence-registry/study-scoped-git.html']){
    await visit(path);assert.ok((await p.innerText('main')).length>500);
   }
+  for(const [name,n] of [['evidence',89],['map',26]]){
+    await visit('explore/'+name+'/');
+    assert.equal(await p.locator('details.reading-group').count(),26);
+    const entries=p.locator('details.reading-group article[id]');
+    assert.equal(await entries.count(),n);
+    const visible=await p.locator('main a:visible,main summary:visible,main button:visible').count();
+    assert.ok(visible<95,name+' '+visible);
+    for(const spot of [0,n-1]){
+      const id=await entries.nth(spot).getAttribute('id');
+      await visit('explore/'+name+'/#'+encodeURIComponent(id));
+      await p.locator(':target').waitFor({state:'visible'});
+      assert.equal(await p.locator(':target').getAttribute('id'),id);
+    }
+    console.log(name,n,'entries, visible controls',visible,'first and last fragments restored');
+  }
   const ast=json('directory').rows.find(r=>r[0]==='AST'&&r[3]==='Term');
   await visit(ast[2].slice(1));assert.equal(await p.locator(':target').count(),1);
   for(const page of ['subject-index','concordance']){

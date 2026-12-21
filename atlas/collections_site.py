@@ -67,6 +67,7 @@ def views(src,out,page,nodes,save,book):
     arguments={c['id']:c for c in load(out/'claims.json')['records']}
     claims=[]
     for u in load(src/'reader/conclusion-claim-crosswalk.json')['units']:
+        claims.append(f'<details class="reading-group"><summary>Unit {u["order"]} · {e(u["title"])} ({len(u["owners"])})</summary>')
         for owner in u['owners']:
             id=owner['core_claim_id'];k=owner['chapter_id'];path=owner['live_technical_path']
             links=[link('/'+path,'Argument'),link(graph('claim:'+id),'Evidence relationships'),link('/'+REG+'bibliographies/'+k+'.html','Cited sources'),link('/'+u['public_path'],'Owning unit')]
@@ -76,6 +77,7 @@ def views(src,out,page,nodes,save,book):
             a=arguments[id]
             challenge=''.join(f'<p><strong>{label}</strong> · {e(a[k])}</p>' for k,label in [('question','Exercise'),('intervention','Try'),('rival','Tempting inference'),('outcome','Decisive observation'),('assumption','Limit'),('comparator','Alternative'),('test','Proposed check'),('reverse','Reconsider when')])
             claims.append(f'<article id="{id}"><small>{e(owner["claim_label"])} · {e(owner["support_state"])} support</small><h2>{e(owner["title"])}</h2><p>{e(owner["core_claim"])}</p><p>{" · ".join(links)}</p><p>{sources}</p><details><summary>What would change this conclusion?</summary>{challenge}<p>{link(a["exercise"],"Try the chapter exercise")} · {link("/explore/claims.json","Field sources")}</p><p>{e(u["central_question"])}</p><p>{e(str(u["conclusion_change"]))}</p>{tests or "<p>No selected claim-level replay linked here. Use the chapter’s test and compare the simplest rival at equal cost.</p>"}</details></article>')
+        claims.append('</details>')
     studies=load(reg/'research-studies.json')['studies']
     study=''
     for s in studies:
@@ -101,7 +103,7 @@ def views(src,out,page,nodes,save,book):
             why='Reading sequence' if abs(int(dest[-2:])-int(n['id'][-2:]))==1 else 'Cross-reference'
             refs+=f'<li>{why} to {link("#"+dest,other["label"])} · {e(other["question"])}</li>'
             mesh+=f'<line stroke="#93abd5" x1="{x}" y1="{y}" x2="{other["x"]}" y2="{other["y"]}"/>'
-        cards+=f'<article id="{n["id"]}"><small>{e(n["group"])} · {n["id"]}</small><h2>{e(n["label"])}</h2><p>{e(n["question"])}</p>{link("/"+n["path"],"Read the unit")} · {link(graph("reader_unit:"+n["id"]),"Typed research graph")}<ul>{refs}</ul><details><summary>Research links and direction</summary><ul>{"".join(connected["reader_unit:"+n["id"]]) or "<li>No typed link recorded.</li>"}</ul></details><a href="#overview">Return to map</a></article>'
+        cards+=f'<details class="reading-group"><summary>{n["id"][-2:]} · {e(n["label"])}</summary><article id="{n["id"]}"><small>{e(n["group"])} · {n["id"]}</small><h2>{e(n["label"])}</h2><p>{e(n["question"])}</p>{link("/"+n["path"],"Read the unit")} · {link(graph("reader_unit:"+n["id"]),"Typed research graph")}<ul>{refs}</ul><details><summary>Research links and direction</summary><ul>{"".join(connected["reader_unit:"+n["id"]]) or "<li>No typed link recorded.</li>"}</ul></details><a href="#overview">Return to map</a></article></details>'
     for n in nodes:
         mesh+=f'<a href="#{n["id"]}" aria-label="{e(n["label"])}"><circle fill="#244fe6" cx="{n["x"]}" cy="{n["y"]}" r="17"/><text x="{n["x"]}" y="{n["y"]+5}" fill="white" text-anchor="middle">{n["id"][-2:]}</text></a>'
     page('map/index.html','Reading connections',box('Reading connections',f'<p>Choose a numbered unit. The list gives the direction of each reading link. The groups are editorial. Proximity carries no evidence weight.</p><p><a href="/{GRAPH}">Research graph</a> · <a href="/{GRAPH}dictionary.html">Dictionary</a> · <a href="/{GRAPH}works.html">Works</a> · <a href="/terminology/subject-index.html">Subjects</a> · <a href="/terminology/concordance.html">Concordance</a></p><details id="overview" open><summary>Map and zoom</summary><input type="range" id="mapzoom" aria-label="Map magnification" min="100" max="230" value="100"><div style="overflow:auto"><svg viewBox="25 25 970 700" aria-label="Reader unit connections">{mesh}</svg></div></details>'+cards))

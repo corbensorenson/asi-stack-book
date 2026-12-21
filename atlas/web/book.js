@@ -108,6 +108,18 @@ if(document.getElementById('all-tokens')){
    document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
    menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
  }
+ // Fragment navigation also works when the destination starts in a folded unit.
+ if(document.querySelector('details.reading-group')){
+   const reveal=()=>{
+     const entry=document.querySelector(':target');
+     const group=entry?.closest('details.reading-group');
+     if(!group)return;
+     group.open=true;
+     entry.scrollIntoView({block:'start'});
+   };
+   addEventListener('hashchange',reveal);
+   reveal();
+ }
  const target=document.querySelector('main');
  if(target)target.addEventListener('click',e=>{
    const a=e.target.closest('a'),section=a?.closest('section[id]');
