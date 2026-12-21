@@ -45,3 +45,24 @@
     legacy();
   }
 })();
+(() => {
+  const bar=document.getElementById('atlas-bar')||document.querySelector('header .actions');
+  if(!bar)return;
+  const theme=document.createElement('button');
+  const apply=dark=>{theme.textContent=dark?'Light':'Dark';document.body.classList.toggle('atlas-night',dark);document.documentElement.dataset.theme=dark?'dark':'light'};
+  let dark=false;try{dark=localStorage.getItem('atlas.theme')==='dark'}catch{}
+  apply(dark);bar.append(theme);
+  theme.onclick=()=>{dark=!dark;apply(dark);try{localStorage.setItem('atlas.theme',dark?'dark':'light')}catch{}};
+  const prev=document.referrer;
+  if(prev && new URL(prev).origin===location.origin && new URL(prev).pathname!==location.pathname){
+    const a=document.createElement('a');a.textContent='Return to passage';a.href=prev;
+    a.onclick=e=>{if(history.length>1){e.preventDefault();history.back()}};bar.append(a);
+  }
+})();
+if(document.getElementById('all-tokens')){
+  const el=document.getElementById('all-tokens'),launch=document.getElementById('launch');
+  el.onchange=()=>{
+    document.getElementById('bill').textContent=el.checked?'3,072 and 2,688 MiB · neither fits':'832 and 448 MiB · only Gemma 4 fits';
+    const u=new URL(launch.href);u.searchParams.set('retention',el.checked?'full':'bounded');launch.href=u.href;
+  };el.onchange();
+}

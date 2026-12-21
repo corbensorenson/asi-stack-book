@@ -35,7 +35,7 @@ async function serve(request,bucket) {
   const [i,offset,length,type,hash]=edition.files[missing?'404.html':path];
   const headers={'Content-Type':type+(/^(text\/|application\/(json|javascript|xml))/.test(type)?'; charset=utf-8':''),
     'X-Content-Type-Options':'nosniff','X-Book-Revision':edition.book,'X-Atlas-Release':edition.id,
-    'Cache-Control':missing?'no-store':'private, no-cache','ETag':'"'+hash+'"','Referrer-Policy':'no-referrer'};
+    'Cache-Control':missing?'no-store':'private, no-cache','ETag':'"'+hash+'"','Referrer-Policy':'same-origin'};
   if (!missing && request.headers.get('If-None-Match')===headers.ETag) return new Response(null,{status:304,headers});
   const packed=await bucket.get(key(edition.blocks[i]),{range:{offset,length}});
   if (!packed) return failure(503,'Edition object unavailable. Retry shortly.');
