@@ -1,0 +1,490 @@
+{
+  "schema": "asi-atlas/scenario-1",
+  "source_commit": "dc027be19c6379dcbfd29dc22b5186055b4f23d9",
+  "snapshot": "2026-12-21",
+  "profiles": [
+    {
+      "id": "ByteDance/Ouro-2.6B",
+      "year": 2025,
+      "family": "Loop studies",
+      "headline_b": 2.6,
+      "basis": "nominal",
+      "active_b": null,
+      "effective_b": null,
+      "prefill_b": null,
+      "decode_b": null,
+      "extra_lookup_b": null,
+      "extra_mtp_b": null,
+      "blocks": 48,
+      "width": 2048,
+      "pattern": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "counts": {
+        "G": 48
+      },
+      "q_heads": 16,
+      "kv_heads": 16,
+      "head_dim": 128,
+      "global_kv_override": null,
+      "global_dim_override": null,
+      "linear_key_heads": null,
+      "linear_value_heads": null,
+      "latent_rank": null,
+      "window": null,
+      "kv_shared_layers": null,
+      "moe_blocks": 0,
+      "pool": null,
+      "top_k": null,
+      "dense_width": 5632,
+      "expert_width": null,
+      "shared_count": null,
+      "shared_width": null,
+      "aux_depth": null,
+      "loop_core": 48,
+      "passes": 4,
+      "applications": 192,
+      "execution": "configured",
+      "note": "Config and paper Table 2 give 48 blocks. The card says 24. Four passes assume no early exit.",
+      "method": "config + architecture interpretation",
+      "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+      "config": "https://huggingface.co/ByteDance/Ouro-2.6B/blob/1ed04250da1a9936042725d302e81c8fa2ab5abd/config.json",
+      "card": "https://huggingface.co/ByteDance/Ouro-2.6B/blob/1ed04250da1a9936042725d302e81c8fa2ab5abd/README.md",
+      "references": [
+        "https://arxiv.org/pdf/2510.25741"
+      ],
+      "context_limit": 65536,
+      "vocabulary": 49152,
+      "per_layer_embedding": null,
+      "tied_embeddings": false,
+      "streams": null,
+      "hash_layers": null,
+      "state_size": null,
+      "prefix_dense": null,
+      "kv_sources": null,
+      "index_sources": null,
+      "attention_k_eq_v": null,
+      "raw_schedule": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "routing": null,
+      "moe_start": null,
+      "attention": "MHA",
+      "release_date": null,
+      "evidence": {
+        "config_fields": {
+          "blocks": "num_hidden_layers",
+          "width": "hidden_size",
+          "q_heads": "num_attention_heads",
+          "head_dim": "head_dim",
+          "kv_heads": "num_key_value_heads",
+          "passes": "total_ut_steps",
+          "dense_width": "intermediate_size",
+          "context_limit": "max_position_embeddings",
+          "vocabulary": "vocab_size",
+          "tied_embeddings": "tie_word_embeddings",
+          "raw_schedule": "layer_types"
+        },
+        "structure": "Config total_ut_steps and model card, Model Architecture. See conflicting descriptions in the guide.",
+        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
+        "unresolved": [
+          "active_b",
+          "release_date"
+        ]
+      },
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null,
+      "n_layers_in_prelude": null,
+      "n_layers_in_coda": null,
+      "n_layers_in_recurrent_block": null
+    },
+    {
+      "id": "tomg-group-umd/huginn-0125",
+      "year": 2025,
+      "family": "Loop studies",
+      "headline_b": 3.5,
+      "basis": "reported",
+      "active_b": null,
+      "effective_b": null,
+      "prefill_b": null,
+      "decode_b": null,
+      "extra_lookup_b": null,
+      "extra_mtp_b": null,
+      "blocks": 8,
+      "width": 5280,
+      "pattern": "GGGGGGGG",
+      "counts": {
+        "G": 8
+      },
+      "q_heads": 55,
+      "kv_heads": 55,
+      "head_dim": 96,
+      "global_kv_override": null,
+      "global_dim_override": null,
+      "linear_key_heads": null,
+      "linear_value_heads": null,
+      "latent_rank": null,
+      "window": null,
+      "kv_shared_layers": null,
+      "moe_blocks": 0,
+      "pool": null,
+      "top_k": null,
+      "dense_width": 17920,
+      "expert_width": null,
+      "shared_count": null,
+      "shared_width": null,
+      "aux_depth": null,
+      "loop_core": 4,
+      "passes": 32,
+      "applications": 132,
+      "execution": "mean",
+      "note": "Two prelude, four shared and two coda blocks. 32 is a mean. The stopping point can change.",
+      "method": "config + architecture interpretation",
+      "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "config": "https://huggingface.co/tomg-group-umd/huginn-0125/blob/bb6621b65e90b6a4b9b29ef88dc83866d450470c/config.json",
+      "card": "https://huggingface.co/tomg-group-umd/huginn-0125/blob/bb6621b65e90b6a4b9b29ef88dc83866d450470c/README.md",
+      "references": [
+        "https://arxiv.org/pdf/2502.05171"
+      ],
+      "context_limit": 4096,
+      "vocabulary": 65536,
+      "per_layer_embedding": null,
+      "tied_embeddings": null,
+      "streams": null,
+      "hash_layers": null,
+      "state_size": null,
+      "prefix_dense": null,
+      "kv_sources": null,
+      "index_sources": null,
+      "attention_k_eq_v": null,
+      "raw_schedule": null,
+      "routing": null,
+      "moe_start": null,
+      "attention": "MHA",
+      "release_date": null,
+      "evidence": {
+        "config_fields": {
+          "blocks": "n_layers",
+          "width": "n_embd",
+          "q_heads": "n_heads",
+          "head_dim": "head_dim",
+          "kv_heads": "num_key_value_heads",
+          "passes": "mean_recurrence",
+          "dense_width": "intermediate_size",
+          "context_limit": "block_size",
+          "vocabulary": "vocab_size",
+          "n_layers_in_prelude": "n_layers_in_prelude",
+          "n_layers_in_coda": "n_layers_in_coda",
+          "n_layers_in_recurrent_block": "n_layers_in_recurrent_block"
+        },
+        "structure": "Config and checkpoint architecture description",
+        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
+        "unresolved": [
+          "active_b",
+          "release_date"
+        ]
+      },
+      "n_layers_in_prelude": 2,
+      "n_layers_in_coda": 2,
+      "n_layers_in_recurrent_block": 4,
+      "indexer_budget": null,
+      "indexer_compress_ratio": null,
+      "ngram_vocab_size_base": null,
+      "ple_layer_ids": null,
+      "vocab_size_per_layer_input": null,
+      "scoring_func": null,
+      "topk_method": null,
+      "index_topk": null
+    }
+  ],
+  "tokens": 4097,
+  "retention": "bounded",
+  "precision": "BF16",
+  "sequences": 1,
+  "results": [
+    {
+      "id": "ByteDance/Ouro-2.6B",
+      "applications": 192,
+      "passes": 4,
+      "kv": {
+        "reason": "Specialized cache required"
+      }
+    },
+    {
+      "id": "tomg-group-umd/huginn-0125",
+      "applications": 36,
+      "passes": 8,
+      "kv": {
+        "reason": "Above configured positions"
+      }
+    }
+  ],
+  "differences": {
+    "id": [
+      "ByteDance/Ouro-2.6B",
+      "tomg-group-umd/huginn-0125"
+    ],
+    "headline_b": [
+      2.6,
+      3.5
+    ],
+    "basis": [
+      "nominal",
+      "reported"
+    ],
+    "blocks": [
+      48,
+      8
+    ],
+    "width": [
+      2048,
+      5280
+    ],
+    "pattern": [
+      "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+      "GGGGGGGG"
+    ],
+    "counts": [
+      {
+        "G": 48
+      },
+      {
+        "G": 8
+      }
+    ],
+    "q_heads": [
+      16,
+      55
+    ],
+    "kv_heads": [
+      16,
+      55
+    ],
+    "head_dim": [
+      128,
+      96
+    ],
+    "dense_width": [
+      5632,
+      17920
+    ],
+    "loop_core": [
+      48,
+      4
+    ],
+    "passes": [
+      4,
+      32
+    ],
+    "applications": [
+      192,
+      132
+    ],
+    "execution": [
+      "configured",
+      "mean"
+    ],
+    "note": [
+      "Config and paper Table 2 give 48 blocks. The card says 24. Four passes assume no early exit.",
+      "Two prelude, four shared and two coda blocks. 32 is a mean. The stopping point can change."
+    ],
+    "revision": [
+      "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+      "bb6621b65e90b6a4b9b29ef88dc83866d450470c"
+    ],
+    "config": [
+      "https://huggingface.co/ByteDance/Ouro-2.6B/blob/1ed04250da1a9936042725d302e81c8fa2ab5abd/config.json",
+      "https://huggingface.co/tomg-group-umd/huginn-0125/blob/bb6621b65e90b6a4b9b29ef88dc83866d450470c/config.json"
+    ],
+    "card": [
+      "https://huggingface.co/ByteDance/Ouro-2.6B/blob/1ed04250da1a9936042725d302e81c8fa2ab5abd/README.md",
+      "https://huggingface.co/tomg-group-umd/huginn-0125/blob/bb6621b65e90b6a4b9b29ef88dc83866d450470c/README.md"
+    ],
+    "references": [
+      [
+        "https://arxiv.org/pdf/2510.25741"
+      ],
+      [
+        "https://arxiv.org/pdf/2502.05171"
+      ]
+    ],
+    "context_limit": [
+      65536,
+      4096
+    ],
+    "vocabulary": [
+      49152,
+      65536
+    ],
+    "tied_embeddings": [
+      false,
+      null
+    ],
+    "raw_schedule": [
+      [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      null
+    ],
+    "evidence": [
+      {
+        "config_fields": {
+          "blocks": "num_hidden_layers",
+          "width": "hidden_size",
+          "q_heads": "num_attention_heads",
+          "head_dim": "head_dim",
+          "kv_heads": "num_key_value_heads",
+          "passes": "total_ut_steps",
+          "dense_width": "intermediate_size",
+          "context_limit": "max_position_embeddings",
+          "vocabulary": "vocab_size",
+          "tied_embeddings": "tie_word_embeddings",
+          "raw_schedule": "layer_types"
+        },
+        "structure": "Config total_ut_steps and model card, Model Architecture. See conflicting descriptions in the guide.",
+        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
+        "unresolved": [
+          "active_b",
+          "release_date"
+        ]
+      },
+      {
+        "config_fields": {
+          "blocks": "n_layers",
+          "width": "n_embd",
+          "q_heads": "n_heads",
+          "head_dim": "head_dim",
+          "kv_heads": "num_key_value_heads",
+          "passes": "mean_recurrence",
+          "dense_width": "intermediate_size",
+          "context_limit": "block_size",
+          "vocabulary": "vocab_size",
+          "n_layers_in_prelude": "n_layers_in_prelude",
+          "n_layers_in_coda": "n_layers_in_coda",
+          "n_layers_in_recurrent_block": "n_layers_in_recurrent_block"
+        },
+        "structure": "Config and checkpoint architecture description",
+        "counts": "Publisher model details or parameter table. Nominal means name only.",
+        "derivations": "Schedule histogram, routed suffix and loop arithmetic. MHA with no KV field uses Q. Head width by division only for reviewed ordinary geometries.",
+        "unresolved": [
+          "active_b",
+          "release_date"
+        ]
+      }
+    ],
+    "n_layers_in_prelude": [
+      null,
+      2
+    ],
+    "n_layers_in_coda": [
+      null,
+      2
+    ],
+    "n_layers_in_recurrent_block": [
+      null,
+      4
+    ]
+  },
+  "scope": "Analytical KV bytes for ordinary layers only. No speed or quality claim."
+}

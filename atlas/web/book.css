@@ -1,0 +1,4 @@
+#atlas-bar{position:relative;z-index:2;background:#102444;color:white;font:500 15px/1.45 system-ui,sans-serif;display:flex;align-items:center;gap:1rem;padding:.55rem max(1rem,4vw);flex-wrap:wrap}
+#atlas-bar a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+#atlas-bar a:focus-visible{outline:3px solid #ffdc72}
+@media print{#atlas-bar{display:none}}
