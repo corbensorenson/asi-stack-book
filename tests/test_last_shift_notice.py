@@ -1,0 +1,102 @@
+"""A different answer may be valid. A different bill for the same work may not."""
+from copy import deepcopy
+from itertools import product
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT/"experiments/last_shift"
+with patch.dict(sys.modules), patch.object(sys,"path",[str(BASE),*sys.path]):
+    for name in ("cases","learn_key","notices","notice_game","notice_check","notice_fit","investigate"):
+        sys.modules.pop(name,None)
+    import notice_game as game, notice_fit as fit, notice_check as checker, investigate
+
+
+class Notice(unittest.TestCase):
+    def test_published(self):
+        for w,m,c in product(range(1,4),(True,False),(1,2)):
+            run = game.result(game.settings(width=w,current=m,checks=c))
+            checker.verify(run)
+            for a,b in zip(run["run"]["rows"],investigate.scale(w,m,c)["rows"],strict=True):
+                self.assertEqual((a["pool"],[x[1] for x in a["checks"]],a["sent"]),
+                                 ([x[0] for x in b["pool"]],b["checks"],b["sent"]))
+        self.assertEqual([r[1:5] for r in game.panel()],
+                         [[2,20,2,20],[2,20,2,20],[3,20,4,16],[3,20,4,18],[4,20,4,20],[4,18,3,20],
+                          [2,20,2,20],[2,20,2,20],[3,20,4,18],[4,20,4,20],[4,18,3,20],[4,16,3,20]])
+        for world,order in product(game.WORLDS,("newest","reverse")):
+            checker.verify(game.result(game.settings(world,order)))
+        newest,reverse = [game.play(game.settings(order=x)) for x in ("newest","reverse")]
+        self.assertEqual([[x["left"] for x in r["rows"]] for r in (newest,reverse)],
+                         [[14,10,4,4,0],[16,10,6,6,2]])
+        early = game.play(game.settings(early=True))
+        self.assertEqual((early["spent"],early["delivered"],early["rows"][3]["disposition"]),(20,3,"miss"))
+
+    def test_inert_moves(self):
+        def policy(view):
+            self.assertEqual(set(view),set(game.INPUTS))
+            return [view["observation"],0]
+        run = game.result(game.settings(order="custom"),policy)
+        checker.verify(run)
+        self.assertEqual(run["run"]["delivered"],0)
+        for wrong in (lambda d:["old",2],lambda d:[d["observation"],4],lambda d:[d["observation"],3]):
+            with self.assertRaises(ValueError):
+                game.result(game.settings(order="custom"),wrong)
+        offline = game.result(game.settings(source=False,order="custom"),lambda _:self.fail())
+        self.assertFalse(offline["run"]["actions"])
+        checker.verify(offline)
+        with patch.object(game.notices,"corpus",return_value=game.notices.corpus()*2),self.assertRaises(ValueError):
+            game.assignment("122")
+
+    def test_tamper(self):
+        s = game.settings(order="reverse")
+        run = game.result(s)
+        for key,value in [("id","n1-2"),("sent",[2,"Retours sous 21 jours."]),("sent",[2,"99 days"]),
+                          ("proposed",20),("checks",[]),("source",False),("left",17),("pool",[2,2])]:
+            altered = deepcopy(run)
+            altered["run"]["rows"][0][key]=value
+            with self.assertRaises(ValueError):
+                checker.verify(altered,s)
+        for change in (dict(exercise="notice/0"),dict(settings=s|dict(world="132")),
+                       dict(baseline=run["run"]),dict(settings=s|dict(order="newest")),
+                       dict(run=run["run"]|dict(rows=run["run"]["rows"][:-1]))):
+            with self.assertRaises(ValueError):
+                checker.verify(run|change,s)
+
+    def test_first_update_and_transfer(self):
+        model = fit.fit()
+        self.assertEqual(model["paid"][0]["after"],[1/3,2/3])
+        self.assertEqual([fit.fit(x)["bill"]["labels"] for x in ("passive","explore","query")],[4]*3)
+        self.assertIsNone(fit.fit("passive")["paid"][0]["labels"][1])
+        panel = {(x["world"],x["method"]):x for x in fit.compare()}
+        self.assertEqual([panel["122",m]["delivered"] for m in
+                          ("full","supplied","cold","shuffled","blind","publisher")],[4,4,3,3,3,3])
+        self.assertEqual(panel["132","full"]["spent"],20)
+        for loss in ("source","inference","file","fallback","both"):
+            row = fit.recover(["propose","check","send"],model,loss)[-1]
+            self.assertEqual(bool(row["sent"]),loss=="fallback")
+        self.assertEqual(fit.recover(["propose"]+["check"]*4,model)[-1]["duty"],"obtain current approval")
+
+    def test_restart(self):
+        with tempfile.TemporaryDirectory(prefix="desk kit ") as folder:
+            path = Path(folder)/"order.json"
+            cmd = [sys.executable,"-ISB",BASE/"notice_fit.py"]
+            subprocess.check_call(cmd+["--save",path])
+            steps = ["propose","check","change","send","check","check","send","send","lookup"]
+            whole = json.loads(subprocess.check_output(cmd+["--resume",path,"--next",*steps]))
+            self.assertEqual(whole[3]["reason"],"denied")
+            self.assertEqual(whole[7]["reason"],"denied")
+            self.assertEqual(whole[-1]["receipt"],[2,3])
+            for n in (1,2,3,7):
+                history = path.with_suffix(".log")
+                history.write_text(json.dumps(whole[:n]))
+                resumed = subprocess.check_output(cmd+["--resume",path,"--history",history,"--next",*steps[n:]])
+                self.assertEqual(json.loads(resumed),whole)
+            for corrupt in (dict(task="other"),dict(role="v2"),dict(counts={})):
+                path.write_text(json.dumps(fit.fit()|corrupt))
+                with self.assertRaises(ValueError):
+                    fit.load(path)

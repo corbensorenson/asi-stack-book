@@ -193,3 +193,85 @@ The full scan bills one per setup label, stored update, inspected row and
 publisher check. Proposal ordering adds zero here. Fit work stays separate.
 With both routes gone, only the first two requests scan seven rows each.
 The 20-unit batch puzzle below uses different prices.
+
+## Should you buy the second check?
+
+The editable desk revision 3 adds the notice game. Extract into an empty
+folder. With Python 3.12, keep the prediction on paper and run
+
+```sh
+python3 -ISB notice_game.py --save reversed.json
+python3 -ISB notice_game.py --verify reversed.json
+python3 -ISB notice_game.py --world 132 --save rival.json
+python3 -ISB notice_game.py --panel
+python3 -ISB notice_fit.py --save fitted.json
+python3 -ISB notice_game.py --learner fitted.json --save chosen.json
+python3 -ISB notice_fit.py
+```
+
+The world digits give the approved Cedar English, Pine English and Pine
+French revisions. The answer sheet checks exact bodies. A request ID and
+its revision together name a candidate. A check records observation
+(request/check index/balance), revision, acceptance and remaining units.
+Subtract two to recreate a check. Each batch costs its length. Every hold
+has a reason and a duty. Zero in a move means voluntary hold.
+
+Copy just the JSON array under `run.actions` into a new file. Pass it to
+`--choices moves.json`. Try changing the last choice to zero. The result
+remains valid and loses a customer. Reusing the same observation twice
+fails. A local Python function may instead consume the view in
+`notice_game.choose`. This is trusted code in the same process. Never load a
+stranger's function. Exchange only JSON and check the intended scenario.
+The checker validates actions, not an assertion about who produced them.
+
+### Did the first purchase change tomorrow?
+
+Predict first. A separate archive has Vale English and Delta French
+documents. Both ranks start at 1/2. With one fictitious win and one loss
+as prior counts, the first two checks cost four and give English
+[newest rejected, second approved]. Scores become 1/3 and 2/3.
+On Pine web this leaves 16 instead of 14. The table uses locale and
+observed rank only. It picks the higher estimate, newest on a tie, then
+tries the remaining proposal if allowed. Inspect `paid[0]` and `counts.en`.
+There are only two binary cues. A linear classifier adds no useful
+partition here. Every fit uses separate source publishers, document
+families and revision histories. The five customer requests are related
+practice, including both channels of Pine. Nobody tunes a winner.
+
+| Method | Paid labels | World 122 delivered / spent | World 132 |
+|---|---:|---:|---:|
+| Newest or cold | 0 | 3 / 20 | 4 / 18 |
+| Reverse | 0 | 4 / 18 | 3 / 20 |
+| Supplied English cue | 0 | 4 / 16 | 4 / 20 |
+| Complete table | 8 | 4 / 16 | 4 / 20 |
+| Passive, alternating or least observed | 4 | 4 / 16 | 4 / 20 |
+| Shuffled labels, no signal, no locale or publisher only | 8 | 3 / 20 | 4 / 18 |
+
+The last row groups separate controls. The publisher shortcut has no cell
+for Pine. Passive observation never checks rank two. Its prior beats the
+measured failure at rank one. In world 112 both Pine English candidates
+fail. No earlier observation separates it from 122. A plausible prediction
+can hide that blind spot. Compare `--fit query` and `--fit passive` on
+the same four purchases. Null means unknown. A fit update is one count
+operation. Tuning and selection cost zero here. Table lookups are unpriced.
+At two units per historical check, the complete fit costs 16 before service.
+Against reverse it saves two per identical 122 batch, breaking even at
+eight batches if updates are free. Against the supplied rule it never
+recovers a positive price. Stop if that rule is available.
+
+### Stop halfway
+
+```sh
+python3 -ISB notice_fit.py --resume fitted.json --next propose check > before.json
+python3 -ISB notice_fit.py --resume fitted.json --history before.json --next change send check check send send lookup
+```
+
+This single pending request starts with eight units. Read each line of the
+ledger as an event. The proposal buys the pair for two. Approval of revision
+2 costs two. The change clears approval. Send is denied. Two more checks
+reject 2 and approve 3. The receiver accepts one intent. Until lookup, the
+customer outcome is unknown, even with no money left. Repeating send is
+denied. In this toy receiving system status lookup is free. Losing the
+publisher blocks checking and release. Try `--loss source`, `file`,
+`inference`, `fallback` or `both` from the start. Only the last removes
+both routes. The scorer and the status register remain available.
