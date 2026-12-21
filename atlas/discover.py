@@ -28,5 +28,11 @@ def records(src,out,volumes,models,read,save,book):
             if k in anchors:quick.append([k,*r[1:]])
     for m in models['models']:
         quick.append([m['id'],m['id'].split('/')[-1],'/architecture/?v=2&a='+quote(m['id'],safe='')+'&b='+quote('google/gemma-3-12b-pt' if m['id']=='google/gemma-4-12B-it' else 'google/gemma-4-12B-it',safe='')+'&tokens=8192&retention=bounded#compare','Model',m['family']])
-    save(out/'seek.json',dict(book=book,lessons=lib['lessons'],groups=groups,rules=special,symptoms=contract['symptoms'],activities=contract['activities'],quick=quick))
+    intents=read(Path(__file__).with_name('intents.json'))
+    extras=[['atlas-corrected-decision','Revised Atlas decision','/explore/frontier/#atlas-corrected-decision','Study','Correction'],
+            ['scifact','Replay SciFact claim 7','/agent/scifact-claim-7.md','Case','Retained evidence']]
+    quick.extend(extras)
+    for row in allrows:
+        if row[0].endswith(('#parity-start','#prefix-length-cost')):quick.append([row[0].split('#')[1],*row[1:]])
+    save(out/'seek.json',dict(book=book,intents=intents,lessons=lib['lessons'],groups=groups,rules=special,symptoms=contract['symptoms'],activities=contract['activities'],quick=quick))
     return allrows

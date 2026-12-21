@@ -3,8 +3,8 @@
  results=document.getElementById('hits'),state=document.getElementById('search-status'),
  rev=document.querySelector('[name=book-revision]').content,resources=new Map();
  async function get(file){
-   if(!resources.has(file))resources.set(file,fetch('/explore/'+file).then(async r=>{
-     if(!r.ok)throw Error();const d=await r.json();if(d.book!==rev)throw Error();return d;
+   if(!resources.has(file))resources.set(file,verifiedRead('explore/'+file,rev,async path=>{
+     const r=await fetch('/'+path);if(!r.ok)throw Error();return r.arrayBuffer();
    }).catch(e=>{resources.delete(file);throw e}));
    return resources.get(file);
  }

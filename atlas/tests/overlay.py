@@ -15,6 +15,4 @@ page.write_text(page.read_text().replace('<script defer src="/explore/search.js"
 book=read(src/'agent-index.json')['source_commit']
 save(out/'calculator.json',dict(read(out/'calculator.json'),book=book))
 addresses.install(out,save,book)
-api='\n'.join(p.read_text() for p in [out/'calculator.js',out/'resolve.js',HERE/'edge/tools.js'])
-(out/'tools.js').write_text(api)
-(out/'research.cjs').write_text(api+(HERE/'edge/cli.cjs').read_text())
+addresses.bind(out,save,book)

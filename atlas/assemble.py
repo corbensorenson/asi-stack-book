@@ -36,7 +36,7 @@ def media(p):
 
 def source_id():
     return sha(encode({p:sha(f.read_bytes()) for p,f in files(HERE)
-                  if p.split('/')[0] in {'web','v1','map.json','aliases.json','p06.json','change.json','arguments.json','paths.json','edge','approved.sha256'} or p.endswith('.py')}))
+                  if p.split('/')[0] in {'web','v1','map.json','aliases.json','p06.json','change.json','arguments.json','paths.json','intents.json','edge','approved.sha256'} or p.endswith('.py')}))
 
 def local(url):
     return '/' + url[len(PUBLIC):] if url.startswith(PUBLIC) else url
@@ -130,6 +130,7 @@ def build(src, dest, manifest, history=None):
     if history:
         from history import install
         install(src,out,history,save,BOOK)
+    addresses.bind(out,save,BOOK)
     rows={}
     for p,f in files(dest):
         key=p.removeprefix('latest/')

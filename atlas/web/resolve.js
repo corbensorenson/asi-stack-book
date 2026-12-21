@@ -37,6 +37,8 @@ async function addresses(query,get){
  return exact.length?exact:items;
 }
 async function resolveQuery(query,d,get,collection=''){
+ const norm=key(query);
+ const explicit=/^[^\s]+(?:#|:|\/)[^\s]*$/u.test(query);
  const all=await addresses(query,get);
  const ok=r=>!collection||r[3]===collection||collection==='Passage'&&r[3]==='Evidence passage';
  if(all.length){
@@ -44,12 +46,41 @@ async function resolveQuery(query,d,get,collection=''){
    return {rows,change:!rows.length,why:rows.length>1?'Several records share this address':'Exact record',
      gap:rows.length?'':'This record is outside the selected collection.'};
  }
- if(/^[^\s]+(?:#|:|\/)[^\s]*$/u.test(query))return {rows:[],gap:'No such identifier in this edition. Check the ID or reopen the original edition.'};
+ if(explicit)return {rows:[],gap:'No such identifier in this edition. Check the ID or reopen the original edition.'};
+ const i=d.intents;
+ const matches=(a,b)=>[a,b].every(source=>new RegExp('(?:^| )('+source+')').test(norm));
+ const question=norm.replace(/^(tell me about|what about|explain|help with|show me|how about|what is|which|i need help with) (the )?/,'');
+ if(i&&Object.hasOwn(i.clarify,question))return {rows:[],gap:i.clarify[question],why:'Clarify'};
+ const limits=i?.limits.find(([label,a,b])=>matches(a,b));
+ const choices=i?.families.filter(([label,a,b])=>matches(a,b))||[];
+ const lead=(target)=>d.quick.find(r=>r[0]===target&&ok(r));
+ if(limits)return {gap:limits[3],rows:/where do i try|can i practice|can i try/.test(norm)?[lead('notice-budget')].filter(Boolean):[],why:limits[0]};
+ if(choices.length){
+   const selected=choices.map(row=>lead(row[3])).filter(Boolean);
+   if(selected.length)return {rows:selected,why:choices[0][4]};
+ }
  const v=key(query),compact=v.replaceAll(' ','');
- const models=d.quick.filter(r=>r[3]==='Model'&&ok(r)&&([r[1],r[0],r[1].replace(/-(pt|it|instruct|base)$/i,'')].some(t=>key(t).replaceAll(' ','')===compact)||
+ const models=d.quick.filter(r=>r[3]==='Model'&&ok(r)&&(['gemma','qwen','deepseek','huginn','ouro'].includes(compact)&&key(r[1]).startsWith(compact)||[r[1],r[0],r[1].replace(/-(pt|it|instruct|base)$/i,'')].some(t=>key(t).replaceAll(' ','')===compact)||
   /^(qwen|gemma|deepseekv)\d+(\.\d+)?$/.test(compact)&&key(r[1]).startsWith(v+' ')));
  if(models.length)return {rows:models,why:'Checkpoint family'};
  const {gap,targets=[]}=investigate(query,d);
  const rows=targets.map(k=>d.quick.find(x=>x[0]===k&&ok(x))).filter(Boolean);
  return {rows,gap,why:'Investigation · practice or analysis'};
+}
+
+async function verifiedRead(path,revision,read) {
+ if(revision!==trustedEdition.book)throw Error('Revision mismatch');
+ async function checked(file,digest){
+   if(!digest)throw Error('Changed input');
+   let bytes;
+   try{bytes=await read(file)}catch{throw Error('Transport failure')}
+   const observed=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+   if(observed!==digest)throw Error('Changed input');
+   const obj=JSON.parse(new TextDecoder().decode(bytes));
+   if((obj.source_commit||obj.book)!==revision)throw Error('Revision mismatch');
+   return obj;
+ }
+ const k=bucket(path);
+ const d=await checked('explore/integrity/'+k+'.json',trustedEdition.pins[k]);
+ return checked(path,d.entries[path]);
 }

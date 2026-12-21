@@ -15,7 +15,9 @@ const descriptions=Object.entries(operations).map(([name,[description,fields]])=
 });
 async function research(name,args,book,read){
   const spec=descriptions.find(x=>x.name===name)?.inputSchema;
-  if(!spec||!args||spec.required.some(k=>!Object.hasOwn(args,k))||Object.keys(args).some(k=>!Object.hasOwn(spec.properties,k)))throw Error('Unknown operation or parameters');
+  if(!spec)throw Error('Unsupported operation');
+  if(name!=='search'&&!args?.revision)throw Error('Revision mismatch');
+  if(!args||spec.required.some(k=>!Object.hasOwn(args,k))||Object.keys(args).some(k=>!Object.hasOwn(spec.properties,k)))throw Error('Unknown operation or parameters');
   for(const [k,v]of Object.entries(args)){
     const t=spec.properties[k].type;
     if(t==='integer'?!Number.isInteger(v):typeof v!==t||!v||t==='string'&&v.length>320)throw Error('Invalid arguments');
@@ -23,18 +25,13 @@ async function research(name,args,book,read){
   if((name!=='search'||args.revision!==undefined)&&args.revision!==book)throw Error('Revision mismatch');
   if(!/^[0-9a-f]{40}$/.test(book))throw Error('Revision mismatch');
   let bytes=0,requests=0;
-  const get=async path=>{
-    let data;
-    try{data=await read(path)}catch{throw Error('Transport failure')}
-    bytes+=data.byteLength;requests++;
-    const d=JSON.parse(new TextDecoder().decode(data));
-    if((d.source_commit||d.book)!==book)throw Error('Changed input');
-    return d;
-  };
+  const get=path=>verifiedRead(path,book,async file=>{
+    const data=await read(file);bytes+=data.byteLength;requests++;return data;
+  });
   const local=path=>get('explore/'+path);
   const answer=(source,record,limit,next)=>({revision:book,source,record,limit,next,bytes,requests});
   const metadata=([id,title,url,kind,hint,op])=>({id,title,url,kind,edition:book,provenance:'Reviewed book directory',
-    scope:hint||'Bibliographic or reading lead only.',operation:op||'passage',
+    evidence:'Discovery lead. Follow the record to check support.',scope:hint||'Bibliographic or reading lead only.',operation:op||'passage',
     follow:{name:op||'passage',arguments:{revision:book,id}}});
   if(name==='search'){
     const d=await local('seek.json'),q=args.query.trim();
@@ -62,9 +59,14 @@ async function research(name,args,book,read){
       const record=doc.records.find(d=>d.id===key);
       if(record)return answer(record.source,{...info,...record,id},record.limit,record.next);
     }
+    if(kind==='Source' && url.startsWith('/explore/library/')){
+      const source=(await local('sources.json')).records.find(s=>'source:'+s.id===id);
+      if(!source)throw Error('Missing record');
+      return answer(url,{...info,source},source.status,'Read the listed uses and check their limits.');
+    }
     if(id.includes(':')){
       const graph=await local('records/'+bucket(id)+'.json'),entry=graph.entries[id];
-      if(!entry)throw Error('Missing record');
+      if(!entry)return answer(url,info,'Directory record only. No graph payload for this alias.','Follow the indicated location.');
       const excerpt=entry.node.summary||entry.node.title;
       return answer(url,{...info,...entry,excerpt,continuation:entry.node.url?'/'+entry.node.url:url},entry.node.limit||entry.node.state||'Graph relationships locate evidence. They do not establish the claim.','Follow the typed relationships in the linked graph.');
     }
