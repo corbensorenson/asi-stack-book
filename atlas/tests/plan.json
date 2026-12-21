@@ -1,0 +1,637 @@
+{
+ "expected": {
+  "grid": [
+   "status",
+   "pages",
+   "controls"
+  ],
+  "pairs": [
+   "pairs",
+   "profiles",
+   "depth",
+   "payload"
+  ],
+  "classes": [
+   "decisions",
+   "lift",
+   "changed_world",
+   "invalid_learning"
+  ],
+  "kits": [
+   "changed_inputs",
+   "changed_receipt",
+   "extracted_runs"
+  ],
+  "offline": [
+   "isolated",
+   "stale_case",
+   "legacy"
+  ],
+  "examples": [
+   "exchange",
+   "static"
+  ],
+  "office": [
+   "width_script_cases"
+  ],
+  "build": [
+   "twin",
+   "historical_files",
+   "shaw",
+   "counts"
+  ],
+  "links": [
+   "errors",
+   "folds",
+   "manifest",
+   "archives"
+  ],
+  "privacy": [
+   "screened"
+  ],
+  "restore": [
+   "rejections",
+   "transition",
+   "transform",
+   "absent_pin"
+  ],
+  "worker": [
+   "bytes",
+   "operations",
+   "downloads"
+  ],
+  "withhold": [
+   "substitutions"
+  ],
+  "regressions": [
+   "before",
+   "exact"
+  ],
+  "storage": [
+   "rows",
+   "loss"
+  ],
+  "reader": [
+   "issues",
+   "tablet"
+  ],
+  "routes": [
+   "owners",
+   "units",
+   "invalid"
+  ],
+  "continuity": [
+   "history"
+  ],
+  "rollback": [
+   "sequence",
+   "retained",
+   "deployments"
+  ],
+  "sources": [
+   "registry",
+   "assignments",
+   "unmapped",
+   "pages",
+   "citations"
+  ],
+  "collections": [
+   "papers",
+   "bibliography",
+   "courses",
+   "appendices",
+   "reconnect"
+  ],
+  "v4": [
+   "targets",
+   "failures",
+   "headings",
+   "claims"
+  ],
+  "current": [
+   "targets",
+   "failures",
+   "headings",
+   "claims"
+  ],
+  "file": [
+   "directory",
+   "sources"
+  ],
+  "tools": [
+   "operations",
+   "negatives",
+   "frontier"
+  ],
+  "arguments": [
+   "studies",
+   "claims",
+   "predictions"
+  ],
+  "oldpanel": [
+   "items",
+   "clients"
+  ],
+  "newpanel": [
+   "items",
+   "clients",
+   "browser",
+   "tool",
+   "cli"
+  ],
+  "chromium": [
+   "questions",
+   "errors"
+  ],
+  "chromium-use": [
+   "views",
+   "layout",
+   "errors",
+   "keys",
+   "print"
+  ],
+  "firefox": [
+   "questions",
+   "errors"
+  ],
+  "firefox-use": [
+   "views",
+   "layout",
+   "errors",
+   "keys",
+   "print"
+  ],
+  "webkit": [
+   "questions",
+   "errors"
+  ],
+  "webkit-use": [
+   "views",
+   "layout",
+   "errors",
+   "keys",
+   "print"
+  ]
+ },
+ "cases": {
+  "QA01": {
+   "checks": [
+    "build",
+    "links"
+   ],
+   "gates": []
+  },
+  "QA02": {
+   "checks": [
+    "restore",
+    "tools"
+   ],
+   "gates": []
+  },
+  "QA03": {
+   "checks": [
+    "build",
+    "worker"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 No private deployment, provider transform or hosted candidate sample authorized."
+   ]
+  },
+  "QA04": {
+   "checks": [
+    "routes",
+    "links"
+   ],
+   "gates": []
+  },
+  "QA05": {
+   "checks": [
+    "routes"
+   ],
+   "gates": []
+  },
+  "QA06": {
+   "checks": [
+    "routes",
+    "tools",
+    "worker"
+   ],
+   "gates": []
+  },
+  "QA07": {
+   "checks": [
+    "chromium",
+    "firefox",
+    "webkit"
+   ],
+   "gates": []
+  },
+  "QA08": {
+   "checks": [
+    "reader",
+    "chromium-use"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 First-use timing and wrong turns with unfamiliar readers unmeasured."
+   ]
+  },
+  "QA09": {
+   "checks": [
+    "routes",
+    "continuity"
+   ],
+   "gates": []
+  },
+  "QA10": {
+   "checks": [
+    "reader",
+    "storage"
+   ],
+   "gates": []
+  },
+  "QA11": {
+   "checks": [
+    "routes",
+    "links"
+   ],
+   "gates": []
+  },
+  "QA12": {
+   "checks": [
+    "grid",
+    "links"
+   ],
+   "gates": []
+  },
+  "QA13": {
+   "checks": [
+    "collections",
+    "grid"
+   ],
+   "gates": []
+  },
+  "QA14": {
+   "checks": [
+    "pairs",
+    "examples"
+   ],
+   "gates": []
+  },
+  "QA15": {
+   "checks": [
+    "examples",
+    "chromium",
+    "pairs"
+   ],
+   "gates": []
+  },
+  "QA16": {
+   "checks": [
+    "pairs",
+    "examples"
+   ],
+   "gates": []
+  },
+  "QA17": {
+   "checks": [
+    "examples",
+    "tools"
+   ],
+   "gates": []
+  },
+  "QA18": {
+   "checks": [
+    "collections",
+    "kits",
+    "offline"
+   ],
+   "gates": []
+  },
+  "QA19": {
+   "checks": [
+    "classes",
+    "office"
+   ],
+   "gates": []
+  },
+  "QA20": {
+   "checks": [
+    "classes",
+    "office"
+   ],
+   "gates": []
+  },
+  "QA21": {
+   "checks": [
+    "classes"
+   ],
+   "gates": []
+  },
+  "QA22": {
+   "checks": [
+    "kits",
+    "worker",
+    "links"
+   ],
+   "gates": []
+  },
+  "QA23": {
+   "checks": [
+    "sources",
+    "collections"
+   ],
+   "gates": []
+  },
+  "QA24": {
+   "checks": [
+    "collections",
+    "sources"
+   ],
+   "gates": []
+  },
+  "QA25": {
+   "checks": [
+    "arguments",
+    "collections"
+   ],
+   "gates": []
+  },
+  "QA26": {
+   "checks": [
+    "tools",
+    "offline"
+   ],
+   "gates": []
+  },
+  "QA27": {
+   "checks": [
+    "reader",
+    "chromium-use",
+    "build"
+   ],
+   "gates": []
+  },
+  "QA28": {
+   "checks": [
+    "collections"
+   ],
+   "gates": []
+  },
+  "QA29": {
+   "checks": [
+    "file",
+    "offline"
+   ],
+   "gates": []
+  },
+  "QA30": {
+   "checks": [
+    "v4",
+    "current",
+    "regressions"
+   ],
+   "gates": []
+  },
+  "QA31": {
+   "checks": [
+    "oldpanel",
+    "newpanel"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Development panel only. Independent questions and two assessors absent."
+   ]
+  },
+  "QA32": {
+   "checks": [
+    "worker",
+    "privacy"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 No private deployment, provider transform or hosted candidate sample authorized."
+   ]
+  },
+  "QA33": {
+   "checks": [
+    "rollback",
+    "restore"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Recovery simulation only. No live rollback."
+   ]
+  },
+  "QA34": {
+   "checks": [
+    "build",
+    "worker",
+    "continuity"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 No private deployment, provider transform or hosted candidate sample authorized."
+   ]
+  },
+  "QA35": {
+   "checks": [
+    "reader",
+    "storage",
+    "chromium-use",
+    "collections"
+   ],
+   "gates": []
+  },
+  "QA36": {
+   "checks": [
+    "grid",
+    "chromium-use",
+    "firefox-use",
+    "webkit-use"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Native Safari and assistive technology sessions unobserved. WebKit automation is distinct."
+   ]
+  },
+  "QA37": {
+   "checks": [
+    "privacy",
+    "storage"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Provider retention, operating limits, public cost and reuse clearance unverified."
+   ]
+  },
+  "QA38": {
+   "checks": [
+    "privacy"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 No owner launch approval, anonymous public or retirement test."
+   ]
+  },
+  "QA39": {
+   "checks": [
+    "build",
+    "rollback"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 No owner launch approval, anonymous public or retirement test."
+   ]
+  },
+  "QA40": {
+   "checks": [
+    "storage",
+    "continuity"
+   ],
+   "gates": []
+  },
+  "QA41": {
+   "checks": [
+    "arguments",
+    "collections"
+   ],
+   "gates": []
+  },
+  "QA42": {
+   "checks": [
+    "tools",
+    "file",
+    "worker"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Connected authenticated user call unobserved."
+   ]
+  },
+  "R01": {
+   "checks": [
+    "storage",
+    "regressions",
+    "reader"
+   ],
+   "gates": []
+  },
+  "R02": {
+   "checks": [
+    "v4",
+    "current",
+    "file",
+    "regressions"
+   ],
+   "gates": []
+  },
+  "R03": {
+   "checks": [
+    "build",
+    "links",
+    "sources",
+    "restore"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 No private deployment, provider transform or hosted candidate sample authorized."
+   ]
+  },
+  "R04": {
+   "checks": [
+    "withhold",
+    "build"
+   ],
+   "gates": []
+  },
+  "R05": {
+   "checks": [
+    "continuity",
+    "restore",
+    "rollback"
+   ],
+   "gates": []
+  },
+  "R06": {
+   "checks": [
+    "oldpanel",
+    "newpanel",
+    "current"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Development panel only. Independent questions and two assessors absent."
+   ]
+  },
+  "R07": {
+   "checks": [
+    "tools",
+    "file",
+    "worker"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Connected authenticated user call unobserved."
+   ]
+  },
+  "R08": {
+   "checks": [
+    "arguments",
+    "tools"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Deterministic ten-card editorial sample. Independent blind review unobserved."
+   ]
+  },
+  "R09": {
+   "checks": [
+    "sources",
+    "collections"
+   ],
+   "gates": []
+  },
+  "R10": {
+   "checks": [
+    "routes",
+    "reader",
+    "links",
+    "chromium-use"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 First-use timing and wrong turns with unfamiliar readers unmeasured."
+   ]
+  },
+  "R11": {
+   "checks": [
+    "kits",
+    "classes",
+    "pairs",
+    "examples",
+    "office"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Worked examples and arithmetic only. No human learner outcomes."
+   ]
+  },
+  "R12": {
+   "checks": [
+    "grid",
+    "reader",
+    "chromium-use",
+    "firefox-use",
+    "webkit-use"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 Native Safari and assistive technology sessions unobserved. WebKit automation is distinct."
+   ]
+  },
+  "R13": {
+   "checks": [
+    "restore",
+    "worker",
+    "rollback",
+    "privacy"
+   ],
+   "gates": [
+    "2026-12-21 \u00b7 No private deployment, provider transform or hosted candidate sample authorized.",
+    "2026-12-21 \u00b7 Provider retention, operating limits, public cost and reuse clearance unverified."
+   ]
+  },
+  "R14": {
+   "checks": [
+    "build",
+    "rollback",
+    "privacy"
+   ],
+   "gates": []
+  }
+ }
+}
