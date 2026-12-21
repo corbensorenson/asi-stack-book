@@ -43,7 +43,10 @@ const manifest=json('manifest').files;
     assert.ok(visible<95,name+' '+visible);
     for(const spot of [0,n-1]){
       const id=await entries.nth(spot).getAttribute('id');
-      await visit('explore/'+name+'/#'+encodeURIComponent(id));
+      // A same-document fragment change makes no HTTP request.
+      const url=base+'explore/'+name+'/#'+encodeURIComponent(id);
+      await p.goto(url);
+      assert.equal(p.url(),url);
       await p.locator(':target').waitFor({state:'visible'});
       assert.equal(await p.locator(':target').getAttribute('id'),id);
     }
