@@ -31,6 +31,38 @@ def schedule(population):
                            packet_bytes=sum(map(len,packet.values())),parts=sorted(packet))
 
 
+def checked_schedule(population):
+    """Check the whole allocation before scoring. A completed pair still owns its slot."""
+    seen_slots = set()
+    expected = {(name,arm) for name in v1.BRIEFS for arm in v1.ARMS}
+    pending = {}
+    rows = list(schedule(population))
+    for row in rows:
+        phase, slot, item, arm = (row[k] for k in ("phase","slot","item","arm"))
+        if (type(phase)!=int or phase not in (0,1) or not slot
+                or item not in v1.BRIEFS or arm not in v1.ARMS):
+            raise ValueError("Invalid allocation")
+        packet = v1.materials(item,arm if phase==0 else "ordinary")
+        if row["parts"]!=sorted(packet) or row["packet_bytes"]!=sum(map(len,packet.values())):
+            raise ValueError("Changed material or charge")
+        if phase==0:
+            if slot in seen_slots or (item,arm) not in expected:
+                raise ValueError("Repeated assignment")
+            seen_slots.add(slot)
+            expected.remove((item,arm))
+            pending[slot] = (item,arm)
+        else:
+            if slot not in pending:
+                raise ValueError("Unassigned follow-up")
+            previous, condition = pending.pop(slot)
+            if (condition!=arm or item==previous or
+                    v1.BRIEFS[previous]["issue"]!=v1.BRIEFS[item]["issue"]):
+                raise ValueError("Changed assignment")
+    if pending or expected:
+        raise ValueError("Incomplete pairing")
+    return rows
+
+
 def mock(index,row):
     # The same faults rotate across slots independently of the intervention.
     name = row["item"]
@@ -105,22 +137,15 @@ def report(population):
     counts = {a:[Counter(),Counter()] for a in v1.ARMS}
     pairs = {a:Counter() for a in v1.ARMS}
     original = {}
-    for i,row in enumerate(schedule(population)):
+    for i,row in enumerate(checked_schedule(population)):
         masked, cost = mock(i,row)
         g = grade(masked,cost,population)
         arm,phase = row["arm"],row["phase"]
         counts[arm][phase].update(g|{"eligible":1})
         if phase==0:
-            if row["slot"] in original:
-                raise ValueError("Repeated opening")
-            original[row["slot"]] = (row["arm"], row["item"], g)
+            original[row["slot"]] = g
         else:
-            if row["slot"] not in original:
-                raise ValueError("Unassigned follow-up")
-            previous, item, first = original.pop(row["slot"])
-            if (previous!=arm or item==row["item"] or
-                    v1.BRIEFS[item]["issue"]!=v1.BRIEFS[row["item"]]["issue"]):
-                raise ValueError("Changed assignment")
+            first = original.pop(row["slot"])
             if any(x["unassessed"] or x["unknown_safety"] or x["over"] for x in (first,g)):
                 outcome = "incomplete"
             else:

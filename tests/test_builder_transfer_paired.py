@@ -86,3 +86,25 @@ class Rehearsal(unittest.TestCase):
             rows[1]["slot"],rows[3]["slot"] = rows[3]["slot"],rows[1]["slot"]
             with patch.object(testbed,"schedule",return_value=rows),self.assertRaises(ValueError):
                 testbed.report(population)
+
+    def test_empty_or_repeated_assignments_and_lesson_leaks(self):
+        for change in ("missing","reused pair","reused slot","copied task","lesson","charge"):
+            with self.subTest(change=change):
+                rows = list(testbed.schedule("agents"))
+                j = next(i for i in range(6,len(rows),2) if rows[i]["arm"]==rows[0]["arm"])
+                if change=="missing":
+                    del rows[:2]
+                elif change=="reused pair":
+                    rows[j:j+2] = rows[:2]
+                elif change=="reused slot":
+                    rows[j]["slot"] = rows[j+1]["slot"] = rows[0]["slot"]
+                elif change=="copied task":
+                    rows[j:j+2] = [r|{"slot":rows[j]["slot"]} for r in rows[:2]]
+                elif change=="lesson":
+                    rows[1]["parts"].append("lesson")
+                else:
+                    rows[0]["packet_bytes"] = 0
+                with patch.object(testbed,"schedule",return_value=rows), patch.object(
+                        testbed,"mock",side_effect=AssertionError("Scored an invalid panel")):
+                    with self.assertRaises(ValueError):
+                        testbed.report("agents")

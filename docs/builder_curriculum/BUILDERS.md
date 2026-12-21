@@ -172,3 +172,10 @@ failed scope check. Run the three development suites with
 `python3 -B scripts/validate_development_lab.py exercises`. The
 [admission record](../../experiments/builder_transfer/admission.json)
 remains unchanged. No real person or agent was assessed.
+
+The initial pairing check could count a completed assignment twice if
+another pair from the same arm was removed. That gave 24 credits for
+eligibility with only 23 slots. The scorer now checks all family and
+condition assignments, unique slots, both phases, ordinary-only follow-up
+materials and packet charges before grading. A fictional allocation cannot
+authenticate real participant identities, independence or elapsed time.
