@@ -171,6 +171,7 @@ def menu():
     return """<details class="atlas-menu"><summary>Browse</summary><div>
 <a href="/reader/">Reader</a> · 26 units for a continuous explanation
 <a href="/products/architecture-reference/">Technical reference</a> · all 89 chapters
+<a href="/explore/paths/">Three investigations</a>
 <a href="/explore/map/">Reading connections</a>
 <a href="/explore/evidence/">Research evidence</a>
 <a href="/explore/library/">Sources</a>
@@ -198,19 +199,22 @@ def pages(src,out,nodes,ui,models,volumes):
     page('index.html','Explore',f'''<div class="cover"><div class="hero wrap"><div class="copy"><div class="eyebrow"><i></i>Interactive field guide</div><h1>The ASI Stack</h1><p>What makes an AI system more capable? Trace a decision from a model’s layers to the evidence behind it.</p>
 <div class="row"><a class="btn primary" href="/reader/first-lesson.html#train-puzzle">Try the train puzzle</a><a class="btn" href="/explore/search/">Ask a question</a></div></div>{art[0]}</div></div>
 <div class="wrap portals"><h2>Explore the guide</h2><div class="tiles">{tiles}</div></div>
-<div class="wrap investigations"><h2>Questions to investigate</h2><a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">How can two 48-layer models differ?<span>Gemma 3 and 4</span></a><a href="/training/guide.html">How does training change a model?</a><a href="/inference/guide.html">What makes inference slow?</a><a href="/papers/">Which papers can I read here?</a><a href="/explore/frontier/">Which conclusions have changed?</a><a href="/explore/library/">Where does the book use each paper?</a><a href="/explore/evidence/">What could change a claim?</a><a href="/explore/kits/">Which experiments can I replay?</a><a href="/reader/quickstart.html">What can I try in twelve decisions?</a></div>''')
+<div class="wrap investigations"><h2>Questions to investigate</h2><a href="/explore/paths/">Follow a newcomer, builder or researcher exercise</a><a href="{pair('google/gemma-3-12b-pt','google/gemma-4-12B-it')}">How can two 48-layer models differ?<span>Gemma 3 and 4</span></a><a href="/training/guide.html">How does training change a model?</a><a href="/inference/guide.html">What makes inference slow?</a><a href="/papers/">Which papers can I read here?</a><a href="/explore/frontier/">Which conclusions have changed?</a><a href="/explore/library/">Where does the book use each paper?</a><a href="/explore/evidence/">What could change a claim?</a><a href="/explore/kits/">Which experiments can I replay?</a><a href="/reader/quickstart.html">What can I try in twelve decisions?</a></div>''')
     research.install(src,out,page,save,BOOK)
     collections_site.views(src,out,page,nodes,save,BOOK)
     investigation=read(src/'agent-index.json')['investigations']
     branch=investigation['branches']
+    import paths
+    lessons=paths.install(src,out,page,save,BOOK,models,branch)
+    payload=lessons['payload']
     launch=pair(*(r['id'] for r in branch))
     page('gemma/index.html','Gemma 12B',f'''<div class="wrap page story"><span class="micro">Architecture investigation · 12B</span><h1>Will the second conversation fit?</h1>
 <p>Two 48-layer models both read 8,192 tokens. You have 600 MiB left for the next conversation’s keys and values. Assume BF16, separate key and value arrays, no prefix sharing and immediate eviction beyond each local window. Ignore allocator overhead.</p>
 <h2>Read the two sources</h2><p>Compare the <a href="{branch[0]["source"]}">Gemma 3 reference class on GitHub</a> with the <a href="{branch[1]["source"]}">Gemma 4 text configuration on Hugging Face</a>. Trace one global read after five local reads. Which head counts and widths apply?</p>
 <fieldset><legend>Predict which payload fits</legend>{''.join(f'<label><input type="radio" name="guess" value="{i}"> {t}</label>' for i,t in enumerate(['Only Gemma 3','Only Gemma 4','Both','Neither']))}</fieldset>
-<details id="calculation"><summary>Check the arithmetic</summary><p>Local blocks cost 40 × 1,024 × 8 × 256 × 4 bytes, or 320 MiB per model. The eight global blocks add 512 MiB for Gemma 3 and 128 MiB for Gemma 4. Only Gemma 4 fits at 448 MiB. Gemma 3 needs 832 MiB.</p>
-<label><input id="all-tokens" type="checkbox"> Retain all local tokens</label><p id="bill" role="status"></p>
-<p>Full retention raises the common local cost to 2,560 MiB. Neither fits. Test an early amendment and ask for an exact quotation before making any judgment about retrieval quality.</p></details>
+<details id="calculation"><summary>Check the arithmetic</summary><p>Local blocks cost 40 × 1,024 × 8 × 256 × 4 bytes, or 320 MiB per model. The eight global blocks add 512 MiB for Gemma 3 and 128 MiB for Gemma 4. Only Gemma 4 fits at {payload["bounded"][1]} MiB. Gemma 3 needs {payload["bounded"][0]} MiB.</p>
+<label><input id="all-tokens" type="checkbox"> Retain all local tokens</label><p id="bill" data-costs="{esc(json.dumps(payload))}" role="status"></p>
+<p>Full retention raises the common local cost to 2,560 MiB. The totals are {payload["full"][0]:,} and {payload["full"][1]:,} MiB. Neither fits. Test an early amendment and ask for an exact quotation before making any judgment about retrieval quality.</p></details>
 <h2>Make the decision reproducible</h2><p><a id="launch" href="{launch}">Open the pair with these settings</a> and export the comparison. The general calculator declines the specialized Gemma 4 estimate. The exercise above adds explicit array assumptions. Its allocation is illustrative.</p>
 <p>Save <a href="/architecture/compare.py" download>compare.py</a>, <a href="/architecture/layers.json" download>layers.json</a> and <a href="/architecture/sources.json" download>sources.json</a> alongside the export. Run <code>python3 -ISB compare.py --verify comparison.json</code> to check the profile and exchange.</p><p><a href="/{investigation['reader']}">Return to the exact Reader passage</a> · <a href="/architecture/#branches">Read the derivation</a> · <a href="/explore/notebook/?id=gemma-budget">Save a prediction</a></p></div>''')
     page('search/index.html','Search','''<div class="wrap page story"><h1>Find a question or record</h1>

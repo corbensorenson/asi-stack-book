@@ -62,7 +62,10 @@
 if(document.getElementById('all-tokens')){
   const el=document.getElementById('all-tokens'),launch=document.getElementById('launch');
   el.onchange=()=>{
-    document.getElementById('bill').textContent=el.checked?'3,072 and 2,688 MiB · neither fits':'832 and 448 MiB · only Gemma 4 fits';
+    const bill=document.getElementById('bill');
+    const costs=JSON.parse(bill.dataset.costs)[el.checked?'full':'bounded'];
+    const fit=costs.map((v,i)=>v<=600?'Gemma '+(3+i):'').filter(Boolean);
+    bill.textContent=costs.map(n=>n.toLocaleString('en-US')).join(' and ')+' MiB · '+(fit.length===2?'both fit':fit.length?'only '+fit[0]+' fits':'neither fits');
     const u=new URL(launch.href);u.searchParams.set('retention',el.checked?'full':'bounded');launch.href=u.href;
   };el.onchange();
 }

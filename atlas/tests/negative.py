@@ -11,6 +11,7 @@ root=Path(sys.argv[1]).resolve()
 url=sys.argv[2]
 store=Path(sys.argv[3])
 manifest=read(root/'explore/manifest.json')
+BOOK=manifest['release']['source_commit']
 checks={}
 def reject(why,fn):
     try:fn()
@@ -31,7 +32,8 @@ case=packet['node']
 assert index['source_commit']==BOOK
 # A bad expected digest must reject an otherwise correct source.
 ref=case['case_sources'][0]
-blob=client['fetch'](ref['url'],ref['sha256'])
+local=Path('experiments/scifact_three_papers/results.json').resolve()
+blob=client['fetch'](local.as_uri(),ref['sha256'])
 with tempfile.TemporaryDirectory() as td:
     t=Path(td)
     f=t/'case.json';f.write_bytes(blob+b' ')
