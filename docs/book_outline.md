@@ -5613,6 +5613,7 @@ Source loading queue:
 
 | Role | Source IDs | Loading instruction |
 |---|---|---|
+| Architecture comparison | `ext_qwen2_2024`, `ext_qwen4_2026`, `ext_gemma4_2026`, `ext_deepseek_v41_2026`, `ext_ouro_2025`, `ext_nemotron_nano_2025` | Use the checkpoint ledger for release-specific fields. Preserve conflicts and the runtime boundary. |
 | November 2 additional mechanisms | `ext_engram_conditional_memory_2026`, `ext_mhc_2025`, `ext_attention_residuals_2026`, `ext_mhc_peft_2026` | Read the selected primary passages and retained counterevidence in each note; bounded contextual use, no support promotion. |
 | November 2 selected frontier | `ext_nested_learning_hope_2025`, `ext_end_to_end_ttt_long_context_2025` | Read the selected primary passages in their source notes; mechanisms and counterevidence, no support promotion. |
 | Author intent | `corben_chatgpt_kiss_irreducible_intelligence_2026`, `corben_chatgpt_onecell_theseus_2026` | Use for the KISS, OneCell, exact-latent, frozen-core, and architecture-RSI hypotheses only; never as independent confirmation. |

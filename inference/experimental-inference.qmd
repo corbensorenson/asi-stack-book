@@ -261,6 +261,10 @@ new traffic mix without a new trace.
 
 ## Which ticket machine should the station keep? {#journey-capstone}
 
+Try a shorter [service decision](../appendices/research-experiment-templates.qmd#notice-budget)
+first. Charge the entire batch before ranking. If you pay only when
+reading a candidate, record that price change as a separate experiment.
+
 **What survives a restart?** In the separate [editable lab](../experiments/last_shift/desk.zip),
 follow `learning.md` to export `start.json`. Run
 `python3 -ISB handoff_lab.py start.json`. On LS-06, a changed rule turns

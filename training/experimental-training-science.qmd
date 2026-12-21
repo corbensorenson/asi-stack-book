@@ -455,6 +455,11 @@ and [check what changed between evaluations](../chapters/benchmark-ratchets-and-
 
 ### Which improvement deserves the credit? {#recipe-cross}
 
+In the [notice investigation](../appendices/research-experiment-templates.qmd#notice-skill),
+compare fitting the English ordering rule with supplying it directly.
+Hold access to the locale fixed, then remove it from both. Which
+difference would repay eight historical checks?
+
 **Change only the learner.** The [three-field lab](../experiments/last_shift/desk.zip)
 keeps the teacher and scorer fixed. Open `learning.md`, predict the first
 miss and change the allowed key widths. Record labels spent separately

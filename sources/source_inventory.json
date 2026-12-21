@@ -12067,5 +12067,101 @@
     "citation_label": "Denoising Diffusion Probabilistic Models",
     "source_crosswalk_review_state": "reviewed",
     "passage_review_limits": "An analytic template denoiser cannot reproduce the learned model or measure image diversity in the wild."
+  },
+  {
+    "id": "ext_qwen2_2024",
+    "title": "Qwen2 Technical Report",
+    "priority": "external_literature",
+    "layer": "cognitive_substrates",
+    "chapter_targets": [
+      "replaceable-cognitive-substrates-beyond-transformer-monoculture"
+    ],
+    "url": "https://arxiv.org/pdf/2407.10671",
+    "notes": "The two 28-block siblings change the feed-forward capacity at fixed residual width.",
+    "source_type": "research_article",
+    "published": "2024",
+    "citation_label": "Qwen2 Technical Report",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "Matrix arithmetic excludes the router, embeddings and runtime."
+  },
+  {
+    "id": "ext_qwen4_2026",
+    "title": "Qwen4 35B-A3B model card",
+    "priority": "external_literature",
+    "layer": "cognitive_substrates",
+    "chapter_targets": [
+      "replaceable-cognitive-substrates-beyond-transformer-monoculture"
+    ],
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+    "notes": "Every fourth sequence operation uses sparse attention.",
+    "source_type": "documentation",
+    "published": "2026",
+    "citation_label": "Qwen4 35B-A3B model card",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "Card and engineering account use different active and embedding totals."
+  },
+  {
+    "id": "ext_gemma4_2026",
+    "title": "Gemma 4 Technical Report",
+    "priority": "external_literature",
+    "layer": "cognitive_substrates",
+    "chapter_targets": [
+      "replaceable-cognitive-substrates-beyond-transformer-monoculture"
+    ],
+    "url": "https://arxiv.org/pdf/2607.02770",
+    "notes": "Embedding, language and modality budgets require separate accounting.",
+    "source_type": "research_article",
+    "published": "2026",
+    "citation_label": "Gemma 4 Technical Report",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "Effective memory and activated matrix weights use different conventions."
+  },
+  {
+    "id": "ext_deepseek_v41_2026",
+    "title": "DeepSeek-V4.1-Flash technical report",
+    "priority": "external_literature",
+    "layer": "cognitive_substrates",
+    "chapter_targets": [
+      "replaceable-cognitive-substrates-beyond-transformer-monoculture"
+    ],
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf",
+    "notes": "Prompt reading and generation have different activation budgets.",
+    "source_type": "research_article",
+    "published": "2026",
+    "citation_label": "DeepSeek-V4.1-Flash technical report",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "A short tail still needs replay. Activation counts do not give elapsed time."
+  },
+  {
+    "id": "ext_ouro_2025",
+    "title": "Scaling Latent Reasoning via Looped Language Models",
+    "priority": "external_literature",
+    "layer": "cognitive_substrates",
+    "chapter_targets": [
+      "replaceable-cognitive-substrates-beyond-transformer-monoculture"
+    ],
+    "url": "https://arxiv.org/pdf/2510.25741",
+    "notes": "The 2.6B design has 48 blocks in its repeated stack.",
+    "source_type": "research_article",
+    "published": "2025",
+    "citation_label": "Scaling Latent Reasoning via Looped Language Models",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "The card lists 24. Stopping early changes execution depth."
+  },
+  {
+    "id": "ext_nemotron_nano_2025",
+    "title": "NVIDIA Nemotron Nano 9B v2 model card",
+    "priority": "external_literature",
+    "layer": "cognitive_substrates",
+    "chapter_targets": [
+      "replaceable-cognitive-substrates-beyond-transformer-monoculture"
+    ],
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2/blob/6533e8de2c68e4536bf7c411d7a3ce5734111476/README.md",
+    "notes": "The stack combines Mamba-2 and MLP slots with four attention operations.",
+    "source_type": "documentation",
+    "published": "2025",
+    "citation_label": "NVIDIA Nemotron Nano 9B v2 model card",
+    "source_crosswalk_review_state": "reviewed",
+    "passage_review_limits": "These slots are unlike complete attention plus feed-forward blocks."
   }
 ]

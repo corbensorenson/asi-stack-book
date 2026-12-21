@@ -194,45 +194,23 @@ outcomes, overrides and delayed effects in the record.
 
 ## Specialists Need Lifecycle Governance
 
-A specialist is valuable because it narrows assumptions, tools, context, or
-computation around a job family. That narrowness can improve cost and
-verifiability. It can also make failures brittle and maintenance expensive.
-
-The registry records training or construction lineage, interface, capability,
-evidence, calibration, environment, dependencies, authority, costs, known
-failures, owner, monitoring, expiry, and retirement. Readiness is consumer-
-relative. A model suitable for drafting tests may be unqualified to approve
-them.
-
-Specialists can drift. Data changes, APIs evolve, dependencies disappear,
-adversaries adapt, and load alters latency. A previously qualified route can
-be downgraded, quarantined, replaced, or retired. Historical success does not
-make eligibility permanent.
-
-Sprawl is a first-class cost. Every specialist adds deployment, security,
-evaluation, migration, monitoring, and incident burden. Split only when the
-measured gain exceeds this lifecycle cost. Merge or retire overlapping routes
-when a general system matches them.
+A narrow task can make verification cheaper and maintenance harder.
+Register each specialist’s lineage, interface, limits, dependencies,
+costs, calibration, failures, owner and expiry. Permission to draft tests
+does not confer permission to approve them. Review eligibility when data,
+load or APIs change. Quarantine a broken route. Merge specialists when
+a generalist matches their results after deployment, security, migration,
+monitoring and incident costs.
 
 ## Composition Needs an Owner
 
-Many tasks require a graph rather than one specialist: retrieve source,
-analyze dependencies, propose a patch, execute tests, verify artifacts, and
-explain residuals.
-
-Composition can be sequential, parallel, adversarial, hierarchical, or
-iterative. Edges state what travels: data, claim, artifact, authority,
-uncertainty, or control. The parent job retains an owner for the joined outcome.
-
-Agreement among specialists is not verification if they share a failure root.
-Disagreement is not automatically resolved by majority vote. The composition
-policy states which verifier, source, proof, experiment, or human can decide,
-and when the system must preserve dispute.
-
-Compositions need budgets and stop rules. Agent debate can spend arbitrary
-compute while cycling around one ambiguity. Parallel search can create many
-artifacts no one can review. The graph should expose marginal information and
-terminate, narrow, or escalate when further work cannot change the decision.
+One owner must answer for the joined result when one service retrieves
+a dependency, a second patches it and a third tests it. Specify the
+evidence, authority and uncertainty each edge carries. Two specialists
+reading one stale file can agree and both be wrong. Name the independent
+check or reviewer who can resolve a dispute. Limit parallel proposals
+to what can be reviewed. Stop debate when another round cannot change
+the decision.
 
 ## Load and Scarcity Change the Best Route
 
@@ -312,25 +290,12 @@ and ask what you would need to measure to decide whether the change helped.
 
 ## Replaceability Requires an ABI
 
-A Cognitive Kernel ABI defines the boundary between a capability field and a
-substrate. It names observations, state, actions or outputs, uncertainty,
-resource use, authority, checkpoints, receipts, and lifecycle events.
-
-The ABI should be rich enough to preserve the contract and small enough to
-allow genuinely different implementations. If it assumes token-by-token
-generation, Transformer cache semantics, or gradient-based training, it has
-encoded the incumbent rather than cognition.
-
-Substrates may differ in what state they hold and how they compute. A recurrent
-core carries hidden state. A retrieval system holds indexed artifacts. A
-symbolic engine manipulates explicit structures. A diffusion language model
-uses iterative denoising. Event-driven, analog, photonic, quantum, or biohybrid
-systems have different error and control surfaces.
-
-The common boundary should expose only what governance needs: semantic input
-and output obligations, state identity, evidence, resource accounting,
-failure, intervention, migration, and recovery. Architecture-specific
-extensions remain typed rather than leaking into every consumer.
+A Cognitive Kernel ABI connects a capability to its implementation.
+It names observations, outputs, uncertainty, authority, state, receipts,
+costs and recovery. Requiring token-by-token generation or Transformer
+cache semantics would exclude alternatives by construction. Give each
+mechanism its own typed state extension, from an index to a recurrent
+core or a partially denoised sample. Test migration at that boundary.
 
 Deterministic Capability Compilation proposes a package for this boundary:
 a Neural Capability Object binds a field, compatible base, parameter ownership,
@@ -378,31 +343,17 @@ poisoned cache or changed policy is not restoration.
 
 ## Stateful Substrates Need Isolation and Concurrency Rules
 
-A stateless call can still depend on caches and services, but a stateful
-substrate makes continuity explicit. Recurrent memory, test-time adaptation,
-persistent retrieval, online learning, and agent memory can change because of
-one request and influence the next.
+One request can change the next through a cache, adaptation, retrieval
+or recurrent memory. Name the tenant, job, version, readers and writers.
+Set retention, reset, export and incident rules. A shared machine grants
+no right to share state. Last-write-wins can erase a correction and
+averaging can combine incompatible adaptations. Order updates, validate
+merges and quarantine conflicts during partitions.
 
-The state contract names tenant, job, capability, version, writers, readers,
-merge policy, freshness, consistency, retention, reset, export, and incident
-behavior. Shared state is never inferred from physical co-location. A service
-must state whether updates are request-local, user-local, organization-local,
-or global.
-
-Concurrent updates need semantics. Last-write-wins can erase a safety
-correction. Averaging state can combine incompatible adaptations. A merge may
-need causal order, typed conflict detection, independent validation, or
-quarantine. During a partition, consequential state changes can narrow to a
-safe local mode rather than creating two silently divergent minds.
-
-Reset is an observed operation. Clearing a visible conversation while retaining
-retrieval, optimizer, recurrent, or routing state is not a clean reset. The
-receipt inventories every state class and records what could not be removed.
-
-Persistent adaptation also changes evaluation. A benchmark run can contaminate
-later cases, and one customer can influence another. Tests randomize order,
-reconstruct clean baselines, and inspect cross-request effects. Useful online
-learning is a separate claim from fast inference.
+Reset the conversation and inventory what survives, including optimizer
+state. Vary evaluation order and rebuild a clean baseline. A later
+customer or test can inherit an earlier answer. Measure useful adaptation
+separately from inference speed.
 
 ## Architecture Tournaments Need Full Costs
 
@@ -454,6 +405,54 @@ Recursive architectural improvement uses the same transaction. A system may
 propose changes to its own router or substrate, but an independent authority
 freezes the contract, controls the trial, observes outcomes, and decides
 promotion. The candidate cannot use its proposed improvement to ratify itself.
+
+## Where did the parameters go? {#parameter-history-reader}
+
+Your team wants to replace the model that reads release notes. It has
+space for a larger set of weights. The part of memory reserved for
+remembering the current conversation is already full. Would moving
+from seven billion parameters to fifty-seven billion force you to
+shorten every conversation?
+
+Try the two Qwen2 models. Both have 28 blocks. In each block, one
+operation reads from the conversation and another transforms the
+current token. A token travels between blocks as a list of 3,584
+numbers. Keep the reader and that list length fixed. Replace the
+transformation with a bank of 64 experts. Each token uses eight,
+plus a shared path. Nearly fifty billion extra weights fit on this
+side alone. Different tokens can visit different experts. You
+still need access to the bank.
+
+What did we have to remember about the conversation? Each earlier
+token leaves a key to match against and a value to retrieve. In both
+models four groups each store a key and a value of 128 numbers at
+every block. At two bytes per number, one token costs
+`28 × 4 × 2 × 128 × 2 = 57,344` bytes. Multiply by 4,096 tokens and
+divide by 1,048,576. Both need 224 MiB for the saved keys and values.
+The bigger bank can still overflow the machine. Ask for the weight
+and workspace budgets separately.
+
+**Change the implementation.** Your next two candidates both say
+27B. Gemma 2 has 46 blocks. Gemma 3 has 62. Which fits a 1,280 MiB
+allowance for an 8,192-token conversation?
+
+Suppose you discard old entries as soon as a local block stops
+reading them. Gemma 2 keeps 23 full histories and 23 windows of
+4,096. Gemma 3 keeps ten full histories and 52 windows of 1,024.
+Both save 8,192 bytes per retained position per block. Only Gemma 3
+fits, at 1,056 MiB against 2,208. Now keep every entry. The smaller
+allocation goes to Gemma 2 and neither fits. Ask the serving team to
+show when the memory actually becomes available again.
+
+Before switching, hide a permission change near the start of the
+release notes. Ask the system to quote the current permission and
+identify its source. Move the change near the end and repeat. A
+cheaper history that loses the decisive sentence fails this job.
+
+[Inspect the schedules and reverse the cache decision](https://corbensorenson.github.io/asi-stack-book/architecture/index.html#memory).
+The [field guide](https://corbensorenson.github.io/asi-stack-book/architecture/index.html)
+also shows why repeating a pattern with new weights differs from
+asking the same learned blocks to work on a token again.
 
 ## Transformer Monoculture Is a Risk, Not a Refutation
 
@@ -652,33 +651,16 @@ drop-in accelerator.
 
 ## Security and Rights Constrain Substrate Choice
 
-Substrates expose different attack surfaces. A general model may be vulnerable
-to prompt injection and weight theft. A retrieval route can leak indexed data.
-A recurrent service can carry adversarial state. Analog and physical systems
-can reveal side channels. Tool compositions expand the supply chain.
+An index can leak documents. A recurrent model can carry hostile state.
+Physical systems can expose side channels. Check custody, patchability,
+purpose and isolation across the supply chain. A local tool can win
+when a stronger remote model lacks permission to read the input.
 
-The route decision includes data purpose, confidentiality, integrity,
-isolation, provenance, inspectability, patchability, custody, and post-release
-control. A slightly less accurate local tool may be preferable when sending
-sensitive context to a remote model would violate the contract.
-
-Rights also shape qualification. Accessibility, language, group error,
-explanation, contestability, data deletion, and practical alternative routes
-belong to the consumer contract. Average benchmark quality cannot authorize a
-substrate that systematically excludes an affected population.
-
-Some systems create moral uncertainty beyond ordinary software. Biohybrid
-research may implicate welfare or sentience. Highly persuasive or intimate
-interfaces can alter cognitive agency. The router cannot price these concerns
-as ordinary latency. Protected constraints and institutional authority define
-which experiments are permissible.
-
-Open release changes replaceability. An internal model can be revoked; copied
-weights or designs cannot be recalled completely. Adoption and publication are
-separate decisions with distinct evidence and residuals.
-
-The best route is therefore not the highest-scoring cognitive engine. It is an
-admissible complete system for this purpose, population, and authority.
+Test access, language, group errors, deletion, explanation, appeal and
+alternatives for the affected population. Escalate welfare questions in
+biohybrid research and threats to human agency in persuasive interfaces.
+A latency saving cannot settle either. Approve publication separately.
+Revoking a service cannot recall copied weights.
 
 ## One Task, Five Qualified Routes
 

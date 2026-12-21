@@ -11,21 +11,21 @@ The audit counts recorded assignments and review labels. A label alone cannot es
 | Metric | Value |
 |---|---:|
 | Chapters audited | 89 |
-| Assigned source/chapter pairs | 1566 |
-| Exact claim-source mappings | 1566 |
+| Assigned source/chapter pairs | 1572 |
+| Exact claim-source mappings | 1572 |
 | Unmapped assigned pairs | 0 |
-| Source notes present for assigned pairs | 1566 |
-| Source notes listing assigned chapter | 1566 |
-| Passage-reviewed mappings recorded | 1566 |
+| Source notes present for assigned pairs | 1572 |
+| Source notes listing assigned chapter | 1572 |
+| Passage-reviewed mappings recorded | 1572 |
 | Support-state counts | {"argument": 89} |
 | Validation errors | 0 |
 | Warnings | 0 |
 
 ## What remains to check
 
-Of 1,566 assignments, 0 have no mapping and 0 have a mapping without an accepted passage review. The remaining 1,566 have a recorded review and at least one reference. Among those, **486 cite only local notes** using the exact path format below. The other 1,080 include another form of reference, which can be a URL or a description. Neither count measures independent corroboration.
+Of 1,572 assignments, 0 have no mapping and 0 have a mapping without an accepted passage review. The remaining 1,572 have a recorded review and at least one reference. Among those, **486 cite only local notes** using the exact path format below. The other 1,086 include another form of reference, which can be a URL or a description. Neither count measures independent corroboration.
 
-Across the recorded reviews the audit found 1,030 references matching `sources/source_notes/<id>.md` with an optional line or range. Of these, 445 name a whole note, 585 fit its present line count and 0 need attention. These are references. One assignment may cite several. Review actions in the chapter queue can overlap.
+Across the recorded reviews the audit found 1,036 references matching `sources/source_notes/<id>.md` with an optional line or range. Of these, 451 name a whole note, 585 fit its present line count and 0 need attention. These are references. One assignment may cite several. Review actions in the chapter queue can overlap.
 
 ## Locations needing review
 
@@ -884,7 +884,7 @@ Pick a consequential conclusion. Check each use of a shared source separately. A
 | `multi-agent-dynamics-collective-intelligence-and-systemic-risk` | 10 | 10 | 10 | 10 | 10 | argument | trace 6 from notes |
 | `procedural-memory-and-cognitive-loop-closure` | 31 | 31 | 31 | 31 | 31 | argument | trace 12 from notes |
 | `routing-heads-and-specialist-cores` | 39 | 39 | 39 | 39 | 39 | argument | trace 4 from notes |
-| `replaceable-cognitive-substrates-beyond-transformer-monoculture` | 75 | 75 | 75 | 75 | 75 | argument | trace 11 from notes |
+| `replaceable-cognitive-substrates-beyond-transformer-monoculture` | 81 | 81 | 81 | 81 | 81 | argument | trace 11 from notes |
 | `relational-dimension-compilation-and-polyadic-cognition` | 2 | 2 | 2 | 2 | 2 | argument | verify original passages and rivals |
 | `governed-model-training-distributed-optimization-and-scaling` | 44 | 44 | 44 | 44 | 44 | argument | trace 30 from notes |
 | `learning-compute-topology-and-adaptive-process-architecture` | 6 | 6 | 6 | 6 | 6 | argument | trace 4 from notes |
@@ -1392,6 +1392,12 @@ Sources are sorted by chapter assignments, including those that lack mappings. S
 | `ext_smelt_2026` | 1 | yes |
 | `ext_no_free_loop_2026` | 1 | yes |
 | `ext_ddpm_2020` | 1 | yes |
+| `ext_qwen2_2024` | 1 | yes |
+| `ext_qwen4_2026` | 1 | yes |
+| `ext_gemma4_2026` | 1 | yes |
+| `ext_deepseek_v41_2026` | 1 | yes |
+| `ext_ouro_2025` | 1 | yes |
+| `ext_nemotron_nano_2025` | 1 | yes |
 | `ext_llama3_herd_2024` | 1 | yes |
 | `ext_zero_optimizer_2019` | 1 | yes |
 | `ext_datastates_llm_2024` | 1 | yes |
@@ -2425,6 +2431,12 @@ Sources are sorted by chapter assignments, including those that lack mappings. S
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `ext_huginn_2025` | mapped | note present | chapter listed | passage-reviewed |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `ext_network_of_theseus_2025` | mapped | note present | chapter listed | passage-reviewed |
 | `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `ext_ddpm_2020` | mapped | note present | chapter listed | passage-reviewed |
+| `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `ext_qwen2_2024` | mapped | note present | chapter listed | passage-reviewed |
+| `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `ext_qwen4_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `ext_gemma4_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `ext_deepseek_v41_2026` | mapped | note present | chapter listed | passage-reviewed |
+| `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `ext_ouro_2025` | mapped | note present | chapter listed | passage-reviewed |
+| `replaceable-cognitive-substrates-beyond-transformer-monoculture.core` | `replaceable-cognitive-substrates-beyond-transformer-monoculture` | `ext_nemotron_nano_2025` | mapped | note present | chapter listed | passage-reviewed |
 | `relational-dimension-compilation-and-polyadic-cognition.core` | `relational-dimension-compilation-and-polyadic-cognition` | `relational_dimension_compiler` | mapped | note present | chapter listed | passage-reviewed |
 | `relational-dimension-compilation-and-polyadic-cognition.core` | `relational-dimension-compilation-and-polyadic-cognition` | `ext_neural_message_passing_2017` | mapped | note present | chapter listed | passage-reviewed |
 | `governed-model-training-distributed-optimization-and-scaling.core` | `governed-model-training-distributed-optimization-and-scaling` | `learning_compute_topology` | mapped | note present | chapter listed | passage-reviewed |

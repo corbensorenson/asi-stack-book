@@ -4,14 +4,14 @@
   "state": "canonical_current_editorial_crosswalk",
   "source_graph": "book_structure.json",
   "source_outline": "docs/human_reader_26_unit_outline.md",
-  "book_structure_sha256": "c58e68b2fd7808646d6dd1a4185f995c0e44432e578c208266fe12db3f336654",
+  "book_structure_sha256": "7dcee296926c64557b17a46c63384cf5616d09fcc55d7513bfbf233f803b4bde",
   "outline_sha256": "5aadf317460d352d4b6fdbc0f05463cabd4b3ac8a51e268cfefeea630680b8ca",
   "assignment_rule": "Every canonical technical owner routes to exactly one Human Reader unit while retaining its own claim, source, proof, test, artifact-reference, publication, support, and URL identity.",
   "unit_count": 26,
   "owner_route_count": 89,
   "edge_counts": {
     "claim": 89,
-    "source": 1566,
+    "source": 1572,
     "proof": 344,
     "test": 666,
     "tracked_artifact_reference": 327,
@@ -7572,7 +7572,7 @@
       "order": 19,
       "title": "Routing and Replaceable Cognitive Substrates",
       "human_reader_source_file": "chapters/unit-19-routing-and-replaceable-cognitive-substrates.qmd",
-      "human_reader_source_sha256": "8a6a70fcbc24b45e6fe1a425888660119ef2691c93105deb96e76003207339a0",
+      "human_reader_source_sha256": "cf9e547479b654289e4bace114c25c3026ef9a858376fd43ef32e33913360032",
       "public_path": "reader/chapters/unit-19-routing-and-replaceable-cognitive-substrates.html",
       "central_question": "How should a stack choose among general models, specialists, recurrence, cyclic memory, search, tools, and future substrates?",
       "conclusion_change": "Matched natural tasks showing no accepted-useful-output advantage after routing, migration, verification, and maintenance costs would favor a simpler substrate strategy.",
@@ -7794,7 +7794,7 @@
           "chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
           "title": "Replaceable Cognitive Substrates: Beyond Transformer Monoculture",
           "technical_source_file": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
-          "technical_source_sha256": "5ac4f48cdcd0d1432fda5e32ea8d4fff4eee9991f5cbb0cb44b6b719679f5e41",
+          "technical_source_sha256": "e4f0f27acadf21aad705e94dfdcefd2ce406b54ffea9ebb405e37154d2ad8f32",
           "live_technical_path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.html",
           "human_reader_unit_id": "unit-19",
           "core_claim_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture.core",
@@ -7876,7 +7876,13 @@
             "ext_dory_loop_budget_2026",
             "ext_huginn_2025",
             "ext_network_of_theseus_2025",
-            "ext_ddpm_2020"
+            "ext_ddpm_2020",
+            "ext_qwen2_2024",
+            "ext_qwen4_2026",
+            "ext_gemma4_2026",
+            "ext_deepseek_v41_2026",
+            "ext_ouro_2025",
+            "ext_nemotron_nano_2025"
           ],
           "source_note_refs": [
             "sources/source_notes/learning_compute_topology.md",
@@ -7953,7 +7959,13 @@
             "sources/source_notes/ext_dory_loop_budget_2026.md",
             "sources/source_notes/ext_huginn_2025.md",
             "sources/source_notes/ext_network_of_theseus_2025.md",
-            "sources/source_notes/ext_ddpm_2020.md"
+            "sources/source_notes/ext_ddpm_2020.md",
+            "sources/source_notes/ext_qwen2_2024.md",
+            "sources/source_notes/ext_qwen4_2026.md",
+            "sources/source_notes/ext_gemma4_2026.md",
+            "sources/source_notes/ext_deepseek_v41_2026.md",
+            "sources/source_notes/ext_ouro_2025.md",
+            "sources/source_notes/ext_nemotron_nano_2025.md"
           ],
           "proof_edges": [
             {
@@ -7992,7 +8004,7 @@
           "artifact_refs": [
             {
               "path": "chapters/replaceable-cognitive-substrates-beyond-transformer-monoculture.qmd",
-              "sha256": "5ac4f48cdcd0d1432fda5e32ea8d4fff4eee9991f5cbb0cb44b6b719679f5e41"
+              "sha256": "e4f0f27acadf21aad705e94dfdcefd2ce406b54ffea9ebb405e37154d2ad8f32"
             },
             {
               "path": "lean/AsiStackProofs/ReplaceableCognitiveSubstrates.lean",

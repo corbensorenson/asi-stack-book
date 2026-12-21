@@ -586,6 +586,8 @@ def project_routes(site: Path, *, write: bool) -> set[str]:
     chapters = [chapter for part in structure["parts"] for chapter in part["chapters"]]
     notes = (site / SOURCE_APP).read_text(encoding="utf-8")
     files = ProjectionFiles(write=write)
+    from architecture_guide import project
+    project(site, files)
     project_retired_chapters(site, chapters, tracked, files)
     files.write(site / LOG, log_projection(site, commit, tracked))
     changed = frozenset(subprocess.check_output(

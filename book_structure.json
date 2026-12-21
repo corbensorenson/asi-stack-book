@@ -20513,7 +20513,13 @@
             "ext_dory_loop_budget_2026",
             "ext_huginn_2025",
             "ext_network_of_theseus_2025",
-            "ext_ddpm_2020"
+            "ext_ddpm_2020",
+            "ext_qwen2_2024",
+            "ext_qwen4_2026",
+            "ext_gemma4_2026",
+            "ext_deepseek_v41_2026",
+            "ext_ouro_2025",
+            "ext_nemotron_nano_2025"
           ],
           "source_queue": {
             "primary": [
@@ -20586,7 +20592,13 @@
               "ext_dory_loop_budget_2026",
               "ext_huginn_2025",
               "ext_network_of_theseus_2025",
-              "ext_ddpm_2020"
+              "ext_ddpm_2020",
+              "ext_qwen2_2024",
+              "ext_qwen4_2026",
+              "ext_gemma4_2026",
+              "ext_deepseek_v41_2026",
+              "ext_ouro_2025",
+              "ext_nemotron_nano_2025"
             ],
             "variants": [],
             "connector_or_recovery": [],
@@ -21478,6 +21490,72 @@
               ],
               "passage_review_state": "reviewed",
               "passage_review_note": "The abstract relates the training objective to score matching and progressive decompression."
+            },
+            {
+              "source_id": "ext_qwen2_2024",
+              "mapped_support": "The two 28-block siblings change the feed-forward capacity at fixed residual width.",
+              "limits": "Matrix arithmetic excludes the router, embeddings and runtime.",
+              "passage_refs": [
+                "sources/source_notes/ext_qwen2_2024.md",
+                "https://arxiv.org/pdf/2407.10671"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Table 1 and section 2. The shared intermediate width already includes eight expert equivalents."
+            },
+            {
+              "source_id": "ext_qwen4_2026",
+              "mapped_support": "Every fourth sequence operation uses sparse attention.",
+              "limits": "Card and engineering account use different active and embedding totals.",
+              "passage_refs": [
+                "sources/source_notes/ext_qwen4_2026.md",
+                "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Model overview and hidden layout. A config label of full_attention alone conceals the index."
+            },
+            {
+              "source_id": "ext_gemma4_2026",
+              "mapped_support": "Embedding, language and modality budgets require separate accounting.",
+              "limits": "Effective memory and activated matrix weights use different conventions.",
+              "passage_refs": [
+                "sources/source_notes/ext_gemma4_2026.md",
+                "https://arxiv.org/pdf/2607.02770"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Table 1. The 26B design combines a shared path and eight selected experts."
+            },
+            {
+              "source_id": "ext_deepseek_v41_2026",
+              "mapped_support": "Prompt reading and generation have different activation budgets.",
+              "limits": "A short tail still needs replay. Activation counts do not give elapsed time.",
+              "passage_refs": [
+                "sources/source_notes/ext_deepseek_v41_2026.md",
+                "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Abstract and sections 2.1–2.4. The causal encoder feeds the decoder. DSpark has a separate three-block drafter."
+            },
+            {
+              "source_id": "ext_ouro_2025",
+              "mapped_support": "The 2.6B design has 48 blocks in its repeated stack.",
+              "limits": "The card lists 24. Stopping early changes execution depth.",
+              "passage_refs": [
+                "sources/source_notes/ext_ouro_2025.md",
+                "https://arxiv.org/pdf/2510.25741"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Table 2 and model construction. Four complete applications of the stack give 192 block applications."
+            },
+            {
+              "source_id": "ext_nemotron_nano_2025",
+              "mapped_support": "The stack combines Mamba-2 and MLP slots with four attention operations.",
+              "limits": "These slots are unlike complete attention plus feed-forward blocks.",
+              "passage_refs": [
+                "sources/source_notes/ext_nemotron_nano_2025.md",
+                "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2/blob/6533e8de2c68e4536bf7c411d7a3ce5734111476/README.md"
+              ],
+              "passage_review_state": "reviewed",
+              "passage_review_note": "Model architecture and hybrid_override_pattern in config. Compare operator schedules before comparing depths."
             }
           ],
           "mechanism": [

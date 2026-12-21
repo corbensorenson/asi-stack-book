@@ -4,7 +4,7 @@ chapter_id: "replaceable-cognitive-substrates-beyond-transformer-monoculture"
 part_id: "routing-compression-representation-substrates"
 status: "conceptual"
 draft_maturity: "v0.2 manuscript draft"
-last_updated: "2026-12-19"
+last_updated: "2026-12-21"
 source_reviewed_on: "2026-12-11"
 source_review_scope: "Selected runtime comparisons in LLM in a flash v3, PowerInfer v2 and ATSInfer v2."
 primary_sources:
@@ -74,6 +74,12 @@ primary_sources:
   - "ext_mhc_peft_2026"
   - "ext_cram_2026"
   - "ext_byteflow_2026"
+  - "ext_qwen2_2024"
+  - "ext_qwen4_2026"
+  - "ext_gemma4_2026"
+  - "ext_deepseek_v41_2026"
+  - "ext_ouro_2025"
+  - "ext_nemotron_nano_2025"
 evidence_level: "argument"
 claim_label: "Design rationale"
 open_evidence_gaps:
@@ -129,6 +135,28 @@ The permission failure points to the first row. A quicker byte batch cannot reco
 a distinction the representation has already erased. If bytes still distinguish the
 documents and the consumer ignores the difference, fix the consumer first. The
 checkpoint and recovery tests below apply whichever component changes.
+
+## Where did the parameters go? {#parameter-history}
+
+Two Qwen2 checkpoints each have 28 blocks, width 3,584 and four KV heads.
+One stores about fifty billion more feed-forward weights. Predict which
+requires more space to remember the same prompt. Then [open the comparative
+history and explorer](../architecture/index.html). Work through the
+[cache reversal](../architecture/index.html#memory) and use the
+[checkpoint table](../architecture/index.html#catalog) to inspect an unfamiliar model.
+
+The same exercise works offline. Save the [profiles](../architecture/layers.json)
+and [comparison program](../architecture/compare.py) together. Use exact
+publisher IDs. A shifted schedule or a change of accounting can invalidate a
+previous comparison even when the two model names suggest a close match.
+
+```sh
+python3 -ISB compare.py google/gemma-2-27b google/gemma-3-27b-pt --tokens 8192
+```
+
+The deployment decision still needs a runtime trace and a test of what
+the replacement remembers. Return to the [kernel boundary](#the-cognitive-kernel-abi)
+with one resource limit and the first answer that would disqualify the candidate.
 
 ## Chapter status
 
@@ -1522,6 +1550,12 @@ interchangeable, safe, or suitable for deployment.
 
 | Source ID | Title | Planned use |
 |---|---|---|
+| `ext_qwen2_2024` | [Qwen2 Technical Report](https://arxiv.org/pdf/2407.10671) | Table 1 and section 2. The two 28-block siblings change the feed-forward capacity at fixed residual width. Matrix arithmetic excludes the router, embeddings and runtime. |
+| `ext_qwen4_2026` | [Qwen4 35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md) | Model overview and hidden layout. Every fourth sequence operation uses sparse attention. Card and engineering account use different active and embedding totals. |
+| `ext_gemma4_2026` | [Gemma 4 Technical Report](https://arxiv.org/pdf/2607.02770) | Table 1. Embedding, language and modality budgets require separate accounting. Effective memory and activated matrix weights use different conventions. |
+| `ext_deepseek_v41_2026` | [DeepSeek-V4.1-Flash technical report](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf) | Abstract and sections 2.1–2.4. Prompt reading and generation have different activation budgets. A short tail still needs replay. Activation counts do not give elapsed time. |
+| `ext_ouro_2025` | [Scaling Latent Reasoning via Looped Language Models](https://arxiv.org/pdf/2510.25741) | Table 2 and model construction. The 2.6B design has 48 blocks in its repeated stack. The card lists 24. Stopping early changes execution depth. |
+| `ext_nemotron_nano_2025` | [NVIDIA Nemotron Nano 9B v2 model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2/blob/6533e8de2c68e4536bf7c411d7a3ce5734111476/README.md) | Model architecture and hybrid_override_pattern in config. The stack combines Mamba-2 and MLP slots with four attention operations. These slots are unlike complete attention plus feed-forward blocks. |
 | `ext_i_jepa_2023` | [Assran et al. (2023), I-JEPA](https://arxiv.org/abs/2301.08243v3) | Masked image-block representation prediction with a Transformer context/target encoder and positional predictor; distinguishes training objective from mixing architecture. Image representation evaluations are source-reported; no pixel decoder, action-conditioned dynamics, local reproduction or general-purpose reasoning result follows. |
 | `ext_lejepa_2025` | [Balestriero and LeCun (2025), LeJEPA](https://arxiv.org/abs/2511.08544v3) | Predictive agreement plus SIGReg distributional anti-collapse; records the regularizer separately from encoder architecture and view policy. Conditional optimization arguments and external evaluations do not establish useful semantics or the full-distribution uniqueness assumed by the 2026 PRH theorem. |
 | `ext_platonic_representation_jepa_2026` | [Balestriero and LeCun (2026), Platonic representations with JEPAs](https://arxiv.org/abs/2610.39302v1) | Conditional shared-positive-kernel theorem and source-reported good-view text-JEPA alignment experiments; separates population theorem, training recipe and measured task. Identity predictor, injective renderings and population/uniqueness assumptions limit the theorem; no learned action-conditioned predictor, general task superiority, local reproduction or architecture-core promotion is established. |

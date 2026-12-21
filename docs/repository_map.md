@@ -17,6 +17,16 @@ Earlier roadmaps are immutable execution history, not competing current plans. E
 
 ## Storage and lifecycle classes
 
+The [Chapter 55 field guide](../assets/architecture/chapter.md) owns the
+comparative narrative. Tracked `assets/architecture/` holds the versioned
+profiles, source ledger, layout, browser logic and offline comparator.
+`scripts/architecture_guide.py` projects them through public route assembly
+to `architecture/`. Readers and the standalone agent use those same files.
+Retain old snapshots in Git. Check field provenance and arithmetic before
+admitting a new revision. Notice policy, replay and learning modules in
+`experiments/last_shift/` are maintained public practice consumed by the
+editable kit and Appendix N.
+
 | Class | Paths | Rule |
 |---|---|---|
 | Canonical manuscript | `book_structure.json`, `index.qmd`, `preface.qmd`, `chapters/`, `appendices/`, `docs/book_outline.md` | Tracked and edited through the book workflow. |

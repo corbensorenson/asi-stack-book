@@ -41,3 +41,14 @@ The [SciFact claim 7 example](https://corbensorenson.github.io/asi-stack-book/ag
 The [cost accounting lookup](https://corbensorenson.github.io/asi-stack-book/agent/topics/cost-accounting.json) links the SyGuS run's work counters and the finite selector theorem. For the theorem, cite its pinned `declaration.url`. Its `empirical_test` describes the comparisons still needed for measured efficiency.
 
 The [graph manifest](https://corbensorenson.github.io/asi-stack-book/products/evidence-registry/knowledge-graph/manifest.json) describes the complete archive and paginated relationships for offline graph analysis.
+
+### Exchange a decision
+
+Use `--find notice-budget` to retrieve the scoped desk exercise. Verify a
+local archive with `--verify-kit` before considering execution. For explicitly
+authorized local practice, use `python3 -ISB notice_game.py --verify run.json`
+in a trusted extraction. Compare 122 with 132 and return the first changed
+check. Use `--find parameter-history` for the release guide. Read
+`architecture/layers.json` and the sibling `sources.json` for provenance.
+With a trusted local comparator use `python3 -ISB compare.py --verify pair.json`.
+Report the retention assumption and any unsupported performance inference.

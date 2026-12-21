@@ -9,7 +9,7 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 - `cached_existing`: 40
 - `connector_readable`: 7
 - `source_note_available_public_project`: 42
-- `source_note_available_uncached`: 605
+- `source_note_available_uncached`: 611
 
 ## Records
 
@@ -709,3 +709,9 @@ Raw source exports are local-only and ignored by git. This report tracks readine
 | `ext_clip_2021` | Learning Transferable Visual Models From Natural Language Supervision | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_patching_practices_2023` | Towards Best Practices of Activation Patching in Language Models: Metrics and Methods | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
 | `ext_ddpm_2020` | Denoising Diffusion Probabilistic Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_qwen2_2024` | Qwen2 Technical Report | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_qwen4_2026` | Qwen4 35B-A3B model card | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_gemma4_2026` | Gemma 4 Technical Report | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_deepseek_v41_2026` | DeepSeek-V4.1-Flash technical report | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_ouro_2025` | Scaling Latent Reasoning via Looped Language Models | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |
+| `ext_nemotron_nano_2025` | NVIDIA Nemotron Nano 9B v2 model card | `source_note_available_uncached` |  |  | source note available; source inventory record is not present in the cache manifest |

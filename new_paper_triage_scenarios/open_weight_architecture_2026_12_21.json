@@ -1,0 +1,162 @@
+{
+  "scenario_id": "open-weight-architecture-2026-12-21",
+  "scenario_scope": "Checkpoint comparison, assembly and source scope under the existing substrate owner.",
+  "case_validity_state": "reviewed",
+  "cases": [
+    {
+      "case_id": "qwen2-substrates",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "The two 28-block siblings change the feed-forward capacity at fixed residual width.",
+      "required_before_drafting": [
+        "Table 1 and section 2 checked against the checkpoint ledger."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Matrix arithmetic excludes the router, embeddings and runtime."
+      ],
+      "non_claims": [
+        "No local model result or change to the core claim."
+      ]
+    },
+    {
+      "case_id": "qwen4-substrates",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Every fourth sequence operation uses sparse attention.",
+      "required_before_drafting": [
+        "Model overview and hidden layout checked against the checkpoint ledger."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Card and engineering account use different active and embedding totals."
+      ],
+      "non_claims": [
+        "No local model result or change to the core claim."
+      ]
+    },
+    {
+      "case_id": "gemma4-substrates",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Embedding, language and modality budgets require separate accounting.",
+      "required_before_drafting": [
+        "Table 1 checked against the checkpoint ledger."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "Effective memory and activated matrix weights use different conventions."
+      ],
+      "non_claims": [
+        "No local model result or change to the core claim."
+      ]
+    },
+    {
+      "case_id": "deepseek-v41-substrates",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "Prompt reading and generation have different activation budgets.",
+      "required_before_drafting": [
+        "Abstract and sections 2.1–2.4 checked against the checkpoint ledger."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "A short tail still needs replay. Activation counts do not give elapsed time."
+      ],
+      "non_claims": [
+        "No local model result or change to the core claim."
+      ]
+    },
+    {
+      "case_id": "ouro-substrates",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "The 2.6B design has 48 blocks in its repeated stack.",
+      "required_before_drafting": [
+        "Table 2 and model construction checked against the checkpoint ledger."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "The card lists 24. Stopping early changes execution depth."
+      ],
+      "non_claims": [
+        "No local model result or change to the core claim."
+      ]
+    },
+    {
+      "case_id": "nemotron-nano-substrates",
+      "intake_kind": "external_literature",
+      "access_state": "source_note_available",
+      "source_storage_policy": "repo_public_note_only",
+      "public_safety_state": "public_safe",
+      "deduplication_state": "overlaps_existing_chapter",
+      "candidate_decision": "update_existing_chapter",
+      "chapter_manifest_action": "add_source_to_existing_chapter",
+      "existing_chapter_id": "replaceable-cognitive-substrates-beyond-transformer-monoculture",
+      "proposed_chapter_id": "not_applicable",
+      "decision_rationale": "The stack combines Mamba-2 and MLP slots with four attention operations.",
+      "required_before_drafting": [
+        "Model architecture and hybrid_override_pattern in config checked against the checkpoint ledger."
+      ],
+      "evidence_transition_preconditions": [
+        "Separate accepted transition for any stronger architecture/local claim."
+      ],
+      "promotion_blockers": [
+        "These slots are unlike complete attention plus feed-forward blocks."
+      ],
+      "non_claims": [
+        "No local model result or change to the core claim."
+      ]
+    }
+  ],
+  "validation_boundary": "Editorial routing and scope only; no new scientific experiment, hypothesis test or accepted support movement.",
+  "support_state_effect": "record_shape_only",
+  "non_claims": [
+    "No weight access, deployment measurements, capability claim or support promotion."
+  ]
+}
