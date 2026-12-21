@@ -45,7 +45,7 @@ def build(a):
     subprocess.run([sys.executable,'-B','scripts/validate_tested_site_bundle.py','--bundle',str(a.bundle),'--expected-commit',a.book],cwd=ROOT,check=True)
     src=a.bundle/'site'
     counts=edition.inventory(src,a.history,a.book)
-    require(not git('diff','--name-only',a.book,a.adapter,'--','assets/architecture','sources/source_inventory.json','book_structure.json'),'Editorial inputs must match the book')
+    require(not git('diff','--name-only',a.book,a.adapter,'--','assets/architecture','docs/builder_curriculum/chapters.csv','sources/source_inventory.json','book_structure.json'),'Editorial inputs must match the book')
     assemble.BOOK=a.book
     site=a.out/'site'
     assemble.build(src,site,manifest,history=a.history)
