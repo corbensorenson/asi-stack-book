@@ -209,13 +209,12 @@ available even when the desk cannot afford to check it.
 #notice-desk select,#notice-desk button {font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem;padding:.25rem .55rem}
 #notice-desk :focus-visible {outline:3px solid currentColor;outline-offset:3px}
 #notice-desk output {display:block;font-weight:bold;margin-block:1rem}
+#notice-desk .comparison {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem;margin:.5rem 0 1rem}
+#notice-desk .comparison div {border-left:3px solid currentColor;padding-left:.7rem}
+#notice-desk {overflow-wrap:anywhere}
 #notice-desk ol {margin-bottom:0}
 </style>
 <div id="notice-desk" hidden role="group" aria-label="Return notice budget">
-  <label>Predict the missed customer
-    <select id="notice-prediction"><option>unspecified</option><option>none</option></select>
-  </label>
-  <details><summary>Hint</summary>Pay for the whole pool first. After a rejection, can you still spend two?</details>
   <div class="options">
     <label>Proposals <select id="notice-width"><option>1</option><option>2</option><option>3</option></select></label>
     <label>Checks <select id="notice-checks"><option>1</option><option>2</option></select></label>
@@ -226,16 +225,24 @@ available even when the desk cannot afford to check it.
     <label><input type="checkbox" id="notice-source" checked> Online</label>
     <label><input type="checkbox" id="notice-early"> Kiosk second</label>
   </div>
+  <p id="notice-policy" aria-live="polite"></p>
+  <label>Predict the missed customer
+    <select id="notice-prediction"><option>unspecified</option><option>none</option></select>
+  </label>
+  <details><summary>Hint</summary>Pay for the whole pool first. After a rejection, can you still spend two?</details>
   <p>Read the three digits as Cedar English, Pine English and Pine French. Try 122, then 132.</p>
   <div class="options">
-    <button type="button" id="notice-reveal">Reveal</button>
+    <button type="button" id="notice-reveal">Reveal (unspecified skips prediction)</button>
     <button type="button" id="notice-reset">Reset</button>
-    <a id="notice-share" href="#notice-budget">Link to settings</a>
+    <a id="notice-share" href="#notice-budget">Link to settings only</a>
     <button type="button" id="notice-export">Save result</button>
     <label>Verify a result <input id="notice-import" type="file" accept=".json"></label>
   </div>
+  <p>Actions and fitted rules travel by file. Verification checks decisions, not training history.</p>
+  <p id="notice-prior"></p><button id="notice-restore" type="button" hidden>Restore imported result</button>
   <p id="notice-msg" role="status"></p>
   <div id="notice-answer" hidden>
+    <p id="notice-forecast"></p>
     <output aria-live="polite" id="notice-score"></output>
     <p id="notice-diff"></p>
     <ol id="notice-log"></ol>
@@ -257,7 +264,25 @@ available even when the desk cannot afford to check it.
   function validate(s){
     if (Object.keys(s).length!==8 || Object.entries(options).some(([k,v])=>!v.includes(s[k]))) throw Error("Unsupported settings");
   }
-  function play(s,order,choices){
+  const version="notice/2", revision="228af61f0:revisions.csv";
+  function validatePolicy(policy){
+    if(!policy || Object.keys(policy).sort().join()!=="counts,kind,mode" ||
+       policy.kind!=="rank-counts/1" || !["full","passive","explore","query","cold","shuffled","noise","blind","publisher"].includes(policy.mode)) throw Error();
+    const keys={cold:"",publisher:"Delta,Vale",blind:"*"}[policy.mode]??"en,fr";
+    if(!policy.counts || Array.isArray(policy.counts) || typeof policy.counts!=="object" ||
+       Object.keys(policy.counts).sort().join()!==keys)throw Error();
+    for(const pair of Object.values(policy.counts)){
+      if(!Array.isArray(pair)||pair.length!==2)throw Error();
+      for(const cell of pair) if(!Array.isArray(cell)||cell.length!==2||!cell.every(Number.isInteger)||
+         cell[0]<0||cell[0]>cell[1]||cell[1]>8)throw Error();
+    }
+  }
+  function rank(policy,i,todo,checks){
+    const cue=policy.mode==="blind"?"*":policy.mode==="publisher"?[2,3].includes(i)?"Cedar":"Pine":[1,3].includes(i)?"fr":"en";
+    const [[a,n],[b,m]]=policy.counts[cue]??[[0,0],[0,0]];
+    return todo[!checks.length&&todo.length>1&&(b+1)*(n+2)>(a+1)*(m+2)?1:0];
+  }
+  function play(s,order,choices,exercise,strategy){
     let left=20, delivered=0;
     const rows=[],actions=[];
     for(const i of s.early?[0,4,1,2,3]:[0,1,2,3,4]){
@@ -273,8 +298,9 @@ available even when the desk cannot afford to check it.
         else if(checks.length===s.checks) reason="limit";
         else if(left<2) reason="budget";
         else {
-          const obs=id+"/"+checks.length+"/"+left;
-          const v=order==="custom"?choices[actions.length][1]:todo[order==="reverse"?todo.length-1:0];
+          const obs=exercise==="notice/1"?id+"/"+checks.length+"/"+left:
+            id+"/"+JSON.stringify([version,revision,request,pool,checks.map(c=>c.slice(1)),todo,true,left]);
+          const v=strategy?rank(strategy,i,todo,checks):order==="custom"?choices[actions.length][1]:todo[order==="reverse"?todo.length-1:0];
           actions.push([obs,v]);
           if(v===0){reason="voluntary";break}
           if(!todo.includes(v)) throw Error("Invalid decision "+obs);
@@ -293,41 +319,43 @@ available even when the desk cannot afford to check it.
     }
     return {rows,actions,spent:20-left,delivered};
   }
-  function make(settings,prediction,actions){
+  function make(settings,prediction,actions,exercise=version,strategy=null){
+    if(![version,"notice/1"].includes(exercise))throw Error();
+    if(strategy){
+      if(exercise!==version||settings.order!=="custom")throw Error();
+      validatePolicy(strategy);
+    }
     validate(settings);
     if(!Array.from(field("prediction").options).some(o=>o.value===prediction)) throw Error("Invalid prediction");
-    const run=play(settings,settings.order,actions), baseline=play(settings,settings.baseline);
+    const run=play(settings,settings.order,actions,exercise,strategy), baseline=play(settings,settings.baseline,null,exercise);
     const first=run.rows.find((r,i)=>JSON.stringify(r)!==JSON.stringify(baseline.rows[i]))?.id??null;
-    return {exercise:"notice/1",revision:"228af61f0:revisions.csv",inputs:["request","pool","balance","history","source","choices","observation"],
+    return {exercise,revision,...(strategy?{strategy}:{}),inputs:["request","pool","balance","history","source","choices","observation"],
             settings,prediction,run,baseline,first};
   }
   const canonical = x=>x&&typeof x==="object"?(Array.isArray(x)?x.map(canonical):
     Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
-  let record;
-  function show(data,reveal=true){
-    record=data;
-    const {settings:s,run,baseline,first}=record;
+  let record, original, policy, trial;
+  const name=s=>s.order!=="custom"?s.order:policy?"count table · "+policy.mode:"trace only";
+  function configure(s,from=""){
+    validate(s);
+    trial=s;
+    record=null;
     for(const [k,v] of Object.entries(s)) field(k)[typeof v==="boolean"?"checked":"value"]=v;
-    field("prediction").value=data.prediction;
-    field("answer").hidden=!reveal;
-    field("log").replaceChildren();
-    let available=0;
-    for(const [j,r] of run.rows.entries()){
-      const [, ,index]=cases[Number(r.id.slice(-1))-1];
-      if(r.pool.includes(Number(s.world[index]))) available++;
-      const line=document.createElement("li");
-      const tried=r.checks.map(x=>x[1]);
-      const outcome=r.sent?"sent revision "+r.sent[0]:r.reason==="budget"?"out of time":r.pool.length?"held":"no proposal";
-      line.textContent=r.request+" · proposed "+(r.pool.join(", ")||"none")+" · checked "+(tried.join(", ")||"none")+" · "+outcome+" · "+r.left+" left";
-      line.title=r.disposition+" · "+r.reason+" · comparator "+baseline.rows[j].left+" left";
-      field("log").append(line);
-    }
-    const missed=run.rows.filter(r=>r.disposition==="miss").map(r=>r.request);
-    field("score").textContent=available+" available · "+run.delivered+" delivered · "+run.spent+" of 20 spent";
-    field("diff").textContent="Missed possible releases — "+(missed.join(", ")||"none")+". Cedar French requires a hold. "+
-      "First change — "+(first?run.rows.find(r=>r.id===first).request:"none")+". "+s.baseline+" delivers "+
-      baseline.delivered+" for "+baseline.spent+". A paid draft still needs a check. Each failed check leaves two fewer units.";
+    field("prediction").disabled=false;
+    field("prediction").value="unspecified";
+    field("answer").hidden=true;
+    for(const id of ["log","score","diff","forecast"])field(id).replaceChildren();
+    field("policy").textContent=(from?from+" → ":"")+"Current rule · "+name(s);
+    field("msg").textContent="";
+    field("export").disabled=true;
+    field("reveal").disabled=false;
     field("share").hidden=s.order==="custom";
+    field("restore").hidden=!original;
+    field("prior").textContent=original?"Saved trial · "+original.settings.world+" · "+(original.strategy?.mode??original.settings.order)+" · prediction "+original.prediction:"";
+    if(s.order==="custom"&&!policy){
+      field("reveal").disabled=true;
+      field("msg").textContent="Pending. This trace has no rule for new observations. Import a fresh result or explicitly select another order. For a fitted file use python3 -ISB notice_game.py --learner fitted.json --world "+s.world+" --width "+s.width+" --checks "+s.checks+" --baseline "+s.baseline+(s.early?" --early":"")+(s.source?"":" --offline")+(s.current?"":" --originals")+" --save reply.json";
+    }
     if(location.protocol!=="about:"){
       const url=new URL(location.href);
       url.search="?notice=1&"+new URLSearchParams(s);
@@ -335,20 +363,66 @@ available even when the desk cannot afford to check it.
       field("share").href=url.href;
     }
   }
+  function show(data){
+    record=data;
+    const {settings:s,run,baseline,first}=record;
+    field("answer").hidden=false;
+    field("export").disabled=false;
+    field("reveal").disabled=true;
+    field("prediction").value=data.prediction;
+    field("prediction").disabled=true;
+    field("forecast").textContent="Prediction · "+data.prediction+" (self-reported). "+(data.exercise===version?"": "Legacy replay. Handles omit the history.");
+    field("log").replaceChildren();
+    let available=0;
+    function describe(r,label){
+      const target=document.createElement("div");
+      const outcome=r.sent?"sent revision "+r.sent[0]:r.reason==="budget"?"out of time":r.pool.length?"held":"no proposal";
+      target.textContent=label+" · "+r.before+" to start · drafts cost "+r.pool.length+" · checks cost "+2*r.checks.length+
+        " · proposed "+(r.pool.join(", ")||"none")+" · checked "+(r.checks.map(x=>x[1]).join(", ")||"none")+" · "+outcome+
+        " · "+r.disposition+" ("+r.reason+") · duty "+r.duty+" · "+r.left+" left";
+      return target;
+    }
+    for(const [j,r] of run.rows.entries()){
+      const index=cases[Number(r.id.slice(-1))-1][2], rival=baseline.rows[j];
+      if(r.pool.includes(Number(s.world[index]))) available++;
+      const line=document.createElement("li"), pair=document.createElement("div");
+      line.textContent=r.request;
+      pair.className="comparison";
+      pair.append(describe(rival,"Baseline · "+s.baseline),describe(r,"Selected · "+name(s)));
+      line.append(pair);
+      field("log").append(line);
+    }
+    const missed=run.rows.filter(r=>r.disposition==="miss").map(r=>r.request);
+    const j=run.rows.findIndex(r=>r.id===first);
+    let change="none";
+    if(j>=0){
+      const a=run.rows[j],b=baseline.rows[j];
+      const k=Array.from({length:Math.max(a.checks.length,b.checks.length)},(_,k)=>k).find(k=>a.checks[k]?.[1]!==b.checks[k]?.[1]);
+      change=a.request+" · check "+(k+1)+" · "+(a.checks[k]?.[1]??"stop")+" versus "+(b.checks[k]?.[1]??"stop");
+    }
+    field("score").textContent=available+" available · "+run.delivered+" delivered · "+run.spent+" of 20 spent";
+    field("diff").textContent="Missed possible releases — "+(missed.join(", ")||"none")+". Cedar French requires a hold. First change — "+change+". "+s.baseline+" delivers "+baseline.delivered+" for "+baseline.spent+". Each failed check consumes two units.";
+  }
   function update(){
-    const s={};
+    const from=name(trial), s={};
     for(const [k,v] of Object.entries(defaults)){
       const e=field(k);
       s[k]=typeof v==="boolean"?e.checked:typeof v==="number"?Number(e.value):e.value;
     }
-    if(s.order==="custom") s.order="newest";
-    field("msg").textContent="";
-    show(make(s,field("prediction").value));
+    if(s.order!=="custom")policy=null;
+    configure(s,from);
   }
   for(const k of Object.keys(options)) field(k).onchange=update;
-  field("prediction").onchange=()=>{record.prediction=field("prediction").value};
-  field("reveal").onclick=()=>show(record);
-  field("reset").onclick=()=>{field("msg").textContent="";show(make(defaults,"unspecified"))};
+  field("reveal").onclick=()=>show(make(trial,field("prediction").value,null,version,policy));
+  field("reset").onclick=()=>{policy=null;configure(defaults)};
+  function restore(){
+    const from=name(trial);
+    policy=original.strategy;
+    configure(original.settings,from);
+    show(original);
+    field("msg").textContent="Restored saved result.";
+  }
+  field("restore").onclick=restore;
   field("export").onclick=()=>{
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
@@ -361,22 +435,23 @@ available even when the desk cannot afford to check it.
     if(!f)return;
     try{
       if(f.size>50000) throw Error("Too large");
-      const item=JSON.parse(await f.text()), other=make(item.settings,item.prediction,item.run.actions);
+      const item=JSON.parse(await f.text()), other=make(item.settings,item.prediction,item.run.actions,item.exercise,item.strategy);
       if(JSON.stringify(canonical(item))!==JSON.stringify(canonical(other))) throw Error("Mismatch");
-      const prior=record.settings.world;
-      show(other);
+      const prior=trial.world;
+      original=other;
+      restore();
       field("msg").textContent="Verified. Approvals "+prior+" → "+other.settings.world+".";
     }catch{field("msg").textContent="Rejected inconsistent or unsupported result. Previous result retained."}
     e.target.value="";
   };
-  show(make(defaults,"unspecified"),false);
+  configure(defaults);
   const p=new URLSearchParams(location.search);
   if(p.has("notice")){
     try{
       if(p.get("notice")!=="1"||Array.from(p).length!==9)throw Error();
       const s=Object.fromEntries(Object.entries(options).map(([k,v])=>[k,v.find(x=>String(x)===p.get(k))]));
       if(s.order==="custom")throw Error();
-      show(make(s,"unspecified"));
+      configure(s);
     }catch{field("msg").textContent="Unsupported link. Reset to the original exercise."}
   }
   field("desk").hidden=false;
