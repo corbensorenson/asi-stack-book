@@ -154,3 +154,29 @@ class CustomLearner(unittest.TestCase):
             self.assertIn("warm confirmed",run("handoff_lab.py","state.json"))
             model = key.load(Path(folder)/"state.json")
             self.assertEqual(key.predict_all(model,key.instructor("12"))["held"],2)
+
+
+class NoticeService(unittest.TestCase):
+    def test_cold_restart_and_edits(self):
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as folder, ZipFile(BASE/"desk.zip") as archive:
+            archive.extractall(folder)
+            def command(*args):
+                return subprocess.check_output([sys.executable,"-ISB","notices.py","run",*args],cwd=folder)
+            command("--prepare")
+            def scores():
+                rows = {r["mode"]:r for r in json.loads(command("--json"))}
+                for r in rows.values():
+                    self.assertEqual(sum(r[k] for k in ("right","wrong","necessary hold","miss")),5)
+                    self.assertEqual(r["units"],r["labels"]+(0 if r["mode"]=="stale" else 4)+
+                                     sum(x["reads"]+x["checks"] for x in r["rows"]))
+                return rows
+            rows = scores()
+            self.assertEqual([r["right"] for r in rows.values()],[4,4,1,1,1,1,4,2,0])
+            self.assertEqual(rows["unchecked"]["wrong"],3)
+            self.assertEqual(rows["learned"]["units"]-rows["ordinary"]["units"],3)
+            self.assertEqual([a["revision"] for a in rows["learned"]["rows"][0]["attempts"]],[3,2])
+            self.assertEqual(rows["withdraw"]["rows"][-1]["answer"][0],2)
+            path = Path(folder)/"revisions.csv"
+            path.write_text(path.read_text().replace("45 days","99 days"))
+            self.assertEqual(scores()["learned"]["miss"],2)

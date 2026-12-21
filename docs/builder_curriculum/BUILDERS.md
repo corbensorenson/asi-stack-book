@@ -65,3 +65,14 @@ with shared transport caching. Neither a latency guarantee nor independent
 relevance testing follows. All 45 intelligence-development tests passed.
 Run `python3 -ISB tests/test_intelligence_development_discovery.py _site`
 after assembly. Preserve these as development cases for a separate evaluator.
+
+### M3 · Document service
+
+Run the two-process notice exercise in [learning.md](../../experiments/last_shift/learning.md).
+The ordinary and fitted services each return four current notices and hold
+one. Withdrawing both inference and fallback loses two answers. The
+unchecked service issues three wrong notices. Mutating text without a
+revision bump removes two answers. All 31 last-shift tests passed including
+a fresh ZIP extraction. This is structured retrieval on invented records.
+The labels identify a relation between fields. The service does not learn
+French or authenticate a publisher.

@@ -127,3 +127,44 @@ unpriced. In this public exercise the teacher, strategy and responses
 are local and editable. A file digest cannot certify an honest run.
 The second command reloads the responses in a new process. A fresh
 fit in that comparison uses the service's built-in policy.
+
+## Which return policy can you quote?
+
+Pine's English web notice says 30 days. A print amendment says 45 days.
+A newer draft offers unlimited returns. Which text reaches a kiosk?
+Use a fresh directory name. Only the first command writes state.
+
+```sh
+python3 -ISB notices.py pine --prepare
+python3 -ISB notices.py pine
+python3 -ISB notices.py pine --json
+```
+
+The first process buys three labels and saves a rule plus the first
+revision of each notice. The next reads the cache and applies later
+rows of `revisions.csv`. The learned rule matches project and locale.
+The ordinary service has that mapping from the beginning. Both see the
+same documents and can ask the same publisher to check a candidate.
+Acquiring the public mapping has no price in this exercise.
+
+Follow the first request. Sort matching notices by revision. Revision 3
+fails the publisher check. The planner tries revision 2, checks its text
+and returns 45 days. Skipping verification delivers a draft. Stopping on
+the first rejection withholds a usable answer. The last request changes
+the channel. Try using project and channel as the key. Which locale can
+slip into the candidates? Why does the independent register still matter?
+
+Count one per update loaded, row inspected, demonstration and publisher
+check. The ordinary plan spends 4 + 35 + 7 = 46. Fitting adds three
+labels and 31 separately reported fit operations. Neither charge includes
+common file reads, sorting or human work. These prices are illustrative.
+Four requests can be answered. Cedar has no approved French text.
+After the second request, withdrawing the model costs two answers if
+the supplied fallback is also gone. Losing the publisher blocks all four.
+
+In a disposable extraction change 45 to 99 in the CSV. Keep the same
+revision number. Predict which two answers disappear and inspect the
+attempts. Restore the original CSV to reset. The verifier compares the
+actual notice as well as its identity. The separate answer sheet can
+catch a bad return. Both were written for this invented exercise.
+No live publication, language understanding or field savings follow.
