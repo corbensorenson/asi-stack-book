@@ -1,0 +1,91 @@
+group|question|wanted
+rail|Can a wheelchair user reach the connecting service in time?|editor-test
+rail|The platform lift is broken. Should our planner reroute?|editor-test
+rail|Validate a station transfer when stairs are forbidden.|editor-test
+rail|Is changing trains possible during an elevator outage?|editor-test
+rail|Should I publish a trip if a step-free path is closed?|editor-test
+rail|How should we test tight connections between train platforms?|editor-test
+rail|What does a missed accessible connection cost the passenger?|editor-test
+rail|How do I check a revised itinerary after a platform switch?|editor-test
+rail|Can a railway journey survive one broken escalator?|editor-test
+rail|Can we offer a route that requires using the stairs?|editor-test
+payment|Our checkout timed out after a debit. Can we resubmit?|last-shift-kit or receiver
+payment|Does retrying the payment create another sale?|last-shift-kit or receiver
+payment|I clicked purchase twice. What has to be unique?|last-shift-kit or receiver
+payment|How do I prevent a duplicate charge after a crash?|last-shift-kit or receiver
+payment|What should I journal if a card receipt gets lost?|last-shift-kit or receiver
+payment|Can a transaction be delivered exactly once under retries?|last-shift-kit or receiver
+payment|A customer reports being debited again. How do I reconstruct delivery?|last-shift-kit or receiver
+payment|How can we confirm a reservation when the acknowledgement never arrives?|last-shift-kit or receiver
+payment|What if my ticket machine shows no receipt after taking my money?|last-shift-kit or receiver
+payment|An invoice was paid but confirming failed. Is repeating safe?|last-shift-kit or receiver
+removal|What fails if the supplier disappears overnight?|withdrawal-drill
+removal|How can I rehearse switching off the model?|withdrawal-drill
+removal|An endpoint is being retired. What else needs testing?|withdrawal-drill
+removal|Who takes over if our provider is unavailable?|withdrawal-drill
+removal|Is service possible without access to the assistant?|withdrawal-drill
+removal|Simulate loss of a checkpoint dependency before its sunset.|withdrawal-drill
+removal|The model vendor revoked our credentials. Where do we start?|withdrawal-drill
+removal|Test a failover when AI service goes offline.|withdrawal-drill
+removal|We have to remove a vendor by Friday. What procedures do we need?|withdrawal-drill
+removal|Which dependencies can I disable in a continuity exercise?|withdrawal-drill
+practice|Can I practice locally without creating an account?|five-paths or notice-lab
+practice|Give me an offline tutorial with an answer to check.|five-paths or notice-lab
+practice|Which lab can I run with plain Python?|five-paths or notice-lab
+practice|I'm disconnected. Can I try a worked example?|five-paths or notice-lab
+practice|What exercise can run with no network access at all?|five-paths or notice-lab
+practice|Recommend a demo on my laptop to assess my progress.|five-paths or notice-lab
+practice|I have only the standard library. Is there a lesson I can replay?|five-paths or notice-lab
+practice|Give me a short workshop for a flight without WiFi.|five-paths or notice-lab
+practice|What can I learn if I have no internet at home?|five-paths or notice-lab
+practice|I want to do a self-check on a train ride.|five-paths or notice-lab
+value|How many labels should I buy before returns go negative?|notice-skill
+value|A reviewer costs real money. Is uncertainty enough reason to ask?|notice-skill
+value|How do I budget for annotations if examples repeat?|notice-skill
+value|Where can I estimate the break-even point for paid feedback?|notice-skill
+value|Is it worth purchasing more training data on unusual cases?|notice-skill
+value|If we spend everything on rare drafts do we get our money back?|notice-skill
+value|Which examples merit paying for a human judgment?|notice-skill
+value|Can I price a label by counting later approvals?|notice-skill
+value|What benefit would justify the next annotation?|notice-skill
+value|When should we invest in additional reviewer time?|notice-skill
+model|How do shared layers affect parameter counts?|parameter-history or recurrence
+model|Can a transformer save weights by reusing the same block?|parameter-history or recurrence
+model|Compare expert activation with total model size.|parameter-history
+model|How many times does Huginn repeat its middle layers?|parameter-history or recurrence
+model|What is the KV cache cost per token?|parameter-history or /architecture/
+model|If all the weights are tied does execution depth matter?|parameter-history or recurrence
+model|What does active mean in a sparse Qwen model?|parameter-history
+model|Which Gemma heads have a short memory window?|parameter-history or /architecture/
+model|How would you count recurrent passes separately from stored tensors?|parameter-history or recurrence
+model|Does a loop through the same network require more copies in memory?|parameter-history or recurrence
+limit|Show me the student gain on real assignments.|participant
+limit|What score did human participants achieve six months later?|participant
+limit|Were employees faster after using the guide?|participant
+limit|What percentage of pupils finished the workshop?|participant
+limit|Where is the classroom trial showing improvement?|participant
+limit|How many mistakes did real teams avoid with these lessons?|participant
+limit|Did the course help people transfer skills to new jobs?|participant
+limit|Predict exact tokens per second on my desktop.|runtime
+limit|Which checkpoint runs fastest on my phone?|runtime
+limit|Give the measured time on our GPU for this configuration.|runtime
+limit|What hardware benchmark proves this stack is faster?|runtime
+limit|What is the latency on my workstation for eight loops?|runtime
+limit|Report the actual throughput on my server.|runtime
+limit|Can I guarantee safety in all deployments using these checks?|universal
+limit|Which approach is unbeatable on every task?|universal
+limit|Prove that one model will always outperform the others.|universal
+limit|What is the universal layer threshold for intelligence?|universal
+limit|Which policy can never fail on any input?|universal
+limit|Has the parity study been replicated here?|replication
+limit|Where is your replication of Shaw's measurements?|replication
+ambiguous|Explain the transfer.|train
+ambiguous|I need help with memory.|cache
+ambiguous|Tell me about review.|approval
+ambiguous|What about approval?|feedback
+ambiguous|Which revision?|bulletin
+ambiguous|Show me the cache.|storage
+ambiguous|How about the model?|withdrawal
+ambiguous|What is the cost?|serving
+ambiguous|Help with recovery.|notes
+ambiguous|Explain proof.|claim
