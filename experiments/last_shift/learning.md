@@ -289,3 +289,15 @@ check even a deliberately edited policy against current authority.
 | Check twice | 2 fails, 3 passes | 0 | Send 3 |
 | Send, repeat | One intent, retry denied | 0 | Resolve missing receipt |
 | Lookup | Receipt for 3 | 0 | Close this request |
+
+### What was assigned?
+
+A plain `--verify` checks the file against its own settings. Add the
+required fields for an assigned replay, for example
+`python3 -ISB notice_game.py --verify reversed.json --world 122 --order reverse --online --exercise notice/2`.
+Use `--json` for the receipt. Omitted fields remain unconstrained.
+The revision identifies the issue register. Version 2 binds each action to
+its visible menu, history and balance. Legacy `notice/1` replays have weaker
+handles. A trace alone cannot choose in a new state. A count table can,
+but its decisions alone establish neither how it was acquired nor who
+made a prediction or when.

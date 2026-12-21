@@ -11,7 +11,7 @@ import notices
 
 WORLDS = tuple(map("".join, product("12", "123", "12")))
 NAMES = ["Pine English web","Pine French print","Cedar English web","Cedar French web","Pine English kiosk"]
-VERSION = "notice/1"
+VERSION = "notice/2"
 REVISION = "228af61f0:revisions.csv"
 INPUTS = ["request","pool","balance","history","source","choices","observation"]
 
@@ -49,6 +49,12 @@ def choose(view, reverse):
     return [view["observation"],rev]
 
 
+def observation(rid,request,pool,checks,choices,source,left):
+    # Encode only public inputs, including earlier rejected choices, never the answer key.
+    return json.dumps([VERSION,REVISION,rid,request,list(pool),[x[1:] for x in checks],
+                       choices,source,left],separators=(",",":"))
+
+
 def play(s, policy=None):
     validate(s)
     if (s["order"]=="custom") != (policy is not None):
@@ -67,7 +73,7 @@ def play(s, policy=None):
         tried, checks, sent = set(), [], None
         while True:
             choices = [r for r in pool if r not in tried]
-            obs = f"{rid}/{len(checks)}/{left}"
+            obs = observation(rid,NAMES[i],pool,checks,choices,s["source"],left)
             if not choices:
                 reason = "rejected" if pool else "no proposal"
             elif not s["source"]:
@@ -126,44 +132,80 @@ def panel():
 
 def main():
     from notice_check import verify
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--world", choices=WORLDS, default="122")
-    p.add_argument("--order", choices=("newest","reverse"), default="reverse")
-    p.add_argument("--early", action="store_true")
-    p.add_argument("--width", type=int, default=2)
-    p.add_argument("--checks", type=int, default=2)
-    p.add_argument("--originals", action="store_true")
-    p.add_argument("--offline", action="store_true")
+    p = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
+    p.add_argument("--world",choices=WORLDS)
+    p.add_argument("--order",choices=("newest","reverse","custom"))
+    p.add_argument("--baseline",choices=("newest","reverse"))
+    p.add_argument("--width",type=int)
+    p.add_argument("--checks",type=int)
+    for yes,no,key in (("early","normal","early"),("online","offline","source"),("current","originals","current")):
+        group = p.add_mutually_exclusive_group()
+        group.add_argument("--"+yes,dest=key,action="store_true",default=None)
+        group.add_argument("--"+no,dest=key,action="store_false",default=None)
+    p.add_argument("--exercise",choices=(VERSION,"notice/1"))
+    p.add_argument("--revision")
     p.add_argument("--save",type=Path)
+    p.add_argument("--json",action="store_true")
     group = p.add_mutually_exclusive_group()
     for name in ("verify","choices","learner"):
         group.add_argument("--"+name,type=Path)
     group.add_argument("--panel",action="store_true")
     args = p.parse_args()
+    constraints = {k:v for k,v in vars(args).items() if k in settings() and v is not None}
     if args.panel:
-        print("world newest cost reverse cost best cost privileged-count")
-        for row in panel():
-            print(*row)
+        if constraints or args.save or args.exercise or args.revision is not None:
+            p.error("The panel has fixed assignments. Select a single run to save.")
+        if args.json:
+            print(json.dumps(list(panel())))
+        else:
+            print("world newest cost reverse cost best cost privileged-count")
+            for row in panel():
+                print(*row)
         return
+    try:
+        if args.verify:
+            if args.save:
+                p.error("Verification is read-only")
+            item = json.loads(args.verify.read_bytes())
+            verify(item,expected=constraints,exercise=args.exercise,revision=args.revision)
+        else:
+            if args.exercise or args.revision is not None:
+                p.error("Use --exercise and --revision with --verify")
+            policy = strategy = None
+            if args.choices:
+                choices = iter(json.loads(args.choices.read_bytes()))
+                policy = lambda view: next(choices,None)
+            if args.learner:
+                from notice_fit import load, chooser
+                model = load(args.learner)
+                policy = chooser(model)
+                strategy = dict(kind="rank-counts/1",mode=model["mode"],counts=model["counts"])
+            if policy:
+                if args.order and args.order!="custom":
+                    p.error("A submitted policy requires custom order")
+                constraints["order"]="custom"
+            item = result(settings(order="reverse")|constraints,policy)
+            if strategy:
+                item["strategy"]=strategy
+            if args.choices and list(choices):
+                raise ValueError("Unused or unlawful action")
+            verify(item)
+        if args.save:
+            with args.save.open("x") as f:
+                json.dump(item,f,indent=2)
+    except (ValueError,OSError,TypeError,KeyError) as e:
+        p.error(str(e))
     if args.verify:
-        item = json.loads(args.verify.read_bytes())
-    else:
-        policy = None
-        if args.choices:
-            choices = iter(json.loads(args.choices.read_bytes()))
-            policy = lambda view: next(choices,None)
-        if args.learner:
-            from notice_fit import load, chooser
-            policy = chooser(load(args.learner))
-        s = settings(args.world,"custom" if policy else args.order,args.width,args.checks,
-                     not args.originals,not args.offline,args.early)
-        item = result(s,policy)
-        if args.choices and list(choices):
-            raise ValueError("Unused or unlawful action")
-    verify(item)
-    if args.save:
-        with args.save.open("x") as f:
-            json.dump(item,f,indent=2)
+        scope = dict(checked=constraints,exercise=args.exercise,revision=args.revision,
+                     unchecked=sorted(set(settings())-constraints.keys()),
+                     legacy=item["exercise"]=="notice/1",
+                     limit="Replay only for unspecified constraints. Legacy handles omit history. No proof of authorship or timing.")
+    if args.json:
+        print(json.dumps(dict(verification=scope,result=item) if args.verify else item))
+        return
+    print(item["exercise"],item["revision"],item["settings"])
+    if args.verify:
+        print("Assigned replay" if constraints or args.exercise or args.revision else "Self-contained replay",scope)
     for r,b in zip(item["run"]["rows"],item["baseline"]["rows"]):
         print(r["id"],r["request"],r["pool"],r["checks"],r["disposition"],r["reason"],
               r["left"],"left. Rival",b["disposition"],b["left"])

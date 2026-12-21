@@ -119,3 +119,38 @@ class Notice(unittest.TestCase):
                 path.write_text(json.dumps(fit.fit()|corrupt))
                 with self.assertRaises(ValueError):
                     fit.load(path)
+
+class Assignment(unittest.TestCase):
+    def test_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file=Path(tmp)/"run.json"
+            cmd=[sys.executable,"-ISB",BASE/"notice_game.py"]
+            subprocess.check_output(cmd+["--world","132","--save",file])
+            ok=cmd+["--verify",file]
+            self.assertIn(b"Self-contained replay",subprocess.check_output(ok))
+            self.assertEqual(json.loads(subprocess.check_output(ok+["--json","--world","132"]))["result"]["settings"]["order"],"reverse")
+            for flag in ("--world 122","--order newest","--baseline reverse","--offline","--early",
+                         "--width 1","--checks 1","--originals","--revision stale","--exercise notice/1","--exercise notice/7"):
+                r=subprocess.run(ok+flag.split(),capture_output=True)
+                self.assertNotEqual(r.returncode,0,flag)
+                self.assertFalse(r.stdout)
+            for args in (["--save",Path(tmp)/"out"],["--learner",file],["--choices",file],["--verify",file],["--world","122"]):
+                self.assertNotEqual(subprocess.run(cmd+["--panel",*args],capture_output=True).returncode,0)
+            self.assertFalse((Path(tmp)/"out").exists())
+            self.assertEqual(json.loads(subprocess.check_output([*cmd[:2],BASE/"notice_fit.py","--fit","cold"]))["mode"],"cold")
+
+    def test_history_not_hidden_truth(self):
+        def run(first,world="112"):
+            s=game.settings(world,"custom",3)
+            item=game.result(s,lambda v:[v["observation"],first if len(v["choices"])==3 else 1])
+            checker.verify(item,s)
+            return item
+        x,y=run(2),run(3)
+        self.assertEqual(x["run"]["actions"][0][0],run(2,"132")["run"]["actions"][0][0])
+        self.assertNotEqual(x["run"]["actions"][1],y["run"]["actions"][1])
+        x["run"]["actions"][1]=y["run"]["actions"][1]
+        with self.assertRaises(ValueError):
+            checker.verify(x)
+        y["run"]["actions"].append(y["run"]["actions"][0])
+        with self.assertRaises(ValueError):
+            checker.verify(y)

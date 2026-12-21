@@ -173,19 +173,28 @@ def recover(events, model, loss="none", prior=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--fit",choices=MODES,default="full")
+    p.add_argument("--fit",choices=MODES)
     p.add_argument("--save",type=Path)
     p.add_argument("--resume",type=Path)
     p.add_argument("--history",type=Path)
     p.add_argument("--next",nargs="+",choices=["propose","check","change","send","lookup"])
     p.add_argument("--loss",default="none")
+    p.add_argument("--panel",action="store_true")
     args = p.parse_args()
+    if args.panel and (args.fit or args.resume or args.save or args.next or args.history or args.loss!="none"):
+        p.error("The panel uses all modes without overrides")
+    if args.fit and args.resume or (args.history or args.loss!="none") and not args.next:
+        p.error("Use one model and supply --next with history or loss")
+    if not any((args.fit,args.save,args.resume,args.next)):
+        for r in compare():
+            print(json.dumps(r))
+        return
     if args.loss in ("file","inference","both") and args.next:
         model = None
         if args.save:
             p.error("Cannot save an unavailable learner")
     else:
-        model = load(args.resume) if args.resume else fit(args.fit)
+        model = load(args.resume) if args.resume else fit(args.fit or "full")
     if args.save:
         with args.save.open("x") as f:
             json.dump(model,f,indent=2)
@@ -197,8 +206,7 @@ def main():
             raise ValueError("Unverified prefix")
         print(json.dumps(recover(actions+args.next,model,args.loss,prior),indent=2))
     elif not args.save:
-        for r in compare():
-            print(json.dumps(r))
+        print(json.dumps(model))
 
 
 if __name__=="__main__":
