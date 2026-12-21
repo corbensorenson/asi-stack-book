@@ -235,3 +235,7 @@ rival, and the unassisted changed case. Separate delayed human performance
 from agent performance within a continuing context. Use a fresh session to
 test persistence. With eight related examples and no participants there
 is no estimated effect or defensible interval for either population.
+
+The [blank design brief](independent_brief.md) can be separated from
+this directory for an appointed independent author. It contains no
+development answers. The existing protocol governs any later admission.
