@@ -62,6 +62,9 @@ with [two conflicting notices](../chapters/open-research-agenda-and-bibliography
 What can the clerk safely skip? A timely answer here counts for one
 invented rider. Whether anyone learns to make this decision is open.
 
+Ready for another domain? [Choose a return notice](#notice-lab) and
+see what survives when the model goes away.
+
 Copy these four lines before following a path. Save your own copy locally.
 
 ```text
@@ -138,6 +141,97 @@ Allow 45 minutes. Bring one deadline your team owns. Who could miss service with
 Stop with a promise, a review capacity budget and a withdrawal drill. Give the unresolved remedy a named owner and due time.
 
 [All five paths](#five-paths) · [Browse the book](../index.qmd)
+
+## Which notice would you send? {#notice-lab}
+
+Pine promises returns within 30 days on its English web page. A print
+amendment says 45 days. A newer draft offers unlimited returns. The
+kiosk needs one sentence. **Write your choice and the evidence that
+would change it.** Would you pay for a learned retrieval rule?
+
+The publisher approves the print amendment for all English channels.
+A notice has three fields in order, project, channel and locale. A 1
+means that field differs from the request. The publisher teaches the
+service by answering questions like “Would a change of channel alone
+disqualify this notice?” An approval for matching fields still leaves
+the revision and wording to check.
+
+[Extract the desk](../experiments/last_shift/desk.zip) and open a terminal
+in the extracted folder with Python 3.12. Choose a new directory name for
+each run. The first command saves the cache and fitted rule. The second
+starts a fresh process. Add `--json` to the second to trace every proposal.
+
+```sh
+python3 -ISB notices.py pine --prepare
+python3 -ISB notices.py pine
+```
+
+<details><summary>Check the bill before changing the learner</summary>
+
+Both the supplied rule and the fit deliver four correct notices. Both
+hold Cedar's unsupported French request. Ordinary retrieval costs four
+updates, 35 row inspections and seven checks. Learning costs three more
+labels plus 31 separately counted fitting operations. Giving a programmer
+the correct rule for free makes ordinary retrieval hard to beat. Measure
+the cost of discovering and maintaining it before choosing a service.
+
+Now change 45 to 99 in the CSV without changing its revision. Predict
+which requests will fail before rerunning the second command. Both the
+web and kiosk lose their approved text. A test that compares revision
+numbers alone would miss the change. Restore the CSV from the archive.
+
+</details>
+
+### Ten experiments with one small skill {#notice-skill}
+
+Try these on paper first. Each uses invented cases. The first six need
+only equality tests and counting. For the last four, draw two possible
+outcomes for each action. Keep the first input on which your prediction
+fails. The kit's `learning.md` explains the commands and the grader.
+
+1. **Representation.** Can project and channel identify a notice?
+   Compare English and French Pine web entries. They collide on both
+   features. No amount of repetition separates identical inputs. Replace
+   channel with locale and try the [renaming challenge](#audit-booking).
+2. **Credit assignment.** Keep retrieval fixed and remove the approval
+   check. Three wrong answers appear. Keep checking and stop after the
+   first candidate. Three answerable requests go unanswered. Recovery
+   needs both rejection and another proposal. [Change one factor at a time](../training/experimental-training-science.qmd#recipe-cross).
+3. **Active learning.** Assume any nonempty subset of fields might be
+   required. There are seven possibilities. Two yes/no replies have at
+   most four patterns. Test each field alone and eliminate the alternatives
+   after every reply. Three questions suffice under this assumption.
+4. **Curriculum.** With exactly two required fields, try key 13. Testing
+   field 2 first gets an acceptance and leaves one possible key. Testing
+   field 1 first gets a rejection and leaves two. Reverse the order in
+   `learner.json`. A better first question for this key can be worse for 12.
+5. **Composition.** With only single-field examples, predict 101 and
+   010 for key 13. The first fails, the second passes. Try an exception
+   where either channel or locale can match. Now 011 can fail even when
+   010 and 001 pass. Run `python3 -ISB field_split.py` and compare
+   [whole-example memory](#audit-composition).
+6. **Continual learning.** Change key 13 to 12. On 010 a previous pass
+   becomes a rejection. On 001 a rejection becomes a pass. Six of eight
+   predictions survive. Score the old version again after the update.
+   Can you keep both with [versioned reuse](#audit-reuse)?
+7. **World model.** Draw the path after rejecting revision 3. A planner
+   expecting no further matches stops. One predicting a second candidate
+   spends one more check to return revision 2. Remove the publisher.
+   The same plan now spends a check without obtaining authorization.
+8. **Learning to learn.** Suppose yesterday's key was 13. Start by testing
+   field 2 again. A repeat takes one query under the pair assumption.
+   After a switch to 12 you need another. Compare adaptation costs on
+   new sequences before crediting a [better editor](#editor-test).
+9. **Exploration.** For key 12, compare asking 110, 100, 010 with
+   asking three singletons. Two rejections already imply the first one.
+   Spend that slot on 001 instead. Use `my_strategy.py` to hold the
+   answer rule fixed and count the remaining holds.
+10. **Abstraction.** Transfer the operation “match required fields” from
+    the booking desk to Pine. Transplanting key 12 itself loses two of
+    eight mask decisions under 13. Refit the slots and repeat. What
+    transferred was the procedure. The field meanings still cost labels.
+
+[Return to the five paths](#five-paths) or [choose a research test](#fund-one-test).
 
 ## Ten decisions you can challenge {#challenge-a-decision}
 

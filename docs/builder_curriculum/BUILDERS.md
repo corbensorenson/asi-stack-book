@@ -76,3 +76,11 @@ revision bump removes two answers. All 31 last-shift tests passed including
 a fresh ZIP extraction. This is structured retrieval on invented records.
 The labels identify a relation between fields. The service does not learn
 French or authenticate a publisher.
+
+### M4 · Acquisition
+
+The [notice exercise](../../appendices/research-experiment-templates.qmd#notice-skill)
+connects ten changes to existing acquisition, training and research sections.
+Recalculate the first-choice costs and key swap against the finite teacher.
+The cases demonstrate assumptions in a supplied class. A change of prior
+based on a previous key is a proposed experiment, not a meta-learning result.
